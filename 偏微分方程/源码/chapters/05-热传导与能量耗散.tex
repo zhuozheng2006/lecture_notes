@@ -1,0 +1,541 @@
+\chapter{传无限有界展正交\quad 守极值能量抑逆流}
+
+\ifreviewonly\else
+
+\begin{coursemotivation}
+话说上回已借傅里叶变换铸就全空间热核并严证经典解，本回先审视热核瞬时磨光与无限传播之奇性，再收束入有限细杆展开正交级数，进而祭出抛物极值原理、Tychonoff 增长反例与能量耗散法，一举揭示反向热方程的指数失稳。
+\end{coursemotivation}
+
+\section{热核的瞬时磨光效应与无限传播速度}
+
+全空间的公式 $v=S_t g$ 已经告诉我们：哪怕初温 $g$ 仅仅有界连续、处处不可微，只要过任意短的正时间 $t>0$，齐次解 $v(t,\cdot)$ 就立即成为 $C^\infty$ 函数。从频域看，原因一目了然：空间求导只乘上频率的多项式，而任意高的频率都会被热核的高斯乘子 $e^{-a^2|\xi|^2 t}$ 压得粉碎。
+
+然而，一旦方程右端存在持续输入的热源 $f$，解还能无条件变得无限光滑吗？应用热方程的瞬时磨光结论，要先检查热源的正则性。即使热源时间一阶、空间二阶连续可微，也不能保证解无限光滑。用一维零初温、持续热源 $f(t,x)=|x|^3$ 检验这个区别。因为 $(|x|^5)''=20|x|^3$ 在包含 $x=0$ 的整条直线上成立，令
+\[
+ v(t,x) = u(t,x) + \frac{|x|^5}{20a^2},
+\]
+则 $v$ 满足齐次热方程与多项式增长的初温：
+\[
+ v_t - a^2 v_{xx} = 0, \qquad v(0,x) = \frac{|x|^5}{20a^2}.
+\]
+多项式增长完全被高斯核压住，因此 $v$ 在任意 $t>0$ 都无限光滑。把它移回左边得到 $u(t,x)=v(t,x)-|x|^5/(20a^2)$，可见 $u$ 在 $x=0$ 处根本没有五阶空间导数！持续输入的热源会把自身的正则性缺陷真实地刻在解上。
+
+$|x|^3$ 和变换后的初温 $|x|^5/(20a^2)$ 都无界，并不直接满足上回定理中“初温有界、热源紧支”的假设（尽管高斯积分本身依然收敛）。引入紧支截断后，数据就满足原定理的假设。
+
+\begin{supplement}[把热源反例的截断做完]
+取紧支光滑函数 $\chi\in C_c^\infty(\R)$ 使其在原点附近恒等于 $1$，令 $q(x)=\chi(x)|x|^5/(20a^2)$；再取紧支光滑时间函数 $\eta\in C_c^\infty((0,\infty))$ 使其在某个正时间区间内恒等于 $1$（从而在 $t=0$ 附近为零）。直接定义
+\[
+ u(t,x) = -\eta(t)q(x).
+\]
+它具有零初温，对应的热源 $f = u_t - a^2 u_{xx} = -\eta' q + a^2\eta q''$ 在时空均具有紧支撑，属于 $C_c^{1,2}([0,\infty)\times\R)$；在 $\eta(t)=1$ 且 $x$ 靠近原点的区域里，$f(t,x)$ 恰好就是 $|x|^3$，而解 $u$ 在 $x=0$ 仍缺少五阶空间导数。
+\end{supplement}
+
+第二个惊人现象是\textbf{无限传播速度}。假设初始温度 $g$ 非负、连续、不恒为零，且支在单位球 $B_1(0)$ 内。那么存在某个小球 $B\subset B_1(0)$，其上 $g$ 有严格正的下界。对任意短的正时间 $t>0$ 和任意遥远的位置 $x\in\R^n$，由于高斯热核 $K(t,x-y)$ 处处严格为正，立得
+\[
+ u(t,x) = \int_{\R^n} K(t,x-y)g(y)\,dy > 0.
+\]
+与此同时，若 $x$ 到初始热源支撑集的距离为 $d=\dist(x,\supp g)>0$，则有指数级衰减上界：
+\[
+ 0 < u(t,x) \le (4\pi a^2 t)^{-n/2} e^{-d^2/(4a^2 t)}\|g\|_{L^1}.
+\]
+
+\begin{classroomqa}[热传导悖论与“冥王星瞬间升温”]
+这一现象称为\textbf{热传导悖论}。假如你在屋里稍微点热一点东西，按照热方程，哪怕只过了一微秒，遥远的冥王星上温度也会立刻变成严格正值——这显然违背相对论中任何信号不能超光速的物理铁律。为什么数学模型会给出无限传播速度？根源在于建模时的两条宏观近似：其一，傅里叶热传导定律假定热流在\emph{同一瞬间}就严格正比于温度梯度；其二，连续体假设把物质视作可以无限细分，而真实介质由离散分子构成，存在最小粒子尺度——热端分子运动加剧后，必须经过一次又一次碰撞把能量传给相邻粒子，每次传递都需要时间（为此物理学中亦发展出带延迟或双曲修正的热方程）。
+
+\textbf{任何数学方程都只是真实世界的近似模型。} 由上式的高斯尾 $e^{-d^2/(4a^2 t)}$ 可知，哪怕算出 $10^{-10000}$ 这样非零的尾巴，对任何真实温度计而言都与零毫无区别，因此经典热方程在科学与工程中依然极其成功。至于真正严格具备有限传播速度的方程，我们将在第六、七回的波动方程中看到。
+\end{classroomqa}
+
+\begin{supplement}[精选例题：端点突然降温，冷却传到多远？]
+半直线 $x>0$ 上原来处处温度为 $1$。从 $t=0$ 起把左端点 $x=0$ 恒定保持在温度 $0$，材料满足 $u_t=a^2 u_{xx}$（$a>0$）。求正时间的温度分布，分析角点 $(0,0)$ 附近的极限行为，并计算累计散失的热量。
+
+\medskip\noindent\textbf{解}\quad 为了利用整条直线上的热核并让解在 $x=0$ 处自动取零，对初温作奇延拓：正半轴取 $1$，负半轴取 $-1$。偶函数热核与奇函数卷积仍是奇函数，从而自动满足 $u(t,0)=0$。把负半轴积分翻到正半轴，记 $K(t,z)=(4\pi a^2 t)^{-1/2}e^{-z^2/(4a^2 t)}$，得
+\begin{align*}
+ u(t,x)
+ &= \int_0^\infty \bigl[K(t,x-y)-K(t,x+y)\bigr]\,dy \\
+ &= \int_{-x}^{x} K(t,z)\,dz
+  = \frac{2}{\sqrt{\pi}}\int_0^{x/(2a\sqrt{t})} e^{-q^2}\,dq.
+\end{align*}
+从这一闭式解可以清楚读出三个要点：
+\begin{enumerate}
+ \item \textbf{不相容角点的方向极限}：对任何 $t>0$ 有 $u(t,0)=0$；固定 $x>0$ 令 $t\downarrow 0$ 则得 $u(t,x)\to 1$。但若沿抛物自相似曲线 $x=2a\lambda\sqrt{t}$ 趋向角点 $(0,0)$，极限却是随 $\lambda>0$ 连续变化的常数 $\frac{2}{\sqrt{\pi}}\int_0^\lambda e^{-q^2}\,dq$——因为初值 $1$ 与边值 $0$ 在角点本就不相容。
+ \item \textbf{“有影响”与“有显著影响”的区别}：对任意固定 $t>0$，所有 $x>0$ 处都满足 $u(t,x)<1$（无限传播）；但要达到某一固定幅度的降温（例如降到 $0.5$），对应的位置必须满足 $x/(2a\sqrt{t})=\text{常数}$，也就是说显著冷却前沿只按抛物扩散尺度 $x\sim a\sqrt{t}$ 推进。
+ \item \textbf{边界热通量与散失总热量的独立验算}：记到时刻 $t$ 为止失去的总热量（单位热容）为 $Q(t)=\int_0^\infty(1-u(t,x))\,dx$。利用非负被积函数交换积分次序（Fubini--Tonelli）：
+ \[
+  Q(t)
+  = \frac{2}{\sqrt{\pi}}\int_0^\infty\!\int_{x/(2a\sqrt{t})}^\infty e^{-q^2}\,dq\,dx
+  = \frac{4a\sqrt{t}}{\sqrt{\pi}}\int_0^\infty q e^{-q^2}\,dq
+  = \frac{2a\sqrt{t}}{\sqrt{\pi}}.
+ \]
+ 求导得 $Q'(t)=\dfrac{a}{\sqrt{\pi t}} = a^2 u_x(t,0)$，恰好等于左端向外流出的热通量。它在 $t\downarrow 0$ 时按 $t^{-1/2}$ 发散，却对时间可积——这也直观解释了为何解在正时间处处光滑，光滑性却无法一直推到不相容的角点。
+\end{enumerate}
+\end{supplement}
+
+\section{有限区间热传导的分离变量、正交展开与格林函数}
+
+现在考察长为 $\ell$ 的有限细杆，同时指定初温与两端温度：
+\[
+ u_t - a^2 u_{xx} = f \quad (t>0,\ 0<x<\ell),
+\]
+\[
+ u(0,x)=\varphi(x),\qquad u(t,0)=g_1(t),\qquad u(t,\ell)=g_2(t).
+\]
+如果期望解在闭区域 $[0,T]\times[0,\ell]$ 上连续，两个底面角点必须满足\textbf{相容性条件}：
+\[
+ \varphi(0)=g_1(0),\qquad \varphi(\ell)=g_2(0).
+\]
+先处理最核心的齐次情形：$f\equiv 0$ 且两端恒温为零（$g_1=g_2\equiv 0$）。全空间的自由平面波 $e^{ix\xi}$ 通常无法同时在 $x=0$ 和 $x=\ell$ 取零，因此改从分离变量形式 $u(t,x)=T(t)X(x)$ 试探。
+
+代入方程 $T'X=a^2 TX''$，在 $TX\ne 0$ 处两边同除以 $a^2 TX$，左端仅依赖时间 $t$、右端仅依赖空间 $x$，故必等于同一个常数，记为 $-\lambda$。于是偏微分方程拆成两条常微分方程：
+\[
+ T' = -a^2\lambda T, \qquad X'' + \lambda X = 0,\quad X(0)=X(\ell)=0.
+\]
+
+\begin{classroomqa}[单个分离解的初值约束：$T(0)X(x)=\varphi(x)$]
+单个分离解在初始时刻只能给出 $T(0)X(x)$。一般初温能否由一个这样的乘积表示？因为如果此刻就对单个乘积强加初温条件，就等于假设一般初温 $\varphi$ 恰好与某个单个特征函数成比例，这几乎永远不可能成立！正确顺序是：先只用\textbf{齐次边界条件}筛选出全部允许的空间模态 $X_m$ 与特征值 $\lambda_m$，再用线性叠加把所有模态拼在一起，最后才去拟合一般的初温 $\varphi$。不要误以为分离变量是在假设“任意二元函数都能写成一个乘积”。
+\end{classroomqa}
+
+时间方程直接给出 $T(t)=T(0)e^{-a^2\lambda t}$，真正决定哪些 $\lambda$ 被允许的是空间边值问题。试取 $X(x)=e^{\theta x}$，特征方程为 $\theta^2+\lambda=0$，按 $\lambda$ 的符号分三种情况讨论：
+\begin{itemize}
+ \item 若 $\lambda=0$，通解为线性函数 $X(x)=Ax+B$，由 $X(0)=X(\ell)=0$ 迫使 $A=B=0$，无非平凡解。
+ \item 若 $\lambda=-\mu^2<0$（$\mu>0$），通解为 $A e^{\mu x}+B e^{-\mu x}$；由 $X(0)=0$ 得 $B=-A$，只剩双曲正弦 $2A\sinh(\mu x)$，再由 $X(\ell)=0$ 迫使 $A=0$，仍无非平凡解。
+ \item 若 $\lambda>0$，通解为 $A\cos(\sqrt{\lambda}\,x)+B\sin(\sqrt{\lambda}\,x)$；由 $X(0)=0$ 抹去余弦项（$A=0$），再由 $X(\ell)=0$ 且 $B\ne 0$ 得 $\sin(\sqrt{\lambda}\,\ell)=0$，即 $\sqrt{\lambda}\,\ell = m\pi$（$m=1,2,\dots$）。
+\end{itemize}
+因此，全部非平凡特征值与特征函数为
+\[
+ \lambda_m = \left(\frac{m\pi}{\ell}\right)^2,
+ \qquad X_m(x) = \sin\frac{m\pi x}{\ell},
+ \qquad m=1,2,\ldots.
+\]
+历史上，一般的 Sturm--Liouville 谱理论正是从这类热传导分离变量问题中生长出来的：特征值离散且趋于 $+\infty$，不同特征函数彼此正交，归一化后构成 $L^2(0,\ell)$ 的完备正交基。完备性确保任何平方可积初温都能由这些允许的模态叠加展开。
+
+\subsection{由正交展开读出格林函数与非齐次处理}
+
+设齐次问题的叠加形式解为
+\[
+ u(t,x) = \sum_{m=1}^\infty \varphi_m e^{-a^2\lambda_m t}\sin\frac{m\pi x}{\ell}.
+\]
+如何把这一展开与数学分析里的傅里叶级数联系起来？只要把区间 $[0,\ell]$ 上满足 $\varphi(0)=\varphi(\ell)=0$ 的初温关于原点作\textbf{奇延拓}到 $[-\ell,\ell]$，再按周期 $2\ell$ 铺满实轴，所得周期函数的傅里叶级数自然不含余弦项，恰好就是这里的纯正弦级数（同理，偶延拓对应纯余弦级数；若周期延拓在跳点两侧局部有界变差，例如分段光滑，则普通傅里叶级数在跳点收敛于左右极限平均值 $\frac{1}{2}[\varphi(x^-)+\varphi(x^+)]$）。将全空间的卷积法和有限区间的模态法放在一起比较：前者借助平移对称，后者先服从两个端点的约束。虽然无穷级数解的几何直观不如显式闭式核，但在分析史上，很长一段时间人们正是靠级数展开来认识和操控函数的。
+
+具体计算上，怎样从初温展开中单独筛出系数 $\varphi_m$？两边同乘 $\sin(m\pi x/\ell)$ 并在 $[0,\ell]$ 上积分。利用积化和差：
+\[
+ \sin\frac{j\pi x}{\ell}\sin\frac{m\pi x}{\ell}
+ = \frac{1}{2}\left(\cos\frac{(j-m)\pi x}{\ell}-\cos\frac{(j+m)\pi x}{\ell}\right).
+\]
+当 $j\ne m$ 时，两项余弦的原函数都是正弦，在端点 $0$ 与 $\ell$ 均取零，故积分为 $0$；当 $j=m$ 时，第一项化为常数 $1/2$，积分得 $\ell/2$，第二项频率为 $2m\pi/\ell$，积分仍为 $0$。于是
+\[
+ \varphi_m = \frac{2}{\ell}\int_0^\ell \varphi(y)\sin\frac{m\pi y}{\ell}\,dy.
+\]
+
+对任意 $t\ge\delta>0$，衰减因子 $e^{-a^2\lambda_m\delta}$ 压倒 $m$ 的任意高次幂，故级数及其任意阶时空逐项导数都一致收敛，解在 $(0,\infty)\times[0,\ell]$ 上是 $C^\infty$ 的。还需确定 $t\downarrow0$ 时恢复初值的意义。
+
+\begin{classroomqa}[热核极限 $t\downarrow 0$ 与普通傅里叶级数逐点收敛有何区别？]
+对一般连续初温 $\varphi$，级数“等于初值”究竟在什么意义下成立？如果直接把 $t=0$ 代入级数，去掉高斯衰减因子 $e^{-a^2\lambda_m t}$，剩下的只是未经加权的普通正弦级数部分和，而一般连续函数的普通傅里叶级数未必逐点收敛！热方程所谈的“连续接到初值”是保留衰减因子 $e^{-a^2\lambda_m t}$ 先求和、最后再令 $t\downarrow 0$ 的 Abel/热核型极限（只要 $\varphi\in C[0,\ell]$ 且 $\varphi(0)=\varphi(\ell)=0$ 便一致成立；$\varphi\in L^2$ 时则在 $L^2$ 意义下成立）。
+
+如果想连普通正弦级数本身都绝对一致收敛，一个容易检验的充分条件是：$\varphi\in C^2[0,\ell]$ 且 $\varphi(0)=\varphi(\ell)=0$。记 $\kappa_m=m\pi/\ell$，作两次分部积分即得
+\[
+ \varphi_m = -\frac{2}{\ell\kappa_m^2}\int_0^\ell \varphi''(y)\sin(\kappa_m y)\,dy = O(m^{-2}),
+\]
+于是 $\sum|\varphi_m|<\infty$，正弦级数绝对一致收敛，再由 $L^2$ 完备性确认为 $\varphi$。
+\end{classroomqa}
+
+将 $\varphi_m$ 的积分表达式代回 $u(t,x)$ 并交换求和与积分（$t>0$ 时一致收敛完全合法），把与 $\varphi$ 无关的部分打包，便读出区间 $[0,\ell]$ 上齐次 Dirichlet 热方程的\textbf{格林函数}：
+\begin{courseboard}[区间上的 Dirichlet 热核]
+\[
+ G(t,x,y) = \frac{2}{\ell}\sum_{m=1}^\infty e^{-a^2\lambda_m t}
+            \sin\frac{m\pi x}{\ell}\sin\frac{m\pi y}{\ell} \qquad (t>0),
+\]
+\end{courseboard}
+
+
+
+并在 $t<0$ 时补定义 $G=0$。核 $G(t,x,y)$ 本身保留变量 $y$；对 $y$ 积分后，解记为 $u(t,x)$。
+
+$G(t,x,y)$ 关于 $x,y$ 对称，在 $t>0$ 时满足 $(\partial_t-a^2\partial_x^2)G=0$ 与零端点条件 $G|_{x=0,\ell}=0$，并且以算子方式恢复初温：对连续且端点为零的 $\varphi$，$\int_0^\ell G(t,x,y)\varphi(y)\,dy\to\varphi(x)$ 在闭区间上一致成立；对 $L^2$ 初温则是在 $L^2$ 范数下恢复。一旦有了边界，格林函数就不再只依赖 $x-y$，失去了全空间热核的平移不变性——正如泊松方程在全空间用基本解卷积、在有界区域改用格林函数一样，它把微分算子与边界条件同时编码在了核里。
+
+\begin{supplement}[把区间解接回全空间热核]
+把连续、两端为零的 $\varphi$ 奇延拓并作 $2\ell$ 周期延拓，记作 $\widetilde\varphi$。在全直线上算 $K_t*\widetilde\varphi$，卷积保持周期性，以及关于 $0$ 和 $\ell$ 的奇对称，故两端温度始终为零。周期连续函数一致连续；将卷积误差按 $|y|<\delta$ 与 $|y|\ge\delta$ 分开，前者由连续模控制，后者由高斯尾趋零。这就从核本身证明了上面的一致初值极限，不需要普通傅里叶部分和收敛。
+
+还可以把同一个卷积用于区间内部恒为 $1$ 的初温。此时奇周期延拓在相邻半周期交替取 $+1$ 和 $-1$，卷积仍在两端取零，并与正弦展开对应（各正弦系数被乘以 $e^{-a^2\lambda_m t}$）。由于全直线上的核严格为正、总质量为 $1$，而延拓等于 $-1$ 的区间有正长度，必有 $\int_0^\ell G(t,x,y)\,dy<1$（$t>0$）。区间的 Dirichlet 核可以从两端失热；单位质量是全空间热核的性质。
+\end{supplement}
+
+\subsection{非齐次热源与随时间变化的边界}
+
+当热源 $f\ne 0$ 而端点仍保持零温时，在每个时刻 $t$ 对 $f(t,\cdot)$ 作相同的正弦展开，系数记为 $f_m(t)=\frac{2}{\ell}\int_0^\ell f(t,y)\sin(m\pi y/\ell)\,dy$。各模态振幅 $T_m(t)$ 满足常微分方程 $T_m'+a^2\lambda_m T_m=f_m$、$T_m(0)=\varphi_m$，积分因子解得
+\[
+ T_m(t) = e^{-a^2\lambda_m t}\varphi_m
+          + \int_0^t e^{-a^2\lambda_m(t-s)}f_m(s)\,ds.
+\]
+把所有模态叠回，正好又是同一格林函数驱动的杜阿梅尔公式：
+\[
+ u(t,x)
+ = \int_0^\ell G(t,x,y)\varphi(y)\,dy
+   + \int_0^t\!\int_0^\ell G(t-s,x,y)f(s,y)\,dy\,ds.
+\]
+
+如果两端温度也在随时间变化（$u(t,0)=g_1(t)$，$u(t,\ell)=g_2(t)$），只需先作线性插值把非齐次边值“拉平”到方程右端：
+\[
+ h(t,x) = \frac{\ell-x}{\ell}g_1(t) + \frac{x}{\ell}g_2(t),
+ \qquad w(t,x) = u(t,x) - h(t,x).
+\]
+（将两个端点代入检验：$x=0$ 处须得 $g_1(t)$，$x=\ell$ 处须得 $g_2(t)$。）因为 $h_{xx}\equiv 0$，当边值可微时，$w$ 满足齐次端点条件 $w(t,0)=w(t,\ell)=0$、新初值 $\varphi-h(0,\cdot)$ 以及新热源 $f-h_t$；原有的角点相容性 $\varphi(0)=g_1(0),\,\varphi(\ell)=g_2(0)$ 恰好保证新初值两端为零。求出 $w$ 再加回 $h$ 即得 $u$。作为标准结论（细节见 Evans §2.3.3），当 $g_1,g_2\in C[0,T]$、$\varphi\in C^2[0,\ell]$、$f\in C^2([0,T]\times[0,\ell])$ 且初边值在两个角点相容时，相应解属于 $C([0,T]\times[0,\ell])\cap C^{1,2}((0,T]\times(0,\ell))$；无热源时，正时间的区域内部还具有任意阶导数。
+
+\begin{supplement}[端温只有连续性，或要求导数也连续到角点时]
+仅连续的 $g_j$ 不能直接代入 $f-h_t$。取保留 $g_j(0)$ 的光滑边值一致逼近 $g_j$，初值与热源固定。近似解之差满足无源热方程，侧边值等于两组近似端温之差。由下节的最大值原理，近似解在闭圆柱上一致收敛到具有给定初边值的 $u$。在 $[\delta,T]\times[\varepsilon,\ell-\varepsilon]$ 上（$\delta>0$，$0<\varepsilon<\ell/2$），齐次热方程的内点导数估计用稍大柱内的上确界控制差解的各阶导数，故导数在此一致收敛，极限满足方程。连续端温本身可能带尖角，导数估计不能延及两端。若反过来还要求 $u_t,u_{xx}$ 连续到初始角点，那么对 $b=0,\ell$、相应端温 $g_j$，从方程取角点极限得到额外的必要条件 $g_j'(0)=a^2\varphi''(b)+f(0,b)$。只要求函数值连续时，无须加这条导数条件。
+\end{supplement}
+
+\subsection{其他边界条件与高维区域的推广}
+
+改换端点边界条件时，允许的空间本征函数随之重算，但整体结构仍归入 Sturm--Liouville 统一框架。以两端齐次 Neumann（绝热）条件 $X'(0)=X'(\ell)=0$ 为例，非零模态变为余弦函数 $\cos(m\pi x/\ell)$，且多出了对应\textbf{零特征值} $\lambda_0=0$ 的常数模态 $X_0\equiv 1$——物理上，一根绝热细杆如果初始温度处处为常数，它将永远保持这一常数温度（总热量守恒，晚时温度趋向初温平均值）。Robin 条件同样由对应的空间边值问题选出允许频率。
+
+将分离变量法推向高维区域 $\Omega\subset\R^n$ 时，则会撞上一道本质障碍：代入 $u(t,x)=T(t)X(x)$ 虽然仍能把时间分离出去，得到 $T'=-a^2\lambda T$ 与空间特征值问题
+\[
+ -\Delta X = \lambda X \quad (x\in\Omega), \qquad X|_{\partial\Omega}=0,
+\]
+但需注意：\textbf{在一维里分离变量把一个 PDE 化成了两个 ODE；在高维里它只降了一个维数，留下的空间方程 $-\Delta X=\lambda X$ 依然是偏微分方程！} 若区域与坐标曲面适配（如矩形的直角坐标，圆盘的极坐标，球体的球坐标），还可继续分离。例如在圆盘上试 $X(r,\theta)=A(r)B(\theta)$，得到径向和角向的常微分方程，同时要检验边界条件与圆心正则性。
+
+\begin{supplement}[一般区域的弱特征值问题]
+当区域 $\Omega$ 缺乏对称性、写不出显式分离坐标时，考虑零边值本征问题 $-\Delta X=\lambda X$、$X|_{\partial\Omega}=0$。将其乘以紧支光滑测试函数 $\psi\in C_c^\infty(\Omega)$ 并分部积分，化为弱表述
+\[
+ \int_\Omega \nabla X\cdot\nabla\psi\,dx = \lambda\int_\Omega X\psi\,dx,
+\]
+只要求一阶弱导数与零边界空间 $X\in H_0^1(\Omega)$。这为第八回系统引入 Sobolev 空间埋下了伏笔。
+\end{supplement}
+
+\begin{supplement}[精选例题：晚时温度分布由哪个频率主宰？]
+长为 $\ell$ 的细杆两端恒保持零温，无热源，初温为
+\[
+ \varphi(x) = \sin\frac{\pi x}{\ell} - \frac{1}{2}\sin\frac{3\pi x}{\ell}.
+\]
+求温度 $u(t,x)$，并确定当 $t\to\infty$ 时主宰温度形状的模态与衰减速率。
+
+\medskip\noindent\textbf{解}\quad 记第一特征频率对应的衰减率为 $\gamma = a^2\pi^2/\ell^2$。因为初温本身就是第一、第三两个正弦特征函数的线性组合，不必再算积分，直接读出
+\[
+ u(t,x) = e^{-\gamma t}\sin\frac{\pi x}{\ell}
+          - \frac{1}{2}e^{-9\gamma t}\sin\frac{3\pi x}{\ell}.
+\]
+两边乘回 $e^{\gamma t}$，得
+\[
+ e^{\gamma t} u(t,x)
+ = \sin\frac{\pi x}{\ell} - \frac{1}{2}e^{-8\gamma t}\sin\frac{3\pi x}{\ell}
+ \longrightarrow \sin\frac{\pi x}{\ell} \qquad (t\to\infty),
+\]
+且在 $[0,\ell]$ 上一致收敛。高频项衰减得呈指数级更快（九倍于基频的指数率），所以大时间下温度轮廓被第一模态牢牢主宰。一般地，若初温的基频系数 $\varphi_1$ 恰好为零（例如关于中点反对称的初温），则大时间主宰项要改由展开式中\textbf{实际系数非零的最小特征值}所决定。
+\end{supplement}
+
+
+
+\section{抛物边界与抛物极值原理}
+
+全空间热核与有限区间正交展开皆仰赖显式公式；一旦换到一般有界区域或变数据情形，便须祭出不依赖显式核的两大通用控制武器——逐点比较的抛物极值原理与积分意义下的能量耗散法。
+
+设 $\Omega\subset\R^n$ 是有界开集，记时空圆柱为 $Q_T=(0,T]\times\Omega$，闭圆柱为 $\overline{Q}_T=[0,T]\times\overline{\Omega}$。定义它的\textbf{抛物边界}为
+\[
+ \partial_p Q_T = \bigl(\{0\}\times\overline{\Omega}\bigr) \cup \bigl((0,T]\times\partial\Omega\bigr).
+\]
+\textbf{闭圆柱 $\overline{Q}_T$ 好比一个带盖子的罐子，抛物边界 $\partial_p Q_T$ 就是把顶上的盖子抠掉，只剩罐子的底面与侧壁！} 顶面内部 $\{T\}\times\Omega$ 上的温度是由过去 $0\le t<T$ 的演化决定的，属于需要被估计的对象，而不是外界事先给定的边界数据。
+
+\begin{center}
+\begin{tikzpicture}[scale=.85]
+ \draw[thick] (0,0)--(0,2.4) (3.4,0)--(3.4,2.4);
+ \draw[thick] (1.7,0) ellipse (1.7 and .34);
+ \draw[dashed] (1.7,2.4) ellipse (1.7 and .34);
+ \draw[->] (-.58,0)--(-.58,2.45); \node[left] at (-.58,1.26) {$t$};
+ \node[below] at (1.7,-.36) {初始底面 $t=0$};
+ \node[right] at (3.52,1.22) {侧壁 $(0,T]\times\partial\Omega$};
+ \node[above] at (1.7,2.74) {顶面内部 $t=T$（可向过去比较）};
+\end{tikzpicture}
+\end{center}
+
+记热算子 $Lu := u_t - a^2\Delta u$（$a>0$）。无内热源时，局部最高温点在空间上必然向下弯曲（$\Delta u\le 0$），热量只能向四周流失，故温度变化率 $u_t=a^2\Delta u\le 0$ 不可能凭空攀升——这正是抛物最大值原理的物理内核。
+
+\begin{courseboard}
+\begin{theorem}[有界区域热方程弱最大值原理]
+设 $u\in C(\overline{Q}_T)\cap C^{1,2}(Q_T)$ 且在 $Q_T$ 内满足 $Lu\le 0$（称为次热函数）。则
+\[
+ \max_{\overline{Q}_T} u = \max_{\partial_p Q_T} u.
+\]
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+先证严格情形 $Lu<0$。假设最大值在 $(t_0,x_0)\in Q_T$ 处取得。因为 $x_0\in\Omega$ 是空间内点，二阶必要条件给出 $\Delta u(t_0,x_0)\le 0$。在时间方向上，即使 $t_0=T$ 落在顶面，仍可向左取差商：对充分小的 $h>0$，有 $[u(t_0,x_0)-u(t_0-h,x_0)]/h\ge 0$，令 $h\downarrow 0$ 得 $u_t(t_0,x_0)\ge 0$。于是 $(Lu)(t_0,x_0)=u_t-a^2\Delta u\ge 0$，与 $Lu<0$ 矛盾！因此最大值必在 $\partial_p Q_T$ 取得。
+
+对一般情形 $Lu\le 0$，引入扰动函数 $w(t,x)=u(t,x)-\varepsilon t$（$\varepsilon>0$）。则 $Lw=Lu-\varepsilon<0$，由严格情形得
+\[
+ \max_{\overline{Q}_T} u
+ \le \max_{\overline{Q}_T} w + \varepsilon T
+ = \max_{\partial_p Q_T} w + \varepsilon T
+ \le \max_{\partial_p Q_T} u + \varepsilon T.
+\]
+令 $\varepsilon\downarrow 0$ 即证毕。（证明弱不等式时，只要严格不等式能证，弱不等式差不多也能证——给函数添个微小扰动变成严格的，最后令扰动趋零。）
+\end{proof}
+
+对 $-u$ 应用该定理，立即得到相应的\textbf{最小值原理}（$Lu\ge 0$ 时最小值在 $\partial_p Q_T$ 取得）。更一般地，如果 $Lu\le Lv$ 且在抛物边界上 $u\le v$，对 $u-v$ 应用最大值原理便得全域 $u\le v$（\textbf{比较原理}）。将比较原理正反各用一次，即证得有界区域初边值问题经典解的\textbf{唯一性}。
+
+\begin{remark}[热球均值、强最大值原理与空间解析性]
+\textbf{热球平均值公式}给出研究热方程的另一条途径。与调和函数的球平均相比，热球的形状及权重较难直接猜出；这里用辅助函数就能证明弱最大值原理。热球均值还能证明\textbf{强最大值原理}：在连通区域上，若齐次热方程的解于 $(t_0,x_0)\in Q_T$ 取得整个闭圆柱上的最大值，则在 $[0,t_0]\times\Omega$ 上恒取此值。另一个正则性问题是齐次热方程解在固定正时间 $t>0$ 关于空间变量 $x$ 的\textbf{实解析性}（思路与第二回调和函数类似，先建立各阶空间导数局部估计再压住泰勒余项）。
+\end{remark}
+
+\section{全空间唯一性、Tychonoff 反例与连续依赖}
+
+在全空间 $\R^n$ 中，区域没有紧性，无法直接断言上确界在某个内点取得。如果把问题强行截进大球 $B_R(x_*)$ 内套用有界区域最大值原理，代价是凭空多出一条人工侧壁 $|x-x_*|=R$。要压住这条侧壁上可能增长的解，就需要对解在空间无穷远处的增长速度给出假设。
+
+\begin{courseboard}
+\begin{theorem}[全空间高斯增长类中的最大值原理与唯一性]\label{thm:heat-gaussian-comparison}
+设 $u\in C([0,T]\times\R^n)\cap C^{1,2}((0,T]\times\R^n)$ 满足 $Lu\le 0$、$u(0,x)=g(x)$，并且存在与 $t$ 无关的常数 $M,A>0$，使得对所有 $(t,x)\in[0,T]\times\R^n$ 有统一高斯增长界
+\[
+ |u(t,x)| \le M e^{A|x|^2}.
+\]
+则 $\sup_{[0,T]\times\R^n} u \le \sup_{\R^n} g$。特别地，在这一增长类中，全空间初值问题的经典解至多有一个。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+若 $\sup_{\R^n}g=+\infty$ 则结论平凡；以下设它有限。先考虑短时间情形：$16a^2 T A \le 1$。固定任意欲估计的目标点 $x_*\in\R^n$。为了在人工侧壁 $|x-x_*|=R$ 上彻底压倒 $u$，我们需要构造一个正的、随 $|x-x_*|$ 增长比 $e^{A|x|^2}$ 更快、且满足齐次热方程的\textbf{屏障函数}：
+\[
+ V(t,x) = (2T-t)^{-n/2}\exp\!\left(\frac{|x-x_*|^2}{4a^2(2T-t)}\right),
+ \qquad 0\le t\le T.
+\]
+
+\textbf{如何猜出这个反常的正指数屏障？} 可把热核 $K(t,x)$ 的代数表达式在时间上形式平移为 $t-2T$、中心移至 $x_*$。在 $0\le t\le T$ 上，$t-2T\in[-2T,-T]$ 始终严格为负——原高斯的负指数正好翻成正号，时间奇点 $t=2T$ 也被安全推到区间之外（注意借用的是高斯的代数表达式，若平移因果热核则会直接得到零）。去掉复前因子取实正振幅即得 $V$。直接取对数求导校验：
+\[
+ \frac{V_t}{V} = \frac{n}{2(2T-t)} + \frac{|x-x_*|^2}{4a^2(2T-t)^2} = \frac{a^2\Delta V}{V},
+\]
+故 $LV=0$。
+
+对任意 $\varepsilon>0$，考虑 $w=u-\varepsilon V$，则 $Lw\le 0$。在底面 $t=0$ 上，因 $V>0$ 故 $w(0,x)\le g(x)\le\sup_{\R^n}g$。在半径为 $R$ 的人工侧壁 $|x-x_*|=R$（$0\le t\le T$）上，由 $2T-t\le 2T$ 得
+\[
+ w(t,x) \le M e^{A(R+|x_*|)^2} - \varepsilon (2T)^{-n/2} e^{R^2/(8a^2 T)}.
+\]
+短时间条件 $16a^2 T A\le 1$ 保证 $1/(8a^2 T)\ge 2A$。因此固定 $x_*$ 和 $\varepsilon$ 后，只要把 $R$ 选得足够大，指数中的 $2AR^2$ 便彻底压倒 $A(R+|x_*|)^2$，使整个侧壁上 $w(t,x)\le\sup_{\R^n}g$。对圆柱 $(0,T]\times B_R(x_*)$ 用有界区域最大值原理，立即得 $w(t,x_*)\le\sup_{\R^n}g$。先固定 $\varepsilon$ 选大 $R$ 得出这一不等式后，再令 $\varepsilon\downarrow 0$，即证 $u(t,x_*)\le\sup_{\R^n}g$。
+
+对任意长的时间带 $[0,T]$，只需把它切成有限段长度不超过 $1/(16a^2 A)$ 的子区间，将前一段终时刻的上界作为下一段的初值上界，逐段接力即可。把结论正反用于两解之差，即得高斯增长类中的唯一性（特别地，有界解自动唯一）。
+\end{proof}
+
+这条充分条件有两处需要读准。第一，定理允许的上界是平方指数（高斯增长）$e^{A|x|^2}$——不要把 $e^{A|x|^2}$ 误称为“双指数（double exponential）”，标准双指数指的是增长更剧烈的 $e^{e^x}$；第二，常数 $M,A$ 必须\textbf{统一控制整个时间带} $[0,T]\times\R^n$。如果没有这一约束，零初温竟能长出非零解！
+
+\subsection{Tychonoff 反例的增长与失控位置}
+
+取一维 $n=1$、$a=1$。令光滑平坦函数
+\[
+ \phi(t) = \begin{cases} e^{-1/t^2}, & t>0, \\ 0, & t\le 0, \end{cases}
+\]
+构造形式幂级数
+\[
+ U(t,x) = \sum_{j=0}^\infty \phi^{(j)}(t)\frac{x^{2j}}{(2j)!} \quad (t>0),
+ \qquad U(0,x)=0.
+\]
+对 $x$ 求两次导恰好消掉分母后两项并使指标前移一位，结果与对 $t$ 求一次导的级数完全相同，故形式上 $U_t=U_{xx}$；而 $U(t,0)=\phi(t)=e^{-1/t^2}>0$。把它乘以任意实数，就得到无穷多个满足零初温的非零解。
+
+能否据此推出 $|U(t,x)|\ge C e^{x^2/(2t)}$？这既取决于常数的量词，也取决于比较区域。先证明级数收敛并取到零初值，再考察固定时间与整条时间带上的增长有何区别。
+
+\begin{supplement}[固定正时刻的下界不能成立，失控发生在 $(t_j,|x_j|)\to(0,\infty)$]
+\textbf{（1）先证明级数在 $t=0$ 附近的连续性与逐项求导。}
+不能只凭每项 $\phi^{(j)}(t)\to 0$ 就草率交换求和与极限。取充分小的固定常数 $\delta>0$；在复圆 $|z-t|=\delta t$ 上，$z/t$ 落在 $1$ 的小邻域内，故 $\Re(1/z^2)\ge c/t^2$（$c>0$ 与 $t$ 无关）。由 Cauchy 导数估计得 $|\phi^{(j)}(t)|\le j!(\delta t)^{-j}e^{-c/t^2}$；再结合 $(2j)!\ge (j!)^2$，立得
+\[
+ |U(t,x)| \le \exp\!\left(-\frac{c}{t^2}+\frac{x^2}{\delta t}\right).
+\]
+在任何固定有界空间区间 $|x|\le L$ 上，$-c/t^2$ 压倒 $L^2/(\delta t)$，故 $U(t,x)\to 0$（$t\downarrow 0$）一致成立；在任意正时间紧块上，该估计对有限阶求导仅多出多项式因子，从而严格保证 $U$ 逐项求导合法且 $U_t=U_{xx}$。
+
+\textbf{（2）下界 $|U(t,x)|\ge C e^{x^2/(2t)}$ 即使对固定 $t>0$ 也不成立。}
+若同一常数 $C>0$ 控制所有小 $t$ 与一切 $x$，取 $x=0$ 即与 $U(t,0)=e^{-1/t^2}\to 0$ 矛盾。即便固定 $t>0$、允许 $C$ 依赖 $t$，在复圆 $|z-t|=r$（取 $r=3t/4$）上记 $M_r=\max_{|z-t|=r}|e^{-1/z^2}|$，由 Cauchy 估计与 $\binom{2j}{j}\ge 4^j/(2j+1)$（中心二项式系数是 $(1+1)^{2j}$ 展开的最大项），令 $q=x^2/(4r)=x^2/(3t)$ 得
+\[
+ |U(t,x)| \le M_r \sum_{j=0}^\infty (2j+1)\frac{q^j}{j!} = M_r(1+2q)e^q
+ \;\Longrightarrow\;
+ \lim_{|x|\to\infty} e^{-x^2/(2t)}|U(t,x)| = 0.
+\]
+可见在任一固定时刻，沿任何 $|x|\to\infty$ 的子列都根本得不到 $C e^{x^2/(2t)}$ 的正下界！
+
+\textbf{（3）精确行为：每个固定时刻 $U(t,\cdot)$ 甚至全局有界，那唯一性究竟错在哪里？}
+引入实变量 $s>0$ 与整函数 $H(s)=\sum_{m=1}^\infty\frac{(-1)^m s^{2m-1}}{m!(2m-1)!}$。利用 $\int_0^\infty e^{-ts}s^{2m-1}\,ds=(2m-1)!/t^{2m}$，逐项绝对值积分之和为 $e^{1/t^2}-1<\infty$，故可换序得
+\[
+ \phi(t) = 1 + \int_0^\infty e^{-ts}H(s)\,ds \qquad (t>0).
+\]
+在固定 $t>0$ 的小邻域内，导数核 $s^j e^{-t's}$ 均可由常数倍 $e^{-ts/2}$ 控制，于是 $\phi^{(j)}(t)$ 在积分号内只需乘 $(-s)^j$（常数 $1$ 仅留于 $j=0$）。代入 $U$ 的级数，由 $\sum_{j=0}^\infty \frac{s^j|x|^{2j}}{(2j)!}=\cosh(|x|\sqrt{s})\le e^{|x|\sqrt{s}}\le e^{x^2/(2t)}e^{ts/2}$，再乘 $e^{-ts}|H(s)|$ 后仍有可积支配函数，再次换序得余弦积分表示：
+\[
+ U(t,x) = 1 + \int_0^\infty e^{-ts}H(s)\cos(x\sqrt{s})\,ds.
+\]
+作换元 $s=y^2$，振幅 $2y e^{-ty^2}H(y^2)\in L^1(0,\infty)$，由 Riemann--Lebesgue 引理立即推出：对每个固定的 $t>0$，
+\[
+ \lim_{|x|\to\infty} U(t,x) = 1,
+ \qquad
+ \sup_{x\in\R}|U(t,x)| \le 1 + \int_0^\infty e^{-ts}|H(s)|\,ds \le e^{1/t^2} < \infty.
+\]
+既然每个固定正时刻都关于 $x$ 一致有界，为何仍能打破唯一性？关键在于唯一性定理需要同一组 $(M,A)$ 控制\textbf{整个}时间带 $(0,T]\times\R$。因 $U$ 是零初温非零解，由定理~\ref{thm:heat-gaussian-comparison} 反推它必违反统一高斯增长界：对任给 $T>0$ 及每个 $j\ge 1$，必存在点列 $(t_j,x_j)\in(0,T]\times\R$ 满足 $|U(t_j,x_j)|>j e^{j x_j^2}$。而在任意 $t\ge\delta>0$ 上已有统一上界 $e^{1/\delta^2}$，故必有 $t_j\to 0$；又在任意有界空间区间上 $U$ 连续到 $t=0$ 从而有界，故必同时有 $|x_j|\to\infty$。反例突破高斯增长类的地方，正发生在时间趋于零而空间同时奔向无穷的奇异斜向路径上！
+\end{supplement}
+
+\subsection{最大模估计与对数据的连续依赖}
+
+将比较原理用于简单的线性屏障 $Ft+B$，马上得到有界区域与全空间上一致成立的最大模稳定估计：
+
+\begin{courseboard}
+\begin{proposition}[最大模先验估计]
+设 $u\in C(\overline Q_T)\cap C^{1,2}(Q_T)$ 为实值解，$Lu=f$。记 $F=\sup_{Q_T}|f|$，$B=\sup_{\partial_p Q_T}|u|$（包含底面初温与侧壁边温）。则对一切 $(t,x)\in\overline{Q}_T$，
+\[
+ |u(t,x)| \le B + Ft \le B + FT.
+\]
+在全空间高斯增长类中同样成立，此时取 $B=\sup_{\R^n}|u(0,\cdot)|$。
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+对有界区域，辅助函数 $v_\pm(t,x)=Ft+B\pm u(t,x)$ 在抛物边界 $\partial_p Q_T$ 上非负，且在 $Q_T$ 内满足 $Lv_\pm = F\pm f\ge 0$。由最小值原理得 $v_\pm\ge 0$，即 $|u|\le B+Ft$。在全空间短时间情形下，只需给 $v_\pm$ 再加上 $\varepsilon V$ 压住大球人工侧壁，得出结论后令 $\varepsilon\downarrow 0$；长时间分段接力时，各子段累加的恰是 $F\cdot(\text{段长})$，总和正好为 $FT$。
+\end{proof}
+
+将这一估计应用到两组数据 $(g_1,q_1,f_1)$ 与 $(g_2,q_2,f_2)$ 所对应的解之差 $u_1-u_2$，即同时证明了初边值问题的\textbf{唯一性}与在 $L^\infty$ 范数下的\textbf{连续依赖性}。
+
+\begin{supplement}[精选例题：用比较原理为非齐次边界热传导建立空间衰减轮廓]
+设一维热方程 $u_t-u_{xx}=0$ 在半无限长杆 $(0,\infty)$ 上满足零初温 $u(0,x)=0$、周期振荡左端温度 $u(t,0)=\sin t$，且解在每个有限时间带 $[0,T]\times[0,\infty)$ 上一致有界。不求显式解，请用比较原理证明对任意 $t\ge 0$、$x\ge 0$ 与任意 $\alpha>0$，都有
+\[
+ |u(t,x)| \le e^{\alpha^2 t - \alpha x}.
+\]
+
+\medskip\noindent\textbf{解}\quad 只需构造一个满足齐次热方程的简单指数屏障！令
+\[
+ w(t,x) = e^{\alpha^2 t - \alpha x}.
+\]
+直接求导得 $w_t - w_{xx} = \alpha^2 w - \alpha^2 w = 0$。检查半直线时空区域 $(0,T]\times(0,\infty)$ 的抛物边界：
+\begin{itemize}
+ \item 在初时刻 $t=0$：$w(0,x)=e^{-\alpha x}>0=|u(0,x)|$；
+ \item 在左端点 $x=0$：$w(t,0)=e^{\alpha^2 t}\ge 1 \ge |\sin t|=|u(t,0)|$。
+\end{itemize}
+由于 $u$ 有界（满足高斯增长类），对 $w\pm u$ 应用半空间（或配合反常高斯屏障 $\varepsilon V$ 的）最小值原理，即得 $w\pm u\ge 0$，也就是 $|u(t,x)|\le e^{\alpha^2 t-\alpha x}$。
+
+进一步，对给定的 $(t,x)$（$t>0$），把自由参数 $\alpha>0$ 选在指数的极小值点 $\alpha=x/(2t)$ 处，便得到高斯型空间衰减上界（$x=0$ 时令 $\alpha\downarrow0$）：
+\[
+ |u(t,x)| \le e^{-x^2/(4t)}.
+\]
+这种“带自由参数的精确特解作屏障，最后对参数取最优”的手法，是偏微分方程中不动用显式核就能拿到尖锐定性估计的典范。
+\end{supplement}
+
+\section{能量耗散法与反向热方程的不适定性}
+
+最大模估计逐点锁住了温度的高低，却看不出空间梯度的剧烈程度。现在换到 $L^2$ 积分框架。\textbf{凡听见“能量估计”，本质都是给方程乘上一个合适的测试函数再作分部积分——大多数时候乘 $u$，少数时候乘 $u_t$（例如后文的波动方程）或 $-\Delta u$。} 设 $\Omega$ 是边界光滑的有界区域，$u$ 满足 $Lu=f$、齐次边值 $u|_{\partial\Omega}=0$、初温 $u(0,\cdot)=\varphi$，且具有足够正则性以在 $\overline{\Omega}$ 上作分部积分（注意：最大原理只要求 $u$ 连续到边界，而计算边界通量需要一阶空间导数能延拓至边界）。
+
+先看实值解。将方程 $u_t-a^2\Delta u=f$ 两边同乘 $u$ 并在 $(0,t)\times\Omega$ 上积分。时间项化为 $\frac{1}{2}\frac{d}{dt}\|u(t)\|_2^2$；空间项利用散度恒等式 $\divg(u\nabla u)=u\Delta u+|\nabla u|^2$，先暂不代入边界条件，写作
+\[
+ -a^2\int_\Omega u\Delta u\,dx
+ = a^2\int_\Omega |\nabla u|^2\,dx - a^2\int_{\partial\Omega} u\,\partial_\nu u\,dS.
+\]
+由于侧壁上 $u=0$，边界通量项消失（对于复值解，只需乘以共轭 $\overline{u}$ 并取实部，源项变为 $\Re(f\overline{u})$）。对时间从 $0$ 积到 $t$，便得到精确的\textbf{能量恒等式}：
+\begin{equation}\label{eq:ch08-energy}
+ \frac{1}{2}\|u(t)\|_2^2 + a^2\int_0^t \|\nabla u(s)\|_2^2\,ds
+ = \frac{1}{2}\|\varphi\|_2^2 + \int_0^t\!\int_\Omega f u\,dx\,ds.
+\end{equation}
+在齐次情形（$f\equiv 0$）下，总 $L^2$ 能量随时间单调递减，而减少的量正好等于累计的\textbf{梯度耗散} $2a^2\int_0^t\|\nabla u(s)\|_2^2\,ds$——梯度越剧烈，耗散越快，这也从能量角度解释了热方程为何天然具有抹平震荡的效应。
+
+如何处理右端的源项 $\int_0^t\!\int_\Omega fu$？估计最终须由给定数据封闭：如果只是粗暴放缩出右端的 $\int_0^t\|u\|_2^2\,ds$，不等式本身并无用处，必须把它吸收掉或消去。有两种做法：
+\begin{itemize}
+ \item \textbf{路线一（有界区域的 Poincaré 吸收）}：借助第三回建立的零边值 Poincaré 不等式 $\|u\|_2\le C_P\|\nabla u\|_2$ 与 Cauchy--Young 不等式，有
+ \[
+  \left|\int_\Omega fu\,dx\right|
+  \le \frac{a^2}{2}\|\nabla u\|_2^2 + \frac{C_P^2}{2a^2}\|f\|_2^2.
+ \]
+ 第一项恰好被左端的梯度耗散吸收一半，由此得到右端只含初温平方范数和热源时空平方积分的控制。全空间上没有同样适用于任意 $H^1$ 函数的 Poincaré 常数。
+ \item \textbf{路线二（适用于全空间的 Grönwall 积分因子法）}：在这条路线中，能量法的真正难点往往不在分部积分本身，而在认出右端项恰是左端项的积分、化成一阶微分不等式。将能量恒等式 \eqref{eq:ch08-energy} 两边同乘以 $2$，再由 $2|fu|\le |f|^2+|u|^2$，记
+ \[
+  H(t) := \|\varphi\|_2^2 + \int_0^t \|f(s)\|_2^2\,ds,
+  \qquad
+  J(t) := \int_0^t \|u(s)\|_2^2\,ds.
+ \]
+ 左端原有的 $\|u(t)\|_2^2$ 恰好就是 $J'(t)$，于是
+ \[
+  J'(t) + 2a^2\int_0^t \|\nabla u(s)\|_2^2\,ds \le H(t) + J(t).
+ \]
+ 先丢弃非负梯度耗散项，乘积分因子 $e^{-t}$ 得 $(e^{-t}J)'\le e^{-t}H(t)$。由 $J(0)=0$ 与 $H$ 单调递增，积分得 $J(t)\le e^t\int_0^t e^{-s}H(s)\,ds \le (e^t-1)H(t)$。把它代回上式右端，得
+ \[
+  \|u(t)\|_2^2 + 2a^2\int_0^t \|\nabla u(s)\|_2^2\,ds
+  \le H(t) + (e^t-1)H(t) = e^t H(t) \le e^T H(T).
+ \]
+ 分别对第一项取 $t\in[0,T]$ 的上确界、对第二项取 $t=T$ 再相加，便得到如下能量估计定理。
+\end{itemize}
+
+\begin{courseboard}
+\begin{theorem}[热方程的 \texorpdfstring{$L^2$}{平方积分} 能量先验估计]
+在上述正则性与齐次边值假设下，对任意 $T>0$ 恒有
+\[
+ \sup_{0\le t\le T}\|u(t)\|_2^2
+ + 2a^2\int_0^T \|\nabla u(s)\|_2^2\,ds
+ \le 2 e^T\left(\|\varphi\|_2^2 + \int_0^T \|f(s)\|_2^2\,ds\right).
+\]
+在全空间 $\R^n$ 上，若额外假设初温 $\varphi\in L^2(\R^n)$、热源 $f\in L^2((0,T)\times\R^n)$（有界闭圆柱上的连续数据自动平方可积，全空间则必须明示）且无穷远边界通量消失，同一估计以完全相同的常数 $2e^T$ 成立。
+\end{theorem}
+\end{courseboard}
+
+关于无穷远边界通量，单凭 $|u|,|\nabla u|$ 逐点趋零，还不足以抵消半径为 $R$ 的球面面积增长；直接可检验的条件是 $\int_0^t\!\int_{\partial B_R}|u||\nabla u|\,dS\,ds\to 0$。
+
+\begin{supplement}[用截断函数消去全空间无穷远边项]
+如果已知 $u$ 和 $\nabla u$ 在时空带 $(0,T)\times\R^n$ 上平方可积，可以采用截断乘子法：取 $0\le\chi_R\le 1$ 满足在 $B_R$ 上恒为 $1$、在 $B_{2R}$ 外恒为 $0$ 且 $|\nabla\chi_R|\le C/R$。用 $\chi_R u$ 代替 $u$ 乘方程并积分，边界项彻底消失，只多出含 $u(\nabla\chi_R\cdot\nabla u)$ 的时空积分，其模不超过 $(C/R)\|u\|_{L^2((0,T)\times\R^n)}\|\nabla u\|_{L^2((0,T)\times\R^n)}\to 0$（$R\to\infty$）。这为全空间能量恒等式提供了另一条简洁严格的充分条件。
+\end{supplement}
+
+\subsection{为什么把初值换成终值会失稳：反向热方程}
+
+把 $(0,\pi)$ 上齐次边温的热传导（取 $a=1$）倒过来思考：不再把数据给在时空罐子的底面 $t=0$，而是移到顶面 $t=T$，给任意已知终温 $u(T,x)$ 叠加一个微小高频扰动
+\[
+ \varphi_k(x) := \frac{1}{k}\sin(kx) \qquad (k=1,2,\ldots).
+\]
+每个扰动都非常光滑，且随 $k\to\infty$ 在最大模下一致趋于零：$\|\varphi_k\|_\infty = 1/k \to 0$。然而对应的精确解扰动 $u_k$（由线性性，在任意解 $u$ 上叠加 $u+u_k$ 即可）却是
+\[
+ u_k(t,x) = \frac{1}{k} e^{k^2(T-t)}\sin(kx).
+\]
+对任意严格早于终时刻的 $t<T$（例如初时刻 $t=0$），其最大模为 $k^{-1}e^{k^2(T-t)}\to\infty$；特别在 $t=0$，放大后的最大模为 $k^{-1}e^{k^2T}$。这就彻底破坏了 Hadamard 适定性中的连续依赖性：无论取多大的常数 $C$，形如 $\max_{\overline{Q}_T}|u|\le C\max_x|u(T,x)|$ 的先验估计都必然彻底失败。物理与频域的原因是一体的：正向热演化以 $e^{-k^2 t}$ 剧烈抹平高频，反推历史时就必须把末态中微不可察的高频噪声以 $e^{k^2(T-t)}$ 灾难性地放大。
+
+从正时间温度的空间解析性提示，连续终温不一定可达。上式的每个扰动都来自某个光滑初温，说明即便将终温限制在可达集合内，反向求解仍不连续。
+
+\begin{supplement}[为什么解析终温也未必可达]
+设终温在 $(0,\pi)$ 上的正弦系数为 $b_m$。若初温有 $L^2$ 正弦系数 $c_m$，必有 $b_m=e^{-m^2T}c_m$，因此 Parseval 等式给出充要条件
+\[
+ \sum_{m=1}^{\infty}|b_m|^2 e^{2m^2T}<\infty .
+\]
+反过来，条件成立即可以 $c_m=e^{m^2T}b_m$ 在 $L^2(0,\pi)$ 中合成初温，正向演化恰好还原终温。这个条件也说明能倒推时初温唯一。
+
+例如取 $b_m=e^{-m}$。对应的正弦级数在复条带 $|\Im z|<1$ 中局部一致收敛，故终温实解析，且在两个端点都为零。但对任意 $T>0$，$e^{-2m}e^{2m^2T}$ 连趋零都做不到。这份光滑数据没有 $L^2$ 初温；可达性要求的高斯型频谱衰减强于这里的指数衰减。
+\end{supplement}
+
+\begin{classroomqa}[热方程收束：与拉普拉斯、波动、薛定谔方程的全局对照]
+比较热方程与时间可逆的方程，可得以下两点。
+\begin{itemize}
+ \item \textbf{与拉普拉斯方程对照（为何没有简单正向 Liouville 定理）}：两类方程在基本解、格林函数、最大值原理与能量估计上处处平行，但在全空间大尺度刚性上截然不同——任意有界连续且不恒定的初温 $g$ 都能通过 $S_t g$ 给出 $[0,\infty)\times\R^n$ 上的有界非恒定热方程解，因此热方程不存在简单的正向 Liouville 定理。
+ \item \textbf{时间之箭（与波、薛定谔方程对照）}：自由波动方程 $u_{tt}-a^2\Delta u=0$ 对时间二阶偶对称，能量守恒；自由薛定谔方程 $iu_t+\Delta u=0$ 在频域乘模为 $1$ 的相位因子 $e^{-i|\xi|^2 t}$，范数守恒。所以在自然的能量或平方可积解空间里，前两种方程的无源演化可以稳定倒推，热方程的逆演化却会放大高频。
+\end{itemize}
+带着这一鲜明对比，下回我们将正式转入具有有限传播速度与时间可逆性的波动方程。
+\end{classroomqa}
+
+至此，卷三“抛物弥散”完整揭示了热方程瞬时磨光、无限传播、指数耗散与时间不可逆的鲜明品格。下回起开启卷四“双曲激荡”，在时间可逆的波动方程中见证有限波速与波前聚焦。且看下回分解。
+
+\begin{furtherreading}
+周蜀林《偏微分方程》（第二版，2023），§3.1 对应初值问题，§3.2 对应有限区间上的混合问题。L.\ C.\ Evans, \textit{Partial Differential Equations}（第二版，2010），§2.3.1 的初值问题、定理 1 和随后关于无限传播速度的讨论（印刷页 47--49）；§2.3.3 讨论内部正则性。上述 Evans 定位对应磨光与传播，有限区间的处理可对读周书 §3.2。
+
+周蜀林《偏微分方程》（第二版，2023），§§3.2--3.5；L.\ C.\ Evans, \textit{Partial Differential Equations}（第二版，2010），§2.3.3（p.\ 55 起）与 §2.3.4（p.\ 62 起）。可将书中的最大值比较、全空间唯一性屏障与能量法对照阅读，留心不同方法对边界正则性的要求。
+\end{furtherreading}
+
+\fi
+
+\BookReview{
+\ReviewSection{瞬时磨光与无限传播}
+\begin{itemize}
+ \item \textbf{瞬时磨光与热源例外}：齐次解 $S_t g$ 对有界连续初温在 $t>0$ 立即 $C^\infty$；但持续热源 $f=|x|^3$（及其紧支截断版）会导致解在 $x=0$ 失去五阶空间导数。
+ \item \textbf{无限传播与扩散尺度}：因 $K(t,x)>0$，非负非零局部初温立使全空间为正，但距支撑 $d$ 处受 $(4\pi a^2 t)^{-n/2}e^{-d^2/(4a^2 t)}\|g\|_1$ 压制；显著传热前沿按 $a\sqrt{t}$ 推进（如半直线端点恒温 $0$、初温 $1$ 的降温解为误差函数 $\operatorname{erf}(x/(2a\sqrt{t}))$）。
+\end{itemize}
+\ReviewSection{有限区间分离变量与格林函数}
+\begin{itemize}
+ \item \textbf{有限区间分离变量}：在 $[0,\ell]$ 齐次 Dirichlet 条件下，先用边界筛选出特征对 $\lambda_m=(m\pi/\ell)^2$、$X_m=\sin(m\pi x/\ell)$（$m\ge 1$），再叠加拟合初温：$\varphi_m=\frac{2}{\ell}\int_0^\ell\varphi(y)\sin(m\pi y/\ell)\,dy$。有界变差的分段光滑数据在跳点可用左右平均；连续且端点相容的数据，奇周期延拓与热核卷积保证热演化一致恢复初温，普通部分和未必有此性质。绝热 Neumann 条件改用余弦并多出零特征值常数模态。
+\end{itemize}
+\begin{courserecap}[区间格林函数与非齐次化归]
+$G(t,x,y)=\frac{2}{\ell}\sum_{m=1}^\infty e^{-a^2\lambda_m t}\sin(m\pi x/\ell)\sin(m\pi y/\ell)$（$t>0$），带热源仍遵循杜阿梅尔公式；可微的时变边值 $g_1(t),g_2(t)$ 先减去线性插值 $h(t,x)=\frac{\ell-x}{\ell}g_1(t)+\frac{x}{\ell}g_2(t)$，转化为零边值、新初值 $\varphi-h(0,\cdot)$、新热源 $f-h_t$。
+\end{courserecap}
+
+\ReviewSection{最大值原理与全空间高斯增长类}
+\begin{itemize}
+ \item \textbf{抛物边界与弱最大值原理}：记热算子 $Lu:=u_t-a^2\Delta u$（$a>0$）。$\partial_p Q_T=(\{0\}\times\overline{\Omega})\cup((0,T]\times\partial\Omega)$ 不含顶面内部；在 $Q_T$ 内点（含顶面）取最大时 $\Delta u\le 0$ 且左时间导数 $u_t\ge 0$，先证 $Lu<0$ 矛盾，再取 $u-\varepsilon t$ 证 $Lu\le 0$。
+\end{itemize}
+\begin{courserecap}[最大模先验估计]
+对满足 $Lu=f$ 的解，用 $Ft+B\pm u$ 施以最小值原理得 $|u|\le B+Ft\le B+FT$（$B=\sup_{\partial_p Q_T}|u|$，$F=\sup_{Q_T}|f|$），立得唯一性与 $L^\infty$ 连续依赖。
+\end{courserecap}
+\ReviewSection{能量法与反向热方程不适定性}
+\begin{itemize}
+ \item \textbf{全空间高斯增长类与 Tychonoff 反例}：统一界 $|u|\le Me^{A|x|^2}$ 下，用平移反常高斯屏障 $V=(2T-t)^{-n/2}\exp(|x-x_*|^2/[4a^2(2T-t)])$ 在短时间 $16a^2TA\le 1$ 压住人工侧壁，再分段接力。缺少统一界时，$U=\sum\phi^{(j)}(t)x^{2j}/(2j)!$（$\phi=e^{-1/t^2}$）给出零初温非零解；它对每个固定 $t>0$ 其实全局有界（$\le e^{1/t^2}$，$\lim_{|x|\to\infty}U=1$），失控发生在 $t_j\to 0,|x_j|\to\infty$ 的斜向路径上。
+ \item \textbf{能量法}：方程乘 $u$ 积分，零边值消去边界通量得 $\frac{1}{2}\|u(t)\|_2^2+a^2\int_0^t\|\nabla u\|_2^2=\frac{1}{2}\|\varphi\|_2^2+\int_0^t\!\int fu$。有界域可用 Poincaré 吸收；通用路线用 $J(t)=\int_0^t\|u\|_2^2$ 与 Grönwall 得 $\sup_{[0,T]}\|u\|_2^2+2a^2\int_0^T\|\nabla u\|_2^2\le 2e^T H(T)$，其中 $H(T)=\|\varphi\|_2^2+\int_0^T\|f(s)\|_2^2\,ds$。
+ \item \textbf{反向热方程不适定性}：$u_k(t,x)=k^{-1}e^{k^2(T-t)}\sin(kx)$ 的终温趋于零，固定 $t<T$ 时振幅却趋于无穷。在 $(0,\pi)$ 上取 $a=1$，终温正弦系数 $b_m$ 来自 $L^2$ 初温当且仅当 $\sum_m|b_m|^2 e^{2m^2T}<\infty$；即便 $b_m=e^{-m}$ 给出解析终温，也不满足该条件。
+\end{itemize}
+}

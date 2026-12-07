@@ -1,0 +1,324 @@
+\chapter{拆正负实复立可积\quad 悬上界控制换极限}\label{ch:11}
+
+\ifreviewonly\else
+
+\begin{coursemotivation}
+话说上回仅论非负积分与单调极限；然微积分与物理分析所遇函数，大半有正有负，函数绝大多数时候有正有负，甚至取复数值。把非负积分推广到一般带符号函数看似只是做一次减法 $f=f_+-f_-$，但这个简单的减法却带来了两项深远的变化：第一，为了避开 $\infty-\infty$，Lebesgue 可积性天然等价于\textbf{绝对可积性}；第二，一旦函数可以正负相消，单调递增条件往往不再适用，我们必须找到一把能驾驭变号函数列极限的新工具——这就是现代分析中最常使用的\textbf{Lebesgue 控制收敛定理（DCT）}，以及它把固定上界放松为「$L^1$ 收敛变动上界」的强大推广。
+\end{coursemotivation}
+
+\section{一般实函数与复函数的积分}
+
+设 $(E,\mathcal{A},m)$ 为测度空间，$f:E\to\RR$ 是广义实值可测函数。照第\ref{ch:07}回将其分解为非负可测的正部与负部：
+\[
+  f_+=\max(f,0),\qquad f_-=\max(-f,0),\qquad f=f_+-f_-,\qquad |f|=f_++f_-.
+\]
+
+\begin{courseconcept}
+\begin{definition}[一般实函数与复函数的 Lebesgue 积分]
+\leavevmode
+\begin{enumerate}
+  \item 若 $\int_E f_+\,dm$ 与 $\int_E f_-\,dm$ 中\textbf{至少有一个有限}，则称 $f$ 的积分存在，定义为
+  \[
+    \int_E f\,dm:=\int_E f_+\,dm-\int_E f_-\,dm\in[-\infty,+\infty].
+  \]
+  若 $\int_E f_+\,dm$ 与 $\int_E f_-\,dm$ \textbf{同时有限}，则称 $f$ 在 $E$ 上\textbf{（Lebesgue）可积}，记全体可积函数组成的空间为 $L^1(E)$（或记作 $L(E)$）。
+  \item 若 $f:E\to\C$ 是复值可测函数（把 $\C$ 视同 $\R^2$，即实部 $u=\operatorname{Re}f$ 与虚部 $v=\operatorname{Im}f$ 均可测），当 $u,v$ 都可积时称 $f$ 可积，定义
+  \[
+    \int_E f\,dm:=\int_E u\,dm+i\int_E v\,dm.
+  \]
+\end{enumerate}
+\end{definition}
+\end{courseconcept}
+
+由于 $|f|=f_++f_-$ 以及非负积分的可加性，实函数 $f$ 可积当且仅当
+\[
+  \int_E|f|\,dm=\int_E f_+\,dm+\int_E f_-\,dm<\infty.
+\]
+对复函数 $f=u+iv$，由点态不等式 $|f|\le|u|+|v|\le 2|f|$，同样有 $f$ 可积当且仅当 $\int_E|f|\,dm<\infty$。
+
+这里值得和微积分中的广义 Riemann 积分做一次醒目的对照：反常积分 $\int_0^{\infty}\frac{\sin x}{x}\,dx$ 靠正负波峰逐段抵消而条件收敛，但绝对值积分 $\int_0^{\infty}\frac{|\sin x|}{x}\,dx=+\infty$。在 Lebesgue 积分的框架下，$\frac{\sin x}{x}$ 的正部积分与负部积分皆为 $+\infty$，根本不存在 Lebesgue 积分，因而不是 Lebesgue 可积函数！换言之，\textbf{Lebesgue 积分天生只承认绝对可积，不承认条件收敛}——这一看似「严格」的设计，恰恰换来了任意重排、极限交换与线性运算的绝对稳健。
+
+\begin{proposition}[一般积分的线性与三角不等式]
+设实值（或复值）函数 $u,v\in L^1(E)$，$c$ 为常数，则 $cu,u+v\in L^1(E)$，且
+\[
+  \int_E(cu)\,dm=c\int_E u\,dm,\qquad
+  \int_E(u+v)\,dm=\int_E u\,dm+\int_E v\,dm,\qquad
+  \left|\int_E u\,dm\right|\le\int_E|u|\,dm.
+\]
+\end{proposition}
+
+\begin{proof}
+先看实函数情形。由 $|u+v|\le|u|+|v|$ 与非负积分可加性知 $u+v\in L^1(E)$。因 $u,v$ 均几乎处处有限，先删去零测集使 $u,v$ 处处实值。利用恒等式
+\[
+  (u+v)_+-(u+v)_-=u+v=(u_+-u_-)+(v_+-v_-),
+\]
+把所有负号移到另一侧，得到两个\textbf{非负可积函数之和}相等：
+\[
+  (u+v)_+ + u_- + v_- = (u+v)_- + u_+ + v_+.
+\]
+两边按非负可加性逐项积分，由于全部六项积分均为有限实数，移项立得 $\int_E(u+v)\,dm=\int_E u\,dm+\int_E v\,dm$。对数乘，$c>0$ 时保持正负部，$c<0$ 时交换正负部，立得 $\int_E cu=c\int_E u$。最后，
+\[
+  \left|\int_E u\,dm\right|=\left|\int_E u_+\,dm-\int_E u_-\,dm\right|
+  \le\int_E u_+\,dm+\int_E u_-\,dm=\int_E|u|\,dm.
+\]
+复函数情形的线性只需分别对实部、虚部验证即可；三角不等式的优雅证明见下面的补充。
+\end{proof}
+
+\begin{supplement}[复积分三角不等式的极分解证明]
+复值函数 $f\in L^1(E)$ 满足 $\left|\int_E f\,dm\right|\le\int_E|f|\,dm$，不能仅靠把实部、虚部分开来证（那样会多出一个因子 $\sqrt{2}$）。标准技巧是\textbf{旋转对齐}（亦见周民强第 3 版第四章注记，p.194）：记 $I:=\int_E f\,dm\in\C$。若 $I=0$，不等式显然成立；若 $I\neq 0$，取单位复数 $\alpha=\overline{I}/|I|$（满足 $|\alpha|=1$ 且 $\alpha I=|I|>0$）。由复积分的线性，
+\begin{align*}
+  \left|\int_E f\,dm\right|
+  &=\alpha\int_E f\,dm=\int_E\alpha f\,dm
+   =\operatorname{Re}\!\left(\int_E\alpha f\,dm\right)\\
+  &=\int_E\operatorname{Re}(\alpha f)\,dm
+   \le\int_E|\alpha f|\,dm=\int_E|f|\,dm.
+\end{align*}
+把复数积分通过一个常数相位因子旋转到正实轴上，立刻化归为实积分的单调性！
+\end{supplement}
+
+\section{Lebesgue 控制收敛定理}
+
+\begin{coursemotivation}
+现在回到核心问题：面对一列既可能变号、又不单调的可测函数 $\{f_j\}$，若 $f_j\to f\ \aeq$，加上什么条件就能放心地把极限搬进积分号？
+\end{coursemotivation}
+
+回顾上回的 Fatou 引理：对于非负函数列 $u_j\ge 0$，我们只能得到单向不等式 $\int\liminf u_j\le\liminf\int u_j$。如果把条件稍作平移——假设 $\{u_j\}$ 有一个\textbf{公共可积下界} $b$（即 $u_j\ge b$），那么 $u_j-b\ge 0$，应用 Fatou 再把有限的 $\int b$ 加回来，就得到下侧控制 $\int\liminf u_j\le\liminf\int u_j$；对称地，如果 $\{u_j\}$ 有一个\textbf{公共可积上界} $a$（即 $u_j\le a$），对非负列 $a-u_j\ge 0$ 用 Fatou 再消去有限的 $\int a$，便翻出了上侧控制 $\limsup\int u_j\le\int\limsup u_j$。
+
+由此豁然开朗：只要给 $\{f_j\}$ 同时戴上上下两顶可积的帽子——即存在一个非负可积函数 $g$ 使 $|f_j|\le g$（也就是 $-g\le f_j\le g$）——上下两股 Fatou 力量就会把积分列死死夹在 $\int_E f\,dm$ 上！
+
+\begin{courseboard}
+\begin{theorem}[Lebesgue 控制收敛定理（DCT）]\label{thm:dct}
+设 $\{f_j\}$ 与 $f$ 是测度空间 $(E,\mathcal{A},m)$ 上的实值（或复值）可测函数，满足：
+\begin{enumerate}
+  \item $f_j\to f\ \aeq$ 于 $E$；
+  \item 存在非负可积函数 $g\in L^1(E)$（称为\textbf{控制函数}），使得对每个 $j\ge 1$ 都有 $|f_j|\le g\ \aeq$ 于 $E$。
+\end{enumerate}
+则 $f\in L^1(E)$，并且
+\[
+  \lim_{j\to\infty}\int_E f_j\,dm=\int_E f\,dm
+  \qquad\text{（事实上还有 }\lim_{j\to\infty}\int_E|f_j-f|\,dm=0\text{）}.
+\]
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+先处理实值情形（复值情形对实部、虚部分别应用，因 $|\operatorname{Re}f_j|,|\operatorname{Im}f_j|\le|f_j|\le g$）。把 $g$ 取 $+\infty$ 的零测集、$f_j\not\to f$ 的零测集，以及每个 $j$ 违反 $|f_j|\le g$ 的零测集全部取可数并，记作 $Z$，则 $m(Z)=0$。在 $E':=E\setminus Z$ 上，所有条件处处成立且各函数实值；删去零测集不改变积分，下面直接在 $E'$ 上计算。
+
+先看可积性：对 $x\in E'$ 令 $j\to\infty$，由 $|f_j(x)|\le g(x)$ 立得 $|f(x)|\le g(x)$，故 $\int_{E'}|f|\,dm\le\int_{E'}g\,dm<\infty$，即 $f\in L^1(E)$（同样每个 $f_j\in L^1(E)$）。记有限数 $G:=\int_{E'}g\,dm<\infty$。
+
+\textbf{上侧夹击：}函数列 $g-f_j\ge 0$ 且逐点收敛于 $g-f$。应用 Fatou 引理（定理~\ref{thm:fatou}）与线性性：
+\[
+  G-\int_{E'}f\,dm
+  =\int_{E'}\liminf_{j\to\infty}(g-f_j)\,dm
+  \le\liminf_{j\to\infty}\int_{E'}(g-f_j)\,dm
+  =G-\limsup_{j\to\infty}\int_{E'}f_j\,dm.
+\]
+因为 $G$ 是\textbf{有限数}，可以放心从两端消去，移项得 $\limsup_{j\to\infty}\int_{E'}f_j\,dm\le\int_{E'}f\,dm$。
+
+\textbf{下侧夹击：}函数列 $g+f_j\ge 0$ 且逐点收敛于 $g+f$。再一次应用 Fatou 引理：
+\[
+  G+\int_{E'}f\,dm
+  =\int_{E'}\liminf_{j\to\infty}(g+f_j)\,dm
+  \le\liminf_{j\to\infty}\int_{E'}(g+f_j)\,dm
+  =G+\liminf_{j\to\infty}\int_{E'}f_j\,dm.
+\]
+消去有限数 $G$，得 $\int_{E'}f\,dm\le\liminf_{j\to\infty}\int_{E'}f_j\,dm$。把两端拼在一起：
+\[
+  \int_{E'}f\,dm\le\liminf_{j\to\infty}\int_{E'}f_j\,dm
+  \le\limsup_{j\to\infty}\int_{E'}f_j\,dm\le\int_{E'}f\,dm.
+\]
+这就同时证明了极限存在且等于 $\int_E f\,dm$。至于括号里更强的 $L^1$ 结论，只需把刚才的结论改用于非负列 $|f_j-f|\to 0\ \aeq$，注意到 $|f_j-f|\le|f_j|+|f|\le 2g\in L^1(E)$ 即可！
+\end{proof}
+
+\begin{remark}[限制与零延拓：为什么可以自由删去零测集？]
+前面多次用了「先删去零测集 $Z$，在 $E'=E\setminus Z$ 上做完再还原回 $E$」。严格说，设 $A\subseteq E$ 可测，限制函数 $f|_A$ 定义在 $A$ 上，而零延拓 $f\ind_A$ 定义在 $E$ 上（在 $E\setminus A$ 上取 $0$）。两者在\textbf{可测性、可积性与积分值}上完全等价：$\int_A f|_A\,dm=\int_E f\ind_A\,dm$。以几乎处处非负的 Fatou 引理为例，令 $Z=\bigcup_{j}\{f_j<0\}$、$E'=E\setminus Z$，则完整链条是
+\[
+  \liminf_{j\to\infty}\int_E f_j\,dm
+  =\liminf_{j\to\infty}\int_{E'}f_j\,dm
+  \ge\int_{E'}\liminf_{j\to\infty}f_j\,dm
+  =\int_E\liminf_{j\to\infty}f_j\,dm.
+\]
+不过要留神，限制与零延拓并不保持\emph{连续性}：例如 $A=[0,1]\subseteq\R$ 上的常值函数 $1$ 在 $A$ 上连续，但它的零延拓 $\ind_{[0,1]}$ 在 $0$ 与 $1$ 两处发生跳跃。
+\end{remark}
+
+\begin{supplement}[精选例题：用控制收敛定理（DCT）算极限的两招核心配界技巧]
+使用控制收敛定理计算 $\lim_{k\to\infty}\int_{E_k} f_k\,dx$ 时，最关键的两步分别是：\textbf{先用示性函数把变动的积分区域固定下来}，再\textbf{借基本初等不等式造出与 $k$ 无关的可积控制函数 $g\in L^1$}。以下两题浓缩了这两招的全部精髓：
+
+\textbf{（1）证明对任意 $\alpha>0$，成立 Euler 极限式}
+\[
+  \lim_{k\to\infty}\int_0^k\left(1-\frac{x}{k}\right)^k x^{\alpha-1}\,dx
+  =\int_0^\infty e^{-x}x^{\alpha-1}\,dx=:\Gamma(\alpha).
+\]
+\textbf{做法：} 将变动上限 $k$ 吸收进示性函数，令 $f_k(x)=\ind_{(0,k)}(x)\left(1-\frac{x}{k}\right)^k x^{\alpha-1}$ 定义在固定的 $(0,+\infty)$ 上。对每个固定 $x>0$，当 $k>x$ 时 $\ind_{(0,k)}(x)=1$ 且 $\left(1-\frac{x}{k}\right)^k\to e^{-x}$，故逐点收敛于 $e^{-x}x^{\alpha-1}$。怎样找统一控制函数？利用切线不等式 $1-t\le e^{-t}$（$t\in\R$），对一切 $x\in(0,k)$ 取 $t=x/k$ 立即得到
+\[
+  0\le\left(1-\frac{x}{k}\right)^k\le\bigl(e^{-x/k}\bigr)^k=e^{-x}
+  \implies 0\le f_k(x)\le e^{-x}x^{\alpha-1}=:g(x).
+\]
+验证 $g\in L^1(0,+\infty)$：当 $x\in(0,1)$ 时 $g(x)\le x^{\alpha-1}$（因 $\alpha>0$ 可积）；当 $x\ge 1$ 时 $e^{-x}x^{\alpha-1}$ 指数衰减可积。由控制收敛定理立即交换极限与积分，得证！（顺便一提：本题中 $\left(1-\frac{x}{k}\right)^k$ 其实还关于 $k$ 单调递增，故也可用 Levi 定理；但 DCT 的不等式 $1-t\le e^{-t}$ 同样适用于变号或振荡情形。）
+
+\textbf{（2）计算极限 $\displaystyle\lim_{k\to\infty}\int_0^\infty\frac{k\sin(x/k)}{x(1+x^2)}\,dx$。}
+\textbf{做法：} 对每个固定 $x>0$，令 $u=x/k\to 0$，由 $\frac{\sin u}{u}\to 1$ 立得被积函数逐点收敛于
+\[
+  f_k(x)=\frac{\sin(x/k)}{x/k}\cdot\frac{1}{1+x^2}\longrightarrow\frac{1}{1+x^2}\qquad(k\to\infty).
+\]
+这里 $f_k$ 随 $x$ 不断变号振荡，不能用 Levi 单调收敛！借助基本不等式 $|\sin u|\le|u|$（$\forall\,u\in\R$），恰好把分母的 $x$ 消得一干二净：
+\[
+  |f_k(x)|\le\frac{k\cdot(x/k)}{x(1+x^2)}=\frac{1}{1+x^2}=:g(x)\in L^1(0,+\infty).
+\]
+由控制收敛定理交换极限与积分，立刻算得
+\[
+  \lim_{k\to\infty}\int_0^\infty\frac{k\sin(x/k)}{x(1+x^2)}\,dx
+  =\int_0^\infty\frac{dx}{1+x^2}=\frac{\pi}{2}.
+\]
+\end{supplement}
+
+\section{变号级数的逐项积分与共同上界的局限}
+
+有了控制收敛定理，第\ref{ch:10}回的非负级数逐项积分立刻可以推广到可正可负（乃至复值）的函数项级数——只要用绝对值级数作为公共控制函数。
+
+\begin{corollary}[变号函数项级数的逐项积分]\label{cor:signed-series}
+设 $\{h_j\}_{j=1}^{\infty}$ 为实值或复值可测函数列，满足
+\[
+  \sum_{j=1}^{\infty}\int_E|h_j|\,dm<\infty
+  \qquad\text{（等价于 }g(x):=\sum_{j=1}^{\infty}|h_j(x)|\text{ 在 }E\text{ 上可积）}.
+\]
+则级数 $\sum_{j=1}^{\infty}h_j(x)$ 在 $E$ 上几乎处处绝对收敛，其和函数 $s(x)=\sum_{j=1}^{\infty}h_j(x)$ 可积，且可逐项积分：
+\[
+  \int_E\!\left(\sum_{j=1}^{\infty}h_j\right)dm=\sum_{j=1}^{\infty}\int_E h_j\,dm.
+\]
+\end{corollary}
+
+\begin{proof}
+由推论~\ref{cor:nonneg-series}，非负函数 $g=\sum_{j=1}^{\infty}|h_j|$ 满足 $\int_E g\,dm=\sum_{j=1}^{\infty}\int_E|h_j|\,dm<\infty$，故 $g\in L^1(E)$。由推论~\ref{cor:ae-mct}，集合 $Z:=\{g=+\infty\}$ 是零测集。在 $E\setminus Z$ 上，对每个固定的 $x$，数项级数 $\sum_{j=1}^{\infty}|h_j(x)|=g(x)<\infty$ 收敛，因而 $\sum_{j=1}^{\infty}h_j(x)$ 绝对收敛，部分和 $s_N(x):=\sum_{j=1}^{N}h_j(x)$ 收敛到有限和 $s(x)$（在零测集 $Z$ 上约定 $s(x)=0$ 与各 $h_j(x)=0$）。又对一切 $N$ 有 $|s_N|\le\sum_{j=1}^{N}|h_j|\le g\in L^1(E)$，应用控制收敛定理（定理~\ref{thm:dct}）即得
+\[
+  \int_E s\,dm=\lim_{N\to\infty}\int_E s_N\,dm=\lim_{N\to\infty}\sum_{j=1}^{N}\int_E h_j\,dm=\sum_{j=1}^{\infty}\int_E h_j\,dm.
+\]
+\end{proof}
+
+\paragraph{控制收敛定理能包打天下吗？——一个没有共同可积上界的例子。}
+控制收敛定理威力巨大，但它的条件「存在一个\textbf{与 $k$ 无关}的可积上界 $g$」有时显得过于苛刻。看下面这个极其传神的例子：在 $\R$ 上令
+\[
+  u_k(x)=\ind_{(k,\,k+1/k)}(x),\qquad
+  v_k(x)=\ind_{(k,\,k+\frac{1}{2k})}(x)-\ind_{(k+\frac{1}{2k},\,k+\frac{1}{k})}(x).
+\]
+对任意固定的 $x\in\R$，只要 $k>x$，区间 $(k,k+1/k)$ 就完全跑到了 $x$ 的右边，故 $u_k(x)\to 0$ 且 $v_k(x)\to 0$ 处处成立；同时积分显然收敛：$\int_{\R}u_k\,dm=1/k\to 0$，$\int_{\R}v_k\,dm=0\to 0$（甚至 $\int_{\R}|v_k|\,dm=1/k\to 0$）。
+
+然而，无论是 $\{u_k\}$ 还是 $\{v_k\}$，都\textbf{不可能}找到一个公共的可积控制函数 $g$。原因是：若对每个 $k$ 都有 $|u_k|\le g\ \aeq$，则除去可数个零测集之并，必有 $g\ge\sup_{k\ge 1}|u_k|=\ind_{\bigsqcup_{k=1}^{\infty}(k,k+1/k)}\ \aeq$（注：一列非负可测函数的逐点上确界正是它们最小的公共上界！）。但这些区间两两不交，故
+\[
+  \int_{\R}g\,dm\ge m\!\left(\bigsqcup_{k=1}^{\infty}(k,k+1/k)\right)=\sum_{k=1}^{\infty}\frac{1}{k}=+\infty,
+\]
+连最小的公共上界都不可积！这个例子清楚地提醒我们：有时每项都有很小的面积，但它们散布在不同位置，硬要用一顶固定不动的大帽子同时罩住所有项，帽子下面的总面积反而发散了。能不能让控制函数 $g_k$ 也\textbf{跟着 $k$ 一起移动}，只要 $\{g_k\}$ 自己在积分意义下收敛于某个 $g$ 就行？
+
+\section{广义控制收敛定理：允许控制函数随项变动}
+
+答案是肯定的！而且在上面 $\{u_k\},\{v_k\}$ 的例子里，只要取变动控制函数 $g_k=\ind_{(k,k+1/k)}$ 和 $g\equiv 0$，立刻满足 $|u_k|,|v_k|\le g_k$ 且 $\int_{\R}|g_k-g|\,dm=1/k\to 0$。下面这条定理把控制收敛定理推进到了一个非常自然的高度。
+
+\begin{courseboard}
+\begin{theorem}[广义控制收敛定理]\label{thm:gdct}
+设 $\{f_k\}$ 与 $f$ 是 $E$ 上的实值可测函数，$f_k\to f\ \aeq$。若存在可积函数列 $\{g_k\}$ 与可积函数 $g$，满足：
+\begin{enumerate}
+  \item 对每个 $k\ge 1$，$|f_k|\le g_k\ \aeq$；
+  \item $\displaystyle\lim_{k\to\infty}\int_E|g_k-g|\,dm=0$。
+\end{enumerate}
+则 $f\in L^1(E)$，并且 $\displaystyle\lim_{k\to\infty}\int_E f_k\,dm=\int_E f\,dm$。
+\end{theorem}
+\end{courseboard}
+
+\begin{remark}[条件解读]
+这里既不要求 $\{g_k\}$ 单调，也\textbf{没有假定 $g_k\to g\ \aeq$}，只要求 $g_k$ 在 $L^1$ 意义下逼近 $g$。当取 $g_k\equiv g$ 时即退化为通常的控制收敛定理。另外，由 $g_k\ge 0\ \aeq$ 可知 $0\le g_-\le|g-g_k|\ \aeq$，积分令 $k\to\infty$ 得 $\int_E g_-\,dm=0$，故 $g\ge 0\ \aeq$（下文不妨取非负代表）；事实上，甚至只需假定各 $g_k\in L^1(E)$ 与 $\int|g_k-g|\to 0$，立刻就有 $\int|g|\le\int|g_k|+\int|g-g_k|<\infty$。
+\end{remark}
+
+\begin{proof}
+按「先非负、后变号」两步完成。
+
+\textbf{第一步：先设 $f_k\ge 0\ \aeq$（从而 $f\ge 0\ \aeq$）。}
+先确认极限函数 $f$ 可积：由 Fatou 引理与 $f_k\le g_k\le g+|g_k-g|$，
+\begin{align*}
+  0\le\int_E f\,dm
+  &\le\liminf_{k\to\infty}\int_E f_k\,dm
+   \le\liminf_{k\to\infty}\int_E g_k\,dm\\
+  &\le\int_E g\,dm+\lim_{k\to\infty}\int_E|g_k-g|\,dm
+   =\int_E g\,dm<\infty,
+\end{align*}
+故 $f\in L^1(E)$。
+
+接下来我们的目标是证明 $\int_E(g-f_k)\,dm\to\int_E(g-f)\,dm$（再从两端消去有限的 $\int_E g\,dm$ 即可）。困难在于：只知道 $f_k\le g_k$，并不知道 $f_k\le g$，因此 $g-f_k$ 可能是负的！自然把 $g-f_k$ 拆成正部与负部，分别对付：
+\[
+  g-f_k=(g-f_k)_+-(g-f_k)_-.
+\]
+\begin{itemize}
+  \item \textbf{处理正部 $(g-f_k)_+$：}因为 $f_k\ge 0$，有 $g-f_k\le g$，从而
+  \[
+    0\le(g-f_k)_+\le g\in L^1(E).
+  \]
+  又由 $t\mapsto t_+$ 连续与 $f_k\to f\ \aeq$，得 $(g-f_k)_+\to(g-f)_+\ \aeq$。直接调用\textbf{通常的}控制收敛定理（控制函数是固定的 $g$），得到
+  \[
+    \lim_{k\to\infty}\int_E(g-f_k)_+\,dm=\int_E(g-f)_+\,dm.
+  \]
+  \item \textbf{处理负部 $(g-f_k)_-$：}注意到 $(g-f_k)_-=(f_k-g)_+$。由 $f_k\le g_k$ 立刻压出 $L^1$ 误差：
+  \[
+    0\le(g-f_k)_-=(f_k-g)_+\le(g_k-g)_+\le|g_k-g|.
+  \]
+  积分即得 $0\le\int_E(g-f_k)_-\,dm\le\int_E|g_k-g|\,dm\to 0$，所以
+  \[
+    \lim_{k\to\infty}\int_E(g-f_k)_-\,dm=0.
+  \]
+  \item \textbf{证明 $(g-f)_-$ 也为零：}我们尚未知道 $g_k\to g\ \aeq$，不能直接令 $f_k\le g_k$ 取极限得 $f\le g$。但既然已经知道 $(g-f_k)_-\to(g-f)_-\ \aeq$ 且 $\int_E(g-f_k)_-\,dm\to 0$，只需祭出 Fatou 引理：
+  \[
+    0\le\int_E(g-f)_-\,dm\le\liminf_{k\to\infty}\int_E(g-f_k)_-\,dm=0.
+  \]
+  于是 $\int_E(g-f)_-\,dm=0$（顺带还证出了 $(g-f)_-=0\ \aeq$，即 $f\le g\ \aeq$）。
+\end{itemize}
+把正部与负部相减：
+\begin{align*}
+  \lim_{k\to\infty}\int_E(g-f_k)\,dm
+  &=\lim_{k\to\infty}\int_E(g-f_k)_+\,dm-\lim_{k\to\infty}\int_E(g-f_k)_-\,dm\\
+  &=\int_E(g-f)_+\,dm-0=\int_E(g-f)\,dm.
+\end{align*}
+两端同时减去有限数 $\int_E g\,dm$，即证 $\lim_{k\to\infty}\int_E f_k\,dm=\int_E f\,dm$。
+
+\textbf{第二步：一般可正可负的情形。}将 $f_k$ 拆成 $(f_k)_+-(f_k)_-$。由于 $t\mapsto t_\pm$ 连续，$(f_k)_+\to f_+\ \aeq$ 且 $(f_k)_-\to f_-\ \aeq$，同时 $0\le(f_k)_\pm\le|f_k|\le g_k\ \aeq$。对正部与负部分别应用第一步，相减即得结论！
+\end{proof}
+
+\begin{classroomqa}[为什么不能直接对 $g-f_k$ 用通常 DCT 或 Fatou，而必须拆成正负部？]
+关键在于题设只给了 $f_k\le g_k$，并没有给 $f_k\le g$，因此 $g-f_k$ 可以取负值，既不能直接套用要求非负的 Fatou 引理，也没有固定的可积控制函数去罩住它的负部。
+
+把 $g-f_k$ 拆成正部与负部后，两条已知条件正好各司其职：在正部 $(g-f_k)_+$ 里，非负条件 $f_k\ge 0$ 压出固定控制上界 $g$，交由通常 DCT 接管；在负部 $(g-f_k)_-=(f_k-g)_+$ 里，上界条件 $f_k\le g_k$ 压出趋零的 $L^1$ 误差 $|g_k-g|$，再用 Fatou 引理一锤定音推出 $\int_E(g-f)_-\,dm=0$。如果额外知道 $g_k\to g\ \aeq$，则可以直接对非负列 $g_k\pm f_k\ge 0$ 两次应用 Fatou 夹出极限；而上面拆正负部的巧妙之处，正在于全程不需要 $g_k$ 几乎处处收敛（也省去了先抽快子列的迂回步骤）。
+\end{classroomqa}
+
+\begin{furtherreading}
+一般实/复函数积分与控制收敛定理见周民强《实变函数论》（第 3 版）第四章 §4.2（p.143–156，定理~4.13）及注记（p.194 复积分极分解），以及 Folland, \textit{Real Analysis} (2nd ed.), §2.3（Thm.~2.24–2.25）、Lieb \& Loss, \textit{Analysis} (2nd ed.), §1.8（p.19）、Rudin, \textit{Real and Complex Analysis} (3rd ed.), Thm.~1.34（p.26）。广义控制收敛定理（变动控制函数）亦见周民强第四章习题~4 与下一章关于 DCT 四个条件的统一视角。
+\end{furtherreading}
+
+\CourseReviewHeading
+
+\fi
+
+\ReviewSection{一般积分与绝对可积性}
+
+对可测实函数 $f=f_+-f_-$，当 $\int_E f_+$ 与 $\int_E f_-$ 至少一个有限时定义 $\int_E f=\int_E f_+-\int_E f_-$；两者皆有限才称\textbf{可积}（$f\in L^1(E)$），等价于 $\int_E|f|\,dm<\infty$。复函数 $f=u+iv$ 分别积分实部与虚部，同样 $f\in L^1(E)\iff\int_E|f|\,dm<\infty$。与条件收敛的反常 Riemann 积分不同，Lebesgue 可积天生等价于绝对可积。
+
+\textbf{线性与三角不等式：}实函数可加性通过非负恒等式 $(u+v)_++u_-+v_-=(u+v)_-+u_++v_+$ 化回非负可加性；复积分的 $|\int_E f|\le\int_E|f|$ 通过旋转因子 $\alpha=\overline{I}/|I|$ 将 $\int_E\alpha f$ 变成正实数后取实部证得。可测子集上的限制 $f|_A$ 与零延拓 $f\ind_A$ 保持可测性、可积性与积分值（$\int_A f|_A=\int_E f\ind_A$），但不保持连续性。
+
+\ReviewSection{控制收敛定理与变号级数}
+
+\begin{courserecap}[公共可积上界的作用]
+\textbf{Lebesgue 控制收敛定理（DCT）：}若 $f_j\to f\ \aeq$ 且存在固定可积函数 $g\in L^1(E)$ 使 $|f_j|\le g\ \aeq$，则 $f\in L^1(E)$ 且 $\int_E f_j\,dm\to\int_E f\,dm$（且 $\|f_j-f\|_1\to 0$）。
+\end{courserecap}
+\textbf{证明：}对非负列 $g-f_j$ 与 $g+f_j$ 分别用 Fatou，消去有限数 $G=\int_E g\,dm$，得 $\int f\le\liminf\int f_j\le\limsup\int f_j\le\int f$（$G<\infty$ 是能消去的关键！）。
+
+\textbf{变号级数逐项积分：}若 $\sum_{j=1}^{\infty}\int_E|h_j|\,dm<\infty$（即 $g=\sum_j|h_j|\in L^1(E)$），则 $\sum_j h_j$ 几乎处处绝对收敛、和函数可积且 $\int_E\sum_j h_j=\sum_j\int_E h_j$（用 $g$ 控制全部部分和 $s_N$）。
+
+\ReviewSection{广义控制收敛定理（变动上界）}
+
+\textbf{定理：}设 $f_k\to f\ \aeq$，存在可积列 $g_k$ 与可积函数 $g$ 使 $|f_k|\le g_k\ \aeq$ 且 $\int_E|g_k-g|\,dm\to 0$（无需 $g_k\to g\ \aeq$），则 $f\in L^1(E)$ 且 $\int_E f_k\,dm\to\int_E f\,dm$。
+
+\textbf{证明骨架（先设 $f_k\ge 0$，一般情形拆成 $(f_k)_\pm$）：}
+\begin{enumerate}
+  \item 由 Fatou 与 $f_k\le g+|g_k-g|$ 得 $\int f\le\int g<\infty$（故 $f\in L^1$），由 $g_-\le|g-g_k|$ 得 $g\ge 0\ \aeq$。
+  \item 拆 $g-f_k=(g-f_k)_+-(g-f_k)_-$：正部由 $f_k\ge 0$ 满足 $0\le(g-f_k)_+\le g$，用\textbf{通常 DCT} 得 $\int(g-f_k)_+\to\int(g-f)_+$；负部由 $f_k\le g_k$ 满足 $0\le(g-f_k)_-\le|g_k-g|$，故 $\int(g-f_k)_-\to 0$。
+  \item 对 $(g-f_k)_-\to(g-f)_-\ \aeq$ 用 \textbf{Fatou} 得 $\int(g-f)_-=0$（即 $f\le g\ \aeq$）。两部相减并消去 $\int g$ 即证。
+\end{enumerate}
+
+\ifreviewonly\else\enlargethispage{\baselineskip}\fi
+\textbf{典型例：}$u_k=\ind_{(k,k+1/k)}$ 与 $v_k=\ind_{(k,k+\frac{1}{2k})}-\ind_{(k+\frac{1}{2k},k+\frac{1}{k})}$ 均逐点趋零且积分趋零，但因 $\sum 1/k=\infty$ 不存在公共可积上界；取变动上界 $g_k=\ind_{(k,k+1/k)}\xrightarrow{L^1} 0$ 则立刻适用广义 DCT。

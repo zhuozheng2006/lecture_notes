@@ -1,0 +1,509 @@
+\chapter{振长弦行波通反射\quad 均球面降维解高空}
+
+\ifreviewonly\else
+
+\begin{coursemotivation}
+却说卷三末在时间反演镜前已见热方程之不可逆；本回起迈入卷四“双曲激荡”，正式踏入时间可逆的波动世界：先从振动弦导出 Duhamel 与一维 d'Alembert 行波公式，再借球面平均将高维波降回一维，尽收三维 Kirchhoff 与二维 Hadamard 降维公式。我们从一根拉紧细弦的牛顿定律出发，澄清线性化背后的小斜率前提；接着用单一的初速度传播算子把初位移、初速度与外力统一进杜阿梅尔公式；最后在一维空间中通过因式分解导出 d'Alembert 行波公式，并用奇延拓处理半直线固定端反射与角点相容性。
+\end{coursemotivation}
+
+\section{振动弦建模与波动方程的 Duhamel 原理}
+
+在一根两端拉紧的弹性弦上，沿垂直方向轻轻拨动并松手，弦就开始横向振动。记静止时位于 $x$ 处的质点在时刻 $t$ 的竖直位移为 $u(t,x)$。如果斜着拨，质点就会发生水平移动；唯有垂直轻拨，才能用初始编号 $x$ 标记质点并把运动近似为纯粹竖直方向的标量位移。敲击张紧鼓面时，竖直位移需要两个空间变量；空气声波的压力扰动需要三个空间变量；而弹性固体的完整形变一般则要写成向量方程组。
+
+设弦的线密度 $\rho$ 为常数，振动幅度与斜率都很小，从而弦内张力大小可近似视作常数 $T$。取微元段 $[x,x+\delta]$，两端所受张力分别沿弦的切线向外拉（见下图）。记切线与水平轴夹角为 $\theta$，竖直方向的牛顿第二定律给出
+\begin{center}
+\begin{tikzpicture}[scale=.95,>=Stealth]
+ \draw[->] (-0.4,0)--(5.8,0) node[right] {$x$};
+ \draw[->] (0,-0.25)--(0,2.75) node[above] {$u$};
+ \draw[thick,accentblue] (0.55,0.58) .. controls (1.95,0.88) and (3.35,1.58) .. (4.95,2.18);
+ \coordinate (A) at (1.75,0.92);
+ \coordinate (B) at (3.70,1.70);
+ \fill[accentblue] (A) circle(2pt);
+ \fill[accentblue] (B) circle(2pt);
+ \draw[dashed,gray] (A)--(1.75,0) node[below,black] {$x$};
+ \draw[dashed,gray] (B)--(3.70,0) node[below,black] {$x+\delta$};
+ \draw[dashed,gray] (A)--($(A)+(-1.15,0)$);
+ \draw[dashed,gray] (B)--($(B)+(1.35,0)$);
+ \draw[thick,qabar,->] (A)--($(A)+(-1.05,-0.38)$) node[below left] {$T$};
+ \draw[thick,qabar,->] (B)--($(B)+(1.08,0.46)$) node[above right] {$T$};
+ \node[above,qabar] at (0.86,0.96) {\small $\theta(t,x)$};
+ \node[below,qabar] at (4.72,1.66) {\small $\theta(t,x+\delta)$};
+\end{tikzpicture}
+\end{center}
+\[
+ \rho\delta\, u_{tt}(t,x) \simeq T\bigl(\sin\theta(t,x+\delta)-\sin\theta(t,x)\bigr).
+\]
+为什么右端会冒出空间二阶导数（曲率）？用和差化积展开：
+\[
+ \sin\theta_2 - \sin\theta_1
+ = 2\sin\frac{\theta_2-\theta_1}{2}\cos\frac{\theta_2+\theta_1}{2}
+ \simeq \theta_2 - \theta_1.
+\]
+在小斜率条件下，$\theta\simeq\tan\theta=u_x$，因此括号内的差近似等于 $u_x(t,x+\delta)-u_x(t,x)$。两边同除以 $\rho\delta$ 并令 $\delta\to 0$，即得一维齐次波动方程：
+\[
+ u_{tt} - a^2 u_{xx} = 0, \qquad a = \sqrt{\frac{T}{\rho}}.
+\]
+
+\begin{classroomqa}[为什么值得花时间重做物理建模？]
+弦若整体笔直倾斜，两端张力抵消；两端斜率不同时才有净回复力。把线性齐次方程的解放大一百倍仍是数学上的解，但这可能破坏推导所依赖的小斜率假设，实际弦的运动随之偏离这个模型。建模时写下的近似，决定了能把哪些数学结论带回物理情景。
+\end{classroomqa}
+
+计入单位质量所受外力 $f$，在 $n$ 维空间中记波动算子 $L := \partial_t^2 - a^2\Delta$（$a>0$ 为波速常数），方程写作 $Lu=f$。它与热方程同属含时间的\textbf{演化方程（发展方程）}，区别在于时间是一阶还是二阶；由于波动方程对时间为二阶，初值必须同时指定释放时的\textbf{初始位移}与\textbf{初始速度}：
+\[
+ u(0,x)=g(x), \qquad u_t(0,x)=h(x).
+\]
+在有界区域 $\Omega$ 上还须给出侧壁条件。三类经典边界条件分别为
+\[
+ \alpha(t,x)u(t,x) + \beta(t,x)\partial_\nu u(t,x) = q(t,x)
+ \qquad (t>0,\ x\in\partial\Omega),
+\]
+其中 $\alpha,\beta,q$ 为给定函数；要在每个边界点施加有效条件，该点的 $\alpha,\beta$ 不能同时为零。取 $(\alpha,\beta)=(1,0)$ 即固定/给定位移的 Dirichlet 条件；取 $(0,1)$ 即给定法向导数的 Neumann 条件（例如自由端弦 $u_x=0$）；两者同时非零则是 Robin 弹性支撑条件。初值与边值在交接角点处仍须满足相容性条件。
+
+\subsection{一个初速度算子生成三种响应：波动方程的 Duhamel 原理}
+
+先在全空间 $\R^n$ 中工作，假设数据充分光滑。与热方程类似，由线性性可以把原初值问题拆成三个彼此独立的子问题，分别求解再相加 $u=u_1+u_2+u_3$：
+\begin{enumerate}
+ \item[(I)] $Lu_1=0,\; u_1(0)=g,\; \partial_t u_1(0)=0$（纯初位移响应）；
+ \item[(II)] $Lu_2=0,\; u_2(0)=0,\; \partial_t u_2(0)=h$（纯初速度响应）；
+ \item[(III)] $Lu_3=f,\; u_3(0)=0,\; \partial_t u_3(0)=0$（纯持续外力响应）。
+\end{enumerate}
+（线性叠加只保证 $u_1+u_2+u_3$ 是原问题的\emph{一个}解；要断言\emph{所有}解都必具此形式，要等第七回证完唯一性才算彻底闭合。）表面上看有三个子问题，其实只需要构造\textbf{一个}传播算子！
+
+对任意空间函数 $q$，令 $S(t)q$ 表示无外力、零初位移、初速度为 $q$ 的齐次波动方程解，即
+\[
+ L\bigl(S(t)q\bigr)=0, \qquad S(0)q=0, \qquad \partial_t S(t)q\big|_{t=0}=q.
+\]
+\begin{itemize}
+ \item \textbf{生成初位移项}：考察 $\partial_t S(t)g$。时间求导与常系数算子 $L$ 交换，故仍满足齐次方程；它在 $t=0$ 处的值为 $S'(0)g=g$，而初速度为 $\partial_t^2 S(0)g = a^2\Delta(S(0)g)=0$。
+ \item \textbf{生成持续外力项}：把外力 $f(s,\cdot)$ 在时刻 $s$ 的瞬时冲量看作给弦注入一份初速度 $f(s,\cdot)\,ds$，随后任其自由传播 $t-s$ 这么久。将所有过去时刻 $0\le s\le t$ 的贡献叠加，便得到波动方程的\textbf{杜阿梅尔（Duhamel）公式}：
+ \begin{equation}\label{eq:ch09-duhamel}
+  u(t) = \partial_t S(t)g + S(t)h + \int_0^t S(t-s)f(s,\cdot)\,ds.
+ \end{equation}
+\end{itemize}
+
+为什么外力项必须叠加\emph{初速度}算子 $S(t-s)$，而不是初位移算子 $\partial_t S(t-s)$？直接对外力项 $v(t)=\int_0^t S(t-s)f(s)\,ds$ 求两次时间导数就一目了然：
+\begin{align*}
+ v_t(t) &= \underbrace{S(0)f(t)}_{=\,0} + \int_0^t \partial_t S(t-s)f(s)\,ds, \\
+ v_{tt}(t) &= \underbrace{\partial_t S(0)f(t)}_{=\,f(t)} + \int_0^t \partial_t^2 S(t-s)f(s)\,ds
+            = f(t) + a^2\Delta v(t).
+\end{align*}
+第一次求导时由 $S(0)=0$ 消掉变上限项，恰使 $v_t(0)=0$；第二次求导时由 $S'(0)=I$ 恰好吐出外力 $f(t)$。由此直接验证了 $Lv=f$ 且 $v(0)=v_t(0)=0$（这里尚未动用唯一性，仅凭运算便构造出了解）。
+
+\section{一维 d'Alembert 公式、半直线反射与角点相容}
+
+对空间变量作傅里叶变换（仍沿用第四回对称归一化，$-\Delta$ 对应乘子 $|\xi|^2$）。每个固定频率 $\xi\in\R^n$ 化为一条二阶受迫简谐振子常微分方程：
+\[
+ \widehat{u}_{tt}(t,\xi) + \omega^2 \widehat{u}(t,\xi) = \widehat{f}(t,\xi),
+ \qquad \omega = a|\xi|.
+\]
+先解一维普通振子 $y''+\omega^2 y=F(t)$（初位移 $A$、初速度 $B$）：$\omega>0$ 时写 $y=C_1\cos(\omega t)+C_2\sin(\omega t)+\int_0^t\frac{\sin(\omega(t-s))}{\omega}F(s)\,ds$；代入 $t=0$ 得 $C_1=A$，求导得 $y'(0)=\omega C_2=B$，因此速度项前面恰好带出因子 $1/\omega$。代回频域即得
+\[
+ \widehat{u}(t,\xi)
+ = \cos(\omega t)\widehat{g}(\xi)
+   + \frac{\sin(\omega t)}{\omega}\widehat{h}(\xi)
+   + \int_0^t \frac{\sin\bigl(\omega(t-s)\bigr)}{\omega}\widehat{f}(s,\xi)\,ds,
+\]
+其中 $\omega=0$ 时把 $\sin(\omega t)/\omega$ 理解为连续极限 $t$。若形式地记算子 $P=\sqrt{-\Delta}$（对应频域乘子 $|\xi|$），则上述解公式可紧凑地写为 $\cos(atP)g + \frac{\sin(atP)}{aP}h + \cdots$。这里的 $\cos(at\sqrt{-\Delta})g$ 目前\textbf{只是一个纯符号性的记法（symbolic notation）}，本身并不直接具备物理空间的可算性——与下面将求出的 d'Alembert 或 Kirchhoff 公式并排对照，两种表示给出同一个解！
+
+\begin{classroomqa}[既然频域公式已对所有维数成立，为何还要大费周章寻找物理空间公式？]
+对比热核的高斯乘子 $e^{-a^2|\xi|^2 t}\in\Schw(\R^n)$，固定 $t>0$ 时，波动乘子 $\cos(at|\xi|)$ 与 $\frac{\sin(at|\xi|)}{a|\xi|}$ 都不在 $\R^n$ 上绝对可积（$\notin L^1(\R^n)$）。因此，我们不能直接对乘子本身作绝对收敛的逆傅里叶变换来读出物理空间的卷积核（注意：这与将乘子先乘到速降函数 $\widehat{g}\in\Schw$ 再作逆变换是两件不同的事）。此外，若同时对时间 $t$ 与空间 $x$ 作傅里叶变换，零初值受迫方程化为
+\[
+ \bigl((i\tau)^2 + a^2|\xi|^2\bigr)\widehat{u}(\tau,\xi) = \widehat{f}(\tau,\xi),
+ \qquad (\tau,\xi)\in\R\times\R^n.
+\]
+可把受迫解形式地记作基本解与外力的卷积。特征多项式 $a^2|\xi|^2-\tau^2$ 在光锥上为零，求倒数时须选定分布意义。
+\end{classroomqa}
+
+\begin{supplement}[怎样选取向前传播的基本解]
+令 $K(t,\cdot)$ 在 $t<0$ 为零，$t>0$ 时取 $S(t)$ 的空间卷积核。对它的零延拓求两次时间导数，$S(0)=0$ 消去 $\delta'_0(t)$ 项，$S'(0)=I$ 留下 $\delta_0(t)\delta_0(x)$，所以 $LK=\delta_{(0,0)}$。将外力在负时间补零，$K*f$ 的时间积分正好只取 $0\le s\le t$。
+\end{supplement}
+
+因此我们转回物理空间。在一维 $n=1$ 时，波动算子可以干净地分解为两个可交换的一阶输运算子之积：
+\[
+ \partial_t^2 - a^2\partial_x^2 = (\partial_t - a\partial_x)(\partial_t + a\partial_x).
+\]
+每个因子都是第一回已经完全解决的常系数输运方程：试解 $w(t,x)=\phi(x+\lambda t)$ 代入 $w_t+aw_x=0$ 即得 $\lambda=-a$。两种先后次序均可：先令 $v=(\partial_t+a\partial_x)u$ 解 $(\partial_t-a\partial_x)v=0$，或交换左右行次序先令 $w=(\partial_t-a\partial_x)u$。
+
+\begin{supplement}[沿因式分解路线把初速度算子算完]
+取 $g=0$、$u_t(0,x)=h(x)$、$f=0$，设 $v=(\partial_t+a\partial_x)u$。则 $v$ 满足左行输运方程 $v_t-av_x=0$ 与初值 $v(0,x)=u_t(0,x)+au_x(0,x)=h(x)$，立得 $v(t,x)=h(x+at)$。接着解非齐次右行输运方程 $u_t+au_x=h(x+at)$（$u(0,x)=0$）：沿右行特征线 $y(s)=x-a(t-s)$ 对 $\frac{d}{ds}u(s,y(s))=h(y(s)+as)=h(x-at+2as)$ 从 $0$ 积到 $t$，令 $z=x-at+2as$ 得
+\[
+ u(t,x) = \int_0^t h(x-at+2as)\,ds = \frac{1}{2a}\int_{x-at}^{x+at} h(z)\,dz.
+\]
+可见积分下限来自右行特征线回溯到 $t=0$ 的落点，上限来自左行特征线传回的初速度。
+\end{supplement}
+
+也可从行波试探出发直接读出同一公式：令 $u(t,x)=F(x-at)+G(x+at)$，由 $g=0$ 与 $u_t(0,\cdot)=h$ 得 $F+G=0$ 且 $a(-F'+G')=h$，解得 $G'=h/(2a)$、$F'=-h/(2a)$，常数项在相加时抵消，同样给出
+\[
+ \bigl(S(t)h\bigr)(x) = \frac{1}{2a}\int_{x-at}^{x+at} h(y)\,dy.
+\]
+把它代回杜阿梅尔公式 \eqref{eq:ch09-duhamel}，便得到一维全轴波动方程的 \textbf{d'Alembert 公式}：
+\begin{courseboard}[一维全轴波动方程]
+\begin{equation}\label{eq:ch09-dalembert}
+\begin{aligned}
+ u(t,x)
+ &= \frac{1}{2}\bigl[g(x-at)+g(x+at)\bigr]
+    + \frac{1}{2a}\int_{x-at}^{x+at} h(y)\,dy \\
+ &\quad + \frac{1}{2a}\int_0^t\!\int_{x-a(t-s)}^{x+a(t-s)} f(s,y)\,dy\,ds.
+\end{aligned}
+\end{equation}
+\end{courseboard}
+
+\textbf{变上限积分的求导。} 设 $g\in C^2(\R)$、$h\in C^1(\R)$、$f\in C^1([0,\infty)\times\R)$，证明式 \eqref{eq:ch09-dalembert} 给出 $C^2$ 解，并核对两条初值条件。
+
+\begin{supplement}[变上限项怎样还原外力]
+记公式最后一项为 $v$，设 $y_\pm=x\pm a(t-s)$。先对 $t$ 求导，上限 $s=t$ 处内层区间缩为一点，只留下
+\[
+ v_t(t,x)=\frac12\int_0^t [f(s,y_+)+f(s,y_-)]\,ds.
+\]
+再对 $t$ 求导，上限处两项均为 $f(t,x)$。对原式先求两次空间导数，则两端的移动方向相同，从而
+\[
+ v_{tt}= f(t,x)+\frac a2\int_0^t [f_x(s,y_+)-f_x(s,y_-)]\,ds,
+ \qquad
+ v_{xx}=\frac1{2a}\int_0^t [f_x(s,y_+)-f_x(s,y_-)]\,ds.
+\]
+故 $v_{tt}-a^2v_{xx}=f$，并且 $v(0)=v_t(0)=0$。位移项是两列齐次行波的平均，初速度项是 $h$ 的原函数在两脚点之差；在 $t=0$ 取值和求导恰给 $g,h$。所有求导只涉及紧三角形上的连续函数和导数，混合导数也连续，故得到所要求的经典解。
+\end{supplement}
+
+在无外力（$f=0$）时，取 $H'=h$，式 \eqref{eq:ch09-dalembert} 分裂为两列不变形的行波 $F(x-at)+G(x+at)$，波形分别是 $F=\frac{1}{2}g-\frac{1}{2a}H$ 与 $G=\frac{1}{2}g+\frac{1}{2a}H$。若 $F$ 的波峰初始位于原点，则在时刻 $t$ 它出现在等相位点 $x-at=0$ 即 $x=at$ 处，向右以速度 $a$ 平移；$G(x+at)$ 则向左以速度 $a$ 平移。令相位保持常数，便可由轨迹的斜率判定传播方向。（推广到高维球面波时，这两类方向对应物理学中的\textbf{向内汇聚波（incoming wave）}与\textbf{向外扩散波（outgoing wave）}，只是不再像一维这样显式独立。）
+
+\begin{center}
+\begin{tikzpicture}[scale=.86]
+ \fill[blue!10] (-2.5,0)--(2.5,0)--(0,2.15)--cycle;
+ \draw[->] (-3.3,0)--(3.3,0) node[right] {$y$};
+ \draw[->] (0,-.25)--(0,2.65) node[above] {$s$};
+ \draw[thick] (-2.5,0)--(0,2.15)--(2.5,0);
+ \draw[dashed] (-1.38,.96)--(1.38,.96);
+ \fill (0,2.15) circle (1.5pt);
+ \node[above right] at (0.04,2.12) {$(t,x)$};
+ \node[below] at (-2.5,0) {$x-at$};
+ \node[below] at (2.5,0) {$x+at$};
+ \node[fill=white,inner sep=1.2pt] at (0,.96) {$s$};
+\end{tikzpicture}
+\end{center}
+图中将横轴原点移至观测点 $x$：初位移 $g$ 只从底边两特征脚点 $x\pm at$ 传来，初速度 $h$ 从整条底边 $[x-at,x+at]$ 累积，外力 $f$ 则遍积整个后向特征三角形。
+
+\begin{supplement}[精选例题：给三种方程同一个初始脉冲]
+设非负光滑脉冲 $g\in C_c^\infty(\R)$ 在 $(-1,1)$ 上严格为正、在区间外恒为零。分别考察一维输运方程 $u_t+u_x=0$、热方程 $u_t-u_{xx}=0$ 以及波速为 $1$ 的波动方程 $u_{tt}-u_{xx}=0$（初速度 $h\equiv 0$），初值均为 $g$。问在时刻 $t=2$、原点 $x=0$ 处能否观测到信号？
+
+\medskip\noindent\textbf{解}\quad 代入各自的显式公式，答案立判：
+\begin{align*}
+ u_{\mathrm{tr}}(2,0) &= g(-2) = 0, \\
+ u_{\mathrm{heat}}(2,0) &= (8\pi)^{-1/2}\int_{-1}^{1} e^{-y^2/8}g(y)\,dy > 0, \\
+ u_{\mathrm{wave}}(2,0) &= \frac{1}{2}\bigl[g(-2)+g(2)\bigr] = 0.
+\end{align*}
+同一份初始数据在三个方程里走出了截然不同的命运：输运方程只回望单个特征脚点 $y=-2$，波包早已向右走远；热核给整条实轴处处分配正权重，于是原点永远留有正余温；一维波动方程把初始位移一分为二，各搬走半个脉冲向左右移开，此时两支波包均已离开原点。
+
+但如果把同一个非负脉冲 $g$ 改作\emph{初速度}（令初位移为零），则在同一点 $(2,0)$ 处波动解变为
+\[
+ u_{\mathrm{wave}}(2,0) = \frac{1}{2}\int_{-2}^{2} g(y)\,dy > 0.
+\]
+可见“有限传播速度”只标定信号\textbf{绝对到不了哪里}；在特征锥内部究竟有没有余波，还取决于给的是初位移还是初速度（以及后一章将看到的维数奇偶性）。
+\end{supplement}
+
+\subsection{半直线上的反射与角点相容}
+
+现在把弦限制在半直线 $x>0$ 上，先设外力为零且左端点固定：$u(t,0)=0$。仿照第五回半直线热方程的镜像思想，把 $g,h$ 关于原点作奇延拓到整条实轴（记作 $\widetilde{g},\widetilde{h}$），再套用 d'Alembert 公式。因为奇延拓后的解在任意时刻关于 $x$ 仍是奇函数，所以自动满足固定端条件 $u(t,0)=0$。
+
+特征线 $x=at$ 恰好把第一象限分成“尚未感受到边界”与“已经发生反射”两个区域：
+\begin{itemize}
+ \item 当 $x\ge at$ 时，底边区间 $[x-at,x+at]$ 完全落在正半轴，公式与全轴无异；
+ \item 当 $0\le x<at$ 时，左端点 $x-at<0$，由奇性 $\widetilde{g}(x-at)=-g(at-x)$ 以及 $\widetilde{h}$ 在对称区间 $[-(at-x),at-x]$ 上积分为零，化简得
+ \[
+  u(t,x) = \frac{1}{2}\bigl[g(x+at)-g(at-x)\bigr]
+           + \frac{1}{2a}\int_{at-x}^{at+x} h(y)\,dy.
+ \]
+\end{itemize}
+固定端反射翻转了位移波的符号！如果直接追踪波峰，设 $\widetilde{H}(z)=\int_0^z \widetilde{h}(y)\,dy$（偶函数），则左右两支延拓轮廓 $\widetilde{F}=\frac{1}{2}\widetilde{g}-\frac{1}{2a}\widetilde{H}$ 与 $\widetilde{G}=\frac{1}{2}\widetilde{g}+\frac{1}{2a}\widetilde{H}$ 精确满足反对称关系 $\widetilde{F}(z)=-\widetilde{G}(-z)$。一列初始位于 $b>0$ 的左行波峰沿 $x=b-at$ 抵达端点（时刻 $t=b/a$）后，虚像中从 $-b$ 右行的反号波谷正好在此时跨入 $x>0$ 沿 $x=at-b$ 反射回去，两者在 $x=0$ 处时刻相加为零（$\widetilde{F}(-at)+\widetilde{G}(at)=0$），使端点纹丝不动。
+
+\begin{center}
+\begin{tikzpicture}[x=1.05cm,y=.78cm]
+ \draw[->] (0,0)--(3.25,0) node[right] {$x$};
+ \draw[->] (0,0)--(0,4.5) node[above] {$t$};
+ \draw[thick,-{Stealth}] (2,0)--(.9,1.1);
+ \draw[thick] (.9,1.1)--(0,2);
+ \draw[thick,-{Stealth}] (0,2)--(1.1,3.1);
+ \draw[thick] (1.1,3.1)--(2,4);
+ \fill (0,2) circle (1.7pt) node[left] {$b/a$};
+ \fill (2,0) circle (1.7pt) node[below] {$b$};
+ \node[anchor=west] at (1.58,1.05) {入射波峰};
+ \node[anchor=west] at (1.52,3.25) {反射波谷（倒相）};
+\end{tikzpicture}
+\end{center}
+
+若端点不是固定不动，而是按给定规律运动 $u(t,0)=\varphi(t)$，只需令 $w(t,x)=u(t,x)-\varphi(t)$ 将边值拉平为零，化归为
+\[
+ Lw = f - \varphi'', \qquad w(t,0)=0, \qquad
+ w(0,x)=g(x)-\varphi(0),\qquad w_t(0,x)=h(x)-\varphi'(0).
+\]
+要使解直至角点 $(0,0)$ 保持 $C^2$ 光滑，在角点依次比对位移、一阶时间导数和方程本身（用 $u_{tt}=a^2 u_{xx}+f$），得到三条缺一不可的\textbf{角点相容性条件}：
+\[
+ g(0)=\varphi(0), \qquad h(0)=\varphi'(0), \qquad a^2 g''(0)+f(0,0)=\varphi''(0).
+\]
+特别地，在零边值、零外力情形下还必须有 $g''(0)=0$——这恰恰保证 $g$ 的奇延拓在原点二阶连续可微。若想对非齐次源项也照搬奇延拓，则对拉平后的源项 $F(t,x)=f(t,x)-\varphi''(t)$，只要某时刻 $F(t,0)\ne 0$，它关于 $x$ 的奇延拓就会在 $x=0$ 处跳变，不能笼统宣称“奇延拓后仍处处光滑”，而应直接在半直线分段积分式上分别核验正则性与上述相容条件。例如固定端 $u(t,0)=0$、$u(t,x)=x^2$ 给出 $f=-2a^2$、$g(x)=x^2$、$h=0$。相容式 $2a^2-2a^2=0$ 成立，半轴上的解光滑，即使源项的奇延拓在原点不连续。
+
+
+
+\section{球面平均与 Euler--Poisson--Darboux 方程}
+
+一维行波左右分明，然踏入高维空间 $\R^n$（$n\ge 2$）后，穿过观察点的方向有无穷多个。妙在波动算子旋转不变——只要对球面取平均，便能把高维波重新压回一维半直线，依次导出三维 Kirchhoff 公式、二维 Hadamard 降维法与高维奇偶递推。
+
+固定观察点 $x\in\R^n$，记单位球面面积为 $\sigma_{n-1}=|\Sph^{n-1}|=n\alpha_n$。为解 $u$ 与初速度 $h$ 定义半径 $r>0$ 上的\textbf{球面平均值}：
+\[
+ M(t,r;x) := \frac{1}{\sigma_{n-1}}\int_{\Sph^{n-1}} u(t,x+r\theta)\,dS_\theta,
+ \qquad
+ H(r;x) := \frac{1}{\sigma_{n-1}}\int_{\Sph^{n-1}} h(x+r\theta)\,dS_\theta.
+\]
+由于已经除以面积 $\sigma_{n-1}$，当 $r\downarrow 0$ 时直接还原中心点值：$M(t,0;x)=u(t,x)$。下面固定 $x$ 简记为 $M(t,r)$ 与 $H(r)$。按照本回开头的 Duhamel 原理，只需集中精力求出初速度算子 $S_n(t)h$，即解无外力、零初位移 $u(0,\cdot)=0$、初速度 $u_t(0,\cdot)=h$ 的齐次波动方程。
+
+先对半径 $r$ 求一阶导数。球面上单位方向 $\theta$ 正好是 $\partial B(x,r)$ 的单位外法向，由散度定理：
+\[
+ M_r(t,r)
+ = \frac{1}{\sigma_{n-1}}\int_{\Sph^{n-1}} \nabla u(t,x+r\theta)\cdot\theta\,dS_\theta
+ = \frac{1}{\sigma_{n-1}r^{n-1}}\int_{B(x,r)} \Delta u(t,y)\,dy.
+\]
+（因 $\sigma_{n-1}=n\alpha_n$，上式也等于 $\frac{r}{n}$ 乘以 $\Delta u$ 在球内的平均。）再对 $r$ 求一次导数，按乘积法则分成两项：前因子 $r^{-(n-1)}$ 求导产生 $-\frac{n-1}{r}M_r$，体积分按球壳分层对上限 $r$ 求导产生边界球面积分：
+\begin{align*}
+ M_{rr}(t,r)
+ &= -\frac{n-1}{r}M_r(t,r)
+    + \frac{1}{\sigma_{n-1}r^{n-1}}\frac{d}{dr}\int_{B(x,r)}\Delta u(t,y)\,dy \\
+ &= -\frac{n-1}{r}M_r(t,r)
+    + \frac{1}{\sigma_{n-1}r^{n-1}}\int_{\partial B(x,r)} \Delta u(t,y)\,dS_y.
+\end{align*}
+利用方程 $\Delta u = a^{-2}u_{tt}$，右端第二项正好等于 $a^{-2}M_{tt}$。于是无论 $u$ 本身是否径向对称，它的球面平均 $M(t,r)$ 永远满足\textbf{Euler--Poisson--Darboux 方程}：
+\begin{equation}\label{eq:ch10-epd}
+ M_{tt} = a^2\left(M_{rr} + \frac{n-1}{r}M_r\right),
+ \qquad M(0,r)=0,\quad M_t(0,r)=H(r).
+\end{equation}
+系数 $\frac{n-1}{r}$ 正是第三回求出的径向拉普拉斯算子 $\Delta[V(|y|)]=\sum_{i=1}^n\bigl[V''\frac{y_i^2}{r^2}+V'(\frac{1}{r}-\frac{y_i^2}{r^3})\bigr]=V''+\frac{n-1}{r}V'$ 的熟悉面孔。\textbf{做完球面平均之后，我们其实并没有降维}——方程 \eqref{eq:ch10-epd} 本质上依然是 $n$ 维波动方程，只不过把一般非径向的解化成了径向对称版本！
+
+\section{三维 Kirchhoff 公式与二维 Hadamard 降维法}
+
+式 \eqref{eq:ch10-epd} 只比一维自由波多出一个一阶项 $\frac{n-1}{r}M_r$。在三维情形下，把它改写成全导数 $M_{rr}+\frac{2}{r}M_r=\frac{1}{r^2}\partial_r(r^2 M_r)$ 便隐约透出乘上半径幂次的线索。能否乘上 $N(t,r)=r^\alpha M(t,r)$ 把一阶项消掉？在三维可取 $\alpha=1$。先保留一般的 $n$ 与 $\alpha$，便能看出高维公式还剩哪些项。
+
+展开 $N_r=\alpha r^{\alpha-1}M+r^\alpha M_r$ 与 $N_{rr}=\alpha(\alpha-1)r^{\alpha-2}M+2\alpha r^{\alpha-1}M_r+r^\alpha M_{rr}$。代入 $N_{tt}=r^\alpha M_{tt}$ 消去 $M_{rr}$，并用 $r^\alpha M_r = N_r - \alpha N/r$ 整理，便得
+\begin{equation}\label{eq:ch10-N-eq}
+ N_{tt} - a^2 N_{rr}
+ = a^2\left(\frac{n-1-2\alpha}{r}N_r + \frac{\alpha(\alpha+2-n)}{r^2}N\right).
+\end{equation}
+要使零阶奇异项 $\frac{\alpha(\alpha+2-n)}{r^2}N$ 消失，有两个根：$\alpha=0$（退回原方程，平凡）以及在 $n\ge 3$ 时的非平凡根 $\alpha = n-2$。令人惊喜的是，当 $n=3$、$\alpha=1$ 时，一阶项的系数 $n-1-2\alpha$ 也\textbf{同时为零}！（也可直接心算验证 $(rM)_{rr}=rM_{rr}+2M_r$。这一变换把径向问题化为已知的一维方程。）
+
+于是三维中 $N(t,r)=rM(t,r)$ 精确满足一维半直线固定端波动方程：
+\[
+ N_{tt} - a^2 N_{rr} = 0 \quad (r>0), \qquad
+ N(t,0)=0,\quad N(0,r)=0,\quad N_t(0,r)=rH(r).
+\]
+把球面平均 $H(r)$ 自然地按偶函数延拓到 $r<0$，则初速度 $rH(r)$ 自动成为奇函数！套用本回前面的一维半直线固定端反射公式（奇性允许把全部 $r\ge 0$ 的积分限统一写成下限 $|r-at|$、上限 $r+at$）。因为最终我们要固定 $t>0$ 令 $r\downarrow 0$ 还原球心值，必然落入反射后的区域 $0<r<at$——这也解释了先讨论半直线反射公式的用意！在 $0<r<at$ 上，
+\[
+ N(t,r) = \frac{1}{2a}\int_{at-r}^{at+r} \lambda H(\lambda)\,d\lambda.
+\]
+两边除以 $r$ 并令 $r\downarrow 0$：区间长度 $2r$ 与中心被积值 $at\,H(at)$ 配合系数 $\frac{1}{2a}$ 恰好留下 $t\,H(at)$，因此三维初速度传播算子极其简洁：
+\[
+ \bigl(S_3(t)h\bigr)(x) = \lim_{r\downarrow 0}\frac{N(t,r)}{r}
+ = t\,H(at;x)
+ = \frac{t}{4\pi(at)^2}\int_{\partial B(x,at)} h(y)\,dS_y.
+\]
+
+记 $\langle q\rangle_{x,R} := \frac{1}{\sigma_{n-1}R^{n-1}}\int_{\partial B(x,R)} q(y)\,dS_y$ 为函数 $q$ 在球面 $\partial B(x,R)$ 上的平均值（即前面记号 $H(r;x)=\langle h\rangle_{x,r}$）。代入杜阿梅尔公式 \eqref{eq:ch09-duhamel}，便得三维波动方程的 \textbf{Kirchhoff 公式}：
+\begin{courseboard}
+\begin{theorem}[三维 Kirchhoff 公式]
+设 $g\in C^3(\R^3)$、$h\in C^2(\R^3)$、$f\in C^2([0,\infty)\times\R^3)$，则三维初值问题 $u_{tt}-a^2\Delta u=f$，$u(0,\cdot)=g$，$u_t(0,\cdot)=h$ 的解为
+\[
+ u(t,x)
+ = \partial_t\bigl(t\langle g\rangle_{x,at}\bigr)
+   + t\langle h\rangle_{x,at}
+   + \int_0^t (t-s)\langle f(s,\cdot)\rangle_{x,a(t-s)}\,ds.
+\]
+把第一项换回单位球面参数 $y=x+at\theta$ 求导展开，在无外力（$f\equiv 0$）时等价地写作
+\[
+ u(t,x) = \bigl\langle g(y) + (y-x)\cdot\nabla g(y) + t h(y)\bigr\rangle_{x,at}.
+\]
+\end{theorem}
+\end{courseboard}
+
+第一，写非齐次源项的球面积分时，被积函数必须是 $f(s,y)$（$y$ 遍历球面 $\partial B(x,a(t-s))$，面积元 $dS_y$），切不可随手写成 $f(s,x)$ 而丢掉整个球面上的变化；第二，初位移项经对移动半径求导后出现径向导数 $(y-x)\cdot\nabla g(y)$，说明三维波不仅读取球面上的位移数值，还读取它的法向变化率。定理中 $g\in C^3$、$h\in C^2$ 足以保证显式公式可再逐点求两次导数；这是直接验证的充分条件。
+
+\subsection{二维的圆盘核来自三维球面投影：Hadamard 降维法}
+
+既然已经拿到三维公式，可以利用平移不变性从三维公式导出二维公式：把二维数据沿第三个空间坐标 $y_3$ 保持不变地拉成三维圆柱数据，例如 $\widetilde{h}(y_1,y_2,y_3)=h(y_1,y_2)$。由三维 Kirchhoff 公式的平移不变性可知，所得三维解 $\widetilde{u}(t,x_1,x_2,x_3)$ 与 $x_3$ 无关，于是 $\partial_{x_3}^2\widetilde{u}\equiv 0$，三维拉普拉斯算子自动退回二维拉普拉斯算子。这一巧思称为\textbf{降维法（Method of Descent）}。
+
+令 $R=at$，观察点取 $(x,0)=(x_1,x_2,0)$。三维球面 $\partial B_3((x,0),R)$ 向 $(y_1,y_2)$ 平面垂直投影，覆盖整张二维闭圆盘 $\overline{B}_2(x,R)$。圆盘内每个点 $y$ 的上方和下方各对应一个半球面点 $y_3=\pm\sqrt{R^2-|y-x|^2}$，两者的面积元完全相同：
+\[
+ dS = \sqrt{1+|\nabla y_3|^2}\,dy
+    = \frac{R}{\sqrt{R^2-|y-x|^2}}\,dy.
+\]
+
+\begin{center}
+\begin{tikzpicture}[scale=.78]
+ \draw[thick] (0,0) circle (2);
+ \draw[thin] (0,0) ellipse (2 and .44);
+ \draw[->] (-2.5,0)--(2.85,0) node[right] {$y_1$};
+ \draw[->] (0,-2.35)--(0,2.45) node[above] {$y_3$};
+ \draw[dashed] (1.15,-1.64)--(1.15,1.64);
+ \fill (1.15,1.64) circle (.05);
+ \fill (1.15,-1.64) circle (.05);
+ \fill (1.15,0) circle (.06);
+ \draw[thin] (1.15,0)--(1.52,-.72); \node[below right,inner sep=1pt] at (1.52,-.72) {$y$};
+ \fill (0,0) circle (.045); \draw[thin] (0,0)--(-.46,-.78); \node[below left,inner sep=1pt] at (-.46,-.78) {$x$};
+\end{tikzpicture}
+\end{center}
+
+把上、下半球的两份贡献相加（除以 $4\pi R^2$ 再乘 $t$，由 $2t\cdot R/(4\pi R^2) = 1/(2\pi a)$；由于延拓后的 $\tilde g$ 与 $y_3$ 无关，三维径向导数 $(y-x)\cdot\nabla\tilde g$ 也恰好退化为二维内积 $(y'-x')\cdot\nabla g$），立得二维初速度传播算子与无外力\textbf{Poisson 公式}：
+\begin{align*}
+ \bigl(S_2(t)h\bigr)(x)
+ &= \frac{1}{2\pi a}\int_{B(x,at)}
+    \frac{h(y)}{\sqrt{a^2t^2-|y-x|^2}}\,dy, \\
+ u(t,x)
+ &= \frac{1}{2\pi a t}\int_{B(x,at)}
+    \frac{g(y)+(y-x)\cdot\nabla g(y)+t h(y)}{\sqrt{a^2t^2-|y-x|^2}}\,dy.
+\end{align*}
+虽然分母在圆盘边缘有平方根奇性，但沿径向积分为可积奇点。带外力项时再对时间 $s$ 叠加，显式写作
+\[
+ \int_0^t \bigl(S_2(t-s)f(s,\cdot)\bigr)(x)\,ds
+ = \frac{1}{2\pi a}\int_0^t\!\!\int_{B(x,a(t-s))}
+   \frac{f(s,y)}{\sqrt{a^2(t-s)^2-|y-x|^2}}\,dy\,ds.
+\]
+对比三维与二维公式，解的依赖域随维数而异：三维波在时刻 $t$ 只读取\textbf{球面} $\partial B(x,at)$，二维波却读取整个\textbf{实心圆盘} $B(x,at)$。
+
+\begin{classroomqa}[为什么二维核在波前边缘发散，又为什么留下绵长余波？]
+二维核的权重因子 $(a^2t^2-|y-x|^2)^{-1/2}$ 来自三维球面向赤道平面的垂直投影雅可比：在球面赤道附近（即投影圆盘的边缘 $|y-x|\to at$），球面几乎垂直于底面，单位圆盘面积上方堆积了极大一片球面面积，因此波前边缘权重最高（但沿径向仍可积）；而圆盘内部对应南北极附近的平缓投影，来自高处球壳的信号晚于赤道波前抵达观察点，从而在波前扫过后留下一条绵长衰减的余波尾巴。
+\end{classroomqa}
+
+\begin{supplement}[精选例题：同一球形初速度脉冲，三维与二维在原点留下什么？]
+设波速 $a=1$，初位移 $g\equiv 0$，初速度为径向单位阶跃脉冲 $h(y)=\ind_{B_R(0)}(y)$（半径 $R>0$ 的球/圆盘内初速度为 $1$，外部为 $0$）。分别计算三维与二维情形下原点 $x=0$ 处的响应 $u_3(t,0)$ 与 $u_2(t,0)$（$t>0$），并比较 $t>R$ 时的命运。
+
+\medskip\noindent\textbf{解}\quad
+\textbf{三维情形}：直接套用 $u_3(t,0)=t\langle h\rangle_{0,t}$。球面 $\partial B(0,t)$ 落在球 $B_R(0)$ 内部当且仅当 $t<R$，因此
+\[
+ u_3(t,0) = \begin{cases} t, & 0<t<R, \\ 0, & t>R. \end{cases}
+\]
+在波面 $t=R$，这个阶跃数据没有连续迹；作为 $L^2$ 初值，它也不决定该单点的位移代表值。上式可在 $t\ne R$ 处以光滑径向逼近理解：当球面距跃变球面有正距离时，近似初速度在整张积分球面上的值趋于同一常数。
+
+\textbf{二维情形}：用极坐标把圆盘公式算穿，积分半径上限为 $\min(t,R)$：
+\[
+ u_2(t,0)
+ = \frac{1}{2\pi}\int_0^{\min(t,R)}\frac{2\pi r\,dr}{\sqrt{t^2-r^2}}
+ = \Bigl[-\sqrt{t^2-r^2}\Bigr]_0^{\min(t,R)}
+ = \begin{cases}
+    t, & 0<t\le R, \\
+    t - \sqrt{t^2-R^2}, & t>R.
+   \end{cases}
+\]
+在 $0<t<R$ 时两者完全一样；但一旦 $t>R$，二维原点不再归零，而是留下绵长不绝的正余波：
+\[
+ u_2(t,0) = \frac{R^2}{t+\sqrt{t^2-R^2}} \sim \frac{R^2}{2t} \qquad (t\to\infty).
+\]
+（圆盘上初速度的总质量为 $m=\pi R^2$，给出 $t\,u_2(t,0)\to m/(2\pi)$——这正是下回一般二维后效渐近律的精确特例！）
+\end{supplement}
+
+\section{任意高维的奇偶维递推公式}
+
+对于一般维数 $n\ge 3$，在式 \eqref{eq:ch10-N-eq} 中取 $\alpha=n-2$（令 $N=r^{n-2}M$），零阶项消失，留下
+\[
+ N_{tt} = a^2 L_{3-n} N,
+ \qquad L_b := \partial_r^2 + \frac{b}{r}\partial_r.
+\]
+当 $n=3$ 时 $3-n=0$，恰好退化为一维自由波；当 $n>3$ 时下标 $3-n$ 是负数。有没有一个微分算子，每作用一次就把下标 $b$ 往上抬高 $2$？注意到球面平均 $M(t,r)$ 关于 $r$ 为偶函数，天然是半径平方 $s=r^2$ 的函数，而对 $s=r^2$ 求导正是 $\frac{d}{ds}=\frac{1}{2r}\partial_r$。由此引入算子 $D := \frac{1}{r}\partial_r$，它满足如下的\textbf{交换关系}：
+\[
+ L_b D = D L_{b-2}.
+\]
+对任意光滑函数 $v(r)$ 直接展开两边即可验算，结果同为
+\[
+ \frac{1}{r}v''' + \frac{b-2}{r^2}v'' + \frac{2-b}{r^3}v'.
+\]
+
+\begin{classroomqa}[径向算子 $D=r^{-1}\partial_r$ 的选择]
+站在结果反推，$D$ 的机制非常透明：只要右侧方程的下标已知，作用一次 $D$ 就把下标精准升高 $2$。因此当且仅当维数是奇数 $n=2k+1$（$k\ge 1$）时，初始下标 $3-n=2-2k$ 经过恰好 $k-1$ 次抬升就能精准归零；若维数是偶数，每次加 $2$ 永远跳过 $0$，因此这条递推在奇数维恰好抵达一维自由波；偶数维可以改从高一维的奇数维公式作投影。
+\end{classroomqa}
+
+于是对奇数维 $n=2k+1\ge 3$，定义
+\[
+ V(t,r) := D^{k-1}\bigl(r^{n-2}M(t,r)\bigr),
+ \qquad
+ J(r) := D^{k-1}\bigl(r^{n-2}H(r)\bigr).
+\]
+由交换关系立即得 $V_{tt}=a^2 V_{rr}$、$V(0,r)=0$ 与 $V_t(0,r)=J(r)$。还需要确认边界条件 $V(t,0)=0$ 以及如何从 $V$ 还原 $u(t,x)=M(t,0)$。
+
+用乘积法则递推：每当 $D=\frac{1}{r}\partial_r$ 作用到 $r^p\partial_r^j M$ 上，便产生 $p r^{p-2}\partial_r^j M + r^{p-1}\partial_r^{j+1} M$。从 $r^{2k-1}M$ 出发作用 $k-1$ 次后，对 $M$ 每多求一次导，$r$ 的幂次也同步多留一次，于是存在常数 $b_{k,j}$ 使得
+\[
+ V(t,r) = \sum_{j=0}^{k-1} b_{k,j}\,r^{j+1}\partial_r^j M(t,r),
+ \qquad
+ \frac{V(t,r)}{r} = b_{k,0} M(t,r) + \sum_{j=1}^{k-1} b_{k,j}\,r^j\partial_r^j M(t,r).
+\]
+（例如五维 $n=5$、$k=2$ 时只做一次：$V=D(r^3 M)=3rM+r^2M_r$，除以 $r$ 令 $r\downarrow 0$ 留下 $3u(t,x)$。）在光滑性假设下，$\partial_r^j M$ 在原点附近有界，因此立即看到 $V(t,0)=0$ 且 $\lim_{r\downarrow 0} V(t,r)/r = b_{k,0}u(t,x)$。
+
+\begin{classroomqa}[常数 $b_{k,0}$ 是多少？双阶乘系数]
+常数 $b_{k,0}$ 仅来自“每次 $D$ 都打在 $r$ 的幂次上、从未对 $M$ 求导”那一条支路。该系数是双阶乘。$k\ge 2$ 时，从 $r^{2k-1}$ 起做 $k-1$ 次 $D=\frac{1}{r}\partial_r$，依次带下因子 $(2k-1),(2k-3),\dots,3$，最后留下 $r^1$；补上末尾的 $1$，正好是双阶乘
+\[
+ c_n := (n-2)!! = (n-2)(n-4)\cdots 3\cdot 1,
+\]
+故 $D^{k-1}(r^{n-2})=c_n r$，即 $b_{k,0}=c_n$。（进一步由 $M$ 关于 $r$ 为偶函数可知 $V(t,r)=c_n r u(t,x)+O(r^3)$，且 $J$ 自然延拓为奇函数。）
+\end{classroomqa}
+
+由半直线固定端公式，$\lim_{r\downarrow 0}V(t,r)/r = J(at)/a$，于是得到奇数维 $n=2k+1\ge 3$ 的初速度传播算子：
+\[
+ \bigl(S_n(t)h\bigr)(x)
+ = \frac{1}{a c_n}\left[\left(\frac{1}{r}\partial_r\right)^{k-1}\bigl(r^{n-2}\langle h\rangle_{x,r}\bigr)\right]_{r=at}.
+\]
+改用时间变量 $t$（利用 $r=at$ 从而 $\frac{1}{r}\partial_r = a^{-2}\frac{1}{t}\partial_t$），外部所有 $a$ 的幂次恰好全部抵消，写出极为匀称的\textbf{奇数维公式}（$n\ge 3$ 奇数）：
+\[
+ \bigl(S_n(t)h\bigr)(x)
+ = \frac{1}{(n-2)!!}\left(\frac{1}{t}\partial_t\right)^{(n-3)/2}
+   \bigl(t^{n-2}\langle h\rangle_{x,at}\bigr).
+\]
+
+对偶数维 $n=2k\ge 2$，沿第 $n+1$ 个坐标不变延伸，从上一奇数维 $n+1$ 维降维。记 $n+1$ 维单位球面投影到 $n$ 维单位球上的归一化权重平均算子为
+\begin{align*}
+ (P_{n,R}h)(x)
+ &:= \frac{2}{\sigma_n}\int_{|z|<1} \frac{h(x+Rz)}{\sqrt{1-|z|^2}}\,dz \\
+ &= \frac{2}{\sigma_n R^{n-1}}\int_{B(x,R)}\frac{h(y)}{\sqrt{R^2-|y-x|^2}}\,dy
+ \qquad (P_{n,R}1 = 1),
+\end{align*}
+把奇数维公式中的 $n$ 换成 $n+1$、球面平均换成投影平均 $P_{n,at}$，立即得到\textbf{偶数维公式}（$n\ge 2$ 偶数）：
+\[
+ \bigl(S_n(t)h\bigr)(x)
+ = \frac{1}{(n-1)!!}\left(\frac{1}{t}\partial_t\right)^{(n-2)/2}
+   \bigl(t^{n-1}(P_{n,at}h)(x)\bigr),
+\]
+代入杜阿梅尔原理 $u=\partial_t S_n(t)g + S_n(t)h$ 即得任意维一般齐次初值解。验算低维边界：$n=3$ 与 $n=2$ 时求导次数均为 $0$，分别准确还原前两节的 Kirchhoff 公式与 Poisson 公式。其一，高维公式中出现越来越多的时间（或径向）导数——这意味着\textbf{逐点意义下的高维正则性损失}（用显式公式逐点估计时，空间维数上升会带来更多数据导数；无外力有限能量解守恒的是 $\|u_t\|_2^2+a^2\|\nabla u\|_2^2$，单独的 $\|u(t)\|_2$ 一般随时间变化）；其二，从本回的傅里叶乘子 $\sin(at|\xi|)/(a|\xi|)$ 几乎无法直接反演出上述球面与圆盘公式——两套看似毫不相干的表达其实在描述同一个解，而不同维数的剧烈差异正是波动方程乃至整个偏微分方程最迷人的特征之一。奇数维 $n\ge3$ 的传播核支在球面，偶数维的传播核支在闭球，球内可有响应。某组具体数据的积分仍可能因抵消而为零。这个区别将引出下回的强 Huygens 原理与后效。
+
+全空间各维波动方程的显式公式至此尽数在握。下回我们将换上放之全维皆准的后向波锥能量估计，一举证出有限传播速度，辨明强 Huygens 原理的奇偶之别，并揭示为何波动方程中两类 $L^\infty$ 最大值估计同时失效。且看下回分解。
+
+\begin{furtherreading}
+L.\ C.\ Evans, \textit{Partial Differential Equations}（第二版，2010），§2.4.1（p.\ 67 起）与 §2.4.2（p.\ 80 起）。阅读时可先将初速度算子 $S(t)$ 单独抽出，再对照非齐次项如何逐时刻叠加。周蜀林《偏微分方程》（第一版，2005），§4.1.2（印刷第 153 页起）、§4.1.3（第 157 页起），分别给出全轴与半轴计算。
+
+L.\ C.\ Evans, \textit{Partial Differential Equations}（第二版，2010），§2.4.1（p.\ 67 起）。周蜀林《偏微分方程》（第一版，2005）§4.1.4（印刷第 162 页起）给出三维球面平均和二维降维，第 167 页可核对二维无外力公式的常数。系数可以从两个问题推导：为何 $D=r^{-1}\partial_r$ 每次把下标改变 $2$？为何这一递推遇到偶数维无法归零，而降维法可以接手？再用常数初速度 $h\equiv 1$（此时解恒为 $u(t,x)=t$）随时反验归一化常数！
+\end{furtherreading}
+
+\fi
+
+\BookReview{
+\ReviewSection{弦振动建模与 Duhamel 原理}
+\begin{itemize}
+ \item \textbf{建模与定解数据}：微元弦在小斜率 $\sin\theta\simeq\tan\theta=u_x$ 下得 $u_{tt}-a^2u_{xx}=0$（$a=\sqrt{T/\rho}$）；全空间 $Lu=u_{tt}-a^2\Delta u=f$ 需给初位移 $g$ 和初速度 $h$；在有界域还需给边界条件 $\alpha u+\beta\partial_\nu u=q$。
+\end{itemize}
+\begin{courserecap}[波动方程 Duhamel 原理]
+记 $S(t)q$ 为零初位移、初速度 $q$ 的自由波解（$S(0)=0,\,S'(0)=I$），则
+ \[
+  u(t)=\partial_t S(t)g + S(t)h + \int_0^t S(t-s)f(s,\cdot)\,ds.
+ \]
+\end{courserecap}
+频域中 $S(t)$ 是乘子 $\sin(a|\xi|t)/(a|\xi|)$，但固定 $t>0$ 时乘子不在 $L^1(\R^n)$ 中，不能直接绝对收敛反演求核。
+\ReviewSection{一维 d'Alembert 公式与半直线反射}
+\begin{itemize}
+ \item \textbf{一维 d'Alembert 公式}：算子分解 $(\partial_t-a\partial_x)(\partial_t+a\partial_x)$ 给出左右行波，$S(t)h(x)=\frac{1}{2a}\int_{x-at}^{x+at}h(y)\,dy$，位移读两脚点 $x\pm at$，速度读底边，外力积遍后向三角形。
+ \item \textbf{半直线反射与角点相容}：固定端 $u(t,0)=0$ 用奇延拓，$\widetilde{F}(z)=-\widetilde{G}(-z)$ 使波峰倒相反射；$0\le x<at$ 时 $u=\frac{1}{2}[g(x+at)-g(at-x)]+\frac{1}{2a}\int_{at-x}^{at+x}h$。边值 $u(t,0)=\varphi(t)$ 需核对三条 $C^2$ 相容条件：$g(0)=\varphi(0)$、$h(0)=\varphi'(0)$、$a^2g''(0)+f(0,0)=\varphi''(0)$。
+\end{itemize}
+
+\ReviewSection{球面平均、Kirchhoff 与 Poisson 公式}
+\begin{itemize}
+ \item \textbf{球面平均方程}：固定 $x$，球面平均 $M(t,r)=\langle u(t,\cdot)\rangle_{x,r}$ 经散度定理满足 Euler--Poisson--Darboux 方程 $M_{tt}=a^2(M_{rr}+\frac{n-1}{r}M_r)$，$M(t,0)=u(t,x)$。
+\end{itemize}
+\begin{courserecap}[三维 Kirchhoff 公式]
+$N=rM$ 消去一阶与零阶项，解半直线固定端波，$r\downarrow 0$ 得 $S_3(t)h=t\langle h\rangle_{x,at}$；无外力解为 $u(t,x)=\langle g(y)+(y-x)\cdot\nabla g(y)+t h(y)\rangle_{x,at}$。
+\end{courserecap}
+\ReviewSection{二维降维法与任意高维奇偶递推}
+\begin{itemize}
+ \item \textbf{二维降维法与 Poisson 公式}：沿 $y_3$ 不变延伸，上下两半球投影到圆盘 $B(x,at)$，面积元 $R\,dy/\sqrt{R^2-|y-x|^2}$，得 $S_2(t)h(x)=\frac{1}{2\pi a}\int_{B(x,at)}h(y)/\sqrt{a^2t^2-|y-x|^2}\,dy$。
+ \item \textbf{任意高维奇偶递推}：记 $L_b:=\partial_r^2+\frac{b}{r}\partial_r$，取 $N=r^{n-2}M$ 得 $N_{tt}=a^2 L_{3-n}N$，用交换关系 $L_b D=D L_{b-2}$（$D=r^{-1}\partial_r$）抬升下标：奇数维 $n\ge 3$ 经 $(n-3)/2$ 次归零，除以 $(n-2)!!\,r$ 所得解只用\textbf{球面}上的数据及其导数；偶数维从 $n+1$ 维降维，依赖\textbf{实心球}。
+\end{itemize}
+}

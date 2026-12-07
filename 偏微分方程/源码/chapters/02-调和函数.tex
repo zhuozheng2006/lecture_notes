@@ -1,0 +1,428 @@
+\chapter{凭均值调和自光滑\quad 运极值解析锁全空}
+
+\ifreviewonly\else
+
+\begin{coursemotivation}
+却说卷一输运方程中，信息严沿特征线单向流淌；自本回起开启卷二“椭圆清静”，步入一类气质截然相反的静态平衡二阶方程——\textbf{Laplace 方程} $\Delta u=0$。它不包含时间变量，刻画的是完全达到静态平衡的系统：无论是一张绷紧在铁丝框上的肥皂膜，还是随机游走从指定一段边界离开的概率，每一点的取值都与周围所有方向实时耦合。令人惊叹的是，这种全局平衡凝结在一条极其朴素的局部法则里——\textbf{每一点的值等于以它为中心、闭球含在区域内的球面平均值}。本回将看到，单靠这一条平均值性质，便能一口气推演出调和函数的无穷光滑性、Harnack 比较不等式、强极值原理、各阶内部导数估计与 Liouville 刚性定理！
+\end{coursemotivation}
+
+\section{调和方程的两个源头：肥皂膜变分与随机游走}
+
+为什么 Laplace 方程在数学与物理中无处不在？下面两个截然不同的模型殊途同归于 $\Delta u=0$——极小能量变分将导向第三回的能量法，随机游走平均则直接孕育出本回的平均值与极值原理。
+
+\paragraph{源头一：肥皂膜的极小面积与 Dirichlet 能量变分。}
+设 $\Omega\subset\R^2$ 是有界光滑区域，沿空间中一条由边界高度 $g:\partial\Omega\to\R$ 指定的闭铁丝框张起一张肥皂膜。若膜面可写为函数图像 $z=u(x)$，其总面积泛函为
+\[
+  J(u)=\int_\Omega \sqrt{1+|\nabla u|^2}\,dx.
+\]
+所有竞争膜面都必须挂在同一根边界铁丝上，记允许竞争类为 $M_g=\{v\in C^1(\overline\Omega):v|_{\partial\Omega}=g\}$（假设非空）。图像类中的 Plateau 问题研究是否存在 $u\in M_g$ 达到面积下确界 $J(u)=\inf_{v\in M_g}J(v)$（写下下确界后，证明极小元存在、唯一与光滑各自需要独立功夫）。
+
+当膜面坡度很缓（$|\nabla u|\ll 1$）时，利用展开 $\sqrt{1+s}=1+\frac{s}{2}+O(s^2)$ 并略去与 $u$ 无关的底面积常数 $|\Omega|$，保留关于斜率的最低次非恒定项，就得到著名的 \textbf{Dirichlet 能量泛函}：
+\[
+  E(u)=\frac12\int_\Omega |\nabla u|^2\,dx.
+\]
+如何把一个全局极小化问题翻译成逐点满足的偏微分方程？关键在于\textbf{保持边界不动地微扰膜面}！任取在边界为零的光滑测试函数 $\varphi\in C_c^\infty(\Omega)$（或 $\varphi\in C^1(\overline\Omega),\,\varphi|_{\partial\Omega}=0$），则单参数族 $u+\varepsilon\varphi$ 全部留在竞争类 $M_g$ 中。把能量直接展开成 $\varepsilon$ 的二次多项式：
+\[
+  E(u+\varepsilon\varphi)=E(u)+\varepsilon\int_\Omega \nabla u\cdot\nabla\varphi\,dx+\frac{\varepsilon^2}{2}\int_\Omega |\nabla\varphi|^2\,dx.
+\]
+如果 $u\in C^2(\Omega)\cap C^1(\overline\Omega)$ 使 $E$ 达到极小，那么无论 $\varepsilon$ 取正还是取负，一阶项都必须为零！借高维分部积分（$\divg(\varphi\nabla u)=\nabla\varphi\cdot\nabla u+\varphi\Delta u$，且边界项 $\int_{\partial\Omega}\varphi\,\partial_\nu u\,dS=0$）把导数全部搬到 $u$ 上：
+\[
+  0=\left.\frac{d}{d\varepsilon}E(u+\varepsilon\varphi)\right|_{\varepsilon=0}
+  =\int_\Omega \nabla u\cdot\nabla\varphi\,dx=-\int_\Omega (\Delta u)\varphi\,dx.
+\]
+因为这式对一切紧支光滑 $\varphi\in C_c^\infty(\Omega)$ 成立，连续函数 $\Delta u$ 必在 $\Omega$ 内处处为零（否则在某点严格为正或负，在该点保号小邻域放一个非负光滑小凸起 $\varphi$ 即得非零积分，矛盾）！
+
+\begin{supplement}[反过来检验 Dirichlet 能量的极小性]
+如果光滑函数 $u\in M_g$ 已经满足 $\Delta u=0$，那么对任意零边值扰动 $\varphi$，上面展开的一次项为零，立得
+\[
+  E(u+\varphi)-E(u)=\frac12\int_\Omega |\nabla\varphi|^2\,dx\ge 0,
+\]
+等号要求 $\nabla\varphi=0$，故 $\varphi$ 在每个连通分支上为常数。由零边值，该常数为零，因而 $u$ 是唯一极小元。
+\end{supplement}
+
+对原面积泛函 $J(u)$ 做同样的变分 $\left.\frac{d}{d\varepsilon}J(u+\varepsilon\varphi)\right|_{\varepsilon=0}=0$，则多出斜率分母，导出\textbf{极小曲面方程}：
+\[
+  \int_\Omega \frac{\nabla u\cdot\nabla\varphi}{\sqrt{1+|\nabla u|^2}}\,dx=0
+  \implies \nabla\cdot\!\left(\frac{\nabla u}{\sqrt{1+|\nabla u|^2}}\right)=0.
+\]
+展开外层散度可见二阶导数线性出现但系数依赖一阶梯度 $\nabla u$，正是第一回的\textbf{拟线性}方程。
+
+相关问题包括 Jesse Douglas 关于 Plateau 问题的奠基性工作，以及\textbf{整图 Bernstein 问题}：对定义在全空间 $\R^n$ 上的光滑极小图 $u:\R^n\to\R$，显然任意仿射函数 $a\cdot x+b$ 都是解；那么还有没有其他解？当 $n\le 7$ 时只能是仿射函数，而自 $n\ge 8$ 起存在非仿射的极小整图。（注意有界区域挂在弯曲铁丝框上的膜面当然没有这一刚性限制；此外给极小曲面添上时间演化便得到几何流等抛物、双曲型几何方程。）
+
+\paragraph{源头二：二维方格上的对称随机游走。}
+把目光转向概率论。设房间 $\Omega\subset\R^2$ 的边界 $\partial\Omega$ 上有一段房门 $D$，其余 $\partial\Omega\setminus D$ 为布满电网的墙壁。在间距为 $h$ 的方格网上，一个人（步长 $h\downarrow 0$ 时不妨想象成一只蚂蚁）每一步掷两枚公平硬币，以各 $1/4$ 的概率迈向东、西、南、北四个邻点；撞上带电的墙即被电死（收益 $0$），先走到门 $D$ 则顺利逃脱（收益 $1$）。记从格点 $(x,y)$ 出发逃脱的概率为 $p_h(x,y)$。按第一步的四种互斥去向用全概率公式条件化，内点必然满足\textbf{离散均值方程}：
+\[
+  p_h(x,y)=\frac14\bigl[p_h(x+h,y)+p_h(x-h,y)+p_h(x,y+h)+p_h(x,y-h)\bigr].
+\]
+移项并两边除以 $h^2$，正好拼出两个坐标方向的二阶中心差分之和为零：
+\[
+  \frac{p_h(x+h,y)-2p_h(x,y)+p_h(x-h,y)}{h^2}
+  +\frac{p_h(x,y+h)-2p_h(x,y)+p_h(x,y-h)}{h^2}=0.
+\]
+把光滑候选函数 $p$ 代入差分算子，令 $h\downarrow 0$，两个中心二阶差分分别趋于 $p_{xx}$ 和 $p_{yy}$。由此读出候选极限方程 $\Delta p=0$，门上取边值 $1$、墙上取边值 $0$。（当然，严格证明离散解向连续解的收敛需要额外分析，且门与墙交界处数据有跳跃，与后文连续边值定理略有区分。）
+
+\begin{center}
+\begin{tikzpicture}[scale=.76,>=Stealth]
+\draw[rounded corners=10pt,thick] (2.15,-1.6)--(-2.3,-1.6)--(-2.3,1.6)--(2.15,1.6)--(2.15,.5);
+\draw[thick] (2.15,-1.6)--(2.15,-.5);
+\draw[dashed,thick,accentblue] (2.15,-.5)--(2.15,.5) node[midway,right] {$D$（门，值 $1$）};
+\fill[accentblue] (0,0) circle (2pt);
+\foreach \x/\y in {1/0,-1/0,0/1,0/-1}{\draw[->,accentblue,semithick] (0,0)--(\x,\y);}
+\node at (-1.55,.95) {$\Omega$};
+\node at (-0.95,-1.95) {$\partial\Omega\setminus D$（墙，值 $0$）};
+\end{tikzpicture}
+\end{center}
+
+\paragraph{边界条件类型与调和函数基础例子。}
+记 $\nu$ 为区域 $\partial\Omega$ 上的单位外法向量（在一维区间 $[0,L]$ 上，左端外法向导数为 $-u'(0)$，右端为 $+u'(L)$）。椭圆边值问题的常见边界条件，恰可与一维常微分方程在 $[0,L]$ 上的边值条件一一对照：指定函数值 $u=g$（类比 $u(0)=u(L)=0$）称为 \textbf{Dirichlet 条件}；指定外法向导数 $\partial_\nu u=g$（类比 $u'(0)=u'(L)=0$）称为 \textbf{Neumann 条件}；在同一个边界点上指定线性组合 $\partial_\nu u+a(x)u=g$ 称为 \textbf{Robin 条件}；若在边界不同部分分别给函数值与法向导数（类比 $u'(0)=0,u(L)=0$），则称\textbf{混合边界条件}。文献中 $\Delta u=f$ 与 $-\Delta u=f$ 均称为 \textbf{Poisson 方程}，使用时务必连同右端符号一起核对。
+
+\begin{courseconcept}
+\begin{definition}[调和函数]
+设 $\Omega\subset\R^n$ 为开集。称函数 $u\in C^2(\Omega)$ 为\textbf{调和函数}（harmonic function），如果在 $\Omega$ 中处处满足 $\Delta u=0$。
+\end{definition}
+\end{courseconcept}
+
+直接求二阶偏导即知常数函数、仿射函数以及 $x_1^2-x_2^2$ 均调和。在二维中，复分析提供了取之不尽的调和函数宝库：若 $F(x+iy)=u(x,y)+iv(x,y)$ 全纯，由 Cauchy--Riemann 方程 $u_x=v_y,u_y=-v_x$ 交叉求导立刻得 $\Delta u=\Delta v=0$。例如 $F(z)=z^k$ 给出任意次数的齐次调和多项式，$F(z)=e^z$ 给出 $e^x\cos y$ 与 $e^x\sin y$。要在高维 $\R^n$（$n\ge 2$）造例，只需直接沿用二维调和函数 $u(x_1,x_2)$ 并令它与其余坐标无关，新增变量的二阶偏导全为零。
+
+\section{球面与球体平均值公式及其逆命题}
+
+随机游走的离散式提示了连续情形的猜想：调和函数在每一点的值，似乎就是周围各点值的平均。\textbf{平均值公式之于调和函数，正如 Cauchy 积分公式之于复分析中的全纯函数}——后续的光滑性、Harnack 不等式、强极值原理、内部导数估计、Liouville 定理乃至实解析性，几乎全部从这一条公式生长出来。全书记单位球体积 $\alpha_n=|B_1(0)|$、单位球面面积 $\sigma_{n-1}=|\partial B_1(0)|=n\alpha_n$，并以 $\langle u\rangle_{\partial B_r(x)}$ 与 $\langle u\rangle_{B_r(x)}$ 分别记函数 $u$ 在球面 $\partial B_r(x)$ 与球体 $B_r(x)$ 上的平均值。
+
+\begin{courseboard}
+\begin{theorem}[调和函数的球面与球体平均值公式]\label{thm:mvp}
+若 $u$ 在开集 $\Omega\subset\R^n$ 中调和，则对任意满足 $\overline{B_r(x)}\subset\Omega$ 的闭球，恒有
+\begin{equation}\label{eq:mvp}
+  u(x)=\frac{1}{\sigma_{n-1}r^{n-1}}\int_{\partial B_r(x)}u(y)\,dS_y
+      =\frac{1}{\alpha_n r^n}\int_{B_r(x)}u(y)\,dy.
+\end{equation}
+\end{theorem}
+\end{courseboard}
+
+（二维圆周情形恰与复分析的 Cauchy 积分公式遥相呼应：取 $\zeta=z+re^{i\theta}$，全纯函数立刻满足 $F(z)=\frac{1}{2\pi}\int_0^{2\pi}F(z+re^{i\theta})\,d\theta$，取实部即得圆周均值。）
+
+\begin{proof}
+固定中心 $x\in\Omega$。为了让移动的积分球面 $\partial B_r(x)$ 变成固定区域以便对半径 $r$ 求导，作缩放换元 $y=x+rz$ 将球面拉回到单位球面 $\partial B_1(0)$：
+\[
+  M(r):=\langle u\rangle_{\partial B_r(x)}=\frac{1}{\sigma_{n-1}}\int_{\partial B_1(0)}u(x+rz)\,dS_z.
+\]
+对 $r>0$ 求导，链式法则使被积函数变为 $\nabla u(x+rz)\cdot z$。在单位球面 $\partial B_1(0)$ 上，位置向量 $z$ \textbf{恰好就是单位外法向量 $\nu(z)$}。多元微积分里的 Green、Gauss、散度与 Stokes 定理本质上是同一回事，比如 $\int_\Omega\divg F = \int_\Omega(\divg F)\cdot 1$ 作一次分部积分，导数打在常数 $1$ 上归零，只剩边界通量 $\int_{\partial\Omega}F\cdot\nu$（相关高维积分恒等式亦可查阅 Evans 书末附录 C）。于是对向量场 $z\mapsto\nabla u(x+rz)$ 施用散度定理：
+\begin{align*}
+  M'(r)
+  &= \frac{1}{\sigma_{n-1}}\int_{\partial B_1}\nabla u(x+rz)\cdot z\,dS_z \\
+  &= \frac{1}{\sigma_{n-1}}\int_{B_1}\divg_z\bigl(\nabla u(x+rz)\bigr)\,dz
+   = \frac{r}{\sigma_{n-1}}\int_{B_1}\Delta u(x+rz)\,dz = 0.
+\end{align*}
+（留意链式法则的系数：先取好原变量梯度 $\nabla u$ 再代入 $x+rz$，随后对 $z$ 取散度只带出一个因子 $r$；而球面积分缩放产生的 $r^{n-1}$ 早已和平均值分母约掉。）于是 $M(r)$ 与 $r$ 无关，令 $r\downarrow 0$ 由连续性得 $M(r)=\lim_{r\downarrow 0}M(r)=u(x)$，证毕球面平均。
+
+再把各层同心球面沿半径从 $0$ 积到 $r$：
+\[
+  \int_{B_r(x)}u(y)\,dy=\int_0^r\left(\int_{\partial B_s(x)}u(y)\,dS_y\right)ds
+  =\int_0^r \sigma_{n-1}s^{n-1}u(x)\,ds=\alpha_n r^n u(x),
+\]
+两边同除以球体积 $\alpha_n r^n$ 即得球体平均值公式。
+\end{proof}
+
+\paragraph{逆命题（$C^2$ 情形与两种平均的等价性）。}
+反过来，如果 $u\in C^2(\Omega)$ 满足每个内含球面的平均值等于中心值，那么 $M'(r)\equiv 0$，由上面同一计算得 $\int_{B_r(x)}\Delta u(y)\,dy=0$ 对一切内含小球成立。用反证法：若某点 $\Delta u(x_0)\ne 0$，由 $\Delta u$ 连续它在充分小球 $B_r(x_0)$ 上严格保号，积分不可能为零，矛盾！（等价地，除以体积 $\alpha_n r^n$ 并令 $r\downarrow 0$ 亦立得 $\Delta u(x_0)=0$。）
+
+\begin{supplement}[只知道球体平均时，能否还原球面平均？]
+如果已知条件给的是每个内含球的\emph{球体平均}等于中心值，只需对连续函数 $u$ 把 $\int_{B_r(x)}u(y)\,dy=\alpha_n r^n u(x)$ 按球壳分解为 $\int_0^r\bigl(\int_{\partial B_s(x)}u\,dS\bigr)ds=\alpha_n r^n u(x)$，再对 $r$ 求导！因为 $u$ 连续，左端导数正是 $\int_{\partial B_r(x)}u\,dS$，右端导数为 $n\alpha_n r^{n-1}u(x)=\sigma_{n-1}r^{n-1}u(x)$。因此在\textbf{连续函数类}中，球面平均性质与球体平均性质完全等价！
+\end{supplement}
+
+\section{磨光正则化：连续与平均值推出无穷光滑}
+
+刚才的逆命题假定了 $u\in C^2(\Omega)$，因为我们需要对 $M(r)$ 里面的 $u$ 求导。如果事先只知道 $u\in C(\Omega)$ 连续、连一阶导数是否存在都不知道，却处处满足球面平均值性质，结果会怎样？答案令人震撼：\textbf{$u$ 自动无穷次可微且调和！} 这正是第一回预告过的“从弱信息中完全找回高阶正则性”的第一个经典范例！
+
+证明的核心工具是\textbf{径向光滑磨光核}——我们既希望它把任意连续（甚至局部可积）函数磨成 $C^\infty$ 光滑函数，又希望它按球面径向加权，从而在调和平均值函数上“丝毫不改变原函数”。定义标准径向磨光核：
+\[
+  \eta(z)=\begin{cases}A\exp\bigl(-1/(1-|z|^2)\bigr), & |z|<1,\\ 0, & |z|\ge 1,\end{cases}
+  \qquad \eta_\varepsilon(z)=\varepsilon^{-n}\eta(z/\varepsilon),
+\]
+其中正常数 $A$ 选定使 $\int_{\R^n}\eta(z)\,dz=1$。于是 $\eta_\varepsilon\in C_c^\infty(\R^n)$ 支集落在闭球 $\overline{B_\varepsilon(0)}$ 内、总质量恒为 $1$，且只依赖径向长度 $|z|$，不妨记 $\eta_\varepsilon(z)=h_\varepsilon(|z|)$。
+
+对一般的局部可积函数 $f\in L^1_{\mathrm{loc}}(\Omega)$，其磨光卷积 $f_\varepsilon=\eta_\varepsilon*f$ 在收缩内域 $\Omega_\varepsilon=\{x\in\Omega:\dist(x,\partial\Omega)>\varepsilon\}$ 上具备三条在分析中反复出场的通用性质：（1）$f_\varepsilon\in C^\infty(\Omega_\varepsilon)$；（2）$f_\varepsilon\to f$ 几乎处处成立（在紧含子域上还依 $L^1$ 收敛；若 $f\in L^1(\Omega)$，零延拓后可在全空间取 $L^1$ 极限）；（3）当 $f$ 连续时，$f_\varepsilon\to f$ 在 $\Omega$ 的每个紧子集上一致收敛。这套“先用磨光把粗糙函数变光滑 $\to$ 在光滑函数上证明性质 $\to$ 最后令 $\varepsilon\downarrow 0$ 取极限”的套路，可用于研究正则性与分布。若函数本身满足调和平均值性质，则在内域上已经等于每个径向磨光，不必再取极限。
+
+\begin{courseboard}
+\begin{theorem}[连续平均值函数必 \texorpdfstring{$C^\infty$}{无穷光滑} 且调和]
+设 $u\in C(\Omega)$ 满足：对任意 $\overline{B_r(x)}\subset\Omega$ 均有 $u(x)=\langle u\rangle_{\partial B_r(x)}$。则 $u\in C^\infty(\Omega)$，且 $u$ 在 $\Omega$ 中调和。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+对任意 $\varepsilon>0$，定义收缩内域 $\Omega_\varepsilon=\{x\in\Omega:\dist(x,\partial\Omega)>\varepsilon\}$（于是对 $x\in\Omega_\varepsilon$ 闭球 $\overline{B_\varepsilon(x)}$ 完全落在 $\Omega$ 内）。在 $\Omega_\varepsilon$ 上作卷积 $u_\varepsilon(x)=(\eta_\varepsilon*u)(x)=\int_{B_\varepsilon(x)}\eta_\varepsilon(x-y)u(y)\,dy$。
+
+\textbf{第一步：证明磨光不改变 $u$。} 对任意 $x\in\Omega_\varepsilon$，按同心球壳分层计算卷积，利用 $u$ 的球面平均值性质立得
+\begin{align*}
+  u_\varepsilon(x)
+  &=\int_0^\varepsilon h_\varepsilon(s)\left(\int_{\partial B_s(x)}u(y)\,dS_y\right)ds\\
+  &=u(x)\int_0^\varepsilon h_\varepsilon(s)\,\sigma_{n-1}s^{n-1}\,ds
+   =u(x)\int_{B_\varepsilon(0)}\eta_\varepsilon(z)\,dz=u(x).
+\end{align*}
+请细味这不可思议的一步：一般连续函数经磨光只是逼近原函数，而对满足球面平均值的连续函数，磨光之后竟然在内部\textbf{恒等于原函数本身}！
+
+\textbf{第二步：严格证明 $u_\varepsilon\in C^\infty(\Omega_\varepsilon)$。} 求导移入积分号需要什么条件？靠的是\textbf{控制收敛定理（DCT）}。固定任一内点 $x_0\in\Omega$，取 $\rho>0$ 使 $\overline{B_{2\rho}(x_0)}\subset\Omega$，再固定 $0<\varepsilon<\rho$。当 $x\in B_\rho(x_0)$ 时，$B_\varepsilon(x)\subset B_{2\rho}(x_0)$，故积分只在紧球 $B_{2\rho}(x_0)$ 上取值（完全绕开了 $u$ 在 $\partial\Omega$ 附近可能无界或不可积的麻烦！）。对任意多重指标 $\alpha$，考察 $D^\alpha\eta_\varepsilon(x-y)$ 的差商，由中值定理它被下一阶导数在紧集上的最大模乘以 $|u(y)|$ 控制，而在闭球 $\overline{B_{2\rho}(x_0)}$ 上连续函数 $|u(y)|$ 有界可积！由控制收敛定理反复把求导移入积分号，得
+\[
+  D^\alpha u(x)=D^\alpha u_\varepsilon(x)=\int_{B_{2\rho}(x_0)}D^\alpha\eta_\varepsilon(x-y)\,u(y)\,dy,\qquad x\in B_\rho(x_0).
+\]
+由于每个内点 $x_0$ 的邻域 $B_\rho(x_0)$ 上 $u$ 等于同一个 $C^\infty$ 函数 $u_\varepsilon$，故 $u\in C^\infty(\Omega)$。最后调用上一节的 $C^2$ 逆命题，即知 $\Delta u=0$。
+\end{proof}
+
+平均值性质本质上是一种强有力的\textbf{内部平滑效应}——哪怕你在边界上放一个极其粗糙、甚至有跳跃间断的数据（例如前面随机游走里门与墙交界处的示性函数），只要一踏进区域内部，调和函数便瞬间变得无穷光滑！
+
+\begin{supplement}[只有局部可积性时，平均性质该怎样表述？]
+$L^1_{\mathrm{loc}}$ 中相等几乎处处的函数表示同一个元素。改掉一个点的值就能破坏逐点的均值等式，直接把函数限制在一个指定球面上也没有唯一含义。可改用球体平均：若对几乎每个中心 $x$、几乎每个使 $\overline{B_r(x)}\subset\Omega$ 的半径 $r$，有
+\[
+  \int_{B_r(x)} u(y)\,dy=\alpha_n r^n u(x),
+\]
+则 $u$ 有一个光滑调和代表。事实上，固定这样的 $x$，左边对内部半径 $r$ 连续，故等式延至所有这些 $r$。两边对 $r$ 求导即得几乎每个半径上的球壳积分；乘径向磨光权后积分，得 $u=\eta_\varepsilon*u$ 在 $\Omega_\varepsilon$ 几乎处处成立。不同 $\varepsilon$ 所给的光滑函数在重叠处几乎处处相等，由连续性便处处相等。拼起来的光滑代表继承球体均值：固定半径，先在几乎每个中心成立，再对中心用连续性延拓。最后用上一节逆命题得到调和性。
+\end{supplement}
+
+\section{Harnack 不等式与强极值原理}
+
+球体平均值公式还能立刻导出两类截然不同、却同样犀利的比较定理：对于稳态温度或逃逸概率这样的\emph{非负}调和函数，均值法则迫使每一点的值“拖着邻域一起起伏”，不可能在内部紧集上出现悬殊的峰谷比——比较相套大小球的积分，便得到定量的 \textbf{Harnack 不等式}；而把“非负”换成“内部取到全域极值”，平均等式立刻把极值“传染”到整个连通分支，得到定性刚性的\textbf{强极值原理}。
+
+\begin{courseboard}
+\begin{theorem}[Harnack 不等式]\label{thm:harnack}
+设 $\Omega\subset\R^n$ 为开集，$K\subset\Omega$ 是非空紧致连通子集。则存在仅依赖于维数 $n$、$K$ 与 $\Omega$ 的正常数 $C=C(n,K,\Omega)>0$（与具体函数 $u$ 无关），使得对\emph{一切}在 $\Omega$ 上非负的调和函数 $u\ge 0$ 均成立
+\[
+  \sup_{x\in K}u(x)\le C\inf_{y\in K}u(y).
+\]
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+取距离 $d=\dist(K,\partial\Omega)>0$（全空间时任取有限正数 $d$），令半径 $r=d/4$。首先比较任意两个靠近的点 $x,y\in K$（满足 $|x-y|<r$）：由三角不等式，小球 $B_r(y)$ 完全落在大球 $B_{2r}(x)\subset\Omega$ 内部！
+\begin{center}
+\begin{tikzpicture}[scale=.74]
+\draw[thick,accentblue] (0,0) circle(2.1);
+\draw[thick,dashed,qabar] (.64,.28) circle(1.05);
+\fill[accentblue] (0,0) circle(2pt) node[below,black] {$x$};
+\fill[qabar] (.64,.28) circle(2pt) node[above right,black] {$y$};
+\draw (-1.86,.97)--(-2.65,1.28) node[left] {$B_{2r}(x)$};
+\draw (1.61,.69)--(2.75,1.14) node[right] {$B_r(y)$};
+\end{tikzpicture}
+\end{center}
+因 $u\ge 0$，大球上的积分必然不小于小球上的积分，球体均值立得
+\[
+  u(x)=\frac{1}{\alpha_n(2r)^n}\int_{B_{2r}(x)}u(z)\,dz
+  \ge \frac{1}{\alpha_n(2r)^n}\int_{B_r(y)}u(z)\,dz=2^{-n}u(y).
+\]
+交换 $x,y$ 亦得 $u(y)\ge 2^{-n}u(x)$。
+
+接下来从相邻两点推广到整个紧致连通集 $K$。用中心在 $K$、半径为 $r/4$ 的开球覆盖紧集 $K$，抽出有限子覆盖 $\{B_{r/4}(z_j)\}_{j=1}^N$。（注意：紧致连通集未必道路连通，因此不能想当然地沿一条路径走，而应直接用\textbf{有限球链}：定义等价关系“能用一串两两相交的覆盖球相连”，每个等价类的球并与 $K$ 的交构成 $K$ 的非空相对开集，由 $K$ 连通必仅有一个等价类！）在连接 $x\in K$ 与 $y\in K$ 的无重复球链中，相邻球心距离 $<r/2<r$，端点到各自球心距离 $<r/4<r$，链上至多经历 $N+1$ 次相邻跳步。逐跳迭代不等式，立得 $u(x)\le 2^{n(N+1)}u(y)$，取 $C=2^{n(N+1)}$ 即证！
+\end{proof}
+
+\begin{classroomqa}[Harnack 常数的依赖项与一般椭圆算子]
+从直觉上看，Harnack 不等式说的正是非负调和函数在内部紧集上不可能剧烈震荡——因为平均值性质绝不允许孤立的尖峰。定理中的常数 $C$ 是不是只由维数 $n$ 和边界距离 $d=\dist(K,\partial\Omega)$ 决定？估计须说明常数依赖哪些量。边界距离 $d$ 只决定了单步球的半径 $r=d/4$，却没有限制把 $K$ 盖满究竟需要\emph{多长的球链} $N$（若给定直径 $D=\diam K$，取两两相距至少 $r/4$ 的极大中心集，通过不相交 $r/8$-小球体积比知球数至多 $(1+8D/r)^n$；反过来，在无限长带域 $\R\times(-\pi/2,\pi/2)$ 上取正调和函数 $u(x,y)=e^x\cos y$，线段 $K_L=[0,L]\times\{0\}$ 到边界距离恒为 $\pi/2$，但 $\sup_{K_L}u/\inf_{K_L}u=e^L\to\infty$，可见常数必然依赖 $K$ 的延展尺度）。
+
+也不能省去“紧子集 $K\subset\Omega$”而直接取整个开域 $\Omega$：在单位球 $B_1(0)$ 上 $u(x)=1+x_1$ 处处严格为正且调和，但 $\inf_{B_1}u=0$，$\sup_{B_1}u=2$。若把常系数 $\Delta=\sum\partial_{ii}$ 换成一般变系数二阶椭圆算子 $\sum a_{ij}(x)\partial_{ij}$，圆球对称性彻底消失，Harnack 不等式在什么条件下依然成立？此非散度形式对应 Krylov--Safonov 理论，而系数写在散度内的方程则对应 De Giorgi--Nash--Moser 理论，两者均需明确一致椭圆性假设。
+\end{classroomqa}
+
+\begin{courseboard}
+\begin{theorem}[强极值原理与弱极值原理]\label{thm:max-prin}
+设 $\Omega\subset\R^n$ 为有界开集，$u\in C^2(\Omega)\cap C(\overline\Omega)$ 在 $\Omega$ 内调和。则：
+\begin{enumerate}
+  \item \textbf{弱极值原理：} $\max_{\overline\Omega}u=\max_{\partial\Omega}u$，且 $\min_{\overline\Omega}u=\min_{\partial\Omega}u$；
+  \item \textbf{强极值原理：} 若 $\Omega$ 连通且存在内点 $x_0\in\Omega$ 使 $u(x_0)=\max_{\overline\Omega}u$（或 $\min_{\overline\Omega}u$），则 $u$ 在 $\Omega$ 内恒为常数。
+\end{enumerate}
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+由闭包 $\overline\Omega$ 紧致及 $u$ 连续，最大值 $M=\max_{\overline\Omega}u$ 必能取到。考虑极大点集 $S=\{x\in\Omega:u(x)=M\}$。因 $u$ 连续，$S$ 在 $\Omega$ 内相对闭。另一方面，任取 $x\in S$ 及任意闭球 $\overline{B_r(x)}\subset\Omega$，由球体均值公式有
+\[
+  \int_{B_r(x)}\bigl(M-u(y)\bigr)\,dy=0.
+\]
+因为 $M-u\ge 0$ 且连续，若球内某点严格为正则其小邻域积分必严格为正，矛盾。故整个球 $B_r(x)\subset S$，即 $S$ 在 $\Omega$ 内又是开集。
+
+因此，在 $\Omega$ 的每一个与 $S$ 相交的连通分支 $\Omega_0$ 上，$u\equiv M$ 恒为常数。特别地，若 $\Omega$ 连通且 $S\ne\emptyset$，则 $u\equiv M$（强极值原理）。对于一般有界开集，若 $M$ 在某个连通分支 $\Omega_0$ 内取到，注意到 $\partial\Omega_0\subset\partial\Omega$（若存在 $\Omega$ 的内点属于 $\partial\Omega_0$，则该点的内含小球连通且与 $\Omega_0$ 相交，故必并入最大连通分支 $\Omega_0$，与该点在边界上矛盾），由 $u$ 连续到边界可知 $M$ 同样在 $\partial\Omega_0\subset\partial\Omega$ 上取到。对 $-u$ 施用同一结论即得最小值原理。
+\end{proof}
+
+极值原理立刻送出两条极其有力的推论：
+\begin{enumerate}
+  \item \textbf{有界域 Dirichlet 问题的唯一性：} 若 $u_1,u_2\in C^2(\Omega)\cap C(\overline\Omega)$ 同解 $-\Delta u=f$ 且同取边值 $u|_{\partial\Omega}=g$，则差函数 $w=u_1-u_2$ 调和且在 $\partial\Omega$ 上恒为零；由最大、最小值原理立得 $0\le w\le 0$，即 $u_1\equiv u_2$。（注意：此处甚至无需先为 $f,g$ 指定存在性所需的光滑度，只要假设两个同类经典解存在即必唯一。）
+  \item \textbf{严格正性：} 若 $\Omega$ 有界连通，$u\in C^2(\Omega)\cap C(\overline\Omega)$ 调和，边界值 $g\ge 0$ 且在边界某点严格大于零，则弱极小值原理先给出 $u\ge 0$；若内部某点取零，强极小值原理将迫使 $u\equiv 0$，与边界正点矛盾。故 $u>0$ 在 $\Omega$ 内部处处严格成立。
+\end{enumerate}
+
+\section{内部导数估计、Liouville 定理与调和函数的实解析性}
+
+前面用径向磨光虽已证明调和函数 $C^\infty$ 光滑，却依赖人为选定的磨光核 $\eta$，既无法读出导数随球半径 $r$ 的标度衰减率，也无法追踪高阶导数随阶数 $k$ 的增长阶——单靠定性光滑性，推不出全空间刚性（Liouville 定理）与本节稍后的实解析性。本节绕开磨光核，直接用球体均值与散度定理，以精确可控的常数仅靠球内 $L^1$ 积分锁死球心处\textbf{任意高阶导数}的大小。
+
+\begin{courseboard}
+\begin{theorem}[调和函数的内部导数估计]\label{thm:int-est}
+设 $u$ 在开集 $\Omega\subset\R^n$ 中调和，则对每个整数 $k\ge 0$，存在仅依赖维数 $n$ 与阶数 $k$ 的常数 $C_k$，使得对任意闭球 $\overline{B_r(x)}\subset\Omega$ 与任意 $|\alpha|=k$ 均成立
+\begin{equation}\label{eq:int-est}
+  |D^\alpha u(x)|\le \frac{C_k}{r^{n+k}}\int_{B_r(x)}|u(y)|\,dy.
+\end{equation}
+具体地，可取 $C_0=\dfrac{1}{\alpha_n}$，$C_1=\dfrac{n+1}{\alpha_n}$，以及对一切 $k\ge 1$ 取
+\begin{equation}\label{eq:Ck-exact}
+  C_k=\frac{(n+k)^{n+k}(n+1)^k}{\alpha_n(n+1)^{n+1}}.
+\end{equation}
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+$k=0$ 直接由球体均值公式取绝对值即得 $C_0=1/\alpha_n$。
+
+\textbf{一阶情形（$k=1$）：} 由前节已知 $u\in C^\infty$，故 $\partial_i u$ 本身也是调和函数！对任意中间半径 $0<s<r$，先对调和函数 $\partial_i u$ 应用球体均值，再对向量场 $u\,e_i$ 应用散度定理把导数甩到边界上：
+\[
+  \alpha_n s^n\,\partial_i u(x)=\int_{B_s(x)}\partial_i u(y)\,dy=\int_{\partial B_s(x)}u(y)\nu_i(y)\,dS_y.
+\]
+取绝对值并利用 $|\nu_i|\le 1$，得到 $\alpha_n s^n|\partial_i u(x)|\le \int_{\partial B_s(x)}|u|\,dS$。为了把球面积分换回更易迭代的球体积分，将不等式两边关于半径 $s$ 从 $0$ 积到 $r$：右端球壳积分恰好拼成 $\int_{B_r(x)}|u(y)|\,dy$，左端恰为 $\frac{\alpha_n r^{n+1}}{n+1}|\partial_i u(x)|$，移项即得 $C_1=(n+1)/\alpha_n$。
+
+\textbf{高阶归纳与半径优化（$k\ge 2$）：} 设 $k-1$ 阶估计对常数 $C_{k-1}$ 成立。对任意 $|\alpha|=k$，拆成 $\alpha=\beta+e_i$（$|\beta|=k-1$）。选定拆分比例 $t\in(0,1)$，在大球 $B_r(x)$ 中套入内球 $B_{tr}(x)$：先在 $B_{tr}(x)$ 上对调和函数 $D^\beta u$ 施用一阶估计；再对每个 $y\in B_{tr}(x)$，注意到球 $B_{(1-t)r}(y)$ 恰好完整落在 $B_r(x)$ 内部，对其施用 $k-1$ 阶估计并用 $\int_{B_{(1-t)r}(y)}|u|\le\int_{B_r(x)}|u|$ 统一放大：
+\begin{align*}
+  |D^\alpha u(x)|
+  &\le \frac{n+1}{\alpha_n (tr)^{n+1}}\int_{B_{tr}(x)}|D^\beta u(y)|\,dy\\
+  &\le \frac{n+1}{\alpha_n (tr)^{n+1}}\cdot \alpha_n (tr)^n\cdot \frac{C_{k-1}}{[(1-t)r]^{n+k-1}}\int_{B_r(x)}|u(z)|\,dz\\
+  &=\frac{(n+1)C_{k-1}}{t(1-t)^{n+k-1}\,r^{n+k}}\int_{B_r(x)}|u(z)|\,dz.
+\end{align*}
+
+\textbf{为什么不能每步偷懒取 $t=1/2$？} 如果只为了得到某个固定阶数 $k$ 的光滑性或有界性，取 $t=1/2$ 毫无问题；但如果我们企图用这组常数去证明 Taylor 级数收敛（实解析性），每步取 $t=1/2$ 会给出递推因子 $(n+1)2^{n+k}$，从 $2$ 乘到 $k$ 仅 $2$ 的指数就膨胀到 $\sum_{j=2}^k(n+j)\sim k^2/2$，这种 $A^{k^2}$ 级别的灾难性增长，连 Taylor 余项里的 $k!$ 也完全压不住。
+
+为了把分母做大、让常数尽可能小，我们对一元函数 $f(t)=t(1-t)^{n+k-1}$ 求极值：导数 $f'(t)=(1-t)^{n+k-2}[1-(n+k)t]$，唯一极大值点恰在
+\[
+  t=\frac{1}{n+k}.
+\]
+代入得 $t(1-t)^{n+k-1}=\dfrac{(n+k-1)^{n+k-1}}{(n+k)^{n+k}}$，于是取
+\[
+  C_k=(n+1)C_{k-1}\frac{(n+k)^{n+k}}{(n+k-1)^{n+k-1}}.
+\]
+妙极了——从 $k=2$ 起一路连乘，相邻两项的巨大幂次竟然像望远镜一样前后精准相消，一步收束成干净的闭式 \eqref{eq:Ck-exact}。（半径的选择有两种做法：周蜀林每步精准优化 $t=1/(n+k)$；Evans 书里则选取更简省的 $t\sim 1/k$，虽非最优却已完全足够压住解析性——真正决定成败的，是让拆分比例随阶数 $k$ 收缩，而绝不能死守常数 $1/2$。）
+\end{proof}
+
+当定义域是整个空间 $\R^n$ 时，半径 $r$ 可以任意放大，一阶估计瞬间催生出大尺度上的刚性结论——调和函数的 Liouville 定理（恰如复变函数里由 Cauchy 估计导出整函数的 Liouville 定理）。复杂的局部估计也可以给出极简的整体结论。对其他方程能否得到类似的整空间刚性，仍是有待研究的问题。
+
+\begin{courseboard}
+\begin{corollary}[调和函数的 Liouville 定理]
+若 $u$ 在整个 $\R^n$ 上调和且有界（$|u(x)|\le M$），则 $u$ 必为常数。
+\end{corollary}
+\end{courseboard}
+
+\begin{proof}
+对任意点 $x\in\R^n$ 与任意大半径 $r>0$，代入一阶估计得 $|\partial_i u(x)|\le \frac{n+1}{\alpha_n r^{n+1}}\cdot\alpha_n r^n M=\frac{(n+1)M}{r}$。令 $r\to\infty$ 即得 $\nabla u(x)=0$ 处处成立，故 $u$ 为常数。
+\end{proof}
+
+\begin{supplement}[精选例题：广义 Liouville 定理——多项式增长的整调和函数必为多项式]
+一阶估计压死了“有界”整调和函数；那如果允许整调和函数在无穷远处按多项式增长呢？高阶内部导数估计 \eqref{eq:int-est} 立刻给出同样漂亮的分类！
+
+\textbf{题目：} 设 $u$ 在整个 $\R^n$ 上调和，且存在非负整数 $m$ 与常数 $M>0$，使对一切 $x\in\R^n$ 满足 $|u(x)|\le M(1+|x|)^m$。证明：$u$ 必是次数不超过 $m$ 的调和多项式！
+
+\emph{思路与解答：} 多项式的核心特征是什么？只要把次数超过 $m$ 的所有 $(m+1)$ 阶偏导数全都压成零，函数就自动沦为次数 $\le m$ 的多项式！对任意固定点 $x\in\R^n$ 与任意大半径 $r>1$，在球 $B_r(x)$ 中所有点 $y$ 均满足 $|y|\le |x|+r$，从而 $|u(y)|\le M(1+|x|+r)^m$。对任意 $|\alpha|=m+1$ 套用定理 \ref{thm:int-est}：
+\[
+  |D^\alpha u(x)|\le \frac{C_{m+1}}{r^{n+m+1}}\int_{B_r(x)}M(1+|x|+r)^m\,dy
+  =\frac{C_{m+1}\alpha_n M}{r}\left(\frac{1+|x|+r}{r}\right)^m.
+\]
+固定 $x$ 令 $r\to\infty$：括号内趋于 $1$，而前面的 $1/r\to 0$，于是对一切 $|\alpha|=m+1$ 与一切 $x\in\R^n$ 均有 $D^\alpha u(x)\equiv 0$。由微积分 Taylor 公式（余项恒为零），$u$ 必是次数不超过 $m$ 的多项式。特别取 $m=0$ 回到标准 Liouville 定理，取 $m=1$ 则说明线性增长的整调和函数必为仿射函数 $a\cdot x+b$。
+
+更进一步，若整调和函数仅有下界，先减去这个下界，便得到非负整调和函数。即使对上界没有增长限制，仍能用证明 Harnack 不等式时的套球方法推出常值：对任意两点 $x,y\in\R^n$，取大半径 $R>|x-y|$，则 $B_R(y)\subset B_{R+|x-y|}(x)$，故
+\[
+  u(x)=\frac{1}{\alpha_n(R+|x-y|)^n}\int_{B_{R+|x-y|}(x)}u\ge \left(\frac{R}{R+|x-y|}\right)^n u(y)\xrightarrow{\,R\to\infty\,}u(y),
+\]
+对称互换即得 $u(x)=u(y)$。一题串联内部导数估计与 Harnack 比较，把整调和函数的刚性看得通透。
+\end{supplement}
+
+\subsection{调和函数的实解析性与频率单调性}
+
+光滑函数（$C^\infty$）在某点处虽然存在各阶导数，但它的 Taylor 级数未必收敛回函数本身（例如取 $v(0)=0$、$v(x)=e^{-1/x^2}$ 于 $x\ne0$，则 $v$ 在零点的各阶导数全为零）。要想断言在一点附近“仅靠所有阶导数就能完全重建函数”，必须证明 Taylor 余项 $R_N(x)$ 在 $N\to\infty$ 时趋于零——而这正是前面宁可放弃省事的 $t=1/2$（会招来 $A^{k^2}$ 灾难）、也要千方百计求出精确常数
+\[
+  C_k=\frac{(n+k)^{n+k}(n+1)^k}{\alpha_n(n+1)^{n+1}}
+\]
+的根本原因！
+
+\begin{courseboard}
+\begin{theorem}[调和函数的实解析性]\label{thm:harm-analytic}
+若 $u$ 在开集 $\Omega\subset\R^n$ 中调和，则对每一点 $x_0\in\Omega$，存在 $x_0$ 的一个开球邻域，使 $u$ 在该邻域内等于其在 $x_0$ 处的绝对收敛多重 Taylor 幂级数：
+\[
+  u(x)=\sum_{k=0}^\infty \sum_{|\beta|=k}\frac{D^\beta u(x_0)}{\beta!}(x-x_0)^\beta.
+\]
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+固定 $x_0\in\Omega$，取 $r>0$ 使 $\overline{B(x_0,2r)}\subset\Omega$（当 $\partial\Omega\ne\emptyset$ 时可取 $r=\dist(x_0,\partial\Omega)/4$）。任取位移 $h=x-x_0$ 满足 $|h|<r$，把多元函数限制到连接 $x_0$ 与 $x$ 的直线段上，定义一元光滑函数 $v(t)=u(x_0+th)$（$t\in[0,1]$）。沿直线的微分算子恰为 $h\cdot\nabla$，由多项式展开公式得
+\[
+  v^{(k)}(t)=(h\cdot\nabla)^k u(x_0+th)=\sum_{|\beta|=k}\frac{k!}{\beta!}h^\beta D^\beta u(x_0+th).
+\]
+对一元函数 $v(t)$ 在 $t=0$ 处作 $N-1$ 阶带拉格朗日余项的 Taylor 展开，并令 $t=1$，存在同一个中间点 $\theta\in(0,1)$（依赖 $x,N$），使多元 Taylor 余项写作
+\[
+  R_N(x)=\frac{v^{(N)}(\theta)}{N!}=\sum_{|\beta|=N}\frac{h^\beta}{\beta!}D^\beta u(x_0+\theta h).
+\]
+关键难点在于中间点 $z=x_0+\theta h$ 随 $x,N$ 漂移。幸运的是，由于 $|h|<r$，对每个这样的中间点 $z$ 都有 $B(z,r)\subset B(x_0,2r)$，因此全部积分都可以被同一个与 $z,N$ 无关的固定常量 $M:=\int_{B(x_0,2r)}|u(y)|\,dy$ 统一压住！
+\begin{center}
+\begin{tikzpicture}[scale=.78]
+ \draw[thick,accentblue] (0,0) circle(2.0);
+ \draw[dashed,gray] (0,0) circle(1.0);
+ \draw[thick,qabar] (.58,.24) circle(1.0);
+ \fill[accentblue] (0,0) circle(1.8pt) node[below left,black] {$x_0$};
+ \fill[qabar] (.58,.24) circle(1.8pt) node[above,black] {$z$};
+ \draw[thin] (0,0)--(.58,.24);
+ \node[right,accentblue] at (2.06,.35) {$B(x_0,2r)$};
+ \draw[qabar,thin] (1.35,-.40)--(2.18,-.88) node[right] {$B(z,r)$};
+\end{tikzpicture}
+\end{center}
+由本节定理 \ref{thm:int-est} 及 $|h^\beta|\le |h|^N$，再结合多项式恒等式 $(1+\cdots+1)^N=\sum_{|\beta|=N}\frac{N!}{\beta!}$ 给出的 $\sum_{|\beta|=N}\frac{1}{\beta!}=\frac{n^N}{N!}$，立得
+\[
+  |R_N(x)|\le \sum_{|\beta|=N}\frac{|h|^N}{\beta!}\frac{C_N}{r^{n+N}}M
+  =\frac{M}{r^n}\frac{C_N}{N!}\left(\frac{n|h|}{r}\right)^N.
+\]
+现在检验 $C_N/N!$ 的增长阶。利用 $(1+n/N)^N\le e^n$ 得 $(N+n)^{N+n}\le e^n N^N(N+n)^n\le \tilde A_n N^{N+n}$，配合 Stirling 渐近公式 $N!\sim\sqrt{2\pi N}(N/e)^N$，两个最凶猛的因子 $N^N$ 奇迹般地完全抵消，只剩温和的指数与多项式因子：存在仅依赖维数 $n$ 的常数 $A_n$，使
+\[
+  |R_N(x)|\le A_n\frac{M}{r^n}\,N^{n-1/2}\left(\frac{e(n+1)n|h|}{r}\right)^N.
+\]
+（关于常数的记法：证明里常通篇沿用同一个字母 $C$ 表示与关键参数 $N,x$ 无关的常数，上下两行的 $C$ 根本不必是同一个数。还要认清指数阶的生死线：出现 $A^N$ 并不可怕，把邻域半径 $|h|=|x-x_0|$ 缩得足够小就能整个“吃掉”；可一旦出现 $A^{N^2}$，半径缩多小也无济于事。）只要把邻域半径缩到 $|h|\le \dfrac{r}{2en(n+1)}$，括号内 $\le 1/2$，余项便被 $A_n(M/r^n)N^{n-1/2}2^{-N}\to 0$ 一致压为零。用完全相同的估计控制每一阶绝对值之和，立知该多重幂级数在开球 $B\bigl(x_0,\frac{r}{2en(n+1)}\bigr)$ 内绝对一致收敛于 $u(x)$。
+\end{proof}
+
+实解析性说明非零调和函数在任一点只可能有限阶消失。有没有一个纯积分量，能像“局部多项式次数”一样量出调和函数在原点附近的增长阶？这就引出下面的频率单调性（它也是现代椭圆方程唯一延拓理论的核心工具）。
+
+\begin{classroomqa}[调和函数的频率单调性]
+设 $u$ 是单位球 $B_1\subset\R^n$ 上的实值调和函数，对 $0<r<1$ 记
+\[
+  H(r)=\frac{1}{|\partial B_r|}\int_{\partial B_r}u^2\,dS,\qquad
+  D(r)=\frac{r^2}{|B_r|}\int_{B_r}|\nabla u|^2\,dy.
+\]
+（1）证明 $H(r)$ 与 $D(r)$ 均随 $r$ 单调不减；\\
+（2）在 $H(r)>0$ 处，证明比值 $D(r)/H(r)$ 也随 $r$ 单调不减（即著名的 \textbf{Almgren 频率函数单调性}；注意不能只援引（1），因为两个递增函数之比未必递增）。
+
+记 $E(r)=\int_{B_r}|\nabla u|^2\,dy$、$S(r)=\int_{\partial B_r}u^2\,dS$，外法向导数记 $u_\nu=\partial_\nu u$。由调和性 $\Delta u=0$ 及格林第一恒等式，立刻有 $E(r)=\int_{\partial B_r}u u_\nu\,dS$。把 $H(r)=\frac{1}{\sigma_{n-1}}\int_{\partial B_1}u(rz)^2\,dS_z$ 对 $r$ 求导立得
+\[
+  H'(r)=\frac{2}{|\partial B_r|}\int_{\partial B_r}u u_\nu\,dS=\frac{2E(r)}{|\partial B_r|}=\frac{2D(r)}{nr}\ge 0.
+\]
+为对 $D(r)=\frac{r^{2-n}}{\alpha_n}E(r)$ 求导，必须寻找 $E'(r)=\int_{\partial B_r}|\nabla u|^2\,dS$ 与 $E(r)$ 的联系。半径变化对应空间伸缩，自然考虑伸缩向量场 $y$ 并构造 Rellich 向量场 $V=|\nabla u|^2 y-2(y\cdot\nabla u)\nabla u$。计算散度时含二阶导数的交叉项相消，利用 $\Delta u=0$ 恰好剩下 $\divg V=(n-2)|\nabla u|^2$。在球面 $\partial B_r$ 上 $y=r\nu$，散度定理立得
+\[
+  (n-2)E(r)=\int_{\partial B_r}\bigl(r|\nabla u|^2-2r u_\nu^2\bigr)\,dS=rE'(r)-2r\int_{\partial B_r}u_\nu^2\,dS,
+\]
+移项即 $rE'(r)-(n-2)E(r)=2r\int_{\partial B_r}u_\nu^2\,dS$，从而 $D'(r)=\frac{2r^{2-n}}{\alpha_n}\int_{\partial B_r}u_\nu^2\,dS\ge 0$。
+
+最后令归一化频率 $N(r)=\dfrac{D(r)}{nH(r)}=\dfrac{rE(r)}{S(r)}$（其中 $S>0$；若某个球面的 $S=0$，则连续性给出该球面上 $u=0$，由球上的极值原理 $u$ 在球内为零，再由解析性——局部幂级数展开表明各阶导数全零的点集在连通开集内既开又闭——知 $u$ 在单位球上恒为零）。由 $S(r)=\sigma_{n-1}r^{n-1}H(r)$ 得 $S'(r)=\frac{n-1}{r}S(r)+2E(r)$。对 $rE/S$ 用商法则并代入上面的 $E'$，所有含维数 $n$ 的项神奇相消，恰好落入球面 Cauchy--Schwarz 不等式：
+\[
+  N'(r)=\frac{2r}{S(r)^2}\left[S(r)\int_{\partial B_r}u_\nu^2\,dS-\left(\int_{\partial B_r}u u_\nu\,dS\right)^2\right]\ge 0.
+\]
+\emph{特例校验：} 若 $u$ 是 $m$ 次非零齐次调和多项式，由欧拉齐次定理球面上有 $u_\nu=mu/r$，Cauchy--Schwarz 处处取等，算得 $N(r)\equiv m$——这个单调比值恰好读出了调和函数的“齐次次数”！
+\end{classroomqa}
+
+至此，我们从平均值公式一路推导至无穷光滑、强极值原理、Liouville 定理与实解析性，将“已知调和函数有何刚性”剖析殆尽。下回我们将视角彻底翻转——不再假设解已存在，而是借径向基本解、牛顿势、格林函数与泊松核亲手造出调和与 Poisson 边值问题的解。且看下回分解。
+
+\begin{furtherreading}
+本章调和函数的建模背景、均值公式、磨光正则性、极值原理、Harnack 不等式与内部导数估计可对照周蜀林《偏微分方程》（第 2 版，2023）§2.1、§2.3，以及 L. C. Evans, \emph{Partial Differential Equations}（2nd ed., 2010）§§2.2.2--2.2.3（印刷页 25 起）。
+\end{furtherreading}
+
+\fi
+
+\BookReview{
+\ReviewSection{建模、平均值公式与磨光正则性}
+固定膜面边界对 Dirichlet 能量 $E(u)=\frac12\int|\nabla u|^2\,dx$ 取一阶变分分部积分即得 $\Delta u=0$（原面积泛函给出拟线性极小曲面方程）；二维方格对称随机游走的逃出概率满足离散四邻点均值，连续极限同为 $\Delta p=0$。Dirichlet、Neumann、Robin 分别约束边值、外法向导数及同点线性组合。
+
+将球面平均拉回单位球面 $M(r)=\frac{1}{\sigma_{n-1}}\int_{\partial B_1}u(x+rz)\,dS_z$ 对 $r$ 求导，认出 $z=\nu$ 并施用散度定理得 $M'(r)=\frac{r}{\sigma_{n-1}}\int_{B_1}\Delta u(x+rz)\,dz=0$，证得球面与球体平均值公式。
+\begin{courserecap}[平均值与正则性]
+若仅知 $u\in C(\Omega)$ 满足球面均值，径向磨光核 $\eta_\varepsilon$ 在内部精确保持 $u$（$\eta_\varepsilon*u=u$），由控制收敛定理立即恢复 $u\in C^\infty(\Omega)$ 及调和性。
+\end{courserecap}
+
+\ReviewSection{Harnack 不等式、强极值原理与内部导数估计}
+非负调和函数借相套球 $B_r(y)\subset B_{2r}(x)$ 得 $u(x)\ge 2^{-n}u(y)$，在紧致连通集 $K\subset\Omega$ 上沿有限球链迭代即证 Harnack 不等式 $\sup_K u\le C\inf_K u$（常数依赖球链长度而非仅边界距离）。若调和函数在内点取全域最大值 $M$，则 $\int_{B_r}(M-u)=0$ 令极大点集在连通分支中既开又闭，导出强/弱极值原理、有界域 Dirichlet 唯一性与严格正性。
+
+内部导数估计断言：对任意 $\overline{B_r(x)}\subset\Omega$ 与 $|\alpha|=k$，有 $|D^\alpha u(x)|\le\frac{C_k}{r^{n+k}}\int_{B_r(x)}|u(y)|\,dy$。对调和函数 $\partial_i u$ 用球体均值配散度定理再沿半径积分得 $C_1=(n+1)/\alpha_n$；高阶归纳按 $tr$ 与 $(1-t)r$ 拆分半径，为防止 $t=1/2$ 导致 $A^{k^2}$ 爆炸，优化取 $t=1/(n+k)$ 得 $C_k=\frac{(n+k)^{n+k}(n+1)^k}{\alpha_n(n+1)^{n+1}}$。令 $r\to\infty$ 一阶估计立推 Liouville 定理（高阶估计更推出多项式增长的整调和函数必为多项式）。
+
+\ReviewSection{实解析性与频率单调性}
+调和函数的解析性要求证明多元 Taylor 余项趋零：沿线段取 $v(t)=u(x_0+th)$，用固定大球积分 $M=\int_{B(x_0,2r)}|u|$ 控制所有中间点的 $N$ 阶导数，结合 $\sum_{|\beta|=N}1/\beta!=n^N/N!$ 与优化常数 $C_N$ 及 Stirling 公式，得 $|R_N|\le A_n(M/r^n)N^{n-1/2}[e(n+1)n|h|/r]^N$，取充分小球即得绝对收敛幂级数。调和函数的频率公式中，记 $E(r)=\int_{B_r}|\nabla u|^2\,dy$、$S(r)=\int_{\partial B_r}u^2\,dS$，则 $H(r)=\langle u^2\rangle_{\partial B_r}$ 与 $D(r)=r^2\langle|\nabla u|^2\rangle_{B_r}$ 均单调不减；利用 Rellich 伸缩向量场 $V=|\nabla u|^2 y-2(y\cdot\nabla u)\nabla u$ 导出 $rE'-(n-2)E=2r\int_{\partial B_r}u_\nu^2$，进而借球面 Cauchy--Schwarz 证明频率 $N=D/(nH)=rE/S$ 单调不减（对 $m$ 次齐次调和多项式恒等于 $m$）。
+}

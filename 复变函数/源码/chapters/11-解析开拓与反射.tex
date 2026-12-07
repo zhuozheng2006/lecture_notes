@@ -1,0 +1,508 @@
+\chapter{沿路径开拓归单值\quad 越直圆反射破边墙}\label{ch:13}
+
+\ifreviewonly\else
+
+\begin{coursemotivation}
+却说卷三已将双曲对称、奇点留数与零极点计数尽数收官，本回起开启卷四解析开拓与共形一统之篇。同一个全纯函数，往往披着截然不同的公式外衣：几何级数 $\sum_{n=0}^\infty z^n$ 一走出单位圆盘 $|z|<1$ 就彻底发散，可它的和函数 $\frac{1}{1-z}$ 却在除了 $z=1$ 以外的整个复平面上安然无恙；Riemann $\zeta$ 函数的 Dirichlet 级数 $\sum_{n=1}^\infty n^{-s}$ 仅在右半平面 $\Re s>1$ 收敛，却能亚纯开拓到整个复平面，且只在 $s=1$ 有一个简单极点。由此引出两个不同的开拓问题：第一，给定区域 $D$ 上的全纯函数，它能否在不破坏旧值的前提下扩充到更大的区域（\textbf{整体解析开拓}与\textbf{自然边界}）？第二，如果只从一个小圆盘里的局部全纯函数出发，沿着曲线一盘接一盘地往外走（\textbf{沿路径解析开拓}），最终结果何时与路径无关、从而拼成一个真正的全域单值函数（\textbf{单值性定理}）？本回从自然边界判据是否可逆出发，依次研究收敛圆周奇点存在性、缺项级数自然边界、沿路径唯一性与单值性定理，最后用 \textbf{Schwarz 反射原理}写出跨越直线或圆弧的开拓公式。
+\end{coursemotivation}
+
+\section{整体解析开拓、自然边界与割平面对数反例}
+
+由于级数或积分表达式往往只在某块较小的收敛域内有意义，我们需要把“表达式的收敛范围”与“函数本身所能延拓到的最大全纯区域”严格区分开来。先给出整体解析开拓与自然边界的精确定义。
+
+\begin{definition}[整体解析开拓与自然边界]
+设 $D\subseteq\C$ 为区域，$f\in\mathcal{O}(D)$（全纯）。若存在严格包含 $D$ 的区域 $\Omega\supsetneq D$ 及全纯函数 $F\in\mathcal{O}(\Omega)$ 满足 $F|_D=f$，则称 $F$ 为 $f$ 到 $\Omega$ 的一个\textbf{整体解析开拓}（由恒等定理，对给定 $\Omega$，开拓一旦存在必唯一）。若不存在任何这样的严格更大区域 $\Omega\supsetneq D$，则称 $D$ 为这个单值函数的自然定义域；本节沿用整体开拓的约定，称 $\partial D$ 为 $f$ 的\textbf{自然边界}。还常见一个局部用法：来自域内某一侧的函数芽无法穿过任何边界点。两种说法在圆盘上相合，对一般区域须区分，下面的割平面正好给出例子。
+\end{definition}
+
+\begin{remark}[动力学 $\zeta$ 函数、Hausdorff 维数与相位相消]
+Riemann $\zeta$ 函数的 Euler 乘积对全体素数取乘；到了动力系统中，可以由\textbf{本原周期轨道}扮演素数的角色——每条不重复绕行的基本闭轨道只计一次，沿同一轨道多绕几圈不再另立因子。给每条本原轨道 $\tau$ 赋予正长度 $\ell(\tau)$，便得到如下经典类比（右侧采用动力学 $\zeta$ 函数的倒数因子约定）：
+\[
+  \zeta(s)=\prod_{p\text{ 素数}}(1-e^{-s\log p})^{-1}
+  \qquad\longleftrightarrow\qquad
+  \zeta_{\mathrm{dyn}}(s)=\prod_{\tau}(1-e^{-s\ell(\tau)})^{-1}.
+\]
+在双曲曲面的闭测地线计数中，$\ell(\tau)$ 可直接取几何长度。上式对应 Ruelle 型乘积；曲面的 Selberg $\zeta$ 函数还会对每条测地线引入一族附加因子。随着动力系统或长度定义的变化，乘积绝对收敛的临界横坐标也会随之改变。
+
+\textbf{补充（双曲有理映射的具体模型）。} 设 $P$ 为次数 $m\ge2$ 的双曲有理映射（即每条临界轨道都最终趋向吸引周期轨道）。对 Julia 集 $J(P)$ 中的每条本原周期轨道 $\tau$，令 $\ell(\tau)=\log|\lambda_\tau|$，其中 $\lambda_\tau$ 是最小周期迭代沿该轨道的导数（周期轨道乘子）。此时乘积在半平面 $\Re s>d$ 内绝对收敛，其中临界横坐标 $d=\dim_H J(P)$ 正是 Julia 集的 \textbf{Hausdorff 维数}（通过小直径覆盖定义：对直径至多为 $\delta$ 的一切覆盖取 $\sum_j(\diam U_j)^\alpha$ 的下确界，再令 $\delta\downarrow0$，使该极限变为零的临界指数 $\alpha$ 便是维数；例如光滑曲线的维数为 $1$，非空平面开集的维数为 $2$）。
+
+真正引人入胜的问题是：能否将 $\zeta_{\mathrm{dyn}}(s)$ 从绝对收敛半平面 $\Re s>d$ 向左越过临界线作解析开拓？在 $P$ 不与单项式 $z\mapsto z^m$ 或 $z\mapsto z^{-m}$ 作 Möbius 共轭的假设下，Oh 与 Winter 证明存在宽度 $\varepsilon>0$，使该函数在 $\Re s>d-\varepsilon$ 上除 $s=d$ 处的单极点外全纯且无零点。实现这一突破的核心是 Dolgopyat 型估计：它精细保留了复数项之间的相位差与相消效应——一旦对求和项草率逐项取模，不同方向上的振荡抵消就会荡然无存，估计便退回平凡半平面 $\Re s>d$。这正是“由级数或乘积直接定义的收敛域”与“经解析开拓抵达的更大区域”之间最富戏剧性的当代写照。
+\end{remark}
+
+\begin{center}
+\begin{tikzpicture}[x=1.0cm,y=0.84cm]
+  \draw[->, >=Stealth] (-0.5,0)--(5.6,0) node[right] {$\Re s$};
+  \draw[->, >=Stealth] (0,-0.95)--(0,1.35) node[above] {$\Im s$};
+  \draw[thick] (3.05,-0.92)--(3.05,1.18);
+  \draw[dashed, accentblue] (2.0,-0.92)--(2.0,1.18);
+  \fill[accentblue] (3.05,0) circle (1.9pt) node[below right] {$d\,(\mathrm{Hdim})$};
+  \node[above, font=\small] at (4.15,0.40) {原收敛半平面};
+  \draw[<->, >=Stealth, accentblue] (2.0,-0.75)--(3.05,-0.75) node[midway, below, font=\small] {$\varepsilon$};
+\end{tikzpicture}
+\end{center}
+
+\begin{furtherreading}
+Hee Oh 与 Dale Winter，\textit{Prime number theorems and holonomies for hyperbolic rational maps}（arXiv:1603.00107），公式 (1.2) 与定理 1.2(1) 给出上述轨道长度、乘积与开拓条带的准确假设，可对照前两页定义核查每条本原轨道在乘积中的计数方式。
+\end{furtherreading}
+
+如何从局部 Taylor 展开的收敛半径，判断一个函数能不能跨过边界做整体开拓？设 $D\subsetneq\C$ 为真子域，$a\in D$，记 $f$ 在 $a$ 处 Taylor 级数的收敛半径为 $R_a$。由于开圆盘 $B(a,\dist(a,\partial D))\subseteq D$，由第\ref{ch:07}回圆盘上的 Taylor 展开定理（对任意 $0<b<\dist(a,\partial D)$，在圆周 $|\zeta-a|=b$ 上展开柯西核逐项积分即可，再令 $b\uparrow\dist(a,\partial D)$），恒有下界
+\[
+  R_a\ge\dist(a,\partial D)\qquad(\forall\,a\in D).
+\]
+由此得到一条判断自然边界的充分条件：
+
+\begin{proposition}[自然边界的半径充分条件]
+设 $f$ 在真子域 $D\subsetneq\C$ 上全纯。若对每一个内点 $a\in D$ 皆有
+\[
+  R_a=\dist(a,\partial D),
+\]
+则 $\partial D$ 是 $f$ 的自然边界（即 $f$ 无法整体解析开拓到任何严格更大的区域 $\Omega\supsetneq D$）。
+\end{proposition}
+
+\begin{proof}
+反设存在区域 $\Omega\supsetneq D$ 及全纯延拓 $F\in\mathcal{O}(\Omega)$ 满足 $F|_D=f$。因为 $\Omega$ 道路连通，取一条从 $D$ 内某点连至 $\Omega\setminus D$ 内某点的路径，它首次离开 $D$ 的点必为某边界点 $b\in\partial D\cap\Omega$。由 $\Omega$ 开，选 $r>0$ 使 $B(b,r)\subseteq\Omega$，再因 $b\in\partial D$，选取内点 $a\in D\cap B(b,r/4)$。此时圆盘 $B(a,r/2)\subseteq B(b,r)\subseteq\Omega$，故 $F$（与 $f$ 共享 $a$ 处全部 Taylor 系数）在 $a$ 的收敛半径满足 $R_a\ge r/2$；但另一方面 $\dist(a,\partial D)\le|a-b|<r/4$，从而 $R_a>\dist(a,\partial D)$，与题设矛盾！
+\end{proof}
+
+\begin{classroomqa}[自然边界的充分条件可以反过来用吗？]
+逆命题看似也成立：若某点 $a$ 的 Taylor 收敛圆越过了边界 $\partial D$，能否把超出的那部分拼到原域上，得到整体开拓？
+
+问题在于，\textbf{图上看似位于边界另一侧的点，未必真的在原定义域 $D$ 外面！}
+
+\textbf{反例（割平面上的对数分支）：} 取割平面 $D=\C\setminus[0,+\infty)$ 及解析对数分支 $L(z)=\log|z|+i\arg z$（$0<\arg z<2\pi$）。对任意正实数 $x>0$，从上下两侧逼近割线分别得到
+\[
+  \lim_{y\downarrow 0}L(x+iy)=\log x,\qquad \lim_{y\downarrow 0}L(x-iy)=\log x+2\pi i.
+\]
+因为上下极限相差 $2\pi i$，任何严格包含 $D$ 的开区域都必然包含正实轴上的某点及其小邻域，故绝不存在保持整个 $D$ 上旧值的连续（更不用说全纯）开拓——也就是说，$\partial D=[0,+\infty)$ 是上述整体意义的自然边界。若只要求从割线一侧继续，则每个 $x>0$ 附近都存在局部对数，因而割线在这些点不构成局部障碍。取位于正实轴上方不远处的点 $a=1+i\in D$，它到边界割线的距离仅为 $\dist(a,\partial D)=1$；可把 $L'(z)=1/z$ 在 $a$ 处展成几何级数并逐项积分：
+\[
+  L(z)=L(a)+\sum_{n=1}^\infty\frac{(-1)^{n-1}}{n}\left(\frac{z-a}{a}\right)^n,
+\]
+收敛半径高达 $R_a=|a|=\sqrt{2}>1=\dist(a,\partial D)$。为什么这个凸出割线的 Taylor 大圆不能用来做整体开拓？因为大圆与 $D$ 的交集被正实轴劈成了\emph{两个不连通的分支}——恒等定理只能保证 Taylor 和在上半分支与 $L$ 一致，一旦跨过正实轴进入下半分支，Taylor 和与原函数 $L$ 相差 $2\pi i$，彻底撞车！
+
+\textbf{几何直观先帮你发现证明方向，随后必须把图上默许的每一句话写成文字去逐句核验}——在这里，要拼合两片函数，必须论证它们在\emph{整个交集}上重合，而不能凭草图默许交集连通。
+\end{classroomqa}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.02]
+  \begin{scope}[xshift=-3.1cm]
+    \draw[thick] (0,0) circle (1.05);
+    \fill (0.54,0) circle (1.6pt) node[below] {$a$};
+    \draw[dashed, accentblue] (0.54,0) circle (0.51);
+    \draw[accentblue] (0.54,0) circle (0.78);
+    \node at (-0.56,0.25) {$D$};
+    \node[align=center, font=\small] at (0,-1.35) {误导性的光滑边界草图};
+  \end{scope}
+  \node[font=\small] at (2.0,-1.35) {割线上下两侧其实都在 $D$ 中};
+  \draw[->, >=Stealth] (-0.6,0)--(4.55,0) node[right] {$\Re z$};
+  \draw[->, >=Stealth] (0,-0.88)--(0,1.82);
+  \draw[line width=1.6pt] (0,0)--(4.12,0);
+  \fill (0,0) circle (1.6pt) node[below left] {$0$};
+  \fill[accentblue] (2.1,0.45) circle (1.6pt) node[above right] {$a$};
+  \draw[dashed, accentblue] (2.1,0.45) circle (0.45);
+  \draw[thick, accentblue] (2.1,0.45) circle (0.96);
+  \draw[dotted] (2.1,0.45)--(2.1,0);
+  \node[anchor=west, font=\small] at (3.15,0.75) {$\arg z\to 0$};
+  \node[anchor=west, font=\small] at (3.15,-0.45) {$\arg z\to 2\pi$};
+\end{tikzpicture}
+\end{center}
+
+\section{收敛圆周上的奇异点与缺项级数}
+
+割平面之所以出岔子，是因为区域本身绕着边界转了弯；如果我们把原区域限定为最规整的\textbf{圆盘} $D=B(0,R)$，任意两个圆盘的交集总是凸的从而必然连通，刚才的粘合障碍就会一扫而空！
+
+\begin{definition}[圆盘边界上的正则点与奇异点]
+设 $f$ 在圆盘 $D=B(0,R)$ 内全纯，$w\in\partial D$。若存在半径 $r>0$ 及全纯函数 $g:B(w,r)\to\C$ 使 $g=f$ 于 $B(w,r)\cap D$，称 $w$ 为 $f$ 的\textbf{正则点}（regular point），称 $g$ 为 $f$ 在 $w$ 处的直接开拓；否则称 $w$ 为 $f$ 的\textbf{奇异点}（singular point）。
+\end{definition}
+
+\begin{theorem}[收敛圆周奇异点存在定理]
+若幂级数 $f(z)=\sum_{n=0}^\infty a_n z^n$ 的收敛半径有限且为正（$0<R<\infty$），则收敛圆周 $\{|z|=R\}$ 上至少存在一个奇异点。
+\end{theorem}
+
+\begin{proof}
+记 $D=B(0,R)$。反设圆周 $\partial D$ 上每一点 $w$ 都是正则点，各自配有直接开拓圆盘 $B(w,r_w)$ 与全纯函数 $g_w$。这里用到紧性的典型作用——\textbf{把无限问题化归为有限问题！} 因为各个 $r_w$ 可能没有正下界，我们借助紧圆周 $\partial D$ 的有限覆盖性，抽出\emph{有限}个开圆盘 $B_1=B(w_1,r_1),\dots,B_N=B(w_N,r_N)$ 覆盖整个 $\partial D$（记对应函数为 $g_1,\dots,g_N$）。
+
+\textbf{第一步：检验任意两相交圆盘上 $g_j=g_k$。} 设 $B_j\cap B_k\ne\varnothing$。若中心相同（$w_j=w_k$），交集与 $D$ 显然有共同开集；若 $w_j\ne w_k$，记弦长 $d=|w_j-w_k|$，因两盘相交必有 $d<r_j+r_k$，从而存在 $t\in(0,d)$ 同时满足 $t<r_j$ 与 $d-t<r_k$。连接 $w_j$ 与 $w_k$ 的弦上距 $w_j$ 为 $t$ 的点 $P$ 同时落于 $B_j\cap B_k$ 内部；由于圆盘 $D$ 严格凸，弦的内部完全位于 $D$ 中，故 $B_j\cap B_k\cap D$ 为非空开集。在此开集上 $g_j=f=g_k$；又两圆盘交集 $B_j\cap B_k$ 是凸的从而连通，由恒等定理必有 $g_j\equiv g_k$ 于整个 $B_j\cap B_k$。（若两盘互相包含：删去被包含小盘不影响覆盖，且上述弦论证本身亦已涵盖半径悬殊的情形。）
+
+\begin{center}
+\begin{tikzpicture}[scale=1.05]
+  \draw[thick] (0,0) circle (1.25);
+  \node at (-0.45,-0.26) {$D$};
+  \coordinate (J) at (42:1.25);
+  \coordinate (K) at (91:1.25);
+  \draw[accentblue!70] (J) circle (0.72);
+  \draw[accentblue!70] (K) circle (0.72);
+  \draw[thick, accentblue] (J)--(K);
+  \fill (J) circle (1.6pt) node[right] {$w_j$};
+  \fill (K) circle (1.6pt) node[left] {$w_k$};
+  \path (J)--(K) coordinate[midway] (P);
+  \fill[accentblue] (P) circle (2.0pt);
+  \draw[<-, >=Stealth] (P)--(1.68,1.62) node[anchor=west, font=\small] {弦上点落于 $B_j\cap B_k\cap D$};
+\end{tikzpicture}
+\end{center}
+
+\textbf{第二步：把逐点伸出变为统一增大半径。} 因此 $f$ 与 $g_1,\dots,g_N$ 无缝粘合成开集 $U=D\cup\bigcup_{j=1}^N B_j$ 上的全纯函数 $F$。为什么 $U$ 里真能放进一个更大的\emph{同心圆盘} $B(0,R+\varepsilon)$？因为 $U$ 是包含紧闭圆盘 $\overline D$ 的开集，若 $U\ne\C$，连续函数 $z\mapsto\dist(z,\C\setminus U)$ 在紧集 $\overline D$ 上处处为正，故必达正最小值 $\eta>0$。取任意 $0<\varepsilon<\eta$，则 $B(0,R+\varepsilon)\subseteq U$（注意：这正是为何必须先用紧性换成有限个覆盖圆盘并粘合成包含 $\overline D$ 的开集 $U$）。于是 $F$ 在 $B(0,R+\varepsilon)$ 全纯且与 $f$ 共享原点 Taylor 系数，迫使原幂级数收敛半径至少为 $R+\varepsilon$，矛盾。
+\end{proof}
+
+有了奇异点存在定理，我们再看一个令人拍案叫绝的极端例子：收敛圆周上的\textbf{每一个点}都是奇异点——整条单位圆周构成无法逾越的自然边界。
+
+\begin{example}[缺项级数 \texorpdfstring{$\sum_{k=1}^\infty z^{k!}$}{∑ z\textasciicircum(k!)} 的自然边界]
+考察幂级数
+\[
+  f(z)=\sum_{k=1}^\infty z^{k!}.
+\]
+系数的非零位置为 $n=k!$（取值 $1$），其余全为 $0$，故 $\limsup|a_n|^{1/n}=1$，收敛半径为 $R=1$。我们来证明单位圆周 $\partial\D$ 上\textbf{处处都是奇异点}。
+
+直接对一般边界点作估计非常困难，诀窍在于先挑一类最容易让无穷尾项“同相叠加”的特殊点——\textbf{单位根} $\xi=e^{2\pi ip/q}$（$p\in\Z,\ q\in\Z_+$）。对一切 $k\ge q$，皆有 $q\mid k!$，因而 $\xi^{k!}=1$。沿半径 $z=r\xi$（$0<r<1$）逼近 $\xi$，把前 $q-1$ 项头项与后面的正实尾项拆开：对任意正整数 $M$，
+\[
+  f(r\xi)=\sum_{k=1}^{q-1}r^{k!}\xi^{k!}+\sum_{k=q}^\infty r^{k!}
+  \implies |f(r\xi)|\ge\sum_{k=q}^{q+M-1}r^{k!}-(q-1).
+\]
+先固定 $M$ 令 $r\uparrow 1$，右端趋于 $M-(q-1)$，故 $\liminf_{r\uparrow 1}|f(r\xi)|\ge M-(q-1)$；再令 $M\to\infty$，得 $\lim_{r\uparrow 1}|f(r\xi)|=+\infty$。于是 $f$ 在任何单位根 $\xi$ 附近无界，绝不可能存在全纯直接开拓，故所有单位根皆为奇异点。
+
+最后一步借\textbf{单位根在 $\partial\D$ 稠密}收尾：若存在任意正则边界点 $w\in\partial\D$，取其直接开拓圆盘 $U=B(w,r)$ 与开拓函数 $g$。因为单位根在 $\partial\D$ 稠密，开圆盘 $U$ 内必落入某个单位根 $\xi$；再以 $\xi$ 为心取完全包含于 $U$ 的小圆盘 $B(\xi,\rho)\subseteq U$，把 $g$ 限制到 $B(\xi,\rho)$ 上即成为 $f$ 在 $\xi$ 处的直接开拓，与 $\xi$ 为奇异点矛盾！因此 $\partial\D$ 上处处奇异，单位圆周是 $f$ 的自然边界。
+\end{example}
+
+\section{解析元素、沿路径解析开拓与单值性定理}
+
+前面的割平面对数告诉我们：从一点出发跨过割线时，虽然无法维持整个大区域的单值性，但\textbf{沿着某条具体路径一盘接一盘地往外走}，函数依然可以顺畅地延续下去！现在把这种“局部函数芽沿着曲线接力传播”的思想严格化。
+
+\begin{courseconcept}
+\begin{definition}[解析元素、函数芽、直接开拓与沿路径解析开拓]
+\leavevmode
+\begin{itemize}
+  \item 一个\textbf{解析元素}（function element）指二元组 $(f,G)$，其中 $G\subseteq\C$ 为区域（沿路径传播时专取圆盘以保交集连通），$f\in\mathcal{O}(G)$。若以同一点 $a$ 为心的两个解析元素 $(f,D_0)$ 与 $(g,D_1)$ 在某个更小邻域 $B(a,\varepsilon)\subseteq D_0\cap D_1$ 上完全相等（等价地，在 $a$ 处拥有相同的全部 Taylor 系数），则称它们在 $a$ 处定义了同一个\textbf{函数芽}（germ）。
+  \item 若两元素 $(f,D_0)$ 与 $(g,D_1)$ 满足 $D_0\cap D_1\ne\varnothing$ 且 $f\equiv g$ 于 $D_0\cap D_1$，称它们互为\textbf{直接解析开拓}，记作 $(f,D_0)\sim(g,D_1)$（注意这是对称关系，无须谁包含谁）。
+  \item 给定连续曲线 $\gamma:[0,1]\to\C$ 及以起点 $\gamma(0)$ 为心的初始元素 $(f_0,D_0)$。若存在分点 $0=s_0<s_1<\dots<s_n=1$ 及一串圆盘元素 $(f_0,D_0),(f_1,D_1),\dots,(f_n,D_n)$（末圆盘 $D_n$ 以终点 $\gamma(1)$ 为心），满足 $\gamma([s_j,s_{j+1}])\subseteq D_j$（$0\le j<n$）且相邻元素互为直接开拓 $(f_j,D_j)\sim(f_{j+1},D_{j+1})$，则称 $(f_n,D_n)$ 是 $(f_0,D_0)$ 沿路径 $\gamma$ 的\textbf{解析开拓}。
+\end{itemize}
+\end{definition}
+\end{courseconcept}
+
+若讨论区域 $D$ 内的开拓，各圆盘取在 $D$ 内。已有一条沿 $D$ 中路径的圆盘链时，可在每个交接点的像处取一个小盘，包含于 $D$ 与相邻两盘的公共部分。各闭子段再用含于 $D$ 和对应旧盘的小圆盘覆盖，按 Lebesgue 覆盖引理细分。将原函数限制到这些小盘，交接处的芽便与原来相同。这样，后续换坐标时作用在每一小盘上的映射都有定义。
+
+\begin{coursemotivation}
+需要区分英文不定冠词 “\textbf{a} continuation” 与定冠词 “\textbf{the} continuation” 的差别：检查一条圆盘链满足定义只能说它给出了“一个”开拓；要放心称它为沿路径 $\gamma$ 的“那个”唯一开拓，必须证明：\textbf{更换任意另一条覆盖同一路径 $\gamma$ 的圆盘链，终点处得到的两个末元素在较小末圆盘上必完全重合！}（可参看 Rudin RCA 第 16 章定理 16.11，印刷第 324 页。）
+\end{coursemotivation}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.80]
+  \draw[black!45] (0,0) circle (0.83);
+  \draw[black!45] (1.12,0) circle (0.83);
+  \draw[black!45] (2.34,0) circle (0.83);
+  \draw[black!45] (3.5,0) circle (0.83);
+  \foreach \x in {0, 0.70, 1.40, 2.10, 2.80, 3.50}{\draw[dashed, accentblue] (\x,0) circle (0.53);}
+  \draw[->, >=Stealth, thick] (0,0)--(2.35,0);
+  \draw[thick] (2.34,0)--(3.5,0);
+  \fill (0,0) circle (1.8pt);
+  \fill (3.5,0) circle (1.8pt);
+  \node[font=\small] at (1.75,-1.18) {覆盖同一路径的两组不同圆盘链};
+\end{tikzpicture}
+\end{center}
+
+\begin{supplement}[沿固定路径开拓唯一性的补证]
+把两条覆盖链的分点集合并成共同的细分割 $0=t_0<t_1<\dots<t_M=1$，使每一小段 $\gamma([t_{k-1},t_k])$ 分别落于第一条链的某盘 $D_{j(k)}$ 与第二条链的某盘 $\widetilde D_{i(k)}$ 中。归纳证明对每步 $k$ 两链对应函数在两盘交集上重合：$k=1$ 时两条链共享同一初始函数芽，故两个函数已经在起点的某个开邻域上相同。两圆盘的交集连通，由恒等定理知两函数在整个交集上相同。设第 $k$ 步成立；在交接点 $\gamma(t_k)$ 处，两条链的旧盘与新盘共四个圆盘同时包含 $\gamma(t_k)$，故存在以 $\gamma(t_k)$ 为心的公共小圆盘。在此小圆盘上，两旧函数重合，而每条链的新旧函数又因直接开拓重合，于是两新函数在小圆盘上重合；再由两新圆盘交集连通及恒等定理，两新函数在整个交集上重合！到了终点，再分别同两条链的末盘比较。两末函数在终点的一个小盘上相同，由恒等定理，它们便在两末盘之交上相等。
+\end{supplement}
+
+然而，“沿每条固定路径唯一”绝不意味着“与路径无关”。在 $z=1$ 附近取主值对数元素 $(L,D_0)$（$L(1)=0$）：停在原地的常值路径给出 $(L,D_0)$，而沿单位圆 $\gamma(t)=e^{2\pi it}$ 正向绕原点一圈回到 $z=1$，得到的新元素却是 $(L+2\pi i,D_0)$。那么，什么时候所有连接相同起终点的路径必定给出同一个终点元素，从而拼出一个\textbf{全域单值全纯函数}？答案恰好落回我们早已熟悉的拓扑条件——\textbf{单连通}。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.78]
+  \draw[thick] (0,0) circle (1.45);
+  \foreach \a in {0,36,...,324}{\draw[black!38] (\a:1.45) circle (0.56);}
+  \draw[->, >=Stealth, thick, accentblue] (24:1.45) arc (24:68:1.45);
+  \draw[->, >=Stealth] (-2.18,0)--(2.45,0);
+  \fill (0,0) circle (1.7pt) node[below] {$0$};
+  \fill[accentblue] (1.45,0) circle (2.0pt);
+  \node[anchor=west, font=\small] at (2.36,0.52) {起点 $(L,D_0),\ L(1)=0$};
+  \node[anchor=west, font=\small] at (2.36,-0.46) {绕一周得 $(L+2\pi i,D_0)$};
+\end{tikzpicture}
+\end{center}
+
+\begin{courseboard}
+\begin{theorem}[单值性定理（Monodromy Theorem）]
+设 $D\subseteq\C$ 为\textbf{单连通区域}，$\Delta=B(a,r)\subseteq D$，$f\in\mathcal{O}(\Delta)$。若 $(f,\Delta)$ 可以沿 $D$ 中从 $a$ 出发的\emph{每一条}连续路径作解析开拓，则存在唯一的全纯函数 $F\in\mathcal{O}(D)$ 满足 $F|_\Delta=f$。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+证明分为从特殊到一般的三种情形（前两情形直接用上节的收敛圆周奇异点定理，第三情形借助 Riemann 映射定理归约到单位圆盘）：
+
+\textbf{情形一：$D=\D$ 且 $a=0$。} 把 $f$ 在原点的 Taylor 级数之和记为 $S$，收敛半径记为 $R\ge r$。反设 $R<1$，由收敛圆周奇异点定理，$S$ 在 $|z|=R$ 上有一奇异点 $z_*$。题设允许沿径向路径 $\gamma(t)=tz_*$（$0\le t\le1$）开拓到 $z_*$。设终点芽由 $g\in\mathcal O(B(z_*,\delta))$ 表示。最后一段所用的圆盘与终点圆盘都含 $z_*$，其函数在交集上相同，所以 $t<1$ 充分接近 $1$ 时，沿 $\gamma|_{[0,t]}$ 得到的函数芽也由 $g$ 表示。另一方面，这条\emph{截短的闭线段}完全落在 $B(0,R)$ 内，故同一初始芽可以用 $S$ 沿它开拓。固定路径的唯一性给出 $g=S$ 于 $tz_*$ 的某邻域。交集 $B(z_*,\delta)\cap B(0,R)$ 连通，恒等定理将等式推广到整个交集，竟得到了 $S$ 在 $z_*$ 处的直接开拓。矛盾表明 $R\ge1$，故 $S$ 给出整个单位圆盘上的全纯延拓。
+
+\textbf{情形二：$D=\C$。} 平移使 $a=0$。若原点 Taylor 收敛半径 $R<\infty$，同上在 $|z|=R$ 上取奇异点 $z_*$ 并沿线段 $[0,z_*]\subseteq\C$ 开拓即得矛盾，故 $R=\infty$，Taylor 级数给出全平面整函数 $F$。
+
+\textbf{情形三：一般单连通真子域 $D\subsetneq\C$（允许任意弯曲狭长乃至无界）。} 这里援引复分析的基石定理之一——\textbf{Riemann 映射定理}（第\ref{ch:14}回给出归一化映射的独立构造）：复平面上任意非空单连通\textbf{真子域} $D\subsetneq\C$ 都与开单位圆盘 $\D$ 双全纯等价。（为何必须限定“真子域”$D\subsetneq\C$？因为由 Liouville 定理，任何全纯映射 $g:\C\to\D$ 都是有界整函数，必为常数，绝不可能双射！由此平面上所有非空单连通区域在双全纯等价意义下恰好只有两类：全平面 $\C$ 与单位圆盘 $\D$。）结合 $\Aut(\D)$ 的传递性，存在双全纯映射 $g:D\to\D$ 满足 $g(a)=0$（由第\ref{ch:08}回单叶反函数定理，$g^{-1}:\D\to D$ 亦全纯）。把初始函数搬到像开集 $g(\Delta)$ 上，令 $h=f\circ g^{-1}\in\mathcal{O}(g(\Delta))$。
+
+\begin{classroomqa}[$g(\Delta)$ 还是圆盘吗？]
+“经 Riemann 映射后，圆盘 $\Delta$ 的像 $g(\Delta)$ 未必还是圆盘，怎么调用情形一？”由于 $g$ 是开映射，$g(\Delta)$ 是包含原点的开集，因此只需在 $g(\Delta)$ 内部取一个更小的以 $0$ 为心的开圆盘 $\Delta_0=B(0,\rho)\subseteq g(\Delta)$ 作为初始圆盘即可。对 $\D$ 中自 $0$ 出发的每条路径 $\eta:[0,1]\to\D$，拉回路径 $\gamma=g^{-1}\circ\eta$ 在 $D$ 中自 $a$ 出发，设其沿路开拓链为 $(f_j,D_j)$（对应分点 $s_j$）。像开集 $g(D_j)$ 覆盖紧路径 $\eta([0,1])$，对每个 $t\in[0,1]$ 取含于对应 $g(D_j)$ 内的开圆盘并借助 $[0,1]$ 上的 Lebesgue 覆盖引理加细分割，把 $f_j\circ g^{-1}$ 限制到这些更小的圆盘上，即得 $(h,\Delta_0)$ 沿 $\eta$ 的合法圆盘开拓链。情形一给出 $H\in\mathcal{O}(\D)$ 满足 $H|_{\Delta_0}=h|_{\Delta_0}$；因为 $g(\Delta)$ 连通，恒等定理把相等推广到整个 $g(\Delta)$；最后拉回 $F=H\circ g\in\mathcal{O}(D)$ 即满足 $F|_\Delta=f$。
+\end{classroomqa}
+\end{proof}
+
+\begin{supplement}[固定端点的同伦为什么保持终点函数芽]\label{extra:homotopy-germ}
+设连续映射 $H:[0,1]^2\to D$ 固定两端点 $H(0,t)=a$、$H(1,t)=b$，并将一族连续变形的路径记为 $\gamma_t(s)=H(s,t)$。为什么只要同一个初始函数芽能够沿\emph{每一条中间路径} $\gamma_t$ 开拓到底，就能断定沿 $\gamma_0$ 与 $\gamma_1$ 得到的终点芽完全相同？
+
+关键在于“有限圆盘链自带一圈安全余量”。先固定某个 $t\in[0,1]$，取实现 $\gamma_t$ 上开拓的有限圆盘链 $(f_j,D_j)$（对应分点 $0=s_0<s_1<\dots<s_n=1$）。每一小段轨迹
+\[
+  E_j=\gamma_t([s_j,s_{j+1}])\subset D_j\qquad(0\le j<n)
+\]
+都是开圆盘内的紧集，因此有限个正距离 $\dist(E_j,\C\setminus D_j)$ 的最小值 $d>0$。借助 $H$ 在紧正方形 $[0,1]^2$ 上的一致连续性，只要参数 $u$ 充分接近 $t$，便对一切 $s\in[0,1]$ 一致成立 $|\gamma_u(s)-\gamma_t(s)|<d$。于是原来的分点与圆盘仍能严丝合缝地覆盖 $\gamma_u$，各盘上的全纯函数也不必改动分毫；两条路径共享起终点，连末盘上的终点元素都原封不动。由固定路径开拓的唯一性，沿 $\gamma_u$ 所得终点芽必与沿 $\gamma_t$ 所得相同。换言之，终点芽作为 $t\in[0,1]$ 的函数局部恒定，由区间 $[0,1]$ 的连通性即处处相同！
+
+这同时揭示了题设中“每一条中间路径都可开拓”为何缺一不可：以 $1$ 为基点的单位圆与常值路径在全平面 $\C$ 中当然可以定端同伦，但任何此类收缩都绕不开原点 $0$（否则绕 $0$ 的圈数沿同伦保持不变，无法从 $1$ 变成 $0$）；而对数芽恰恰不能沿穿过 $0$ 的路径开拓到底，否则在 $0$ 附近也将满足 $e^{g(z)}=z$，代入 $z=0$ 立得矛盾。
+
+由此不借助 Riemann 映射定理也能直接证出单值性定理。设 $D$ 单连通，任取 $D$ 中两条从 $a$ 到 $b$ 的路径，将它们分别置于正方形的底边与顶边、左右两边各取常值 $a,b$，所得边界闭路可在 $D$ 内连续缩成一点；把收缩过程由外向内填入一族同心缩小的正方形，即得连接两路径的定端同伦 $H$。于是对每一点 $b\in D$，任选一条自 $a$ 至 $b$ 的路径，把终点芽在 $b$ 处的值记作 $F(b)$，其取值与路径无关。若该终点芽由 $(g,B(b,r))$ 表示（取 $r$ 足够小使 $B(b,r)\subseteq D$），则对盘内任一点 $z$，只需在原路径末尾接上线段 $[b,z]$——整条线段全程可用同一个 $g$ 开拓，因而 $F(z)=g(z)$，这就一举证明了 $F$ 在每点附近全纯。从 $a$ 到初始盘 $\Delta$ 内各点可直接沿盘内线段行走，故 $F|_\Delta=f$，全域唯一性随即由恒等定理锁定。
+\end{supplement}
+
+\section{Schwarz 反射原理：跨实轴的解析开拓}
+
+沿固定路径的解析开拓一旦存在，恒等定理便能逐段确定它的函数芽。要跨过一个边界点，还须另行证明开拓存在；收敛圆周上的奇异点已经说明这一步可能失败。现在假设边界含有一段实轴，函数在这段上连续且取实值。此时几何对称性直接给出另一侧的候选公式，剩下要证的是它在接缝上也全纯。
+
+\begin{courseboard}
+\begin{theorem}[Schwarz 反射原理]
+设区域 $\Omega\subseteq\C$ 关于实轴对称，即 $\Omega^*:=\{\bar z:z\in\Omega\}=\Omega$。记
+\[
+  \Omega_+=\Omega\cap\{\Im z>0\},\qquad
+  \Omega_0=\Omega\cap\R,\qquad
+  \Omega_-=\Omega\cap\{\Im z<0\}.
+\]
+若 $f$ 在 $\Omega_+\cup\Omega_0$ 上连续，在 $\Omega_+$ 上全纯，且在实轴段 $\Omega_0$ 上仅取\textbf{实值}，则函数
+\[
+  F(z)=\begin{cases}
+    f(z), & z\in\Omega_+\cup\Omega_0,\\
+    \overline{f(\bar z)}, & z\in\Omega_-
+  \end{cases}
+\]
+在整块区域 $\Omega$ 上全纯。
+\end{theorem}
+\end{courseboard}
+
+公式中出现\textbf{两次共轭}，各有深意：内层共轭 $\bar z$ 把下半平面点折回已知的上半平面 $\Omega_+$，外层共轭则把反全纯的镜像再翻转一次，使复导数重新变回复线性！而实轴上取实值恰恰保证上下两侧趋近实轴时极限无缝衔接。
+
+\begin{center}
+\begin{tikzpicture}[x=0.92cm,y=0.76cm]
+  \draw[thick, fill=accentblue!5] plot[smooth cycle] coordinates {(-1.50,0) (-1.19,1.12) (0.28,1.40) (1.32,0.77) (1.51,0) (1.32,-0.77) (0.28,-1.40) (-1.19,-1.12)};
+  \draw[->, >=Stealth] (-2.05,0)--(2.35,0) node[right] {$\R$};
+  \draw[dashed, accentblue] (0.65,-0.73)--(0.65,0.73);
+  \fill[accentblue] (0.65,0.73) circle (1.6pt) node[right] {$\bar z$};
+  \fill[accentblue] (0.65,-0.73) circle (1.6pt) node[right] {$z$};
+  \node at (-0.48,0.72) {$\Omega_+$};
+  \node at (-0.48,-0.72) {$\Omega_-$};
+  \node[fill=accentblue!5, inner sep=1pt, font=\small] at (-0.48,0) {$\Omega_0$};
+\end{tikzpicture}
+\end{center}
+
+% 第十三章实轴反射的定理、分段公式与原图之后替换旧 proof 和 supplement。
+\begin{proof}
+证明按三步推进：先在下半区域用差商直接验证全纯，再借实边值确认跨轴连续性，最后借助 Morera 定理一举跨过实轴接缝。
+
+\textbf{第一步：下半区域全纯。} 对任意 $z\in\Omega_-$，当 $|h|$ 足够小时 $z+h\in\Omega_-$，直接化简差商得
+\[
+  \frac{F(z+h)-F(z)}{h}
+  =\overline{\left(\frac{f(\bar z+\bar h)-f(\bar z)}{\bar h}\right)}
+  \longrightarrow\overline{f'(\bar z)}\qquad(h\to 0),
+\]
+两次共轭恰好抵消了反线性，故 $F$ 在 $\Omega_-$ 上全纯。
+
+\textbf{第二步：跨实轴连续。} 设 $x\in\Omega_0$，将 $f$ 写为实虚部 $f=u+iv$，题设的实边值条件意味着 $v(x)=0$。在下半区域 $\Omega_-$ 内有 $\Re F(z)=u(\bar z)$、$\Im F(z)=-v(\bar z)$。当 $z\in\Omega_-$ 趋近 $x$ 时，$\bar z\in\Omega_+$ 同样趋近 $x$，于是实部趋于 $u(x)$、虚部趋于 $-v(x)=0$，与从上方逼近所得极限完全吻合。因此 $F\in C(\Omega)$。
+
+\textbf{第三步：以 Morera 定理越过接缝。} 任取连同内部完全包含于 $\Omega$ 的闭三角形 $T$，我们要验证 $\int_{\partial T}F\,dz=0$。若 $T$ 完全位于实轴一侧的开半平面内，柯西积分定理立得结果为零；若 $T$ 仅以一条边或一个顶点触及实轴，由于 $T$ 紧而 $\Omega$ 开，充分小的垂直平移 $T\pm i\delta$ 仍落在对应开半平面 $\Omega_\pm$ 内，先由柯西定理得平移后积分为零，再由连续性令 $\delta\downarrow 0$ 即得结论。
+
+真正需要动脑筋的是三角形内部横跨实轴的情形。记 $T\cap\R=[s,t]$，取充分小的 $\delta>0$，使水平线 $y=\pm\delta$ 均截过 $T$ 的内部，将 $T$ 切分为上、中、下三块并统一赋予正向边界。上块 $T_+$ 与下块 $T_-$ 各自落于全纯区域 $\Omega_\pm$ 中，其边界积分均为零；而两条公共水平截边在相加时方向相反、两两抵消，从而原积分化归为中间窄条 $P_\delta=T\cap\{|\Im z|\le\delta\}$ 的边界积分。
+
+\begin{center}
+\begin{tikzpicture}[x=1.3cm,y=.92cm]
+  \fill[accentblue!10] (-.657,-.22)--(.835,-.22)--(1.015,.22)--(-1.033,.22)--cycle;
+  \draw[thick] (-2.04,1.4)--(1.5,1.4)--(.35,-1.4)--cycle;
+  \draw[black!55,dashed] (-2.20,0)--(2.04,0) node[right] {$\R$};
+  \draw[thick,accentblue,midarrow] (1.015,.22)--(-1.033,.22);
+  \draw[thick,accentblue,midarrow] (-.657,-.22)--(.835,-.22);
+  \node[font=\small,anchor=west] at (1.14,.57) {$y=\delta$};
+  \node[font=\small,anchor=west] at (1.03,-.50) {$y=-\delta$};
+  \node at (-.10,.85) {$T_+$};
+  \node at (.24,-.79) {$T_-$};
+\end{tikzpicture}
+\end{center}
+
+切莫误以为“窄条变薄，整个周长就趋于零”——图中两条水平长边的长度都趋于 $t-s>0$，并不会缩短。真正让积分消失的，是这两条长边的\emph{行走方向恰好相反}。记上下两条水平边在实轴上的投影区间为 $I_\delta^\pm$，它们的左右端点均随 $\delta\downarrow 0$ 趋于 $s$ 与 $t$。窄条的其余边段落在原三角形的斜边上，总长度随 $\delta\downarrow 0$ 趋于零，乘上 $|F|$ 在 $T$ 上的有界上界后其积分自然趋于零。再把两条水平边按公共投影与两端短余段拆开，其积分之和写成
+\begin{align*}
+  \int_{I_\delta^-} F(x-i\delta)\,dx - \int_{I_\delta^+} F(x+i\delta)\,dx
+  &= \int_{I_\delta^-\cap I_\delta^+}\bigl(F(x-i\delta)-F(x+i\delta)\bigr)\,dx \\
+  &\quad + \int_{I_\delta^-\setminus I_\delta^+} F(x-i\delta)\,dx
+         - \int_{I_\delta^+\setminus I_\delta^-} F(x+i\delta)\,dx.
+\end{align*}
+在公共投影 $I_\delta^-\cap I_\delta^+$ 上，反射公式 $F(x-i\delta)=\overline{F(x+i\delta)}$ 让两项的实部逐点精准抵消，只余下纯虚被积函数 $-2i\Im F(x+i\delta)$。由于 $F$ 在 $T$ 的一个紧邻域上一致连续且在实轴上虚部恒为零，随着 $\delta\downarrow 0$，该虚部在公共投影上一致趋于零，而区间长度有界，故第一项趋于零；后两项的积分区间总长度趋于零，乘上 $|F|$ 的局部上界后同样趋于零。综合可知 $\int_{\partial T}F\,dz=\lim_{\delta\downarrow 0}\int_{\partial P_\delta}F\,dz=0$。由 Morera 定理即得 $F\in\mathcal O(\Omega)$。
+\end{proof}
+
+\begin{supplement}[沿实轴直接分割的简证]\label{extra:17.5}
+也可以直接沿实轴将 $T$ 劈成上下两个闭多边形 $T_1,T_2$。由于 $T_1,T_2$ 紧且含于开集 $\Omega$，将它们分别向上、向下作极小平移 $T_1+i\delta\subset\Omega_+$ 与 $T_2-i\delta\subset\Omega_-$，平移后各自落在全纯区域内，边界积分均为零。令 $\delta\downarrow 0$，由 $F$ 在 $T$ 的紧邻域上的一致连续性立得 $\int_{\partial T_1}F\,dz=\int_{\partial T_2}F\,dz=0$；再将两式相加，实轴上的公共边方向相反正好抵消，便同样得到 $\int_{\partial T}F\,dz=0$。
+\end{supplement}
+
+\begin{supplement}[精选例题：跨一般直线的反射，以及半平面全纯函数的刚性]
+\textbf{（1）跨任意直线的显式反射公式。} 设直线 $L$ 过点 $a\in\C$ 且方向角为 $\theta$（即 $L=\{a+te^{i\theta}:t\in\R\}$）。先通过平移与旋转 $\phi(z)=e^{-i\theta}(z-a)$ 将 $L$ 拉回实轴，在实轴上取共轭后再经 $\phi^{-1}$ 还原，便得到点 $z$ 关于直线 $L$ 的镜像点公式：
+\[
+  J_L(z)=\phi^{-1}\!\bigl(\overline{\phi(z)}\bigr)=a+e^{2i\theta}\overline{(z-a)}.
+\]
+同样，若 $f$ 在 $L$ 一侧全纯、连续到 $L$ 的某段开线段，并将该线段映入另一条直线 $L'=\{b+se^{i\psi}:s\in\R\}$，则跨过该线段的显式反射开拓必为 $F(z)=J_{L'}\bigl(f(J_L(z))\bigr)$。特别地，若 $f$ 在上半平面全纯、连续到实轴且在实轴上取\emph{纯虚值}（$L'=i\R$，即 $b=0,\ \psi=\pi/2$），因 $J_{i\R}(w)=-\bar w$，反射公式便呈现负号：$F(z)=-\overline{f(\bar z)}$（也可直接对 $if$ 施用实轴反射得到）。
+
+\textbf{（2）结合 Liouville 定理的刚性应用。} 设 $f$ 在闭上半平面 $\{\Im z\ge 0\}$ 上连续且有界，在开上半平面 $\{\Im z>0\}$ 上全纯，且在整条实轴 $\R$ 上只取实值，试证 $f$ 必为实常数。思路立现：由 Schwarz 反射原理，$F(z)=\overline{f(\bar z)}$（$\Im z<0$）将 $f$ 开拓为整个复平面上的\textbf{整函数}；且在下半平面同样有 $|F(z)|=|f(\bar z)|\le M$，故 $F$ 是全平面上的有界整函数！由第\ref{ch:07}回的 Liouville 定理，$F$ 只能是常数，结合实轴边值即知其为实常数。（若把有界条件换成多项式增长 $|f(z)|\le C(1+|z|^n)$，同一手法立刻推出 $f$ 必为次数不超过 $n$ 的实系数多项式。）
+\end{supplement}
+
+接下来自然要问：当我们把实轴弯曲成圆周、试图用分式线性变换化归到实轴反射时，变换本身有可能把原来的有限函数值送往无穷远。因此，动手处理两圆反射之前，必须先弄清一个关键问题——\textbf{如果已知一侧的函数允许有极点，实轴反射还能照常工作吗？}
+
+\begin{courseboard}
+\begin{corollary}[亚纯函数的实轴反射]
+仍设 $\Omega$ 关于实轴对称。若 $f$ 在 $\Omega_+$ 上亚纯，作为取值于黎曼球面 $\Chat$ 的映射连续到 $\Omega_+\cup\Omega_0$，并在 $\Omega_0$ 上取有限实值，则同一反射公式给出 $\Omega$ 上唯一的亚纯开拓。其极点恰为上半部原有的极点及其关于实轴的镜像，且镜像极点与原极点同阶。
+\end{corollary}
+\end{courseboard}
+
+\begin{proof}
+先检验接缝点 $x\in\Omega_0$。因 $f(x)$ 是有限实数（不等于 $\infty$），在黎曼球面上可选取一个包含 $f(x)$ 且避开 $\infty$ 的小邻域；球面连续性保证 $x$ 上方充分小的半圆盘都映入该邻域，因此其中不含任何极点。刚证过的全纯反射原理直接适用于这个小半圆盘，给出了跨过 $x$ 的局部全纯开拓；这也同时排除了上半部极点向接缝聚集的可能。
+
+再检验极点的镜像。若 $p\in\Omega_+$ 是 $f$ 的 $m$ 阶极点，在 $p$ 附近分解 $f(z)=(z-p)^{-m}u(z)$（$u$ 全纯且 $u(p)\ne0$），则在镜像点 $\bar p$ 附近立得
+\[
+  F(z)=(z-\bar p)^{-m}\overline{u(\bar z)}.
+\]
+右端第二个因子在 $\bar p$ 附近全纯且在 $\bar p$ 处非零，因此 $\bar p$ 恰为 $F$ 的 $m$ 阶极点。下半区域的其余常规点仍由差商验证全纯，而全域唯一性由亚纯函数的恒等定理保证。
+\end{proof}
+
+\begin{supplement}[实轴上的边值也可以取无穷远]
+如果把边值条件进一步放宽为 $f(\Omega_0)\subset\R\cup\{\infty\}$，并保留到黎曼球面 $\Chat$ 的连续性，反射所得依然是亚纯函数。唯一新增的情形是接缝点处恰好出现 $f(x)=\infty$：由球面连续性，在 $x$ 上方足够小的半圆盘内 $f$ 远离零，故倒数 $1/f$ 在该半圆盘内全纯（在 $f$ 的极点处补值为 $0$），连续到实轴且在实轴上取有限实值；先对 $1/f$ 作全纯反射，再取倒数即得穿过 $x$ 的亚纯开拓。例如 $f(z)=1/z$ 在原点处的边界极点，正是由这一局部倒数坐标自然涵容的。
+\end{supplement}
+
+\section{两圆之间的 Schwarz 反射、亚纯开拓与有限 Blaschke 乘积}
+
+实轴反射 $F(z)=\overline{f(\bar z)}$ 的本质是两次镜像对称：先在源平面关于实轴反射自变量，再在像平面关于实轴反射函数值。如果把源平面和像平面的两条实轴分别弯成两个圆周，两次对称便自然换成关于这两个圆周的反演反射。然而，圆周反射会带来一个实轴情形从未出现的新现象——\textbf{把有限的圆心直接送往无穷远}，这正是为何两圆反射的结果一般不再限于全纯，而是天然落入亚纯函数的世界。
+
+设源圆盘 $D=B(a,r)$ 与像圆盘 $D'=B(b,R)$（$r,R>0$），分别记关于 $\partial D$ 与 $\partial D'$ 的圆周反射为 $J_D$ 与 $J_{D'}$。回忆第\ref{ch:09}回的圆反射几何：点 $z$ 与其反射点 $J_D(z)$ 位于自圆心 $a$ 出发的同一条射线上，且满足距离之积等于半径平方，即
+\[
+ |z-a|\,|J_D(z)-a|=r^2,\qquad
+ J_D(z)=a+\frac{r^2}{\conjdenom{z-a}},\qquad
+ J_{D'}(w)=b+\frac{R^2}{\conjdenom{w-b}}.
+\]
+在黎曼球面 $\Chat$ 上补充规定 $J_D(a)=\infty$、$J_D(\infty)=a$，则 $J_D$ 互换开圆盘内部与外部，逐点固定圆周 $\partial D$，且是对合变换（$J_D^2=\mathrm{id}$）。
+
+\Needspace{11\baselineskip}
+\begin{courseboard}
+\begin{theorem}[关于两个圆周的反射原理]
+设区域 $\Omega\subset\C\setminus\{a\}$ 关于 $\partial D$ 对称，即 $J_D(\Omega)=\Omega$，并记
+\[
+ U=\Omega\cap D,\qquad I=\Omega\cap\partial D,\qquad V=\Omega\cap\{z:|z-a|>r\}.
+\]
+若 $f:U\cup I\to\C$ 连续，在 $U$ 上全纯，且 $f(I)\subseteq\partial D'$，则 $f$ 可唯一亚纯开拓到 $\Omega$。其在另一侧的值为
+\[
+     F(z)=J_{D'}\bigl(f(J_D(z))\bigr)
+         = b+\frac{R^2}{\conjdenom{f(J_D(z))-b}},\qquad z\in V .
+\]
+若 $b\notin f(U)$，开拓在整个 $\Omega$ 上全纯；若 $f(\zeta)=b$，则在 $J_D(\zeta)$ 处产生极点。反过来，从 $V\cup I$ 给定全纯于 $V$ 的连续函数 $g$，只要 $g(I)\subseteq\partial D'$，同一公式亦可从外侧向内侧反射，判据相应变为 $b\notin g(V)$。
+\end{theorem}
+\end{courseboard}
+
+在接缝点 $p\in I$，从另一侧趋近所得到的极限是 $J_{D'}(f(p))$。它等于原边值 $f(p)$，恰好要求 $f(p)$ 属于 $J_{D'}$ 的不动点集 $\partial D'$。这说明圆周边值条件准确控制了这个反射公式的连续拼接。例如在单位圆上，$f(z)=2z$ 的圆外反射公式算出 $z/2$，圆周两侧的极限不同；原多项式 $2z$ 自身却处处全纯。
+
+\begin{center}
+\begin{tikzpicture}[x=1.15cm,y=.95cm,>=Stealth,font=\small]
+  \draw[black!65] (0,0) ellipse (1 and 1.21);
+  \draw[black!65] (5.05,0) ellipse (1 and 1.21);
+  \draw[black!40] (-.14,0)--(2.10,0);
+  \draw[black!40] (4.91,0)--(7.13,0);
+  \foreach \x/\lab in {0/a,.56/\zeta,1.786/z_*,5.05/b,5.59/u,6.902/v}{
+    \fill (\x,0) circle (1.55pt) node[below=2pt] {$\lab$};}
+  \node at (0,1.52) {源圆 $\partial D$};
+  \node at (5.05,1.52) {像圆 $\partial D'$};
+  \draw[->,accentblue] (2.0,.5)--node[above=1pt] {$u=f(\zeta)$}(3.85,.5);
+  \draw[->,accentblue] (2.0,-.5)--node[below=1pt] {$v=F(z_*)$}(3.85,-.5);
+\end{tikzpicture}
+
+{\small 在源侧先配对 $\zeta$ 与 $z_*=J_D(\zeta)$；在像侧配对 $u$ 与 $v=J_{D'}(u)$。图取 $u$ 在像圆内的情形。}
+\end{center}
+
+\begin{proof}
+以下以从内侧 $U$ 出发为例说明（从外侧出发完全对称）。核心思路非常明快：先在接缝圆弧的每一点附近，各选一个 Cayley 变换把源圆与像圆拉直成实轴，借实轴反射跨过接缝再换回原坐标；随后检验各局部公式拼成外侧同一个显式表达式，并确认其极点必定孤立。
+
+任取接缝点 $p\in I$，选定单位模常数 $|\alpha|=|\beta|=1$ 使 $a+r\alpha\ne p$、$b+R\beta\ne f(p)$，在源、像两个平面分别作分式线性变换
+\[
+ P(z)=i\frac{r\alpha+(z-a)}{r\alpha-(z-a)},\qquad
+ Q(w)=i\frac{R\beta+(w-b)}{R\beta-(w-b)}.
+\]
+容易验算，$P$ 将源圆盘 $D$ 映为上半平面、将源圆周 $\partial D$ 映为扩充实轴（把 $a+r\alpha$ 送往 $\infty$），$Q$ 对像圆盘 $D'$ 具有相同作用。缩小 $p$ 的邻域，可使 $P$ 与 $Q\circ f$ 在所用范围内均取有限值。于是在 $P(p)\in\R$ 周围取足够小的对称圆盘，复合函数 $h=Q\circ f\circ P^{-1}$ 在其上半圆盘全纯，且连续到实轴段并仅取实值——留意此处只用到了 $f$ 将\emph{圆弧} $I$ 映入目标圆周 $\partial D'$，并不要求 $f(U)\subset D'$。按实轴反射原理，$h$ 在下半圆盘开拓为 $\overline{h(\bar u)}$。由于 $Q^{-1}$ 的唯一极点位于 $Q(\infty)=-i\notin\R$，而 $Q(f(p))\in\R$，继续缩小上述圆盘即可保证反射后函数的像避开 $-i$，落在 $Q^{-1}$ 全纯的区域内。
+
+再由对称性恒等式 $P(J_D z)=\overline{P(z)}$ 与 $Q(J_{D'} w)=\overline{Q(w)}$ 变回原坐标，在弧外一侧立刻得到
+\[
+  Q^{-1}\!\bigl(\overline{h(\overline{P(z)})}\bigr)=J_{D'}\bigl(f(J_D(z))\bigr).
+\]
+这个表达式完全不依赖局部选取的 $\alpha,\beta$，故不同接缝点处的局部全纯开拓自动相容，并且直接给出了整个外侧开集 $V$ 上的候选函数 $F(z)=b+R^2/\overline{(f(J_D(z))-b)}$。因为 $z\mapsto\overline{f(J_D(z))-b}$ 在 $V$ 上全纯，倒数的奇点只能来自分母的零点。任取 $U$ 的一个连通分支 $U_0$；由 $\Omega$ 连通且 $V=J_D(U)\ne\varnothing$ 知 $U_0\subsetneq\Omega$，故 $U_0$ 在 $\Omega$ 中必有边界点 $q\in\Omega\cap\partial U_0\subset I$。因此 $f$ 在 $U_0$ 上绝不可能恒等于 $b$，否则由连续性必有 $f(q)=b$，与 $f(I)\subseteq\partial D'$ 矛盾。从而分母的零点在 $V$ 中必然孤立，拼出的 $F$ 在整块 $\Omega$ 上亚纯（且在每个接缝点附近全纯），唯一性随即由亚纯函数的恒等定理锁定。从外侧 $V\cup I$ 出发时，同一对局部坐标先给出下半平面的全纯函数，再向上半平面反射即可。
+\end{proof}
+
+\begin{coursemotivation}
+阅读上述证明时，务必把\textbf{坐标变换的极点}与\textbf{反射后函数的极点}分开追踪：化直变换 $Q$ 的极点落在目标\emph{圆周}上的某一点 $b+R\beta$，这只是人为选坐标带来的“假奇点”，在局部总能避开当前的 $f(p)$。但若 $\Omega$ 包含整条源圆周 $\partial D$，无论怎样旋转 $\alpha$，$P$ 的极点终究落入 $\Omega$；同样，$f(I)$ 也可能绕遍整个目标圆周 $\partial D'$，因此一套全局坐标未必能覆盖整条接缝——这正是为何必须逐点化直、再凭不依赖坐标的显式公式拼接的原因。真正令原坐标下的 $F$ 取无穷大的，则是圆反射本身的几何性质 $J_{D'}(b)=\infty$：所以决定开拓是否出现极点的，是原函数在已知一侧究竟有没有取到\emph{目标圆心} $b$。哪怕全域出现极点，每个圆弧接缝点附近的开拓依然完全全纯。
+\end{coursemotivation}
+
+\Needspace{6\baselineskip}
+\begin{supplement}[极点的阶与单位圆的检验]
+若 $f(w)-b=(w-\zeta)^m u(w)$（$u$ 在 $\zeta$ 附近全纯且 $u(\zeta)\ne0$），记镜像点 $z_*=J_D(\zeta)$。直接通分可得反射坐标满足
+\[
+ \overline{J_D(z)-\zeta}
+ =r^2\left(\frac{1}{z-a}-\frac{1}{z_*-a}\right)
+ =-\frac{r^2(z-z_*)}{(z-a)(z_*-a)}.
+\]
+因此分母 $\overline{f(J_D(z))-b}$ 在 $z_*$ 处恰有 $m$ 阶零点，反射所得的极点也恰好保留 $m$ 阶。
+
+若把源区域放在黎曼球面 $\Chat$ 上考虑对称性，则圆心 $a$ 与无穷远点 $\infty$ 要么同时落在区域内，要么同时落在区域外。设二者均在域内且 $f$ 从内侧给定，在无穷远处引入局部坐标 $t=1/(z-a)$，便有
+\[
+   F(a+1/t)=b+\frac{R^2}{\conjdenom{f(a+r^2\bar t)-b}}.
+\]
+当 $f(a)\ne b$ 时，右端在 $t=0$ 处全纯，给出有限值 $F(\infty)=J_{D'}(f(a))$；当 $f-b$ 在 $a$ 处有 $m$ 阶零点时，右端在 $t=0$ 处恰为 $m$ 阶极点。这正好补齐了有限平面版本排除 $a$ 后漏掉的那一对对称点。
+
+最常用的特例是源圆与像圆同为单位圆周 $\partial\D$：此时 $J(z)=1/\bar z$，外侧反射公式极其简洁：
+\[
+  F(z)=\frac{1}{\conjdenom{f(1/\bar z)}}.
+\]
+例如单项式 $f(z)=z^m$（$m\in\Z_+$）套用公式后仍是 $z^m$，其圆心处的 $m$ 阶零点正好配对到无穷远处的 $m$ 阶极点；若想在有限平面内直接看到极点，不妨取 $0<|c|<1$ 与圆盘自同构 $f(z)=(z-c)/(1-\bar c z)$——在 $|z|=1$ 上恒有 $|z-c|=|1-\bar c z|$ 故 $|f|=1$，而内侧的单零点 $c$ 恰好经反射落在外侧的单极点 $1/\bar c$ 处。
+\end{supplement}
+
+\begin{supplement}[精选例题：从整条圆周的边值确定函数的形式]
+设 $f$ 在 $\D$ 上全纯、在 $\overline\D$ 上连续，且对整个单位圆周 $|z|=1$ 恒有 $|f(z)|=1$。单位圆反射已告诉我们：盘内每个零点都会在外侧镜像出同阶极点。进一步追问：\textbf{仅仅知道 $f$ 在盘内的全部零点及其重数，能把 $f$ 锁定到什么程度？}
+
+先确定零点只能有有限个。由闭圆盘 $\overline\D$ 的紧性与 $f$ 的连续性，必存在 $r\in(0,1)$ 使得在圆环 $r<|z|\le1$ 上恒有 $|f(z)|>1/2$（否则可取模不超过 $1/2$ 且趋向圆周的点列，抽出收敛子列即与 $|f|=1$ 于圆周矛盾）。于是全部零点被关在紧盘 $|z|\le r$ 内，由零点孤立性只能有有限个，按重数计记为 $a_1,\ldots,a_N$。借鉴第\ref{ch:09}回的圆盘自同构，每个零点都可用一个模一边界因子干净消去：
+\[
+  B_a(z)=\frac{z-a}{1-\bar a z},\qquad
+  |z-a|=|1-\bar a z|\quad(|z|=1).
+\]
+令 $B=\prod_{j=1}^N B_{a_j}$（无零点时取空积 $B=1$）。商函数 $h=f/B$ 在各 $a_j$ 处皆为可去奇点，补值后在闭盘 $\overline\D$ 上连续且处处非零，并在整个圆周 $\partial\D$ 上仍满足 $|h|=1$。将最大模原理同时施用于 $h$ 与 $1/h$，在盘内立刻夹出 $|h|\le 1$ 且 $|h|\ge 1$，故 $h$ 必为模一常数 $\lambda$。这就给出了著名的\textbf{有限 Blaschke 乘积}分类：
+\[
+  f(z)=\lambda\prod_{j=1}^N\frac{z-a_j}{1-\overline{a_j}z},
+  \qquad |\lambda|=1.
+\]
+反过来，每个这样的有限乘积都满足题设，且它自身便是整个黎曼球面上的有理反射开拓：每个非零零点 $a_j$ 对应外侧极点 $1/\overline{a_j}$，而 $0$ 处的 $m$ 阶零点由 $m$ 个因子 $B_0(z)=z$ 给出无穷远处的 $m$ 阶极点，圆心与无穷远的配对恰好纳入同一框架。
+
+回头细看，\textbf{“整条圆周”这一整体边界假设动用了两次}：先借紧性把零点关进内圆盘，再用整圈模一边界同时箍住 $h$ 与 $1/h$。一旦哪怕只缺掉圆周上的一个点，结论便截然不同！例如
+\[
+  f(z)=\exp\!\left(-\frac{1+z}{1-z}\right)
+\]
+在 $\D$ 内全纯且处处非零；在 $|z|=1,\ z\ne 1$ 处，指数 $-\frac{1+z}{1-z}$ 恰为纯虚数，故 $|f(z)|=1$，但沿实轴半径 $r\uparrow 1$ 时 $f(r)\to 0$。它在每一段避开 $1$ 的圆弧上照样满足局部反射条件，却是一个无零点的非常数函数，绝无可能写成有限 Blaschke 乘积。仅缺一个边界点，局部反射与整盘刚性分类的适用边界便泾渭分明。
+\end{supplement}
+
+\begin{furtherreading}
+解析开拓、收敛圆周奇异点、沿路径开拓与单值性定理对应主教材 Conway I，第 IX 章 §§1--3（印刷第 210--220 页），以及 Walter Rudin, \textit{Real and Complex Analysis}（3rd ed.），第 16 章 §§16.1--16.16（印刷第 319--328 页，其中 16.9--16.11 在印刷第 323--325 页处理固定路径，16.13--16.15 在第 325--327 页处理定端同伦，第 334 页习题 15 提示利用 Riemann 映射的另一证法）；中文教材可参看谭小江、伍胜健《复变函数简明教程》§7.1、§7.3（印刷第 172--177、183--185 页），以及王晓光《复变函数》第 34 章。实轴反射与两圆反射可分别对读谭、伍 §7.3 定理 1（印刷第 183--184 页）、定理 2（第 185 页）。Conway I 第 IX 章 §1 定理 1.1（第 211--212 页）给出实轴拼接的另一种积分估计，第 213 页习题 2(d)、3 分别讨论圆周与亚纯函数。关于 Cayley 变换搬运圆弧，亦可并读 Stein \& Shakarchi 第 2 章 §5.4 定理 5.6 与第 8 章 §1.1。
+\end{furtherreading}
+
+\fi
+
+\BookReview{
+\begin{enumerate}
+  \item \AddReviewBookmark{1. 整体开拓与自然边界}\textbf{整体开拓与自然边界。} 对真子域 $D\subsetneq\C$ 恒有 $R_a\ge\dist(a,\partial D)$。若处处取等号 $R_a=\dist(a,\partial D)$，则 $\partial D$ 必为自然边界（反设可开拓到 $\Omega\supsetneq D$，在首次离域边界点 $b\in\partial D\cap\Omega$ 旁选内点 $a$ 得 $R_a>\dist(a,\partial D)$）。此处“自然边界”指保持全域旧值的整体开拓受阻。逆命题不成立：割平面 $D=\C\setminus[0,\infty)$ 上的对数分支 $L$ 无法保持全 $D$ 取值开拓（上下极限差 $2\pi i$），但在 $a=1+i$ 处 $R_a=\sqrt{2}>1=\dist(a,\partial D)$。
+  \item \AddReviewBookmark{2. 收敛圆周奇异点与缺项级数}\textbf{收敛圆周奇异点与缺项级数。} 收敛半径 $0<R<\infty$ 的幂级数在 $|z|=R$ 上必有至少一个奇异点（反设处处正则：借紧性取有限覆盖圆盘，两盘中心连弦落于 $D$ 内保证交叠一致，粘成含 $\overline D$ 的开集 $U$，由 $\dist(\overline D,\C\setminus U)>0$ 得更大同心圆盘矛盾）。对于 $\sum z^{k!}$，在每个单位根 $\xi=e^{2\pi ip/q}$ 处 $k\ge q$ 尾项同相发散，而单位根在 $\partial\D$ 稠密，故整个单位圆周处处奇异。
+\end{enumerate}
+\AddReviewBookmark{3. 沿路径开拓与单值性定理}
+
+\begin{courserecap}[3.\enspace 沿路径开拓与单值性定理]
+合并两覆盖链分点借圆盘交集连通与恒等定理，知沿固定路径开拓的终端元素唯一（Rudin 定理 16.11），但不同路径可给出不同值（对数绕原点一周增 $2\pi i$）。\textbf{单值性定理}：在单连通区域 $D$ 中，若初始元素能沿自起点出发的\emph{每条}路径开拓，则拼成唯一全域单值全纯函数（先在 $\D$ 与 $\C$ 上沿半径抵近假想奇点导矛盾，再借 Riemann 映射定理——任意非空单连通\textbf{真子域} $D\subsetneq\C$ 均与 $\D$ 双全纯等价，由 Liouville 定理 $\C$ 除外——归约一般单连通真子域）。也可固定端点作同伦：一条路径的有限圆盘链仍覆盖充分接近的路径，故终点芽沿同伦局部恒定。
+\end{courserecap}
+\begin{enumerate}[start=4]
+  \item \AddReviewBookmark{4. Schwarz 反射与两圆反射}\textbf{Schwarz 反射与两圆反射。}
+  设区域 $\Omega$ 关于实轴对称。若 $f$ 在上半部全纯、连续延拓到 $\Omega\cap\R$，且在这段实轴上取实值，则在下半部定义 $F(z)=\overline{f(\bar z)}$。两次共轭使 $F$ 在下半部全纯，实边值保证两侧沿实轴连续接合。要在接缝上用 Morera 定理验证全纯性，取横跨实轴的小三角形，用水平线 $y=\pm\delta$ 截去上下两块：两块内的边界积分各为零；中间窄条的两条斜边长度趋于零，两条水平长边方向相反且端点分别趋于同一线段的两端，借 $F$ 在紧邻域上的一致连续性，两者积分在 $\delta\to 0^+$ 时恰好抵消。若三角形仅有一边或一顶点触及实轴，则向所在半平面略作平移再取极限即可。若原函数在半平面一侧亚纯且在实轴上连续取有限实值，则接缝附近无极点，仍可逐点应用上述结论，原有极点则按同阶对称反射。
+
+  对一般源圆 $|z-a|=r$ 与像圆 $|w-b|=R$，记反演 $J_{a,r}(z)=a+r^2/\overline{z-a}$。在黎曼球面上 $J_{a,r}$ 交换 $a$ 与 $\infty$；讨论关于源圆对称的平面区域时，取 $\Omega\subset\C\setminus\{a\}$。若 $f$ 在一侧全纯、连续到公共圆弧且将圆弧映入像圆，则在另一侧定义
+  \[
+     F(z)=J_{b,R}\!\left(f(J_{a,r}(z))\right).
+  \]
+  用分式线性变换分别将源圆和像圆拉直为实轴，即可直接归结为实轴反射。若 $f$ 在原侧避开像圆圆心 $b$，延拓在整个区域全纯；若 $f(w)=b$，则反射点 $J_{a,r}(w)$ 处出现极点，其阶等于 $f-b$ 在 $w$ 处的零点阶。源圆与像圆同为单位圆时，公式化简为 $1/\overline{f(1/\bar z)}$。
+\end{enumerate}
+}
+

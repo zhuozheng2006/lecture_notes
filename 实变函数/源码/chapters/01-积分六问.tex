@@ -1,0 +1,296 @@
+\chapter{列六问微积分遇障\quad 分值域勒贝格启途}\label{ch:01}
+
+\ifreviewonly\else
+
+\begin{coursemotivation}
+话说数学分析之中，一元与多元的 Riemann 积分早已法度森严，并能熟练处理连续函数、分段连续函数以及常见几何体上的积分计算。既然这套理论已经相当严密，为什么还要在二十世纪初重新建立一套被称为「实变函数」的 Lebesgue 积分理论？本回从微积分的发展脉络切入，梳理 Riemann 积分在结构上留下的六个根本难题，再通过「分割值域而非分割定义域」的几何想法，自然引出测度与积分的核心思想。
+\end{coursemotivation}
+
+\section{从微积分到实变函数：六个核心问题}
+
+英文教材通常称这门学科为 \emph{Real Analysis}（直译为「实分析」），按字面含义是关于实值函数的分析。作为现代数学的一个分支，它特指兴起于二十世纪初——大约以 1902 年 Henri Lebesgue 的博士论文为标志——的现代实分析理论。如果把微积分诞生以来的分析史压缩成一条时间线，大致可以沿四个阶段来理解：
+\begin{gather*}
+ \underset{\text{引入微积分（Newton, Leibniz）}}{\text{十七世纪}}
+ \;\longrightarrow\;
+ \underset{\text{广泛应用（Euler, Laplace）}}{\text{十八世纪}} \\
+ \;\longrightarrow\;
+ \underset{\text{严格化（Cauchy, Weierstrass）}}{\text{十九世纪}}
+ \;\longrightarrow\;
+ \underset{\text{抽象化（Borel, Lebesgue）}}{\text{二十世纪初}}.
+\end{gather*}
+十七世纪，Newton 与 Leibniz 创立了微分与积分的基本演算；十八世纪，Euler、Laplace 等人将微积分大刀阔斧地应用于力学、天文与无穷级数，积累了丰硕的成果，但对极限与收敛的逻辑基础尚未深究；十九世纪，Cauchy 与 Weierstrass 引入 $\varepsilon$--$\delta$ 语言，完成了微积分的严格化（这正是大学一年级数学分析的主要内容）；到了十九世纪末、二十世纪初，为了突破经典分析在极限交换、函数空间完备性以及 Fourier 级数等方面遇到的瓶颈，Borel、Lebesgue 等数学家从点集与测度出发，开启了分析学「抽象化」的时代。
+
+\begin{coursemotivation}
+二十世纪初发展起来的实分析与泛函分析，在分析学界常被并称为\textbf{软分析（soft analysis）}，它的重心在于建立清晰的概念框架、结构性定理与一般极限原则，而不依赖繁复的定量不等式估算；与之相对，调和分析、偏微分方程中的许多核心问题高度依赖精细的定量不等式估计，常被称为\textbf{硬分析（hard analysis）}。
+\end{coursemotivation}
+
+\subsection{Riemann 积分的六个问题与 Lebesgue 理论的回答}
+
+十九世纪末，Riemann 积分已经能处理许多具体计算，但下列六个问题揭示了它的局限。提前看清这六个问题以及 Lebesgue 理论将如何回答它们，能让我们在后面学习集合、测度与可测函数时始终知道「这些准备究竟是为了什么」。
+
+\paragraph{一、定义极简的函数也可能 Riemann 不可积。}
+在闭区间 $[0,1]$ 上考虑经典的 Dirichlet（狄利克雷）函数
+\[
+D(x)=
+\begin{cases}
+1,&x\in\Q,\\
+0,&x\notin\Q.
+\end{cases}
+\]
+从解析表达式来看，这个函数简单得不能再简单：只分有理数与无理数两种情形，总共只取 $0$ 和 $1$ 两个值。然而一旦试图画出它的图像，就会立刻陷入困境——无论把横轴上的哪一小段放大多少倍，视野里都同时密密麻麻地交织着高度为 $1$ 的点与高度为 $0$ 的点。落到 Riemann 积分的定义上，任意非退化子区间里既有有理数又有无理数，因此每个小区间上的上确界恒为 $1$、下确界恒为 $0$。无论分割多细，Riemann 上和恒为 $1$、下和恒为 $0$，二者永不相等，$D(x)$ 不是 Riemann 可积函数。
+
+在 Lebesgue 理论中，我们会发现 $[0,1]$ 里的有理数虽然处处稠密，作为点集却「小得可以忽略」（测度为零）。因此 Dirichlet 函数不仅 Lebesgue 可积，而且积分恰为 $0$。更进一步，有界闭区间上的每个 Riemann 可积函数都自动 Lebesgue 可积且两者积分值相等；反过来，测度论还将给出 Riemann 可积性的精确充要刻画（第\ref{ch:14}回）：闭区间上的函数 Riemann 可积，当且仅当它有界并且\textbf{几乎处处}（almost everywhere，意即除去一个零测度集合之外）连续。
+
+\begin{supplement}[为什么稠密的有理数集可以「长度为零」？]
+提前感受一下「零测集」的直觉：实轴上的集合称为零测集，是指对任意给定的 $\varepsilon>0$，都能用总长度小于 $\varepsilon$ 的可数个开区间把它完全盖住。将 $[0,1]\cap\Q$ 的全部元素排成一列 $q_1,q_2,\dots$，给第 $j$ 个有理数 $q_j$ 罩上一个长度为 $\varepsilon 2^{-j-1}$ 的开区间 $(q_j-\varepsilon 2^{-j-2},q_j+\varepsilon 2^{-j-2})$。这些开区间的并覆盖了全部有理数，而它们的总长度仅为 $\sum_{j=1}^{\infty}\varepsilon 2^{-j-1}=\varepsilon/2<\varepsilon$。可见「拓扑意义上的稠密」与「测度意义上的大小」是截然不同的两回事。
+\end{supplement}
+
+\paragraph{二、微积分基本定理：导数未必能用 Riemann 积分积回去。}
+Newton--Leibniz 公式把微分与积分互逆地联系在一起：若 $f$ 在 $[a,b]$ 上可微且导函数 $f'$ 是 Riemann 可积的，则
+\[
+\int_a^b f'(x)\,dx=f(b)-f(a).
+\]
+一个极其自然的追问是：既然 $f'$ 处处存在，能不能去掉「$f'$ 必须 Riemann 可积」这一额外假设？答案是否定的。早在 1881 年，Volterra（沃尔泰拉）就构造出一个在 $[0,1]$ 上处处可微的函数 $f$，它的导函数 $f'$ 不仅处处存在而且一致有界，却在正测度的集合上不连续，因而根本不存在 Riemann 积分——等式左边在 Riemann 的框架下甚至无法赋予意义。
+
+Lebesgue 理论为微积分基本定理划出了最自然的适用范围——\textbf{绝对连续函数}。若 $f$ 在 $[a,b]$ 上绝对连续，则其导数 $f'$ 几乎处处存在、Lebesgue 可积，并且恢复等式
+\[
+f(b)-f(a)=\int_a^b f'(x)\,dx.
+\]
+特别地，Volterra 例子中「处处可微且导数有界」的函数自动满足 Lipschitz 条件，因而是绝对连续的，所以它的导数虽不 Riemann 可积，却必然 Lebesgue 可积且能准确积回 $f(b)-f(a)$。（注意：仅假设处处可微而去掉导数有界，导函数仍可能不 Lebesgue 可积，例如 $x^2\sin(x^{-2})$ 一类振荡过剧的例子，其还原需要更广的 Henstock--Kurzweil 积分。）
+
+\begin{supplement}[绝对连续函数的精确定义]
+称 $f:[a,b]\to\R$ 在 $[a,b]$ 上\textbf{绝对连续}，若对任意 $\varepsilon>0$，存在 $\delta>0$，使得对 $[a,b]$ 内任意有限族两两不交的开区间 $(u_j,v_j)$，只要总长度 $\sum_j (v_j-u_j)<\delta$，就有总振幅 $\sum_j |f(v_j)-f(u_j)|<\varepsilon$。若 $f$ 处处可微且 $|f'|\le M$，由 Lagrange 中值定理有 $|f(v_j)-f(u_j)|\le M(v_j-u_j)$，例如取 $\delta=\varepsilon/(M+1)$ 即可验证其绝对连续性。第~\ref{sec:ball-differentiation17} 节还将说明另一个方向：把可积函数积成变上限函数，再求导，几乎处处能恢复被积函数。
+\end{supplement}
+
+\paragraph{三、逐点极限与积分何时能够交换？}
+在分析学中，我们经常面对一列函数 $f_n(x)$ 逐点收敛到 $f(x)$，并渴望交换极限号与积分号：
+\[
+\lim_{n\to\infty}\int_a^b f_n(x)\,dx \;\overset{?}{=}\; \int_a^b \lim_{n\to\infty} f_n(x)\,dx.
+\]
+在闭区间 $[a,b]$ 上，若每个 $f_n$ 都 Riemann 可积且 $f_n$ 一致收敛于 $f$，则 $f$ 也 Riemann 可积，且 $\lim_{n\to\infty}\int_a^b f_n=\int_a^b f$。在偏微分方程、概率论和级数逼近的问题中，有时只能得到逐点收敛。更棘手的是，困难不只在于证明两边相等，甚至连\emph{极限函数 $f$ 本身是否依然可积}都成了问题：可以构造一列定义在 $[0,1]$ 上的连续函数，满足 $0\le f_n\le 1$ 且单调递减 $f_n(x)\downarrow f(x)$，但极限函数 $f$ 却不再 Riemann 可积！（如果预先知道极限函数 $f$ 连续，紧区间上的单调性本可借助 Dini 定理推得一致收敛；一旦去掉极限连续的前提，哪怕每个 $f_n$ 都连续且一致有界、单调变化，逐点取极限仍会「跑出」Riemann 可积函数类的边界。）
+
+Lebesgue 理论给出的核心武器是\textbf{单调收敛定理}（第\ref{ch:10}回）与\textbf{控制收敛定理}（第\ref{ch:11}回）。后者断言：若可测函数列 $f_n$ 几乎处处收敛于 $f$，且存在一个公共的 Lebesgue 可积函数 $g$ 满足 $|f_n|\le g\ \aeq$，则极限函数 $f$ 自动 Lebesgue 可积，且 $\lim_{n\to\infty}\int f_n=\int f$。回到上面的闭区间例子，取常函数 $g\equiv 1$ 即可控制整列：此时左边每一项 $\int_0^1 f_n(x)\,dx$ 仍然可以按 Riemann 积分来算，而右边的 $\int_0^1 f(x)\,dx$ 必须在 Lebesgue 积分的意义下解读。控制收敛定理处理积分与极限的交换，下面的 Fubini 定理和 Tonelli 定理则处理积分次序的交换。
+
+\begin{supplement}[构造上述单调递减的连续函数列]
+在 $[0,1]$ 中取一个无内点但测度为正的闭集 $F$（例如第\ref{ch:03}回将构造的胖 Cantor 集，其删去的开区间总长严格小于 $1$）。记 $d(x,F)=\inf_{y\in F}|x-y|$ 为点 $x$ 到闭集 $F$ 的距离，令
+\[
+f_n(x)=\max\{0,\,1-n\,d(x,F)\}.
+\]
+由于距离函数连续，每个 $f_n$ 都是 $[0,1]$ 上的连续函数且 $0\le f_n\le 1$。在 $F$ 上 $d(x,F)=0$，故 $f_n(x)\equiv 1$；在 $F$ 外 $d(x,F)>0$，随 $n\to\infty$ 终有 $1-n\,d(x,F)<0$，故 $f_n(x)\downarrow 0$。于是 $f_n\downarrow \ind_F$。因为 $F$ 无内点，$\ind_F$ 在 $F$ 的每一点都不连续；而不连续点集 $F$ 具有正测度，由第\ref{ch:14}回的判别准则可知 $\ind_F$ 不是 Riemann 可积的。
+\end{supplement}
+
+\paragraph{四、重积分能否化为累次积分？}
+对于单位正方形 $[0,1]^2$ 上的二元函数 $f(x,y)$，在计算二重积分时我们习以为常地「先固定 $x$ 对 $y$ 积分，再对 $x$ 积分」：
+\[
+\iint_{[0,1]^2} f(x,y)\,dA
+\;\overset{?}{=}\;
+\int_0^1\!\left(\int_0^1 f(x,y)\,dy\right)dx.
+\]
+这里 $dA$ 表示平面面积元，内层积分的对象是固定 $x$ 以后得到的一元截面函数 $y\mapsto f(x,y)$。然而 Besicovitch（贝西科维奇）构造了一个惊人的反例：存在 $[0,1]^2$ 上的二元函数，其二重 Riemann 积分确实存在，但无论怎样旋转选取直角坐标系，总能找到某个 $x$，使截线上的函数 $y\mapsto f(x,y)$ 根本不 Riemann 可积！在 Riemann 积分的严格要求下，只要有一个 $x$ 的内积分不存在，外层函数便没有处处定义，累次积分也就无从写起。
+
+Lebesgue 理论中的\textbf{Fubini 定理}与配套的\textbf{Tonelli 定理}（第\ref{ch:15}回）漂亮地化解了这一僵局：对于非负可测函数（Tonelli）或绝对可积函数（Fubini），虽然不能保证\emph{每一个}截面都良好，但可以保证对\textbf{几乎每个} $x$，截面函数 $y\mapsto f(x,y)$ 可测（或可积）。设好截面的积分记为 $H(x)=\int_0^1 f(x,y)\,dy$；在那些占零测度的例外 $x$ 上，不妨将 $H(x)$ 任意补定义为 $0$，由于零测集上的取值不改变外层 Lebesgue 积分，累次积分不仅良定义，而且精确等于重积分。这就把 Besicovitch 反例与累次积分公式完美地协调在了一起。
+
+\paragraph{五、积分距离下的函数空间是否完备？}
+进入现代分析与泛函分析后，我们不再孤立地看待单个函数，而是把一类函数整体视作一个「空间」，每个函数就是空间中的一个「点」。要在 $[a,b]$ 上的函数之间衡量远近，一个极自然的距离是用绝对偏差的积分来定义：
+\[
+d(f,g)=\int_a^b |f(x)-g(x)|\,dx.
+\]
+容易检验它非负、对称且满足三角不等式。不过这里有一个细节：如果两个函数仅仅在有限个点（甚至在一个零测集上）取值不同，它们的积分距离也为 $0$，所以严格来说 $d$ 先是一个伪度量；只有把「距离为零」（即几乎处处相等）的函数粘合成同一个等价类后，才成为真正意义上的度量。
+
+有了距离，就可以像实数轴上一样讨论 \textbf{Cauchy 列}（基本列）：若函数列 $\{f_n\}$ 满足 $\lim_{m,n\to\infty}d(f_m,f_n)=0$，则称其为 Cauchy 列——它只比较列中靠后各项之间的相互接近程度，并不要求预先知道极限是谁。如果空间中每个 Cauchy 列都能收敛到\emph{本空间内}的某个元素，就称该空间\textbf{完备}。正如只看有理数集 $\Q$ 会出现收敛到 $\sqrt{2}$ 的「空洞」从而必须完备化到 $\R$ 一样，Riemann 可积函数空间在积分距离 $d$ 下并不完备。以刚构造的连续函数列 $f_n\downarrow\ind_F$ 为例，控制收敛给出 $d(f_n,\ind_F)\to0$，故 $(f_n)$ 是 Cauchy 列。若另有 Riemann 可积的极限 $g$，由三角不等式必有 $g=\ind_F$ 几乎处处。由于 $F$ 闭且无内点，任一非空开子区间都含有一段落在 $F^c$ 中的开区间，其中必有 $g=0$ 的点。因此 $g$ 的零点稠密，而 $g=1$ 的点集有正测度 $m(F)$；在这些点 $g$ 全部不连续，与 Riemann 可积性的判别准则矛盾。
+
+将视野扩大到全体 Lebesgue 可积函数，并把几乎处处相等的函数视为同一元素，便得到空间 $L^1([a,b])$。它在这个距离下是完备的，恰好构成了 Riemann 可积函数空间在积分距离下的完备化。
+
+\paragraph{六、哪些数列能够成为 Fourier 系数？}
+设 $f$ 在 $[-\pi,\pi]$ 上 Riemann 可积，记其复指数形式的 Fourier 展开与系数为
+\[
+f(x)\sim\sum_{n=-\infty}^{\infty}a_n e^{inx},
+\qquad
+a_n=\frac{1}{2\pi}\int_{-\pi}^{\pi} f(x)e^{-inx}\,dx.
+\]
+这里特意用记号 $\sim$ 而非等号，因为写下形式级数时，尚不能断定它逐点收敛到 $f(x)$。如果 $f$ 在闭区间上 Riemann 可积（从而有界），Parseval 恒等式给出
+\[
+\sum_{n=-\infty}^{\infty}|a_n|^2=\frac{1}{2\pi}\int_{-\pi}^{\pi}|f(x)|^2\,dx<\infty,
+\]
+即它的 Fourier 系数必然构成一个平方可和数列（属于 $\ell^2(\Z)$）。
+
+真正深刻的是逆问题：反过来，任给一个满足 $\sum_{n\in\Z}|a_n|^2<\infty$ 的双边复数列 $(a_n)_{n\in\Z}$，能否找到一个函数以它为 Fourier 系数？即便相应的三角级数在某意义下收敛到一个函数，也不足以保证和函数 Riemann 可积——哪怕仅仅想写下第 $0$ 个系数 $a_0=\frac{1}{2\pi}\int_{-\pi}^{\pi}f(x)\,dx$，就已经要求 $f$ 可积。在 Lebesgue 理论中，答案极为干脆（Riesz--Fischer 定理）：应当选取复值平方可积函数空间 $L^2([-\pi,\pi])$。此时任意平方可和数列 $(a_n)\in\ell^2(\Z)$ 都恰是某个 $f\in L^2([-\pi,\pi])$ 的 Fourier 系数，该函数在几乎处处相等的意义下唯一，且其 Fourier 部分和在平方平均意义下收敛到 $f$。
+
+\begin{furtherreading}
+上述六个问题的历史来龙去脉与更多细节，详见主教材周民强《实变函数论》（第 3 版，北京大学出版社，2016）书前「积分论评述」（独立编页第 1--9 页），其中重点梳理了 Riemann 积分的局限与 Lebesgue 积分的思想渊源；Volterra 导数有界而不 Riemann 可积的具体构造可参见该书第五章或 Walter Rudin, \emph{Real and Complex Analysis}（3rd ed., McGraw-Hill, 1987）§7.21（印刷第 149 页）关于绝对连续函数与微积分基本定理的讨论。
+\end{furtherreading}
+
+\section{从分割定义域到分割值域：测度与积分的由来}
+
+对初等函数求积分时，Lebesgue 积分未必能减少计算步骤。它扩大了可积函数类，并给出交换极限与积分、在积分号下求导以及计算累次积分的条件。那么，Lebesgue 究竟是如何改造积分定义的？又为什么这套理论必须以「集合与测度」为起点？
+
+\subsection{从按定义域分割到按值域分层}
+
+设有界函数 $f:[a,b]\to[c,M]$。Riemann 积分的做法是先切分横轴（定义域）：取分点 $a=x_0<x_1<\dots<x_n=b$，在每段 $[x_{i-1},x_i]$ 上任选一点 $\xi_i$，以 $f(\xi_i)$ 代表这一小段上的高度，作 Riemann 和
+\[
+\sum_{i=1}^n f(\xi_i)(x_i-x_{i-1}).
+\]
+当最大子区间长度趋于零、且这些和对任意取样点趋于同一极限时，就得到 Riemann 积分。这种「按位置切条」的做法有一个天然软肋：一旦函数在每个极短的横轴小区间上都剧烈跳动（如 Dirichlet 函数），无论把横轴切得多细，小区间上的高度振幅都压不下去，上下和便永远合不到一起。
+
+Lebesgue 提出了一个反其道而行之的天才视角：既然按横轴切开无法控制纵轴的高度变化，那就\textbf{先去切分纵轴（值域）}！清点一堆零钱时，Riemann 的做法是把桌面按位置划成格子，一格一格把里面的硬币加起来；Lebesgue 的做法则是先把面值分好档——一角的一堆、五角的一堆、一元的一堆——分别数出每一档有多少枚，再乘以各自的面值求和。
+
+\subsection{按函数值分层与上下和的自动收敛}
+
+把这一思路落到数学符号上。设 $f:[a,b]\to[c,M]$，对值域区间 $[c,M]$ 作分割
+\[
+P:\quad c=y_0<y_1<\dots<y_n=M,\qquad \delta=|P|=\max_{1\le i\le n}(y_i-y_{i-1}).
+\]
+收集函数值落在第 $i$ 档高度区间里的所有自变量，记
+\begin{gather*}
+E_i=\{x\in[a,b]:y_{i-1}\le f(x)<y_i\}\quad(1\le i\le n-1),\\
+E_n=\{x\in[a,b]:y_{n-1}\le f(x)\le y_n\}.
+\end{gather*}
+把最顶端的 $f(x)=M$ 一并收进末档 $E_n$，这样 $E_1,\dots,E_n$ 两两不相交，且它们的并恰好铺满整个 $[a,b]$。
+
+\begin{center}
+\begin{tikzpicture}[x=0.85cm,y=0.68cm,>=Stealth,font=\small]
+  % Axes
+  \draw[->] (-0.2,0) -- (11.2,0) node[right] {$x$};
+  \draw[->] (0,-0.2) -- (0,5.2) node[above] {$y$};
+  % Horizontal guide lines for c, M, y_{i-1}, y_i
+  \draw[thin,black!70] (0,0.55) -- (0.7,0.55);
+  \node[left] at (0,0.55) {$c$};
+  \draw[densely dotted,black!55] (0,4.7) -- (3.65,4.7);
+  \node[left] at (0,4.7) {$M$};
+  \fill[accentblue!10] (0,2.5) rectangle (10.5,3.2);
+  \draw[thin,accentblue!70] (0,2.5) -- (10.5,2.5);
+  \draw[thin,accentblue!70] (0,3.2) -- (10.5,3.2);
+  \node[left] at (0,2.5) {$y_{i-1}$};
+  \node[left] at (0,3.2) {$y_i$};
+  % Smooth wavy curve crossing the band 3 times
+  \draw[thick]
+    (0.7,0.55) .. controls (1.1,2.0) and (1.5,3.1) .. (1.8,3.2)
+    .. controls (2.5,4.4) and (3.1,4.7) .. (3.65,4.7)
+    .. controls (4.4,4.7) and (5.0,3.7) .. (5.45,3.2)
+    .. controls (5.65,2.9) and (5.8,2.65) .. (5.95,2.5)
+    .. controls (6.7,1.1) and (7.2,0.95) .. (7.7,0.95)
+    .. controls (8.3,0.95) and (8.8,1.9) .. (9.15,2.5)
+    .. controls (9.35,2.85) and (9.5,3.05) .. (9.62,3.2)
+    .. controls (9.95,3.8) and (10.2,4.1) .. (10.5,4.25) node[right] {$y=f(x)$};
+  % Vertical projections
+  \foreach \x/\y in {1.42/2.5, 1.8/3.2, 5.45/3.2, 5.95/2.5, 9.15/2.5, 9.62/3.2}{
+    \draw[densely dashed,black!55] (\x,0) -- (\x,\y);
+  }
+  % Thickened projection intervals for E_i
+  \draw[line width=2.2pt,accentblue] (1.42,0) -- (1.8,0);
+  \draw[line width=2.2pt,accentblue] (5.45,0) -- (5.95,0);
+  \draw[line width=2.2pt,accentblue] (9.15,0) -- (9.62,0);
+  % Endpoints a and b
+  \draw (0.7,-0.12) -- (0.7,0.12) node[below=4pt] {$a$};
+  \draw (10.5,-0.12) -- (10.5,0.12) node[below=4pt] {$b$};
+  \node[below=2pt,accentblue] at (5.7,0) {$E_i$};
+\end{tikzpicture}
+
+{\small 将夹在水平带 $[y_{i-1},y_i)$ 之间的各段曲线投影到横轴上，三段加粗区间共同组成点集 $E_i$。}
+\end{center}
+
+姑且先设想我们已经拥有一种合理衡量点集大小的工具 $m(\cdot)$，它对区间给出的正是通常的长度，并且对有限个两两不交的集合满足可加性。那么在这一档集合 $E_i$ 上，函数值全部被死死卡在 $y_{i-1}$ 与 $y_i$ 之间，因此它的积分贡献自然夹在 $y_{i-1}m(E_i)$ 与 $y_i m(E_i)$ 之间。仿照 Darboux 上、下和，定义关于值域分割 $P$ 的下和与上和：
+\[
+\underline{S}_P(f)=\sum_{i=1}^n y_{i-1}\,m(E_i),\qquad
+\overline{S}_P(f)=\sum_{i=1}^n y_i\,m(E_i).
+\]
+如果在 $y_{i-1}$ 与 $y_i$ 之间插入一个新分点 $y^*$，原档 $E_i$ 随之拆成较低的 $E_i'$ 与较高的 $E_i''$ 两块，满足 $m(E_i') + m(E_i'') = m(E_i)$；但在高档 $E_i''$ 上下端点从 $y_{i-1}$ 抬高到了 $y^*$，在低档 $E_i'$ 上上端点从 $y_i$ 压低到了 $y^*$。因此分割加细时下和单调不减、上和单调不增，且任意两个分割都有公共加细，从而每个下和都不超过任何一个上和。
+
+最妙的事情立刻出现了——看上和与下和的差：
+\begin{courseboard}[值域分割的上下和估计]
+\[
+0\le \overline{S}_P(f)-\underline{S}_P(f)
+=\sum_{i=1}^n (y_i-y_{i-1})\,m(E_i)
+\le \delta\sum_{i=1}^n m(E_i)
+=\delta(b-a).
+\]
+\end{courseboard}
+注意这里与 Riemann 积分的根本差异！在 Riemann 积分中，控制上下和之差需要估计函数在各个小区间上的振幅之和，这可能永远压不下去；而在这里，振幅已经被我们\emph{主动锁死}在 $\delta=|P|$ 以内，剩下只要各层大小之和等于总长 $b-a$，上下和之差便无条件地趋于零！因此只要各个集合 $E_i$ 都能赋予合理的大小 $m(E_i)$，极限就\emph{自动存在}，且
+\[
+\int_{[a,b]} f\,dm
+=\sup_P \underline{S}_P(f)
+=\inf_P \overline{S}_P(f)
+=\lim_{|P|\to 0}\sum_{i=1}^n y_{i-1}\,m(E_i).
+\]
+（为区别函数下界与测度 $m(E_i)$，下界记为 $c$，值域取在 $[c,M]$ 中。）
+
+按函数值分层以后，问题转移到水平集的大小。对连续曲线而言，一条水平带投影到横轴上只是若干段小区间，把长度相加即可；但对 Dirichlet 函数乃至更狂野的函数，投影集合 $E_i$ 可能是有理数集、无理数集或极其复杂的点集。要让上述思想落地，首要任务就是\textbf{弄清究竟能给哪些点集赋予像长度一样具有可加性的「测度」$m(E)$}。
+
+\subsection{从水平集看积分：Abel 分部求和与层集公式}
+
+沿着上面的分层上和再往前走一小步，还能把 Lebesgue 积分直接改写成关于高度变量的一元 Riemann 积分。对任意高度 $t\in\R$，称集合
+\[
+\{f\ge t\}=\{x\in[a,b]:f(x)\ge t\}
+\]
+为 $f$ 在高度 $t$ 处的\textbf{上水平集}，并记它的测度为 $F(t)=m(\{x\in[a,b]:f(x)\ge t\})$。随着高度 $t$ 升高，集合 $\{f\ge t\}$ 单调缩小，所以 $F(t)$ 是 $[c,M]$ 上的有界单调不增函数。
+
+记 $F_i=F(y_i)$（$0\le i\le n-1$），并为把最顶端的 $f(x)=M$ 完整计入末档，约定 $F_n=0$。于是对每个 $1\le i\le n$ 都有 $m(E_i)=F_{i-1}-F_i$（其中 $i<n$ 时来自 $E_i=\{f\ge y_{i-1}\}\setminus\{f\ge y_i\}$，$i=n$ 时来自 $E_n=\{f\ge y_{n-1}\}$ 与 $F_n=0$）。将 $m(E_i)=F_{i-1}-F_i$ 代入上和 $\overline{S}_P(f)$，作经典的 Abel 分部求和（展开并重新按 $F_i$ 合并系数）：
+\begin{align*}
+\overline{S}_P(f)
+&=\sum_{i=1}^n y_i(F_{i-1}-F_i) \\
+&=y_1 F_0 + (y_2-y_1)F_1 + \cdots + (y_n-y_{n-1})F_{n-1} - y_n F_n.
+\end{align*}
+因为约定 $F_n=0$，末项消失；而在首端，将 $y_1 F_0$ 拆写为 $y_0 F_0 + (y_1-y_0)F_0$，便凑齐了完整的 Riemann 和形式：
+\[
+\overline{S}_P(f) = y_0 F_0 + \sum_{i=1}^n (y_i-y_{i-1})\,F(y_{i-1}).
+\]
+一般下界 $c\ne0$ 时，首项 $y_0 F_0$ 不能省略。因为 $f\ge c=y_0$，所以 $\{f\ge y_0\}=[a,b]$，故 $F_0=b-a$，首项恰好等于 $c(b-a)$，记录着函数整体抬高（或压低）的基准高度。由于 $F(t)$ 有界单调，它在 $[c,M]$ 上必然 Riemann 可积；令 $|P|\to 0$，即得
+\begin{courseboard}[含一般下界的层集公式]
+\[
+\int_{[a,b]} f\,dm = c(b-a) + \int_c^M m(\{x\in[a,b]:f(x)\ge t\})\,dt.
+\]
+\end{courseboard}
+特别地，当 $f$ 非负（$0\le f\le M$）时可取 $c=0$，首项自动消失，公式化为极其优雅的\textbf{层集公式}（亦称 Cavalieri 原理或分布函数积分公式）：
+\[
+\int_{[a,b]} f\,dm = \int_0^M m(\{x\in[a,b]:f(x)\ge t\})\,dt.
+\]
+左边是对横坐标 $x$ 积分函数的「高度」；右边则是固定高度 $t$，先量出图像达到这一高度以上的「水平宽度」$m\{f\ge t\}$，再沿纵轴把各层宽度累加起来。这一视角将函数的积分彻底化归为集合的测度——而要弄清哪些集合能被测量、集合在无穷次交并运算下行为如何，我们必须从下回的集合论与基数讲起。
+
+\begin{supplement}[层集公式的面积解释与概率论形式]
+等我们到第\ref{ch:10}回与第\ref{ch:15}回建立起完整的 Lebesgue 积分与 Tonelli 定理后，可以一眼看穿层集公式的几何本质：对非负可测函数 $0\le f\le M$，考察图像下方的平面区域
+\[
+D=\{(x,t):a\le x\le b,\ 0<t\le f(x)\}.
+\]
+对示性函数 $\ind_D(x,t)$ 交换积分次序：先固定 $x$ 沿竖直方向积分得到高度 $f(x)$，再对 $x$ 积分就是 $\int_a^b f(x)\,dx$；先固定 $t$ 沿水平方向积分得到截面测度 $m\{f\ge t\}$，再对 $t$ 积分就立刻恢复层集公式。对于一般下界 $c$，只需对非负函数 $f-c$ 应用该公式，再加回常数 $c$ 的积分 $c(b-a)$。在概率论中，把底空间长度换作概率测度 $\mathbb{P}$，同一个公式便化为非负随机变量期望的尾积分公式 $\mathbb{E}[X]=\int_0^{\infty}\mathbb{P}(X\ge t)\,dt$。
+\end{supplement}
+
+六问既悬，值域分层的大计已定；然欲度量无穷点集、驾驭可数运算，必先整饬集合与基数之法度。且看下回分解。
+
+\begin{furtherreading}
+关于一般非负可测函数（含无界情形与一般测度空间）的完整层集公式（Layer Cake Representation），可参阅 Elliott H. Lieb \& Michael Loss, \emph{Analysis}（2nd ed., AMS GSM 14, 2001）§1.13（印刷第 26--27 页，Theorem 1.13），该节用同一公式优雅地统一推导了 $L^p$ 范数的分布函数表示 $\int |f|^p\,dm = p\int_0^\infty t^{p-1} m\{|f|>t\}\,dt$。
+\end{furtherreading}
+
+\CourseReviewHeading
+
+\fi
+
+\ReviewSection{Riemann 积分的六个结构性问题}
+
+微积分的发展历经四步：十七世纪引入（Newton、Leibniz）$\to$ 十八世纪应用（Euler、Laplace）$\to$ 十九世纪 $\varepsilon$--$\delta$ 严格化（Cauchy、Weierstrass）$\to$ 二十世纪初抽象化（Borel、Lebesgue）。现代实分析着重概念与极限结构，常与泛函分析并称「软分析」。Lebesgue 理论针对 Riemann 积分的六个局限给出了系统回答：
+\begin{enumerate}
+  \item \textbf{可积范围太窄。} Dirichlet 函数 $D=\ind_{\Q\cap[0,1]}$ 在任意子区间上确界为 $1$、下确界为 $0$，故不 Riemann 可积；而 $\Q$ 零测，故 $\int_0^1 D\,dm=0$。有界闭区间上函数 Riemann 可积当且仅当有界且几乎处处连续（第\ref{ch:14}回）。
+  \item \textbf{导数未必能积回原函数。} Volterra 例子处处可微且导数有界，但 $f'$ 不 Riemann 可积。在 Lebesgue 理论中，\textbf{绝对连续函数}保证 $f'$ 几乎处处存在、可积且 $\int_a^b f'(x)\,dx=f(b)-f(a)$。
+  \item \textbf{逐点极限会跑出可积类。} 在 $[0,1]$ 上取胖 Cantor 集 $F$，令 $f_n(x)=\max\{0,1-n\,d(x,F)\}$，则 $f_n$ 连续、$0\le f_n\le 1$ 且 $f_n\downarrow\ind_F$，但 $\ind_F$ 不 Riemann 可积。控制收敛定理（第\ref{ch:11}回）在公共可积控制 $|f_n|\le g$ 下确保极限 Lebesgue 可积且可交换极限与积分。
+  \item \textbf{二重积分未必能逐次化为累次积分。} Besicovitch 例子二重 Riemann 可积，但任何直角坐标系下都有截面不 Riemann 可积。Tonelli 适用于非负可测函数，几乎每个截面的积分存在且可取 $+\infty$；Fubini 在全空间绝对可积时保证几乎每个截面也绝对可积（第\ref{ch:15}回）。
+  \item \textbf{积分距离下不完备。} 取 $d(f,g)=\int_a^b|f-g|\,dx$（视几乎处处相等的函数为同一元素），上面的 $f_n$ 在 $L^1$ 中趋于 $\ind_F$。若 $g=\ind_F$ 几乎处处，则 $g$ 的零点稠密，而它在正测度的 $\{g=1\}$ 上均不连续。故该 Cauchy 列没有 Riemann 可积极限；完备化后正是 $L^1([a,b])$。
+  \item \textbf{Fourier 系数逆问题缺乏恰当空间。} 满足 Parseval 条件 $\sum_{n\in\Z}|a_n|^2<\infty$ 的系数列未必对应 Riemann 可积函数，但在复值空间 $L^2([-\pi,\pi])$ 中一一对应（在几乎处处相等意义下唯一）。给定系数时，正交性使部分和成为 $L^2$ 中的 Cauchy 列，完备性给出极限。三角多项式的稠密性保证每个 $L^2$ 函数都等于自身 Fourier 部分和的均方极限。
+\end{enumerate}
+
+\ifreviewonly \Needspace{18\baselineskip}\fi
+\ReviewSection{分割值域与层集公式}
+
+设有界函数 $f:[a,b]\to[c,M]$。取纵轴分割 $P:c=y_0<y_1<\dots<y_n=M$，网格 $\delta=|P|=\max_i(y_i-y_{i-1})$，令 $E_i=\{y_{i-1}\le f<y_i\}$（末档含 $f=M$）。若各层具有满足有限可加性的大小 $m(E_i)$，定义上下和 $\underline{S}_P=\sum_i y_{i-1}m(E_i)$、$\overline{S}_P=\sum_i y_i m(E_i)$，则
+\[
+0\le \overline{S}_P-\underline{S}_P=\sum_{i=1}^n (y_i-y_{i-1})m(E_i)\le \delta(b-a)\longrightarrow 0\quad(\delta\to 0).
+\]
+纵轴切分直接锁死了每层的振幅，因此只要集合大小 $m(E_i)$ 良定义，上下和必然合拢到同一极限 $\int_{[a,b]}f\,dm$。
+
+记上水平集测度 $F(t)=m\{x\in[a,b]:f(x)\ge t\}$（单调不增），取 $F_i=F(y_i)$（$i<n$）、$F_n=0$，则 $m(E_i)=F_{i-1}-F_i$。由 Abel 分部求和：
+\[
+\overline{S}_P=\sum_{i=1}^n y_i(F_{i-1}-F_i)
+=y_0 F_0 + \sum_{i=1}^n (y_i-y_{i-1})F(y_{i-1})
+\longrightarrow c(b-a)+\int_c^M m\{f\ge t\}\,dt.
+\]
+\begin{courserecap}[从层集恢复积分]
+当 $0\le f\le M$ 时取 $c=0$，首项消失，即得层集公式 $\int_{[a,b]}f\,dm=\int_0^M m\{f\ge t\}\,dt$。记住一般下界 $c\ne 0$ 时首端会留下基准项 $c(b-a)$，几何上对应对图像下方区域作「竖切」与「横切」两种求面积法。
+\end{courserecap}

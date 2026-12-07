@@ -1,0 +1,403 @@
+\chapter{立范数空间终完备\quad 验控制含参可求导}\label{ch:12}
+
+\ifreviewonly\else
+
+\begin{coursemotivation}
+却说上回控制收敛定理既已挥出强剑，本回更从泛函分析之眼审视可积函数全体 $L^1(E)$。但如果换一个更贴近泛函分析的眼光来审视可积函数全体 $L^1(E)$，我们会发现它天然带有一种衡量两个函数总体偏差的「距离」——\textbf{$L^1$ 范数} $\|f\|_1=\int_E|f|\,dm$。于是，除了第\ref{ch:08}回的三种收敛，函数列现在又多出了第四种收敛：\textbf{$L^1$ 收敛}（$\|f_k-f\|_1\to 0$）。
+\end{coursemotivation}
+
+这一章我们将把 $L^1$ 收敛接入前面建立的收敛网络：先看它与依测度收敛、几乎处处收敛之间的深层联系（\textbf{Scheffé 引理}与 \textbf{Brezis--Lieb 误差公式}），再重新审视控制收敛定理背后四个条件的等价结构；随后揭示可积函数积分的两项关键「软控制」性质（\textbf{绝对连续性}与\textbf{尾部控制}），借此把控制收敛定理从「几乎处处收敛」推广到「依测度收敛」，最后把整套极限交换理论落地到微积分中最常见的操作——\textbf{积分号下求导}。
+
+\section{\texorpdfstring{$L^1$}{L¹} 范数、完备性与依测度收敛}
+
+记 $L^1(E)$ 为测度空间 $(E,\mathcal{A},m)$ 上全体实值（或复值）可积函数组成的线性空间，对 $f\in L^1(E)$ 定义其 \textbf{$L^1$ 范数}：
+\[
+  \|f\|_1:=\int_E|f|\,dm.
+\]
+显然 $\|cf\|_1=|c|\|f\|_1$ 且满足三角不等式 $\|f+g\|_1\le\|f\|_1+\|g\|_1$。若 $\|f_k-f\|_1\to 0$（$k\to\infty$），称 $\{f_k\}$ \textbf{在 $L^1(E)$ 中收敛于 $f$}，记作 $f_k\xrightarrow{L^1}f$。
+
+\begin{remark}[关于「几乎处处相等」的商空间约定]
+由第\ref{ch:10}回命题~\ref{prop:zero-integral}，$\|f\|_1=0\iff f=0\ \aeq$。因此严格来说，$\|\cdot\|_1$ 在逐点定义的函数上只是半范数；把几乎处处相等的可积函数粘合成同一个等价类，才得到真正的赋范线性空间 $L^1(E)$（它还是完备的 Banach 空间）。同理，任何可积的广义实值函数都几乎处处有限，在零测集上改赋为 $0$ 后即为实值函数，积分与 $L^1$ 距离均丝毫不变。
+\end{remark}
+
+\begingroup\raggedright
+先建立 $L^1$ 收敛与第\ref{ch:08}回依测度收敛的桥梁——它就是概率论中大名鼎鼎的 \textbf{Markov（切比雪夫）不等式}。
+\par\endgroup
+
+\begin{supplement}[再看第八回的尖峰：一致收敛与 $L^1$ 收敛的不同阈值]
+对 $f_k(x)=k^\alpha x e^{-kx^2}$（$x>0$），峰高为 $k^{\alpha-1/2}/\sqrt{2e}$。峰下的面积则由换元 $u=kx^2$ 给出：
+\[
+ \|f_k\|_1=\frac{k^{\alpha-1}}2\int_0^\infty e^{-u}\,du=\tfrac12 k^{\alpha-1}.
+\]
+因此一致收敛到零要求 $\alpha<1/2$，而 $L^1$ 收敛到零恰好要求 $\alpha<1$。例如 $\alpha=1/2$ 时，峰高恒定而面积趋零；$\alpha=1$ 时，面积恒为 $1/2$，整列却仍近一致收敛到零，因为在任何 $[\delta,\infty)$ 上它最终单调递减且 $f_k(\delta)\to0$。
+\end{supplement}
+
+\begin{lemma}[$L^1$ 收敛蕴含依测度收敛]\label{lem:l1-to-meas}
+设 $f_k,f\in L^1(E)$。若 $f_k\xrightarrow{L^1}f$，则 $f_k\meas f$（无需 $m(E)<\infty$）。
+\end{lemma}
+
+\begin{proof}
+任取 $\varepsilon>0$，记 $D_k=\{x\in E: |f_k(x)-f(x)|>\varepsilon\}$。在 $D_k$ 上每一点的被积函数至少贡献 $\varepsilon$，故
+\[
+  \varepsilon\,m(D_k)\le\int_{D_k}|f_k-f|\,dm\le\int_E|f_k-f|\,dm=\|f_k-f\|_1\longrightarrow 0.
+\]
+除以正数 $\varepsilon$ 立得 $m(D_k)\to 0$，即 $f_k\meas f$。
+\end{proof}
+
+结合第\ref{ch:08}回的 Riesz 子列定理，立刻得到一个极其有用的副产品：\textbf{若 $f_k\xrightarrow{L^1}f$，则存在子列 $\{f_{k_i}\}$ 几乎处处收敛（且近一致收敛）于 $f$}。注意打字机序列同时满足 $\|f_k\|_1=2^{-r}\to 0$ 但处处不收敛，所以 $L^1$ 收敛并不能推出整列几乎处处收敛。
+
+回顾第\ref{ch:01}回提出的第五个结构性难题：在积分距离 $d(f,g)=\int|f-g|$ 下，Riemann 可积函数空间并不完备。如今有了 Levi 非负级数逐项积分与控制收敛定理，只需短短十几行就能验证 $L^1(E)$ 彻底补上了这个缺口（这也是 Riesz--Fischer 定理在 $p=1$ 时的情形）。
+
+\begin{courseboard}
+\begin{theorem}[\texorpdfstring{$L^1(E)$ 的完备性（Riesz--Fischer 定理，$p=1$）}{L¹(E) 的完备性（Riesz–Fischer 定理，p=1）}]\label{thm:l1-complete}
+设 $\{f_k\}_{k=1}^{\infty}\subseteq L^1(E)$ 是 $L^1$ 意义下的 Cauchy 列（即 $\lim_{n,j\to\infty}\|f_n-f_j\|_1=0$）。则存在 $f\in L^1(E)$，使得 $\|f_k-f\|_1\to 0$；并且存在子列 $\{f_{k_i}\}$ 满足 $f_{k_i}\to f\ \aeq$。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+由 Cauchy 条件，递归选取严格递增指标 $k_1<k_2<\cdots$，使得对一切 $i\ge 1$ 都有 $\|f_{k_{i+1}}-f_{k_i}\|_1<2^{-i}$。构造非负绝对和级数
+\[
+  G(x):=|f_{k_1}(x)|+\sum_{i=1}^{\infty}\bigl|f_{k_{i+1}}(x)-f_{k_i}(x)\bigr|.
+\]
+由非负级数逐项积分（推论~\ref{cor:nonneg-series}），
+\[
+  \int_E G\,dm=\|f_{k_1}\|_1+\sum_{i=1}^{\infty}\|f_{k_{i+1}}-f_{k_i}\|_1<\|f_{k_1}\|_1+1<\infty,
+\]
+故 $G\in L^1(E)$，进而 $Z:=\{G=+\infty\}$ 是零测集。对每个 $x\in E\setminus Z$，望远镜级数 $f_{k_1}(x)+\sum_{i=1}^{\infty}\bigl(f_{k_{i+1}}(x)-f_{k_i}(x)\bigr)$ 绝对收敛，也就是说子列部分和 $f_{k_r}(x)$ 趋于某个有限极限，记为 $f(x)$（在零测集 $Z$ 上令 $f(x)=0$）。
+
+此时 $f_{k_r}\to f\ \aeq$，且对一切 $r$ 均有 $|f_{k_r}|\le G\in L^1(E)$，从而 $|f|\le G$ 且 $|f_{k_r}-f|\le 2G\in L^1(E)$。由控制收敛定理立即得到 $f\in L^1(E)$ 且 $\|f_{k_r}-f\|_1\to 0$。最后由整列的 Cauchy 性与三角不等式 $\|f_n-f\|_1\le\|f_n-f_{k_r}\|_1+\|f_{k_r}-f\|_1$，立得整列 $\|f_n-f\|_1\to 0$。
+\end{proof}
+
+\section{Scheffé 引理与 Brezis--Lieb 误差公式}
+
+\begin{coursemotivation}
+上回末尾的移动窄区间列 $\{u_k\}$ 告诉我们，有时一列函数虽几乎处处收敛且积分收敛，却根本找不到任何公共可积控制函数 $g$。在广义控制收敛定理之外，Scheffé 引理给出了另一把更直接的钥匙：只要知道总面积 $\|f_k\|_1\to\|f\|_1$，就足以把逐点收敛直接升级为 $L^1$ 范数收敛——这正是有限维里「坐标逐点收敛加上范数收敛推出整体收敛」在无穷维 $L^1(E)$ 中的美妙回响！
+\end{coursemotivation}
+
+\begin{courseboard}
+\begin{theorem}[Scheffé 引理]\label{thm:scheffe}
+设 $f_k,f\in L^1(E)$（实值或复值）且 $f_k\to f\ \aeq$ 于 $E$，则
+\[
+  \|f_k\|_1\longrightarrow\|f\|_1
+  \quad\Longleftrightarrow\quad
+  \|f_k-f\|_1\longrightarrow 0.
+\]
+\end{theorem}
+\end{courseboard}
+
+请体会右推左与左推右的巨大反差：右推左只是两步反三角不等式：
+\[
+  \bigl|\|f_k\|_1-\|f\|_1\bigr|=\left|\int_E\bigl(|f_k|-|f|\bigr)\,dm\right|
+  \le\int_E\bigl||f_k|-|f|\bigr|\,dm\le\int_E|f_k-f|\,dm=\|f_k-f\|_1\longrightarrow 0,
+\]
+这甚至根本不需要 $f_k\to f\ \aeq$。而左推右却极其深刻：$\|f_k\|_1\to\|f\|_1$ 只比较了两个总面积的数值，加上几乎处处收敛后，竟然能把所有点上的偏差积分 $\|f_k-f\|_1$ 一并压成零（事实上，若一开始只知 $f\in L^1(E)$ 与 $\int|f_k|\to\int|f|<\infty$，那么去掉有限个可能不可积的初项后结论同样成立）。下面给出两种风格迥异、各有绝活的证明。
+
+\begin{proof}[证明一（Fatou 夹逼法）]
+要证明非负数列 $\|f_k-f\|_1\to 0$，只需证明 $\limsup_{k\to\infty}\|f_k-f\|_1\le 0$。沿用控制收敛定理的经典手法：把想估上极限的 $|f_k-f|$ 戴上负号，藏进一个非负函数里！由三角不等式，
+\[
+  H_k:=|f_k|+|f|-|f_k-f|\ge 0\qquad\aeq
+\]
+在 $f_k\to f$ 之处有 $H_k\to 2|f|\ \aeq$。对非负列 $\{H_k\}$ 应用 Fatou 引理，并利用已知的 $\|f_k\|_1\to\|f\|_1<\infty$：
+\begin{align*}
+  2\|f\|_1
+  =\int_E\liminf_{k\to\infty}H_k\,dm
+  &\le\liminf_{k\to\infty}\int_E\bigl(|f_k|+|f|-|f_k-f|\bigr)\,dm\\
+  &=\lim_{k\to\infty}\bigl(\|f_k\|_1+\|f\|_1\bigr)-\limsup_{k\to\infty}\|f_k-f\|_1\\
+  &=2\|f\|_1-\limsup_{k\to\infty}\|f_k-f\|_1.
+\end{align*}
+两端消去有限数 $2\|f\|_1$，立刻得到 $\limsup_{k\to\infty}\|f_k-f\|_1\le 0$，从而 $\|f_k-f\|_1\to 0$。
+\end{proof}
+
+\begin{proof}[证明二（Brezis--Lieb 误差公式，$p=1$）]
+在没有假设 $\|f_k\|_1\to\|f\|_1$、甚至只知道有界性 $\sup_k\|f_k\|_1\le C<\infty$ 时，我们其实能把 Fatou 引理里「丢掉的误差项」精确地写出来！这个更强的命题本身极其有用（正是现代偏微分方程与变分法中著名的 \textbf{Brezis--Lieb 引理}在 $p=1$ 时的情形，亦见 Lieb \& Loss §1.9 称为「Fatou 引理中缺失的那一项」）：
+
+\textbf{断言：}若 $f_k\to f\ \aeq$ 且 $\sup_k\|f_k\|_1\le C<\infty$，则 $f\in L^1(E)$，且
+\[
+  \|f_k-f\|_1+\|f\|_1-\|f_k\|_1\longrightarrow 0\qquad(k\to\infty).
+\]
+证明干净利落得令人拍案叫绝：先由 Fatou 引理得 $\|f\|_1\le\liminf_k\|f_k\|_1\le C<\infty$，故 $f\in L^1(E)$。现在把目标左端整个搬进积分号，令
+\[
+  h_k:=|f_k-f|+|f|-|f_k|.
+\]
+连续使用两次三角不等式：由 $|f_k|\le|f_k-f|+|f|$ 得 $h_k\ge 0$；由 $|f_k-f|\le|f_k|+|f|$ 得 $h_k\le 2|f|$。难以统一控制的 $|f_k|$ 奇迹般地完全抵消了，留下与 $k$ 无关的可积控制函数 $2|f|\in L^1(E)$。又由 $f_k\to f\ \aeq$ 知 $h_k\to 0\ \aeq$，直接调用通常的控制收敛定理得 $\int_E h_k\,dm\to 0$，即证断言！
+
+回到 Scheffé 引理：当 $\|f_k\|_1\to\|f\|_1$ 时，收敛数列必有界，故断言适用；把其中的 $\|f_k\|_1-\|f\|_1\to 0$ 移项即得 $\|f_k-f\|_1\to 0$。
+\end{proof}
+
+\section{重新理解控制收敛定理：四条陈述的关系}
+
+有了 Scheffé 引理和上回的广义控制收敛定理，现在可以站在高处俯瞰「几乎处处收敛如何推出积分收敛」的全貌了。
+
+\begin{theorem}[控制收敛的四条陈述]\label{thm:dct-four}
+设 $f_k\in L^1(E)$（实值），且 $f_k\to f\ \aeq$ 于 $E$。考虑以下四条陈述：
+\begin{enumerate}
+  \item $f\in L^1(E)$ 且 $\|f_k-f\|_1\to 0$；
+  \item $f\in L^1(E)$ 且 $\|f_k\|_1\to\|f\|_1$；
+  \item 存在 $g_k,g\in L^1(E)$，使 $|f_k|\le g_k\ \aeq$ 且 $\|g_k-g\|_1\to 0$；
+  \item $f\in L^1(E)$ 且 $\int_E f_k\,dm\to\int_E f\,dm$。
+\end{enumerate}
+则前三条彼此等价：$(1)\Longleftrightarrow(2)\Longleftrightarrow(3)$，并且它们都蕴含 $(4)$；但 $(4)$ 不能反推出前三条。
+\end{theorem}
+
+\begin{proof}
+$(1)\Longleftrightarrow(2)$ 正是 Scheffé 引理（定理~\ref{thm:scheffe}）。$(1)\Longrightarrow(4)$ 由 $\bigl|\int_E f_k-\int_E f\bigr|\le\|f_k-f\|_1$ 立得。
+
+$(1)\Longrightarrow(3)$ 只需取最朴素的 $g_k=|f_k|$、$g=|f|$，则 $|f_k|\le g_k$ 且 $\|g_k-g\|_1=\int\bigl||f_k|-|f|\bigr|\le\|f_k-f\|_1\to 0$。
+
+$(3)\Longrightarrow(2)$：把 $f_k$ 拆成正部与负部 $(f_k)_+$、$(f_k)_-$。它们依然几乎处处收敛于 $f_+$、$f_-$，且同时受控于 $0\le(f_k)_\pm\le|f_k|\le g_k$。对 $(f_k)_+$ 与 $(f_k)_-$ 分别应用第\ref{ch:11}回的广义控制收敛定理（定理~\ref{thm:gdct}），得 $f_\pm\in L^1(E)$ 且 $\int(f_k)_\pm\to\int f_\pm$，相加即得 $\|f_k\|_1=\int(f_k)_++\int(f_k)_-\to\int f_++\int f_-=\|f\|_1$。
+\end{proof}
+
+\begin{supplement}[直接由 $(3)\Rightarrow(1)$ 的快子列证法]
+也可以不经过广义 DCT，直接用通常的 DCT 证明 $(3)\Rightarrow(1)$：先对原列任取一条子列，因 $\|g_k-g\|_1\to 0$，可从中抽出一条子子列 $\{k_j\}$ 使 $\|g_{k_j}-g\|_1<2^{-j}$。令
+\[
+  G:=|g|+\sum_{j=1}^{\infty}|g_{k_j}-g|.
+\]
+由非负级数逐项积分得 $\int_E G\,dm<\|g\|_1+1<\infty$，即 $G\in L^1(E)$，且对一切 $j$ 都有 $|f_{k_j}|\le g_{k_j}\le G\ \aeq$。于是通常的控制收敛定理立得 $f\in L^1(E)$ 且 $\|f_{k_j}-f\|_1\to 0$。既然任何子列都含有一条使 $\|f_{k_j}-f\|_1\to 0$ 的子子列，整列必有 $\|f_k-f\|_1\to 0$。
+\end{supplement}
+
+\paragraph{为什么 $(4)$ 不能反推出 $(1)$--$(3)$？——正负双脉冲反例。}
+在 $\R$ 上定义一正一负两道等面积窄脉冲：
+\[
+  f_k(x):=k\,\ind_{(0,\,1/k)}(x)-k\,\ind_{(1,\,1+1/k)}(x).
+\]
+对每个固定的 $x\in\R$，只要 $k$ 足够大，两道越来越窄的脉冲都会完全避开 $x$，故 $f_k(x)\to 0$ 处处成立。每一项的带符号积分因为正负完美抵消而恒为 $\int_{\R}f_k\,dx=1-1=0=\int_{\R}0\,dx$，因此 $(4)$ 成立；但绝对值积分恒为 $\|f_k\|_1=1+1=2\not\to 0$，故 $(1)$--$(3)$ 全部失败！
+
+\begin{center}
+\begin{tikzpicture}[scale=0.95]
+  \draw[-{Stealth[length=2mm]}] (-0.4,0) -- (7.4,0) node[right,font=\small] {$x$};
+  \draw[-{Stealth[length=2mm]}] (0.4,-1.85) -- (0.4,1.95) node[above,font=\small] {$y$};
+  % Positive pulse on (0, 1/k)
+  \fill[accentblue!22] (0.4,0) rectangle (1.6,1.4);
+  \draw[very thick,accentblue] (0.4,0) -- (0.4,1.4) -- (1.6,1.4) -- (1.6,0);
+  \node[font=\scriptsize,accentblue!85!black] at (1.0,0.7) {面积 $+1$};
+  % Negative pulse on (1, 1+1/k)
+  \fill[qabar!22] (4.4,0) rectangle (5.6,-1.4);
+  \draw[very thick,qabar] (4.4,0) -- (4.4,-1.4) -- (5.6,-1.4) -- (5.6,0);
+  \node[font=\scriptsize,qabar!85!black] at (5.0,-0.7) {面积 $-1$};
+  % Labels
+  \node[left,font=\footnotesize] at (0.35,1.4) {$k$};
+  \node[left,font=\footnotesize] at (0.35,-1.4) {$-k$};
+  \node[below left,font=\footnotesize] at (0.4,-0.02) {$0$};
+  \node[below,font=\footnotesize] at (1.6,-0.02) {$\tfrac{1}{k}$};
+  \node[above,font=\footnotesize] at (4.4,0.02) {$1$};
+  \node[above,font=\footnotesize] at (5.75,0.02) {$1+\tfrac{1}{k}$};
+\end{tikzpicture}
+
+{\small 正负双脉冲列：$f_k\to 0$ 且 $\int f_k=0$，但 $\|f_k\|_1\equiv 2$。}
+\end{center}
+
+\section{积分的绝对连续性与尾部控制}
+
+在将控制收敛定理从「几乎处处收敛」推广到「依测度收敛」之前，先看单个固定可积函数 $f\in L^1(E)$ 在积分区域变化时表现出的两条极其温和的性质：在小集合上它的积分一定很小；在充分远处它的尾部积分也一定很小。
+
+\begin{courseboard}
+\begin{theorem}[积分的绝对连续性]\label{thm:ac-integral}
+设 $f\in L^1(E)$。则对任意 $\varepsilon>0$，存在仅依赖于 $f$ 与 $\varepsilon$（与集合位置、形状无关）的 $\delta>0$，使得对一切满足 $m(A)<\delta$ 的可测子集 $A\subseteq E$，都有
+\[
+  \left|\int_A f\,dm\right|\le\int_A|f|\,dm<\varepsilon.
+\]
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+把 $|f|$ 简记为非负可积函数 $u\in L^1(E)$。如果 $u$ 有界（$u\le M$），那么直接有 $\int_A u\le M m(A)$，即得结论。一般 $u$ 可能无界，自然的策略是把它拆成「一个有界简单函数 $\varphi$」加上「一条总积分已经很小的尾巴 $u-\varphi$」。
+
+由简单函数递增逼近（定理~\ref{thm:simple-approx}）与单调收敛定理，存在非负简单函数 $0\le\varphi\le u$ 使 $\int_E(u-\varphi)\,dm<\varepsilon/2$。因为 $\varphi$ 只取有限个非负实值，其最大值 $M:=\sup_E\varphi<\infty$。若 $M=0$，则 $\int_A u\le\int_E u<\varepsilon/2<\varepsilon$ 对任意 $\delta>0$ 成立；若 $M>0$，取 $\delta:=\varepsilon/(2M)$。则对一切满足 $m(A)<\delta$ 的可测集 $A\subseteq E$，
+\[
+  \int_A u\,dm=\int_A\varphi\,dm+\int_A(u-\varphi)\,dm
+  \le M\,m(A)+\int_E(u-\varphi)\,dm<\frac{\varepsilon}{2}+\frac{\varepsilon}{2}=\varepsilon.
+\]
+注意估计第二项时把 $A$ 放大成整个 $E$，这正是同一个 $\delta$ 对一切位置任意的 $A$ 都一致有效的秘诀！
+\end{proof}
+
+\begin{proposition}[尾部控制（无穷远处的积分消失）]\label{prop:tail-control}
+设 $E\subseteq\R^n$ 可测，$f\in L^1(E)$。对任意 $\varepsilon>0$，存在半径 $R>0$（记球 $B_R=B(0,R)$），使得
+\[
+  \int_{E\setminus B_R}|f|\,dm<\varepsilon.
+\]
+\end{proposition}
+
+\begin{proof}
+对 $k\in\Z_+$，非负函数列 $|f|\ind_{E\cap B_k}\uparrow|f|$ 处处成立。由单调收敛定理，$\int_{E\cap B_k}|f|\,dm\uparrow\int_E|f|\,dm<\infty$。两有限数之差即为球外尾积分 $\int_{E\setminus B_k}|f|\,dm\to 0$，取充分大的 $R=k$ 即可。（即使 $E\setminus B_R$ 本身测度一直为 $+\infty$，其上承载的积分仍能压到任意小。）
+\end{proof}
+
+\begin{remark}[质量逃逸的两条通道与控制收敛的本质]
+回头对照第\ref{ch:10}回 Fatou 引理失效的两个标志性反例——移动区间列 $\ind_{(k,k+1)}$（质量流向无穷远）与高窄尖峰列 $k\ind_{(0,1/k)}$（质量挤进零测细针）——便能一眼看穿「点态或依测度收敛却不能推出 $L^1$ 收敛」的仅有两条逃逸通道：\textbf{其一是质量逃向无穷远，其二是质量集中在测度趋零的极窄集合上}。
+
+单个可积函数 $g\in L^1(E)$ 恰好同时满足尾部控制（命题~\ref{prop:tail-control}）与积分绝对连续性（定理~\ref{thm:ac-integral}）。因此，给函数列 $\{f_k\}$ 加上统一控制 $|f_k|\le g\ \aeq$，本质上就是用同一把锁把两条逃逸通道一齐封死——无论 $k$ 多大，球外尾积分都被 $\int_{E\setminus B_R}g\,dm$ 一致压小（称为\textbf{一致紧性}），小集合上的积分都被 $\int_A g\,dm$ 一致压小（称为\textbf{一致绝对连续性 / 一致可积性}）。在更深入的实分析与概率论中，把「存在公共控制函数 $g$」直接替换成这两条更弱的一致性条件，便得到刻画 $L^1$ 收敛充要条件的 \textbf{Vitali 收敛定理}。
+\end{remark}
+
+\section{依测度收敛版的控制收敛定理}
+
+现在把第\ref{ch:11}回控制收敛定理的前提「$f_k\to f\ \aeq$」放弱为「$f_k\meas f$」。既然连逐点收敛都没有了，积分还能收敛吗？答案出人意料地依然是肯定的——只要有同一个可积控制函数 $g$ 压阵！
+
+\begin{courseboard}
+\begin{theorem}[依测度控制收敛定理]\label{thm:meas-dct}
+设 $E\subseteq\R^n$ 可测，$f_k\in L^1(E)$ 且 $f_k\meas f$。若存在非负可积函数 $g\in L^1(E)$ 使得对每个 $k$ 都有 $|f_k|\le g\ \aeq$，则 $f\in L^1(E)$，且
+\[
+  \lim_{k\to\infty}\|f_k-f\|_1=0,\qquad \lim_{k\to\infty}\int_E f_k\,dm=\int_E f\,dm.
+\]
+\end{theorem}
+\end{courseboard}
+
+看到 $f_k\meas f$，第一反应就是调用 Riesz 子列定理抽出一条几乎处处收敛于 $f$ 的子列 $\{f_{k_i}\}$；由此立刻把 $|f_{k_i}|\le g\ \aeq$ 传给极限函数，得到 $|f|\le g\ \aeq$，从而 $f\in L^1(E)$ 且 $|f_k-f|\le 2g\ \aeq$。接下来如何把结论从子列提升到\textbf{整列}？下面给出两种极具代表性的证明：一种是直接分域估算（把刚才的尾部控制与绝对连续性玩得炉火纯青），另一种是干脆利落的「坏子列再抽子子列」反证法。
+
+\begin{proof}[证明一（三区域定量分割法）]
+任给 $\varepsilon>0$。我们依次锁定半径 $R$、误差阈值 $\eta$ 与序号 $K$（\textbf{切记先后次序不可颠倒！}）：
+\begin{enumerate}
+  \item \textbf{先截球外尾部：}对固定可积函数 $2g$ 应用命题~\ref{prop:tail-control}，取球 $B_R$ 使 $\int_{E\setminus B_R}2g\,dm<\varepsilon$。
+  \item \textbf{再定球内好集阈值：}因为 $m(B_R)<\infty$ 已固定，选 $\eta>0$ 使 $\eta\,m(B_R)<\varepsilon$。
+  \item \textbf{最后控球内坏集：}记球内坏集 $A_{R,k}:=E\cap B_R\cap\{|f_k-f|>\eta\}$。因为 $\eta$ 已定而 $f_k\meas f$，有 $m(A_{R,k})\le m(\{|f_k-f|>\eta\})\to 0$。对固定可积函数 $2g$ 应用积分绝对连续性（定理~\ref{thm:ac-integral}），存在 $K$ 使一切 $k\ge K$ 满足 $\int_{A_{R,k}}2g\,dm<\varepsilon$。
+\end{enumerate}
+于是对一切 $k\ge K$，把 $E$ 切成「球外」「球内好集」「球内坏集」三块：
+\[
+  \|f_k-f\|_1=\int_E|f_k-f|\,dm
+  \le\underbrace{\int_{E\setminus B_R}2g\,dm}_{\text{球外 }<\varepsilon}
+   +\underbrace{\eta\,m(B_R)}_{\text{球内好集 }<\varepsilon}
+   +\underbrace{\int_{A_{R,k}}2g\,dm}_{\text{球内坏集 }<\varepsilon}<3\varepsilon.
+\]
+故 $\|f_k-f\|_1\to 0$，从而 $\int_E f_k\,dm\to\int_E f\,dm$。
+\end{proof}
+
+\begin{proof}[证明二（坏子列再抽子子列法）]
+我们直接对非负误差数列 $a_k:=\|f_k-f\|_1$ 使用「子列归结原理」：若 $a_k\not\to 0$，则存在 $\delta>0$ 与严格递增子列 $\{k_j\}$ 使对一切 $j$ 都有 $\|f_{k_j}-f\|_1\ge\delta$。因为依测度收敛自动传给子列，故 $f_{k_j}\meas f$；再由 Riesz 子列定理，从 $\{k_j\}$ 中进一步抽出子子列 $\{k_{j_\ell}\}$ 使得 $f_{k_{j_\ell}}\to f\ \aeq$。由于 $|f_{k_{j_\ell}}-f|\le 2g\in L^1(E)$，应用几乎处处版的控制收敛定理（定理~\ref{thm:dct}），立刻推出
+\[
+  \lim_{\ell\to\infty}\|f_{k_{j_\ell}}-f\|_1=0,
+\]
+这与对一切 $\ell$ 均有 $\|f_{k_{j_\ell}}-f\|_1\ge\delta>0$ 矛盾！因此整列必有 $\|f_k-f\|_1\to 0$，继而 $\int_E f_k\,dm\to\int_E f\,dm$。
+\end{proof}
+
+\begin{classroomqa}[若先只证出「非负版」或范数收敛，如何补回 $L^1$ 收敛？]
+上面的证明二之所以一步直达 $\|f_k-f\|_1\to 0$，是因为我们在子子列上直接对差函数 $|f_{k_{j_\ell}}-f|\le 2g$ 调用了控制收敛定理。
+
+如果换一种思路，先只对非负列证出「$0\le u_k\le g$ 且 $u_k\meas u\implies\int_E u_k\,dm\to\int_E u\,dm$」（从而对一般 $f_k$ 先得到范数收敛 $\|f_k\|_1\to\|f\|_1$），此时切勿直接套用定理~\ref{thm:scheffe} 的几乎处处版 Scheffé 引理，因为手里只有 $f_k\meas f$。补回完整结论其实只需两步极简替换：
+\begin{itemize}
+  \item \textbf{得带符号积分 $\int_E f_k\to\int_E f$：}注意到 $|s_\pm-t_\pm|\le|s-t|$，故 $(f_k)_\pm\meas f_\pm$ 且 $0\le(f_k)_\pm\le g$，分别代入非负版结论得 $\int(f_k)_\pm\to\int f_\pm$，相减即得 $\int f_k\to\int f$；
+  \item \textbf{得 $L^1$ 收敛 $\|f_k-f\|_1\to 0$：}令 $u_k:=|f_k-f|$，则 $u_k\meas 0$ 且 $0\le u_k\le 2g$，直接把 $u_k$ 代入非负版结论即得 $\|u_k\|_1\to\|0\|_1=0$。
+\end{itemize}
+\end{classroomqa}
+
+\begin{supplement}[Scheffé 引理在依测度收敛下其实也成立！]
+顺便一提，如果只把 Scheffé 引理中的「$f_k\to f\ \aeq$」换成「$f_k\meas f$」，结论「$\|f_k\|_1\to\|f\|_1\iff\|f_k-f\|_1\to 0$」实际上依然为真！证明只需把「坏子列再抽 Riesz 子子列」与几乎处处版 Scheffé 引理拼在一起：若 $\|f_k-f\|_1\not\to 0$，取子列使 $\|f_{k_j}-f\|_1\ge\delta$，再抽 Riesz 子子列 $f_{k_{j_\ell}}\to f\ \aeq$，此时仍有 $\|f_{k_{j_\ell}}\|_1\to\|f\|_1$，由定理~\ref{thm:scheffe} 立即得出 $\|f_{k_{j_\ell}}-f\|_1\to 0$，矛盾！
+\end{supplement}
+
+\section{含参积分的连续性与积分号下求导}
+
+最后我们看控制收敛定理在经典微积分与数学物理中最常亮相的应用——含参变量积分的求导公式（Leibniz 积分法则）。先把两个变量的角色摆正：积分时锁住参数 $y$、对 $x\in E$ 积分；求偏导时锁住 $x$、让 $y$ 在开区间里变动。
+
+\begin{courseboard}
+\begin{theorem}[积分号下求导]\label{thm:diff-under-int}
+设 $(E,\mathcal{A},m)$ 为测度空间，$I=(a,b)\subseteq\R$ 为开区间，函数 $f:E\times I\to\R$ 满足：
+\begin{enumerate}
+  \item 对每个 $y\in I$，切片函数 $x\mapsto f(x,y)$ 在 $E$ 上可积；
+  \item 固定 $y_0\in I$（或对任意 $y_0\in I$），存在邻域 $(y_0-\rho,y_0+\rho)\subseteq I$、零测集 $N\in\mathcal{A}$（$m(N)=0$，\textbf{独立于 $t$}）以及与 $t$ 无关的非负可积函数 $g\in L^1(E)$，使得对每个 $x\in E\setminus N$，偏导数 $\partial_y f(x,t)$ 在整个区间 $(y_0-\rho,y_0+\rho)$ 上存在，且满足一致控制
+  \[
+    |\partial_y f(x,t)|\le g(x)\qquad\bigl(\forall x\in E\setminus N,\ \forall t\in(y_0-\rho,y_0+\rho)\bigr).
+  \]
+\end{enumerate}
+定义含参积分 $F(y):=\int_E f(x,y)\,dm(x)$，则 $F$ 在 $y_0$ 处可导，$\partial_y f(\cdot,y_0)\in L^1(E)$（在零测集 $N$ 上约定补值为 $0$），且
+\[
+  F'(y_0)=\int_E\partial_y f(x,y_0)\,dm(x).
+\]
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+由函数极限的 Heine 归结原则，只需证明对任意趋于 $0$ 的非零实数列 $\{h_k\}$（不妨设 $|h_k|<\rho$），差商 $\frac{F(y_0+h_k)-F(y_0)}{h_k}$ 都收敛到同一个极限 $\int_E\partial_y f(x,y_0)\,dm(x)$。利用积分的线性性，把差商搬进积分号：
+\[
+  \frac{F(y_0+h_k)-F(y_0)}{h_k}=\int_E q_k(x)\,dm(x),\qquad
+  q_k(x):=\frac{f(x,y_0+h_k)-f(x,y_0)}{h_k}.
+\]
+于是「求导与积分交换」瞬间化归为熟门熟路的「极限与积分交换」！检查控制收敛定理的条件：每个 $q_k$ 是两个可测函数之差除以常数，故可测；在 $E\setminus N$ 上 $q_k(x)\to\partial_y f(x,y_0)$（因 $N\in\mathcal{A}$ 为可测零测集，在 $N$ 上取零后的 $q_k\ind_{E\setminus N}$ 处处收敛于 $\partial_y f(\cdot,y_0)\ind_{E\setminus N}$，故即便底空间未完备化也能保证偏导数可测）；最关键的是用一元微积分的\textbf{Lagrange 中值定理}控制差商——对每个 $x\in E\setminus N$，存在介于 $y_0$ 与 $y_0+h_k$ 之间的中间点 $t_{k,x}\in(y_0-\rho,y_0+\rho)$（允许同时依赖 $k$ 与 $x$），使得
+\[
+  |q_k(x)|=|\partial_y f(x,t_{k,x})|\le g(x)\in L^1(E).
+\]
+（这正是为什么条件必须要求零测集 $N$ 独立于 $t$ 且控制 $y_0$ 的整个\textbf{邻域}内的偏导数，而不仅仅是控制恰好 $t=y_0$ 这一点的偏导数！）对 $\{q_k\}$ 应用控制收敛定理（定理~\ref{thm:dct}），立刻得到
+\[
+  \lim_{k\to\infty}\frac{F(y_0+h_k)-F(y_0)}{h_k}
+  =\lim_{k\to\infty}\int_E q_k(x)\,dm(x)
+  =\int_E\partial_y f(x,y_0)\,dm(x).
+\]
+\end{proof}
+
+\begin{supplement}[精选例题：含参积分求导化为微分方程（Feynman 积分法）]
+\textbf{题目。} 对任意实数 $t\in\R$，计算在概率论与 Fourier 分析中最基础的高斯振荡积分（已知 $\int_0^\infty e^{-x^2}\,dx=\frac{\sqrt{\pi}}{2}$）：
+\[
+  I(t)=\int_0^\infty e^{-x^2}\cos(tx)\,dx.
+\]
+
+\textbf{思路与解法（含参求导 $+$ 分部积分 $\to$ 一阶 ODE）：} 被积函数没有初等原函数，但把 $t$ 当作参数对 $I(t)$ 求导，会产生因子 $x e^{-x^2}$——它恰好是 $-\frac{1}{2}e^{-x^2}$ 的导数，从而可以立刻用分部积分消去 $x$。
+\begin{enumerate}
+  \item \textbf{验证积分号下求导的控制条件：} 令 $f(x,t)=e^{-x^2}\cos(tx)$。对每个 $t\in\R$ 显然 $|f(x,t)|\le e^{-x^2}\in L^1(0,+\infty)$。关于 $t$ 求偏导得
+  \[
+    \partial_t f(x,t)=-x e^{-x^2}\sin(tx),\qquad
+    \bigl|\partial_t f(x,t)\bigr|\le x e^{-x^2}=:g(x).
+  \]
+  注意控制函数 $g(x)=x e^{-x^2}$ \textbf{完全不依赖于参数 $t$}，且 $\int_0^\infty x e^{-x^2}\,dx=\frac{1}{2}<\infty$（$g\in L^1(0,+\infty)$）。由含参积分求导定理，$I(t)$ 在全实轴 $\R$ 上处处可微，且
+  \[
+    I'(t)=-\int_0^\infty x e^{-x^2}\sin(tx)\,dx.
+  \]
+  \item \textbf{分部积分导出常微分方程：} 注意 $-x e^{-x^2}\,dx=\frac{1}{2}\,d(e^{-x^2})$，分部积分（两端点 $0$ 与 $+\infty$ 处的边界项均为 $0$）立得
+  \[
+    I'(t)=\left.\frac{1}{2}e^{-x^2}\sin(tx)\right|_0^\infty-\frac{t}{2}\int_0^\infty e^{-x^2}\cos(tx)\,dx
+    =-\frac{t}{2}\,I(t).
+  \]
+  \item \textbf{解 ODE 并代入初值：} 由 $\bigl(e^{t^2/4}I(t)\bigr)'=e^{t^2/4}\bigl(I'(t)+\frac{t}{2}I(t)\bigr)=0$，知 $e^{t^2/4}I(t)\equiv I(0)=\int_0^\infty e^{-x^2}\,dx=\frac{\sqrt{\pi}}{2}$，故对一切 $t\in\R$ 有
+  \[
+    \int_0^\infty e^{-x^2}\cos(tx)\,dx=\frac{\sqrt{\pi}}{2}e^{-t^2/4}.
+  \]
+\end{enumerate}
+这套「\textbf{引入参数 $\to$ 用独立于参数的 $L^1$ 控制函数严密求导 $\to$ 分部积分建立微分方程}」的方法，把无数看似无从下手的实积分一网打尽（例如对 $t>0$，同样可算 $\int_0^\infty e^{-tx}\sin(x)/x\,dx=\arctan(1/t)$。$t=0$ 时应按反常积分另行处理，见第\ref{ch:15}回的 Dirichlet 积分）。
+\end{supplement}
+
+\begin{furtherreading}
+本章对应周民强《实变函数论》（第 3 版）第四章 §4.2（p.157 定理~4.15 依测度控制收敛）与习题~4（Scheffé 与广义控制收敛），Folland, \textit{Real Analysis} (2nd ed.), §2.3（Thm.~2.27 含参积分求导）与 §2.4（Prop.~2.29 $L^1\Rightarrow\meas$），以及 Lieb \& Loss, \textit{Analysis} (2nd ed.), §1.9（p.21, The missing term in Fatou's lemma / Brezis--Lieb）。
+\end{furtherreading}
+
+\CourseReviewHeading
+
+\fi
+
+\ReviewSection{Scheffé 引理与控制收敛的四条陈述}
+
+在 $L^1(E)$ 中定义范数 $\|f\|_1=\int_E|f|\,dm$。由 Markov 不等式 $\varepsilon m(\{|f_k-f|>\varepsilon\})\le\|f_k-f\|_1$，\textbf{$L^1$ 收敛恒推出依测度收敛}（进而由 Riesz 抽得几乎处处收敛子列）。进一步，\textbf{$L^1(E)$ 是完备空间（Riesz--Fischer，$p=1$）}：对 $L^1$ Cauchy 列抽快子列使 $\|f_{k_{i+1}}-f_{k_i}\|_1<2^{-i}$，令 $G=|f_{k_1}|+\sum|f_{k_{i+1}}-f_{k_i}|\in L^1$，望远镜级数几乎处处绝对收敛于 $f\in L^1$ 且 $|f_{k_r}-f|\le 2G$，由 DCT 与整列 Cauchy 性即得 $\|f_k-f\|_1\to 0$。
+
+\begin{courserecap}[范数收敛与积分收敛]
+\textbf{四个条件的关系：}设 $f_k\in L^1(E)$ 且 $f_k\to f\ \aeq$，则前三条彼此等价，且均推出第四条：
+\begin{enumerate}
+  \item $f\in L^1(E)$ 且 $\|f_k-f\|_1\to 0$；
+  \item $f\in L^1(E)$ 且 $\|f_k\|_1\to\|f\|_1$；
+  \item 存在 $g_k,g\in L^1(E)$ 使 $|f_k|\le g_k\ \aeq$ 且 $\|g_k-g\|_1\to 0$；
+  \item $f\in L^1(E)$ 且 $\int_E f_k\,dm\to\int_E f\,dm$（不能反推！反例：双脉冲 $k\ind_{(0,1/k)}-k\ind_{(1,1+1/k)}$，$\int f_k\equiv 0$ 但 $\|f_k\|_1\equiv 2$）。
+\end{enumerate}
+\end{courserecap}
+
+\textbf{$(2)\Rightarrow(1)$（Scheffé 引理）的两条证法：}
+\begin{itemize}
+  \item \textbf{Fatou 法：}对非负列 $H_k=|f_k|+|f|-|f_k-f|\to 2|f|\ \aeq$ 用 Fatou，消去有限数 $2\|f\|_1$ 得 $\limsup\|f_k-f\|_1\le 0$。
+  \item \textbf{Brezis--Lieb（$p=1$）法：}只要 $\sup_k\|f_k\|_1<\infty$，先由 Fatou 得 $f\in L^1$，再令 $h_k=|f_k-f|+|f|-|f_k|$，两次三角不等式给出 $0\le h_k\le 2|f|\in L^1$ 且 $h_k\to 0\ \aeq$，DCT 立得 $\|f_k-f\|_1+\|f\|_1-\|f_k\|_1\to 0$。
+\end{itemize}
+
+\ReviewSection{绝对连续性、尾部控制与依测度控制收敛}
+
+\textbf{单个 $f\in L^1(E)$ 的两项软控制：}
+\begin{itemize}
+  \item \textbf{积分绝对连续性：}$\forall\varepsilon>0,\ \exists\delta>0$（与 $A$ 无关），只要 $m(A)<\delta$ 即有 $\int_A|f|<\varepsilon$。\textbf{证法：}取简单函数 $0\le\varphi\le|f|$ 使 $\int_E(|f|-\varphi)<\varepsilon/2$，令 $M=\sup\varphi$，则 $\int_A|f|\le M m(A)+\varepsilon/2$。
+  \item \textbf{尾部控制：}$\int_{E\setminus B_R}|f|\,dm\to 0$（$R\to\infty$），由 $|f|\ind_{E\cap B_R}\uparrow|f|$ 与 MCT 立得。
+\end{itemize}
+
+\textbf{依测度控制收敛定理：}若 $f_k\meas f$ 且 $|f_k|\le g\in L^1(E)\ \aeq$，则 $f\in L^1(E)$，且 $\|f_k-f\|_1\to 0$、$\int_E f_k\to\int_E f$。先由 Riesz 子列传得 $|f|\le g\ \aeq$，随后有两条证法：
+\begin{enumerate}
+  \item \textbf{三区域定量分割（顺序固定：$R\to\eta\to K$）：}
+  \[
+    \|f_k-f\|_1\le\underbrace{\int_{E\setminus B_R}2g}_{\text{球外尾部}}
+      +\underbrace{\eta\,m(B_R)}_{\text{球内好集}}
+      +\underbrace{\int_{E\cap B_R\cap\{|f_k-f|>\eta\}}2g}_{\text{球内坏集（绝对连续性）}}<3\varepsilon.
+  \]
+  \item \textbf{坏子列再抽子子列法：}若 $\|f_k-f\|_1\not\to 0$，取始终 $\ge\delta$ 的子列，再用 Riesz 抽几乎处处收敛的子子列，对其用原版 DCT 控制 $|f_{k_{j_\ell}}-f|\le 2g$ 得积分趋零，矛盾。
+\end{enumerate}
+
+\ifreviewonly \Needspace{9\baselineskip}\fi
+\ReviewSection{积分号下求导}
+
+设 $F(y)=\int_E f(x,y)\,dm(x)$。若对每个 $y$，函数 $f(\cdot,y)$ 可积，且存在零测集 $N$、$\rho>0$ 和 $g\in L^1(E)$，使得对所有 $x\in E\setminus N$ 及所有 $|t-y_0|<\rho$，偏导 $\partial_y f(x,t)$ 存在并满足 $|\partial_y f(x,t)|\le g(x)$，则 $F'(y_0)=\int_E\partial_y f(x,y_0)\,dm(x)$。\textbf{证法：}取任意非零 $h_k\to 0$，写成差商 $q_k(x)=\frac{f(x,y_0+h_k)-f(x,y_0)}{h_k}$，由中值定理 $|q_k(x)|=|\partial_y f(x,t_{k,x})|\le g(x)$，用 DCT 过极限（注意必须控制整个邻域的偏导数，而不仅是在 $y_0$ 单点）。

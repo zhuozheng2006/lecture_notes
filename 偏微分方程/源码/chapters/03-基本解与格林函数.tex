@@ -1,0 +1,589 @@
+\chapter{降径向点源生牛顿\quad 借镜像格林估边值}
+\ifreviewonly\else
+
+\begin{coursemotivation}
+却说上回已借平均值公式探尽调和函数的解析刚性，本回视角彻底翻转——转向“如何亲手构造出解”。先以径向对称降维求得 $-\Delta$ 的点源基本解 $\Gamma$ 与牛顿势 $\Gamma*f$；再进入带边区域，借调和校正项与平面镜像、球面反演铸出格林函数与泊松核；最后摆脱显式核，以屏障函数最大模估计与 Poincaré 能量估计收束卷二静态平衡篇，引出卷三动态热传导。
+\end{coursemotivation}
+
+\section{径向对称降维与 \texorpdfstring{$-\Delta$}{负 Laplace 算子} 的基本解}
+
+现在转换视角：怎样从头构造出 Poisson 方程 $-\Delta u=f$ 的解？遇到一时无从下手的方程，先施加球对称或轴对称假设，把高维 PDE 降成一维常微分方程来找特殊解——经验表明，这些对称特解往往正是撬开整个一般理论的钥匙。虽然在 $\R^n$ 上 $\Delta u=0$ 已有大量非径向解（如仿射函数或全纯函数的实部；$n=1$ 时 $u''=0$ 则平凡），但利用 $\Delta$ 的\textbf{旋转不变性}，在 $\R^n\setminus\{0\}$ 中寻找仅依赖到原点距离 $r=|x|$（与球面角度无关）的\textbf{径向对称解} $u(x)=U(r)$，便能一口气把方程降成一维 ODE：
+
+对 $r=|x|>0$ 直接算偏导：
+\[
+  \partial_i u=U'(r)\frac{x_i}{r},\qquad
+  \partial_{ii}u=U''(r)\frac{x_i^2}{r^2}+U'(r)\left(\frac{1}{r}-\frac{x_i^2}{r^3}\right).
+\]
+对 $i=1,\dots,n$ 求和（利用 $\sum x_i^2=r^2$），立得与角度无关时的径向 Laplace 算子：
+\[
+  \Delta u=U''(r)+\frac{n-1}{r}U'(r)=\frac{1}{r^{n-1}}\frac{d}{dr}\bigl(r^{n-1}U'(r)\bigr)=0.
+\]
+
+\begin{classroomqa}[Euler 方程的幂次解与二维对数解是怎么自然想到的？]
+为什么解 $r^2 U''+(n-1)r U'=0$ 时自然想到试探幂函数 $r^a$，到了二维又冒出 $\log r$？只需作对数换元 $r=e^t$、$Y(t)=U(e^t)$，立得 $rU'=Y'$ 与 $r^2U''=Y''-Y'$，Euler 方程瞬间化作常系数方程 $Y''+(n-2)Y'=0$：特征根为 $0$ 与 $2-n$；$n\ge 3$ 时两根相异给出 $A+Br^{2-n}$，$n=2$ 时重根 $0$ 给出 $A+Bt=A+B\log r$。
+\end{classroomqa}
+
+由此看见一个耐人寻味的“失败转机”：当 $n\ge2$ 时，在包含原点的全空间 $\R^n$ 上，\textbf{根本不存在非常数的径向调和函数}——除常数外，所有径向解都在原点爆破出奇点！然而恰恰是这个“在原点以外处处调和、而在原点聚集着一个点源”的奇异特解（与三维静电学中点电荷的 $1/r$ 势场完全同源），构成了求解一般非齐次 Poisson 方程的基石。为什么我们在非齐次问题中偏爱带负号的算子 $-\Delta$？因为它与正定 Dirichlet 能量完全同号：对一切实值紧支光滑函数 $v$（或有界域零边值函数），一次分部积分得
+\[
+  \int_{\R^n}v(-\Delta v)\,dx=\int_{\R^n}|\nabla v|^2\,dx\ge 0.
+\]
+
+\begin{courseconcept}
+\begin{definition}[\texorpdfstring{$-\Delta$}{负 Laplace 算子} 的基本解]
+为使原点点源的总外向通量强度恰好归一为 $+1$，定义 $-\Delta$ 在 $\R^n$（$n\ge 2$）中的\textbf{基本解}（fundamental solution）为
+\begin{equation}\label{eq:fund-sol}
+  \Gamma(z)=\begin{cases}
+    -\dfrac{1}{2\pi}\log|z|, & n=2,\\[8pt]
+    \dfrac{1}{(n-2)\sigma_{n-1}}|z|^{2-n}, & n\ge 3.
+  \end{cases}
+\end{equation}
+\end{definition}
+\end{courseconcept}
+
+无论 $n=2$ 还是 $n\ge 3$，对 $\Gamma(z)$ 求梯度竟统一为同一个优雅公式：
+\[
+  \nabla\Gamma(z)=-\frac{z}{\sigma_{n-1}|z|^n},\qquad \partial_r\Gamma(r)=-\frac{1}{\sigma_{n-1}r^{n-1}}.
+\]
+由此在任意半径 $r>0$ 的球面上，外向负梯度通量恒为 $-\int_{\partial B_r}\partial_r\Gamma\,dS=\sigma_{n-1}r^{n-1}\cdot\frac{1}{\sigma_{n-1}r^{n-1}}=1$（通量密度按 $r^{1-n}$ 衰减，恰被球面积 $r^{n-1}$ 精准抵消！）。对所有 $|\beta|=k\ge 1$，两种维数均满足 $|D^\beta\Gamma(z)|\le C_{n,k}|z|^{2-n-k}$（二维的零阶函数自身需保留对数项）。
+
+\section{牛顿势与 Poisson 方程的源项生成}
+
+把点源移到 $y$ 处得 $\Gamma(x-y)$；面对分布源强 $f(y)$，按线性叠加原理自然猜测 Poisson 方程 $-\Delta u=f$ 的解应为\textbf{牛顿势}（Newtonian potential）$u=\Gamma*f$。然而一个极具迷惑性的悖论立刻跳出来：除了单点 $x=y$ 之外，$\Gamma(x-y)$ 处处调和（$\Delta_x\Gamma(x-y)=0$），那把一族调和函数积分叠在一起，为什么算出来的 $-\Delta u$ 竟然不是 $0$，而恰好等于 $f(x)$？
+
+\begin{courseboard}
+\begin{theorem}[牛顿势定理]\label{thm:newton-pot}
+设 $n\ge 2$，$f\in C_c^2(\R^n)$，定义牛顿势
+\[
+  u(x)=(\Gamma*f)(x)=\int_{\R^n}\Gamma(x-y)f(y)\,dy.
+\]
+则对每个 $x\in\R^n$ 积分绝对收敛，$u\in C^2(\R^n)$，并且处处满足 $-\Delta u(x)=f(x)$。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+证明分成“可积性 $\to$ $C^2$ 可微性 $\to$ 穿孔验证方程”三步，每一步都暗藏分析精髓。
+
+\textbf{第一步：验证奇核局部可积。} 因 $f$ 紧支，远离奇点 $y=x$ 的部分光滑有界无发散之虞。对小半径 $0<\varepsilon<1$，在奇点邻域 $B(x,\varepsilon)$ 内提出 $\|f\|_\infty$，转球坐标得
+\[
+  \int_{B(0,\varepsilon)}|\Gamma(z)|\,dz\le C_n\begin{cases}
+    \int_0^\varepsilon r|\log r|\,dr\lesssim \varepsilon^2(1+|\log\varepsilon|), & n=2,\\
+    \int_0^\varepsilon r^{2-n}r^{n-1}\,dr\lesssim \varepsilon^2, & n\ge 3.
+  \end{cases}
+\]
+两者均有限且随 $\varepsilon\downarrow 0$ 趋于零！紧支撑主要用来处理远区，近区有界已经足够。\textbf{补充：} 若只要求某个 $x$ 处积分绝对收敛，高维假定远区 $f\in L^1$ 是一条充分条件；二维可用对数加权的充分条件 $\int_{\R^2}|f(y)|\log(2+|y|)\,dy<\infty$。
+
+\textbf{第二步：把求导从奇核搬到光滑的 $f$ 上。} 若直接对 $\Gamma(x-y)$ 求两次导，二阶导数具有 $|x-y|^{-n}$ 量级，直接取绝对值在 $y=x$ 附近不可积！先作平移换元 $z=x-y$，写成
+\[
+  u(x)=\int_{\R^n}\Gamma(z)f(x-z)\,dz.
+\]
+现在变化的自变量 $x$ 完全落在了 $C_c^2$ 函数 $f$ 上！仅写“一致收敛”不足以说明对含奇点的积分求导为何合法；最干净、最本质的做法就是用\textbf{控制收敛定理（DCT）}。固定 $x$ 的一个小邻域，对差商 $[f(x+he_i-z)-f(x-z)]/h=\partial_i f(x-z+\theta he_i)$（$\theta\in(0,1)$ 依赖 $z$），乘以 $\Gamma(z)$ 后被同一个可积函数 $C|\Gamma(z)|\ind_{B(0,R)}(z)$ 一致支配（$R$ 仅依赖该邻域与 $\supp f$）。由 DCT 连续求导两次立得 $u\in C^2(\R^n)$ 且
+\[
+  D^\beta u(x)=\int_{\R^n}\Gamma(z)\,D^\beta f(x-z)\,dz\qquad (|\beta|\le 2).
+\]
+
+\textbf{第三步：挖球穿孔与格林第二恒等式（源项诞生的真相！）。} 记 $w(z)=f(x-z)$。因 $\partial_{x_i}f(x-z)=-\partial_{z_i}f(x-z)$，求两次导负号相消，故 $\Delta_x f(x-z)=\Delta_z w(z)$。于是
+\[
+  -\Delta u(x)=\int_{\R^n}\Gamma(z)\bigl(-\Delta_z w(z)\bigr)\,dz.
+\]
+避开原点奇点！取小半径 $\varepsilon>0$ 与罩住 $\supp w$ 的大半径 $R>|x|+S+1$（其中 $\supp f\subset B(0,S)$）。内小球上的积分满足 $\bigl|\int_{B_\varepsilon}\Gamma(-\Delta w)\,dz\bigr|\le\|\Delta f\|_\infty\int_{B_\varepsilon}|\Gamma|\,dz\to 0$。在光滑环域 $D=B_R\setminus\overline{B_\varepsilon}$ 上，利用分部积分的\textbf{格林第二恒等式}
+\[
+  \int_D(p\Delta q-q\Delta p)\,dz=\int_{\partial D}(p\,\partial_\nu q-q\,\partial_\nu p)\,dS
+\]
+（由格林第一恒等式 $\int_D p\Delta q=\int_{\partial D}p\partial_\nu q-\int_D\nabla p\cdot\nabla q$ 交换 $p,q$ 相减即得）。因为 $\Gamma$ 在环域 $D$ 内处处调和（$\Delta\Gamma=0$）且 $w$ 在外球面 $\partial B_R$ 附近恒为零，所有外边界项消失，唯有被挖去的\textbf{内球面 $\partial B_\varepsilon$} 留了下来！
+\begin{center}
+\begin{tikzpicture}[scale=.76,>=Stealth]
+ \draw[thick] (0,0) circle (1.46);
+ \draw[thick,accentblue] (0,0) circle (.58);
+ \fill[accentblue] (0,0) circle(1.6pt) node[below left,black,inner sep=2pt] {$0$};
+ \draw[->,thick,qabar] (.58,0)--(.16,0);
+ \node[qabar,right,inner sep=.8pt] at (.66,-.12) {$\nu$};
+ \draw[->,thick] (1.46,0)--(2.08,0) node[right] {$\nu$};
+ \node at (-.63,.8) {$D$};
+\end{tikzpicture}
+\end{center}
+内球面的法向决定边界项的符号：对于环域 $D$ 而言，内球面 $\partial B_\varepsilon$ 的\textbf{单位外法向量指向圆心}，即 $\nu=-z/|z|$，从而 $\partial_\nu\Gamma=-\partial_r\Gamma=+\dfrac{1}{\sigma_{n-1}\varepsilon^{n-1}}>0$。于是
+\[
+  \int_D\Gamma(-\Delta w)\,dz=\int_{\partial B_\varepsilon}\bigl(w\,\partial_\nu\Gamma-\Gamma\,\partial_\nu w\bigr)\,dS.
+\]
+逐项令 $\varepsilon\downarrow 0$：
+\begin{itemize}
+  \item 第二项：$\bigl|\int_{\partial B_\varepsilon}\Gamma\,\partial_\nu w\,dS\bigr|\le \|\nabla f\|_\infty\cdot\sigma_{n-1}\varepsilon^{n-1}|\Gamma(\varepsilon)|$，当 $n\ge 3$ 为 $O(\varepsilon)$、当 $n=2$ 为 $O(\varepsilon|\log\varepsilon|)$，均趋于 $0$；
+  \item 第一项：恰好就是 $f(x-z)$ 在半径 $\varepsilon$ 球面上的平均值！将 $f(x-z)$ 拆成 $[f(x-z)-f(x)]+f(x)$，第一部分由 $\sup_{|z|=\varepsilon}|f(x-z)-f(x)|\to 0$（此处仅需 $f$ 在单点 $x$ 处连续）控制，于是
+  \[
+    \int_{\partial B_\varepsilon}w(z)\,\partial_\nu\Gamma(z)\,dS
+    =\frac{1}{\sigma_{n-1}\varepsilon^{n-1}}\int_{\partial B_\varepsilon}f(x-z)\,dS_z\xrightarrow{\,\varepsilon\downarrow 0\,}f(x).
+  \]
+\end{itemize}
+（也可先留待定系数 $\Gamma_a=a_2\log|z|$ 或 $a_n|z|^{2-n}$ 的做法：算得内球面总通量 $Q_a=-2\pi a_2$ 或 $(n-2)\sigma_{n-1}a_n$，最后令 $Q_a=1$ 即倒推出 \eqref{eq:fund-sol} 的归一化常数。）由此 $-\Delta u(x)=f(x)$ 证毕。
+\end{proof}
+
+这一步挖球取极限是处理奇点的一种常用方法：分析里讨厌奇点就挖掉小球取极限，微分几何里遇到奇点也是类似的招数，要么挖掉奇点，要么把奇点局部放大（blow-up）去观察。它同时赋予了物理记号 $-\Delta\Gamma=\delta_0$ 以明确的分布意义：对一切测试函数 $\psi\in C_c^\infty(\R^n)$ 均有 $\int_{\R^n}\Gamma(z)(-\Delta\psi(z))\,dz=\psi(0)=\langle\delta_0,\psi\rangle$（对比一维阶跃函数的 $\langle H',\psi\rangle=\psi(0)$ 以及高阶分布导数 $\langle\delta_0',\psi\rangle=-\psi'(0)$）。从启发式看，$\delta_0$ 在非零处为零、总积分却为 $1$，不可能是任何经典函数；而从代数运算看，恒等式 $\delta_0*f=f$ 说明 $\delta_0$ 恰好是交换卷积运算的\textbf{单位元}！英文 “distribution” 在概率统计里指概率分布，而在偏微分方程与泛函分析里指\textbf{广义函数}，切勿混淆。
+
+\begin{supplement}[精选例题：全空间 Poisson 方程的有界解与二维对数例外]
+刚证明了 $u=\Gamma*f$ 是 $-\Delta u=f$（$f\in C_c^2(\R^n)$）的特解。那么全空间上有多少个\textbf{有界经典解}？这里三维及以上与二维竟然呈现出截然不同的命运！
+
+\textbf{情形一（高维 $n\ge 3$）：} 当 $|x|\to\infty$ 时，由 $f$ 紧支与 $\Gamma(x-y)=O(|x|^{2-n})$，牛顿势 $\Gamma*f$ 在无穷远按 $O(|x|^{2-n})\to 0$，又在局部连续，故本身就是一个有界解。若 $u$ 是任意另一个有界经典解，则 $h=u-\Gamma*f$ 是全空间有界调和函数，由 Liouville 定理必为常数！因此 $n\ge 3$ 时全体有界解恰为 $\Gamma*f+C$（唯一解到加常数；若附带无穷远趋零则唯一）。
+
+\textbf{情形二（二维 $n=2$ 的惊人例外）：} 记总源强 $M=\int_{\R^2}f(y)\,dy$。对紧支 $f$，当 $|x|\to\infty$ 时在 $\supp f$ 上一致有 $\log|x-y|=\log|x|+O(|x|^{-1})$，于是牛顿势的渐近行为是
+\[
+  (\Gamma*f)(x)=-\frac{M}{2\pi}\log|x|+O(|x|^{-1})\qquad (|x|\to\infty).
+\]
+\begin{itemize}
+  \item 若总源强满足平衡条件 $M=\int_{\R^2}f\,dy=0$，对数项精准抵消，$\Gamma*f=O(|x|^{-1})$ 有界，全体有界解仍为 $\Gamma*f+C$；
+  \item 若 $M\ne 0$，方程 $-\Delta u=f$ 在全平面 $\R^2$ 上\textbf{根本不存在任何有界解}！\emph{反证：} 设有界解 $u$ 存在，则整调和函数 $h=u-\Gamma*f$ 满足对数增长 $|h(x)|\le C(1+\log(2+|x|))$。对任意固定点 $x$ 和大球 $B_R(x)$ 施用一阶内部导数估计，立得 $|\nabla h(x)|\le C_x(1+\log R)/R\to 0$（$R\to\infty$），故 $h$ 为常数，与 $u$ 有界、$\Gamma*f$ 带有非零对数项矛盾。
+\end{itemize}
+因此 $n\ge 3$ 时的有界性不能直接推广到二维；在二维还须考察源项的总质量。
+\end{supplement}
+
+\section{格林函数、对称性与边值表示公式}
+
+全空间基本解 $\Gamma$ 既已解决无界域的 Poisson 方程 $-\Delta u=f$，一旦进入带真实边界的区域 $\Omega$ 并施加边值 $u|_{\partial\Omega}=g$，自由基本解在边界上通常不为零，格林公式中会残留未知的法向导数 $\partial_\nu u$。下面借调和校正项造出格林函数，再借镜像与反演导出泊松核，最终走向不依赖显式核的先验估计。
+
+设 $\Omega\subset\R^n$（$n\ge2$）为有界光滑区域，$f\in C(\overline\Omega)$，且 $u\in C^2(\Omega)\cap C^1(\overline\Omega)$ 满足 Poisson 边值问题 $-\Delta u=f$、$u|_{\partial\Omega}=g$。固定一个观察内点 $x\in\Omega$，效仿本回检验基本解时在挖去小球后的区域 $\Omega\setminus\overline{B(x,\varepsilon)}$ 上对 $u(y)$ 与 $\Gamma(y-x)$ 施用格林第二恒等式，令 $\varepsilon\downarrow 0$。内球面仍精确吐出 $u(x)$，但外边界 $\partial\Omega$ 这次留下了两项：
+\[
+  u(x)=\int_\Omega \Gamma(y-x)f(y)\,dy
+       -\int_{\partial\Omega}g(y)\,\partial_{\nu_y}\Gamma(y-x)\,dS_y
+       +\int_{\partial\Omega}\Gamma(y-x)\,\partial_\nu u(y)\,dS_y.
+\]
+盯住最后一项——边界法向导数 $\partial_\nu u$ 在 Dirichlet 问题中是\textbf{未知的}！怎样干净利落地把它从公式里抹掉？
+
+构想极其直接：假定对每个固定内点 $x\in\Omega$，存在一个关于 $y$ 的辅助调和函数 $\phi^x\in C^2(\Omega)\cap C^1(\overline\Omega)$（称为\textbf{调和校正项 / corrector}；在半空间与球体上将在下两节显式构造），使其在边界 $\partial\Omega$ 上精确抵消 $\Gamma(y-x)$：
+\[
+  \Delta_y\phi^x(y)=0\quad (y\in\Omega),\qquad \phi^x(y)=\Gamma(y-x)\quad (y\in\partial\Omega).
+\]
+由于 $\phi^x$ 在整个 $\Omega$ 内（包括 $x$ 点）处处光滑调和，无需挖球即可直接对 $u$ 与 $\phi^x$ 应用格林第二恒等式，整理得
+\[
+  0=\int_\Omega \phi^x(y)f(y)\,dy
+    -\int_{\partial\Omega}g(y)\,\partial_{\nu_y}\phi^x(y)\,dS_y
+    +\int_{\partial\Omega}\phi^x(y)\,\partial_\nu u(y)\,dS_y.
+\]
+用前式减去此式，未知项 $\partial_\nu u$ 前面的系数恰变为 $\Gamma(y-x)-\phi^x(y)=0$ 而彻底消失。
+
+\begin{courseconcept}
+\begin{definition}[Dirichlet 格林函数与表示公式]
+假定上述调和校正项 $\phi^x\in C^2(\Omega)\cap C^1(\overline\Omega)$ 对每个 $x\in\Omega$ 存在。称定义在 $\Omega\times\Omega$ 去掉对角线 $\{(x,x)\}$ 上的函数
+\[
+  G(x,y)=\Gamma(y-x)-\phi^x(y)
+\]
+为区域 $\Omega$ 的 \textbf{Dirichlet 格林函数}（Green's function）。上述推导立刻给出 Poisson 边值问题的\textbf{格林表示公式}：
+\begin{equation}\label{eq:green-rep}
+  u(x)=\int_\Omega G(x,y)f(y)\,dy-\int_{\partial\Omega}g(y)\,\partial_{\nu_y}G(x,y)\,dS_y.
+\end{equation}
+\end{definition}
+\end{courseconcept}
+
+初遇格林函数时最易混淆的是变元角色与对称性：直觉上我们总想对第一个变元 $x$ 求导（期待 $-\Delta_x G(x,y)=\delta_y(x)$ 且 $G|_{\partial\Omega}=0$），但实际格林公式的分部积分固定的是观察点 $x$、把积分和边界外法向导数 $\partial_{\nu_y}$ 全都作用在第二个变元 $y$ 上。而且与全空间基本解 $\Gamma(x-y)$（只依赖差向量，对称性平凡成立）截然不同，格林函数 $G(x,y)$ 深刻依赖区域 $\Omega$ 的几何形状，不能写成 $g(x-y)$；它的对称性是一条需要严格证明的非平凡定理。一旦求出了区域 $\Omega$ 的格林函数 $G(x,y)$，它便如同一把万能钥匙，在积分有意义时可将数据 $(f,g)$ 代入 \eqref{eq:green-rep} 得到候选解。其正则性和边界取值须依数据分别验证。
+
+\begin{classroomqa}[推导公式时用了 $C^1(\overline\Omega)$，为什么构造出的泊松解只要求连续到边界？]
+推导 \eqref{eq:green-rep} 时边界积分用到了 $\partial_\nu u$（推导时已假定 $u\in C^1(\overline\Omega)$），为何后面用同一公式构造出的泊松积分却只说对连续边值 $g\in C(\partial\Omega)$ 连续趋近边界？推导公式时不妨先假设已有光滑解 $u\in C^2(\Omega)\cap C^1(\overline\Omega)$ 以获得表达式；一旦拿到公式 \eqref{eq:green-rep}，证明存在性则完全独立地倒过来走——给定仅连续的 $g$，直接验证积分在内部光滑调和，再证明 $x\to x_0\in\partial\Omega$ 时极限等于 $g(x_0)$。想要把导数也控到边界，则需额外加强边界与数据的光滑性。
+\end{classroomqa}
+
+\begin{courseboard}
+\begin{theorem}[格林函数的对称性]\label{thm:green-sym}
+在调和校正项 $\phi^x\in C^2(\Omega)\cap C^1(\overline\Omega)$ 存在的前提下，对区域 $\Omega$ 中任意两个不同的内点 $a\ne b$，恒有 $G(a,b)=G(b,a)$。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+如果一开始就把积分变量在一个核里放第一位、在另一个核里放第二位再随意调换，就悄悄偷用了待证的对称性。保持两个核中的变元次序一致，令 $p(y)=G(a,y)$ 与 $q(y)=G(b,y)$。
+
+挖去以 $a,b$ 为心的两个互不相交的小球，得双孔区域 $D=\Omega\setminus\bigl(\overline{B(a,\varepsilon)}\cup\overline{B(b,\varepsilon)}\bigr)$。在 $D$ 上 $p,q$ 均光滑调和，且在外边界 $\partial\Omega$ 上 $p=q=0$，格林第二恒等式只剩下两个内球面：
+\[
+  0=\int_{\partial D}(q\partial_\nu p-p\partial_\nu q)\,dS
+   =\int_{\partial B(a,\varepsilon)}(q\partial_\nu p-p\partial_\nu q)\,dS
+   +\int_{\partial B(b,\varepsilon)}(q\partial_\nu p-p\partial_\nu q)\,dS.
+\]
+\begin{center}
+\begin{tikzpicture}[scale=.86,>=Stealth]
+ \draw[thick] (0,0) ellipse (3.25 and 1.16);
+ \draw[thick,accentblue] (-1.35,0) circle (.46) (1.22,0) circle (.46);
+ \fill[accentblue] (-1.35,0) circle(1.6pt) node[below=1pt,black,inner sep=.3pt] {$a$};
+ \fill[accentblue] (1.22,0) circle(1.6pt) node[below=1pt,black,inner sep=.3pt] {$b$};
+ \draw[->,thick,qabar] (-.89,0)--(-1.21,0);
+ \draw[->,thick,qabar] (.76,0)--(1.08,0);
+ \draw[->,thick] (3.25,0)--(3.8,0) node[right] {$\nu$};
+ \node at (0,.48) {$D$};
+\end{tikzpicture}
+\end{center}
+两个内球面的外法向 $\nu$ 均指向各自球心。逐项核对四个极限（$\varepsilon\downarrow 0$）：在 $a$ 球面上，$q$ 光滑有界，把 $p=\Gamma(\cdot-a)-\phi^a$ 拆成奇异项与光滑校正项，前者给 $\int_{\partial B(a,\varepsilon)}q\,\partial_\nu\Gamma(\cdot-a)\,dS\to q(a)$，而光滑校正项满足 $-\int_{\partial B(a,\varepsilon)}q\,\partial_\nu\phi^a\,dS=O(\varepsilon^{n-1})\to 0$；至于 $\int_{\partial B(a,\varepsilon)}p\,\partial_\nu q\,dS$，奇异项与光滑项分别按 $O(\varepsilon|\log\varepsilon|+\varepsilon)$ 与 $O(\varepsilon^{n-1})$ 趋零。同理在 $b$ 球面上，$\int_{\partial B(b,\varepsilon)}q\,\partial_\nu p\,dS\to 0$，而 $\int_{\partial B(b,\varepsilon)}p\,\partial_\nu q\,dS\to p(b)$。代回带减号的恒等式立得
+\[
+  0=q(a)-p(b)=G(b,a)-G(a,b),
+\]
+即 $G(a,b)=G(b,a)$（两个内球面箭头方向一致，减号完全来自格林第二恒等式本身）。
+\end{proof}
+
+\section{平面镜像与球面反演：半空间与球内泊松核}
+
+一般区域上求调和校正项 $\phi^x$ 并无万用算法，与直接解原边值问题一样困难；但对高度对称的\textbf{上半空间}与\textbf{球体}，可以盯着基本解凭对称性先“猜”出像点、假装有界域格林公式仍旧成立算出候选核，再完全从零开始严格验证它确实解原问题。
+
+考虑上半空间 $H=\{x=(x',x_n)\in\R^{n-1}\times\R:x_n>0\}$。对任意内点 $x=(x',x_n)\in H$，作它关于超平面 $\partial H=\{y_n=0\}$ 的\textbf{镜像点} $\bar x=(x',-x_n)\notin H$。因为镜像点落在域外，函数 $y\mapsto\Gamma(y-\bar x)$ 在 $H$ 内处处光滑调和；又因为对所有边界点 $y=(y',0)\in\partial H$ 恒有等距关系 $|y-\bar x|=|y-x|$，故 $\Gamma(y-\bar x)$ 恰好就是所需的调和校正项：
+\[
+  G_H(x,y)=\Gamma(y-x)-\Gamma(y-\bar x).
+\]
+现在计算边界核 $-\partial_{\nu_y}G_H(x,y)$。这里有两个负号：在 $\partial H$ 上，外法向朝下 $\nu=-e_n$，故 $-\partial_{\nu_y}=+\partial_{y_n}$。先在内部对 $y_n$ 求偏导：
+\[
+  \partial_{y_n}G_H(x,y)=-\frac{1}{\sigma_{n-1}}\left(\frac{y_n-x_n}{|y-x|^n}-\frac{y_n+x_n}{|y-\bar x|^n}\right).
+\]
+再令 $y_n=0$，两分母相等而两分子互为相反数，恰好\textbf{同号相加}得出因子 $2$，这就是\textbf{半空间泊松核}：
+\[
+  K_H(x,y):=-\partial_{\nu_y}G_H(x,y)=\frac{2x_n}{\sigma_{n-1}|x-y|^n}>0\qquad (x\in H,\;y\in\partial H).
+\]
+边界积分是在 $(n-1)$ 维超平面 $\R^{n-1}$ 上进行的，但分母中的幂次必须是 $|x-y|^n=(|x'-y'|^2+x_n^2)^{n/2}$ 而非 $n-1$。（用伸缩量纲可瞬间自检：$K_H(\lambda x,\lambda y)=\lambda^{1-n}K_H(x,y)$，与 $(n-1)$ 维边界面积元 $\lambda^{n-1}$ 精准抵消。）
+\begin{center}
+\begin{tikzpicture}[scale=.82,>=Stealth]
+ \draw[thick] (-3.5,0)--(3.8,0) node[right] {$\partial H$};
+ \coordinate (X) at (.3,1.35);\coordinate (Xs) at (.3,-1.35);\coordinate (Y) at (-2.45,0);
+ \draw[dashed,gray] (X)--(Xs);\draw[accentblue,semithick] (X)--(Y)--(Xs);
+ \fill[accentblue] (X) circle(2pt) node[above,black] {$x$};
+ \fill[qabar] (Xs) circle(2pt) node[below,black] {$\bar x$};
+ \fill (Y) circle(2pt) node[above left] {$y$};
+ \draw[->,thick] (2.75,0)--(2.75,-.65) node[right] {$\nu=-e_n$};
+\end{tikzpicture}
+\end{center}
+于是纯边值问题（$f=0$）的候选解写为\textbf{半空间泊松积分}（记 $s=x_n>0$）：
+\begin{equation}\label{eq:half-poisson}
+  u(x',s)=\int_{\R^{n-1}}K_H(x,y')g(y')\,dy'
+  =\frac{2}{\sigma_{n-1}}\int_{\R^{n-1}}\frac{s\,g(y')}{\bigl(|x'-y'|^2+s^2\bigr)^{n/2}}\,dy'.
+\end{equation}
+由于上半空间无界，有界域格林推导不能直接照搬（会有远方边界项），必须独立严格验证式 \eqref{eq:half-poisson} 确为解。还要留心一点：直接令 $s=0$，除 $y'=x'$ 外核的逐点值都是零。无论给该单点赋什么有限值，所得普通函数的积分都是零，失去了内点核的单位质量。下面的估计将说明，随着 $s\downarrow0$，质量集中到趋近的边界点；边值由积分的极限给出 $\lim_{H\ni x\to x_0}u(x)=g(x_0)$。
+
+\begin{courseboard}
+\begin{theorem}[半空间泊松积分的严格验证]\label{thm:half-poisson}
+若 $g\in C_b(\R^{n-1})$（连续有界），则式 \eqref{eq:half-poisson} 定义的函数 $u$ 在 $H$ 中光滑调和、满足 $|u|\le\|g\|_\infty$，且对任意边界点 $x_0\in\partial H$，当 $H\ni x\to x_0$ 时均有 $u(x)\to g(x_0)$。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+\textbf{第一步：总质量为 $1$ 与内部调和性。} 虽然取常边值 $g\equiv 1$ 能让我们提前“猜出”积分应等于 $1$，但在尚未证完定理前不能用 $u\equiv 1$ 倒推，否则会陷入循环论证，必须直接算出核的积分。作缩放换元 $y'-x'=sz$，得
+\[
+  \int_{\R^{n-1}}K_H(x,y')\,dy'=\frac{2}{\sigma_{n-1}}\int_{\R^{n-1}}\frac{dz}{(1+|z|^2)^{n/2}}=1.
+\]
+（直观验证该常数等于 $1$：映射 $z\mapsto(z,1)/\sqrt{1+|z|^2}$ 把 $\R^{n-1}$ 双射到上半单位球面 $\Sph^{n-1}_+$，其面积元恰为 $(1+|z|^2)^{-n/2}\,dz$，故积分正是上半球面面积 $\sigma_{n-1}/2$。）由 $K_H>0$ 立即得 $|u(x)|\le\|g\|_\infty$。在 $H$ 任意内部紧集上，$K_H$ 及关于 $x$ 的各阶导数在远端至少按 $(1+|y'|)^{-n}$ 衰减，故可逐次在积分号内求导；而 $x_n|x-y|^{-n}$ 正是基本解 $\Gamma(x-y)$ 沿 $x_n$ 一阶偏导的常数倍，在 $H$ 内调和，故 $\Delta u=0$。
+
+\textbf{第二步：验证边界极限（近远区分拆法）。} 固定 $x_0\in\partial H$ 与 $\varepsilon>0$。由 $g$ 在 $x_0$ 连续，取 $\delta_1>0$ 使 $|y-x_0|<\delta_1$ 时 $|g(y)-g(x_0)|<\varepsilon/2$。借总质量为 $1$ 把误差写成
+\[
+  u(x)-g(x_0)=\int_{\partial H}K_H(x,y)\bigl[g(y)-g(x_0)\bigr]\,dS_y,
+\]
+并按 $|y-x_0|<\delta_1$（近区）与 $|y-x_0|\ge\delta_1$（远区）拆成两半：
+\begin{itemize}
+  \item \emph{近区：} 绝对值严格小于 $\frac{\varepsilon}{2}\int_{|y-x_0|<\delta_1}K_H\,dS_y\le \frac{\varepsilon}{2}$；
+  \item \emph{远区：} 限制 $|x-x_0|<\delta_1/2$。由三角不等式（见下图），对远区一切 $y$ 均有 $|y-x|\ge |y-x_0|-|x-x_0|\ge \frac12|y-x_0|$。故远区误差至多为
+  \[
+    2\|g\|_\infty\cdot\frac{2x_n}{\sigma_{n-1}}\int_{|y-x_0|\ge\delta_1}\frac{2^n}{|y-x_0|^n}\,dS_y
+    =C_n\|g\|_\infty x_n\int_{\delta_1}^\infty\frac{r^{n-2}}{r^n}\,dr
+    =C_n\|g\|_\infty\frac{x_n}{\delta_1}\xrightarrow{\,x_n\downarrow 0\,}0.
+  \]
+\end{itemize}
+取 $\delta=\min\bigl\{\delta_1/2,\;\varepsilon\delta_1/[2C_n(1+\|g\|_\infty)]\bigr\}$，当 $|x-x_0|<\delta$ 时，由 $x_n\le|x-x_0|<\delta$ 知两项之和严格小于 $\varepsilon$（允许 $x$ 沿域内任意斜路径趋近 $x_0$）。
+\begin{center}
+\begin{tikzpicture}[scale=.81]
+ \draw[thick] (-3.45,0)--(2.8,0);
+ \draw[dashed,accentblue] (.15,0) arc[start angle=180,end angle=0,radius=.86];
+ \coordinate (Y) at (-2.75,0); \coordinate (Xo) at (1.01,0); \coordinate (X) at (.82,.35);
+ \draw[semithick] (Y)--(X)--(Xo);
+ \fill (Y) circle(1.7pt) node[below] {$y$};
+ \fill (Xo) circle(1.7pt) node[below] {$x_0$};
+ \fill[accentblue] (X) circle(1.7pt) node[above left] {$x$};
+ \node[accentblue] at (2.16,.65) {$\delta_1$};
+\end{tikzpicture}
+\end{center}
+\end{proof}
+
+远区估计的幂次来自两个不同的维数。边界 $\partial H$ 是 $n-1$ 维，令 $r=|y-x_0|$ 后，其极坐标面积元的径向因子为 $r^{n-2}\,dr$；泊松核的分母则来自 $n$ 维基本解，给出 $r^{-n}$。两者相乘恒为 $r^{-2}\,dr$，所以当 $|x-x_0|<\delta_1/2$ 时，半径 $\delta_1$ 外的核质量至多为 $C_n x_n/\delta_1$。先用边值在 $x_0$ 的连续性选定 $\delta_1$，再令 $x\to x_0$，远区质量就趋于零。
+
+\begin{supplement}[半空间零边值唯一性：为何必须限定有界？]
+在无界半空间 $H$ 中，函数 $u(x)=x_n$ 调和且在边界 $\partial H$ 恒为零，说明若允许无界解，零边值绝不唯一！为什么加上“有界”就立刻唯一了？设两个有界调和解在边界取同值，差 $w$ 在 $H$ 有界调和且连续到边界为零。将 $w$ 关于超平面 $x_n=0$ 作\textbf{奇延拓}到全空间 $\R^n$：对任意以平面点为心的球，取上半球面上的 $w$ 与下半球面上的奇反射值构成连续球面数据，用后文球内泊松公式解该球 Dirichlet 问题；由对称性与唯一性，所得球内调和解必为奇函数，故赤道圆盘上为零；在上半球由有界域极值原理它等于 $w$，下半球等于奇反射！于是奇延拓后的 $w$ 在整个 $\R^n$ 调和且有界，由 Liouville 定理为常数，再由奇性只能恒为零！（注意这一论证丝毫不需要预先假定 $w$ 在边界有法向导数！）
+\end{supplement}
+
+\begin{supplement}[精选例题：半平面的边界加热窗口与张角几何]
+在上半平面 $\R^2_+=\{(x,y):y>0\}$ 给边界实轴一段区间 $(a,b)$ 维持温度 $1$，其余边界温度为 $0$，求稳态温度分布，并检验在跳跃端点 $x=a$ 处沿不同路径趋近边界的极限！
+
+\emph{思路与解答：} 二维半空间泊松核为 $K_H(x,y;s)=\dfrac{1}{\pi}\dfrac{y}{(x-s)^2+y^2}$。直接积分即得闭式解：
+\[
+  u(x,y)=\frac{1}{\pi}\int_a^b\frac{y}{(x-s)^2+y^2}\,ds
+  =\frac{1}{\pi}\left(\arctan\frac{b-x}{y}-\arctan\frac{a-x}{y}\right).
+\]
+将观测点 $P=(x,y)$ 连向两端的射线与竖直向下方向所成有向角分别记为 $\theta_b,\theta_a$，恰好 $\tan\theta_b=(b-x)/y$、$\tan\theta_a=(a-x)/y$，于是其差正是 $P$ 点望向加热窗口 $(a,b)$ 的\textbf{张角} $\angle aPb$：
+\[
+  u(x,y)=\frac{\angle aPb}{\pi}.
+\]
+这一美妙几何诠释把泊松核的权重本质一语道破：落脚点在窗口内部时，垂直靠近边界会使张角增大。落脚点在窗外时，纵使离边界很近，两条射线也可能几乎重合。
+\begin{center}
+\begin{tikzpicture}[scale=.84,>=Stealth]
+  \draw[->] (-3.2,0)--(4,0) node[right] {$s$};
+  \draw[line width=2.2pt,accentblue] (-2,0)--(2.5,0);
+  \coordinate (p) at (.6,2.2);
+  \draw[accentblue,thick] (-2,0)--(p)--(2.5,0);
+  \draw[dashed,gray] (p)--(.6,0);
+  \draw[qabar,thick] (p) ++(-140:.52) arc[start angle=-140,end angle=-50,radius=.52];
+  \fill[accentblue] (p) circle(2pt) node[above right,black] {$P=(x,y)$};
+  \fill (-2,0) circle(2pt) node[below] {$a$};
+  \fill (2.5,0) circle(2pt) node[below] {$b$};
+  \node[below] at (.6,0) {$x$};
+\end{tikzpicture}
+\end{center}
+检验边界极限：固定 $x\in(a,b)$ 令 $y\downarrow 0$，张角趋于 $\pi$，$u\to 1$；固定 $x\notin[a,b]$，张角趋于 $0$，$u\to 0$。但当趋近\textbf{跳跃端点} $(a,0)$ 时，沿竖直线 $x=a$ 逼近得 $u\to 1/2$，而沿斜线 $x=a+cy$ 逼近却得 $u\to \frac12+\frac{1}{\pi}\arctan c$，极限随方向改变！这生动展现了定理 \ref{thm:half-poisson} 中边界连续性假设的不可或缺，也警示单靠竖直趋近绝不足以判断连续延拓。
+\end{supplement}
+
+\subsection{球面反演：从一次失败的试探到球内泊松核}
+
+球面 $\partial B(0,1)$ 弯曲封闭，不再有保持每一点等距的平面镜像。先通过伸缩换元把任意半径球 $B(0,R)$ 上的 Poisson 问题化归为单位球 $B(0,1)$：令 $\tilde u(z)=u(Rz)$、$\tilde g(z)=g(Rz)$，按链式法则求两次导数吐出 $R^2$，故源项变为 $\tilde f(z)=R^2 f(Rz)$。像点和校正系数都可由单位球的边界条件反推。
+
+对单位球内非原点 $0<|x|<1$，我们在过球心与 $x$ 的射线上取\textbf{反演像点} $x^*=x/|x|^2$（落在球外 $|x^*|>1$）。仿照半空间的镜像公式，\textbf{第一次试探}是直接取 $\Gamma(y-x^*)$：因为 $x^*$ 在球外，它在球内确实调和；但对球面点 $|y|=1$，$|y-x^*|$ 与 $|y-x|$ 并不相等，边界值配错了。
+
+\begin{center}
+\begin{tikzpicture}[scale=.94,>=Stealth]
+ \draw[thick] (0,0) circle(1.45);
+ \coordinate (O) at (0,0);
+ \coordinate (X) at (.72,0);
+ \coordinate (Xs) at (2.92,0);
+ \coordinate (Y) at (.38,1.40);
+ \draw[dashed,gray] (O)--(Xs);
+ \draw[accentblue,semithick] (X)--(Y);
+ \draw[qabar,semithick] (Y)--(Xs);
+ \fill (O) circle(1.6pt) node[below left] {$0$};
+ \fill[accentblue] (X) circle(1.8pt) node[below,black] {$x$};
+ \fill[qabar] (Xs) circle(1.8pt) node[below,black] {$x^*=x/|x|^2$};
+ \fill (Y) circle(1.8pt) node[above] {$y\in\partial B_1$};
+ \node[left,accentblue] at (.52,.66) {\small $|y-x|$};
+ \node[above right,qabar] at (1.68,.78) {\small $|y-x^*|$};
+ \node[below left] at (-1.15,-1.05) {$B_1$};
+\end{tikzpicture}
+\end{center}
+
+先别急着扔掉 $x^*$——算一算这两段距离究竟差了多少。对任意 $|y|=1$，直接展开平方：
+\[
+  |x|^2|y-x^*|^2=|x|^2\left(1-\frac{2x\cdot y}{|x|^2}+\frac{1}{|x|^2}\right)
+  =|x|^2-2x\cdot y+1=|y-x|^2.
+\]
+奇迹就在这一行恒等式里：距离之比 $|y-x|/|y-x^*|=|x|$ 竟然\textbf{与球面点 $y$ 完全无关}！因此只要把自变量乘上常比例因子 $|x|$（既不破坏球内调和性，又在球面上精准对齐距离），便得到完美的调和校正项 $\phi^x(y)=\Gamma\bigl(|x|(y-x^*)\bigr)$。于是单位球格林函数为
+\[
+  G_{B_1}(x,y)=\Gamma(y-x)-\Gamma\bigl(|x|(y-x^*)\bigr)\qquad (x\ne 0),
+\]
+当 $x=0$ 时退化为 $\Gamma(y)-\Gamma(1)$。记 $a=|x|$，利用统一梯度公式 $\nabla\Gamma(z)=-z/(\sigma_{n-1}|z|^n)$ 与链式法则，对校正项求梯度得
+\[
+  \nabla_y\bigl[\Gamma\bigl(a(y-x^*)\bigr)\bigr]
+  =a\,\nabla\Gamma\bigl(a(y-x^*)\bigr)
+  =-\frac{a^2(y-x^*)}{\sigma_{n-1}|a(y-x^*)|^n}.
+\]
+在单位球面 $|y|=1$（$\nu_y=y$）上代入 $a|y-x^*|=|y-x|$，两个维数（$n=2$ 与 $n\ge 3$）统一化简得
+\begin{align*}
+  \partial_{\nu_y}G_{B_1}(x,y)
+  &= \frac{-(y-x)\cdot y+a^2(y-x^*)\cdot y}{\sigma_{n-1}|y-x|^n} \\
+  &= \frac{-(1-x\cdot y)+(a^2-x\cdot y)}{\sigma_{n-1}|y-x|^n}
+   = -\frac{1-|x|^2}{\sigma_{n-1}|y-x|^n}.
+\end{align*}
+
+再伸缩回半径为 $R$ 的球 $B(0,R)$（务必留心球面 $\partial B(0,R)$ 是 $(n-1)$ 维曲面，故面积元按 $dS_y=R^{n-1}dS_{y'}$ 缩放，而非体积缩放 $R^n$），即得\textbf{球内泊松积分公式}：
+\begin{equation}\label{eq:ball-poisson}
+  u(x)=\int_{\partial B(0,R)}K_R(x,y)g(y)\,dS_y,\qquad
+  K_R(x,y)=\frac{R^2-|x|^2}{\sigma_{n-1}R|x-y|^n}.
+\end{equation}
+核的内部调和性可通过令 $z=x-y$ 改写为 $(R^2-|x|^2)|x-y|^{-n}=-|z|^{2-n}-2(y\cdot z)|z|^{-n}$ 一眼看穿（$n\ge 3$ 时两项均为基本解及其方向导数的常数倍；$n=2$ 时第一项为常数 $-1$，第二项为 $-2y\cdot\nabla(\log|z|)$，在球内皆调和）。对 $g\in C(\partial B_R)$，核非负，将 $u\equiv 1$ 代入有界域格林公式 \eqref{eq:green-rep} 立即得总质量为 $1$（在球心 $x=0$ 处 $K_R(0,y)=1/(\sigma_{n-1}R^{n-1})$ 恰退回球面均值），同理拆近远区（远区因分子 $R^2-|x|^2\to 0$ 消失）即证 $u$ 连续取到边界值 $g$，唯一性由最大值原理保证。
+
+\begin{supplement}[精选例题：不用算曲面积分，巧求球面多项式的泊松平均]
+求半径为 $R$ 的球面上边值 $g(y)=y_1^2$ 在球内任意点 $x$ 处的泊松积分 $\int_{\partial B_R}K_R(x,y)y_1^2\,dS_y$。
+
+\emph{思路与解答：} 无需直接计算曲面积分，因为\textbf{泊松积分的本质就是给定边值的唯一球内调和延拓}。函数 $x_1^2$ 已经精准匹配边值 $y_1^2$，只是它的拉普拉斯 $\Delta(x_1^2)=2\ne 0$。怎样消去这个常数 $2$ 又不破坏球面边值？只需加上在球面上恒为零的径向二次函数 $c(R^2-|x|^2)$。因为 $\Delta(R^2-|x|^2)=-2n$，令 $2-2nc=0$ 即选定 $c=1/n$，立刻得到满足 $\Delta u=0$ 且 $u|_{\partial B_R}=y_1^2$ 的唯一调和延拓：
+\[
+  \int_{\partial B(0,R)}K_R(x,y)y_1^2\,dS_y=x_1^2+\frac{R^2-|x|^2}{n}.
+\]
+这一招既瞬间算出球心处均值 $R^2/n$，又清晰展示了偏离球心后 $x_1^2$ 项如何打破球面均匀性。
+\end{supplement}
+
+格林表示公式把有界域上的解拆成了体源与边值两块：前面两节用泊松核彻底验证了边值项，现在顺手核实一个自然问题——若区域有界且源项 $f$ 不在内部紧支，牛顿势 $\int_\Omega \Gamma(x-y)f(y)\,dy$ 是否仍在每个内点满足 $-\Delta u=f$？
+
+\begin{supplement}[从内外两层区域看牛顿势的局部性]
+若在有界域 $\Omega$ 上给定 $f\in C^2(\Omega)\cap L^\infty(\Omega)$（不要求紧支），势积分 $u(x)=\int_\Omega \Gamma(x-y)f(y)\,dy$ 在内部还满足 $-\Delta u=f$ 吗？
+
+答案是肯定的。对任意内点 $x_0\in\Omega$，取 $r>0$ 使 $\overline{B(x_0,3r)}\subset\Omega$，选光滑截断函数 $\chi\in C_c^\infty(B(x_0,3r))$ 使 $\chi\equiv 1$ 于 $B(x_0,2r)$，把势积分一分为二：
+\[
+  u(x)=\bigl(\Gamma*(\chi f)\bigr)(x)+\int_\Omega\Gamma(x-y)\bigl(1-\chi(y)\bigr)f(y)\,dy.
+\]
+第一项的 $\chi f\in C_c^2(\R^n)$ 完美符合牛顿势定理，给出 $-\Delta(\Gamma*(\chi f))=\chi f=f$ 于 $B(x_0,r)$；第二项中当 $x\in B(x_0,r)$ 时，被积区域里的 $y$ 距 $x$ 至少为 $r$，奇点彻底远离，可在积分号内直接对 $\Gamma$ 求导，因 $\Delta_x\Gamma=0$ 贡献为零。于是内点处处有 $-\Delta u=f$（下图虚线示意安全内域 $\Omega_\eta=\{x\in\Omega:\dist(x,\partial\Omega)>\eta\}$，取 $3r<\eta$ 则同一半径覆盖整个 $\Omega_\eta$；当然这步局部论证尚不涉及边界值）。
+\begin{center}
+\begin{tikzpicture}[scale=.82]
+ \draw[thick] (0,0) ellipse (2.85 and 1.14);
+ \draw[dashed,accentblue] (0,0) ellipse (2.37 and .76);
+ \draw[qabar,thick] (-.9,-.02) circle (.43);
+ \fill[qabar] (-.9,-.02) circle(1.6pt) node[below=1pt,black,inner sep=.2pt,font=\small] {$x_0$};
+ \node[accentblue] at (.85,-.06) {$\Omega_\eta$};
+ \node[right] at (2.82,0) {$\partial\Omega$};
+\end{tikzpicture}
+\end{center}
+\end{supplement}
+
+\section{屏障函数最大模估计与 Poincaré 能量估计}
+
+现实中绝大多数有界区域既不是半空间也不是圆球，根本不存在显式的镜像点或反演点；甚至当算子推广为一般变系数二阶椭圆算子
+\[
+  Lu=\sum_{i,j=1}^n a_{ij}(x)\partial_{ij}u+\sum_{i=1}^n b_i(x)\partial_i u+c(x)u
+\]
+（其中对称矩阵 $(a_{ij}(x))$ 处处正定）时，球上的普通平均值公式一般失效。极值原理、Liouville 性质、内部导数估计和光滑性各自还能保留到什么程度？必须逐项检查系数和低阶项的假设——例如一维方程 $-u''+cu=0$ 配零边值 $u(0)=u(\pi)=0$，当 $c\ge 0$ 时极值原理与能量法均保证只有零解，而一旦 $c=-1$（恰好命中第五、七回将见到的第一特征值 $\lambda_1=(\pi/\ell)^2=1$），非零特解 $u(x)=\sin x$ 立刻打破唯一性与最大值原理！即便没有显式解，也可以建立\textbf{先验估计（a priori estimates）}。一般椭圆方程往往没有可用的显式解；先验估计直接用数据的大小控制解及其对扰动的响应。
+
+考虑任意有界域 $\Omega$（记直径 $d=\diam\Omega$）上的 Poisson 问题 $-\Delta u=f$、$u|_{\partial\Omega}=g$（$u\in C^2(\Omega)\cap C(\overline\Omega)$）。无源（$f=0$）时极值原理直接给出 $\|u\|_\infty\le\|g\|_\infty$；有源项 $f\ne 0$ 时，怎样用一个已知辅助函数（\textbf{屏障函数}）压住 $f$？
+
+\begin{classroomqa}[怎样从所需的不等式确定屏障函数？]
+构造屏障时可以先列出它应满足的微分不等式和边界不等式，再从低次多项式中试选。丘成桐证明 Calabi 猜想时也用辅助函数为复 Monge--Ampère 方程建立先验估计。面对手头的问题，我们先开出希望辅助函数满足的条件（在 $\overline\Omega$ 非负且 $-\Delta v=1$），马上想到最简单的二次函数 $|x|^2$ 满足 $\Delta(|x|^2)=2n$：固定一点 $x_0\in\Omega$ 使 $\Omega\subset B(x_0,d)$（平移坐标后可设 $0\in\Omega$），便试出
+\[
+  v(x)=\frac{d^2-|x-x_0|^2}{2n}\implies v\ge 0\ \text{于}\ \overline\Omega,\quad -\Delta v\equiv 1.
+\]
+\end{classroomqa}
+
+\begin{courseboard}
+\begin{theorem}[有界域 Poisson 问题的 \texorpdfstring{$L^\infty$}{最大模} 先验估计]
+设 $\Omega\subset\R^n$ 为有界开集，直径 $d=\diam\Omega$，$f$ 有界。若 $u\in C^2(\Omega)\cap C(\overline\Omega)$ 满足 $-\Delta u=f$ 与 $u|_{\partial\Omega}=g$，则
+\begin{equation}\label{eq:elliptic-linf}
+  \|u\|_{L^\infty(\Omega)}\le \max_{\partial\Omega}|g|+\frac{d^2}{2n}\|f\|_{L^\infty(\Omega)}.
+\end{equation}
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+记 $F=\|f\|_{L^\infty(\Omega)}$、$M=\max_{\partial\Omega}|g|$，令比较函数 $w_1=u-M-Fv$。则 $w_1|_{\partial\Omega}\le 0$，且 $-\Delta w_1=f-F\le 0$，即 $\Delta w_1\ge 0$（这正是光滑的\textbf{次调和函数}；在一维，$w''\ge0$ 表示凸性，区间上的最大值可在端点取到）。为防内部取极值时 $\Delta w_1=0$ 陷入平局，引入微小正扰动 $\eta>0$ 考察 $w_\eta(x)=w_1(x)+\eta|x-x_0|^2$，则 $\Delta w_\eta=\Delta w_1+2n\eta>0$ 处处严格为正。因此 $w_\eta$ 绝不可能在任何内点取得最大值（否则二阶偏导之和必 $\le 0$），只能在其边界取到，即 $w_\eta(x)\le\max_{\partial\Omega}w_\eta\le\eta d^2$。令 $\eta\downarrow 0$ 即得 $w_1\le 0$，即 $u\le M+Fv\le M+\frac{d^2}{2n}F$。对 $w_2=-u-M-Fv$ 重复同一论证得下界，合并即证 \eqref{eq:elliptic-linf}。
+\end{proof}
+
+这一估计对\emph{任意形状}的有界域只需知道直径 $d$，丝毫不挑几何对称性。将它直接作用到两组数据 $(f_1,g_1)$ 与 $(f_2,g_2)$ 对应解之差 $u_1-u_2$ 上，立得
+\[
+  \|u_1-u_2\|_{L^\infty(\Omega)}\le \max_{\partial\Omega}|g_1-g_2|+\frac{d^2}{2n}\|f_1-f_2\|_{L^\infty(\Omega)}.
+\]
+真实实验中源项 $f$ 与边值 $g$ 都是仪器测出来的，总有微小误差，实验根本不可能精确复现理想参数；我们之所以仍能观测到可重复的稳定物理现象，全赖上述估计保证输入误差很小时，解与理想状态的偏差同样很小。
+
+\subsection{能量估计、庞加莱不等式与从平衡走向演化}
+
+上确界估计只控住了函数值的高度，却没能控制函数坡度（梯度 $\nabla u$）有多陡峭。为了控制梯度，我们祭出偏微分方程的第二大普适利器——\textbf{能量法}。
+
+设 $\Omega$ 是有界光滑域，$f\in L^2(\Omega)$，$u\in C^2(\Omega)\cap C^1(\overline\Omega)$ 满足零边值 Poisson 问题 $-\Delta u=f$、$u|_{\partial\Omega}=0$（这里取 $f\in L^2(\Omega)$；$C^1(\overline\Omega)$ 保证边界法向导数有意义）。两边同乘以解本身 $u$ 并在 $\Omega$ 上积分，利用 $-u\Delta u=|\nabla u|^2-\divg(u\nabla u)$ 与零边值消去边界通量，立得\textbf{能量恒等式}：
+\[
+  \int_\Omega |\nabla u|^2\,dx=\int_\Omega f u\,dx.
+\]
+比较带零阶项的方程 $-\Delta u+c(x)u=f$（$c(x)\ge c_0>0$）：把 $+c(x)u$ 去掉反而让能量估计\textbf{更困难}！因为若有 $c_0 u^2$ 项，左端自带 $L^2$ 项，可以直接用 Young 不等式吸收右端的 $\int fu$；现在没有零阶项，必须依靠零边值条件把 $\|u\|_2$ 折回梯度 $\|\nabla u\|_2$（非零常数恰说明无零边值时梯度控不住函数值）。这就是庞加莱--弗里德里希斯不等式：
+
+\begin{courseboard}
+\begin{lemma}[庞加莱--弗里德里希斯不等式 / Poincaré--Friedrichs]\label{lem:poincare}
+设 $\Omega\subset\R^n$ 有界，直径 $d=\diam\Omega$。若 $v\in C_c^1(\Omega)$，或 $v\in C^1(\Omega)\cap C(\overline\Omega)$ 满足 $v|_{\partial\Omega}=0$ 且 $\nabla v\in L^2(\Omega)$，则
+\begin{equation}\label{eq:poincare}
+  \int_\Omega |v(x)|^2\,dx\le d^2\int_\Omega |\nabla v(x)|^2\,dx.
+\end{equation}
+\end{lemma}
+\end{courseboard}
+
+\begin{proof}
+若 $v\in C_c^1(\Omega)$，零延拓到边长 $2d$ 的大盒子里从盒底直接积分即可（得常数 $4d^2$）。对于一般零边值函数，零延拓在边界未必可微，我们直接在区域内部沿第 $n$ 个坐标方向做\textbf{多段切片积分}（还能得到更优常数 $d^2/2\le d^2$）：
+
+固定前 $n-1$ 个坐标 $x'$，竖直直线与开集 $\Omega$ 的交集 $I_{x'}=\{t\in\R:(x',t)\in\Omega\}$ 是至多可数个互不相交的开区间 $\bigcup_j (a_j,b_j)$（见下图：非凸区域的同一条竖线可能反复穿进穿出，绝不能从最底端一次积到最顶端）。每一段长度 $b_j-a_j\le d$，且端点 $a_j,b_j$ 均落在边界 $\partial\Omega$ 上，故 $v(x',a_j)=0$。对几乎每个 $x'$，在单段 $(a_j,b_j)$ 上由微积分基本定理与 Cauchy--Schwarz 不等式（端点处仅连续时先从 $a_j+\eta$ 积再令 $\eta\downarrow 0$）：
+\[
+  |v(x',t)|^2=\left|\int_{a_j}^t \partial_n v(x',s)\,ds\right|^2
+  \le (t-a_j)\int_{a_j}^{b_j}|\partial_n v(x',s)|^2\,ds.
+\]
+对 $t$ 在 $(a_j,b_j)$ 上积分，得 $\int_{a_j}^{b_j}|v|^2\,dt\le\frac{(b_j-a_j)^2}{2}\int_{a_j}^{b_j}|\partial_n v|^2\,ds\le d^2\int_{a_j}^{b_j}|\partial_n v|^2\,ds$。对所有 $j$ 求和、再对 $x'$ 用 Fubini 定理并放大 $|\partial_n v|\le|\nabla v|$，即证 \eqref{eq:poincare}。常数 $d^2$ \textbf{完全不依赖空间维数 $n$}，而且整个证明甚至\textbf{只用到了单个坐标方向的偏导数 $\partial_n v$}。
+\begin{center}
+\begin{tikzpicture}[scale=.72]
+ \draw[thick,rounded corners=4pt] (-2,-1.65)--(1.8,-1.65)--(1.8,-.72)--(-.6,-.72)--(-.6,.6)--(1.8,.6)--(1.8,1.6)--(-2,1.6)--cycle;
+ \draw[dashed,gray] (.55,-2.05)--(.55,2.05);
+ \draw[line width=1.8pt,accentblue] (.55,-1.65)--(.55,-.72) (.55,.6)--(.55,1.6);
+ \node[right,accentblue] at (1.93,-1.19) {$(a_1,b_1)$};
+ \node[right,accentblue] at (1.93,1.11) {$(a_2,b_2)$};
+\end{tikzpicture}
+\end{center}
+\end{proof}
+
+\begin{courseboard}
+\begin{theorem}[零边值 Poisson 问题的 \texorpdfstring{$H^1$}{一阶} 能量估计]
+设 $\Omega\subset\R^n$ 是直径为 $d$ 的有界光滑区域，$f\in L^2(\Omega)$，$u\in C^2(\Omega)\cap C^1(\overline\Omega)$ 满足 $-\Delta u=f$ 且 $u|_{\partial\Omega}=0$。则
+\[
+  \int_\Omega |\nabla u|^2\,dx \le d^2\int_\Omega |f|^2\,dx,
+  \qquad
+  \int_\Omega \bigl(|u|^2 + |\nabla u|^2\bigr)\,dx \le d^2(d^2+1)\int_\Omega |f|^2\,dx.
+\]
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+将引理 \ref{lem:poincare}（记平方常数 $C_P=d^2$）与带小参数 $\varepsilon>0$ 的 Young 不等式送回能量恒等式：
+\[
+  \int_\Omega |\nabla u|^2\,dx=\int_\Omega f u\,dx
+  \le \frac{\varepsilon}{2}\int_\Omega|u|^2\,dx+\frac{1}{2\varepsilon}\int_\Omega|f|^2\,dx
+  \le \frac{\varepsilon C_P}{2}\int_\Omega|\nabla u|^2\,dx+\frac{1}{2\varepsilon}\int_\Omega|f|^2\,dx.
+\]
+取 $\varepsilon=1/C_P$ 使左移系数恰好变为 $1/2<1$，移项整理立得 $\int_\Omega|\nabla u|^2\,dx\le d^2\int_\Omega|f|^2\,dx$；再套用一次庞加莱不等式即得合并的 $H^1$ 能量估计。
+\end{proof}
+
+第八回将系统讨论 Sobolev 空间：将 $C_c^\infty(\Omega)$ 依 $H^1$ 范数完备化所得的空间记为 $H_0^1(\Omega)$，零下标恰恰忠实保留了零边值约束（而无零下标的 $H^1(\Omega)$ 包含非零常数，不满足上述估计）。至此，椭圆方程单元的四大支柱——建模、调和性质、显式公式与先验估计——全部合拢。
+
+\begin{supplement}[若只给法向导数，哪些数据相容？]
+先在有界、连通而光滑的 $\Omega$ 上试解 $-\Delta u=f$、$\partial_\nu u=g$。取 $u\in C^2(\overline\Omega)$，把方程在全域积分便得到必要条件
+\[
+  \int_\Omega f\,dx+\int_{\partial\Omega}g\,dS=0 .
+\]
+这个负号有物理含义：源的总强度等于通量 $-\nabla u$ 向外流出的总量。以 $\Omega=B_R$、$f=1$ 检验，若写 $g=0$ 就已违反该条件。取常数 $g=-R/n$ 则两项恰好抵消，且 $u(x)=-|x|^2/(2n)$ 确实满足方程和边值。
+
+再问唯一性。两个解之差 $w$ 满足 $\Delta w=0$ 与 $\partial_\nu w=0$。乘以 $w$ 分部积分得 $\int_\Omega|\nabla w|^2=0$，所以 $w$ 是常数。再规定 $\int_\Omega u=0$ 即可在已有解中选出唯一一个。若区域不连通，相容条件和加常数的自由度均须逐个连通分支处理。
+\end{supplement}
+
+\subsection{从静态平衡转向动态演化：热传导建模与三类二阶方程}
+
+椭圆方程描述的是静止平衡态；从现在起，我们正式引入时间变量 $t$，迈入\textbf{演化方程（evolution equations）}的世界。设想把一滴墨水滴入静止清水——即使不再添加墨水，浓度 $\rho(t,x)$ 仍随时间不断扩散。记扩散通量向量为 $J(t,x)$、内部体源强为 $f(t,x)$（$f>0$ 称为\textbf{源 / source}，$f<0$ 称为\textbf{汇 / sink}，如水池下水口）。对任意固定光滑控制体 $V$，质量守恒给出
+\[
+  \frac{d}{dt}\int_V \rho\,dx=\int_V f\,dx-\int_{\partial V}J\cdot\nu\,dS
+  \implies \int_V(\partial_t\rho-f+\divg J)\,dx=0.
+\]
+因控制体 $V$ 任意，连续被积函数必逐点为零：$\partial_t\rho+\divg J=f$。结合物理实验定律（Fick 扩散定律 / Fourier 热传导定律）：物质或热量总是从高浓度/高温流向低浓度/低温，通量与负梯度成正比 $J=-\kappa\nabla\rho$（常数 $\kappa>0$，也可写作 $k^2$）。用一维剖面检查符号：若右边浓度高、左边低，则 $\rho'>0$，但物质从高流向低，通量 $J$ 必须朝负方向，因此必加负号。代入守恒律立刻导出\textbf{热传导方程}：
+\[
+  \partial_t\rho-\kappa\Delta\rho=f
+\]
+（非均匀介质系数依赖 $x$ 时须保留散度形式 $\partial_t\rho-\divg(\kappa(x)\nabla\rho)=f$；当系统达到稳态 $\partial_t\rho=0$ 时，它立刻退回定常 Poisson 方程 $-\kappa\Delta\rho=f$）。
+
+经典二阶方程的类型取决于主部系数矩阵：
+\begin{itemize}
+  \item \textbf{椭圆型（Laplace 算子）：} 空间二阶系数矩阵为 $I_n$，全正定，各方向地位平等；
+  \item \textbf{抛物型（热算子 $\partial_t-\kappa\Delta$）：} 在时空变量 $(t,x_1,\dots,x_n)$ 下，二阶系数矩阵退化为 $\operatorname{diag}(0,-\kappa,\dots,-\kappa)$，在零特征方向上留下一阶时间导数。若把整个算子乘以 $-1$，空间特征值同为正，分类不变；
+  \item \textbf{双曲型（波算子 $\partial_{tt}-c^2\Delta$）：} 时空二阶系数矩阵为 $\operatorname{diag}(1,-c^2,\dots,-c^2)$，时间方向与所有空间方向符号相反。
+\end{itemize}
+下回，我们就用傅里叶变换揭开热传导方程的全部秘密。
+
+卷二“椭圆清静”至此功德圆满，静平衡与边界位势的图景已纤毫毕现。自下回起引入时间演化的单向箭头，开启卷三“抛物弥散”——借傅里叶变换与高斯热核见证温度的瞬时磨光。且看下回分解。
+
+\begin{furtherreading}
+周蜀林《偏微分方程》（第 1 版，2005）§2.1 的印刷页 34、36 分别给出定理 2.10、2.11。基本解与牛顿势可读周书第 2 版（2023）§2.2 和 L. C. Evans, \emph{Partial Differential Equations}（2nd ed., 2010）§2.2.1（印刷页 21 起）；调和函数的内部正则性及实解析性见 Evans §2.2.3（该节自印刷页 26 起）。
+
+本章格林函数、镜像法、球面反演与泊松核可对照周蜀林《偏微分方程》（第 2 版，2023）§2.2 与 L. C. Evans, \emph{Partial Differential Equations}（2nd ed., 2010）§2.2.4（印刷页 33 起）；能量法可接读周书第 2 版 §2.4 与 Evans §2.2.5（印刷页 41 起），Poincaré 不等式另见 Evans §5.8.1。
+\end{furtherreading}
+
+\fi
+
+\BookReview{
+\ReviewSection{基本解与牛顿势}
+径向对称把 $\Delta u=0$ 降为 $(r^{n-1}U')'=0$。令 $-\nabla\Gamma$ 穿过以原点为心球面的外向通量为 $1$ 得 $-\Delta$ 的基本解：
+\begin{courserecap}[拉普拉斯算子的基本解]
+\[
+  \Gamma(z)=\begin{cases}-\dfrac{1}{2\pi}\log|z|,& n=2,\\ \dfrac{|z|^{2-n}}{(n-2)\sigma_{n-1}},& n\ge 3,\end{cases}
+  \qquad \nabla\Gamma(z)=-\frac{z}{\sigma_{n-1}|z|^n}.
+\]
+\end{courserecap}
+
+
+
+对 $f\in C_c^2(\R^n)$，牛顿势 $u=\Gamma*f$ 先由球坐标证奇核局部可积，再换元 $z=x-y$ 借控制收敛定理把求导落到 $f$ 上得 $u\in C^2$；最后在挖去小球 $B_\varepsilon$ 的环域上用格林第二恒等式（内球面外法向指向球心 $\nu=-z/|z|$），$\Gamma\,\partial_\nu w$ 消失而 $w\,\partial_\nu\Gamma$ 恰为球面平均趋于 $f(x)$，证得 $-\Delta u=f$（分布意义 $-\Delta\Gamma=\delta_0$）。全空间有界解在 $n\ge 3$ 恒为 $\Gamma*f+C$；二维当且仅当 $\int f=0$ 存在有界解，否则出现对数增长。
+
+\ReviewSection{格林函数与两类经典泊松核}
+在有界域格林表示中，为消去未知边界项 $\partial_\nu u$，为每个内点 $x$ 构造调和校正项 $\phi^x$ 使 $\phi^x|_{\partial\Omega}=\Gamma(\cdot-x)$，定义格林函数 $G(x,y)=\Gamma(y-x)-\phi^x(y)$，得
+\begin{courserecap}[Dirichlet 格林表示]
+\[
+  u(x)=\int_\Omega G(x,y)f(y)\,dy-\int_{\partial\Omega}g(y)\,\partial_{\nu_y}G(x,y)\,dS_y.
+\]
+\end{courserecap}
+
+
+保持相同变元次序 $p(y)=G(a,y),q(y)=G(b,y)$，挖去 $a,b$ 两互不相交小球用格林第二恒等式，内壁外法向均指向球心，立得对称性 $G(a,b)=G(b,a)$。
+
+上半空间借镜像 $\bar x=(x',-x_n)$（等距）得 $G_H=\Gamma(y-x)-\Gamma(y-\bar x)$；单位球借反演点 $x^*=x/|x|^2$ 及比例恒等式 $|x||y-x^*|=|y-x|$ 得 $G_{B_1}=\Gamma(y-x)-\Gamma(|x|(y-x^*))$。求 $-\partial_{\nu_y}G$ 得两类正的单位质量泊松核：
+\[
+  K_H(x,y)=\frac{2x_n}{\sigma_{n-1}|x-y|^n},\qquad
+  K_R(x,y)=\frac{R^2-|x|^2}{\sigma_{n-1}R|x-y|^n}.
+\]
+验证边界极限固定边界点分近远区（近区用连续性，远区用 $x_n\to 0$ 或 $R^2-|x|^2\to 0$）；半空间解在有界类中唯一，可对两解之差作奇延拓并用 Liouville 定理；放开增长限制则可加 $u=x_n$。
+
+\ReviewSection{椭圆先验估计与热传导建模}
+任意有界域（直径 $d$）取屏障 $v=(d^2-|x-x_0|^2)/(2n)$（非负且 $-\Delta v=1$），经微小扰动 $\eta|x-x_0|^2$ 配极值原理得 $\|u\|_\infty\le\|g\|_\infty+\frac{d^2}{2n}\|f\|_\infty$（同时给出唯一性与 $L^\infty$ 稳定性）。对零 Dirichlet 边值乘 $u$ 分部积分得 $\int|\nabla u|^2=\int fu$，借多段竖直切片证得庞加莱不等式 $\int|v|^2\le d^2\int|\nabla v|^2$，配合 $\varepsilon$-Young 吸收立得 $\int|\nabla u|^2\le d^2\int|f|^2$。纯 Neumann 问题 $-\Delta u=f,\,\partial_\nu u=g$ 须有相容条件 $\int_\Omega f+\int_{\partial\Omega}g=0$；能量法给出连通域中任意两解相差常数。最后由质量守恒 $\partial_t\rho+\divg J=f$ 配 $J=-\kappa\nabla\rho$ 导出热方程 $\partial_t\rho-\kappa\Delta\rho=f$。
+}

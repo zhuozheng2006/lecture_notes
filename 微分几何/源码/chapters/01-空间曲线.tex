@@ -1,0 +1,482 @@
+\CourseVolume{卷一}{曲线凌空（局部标架与整体拓扑）}
+\chapter{按弧长标架随线舞\quad 定曲挠微分复外形}
+
+\ifreviewonly\else
+
+我们在导言中看到，要想用微积分刻画空间中一条轨道的弯曲程度，首先必须剔除“走得快还是慢”这一运动学因素的干扰。本回正式开启三维欧氏空间 $\R^3$ 中曲线的局部微分几何：先借弧长参数分离出纯几何的运动速度，再通过一组随点旋转的标准正交活动标架——Frenet 标架——提取出刻画弯曲与扭转的两个核心不变量（曲率 $\kappa$ 与挠率 $\tau$），继而检验它们在球面曲线与曲线缩短流中的威力，并证明它们足以在刚体运动意义下唯一重建整条空间曲线，最后通过三阶 Taylor 展开看清密切圆与密切球的几何含义。
+
+\section{正则曲线与弧长参数化}
+
+\begin{coursemotivation}
+话说骑车转弯时，若将车把持续偏向一侧，车行轨迹便近似绕圆周而进。当你把车把偏得更大、转出的圆更紧时，哪一个物理或几何量也应该跟着变大？显然，圆的半径越小，每走过同样长的一段路程，车头转过的角度就越大。如果沿着同一条弯道以不同的车速骑行，每秒钟车头转过的角度会随车速改变；要想公平地衡量道路自身弯得多急，最自然的量只能是\emph{每走过单位路程时切向量的转变量}。这正是微分几何引入弧长参数的直接动机。
+\end{coursemotivation}
+
+在解析几何中写出一条空间参数曲线 $r(t)=(x(t),y(t),z(t))$ 时，我们其实同时作了两类人为选择：其一，选定了三维空间中的三根直角坐标轴，把几何位置翻译成三个坐标数；其二，选定了参数 $t$，规定了“在几点钟走到曲线上的哪一点”。微分几何研究的是曲线自身的内在形状，因此我们迫切需要寻找\emph{在两类选择下都保持不变的几何量}。若同时施加一次保向刚体运动与一次参数变换，令
+\[
+  \tilde r(u)=Qr(t(u))+a,
+\]
+其中 $Q\in\mathrm{SO}(3)$ 为旋转矩阵，$a\in\R^3$ 为常平移向量，那么由于旋转保持欧氏长度，链式法则立得 $|d\tilde r/du|=|\dot r(t)|\,|dt/du|$。于是只要忽略行走的顺逆方向，沿轨道累计的路程长度在这两类变换下完全不变。
+
+为确保后面计算曲率与挠率时导数充分存在，本回在涉及挠率处均默认曲线 $r:I\to\R^3$ 至少为 $C^3$ 光滑（通常直接假设 $C^\infty$ 光滑），以下用点号（如 $\dot r$）表示对一般参数 $t$ 的导数，用撇号（如 $r'$）专指对弧长参数 $s$ 的导数。
+
+\begin{courseconcept}
+\begin{definition}[正则曲线与弧长参数]
+称参数曲线 $r:I\to\R^3$ 在点 $t_0\in I$ 处\textbf{正则}，如果其切向量满足 $\dot r(t_0)\ne 0$；若在区间 $I$ 上处处有 $\dot r(t)\ne 0$，则称 $r$ 为\textbf{正则曲线}。任取起点 $t_0\in I$，定义有向\textbf{弧长函数}
+\[
+  s(t)=\int_{t_0}^{t}|\dot r(v)|\,dv,\qquad \frac{ds}{dt}=|\dot r(t)|>0.
+\]
+\end{definition}
+\end{courseconcept}
+
+由于正则性保证了 $ds/dt>0$ 处处严格为正，反函数定理断言 $s=s(t)$ 存在光滑的严格递增反函数 $t=t(s)$。将它代回曲线，新参数化 $\tilde r(s)=r(t(s))$ 满足单位速度条件
+\[
+  \left|\frac{d\tilde r}{ds}\right|=\left|\dot r(t(s))\frac{dt}{ds}\right|=\frac{|\dot r(t)|}{|\dot r(t)|}=1.
+\]
+反过来，如果某个参数已经使切向量长度恒为 $1$，那么从 $s_0$ 到 $s$ 的有向弧长恰好就是 $\int_{s_0}^s 1\,dv=s-s_0$。由此可见，在固定曲线定向（即仅允许满足 $dt/du>0$ 的保向换参）之后，弧长参数是本质上唯一的，至多相差一个起点的平移常数。需要留意的是，弧长 $s$ 记录的是沿轨迹实际走过的路程，而非两端点之间的空间直线距离：例如绕半径为 $R$ 的半圆周走完一趟，弧长为 $\pi R$，而首尾两端的直线弦长只有 $2R$。
+
+\begin{example}[圆柱螺线与半立方抛物线]
+\leavevmode
+\begin{enumerate}
+  \item \textbf{圆柱螺线} $r(t)=(a\cos t,a\sin t,bt)$ 的速度向量为 $\dot r(t)=(-a\sin t,a\cos t,b)$，速率恒为 $|\dot r(t)|=\sqrt{a^2+b^2}$。只要 $(a,b)\ne(0,0)$，螺线处处正则。
+  \item \textbf{半立方抛物线} $r(t)=(t^2,t^3)$ 满足隐方程 $y^2=x^3$。消去参数时必须保留 $y$ 的两个符号支：$x\ge 0$ 且 $y=\pm x^{3/2}$。在原点 $t=0$ 处，速度 $\dot r(0)=(0,0)$ 消失，曲线的上下两个半支从同一侧汇合成一个尖点；此时 $ds/dt=0$ 不能再当作可除的分母。
+\end{enumerate}
+\end{example}
+
+\begin{classroomqa}[参数区间是否必取有限闭区间？停顿与尖点如何区分？]
+曲线的定义域是不是必须取成 $[0,1]$，总长无限的曲线能否正则？正则性只要求每一点的速度非零，总长无限的曲线完全可以分段或整体讨论。例如直线 $t\mapsto(t,0,0)$ 在整个实轴 $\R$ 上都有单位速度，在任意有限子区间上都能照常使用弧长公式。
+
+另一个常见疑问聚焦于“速度为零意味着什么”：参数曲线 $t\mapsto(t^3,0)$ 在 $t=0$ 处同样速度为零（质点在原点停顿了一瞬），但它的几何点集就是一条可以用 $s\mapsto(s,0)$ 正则描出的光滑直线。因此，仅凭某一套参数在一点处速度为零，只能断定\emph{该参数化}在此失去正则性。在曲线论中，合法的重参数变换要求正反两个方向都光滑（即参数区间之间的微分同胚）：由链式法则 $dr/du=(dr/dt)(dt/du)$ 可知，只要正逆变换皆可微，$dt/du$ 便处处非零，绝不可能把一个速度为零的停顿点“换参抹平”。按光滑微分同胚等价类来看，$t\mapsto(t^3,0)$ 与 $s\mapsto(s,0)$ 虽然描出相同的直线迹，却属于不同的参数曲线。
+\end{classroomqa}
+
+\begin{supplement}[半立方抛物线的尖点为何无法通过任何光滑换参消除]
+与停顿直线不同，半立方抛物线 $y^2=x^3$ 在原点的尖点是几何本身的内在奇点。假设存在任意光滑参数化 $(x(u),y(u))$ 在定义域内点 $u_0$ 处经过原点 $(0,0)$。因为曲线上恒有 $x(u)\ge 0$ 且 $x(u_0)=0$，内点极小值必满足 $x'(u_0)=0$，从而 $x(u)=O(|u-u_0|^2)$。再代入 $|y(u)|=x(u)^{3/2}$，立得 $y(u)=O(|u-u_0|^3)=o(|u-u_0|)$，迫使 $y'(u_0)=0$。故\emph{任何}光滑参数化在经过这个尖点时都必然失秩，绝无可能正则化。
+\end{supplement}
+
+\section{Frenet 活动标架、曲率与挠率}
+
+现在固定一条按弧长参数化的空间正则曲线 $r(s)$，令单位切向量为 $T(s)=r'(s)$（也可记三个标架向量为 $\alpha,\beta,\gamma$）。因为 $|T(s)|^2=\langle T(s),T(s)\rangle\equiv 1$，对弧长求导立得
+\[
+  \langle T'(s),T(s)\rangle=0,
+\]
+这表明加速度向量 $T'(s)$ 必然落在与切线垂直的二维法平面内。务必先抓住维数感：在三维欧氏空间中，切方向是一维的，与它垂直的整个法平面却有二维；而在法平面无穷多个垂直方向之中，曲线的转弯趋势恰好为我们挑出了唯一确定的主法方向 $N$。于是 $T$ 与 $N$ 在该点张成了一张最贴合曲线弯曲趋势的平面（密切平面）；如果曲线纯粹留在同一张平面里，这张平面便纹丝不动，而一旦曲线在三维空间中向上或向下“拧”出平面，密切平面就会绕着切线转动。为了把这张平面的朝向固定下来并测量它的转动速率，我们只需再用右手叉积补出它的单位法向量 $B=T\times N$，从而把整条曲线上的每一点都配齐一组随点旋转的标准正交坐标架。
+
+\begin{courseconcept}
+\begin{definition}[曲率、主法向量、副法向量与 Frenet 标架]
+定义弧长参数曲线 $r(s)$ 在 $s$ 处的\textbf{曲率}为
+\[
+  \kappa(s)=|T'(s)|=|r''(s)|\ge 0.
+\]
+当 $\kappa(s)>0$ 时，将 $T'(s)$ 单位化得到\textbf{主法向量} $N(s)=T'(s)/\kappa(s)$，再依右手定则定义\textbf{副法向量}
+\[
+  B(s)=T(s)\times N(s).
+\]
+连同基点 $r(s)$，右手标准正交三元组 $(r(s);T(s),N(s),B(s))$ 称为曲线的 \textbf{Frenet 标架}。
+\end{definition}
+\end{courseconcept}
+
+过点 $r(s)$ 分别由 $(T,N)$、$(N,B)$、$(T,B)$ 张成的三个两两正交平面依次称为\textbf{密切平面}、\textbf{法平面}与\textbf{从切平面}。若在连通区间上 $\kappa\equiv 0$，则 $T'(s)\equiv 0$，$T$ 为常单位向量，一次积分便给出直线段；反之在孤立的 $\kappa(s_0)=0$ 处，仅靠 $T'(s_0)=0$ 无法唯一指定主法向 $N(s_0)$。
+
+一旦在 $\kappa>0$ 的区间上建立起随弧长移动的标准正交标架 $\{T,N,B\}$，一个自然的问题随之而来：沿着曲线向前推进时，这三个标架向量自身是如何旋转的？令人惊喜的是，我们无需任何额外技巧，仅仅利用六个两两内积常值关系（$e_i\cdot e_j=\delta_{ij}$）逐项求导，便能推导出全部运动方程。
+
+\begin{courseboard}
+\begin{theorem}[Frenet--Serret 公式]
+设 $r(s)$ 为按弧长参数化的 $C^3$ 空间曲线且处处 $\kappa(s)>0$。定义\textbf{挠率}为标量函数 $\tau(s)=\langle N'(s),B(s)\rangle$，则 Frenet 标架满足
+\begin{equation}\label{eq:frenet}
+  \begin{cases}
+    T'=\kappa N,\\
+    N'=-\kappa T+\tau B,\\
+    B'=-\tau N.
+  \end{cases}
+\end{equation}
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+第一式正是主法向量的定义。对 $N'$ 按正交基 $\{T,N,B\}$ 分解：由 $\langle N,N\rangle=1$ 得 $\langle N',N\rangle=0$；对 $\langle N,T\rangle=0$ 求导得 $\langle N',T\rangle=-\langle N,T'\rangle=-\langle N,\kappa N\rangle=-\kappa$；再由挠率定义 $\langle N',B\rangle=\tau$，立得 $N'=-\kappa T+\tau B$。
+
+同理，逐一取内积确定 $B'$ 的三个分量：由 $\langle B,B\rangle=1$ 得 $\langle B',B\rangle=0$；由 $\langle B,T\rangle=0$ 求导得 $\langle B',T\rangle=-\langle B,T'\rangle=-\langle B,\kappa N\rangle=0$；由 $\langle B,N\rangle=0$ 求导得 $\langle B',N\rangle=-\langle B,N'\rangle=-\tau$，由此即得 $B'=-\tau N$。也可以直接对叉积 $B=T\times N$ 求导验算：$B'=T'\times N+T\times N'=\kappa(N\times N)+T\times(-\kappa T+\tau B)=\tau(T\times B)=-\tau N$，结果完全一致。
+\end{proof}
+
+从 Frenet 公式中可以一眼读出两个不变量的几何分工：曲率 $\kappa$ 衡量切线 $T$ 转弯有多快，而挠率 $\tau$ 通过 $B'=-\tau N$ 衡量密切平面的法向 $B$ 转动有多快，也就是曲线“拧出密切平面”的速率。这立即给出一条经典的平面曲线判据：
+
+\begin{proposition}[平面曲线判据]
+设 $r(s)$ 在连通区间 $I$ 上满足 $\kappa(s)>0$，则曲线 $r(I)$ 位于某个固定平面内，当且仅当在 $I$ 上恒有 $\tau(s)\equiv 0$。
+\end{proposition}
+
+\begin{proof}
+若 $\tau\equiv 0$，则由 $B'=-\tau N=0$ 知副法向量为常单位向量 $B_0$。考察标量函数 $\varphi(s)=\langle r(s)-r(s_0),B_0\rangle$，其导数为 $\varphi'(s)=\langle T(s),B_0\rangle=\langle T(s),B(s)\rangle\equiv 0$，且 $\varphi(s_0)=0$，故整条曲线恒满足 $\langle r(s)-r(s_0),B_0\rangle=0$，落在过 $r(s_0)$ 且法向为 $B_0$ 的固定平面内。反之，若曲线位于法向为常单位向量 $n_0$ 的平面内，对 $\langle r(s)-r(s_0),n_0\rangle=0$ 连续求两次导数得 $\langle T,n_0\rangle=0$ 与 $\kappa\langle N,n_0\rangle=0$。因 $\kappa>0$，单位向量 $B=T\times N$ 在每一点都只能取 $\pm n_0$；由连续性与区间连通性，$B(s)$ 必为常向量，故 $B'=0$，从而 $\tau\equiv 0$。
+\end{proof}
+
+\begin{classroomqa}[挠率能否像曲率一样读成角度的变化率？]
+挠率 $\tau$ 能否解释为某个平面的角速度？先看 $\tau\equiv0$ 对应的平面曲线。若要进一步落到定量极限，可以考察相邻两点 $s$ 与 $s+h$ 处密切平面的单位法向量 $B(s)$ 与 $B(s+h)$，设两者的夹角为 $\varphi_h\in[0,\pi]$。由等腰三角形弦长关系知 $2\sin(\varphi_h/2)=|B(s+h)-B(s)|$，两边除以 $|h|$ 并令 $h\to 0$，即得
+\[
+  \lim_{h\to 0}\frac{\varphi_h}{|h|}=|B'(s)|=|\tau(s)|.
+\]
+因此 $|\tau(s)|$ 精确地测量了密切平面在点 $r(s)$ 处绕切线转动的瞬时角速率；而单点上 $\tau(s_0)=0$ 只意味着密切平面在该点的一阶转动速率为零，并不能单独保证整段曲线共面。
+\end{classroomqa}
+
+如果把 Frenet 标架记为 $e_1=T,e_2=N,e_3=B$，令 $a_{ij}=\langle e_i',e_j\rangle$，那么对正交关系 $\langle e_i,e_j\rangle=\delta_{ij}$ 求导立刻导出反对称关系 $a_{ij}+a_{ji}=0$。于是 Frenet 公式可以紧凑地写成矩阵结构方程
+\[
+  e_i'=\sum_{j=1}^3 a_{ij}e_j,\qquad A=(a_{ij})=\begin{pmatrix}0&\kappa&0\\-\kappa&0&\tau\\0&-\tau&0\end{pmatrix}.
+\]
+这里务必分清究竟哪一个矩阵反对称：若将三个标架向量依次排成 $3\times 3$ 正交矩阵 $F$ 的三行，则 $F'=AF$，因此\textbf{反对称的是 $F'F^{\mathsf T}=A$}；只有当你在某点 $s_0$ 特意选择空间坐标轴使 $F(s_0)=I$ 时，才在该点简化为 $F'(s_0)$ 本身反对称（这也正是正交群 $\mathrm{SO}(3)$ 在单位元处的切空间为全体反对称矩阵空间 $\mathfrak{so}(3)$ 的几何体现）。
+
+\begin{classroomqa}[辨析与深层视野：换一组一般活动标架能做什么？联络的前身]
+如果我们不拘泥于 Frenet 标架，而在曲线上任意选取一组光滑的标准正交活动标架 $\{e_1,e_2,e_3\}$，上述反对称关系 $a_{ij}+a_{ji}=0$ 照旧成立，只是矩阵 $A$ 一般会有三个独立的非零系数。若记微分 $1$-形式 $\omega_{ij}=a_{ij}\,ds$，结构方程便化为 Cartan 风格的 $de_i=\sum_j \omega_{ij}e_j$（$\omega_{ij}=-\omega_{ji}$）。
+
+回顾时一条更宏阔的视角：不妨先在环境空间的一个区域上选定光滑正交标架场 $\{E_i\}$，记 $dE_i=\sum_j \omega_{ij}E_j$，再将其限制到曲线 $r(s)$ 上，沿曲线求导无非就是把这组 $1$-形式作用在曲线的切向量 $T$ 上：
+\[
+  \frac{d}{ds}E_i(r(s))=\sum_{j=1}^3 \omega_{ij}(T)\,E_j(r(s)).
+\]
+这种环境标架即便经过 $\kappa=0$ 的点也无需把 $T'$ 除以 $\kappa$，因此不会退化。这套活动标架与系数 $\omega_{ij}$ 其实就是现代黎曼几何中\textbf{联络（connection）的前身}：之所以要先在 $\R^3$ 的古典微分几何中练手，正是因为这些结构在三维欧氏空间里一眼就能看清来龙去脉，一旦直接放到抽象流形上反而难以捉摸。至于 Frenet 标架的精妙之处，在于它特意令 $e_2$ 紧跟 $T'$，从而把系数 $a_{13}$ 压成零，只留下 $\kappa,\tau$ 两个函数。再看高维情形：在 $\R^3$ 中给出 $T,N$ 后，靠空间取向与三维叉积就唯一锁死了 $B$；而在更高维 $\R^n$（$n\ge 4$）中，垂直于前两轴的正交补子空间维数大于 $1$，不能再靠同一个叉积定出下一根轴，但一般标准正交标架的反对称结构方程依然完全适用。
+\end{classroomqa}
+
+\begin{example}[圆柱螺线的 Frenet 标架与不变量]
+考虑 $a>0$ 的圆柱螺线 $r(t)=(a\cos t,a\sin t,bt)$，记速率常数 $c=\sqrt{a^2+b^2}>0$。自 $t=0$ 起取弧长 $s=ct$，则 $t=s/c$（常速参数与弧长参数只相差常数倍，严格计算时务必除以 $c$ 化为单位速度）。逐次对 $s$ 求导得
+\[
+  T(s)=\frac{1}{c}(-a\sin t,\,a\cos t,\,b),\qquad T'(s)=\frac{a}{c^2}(-\cos t,\,-\sin t,\,0).
+\]
+由此立刻读出曲率与主法向量：
+\[
+  \kappa=\frac{a}{c^2}=\frac{a}{a^2+b^2},\qquad N(s)=(-\cos t,\,-\sin t,\,0).
+\]
+注意主法向 $N$ 始终保持水平，径直指向圆柱的中心轴。继而按右手定则计算副法向量 $B=T\times N$ 并对 $s$ 求导：
+\[
+  B(s)=\frac{1}{c}(b\sin t,\,-b\cos t,\,a),\qquad B'(s)=\frac{b}{c^2}(\cos t,\,\sin t,\,0)=-\frac{b}{c^2}N(s).
+\]
+对照 $B'=-\tau N$，立即得到常挠率 $\tau=\dfrac{b}{c^2}=\dfrac{b}{a^2+b^2}$。当 $b=0$ 时螺线退化为半径 $a$ 的水平圆周，此时 $\kappa=1/a$、$\tau=0$；若将 $b$ 换为 $-b$（左右手螺旋互换），曲率不变而挠率反号。需要特别留意的是，do Carmo 采用 $B'=+\tau N$ 定义挠率，对照该书算例时挠率符号恰与此处相反。
+\end{example}
+
+\begin{supplement}[在一根圆柱螺线上直观认出三个标架方向]
+下图取 $a=1,b=0.45$，在 $t=0$ 处（点 $(1,0,0)$）同时展示螺线与 Frenet 标架。左图可见主法向 $N$ 水平指向圆柱中心轴，切向 $T$ 沿螺线斜向上攀升；右图中的灰色平面由 $T,N$ 张成（即密切平面），副法向 $B=T\times N$ 垂直于这张灰面。
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=1.02]
+\begin{scope}[xshift=-3cm,x={(1.05cm,-.15cm)},y={(.45cm,.39cm)},z={(0cm,1cm)}]
+  \draw[gray!65,dashed] (0,0,-2)--(0,0,2.05);
+  \draw[gray!55] plot[domain=0:360,samples=49,variable=\u]({cos(\u)},{sin(\u)},-1.55);
+  \draw[gray!55] plot[domain=0:360,samples=49,variable=\u]({cos(\u)},{sin(\u)},1.55);
+  \draw[gray!55](-.919,-.394,-1.55)--(-.919,-.394,1.55)
+                  (.919,.394,-1.55)--(.919,.394,1.55);
+  \draw[very thick,accentblue] plot[domain=-197:197,samples=96,variable=\u]
+    ({cos(\u)},{sin(\u)},{.45*rad(\u)});
+  \fill (1,0,0) circle (2pt);
+  \draw[->,thick] (1,0,0)--(0,0,0)node[above left]{$N$};
+  \draw[->,thick] (1,0,0)--(1,1.18,.531)node[right]{$T$};
+\end{scope}
+\begin{scope}[xshift=2.4cm,x={(1.05cm,-.15cm)},y={(.45cm,.39cm)},z={(0cm,1cm)}]
+  \filldraw[fill=gray!13,draw=gray!65]
+    (-.9,-.7,-.315)--(1.5,-.7,-.315)--(1.5,1.13,.5085)--(-.9,1.13,.5085)--cycle;
+  \draw[very thick,accentblue] plot[domain=-74:74,samples=37,variable=\u]
+    ({cos(\u)},{sin(\u)},{.45*rad(\u)});
+  \fill (1,0,0) circle (2pt);
+  \draw[->,thick] (1,0,0)--(-.25,0,0)node[below left]{$N$};
+  \draw[->,thick] (1,0,0)--(1,1.36,.612)node[right]{$T$};
+  \draw[->,thick] (1,0,0)--(1,-.62,1.38)node[above]{$B$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+密切平面比切线多保留了一阶弯曲信息：$r''(s)=\kappa N$ 依然躺在这张平面内，而三阶导数 $r'''(s)$ 沿副法向 $B$ 的分量等于 $\kappa\tau$。只要此处 $\kappa\tau\ne 0$，曲线在三阶处便会穿出密切平面。
+\end{supplement}
+
+\begin{supplement}[一般参数下的曲率与挠率公式]
+实际遇到一条曲线时，弧长积分 $s(t)=\int |\dot r|\,dt$ 往往无法用初等函数显式反解。为此我们必须把 $\kappa,\tau$ 直接表成原参数 $t$ 的导数。记速率 $v=|\dot r|>0$，由链式法则 $d/dt=v\,d/ds$ 依次算得
+\[
+  \dot r=vT,\qquad \ddot r=\dot v T+v^2\kappa N,\qquad \dot r\times\ddot r=v^3\kappa B.
+\]
+将 Frenet 标架与圆周运动联系起来，上述加速度分解恰是最透明的桥梁：切向分量 $\dot v$ 只负责改变速率快慢，法向分量 $v^2\kappa$ 才负责弯转方向；在半径 $R$ 的匀速圆周运动中 $\dot v=0$、$\kappa=1/R$，法向分量正是熟悉的向心加速度 $v^2/R$。继续对 $\ddot r$ 求导，展开后只有 $v^2\kappa \dot N=v^3\kappa(-\kappa T+\tau B)$ 一项带有 $B$ 分量，其大小为 $v^3\kappa\tau$。将它与 $\dot r\times\ddot r=v^3\kappa B$ 取内积，立得极其好用的通用公式：
+\begin{equation}\label{eq:general-kappa-tau}
+  \kappa=\frac{|\dot r\times\ddot r|}{|\dot r|^3},\qquad
+  \tau=\frac{\det(\dot r,\ddot r,\dddot r)}{|\dot r\times\ddot r|^2}.
+\end{equation}
+第一式在 $\kappa=0$ 的正则点同样有效（此时 $\ddot r=\dot v T$，叉积为零）；第二式要求 $\dot r\times\ddot r\ne 0$，且符号与 $B'=-\tau N$ 完全一致。拿圆柱螺线速检：$\det(\dot r,\ddot r,\dddot r)=a^2b$，$|\dot r\times\ddot r|^2=a^2(a^2+b^2)$，相除立刻复现 $\tau=b/(a^2+b^2)$。
+\end{supplement}
+
+\section{球面曲线判据与曲线缩短流}
+
+建立了 Frenet 公式之后，下面看两个用途：第一个是静态几何的“反推问题”——如何不解出曲线方程，单凭 $\kappa,\tau$ 就判断曲线是否落在某个球面上；第二个则是动态几何分析的前沿入口——曲线缩短流。
+
+\subsection{球面曲线：球心必须落在什么位置}
+
+设弧长参数曲线 $r(s)$ 落在球心为 $p$、半径为 $R>0$ 的球面上，且处处 $\kappa(s)>0$。既然点点到球心距离恒为 $R$，从方程 $|r(s)-p|^2=R^2$ 出发反复求导，就能把未知的向量 $r(s)-p$ 在 Frenet 标架下的三个分量逐一“逼”出来。
+
+第一次求导得 $\langle r-p,T\rangle=0$，说明球心必然落在每一点的法平面内。再求一次导数得 $1+\langle r-p,\kappa N\rangle=0$，记曲率半径 $\rho=1/\kappa>0$，于是主法向分量也被唯一锁死：
+\[
+  \langle r-p,N\rangle=-\frac{1}{\kappa}=-\rho.
+\]
+为了找出剩余的副法向分量 $\mu=\langle r-p,B\rangle$，再对 $\kappa\langle r-p,N\rangle=-1$ 求导，此时 $N'=-\kappa T+\tau B$ 正好把未知量 $\mu$ 带出来：
+\[
+  0=\kappa'\langle r-p,N\rangle+\kappa\langle r-p,-\kappa T+\tau B\rangle=-\frac{\kappa'}{\kappa}+\kappa\tau\mu.
+\]
+等价地，把位置差直接写成法平面分解 $r-p=-\rho N+\mu B$，求导并与 $r'=T$ 比较 $N,B$ 两个分量，立刻得到一对非常对称的关系式：
+\begin{equation}\label{eq:sphere-comp}
+  -\rho'-\tau\mu=0,\qquad \mu'-\rho\tau=0.
+\end{equation}
+在 $\tau\ne 0$ 的区间上，第一式解出 $\mu=-\rho'/\tau$；代入球面条件 $|r-p|^2=\rho^2+\mu^2=R^2$，便得到球面曲线的著名必要条件：
+\begin{equation}\label{eq:sphere-nec}
+  \rho^2+\left(\frac{\rho'}{\tau}\right)^2=R^2\quad\text{（常值）}.
+\end{equation}
+将各分量代入单位球条件 $\rho^2+\mu^2=1$ 后，还须检验逆命题。这里要分清几何前提：如果预先指定的是\emph{单位球面}，还须要求常数 $R=1$；若连球心位置也已预先给定，则求出的中心还须与之重合。此外，若某处 $\tau=0$，式 \eqref{eq:sphere-nec} 分母为零，应退回更原始的分量方程组 \eqref{eq:sphere-comp}。
+
+\begin{supplement}[检验逆命题与圆柱螺线反例]
+千万不要以为只要 \eqref{eq:sphere-nec} 右端为常数，曲线就一定落在球面上！取 $a>0,b\ne 0$ 的圆柱螺线：它的曲率半径 $\rho=(a^2+b^2)/a$ 为非零常数，故 $\rho'\equiv 0$，而 $\tau=b/(a^2+b^2)\ne 0$，代入 \eqref{eq:sphere-nec} 显然恒为常数 $\rho^2$。然而螺线绝不可能落在任何球面上——哪怕任意一小段也不行（若落在球上，由 \eqref{eq:sphere-comp} 第一式得 $\mu=0$，代入第二式却推出 $\rho\tau=0$，矛盾）。
+
+真正无歧义的充要判据来自直接构造\textbf{候选球心}：
+\[
+  p(s)=r(s)+\rho(s)N(s)+\frac{\rho'(s)}{\tau(s)}B(s).
+\]
+利用 Frenet 公式直接求导，切向与主法向分量奇妙地自动抵消，只剩副法向一项：
+\[
+  p'(s)=\left[\rho\tau+\left(\frac{\rho'}{\tau}\right)'\right]B(s).
+\]
+只要上述导数存在，曲线落在某个球面上的充要条件就是括号恒为零：$\rho\tau+(\rho'/\tau)'\equiv 0$（此时 $p(s)\equiv p_0$ 为常点，$|r(s)-p_0|^2=\rho^2+(\rho'/\tau)^2$ 自动为常数）。若对 \eqref{eq:sphere-nec} 求导，得到
+\[
+  2\frac{\rho'}{\tau}\left[\rho\tau+\left(\frac{\rho'}{\tau}\right)'\right]=0.
+\]
+只有能安全约去因子 $\rho'/\tau$ 时，平方和为常数才等价于括号为零——这正是教材往往附带“$\kappa'\ne 0$”的原因。
+\end{supplement}
+
+\begin{classroomqa}[仅知“$\kappa$ 非常数”，能直接约去 $\kappa'$ 吗？]
+题设若只说“$\kappa$ 不是常数”，只能推出导函数 $\kappa'$ 不恒为零，绝不能断言它在每一点都非零（例如 $1+s^2$ 非常数，但在 $s=0$ 处导数为零），因此不能不加说明地直接除以 $\kappa'$。
+
+\textbf{导数零点处的延拓：} 事实上，在连通区间 $I$ 上，只要 $\tau$ 处处非零、$\rho\in C^2(I)$、$\tau\in C^1(I)$ 且 $\kappa$ 非常数，结论依然成立。设 $h=\rho'/\tau\in C^1(I)$，对平方和常数求导即得 $h(h'+\rho\tau)=0$。令开集 $U=\{s\in I:h(s)\ne 0\}$；因 $\kappa$ 非常数，故 $U\ne\emptyset$。在 $U$ 上可放心约去 $h$，得 $h'=-\rho\tau$；由连续性，该等式在闭包 $\overline U$（相对 $I$ 的闭包）上处处成立。今任取 $s_0\in\overline U$：若 $h(s_0)=0$，则 $h'(s_0)=-\rho(s_0)\tau(s_0)\ne 0$，说明 $s_0$ 是 $h$ 的孤立零点，从而 $s_0$ 在 $I$ 中的某个去心小邻域全落在 $U$ 内，于是整个邻域全在 $\overline U$ 内。由此可见 $\overline U$ 在连通区间 $I$ 中既开又闭且非空，必有 $\overline U=I$。进而 $h'+\rho\tau\equiv 0$ 在整个区间 $I$ 上成立，候选球心 $p(s)$ 处处固定。若 $\kappa$ 为常数，第一步 $U\ne\emptyset$ 便失效，圆柱螺线正好落在这条分岔线上。
+\end{classroomqa}
+
+\subsection{曲线缩短流：让整条曲线随曲率演化}
+
+前面的球面判据是用 Frenet 公式研究一条静态曲线；现在把视野转向动态几何演化：想象一条闭合的弹性细绳，在每个时刻让绳上每一点沿着主法向以等于当地曲率的速度向内收缩，得到一族光滑闭曲线 $r(t,u)$，其中 $u\in S^1$ 持续标记绳上同一个质点，$t\ge 0$ 为演化时间。它所满足的偏微分方程称为\textbf{曲线缩短流}（Curve Shortening Flow）：
+\[
+  \partial_t r=\kappa N=\partial_s T,\qquad r(0,u)=r_0(u).
+\]
+最后一种写法 $\partial_s T$ 尤其优越，因为即便某点 $\kappa=0$ 而主法向无定义，$\partial_s T$ 依然光滑有意义。
+
+为什么称它为“缩短流”？记速度标量 $v(t,u)=|r_u(t,u)|>0$，于是弧长元为 $ds=v\,du$。计算周长 $L(t)=\int_{S^1}v(t,u)\,du$ 的变化率时，一个至关重要的操作细节：\textbf{必须先固定质点标签 $u$ 对时间 $t$ 求导}，绝不能直接对随时间变化的弧长参数 $s$ 求导！由 $r_u=vT$ 与 $\partial_t\partial_u r=\partial_u\partial_t r$ 算得
+\[
+  \partial_t v=\frac{\langle r_u,\partial_u(\partial_t r)\rangle}{v}=\langle T,\partial_u(\kappa N)\rangle
+  =v\langle T,\kappa_s N+\kappa(-\kappa T+\tau B)\rangle=-v\kappa^2.
+\]
+若某点 $\kappa=0$，改用 $\partial_t r=T_s$ 直接计算得 $\partial_t v=v\langle T,T_{ss}\rangle=-v|T_s|^2=-v\kappa^2$（最后一步由 $\langle T,T_s\rangle=0$ 对 $s$ 求导而来），因此同一公式对整条曲线处处成立。积分立得长度的一阶演化律：
+\begin{equation}\label{eq:csf-length}
+  \frac{dL}{dt}=\int_{S^1}\partial_t v\,du=-\int_C \kappa^2\,ds<0.
+\end{equation}
+因为非退化闭曲线不可能处处为直线，不等式严格成立——曲线的总长度确实严格单调递减！
+
+\begin{example}[收缩圆周的显式解与面积归零反例]
+对于半径为 $R(t)$ 的圆周，方程化为常微分方程 $R'(t)=-1/R(t)$，积分即得 $R(t)^2=R(0)^2-2t$，圆周在有限时刻 $T^*=R(0)^2/2$ 均匀收缩为一点。
+
+对于一般光滑嵌入的平面闭曲线，著名的 Gage--Hamilton--Grayson 定理断言：在曲线缩短流下，曲线先变凸再收缩为一点，并在缩灭前经适当平移与重缩放后趋近于圆周（此处仅引述该深刻定理，公式 \eqref{eq:csf-length} 本身只说明长度变短）。若初始曲线有自交，圆化定理不再直接适用，而且“所围有向面积”本身就可能退化。例如正则八字曲线 $r(u)=(\sin u,\sin 2u)$ 关于 $y$ 轴对称，左叶逆时针、右叶顺时针，两叶的有向面积正负相消，总有向面积恒为零，无法借重缩放将有向面积固定为正数。
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth]
+\begin{scope}[shift={(-2.75,0)}]
+\draw[thick] (0,0) circle (.83);
+\draw[thick,dashed] (0,0) circle (.5);
+\draw[->] (0,.80)--(0,.52);
+\node[below,align=center,font=\small] at (0,-.87) {原流中同一圆的两个时刻};
+\end{scope}
+\begin{scope}[shift={(2.55,0)}]
+\draw[thick,domain=0:360,samples=100,smooth] plot ({1.45*sin(\x)},{.72*sin(2*\x)});
+\draw[->,thick,domain=72:92,samples=9] plot ({1.45*sin(\x)},{.72*sin(2*\x)});
+\draw[->,thick,domain=252:272,samples=9] plot ({1.45*sin(\x)},{.72*sin(2*\x)});
+\node at (-.87,0) {$+a$};\node at (.87,0) {$-a$};
+\node[below,align=center,font=\small] at (0,-.87) {八字曲线的两叶有向面积相消};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+\end{example}
+
+考察两种曲率积分在相似伸缩 $r\mapsto a r$（$a>0$）下的行为：弧长元 $ds$ 变为 $a\,ds$，曲率 $\kappa$ 变为 $\kappa/a$，因此\textbf{总曲率} $\int_C\kappa\,ds$ 是尺度不变量（下回将看到它与闭曲线的拓扑打结紧密相连），而 $\int_C\kappa^2\,ds$ 则除以 $a$。
+
+\begin{supplement}[计算：固定面积的归一化缩短流与演化方程]
+若在每一时刻把正向简单闭平面曲线 $r(t,u)$ 按比例 $\lambda(t)=\sqrt{A_*/A(t)}$ 放大，使所围面积始终固定为 $A_*>0$，新的演化方程与周长变化率是什么？
+
+先求原流所围面积 $A(t)=\frac12\oint \det(r,r_u)\,du$ 的变化率。预先借用下回将建立的平面左法向 $n$、有向曲率 $k$（满足 $r_t=kn$）以及旋转指标定理 $\oint k\,ds=2\pi$（下回将独立严格证明，此处不构成循环），对 $A(t)$ 求导并对首尾闭合曲线分部积分，竟得到一个极其干净的常速率公式：
+\[
+  A'(t)=\oint\det(r_t,r_u)\,du=-\oint k\,ds=-2\pi.
+\]
+也就是说，在光滑嵌入保持期间，所围面积以恒定速率 $2\pi$ 线性减少！由此 $\lambda'/\lambda=-A'/(2A)=\pi/A$。记缩放曲线为 $\tilde r=\lambda r$，其左法向不变，有向曲率变为 $\tilde k=k/\lambda$，于是保持原时间 $t$ 与标签 $u$ 时，
+\[
+  \partial_t\tilde r=\lambda^2\tilde k n+\frac{\pi}{A}\tilde r,\qquad
+  \frac{d}{dt}(\lambda L)=\lambda\left(\frac{\pi L}{A}-\int_C k^2\,ds\right).
+\]
+注意：单靠原流的 $L'<0$ 还不足以断定上式括号非正；我们在第二回讨论等周不等式时，将沿着未缩放的原流考察 $L(t)^2-4\pi A(t)$，从而可由缩短流导出等周不等式。
+\end{supplement}
+
+\begin{classroomqa}[推广：把弹性绳套在曲面上收紧会停在哪里？]
+一维曲线缩短流自然引出了更高维的平均曲率流（Mean Curvature Flow）及其奇点分析的研究动机：为什么几何分析家先从平面曲线做起？因为平面曲线在平面内只有一个法方向可选，且自然围出明确的面积；一旦进入三维空间，曲线的法平面变成二维，不仅不再有唯一“包围面积”，高维曲面的演化还会形成各种复杂的奇点。想象这样一个实验：把一根光滑闭绳套在一张弯曲的曲面上任其收紧，绳子最终停下时会变成怎样的曲线？当曲线受限于曲面时，可令它沿曲率向量在切平面内的分量移动；这一分量处处为零的正则曲线正是我们将在卷四系统研究的\textbf{测地线}（它对应曲线长度的一阶驻值，但未必全局最短）。
+\end{classroomqa}
+
+\section{空间曲线基本定理：存在性与刚体唯一性}
+
+\begin{coursemotivation}
+一条空间曲线由三个坐标函数 $(x(s),y(s),z(s))$ 描述，为什么仅仅给出曲率 $\kappa(s)$ 和挠率 $\tau(s)$ 这两个标量函数，就有望完整决定曲线的形状？如果只看曲线在一点处的位置和单位切向量，总能用一次平移和旋转把任意两条曲线在该点对齐；再多求一次导数，切向改变的幅度 $\kappa$ 就不再能被刚体运动消去；继续再求一次导数，密切平面的转动速率 $\tau$ 又显现出来——这种“多求一次导数让几何不变量浮出水面”的策略，正是微分几何的看家本领。当然，不变量必须给定在整个弧长区间 $I$ 上（区间长度本身也记录了曲线段的总长）。
+\end{coursemotivation}
+
+\begin{courseboard}
+\begin{theorem}[空间曲线基本定理]\label{thm:curve-fund}
+设 $I\subset\R$ 为包含 $s_0$ 的开区间，给定 $I$ 上的 $C^1$ 函数 $\kappa(s)>0$ 与连续函数 $\tau(s)$。则：
+\begin{enumerate}
+  \item \textbf{存在性：} 存在以 $s$ 为弧长参数的 $C^3$ 正则空间曲线 $r:I\to\R^3$，使其曲率与挠率恰为 $\kappa(s)$ 与 $\tau(s)$；
+  \item \textbf{唯一性：} 任意两条在 $I$ 上具有相同曲率 $\kappa(s)>0$ 与挠率 $\tau(s)$ 的弧长参数曲线，彼此仅相差一个保向刚体运动，即存在 $Q\in\mathrm{SO}(3)$ 与 $a\in\R^3$，使 $r_2(s)=Qr_1(s)+a$ 对一切 $s\in I$ 成立。
+\end{enumerate}
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+\textbf{唯一性：} 设 $r_1,r_2$ 为满足相同 $(\kappa,\tau)$ 的两条弧长参数曲线，Frenet 标架分别记为 $(T_1,N_1,B_1)$ 与 $(T_2,N_2,B_2)$。在基准点 $s_0$ 处，两个标架均为右手标准正交基，故存在唯一旋转矩阵 $Q\in\mathrm{SO}(3)$ 将 $(T_1,N_1,B_1)(s_0)$ 映为 $(T_2,N_2,B_2)(s_0)$；再作平移 $a=r_2(s_0)-Qr_1(s_0)$。以 $\tilde r_1=Qr_1+a$ 替代 $r_1$（保向刚体运动保持弧长、$\kappa$ 与 $\tau$），不妨一开始就设在 $s_0$ 处两点位置与标架完全重合。
+
+定义差向量 $U=T_1-T_2$、$V=N_1-N_2$、$W=B_1-B_2$，用总能量法，令 $f(s)=|U(s)|^2+|V(s)|^2+|W(s)|^2$。由 Frenet 公式的线性性，$U,V,W$ 同样满足 Frenet 方程组，故
+\[
+  \tfrac12 f'=\langle U,\kappa V\rangle+\langle V,-\kappa U+\tau W\rangle+\langle W,-\tau V\rangle=0.
+\]
+系数的反对称性让所有交叉项两两精准抵消。又初值 $f(s_0)=0$，故 $f\equiv 0$，即 $T_1\equiv T_2$（连同 $N_1\equiv N_2,B_1\equiv B_2$）。于是 $(r_1-r_2)'=T_1-T_2\equiv 0$，结合 $r_1(s_0)=r_2(s_0)$ 即得 $r_1\equiv r_2$。
+
+\textbf{存在性：} 路线是“先解标架，再积分切向”。在 $s_0$ 处任取一组右手标准正交基 $\{e_1^0,e_2^0,e_3^0\}$，考虑一阶线性常微分方程组初值问题
+\[
+  e_i'(s)=\sum_{j=1}^3 a_{ij}(s)e_j(s),\qquad e_i(s_0)=e_i^0\quad (i=1,2,3),
+\]
+其中 $A(s)=(a_{ij}(s))$ 为前节的反对称 Frenet 系数矩阵。由线性常微分方程解的整体存在唯一性定理，在\emph{整个区间} $I$ 上存在唯一向量函数解 $e_1(s),e_2(s),e_3(s)$。
+
+最关键的一步，是验证解出来的三个向量函数在每一点\emph{仍然保持标准正交}！这里给出矩阵与分量两种等价写法。
+\begin{itemize}
+  \item \emph{矩阵写法：} 令 Gram 矩阵 $G(s)=(\langle e_i(s),e_j(s)\rangle)$。直接求导得 $G'=AG+GA^{\mathsf T}$，且 $G(s_0)=I$。由于 $A+A^{\mathsf T}=0$，常值矩阵 $I$ 同样满足该线性初值问题 $I'=AI+IA^{\mathsf T}=0$，由解的唯一性立得 $G(s)\equiv I$。
+  \item \emph{分量写法：} 定义内积误差 $g_{ij}(s)=\langle e_i(s),e_j(s)\rangle-\delta_{ij}$。逐项求导得
+  \[
+    g'_{ij}=\sum_{k=1}^3\bigl(a_{ik}\langle e_k,e_j\rangle+a_{jk}\langle e_i,e_k\rangle\bigr)
+    =\sum_{k=1}^3(a_{ik}g_{kj}+a_{jk}g_{ik})+\underbrace{a_{ij}+a_{ji}}_{0}.
+  \]
+  因 $g_{ij}$ 满足关于 9 个未知函数的齐次线性常微分方程组且初值 $g_{ij}(s_0)=0$，故 $g_{ij}\equiv 0$。
+\end{itemize}
+既然 $\{e_1,e_2,e_3\}$ 处处标准正交，行列式 $\det(e_1,e_2,e_3)$ 是取值于 $\{\pm 1\}$ 的连续函数，由初值为 $+1$ 知它恒为 $+1$，即处处构成右手标架，特别地 $e_3=e_1\times e_2$。现在令
+\[
+  r(s)=p_0+\int_{s_0}^s e_1(v)\,dv.
+\]
+因为 $r'=e_1$ 且 $|e_1|\equiv 1$，$s$ 正是弧长参数，且 $T=e_1$；由 $T'=e_1'=\kappa e_2$ 与 $\kappa>0$、$|e_2|=1$，知曲率恰为 $\kappa$ 且主法向 $N=e_2$；进而 $B=T\times N=e_1\times e_2=e_3$；最后由 $e_3'=-\tau e_2$ 读出挠率恰为 $\tau$。
+\end{proof}
+
+\begin{example}[反求常曲率常挠率曲线]
+给定常数 $k>0$ 与 $h\in\R$，要求所有满足 $\kappa\equiv k$、$\tau\equiv h$ 的空间曲线。前面已经算出圆柱螺线 $(a\cos t,a\sin t,bt)$ 的不变量为 $\kappa=a/(a^2+b^2)$ 与 $\tau=b/(a^2+b^2)$，平方相加得 $\kappa^2+\tau^2=(a^2+b^2)^{-1}$，立刻反解出
+\[
+  a=\frac{k}{k^2+h^2},\qquad b=\frac{h}{k^2+h^2}.
+\]
+将它们代回螺线并化为弧长参数，就构造出一条显式解；空间曲线基本定理进一步保证，\emph{任何}具有常曲率 $k>0$ 与常挠率 $h$ 的空间曲线都与这条圆柱螺线保向全等（当 $h=0$ 时即为半径 $1/k$ 的圆弧）。
+\end{example}
+
+\section{局部标准形、密切圆与密切球}
+
+既然曲率和挠率已经完整掌握了曲线的形状，那么在曲线上某一点 $r(0)$ 的极小邻域内，这条曲线究竟长什么样？把坐标原点移至 $r(0)$，取该点的 Frenet 标架 $T_0,N_0,B_0$ 为直角坐标轴（记 $\kappa_0=\kappa(0)>0$，$\tau_0=\tau(0)$ 等）。利用 Frenet 公式依次求三阶导数：
+\[
+  r'(0)=T_0,\qquad r''(0)=\kappa_0 N_0,\qquad r'''(0)=-\kappa_0^2 T_0+\kappa_0' N_0+\kappa_0\tau_0 B_0.
+\]
+代入三阶 Taylor 展开式，即得空间曲线的\textbf{局部标准形}：
+\begin{equation}\label{eq:local-canonical}
+  r(s)-r(0)=\left(s-\frac{\kappa_0^2}{6}s^3\right)T_0
+  +\left(\frac{\kappa_0}{2}s^2+\frac{\kappa_0'}{6}s^3\right)N_0
+  +\frac{\kappa_0\tau_0}{6}s^3 B_0+o(s^3).
+\end{equation}
+这个展开式极其直观地呈现了各阶导数的几何层次：一阶项（$s\,T_0$）只看见切线；二阶项（$\frac12\kappa_0 s^2 N_0$）显示曲线落在密切平面内并朝主法向弯成抛物线；直到三阶项（$\frac16\kappa_0\tau_0 s^3 B_0$），曲线才真正穿出密切平面，且当 $\tau_0\ne 0$ 时，$s$ 变号会导致副法向分量变号，说明曲线是从密切平面的一侧穿过到另一侧的！不论物理还是数学，都对二阶导数怀有格外的偏爱（牛顿力学、曲率、Hessian），因为正是二阶项首次脱离了线性切近似，真正揭示了弯曲。反过来问：能否用一条简单的三次多项式曲线，在一点处“复制”一条极其复杂曲线的全部几何数据？答案非常干脆——直接把 \eqref{eq:local-canonical} 中次数不超过三的多项式主部抄下来即可，它在原点与原曲线具有完全相同的标架、曲率与挠率（当然离开该点后，整段的不变量未必相同）。
+
+为了精确描述两条曲线在公共点处“贴合得多紧密”，我们引入接触阶数：设两条正则曲线过同一公共点，以同向弧长参数化使 $r_1(0)=r_2(0)$。若两曲线在 $s=0$ 处直至第 $n$ 阶导数完全相等，称它们在该点\textbf{至少有 $n$ 阶接触}；若曲线为 $C^{n+1}$ 且第 $n+1$ 阶导数不等（等价于 $|r_1(s)-r_2(s)|/|s|^{n+1}$ 在 $s\to 0$ 时趋于正数），则称\textbf{恰有 $n$ 阶接触}。按此标准：至少一阶接触等价于切向重合 $T_1=T_2$；至少二阶接触等价于 $T_1=T_2$ 且 $\kappa_1 N_1=\kappa_2 N_2$（曲率非零时即曲率相等且主法向重合）。
+
+如果在密切平面内放一个过 $r(0)$ 的圆周，要求它与曲线在 $r(0)$ 处至少有二阶接触，则圆心必须位于 $r(0)+N_0/\kappa_0$、半径必须取 $1/\kappa_0$。这个唯一的圆称为曲线在 $r(0)$ 处的\textbf{密切圆}，其同向弧长参数方程为
+\[
+  c(s)=r(0)+\frac{\sin(\kappa_0 s)}{\kappa_0}T_0+\frac{1-\cos(\kappa_0 s)}{\kappa_0}N_0.
+\]
+容易检验 $c(0)=r(0)$、$c'(0)=T_0$、$c''(0)=\kappa_0 N_0$。
+
+\begin{center}
+\begin{tikzpicture}[x=1.55cm,y=1.55cm,>=Stealth]
+\draw[->,thin] (-1.32,0)--(1.52,0) node[right] {$T_0$};
+\draw[->,thin] (0,-.19)--(0,1.38) node[above] {$N_0$};
+\draw[dashed,thick,accentblue] (-.93969,.65798) arc (200:340:1);
+\draw[very thick,domain=-1.20:1.03,samples=48,smooth] plot (\x,{.5*\x*\x+.22*\x*\x*\x});
+\fill (0,0) circle[radius=.025] node[below left] {$p$};
+\fill (0,1) circle[radius=.025] node[right] {圆心};
+\node[left,accentblue] at (-.92,.65) {密切圆};
+\node[right] at (1.04,.75) {曲线};
+\end{tikzpicture}
+\end{center}
+上图以平面曲线 $y=x^2/2+0.22x^3$（在原点处 $\kappa_0=1$）与圆心 $(0,1)$ 的单位圆弧为例：两者在原点贴合至二阶，但因为 $\kappa_0'\ne 0$，曲线在原点一侧落在密切圆内、另一侧穿出密切圆外，说明密切圆一般并不把整段曲线留在同一侧。
+
+\begin{classroomqa}[接触阶数：密切圆的接触阶数与密切球构造]
+曲率由密切圆的二阶接触决定。按上面同向弧长的严格定义，密切圆与一般曲线在 $r(0)$ 处至少二阶接触；要想达到三阶接触，还必须同时满足 $\kappa_0'=0$ 且 $\tau_0=0$（例如圆柱螺线在 $B_0$ 方向已有非零三阶项，因而不可能与平面上的密切圆三阶接触）。
+
+既然圆周在密切平面里把曲线逼近到二阶，能否在三维空间中找一个\textbf{球面}来捕捉更高阶（三阶）的接触？
+
+\textbf{密切球的构造：} 在 $s=0$ 处设 $\kappa_0>0,\tau_0\ne 0$。对中心 $p$、半径 $R$ 的球面，令 $F(s)=\tfrac12(|r(s)-p|^2-R^2)$，要求曲线代入球面方程满足 $F(0)=F'(0)=F''(0)=F'''(0)=0$。依次展开：
+\begin{itemize}
+  \item $F(0)=0$ 定出半径 $R=|r(0)-p|$；
+  \item $F'(0)=\langle r(0)-p,T_0\rangle=0$ 说明球心在法平面内；
+  \item $F''(0)=1+\langle r(0)-p,\kappa_0 N_0\rangle=0$ 定出 $N_0$ 分量 $\langle p-r(0),N_0\rangle=\rho_0=1/\kappa_0$；
+  \item $F'''(0)=3\langle r'(0),r''(0)\rangle+\langle r(0)-p,r'''(0)\rangle=\langle r(0)-p,\kappa_0'N_0+\kappa_0\tau_0 B_0\rangle=0$，代入上一步即解出 $B_0$ 分量 $\langle p-r(0),B_0\rangle=\rho_0'/\tau_0$。
+\end{itemize}
+于是唯一确定的三阶\textbf{密切球}满足
+\[
+  p=r(0)+\rho_0 N_0+\frac{\rho_0'}{\tau_0}B_0,\qquad R^2=\rho_0^2+\left(\frac{\rho_0'}{\tau_0}\right)^2.
+\]
+对比第 1.3 节不难发现：密切球的球心恰恰就是前面构造的候选球心！若沿整段曲线每一点的密切球始终重合为同一个球，就回到了整段球面曲线的充要判据。
+\end{classroomqa}
+
+\begin{supplement}[精选例题：一般参数曲线计算与 Lancret 一般螺线刻画]
+为了把本回“一般参数计算公式”与“利用 Frenet 标架内积求导刻画几何特征”这两项核心技能落到实处，我们来看两道极具代表性的经典题。
+
+\textbf{例题 A（非弧长参数曲率挠率速算）。} 设空间曲线为 $r(t)=(t,\,t^2,\,\tfrac23 t^3)$（$t\in\R$），求其任意点处的曲率 $\kappa(t)$ 与挠率 $\tau(t)$，并观察 $\kappa/\tau$ 的比值。
+
+\emph{思路与解答：} 这条曲线的三阶导数为常向量，直接套用通用公式 \eqref{eq:general-kappa-tau} 远比强行反解弧长轻快得多。先逐阶求导：
+\[
+  \dot r=(1,\,2t,\,2t^2),\qquad \ddot r=(0,\,2,\,4t),\qquad \dddot r=(0,\,0,\,4).
+\]
+留意速度平方竟是一个完全平方式：$|\dot r|^2=1+4t^2+4t^4=(1+2t^2)^2$，故速率 $v=|\dot r|=1+2t^2$。再算叉积与混合积：
+\[
+  \dot r\times\ddot r=(4t^2,\,-4t,\,2)=2(2t^2,\,-2t,\,1),
+\]
+其模长也凑成完全平方：$|\dot r\times\ddot r|=2\sqrt{4t^4+4t^2+1}=2(1+2t^2)$。而混合积为 $\det(\dot r,\ddot r,\dddot r)=(\dot r\times\ddot r)\cdot\dddot r=2\cdot 1\cdot 4=8$。代入公式 \eqref{eq:general-kappa-tau}，立得
+\[
+  \kappa(t)=\frac{2(1+2t^2)}{(1+2t^2)^3}=\frac{2}{(1+2t^2)^2},\qquad
+  \tau(t)=\frac{8}{4(1+2t^2)^2}=\frac{2}{(1+2t^2)^2}.
+\]
+令人惊讶的是，尽管曲率与挠率都随 $t$ 变化，但它们的比值恒为 $\kappa/\tau\equiv 1$。这立刻引出下面这条著名的几何定理。
+
+\textbf{例题 B（Lancret 定理：一般螺线的刻画）。} 称一条处处 $\kappa>0$ 的空间曲线为\textbf{一般螺线}（generalized helix），如果它的单位切向量 $T(s)$ 与某个固定单位向量 $u$ 始终成恒定夹角 $\theta_0\in(0,\pi)$（即 $\langle T(s),u\rangle\equiv\cos\theta_0$）。证明：连通区间上的正则空间曲线（$\kappa>0$）是一般螺线，当且仅当 $\tau/\kappa$ 为常数。
+
+\emph{思路分析：} 看到“与固定方向成定角”，立刻执行本回的标志性动作——把几何条件写成内积常值 $\langle T,u\rangle=\cos\theta_0$，沿弧长反复求导并代入 Frenet 方程！
+
+\emph{证明：} （必要性）若 $\langle T(s),u\rangle\equiv\cos\theta_0$，求导得 $\kappa\langle N,u\rangle=0$。因 $\kappa>0$，必有 $\langle N,u\rangle\equiv 0$，即固定方向 $u$ 处处落在$T$ 与 $B$ 张成的平面内。由 $|u|=1$ 得 $|\langle u,B\rangle|=\sin\theta_0>0$。这个连续分量在连通区间上不变号；必要时将轴向换为 $-u$，并将夹角换成其补角，就有 $u=\cos\theta_0\,T+\sin\theta_0\,B$。对 $\langle N,u\rangle\equiv 0$ 再求一次导数，由 $N'=-\kappa T+\tau B$ 立得
+\[
+  0=\langle -\kappa T+\tau B,\,\cos\theta_0\,T+\sin\theta_0\,B\rangle=-\kappa\cos\theta_0+\tau\sin\theta_0,
+\]
+故 $\tau/\kappa\equiv\cot\theta_0$ 为常数。
+
+（充分性）反之，设 $\tau/\kappa\equiv c$ 为常数，取 $\theta_0\in(0,\pi)$ 使 $\cot\theta_0=c$。受必要性启发，直接构造候选固定向量 $u(s)=\cos\theta_0\,T(s)+\sin\theta_0\,B(s)$。求导并代入 Frenet 公式：
+\[
+  u'(s)=(\kappa\cos\theta_0-\tau\sin\theta_0)N(s)\equiv 0.
+\]
+故 $u(s)\equiv u_0$ 为固定单位向量，且 $\langle T(s),u_0\rangle\equiv\cos\theta_0$，曲线确为一般螺线。再看例题 A，$\kappa/\tau\equiv 1$ 意味着曲线 $(t,t^2,\tfrac23 t^3)$ 的切线与常方向 $u_0=\frac{1}{\sqrt 2}(1,0,1)$ 恒成 $45^\circ$ 角——检验 $\langle\dot r,u_0\rangle/|\dot r|=(1+2t^2)/[\sqrt 2(1+2t^2)]=1/\sqrt 2$，分毫不差！
+\end{supplement}
+
+\begin{furtherreading}
+陈维桓《微分几何》（第 2 版，2017）§§2.1--2.4（第 21、28、31、39 页起）给出参数、弧长、曲率和挠率。§2.5（第 46 页起）证明曲线论基本定理。§2.6（第 53 页起）给出局部标准展开，第 59 页习题 1、4 可接着练习三次曲线与密切球。do Carmo，\emph{Differential Geometry of Curves and Surfaces}（第 2 版，2016），§1-5（第 17 页起，尤其第 27 页习题 13）讨论局部曲线论与球面曲线判据，§1-6（第 28 页起）给出局部标准形。
+\end{furtherreading}
+
+\fi
+
+\BookReview{
+\ReviewSection{核心公式与标架结构}
+\begin{courserecap}[Frenet 标架的导数]
+对正则曲线 $r(t)$，由 $ds=|\dot r|\,dt$ 转到弧长参数，以 $T=r'$ 起步。正交关系 $\langle T,T\rangle=1$ 给出 $T'=\kappa N$；在 $\kappa>0$ 处令 $B=T\times N$，六个两两内积求导即得反对称结构的 Frenet 公式：
+\[
+  T'=\kappa N,\qquad N'=-\kappa T+\tau B,\qquad B'=-\tau N.
+\]
+\end{courserecap}
+由此 $\kappa\equiv 0$ 刻画直线，而在连通区间上 $\kappa>0$ 时 $\tau\equiv 0$ 刻画平面曲线；圆柱螺线 $(a\cos t,a\sin t,bt)$（$a>0,c=\sqrt{a^2+b^2}$）有 $s=ct$、$\kappa=a/c^2$、$\tau=b/c^2$。一般正则参数（速率 $v=|\dot r|$）下的直接计算公式为
+\[
+  \kappa=\frac{|\dot r\times\ddot r|}{|\dot r|^3},\qquad
+  \tau=\frac{\det(\dot r,\ddot r,\dddot r)}{|\dot r\times\ddot r|^2}\quad(\dot r\times\ddot r\ne 0).
+\]
+
+\ReviewSection{基本定理、局部展开与两类经典应用}
+\begin{itemize}
+  \item \textbf{空间曲线基本定理：} 唯一性先借保向刚体运动在一点对齐位置与标架，记两标架差向量为 $U=T_1-T_2$、$V=N_1-N_2$、$W=B_1-B_2$，由 Frenet 系数反对称性证得总平方和 $|U|^2+|V|^2+|W|^2$ 导数为零；存在性以反对称 Frenet 矩阵 $A=(a_{ij})=\bigl(\begin{smallmatrix}0&\kappa&0\\-\kappa&0&\tau\\0&-\tau&0\end{smallmatrix}\bigr)$ 先解线性常微分方程组 $e_i'=\sum a_{ij}e_j$，靠反对称性 $A+A^{\mathsf T}=0$ 证明 Gram 矩阵满足 $G'=AG+GA^{\mathsf T}$ 且 $G(s_0)=I$，从而 $G\equiv I$（正交性自动保持），最后积分 $r(s)=p_0+\int e_1\,ds$。
+  \item \textbf{三阶展开与接触：} 局部标准形中 $r''=\kappa_0 N_0$ 决定二阶密切圆（圆心 $r_0+N_0/\kappa_0$、半径 $1/\kappa_0$），$r'''=-\kappa_0^2T_0+\kappa_0'N_0+\kappa_0\tau_0 B_0$ 决定偏离密切平面的趋势；在 $\kappa_0>0,\tau_0\ne 0$ 处由球面方程前三阶导数为零唯一确定三阶密切球。
+  \item \textbf{球面曲线判据：} 在 $\kappa>0$、$\tau\ne0$ 的区间，设 $\rho=1/\kappa\in C^2$ 且 $\tau\in C^1$。球面曲线必有 $\rho^2+(\rho'/\tau)^2=R^2$，但单凭平方和为常数会误收圆柱螺线！正确判据是验证候选球心 $p(s)=r+\rho N+(\rho'/\tau)B$ 导数为零（即 $\rho\tau+(\rho'/\tau)'\equiv 0$）；在连通区间上附加“$\kappa$ 非常数”可借开集 $U=\{\rho'\ne 0\}$ 的闭包既开又闭性补全证明。若 $\tau=0$，回到不含除法的分量关系 $\mu'=\rho\tau$、$\rho^{\prime}=-\tau\mu$，其中 $\mu=\langle r-p,B\rangle$、$p$ 为球心。例如大圆处处挠率为零。
+  \item \textbf{曲线缩短流：} 沿 $\partial_t r=\kappa N=\partial_s T$ 必须固定标签 $u$ 求导，得 $\partial_t|r_u|=-\kappa^2|r_u|$，积分得 $L'=-\int\kappa^2\,ds<0$。
+\end{itemize}
+}

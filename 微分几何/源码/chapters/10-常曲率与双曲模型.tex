@@ -1,0 +1,334 @@
+\chapter{常曲率明丁一统局\quad 双曲盘共形纳伪球}
+\ifreviewonly\else
+
+\begin{coursemotivation}
+话说上回已凭沿线 Fermi 坐标将任意曲面局部化为半测地度量 $\I=q^2du^2+dv^2$。本回作为全书压轴，先将曲率常数条件代入 Jacobi 方程 $q_{vv}+Kq=0$，一举证出 Minding 局部等距定理与 Sturm 比较；继而转入共形常曲率模型与 Minkowski 双曲面投影，尽览庞加莱圆盘、上半平面与第六回伪球面的显式等距，为古典曲面论画上壮丽句点。
+\end{coursemotivation}
+
+\section{Minding 定理：常 Gauss 曲率决定局部度量（含 Sturm 比较）}
+\label{sec:minding}
+
+在第七回中，高斯绝妙定理告诉我们局部等距必定保持 Gauss 曲率；反过来，同 $K$ 不等距的椭圆抛物面族又警示我们，逐点相等的 Gauss 曲率一般远不足以决定第一基本形式。那么，如果两个曲面的 Gauss 曲率处处等于\emph{同一个常数} $k$，情况为什么会突然峰回路转？答案正在于上一节的 Fermi 坐标：它把原本含三个未知函数 $(E,F,G)$ 的第一基本形式一口气压缩成了单个正函数 $E(u,v)$，而基准测地线又恰好把恢复这个函数所需的两个初值同时交到我们手上！
+
+\begin{courseboard}
+\begin{theorem}[Minding 常曲率局部等距定理]
+设 $\Sigma_1,\Sigma_2$ 是两张光滑曲面，其 Gauss 曲率均恒等于同一个常数 $k$。任取 $p_1\in\Sigma_1$、$p_2\in\Sigma_2$，以及任意给定的切平面线性等距 $L:T_{p_1}\Sigma_1\to T_{p_2}\Sigma_2$，存在将 $p_1$ 映到 $p_2$ 的局部等距 $f:U_1\to U_2$，满足 $(df)_{p_1}=L$。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+在 $T_{p_1}\Sigma_1$ 中任选一组标准正交基 $\{e_1,e_2\}$，经给定的线性等距 $L$ 送到 $T_{p_2}\Sigma_2$ 中，得到对应的标准正交基 $\{\tilde e_1,\tilde e_2\}:=\{L(e_1),L(e_2)\}$（无论 $L$ 保持定向还是翻转定向，像基始终标准正交）。在两张曲面上分别以 $e_1$ 与 $\tilde e_1$ 为初速度发出单位速基准测地线 $\eta_1,\eta_2$，再分别选取沿基准线的光滑单位法向场 $X_1,X_2$ 使 $X_1(0)=e_2$、$X_2(0)=\tilde e_2$，借上一节的构造建立两套 Fermi 坐标 $r_1(u,v)$ 与 $r_2(u,v)$。
+
+先在任一张 Fermi 坐标图 $\I=E(u,v)\,du^2+dv^2$ 中记横向尺度函数为 $q(u,v):=\sqrt{E(u,v)}>0$。将 $E=q^2,F=0,G=1$ 代入第七回正交坐标的 Gauss 曲率公式 \eqref{eq:orth-K}，对 $u$ 求导的项因 $\partial_u 1=0$ 自动消去，整个曲率方程顿时化为关于 $v$ 的极简线性二阶方程：
+\[
+ K=-\frac{1}{q}\left[
+    \partial_u\!\left(\frac{\partial_u 1}{q}\right)
+   +\partial_v\!\left(\frac{\partial_v q}{1}\right)\right]
+   =-\frac{q_{vv}}{q}
+ \quad\Longleftrightarrow\quad
+ q_{vv}+Kq=0 .
+\]
+固定任意 $u$，当 $K\equiv k$ 时，这正是沿法测地线的常系数线性常微分方程 $q_{vv}+kq=0$。要唯一锁定它的解，我们需要在 $v=0$ 处读出两个初值 $q(u,0)$ 与 $q_v(u,0)$：
+\begin{enumerate}[topsep=0.2em,itemsep=0.15em]
+  \item \textbf{零阶初值来自基线的单位速参数。} 因为 $r_u(u,0)=\eta'(u)$ 且 $|\eta'(u)|\equiv 1$，直接得到 $E(u,0)=1$，从而 $q(u,0)=1$。
+  \item \textbf{一阶初值必须靠“基线是测地线”才能读出。} 请格外留心：仅凭 $E(u,0)\equiv 1$ 沿 $u$ 求导只能得到 $E_u(u,0)=0$，对\emph{穿出}基线的横向变化率 $E_v(u,0)$ 毫无信息！必须利用正交性 $\langle r_v,r_u\rangle\equiv 0$ 与混合偏导交换 $r_{uv}=r_{vu}$ 来转嫁求导方向：
+  \[
+   \tfrac12 E_v=\langle r_{uv},r_u\rangle
+       =\partial_u\langle r_v,r_u\rangle-\langle r_v,r_{uu}\rangle
+       =-\langle r_v,r_{uu}\rangle=-\Gamma^2_{11}.
+  \]
+  最后一步将 $r_{uu}$ 按正交标架 $(r_u,r_v,n)$ 分解并用了 $|r_v|=1$。在基线 $v=0$ 上，$r_{uu}(u,0)=\eta''(u)$，而 $\eta$ 是测地线意味着 $\eta''(u)$ 垂直于曲面切平面，故与切向量 $r_v(u,0)=X(u)$ 正交，立刻得出 $E_v(u,0)=0$，从而 $q_v(u,0)=\frac{1}{2q}E_v(u,0)=0$。（等价地，基线在 Fermi 坐标中为 $(u,0)$，速度为 $(1,0)$，直接代入测地线方程的第二个分量即得 $0+\Gamma^2_{11}(u,0)=0$。）
+\end{enumerate}
+
+值得一提的是，上述计算同时看清了为何基线必须是测地线：若取一般单位速基准曲线并令 $X$ 为 Darboux 左法向 $e_2$，则 $\eta''=k_g e_2+k_n n$，立刻给出 $q_v(u,0)=-\langle X(u),\eta''(u)\rangle=-k_g(u)$；正是测地线条件 $k_g\equiv 0$ 把一阶初值彻底清零！
+
+至此，方程 $q_{vv}+kq=0$ 与初值 $q(u,0)=1,q_v(u,0)=0$ 既不依赖曲面嵌入方式，也不依赖参数 $u$。由常微分方程初值解的唯一性，在两张曲面上必解出完全相同的函数
+\[
+ q(u,v)=C_k(v):=
+ \begin{cases}
+   \cos(\sqrt{k}\,v),&k>0,\\
+   1,&k=0,\\
+   \cosh(\sqrt{-k}\,v),&k<0,
+ \end{cases}
+ \qquad \I=C_k(v)^2\,du^2+dv^2 .
+\]
+取同一个充分小的公共参数矩形 $R=(-\varepsilon,\varepsilon)^2$，使其上 $r_1,r_2$ 均为微分同胚且 $C_k(v)>0$。定义映射 $f:r_1(R)\to r_2(R)$ 为 $f\bigl(r_1(u,v)\bigr):=r_2(u,v)$。它在两套坐标下具有完全相同的第一基本形式，故 $f^*\I_2=\I_1$ 是局部等距；且 $f(p_1)=r_2(0,0)=p_2$，$(df)_{p_1}(e_1)=\tilde e_1$、$(df)_{p_1}(e_2)=\tilde e_2$，从而 $(df)_{p_1}=L$。
+\end{proof}
+
+（顺便一提，上述具有指定像点与微分的局部等距在连通法邻域内其实也是唯一的：任意等距必把测地线映为测地线，从而满足 $f(\exp_{p_1}(w))=\exp_{p_2}(Lw)$。）
+
+不妨马上拿两个具体模型检验这条度量公式。在半径为 $R$ 的球面（$k=1/R^2>0$）上取赤道为基准测地线，$u$ 为赤道弧长，$v$ 为沿经线向北量出的有向弧长（纬度角为 $v/R$）。此时高度 $v$ 处的纬圈半径为 $R\cos(v/R)$，同样的经度差对应的纬圈弧长与赤道弧长之比恰为 $\cos(v/R)=C_{1/R^2}(v)$，与公式分毫不差；当走到南北两极 $|v|=\pi R/2$ 时，$\cos(v/R)$ 降为零，所有经线汇聚交切，Fermi 坐标随之失效。而在 $k=0$ 的情形，欧氏平面与平坦圆柱面在局部虽然完全等距，整张圆柱却沿周向闭合，这再次提醒我们：Minding 定理给出的是\textbf{局部等距}，能否拼成整体等距还取决于曲面的完备性与整体拓扑。
+
+回看证明中最精彩的一步：在导出横向尺度方程 $q_{vv}+K\bigl(r(u,v)\bigr)q=0$ 时，我们其实\emph{丝毫没有用到曲率恒定}！只在最后显式解出 $\cos,1,\cosh$ 时才动用了 $K\equiv k$。固定 $u$，观察相邻法测地线如何随 $v$ 靠近或发散，其无穷小分离向量场 $r_u$ 正是黎曼几何中大名鼎鼎的\textbf{Jacobi 场}。即使曲率不再是常数、无法显式求出 $q$，只要曲率有上下界，依然能把弯曲曲面上的 $q$ 与标准常曲率模型解 $C_k$ 逐点比较——这正是现代黎曼几何中\textbf{比较几何}的源头！在高维流形上，沿测地线比较 Jacobi 场依次导向 Rauch 比较定理、距离函数的 Hessian 与 Laplace 比较，并进一步用一致正 Ricci 曲率下界封锁完备流形的直径（Bonnet--Myers 定理），甚至追问“当完备单连通流形的截面曲率被正数紧紧夹住时，是否必与球面同胚（球定理）”。
+
+\begin{supplement}[一维 Sturm 比较：曲率下界如何迫使测地线更快汇聚]
+作为比较思想最纯净的一维缩影，设沿某条法测地线恒有曲率下界 $K\bigl(r(u,v)\bigr)\ge k$，且在区间 $[0,v_0]$ 上函数 $q(v)=q(u,v)$ 与模型解 $C_k(v)$ 均保持严格为正。考察两者的 Wronskian 组合 $W(v):=q_v(v)C_k(v)-q(v)C_k'(v)$：由 $q_{vv}=-Kq$ 与 $C_k''=-kC_k$ 直接求导，二阶导数交叉项精确抵消，只剩
+\[
+  W'(v) = q_{vv}C_k - q C_k'' = (k-K)q C_k \le 0 .
+\]
+由于两解具有相同的初值 $q(0)=C_k(0)=1$ 与 $q_v(0)=C_k'(0)=0$，故 $W(0)=0$，从而对一切 $v\in[0,v_0]$ 均有 $W(v)\le 0$。注意到 $(q/C_k)' = W/C_k^2 \le 0$，立得单调性 $q(v)/C_k(v)\le q(0)/C_k(0)=1$，即
+\[
+  q(u,v) \le C_k(v) .
+\]
+若 $k>0$，还需这条单位速法测地线能延拓至 $v_*=\pi/(2\sqrt k)$，且全段满足 $K\ge k$。沿它平行移动基线单位切向，把横向 Jacobi 场写成这条单位场的标量倍数 $j$。在首个零点前 $j=q>0$；标量方程 $j''+Kj=0$ 可沿整段继续求解，即使坐标已失去单射性也成立。若 $j$ 在 $[0,v_*)$ 内无零点，则 $0<j(v)\le C_k(v)\to0$，由连续性 $j(v_*)=0$。所以最迟在 $v_*$ 出现相对于基线的焦点，此处法指数映射的微分退化。若 $K\le k$，在两解均为正的区间上反转不等号，可得 $q\ge C_k$。
+\end{supplement}
+
+\begin{furtherreading}
+陈维桓《微分几何》（第 2 版，2017）§6.4 定理 4.1（第 253--255 页）同样借测地平行坐标系证明常曲率曲面的局部等距定理；do Carmo，\emph{Differential Geometry of Curves and Surfaces}（第 2 版，2016），§4-6（第 292--294 页）则改用测地极坐标证明 Minding 定理。对照两种路线极有启发：测地极坐标中横向尺度 $h=\sqrt{G}$ 的初值是 $h(0)=0,h_s(0)=1$，而 Fermi 坐标中 $q=\sqrt{E}$ 的初值是 $q(0)=1,q_v(0)=0$——这恰恰解释了为何正曲率球面在极坐标中出现 $\sin(\sqrt{k}\,s)$，而在赤道 Fermi 坐标中出现 $\cos(\sqrt{k}\,v)$。
+\end{furtherreading}
+
+\section{常曲率共形模型与双曲面的球极/圆盘投影}
+
+上一节的 Fermi 坐标虽然把所有常曲率曲面的度量压成了同一个常微分方程的解，但在平面参数图上，除了基线与法测地线正交之外，一般方向的夹角仍会变形。回顾第四回的等温坐标与球极投影：若希望把常曲率几何画在一张平面地图上，并且让读者直接从纸面上读出两条曲线的真实夹角，就应当换用\textbf{共形（等温）坐标}。记新平面坐标的极径平方为 $\rho^2=u^2+v^2$（这里的 $(u,v)$ 不再是上一节的 Fermi 参数），三种符号的常曲率 $k\in\R$ 在适当共形坐标下竟然可以合写成同一条极为优美的 \textbf{Riemann 常曲率度量公式}：
+\[
+  g_k=\frac{du^2+dv^2}{(1+k\rho^2/4)^2}.
+\]
+这条统一公式诞生于 Riemann 1854 年那场奠定现代几何基础的著名演讲中。随着常数 $k$ 的符号变化，同一个公式自动切换出三种截然不同的定义域与边界几何：
+\begin{itemize}[topsep=0.25em,itemsep=0.15em]
+  \item 当 $k=0$ 时，分母恒为 $1$，定义域为整个平面 $\R^2$，即平坦的欧氏平面；
+  \item 当 $k>0$ 时，令 $a=1/\sqrt{k}$，分母处处严格为正，$(u,v)$ 遍历整个 $\R^2$，它正是把半径为 $a$ 的球面从南极 $(0,0,-a)$ 投向北极切平面 $z=a$ 所得的球极投影度量（覆盖球面除南极以外的全部点）。沿任意射线从原点走向平面坐标的无穷远，真实球面长度为有限值
+  \[
+    \int_0^{\infty}\frac{d\rho}{1+k\rho^2/4}
+    =\left[\frac{2}{\sqrt{k}}\arctan\frac{\sqrt{k}\,\rho}{2}\right]_0^\infty
+    =\frac{\pi}{\sqrt{k}}=\pi a,
+  \]
+  恰好等于从北极沿经线走到南极的半大圆周长——在无穷远处补上的那一个点，正是投影极点南极；
+  \item 当 $k<0$ 时，令 $a=1/\sqrt{-k}$，分母在圆周 $\rho=2a$ 上归零，含原点的连通分支是半径 $2a$ 的开圆盘 $D_{2a}=\{\rho<2a\}$。外侧 $\rho>2a$ 的度量同样正定，对应下文双曲面下叶去掉顶点后的投影。沿着半径从原点走向圆盘边界 $\rho\uparrow 2a$ 时，真实双曲长度按对数发散：
+  \[
+    \int_0^{\rho_0}\frac{d\rho}{1-\rho^2/(4a^2)}
+    =a\log\frac{2a+\rho_0}{2a-\rho_0}\longrightarrow +\infty
+    \qquad (\rho_0\uparrow 2a).
+  \]
+  纸面上半径有限的圆周，在双曲尺子下其实位于\textbf{无穷远处}，并不属于双曲平面本身！
+\end{itemize}
+
+在这三个完备常曲率模型里，把“直线”理解为完整测地线，便一目了然地呈现出导言中提到的三种平行公设：过给定测地线外的一点，球面上不存在与之不相交的大圆，欧氏平面上恰有一条平行线，而双曲圆盘中则有无穷多条永不相交的测地线。为了彻底看清双曲圆盘的度量、对称群与测地线为何长成导言中那般模样，最透彻的办法并非在圆盘里硬算 Christoffel 符号，而是效仿球面与球极投影的关系——先在三维 Minkowski 空间里构造出真正的“双曲球面”，再把它投影到圆盘上！
+
+\subsection*{双曲面上叶及其投影}
+
+回顾第六回，我们在欧氏空间 $\R^3$ 里旋转曳物线得到常负曲率的伪球面，但它在有限弧长处便撞出了奇异棱边；Hilbert 定理更断定，整张完备双曲平面绝不可能光滑等距地浸入欧氏 $\R^3$。如果我们把环境空间 $\R^3$ 的欧氏内积稍作改动，把第三个坐标平方前的加号换成减号，奇迹立刻发生！在 $\R^{2,1}$ 中引入不定对称双线性型——\textbf{Lorentz（Minkowski）内积}：
+\[
+  \langle X,Y\rangle_L=X_1Y_1+X_2Y_2-X_3Y_3.
+\]
+在这个内积下，“半径平方等于 $-a^2$ 的球面”正是双叶双曲面 $x^2+y^2-z^2=-a^2$；我们取它的上叶
+\[
+  \mathcal H_a=\{(x,y,z)\in\R^{2,1}:x^2+y^2-z^2=-a^2,\ z>0\}.
+\]
+尽管环境内积带有负号，将它限制到上叶每一点的切平面 $T_P\mathcal H_a$ 上，得到的却是一个\textbf{严格正定}的内积！事实上，对双曲面方程求微分知任意切向量 $(\xi,\eta,\zeta)\in T_P\mathcal H_a$ 满足 $z\zeta=x\xi+y\eta$。由欧氏 Cauchy--Schwarz 不等式有 $z^2\zeta^2\le(x^2+y^2)(\xi^2+\eta^2)$，代回即得
+\[
+ \xi^2+\eta^2-\zeta^2\ge
+ \left(1-\frac{x^2+y^2}{z^2}\right)(\xi^2+\eta^2)
+ =\frac{a^2}{z^2}(\xi^2+\eta^2)>0
+ \qquad\bigl((\xi,\eta,\zeta)\ne(0,0,0)\bigr).
+\]
+（注意当 $\xi=\eta=0$ 时 $z\zeta=0$ 迫使 $\zeta=0$。）因此 $\langle\cdot,\cdot\rangle_L$ 在 $\mathcal H_a$ 上诱导出货真价实的黎曼度量！在 Minkowski 空间中，诱导度量处处正定的曲面称为\textbf{类空曲面}（spacelike surface）。由于 $\mathcal H_a$ 在 Lorentz 内积下扮演着欧氏球面的角色，也常被称为 Lorentz 空间中的伪球面——务必留意，它与第六回在欧氏 $\R^3$ 中由曳物线旋转出的伪球面生活在不同的环境度量中，前者完备光滑而无任何奇异棱边。
+
+现在仿照球极投影，从下叶顶点 $S=(0,0,-a)$ 出发，将上叶每一点 $P=(x,y,z)\in\mathcal H_a$ 沿直线 $SP$ 投影到上叶顶点的切平面 $z=a$ 上，记像点为 $Q=(u,v,a)$。比较直线 $SP$ 在竖直与水平方向的增量比 $\frac{2a}{z+a}$，并结合 $x^2+y^2=z^2-a^2=(z-a)(z+a)$，立刻读出正向投影公式与像域：
+\[
+ (u,v)=\frac{2a}{z+a}(x,y),\qquad
+ \frac{\rho^2}{4a^2}=\frac{x^2+y^2}{(z+a)^2}
+ =\frac{z-a}{z+a}<1 .
+\]
+可见整张上叶恰好双射到半径 $2a$ 的开圆盘 $\rho<2a$。从 $\frac{\rho^2}{4a^2}=\frac{z-a}{z+a}$ 反解出 $z$ 与 $z+a$（记 $k=-1/a^2$，即 $-k\rho^2/4=\rho^2/(4a^2)$），立得反投影公式：
+\[
+  x=\frac{4u}{4+k\rho^2},\qquad
+  y=\frac{4v}{4+k\rho^2},\qquad
+  z=a\frac{4-k\rho^2}{4+k\rho^2}.
+\]
+令人拍案叫绝的是，只要把 $k$ 换成 $+1/a^2$，这组反投影公式同时也是半径 $a$ 欧氏球面从南极 $(0,0,-a)$ 向北极切面 $z=a$ 作球极投影的精确逆公式！当上叶上的点沿双曲面升向无穷远（$z\to+\infty$）时，像点逼近圆盘边界 $\rho\to 2a$。特别地，取 $k=-1$（$a=1$）给出半径为 $2$ 的圆盘模型，将坐标整体除以 $2$ 记作 $w=(u,v)/2$，便精准回到导言中所画的单位庞加莱圆盘（此时度量为 $\frac{4(dw_1^2+dw_2^2)}{(1-|w|^2)^2}$）。
+
+\begin{classroomqa}[为什么只保留双叶双曲面的上叶？下叶被投到了哪里？]
+双叶双曲面的下叶本身同样是一张完备的常负曲率双曲平面，关于平面 $z=0$ 的镜面反射 $(x,y,z)\mapsto(x,y,-z)$ 就把两叶等距对应。不过，一旦固定了投影中心 $S=(0,0,-a)$ 和投影平面 $z=a$，下叶去掉极点 $S$ 后的点满足 $z<-a$，代入同一公式得 $\frac{\rho^2}{4a^2}=\frac{z-a}{z+a}=\frac{|z|+a}{|z|-a}>1$，也就是说下叶（除 $S$ 外）全都被投射到了圆盘\textbf{外部} $\rho>2a$，无法与上叶挤在同一个盘内。更妙的是，若将上叶中非顶点的 $P$ 换成下叶的对径点 $-P$，两者的投影满足
+\[
+  (u_{-P},v_{-P})=\frac{2a}{-z+a}(-x,-y)=\frac{2a}{z-a}(x,y)
+  =\frac{4a^2}{\rho_P^2}(u_P,v_P),
+\]
+恰好关于边界圆 $\rho=2a$ 互为\textbf{圆反演}！如果把投影中心和投影平面一并上下翻转（改从 $(0,0,a)$ 投向 $z=-a$），则下叶同样落在开圆盘 $\rho<2a$ 内。
+\end{classroomqa}
+
+\begin{supplement}[在圆盘坐标里核算拉回度量和 Gauss 曲率]
+在半径 $2a$ 的圆盘中令归一化坐标 $w=(u,v)/(2a)$、$t=|w|^2=\rho^2/(4a^2)=-k\rho^2/4\in[0,1)$，并置 $\lambda=2a/(1-t)$。上述反投影可极为紧凑地写成向量式 $P=S+\lambda(w,1)$，微分得 $dP=\bigl(\lambda\,dw+w\,d\lambda,\;d\lambda\bigr)$。记 $|dw|^2=dw_1^2+dw_2^2$；注意到 $dt=2w\cdot dw$，且对 $\lambda(1-t)=2a$ 微分得 $\lambda\,dt=(1-t)\,d\lambda$，于是拉回 Lorentz 内积时交叉项与 $(d\lambda)^2$ 项一举抵消：
+\begin{align*}
+  \langle dP,dP\rangle_L
+  &=\lambda^2|dw|^2+2\lambda(w\cdot dw)\,d\lambda+(|w|^2-1)(d\lambda)^2 \\
+  &=\lambda^2|dw|^2+\bigl(\lambda\,dt+(t-1)\,d\lambda\bigr)\,d\lambda
+   =\lambda^2|dw|^2
+   =\frac{du^2+dv^2}{(1+k\rho^2/4)^2}.
+\end{align*}
+反过来，也可以直接由第七回的共形曲率公式 $K=-e^{-2h}\Delta h$（对度量 $e^{2h}(du^2+dv^2)$）检验统一公式 $g_k$ 的曲率：记 $f=1+k\rho^2/4$，取 $h=-\log f$。在平面直角坐标 $(u,v)$ 下直接算出 $\Delta f=k$ 与 $|\nabla f|^2=k^2\rho^2/4$，因此
+\[
+  \Delta(\log f)=\frac{f\Delta f-|\nabla f|^2}{f^2}
+  =\frac{k(1+k\rho^2/4)-k^2\rho^2/4}{f^2}=\frac{k}{f^2},
+\]
+从而 $K=-e^{-2h}\Delta h=f^2\Delta(\log f)\equiv k$，对一切正、零、负常数 $k$ 一步通杀！
+\end{supplement}
+
+正如三维欧氏正交群 $O(3)$ 保持单位球面并给出球面的全部等距变换，保持 Lorentz 内积的实线性变换组成不定正交群 $O(2,1)$，它整体保持双叶双曲面。要让变换把上叶映回上叶（不把上下两叶对调），需限制到保持时间方向（$z>0$）的子群 $O^+(2,1)$；若进一步要求保持定向，便得到恒等连通分支 $SO^+(2,1)$。在单位圆盘的复坐标 $w=(u+iv)/(2a)$（$|w|<1$）中，这一群的作用精准对应复分析里的单位圆盘保向 Möbius 自同构群：
+\[
+  w\longmapsto e^{i\theta}\frac{w-b}{1-\overline b w},
+  \qquad \theta\in\R,\quad |b|<1 .
+\]
+双曲面上看似抽象的线性 Lorentz 变换，投到圆盘地图上竟然正是熟悉的分式线性变换！若允许翻转定向，只需再复合一次复共轭 $w\mapsto\overline w$。
+
+\subsection*{过原点的截平面给出哪些测地线}
+
+在球面上，一切测地线都是过球心的二维平面与球面截出的大圆。来到 Minkowski 空间里的双曲面上叶 $\mathcal H_a$，这一几何机制几乎一字不差地重演了！先回答一个关键疑问：在 Lorentz 空间中，为什么位置向量 $P\in\mathcal H_a$ 扮演着曲面法向的角色，又为何“加速度平行于法向”依然刻画内蕴测地线？
+\begin{itemize}[topsep=0.2em,itemsep=0.12em]
+  \item \textbf{位置向量正是 Lorentz 法向：} 对 $\mathcal H_a$ 上任意光滑曲线 $c(t)$，将 $\langle c(t),c(t)\rangle_L\equiv -a^2$ 求导即得 $\langle c(t),c'(t)\rangle_L=0$，因此位置向量 $P$ 在 Lorentz 内积下正交于整个切平面 $T_P\mathcal H_a$。（注意不要与欧氏法向 $(x,y,-z)$ 混淆——Lorentz 内积第三分量的负号恰好把梯度 $(x,y,-z)$ 翻回了位置向量 $(x,y,z)$。）又因 $\langle P,P\rangle_L=-a^2\ne 0$，我们有 Lorentz 正交直和分解 $\R^{2,1}=T_P\mathcal H_a\oplus\R P$。
+  \item \textbf{切向加速度为零仍等价于测地线方程：} 因为环境内积 $\langle\cdot,\cdot\rangle_L$ 是常系数的对称双线性型，对局部参数化的诱导度量 $g_{ij}=\langle r_i,r_j\rangle_L$ 求偏导并作轮换组合，所得 Koszul 公式 $\langle r_{ij},r_k\rangle_L=\frac12(\partial_i g_{jk}+\partial_j g_{ik}-\partial_k g_{ij})=\Gamma^\ell_{ij}g_{\ell k}$ 与欧氏情形完全一致。由此，曲线 $\gamma(s)=r(x^1(s),x^2(s))$ 的加速度满足 $\langle\gamma'',r_k\rangle_L=(\ddot x^\ell+\Gamma^\ell_{ij}\dot x^i\dot x^j)g_{\ell k}$；故 $\gamma$ 为测地线当且仅当 $\gamma''$ 在 Lorentz 内积下正交于切平面，即 $\gamma''\parallel\gamma$。
+\end{itemize}
+
+现在任取一个过原点且与上叶 $\mathcal H_a$ 相交的二维平面 $\Pi\subset\R^{2,1}$，将交线按双曲弧长参数化为 $\gamma(s)$。在平面 $\Pi$ 内恒有
+\[
+ \langle\gamma,\gamma\rangle_L=-a^2<0,\qquad
+ \langle\gamma',\gamma'\rangle_L=1>0,\qquad
+ \langle\gamma,\gamma'\rangle_L=0.
+\]
+由于 $\gamma$（类时）与 $\gamma'$（类空）彼此 Lorentz 正交且平方范数均非零，它们构成了二维平面 $\Pi$ 的一组 Lorentz 正交基。因为 $\gamma$ 整条落在平面 $\Pi$ 内，加速度 $\gamma''$ 仍在 $\Pi$ 中；再对单位速条件 $\langle\gamma',\gamma'\rangle_L\equiv 1$ 求导得 $\langle\gamma'',\gamma'\rangle_L=0$，于是 $\gamma''$ 在 $\Pi$ 内正交于 $\gamma'$，只能平行于另一条正交基向量 $\gamma$——这正是曲面法向，故交线必为测地线！
+
+更进一步，对 $\langle\gamma,\gamma'\rangle_L=0$ 再求导得 $\langle\gamma,\gamma''\rangle_L=-\langle\gamma',\gamma'\rangle_L=-1$；设 $\gamma''=c\gamma$，代入 $\langle\gamma,\gamma\rangle_L=-a^2$ 立解出 $c=1/a^2$，即 $\gamma''=a^{-2}\gamma$。给定任意初点 $P\in\mathcal H_a$ 与任意单位切向量 $V\in T_P\mathcal H_a$，取截平面 $\Pi=\spanop\{P,V\}$，直接解出唯一满足初值的单位速测地线显式公式：
+\[
+  \gamma(s)=\cosh\!\left(\frac{s}{a}\right)P+a\sinh\!\left(\frac{s}{a}\right)V
+  \qquad (s\in\R).
+\]
+（请与半径 $a$ 球面上的大圆 $\gamma(s)=\cos(s/a)\,P+a\sin(s/a)\,V$ 对照！）这个公式对全体实数 $s\in\R$ 都有定义且恒落在 $\mathcal H_a$ 上，不仅由初值唯一性表明过原点的截平面给出了 $\mathcal H_a$ 的\textbf{全部测地线}，还顺带两行证完了双曲平面 $\mathcal H_a$ 的\textbf{测地完备性}。
+
+最后，把这些截线投影回庞加莱圆盘：过原点与 $z$ 轴的竖直截平面投成圆盘的\textbf{直径}，其余与上叶相交的过原点平面则投成\textbf{与边界圆正交的圆弧}。由于圆盘模型的度量处处是欧氏度量的正倍数（保角性），这个“正交”完全可以直接在欧氏平面图上用直尺与圆规辨认。
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\small]
+\begin{scope}[xshift=-2.65cm,scale=0.91]
+\draw[->,black!65] (-1.78,0)--(2.0,0) node[right] {$x$};
+\draw[->,black!65] (0,-1.33)--(0,2.54) node[above] {$z$};
+\draw[black!65] (-1.82,1)--(2.0,1) node[right] {$z=a$};
+\draw[thick,accentblue,domain=-1.78:1.78,samples=61]
+  plot (\x,{sqrt(1+\x*\x)});
+\coordinate (S) at (0,-1);
+\coordinate (P) at (1.65,1.9294);
+\coordinate (Q) at (1.1265,1);
+\draw[black!70] (S)--(P);
+\fill (S) circle (1.6pt) node[below right] {$S$};
+\fill (P) circle (1.6pt) node[above] {$P$};
+\fill (Q) circle (1.6pt) node[below right] {$Q$};
+\node at (0,-1.78) {经过投影中心的截面};
+\end{scope}
+\begin{scope}[xshift=3.15cm,yshift=0.56cm,scale=1.43]
+\draw[thick] (0,0) circle (1);
+\draw[accentblue,thick] (-1,0)--(1,0);
+\draw[accentblue,thick] (-0.6,0.8)
+  arc[start angle=-143.130102,end angle=-36.869898,radius=.75];
+\draw[black!75,thin] (0.6576,0.7568)--(0.6144,0.6992)--(0.5568,0.7424);
+\node at (0,-1.52) {圆盘内的两条测地线};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{supplement}[代数验证：截线投影为何恰好是与边界正交的圆弧]
+采用归一化后的单位圆盘坐标 $w=(w_1,w_2)=(u,v)/(2a)$（$|w|<1$），此时反投影写作
+\[
+  (x,y,z)=\left(\frac{2aw_1}{1-|w|^2},\;\frac{2aw_2}{1-|w|^2},\;a\frac{1+|w|^2}{1-|w|^2}\right).
+\]
+将过原点的二维截平面记为 $A x+B y=C z$（$(A,B,C)\ne(0,0,0)$）。记 $D=A^2+B^2$。若 $D=0$，平面为 $z=0$，与上叶不交。若 $D>0$，交点须满足 $C^2z^2=(Ax+By)^2\le D(x^2+y^2)=D(z^2-a^2)<Dz^2$，故 $D>C^2$。反过来，若 $D>C^2$，取 $z=a/\sqrt{1-C^2/D}$、$(x,y)=(Cz/D)(A,B)$。这点满足平面方程、$z>0$ 及 $x^2+y^2-z^2=-a^2$，故确实在上叶。当 $C=0$ 时它就是顶点 $(0,0,a)$。将反投影代入平面方程并消去正因子 $a/(1-|w|^2)$，立得
+\[
+ 2(Aw_1+Bw_2)=C(1+|w|^2).
+\]
+\begin{itemize}[topsep=0.2em,itemsep=0.1em]
+  \item 若 $C=0$，方程化为 $Aw_1+Bw_2=0$，正是穿过圆盘圆心的一条直径；
+  \item 若 $C\ne 0$，令 $b=(A/C,B/C)$，由 $A^2+B^2>C^2$ 立即保证 $|b|>1$，配方即得圆方程
+  \[
+    |w-b|^2=|b|^2-1 .
+  \]
+  这个圆的圆心为 $b$、半径为 $R=\sqrt{|b|^2-1}$。两圆圆心距的平方恰等于半径平方和 $|b|^2=1^2+R^2$，由勾股定理知该圆与单位边界圆在两个交点处半径互相垂直！这也彻底揭晓了导言中庞加莱圆盘作图练习的几何源头。
+\end{itemize}
+\end{supplement}
+
+\begin{supplement}[精选例题：用对称性直接算出庞加莱圆盘中任意两点的双曲距离]
+在曲率 $k=-1$ 的单位庞加莱圆盘 $\mathbb D=\{w\in\C:|w|<1\}$ 中，度量写作 $g_{\Hy}=\frac{4|dw|^2}{(1-|w|^2)^2}$。求圆盘内任意两点 $w_1,w_2\in\mathbb D$ 之间的双曲距离 $d_{\Hy}(w_1,w_2)$。
+
+\medskip\noindent\textbf{解}\quad \textbf{第一步：先算原点 $0$ 到任意点 $w=re^{i\theta}$（$0\le r<1$）的距离。} 任取圆盘内连接 $0$ 与 $w$ 的分段光滑曲线 $c(t)$，令 $\rho(t)=|c(t)|$。由反三角不等式，$\rho$ 绝对连续且几乎处处满足 $|\rho'|\le |c'|$，因此曲线即使再次经过原点也可用同一估计。其双曲长度满足
+\[
+  L_{\Hy}(c)
+  =\int \frac{2|c'(t)|}{1-\rho(t)^2}\,dt
+  \ge \int \frac{2\rho'(t)}{1-\rho(t)^2}\,dt
+  =\left[\log\frac{1+\rho}{1-\rho}\right]_0^r
+  =\log\frac{1+r}{1-r},
+\]
+而径向线段（直径的一段）恰好达到下界，故 $d_{\Hy}(0,w)=\log\frac{1+|w|}{1-|w|}$。
+
+\textbf{第二步：借 Möbius 等距把 $w_1$ 搬回原点。} 构造圆盘自同构 $\varphi(z)=\frac{z-w_1}{1-\overline{w_1}z}$，它把 $w_1$ 映到 $0$。直接计算导数模与分母：
+\[
+  |\varphi'(z)|=\frac{1-|w_1|^2}{|1-\overline{w_1}z|^2},
+  \qquad
+  1-|\varphi(z)|^2=\frac{|1-\overline{w_1}z|^2-|z-w_1|^2}{|1-\overline{w_1}z|^2}
+                  =\frac{(1-|w_1|^2)(1-|z|^2)}{|1-\overline{w_1}z|^2},
+\]
+两式相除即得 $\frac{|\varphi'(z)|}{1-|\varphi(z)|^2}=\frac{1}{1-|z|^2}$，可见 $\varphi$ 严格保持双曲度量 $g_{\Hy}$，从而保持内蕴距离！于是
+\[
+  d_{\Hy}(w_1,w_2)=d_{\Hy}\bigl(0,\varphi(w_2)\bigr)
+  =\log\frac{1+|\varphi(w_2)|}{1-|\varphi(w_2)|}
+  =\log\frac{|1-\overline{w_1}w_2|+|w_2-w_1|}{|1-\overline{w_1}w_2|-|w_2-w_1|}.
+\]
+回望第六回的伪球面与本回的 Minding 定理：曳物线旋转而成的伪球面虽然曲率同为 $-1$（故局部等距于庞加莱圆盘的局部区域），却无法在欧氏 $\R^3$ 中越过尖棱延拓为完备曲面；而双曲面上叶 $\mathcal H_1\subset\R^{2,1}$ 借助不定环境度量彻底摆脱了这一束缚，经由球极投影落成整张完备的庞加莱圆盘——全书从导言、等温坐标、常曲率旋转面到测地线与等距分类的几大主线，在此圆满合拢。
+\end{supplement}
+
+\section{庞加莱圆盘、上半平面模型与伪球面的显式等距}
+
+在双曲圆盘的完整测地线与距离公式之外，只需施一次分式线性 Cayley 变换，便可将圆盘搬至庞加莱上半平面，并一举把第六回伪球面纳入同一双曲几何版图。
+
+\begin{supplement}[庞加莱上半平面模型、Cayley 变换与第六回伪球面的显式等距]
+与庞加莱单位圆盘 $\mathbb D=\{|w|<1\}$ 齐名的另一张双曲地图是\textbf{庞加莱上半平面} $\Hy^2_+=\{z=x+iy\in\C : y>0\}$。两者由复分析中经典的 \textbf{Cayley 变换}双全纯连通：
+\[
+  z=i\frac{1+w}{1-w}\quad\Longleftrightarrow\quad w=\frac{z-i}{z+i}.
+\]
+它把圆心 $w=0$ 映到 $z=i$，把边界圆周 $|w|=1$（去点 $w=1$）映到实轴 $y=0$。直接计算微分与分母：
+\[
+  |dw|=\frac{2|dz|}{|z+i|^2},
+  \qquad
+  1-|w|^2=\frac{|z+i|^2-|z-i|^2}{|z+i|^2}=\frac{4y}{|z+i|^2}.
+\]
+两式相除，将常曲率 $k=-1/a^2$ 的圆盘度量 $g_{\Hy}=\frac{4a^2|dw|^2}{(1-|w|^2)^2}$ 干净利落地拉回为上半平面度量：
+\[
+  g_{\Hy}=a^2\frac{dx^2+dy^2}{y^2}
+  \qquad (y>0).
+\]
+由于分式线性变换保持圆周与直线且保角，庞加莱上半平面的全部测地线正是\textbf{垂直于实轴的铅直射线}（$x=\mathrm{const},y>0$）以及\textbf{圆心落在实轴上的欧氏半圆弧}。
+
+这张上半平面地图还顺手把第六回伪球面的 Minding 局部等距变成了三行显式换元：回忆第六回曳物线旋转而成的伪球面（$K=-1/a^2$，$0<u<a$），其母线满足 $1+f'(u)^2=a^2/u^2$，故第一基本形式为
+\[
+  \I=\frac{a^2}{u^2}\,du^2+u^2\,dv^2
+  \qquad (0<u<a,\; v\in\R/2\pi\Z).
+\]
+只需作坐标替换 $y=a/u>1$（于是 $dy^2/y^2=du^2/u^2$）与 $x=v$，度量瞬间化为
+\[
+  \I=a^2\frac{dx^2+dy^2}{y^2}
+  \qquad (y>1,\; x\text{ 模 }2\pi\text{ 周期}) .
+\]
+由此一眼看穿伪球面的真实身份：它正是把双曲上半平面中水平线 $y=1$ 之上的区域 $\{y>1\}$ 沿水平等距平移 $(x,y)\mapsto(x+2\pi,y)$ 卷成一圈的商曲面！第六回在 $u=a$ 处撞上的奇异尖棱圆周，正对应于上半平面中人为切在有限高度 $y=1$ 的那条水平边界。
+\end{supplement}
+
+至此，四卷十回的古典微分几何长卷圆满收官：从空间曲线的 Frenet 标架起笔，历经第一、第二基本形式、极小曲面、Gauss--Codazzi 相容方程与高斯绝妙定理，终在测地线、Fermi 坐标与三种常曲率空间型中汇成一体；沿着这扇内蕴几何之门再迈一步，便是高维黎曼流形与广义相对论的辽阔疆域。
+
+\begin{furtherreading}
+陈维桓《微分几何》（第 2 版，2017）§6.4（第 255--258 页）统一讨论常曲率曲面的 Riemann 度量，并借洛伦兹空间 $\R^{2,1}$ 中的双曲面模型导出双曲平面的圆盘表示与测地线。do Carmo，\emph{Differential Geometry of Curves and Surfaces}（第 2 版，2016），§5-10（第 435--438 页）从抽象黎曼曲面出发建立庞加莱圆盘与上半平面模型及其测地线，并与 §5-11 的 Hilbert 定理直接呼应。
+\end{furtherreading}
+
+\fi
+
+\BookReview{
+\ReviewSection{Minding 局部等距定理与 Sturm 比较}
+在半测地度量下，正交坐标曲率公式化为沿每条法测地线的 Jacobi 方程 $q_{vv}+Kq=0$。基线单位速给 $q(u,0)=1$；由 $\tfrac12(q^2)_v=-\langle r_v,r_{uu}\rangle=-\Gamma^2_{11}$ 及基线是测地线（$k_g=0$）得 $q_v(u,0)=0$（不可仅凭 $E(u,0)=1$ 沿 $u$ 求导得出）。当 $K\equiv k$ 时，同一初值问题在所有曲面与所有 $u$ 上唯一解出
+\[
+ q(v)=C_k(v):=\begin{cases}
+ \cos(\sqrt k\,v), &k>0,\\
+ 1,&k=0,\\
+ \cosh(\sqrt{-k}\,v),&k<0.
+ \end{cases}
+\]
+在公共小矩形上匹配 Fermi 坐标即证 \textbf{Minding 定理}：同常曲率曲面局部等距，且可任指定像点与切平面线性等距（仅限局部，圆柱与平面非整体等距）。对照：测地极坐标 $\I=d\rho^2+G\,d\theta^2$ 中 $\sqrt{G}$ 的初值为 $0,1$，由直角法坐标对角和 $g_{11}+g_{22}=1+G/\rho^2=2+O(\rho^2)$ 得 $G=\rho^2+O(\rho^4)$。变曲率时若 $K\ge k$，Wronskian 检验 $(q_v C_k-qC_k')'=(k-K)qC_k\le 0$ 给出 Sturm 比较 $q\le C_k$（在两解皆正时；若 $k>0$，且法测地线延拓至 $\pi/(2\sqrt k)$ 并始终满足该下界，则此前或该处必有基线的焦点）。
+
+\ReviewSection{Riemann 共形常曲率模型、双曲圆盘与伪球面}
+
+令 $\rho^2=u^2+v^2$。共形度量 $g_k=(du^2+dv^2)/(1+k\rho^2/4)^2$ 在 $k=0$ 时给出欧氏平面；$k=1/a^2$ 时表示去南极的半径 $a$ 球面，沿射线到无穷远的长度为 $\pi a$；$k=-1/a^2$ 时取 $\rho<2a$，到半径 $\rho_0$ 的径向距离为 $a\log\frac{2a+\rho_0}{2a-\rho_0}$，趋近边界时发散。Lorentz 内积为 $\langle X,Y\rangle_L=X_1Y_1+X_2Y_2-X_3Y_3$。它在双曲面上叶 $\mathcal H_a=\{x^2+y^2-z^2=-a^2,\ z>0\}$ 的切平面上正定。从 $S=(0,0,-a)$ 投向 $z=a$ 得 $(u,v)=2a(x,y)/(z+a)$。下叶去掉 $S$ 后投到盘外，两叶非顶点的对径点之像关于边界圆互为反演。
+
+给定 $P\in\mathcal H_a$ 及单位切向量 $V$，平面 $\spanop\{P,V\}$ 截出的测地线为 $\gamma(s)=\cosh(s/a)P+a\sinh(s/a)V$（$s\in\R$）。取 $w=(u+iv)/(2a)$，度量为 $4a^2|dw|^2/(1-|w|^2)^2$。保向等距群 $SO^+(2,1)$ 对应圆盘自同构 $w\mapsto e^{i\theta}(w-b)/(1-\bar b w)$，$|b|<1$。截平面 $Ax+By=Cz$ 与上叶相交当且仅当 $A^2+B^2>C^2$；截线投为直径（$C=0$）或正交圆弧 $|w-d|^2=|d|^2-1$（$d=(A+iB)/C$）。当 $a=1$，令 $t=|(w_2-w_1)/(1-\overline{w_1}w_2)|$，则 $d_{\Hy}(w_1,w_2)=\log((1+t)/(1-t))$。Cayley 变换 $z=i(1+w)/(1-w)$ 给出上半平面度量 $a^2(dx^2+dy^2)/y^2$；测地线为竖直射线及圆心在实轴上的半圆。第六回伪球面取 $y=a/u>1,x=v$，即为半平面区域 $y>1$ 模水平平移 $x\mapsto x+2\pi$ 的商。
+}

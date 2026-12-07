@@ -1,0 +1,348 @@
+\chapter{反傅氏嵌入得连导\quad 切频段代数辨临界}
+
+\ifreviewonly\else
+
+\begin{coursemotivation}
+却说上回已凭频率权 $\langle\xi\rangle^s$ 筑起全空间实数阶 Sobolev 空间 $H^s(\R^n)$，其范数衡量的仍是整体平均；本回便追问何时能由积分范数换来逐点连续、乘积代数与最优 Hölder 连续模。回到第七回末的悬念：能量估计控制了足够多阶的 $L^2$ 导数后，究竟跨过哪一道门槛，才能反过来断言函数在每一点都有良定义的取值、连续导数乃至分数阶光滑性？这一问题将直接牵出逆傅里叶积分的绝对收敛门槛 $s>n/2$，不仅给出整数阶 Sobolev 嵌入，也顺势解答了两个 $H^s$ 函数何时可以安全相乘（Sobolev 代数）。随后把两点的逆变换相减并按高低频切分，便能精准量出分数阶正则性对应的 Hölder 连续模，并看清为何 Lipschitz 端点会出现对数亏损。
+\end{coursemotivation}
+
+\section{由傅里叶反演推出 Sobolev 嵌入定理}
+
+先厘清“$L^2$ 函数属于 $C^k$”的准确含义：修改一个 $L^2$ 函数在零测集上的取值并不改变它作为 $L^2$ 元素的身份，因此说 $f\in H^s(\R^n)$ 属于 $C^k$，意思是\textbf{存在一个与 $f$ 几乎处处相等的 $C^k$ 代表}。这个连续代表必唯一：若两个连续代表在某点不等，则必在一个非空开球上处处不等，违背几乎处处相等。
+
+记 $C_0^k(\R^n)$ 为直到 $k$ 阶全部偏导数连续且在 $|x|\to\infty$ 时均趋于零的函数空间（注意 $C_0$ 并不要求紧支撑，只要求无穷远处衰减为零），赋范数 $\|f\|_{C_0^k} := \max_{|\beta|\le k}\sup_{x\in\R^n}|D^\beta f(x)|$。
+
+\begin{courseboard}
+\begin{theorem}[全空间 Sobolev 嵌入定理]\label{thm:ch14-sob-emb}
+设 $k\ge 0$ 为整数，实数 $s > \dfrac{n}{2} + k$。则存在仅依赖 $n,s,k$ 的常数 $C_{n,s,k}$，使对每个 $f\in H^s(\R^n)$ 同时成立：
+\begin{enumerate}
+ \item 对一切 $|\beta|\le k$ 均有 $\widehat{D^\beta f}\in L^1(\R^n)$，且 $\|\widehat{D^\beta f}\|_1 \le C_{n,s,k}\|f\|_{H^s}$；
+ \item $f$ 存在唯一的 $C_0^k(\R^n)$ 代表，并且 $\|f\|_{C_0^k} \le C_{n,s,k}\|f\|_{H^s}$。
+\end{enumerate}
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+想要对傅里叶逆变换在积分号内逐次求 $k$ 阶导数，核心只需证明对每个 $|\beta|\le k$ 都有 $\xi^\beta\widehat{f}\in L^1(\R^n)$。从被积式中提出已知平方可积的 $\langle\xi\rangle^s\widehat{f}$，应用 Cauchy--Schwarz 不等式：
+\[
+ \int_{\R^n}|\xi^\beta\widehat{f}(\xi)|\,d\xi
+ \le \|\langle\xi\rangle^s\widehat{f}\|_2
+     \left(\int_{\R^n}|\xi|^{2|\beta|}\langle\xi\rangle^{-2s}\,d\xi\right)^{1/2}.
+\]
+右端的权积分在原点附近有界，在单位球外按球坐标与 $\int_1^\infty r^{n-1+2|\beta|-2s}\,dr$ 同敛散——它收敛当且仅当 $n-1+2|\beta|-2s < -1$，即 $s > \frac{n}{2}+|\beta|$。由假设 $s>\frac{n}{2}+k$，这对所有 $|\beta|\le k$ 均成立。
+
+由此，逆变换积分
+\[
+ h(x) := (2\pi)^{-n/2}\int_{\R^n} e^{ix\cdot\xi}\widehat{f}(\xi)\,d\xi
+\]
+处处绝对收敛；由控制收敛定理可逐次把至多 $k$ 阶导数移入积分号，得 $D^\beta h(x)=(2\pi)^{-n/2}\int e^{ix\cdot\xi}(i\xi)^\beta\widehat{f}(\xi)\,d\xi$ 连续；再对每个 $(i\xi)^\beta\widehat{f}\in L^1(\R^n)$ 应用 Riemann--Lebesgue 引理，知 $D^\beta h(x)\to 0$（$|x|\to\infty$）。用 $|e^{ix\cdot\xi}|=1$ 估计，立得 $\|h\|_{C_0^k}\le C_{n,s,k}\|f\|_{H^s}$。
+
+最后一步必须严格认出\textbf{为什么 $h=f$ 几乎处处}！有两种证明方法：
+
+\textbf{路线一（高斯正则化与双极限对照）：}对 $\lambda>0$，引入高斯正则化积分
+\[
+ I_\lambda(x) := (2\pi)^{-n/2}\int_{\R^n}\widehat{f}(\xi)e^{ix\cdot\xi}e^{-\lambda^2|\xi|^2}\,d\xi.
+\]
+一方面，因 $\widehat{f}\in L^1(\R^n)$，控制收敛定理给出对每个 $x\in\R^n$ 均有 $I_\lambda(x)\to h(x)$（$\lambda\downarrow 0$）。另一方面，固定 $x,\lambda$，记 Schwartz 函数 $q_{x,\lambda}(\xi):=(2\pi)^{-n/2}e^{ix\cdot\xi-\lambda^2|\xi|^2}$。先对 $f\in\Schw(\R^n)$ 用配对恒等式 $\int\widehat{f}q_{x,\lambda}=\int f\widehat{q}_{x,\lambda}$，再借 Plancherel 延拓到全体 $L^2(\R^n)$，算出平移高斯变换得
+\[
+ I_\lambda(x) = (4\pi\lambda^2)^{-n/2}\int_{\R^n} e^{-|x-y|^2/(4\lambda^2)}f(y)\,dy
+              = \int_{\R^n}\pi^{-n/2}e^{-|z|^2}f(x+2\lambda z)\,dz.
+\]
+减去 $f(x)$ 并套用积分形式的 Minkowski 不等式（可理解为有限加权和三角不等式的极限）：
+\[
+ \|I_\lambda - f\|_2
+ \le \int_{\R^n}\pi^{-n/2}e^{-|z|^2}\|f(\cdot+2\lambda z)-f\|_2\,dz \longrightarrow 0
+ \qquad (\lambda\downarrow 0).
+\]
+（其中对固定 $z$ 的平移连续性可先用 $v\in C_c(\R^n)$ 在 $L^2$ 逼近 $f$，利用 $v$ 的一致连续性与紧支性以及平移保 $L^2$ 范数证得；外层由 $2\|f\|_2\pi^{-n/2}e^{-|z|^2}$ 控制。）从 $L^2$ 收敛列中抽出一列沿 $\lambda_j\downarrow 0$ 几乎处处趋于 $f$ 的子列，与处处极限 $h$ 对照，便证得 $h=f$ 几乎处处。
+
+\textbf{路线二（利用完备性）：}既然已经证明了对任意 Schwartz 函数均有先验估计 $\|g\|_{C_0^k}\le C_{n,s,k}\|g\|_{H^s}$，何不直接借用 $C_0^k$ 的完备性？取逼近列 $f_j\in\Schw(\R^n)$ 使 $\|f_j-f\|_{H^s}\to 0$。代入先验估计得
+\[
+ \|f_j - f_m\|_{C_0^k} \le C_{n,s,k}\|f_j - f_m\|_{H^s} \longrightarrow 0.
+\]
+于是 $(f_j)$ 在 Banach 空间 $C_0^k(\R^n)$ 中也是 Cauchy 列，存在唯一极限 $\widetilde{h}\in C_0^k(\R^n)$；同时 $(f_j)$ 在 $L^2$ 中收敛到 $f$，抽取几乎处处收敛子列即知 $\widetilde{h}=f$ 几乎处处！
+\end{proof}
+
+由该定理立即得到一条推论：若 $f\in\bigcap_{s\in\R} H^s(\R^n)$，则对每个整数 $k$ 选 $s>n/2+k$，这一族唯一的 $C_0^k$ 代表彼此重合，于是 $f$ 必有 $C^\infty(\R^n)$ 代表。这条推论比较了两种导数信息：$s$ 度量 $L^2$ 意义的正则性；要保证每个 $H^s$ 函数有 $k$ 阶连续导数，须越过 $s>n/2+k$ 的门槛。这只是从范数推出光滑性的一条充分途径。例如常数 $1$ 处处光滑，在全空间却连 $H^0=L^2$ 都不属于。
+
+\begin{supplement}[精选例题：在临界阶 $s=n/2$ 直接造出失控的点值]
+为什么 $H^s(\R^n)$ 锁住逐点取值的门槛偏偏是严格的 $s>n/2$，连等号 $s=n/2$ 都不行？上述证明的核心是把 $\int|\widehat{f}|$ 拆成 $\langle\xi\rangle^s\widehat{f}$ 与 $\langle\xi\rangle^{-s}$ 再用 Cauchy--Schwarz。只要在越来越宽的频带上故意让 Cauchy--Schwarz 取等号，就得到一列范数受控、点值却无界的函数。
+
+对任意 $R>2$，定义归一化常数与紧支频谱函数：
+\[
+ A_R := \int_{1\le |\xi|\le R}\langle\xi\rangle^{-n}\,d\xi,
+ \qquad
+ \widehat{f}_R(\xi) := A_R^{-1/2}\langle\xi\rangle^{-n}\,\ind_{\{1\le |\xi|\le R\}}.
+\]
+每个 $\widehat{f}_R$ 紧支且有界，乘以任意次数的 $\xi$ 仍绝对可积，因此它的逆变换 $f_R$ 是货真价实的 $C^\infty(\R^n)$ 光滑函数。直接检验范数与原点取值：
+\[
+ \|f_R\|_{H^{n/2}}^2
+ = \int_{1\le|\xi|\le R}\langle\xi\rangle^{n}\cdot A_R^{-1}\langle\xi\rangle^{-2n}\,d\xi = 1,
+ \qquad
+ f_R(0) = (2\pi)^{-n/2} A_R^{1/2}.
+\]
+在 $r=|\xi|\ge 1$ 上，球坐标被积量 $r^{n-1}(1+r^2)^{-n/2}$ 上下均与 $1/r$ 同阶，于是 $A_R\asymp\log R\to+\infty$。因此光滑函数列 $f_R$ 具有恒为单位 $1$ 的临界范数 $\|f_R\|_{H^{n/2}}=1$，原点点值却按 $\sqrt{\log R}\to\infty$ 彻底失控。
+
+回望上回的点质量判据，这个结论也可以从对偶定理读出：点值泛函 $f\mapsto f(0)$ 正是 Dirac 分布 $\delta_0$ 的作用；要使它成为 $H^s(\R^n)$ 上的有界线性泛函，等价于 $\delta_0\in (H^s)^*=H^{-s}$，即 $-s<-n/2$，也就是同一道铁门槛 $s>n/2$。
+\end{supplement}
+
+\begin{supplement}[回扣前文：用 Sobolev 嵌入兑现三维波逐点控制与热核瞬时平滑]
+第七回末曾抛出悬念：三维球面聚焦打破了纯粹的 $L^\infty$ 估计，怎样用积分范数衡量导数并重新锁住波的逐点振幅？现在手握定理 \ref{thm:ch14-sob-emb}，只需几行频域计算便能彻底闭环：
+\begin{itemize}
+ \item \textbf{三维自由波的逐点振幅控制}：对 $u_{tt}-a^2\Delta u=0$（初值 $g,h$），回顾第六回频域公式 $\widehat u(t,\xi)=\cos(at|\xi|)\widehat g(\xi)+\frac{\sin(at|\xi|)}{a|\xi|}\widehat h(\xi)$。利用 $|\cos(at|\xi|)|\le 1$ 及 $\left|\frac{\sin(at|\xi|)}{a|\xi|}\right|\le\min\!\left(t,\frac{1}{a|\xi|}\right)\le C_a(1+t)\langle\xi\rangle^{-1}$，对任意 $s\ge 1$ 立刻得到高阶能量界
+ \[
+  \|u(t)\|_{H^s} \le \|g\|_{H^s} + C_a(1+t)\|h\|_{H^{s-1}}.
+ \]
+ 套用 Sobolev 嵌入定理，只要取 $s>n/2$——在三维空间取整数 $s=2>3/2$——立即获得全局逐点振幅界：
+ \[
+  \|u(t)\|_\infty \le C\bigl(\|g\|_{H^2(\R^3)} + (1+t)\|h\|_{H^1(\R^3)}\bigr).
+ \]
+ 正是把初位移从 $L^\infty$ 提升到控制二阶 $L^2$ 导数的 $H^2(\R^3)$，才彻底锁死了球面聚焦！
+ \item \textbf{热方程的瞬时无穷平滑}：对照全空间热半群 $\widehat{S_t g}(\xi)=e^{-a^2 t|\xi|^2}\widehat g(\xi)$。对任意 $t>0$ 与任意大的 $s>0$，由 $\sup_{\xi\in\R^n}\langle\xi\rangle^s e^{-a^2 t|\xi|^2}\le C_{a,s}(1+t^{-s/2})$，立得 $\|S_t g\|_{H^s}\le C_{a,s}(1+t^{-s/2})\|g\|_2$。因此即便初温仅在 $L^2(\R^n)$ 中，只要 $t>0$ 就自动落入 $\bigcap_{s>0}H^s(\R^n)$，经 Sobolev 嵌入瞬间变为 $C^\infty(\R^n)$ 光滑函数。
+\end{itemize}
+\end{supplement}
+
+\begin{furtherreading}
+L.\ C.\ Evans, \textit{Partial Differential Equations}（第二版，2010），§5.6.1（印刷第 276 页起，Gagliardo--Nirenberg--Sobolev 不等式）及 §5.6.2（第 280 页起，Morrey 不等式）；§5.6.3（第 284 页起）汇总一般整数阶嵌入。可用这些物理空间方法对照本章的全空间频域证明。
+\end{furtherreading}
+
+\section{当 \texorpdfstring{$s>n/2$}{s>n/2} 时的 Sobolev 代数性质}
+
+一旦回到第一回的非线性方程（如 Burgers 项 $uu_x$、流体对流项 $(v\cdot\nabla)v$ 或非线性势 $u^3$），能量估计与 Picard 迭代能否在同一个函数空间内闭合，首先取决于“两个函数的逐点乘积是否仍留在这个空间里”。在一般的 $L^2$ 空间里，两函数之积只落在 $L^1$ 中，未必仍属 $L^2$。当 $s>n/2$ 时，上节的嵌入已经给出 $f,g\in L^\infty$，从而 $fg\in L^2$。但是否能把全部 $s$ 阶正则性都保留下来，使 $H^s(\R^n)$ 成为一个\textbf{代数（algebra）}？这不仅要求乘积对空间封闭，还需要相应的范数乘法不等式。
+
+\begin{courseboard}
+\begin{theorem}[Sobolev 代数性质]
+设 $s > \dfrac{n}{2}$。则对任意 $f,g\in H^s(\R^n)$，逐点乘积 $fg\in H^s(\R^n)$，且存在常数 $C_{n,s}$ 使得
+\[
+ \|fg\|_{H^s} \le C_{n,s}\|f\|_{H^s}\|g\|_{H^s}.
+\]
+\end{theorem}
+\end{courseboard}
+
+\begin{classroomqa}[乘法型权不等式为何明明正确却派不上用场？]
+证明的核心藏在乘积的傅里叶卷积公式 $\widehat{fg}(\xi)=(2\pi)^{-n/2}\int\widehat{f}(\xi-\eta)\widehat{g}(\eta)\,d\eta$ 里：总频率 $\xi$ 被分摊给 $\xi-\eta$ 与 $\eta$ 两个因子，关键是如何把权 $\langle\xi\rangle^s$ 合理地分配到两者身上。对一切实数 $r\in\R$ 都严格成立的经典 Peetre 权不等式：
+\[
+ \langle\xi\rangle^r \le 2^{|r|/2}\langle\xi-\eta\rangle^{|r|}\langle\eta\rangle^r
+\]
+（当 $r\ge 0$ 时由 $1+|\xi|^2\le 2(1+|\xi-\eta|^2)(1+|\eta|^2)$ 取 $r/2$ 次方即得；当 $r<0$ 时对 $-r$ 交换 $\xi,\eta$ 移项即得）。这条千真万确的不等式能用来证代数性质吗？
+
+\textbf{答案是不能。} 因为如果拿它来拆 $\langle\xi\rangle^s$，会让 $\widehat{f}(\xi-\eta)$ 和 $\widehat{g}(\eta)$ \textbf{同时}各自背上一个 $s$ 阶权：我们只知道这两个带权因子分别属于 $L^2$，而两个 $L^2$ 函数作卷积只能保证结果属于 $L^\infty$，根本得不到我们需要的 $L^2$ 范数。为了动用 Young 卷积不等式 $L^2 * L^1 \to L^2$，必须每次只把 $s$ 阶权交给\emph{其中一个}因子，把另一个因子完整地留成不带权的 $\widehat{g}$ 或 $\widehat{f}$（靠 $s>n/2$ 放进 $L^1$）。
+\end{classroomqa}
+
+\begin{proof}
+放弃乘法型拆分，改用\textbf{加法型权拆分}：由三角不等式 $\langle\xi\rangle\le\langle\xi-\eta\rangle+\langle\eta\rangle$ 及 $(A+B)^s\le 2^{\max(s-1,0)}(A^s+B^s)$（$A,B\ge 0,\,s>0$；或干脆用 $A+B\le 2\max(A,B)$），得
+\[
+ \langle\xi\rangle^s \le C_s\bigl(\langle\xi-\eta\rangle^s + \langle\eta\rangle^s\bigr).
+\]
+先对 $f,g\in\Schw(\R^n)$ 估计：把 $\langle\xi\rangle^s|\widehat{fg}(\xi)|$ 按右端拆成两个卷积，
+\[
+ \langle\xi\rangle^s|\widehat{fg}(\xi)|
+ \le \widetilde{C}_s\Bigl(\bigl(|\langle\cdot\rangle^s\widehat{f}|*|\widehat{g}|\bigr)(\xi)
+      + \bigl(|\widehat{f}|*|\langle\cdot\rangle^s\widehat{g}|\bigr)(\xi)\Bigr).
+\]
+对第一项应用积分 Minkowski 不等式（即 Young 不等式 $L^2 * L^1\to L^2$）：
+\[
+ \bigl\||\langle\cdot\rangle^s\widehat{f}|*|\widehat{g}|\bigr\|_2
+ \le \int |\widehat{g}(\eta)|\,\|\langle\cdot-\eta\rangle^s\widehat{f}(\cdot-\eta)\|_2\,d\eta
+ = \|f\|_{H^s}\|\widehat{g}\|_1.
+\]
+第二项作换元 $\tilde\eta=\xi-\eta$ 交换两个函数的角色，完全对称地给出 $\|\widehat{f}\|_1\|g\|_{H^s}$。再代入定理 \ref{thm:ch14-sob-emb}（1）在 $k=0$ 时的频域 $L^1$ 控制 $\|\widehat{g}\|_1\le C\|g\|_{H^s}$ 与 $\|\widehat{f}\|_1\le C\|f\|_{H^s}$，便得
+\begin{align*}
+ \|fg\|_{H^s}
+ &\le \widetilde{C}_s\bigl(\|f\|_{H^s}\|\widehat{g}\|_1 + \|\widehat{f}\|_1\|g\|_{H^s}\bigr) \\
+ &\le C_{n,s}\|f\|_{H^s}\|g\|_{H^s}.
+\end{align*}
+对一般 $f,g\in H^s(\R^n)$，取 $f_j,g_j\in\Schw(\R^n)$ 分别在 $H^s$ 中逼近 $f,g$。利用 $f_j g_j - f_m g_m = (f_j-f_m)g_j + f_m(g_j-g_m)$ 可知 $(f_j g_j)$ 在 $H^s$ 中是 Cauchy 列；同时由嵌入定理 $f_j\to f, g_j\to g$ 一致收敛且在 $L^2$ 中收敛，故 $f_j g_j$ 的极限正是逐点乘积 $fg$，且范数估计传递到极限。
+\end{proof}
+
+在非线性偏微分方程中，这条代数性质至关重要：它保证只要解处在 $H^s$（$s>n/2$）里，方程中直接出现的非线性多项式项（如 $u^2, u^3$）也属于这个空间。若方程含有导数，还须另外计算导数造成的阶数损失，再判断迭代在哪个空间闭合。
+
+\begin{supplement}[比较两个复合函数的值和梯度]
+处理多项式之外的一般光滑非线性项 $F(u)$（例如 $\sin u$、$e^u$ 或一般势能导数）时，在不动点迭代中往往不仅要估计 $F(u)$ 的范数，还要比较两个函数复合后的差 $F(u)-F(v)$ 及其导数。不妨设 $u,v$ 为实值光滑函数，$F\in C^1(\R)$。
+
+\textbf{零阶差}：在每一点 $x$ 处，沿连接 $v(x)$ 与 $u(x)$ 的线段应用微积分基本定理，即可把非线性差改写成线性因子 $(u-v)$ 乘以一个平均斜率：
+\[
+ F(u)-F(v) = (u-v)\int_0^1 F'\bigl(v+\theta(u-v)\bigr)\,d\theta.
+\]
+只要 $u,v$ 一致有界（例如取值落在同一闭区间 $[-R,R]$ 内），令 $M_1:=\sup_{|t|\le R}|F'(t)|$，立刻得到 $L^2$ 稳定界
+\[
+ \|F(u)-F(v)\|_2 \le M_1\|u-v\|_2.
+\]
+
+\textbf{一阶梯度差}：若进一步比较梯度，按链式法则求导后插入中间项 $F'(u)\nabla v$，拆成“导数之差”与“系数之差”两块：
+\[
+ \nabla F(u)-\nabla F(v)
+ = F'(u)(\nabla u-\nabla v) + \bigl(F'(u)-F'(v)\bigr)\nabla v.
+\]
+第一项仍由 $M_1\|\nabla u-\nabla v\|_2$ 直接控制；第二项则暴露出高阶差估计的真正难点——系数 $F'(u)-F'(v)$ 随 $u,v$ 的取值逐点变化。若 $F\in C^2(\R)$ 且 $M_2:=\sup_{|t|\le R}|F''(t)|$，再次用线段积分给出 $|F'(u)-F'(v)|\le M_2|u-v|$，从而
+\[
+ \bigl\|\bigl(F'(u)-F'(v)\bigr)\nabla v\bigr\|_2
+ \le M_2\|u-v\|_\infty\|\nabla v\|_2.
+\]
+在 $n\ge 2$ 时，$H^1$ 范数本身不能控制 $\|u-v\|_\infty$。若另知 $u,v\in H^s(\R^n)$，$s>n/2$ 且 $s\ge 1$，则由嵌入定理与上式，在任一固定的 $H^s$ 有界球内得到 $\|F(u)-F(v)\|_{H^1}\le C\|u-v\|_{H^s}$。左端只涉及一阶导数；要控制左端的完整 $H^s$ 范数，还需相应的高阶或分数阶估计。此外在全空间单独讨论 $F(u)$ 时，常取 $F(0)=0$，或改估 $F(u)-F(0)$，以避免非零常数项破坏平方可积性。
+\end{supplement}
+
+\section{分频截断与最优 Hölder 连续模}
+
+整数阶嵌入说，跨过 $n/2+k$ 就赢得 $k$ 阶连续导数。如果在跨过 $n/2+k$ 之后、抵达下一道整数门槛 $n/2+k+1$ 之前，还多出一小段分数阶正则性 $\alpha\in(0,1)$，它会在物理空间里呈现为什么？如果一个函数不够一次可微，能否说它是“$1/2$ 次可微”？定量刻画两点差商的 \textbf{Hölder 空间 $C^{0,\alpha}$} 几乎就可以直观想象成“$\alpha$ 次可微”！
+
+对 $0<\alpha<1$，称有界连续函数 $f$ 属于 Hölder 空间 $C^{0,\alpha}(\R^n)$，若其半范数
+\[
+ [f]_\alpha := \sup_{x\in\R^n,\,y\ne 0}\frac{|f(x+y)-f(x)|}{|y|^\alpha} < \infty.
+\]
+当 $\alpha=1$ 时，这一条件变为 \textbf{Lipschitz 连续}，它允许函数存在“尖角”而未必处处可微——有折角的折线即可区分 Lipschitz 与 $C^1$，下面以有界模型 $f(x)=\min(|x|,1)$ 重现这一几何图像：整条折线的 Lipschitz 常数恰为 $1$，但在原点左导数为 $-1$、右导数为 $+1$。
+
+\begin{center}
+\begin{tikzpicture}[x=1.42cm,y=1.42cm,>=Stealth,font=\small]
+ \draw[->,thin] (-2.22,0)--(2.28,0) node[right] {$x$};
+ \draw[->,thin] (0,-.16)--(0,1.42) node[above] {$f(x)$};
+ \draw[densely dotted,pdelight] (-1,0)--(-1,1) (1,0)--(1,1);
+ \draw[pdeink,very thick,line join=round] (-2.12,1)--(-1,1)--(0,0)--(1,1)--(2.12,1);
+ \foreach \t in {-1,1}{\draw (\t,.035)--(\t,-.035) node[below] {$\t$};}
+ \draw (-.035,1)--(.035,1) node[right] {$1$};
+ \node[below left] at (0,0) {$0$};
+\end{tikzpicture}
+\end{center}
+
+相应地，本文采用全空间有界 Hölder 范数
+\[
+ \|f\|_{C^{k,\alpha}}=\max_{|\beta|\le k}\|D^\beta f\|_\infty
+             +\max_{|\beta|=k}[D^\beta f]_\alpha .
+\]
+$C^{k,\alpha}(\R^n)$ 由这个范数有限的 $C^k$ 函数组成。例如常数 $1$ 属于此空间。前一节的定理还保证，从 $H^s$ 得到的代表及其各阶导数（至 $k$ 阶）在无穷远处趋于零；这是嵌入给出的附加结论。
+
+\begin{courseboard}
+\begin{theorem}[Sobolev--Hölder 嵌入定理]
+设 $k\ge 0$ 为整数，$0<\alpha<1$，且 $s = \dfrac{n}{2} + k + \alpha$。则每个 $f\in H^s(\R^n)$ 都有唯一的 $C^{k,\alpha}(\R^n)$ 代表，并且
+\[
+ \|f\|_{C^{k,\alpha}} \le C_{n,k,\alpha}\|f\|_{H^s}.
+\]
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+由于微分算子 $D^\beta:H^s\to H^{s-k}$ 对 $|\beta|=k$ 有界，只需证 $k=0$（即 $s=\frac{n}{2}+\alpha$）的情形。当 $|y|>1/2$ 时，直接用第一步嵌入界：$|f(x+y)-f(x)|/|y|^\alpha \le 2^{1+\alpha}\|f\|_\infty \le C\|f\|_{H^s}$。
+
+核心在于小增量 $0<r:=|y|\le 1/2$。由定理 \ref{thm:ch14-sob-emb}，连续代表 $f$ 等于其绝对收敛的逆傅里叶变换（亦可先对 $f\in\Schw(\R^n)$ 证此估计，再凭 $C^{k,\alpha}$ 完备性传递给极限）。在逆变换公式中将 $f(x+y)$ 与 $f(x)$ 相减，空间平移化为相位因子 $e^{iy\cdot\xi}-1$；再应用 Cauchy--Schwarz 不等式，得
+\[
+ |f(x+y)-f(x)|
+ \le (2\pi)^{-n/2}\|f\|_{H^s}\,J(y)^{1/2},
+ \qquad
+ J(y) := \int_{\R^n}\langle\xi\rangle^{-2s}|e^{iy\cdot\xi}-1|^2\,d\xi.
+\]
+如何估计 $J(y)$？将积分按频率分段：频率不同，有效的估计也会改变；常数可以依赖维数与指数，但要对增量和函数一致。这里正是经典的高低频分界：
+\begin{itemize}
+ \item 若处处粗暴地用 $|e^{i\theta}-1|\le 2$，就把小增量 $|y|$ 丢光了；
+ \item 若处处用 $|e^{i\theta}-1|\le|\theta|$，积分在高频端又会发散；
+ \item 哪怕试着处处套插值 $|e^{i\theta}-1|\le C|\theta|^\alpha$，因为恰好卡在临界幂次，积分仍会在全域出现对数发散。
+\end{itemize}
+两种朴素上界 $|e^{i\theta}-1|^2=4\sin^2(\theta/2)\le\min(4,\theta^2)$ 恰好在 $|\theta|\approx 1$（故选径向分界 $|\xi|=r^{-1}$ 来控制所有方向）处交换优劣！因此在半径 $|\xi|=r^{-1}$ 处一刀切开（记 $2s=n+2\alpha$）：
+\begin{align*}
+ J_{|\xi|\le r^{-1}}
+ &\le \int_{|\xi|\le 1} r^2|\xi|^2\,d\xi
+      + \int_{1<|\xi|\le r^{-1}} |\xi|^{-n-2\alpha} r^2|\xi|^2\,d\xi \\
+ &\le C r^2 + C r^2\int_1^{1/r} t^{1-2\alpha}\,dt
+  \le C_\alpha\bigl(r^2 + r^{2\alpha}\bigr), \\
+ J_{|\xi|> r^{-1}}
+ &\le 4\int_{|\xi|>r^{-1}} |\xi|^{-n-2\alpha}\,d\xi
+  = C\int_{1/r}^\infty t^{-1-2\alpha}\,dt
+  = C'_\alpha r^{2\alpha}.
+\end{align*}
+因为 $r<1$ 且 $0<\alpha<1$，有 $r^2\le r^{2\alpha}$。两段合并得 $J(y)\le \widetilde{C}_\alpha r^{2\alpha}$，开方即精准夺回 $|f(x+y)-f(x)|\le C\|f\|_{H^s}|y|^\alpha$。
+\end{proof}
+
+\section{Lipschitz 端点的双对数反例与四大方程自然范数总览}
+
+为什么上面的 Hölder 嵌入定理只敢写 $0<\alpha<1$，把端点 $\alpha=1$ 排除在外？往刚才的中频积分里硬代 $\alpha=1$ 马上看出端倪：
+\[
+ r^2\int_1^{1/r} t^{1-2\cdot 1}\,dt = r^2\log\frac{1}{r},
+\]
+连同低频 $|\xi|\le 1$ 与高频 $|\xi|>1/r$ 贡献的 $O(r^2)$ 合并得 $J(y)\le C r^2\bigl(1+\log(1/r)\bigr)$。开方之后得到的是\textbf{对数型连续模} $C r\sqrt{1+\log(1/r)}$，比 Lipschitz 所需的 $Cr$ 多出一个缓慢发散的对数因子。
+
+\begin{supplement}[平方根对数是统一估计的最佳量级吗？]
+取 $s=n/2+1$、$y=re$，其中 $e$ 是单位向量、$0<r<1/2$。将 $f\mapsto f(re)-f(0)$ 视作 $H^s$ 上的线性泛函。对其傅里叶积分用 Cauchy--Schwarz，取 $\widehat f(\xi)$ 正比于 $\langle\xi\rangle^{-2s}\overline{(e^{ir e\cdot\xi}-1)}$ 即可达等号。所以该泛函范数恰为 $(2\pi)^{-n/2}J(re)^{1/2}$。在锥形频带 $1\le |\xi|\le1/r$、$|e\cdot\xi|\ge |\xi|/2$ 上，$|re\cdot\xi|\le1$，从而 $|e^{ir e\cdot\xi}-1|\ge c r|\xi|$。这一组方向占有固定比例，球坐标给出
+\[
+ J(re)\ge c_n r^2\int_1^{1/r}\frac{dt}{t}=c_n r^2\log(1/r).
+\]
+与上界合看，平方根对数的确是整个 $H^{n/2+1}$ 单位球上的最佳量级。这里的取等函数可以随 $r$ 改变；下面的例子进一步用一个固定函数展示 Lipschitz 性失效。
+\end{supplement}
+
+当然，证明方法碰壁并不自动等于定理为假——必须构造货真价实的反例，证明临界空间 $H^{n/2+1}(\R^n)$ 中确实住着非 Lipschitz 函数。在一维 $n=1$（临界空间 $H^{3/2}(\R)$）给出了原点附近的双对数轮廓：取光滑紧支截断 $\chi\in C_c^\infty((-1/2,1/2))$ 使 $\chi\equiv 1$ 于原点邻域，令
+\[
+ f(x) := \begin{cases}
+  \chi(x)\,x\log\log(e/|x|), & 0<|x|<1/2, \\
+  0, & x=0 \text{ 或 } |x|\ge 1/2.
+ \end{cases}
+\]
+在原点附近，差商 $|f(x)-f(0)|/|x|=\log\log(e/|x|)\to+\infty$（$x\to 0$），因此 $f$ \textbf{不是} Lipschitz 连续的；须验证这个具体函数确实属于分数阶临界空间 $H^{3/2}(\R)$。
+
+\begin{supplement}[完整验证：双对数函数确实属于临界空间 $H^{3/2}(\R)$]
+因 $f\in L^2(\R)$ 且频域权满足 $\langle\xi\rangle^3\asymp 1+|\xi|^2\langle\xi\rangle$，要证 $f\in H^{3/2}(\R)$，只需证明它的弱导数 $h:=f'$ 属于 $H^{1/2}(\R)$。记 $L(r):=\log(e/r)$，取充分小的 $\delta>0$ 使 $\chi\equiv 1$ 在 $(-2\delta,2\delta)$ 上成立，则在 $0<|x|<2\delta$ 上逐点求导得
+\[
+ h(x) = \log L(|x|) - \frac{1}{L(|x|)}.
+\]
+该函数局部平方可积；在 $(-\infty,-\varepsilon)\cup(\varepsilon,\infty)$ 上分段积分并令 $\varepsilon\downarrow 0$，由于 $f(0)=0$ 连续无跳变，不会冒出 Dirac 点质量，故 $h$ 确为 $f$ 的弱导数且 $h\in L^2(\R)$。
+
+如何从物理空间直接检验 $h\in H^{1/2}(\R)$？利用 \textbf{Gagliardo 双重积分半范数}：对任意 $h\in L^2(\R)$，先对平移差 $h(\cdot+t)-h$ 用 Plancherel，再用 Tonelli 换序并作换元 $u=t\xi$，由 $\int_\R |e^{it\xi}-1|^2 t^{-2}\,dt = C|\xi|$（$0<C<\infty$），立得精确恒等式
+\[
+ \iint_{\R\times\R}\frac{|h(x)-h(y)|^2}{|x-y|^2}\,dx\,dy
+ = C\int_\R |\xi|\,|\widehat{h}(\xi)|^2\,d\xi.
+\]
+因此只需检验左侧双重积分有限！把 $\R\times\R$ 拆作三块：
+\begin{enumerate}
+ \item \textbf{远离对角线 $|x-y|\ge\delta/2$}：由 $|h(x)-h(y)|^2\le 2(|h(x)|^2+|h(y)|^2)$ 及 $\int_{|t|\ge\delta/2}t^{-2}\,dt<\infty$，立被常数倍 $\|h\|_2^2$ 控制。
+ \item \textbf{靠近对角线 $|x-y|<\delta/2$ 且至少一点在 $(-\delta,\delta)$ 外}：此时两点均远离原点（落在 $|x|\ge\delta/2$ 上），而 $h$ 在该区域光滑紧支，故 $|h(x)-h(y)|\le M|x-y|$，被积函数有界且积分区域有界，故该块积分有限。
+ \item \textbf{核心奇异块 $x,y\in(-\delta,\delta)$}：因为 $h$ 在原点附近为偶函数，当 $x,y$ 异号时 $|x-y|\ge||x|-|y||$，分子不变而分母更大，所以只需估计同号且 $0<y<x<\delta$ 的部分！令比值 $z:=y/x\in(0,1)$，则 $L(y)=L(x)+\log(1/z)$。利用 $\log(1+t)\le t$（$t\ge 0$）与 $L(x)\ge 1$：
+ \[
+  \bigl|\log L(y) - \log L(x)\bigr|
+  = \log\!\left(1+\frac{\log(1/z)}{L(x)}\right)
+  \le \frac{\log(1/z)}{L(x)},
+ \]
+ 而另一项 $\left|\frac{1}{L(x)}-\frac{1}{L(y)}\right|=\frac{\log(1/z)}{L(x)L(y)}\le\frac{\log(1/z)}{L(x)}$，合并得 $|h(x)-h(y)|\le \frac{2\log(1/z)}{L(x)}$。作换元 $y=xz$（$dy=x\,dz$），双重积分干净地分离成两个一元积分之积：
+ \[
+  \iint_{0<y<x<\delta}\frac{|h(x)-h(y)|^2}{(x-y)^2}\,dx\,dy
+  \le 4\left(\int_0^\delta\frac{dx}{x\,L(x)^2}\right)
+       \left(\int_0^1\frac{\log^2(1/z)}{(1-z)^2}\,dz\right).
+ \]
+ 第一项作换元 $u=L(x)=\log(e/x)$ 化为 $\int_{L(\delta)}^\infty u^{-2}\,du = 1/L(\delta) < \infty$；第二项在 $z\to 1^-$ 时 $\frac{\log(1/z)}{1-z}\to 1$ 有界，在 $z\to 0^+$ 时 $\log^2(1/z)$ 可积，故亦有限！
+\end{enumerate}
+综上，$f\in H^{3/2}(\R)\setminus\Lip(\R)$，这个固定函数已经排除了端点处的 Lipschitz 嵌入；上面的频带估计还给出了整个单位球的最佳连续模。
+\end{supplement}
+
+\begin{supplement}[四个经典方程的频域表示与自然范数]
+同一个频率分量在热流中衰减，在波动中振荡。把这两种演化同输运、位势的估计放在一起，可以看出各自适合用什么范数控制解。
+\begin{center}
+\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.55cm}>{\raggedright\arraybackslash}p{2.25cm}>{\raggedright\arraybackslash}p{1.95cm}>{\raggedright\arraybackslash}p{2.05cm}>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{2.15cm}@{}}
+\toprule
+方程类型 & 频域 / 传播机制 & 传播速度 & 正则化效应 & 时间可逆性 & 天然控制范数 \\
+\midrule
+输运方程（一阶） & $e^{-i(b\cdot\xi)t}$ 刚性平移 & 有限（速度 $|b|$） & 无（保持初值尖角） & 可逆 & $L^\infty$ 与 $L^p$（拟线性需弱解） \\
+\addlinespace
+位势方程（椭圆） & $|\xi|^2\widehat u=\widehat f$（定常平衡） & 全域瞬时耦合 & 调和解内部实解析；有源时依赖 $f$ & 无时间变量 & $L^\infty$（极值）与 $H_0^1$（能量） \\
+\addlinespace
+热方程（抛物） & $e^{-a^2|\xi|^2 t}$ 指数抑高频 & 无限（高斯尾） & 齐次解 $t>0$ 瞬时 $C^\infty$ & 不可逆（反向失稳） & $L^\infty$（极值）与 $L^2/H^1$（耗散） \\
+\addlinespace
+波动方程（双曲） & $\cos(at|\xi|)$ 与 $\frac{\sin(at|\xi|)}{a|\xi|}$ 振荡 & 有限（至多 $a$；奇维 $n\ge3$ 无后效） & 无磨光，高维逐点有聚焦 & 可逆（能量守恒） & $H^s$ 能量（$s>n/2$ 经嵌入控 $L^\infty$） \\
+\bottomrule
+\end{tabular}
+\end{center}
+从“各凭技巧凑显式核”到“以能量不等式与 Sobolev 空间 $H^s$ 统一刻画正则性、点值与非线性乘积”，正是经典偏微分方程迈向现代分析的根本转折。接下来一章将把这套频域工具继续推向研究弱解与边值问题的三块关键拼图：从有界近似解中提取强收敛子列的紧嵌入、在零测边界上定义边值的迹定理，以及把区域内函数平滑跨过边界的延拓构造。
+\end{supplement}
+
+\fi
+
+\BookReview{
+\ReviewSection{整数阶 Sobolev 嵌入与临界阶反例}
+\begin{courserecap}[整数阶 Sobolev 嵌入]
+当 $s>n/2+k$ 时，$H^s(\R^n)\hookrightarrow C_0^k(\R^n)$（唯一连续代表，其中 $C_0^k$ 指直到 $k$ 阶导数连续且在无穷远趋零）。
+\end{courserecap}
+核心是用 Cauchy--Schwarz 把 $\|\xi^\beta\widehat{f}\|_1$ 控为 $\|f\|_{H^s}\bigl(\int|\xi|^{2|\beta|}\langle\xi\rangle^{-2s}\bigr)^{1/2}$；认出连续代表可用高斯正则化双极限，也可用 Schwartz 列在 $C_0^k$ 中的完备性。临界阶 $s=n/2$ 失败（$\widehat{f}_R\propto\langle\xi\rangle^{-n}\ind_{1\le|\xi|\le R}$ 给出 $\|f_R\|_{H^{n/2}}=1$ 而 $f_R(0)\asymp\sqrt{\log R}$）。应用于波方程，三维中 $s=2>3/2$ 立刻用 $H^2\times H^1$ 初值锁住 $\|u(t)\|_\infty$。
+\ReviewSection{Sobolev 代数、Hölder 嵌入与 Lipschitz 端点例外}
+\begin{itemize}
+ \item \textbf{Sobolev 代数性质}：当 $s>n/2$ 时，$\|fg\|_{H^s}\le C\|f\|_{H^s}\|g\|_{H^s}$。关键在于用\textbf{加法拆分} $\langle\xi\rangle^s\le C_s(\langle\xi-\eta\rangle^s+\langle\eta\rangle^s)$（而非把两个因子都拖进 $L^2$ 的乘法拆分）配合 Young 卷积 $L^2*L^1\to L^2$ 与 $\|\widehat{g}\|_1\le C\|g\|_{H^s}$。
+ \item \textbf{复合函数的差}：对光滑 $u,v$，沿 $v$ 到 $u$ 的线段积分可估 $F(u)-F(v)$；比较一阶梯度时拆成 $F'(u)(\nabla u-\nabla v)+(F'(u)-F'(v))\nabla v$。在 $u,v$ 的值域所在区间取 $M_2=\sup|F''|$。当 $F\in C^2$、$s>n/2$ 且 $s\ge1$，第二项由 $M_2\|u-v\|_\infty\|\nabla v\|_2$ 控制，给出 $H^s$ 有界球上的 $H^s$ 到 $H^1$ 差估计。
+ \item \textbf{Hölder 嵌入与分频技巧}：当 $s=n/2+k+\alpha$（$0<\alpha<1$）时，$H^s(\R^n)\hookrightarrow C^{k,\alpha}(\R^n)$。在 $|\xi|=|y|^{-1}$ 处切分频率，低频用 $|e^{iy\cdot\xi}-1|\le|y||\xi|$、高频用 $2$，两边均给 $O(|y|^{2\alpha})$。
+ \item \textbf{Lipschitz 端点例外}：$\alpha=1$ 时中频积分出现 $\log(1/|y|)$ 亏损；一维紧支双对数函数 $\chi(x)x\log\log(e/|x|)$ 经 Gagliardo 半范数验证确属 $H^{3/2}(\R)$，但差商 $|f(x)-f(0)|/|x|$ 在原点附近无界。此例说明固定函数也可能失去 Lipschitz 性；对整个单位球，最佳连续模的量级为 $r\sqrt{\log(1/r)}$（$r\downarrow0$）。
+\end{itemize}
+}

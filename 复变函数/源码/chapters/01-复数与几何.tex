@@ -1,0 +1,351 @@
+\chapter{创虚数复域开新境\quad 演旋转乘积显几何}\label{ch:01}
+
+\ifreviewonly\else
+
+\begin{coursemotivation}
+话说平面 $\R^2$ 上的实数对 $(x,y)$，若仅改写为符号 $z=x+iy$，尚不足以开宗立派、独成一学。真正改变一切的，是在平面上引入了一种兼具代数封闭性与几何刚性的乘法：复数加法只是向量平移，而复数乘法却能使整个平面同步地旋转与等比伸缩。从这一个规定 $i^2=-1$ 出发，为什么复可微函数的两个实分量会受到极其严苛的偏微分约束？复分析怎样把古典微积分与当代的复动力系统、双曲几何和数论连成一片？有序实数对给出复数域的构造，共轭、极坐标与广义圆方程则把复代数与平面几何联系起来。
+\end{coursemotivation}
+
+\section{复分析的两个视角与现代数学版图}
+
+单复变函数研究以一个复数为自变量的函数。若把输入写作 $z=x+iy$，把输出写作 $w=u+iv$，一个复函数在形式上无非是平面之间的映射
+\[
+  (x,y)\longmapsto \bigl(u(x,y),\,v(x,y)\bigr).
+\]
+那么，是什么把“复分析”与一般的二元实微积分彻底区分开来？历史上，不同学派沿着三条不同的切入点发展出这门学科，并在日后的学科“经典化”（canonicalization，即把散落的新发现凝练为共同认可的标准教科书体系）过程中汇聚成同一座大厦：一种从\textbf{微分方程}切入，要求函数复可微，其两个实分量立即满足著名的 \textbf{Cauchy--Riemann 方程}
+\[
+  u_x=v_y,\qquad u_y=-v_x,
+\]
+用两条简洁的偏微分关系锁死了四个一阶偏导数；另一种从\textbf{幂级数}切入（Weierstrass 观点），关心函数能否在定义域内每一点附近展开为收敛的复幂级数；第三种则从\textbf{曲线积分}切入（Cauchy 观点），用 Cauchy 积分公式把上述两种定义紧密打通，证明它们完全等价。借用微分动力系统学家 Charles Pugh 的一个生动比喻：若把整个数学比作一片芦苇荡、把形形色色的微分方程看作其中一株株芦苇，那么复分析正是从 Cauchy--Riemann 方程这一株芦苇上生长出来的最茁壮、最精致的世界——这也解释了为何复分析的方法能不断移植到偏微分方程领域去。
+
+\begin{coursemotivation}
+实分析与复分析的差异体现在所研究函数的正则性上：实分析面对的对象普遍粗糙，反例遍地开花；而在复分析中，维数从一维升到平面二维后，全纯刚性反而催生出一个极其完美精致的理论，反例远比实分析稀少，其核心魅力与挑战恰在于“用分析的精密工具去研究几何”。下面先从高处鸟瞰复分析在现代数学中的位置与向外延展的几条大道（\textbf{初读本节时只需建立全景印象，不必背诵前沿术语，后文各章将从零开始逐一搭建起全部基础}）：
+\end{coursemotivation}
+
+\begin{center}
+\begin{tikzpicture}[
+  scale=0.90, every node/.style={transform shape},
+  hub/.style={draw=accentblue, thick, rounded corners=4pt, fill=accentblue!10, align=center, font=\small\bfseries, inner sep=6pt},
+  fld/.style={draw=black!60, rounded corners=3pt, fill=white, align=center, font=\footnotesize, inner sep=4.5pt},
+  edge/.style={thick, black!65},
+  bridge/.style={thick, accentblue, <->, >=Stealth}
+]
+  \node[hub] (CA) at (0, 0.55) {复分析\\(Complex Analysis)};
+
+  \node[fld] (NT)  at (-4.85, 2.50) {解析数论\\(Riemann $\zeta$ 函数)};
+  \node[fld] (SCV) at (0.15, 2.65) {多复变函数论\\(SCV)};
+  \node[fld] (AG)  at (5.05, 2.65) {代数几何与\\算术动力系统};
+  \node[fld] (CP)  at (5.15, 0.90) {共形概率与随机几何\\(SLE,\ LQG)};
+  \node[fld] (TE)  at (5.15, -0.80) {Teichmüller 理论};
+  \node[fld] (CD)  at (3.55, -2.75) {复动力系统\\$P(z)/Q(z):\Chat\to\Chat$\\$z^2+c\longrightarrow\text{MLC}$};
+  \node[fld] (GG)  at (-1.65, -2.75) {几何群论\\(Kleinian 群)};
+  \node[fld] (HG)  at (-5.15, -2.20) {双曲几何\\(Poincaré 圆盘)};
+  \node[fld] (CG)  at (-5.15, 0.25) {粗几何与\\拟共形几何};
+
+  \draw[edge] (CA) -- (NT);
+  \draw[edge] (CA) -- (SCV);
+  \draw[edge] (CA) -- (CP);
+  \draw[edge] (CA) -- (TE);
+  \draw[edge] (CA) -- (CD);
+  \draw[edge] (CA) -- (GG);
+  \draw[edge] (CA) -- (HG);
+  \draw[edge] (CA) -- (CG);
+
+  \draw[edge] (SCV) -- (AG);
+  \draw[edge] (HG) -- (GG);
+  \draw[bridge] (GG.east) -- node[below=2pt, align=center, font=\scriptsize, accentblue]{Fatou / Sullivan\\字典} (CD.west);
+  \draw[dashed, accentblue!80] (TE.south) -- (CD.north east);
+  \draw[dashed, accentblue!80] (TE.south west) to[out=205, in=18] (GG.north east);
+\end{tikzpicture}
+
+{\small 复分析与当代数学核心分支的联系网络：实线示直接延展，双向箭头与虚线示跨领域类比与桥梁。}
+\end{center}
+
+为了不让图中这些分支停留在空洞的名称上，下面逐一说明每个方向究竟研究什么，以及它是单复变函数论在哪一个维度上的拓展：
+
+\paragraph{1.\enspace 复动力系统与有理函数迭代。}
+牛顿微积分研究物体的瞬时速度与加速度，而当同一个规则随着时间不断重复执行下去，便诞生了\textbf{动力系统}。在复分析中，最基本的动力系统是考察扩充复平面（黎曼球面 $\Chat=\C\cup\{\infty\}$，第\ref{ch:03}回引入）上有理函数 $f(z)=P(z)/Q(z)$ 的反复迭代 $z_0,\ z_1=f(z_0),\ z_2=f(z_1),\dots$（到第\ref{ch:11}回我们将证明，球面上全部非常数全纯自映射恰好就是有理函数）。
+
+除了这种按整数步前进的离散迭代，另一大类动力系统则随连续时间演化。比如化学催化反应中常能观察到物质浓度的周期性振荡：若将各参与物种的浓度合为一个状态向量，反应过程便对应它在相空间中的一条连续轨迹。当轨迹周期性地回到同一状态时，就形成一条\textbf{周期轨道}；若它周围某一邻域内再无其他周期轨道，这条孤立的闭轨道便称为\textbf{极限环}（limit cycle）。从实验测得的一条振荡曲线出发去刻画相空间中的闭轨道，往往需要先建立反应速率微分方程，再严格检验轨道的周期性与孤立性。
+
+一般有理函数的迭代极其复杂，研究时常先缩减到多项式，再缩减到最简单的非线性模型——二次多项式 $P_c(z)=z^2+c$（$c\in\C$ 为固定参数）：一次多项式的迭代可直接显式写出，二次多项式是第一个真正展现混沌与分形自相似的模型；而且借助一次可逆仿射换元，任意二次多项式都能标准化为 $z^2+c$。不妨先顺手检验 $P_c$ 满足 Cauchy--Riemann 方程：写 $c=\alpha+i\beta$，则 $u(x,y)=x^2-y^2+\alpha$，$v(x,y)=2xy+\beta$，立刻有 $u_x=2x=v_y$ 与 $u_y=-2y=-v_x$。
+
+\begin{supplement}[一般二次多项式的仿射标准化与 Fatou / Julia / Mandelbrot 集]
+给定任意二次多项式 $p(z)=az^2+bz+d$（$a\ne 0$），作可逆仿射变换 $w=L(z)=az+b/2$。直接展开两边可得
+\[
+  L\bigl(p(z)\bigr)=a(az^2+bz+d)+\frac{b}{2}=\left(az+\frac{b}{2}\right)^2+\left(ad+\frac{b}{2}-\frac{b^2}{4}\right)=\bigl(L(z)\bigr)^2+c,
+\]
+其中 $c=ad+b/2-b^2/4$。因此 $L\circ p=P_c\circ L$，逐次复合即得 $L\circ p^n=P_c^n\circ L$（$n\ge 1$），从而任意二次多项式的动力性质与某个 $P_c$ 完全共轭。
+
+给定有理函数 $f$ 后，整个黎曼球面自然劈成两半：如果某点附近所有初值在迭代下保持彼此贴近、行为稳定（严格而言，迭代函数族 $\{f^n\}$ 在该点某邻域相对于球面弦距离构成正规族，见第\ref{ch:14}回），该点归入 \textbf{Fatou 集}；余下那些微小扰动就会引发轨道剧烈发散的混沌边界点构成 \textbf{Julia 集}；其名称沿用 Gaston Julia 的姓氏。在二次族 $P_c(z)=z^2+c$ 中，Julia 集与 \textbf{Mandelbrot 集}分别刻画了“初值平面”与“参数平面”上的行为：固定参数 $c$ 后，轨道有界的初值构成填充 Julia 集 $K_c=\{z\in\C:(P_c^n(z))_{n\ge 0}\text{ 有界}\}$，其边界 $J_c=\partial K_c$ 即为 $P_c$ 的 Julia 集；反过来，固定临界点 $z=0$ 而让参数 $c$ 变动，轨道有界的参数集合 $M=\{c\in\C:(P_c^n(0))_{n\ge 0}\text{ 有界}\}$ 则是著名的 Mandelbrot 集。放大这些分形的局部时，常能看到近似重复的结构（容许细节变形，未必是严格的整体相似缩放）。复动力系统最著名的公开猜想之一——\textbf{MLC 猜想}（Mandelbrot set is Locally Connected）——追问的正是参数集 $M$ 是否\textbf{局部连通}（即对 $M$ 中每一点的任意小邻域，都能在其中找到包含该点的更小连通邻域；这一拓扑性质若成立，便意味着 Mandelbrot 集的拓扑结构可由纯组合模型完全刻画）。
+\end{supplement}
+
+\paragraph{2.\enspace 双曲几何、几何群论与 Sullivan 字典。}
+在平面几何之外，存在曲率恒负的非欧几何——\textbf{双曲几何}（在其中三角形内角和严格小于 $\pi$，过直线外一点可作无穷多条不相交的“平行测地线”），第\ref{ch:09}回将在单位圆盘 $\D$ 上用 Poincaré 度量亲手构造出它的标准模型。
+
+从群作用的角度看，双曲几何与复动力系统竟共享深层骨架：反复迭代单个映射 $f$ 满足 $f^{m+n}=f^m\circ f^n$，实质上是加法半群 $\N$（可逆时为整数群 $\Z$）的作用；若把单个生成元换成多个分式线性变换生成的离散对称群——即作用在黎曼球面 $\Chat$ 与三维双曲空间上的 \textbf{Kleinian 群}——便进入了\textbf{几何群论}的领地。Poincaré 与 Fatou 早年便察觉这两片领域惊人相似，而 Denis Sullivan 在二十世纪七八十年代将其发展为系统的 \textbf{Sullivan 字典}，把一侧的概念、定理乃至证明手法逐条翻译到另一侧：
+\begin{itemize}
+  \item \textbf{Sullivan 无游荡域定理：} 对次数至少为 $2$ 的有理函数，Fatou 集的每一个连通分支在反复迭代下最终都会落入周期循环，绝不会永不重复地“游荡”于彼此不同的新分支之中；其证明正是将 Kleinian 群一侧的拟共形形变技巧移植到了复动力系统。
+  \item \textbf{从长度谱到周期轨道乘子：} 在双曲几何中，紧双曲曲面上闭测地线的长度给出\textbf{长度谱}。若再按自由同伦类标记各自闭测地线代表的长度，就能区分只看一串长度时丢失的信息；按 Sullivan 字典翻译到有理函数迭代一侧，每个周期点 $f^p(z_0)=z_0$ 处的一阶导数 $(f^p)'(z_0)$（称为\textbf{周期轨道乘子}，刻画轨道局部伸缩与旋转率）恰好扮演“闭测地线长度”的角色。Curt McMullen 由此研究了乘子数据能否决定有理映射，而 Maryam Mirzakhani 等学者进一步把这类类比推向了曲面模空间与 Teichmüller 理论。
+\end{itemize}
+
+\paragraph{3.\enspace 放宽等号：拟共形几何、Teichmüller 理论与粗几何。}
+分析学有一条极有启发性的思维方式：“一个等号无非是两个相反方向的不等号”，把等号双向各放宽一点，就能从刚性极强的经典复分析生长出更广阔的几何理论：
+\begin{itemize}
+  \item \textbf{拟共形几何与 Teichmüller 理论：} 全纯映射在导数非零处局部精确保角（即\textbf{共形}，把无穷小圆映成无穷小圆，见第\ref{ch:04}回）；若放宽要求，允许把无穷小圆拉成无穷小椭圆，但要求长短轴之比不超过统一常数 $K\ge 1$，便得到\textbf{拟共形映射}（quasiconformal mapping）。进一步，固定一张拓扑曲面（如甜甜圈形状的环面），在它上面可以赋予无穷多种彼此不等价的复结构（黎曼曲面，第\ref{ch:05}回）；用拟共形映射的最小畸变常数 $K$ 来度量这些不同复结构之间的“形变距离”，所构成的参数空间正是 \textbf{Teichmüller 空间}（对应分支即 \textbf{Teichmüller 理论}，第\ref{ch:09}回末将看到它如何判定拓扑映射能否实现为有理函数）。
+  \item \textbf{粗几何（coarse geometry）：} 拟共形放宽的是\emph{小尺度}上的精确形状；若把目光拉远，在\emph{大尺度}上把严格保距离的等距条件 $d'(f(x),f(y))=d(x,y)$ 放宽为带乘性常数 $L\ge 1$ 与加性常数 $C\ge 0$ 的双边控制
+  \[
+    \frac{1}{L}\,d(x,y)-C\le d'\bigl(f(x),f(y)\bigr)\le L\,d(x,y)+C
+  \]
+  便得到\textbf{拟等距嵌入}。若还存在 $R<\infty$，使目标空间的每一点到像集的距离都不超过 $R$，则称 $f$ 为\textbf{拟等距}。例如格点嵌入 $\Z^2\hookrightarrow\R^2$ 保持欧氏距离，而平面上每一点到最近格点的距离至多 $\sqrt{2}/2$。研究这种映射保留的大尺度几何性质，便进入了\textbf{粗几何}。
+\end{itemize}
+
+\paragraph{4.\enspace 数论、多复变、代数几何与共形随机几何。}
+除上述几何与动力主线外，复分析还向另外三个极具活力的方向辐射：
+\begin{itemize}
+  \item \textbf{解析数论：} 将看似纯属整数世界的素数分布编码为复变量级数——\textbf{Riemann $\zeta$ 函数} $\zeta(s)=\sum_{n=1}^\infty n^{-s}=\prod_{p\text{ 素数}}(1-p^{-s})^{-1}$（$\Re s>1$）——再利用复分析的解析开拓与零点计数研究素数疏密，是解析数论的核心入口（第\ref{ch:10}、\ref{ch:13}章将再度回到它）。
+  \item \textbf{多复变函数论（SCV）、代数几何与算术动力系统：} 将单复变元 $z\in\C$ 推广为多个复变元 $(z_1,\dots,z_n)\in\C^n$，便进入\textbf{多复变函数论}（several complex variables）；维数升高后会出现与单复变截然不同的刚性（例如 $n\ge 2$ 时，著名的 Hartogs 现象表明全纯函数不存在孤立奇点，挖去一点后必自动可延拓）。用复多项式方程组的零点集研究高维复几何对象，便接通了\textbf{代数几何}；而把复动力系统的数域从 $\C$ 换成有理数域 $\Q$、一般数域或 $p$-adic 域，研究有理点与整数点在多项式迭代下的分布规律，则是\textbf{算术动力系统}。
+  \item \textbf{共形概率与随机几何（SLE 与 LQG）：} 复分析还与概率论及统计物理深度交融（例如芬兰复分析学派在冰晶相变等统计物理模型中的共形方法）。把平面上的随机曲线（如渗流或 Ising 模型相变临界态的界面边界）在连续极限下刻画出来，需要由一维布朗运动驱动 Loewner 微分方程生成的一族共形不变随机曲线，称为 \textbf{Schramm--Loewner 演化（SLE）}；把平面上的黎曼度量随机化（形式上以随机广义函数——高斯自由场 $h$——作指数加权 $e^{\gamma h}|dz|^2$），由此构造出典范的二维随机分形曲面，便是 \textbf{Liouville 量子引力（LQG）}。
+\end{itemize}
+
+\paragraph{5.\enspace 从分形图像引出存在性、构造、可计算性与形式化验证。}
+欣赏 Mandelbrot 集与 Julia 集精细的计算机图像时，一个更根本的数学问题随之浮现：说一个数学对象“存在”、能“显式构造”、还是能被算法“计算到任意精度”，这三者之间究竟有何区别？存在性证明只保证满足条件的对象至少有一个；若要求构造它，就须说明如何取得这个对象；若进一步要求可计算，则必须严格约定输入、输出与误差界。
+
+在数学基础研究中，Hilbert 与 Ackermann 的判定问题问：能否用一个算法判定任意一阶逻辑公式是否在所有模型中成立？Church 和 Turing 分别证明这样的算法不存在。Gödel 不完备定理处理另一个问题：一个一致、可有效公理化且足以表达基本算术的理论，总有它既不能证明也不能否定的算术句子。转到分析中，Turing 对可计算实数的刻画为\textbf{可计算分析}（computable analysis）提供了出发点。在可计算分析中，实数 $x$ \textbf{可计算}，是指存在一个固定算法（图灵机程序），对任意输入的精度指标 $n\in\Z_+$ 均停机并输出有理数 $q_n$ 满足 $|q_n-x|\le 2^{-n}$（复数则分别逼近实部与虚部）——一张预先画好的高分辨率图像或固定位小数表只给了一次近似，定义要求\emph{同一个程序}能响应\emph{任意}精度要求。半个世纪前，用可计算框架重塑微积分因人力过于浩繁而一度沉寂；如今借助计算机形式化验证系统（如 \textbf{Lean}，它要求把每一步定义与推理规则写得可供机器逐行校验，从而帮助清理几百年数学文献积累的疏漏）与人工智能辅助，可计算数学与形式化验证正重新焕发生机。到第\ref{ch:02}回末我们将会看到一个极具反直觉的现代结果：即便参数 $c$ 本身可计算，二次多项式 $z^2+c$ 的 Julia 集 $J_c$ 在 Hausdorff 距离下仍可能不可计算，而其上的最大熵测度却总是可计算的。
+
+\section{由有序实数对构造复数域}
+
+现在正式从零开始。为了不靠“凭空引入一个神秘符号 $\sqrt{-1}$”来逃避合法性问题，我们直接在熟悉的实平面 $\R\times\R$ 上用代数规则定义复数。
+
+\begin{courseconcept}
+\begin{definition}[复数域 \texorpdfstring{$\C$}{C}]
+在集合 $\C=\R\times\R$ 上定义加法与乘法如下：对任意 $(a,b),(c,d)\in\R\times\R$，规定
+\[
+  (a,b)+(c,d)=(a+c,\,b+d),\qquad
+  (a,b)(c,d)=(ac-bd,\,ad+bc).
+\]
+称配备这两个运算的集合 $\C$ 为\textbf{复数域}。
+\end{definition}
+\end{courseconcept}
+
+为什么必须先验证实数域 $\R$ 可以“嵌入”到这套有序对里？这是集合论逐层搭建数系大厦的共同逻辑：从空集与集合公理造出自然数 $\N$，添负号扩充为整数 $\Z$；从整数 $\Z$ 到有理数 $\Q$，分数严格说是整数对 $(p,q)$（$q\ne 0$）在等价关系 $p_1q_2=p_2q_1$ 下的等价类（$1/2$ 与 $2/4$ 写出来不同，却代表同一对象）；从有理数 $\Q$ 到实数 $\R$，一种标准构造是 \textbf{Dedekind 分割}（把每个实数定义为有理数集 $\Q$ 的一个无最大元的非空真下截集，例如 $\sqrt{2}$ 对应 $\{q\in\Q:q\le 0\text{ 或 }q^2<2\}$），于是每个旧有理数形式上也变成了对应的分割。每一次扩张之初，旧数系与新数系在集合论形式上并非同一个集合元素，必须先构造一个保持运算的单射（域嵌入），之后才可以放心地沿用旧记号。同时，这也揭示了学习数学时必须面对的一对永恒张力——\textbf{直观理解与公理化严格性的对立统一}：只有公理化公式，就会觉得 $(a,b)(c,d)=(ac-bd,ad+bc)$ 莫名其妙、无法真正理解复分析；可若只有直觉而不落地到严格定义，便写不出无懈可击的证明。
+
+在这里，映射 $a\mapsto (a,0)$ 显然是单射，并且满足
+\[
+  (a,0)+(c,0)=(a+c,0),\qquad (a,0)(c,0)=(ac,0).
+\]
+因此我们把 $\R$ 认同为 $\C$ 中第二分量为 $0$ 的子域（即\textbf{实轴}）。特别地，复零元严格说是 $0=(0,0)=0+i0$（而非仅仅实数轴上的 $0$），复数 $z=(a,b)\ne 0$ 意指 $(a,b)\ne(0,0)$（即 $a,b$ 不同时为零，完全允许 $a=0$ 而 $b\ne 0$）。
+
+接下来令 $i=(0,1)$，称 $i$ 为\textbf{虚数单位}。由乘法定义立刻算得
+\[
+  i^2=(0,1)(0,1)=(-1,0)=-1,
+\]
+并且任意有序对都可唯一分解为
+\[
+  (a,b)=(a,0)+(b,0)(0,1)=a+ib.
+\]
+反过来，如果我们一开始就希望扩充实数系、添入满足 $i^2=-1$ 的元素 $i$ 并保持通常的分配律，那么展开 $(a+ib)(c+id)$ 必然得到实部 $ac-bd$ 与虚部 $ad+bc$——这恰恰说明了上述有序对乘法中负号的由来。
+
+对 $z=a+ib$（$a,b\in\R$），称实数 $a$ 为 $z$ 的\textbf{实部}，记作 $\Re z=a$；称实数 $b$ 为 $z$ 的\textbf{虚部}，记作 $\Im z=b$。务必注意：虚部 $b$ 是\emph{实数}，而带有虚数单位的 $ib$ 是虚轴上的分量（纯虚数 / purely imaginary number；若要求非零纯虚数，须另加 $b\ne 0$）。实轴对应 $\Im z=0$，虚轴对应 $\Re z=0$，原点 $0=(0,0)$ 恰为两轴的交点。
+
+\begin{remark}[数学语言与英文写作提醒]
+数学的本质是一种追求百分之百精确的形式语言，它与自然语言的最大区别在于：每一个新术语一经定义，就只能拥有唯一无歧义的含义（在自然语言里随口说“虚数单位”并无意义，下了定义它才获得了精确语义）。如果文中突然写出 $a+ib$ 却未交代 $a,b\in\R$，读者便无法唯一确定你写的是什么，论证就失去了数学的严谨性。英文定义尤须把假设从句与主句分清：\textit{Given $z=a+ib$ with $a,b\in\R$, define $\Re z=a$ and $\Im z=b$.} 逗号之前绝不能错写成句号，它只交代已知对象及其类型，真正的定义动作落在主句里；此外，面向人类读者而非计算机时，适度保留清晰易懂的冗余提示（例如写明 $a,b\in\R$）能显著降低误读风险。
+\end{remark}
+
+\begin{proposition}[\texorpdfstring{$\C$}{C} 构成一个域]
+配备上述加法与乘法的 $\C$ 满足域的全部公理：加法与乘法均满足交换律、结合律，乘法对加法满足分配律；加法单位元为 $0=(0,0)$，$(a,b)$ 的加法逆元为 $(-a,-b)$；乘法单位元为 $1=(1,0)$，且每个非零复数 $z=a+ib\ne 0$ 都有唯一的乘法逆元
+\[
+  z^{-1}=\frac{a-ib}{a^2+b^2}.
+\]
+\end{proposition}
+
+\begin{proof}
+加法满足交换律、结合律，且以 $(0,0)$ 为零元、$(-a,-b)$ 为负元，这直接继承自 $\R^2$ 的向量加法。乘法的交换律、结合律及分配律可直接由坐标公式展开核对（亦可见下方矩阵证法）。最关键的是非零元素的可逆性：要使 $(a+ib)(c+id)=1$，只需设法消去乘积的虚部。把第二个因子的虚部取反，立即算得
+\[
+  (a+ib)(a-ib)=a^2+b^2.
+\]
+当 $z=a+ib\ne 0$ 时，$a,b$ 不全为零，故 $a^2+b^2>0$，两边同除以正实数 $a^2+b^2$ 即得 $z^{-1}=\frac{a-ib}{a^2+b^2}$。
+\end{proof}
+
+\begin{supplement}[用 \texorpdfstring{$2\times 2$}{2×2} 实矩阵验证结合律与几何含义]
+将复数 $z=a+ib$ 对应到如下 $2\times 2$ 实矩阵：
+\[
+  M(a,b)=\begin{pmatrix} a & -b \\ b & a \end{pmatrix}.
+\]
+对任意 $(x,y)^T\in\R^2$，乘以 $a+ib$ 恰好对应线性变换 $\binom{x}{y}\mapsto M(a,b)\binom{x}{y}$。直接计算矩阵乘积可见
+\[
+  M(a,b)M(c,d)=\begin{pmatrix} ac-bd & -(ad+bc) \\ ad+bc & ac-bd \end{pmatrix}=M(ac-bd,\,ad+bc).
+\]
+由于矩阵的第一列唯一决定了有序对 $(a,b)$，矩阵乘法的结合律与分配律立刻转化为复乘法的结合律与分配律；而行列式 $\det M(a,b)=a^2+b^2$ 再次揭示：只要 $(a,b)\ne(0,0)$，矩阵就可逆，且其逆矩阵正是 $M\bigl(\frac{a}{a^2+b^2},\frac{-b}{a^2+b^2}\bigr)$。这一矩阵表示将在第\ref{ch:04}回研究复导数与 Cauchy--Riemann 方程时再次扮演核心角色。
+\end{supplement}
+
+\section{公理对照：热带半环与代数结构}
+
+刚刚我们逐条验证了 $\C$ 满足域的全部公理。为了让每一条域公理的分量真正落到实处，而不是把“$\C$ 是域”当成一句理所当然的套话，不妨做一个对照实验：把实数上的加法换成“取最大值”、乘法换成“通常加法”，看看哪些公理依然成立、哪一条会精准失效。
+
+\begin{exercise}[max-plus 代数与域公理检验]
+在集合 $\R\cup\{-\infty\}$ 上重新定义两种运算：
+\[
+  a\oplus b=\max(a,b),\qquad a\odot b=a+b,
+\]
+并约定 $a+(-\infty)=(-\infty)+a=-\infty$、$\max(a,-\infty)=a$。检验域公理中哪些仍然成立，哪些失效？
+\end{exercise}
+
+这套运算正是当代数学中极具活力的\textbf{热带代数}（tropical algebra，以纪念率先将此类半环用于计算机科学和自动机理论的巴西数学家 Imre Simon 而得名）的起点。所谓热带化，是把经典代数里的加法与乘法分别替换成“择优（$\max$ 或 $\min$）”与“叠加（$+$）”，从而把复杂的非线性代数曲线经对数极限压平为分段线性多面体骨架，在组合优化、动力系统、代数几何与复分析前沿中都有出人意料的应用。剖析这套运算的最佳切入点，是先找准新“加法”的零元与新“乘法”的一元，再逐条检查逆元。
+
+\begin{supplement}[热带运算下的域公理]
+运算 $\oplus$ 与 $\odot$ 显然都满足交换律与结合律。对任意 $a\in\R\cup\{-\infty\}$，有 $a\oplus(-\infty)=\max(a,-\infty)=a$，所以新加法的单位元（零元）是 $-\infty$；又有 $a\odot 0=a+0=a$，所以新乘法的单位元（一元）是实数 $0$。对任意有限实数 $a\in\R$（即非“零元”元素），存在唯一的乘法逆元 $-a$ 使 $a\odot(-a)=0$。分配律同样成立，因为实数平移保持大小次序：
+\[
+  a\odot(b\oplus c)=a+\max(b,c)=\max(a+b,\,a+c)=(a\odot b)\oplus(a\odot c).
+\]
+唯一失效的是\textbf{加法逆元公理}：任取有限实数 $a$，无论如何选取 $b\in\R\cup\{-\infty\}$，都有 $a\oplus b=\max(a,b)\ge a>-\infty$，绝不可能等于新零元 $-\infty$。这说明 $(\R\cup\{-\infty\},\oplus,\odot)$ 是一个\textbf{半域}（semifield），而非域——核对公理时，“单位元存在”与“逆元存在”必须分开检验。
+
+\end{supplement}
+
+\paragraph{从通常加法到零温极限。} 这一运算可由通常加法取极限得到：对正实数 $x>0$ 引入带温度参数 $T>0$ 的对数坐标 $a=T\log x$（从而 $x=e^{a/T}$）。两正数相乘对应新坐标相加 $a+b$；两正数相加则对应形变加法
+\[
+  a\oplus_T b=T\log\bigl(e^{a/T}+e^{b/T}\bigr).
+\]
+\begin{supplement}[零温极限的误差界]
+令 $m=\max(a,b)$，提取公因子 $e^{m/T}$ 得到 $e^{a/T}+e^{b/T}=e^{m/T}\bigl(e^{(a-m)/T}+e^{(b-m)/T}\bigr)$。因括号内两项之一为 $1$，另一项落在 $(0,1]$ 内，故括号取值于 $(1,2]$，两边取对数再乘 $T$ 即得双边夹逼估计：
+\[
+  m\le a\oplus_T b\le m+T\log 2.
+\]
+当温度 $T\downarrow 0$（所谓“零温极限”）时，误差项 $T\log 2\to 0$，普通加法自然退化为 $\max(a,b)$；同时原来的加法零元 $x=0$ 在对数坐标下恰好趋于 $-\infty$，成为新加法的单位元。
+
+\end{supplement}
+
+\paragraph{联程机票模型。} 为什么这种没有加法逆元的代数反而极其有用？假设我们要订一张需要中转的联程机票，第一段从城市 $i$ 到中转站 $j$ 票价为 $a_{ij}$，第二段从 $j$ 到目的地 $k$ 票价为 $b_{jk}$（不通航则记作 $+\infty$）。拼接两段航程需要把票价\emph{相加}，而在所有可行中转方案中选最便宜的路线则需要取\emph{最小值}，于是最低联程票价为
+\[
+  c_{ik}=\min_j(a_{ij}+b_{jk}).
+\]
+这正是与 max-plus 对偶的 min-plus 矩阵乘法（把价格取负号，$\min$ 即化为 $\max$）。加法代表“在并行路径中择优”，乘法代表“把串行路段拼接”，正是图论最短路与最优控制的基本代数骨架。
+
+
+\section{共轭、辐角与复乘法的几何意义}
+
+看清了域公理的边界后，我们回到复数域 $\C$，把刚刚建立的每一个代数运算都翻译成清晰的平面几何动作。
+
+对 $z=a+ib$（$a,b\in\R$），定义其\textbf{复共轭}与\textbf{模}分别为
+\[
+  \bar z=a-ib,\qquad |z|=\sqrt{a^2+b^2}.
+\]
+几何上，$\bar z$ 是 $z$ 关于实轴的镜像反射，而 $|z|$ 是点 $z$ 到原点的欧氏距离（$|z-w|$ 则是两点 $z,w$ 之间的欧氏距离）。模与共轭由恒等式
+\[
+  |z|^2=z\bar z
+\]
+紧密相连（即 $|z|=\sqrt{z\bar z}$）。共轭同时保持加法与乘法：$\overline{z+w}=\bar z+\bar w$，$\overline{zw}=\bar z\,\bar w$，且 $\overline{\bar z}=z$。将 $z$ 与 $\bar z$ 相加或相减，就能反向读出实部与虚部：
+\[
+  \Re z=\frac{z+\bar z}{2},\qquad \Im z=\frac{z-\bar z}{2i}.
+\]
+这两条恒等式看似平凡，却非常实用：以后只要想把平面几何里的实方程（直线、圆、偏导数）改写成复变量 $z$ 与 $\bar z$ 的表达式，几乎总要从这里出发。
+
+现在来读懂复乘法的几何意义。对非零复数 $z=a+ib\ne 0$，令 $r=|z|>0$。此时实向量 $(a/r,\,b/r)$ 落在单位圆周上，因而存在实角 $\theta$ 使得 $a/r=\cos\theta$、$b/r=\sin\theta$，即得到\textbf{极坐标表示}
+\[
+  z=r(\cos\theta+i\sin\theta).
+\]
+由于逆时针旋转整圈 $2\pi$ 会回到同一点，辐角天然带有周期多值性。以下统一约定：用大写 $\Arg z=\theta+2\pi\Z$ 表示 $z$ 的\textbf{全体辐角所成的集合}，用小写 $\arg z$ 表示该集合中落在半开区间 $[0,2\pi)$ 内的\textbf{唯一主值}（不同教材对大小写或区间 $(-\pi,\pi]$ 的约定可能不同，阅读文献时需先核对约定）。原点 $z=0$ 没有确定的辐角。
+
+\begin{remark}[记号传统与数学命名]
+之所以用大写 $\Arg$ 表集合、小写 $\arg$ 表数值，遵循的是数学写作中“大写记集合或大对象、小写记单个数值”的普遍传统，可大幅减轻读者的认知负担。定义与命名本身也是数学创造的重要部分：恰当、简洁、契合传统的名字能让理论广为传播，反之则可能令圈外学者望而却步。一个常被提及的例子是遍历论中的\textbf{热力学形式主义}（thermodynamic formalism）——由现代概率论与遍历论奠基人 Kolmogorov 及其学生 Sinai 创立的 Kolmogorov--Sinai 熵理论发展而来，它借用统计力学中配分函数与自由能的变分原理，深刻连通了双曲几何、动力系统、解析数论与数学物理，威力极大，却常因名字听上去酷似物理理论而令许多纯数学同行初闻时误以为与己无关。
+\end{remark}
+
+按这一主值约定，必须留意有向角与实轴的边界：若 $z$ 位于第一象限且主辐角为 $\theta\in(0,\pi/2)$，其共轭 $\bar z$ 虽然可以记为负角 $-\theta$，但按 $[0,2\pi)$ 的主值规定应写作 $\arg\bar z=2\pi-\theta$（例如 $\arg(1+i)=\pi/4$，而 $\arg(1-i)=7\pi/4$）；在正实轴上，主辐角取 $0$ 而排除 $2\pi$。
+
+将两个非零复数 $z_1=r_1(\cos\theta_1+i\sin\theta_1)$ 与 $z_2=r_2(\cos\theta_2+i\sin\theta_2)$ 代入代数乘法，利用正余弦的和角公式立刻得到
+\[
+  z_1z_2=r_1r_2\bigl(\cos(\theta_1+\theta_2)+i\sin(\theta_1+\theta_2)\bigr).
+\]
+（到第\ref{ch:05}回通过幂级数导出 Euler 公式 $e^{i\theta}=\cos\theta+i\sin\theta$ 后，极坐标将简洁地写作 $z=re^{i\theta}$，而这条三角乘法公式也会自然化为指数法则 $e^{i\theta_1}e^{i\theta_2}=e^{i(\theta_1+\theta_2)}$。）这正是复数乘法的灵魂所在：\textbf{固定非零复数 $z_1$，乘以 $z_1$ 的几何效果就是以原点为中心缩放 $r_1=|z_1|$ 倍、并逆时针旋转 $\theta_1$ 角。} 类似地，当 $z_1,z_2\ne 0$ 时，将分子分母同乘分母的单位方向共轭，可得商的极坐标公式
+\[
+  \frac{z_1}{z_2}=\frac{r_1}{r_2}\bigl(\cos(\theta_1-\theta_2)+i\sin(\theta_1-\theta_2)\bigr).
+\]
+（当 $z_1=0,z_2\ne 0$ 时，商直接为 $0$，无需也无法赋予分子辐角。）需要注意的是，乘积与商的辐角集合满足 $\Arg(z_1z_2)=\Arg z_1+\Arg z_2$，但若改用主值 $\arg$，则相加或相减后可能越出 $[0,2\pi)$，须再加减 $2\pi$ 折回主值区间。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.88]
+  \draw[->, >=Stealth] (-0.5,0)--(3.5,0) node[right] {$\Re$};
+  \draw[->, >=Stealth] (0,-1.75)--(0,2.0) node[above] {$\Im$};
+  \draw[thick,->, >=Stealth] (0,0)--(2.2,1.3) node[right] {$z$};
+  \draw[thick,->, >=Stealth] (0,0)--(2.2,-1.3) node[right] {$\bar z$};
+  \draw[dashed, black!60] (2.2,-1.3)--(2.2,1.3);
+  \draw[accentblue] (0.72,0) arc(0:30.6:0.72);
+  \node[accentblue] at (0.98,0.26) {$\theta$};
+  \draw[black!60] (0.52,0) arc(0:-30.6:0.52);
+  \node[black!70, font=\small] at (0.85,-0.25) {$-\theta$};
+  \begin{scope}[xshift=6.5cm, yshift=-0.5cm]
+    \draw[thick] (0,0) node[below left] {$z_1$}--(2.9,0.3) node[below right] {$z_2$}--(1.5,1.85) node[above] {$z_3$}--cycle;
+    \fill (0,0) circle(1.6pt) (2.9,0.3) circle(1.6pt) (1.5,1.85) circle(1.6pt);
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{courseboard}
+\begin{proposition}[三角不等式]
+对任意 $z_1,z_2,z_3\in\C$，成立
+\[
+  |z_1-z_2|\le |z_1-z_3|+|z_3-z_2|,
+\]
+以及推论 $\bigl||z|-|w|\bigr|\le |z-w|$。
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+令 $u=z_1-z_3$，$v=z_3-z_2$，则 $z_1-z_2=u+v$。直接展开模的平方并利用 $\Re(u\bar v)\le |u\bar v|=|u||v|$，即得
+\[
+  |u+v|^2=(u+v)(\bar u+\bar v)=|u|^2+|v|^2+2\Re(u\bar v)\le |u|^2+|v|^2+2|u||v|=(|u|+|v|)^2.
+\]
+两边开非负平方根即证。
+\end{proof}
+
+从图形得到的猜想仍要落实为证明：几何图形可以让我们一眼看清“绕道 $z_3$ 不会比直连 $z_1,z_2$ 更短”，但真正落笔写证明时，不能停留在看图说话，而必须给出覆盖所有退化情形（包括三点共线或两点重合）的代数推演。
+
+\paragraph{复数方程与广义圆。}
+最后，以下两道练习说明如何用 $z$ 和 $\bar z$ 统一书写平面上的直线与圆。
+\begin{itemize}
+  \item \textbf{直线：} 平面直线 $ax+by+c=0$（$a,b,c\in\R$，$(a,b)\ne(0,0)$）中，令 $B=(a+ib)/2\ne 0$，则 $\bar B z+B\bar z=2\Re(\bar B z)=ax+by$，直线方程化为
+  \[
+    \bar B z+B\bar z+c=0\qquad (B\in\C\setminus\{0\},\ c\in\R).
+  \]
+  \item \textbf{圆周：} 圆心为 $B\in\C$、半径为 $R>0$ 的圆周 $|z-B|=R$ 两边平方展开，得 $(z-B)(\bar z-\bar B)=R^2$，即
+  \[
+    -z\bar z+\bar B z+B\bar z+C=0,\qquad C=R^2-|B|^2\in\R.
+  \]
+\end{itemize}
+观察直觉时，$|z-B|=R$ 最为醒目；但在做复代数消元（例如倒数变换 $w=1/z$）时，展开式威力巨大。两条方程可以统一书写：引入实系数 $A\in\R$，两者就统一纳入了同一方程
+\[
+  A|z|^2+\bar B z+B\bar z+C=0\qquad (A,C\in\R,\ B\in\C).
+\]
+当 $A\ne 0$ 且 $|B|^2-AC>0$ 时，配方写作 $|z+B/A|^2=(|B|^2-AC)/A^2$，它表示半径为 $\sqrt{|B|^2-AC}/|A|$ 的圆周（而 $|B|^2-AC\le 0$ 时退化为单点或空集）；当 $A=0,B\ne 0$ 时（此时 $|B|^2-AC=|B|^2>0$ 自动成立），它恰好退化为直线。这种代数统一性暗示我们把直线看作半径趋于无穷的“极限圆”。事实上，考虑以正实数 $R$ 为圆心、半径为 $R$ 且经过原点的圆周 $|z-R|^2=R^2$，展开即得 $\Re z=|z|^2/(2R)$；在原点附近的任意有界区域内，当 $R\to\infty$ 时右端一致趋于 $0$，过原点的圆弧便平滑地拉直为虚轴。到第\ref{ch:09}回研究分式线性变换时，直线与圆周将会作为同一类对象——\textbf{广义圆}——接受完全平等的处理。
+
+\begin{supplement}[倒数变换与 Ptolemy 不等式]\label{extra:2.1}
+用复数倒数把一个顶点“送到无穷远”，能把四边形的经典几何定理化归为最基本的三角不等式。设 $a,b,c,d\in\C$ 为四个互异复数。先平移把 $d$ 移到原点，再取倒数，令
+\[
+  A=\frac{1}{a-d},\qquad B=\frac{1}{b-d},\qquad C=\frac{1}{c-d}.
+\]
+直接通分即得 $|A-B|=\frac{|a-b|}{|a-d|\,|b-d|}$，同理写出 $|B-C|$ 与 $|A-C|$。将三角不等式 $|A-C|\le |A-B|+|B-C|$ 两边同乘正数 $|a-d||b-d||c-d|$，立刻得到 \textbf{Ptolemy 不等式}：
+\[
+  |a-c|\,|b-d|\le |a-b|\,|c-d|+|a-d|\,|b-c|.
+\]
+等号成立当且仅当 $B$ 落在连接 $A,C$ 的线段上。特别地，若 $a,b,c,d$ 依次落在同一圆周上，经平移后过原点的圆可写作 $|z-q|=|q|$（$q\ne 0$），代入倒数 $w=1/z$ 即得直线方程 $2\Re(q w)=1$，于是 $A,B,C$ 共线且顺序保持 $B$ 居于 $A,C$ 之间，立即给出圆内接四边形的 Ptolemy 等式。
+\end{supplement}
+
+\begin{furtherreading}
+复数域构造、极坐标与复平面几何对应主教材 Conway I，第 I 章 §§1--5（印刷第 1--7 页）；中文教材可并读谭小江、伍胜健《复变函数简明教程》§1.1（印刷第 1--6 页），以及王晓光《复变函数》第 2.3 节（用复数证明 Ptolemy--Euler 定理）与第 13.2--13.3 节（广义圆与交比）。关于 Sullivan 无游荡域定理与拓展读物，可参阅 D.\ Sullivan, \textit{Quasiconformal homeomorphisms and dynamics I}, Ann.\ of Math.\ 122 (1985), 401--418，以及 M.\ Bonk 与 D.\ Meyer, \textit{Expanding Thurston Maps} (AMS, 2017)。
+\end{furtherreading}
+
+\fi
+
+\BookReview{
+\begin{enumerate}
+  \item \AddReviewBookmark{1. 复数域的构造与域公理对照}\textbf{复数域的构造与域公理对照。} 实轴经单射 $a\mapsto(a,0)$ 嵌入 $\C=\R\times\R$；由 $i=(0,1)$ 满足 $i^2=-1$ 与分配律唯一确定 $(a+ib)(c+id)=(ac-bd)+i(ad+bc)$，而非零元素因 $(a+ib)(a-ib)=a^2+b^2>0$ 恒可逆。对照热带代数 $(\R\cup\{-\infty\},\max,+)$：新零元为 $-\infty$、新乘法单位元为 $0$，分配律与乘法逆元皆成立，唯独有限实数没有加法逆元；通过零温极限 $T\log(e^{a/T}+e^{b/T})\to\max(a,b)$（$T\downarrow 0$）可看清普通加法为何退化为取最大值。
+\end{enumerate}
+\AddReviewBookmark{2. 共轭、模与极坐标乘法}
+\begin{courserecap}[2.\enspace 共轭、模与极坐标乘法]
+共轭 $\bar z=a-ib$ 是关于实轴的镜像反射，满足 $|z|^2=z\bar z$、$\Re z=(z+\bar z)/2$、$\Im z=(z-\bar z)/(2i)$。对 $z\ne 0$，全体辐角为集合 $\Arg z=\theta+2\pi\Z$，主辐角 $\arg z\in[0,2\pi)$ 唯一确定。极坐标下，乘以 $r(\cos\theta+i\sin\theta)$ 等价于缩放 $r$ 倍并逆时针旋转 $\theta$；求乘积、商或共轭的主辐角时须按 $2\pi$ 折回 $[0,2\pi)$。
+\end{courserecap}
+\begin{enumerate}[start=3]
+  \item \AddReviewBookmark{3. 几何对象的复数方程}\textbf{几何对象的复数方程。} 三角不等式 $|z_1-z_2|\le|z_1-z_3|+|z_3-z_2|$ 由 $|u+v|^2=|u|^2+|v|^2+2\Re(u\bar v)$ 给出覆盖退化情形的严格代数证明。直线与圆统一归入广义圆方程 $A|z|^2+\bar Bz+B\bar z+C=0$（$A,C\in\R$）：$A=0,B\ne 0$ 为直线，$A\ne 0$ 且 $|B|^2-AC>0$ 为圆周。
+\end{enumerate}
+}
+

@@ -1,0 +1,339 @@
+\CourseVolume{卷四}{测地归宗（测地线、坐标系与常曲率空间型）}
+\chapter{立达布标架量弯转\quad 寻测地旋面定直途}
+
+\ifreviewonly\else
+
+\begin{coursemotivation}
+却说卷三已借高斯绝妙定理揭示曲率之内蕴本性，本回起开启卷四“测地归宗”，把曲线重新放回曲面之上，让曲线论与曲面论在曲面内部精彩交汇。在物理上，受轨道约束沿曲面运动的质点，其加速度自然分解为切向转向力与法向支承力；在几何上，本回立起 \textbf{Darboux 标架}，建立纯内蕴的\textbf{测地曲率}、Liouville 公式与 Gauss--Bonnet 入口，再以切向加速度为零刻画\textbf{测地线}，借旋转对称性收得经典的 Clairaut 守恒律；至于测地线为何局部最短、如何织出法坐标与 Fermi 坐标并一统常曲率双曲模型，则留待第九、十回续写华章。
+\end{coursemotivation}
+
+\section{Darboux 标架：加速度的切向与法向分解}
+
+回顾第一回，空间曲线的 Frenet 标架有一项根本限制——它连一条直线都无从定义：一旦曲线某处曲率 $\kappa=0$，单凭切线变化 $T'=0$ 便无法在二维法平面里挑出主法向 $N$。然而，一旦曲线 $\gamma(s)=r(x^1(s),x^2(s))$（按弧长参数化）躺在一条定向光滑曲面 $\Sigma$ 上，曲面本身就在每一点免费为我们提供了一根处处光滑且垂直于曲线的单位法向量 $n$。
+
+\begin{courseconcept}
+\begin{definition}[Darboux 标架、测地曲率与测地挠率]
+设 $\gamma(s)$ 为定向曲面 $\Sigma$ 上按弧长参数化的正则曲线，$n$ 为曲面沿 $\gamma$ 的单位法向量。定义右手标准正交的 \textbf{Darboux 标架} $\{T,e_2,n\}$：
+\[
+  e_1=T=\gamma',\qquad e_3=n,\qquad e_2=n\times T.
+\]
+这里 $e_2$ 躺在切平面 $T_{\gamma(s)}\Sigma$ 内，是由 $T$ 按曲面正向逆时针旋转 $90^\circ$ 得到的单位切向量（哪怕在没有三维空间叉积的抽象定向黎曼曲面上，同样可以唯一要求 $(T,e_2)$ 构成切平面的正向标准正交基，这揭示了面内有向转弯的纯内蕴本质！）。
+\end{definition}
+\end{courseconcept}
+
+正如第一回推导 Frenet 公式一样，对标准正交标架 $\{T,e_2,n\}$ 的六个常值内积逐项求导，导数系数矩阵必然反对称，因此只需三个标量函数便完全刻画了标架的运动：
+\begin{equation}\label{eq:darboux}
+  \begin{aligned}
+    T'&=k_g e_2+k_n n,\\
+    e_2'&=-k_g T+\tau_g n,\\
+    n'&=-k_n T-\tau_g e_2.
+  \end{aligned}
+\end{equation}
+这三个系数各司其职：
+\begin{itemize}
+  \item $k_g=\langle T',e_2\rangle$ 称为有符号的\textbf{测地曲率}（geodesic curvature），衡量曲线在曲面切平面内部向左或向右拐弯的速率；
+  \item $k_n=\langle T',n\rangle$ 正是第五回熟悉的\textbf{法曲率}，衡量曲面本身在空间中沿切方向 $T$ 的法向弯曲；
+  \item $\tau_g=\langle e_2',n\rangle=-\langle n',e_2\rangle$ 称为\textbf{测地挠率}（geodesic torsion），衡量曲面法向沿曲线向侧向 $e_2$ 扭转的速率。
+\end{itemize}
+由第一式立刻读出空间总曲率与切法分量的勾股分解：$\kappa^2=|T'|^2=k_g^2+k_n^2$。即便 $\gamma$ 是一条空间直线（$\kappa=0$），Darboux 标架依然处处光滑完好！
+
+\begin{center}
+\begin{tikzpicture}[scale=0.92,>=Stealth]
+\fill[gray!12](-3.1,-0.9)--(1.7,-0.9)--(3.25,1.05)--(-1.6,1.05)--cycle;
+\draw(-3.1,-0.9)--(1.7,-0.9)--(3.25,1.05)--(-1.6,1.05)--cycle;
+\draw[very thick,accentblue,->] (0,0)--(1.7,0) node[right]{$T$};
+\draw[thick,accentblue,->](0,0)--(0.82,0.85) node[right]{$e_2$};
+\draw[thick,accentblue,->](0,0)--(0,2.15) node[above]{$n$};
+\draw[thick,qabar,->](0,0)--(0.65,1.9) node[right]{$T'$};
+\draw[dashed,qabar](0.65,0.67)--(0.65,1.9)--(0,1.23);
+\fill(0,0)circle(1.6pt) node[below]{$\gamma(s)$};
+\node at(-1.8,-0.62){$T_{\gamma(s)}\Sigma$};
+\end{tikzpicture}
+\end{center}
+
+第一式 $T'=k_g e_2+k_n n$ 有两种解释：从物理上看，一列以恒定速率 $v$ 沿地表铁轨行驶的列车，加速度为 $v^2(k_g e_2+k_n n)$；其中 $v^2 k_n n$ 由地球重力与铁轨垂直支承力提供（乘客感受为随坡起伏），而把乘客甩向车厢一侧的横向转向加速度则纯粹是 $v^2 k_g e_2$。从现代黎曼几何的子流形视角看，曲线作为曲面中的一维子流形，其在曲面内的协变加速度 $\nabla^\Sigma_T T=(T')^\top=k_g e_2$ 正是这条一维子流形在曲面中的\textbf{平均曲率向量}。
+
+\section{测地曲率与测地挠率的内蕴与坐标公式}
+
+现在把 $\gamma(s)=r(x^1(s),x^2(s))$ 代入上回的 Gauss--Weingarten 运动方程，直接计算 $k_g,k_n,\tau_g$ 的坐标表达式。记 $\dot x^i=dx^i/ds$，对 $\gamma'=r_i\dot x^i$ 再求一次导得
+\[
+  \gamma''=A^k r_k+\bigl(b_{ij}\dot x^i\dot x^j\bigr)n,\qquad
+  \text{其中}\ A^k=\ddot x^k+\Gamma^k_{ij}\dot x^i\dot x^j.
+\]
+法向分量立刻复现 $k_n=b_{ij}\dot x^i\dot x^j$。
+
+再看切向分量 $A^k r_k$：在正向坐标（使 $n=(r_1\times r_2)/\sqrt{EG-F^2}$）下，展开 $k_g=\langle A^k r_k,\,n\times T\rangle$。记 $p=\dot x^1,q=\dot x^2$，则
+\begin{align*}
+  A^1&=\dot p+\Gamma^1_{11}p^2+2\Gamma^1_{12}pq+\Gamma^1_{22}q^2,\\
+  A^2&=\dot q+\Gamma^2_{11}p^2+2\Gamma^2_{12}pq+\Gamma^2_{22}q^2.
+\end{align*}
+在 $(A^1 r_1+A^2 r_2)\cdot\bigl[n\times(p r_1+q r_2)\bigr]$ 展开的四项中，两项重复同一 $r_i$ 的混合积归零，两项异指标混合积恰为 $r_2\cdot(n\times r_1)=n\cdot(r_1\times r_2)=\sqrt{EG-F^2}$ 与 $r_1\cdot(n\times r_2)=-\sqrt{EG-F^2}$。由此立得纯内蕴的测地曲率坐标公式：
+\begin{equation}\label{eq:kg-coord}
+  k_g=\sqrt{EG-F^2}\,\bigl(\dot x^1 A^2-\dot x^2 A^1\bigr).
+\end{equation}
+请仔细端详式 \eqref{eq:kg-coord}：等式右端只出现第一基本形式 $E,F,G$、Christoffel 符号 $\Gamma^k_{ij}$ 以及曲线参数坐标导数，\textbf{完全不含第二基本形式！} 因此，\textbf{测地曲率 $k_g$ 是纯内蕴量}——保定向的局部等距保持有符号 $k_g$，一般局部等距保持 $|k_g|$。（用向上定向的欧氏平面内逆时针单位圆速检：在 $(1,0)$ 处 $T=(0,1)$、$T'=(-1,0)=n\times T$，故 $k_g=+1$；翻转曲面法向或反走曲线会使 $k_g$ 变号，但 $k_g=0$ 不受影响。）
+
+\paragraph{测地挠率的坐标式与几何意义。}
+对 $e_2=n\times T$ 求导得 $e_2'=n'\times T+n\times T'$，与 $n$ 点乘后第二项消失，故 $\tau_g=n\cdot(n'\times T)=n\cdot\bigl(T\times(-n')\bigr)$。由 Weingarten 方程 $-n'=b_i{}^j\dot x^i r_j=:B^j r_j$，与上面完全相同的异指标混合积计算立得
+\[
+  \tau_g=\sqrt{EG-F^2}\,\bigl(\dot x^1 B^2-\dot x^2 B^1\bigr)
+  =\sqrt{EG-F^2}\,\bigl[b_1{}^2 p^2+(b_2{}^2-b_1{}^1)pq-b_2{}^1 q^2\bigr]
+\]
+（按降幂 $q^2,pq,p^2$ 次序写作 $-b_2{}^1 q^2+(b_2{}^2-b_1{}^1)pq+b_1{}^2 p^2$，完全一致）。几何上，$\tau_g=0$ 等价于 $T\times(-dn(T))=0$，即 $-dn(T)\parallel T$——也就是说，\textbf{测地挠率在一点为零，当且仅当曲线在该点的切方向是曲面的主方向}（脐点处每个方向皆有 $\tau_g=0$）。
+
+\section{Liouville 公式与 Gauss--Bonnet 定理入口}
+
+式 \eqref{eq:kg-coord} 虽然普适，但在实际计算时涉及多达六个 Christoffel 符号。如果换到\textbf{正交坐标} $\I=E\,du^2+G\,dv^2$ 下，测地曲率立刻显现出极其优雅的几何分解——这就是著名的 \textbf{Liouville 公式}！
+
+在正交坐标下取每一点的切平面正向标准正交标架 $a_1=r_u/\sqrt E$、$a_2=r_v/\sqrt G$。设弧长曲线切向量 $T$ 与第一基向量 $a_1$ 的有向夹角为 $\theta(s)$，于是
+\[
+  T=\cos\theta\,a_1+\sin\theta\,a_2,\qquad e_2=-\sin\theta\,a_1+\cos\theta\,a_2,
+\]
+且由于 $T=u'r_u+v'r_v=\sqrt E\,u'\,a_1+\sqrt G\,v'\,a_2$，有 $\cos\theta=\sqrt E\,u'$、$\sin\theta=\sqrt G\,v'$。
+
+\begin{center}
+\begin{tikzpicture}[scale=.88,>=Stealth]
+ \draw[->,gray] (0,0)--(3,0) node[right,black]{$a_1$};
+ \draw[->,gray] (0,0)--(0,2.4) node[above,black]{$a_2$};
+ \draw[thick,accentblue,->] (0,0)--(30:2.8) node[right]{$T$};
+ \draw[thick,accentblue,->] (0,0)--(120:2.25) node[left]{$e_2=n\times T$};
+ \draw[->] (.85,0) arc (0:30:.85);
+ \node at(15:1.15){$\theta$};
+ \draw[dashed,gray] (30:2.1)--({2.1*cos(30)},0);
+ \fill (0,0) circle (1.5pt);
+\end{tikzpicture}
+\end{center}
+
+\begin{courseboard}
+\begin{theorem}[Liouville 公式]\label{thm:liouville}
+在正向正交坐标 $\I=E\,du^2+G\,dv^2$ 中，弧长曲线 $\gamma(s)$ 的测地曲率为
+\begin{equation}\label{eq:liouville}
+  k_g=\frac{d\theta}{ds}-\frac{(\log E)_v}{2\sqrt G}\cos\theta+\frac{(\log G)_u}{2\sqrt E}\sin\theta
+  =\frac{d\theta}{ds}-\frac{E_v}{2E\sqrt G}\cos\theta+\frac{G_u}{2G\sqrt E}\sin\theta.
+\end{equation}
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+在平坦的笛卡尔坐标系里，$a_1,a_2$ 固定不变，所以 $k_g=\theta'$；但在弯曲曲面的正交坐标网中，坐标基 $a_1,a_2$ 自身也在沿途旋转！直接对 $T=\cos\theta\,a_1+\sin\theta\,a_2$ 求导并与 $e_2=-\sin\theta\,a_1+\cos\theta\,a_2$ 取内积（利用 $\langle a_1',a_1\rangle=\langle a_2',a_2\rangle=0$ 与 $\langle a_2',a_1\rangle=-\langle a_1',a_2\rangle$），立得
+\[
+  k_g=\theta'+\langle a_1',a_2\rangle.
+\]
+展开 $a_1'=\frac{d}{ds}(E^{-1/2}r_u)$ 时，系数求导项平行于 $r_u$，与 $a_2$ 点乘消失！故仅余
+\[
+  \langle a_1',a_2\rangle=\frac{1}{\sqrt{EG}}\bigl(\langle r_{uu},r_v\rangle u'+\langle r_{uv},r_v\rangle v'\bigr).
+\]
+由正交性 $\langle r_u,r_v\rangle\equiv 0$ 对 $u$ 求导得 $\langle r_{uu},r_v\rangle=-\langle r_u,r_{uv}\rangle=-\frac12 E_v$，又 $\langle r_{uv},r_v\rangle=\frac12 G_u$。最后代回 $u'=\cos\theta/\sqrt E$、$v'=\sin\theta/\sqrt G$，即证 \eqref{eq:liouville}。后两项恰是 $u$-坐标线与 $v$-坐标线自身测地曲率的加权贡献。
+\end{proof}
+
+\begin{example}[旋转曲面上的经线与纬圈]
+考虑旋转曲面 $r(\rho,\varphi)=(\rho\cos\varphi,\rho\sin\varphi,f(\rho))$（$\rho>0$），其正交度量为 $E=1+f'(\rho)^2$、$G=\rho^2$。沿正向经线（$\varphi$ 常数，$\theta=0$），因为 $E_\varphi=0$，代入 Liouville 公式 \eqref{eq:liouville} 立刻得到 $k_g\equiv 0$——\textbf{旋转曲面的所有经线都是测地线}（几何上看，经线的加速度落在含旋转轴的平面内，天然垂直于纬圈切向）。再看正向纬圈（$\rho=\rho_0$ 常数，$\theta=\pi/2$）：代入得 $k_g=\dfrac{G_\rho}{2G\sqrt E}=\dfrac{1}{\rho_0\sqrt{1+f'(\rho_0)^2}}$（若母线在赤道竖直不能写成 $z=f(\rho)$，换用弧长母线 $\I=du^2+\phi(u)^2dv^2$ 即得纬圈 $k_g=\phi'/\phi$，故纬圈是测地线当且仅当 $\phi'=0$，如球面赤道或悬链面腰圈）。
+\end{example}
+
+\begin{supplement}[通向 Gauss--Bonnet 定理的最后一步与平行移动的回环角]
+把 Liouville 公式沿闭曲线积分起来，离伟大的 Gauss--Bonnet 定理就只有一步之遥。回忆上回正交坐标的联络 $1$-形式 $\omega=\omega_u du+\omega_v dv=-\frac{E_v}{2\sqrt{EG}}du+\frac{G_u}{2\sqrt{EG}}dv$，式 \eqref{eq:liouville} 恰好写成微分形式 $k_g\,ds=d\theta+\omega$，而式 \eqref{eq:orth-K} 恰好就是 $d\omega=-K\,dA$。
+
+设 $D$ 是落在单幅正向正交坐标图内的曲面圆盘，边界 $\partial D$ 为正向分段光滑简单闭曲线，在顶点处有符号外转角为 $\alpha_j$。将 $k_g\,ds=d\theta+\omega$ 沿光滑边积分并对所有边求和：一方面，由平面旋转指标定理知连续切角变化加外转角总和为 $\int_{\partial D}d\theta+\sum_j\alpha_j=2\pi$；另一方面，由平面 Green 公式有 $\oint_{\partial D}\omega=\iint_D d\omega=-\iint_D K\,dA$。两式相加即得\textbf{局部 Gauss--Bonnet 公式}：
+\[
+  \iint_D K\,dA+\int_{\partial D}k_g\,ds+\sum_j\alpha_j=2\pi.
+\]
+再看导言里的球面三直角三角形：$k_g=0$、三个外转角各为 $\pi/2$，立得 $\iint_D K\,dA=2\pi-\frac{3\pi}{2}=\frac{\pi}{2}$。对一般紧致定向闭曲面，将其三角剖分为落入坐标图的曲面多边形片，逐片应用上式并相加：相邻面片共享的公共边方向相反，测地曲率积分 $\int k_g\,ds$ 彻底抵消，统计各片内角与顶点数 $V-E+F=\chi(\Sigma)$ 后，便辉煌地汇成整体 Gauss--Bonnet 定理 $\iint_\Sigma K\,dA=2\pi\chi(\Sigma)$。
+
+\textbf{平行移动与回环偏转角（呼应导言）：} 与此同时，联络 $1$-形式 $\omega$ 还彻底解释了导言中球面三角形的箭头偏转。称沿曲面曲线 $\gamma(t)$ 的切向量场 $V(t)=V^k(t)r_k$ 为\textbf{平行向量场}（平行移动），如果其协变导数为零：
+\[
+  (V')^\top=\nabla_{\dot\gamma}V=0
+  \iff \dot V^k+\Gamma^k_{ij}\dot x^i V^j=0\qquad (k=1,2).
+\]
+度量相容性保证平行移动保持向量的长度与两平行向量之间的夹角。特别地，对单位平行向量场 $V=\cos\varphi\,a_1+\sin\varphi\,a_2$，与正交基下推导 Liouville 公式完全相同的计算表明 $(V')^\top=0$ 恰好等价于 $d\varphi+\omega=0$。于是将 $V$ 沿着圆盘边界 $\partial D$ 正向平行搬运一圈回到起点，将移动向量相对局部标架的角度沿弧长 $[0,\ell]$ 连续提升为实函数 $\varphi$，其增量给出和乐角的一个实数代表：
+\[
+  \Delta\varphi=\varphi(\ell)-\varphi(0)=-\oint_{\partial D}\omega=-\iint_D d\omega=\iint_D K\,dA.
+\]
+起终向量决定的旋转角按 $2\pi$ 取模。导言里八分之一球面三角形上的平行移动偏转角 $\pi/2$，就这样与曲率积分 $\iint_D K\,dA$ 完成了严密的闭环！
+\end{supplement}
+
+\begin{furtherreading}
+陈维桓《微分几何》（第 2 版，2017）§6.1（第 217 页起）、§6.5（第 260 页起）、§6.9（第 294 页起）可分别对照测地曲率与测地挠率、平行移动和 Gauss--Bonnet 公式。do Carmo，\emph{Differential Geometry of Curves and Surfaces}（第 2 版，2016），§§4-4、4-5（第 241、267 页起）可对照平行移动与 Gauss--Bonnet 定理。
+\end{furtherreading}
+
+\section{测地线方程与局部存在唯一性}
+
+\begin{coursemotivation}
+为什么我们在全书一再追问“何时 $k_g\equiv 0$”？考虑如下物理模型：将一段轻质细绳贴着光滑无摩擦的曲面拉紧，使绳子处于静止平衡状态。由于曲面绝对光滑，支承力只能垂直于曲面（纯法向）。考察一小段弧长 $ds$ 的绳子，两端张力之差为 $(PT)'ds=(P'T+Pk_g e_2+Pk_n n)ds$（$P>0$ 为张力大小）。力平衡要求切平面内的两个分量各自为零，立得张力 $P$ 恒定且\textbf{测地曲率 $k_g\equiv 0$}。
+\end{coursemotivation}
+
+\begin{courseconcept}
+\begin{definition}[测地线]
+称曲面 $\Sigma$ 上的弧长参数曲线 $\gamma(s)$ 为\textbf{测地线}（geodesic），如果其测地曲率恒为零：$k_g\equiv 0$。等价地，其空间加速度在切平面上的正交投影恒为零（$(\gamma'')^\top\equiv 0$，即 $\nabla^\Sigma_{\gamma'}\gamma'\equiv 0$），在任意局部坐标下化为二阶非线性常微分方程组（\textbf{测地线方程}）：
+\begin{equation}\label{eq:geodesic-ode}
+  \ddot x^k+\Gamma^k_{ij}(x)\,\dot x^i\dot x^j=0\qquad (k=1,2).
+\end{equation}
+\end{definition}
+\end{courseconcept}
+
+把测地线方程 \eqref{eq:geodesic-ode} 与空间加速度逐项对照，能够看清每一项的来历。记坐标切基 $r_i=\partial_i r$，沿任意参数曲线 $\gamma(t)=r(x^1(t),x^2(t))$ 两次应用链式法则得 $\dot\gamma=r_i\dot x^i$ 以及 $\ddot\gamma=r_k\ddot x^k+r_{ij}\dot x^i\dot x^j$。再把第七回的 Gauss 公式 $r_{ij}=\Gamma^k_{ij}r_k+b_{ij}n$ 代入，立刻整理成切向与法向的正交分解：
+\[
+ \dot\gamma=r_i\dot x^i,\qquad
+ \ddot\gamma=\bigl(\ddot x^k+\Gamma^k_{ij}\dot x^i\dot x^j\bigr)r_k
+             +\bigl(b_{ij}\dot x^i\dot x^j\bigr)n .
+\]
+这里有一个初学者常易混淆的层次：Gauss 公式 $r_{ij}=\Gamma^k_{ij}r_k+b_{ij}n$ 是纯粹属于参数图自身的向量分解（其中 $\Gamma^k_{ij}r_k$ 是切向量，与选哪条曲线无关）；速度乘积 $\dot x^i\dot x^j$ 来自沿曲线的二阶链式法则，它乘在整个二阶偏导 $r_{ij}$ 上，而不应写进 $r_{ij}$ 的基底展开系数里。由于切平面基底 $r_1,r_2$ 线性无关，令切向投影 $(\ddot\gamma)^\top=0$ 就精确等价于两个分量方程 \eqref{eq:geodesic-ode}。特别地，在欧氏平面的直角坐标下 $\Gamma^k_{ij}\equiv 0$，方程退化为 $\ddot x^k=0$，其解正是匀速直线 $p+tv$。
+
+这一视角也清晰地分开了\textbf{联络}与\textbf{度量}各自的职责。在仿射几何中，甚至无需引入长度与夹角，就已经可以谈论平行线以及同一直线上两段有向线段之比（例如斜向拍摄一张画满平行线的纸，像上的长度与角度都已失真；在近似平行投影的仿射变换下，平行性与共线长度比依然保持，而一般近距透视摄影则对应射影变换）。相应地，在光滑流形上只要给定一个\textbf{仿射联络}，就能定义沿曲线的协变导数 $\nabla_{\dot\gamma}V$、平行向量场（$\nabla_{\dot\gamma}V=0$）以及“速度沿自身平行”的测地线方程 $\nabla_{\dot\gamma}\dot\gamma=0$。但要谈论速率、弧长、夹角与最短路径，则必须引入\textbf{黎曼度量}。对于三维欧氏空间中的曲面，第一基本形式唯一诱导出的 Levi-Civita 联络恰好就是空间普通导数在切平面上的正交投影，因此“速度沿自身平行”与“切向加速度为零”在此合二为一，同时也为后文“弧长极值”这一度量刻画埋下了伏笔。
+
+\begin{courseboard}
+\begin{theorem}[测地线的局部存在唯一性与常速保持]
+对正则曲面 $\Sigma$ 上任意一点 $p$ 及任意切向量 $v\in T_p\Sigma$，存在 $\varepsilon>0$ 及唯一的光滑曲线 $\gamma:(-\varepsilon,\varepsilon)\to\Sigma$ 满足测地线方程 \eqref{eq:geodesic-ode} 与初值 $\gamma(0)=p,\;\dot\gamma(0)=v$。进一步，该解自动保持速率恒定：$|\dot\gamma(t)|\equiv |v|$；特别地，当初始速度为单位向量（$|v|=1$）时，参数 $t$ 自动就是弧长参数！
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+解的局部存在唯一性直接来自光滑二阶常微分方程组 \eqref{eq:geodesic-ode} 的标准初值定理。
+
+\textbf{检验速率自动恒定：} ODE 定理只保证解出了某个参数化曲线，凭什么断定解出来的参数就是弧长？这一步\emph{必须独立验证}，且绝不可循环论证（不能先套用仅对弧长标架成立的 $T'=k_g e_2+k_n n$ 去断言 $\gamma''\perp\gamma'$）。令速率平方为 $q(t)=g_{ij}(x(t))\,\dot x^i\dot x^j$，直接对 $t$ 求导：
+\[
+  q'(t)=(\partial_k g_{ij})\,\dot x^k\dot x^i\dot x^j+2g_{ij}\ddot x^i\dot x^j.
+\]
+把各项展开便可看到抵消：由 Christoffel 符号定义写下 $2g_{mj}\Gamma^m_{ki}=\partial_k g_{ij}+\partial_i g_{kj}-\partial_j g_{ki}$ 与 $2g_{mi}\Gamma^m_{kj}=\partial_k g_{ij}+\partial_j g_{ki}-\partial_i g_{kj}$，相加除以 $2$ 得度量相容性 $\partial_k g_{ij}=g_{mj}\Gamma^m_{ki}+g_{mi}\Gamma^m_{kj}$。与对称乘积 $\dot x^k\dot x^i\dot x^j$ 收缩时两项完全相等，故 $(\partial_k g_{ij})\dot x^k\dot x^i\dot x^j=2g_{mj}\Gamma^m_{ki}\dot x^k\dot x^i\dot x^j$。代回即得
+\[
+  q'(t)=2g_{mj}\bigl(\ddot x^m+\Gamma^m_{ki}\dot x^k\dot x^i\bigr)\dot x^j\equiv 0.
+\]
+（用嵌入语言看同样简洁：方程 \eqref{eq:geodesic-ode} 对任意参数 $t$ 都使 $\gamma''=A^k r_k+(b_{ij}\dot x^i\dot x^j)n$ 的切向部分 $A^k=0$，即 $\gamma''$ 纯粹沿法向，从而 $\frac{d}{dt}|\dot\gamma|^2=2\langle\dot\gamma,\gamma''\rangle=0$。）由此 $|\dot\gamma(t)|\equiv |v|$ 恒为常数：初速 $|v|=1$ 时即为弧长参数，一般非零初速只需线性缩放（称为仿射参数；若作非线性重参数化 $\beta(\varphi(t))$，则 $\gamma''=\beta''(\varphi')^2+\beta'\varphi''$ 会凭空多出切向加速度，不再满足 \eqref{eq:geodesic-ode}）。
+\end{proof}
+
+\begin{example}[直接求解球面测地线：大圆]
+在原点为中心、半径为 $R$ 的球面上，弧长测地线的加速度纯沿法向，故 $\gamma''(s)=c(s)\gamma(s)$。对 $|\gamma(s)|^2=R^2$ 连续求两次导得 $\langle\gamma,\gamma'\rangle=0$ 与 $|\gamma'|^2+\langle\gamma,\gamma''\rangle=0$。因 $|\gamma'|=1$，立得 $1+c(s)R^2=0\implies c(s)\equiv -1/R^2$。于是球面测地线满足最简单的谐振方程 $\gamma''+\frac{1}{R^2}\gamma=0$，给定初值 $\gamma(0)=p,\;\gamma'(0)=v$（$|p|=R,|v|=1,p\perp v$）立刻解出唯一全局解：
+\[
+  \gamma(s)=p\cos\!\left(\frac{s}{R}\right)+Rv\sin\!\left(\frac{s}{R}\right).
+\]
+它正是过 $p$ 且沿 $v$ 的\textbf{大圆}！请留心：大圆处处满足测地线方程，但如果沿大圆走了半圈以上而不足一圈（$\pi R<s<2\pi R$），起终点之间明明存在另一条更短的劣弧——这鲜明地说明：\textbf{测地线刻画的是局部直行（长度一阶驻值），大段延长后未必仍是全局最短路}。
+\end{example}
+
+\begin{classroomqa}[Lie 括号与协变导数，以及最短路存在所需的完备性]
+\textbf{1. Lie 括号与 Levi-Civita 协变导数的层级差异：} 讨论清晰辨别了曲面上两种切向微分。对于两个切向量场 $X,Y$，其 \textbf{Lie 括号} 按 $[X,Y]f=X(Yf)-Y(Xf)$ 定义，它\emph{纯粹依赖微分流形的光滑结构，与黎曼度量毫无关系}。而这里的 Levi-Civita 协变导数 $\nabla_X Y=(\partial_X Y)^\top$ 必须依赖第一基本形式（度量）。两者之间由 Christoffel 符号的下标对称性 $\Gamma^k_{ij}=\Gamma^k_{ji}$ 优雅地联系在一起（无挠性）：按坐标直接展开 $\nabla_X Y-\nabla_Y X$，所有含 $\Gamma^k_{ij}$ 的项成对相消，正好精确留下 $[X,Y]$。
+
+\textbf{2. 两点间距离的下确界一定能由一条最短曲线取到吗？} 考察穿孔平面 $\R^2\setminus\{0\}$ 中取两点 $(-1,0)$ 与 $(1,0)$。连接它们的直线段穿过了缺失的原点，不在空间里；绕过原点的半径 $\delta$ 小半圆连折线路径长为 $2-2\delta+\pi\delta\to 2$（$\delta\downarrow 0$），故两点内蕴距离的下确界为 $2$，却没有任何一条落在 $\R^2\setminus\{0\}$ 内的曲线长度能等于 $2$。这再一次遥遥呼应了导言中“直线能否无限延长”的追问：\textbf{Hopf--Rinow 定理}保证，连通且测地完备的黎曼流形上，任意两点间都存在实现距离的测地线。这个推论给出一个充分条件。要看逆向为什么不成立，取欧氏开圆盘：它并不完备，但任意两点间的直线段完全留在盘内，因而实现了距离。
+\end{classroomqa}
+
+\section{旋转曲面的测地线与 Clairaut 关系}
+
+上一节的二阶测地线方程组 \eqref{eq:geodesic-ode} 虽对任意坐标普适，但一般包含六个 Christoffel 符号且彼此非线性耦合，极少能直接积分求解。如果换到正向正交坐标 $\I=E\,du^2+G\,dv^2$（第三回已保证它在每一点附近存在，而旋转曲面的经纬网更天然满足正交条件），借助切向角 $\theta$ 就能把位置与方向统一起来，将二阶方程组化为形态极为清晰的一阶常微分方程组。
+
+设 $s$ 为弧长参数，$\theta(s)$ 为单位切向量 $T$ 从正交基向量 $a_1=r_u/\sqrt E$ 朝 $a_2=r_v/\sqrt G$ 量起的有向夹角。比较
+\[
+ T=u'r_u+v'r_v=\sqrt E\,u'\,a_1+\sqrt G\,v'\,a_2=\cos\theta\,a_1+\sin\theta\,a_2
+\]
+的两个分量，并在 Liouville 公式 \eqref{eq:liouville} 中令 $k_g=0$，立得正交坐标下的\textbf{一阶测地线方程组}：
+\begin{courseboard}
+\[
+ \frac{du}{ds}=\frac{\cos\theta}{\sqrt E},\qquad
+ \frac{dv}{ds}=\frac{\sin\theta}{\sqrt G},\qquad
+ \frac{d\theta}{ds}=\frac{(\log E)_v}{2\sqrt G}\cos\theta
+            -\frac{(\log G)_u}{2\sqrt E}\sin\theta .
+\]
+\end{courseboard}
+这里务必看清偏导的作用范围：$E(u,v)$ 与 $G(u,v)$ 是定义在曲面上的函数（沿曲线在 $(u(s),v(s))$ 处取值），而 $\theta(s)$ 仅沿曲线定义；因此偏导 $\partial_v,\partial_u$ 只分别作用于 $\log E$ 与 $\log G$，方向分量 $\cos\theta,\sin\theta$ 乘在括号之外。前两式自动保证速率恒为 $1$，第三式刻画切向相对坐标标架的转动速率；给定初始位置 $(u_0,v_0)$ 与初始切向角 $\theta_0$，三式便构成标准的一阶初值问题。
+
+在动手计算一般旋转曲面之前，先看两个直观模型。对于圆柱面，沿一条母线剪开后可以等距展平为欧氏平面，平面上每一条直线卷回去都是测地线（且所有局部测地线皆由此产生）：平行于轴线的直线成为母线，垂直于轴线的成为纬圆，斜线则绕成等螺距的圆柱螺线。再看救生圈形的旋转环面，所有经线以及最内、最外两条赤道纬圈（满足 $\phi'=0$）都是闭测地线；而从其他方向斜着出发的测地线究竟是折返振荡、渐近缠绕还是闭合回原点，则强烈依赖于初始角度。一般旋转曲面虽未必能像圆柱那样展平，但绕轴旋转的对称性依然为我们省去了一个未知量。
+
+\begin{example}[由切向角直接积分旋转曲面的测地线]
+在旋转曲面母线可写成高度图的区段，以到旋转轴的半径 $u>0$ 与经度 $v$ 作参数化：
+\[
+ r(u,v)=\bigl(u\cos v,\,u\sin v,\,f(u)\bigr).
+\]
+此时 $a_1$ 指向半径增大的经线方向，$a_2$ 指向经度增大的纬圈方向。由 $r_u,r_v$ 的内积得 $E=1+f'(u)^2$、$F=0$、$G=u^2$。记 $A(u)=1+f'(u)^2$，因 $E_v=0$ 且 $(\log G)_u=2/u$，上述一阶系统化为
+\[
+ u'=\frac{\cos\theta}{\sqrt A},\qquad
+ v'=\frac{\sin\theta}{u},\qquad
+ \theta'=-\frac{\sin\theta}{u\sqrt A}.
+\]
+看似最棘手的母线因子 $1/\sqrt A$ 恰好同时出现在第一式与第三式的右端，两式取商便能一举将它消去！这启发我们在 $u'\ne 0$（即 $\cos\theta\ne 0$）的单调弧段上改以半径 $u$ 为自变量。将后两式分别除以第一式，立得
+\[
+ \frac{d\theta}{du}=-\frac{\tan\theta}{u},\qquad
+ \frac{dv}{du}=\frac{\sqrt{A(u)}}{u}\tan\theta .
+\]
+第一式两边同乘 $u\cos\theta$ 化为 $u\cos\theta\,d\theta+\sin\theta\,du=0$，左端恰好是乘积 $u\sin\theta$ 的全微分。于是沿整条测地线有守恒律
+\[
+  u\sin\theta=c=u_0\sin\theta_0 ,
+\]
+这就是著名的 \textbf{Clairaut 关系}。直接沿弧长求导验证 $(u\sin\theta)'=u'\sin\theta+u\cos\theta\,\theta'=0$，便知该守恒律无需 $u'\ne 0$ 的限制，穿过转点（$u'=0$）时依然严格成立。
+
+由 Clairaut 关系立即可读出测地线的整体活动范围：若 $c=0$，则 $\sin\theta\equiv 0$ 且 $v'\equiv 0$，轨迹正是经线；若 $c\ne 0$，因 $|\sin\theta|\le 1$，测地线必定被限制在半径区域 $u\ge |c|$ 内，无法进入半径小于 $|c|$ 的禁区。在 $u>|c|$ 的单调弧段上，记 $\sigma=\sgn(u')=\sgn(\cos\theta)\in\{+1,-1\}$，则 $\cos\theta=\sigma\sqrt{u^2-c^2}/u$，代入 $dv/du$ 的方程直接积分即得经度公式：
+\[
+ v(u)=v_0+\sigma\int_{u_0}^{u}
+       \frac{c\sqrt{1+f'(x)^2}}{x\sqrt{x^2-c^2}}\,dx ,
+\]
+其中 $v_0$ 是该弧段在半径 $u_0$ 处的初始经度。当轨迹抵达临界纬圈 $u=|c|$ 时，$\sin\theta=\pm 1$、$u'=0$，测地线与该纬圈相切，此时不能再以 $u$ 作为局部参数，须回到弧长一阶系统继续延拓。
+\end{example}
+
+\begin{supplement}[精选例题：抛物面测地线的有限弧长折返与悬链面腰圈对照]
+Clairaut 关系给出了半径的下界 $u\ge |c|$。一个自然而深刻的问题随之浮现：朝内走的测地线会在\emph{有限弧长}内真正抵达临界纬圈 $u=|c|$ 并掉头折返，还是只会无穷盘旋、渐近逼近它？下面先用更一般的弧长母线视角重看 Clairaut 关系，再以旋转抛物面 $z=x^2+y^2$ 与悬链面作鲜明对照。
+
+\textbf{一般旋转面的对称性推导。} 设旋转面按母线弧长 $w$ 与经度 $v$ 参数化（与 §6.1、§8.3 记号一致），第一基本形式为 $\I=dw^2+\phi(w)^2\,dv^2$，其中 $\phi(w)>0$ 为到旋转轴的距离。记 $a_1=r_w$（正经线方向）、$a_2=r_v/\phi$（正纬圈方向）。因度量系数不含 $v$，经度方向的测地线方程化为
+\[
+ \ddot v+2\frac{\phi'(w)}{\phi(w)}\dot w\dot v=0
+ \quad\Longleftrightarrow\quad \bigl(\phi(w)^2\dot v\bigr)'=0 .
+\]
+仍记 $\theta$ 为单位切向量 $T$ 自经线 $a_1$ 朝纬圈 $a_2$ 量起的有向角，则 $\phi\dot v=\sin\theta$，上式立得 $\phi\sin\theta=c$（若换用与正纬圈的有向夹角 $\alpha=\frac{\pi}{2}-\theta$，则写成 do Carmo 教材中的 $\phi\cos\alpha=c$；取切向与经线的无向锐角或直角 $\psi$，则有 $\phi\sin\psi=|c|$）。
+
+\textbf{旋转抛物面上的最低高度与镜像折返。} 在旋转抛物面 $z=x^2+y^2$ 上，改用半径 $\rho>0$ 与经度 $v$，度量为 $\I=(1+4\rho^2)\,d\rho^2+\rho^2\,dv^2$。对非经线测地线，必要时翻转经度方向使守恒量 $c=\rho^2\dot v>0$。将 $\dot v=c/\rho^2$ 代入单位速条件 $(1+4\rho^2)\dot\rho^2+\rho^2\dot v^2=1$，得
+\[
+ (1+4\rho^2)\dot\rho^2=1-\frac{c^2}{\rho^2},\qquad \text{故}\ \rho\ge c .
+\]
+设测地线从某点向内（$\dot\rho<0$）行进，由上式分离变量得
+\[
+ \left|\frac{ds}{d\rho}\right|
+ =\frac{\rho\sqrt{1+4\rho^2}}{\sqrt{(\rho-c)(\rho+c)}}
+ =O\bigl((\rho-c)^{-1/2}\bigr)\qquad (\rho\downarrow c).
+\]
+右端在 $\rho=c$ 附近可积，且角速度 $\dot v=c/\rho^2$ 一致有界，因此解必在某个有限弧长 $s_0$ 处抵达临界纬圈 $\rho=c$。在该转点处 $\dot\rho(s_0)=0$、$\dot v(s_0)=1/c$，代入径向测地线方程
+\[
+ (1+4\rho^2)\ddot\rho+4\rho\dot\rho^2-\rho\dot v^2=0
+\]
+立刻算出 $\ddot\rho(s_0)=\dfrac{1}{c(1+4c^2)}>0$，说明半径 $\rho$ 与高度 $z=\rho^2$ 均在此取得严格局部极小值 $c$ 与 $c^2$。
+
+进一步，考察关于过转点 $\gamma(s_0)$ 与旋转轴的经线平面的空间反射 $R$。由于 $R$ 是抛物面的等距，它将测地线映为测地线；在转点处 $\gamma'(s_0)$ 沿纬圈方向垂直于该经线平面，故 $R(\gamma(s_0))=\gamma(s_0)$ 且 $R(\gamma'(s_0))=-\gamma'(s_0)$。因此曲线 $\tilde\gamma(s)=R\bigl(\gamma(2s_0-s)\bigr)$ 也是测地线，且在 $s=s_0$ 处与 $\gamma$ 具有完全相同的位置与初速度（$\tilde\gamma'(s_0)=-R(\gamma'(s_0))=\gamma'(s_0)$）。由初值唯一性必有 $\gamma(s)=R\bigl(\gamma(2s_0-s)\bigr)$，转点两侧的弧段互为精确镜像！折返后只要 $\rho>c$ 便有 $\dot\rho>0$ 且再无零点，测地线一路盘旋向外，高度最终趋于 $+\infty$。
+
+\textbf{对照：何时不会在有限弧长内抵达？} 若临界纬圈本身就是一条测地线（即 $\phi'=0$），情形截然不同！例如在悬链面 $r(t,v)=(\cosh t\cos v,\cosh t\sin v,t)$ 上，第一基本形式为 $\I=\cosh^2 t\,(dt^2+dv^2)$，腰圈 $t=0$ 的半径为 $1$ 且是一条闭测地线。取守恒量 $c=\cosh^2 t\,\dot v=1$，代入单位速条件 $\cosh^2 t\,(\dot t^2+\dot v^2)=1$ 得 $\cosh^2 t\,\dot t^2=1-\cosh^{-2}t=\tanh^2 t$，从而
+\[
+ \left|\frac{ds}{dt}\right|=\frac{\cosh^2 t}{|\sinh t|}\sim\frac{1}{|t|}\qquad (t\to 0).
+\]
+由于 $\int_0^{t_0}t^{-1}\,dt=+\infty$，朝腰圈盘旋的测地线只能随 $s\to+\infty$ 无限缠绕逼近腰圈，永不会在有限弧长内触及它。这里腰圈两侧确有 $\phi>|c|$ 的可行区域。对照半径为 $R$ 的球面，$|c|=R$ 时 Clairaut 关系强制 $\phi\ge R$，而全局又有 $\phi\le R$，所以只有赤道自身满足，邻近没有同一守恒量的轨迹可供逼近。从常微分方程看，这也完全在情理之中：若它在有限弧长 $s_0$ 触及该测地纬圈，便会在切点处与腰圈拥有相同的位置与单位切向，与初值唯一性矛盾！
+\end{supplement}
+
+至此，我们从 Darboux 标架与切向加速度归零出发，确立了测地线的微分方程与旋转面上的 Clairaut 守恒律。然而测地线为何在局部恰是“两点间最短之路”，又如何借指数映射织出测地法坐标、测地极坐标与沿线 Fermi 坐标？且看下回分解。
+
+\begin{furtherreading}
+陈维桓《微分几何》（第 2 版，2017）§6.2（第 228 页起）介绍测地线方程与旋转面算例。do Carmo，\emph{Differential Geometry of Curves and Surfaces}（第 2 版，2016），§4-4（第 259--261 页）专门讨论 Clairaut 关系；关于最短路的整体存在性，可另读 §5-3（第 331 页起）的 Hopf--Rinow 定理。
+\end{furtherreading}
+
+\fi
+
+\BookReview{
+\ReviewSection{Darboux 标架、测地曲率与 Liouville 公式}
+\begin{courserecap}[Darboux 标架的导数]
+定向曲面上弧长曲线的 Darboux 标架为 $T=\gamma'$、$n$（曲面法向）与 $e_2=n\times T$（面内左法向），即使在直线（$\kappa=0$）处亦完好有定义，满足反对称公式：
+\[
+  T'=k_g e_2+k_n n,\qquad e_2'=-k_g T+\tau_g n,\qquad n'=-k_n T-\tau_g e_2.
+\]
+\end{courserecap}
+其中 $k_n=b(\gamma',\gamma')$ 为法曲率；$\tau_g=0$ 等价于切向为主方向；而测地曲率在正向坐标下纯由第一基本形式决定：
+\[
+  k_g=\sqrt{EG-F^2}\bigl(\dot x^1 A^2-\dot x^2 A^1\bigr),\qquad A^k=\ddot x^k+\Gamma^k_{ij}\dot x^i\dot x^j.
+\]
+在正交坐标 $\I=E\,du^2+G\,dv^2$ 下，记 $T$ 与 $a_1=r_u/\sqrt E$ 的有向角为 $\theta$，则有 \textbf{Liouville 公式}：
+\[
+  k_g=\theta'-\frac{(\log E)_v}{2\sqrt G}\cos\theta+\frac{(\log G)_u}{2\sqrt E}\sin\theta
+\]
+（记联络 $1$-形式 $\omega=-\frac{E_v}{2\sqrt{EG}}du+\frac{G_u}{2\sqrt{EG}}dv$，则等价写法为 $k_g\,ds=d\theta+\omega$，与 $d\omega=-K\,dA$ 结合经 Green 公式立刻给出单坐标圆盘上的局部 Gauss--Bonnet 公式 $\iint_D K\,dA+\int_{\partial D}k_g\,ds+\sum\alpha_j=2\pi$；平行移动 $(V')^\top=0$ 满足 $d\varphi+\omega=0$，绕 $\partial D$ 一周的和乐旋转角为 $\iint_D K\,dA\pmod{2\pi}$）。
+
+\ReviewSection{测地线方程与旋转面 Clairaut 关系}
+\begin{courserecap}[测地线的两重刻画]
+弧长曲线 $\gamma$ 为测地线 $\iff k_g\equiv 0\iff (\gamma'')^\top\equiv 0$（坐标中 $\ddot x^k+\Gamma^k_{ij}\dot x^i\dot x^j=0$，初值局部唯一且自动保常速 $|\dot\gamma|\equiv|v|$；$|v|=1$ 时参数为弧长）$\iff$ 对一切固定端点的光滑变分均有弧长第一变分 $L'(0)=0$：
+\[
+ L'(0)=\bigl[\langle\gamma'(s),X(s)\rangle\bigr]_0^\ell
+       -\int_0^\ell\langle(\gamma''(s))^\top,X(s)\rangle\,ds .
+\]
+\end{courserecap}
+
+\textbf{旋转面与 Clairaut 关系：} 在正向正交坐标下令 $k_g=0$，得一阶系统 $u'=\cos\theta/\sqrt E$、$v'=\sin\theta/\sqrt G$、$\theta'=\frac{(\log E)_v}{2\sqrt G}\cos\theta-\frac{(\log G)_u}{2\sqrt E}\sin\theta$（偏导仅作用于 $\log E,\log G$）。对旋转图面 $r(u,v)=(u\cos v,u\sin v,f(u))$（$A=1+f'(u)^2$，$\theta$ 自正经线量起），$u'=\cos\theta/\sqrt A$、$\theta'=-\sin\theta/(u\sqrt A)$ 立得 \textbf{Clairaut 守恒律} $u\sin\theta=c$（一般弧长母线 $\I=dw^2+\phi(w)^2dv^2$ 写作 $\phi\sin\theta=c$）。由此 $c=0$ 为经线；$c\ne 0$ 时轨迹受限于 $u\ge|c|$，单调支满足 $dv/du=\sgn(u')\frac{c\sqrt A}{u\sqrt{u^2-c^2}}$。在 $\phi(w_*)=|c|$ 处，若 $\phi'(w_*)\ne0$，从允许侧向它行进的非经线在有限弧长内折返。若 $\phi'(w_*)=0$，初值唯一性排除另一条测地线在有限弧长内与它相切。悬链面腰圈可被渐近逼近；球面赤道却是半径的严格极大，$|c|=R$ 只容许赤道自身。
+}

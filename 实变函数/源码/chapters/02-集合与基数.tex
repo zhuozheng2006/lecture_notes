@@ -1,0 +1,623 @@
+\chapter{证等势双射合前后\quad 论基数幂集越无穷}\label{ch:02}
+
+\ifreviewonly\else
+
+\begin{coursemotivation}
+却说上回已明，Lebesgue 积分的妙处在于先按函数值将定义域分成若干层，再测量每一层点集的大小。而在处理函数列取极限、无穷多个集合做交并以及比较集合「有多大」时，许多精细的现象都发生在无穷次集合运算之中。为了把后续的测度论和可测函数建立在毫无歧义的基石上，本回系统建立集合列极限、映射的像与原像、等势与基数理论（包括 Cantor--Bernstein 定理、选择公理与 Zorn 引理），并借可数与不可数的分析实例，为下回进入欧氏点集作好铺垫。
+\end{coursemotivation}
+
+\section{集合列及其上下极限}
+
+\subsection{无穷多次出现与最终总出现}
+
+在数学分析中，我们熟悉实数列的上下极限；而在实变函数里，经常需要对一列集合 $A_1,A_2,\dots$（它们可以是某个背景空间 $\Omega$ 中的抽象子集，也可以是欧氏空间中的点集）讨论类似的概念。究竟哪些点算作「在无穷远处仍然留在集合列中」？这里有两种强弱不同的要求：一种只要求点 $x$ 反复回来、出现无穷多次；另一种要求从某一步之后，$x$ 再也不离开。它们恰好对应集合列的上极限与下极限。
+
+\begin{courseconcept}
+\begin{definition}[集合列的上极限、下极限与极限]
+设 $\{A_n\}_{n=1}^{\infty}$ 为一列集合。定义其\textbf{上极限}与\textbf{下极限}分别为
+\[
+ \limsup_{n\to\infty} A_n
+ :=\bigcap_{k=1}^{\infty}\bigcup_{j=k}^{\infty} A_j,
+ \qquad
+ \liminf_{n\to\infty} A_n
+ :=\bigcup_{k=1}^{\infty}\bigcap_{j=k}^{\infty} A_j.
+\]
+当 $\liminf_{n\to\infty}A_n=\limsup_{n\to\infty}A_n$ 时，称集合列 $\{A_n\}$ 的\textbf{极限}存在，并将公共值记为 $\lim_{n\to\infty}A_n$。
+\end{definition}
+\end{courseconcept}
+
+把交、并号翻译成日常逻辑量词，这两个公式的含义一目了然：
+\begin{itemize}
+  \item $x\in\limsup_{n\to\infty} A_n$ 意味着「对任意 $k\ge 1$，都存在 $j\ge k$ 使得 $x\in A_j$」。无论你把门槛 $k$ 推到多晚，后面总还能再次遇到 $x$，这等价于存在严格递增的指标子列 $n_1<n_2<\cdots$ 使 $x\in A_{n_r}$ 对一切 $r$ 成立，即\textbf{属于无穷多个 $A_n$}（英文写作 $x\in A_n$ \emph{for infinitely many $n$}）。
+  \item $x\in\liminf_{n\to\infty} A_n$ 意味着「存在某个 $k\ge 1$，使得对一切 $j\ge k$ 都有 $x\in A_j$」。也就是说，从第 $k$ 项往后 $x$ 一次都不缺席，等价于使 $x\notin A_n$ 的指标至多只有有限个（英文写作 $x\in A_n$ \emph{for all but finitely many $n$}）。
+\end{itemize}
+从某一项起一直出现，自然意味着出现无穷多次，因此总有包含关系
+\[
+  \liminf_{n\to\infty} A_n \subseteq \limsup_{n\to\infty} A_n.
+\]
+
+\subsection{用示性函数架起集合极限与数列极限的桥梁}
+
+为什么要用「上极限」与「下极限」来命名这两个集合？把集合翻译成取值为 $0$ 或 $1$ 的函数，就能立刻看到它与数学分析中数列上下极限的完全一致。取一个包含所有 $A_n$ 的全集 $\Omega$（例如 $\Omega=\bigcup_{n=1}^{\infty}A_n$），对任意 $A\subseteq\Omega$，定义其\textbf{示性函数}（indicator function，亦称特征函数）为
+\[
+ \ind_A(x)=
+ \begin{cases}
+   1,&x\in A,\\
+   0,&x\notin A.
+ \end{cases}
+\]
+现在固定一点 $x\in\Omega$，考察只取 $0$ 和 $1$ 的实数列 $\{\ind_{A_n}(x)\}_{n=1}^{\infty}$。这个数列的上极限只能是 $0$ 或 $1$，且它等于 $1$ 当且仅当数列中出现无穷多个 $1$，也即 $x\in\limsup_{n\to\infty}A_n$；同理，它的下极限等于 $1$ 当且仅当从某一项起全是 $1$，也即 $x\in\liminf_{n\to\infty}A_n$。因此对每一点 $x\in\Omega$ 都有精确的逐点恒等式：
+\[
+ \limsup_{n\to\infty}\ind_{A_n}(x)=\ind_{\limsup_{n\to\infty} A_n}(x),
+ \qquad
+ \liminf_{n\to\infty}\ind_{A_n}(x)=\ind_{\liminf_{n\to\infty} A_n}(x).
+\]
+这一小巧的对应关系非常有用：第\ref{ch:05}回的集合列 Fatou 不等式与第\ref{ch:10}回的函数 Fatou 引理，本质上正是通过示性函数彼此呼应的。
+
+\begin{example}[单调集合列]
+若集合列单调递增，即 $A_1\subseteq A_2\subseteq\cdots$（常记为 $A_n\uparrow$），则任一点只要落入某一个 $A_k$，以后便永远留在其中，故 $\liminf_n A_n=\limsup_n A_n=\bigcup_{n=1}^{\infty}A_n$，记作 $A_n\uparrow \bigcup_{n=1}^{\infty}A_n$。反之，若单调递减，即 $A_1\supseteq A_2\supseteq\cdots$（记为 $A_n\downarrow$），则一点一旦在某步离开便永不回来，只有始终属于每一项的点才能留下，故 $\lim_n A_n=\bigcap_{n=1}^{\infty}A_n$，记作 $A_n\downarrow \bigcap_{n=1}^{\infty}A_n$。
+\end{example}
+
+\begin{example}[函数列的收敛点集]
+设 $f_n,f:E\to\R$ 是一列实值函数及一个目标函数。在测度论中我们常常希望判断：所有使 $f_n(x)\to f(x)$ 的点构成的集合是不是一个「好集合」（例如可测集）？按照极限的 $\varepsilon$--$N$ 定义，$f_n(x)\to f(x)$ 等价于「对任意 $\varepsilon>0$，存在 $k\in\Z_+$，使对一切 $i\ge k$ 都有 $|f_i(x)-f(x)|<\varepsilon$」。这里 $\varepsilon$ 遍历全体正实数，是不可数多个条件；但只要用可数个精度 $1/j$（$j=1,2,\dots$）代替任意 $\varepsilon>0$（对任意 $\varepsilon>0$ 总有 $1/j<\varepsilon$），条件完全等价。于是收敛点集可以精准地翻译成三层可数集合运算：
+\begin{align*}
+ \{x\in E:f_n(x)\to f(x)\}
+ &=\bigcap_{j=1}^{\infty}\liminf_{i\to\infty}\bigl\{x\in E:|f_i(x)-f(x)|<1/j\bigr\}\\
+ &=\bigcap_{j=1}^{\infty}\bigcup_{k=1}^{\infty}\bigcap_{i=k}^{\infty}
+    \bigl\{x\in E:|f_i(x)-f(x)|<1/j\bigr\}.
+\end{align*}
+从外向里的「交、并、交」依次忠实对应逻辑量词「$\forall\,j\ge 1$」「$\exists\,k\ge 1$」「$\forall\,i\ge k$」。把不可数的 $\varepsilon$ 约化为可数的 $1/j$ 这一步至关重要：到了后面引进对\emph{可数}交、\emph{可数}并封闭的 $\sigma$-代数（如 Borel 集类或 Lebesgue 可测集类）后，只要每个误差集 $\{|f_i-f|<1/j\}$ 属于该集类，整个收敛点集便自动留在其中。
+\end{example}
+
+\section{映射与集合运算}
+
+\subsection{像、原像与集合运算}
+
+设 $f:X\to Y$ 为集合间的映射。对子集 $A\subseteq X$ 与 $B\subseteq Y$，分别定义 $A$ 的\textbf{像}与 $B$ 的\textbf{原像}为
+\[
+ f(A):=\{f(x):x\in A\}\subseteq Y,\qquad
+ f^{-1}(B):=\{x\in X:f(x)\in B\}\subseteq X.
+\]
+特别地，$f(\varnothing)=\varnothing$、$f^{-1}(\varnothing)=\varnothing$、$f^{-1}(Y)=X$。
+
+回顾三个基本映射类型：若 $f(x_1)=f(x_2)$ 必推出 $x_1=x_2$，称 $f$ 为\textbf{单射}（injective，等价于每个 $y\in Y$ 的原像 $f^{-1}(\{y\})$ 至多含一点）；若对任意 $y\in Y$ 存在 $x\in X$ 使 $f(x)=y$，称 $f$ 为\textbf{满射}（surjective，等价于每个 $f^{-1}(\{y\})$ 至少含一点）；若既是单射又是满射，称 $f$ 为\textbf{双射}（bijective，等价于每个 $y\in Y$ 有唯一原像）。
+
+在拓扑学与测度论中，无论是定义连续映射（「开集的原像是开集」）还是定义可测映射（「可测集的原像是可测集」），为什么大家都不约而同地看\textbf{原像}而不是看\textbf{像}？根本原因就藏在下面这组运算律的鲜明反差里。
+
+\begin{proposition}[原像与像的集合运算律]
+设 $f:X\to Y$。对任意指标集 $I$、任意子集族 $\{B_\alpha\}_{\alpha\in I}\subseteq\mathcal{P}(Y)$ 及 $B,C\subseteq Y$，原像与全部基本集合运算完美交换：
+\begin{align*}
+ f^{-1}\!\left(\bigcup_{\alpha\in I}B_\alpha\right)&=\bigcup_{\alpha\in I}f^{-1}(B_\alpha),&
+ f^{-1}\!\left(\bigcap_{\alpha\in I}B_\alpha\right)&=\bigcap_{\alpha\in I}f^{-1}(B_\alpha),\\
+ f^{-1}(Y\setminus B)&=X\setminus f^{-1}(B),&
+ f^{-1}(B\setminus C)&=f^{-1}(B)\setminus f^{-1}(C).
+\end{align*}
+相对地，对任意子集族 $\{A_\alpha\}_{\alpha\in I}\subseteq\mathcal{P}(X)$（$I$ 非空），像只保持任意并，对交集一般仅有单边包含：
+\[
+ f\!\left(\bigcup_{\alpha\in I}A_\alpha\right)=\bigcup_{\alpha\in I}f(A_\alpha),\qquad
+ f\!\left(\bigcap_{\alpha\in I}A_\alpha\right)\subseteq\bigcap_{\alpha\in I}f(A_\alpha).
+\]
+当 $f$ 为单射时，后一式方无条件恢复等号（且 $f(A\setminus B)=f(A)\setminus f(B)$）。
+\end{proposition}
+
+\begin{proof}
+原像的四条等式均由定义直接按逻辑等价验证。例如，$x\in f^{-1}(\bigcup_\alpha B_\alpha)\iff f(x)\in\bigcup_\alpha B_\alpha\iff\exists\,\alpha\in I,\ f(x)\in B_\alpha\iff x\in\bigcup_\alpha f^{-1}(B_\alpha)$；将存在量词换成全称量词即得交集等式；$x\in f^{-1}(Y\setminus B)\iff f(x)\notin B\iff x\notin f^{-1}(B)$ 给出补集等式，再由 $B\setminus C=B\cap(Y\setminus C)$ 立得差集等式。
+
+像的并集等式同样直接。至于交集，若 $y\in f(\bigcap_\alpha A_\alpha)$，则存在同一个点 $x\in\bigcap_\alpha A_\alpha$ 使 $f(x)=y$，因而对每个 $\alpha$ 均有 $y\in f(A_\alpha)$。但反过来，$y\in\bigcap_\alpha f(A_\alpha)$ 只说明在每个 $A_\alpha$ 中各有一个原像 $x_\alpha$，这些 $x_\alpha$ 未必相同；只有当 $f$ 单射时，它们被迫重合为同一点，反向包含才成立。
+\end{proof}
+
+\begin{example}[像不保持交集的反例]
+最简单的反例取 $f:\{0,1\}\to\{1\}$ 为常值映射 $f(0)=f(1)=1$，令 $A_0=\{0\}$、$A_1=\{1\}$，则 $f(A_0\cap A_1)=f(\varnothing)=\varnothing$，而 $f(A_0)\cap f(A_1)=\{1\}$。如果额外要求 $A_0\cap A_1\ne\varnothing$，等号会不会恢复？答案仍是否定的——只需保留那对撞在同一个像上的点 $0,1$，再添入一个两集合共有的新点 $2$：令 $f:\{0,1,2\}\to\{1,2\}$ 满足 $f(0)=f(1)=1$、$f(2)=2$，取 $A_0=\{0,2\}$、$A_1=\{1,2\}$，则 $A_0\cap A_1=\{2\}\ne\varnothing$，但 $f(A_0\cap A_1)=\{2\}\subsetneq\{1,2\}=f(A_0)\cap f(A_1)$。
+\end{example}
+
+\subsection{幂集上保序映射的不动点}
+
+在即将证明的 Cantor--Bernstein 定理中，我们需要在一族子集里找到一个「恰到好处」的切分边界。下面这条优美的不动点定理（Knaster--Tarski 定理在幂集上的特例）正是寻找这种边界的抽象利器。记 $\mathcal{P}(X)=\{A:A\subseteq X\}$ 为 $X$ 的幂集。
+
+\begin{courseboard}
+\begin{theorem}[幂集上保序映射的不动点定理]\label{thm:tarski}
+设 $F:\mathcal{P}(X)\to\mathcal{P}(X)$ 是\textbf{单调递增}（保序）的，即每当 $A\subseteq B\subseteq X$ 时总有 $F(A)\subseteq F(B)$。则 $F$ 必有不动点，即存在 $T\subseteq X$ 使得 $F(T)=T$。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+直观上，如果某个集合 $A$ 在映射 $F$ 作用下「只涨不缩」（$A\subseteq F(A)$），把它放进候选池里，然后把所有这类会膨胀的集合全部并起来，得到的「最大膨胀集」就再也涨不动了。据此令
+\[
+ \mathcal{S}:=\{A\subseteq X:A\subseteq F(A)\},\qquad
+ T:=\bigcup_{A\in\mathcal{S}}A.
+\]
+首先，$\varnothing\subseteq F(\varnothing)$，故 $\varnothing\in\mathcal{S}$，候选族 $\mathcal{S}$ 非空（注意最终的并集 $T$ 本身仍可能是空集，这并不妨碍结论）。其次，对任意 $A\in\mathcal{S}$，由 $A\subseteq T$ 及 $F$ 的保序性有
+\[
+ A\subseteq F(A)\subseteq F(T).
+\]
+对所有 $A\in\mathcal{S}$ 取并，立得 $T\subseteq F(T)$。最后，对 $T\subseteq F(T)$ 再施加一次 $F$ 的保序性，得到 $F(T)\subseteq F(F(T))$，这恰好说明集合 $F(T)$ 也满足入选资格，即 $F(T)\in\mathcal{S}$。因为 $T$ 是 $\mathcal{S}$ 中一切集合的并，故 $F(T)\subseteq T$。两向包含合并即证 $F(T)=T$。
+\end{proof}
+
+\begin{remark}
+一般不能断言 $F(\bigcup_{A\in\mathcal{S}}A)=\bigcup_{A\in\mathcal{S}}F(A)$。切记 $F$ 是定义在\emph{幂集}上的抽象保序映射，并不是由某个点映射诱导的像集映射，因此一般只保证 $\bigcup_\alpha F(A_\alpha)\subseteq F(\bigcup_\alpha A_\alpha)$ 而不保证等号。上面两步证明的高明之处正在于完全不需要等号：仅靠 $A\subseteq F(A)\subseteq F(T)$ 这一单边包含，取并就直接得到了 $T\subseteq F(T)$。此外，若把定义中的包含方向倒置（$A\subseteq B\Rightarrow F(A)\supseteq F(B)$），称 $F$ 单调递减；单调递减映射未必有不动点（例如 $F(A)=X\setminus A$）。
+\end{remark}
+
+\section{等势与 Cantor--Bernstein 定理}
+
+\subsection{等势与基数}
+
+用「长度、面积、体积」去量一个集合，是在研究它的\textbf{测度}；而单看集合里「有多少个元素」，能否彼此一一配对，则引出集合论中的\textbf{基数}（势）概念。
+
+\begin{courseconcept}
+\begin{definition}[等势与基数]
+若集合 $A$ 与 $B$ 之间存在双射 $f:A\to B$，称 $A$ 与 $B$ \textbf{对等}或\textbf{等势}，记作 $A\sim B$。用 $\operatorname{Card}(A)$ 或 $|A|$（部分教材亦记作 $\overline{\overline{A}}$）表示集合 $A$ 的\textbf{基数}（势），于是 $A\sim B$ 等价于 $|A|=|B|$。
+\end{definition}
+\end{courseconcept}
+
+恒等映射给出自反性（$A\sim A$），双射取逆给出对称性（$A\sim B\Rightarrow B\sim A$），双射复合给出传递性（$A\sim B$ 且 $B\sim C\Rightarrow A\sim C$）。因此在任意给定的集合族上，等势是一个等价关系。（需要留心一个集合论常识：一切集合的全体构成一个「真类」而非集合，不能对全体集合直接作商集。）
+
+分析学中最常遇到的三类基数是：
+\begin{itemize}
+  \item 若 $A\sim\{1,2,\dots,n\}$，称 $A$ 为有限集，$|A|=n$（空集基数为 $0$）；
+  \item 若 $A\sim\N$，称 $A$ 为\textbf{可数无穷集}（或可列集），基数记为 $\aleph_0$（读作「阿列夫零」）；
+  \item 若 $A\sim\R$，称 $A$ 具有\textbf{连续统势}（实数势），基数记为 $\mathfrak{c}=2^{\aleph_0}$。
+\end{itemize}
+不要把连续统势 $\mathfrak{c}$ 随手写作 $\aleph_1$：$\aleph_1$ 专指最小的不可数良序基数，断言 $2^{\aleph_0}=\aleph_1$ 正是著名的\textbf{连续统假设}（CH），它独立于标准的 ZFC 公理系统。实分析中通常只需分清「可数」与「不可数」，很少深究无穷基数的更高层级。
+
+\subsection{Cantor--Bernstein 定理的两种证明}
+
+要证明两个集合等势，直接构造一个既单又满的显式双射往往十分困难——例如下面要证 $\mathcal{P}(\N)\sim\R$，或者在有限与无穷边界附近做精细修补时，很难一步到位。相比之下，分别寻找两个方向的单射通常轻松得多。Cantor--Bernstein（康托尔--伯恩斯坦，亦称 Schröder--Bernstein）定理告诉我们：这就完全足够了。
+
+\begin{courseboard}
+\begin{theorem}[Cantor--Bernstein 定理]\label{thm:cb}
+若存在单射 $f:X\to Y$ 和单射 $g:Y\to X$，则 $X\sim Y$。
+\end{theorem}
+\end{courseboard}
+
+\begin{coursemotivation}
+第一种证明借助不动点，第二种借助嵌套集合的分层平移。先体会第一种证明的思路是从结论\emph{倒推}出来的：
+\end{coursemotivation}
+
+\begin{proof}[证法一（Tarski 不动点法）]
+我们想把 $X$ 拆成互不相交的两块 $T$ 与 $X\setminus T$，在 $T$ 上直接用 $f$，在 $X\setminus T$ 上反过来用 $g^{-1}$。要让拼接而成的映射
+\[
+ \widetilde{f}(x)=
+ \begin{cases}
+  f(x),&x\in T,\\
+  g^{-1}(x),&x\in X\setminus T
+ \end{cases}
+\]
+成为 $X$ 到 $Y$ 的双射，两块的值域必须恰好互补：$f$ 把 $T$ 双射到 $f(T)$，那么 $g^{-1}$ 就必须把 $X\setminus T$ 双射到 $Y\setminus f(T)$——换言之，反向的 $g$ 必须恰好满足
+\[
+ g\bigl(Y\setminus f(T)\bigr)=X\setminus T.
+\]
+在 $X$ 中两边同时取补，这一几何要求瞬间化成一个不动点方程：$T=X\setminus g(Y\setminus f(T))$。
+
+于是，在幂集 $\mathcal{P}(X)$ 上定义映射
+\[
+ h(A):=X\setminus g\bigl(Y\setminus f(A)\bigr).
+\]
+验证 $h$ 保序：若 $A\subseteq B\subseteq X$，则 $f(A)\subseteq f(B)$；在 $Y$ 中取补使包含反转，$Y\setminus f(A)\supseteq Y\setminus f(B)$；取 $g$ 的像保持包含方向，$g(Y\setminus f(A))\supseteq g(Y\setminus f(B))$；最后在 $X$ 中再取一次补，包含方向再次反转回来，故 $h(A)\subseteq h(B)$。
+
+由定理~\ref{thm:tarski}，存在不动点 $T\subseteq X$ 满足 $h(T)=T$，即 $X\setminus T=g(Y\setminus f(T))$。特别地，$X\setminus T\subseteq g(Y)$，故 $g^{-1}$ 在 $X\setminus T$ 上处处良定义。此时两块限制映射均为双射：
+\[
+\begin{array}{ccc}
+ T & \xrightarrow[\text{双射}]{\;f|_T\;} & f(T) \\[1.1em]
+ X\setminus T & \xrightarrow[\text{双射}]{\;g^{-1}|_{X\setminus T}\;} & Y\setminus f(T) \\[-0.15em]
+ & \xleftarrow{\;g|_{Y\setminus f(T)}\;} &
+\end{array}
+\]
+两块的定义域 $T$ 与 $X\setminus T$ 互不相交且并为 $X$，值域 $f(T)$ 与 $Y\setminus f(T)$ 互不相交且并为 $Y$，因此拼接得到的 $\widetilde{f}:X\to Y$ 是双射，即 $X\sim Y$。
+\end{proof}
+
+第二种证明更具有动态几何直觉。它先把问题抽象成一个「夹逼引理」：如果一个集合夹在两个彼此等势的集合中间，那么它也与两端等势。
+
+\begin{lemma}[嵌套集合夹逼引理]
+设 $A_2\subseteq A_1\subseteq A_0$，若 $A_2\sim A_0$，则 $A_2\sim A_1\sim A_0$。
+\end{lemma}
+
+\begin{proof}
+取双射 $u:A_0\to A_2$。（若 $A_2\subsetneq A_0$，则 $A_0$ 必为无穷集，因为有限集不能与其真子集等势。）递归定义一列不断向内收缩的嵌套集合：
+\[
+ A_{n+2}:=u(A_n)\qquad(n=0,1,2,\dots),
+\]
+即 $A_3=u(A_1)$、$A_4=u(A_2)$、$A_5=u(A_3)$ 等等。由于 $u$ 保持包含关系，由 $A_2\subseteq A_1\subseteq A_0$ 归纳可知
+\[
+ A_0\supseteq A_1\supseteq A_2\supseteq A_3\supseteq\cdots.
+\]
+这些同心嵌套集把 $A_0$ 剥成无穷多层「环带」 $D_n:=A_n\setminus A_{n+1}$（$n\ge 0$）以及最深处的公共内核 $A_\infty:=\bigcap_{n=0}^{\infty}A_n$。验证 $A_0$ 正是它们的不交并：任取 $x\in A_0$，要么 $x$ 属于一切 $A_n$（落入 $A_\infty$），要么存在最小的正整数使 $x$ 首次离开，记该指标为 $n+1$，则 $x\in A_n\setminus A_{n+1}=D_n$。由此，
+\[
+ A_0 = A_\infty \dcup \bigsqcup_{n=0}^{\infty} D_n,
+ \qquad
+ A_1 = A_\infty \dcup \bigsqcup_{n=1}^{\infty} D_n.
+\]
+$A_0$ 与 $A_1$ 的全部差别，仅仅是多出最外层环带 $D_0$。因为 $u$ 是双射，它保持差集，从而把每一层环带 $D_n$ 双射到往里跳两层的环带 $D_{n+2}$：
+\[
+ u(D_n)=u(A_n\setminus A_{n+1})=u(A_n)\setminus u(A_{n+1})=A_{n+2}\setminus A_{n+3}=D_{n+2}.
+\]
+仿照希尔伯特旅馆「挪位腾房」的思路，我们让\textbf{偶数层}全体向内跳两层，而把\textbf{奇数层与内核}原地不动，定义 $v:A_0\to A_1$ 为
+\[
+ v(x)=
+ \begin{cases}
+  u(x),& x\in D_{2k}=A_{2k}\setminus A_{2k+1}\ \text{（某个 }k\ge 0\text{）},\\
+  x,& \text{其余情形（即 }x\in A_\infty\text{ 或 }x\in D_{2k+1}\text{）}.
+ \end{cases}
+\]
+
+\begin{center}
+\begin{tikzpicture}[scale=0.82,>=Stealth,font=\small]
+  % Concentric ellipses representing A_0 >= A_1 >= A_2 >= A_3 >= A_4 >= A_infty
+  \draw[fill=accentblue!14] (0,0) ellipse (4.4 and 1.85);
+  \draw[fill=white] (0,0) ellipse (3.65 and 1.52);
+  \draw[fill=accentblue!14] (0,0) ellipse (2.92 and 1.20);
+  \draw[fill=white] (0,0) ellipse (2.22 and 0.90);
+  \draw[fill=accentblue!14] (0,0) ellipse (1.55 and 0.62);
+  \draw[fill=black!10] (0,0) ellipse (0.85 and 0.34);
+
+  \node at (0,0) {$A_\infty$};
+  \node at (-4.02,0) {$D_0$};
+  \node at (-3.28,0) {$D_1$};
+  \node at (-2.57,0) {$D_2$};
+  \node at (-1.88,0) {$D_3$};
+  \node at (-1.20,0) {$D_4$};
+
+  % Jump arrows for even rings on the right side
+  \draw[->,thick,accentblue] (4.05,0.25) to[bend left=42] node[above,font=\scriptsize]{$u$} (2.60,0.22);
+  \draw[->,thick,accentblue] (2.55,-0.22) to[bend left=42] node[below,font=\scriptsize]{$u$} (1.20,-0.16);
+  \node[right,font=\scriptsize,align=left] at (4.6,0.35) {阴影为偶数层 $D_{2k}$：\\经 $u$ 向内跳两层};
+  \node[right,font=\scriptsize,align=left] at (4.6,-0.55) {白色奇数层 $D_{2k+1}$ 与\\内核 $A_\infty$ 保持不动};
+\end{tikzpicture}
+\end{center}
+
+追踪各层的去向一目了然：
+\[
+ \begin{array}{c|cccccc}
+ \text{原层 }B & D_0 & D_1 & D_2 & D_3 & \cdots & A_\infty \\
+ \hline
+ v(B) & D_2 & D_1 & D_4 & D_3 & \cdots & A_\infty
+ \end{array}
+\]
+所有偶数层 $D_0,D_2,D_4,\dots$ 依次一一映满 $D_2,D_4,D_6,\dots$，奇数层与 $A_\infty$ 各自原地不动。于是 $v$ 恰好腾空了最外层 $D_0$，把 $A_0$ 双射到 $A_1$，即 $A_0\sim A_1$，从而 $A_2\sim A_1\sim A_0$。
+\end{proof}
+
+\begin{proof}[定理~\ref{thm:cb} 的证法二]
+因为单射到自身像集的限制都是双射，故有 $X\sim f(X)$、$Y\sim g(Y)$，且复合单射 $g\circ f$ 给出 $X\sim g(f(X))$。考察三层嵌套集合
+\[
+ \underbrace{g(f(X))}_{A_2} \;\subseteq\; \underbrace{g(Y)}_{A_1} \;\subseteq\; \underbrace{X}_{A_0}.
+\]
+两端 $A_2$ 与 $A_0$ 等势，由上述引理立得 $g(Y)\sim X$，再由 $Y\sim g(Y)$ 传递即得 $X\sim Y$。
+\end{proof}
+
+\begin{coursemotivation}
+以上两种证明都只用到了已知的两个单射，\textbf{全程没有动用选择公理}。也就是说，Cantor--Bernstein 定理在不含选择公理的 ZF 集合论中便已成立。这与下一节几条看似更「初等」却必须依赖选择公理的基数命题形成了耐人寻味的对照。
+\end{coursemotivation}
+
+\begin{supplement}[证法三：从「没有前驱的点」直接追踪出双射]
+为什么证法一里的 $T$ 一定存在？除了用抽象不动点定理，我们还可以像追踪多米诺骨牌一样，把必须用 $f$ 的点一步步逼出来。设 $C_0:=X\setminus g(Y)$。对 $x_0\in C_0$，$g^{-1}(x_0)$ 根本无定义，所以它\emph{被迫}走 $f$，配给 $y_0=f(x_0)$。一旦 $y_0$ 被占走，它的 $g$-像 $x_1=g(y_0)$ 就再也不能沿 $g^{-1}$ 回到 $y_0$，于是 $x_1$ 也\emph{被迫}走 $f$。如此沿着交替链
+\[
+ x_0\xrightarrow{\ f\ } y_0 \xrightarrow{\ g\ } x_1 \xrightarrow{\ f\ } y_1 \xrightarrow{\ g\ } x_2 \longrightarrow \cdots
+\]
+传递下去，令 $C_{n+1}:=g(f(C_n))$，并收集所有被迫点 $C:=\bigcup_{n=0}^{\infty}C_n$。因为 $C_0\cap g(Y)=\varnothing$ 且像保持并，有不交分解 $C=C_0\dcup g(f(C))$。于是 $f$ 将 $C$ 双射到 $f(C)$；而对 $X\setminus C\subseteq g(Y)$，任取 $y\in Y$，由 $g$ 单射及 $g(y)\notin C_0$ 知 $g(y)\in C\iff g(y)\in g(f(C))\iff y\in f(C)$，故 $g^{-1}$ 将 $X\setminus C$ 双射到 $Y\setminus f(C)$，拼接即得双射。
+
+有趣的是，把证法一中的 $h(A)$ 用 $g$ 的单射性展开，恰好得到
+\[
+ h(A)=X\setminus g\bigl(Y\setminus f(A)\bigr)
+     =X\setminus\bigl(g(Y)\setminus g(f(A))\bigr)
+     =(X\setminus g(Y))\cup g(f(A))
+     =C_0\cup g(f(A)).
+\]
+因此 $C$ 本身正是 $h$ 的\textbf{最小不动点}（对任意不动点 $T$ 均有 $C_0\subseteq T$ 且 $g(f(T))\subseteq T$，归纳得 $C\subseteq T$），而证法一取并得到的 $T$ 则是 $h$ 的\textbf{最大不动点}！两者都把所有被迫链划归 $f$、所有在 $Y$ 端无前驱的链划归 $g^{-1}$，仅对无穷无头链和有限环的归属选择相反，因此同样有效。
+\end{supplement}
+
+\section{基数的比较与选择公理}
+
+Cantor--Bernstein 定理说明了何时两个集合「一样大」。自然要进一步问：如何定义「一个集合不大于另一个集合」？对非空集合 $X,Y$，直觉上有两种自然刻画——一种从正面说能把 $X$ 塞进 $Y$（正向单射），另一种从反面说 $Y$ 足够大以至于能铺满 $X$（反向满射）：
+\begin{align*}
+ |X|\le |Y| &\quad\Longleftrightarrow\quad \text{存在单射 }X\longrightarrow Y,\\
+ |Y|\ge |X| &\quad\Longleftrightarrow\quad \text{存在满射 }Y\longrightarrow X.
+\end{align*}
+表面看 $|X|\le |Y|$ 与 $|Y|\ge |X|$ 似乎是同义反复，但在上面两条\emph{各自独立}的映射定义下，它们是否真的等价？进而，任意两个集合的势是否总能比出大小？令人惊讶的是，这两条看似平淡的命题都离不开\textbf{选择公理}。
+
+\subsection{\texorpdfstring{选择公理与「正向单射 $\iff$ 反向满射」}{选择公理与「正向单射 ⇔ 反向满射」}}
+
+\begin{definition}[选择公理，Axiom of Choice]
+设指标集 $I\ne\varnothing$，$\{X_\alpha\}_{\alpha\in I}$ 是一族非空集合。则存在一个\textbf{选择函数}
+\[
+ s:I\longrightarrow\bigcup_{\alpha\in I}X_\alpha,\qquad
+ \text{使得对每个 }\alpha\in I\text{ 都有 }s(\alpha)\in X_\alpha.
+\]
+\end{definition}
+
+\begin{classroomqa}[每个集合都非空，为什么不能直接「挑一个」？]
+既然每个 $X_\alpha$ 都非空，为什么从里面各取一个元素还需要单独列一条公理？逐项比较两个断言的量词。
+\[
+ (\forall\,\alpha\in I)(\exists\,x)\ x\in X_\alpha
+ \qquad\text{vs.}\qquad
+ (\exists\,s)(\forall\,\alpha\in I)\ s(\alpha)\in X_\alpha.
+\]
+前者只是「每个集合非空」的逐个陈述；如果只有有限多个集合，我们可以通过有限步依次挑出元素，把一张选取表填完。但当 $I$ 是任意无穷集（尤其是不可数集）时，我们并没有一个统一规则能用有限条语句同时指定所有无穷多个代表，因此必须靠选择公理保证「一整张选择函数 $s$」的存在。（注意各 $X_\alpha$ 允许相交，也未要求 $s$ 是单射。）
+\end{classroomqa}
+
+\begin{proposition}[命题一：正向单射与反向满射的等价性]
+设 $X,Y$ 为非空集合。在选择公理下，存在单射 $i:X\to Y$ 当且仅当存在满射 $p:Y\to X$。
+\end{proposition}
+
+\begin{proof}
+（$\Rightarrow$）设 $i:X\to Y$ 是单射。对像集 $i(X)$ 中的每个 $y$，都有唯一的 $x\in X$ 使 $i(x)=y$，不妨记 $i^{-1}(y)=x$。为把映射延拓到整个 $Y$，利用 $X\ne\varnothing$ 任取并固定一点 $x_0\in X$，定义
+\[
+ p(y):=
+ \begin{cases}
+  i^{-1}(y),& y\in i(X),\\
+  x_0,& y\in Y\setminus i(X).
+ \end{cases}
+\]
+对任意 $x\in X$ 均有 $p(i(x))=x$，故 $p:Y\to X$ 是满射。这一方向只需选取单个元素 $x_0$，\textbf{不需要选择公理}。
+
+（$\Leftarrow$）设 $p:Y\to X$ 是满射。将 $Y$ 按像点分解为互不相交的\textbf{纤维}（原像集）：对每个 $x\in X$，记
+\[
+ Y_x:=p^{-1}(\{x\})=\{y\in Y:p(y)=x\}.
+\]
+因 $p$ 满射，每个 $Y_x$ 均非空。由选择公理，存在选择函数 $s:X\to Y$ 使对每个 $x\in X$ 都有 $s(x)\in Y_x$，即 $p(s(x))=x$。若 $s(x_1)=s(x_2)$，两边作用 $p$ 即得 $x_1=x_2$，因此 $s:X\to Y$ 是单射。
+\end{proof}
+
+在这一命题下，Cantor--Bernstein 定理中「存在双向单射」的条件也可以等价换成「存在双向满射」（不过此时因为经由了命题一的反向，便隐含了选择公理）。
+
+\subsection{Zorn 引理与任意基数的可比较性}
+
+接下来证明：任意两个集合之间必能分出大小。为此先引入偏序集与 Zorn 引理（选择公理在数学分析与代数中最顺手的等价形式）。
+
+设 $P$ 是非空集合。$P$ 上的二元关系 $\preceq$ 称为\textbf{偏序}，若它满足：
+\begin{enumerate}
+  \item 自反性：$p\preceq p$；
+  \item 反对称性：$p\preceq q$ 且 $q\preceq p\implies p=q$；
+  \item 传递性：$p\preceq q$ 且 $q\preceq r\implies p\preceq r$。
+\end{enumerate}
+若 $P$ 中任意两个元素都可比较（$p\preceq q$ 或 $q\preceq p$），称其为\textbf{全序}；偏序集 $P$ 的一个全序子集 $\mathcal{C}\subseteq P$ 亦称为一条\textbf{链}。若存在 $u\in P$ 对一切 $p\in\mathcal{C}$ 满足 $p\preceq u$，称 $u$ 为 $\mathcal{C}$ 的一个\textbf{上界}（上界不必在 $\mathcal{C}$ 内，也不必唯一）。元素 $m\in P$ 称为\textbf{极大元}，若 $P$ 中不存在比它严格更大的元素，即 $m\preceq q\implies q=m$（注意区分极大元与\emph{最大元}：最大元要求与一切元素都可比较且居于顶端，而偏序集中可以有多个互不可比的极大元）。
+
+\begin{theorem}[Zorn 引理]
+设非空偏序集 $(P,\preceq)$ 中每一条非空链（全序子集）都在 $P$ 中有上界，则 $P$ 必有极大元。
+\end{theorem}
+
+Zorn 引理在 ZF 中与选择公理等价。使用它解决存在性问题通常遵循清晰的三步曲：（一）设计合适的偏序集 $P$（验证非空与偏序）；（二）为任意非空链构造 $P$ 中的上界；（三）利用极大元反证已达目标。下面正是标准范例。
+
+\begin{proposition}[命题二：基数的可比较性]
+在选择公理（等价于 Zorn 引理）下，对任意两个集合 $X,Y$，必有 $|X|\le |Y|$ 或 $|Y|\le |X|$。
+\end{proposition}
+
+\begin{proof}
+若 $X$ 或 $Y$ 为空集，空集到任意集合都有唯一的空映射（自然是单射），结论显然成立。以下设 $X,Y$ 均非空。
+
+\emph{第一步：构造局部单射的偏序集。}要让配对「尽可能扩大直到至少一边用完」，最自然的偏序集就是全体非空局部单射：
+\[
+ P:=\{(A,f):\varnothing\ne A\subseteq X,\ f:A\to Y\text{ 是单射}\}.
+\]
+因 $X,Y$ 非空，任取 $x\in X,y\in Y$，将单点集 $\{x\}$ 映到 $y$ 便得到 $P$ 的一个元素，故 $P\ne\varnothing$。按函数的延拓关系定义偏序：
+\[
+ (A,f)\preceq (B,g) \quad\Longleftrightarrow\quad A\subseteq B\ \text{且}\ g|_A=f.
+\]
+它满足自反性、反对称性与传递性。（这里不能只比定义域 $A\subseteq B$，必须要求 $g$ 在 $A$ 上保持 $f$ 原来的配对，才能在下一步把一整条链无缝拼成一个函数。）
+
+\emph{第二步：合并一条非空链。}设 $\mathcal{C}=\{(A_\alpha,f_\alpha):\alpha\in J\}$ 是 $P$ 的一条非空链。令 $A_*:=\bigcup_{\alpha\in J}A_\alpha$，它显然非空且包含于 $X$。对 $x\in A_*$，任取一个含 $x$ 的 $A_\alpha$，规定 $f_*(x):=f_\alpha(x)$。
+\begin{itemize}
+  \item \textbf{良定义性：}若 $x\in A_\alpha\cap A_\beta$，因 $\mathcal{C}$ 是链，$(A_\alpha,f_\alpha)$ 与 $(A_\beta,f_\beta)$ 必有一个延拓另一个，故 $f_\alpha(x)=f_\beta(x)$，取值与所选指标无关。
+  \item \textbf{单射性：}任取 $x_1,x_2\in A_*$，分别找到 $x_1\in A_\alpha$ 与 $x_2\in A_\beta$。由全序性不妨设 $(A_\alpha,f_\alpha)\preceq(A_\beta,f_\beta)$，于是 $x_1,x_2$ 同落于较大的定义域 $A_\beta$ 内，且 $f_*(x_1)=f_\beta(x_1)$、$f_*(x_2)=f_\beta(x_2)$。由 $f_\beta$ 单射立得 $f_*(x_1)=f_*(x_2)\Rightarrow x_1=x_2$。
+\end{itemize}
+因此 $(A_*,f_*)\in P$，且对一切 $\alpha\in J$ 有 $(A_\alpha,f_\alpha)\preceq(A_*,f_*)$，故它是链 $\mathcal{C}$ 的上界。
+
+\emph{第三步：利用极大元完成证明。}由 Zorn 引理，$P$ 存在极大元 $(A,f)$。断言 $A=X$ 或 $f(A)=Y$。否则 $X\setminus A$ 与 $Y\setminus f(A)$ 皆非空，可各取一点 $x_0\in X\setminus A$ 与 $y_0\in Y\setminus f(A)$，令 $\widetilde{A}:=A\cup\{x_0\}$ 并构造分段映射
+\[
+ \widetilde{f}(x):=
+ \begin{cases}
+  f(x),& x\in A,\\
+  y_0,& x=x_0.
+ \end{cases}
+\]
+因 $y_0\notin f(A)$，$\widetilde{f}$ 仍是单射，故 $(\widetilde{A},\widetilde{f})\in P$ 且严格大于 $(A,f)$，与极大性矛盾！
+
+于是必居其一：若 $A=X$，则 $f:X\to Y$ 即为正向单射，故 $|X|\le |Y|$；若 $f(A)=Y$，则 $f:A\to Y$ 是双射，复合映射 $Y\xrightarrow{f^{-1}}A\hookrightarrow X$ 给出反向单射，故 $|Y|\le |X|$。
+\end{proof}
+
+\subsection{没有最大的基数：Cantor 对角线定理}
+
+\begin{courseboard}
+\begin{proposition}[命题三：Cantor 定理]
+对任意集合 $X$，总有 $|X|<|\mathcal{P}(X)|$。特别地，不存在「最大的基数」。
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+单点嵌入 $x\mapsto\{x\}$ 显然是 $X\to\mathcal{P}(X)$ 的单射，故 $|X|\le|\mathcal{P}(X)|$。（当 $X=\varnothing$ 时，$\mathcal{P}(\varnothing)=\{\varnothing\}$ 有一元素，严格不等式直接成立。）下面证明不存在从 $X$ 到 $\mathcal{P}(X)$ 的满射（从而也不存在双射，连 Cantor--Bernstein 定理都无需调用，且全程不依赖选择公理）。
+
+反设存在满射 $f:X\to\mathcal{P}(X)$。构造一个专门在每个位置 $x$ 上与 $f(x)$ 唱反调的「对角线集合」：
+\[
+ D:=\{x\in X:x\notin f(x)\}\subseteq X.
+\]
+由于 $D\in\mathcal{P}(X)$ 且 $f$ 满射，存在 $a\in X$ 使得 $f(a)=D$。考察 $a$ 是否属于 $D$：
+\begin{itemize}
+  \item 若 $a\in D$，按 $D$ 的定义应有 $a\notin f(a)=D$，矛盾；
+  \item 若 $a\notin D$，又 $a\in X$，按 $D$ 的定义反得 $a\in f(a)=D$，亦矛盾。
+\end{itemize}
+两种情形皆矛盾，故无满射 $X\to\mathcal{P}(X)$，即 $|X|<|\mathcal{P}(X)|$。
+\end{proof}
+
+\begin{classroomqa}[集合 $D=\{x\in X:x\notin f(x)\}$ 会不会触发 Russell 悖论？]
+集合 $D$ 的定义与 Russell 悖论中的表达式 $\{x:x\notin x\}$ 都含有自指条件。为何这里能合法地定义 $D$？Russell 悖论试图在\emph{无边界的宇宙}中收集一切满足 $x\notin x$ 的对象，才暴露出「全体集合的集合」并不存在；而在这里，$X$ 是一个\textbf{预先给定的集合}，我们只是在公理集合论的\textbf{分离公理}（子集公理）保障下，从已知集合 $X$ 内部筛出满足性质「$x\notin f(x)$」的子集 $D$，因此 $D$ 绝对是良定义的集合，矛盾只说明假设的满射 $f$ 不存在。
+\end{classroomqa}
+
+\section{可数集及其在分析中的两个经典例子}
+
+称集合 $S$ 为\textbf{可数集}（或至多可列集），若 $|S|\le|\N|$（这里约定「可数」同时包含有限集与可数无穷集，空集亦在内）。掌握可数集的核心运算非常实用：
+\begin{itemize}
+  \item 若 $X,Y$ 可数，则笛卡尔积 $X\times Y$ 可数：将两列元素的有序对排成二维阵列，按指标和 $i+j$ 从小到大沿斜对角线依次枚举，即可无遗漏地排成一列。
+  \item 若指标集 $I$ 可数且每个 $X_\alpha$ 可数，则可数并 $\bigcup_{\alpha\in I}X_\alpha$ 也可数（把每个 $X_\alpha$ 写成一行，同样沿对角线读出并跳过重复元素；严格说对一般无穷族同时为每行指定编号会用到可数选择公理）。
+\end{itemize}
+由此立刻推出 $\Z$、$\Q$、对任意固定 $n$ 的 $\Z^n$ 与 $\Q^n$，乃至全体有限长自然数序列之并 $\bigcup_{k=1}^{\infty}\N^k$ 全都是可数集。（最后一个例子里，每个序列长度虽无统一上界，但各自有限；下一节我们会看到，一旦允许每个序列具有无穷多位，基数便会跃升到不可数的连续统势！）
+
+在实分析中，判断一个集合「至多可数」有一件极其趁手的万能工具，先把它单独提炼出来：
+
+\begin{lemma}[不交开区间引理]\label{lem:disjoint-intervals}
+实轴 $\R$ 上任意一族两两不相交的非空开区间 $\{J_\alpha\}_{\alpha\in I}$ 至多可数。
+\end{lemma}
+
+\begin{proof}
+由有理数在 $\R$ 中的稠密性，每个非空开区间 $J_\alpha$ 内都至少含有一个有理数 $q_\alpha\in\Q$（若想彻底避开选择公理，可事先固定 $\Q$ 的一个列举，统一选取 $J_\alpha$ 中排位最靠前的有理数）。因为各 $J_\alpha$ 两两不相交，映射 $\alpha\mapsto q_\alpha$ 是 $I\to\Q$ 的单射，故 $|I|\le|\Q|=|\N|$。
+\end{proof}
+
+下面两个数学分析中的经典定理，正是引理~\ref{lem:disjoint-intervals} 的绝妙舞台——它们的证明结构如出一辙，核心都是\textbf{为每个异常点量身打造一个两两不相交的非空开区间}。
+
+\subsection{单调函数的不连续点至多可数}
+
+\begin{theorem}
+设 $f:\R\to\R$ 单调，则 $f$ 的不连续点集 $S$ 至多可数。
+\end{theorem}
+
+\begin{proof}
+不妨设 $f$ 单调不减（单调不增考虑 $-f$）。对任意 $x\in\R$，集合 $\{f(t):t<x\}$ 有上界 $f(x)$，集合 $\{f(t):t>x\}$ 有下界 $f(x)$，由实数的确界原理（单调有界原理），左右单侧极限均存在且有限，并满足
+\[
+ f(x-):=\sup_{t<x}f(t)\;\le\;f(x)\;\le\;\inf_{t>x}f(t)=:f(x+).
+\]
+$f$ 在 $x$ 处连续当且仅当 $f(x-)=f(x+)$。因此在每个不连续点 $x\in S$ 处，严格有 $f(x-)<f(x+)$，从而在值域轴上得到一个非空跳跃开区间
+\[
+ J_x:=\bigl(f(x-),\,f(x+)\bigr).
+\]
+验证它们两两不相交：若 $x,y\in S$ 且 $x<y$，任取中间点 $t\in(x,y)$，由单调性有 $f(x+)\le f(t)\le f(y-)$，故前一区间的右端点不超过后一区间的左端点，即使两端恰好相等，两个开区间也没有公共点。由引理~\ref{lem:disjoint-intervals}，$S$ 至多可数。
+\end{proof}
+
+\subsection{凸函数的不可导点至多可数}
+
+\begin{theorem}
+设 $f:\R\to\R$ 为凸函数（即对任意 $u<w$ 及 $\lambda\in(0,1)$ 有 $f((1-\lambda)u+\lambda w)\le(1-\lambda)f(u)+\lambda f(w)$），则 $f$ 的不可导点集至多可数。
+\end{theorem}
+
+\begin{proof}
+这一次跳跃不再发生在函数值轴上（凸函数其实处处连续），而是发生在\textbf{导数（斜率）轴}上。对 $x<y$，记连接 $(x,f(x))$ 与 $(y,f(y))$ 的割线斜率为
+\[
+ q(x,y):=\frac{f(y)-f(x)}{y-x}.
+\]
+几何上，凸函数图像位于任意割线下方，因此固定一个端点、将另一个端点向右滑动时，割线越来越陡，斜率单调不减。
+
+\begin{center}
+\begin{tikzpicture}[x=1.22cm,y=0.78cm,>=Stealth,font=\small]
+  \draw[->] (-0.2,-0.36) -- (4.6,-0.36) node[right] {$x$};
+  \draw[thick,domain=0.25:4.25,samples=80] plot (\x,{0.31*(\x-1.35)*(\x-1.35)+0.35});
+  \coordinate (U) at (0.55,0.5484);
+  \coordinate (V) at (2.15,0.5484);
+  \coordinate (W) at (3.85,2.2875);
+  \draw[accentblue,thick] (U) -- (V);
+  \draw[black!75] (U) -- (W);
+  \draw[accentblue,thick] (V) -- (W);
+  \draw[dashed,black!45] (U)--(0.55,-0.36) (V)--(2.15,-0.36) (W)--(3.85,-0.36);
+  \fill (U) circle (1.5pt) node[above left] {$(u,f(u))$};
+  \fill (V) circle (1.5pt) node[below right=-1pt] {$(v,f(v))$};
+  \fill (W) circle (1.5pt) node[above left] {$(w,f(w))$};
+  \node[below] at (0.55,-0.36) {$u$};
+  \node[below] at (2.15,-0.36) {$v$};
+  \node[below] at (3.85,-0.36) {$w$};
+\end{tikzpicture}
+
+{\small 凸函数的三点割线斜率单调性：$q(u,v)\le q(u,w)\le q(v,w)$。}
+\end{center}
+
+用代数一步验证这个三点斜率不等式：对任意 $u<v<w$，把 $v$ 写成 $u,w$ 的凸组合 $v=(1-\lambda)u+\lambda w$，其中 $\lambda=\frac{v-u}{w-u}\in(0,1)$ 且 $1-\lambda=\frac{w-v}{w-u}$。由凸性不等式
+\[
+ f(v)\le \frac{w-v}{w-u}f(u)+\frac{v-u}{w-u}f(w),
+\]
+两边先减去 $f(u)$ 并除以 $v-u>0$，即得 $q(u,v)\le q(u,w)$；若将 $f(v)$ 改与 $f(w)$ 作差并除以 $w-v>0$，则得 $q(u,w)\le q(v,w)$。合起来就是
+\[
+ q(u,v)\le q(u,w)\le q(v,w)\qquad(u<v<w).
+\]
+
+由此可见，固定 $x$ 时，$t\mapsto q(x,t)$ 在 $t>x$ 上单调不减，且对任意固定左外点 $x_0<x$ 有下界 $q(x_0,x)$；同样，$t\mapsto q(t,x)$ 在 $t<x$ 上单调不减，且对任意固定右外点 $y_0>x$ 有上界 $q(x,y_0)$。因此左右导数
+\[
+ f'_-(x):=\lim_{t\uparrow x}q(t,x),\qquad
+ f'_+(x):=\lim_{t\downarrow x}q(x,t)
+\]
+处处存在且为有限实数！进一步，对任意 $x<y$，任取 $t_1<x<t_2<t_3<y<t_4$，反复使用三点斜率不等式有 $q(t_1,x)\le q(x,t_2)\le q(x,y)\le q(t_3,y)\le q(y,t_4)$，依次令 $t_1\uparrow x,t_2\downarrow x,t_3\uparrow y,t_4\downarrow y$，便得核心不等式链：
+\[
+ f'_-(x)\le f'_+(x)\le q(x,y)\le f'_-(y)\le f'_+(y)\qquad(x<y).
+\]
+在每个不可导点 $x$ 处，必然 $f'_-(x)<f'_+(x)$，于是可在斜率轴上配以非空开区间 $J_x:=(f'_-(x),f'_+(x))$。注意检查不同不可导点 $x<y$ 的区间不交时，真正要用的是链条中间那一环——前一区间的右端点 $f'_+(x)$ 不超过后一区间的左端点 $f'_-(y)$，从而 $J_x\cap J_y=\varnothing$。再由引理~\ref{lem:disjoint-intervals}，不可导点集至多可数。
+\end{proof}
+
+\section{不可数集的原型：\texorpdfstring{$\R$ 与 $\mathcal{P}(\N)$}{R 与 P(N)} 等势}
+
+有了 Cantor--Bernstein 定理和命题三，我们来严格证明微积分里耳熟能详的事实：$\mathcal{P}(\N)\sim\R$，从而 $\R$ 不可数且 $|\R|=2^{\aleph_0}$。全书把三进制展开的下标取在 $\Z_+=\{1,2,\dots\}$ 上：$\N$ 含 $0$，与 $\Z_+$ 只差一个元素，$\mathcal{P}(\N)\sim\mathcal{P}(\Z_+)$，故对最终的等势结论没有影响。直接构造 $\mathcal{P}(\Z_+)$ 与 $\R$ 之间的双射要费心处理端点重码，借助 Cantor--Bernstein 定理只需构造两个方向的单射。
+
+\paragraph{第一步：从 $\mathcal{P}(\Z_+)$ 到 $\R$ 的单射（三进制编码）。}
+将每个子集 $A\subseteq\Z_+$ 映为 $[0,1]$ 中的三进制级数（只使用数字 $0$ 与 $2$）：
+\[
+ F(A):=\sum_{j\in A}\frac{2}{3^{j}}\in[0,1]\qquad(\text{约定 }F(\varnothing)=0).
+\]
+若 $A\ne B$，则对称差 $A\symd B=(A\setminus B)\cup(B\setminus A)$ 非空，取其最小元素 $n=\min(A\symd B)$，不妨设 $n\in B\setminus A$。对于所有 $j<n$，$j$ 对 $A$ 与 $B$ 的归属完全一致，相减时全部抵消。余下各项中，第 $n$ 位带来的正差值严格压倒了后面所有可能的最不利尾和：
+\begin{align*}
+ F(B)-F(A)
+ &=\frac{2}{3^{n}}
+   +\sum_{\substack{j\in B\\j>n}}\frac{2}{3^{j}}
+   -\sum_{\substack{j\in A\\j>n}}\frac{2}{3^{j}}\\
+ &\ge\frac{2}{3^{n}}-\sum_{j=n+1}^{\infty}\frac{2}{3^{j}}
+  =\frac{2}{3^{n}}-\frac{1}{3^{n}}
+  =\frac{1}{3^{n}}>0.
+\end{align*}
+故 $F(B)>F(A)$，$F:\mathcal{P}(\Z_+)\to\R$ 是单射。（不妨顺手验算：把底数 $3$ 换成 $5$ 或 $10$ 同样可行——底数 $b\ge 3$ 越大，最不利尾和 $\sum_{j>n}b^{-j}=\frac{1}{(b-1)b^{n}}$ 在首项 $b^{-n}$ 中占比越小。顺便一提，$F(\mathcal{P}(\Z_+))$ 恰好就是下回将要主角登场的标准三分 Cantor 集！）
+
+\begin{remark}[为什么这里选用三进制而非二进制？]
+把子集 $A$ 看作 $0$-$1$ 指示序列，直接写成二进制小数 $\sum_{j\in A}2^{-j}$ 不是更直接吗？直觉确实如此，但二进制展开在二进有理点处存在双重表示，例如 $0.1000\dots_2=0.0111\dots_2$，此时 $A=\{1\}$ 与 $B=\{2,3,4,\dots\}$ 两个不同子集被映到了同一个实数 $1/2$，破坏了单射性。若用二进制，必须额外剔除可数个以无穷个 $1$ 结尾的序列再补修双射；而改用三进制（只取数字 $0,2$，留出数字 $1$ 作为缓冲带），首个不同位严格胜过全部尾和，一步到位就保证了单射性。
+\end{remark}
+
+\paragraph{第二步：从 $\R$ 到 $\mathcal{P}(\Z_+)$ 的单射（有理数下集）。}
+因为 $\Q$ 可数无穷，固定一个双射 $\varphi:\Z_+\to\Q$。一个实数完全由位于它左侧的全部有理数所决定（这正是 Dedekind 分割的思想）。据此定义
+\[
+ G(x):=\{j\in\Z_+:\varphi(j)<x\}=\varphi^{-1}\bigl((-\infty,x)\cap\Q\bigr)\in\mathcal{P}(\Z_+).
+\]
+若 $x<y$，显然 $G(x)\subseteq G(y)$；再由有理数稠密性取 $q\in(x,y)\cap\Q$，其编号 $j=\varphi^{-1}(q)$ 属于 $G(y)$ 而不属于 $G(x)$，故 $G(x)\subsetneq G(y)$，$G$ 是单射。
+
+合起两步，由 Cantor--Bernstein 定理即得 $\mathcal{P}(\Z_+)\sim\R$，再由 $\mathcal{P}(\N)\sim\mathcal{P}(\Z_+)$ 得到 $\mathcal{P}(\N)\sim\R$。结合命题三 $|\N|<|\mathcal{P}(\N)|$，便知 $\R$ 不可数，且 $|\R|=2^{\aleph_0}$。基数之高下既明，下一步便须为集合添上距离与开闭拓扑，看欧氏空间中如何生出 Cantor 魔梯与 Baire 纲理。且看下回分解。
+
+\begin{furtherreading}
+本章全部基础内容对应主教材周民强《实变函数论》（第 3 版，北京大学出版社，2016）第一章 §§1.1--1.3（印刷第 2--24 页），其中 Banach 分解与 Cantor--Bernstein 定理见第 15--17 页，单调函数不连续点与凸函数不可导点见 §1.3 例 11 与例 15。关于选择公理、Zorn 引理、Hausdorff 极大原理、良序定理的等价性以及超限归纳法的精炼现代阐述，可参阅 Gerald B. Folland, \emph{Real Analysis}（2nd ed., Wiley, 1999）§§0.1--0.4（Prop.~0.1--0.19）以及 Walter Rudin, \emph{Real and Complex Analysis}（3rd ed., McGraw-Hill, 1987）Appendix（印刷第 395--396 页）。
+\end{furtherreading}
+
+\CourseReviewHeading
+
+\fi
+
+\ReviewSection{集合列极限与映射运算}
+
+\begin{courserecap}[集合列上下极限的量词]
+\begin{align*}
+ x\in\limsup_n A_n=\bigcap_{k=1}^{\infty}\bigcup_{j=k}^{\infty}A_j
+ &\iff x\text{ 属于无穷多个 }A_n,\\
+ x\in\liminf_n A_n=\bigcup_{k=1}^{\infty}\bigcap_{j=k}^{\infty}A_j
+ &\iff \text{从某项起 }x\text{ 属于每个 }A_n.
+\end{align*}
+\end{courserecap}
+总有 $\liminf A_n\subseteq\limsup A_n$；单调递增列极限为并，递减列极限为交。固定 $x$ 考察 $0$-$1$ 数列 $\ind_{A_n}(x)$ 得 $\ind_{\limsup A_n}=\limsup\ind_{A_n}$、$\ind_{\liminf A_n}=\liminf\ind_{A_n}$。逐点收敛点集化为三层可数运算：
+\[
+ \{x\in E:f_n(x)\to f(x)\}=\bigcap_{j=1}^{\infty}\bigcup_{k=1}^{\infty}\bigcap_{i=k}^{\infty}\bigl\{x\in E:|f_i(x)-f(x)|<1/j\bigr\}.
+\]
+
+对 $f:X\to Y$，\textbf{原像}与任意并、任意交、补集、差集全部交换；\textbf{像}只保持任意并，对非空交一般仅有 $f(\bigcap A_\alpha)\subseteq\bigcap f(A_\alpha)$（单射时取等；反例取 $f(0)=f(1)=1,f(2)=2$，$A_0=\{0,2\},A_1=\{1,2\}$）。
+
+\ReviewSection{不动点与 Cantor--Bernstein 定理}
+
+\textbf{幂集保序不动点（Tarski）。} 若 $F:\mathcal{P}(X)\to\mathcal{P}(X)$ 满足 $A\subseteq B\Rightarrow F(A)\subseteq F(B)$，令 $\mathcal{S}=\{A:A\subseteq F(A)\}$、$T=\bigcup_{A\in\mathcal{S}}A$。由单调性 $A\subseteq F(A)\subseteq F(T)$ 取并得 $T\subseteq F(T)$（注意不需 $F$ 与并交换），再套一次保序得 $F(T)\in\mathcal{S}$ 即 $F(T)\subseteq T$，故 $F(T)=T$。
+
+\textbf{Cantor--Bernstein 定理。} 若存在单射 $f:X\to Y$ 与 $g:Y\to X$，则 $X\sim Y$（全程\textbf{无需选择公理}）：
+\begin{enumerate}
+  \item \textbf{不动点证法：}令保序映射 $h(A)=X\setminus g(Y\setminus f(A))$，取不动点 $T$ 得 $X\setminus T=g(Y\setminus f(T))$，在 $T$ 上用 $f$、在 $X\setminus T$ 上用 $g^{-1}$ 拼成双射。
+  \item \textbf{嵌套分层证法：}先证夹逼引理（$A_2\subseteq A_1\subseteq A_0$ 且 $u:A_0\to A_2$ 双射 $\Rightarrow A_0\sim A_1$）：递归令 $A_{n+2}=u(A_n)$、$D_n=A_n\setminus A_{n+1}$，偶数层 $D_{2k}$ 经 $u$ 映至 $D_{2k+2}$，奇数层与 $\bigcap A_n$ 不动，恰好腾空 $D_0$。将引理用于 $g(f(X))\subseteq g(Y)\subseteq X$ 即证。
+  \item \textbf{补充（最小不动点）：}令 $T=\bigcup_{n\ge 0}(g\circ f)^n(X\setminus g(Y))$，把所有没有 $g$-前驱的被迫链划给 $f$、其余划给 $g^{-1}$，给出同一个不动点方程的显式最小解。
+\end{enumerate}
+
+\ReviewSection{基数比较、选择公理与对角线法}
+
+\begin{enumerate}
+  \item \textbf{命题一（正向单射 $\iff$ 反向满射）：}对非空 $X,Y$，给定单射 $i:X\to Y$，在像上取逆、余处常取 $x_0\in X$ 得满射（无需 AC）；给定满射 $p:Y\to X$，用\textbf{选择公理}从各非空纤维 $p^{-1}(\{x\})$ 同时取代表得单射。
+  \item \textbf{命题二（任意基数可比较）：}在全体非空局部单射 $P=\{(A,f):\varnothing\ne A\subseteq X,f\text{ 单}\}$ 上按延拓定义偏序，每条链的并是上界，由 \textbf{Zorn 引理}取极大元 $(A,f)$，反证必有 $A=X$ 或 $f(A)=Y$。
+  \item \textbf{命题三（Cantor 定理）：}对任意 $X$ 有 $|X|<|\mathcal{P}(X)|$。单点嵌入给正向单射；反设 $f:X\to\mathcal{P}(X)$ 满射，对角线子集 $D=\{x\in X:x\notin f(x)\}$（由分离公理合法定义，不触发 Russell 悖论）不可能有原像。
+\end{enumerate}
+
+\ReviewSection{\texorpdfstring{可数性与 $\mathcal{P}(\N)\sim\R$}{可数性与自然数幂集和实数集等势}}
+
+可数集（$|S|\le|\N|$）对有限积与可数并封闭（如 $\Q^n,\Z^n,\bigcup_{k\ge 1}\N^k$）。核心引理：$\R$ 上两两不交的非空开区间至多可数（每段取一有理数）。
+\begin{itemize}
+  \item \textbf{单调函数不连续点至多可数：}配跳跃开区间 $J_x=(f(x-),f(x+))$，$x<y\Rightarrow f(x+)\le f(y-)$ 故不交。
+  \item \textbf{凸函数不可导点至多可数：}割线斜率满足 $q(u,v)\le q(u,w)\le q(v,w)$，左右导数有限且 $x<y\Rightarrow f'_-(x)\le f'_+(x)\le q(x,y)\le f'_-(y)\le f'_+(y)$；在斜率轴配开区间 $J_x=(f'_-(x),f'_+(x))$，由 $f'_+(x)\le f'_-(y)$ 得不交。
+\end{itemize}
+
+\textbf{$\mathcal{P}(\N)\sim\R$ 的双向单射：}正向取三进制级数 $F(A)=\sum_{j\in A}2/3^{j}$，设 $n=\min(A\symd B)\in B\setminus A$，首项 $2/3^{n}$ 严格大于全部尾和 $1/3^{n}$（避开二进制重码问题）；反向固定双射 $\varphi:\Z_+\to\Q$，取有理数下集 $G(x)=\varphi^{-1}((-\infty,x)\cap\Q)$，由有理数稠密性得单射。由 Cantor--Bernstein 得 $\mathcal{P}(\N)\sim\R$，故 $|\R|=2^{\aleph_0}>\aleph_0$。

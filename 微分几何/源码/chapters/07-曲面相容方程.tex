@@ -1,0 +1,419 @@
+\chapter{列方程相容铸曲面\quad 证绝妙内蕴定乾坤}
+
+\ifreviewonly\else
+
+\begin{coursemotivation}
+话说卷一第一回空间曲线基本定理曾表明：只要给定曲率 $\kappa(s)>0$ 与挠率 $\tau(s)$，便可在刚体运动意义下唯一还原整条空间曲线，且对 $(\kappa,\tau)$ 几无额外约束。现在我们把同样深刻的问题搬到二维曲面上：给定平面区域上的一张正定二次型 $\I=(g_{ij})$ 与一张对称二次型 $\II=(b_{ij})$，它们必须满足什么微分相容方程，才能真正成为三维欧氏空间中某张曲面的第一与第二基本形式？如果确实能够实现，曲面在空间中的位置是否也被唯一确定到刚体运动？
+\end{coursemotivation}
+
+回答这一问题的过程，将会诞生古典微分几何最璀璨的两座高峰：一方面，我们在交换三阶混合偏导时，竟意外撞破了高斯为之惊叹的\textbf{绝妙定理}（Theorema Egregium）——原本依赖三维法向量定义的 Gauss 曲率 $K$，竟然完全由第一基本形式 $\I$ 内蕴决定；另一方面，Gauss 方程与 Codazzi 方程共同组成了 Bonnet \textbf{曲面论基本定理}的充要相容条件。古典曲面论的推导虽然局部显得细密，但现代黎曼几何中几乎全部核心概念——协变导数、联络、曲率张量与可积性——都正是在这里生根发芽，随后被黎曼推广到高维抽象流形的。
+
+\section{Gauss--Weingarten 运动方程与 Christoffel 符号}
+
+以下采用现代张量指标与 Einstein 求和约定（重复的上下指标在 $1,2$ 上自动求和），记参数为 $(x^1,x^2)$、切基为 $r_i=\partial_i r$、选定单位法向为 $n$，并沿用第五回由法截线引入的符号：
+\[
+  g_{ij}=r_i\cdot r_j,\qquad (g^{ij})=(g_{ij})^{-1},\qquad
+  b_{ij}=r_{ij}\cdot n=-r_i\cdot n_j,\qquad b_i{}^k=g^{kj}b_{ij}.
+\]
+本回记第二基本形式为 $\II=b_{ij}\,dx^i dx^j$（与第五回后半及第六回的 $h_{ij}=r_i\cdot n_j$ 满足 $b=-h$；于是 $b_i{}^j$ 恰给出 Weingarten 算子 $-dn$ 的矩阵系数，若取迹则 $\tr_g b=g^{ij}b_{ij}=-H$）。
+
+正如第一回将空间曲线的活动标架 $\{T,N,B\}$ 对弧长求导后重新展开在自身基底上得到 Frenet 方程，在曲面的每一点处，三元组 $\{r_1,r_2,n\}$ 构成 $\R^3$ 的一组自然标架。先假定曲面 $r(x^1,x^2)$ 已经存在，把这组标架向量的各阶偏导数重新分解在 $\{r_1,r_2,n\}$ 上，立刻得到曲面的\textbf{Gauss--Weingarten 运动方程}：
+\begin{courseboard}[Gauss--Weingarten 运动方程]
+\begin{equation}\label{eq:gauss-weingarten}
+  \partial_i r=r_i,\qquad
+  \partial_i r_j=\Gamma^k_{ij}r_k+b_{ij}n,\qquad
+  \partial_i n=-b_i{}^k r_k.
+\end{equation}
+\end{courseboard}
+第三式来自 $n\cdot n=1$（故 $\partial_i n\perp n$）及 $n_i\cdot r_j=-b_{ij}$；由二阶混合偏导交换 $r_{ij}=r_{ji}$，立知切向系数与法向系数均关于下标对称：$\Gamma^k_{ij}=\Gamma^k_{ji}$、$b_{ij}=b_{ji}$。
+
+这里停下来看一眼切向分量 $\Gamma^k_{ij}r_k$ 的几何灵魂：普通空间偏导 $\partial_i r_j$ 往往带着法向分量 $b_{ij}n$，不再躺在切平面里；如果我们只想在曲面内部对切向量场 $Y=Y^j r_j$ 求导，最自然的办法就是取空间导数 $\partial_i Y$ 在切平面上的\textbf{正交投影}！这直接引出了现代黎曼几何的基石——\textbf{Levi-Civita 协变导数}：
+\[
+  \nabla_i Y=(\partial_i Y)^\top=\bigl(\partial_i Y^k+\Gamma^k_{ij}Y^j\bigr)r_k.
+\]
+切向系数 $\Gamma^k_{ij}$ 被称为 \textbf{Christoffel 符号}，它精确记录了沿曲面移动时坐标切标架在切平面内的转动。
+
+令人惊喜的是，Christoffel 符号完全不依赖曲面的法向 $n$，仅仅由第一基本形式 $g_{ij}$ 及其一阶偏导数唯一确定！
+
+\begin{courseboard}
+\begin{proposition}[Christoffel 符号的内蕴公式]\label{prop:christoffel}
+由度量系数 $g_{ij}$ 及其逆矩阵 $g^{k\ell}$，Christoffel 符号唯一表为
+\begin{equation}\label{eq:christoffel}
+  \Gamma^k_{ij}=\tfrac12 g^{k\ell}\bigl(\partial_i g_{j\ell}+\partial_j g_{i\ell}-\partial_\ell g_{ij}\bigr).
+\end{equation}
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+对内积 $g_{j\ell}=r_j\cdot r_\ell$ 求偏导并循环轮换三个指标 $(i,j,\ell)$：
+\begin{align*}
+  \partial_i g_{j\ell}&=r_{ij}\cdot r_\ell+r_j\cdot r_{i\ell},\\
+  \partial_j g_{i\ell}&=r_{ij}\cdot r_\ell+r_i\cdot r_{j\ell},\\
+  \partial_\ell g_{ij}&=r_{i\ell}\cdot r_j+r_i\cdot r_{j\ell}.
+\end{align*}
+前两式相加再减去第三式，利用二阶导数对称性，右侧后两项精准消去，恰好只剩 $2r_{ij}\cdot r_\ell$。而由运动方程 \eqref{eq:gauss-weingarten} 有 $r_{ij}\cdot r_\ell=\Gamma^m_{ij}g_{m\ell}$，两边同乘逆矩阵 $g^{k\ell}$ 并对 $\ell$ 求和，即得 \eqref{eq:christoffel}。同时顺手记住第一行展开后的\textbf{度量相容性恒等式}：
+\[
+  \partial_i g_{j\ell}=\Gamma^m_{ij}g_{m\ell}+\Gamma^m_{i\ell}g_{jm}.
+\]
+\end{proof}
+
+\begin{classroomqa}[自由指标、求和指标与逆矩阵条目]
+如何辨别 \eqref{eq:christoffel} 中的上下标？抓住两条铁律：等式两侧都出现的 $k,i,j$ 是\textbf{自由指标}，决定了你正在计算哪一个分量；只在右侧一上一下成对出现的 $\ell$ 是\textbf{哑指标（求和指标）}，须从 $1$ 加到 $2$。另外切忌犯初学者的经典错觉：$g^{k\ell}$ 是矩阵 $(g_{ij})$ 的\emph{逆矩阵}的第 $(k,\ell)$ 元，当 $F=g_{12}\ne 0$ 时绝不能写成 $1/g_{k\ell}$。
+\end{classroomqa}
+
+\begin{example}[图面的 Christoffel 符号计算]
+取高度图 $r(x^1,x^2)=(x^1,x^2,f(x^1,x^2))$，其度量系数为 $g_{ij}=\delta_{ij}+f_i f_j$，行列式 $D=\det g=1+f_1^2+f_2^2$，逆矩阵为
+\[
+  (g^{ij})=\frac{1}{D}\begin{pmatrix}1+f_2^2 & -f_1 f_2\\ -f_1 f_2 & 1+f_1^2\end{pmatrix}.
+\]
+（二维矩阵求逆时务必\textbf{交换主对角元}，故 $g^{11}$ 的分子是 $1+f_2^2$，而 $1+f_1^2$ 属于 $g^{22}$。）先算 $\Gamma^1_{11}$：
+\[
+  \Gamma^1_{11}=\tfrac12\bigl[g^{11}\partial_1 g_{11}+g^{12}(2\partial_1 g_{12}-\partial_2 g_{11})\bigr].
+\]
+其中 $\partial_1 g_{11}=2f_1 f_{11}$，而 $2\partial_1 g_{12}-\partial_2 g_{11}=2(f_{11}f_2+f_1 f_{12})-2f_1 f_{12}=2f_{11}f_2$（$f_1 f_{12}$ 两项抵消），代入分子得 $(1+f_2^2)f_1 f_{11}-f_1 f_2^2 f_{11}=f_1 f_{11}$，故 $\Gamma^1_{11}=\dfrac{f_1 f_{11}}{D}$。
+
+其余五个独立系数可用同一公式计算，并给出了一个一招校验全部六个系数的捷径：直接算内积 $r_{ij}\cdot r_\ell=(0,0,f_{ij})\cdot(\delta_{1\ell},\delta_{2\ell},f_\ell)=f_{ij}f_\ell$，再左乘 $g^{k\ell}$ 立刻得统一公式
+\[
+  \Gamma^k_{ij}=g^{k\ell}f_\ell f_{ij}=\frac{f_k f_{ij}}{1+f_1^2+f_2^2}.
+\]
+\end{example}
+
+\section{Gauss 方程、Codazzi 方程与高斯绝妙定理}
+
+现在把运动方程 \eqref{eq:gauss-weingarten} 代入 $\R^3$ 中最朴素的分析恒等式——三阶混合偏导交换 $\partial_i\partial_j r_k=\partial_j\partial_i r_k$。计算左边：
+\begin{align*}
+  \partial_i\partial_j r_k&=\partial_i(\Gamma^m_{jk}r_m+b_{jk}n)\\
+  &=\bigl(\partial_i\Gamma^\ell_{jk}+\Gamma^m_{jk}\Gamma^\ell_{im}-b_{jk}b_i{}^\ell\bigr)r_\ell
+   +\bigl(\partial_i b_{jk}+\Gamma^m_{jk}b_{im}\bigr)n.
+\end{align*}
+将 $i,j$ 对换即得右边 $\partial_j\partial_i r_k$。由于 $\{r_1,r_2,n\}$ 线性无关，切向分量与法向分量必须\emph{分别相等}。注意切向系数里的前两项恰好就是协变导数两次作用的结果：因为 $\nabla_j r_k=\Gamma^m_{jk}r_m$，再作用 $\nabla_i$ 得 $\nabla_i(\nabla_j r_k)=\bigl(\partial_i\Gamma^\ell_{jk}+\Gamma^m_{jk}\Gamma^\ell_{im}\bigr)r_\ell$。因此切向分量的差正是协变导数的交换子——曲率算子 $R(\partial_i,\partial_j)=\nabla_i\nabla_j-\nabla_j\nabla_i$ 作用在 $r_k$ 上的系数。由此立刻诞生曲面论的两组根本结构方程：
+
+\begin{courseboard}
+\begin{theorem}[Gauss 方程与 Codazzi 方程]\label{thm:gauss-codazzi}
+曲面的第一、第二基本形式必同时满足：
+\begin{enumerate}
+  \item \textbf{Gauss 方程（切向相容）：}
+  \begin{equation}\label{eq:gauss-eq}
+    R_{ijk}{}^\ell:=\bigl(R(\partial_i,\partial_j)\partial_k\bigr)^\ell
+    =\partial_i\Gamma^\ell_{jk}-\partial_j\Gamma^\ell_{ik}+\Gamma^m_{jk}\Gamma^\ell_{im}-\Gamma^m_{ik}\Gamma^\ell_{jm}
+    =b_{jk}b_i{}^\ell-b_{ik}b_j{}^\ell;
+  \end{equation}
+  \item \textbf{Codazzi（--Mainardi）方程（法向相容）：}
+  \begin{equation}\label{eq:codazzi-eq}
+    (\nabla_i b)_{jk}=(\nabla_j b)_{ik},\qquad
+    \text{其中}\ (\nabla_i b)_{jk}=\partial_i b_{jk}-\Gamma^m_{ij}b_{mk}-\Gamma^m_{ik}b_{jm}.
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+\end{courseboard}
+
+（注：$(\nabla_i b)_{jk}$ 是对称 $(0,2)$ 张量 $b$ 的协变导数，两个减号项分别校正 $b$ 的两个切向输入槽位随位置的基向量转动，因 $\Gamma^m_{ij}=\Gamma^m_{ji}$，相减时对称项 $\Gamma^m_{ij}b_{mk}$ 自动抵消，等价于 $\partial_i b_{jk}+\Gamma^m_{jk}b_{im}=\partial_j b_{ik}+\Gamma^m_{ik}b_{jm}$。）
+
+\begin{classroomqa}[推导：交换法向的混合偏导 $\partial_i\partial_j n=\partial_j\partial_i n$，会多出第三个方程吗？]
+对运动方程的第三行交换混合偏导。直接对 $\partial_j n=-b_j{}^\ell r_\ell$ 求 $\partial_i$：
+\[
+  \partial_i\partial_j n=-\bigl(\partial_i b_j{}^k+b_j{}^\ell\Gamma^k_{i\ell}\bigr)r_k-\bigl(b_j{}^\ell b_{i\ell}\bigr)n.
+\]
+检查法向系数：$b_j{}^\ell b_{i\ell}=b_{jm}g^{m\ell}b_{i\ell}$ 关于 $i,j$ 严格对称，交换 $i,j$ 后自动抵消！再检查切向系数的差：它恰好是 $(\nabla_j b)_i{}^k-(\nabla_i b)_j{}^k$（校正下指标的 $-\Gamma^m_{ij}b_m{}^k$ 在两项中相同而相消），由于度量相容性允许升指标 $g^{k\ell}$ 与协变导数交换，切向等式不过是已知 Codazzi 方程的升指标版本！因此\textbf{不会产生任何新的相容条件}。
+\end{classroomqa}
+
+\subsection{高斯绝妙定理（Theorema Egregium）}
+
+现在盯着 Gauss 方程 \eqref{eq:gauss-eq} 看——数学史上最激动人心的时刻降临了！将上指标 $\ell$ 用度量降下来，定义\textbf{黎曼曲率张量}的四阶纯下指标分量
+\[
+  R_{ijkl}:=\langle R(\partial_i,\partial_j)\partial_l,\,\partial_k\rangle_g=g_{km}R_{ijl}{}^m=b_{jl}b_{ik}-b_{il}b_{jk}.
+\]
+特别取 $(i,j,k,l)=(1,2,1,2)$，右端赫然就是第二基本形式的行列式 $b_{11}b_{22}-b_{12}^2$。于是两边同除以 $\det g=g_{11}g_{22}-g_{12}^2$，立得：
+
+\begin{courseboard}
+\begin{theorem}[高斯绝妙定理 / Theorema Egregium]\label{thm:egregium}
+曲面的 Gauss 曲率 $K$ 可以完全用第一基本形式 $g_{ij}$ 及其一阶、二阶偏导数表达：
+\begin{equation}\label{eq:egregium}
+  K=\frac{b_{11}b_{22}-b_{12}^2}{g_{11}g_{22}-g_{12}^2}=\frac{R_{1212}}{g_{11}g_{22}-g_{12}^2}.
+\end{equation}
+因此，$K$ 是纯内蕴的几何量——任意曲面间的局部等距映射必保持对应点的 Gauss 曲率不变！
+\end{theorem}
+\end{courseboard}
+
+公式 \eqref{eq:egregium} 里为什么必须除以分母 $\det g$？原因在于分量 $R_{1212}=\langle R(\partial_1,\partial_2)\partial_2,\partial_1\rangle_g$ 把两根坐标切基各用上了两次；当坐标基作矩阵为 $J$ 的线性变换时，由两对槽位各自的交替反对称性，$R_{1212}$ 乘以 $(\det J)^2$；而两根基向量张成的平行四边形面积平方正是 $\det g$，换基同样乘以 $(\det J)^2$——分子分母的 $(\det J)^2$ 精准约去，才得出不依赖坐标选择的纯几何量 $K$。
+
+由降指标公式 $R_{ijkl}=b_{jl}b_{ik}-b_{il}b_{jk}$，把 Gauss 方程的右端代入，便能验证黎曼曲率张量的四条基本对称律：
+\begin{enumerate}
+  \item $R_{ijkl}=-R_{jikl}$（前二指标反对称）；
+  \item $R_{ijkl}=-R_{ijlk}$（后二指标反对称）；
+  \item $R_{ijkl}=R_{klij}$（前后指标对互换对称）；
+  \item \textbf{第一 Bianchi 恒等式：} $R(X,Y)Z+R(Y,Z)X+R(Z,X)Y=0$（循环展开六项两两抵消）。
+\end{enumerate}
+在二维曲面中，指标只取 $1,2$，前两条反对称性使所有指标对内部重复的分量全为零，剩下的非零分量全部归结到 $\pm R_{1212}$。
+
+既然第一基本形式能算出 $K$，那它是不是包含了第二基本形式的全部信息？绝非如此！它只锁定了行列式 $\det b=K\det g$（三个独立分量中的一个方程），例如平面与圆柱第一基本形式完全相同，第二基本形式却分别是零矩阵与秩一矩阵。维数在此至关重要。在二维曲面上切平面本身就是唯一的二维方向，故曲率张量只剩一个数 $K$；进入高维黎曼流形后，每个切空间里藏着无穷多个二维截面，所有二维截面的截面曲率合起来决定曲率张量，其取值受张量的多线性和对称性约束。
+
+\begin{classroomqa}[广义相对论与 Arnold 的三角形问题：对称性、Bianchi 与三角形三高共点]
+广义相对论给出一个物理例子：四维时空的 Einstein--Hilbert 作用量是标量曲率对时空体积的积分；将度量沿紧支撑微分同胚族拉回时作用量不变（微分同胚不变性），取一阶变分并分部积分，竟自动导出 Einstein 张量的协变散度为零——即收缩的\textbf{第二 Bianchi 恒等式}。这揭示了物理对称性与几何微分恒等式的深刻渊源。
+
+上面曲率张量的第一 Bianchi 恒等式，本质上正是三维向量叉积的 \textbf{Jacobi 恒等式} 在弯曲空间里的回响。Arnold 曾用这条循环对称恒等式给出一个令人拍案叫绝的初等几何应用：如何直接从三维叉积的 Jacobi 恒等式证明平面三角形的三条高线交于一点？
+
+\textbf{证明：} 设 $A,B,C\in\R^2$ 是平面非退化三角形的三个顶点。对平面上任意待测点 $X$，在 $\R^3$ 中构造三个三维向量 $a=(A-X,1)$、$b=(B-X,1)$、$c=(C-X,1)$。利用向量三重积公式 $a\times(b\times c)=b(a\cdot c)-c(a\cdot b)$，读取其第三分量（因 $b,c$ 的第三分量均为 $1$）：
+\[
+  \bigl[a\times(b\times c)\bigr]_3=(a\cdot c)-(a\cdot b)=a\cdot(c-b)=(A-X)\cdot(C-B).
+\]
+于是将 Jacobi 恒等式 $a\times(b\times c)+b\times(c\times a)+c\times(a\times b)=0$ 取第三分量，立得平面几何恒等式：
+\[
+  (A-X)\cdot(C-B)+(B-X)\cdot(A-C)+(C-X)\cdot(B-A)=0.
+\]
+取 $X$ 为过 $A$ 与过 $B$ 两条高的交点，则前两项为零，立刻迫使第三项 $(C-X)\cdot(B-A)=0$，即 $X$ 必然也在过 $C$ 的高线上。
+\end{classroomqa}
+
+\subsection{正交、等温与主方向坐标下的简化公式}
+
+将上述一般公式特化到几类特殊坐标系下，立刻呈现出赏心悦目的简洁形态：
+\begin{enumerate}
+  \item \textbf{正交坐标（$\I=E\,du^2+G\,dv^2$）：} 代入 Christoffel 符号（或者取正交单位切基 $a_1=r_u/\sqrt E,a_2=r_v/\sqrt G$，定义联络 $1$-形式 $\omega_i=\langle\partial_i a_1,a_2\rangle$，算得 $\omega_u=-\frac{E_v}{2\sqrt{EG}},\omega_v=\frac{G_u}{2\sqrt{EG}}$，由 $K=-(\partial_u\omega_v-\partial_v\omega_u)/\sqrt{EG}$ 立得）：
+  \begin{equation}\label{eq:orth-K}
+    K=-\frac{1}{\sqrt{EG}}\left[\partial_u\!\left(\frac{(\sqrt G)_u}{\sqrt E}\right)+\partial_v\!\left(\frac{(\sqrt E)_v}{\sqrt G}\right)\right].
+  \end{equation}
+  \item \textbf{等温坐标（$\I=\lambda^2(du^2+dv^2)$）：} 式 \eqref{eq:orth-K} 进一步坍缩为一颗宝石：
+  \begin{equation}\label{eq:iso-K}
+    K=-\frac{1}{\lambda^2}\Delta_{(u,v)}\log\lambda=-\Delta_\Sigma\log\lambda.
+  \end{equation}
+  （内蕴算子 $\Delta_\Sigma$ 恰是曲面 Dirichlet 能量 $\frac12\int_\Sigma|\nabla_\Sigma w|^2\,dA$ 的一阶变分算子；在二维中，截面曲率为 $K$、Ricci 张量为 $Kg$、标量曲率为 $2K$，全都浓缩在这一个不变量里。）黎曼几何由此产生两个问题：其一是\textbf{曲率与度量}（在统一的内蕴语言下比较 $K=+1,0,-1$ 三种几何的距离与三角形）；其二是\textbf{曲率与拓扑}（把局部 $K$ 在紧致定向闭曲面上积分，锁定整体拓扑不变量——即 Gauss--Bonnet 公式 $\int_\Sigma K\,dA=2\pi\chi(\Sigma)$）。
+  \item \textbf{非脐点主方向坐标（$\I=E\,du^2+G\,dv^2,\;\II=L\,du^2+N\,dv^2$）：} 记 $\mu_1=L/E,\mu_2=N/G$（$-dn$ 的特征值）。算得 $\Gamma^1_{12}=\frac{E_v}{2E}$、$\Gamma^2_{11}=-\frac{E_v}{2G}$、$\Gamma^2_{21}=\frac{G_u}{2G}$、$\Gamma^1_{22}=-\frac{G_u}{2E}$，代入 Codazzi 方程 \eqref{eq:codazzi-eq} 仅余两条极其利落的公式：
+  \begin{equation}\label{eq:princ-codazzi}
+    L_v=\tfrac12(\mu_1+\mu_2)E_v,\qquad N_u=\tfrac12(\mu_1+\mu_2)G_u.
+  \end{equation}
+  展开 $L=\mu_1 E$ 还可改写为 $(\mu_1)_v=(\mu_2-\mu_1)\partial_v\log\sqrt E$，直观揭示了主曲率的变化如何约束另一族曲率线的疏密！
+\end{enumerate}
+
+\section{曲面论基本定理（Bonnet 定理）}
+
+Gauss 方程与 Codazzi 方程不仅是必要条件，在单连通域上它们也是\textbf{充分条件}！
+
+\begin{courseboard}
+\begin{theorem}[Bonnet 曲面论基本定理]\label{thm:bonnet}
+设 $D\subset\R^2$ 是单连通区域，给定 $D$ 上的光滑正定对称矩阵场 $g=(g_{ij})$ 与光滑对称矩阵场 $b=(b_{ij})$。若 $(g,b)$ 处处满足由 \eqref{eq:christoffel} 定义 $\Gamma^k_{ij}$ 后的 Gauss 方程 \eqref{eq:gauss-eq} 与 Codazzi 方程 \eqref{eq:codazzi-eq}，则：
+\begin{enumerate}
+  \item \textbf{存在性：} 存在光滑浸入 $r:D\to\R^3$，使其第一与第二基本形式恰好等于 $g$ 与 $b$（注意：全域得到的是浸入，其像在三维空间中允许自交）；
+  \item \textbf{唯一性：} 在任意连通区域 $D$ 上，具有相同 $(g,b)$（及相应法向选取）的任意两个光滑浸入 $r,\widetilde r:D\to\R^3$ 至多相差一个刚体运动（可含反射；若同时要求保持右手定向与法向对应，则为保向旋转加平移）。
+\end{enumerate}
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+证明策略与第一回的空间曲线基本定理一脉相承——\textbf{把法向 $n$ 也当作独立未知向量}（绝不写成非线性的 $(r_1\times r_2)/|r_1\times r_2|$），从而先求解一个纯\emph{线性}的一阶偏微分方程组，再检验内积保持，最后积分得曲面位置。
+
+\textbf{第一步（存在性：解线性标架系统）：} 将待求标架排成 $3\times 3$ 矩阵 $F=(r_1\;\;r_2\;\;n)$。运动方程 \eqref{eq:gauss-weingarten} 写成紧凑的矩阵偏微分方程组 $\partial_i F=F A_i$（$i=1,2$），其中
+\[
+  A_i=\begin{pmatrix}
+    \Gamma^1_{i1} & \Gamma^1_{i2} & -b_i{}^1\\
+    \Gamma^2_{i1} & \Gamma^2_{i2} & -b_i{}^2\\
+    b_{i1} & b_{i2} & 0
+  \end{pmatrix}.
+\]
+沿区域 $D$ 中任意一条路径搬运 $F$，方程退化为线性常微分方程初值问题。要想搬运的结果只依赖终点而与路径无关，绕无穷小矩形先走横边再走竖边必须等于先走竖边再走横边，即混合偏导交换 $\partial_1(\partial_2 F)=\partial_2(\partial_1 F)$，展开即零曲率可积条件：
+\[
+  \partial_1 A_2-\partial_2 A_1+A_1 A_2-A_2 A_1=0.
+\]
+逐块检验这个 $3\times 3$ 矩阵等式：其切向块与法向块恰好就是 Gauss 方程 \eqref{eq:gauss-eq}、Codazzi 方程 \eqref{eq:codazzi-eq} 及其升指标版本。由 Frobenius 线性全微分方程可积性定理，在每点局部存在唯一解，沿同伦路径延拓结果一致；区域 $D$ 的\textbf{单连通性}彻底消除了绕洞一圈后多值的拓扑障碍，于是在基点 $p_0\in D$ 指定正向初始标架 $F(p_0)$（满足 $F(p_0)^{\mathsf T}F(p_0)=Q(p_0):=\diag(g(p_0),1)$ 且 $\det F(p_0)=+\sqrt{\det g(p_0)}>0$，以锁定右手定向的单位法向 $n=(r_1\times r_2)/|r_1\times r_2|$）后，我们在整个 $D$ 上得到唯一的全局光滑矩阵解 $F=(r_1,r_2,n)$。（请体会：这里搬运的是三维空间完整标架，其三维联络曲率为零，并不妨碍曲面自身的二维 Gauss 曲率 $K\ne 0$。）
+
+\textbf{第二步（存在性：检验内积保持与积分还原 $r$）：} 怎样证明解出来的三个向量真的满足 $r_i\cdot r_j=g_{ij}$、$r_i\cdot n=0$、$n\cdot n=1$？令 $Q=\diag(g,1)$，构造 $6$ 个独立的误差量：
+\[
+  P_{ij}=r_i\cdot r_j-g_{ij},\qquad q_i=r_i\cdot n,\qquad h=n\cdot n-1.
+\]
+对这 6 个标量求偏导 $\partial_k$ 并代入 $\partial_k r_i=\Gamma^m_{ki}r_m+b_{ki}n$、$\partial_k n=-b_k{}^m r_m$，利用度量相容性 $\partial_k g_{ij}=\Gamma^m_{ki}g_{mj}+\Gamma^m_{kj}g_{im}$ 消去首行非齐次项，利用 $b_{ki}-b_k{}^m g_{im}=0$ 消去第二行非齐次项，奇迹般地得到一个\textbf{完全封闭的齐次线性系统}：
+\begin{equation}\label{eq:six-scalar-ode}
+  \begin{aligned}
+    \partial_k P_{ij}&=\Gamma^m_{ki}P_{mj}+\Gamma^m_{kj}P_{im}+b_{ki}q_j+b_{kj}q_i,\\
+    \partial_k q_i&=\Gamma^m_{ki}q_m+b_{ki}h-b_k{}^m P_{im},\\
+    \partial_k h&=-2b_k{}^m q_m.
+  \end{aligned}
+\end{equation}
+（矩阵写法即 $\partial_k(F^{\mathsf T}F-Q)=A_k^{\mathsf T}(F^{\mathsf T}F-Q)+(F^{\mathsf T}F-Q)A_k$。）沿 $D$ 内从 $p_0$ 到任一点 $p$ 的光滑路径 $x(t)$ 收缩 $\dot x^k$，这 6 个未知量满足零初值的齐次线性常微分方程组，故恒为零。因此内积关系处处严格保持；又因 $\det F$ 连续且取值 $\pm\sqrt{\det g}$，由初值 $\det F(p_0)>0$ 知 $n$ 处处恰为正向单位法向量 $(r_1\times r_2)/|r_1\times r_2|$。
+
+最后由 $\Gamma^k_{12}=\Gamma^k_{21}$ 与 $b_{12}=b_{21}$，运动方程给出 $\partial_1 r_2=\partial_2 r_1$，即向量值 $1$-形式 $r_1 dx^1+r_2 dx^2$ 是闭形式。再次动用 $D$ 的\textbf{单连通性}，该闭形式存在全局原函数 $r:D\to\R^3$ 使 $\partial_i r=r_i$。因 $g$ 正定，$r_1,r_2$ 线性无关，故 $r$ 为光滑浸入，且其第一、第二基本形式恰为给定的 $g,b$。
+
+\textbf{第三步（唯一性）。} 两幅参数曲面先拉回到同一个坐标域。设 $\sigma:\Sigma_1\to\Sigma_2$ 给出待比较的对应。在相配的参数片上取 $\widetilde r=\sigma\circ r$，这样才可以逐项比较两边的 $g_{ij},b_{ij}$。
+\begin{center}
+\begin{tikzpicture}[>=Stealth,baseline]
+ \node (D) at (0,0) {$D$};
+ \node (a) at (-2.1,1.18) {$\Sigma_1$};
+ \node (b) at (2.1,1.18) {$\Sigma_2$};
+ \draw[->] (D) -- node[above left] {$r$} (a);
+ \draw[->] (D) -- node[above right] {$\widetilde r$} (b);
+ \draw[->] (a) -- node[above] {$\sigma$} (b);
+\end{tikzpicture}
+\end{center}
+图上两条路径都是将 $x\in D$ 送到 $\widetilde r(x)$。假设是在 $D$ 上 $r^*\I_1=\widetilde r^*\I_2$ 且 $r^*\II_1=\widetilde r^*\II_2$，这使两套标架运动方程的系数相同。下面证明同一个初始刚体运动在整个连通片上都适用。
+
+设 $r,\widetilde r$ 在连通域 $D$ 上共享同一 $(g,b)$。在基点 $p_0$ 处，两个标架 $(r_1,r_2,n)(p_0)$ 与 $(\widetilde r_1,\widetilde r_2,\widetilde n)(p_0)$ 具有完全相同的 Gram 矩阵 $Q(p_0)$，故存在唯一正交变换 $O\in\mathrm{O}(3)$ 将前者映为后者（若连定向法向一并保住则 $O\in\mathrm{SO}(3)$），再配平移对齐 $r(p_0)$ 与 $\widetilde r(p_0)$。不妨一开始就设两标架与位置在 $p_0$ 完全重合。记差向量 $e_i=r_i-\widetilde r_i$、$\nu=n-\widetilde n$，令
+\[
+  P_{ij}=e_i\cdot e_j,\qquad q_i=e_i\cdot\nu,\qquad h=\nu\cdot\nu.
+\]
+（为何不能像曲线那样只取三个长度平方和：求导会产生交叉内积，必须把全部 6 个对称内积一并纳入才封闭。）直接求导，它们竟然满足\emph{一模一样}的齐次线性方程组 \eqref{eq:six-scalar-ode} 且在 $p_0$ 初值为零。沿连通域内任意路径即得 $P_{ij}\equiv 0,q_i\equiv 0,h\equiv 0$，故 $e_1\equiv e_2\equiv\nu\equiv 0$，再由 $d(r-\widetilde r)=0$ 及初值相等立得 $r\equiv\widetilde r$。
+\end{proof}
+
+至此，曲面论的全部核心概念已严丝合缝地汇成一张整体网络。下图将前七回的所有主要几何量按\textbf{内蕴量}（蓝框，纯粹由第一基本形式决定）与\textbf{外在量}（棕框，依赖于曲面在 $\R^3$ 中的嵌入方式）并排对照，直观呈现 Gauss--Codazzi 方程与 Bonnet 定理如何将两者锁在一起：
+
+\begin{center}
+\begin{tikzpicture}[
+  nd/.style={draw=black!65, rounded corners=3pt, fill=accentblue!5, font=\small, inner sep=5pt, align=center, minimum width=3.1cm},
+  ext/.style={draw=qabar!75, rounded corners=3pt, fill=qabar!6, font=\small, inner sep=5pt, align=center, minimum width=3.1cm},
+  arr/.style={->, >=Stealth, thick, black!72}
+]
+\node[nd]  (I)   at (0,3.8)  {第一基本形式 $\I=(g_{ij})$\\长度、夹角、面积、等距};
+\node[ext] (II)  at (9.2,3.8){第二基本形式 $\II=(b_{ij})=-h$\\法截线、Gauss 映射 $dn$};
+\node[nd]  (gam) at (0,0.4)  {Christoffel 符号 $\Gamma^k_{ij}$\\切向协变导数 $\nabla$};
+\node[ext] (KH)  at (9.2,0.4){主曲率 $k_1,k_2$ 与中曲率 $H$\\$\III=Hh-K\I$，面积变分};
+\node[nd]  (K)   at (4.6,-2.3){Gauss 曲率 $K=\det(dn)=\dfrac{R_{1212}}{\det g}$\\与测地曲率 $k_g$、测地线（纯内蕴）};
+
+\draw[arr] (I.south) -- node[left=3pt, font=\scriptsize, align=right]{仅依赖 $g$ 及其一阶导数\\（第七回）} (gam.north);
+\draw[arr] (II.south) -- node[right=3pt, font=\scriptsize, align=left]{$g^{-1}h=[dn]$\\特征值与迹（第五回）} (KH.north);
+\draw[arr] (I.east) -- node[above=2pt, font=\scriptsize, align=center]{联合满足 Gauss--Codazzi} node[below=2pt, font=\scriptsize, align=center]{单连通域唯一重建（Bonnet）} (II.west);
+\draw[arr] (gam.south) -- node[below left=1pt and 4pt, pos=0.52, font=\scriptsize, align=right]{Gauss 绝妙定理\\及 Darboux 分解} ([xshift=-1.9cm]K.north);
+\draw[arr] (KH.south) -- node[below right=1pt and 4pt, pos=0.52, font=\scriptsize, align=left]{外在定义 $K=k_1k_2$\\却为内蕴不变量} ([xshift=1.9cm]K.north);
+\end{tikzpicture}
+\end{center}
+
+\begin{classroomqa}[偏微分方程为什么在这里能化作沿路径的常微分方程来解？]
+是不是所有一阶偏微分方程都能像这样沿着路径当 ODE 解？这里求解的是\textbf{超定相容全微分系统}（同时指定了 $\partial_1 F$ 和 $\partial_2 F$），沿路径做 ODE 积分后，全靠相容条件（Gauss--Codazzi 零曲率条件）保证不同同伦路径给出的终点值不打架！几类偏微分方程的基本方法有所不同：对于解析方程、解析初值与非特征初始超曲面，Cauchy--Kovalevskaya 定理可用收敛幂级数给出局部解；但对一般的椭圆、双曲、抛物方程，定解条件截然不同——例如给边值求调和函数，由 Dirichlet 能量一阶变分写出 Euler--Lagrange 方程只是一半，真正确立解的存在还必须证明能量下确界确实在函数空间中达到！无论在 PDE 还是在曲面基本定理中，“写出方程”与“证明解存在”永远是截然不同的两道关口。
+\end{classroomqa}
+
+\section{平坦曲面的局部结构与基本形式的实现}
+
+掌握了 Gauss--Codazzi 方程与 Bonnet 定理之后，我们立刻就能破解前面几章遗留的所有悬案，并看清“局部曲率究竟能控制多少几何信息”。
+
+\subsection{应用一：零曲率（平坦曲面）怎样给出直母线与局部平面展开}
+
+\begin{courseboard}
+\begin{theorem}[非脐平坦曲面的直纹可展结构]
+设正则曲面 $\Sigma$ 在点 $p$ 的某个邻域内处处有 Gauss 曲率 $K\equiv 0$，且 $p$ 不是脐点。则在 $p$ 的某个更小邻域上，$\Sigma$ 是可展直纹面（零主曲率对应的主曲率线是空间直线，且沿每条直母线曲面法向恒定）。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+因 $p$ 非脐且 $K(p)=\mu_1(p)\mu_2(p)=0$，两个主曲率中必有一个非零（不妨 $\mu_1(p)\ne 0$），另一个为零。缩小邻域使 $\mu_1$ 处处非零，则由 $K\equiv 0$ 知 $\mu_2\equiv 0$ 在整个邻域成立。由于处处非脐，可取主方向坐标 $(u,v)$ 使 $\I=E\,du^2+G\,dv^2$、$\II=L\,du^2$（即 $L=\mu_1 E\ne 0$、$N\equiv 0$）。
+
+把 $N\equiv 0$ 代入第二条主坐标 Codazzi 方程 \eqref{eq:princ-codazzi}：
+\[
+  0=N_u=\tfrac12(\mu_1+0)G_u \implies G_u\equiv 0.
+\]
+进而算得关键 Christoffel 符号 $\Gamma^1_{22}=-\dfrac{G_u}{2E}\equiv 0$。将 $\Gamma^1_{22}=0$ 与 $N=b_{22}=0$ 代入运动方程 \eqref{eq:gauss-weingarten}：
+\[
+  r_{vv}=\Gamma^2_{22}r_v,\qquad n_v=-b_2{}^k r_k=0.
+\]
+第一式表明固定 $u$ 沿 $v$-曲线行走时，加速度 $r_{vv}$ 始终平行于速度 $r_v$：取原函数 $q$ 使 $q_v=\Gamma^2_{22}$，则 $\partial_v(e^{-q}r_v)=0$，即单位切向量恒定，$v$-曲线必为空间直线。第二式 $n_v=0$ 更直接表明沿这条直母线切平面纹丝不动。这就从内蕴 $K\equiv 0$ 彻底反推回了第四回的可展直纹面。（非脐假设用于光滑选出唯一零主曲率方向；若落在全脐的平面片上，任何方向都是直母线。）
+\end{proof}
+
+\begin{supplement}[由 Bonnet 定理证任意平坦片（含脐点）必局部等距于平面]
+如果只关心第四回所述的内蕴结论——“只要邻域上 $K\equiv 0$（允许含脐点），每点附近就与欧氏平面局部等距”——借助 Bonnet 定理竟只需五行：取该点附近一个单连通参数片 $D$，保留原曲面的第一基本形式 $g$，但强行配上一张恒为零的第二基本形式 $b_0\equiv 0$。因为原曲面处处 $K\equiv 0$，由绝妙定理知 $g$ 的黎曼曲率张量 $R_{1212}=K\det g\equiv 0$，故 $(g,b_0)$ 自动满足 Gauss 方程 $R_{1212}=0$ 与 Codazzi 方程 $\nabla b_0=0$。调用 Bonnet 定理，存在浸入 $\widetilde r:D\to\R^3$ 实现 $(g,b_0)$。由 $b_0\equiv 0$ 知 $\widetilde r(D)$ 落在某张欧氏平面内，缩小邻域后同名参数对应 $r(u,v)\mapsto\widetilde r(u,v)$ 即为到平面的局部等距。
+\end{supplement}
+
+\begin{classroomqa}[能把整张无限大的平纸光滑地团进一个有界球里吗？]
+一张无限大的欧氏平纸 $\R^2$，即便允许纸面在三维空间里自相穿越，只要要求纸面绝对不拉伸也不压缩（即光滑等距浸入 $r:\R^2\to\R^3$，拉回度量为 $dx^2+dy^2$），能不能把它整个塞进三维空间的一个有界球里？
+
+可尝试用大球包住像集，再寻找距球心最远的点，但马上发现一个分析缺口：有界像集未必是闭集，$|r(x)|$ 的上确界未必能取到。我们只需给距离平方减去一个微小的\textbf{惩罚项}，就能借 Gauss 方程一剑封喉。
+
+\textbf{证明。} 反设存在光滑等距浸入 $r:\R^2\to\R^3$ 使 $|r(x)|\le M$ 处处有界。固定任意 $0<\varepsilon<1$，在全平面 $\R^2$ 上定义辅助函数
+\[
+  F(x)=|r(x)|^2-\varepsilon|x|^2.
+\]
+当 $|x|\to\infty$ 时，因 $|r(x)|^2\le M^2$ 有界，必有 $F(x)\to-\infty$，故连续函数 $F$ 必在平面某点 $p\in\R^2$ 处取得全局最大值。在欧氏标准坐标下，$g_{ij}\equiv\delta_{ij}$，故 $\Gamma^k_{ij}\equiv 0$，运动方程简化为 $r_{ij}=b_{ij}n$。又因为平纸处处 $K\equiv 0$，Gauss 方程给出 $\det(b_{ij})(p)=0$。因此 $2\times 2$ 矩阵 $b(p)$ 必有单位核向量 $v\in\R^2$（$|v|=1$ 且 $b(p)v=0$，若 $b(p)=0$ 任取单位向量即可）。沿方向 $v$ 有 $|r_v(p)|=1$ 且 $r_{vv}(p)=b(v,v)n=0$。考察一元函数 $t\mapsto F(p+tv)$ 在极大点 $t=0$ 处的二阶导数：
+\[
+  \left.\frac{d^2}{dt^2}F(p+tv)\right|_{t=0}
+  =2|r_v(p)|^2+2\langle r(p),r_{vv}(p)\rangle-2\varepsilon|v|^2
+  =2(1-\varepsilon)>0.
+\]
+这与 $t=0$ 是极大值点的二阶必要条件 $F''\le 0$ 彻底矛盾。因此整张无限平纸绝无可能光滑等距地塞进任何有界球中。（注意证明紧扣“全平面 $\R^2$、$C^2$ 光滑、三维余维一”三要素；放宽到 $C^1$ 时 Nash--Kuiper 又能创造奇迹。）
+\end{classroomqa}
+
+\subsection{应用二：只保 Gauss 曲率或只保法曲率，能反推出等距吗？}
+
+高斯绝妙定理说“等距必保 $K$”。反过来，如果两张曲面之间存在一个保持对应点 Gauss 曲率的对应，它们一定等距吗？绝不一定！仅一条标量方程 $K=\bar K\circ\sigma$ 远不足以锁死三个度量系数 $E,F,G$。
+
+\begin{example}[同 $K$ 却不等距的椭圆抛物面族]
+任取正数 $a,b,\bar a,\bar b>0$ 满足 $ab=\bar a\bar b$ 且 $\{a,b\}\ne\{\bar a,\bar b\}$，构造两张椭圆抛物面：
+\[
+  r(u,v)=\left(au,\,bv,\,\tfrac12(au^2+bv^2)\right),\qquad
+  \bar r(u,v)=\left(\bar a u,\,\bar b v,\,\tfrac12(\bar a u^2+\bar b v^2)\right).
+\]
+把前两个坐标看作 $(x,y)$，高度函数恰为 $f(x,y)=\frac{x^2}{2a}+\frac{y^2}{2b}$，梯度 $\nabla f=(u,v)$，Hessian 行列式为 $1/(ab)$。代入图面曲率公式 \eqref{eq:graph-K} 立得
+\[
+  \I=a^2(1+u^2)\,du^2+2abuv\,du\,dv+b^2(1+v^2)\,dv^2,\qquad
+  K(u,v)=\frac{1}{ab(1+u^2+v^2)^2}.
+\]
+同名对应 $(u,v)\mapsto(u,v)$ 精确保持每一点的 Gauss 曲率，但第一基本形式截然不同。
+
+这一尝试有如下缺口：仅看到同名参数下 $\I\ne\bar\I$，只能断定同名对应不保长，远不能排除两张曲面之间存在某个\emph{别的}神秘全局等距。怎样彻底排除一切全局等距？抓住 $K$ 的唯一极大值点：假设存在任意全局等距，在参数平面上诱导微分同胚 $\phi=(U,V)$。因为 $K$ 仅在原点 $(0,0)$ 处取唯一最大值 $1/(ab)$，等距必保 $K$，立刻迫使 $\phi(0,0)=(0,0)$。进而由 $K(\phi(u,v))=K(u,v)$ 立得径向恒等式 $U^2+V^2=u^2+v^2$。对它分别求二阶偏导 $\partial_{uu},\partial_{uv},\partial_{vv}$ 并在原点代入 $U=V=0$（所有含二阶导数的项自动消失，无需预设 $\phi$ 为线性）：
+\[
+  U_u^2+V_u^2=1,\qquad U_u U_v+V_u V_v=0,\qquad U_v^2+V_v^2=1,
+\]
+这正是雅可比矩阵 $J=d\phi_0$ 为正交矩阵（$J^{\mathsf T}J=\Id$）。而原点处度量拉回条件为 $\diag(a^2,b^2)=J^{\mathsf T}\diag(\bar a^2,\bar b^2)J$——两对角矩阵正交相似，必须拥有相同的特征值。因此只要无序对 $\{a,b\}\ne\{\bar a,\bar b\}$，这两张曲面之间\textbf{绝不存在任何全局等距}。
+\end{example}
+
+\begin{classroomqa}[保角映射与全局嵌入；各个方向都保法曲率能推等距吗？]
+
+
+\textbf{其一（保角还要成为全局嵌入）：} 要证一张曲面能“保角嵌入”另一空间，只验证局部度量相差正因子远远不够，还必须检验映射的全局单射性与逆连续性。例如 $(s,z)\mapsto(\cos s,\sin s,z)$ 从 $\R^2$ 到圆柱 $S^1\times\R$ 是局部等距覆盖，却非单射；而若改作映射 $S^1\times\R\to\R^2\setminus\{0\}$，$(e^{is},z)\mapsto e^z(\cos s,\sin s)$（半径 $\rho=e^z$），则它是双向光滑双射，且平面度量拉回为 $e^{2z}(ds^2+dz^2)$，这才真正构成了圆柱到穿孔平面的全局保角嵌入！
+
+\textbf{其二（如果对应保持一切方向的法曲率 $k_n$ 呢？）：} 既然保 $K$ 不够，如果对应 $\sigma$ 在每一点保持\emph{所有方向}的法曲率 $k_n(X)=b(X,X)/g(X,X)$ 不变，能否直接推出 $\sigma$ 是等距？先别急着点头——把 $\I,\II$ 同时乘以一个正常数 $c^2$，比值 $k_n$ 纹丝不动！将目标曲面的形式拉回，在非脐点处由于所有方向比值相等，极值方向（主方向）必然重合，故在同一主方向基下 $g=\diag(E,G),\;\bar g=\diag(\bar E,\bar G)$ 且 $b=\diag(\mu_1 E,\mu_2 G),\;\bar b=\diag(\mu_1\bar E,\mu_2\bar G)$。比值恒等交叉相乘比较交叉项，立得 $(\mu_1-\mu_2)(\bar E G-E\bar G)=0$，因此只推出\textbf{两张形式相差同一个正函数因子}：
+\[
+  \bar g=\lambda g,\qquad \bar b=\lambda b\qquad (\lambda>0).
+\]
+能否进一步迫使 $\lambda\equiv 1$？\textbf{平坦圆柱的反例：} 取单位圆柱非脐小片 $r(s,t)=(\cos s,\sin s,t)$（$\I=ds^2+dt^2,\;\II=-ds^2$），令缩放对应 $(s,t)\mapsto(cs,ct)$（$c>0,c\ne 1$）：两基本形式同乘 $c^2$，一切方向的法曲率完全不变，长度却放大了 $c$ 倍！
+
+\textbf{用 Codazzi 方程确定比例因子。} 在非脐连通片上取共同主方向坐标，将 $(\bar g,\bar b)=(\lambda g,\lambda b)$ 代入主坐标 Codazzi 方程 \eqref{eq:princ-codazzi} 并减去原方程的 $\lambda$ 倍，立得
+\[
+  (\mu_1-\mu_2)E\lambda_v=0,\qquad (\mu_2-\mu_1)G\lambda_u=0.
+\]
+因处处非脐（$\mu_1\ne\mu_2$），立知 $\lambda$ 在整个非脐连通片上必为\textbf{正常数}！现在祭出绝妙定理：将第一基本形式乘以正常数 $\lambda$ 后，Christoffel 符号不变，内蕴算出的 Gauss 曲率按 $K(\lambda g)=K(g)/\lambda$ 缩放；而另一方面，因为 $\bar g^{-1}\bar b=g^{-1}b$，外在算出的 Gauss 曲率 $\det(\bar g^{-1}\bar b)=\det(g^{-1}b)=K(g)$ 保持不变！因此必有 $K(g)/\lambda=K(g)$——只要连通片上存在\textbf{至少一点 $K\ne 0$}，就立刻铁定锁死 $\lambda=1$，从而确为等距！唯有全片平坦（$K\equiv 0$）时 $\lambda$ 得以自由浮动，上述圆柱等比缩放恰是完美反例！
+\end{classroomqa}
+
+\begin{supplement}[精选例题：用 Gauss--Codazzi 方程检验两张基本形式能否实现为曲面]
+给定平面区域 $\R^2$ 上的平坦第一基本形式 $\I=du^2+dv^2$（即 $g_{ij}=\delta_{ij}$），依次配上下列三张候补第二基本形式，判断哪几对能在 $\R^3$ 中局部实现为正则曲面：
+\[
+  \text{（甲）}\ \II_1=du^2+dv^2,\qquad
+  \text{（乙）}\ \II_2=e^v\,du^2,\qquad
+  \text{（丙）}\ \II_3=e^u\,du^2.
+\]
+因为 $g_{ij}=\delta_{ij}$ 全为常数，所有 Christoffel 符号 $\Gamma^k_{ij}\equiv 0$，内蕴 Gauss 曲率 $K_{\mathrm{int}}\equiv 0$，并且 Codazzi 方程 \eqref{eq:codazzi-eq} 简洁地退化为偏导对称条件 $\partial_i b_{jk}=\partial_j b_{ik}$。逐一检验：
+\begin{enumerate}
+  \item \textbf{候补（甲）：过 Codazzi、折于 Gauss。} 此时 $b_{11}=b_{22}=1,\ b_{12}=0$ 皆为常数，Codazzi 方程自动满足；但外在 Gauss 曲率 $K_{\mathrm{ext}}=\frac{1\cdot 1-0^2}{1\cdot 1-0^2}=1\ne 0=K_{\mathrm{int}}$，违背 Gauss 方程，故在任何小开集上都\textbf{无法实现}——平坦纸面不可能同时沿两个正交方向以单位曲率弯曲。
+  \item \textbf{候补（乙）：过 Gauss、折于 Codazzi。} 此时 $b_{11}=e^v,\ b_{12}=b_{22}=0$，外在 Gauss 曲率 $K_{\mathrm{ext}}=0=K_{\mathrm{int}}$，Gauss 方程处处成立！然而取 $(i,j,k)=(2,1,1)$ 检验 Codazzi 方程：
+  \[
+    \partial_v b_{11}=e^v \neq 0 = \partial_u b_{21},
+  \]
+  相容性破裂，故同样\textbf{无法实现}——沿着平直母线方向 $v$，横截曲率不能随 $v$ 自由变化却不引起度量的伸缩。
+  \item \textbf{候补（丙）：双方程全过，显式重建广义柱面。} 把指数换成 $b_{11}=e^u,\ b_{12}=b_{22}=0$ 后，仍有 $K_{\mathrm{ext}}=0=K_{\mathrm{int}}$，且 $\partial_v b_{11}=0=\partial_u b_{21}$、$\partial_v b_{12}=0=\partial_u b_{22}$ 使两条 Codazzi 方程全部成立。由曲面论基本定理局部存在唯一（差刚体运动）的曲面；事实上，取平面上以弧长 $u$ 为参数、相对曲率为 $\kappa(u)=e^u$ 的正则曲线 $\alpha(u)=(x(u),y(u),0)$，其直柱面 $r(u,v)=(x(u),y(u),v)$ 恰有 $\I=du^2+dv^2$ 与 $\II=e^u\,du^2$。
+\end{enumerate}
+这道对照清楚展示了 Gauss 方程与 Codazzi 方程的独立分工：两者互不蕴含，缺一不可。
+\end{supplement}
+
+高斯绝妙定理确立了 Gauss 曲率的内蕴本性，也彻底打开了“抛开外围三维空间、纯粹在曲面内部研究几何”的大门。卷四将从测地曲率与测地线出发，经 Gauss 引理与沿线坐标，讨论三种常曲率模型。
+
+\begin{furtherreading}
+陈维桓《微分几何》（第 2 版，2017）§§5.1--5.5（第 183、193、196、202、207 页起）分别给出运动公式、唯一性、相容方程、存在性与 Gauss 定理。do Carmo，\emph{Differential Geometry of Curves and Surfaces}（第 2 版，2016），§4-3（第 235 页起）讨论内蕴曲率与相容方程。三角形三高共点与叉积 Jacobi 恒等式的联系，见 V. I. Arnold，\emph{On Teaching Mathematics}（1997），第 1 页。解析初值问题另参见 Bruce Driver，\emph{Cauchy--Kovalevskaya Theorem}，定理 4.7。
+\end{furtherreading}
+
+\fi
+
+\ifreviewonly\else\clearpage\fi
+\BookReview{
+\ReviewSection{运动方程、相容方程与高斯绝妙定理}
+本回回到法向加速度记号 $b_{ij}=\langle r_{ij},n\rangle=-h_{ij}$（$b_i{}^k=g^{kj}b_{ij}$，主曲率 $\mu_i=-k_i$）。自然标架 $\{r_1,r_2,n\}$ 满足 Gauss--Weingarten 运动方程：
+\[
+  \partial_i r_j=\Gamma^k_{ij}r_k+b_{ij}n,\qquad \partial_i n=-b_i{}^k r_k,
+\]
+其中 Christoffel 符号纯由度量决定：$\Gamma^k_{ij}=\frac12 g^{k\ell}(\partial_i g_{j\ell}+\partial_j g_{i\ell}-\partial_\ell g_{ij})$（满足度量相容性 $\partial_i g_{j\ell}=\Gamma^m_{ij}g_{m\ell}+\Gamma^m_{i\ell}g_{jm}$）。交换 $\partial_i\partial_j r_k=\partial_j\partial_i r_k$，切向给 \textbf{Gauss 方程} $R_{ijk}{}^\ell:=\partial_i\Gamma^\ell_{jk}-\partial_j\Gamma^\ell_{ik}+\Gamma^m_{jk}\Gamma^\ell_{im}-\Gamma^m_{ik}\Gamma^\ell_{jm}=b_{jk}b_i{}^\ell-b_{ik}b_j{}^\ell$，法向给 \textbf{Codazzi 方程} $(\nabla_i b)_{jk}=(\nabla_j b)_{ik}$（其中 $(\nabla_i b)_{jk}=\partial_i b_{jk}-\Gamma^m_{ij}b_{mk}-\Gamma^m_{ik}b_{jm}$；交换 $\partial_i\partial_j n$ 不给新方程）。
+\begin{courserecap}[第一基本形式决定 Gauss 曲率]
+定义降指标分量 $R_{ijkl}=g_{km}R_{ijl}{}^m$，取 $(1,2,1,2)$ 即得\textbf{高斯绝妙定理}：
+\[
+  K=\frac{b_{11}b_{22}-b_{12}^2}{\det g}=\frac{R_{1212}}{\det g},
+\]
+故 $K$ 纯属内蕴等距不变量。
+\end{courserecap}
+在正交坐标下 $K=-\frac{1}{\sqrt{EG}}\bigl[\partial_u\bigl(\frac{(\sqrt G)_u}{\sqrt E}\bigr)+\partial_v\bigl(\frac{(\sqrt E)_v}{\sqrt G}\bigr)\bigr]$；在等温坐标 $\I=\lambda^2(du^2+dv^2)$ 下 $K=-\lambda^{-2}\Delta\log\lambda=-\Delta_\Sigma\log\lambda$；在非脐主坐标下（$L=b_{11}=\mu_1 E,N=b_{22}=\mu_2 G$）Codazzi 方程化为 $L_v=\frac12(\mu_1+\mu_2)E_v$、$N_u=\frac12(\mu_1+\mu_2)G_u$。
+
+\ReviewSection{Bonnet 基本定理与两大核心应用}
+\textbf{Bonnet 定理}的三个关口：（1）将标架排成矩阵 $F=(r_1\;\;r_2\;\;n)$、把法向当作独立未知量写为线性系统 $\partial_i F=FA_i$，Gauss--Codazzi 恰是零曲率可积条件 $\partial_1A_2-\partial_2A_1+A_1A_2-A_2A_1=0$；（2）单连通性确保在基点给定正向初始标架后沿路径延拓全域单值，且闭 $1$-形式 $r_i dx^i$ 存在原函数 $r$；（3）6 个内积误差 $P_{ij}=r_i\cdot r_j-g_{ij}$、$q_i=r_i\cdot n$、$h=n\cdot n-1$ 构成零初值齐次线性系统（唯一性对差向量同样构造这 6 个标量），证得内积保持与浸入唯一至刚体运动。
+
+\textbf{核心应用：}（1）非脐平坦邻域（$K\equiv 0$）由主坐标 Codazzi 得 $G_u=0\implies\Gamma^1_{22}=0\implies r_{vv}\parallel r_v,n_v=0$，必为可展直纹面；一般平坦片由 Bonnet 定理配 $b_0=0$ 必局部等距于平面；无限平纸因惩罚函数 $F=|r|^2-\varepsilon|x|^2$ 极大点矛盾，不能光滑等距塞入有界球。（2）仅保 $K$ 不推等距（椭圆抛物面 $ab=\bar a\bar b$ 反例）；非脐连通片上保一切方向法曲率只推 $\bar g=\lambda g,\bar b=\lambda b$，经 Codazzi 推 $\lambda$ 为常数，至少一点 $K\ne 0$ 才迫使 $\lambda=1$（全平坦圆柱等比缩放为反例）。
+}

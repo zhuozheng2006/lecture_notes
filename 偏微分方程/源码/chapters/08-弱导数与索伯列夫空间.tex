@@ -1,0 +1,283 @@
+\chapter{化弱导频权筑新空\quad 明对偶逼近贯正负}
+
+\ifreviewonly\else
+
+\begin{coursemotivation}
+话说前四卷七回之中，四条线索正悄然汇聚到同一个现代函数空间框架之下：第一回带尖角的输运初值催生了用分部积分定义的弱导数；第三、五、七回的能量估计控制的全是解与一阶导数的 $L^2$ 积分；第四、六回的频域分析把求导变成乘以 $|\xi|$，让“非整数阶导数”成为可能；而第七回的三维球面波聚焦反例则宣告单纯的 $L^\infty$ 范数无法自闭，必须同时控制导数的积分范数，再追问“$L^2$ 导数究竟控到几阶才能反推点值与连续性”。本回与随后四回系统建立实数阶 Sobolev 空间 $H^s(\R^n)$ 及其嵌入、代数性质、紧嵌入、边界迹与延拓，为全书四大经典方程架起统一的分析舞台。
+\end{coursemotivation}
+
+\section{分部积分、弱导数与频率权 \texorpdfstring{$\langle\xi\rangle^s$}{<xi> 的 s 次权}}
+
+设 $U\subset\R^n$ 为开集，记 $L_{\mathrm{loc}}^1(U)$ 为在 $U$ 的每个紧子集上都绝对可积的函数类（例如常数 $1\in L_{\mathrm{loc}}^1(\R^n)\setminus L^1(\R^n)$）。设多重指标 $\beta=(\beta_1,\dots,\beta_n)$，$|\beta|=\sum_{j=1}^n\beta_j$，$D^\beta=\partial_1^{\beta_1}\cdots\partial_n^{\beta_n}$。
+
+\begin{courseconcept}
+\begin{definition}[弱导数与经典 Sobolev 空间 \texorpdfstring{$W^{k,p}(U)$}{（区域 U 上的 k 阶弱导数）}]
+设 $f,v\in L_{\mathrm{loc}}^1(U)$。若对每个紧支光滑测试函数 $\phi\in C_c^\infty(U)$ 都有
+\[
+ \int_U f\,D^\beta\phi\,dx = (-1)^{|\beta|}\int_U v\phi\,dx,
+\]
+则称 $v$ 是 $f$ 的 $\beta$ 阶\textbf{弱导数}，记作 $D^\beta f = v$。对非负整数 $k$ 与 $1\le p\le\infty$，定义
+\[
+ W^{k,p}(U) := \bigl\{f\in L^p(U) : \text{对一切 }|\beta|\le k,\ D^\beta f \text{ 存在且属于 } L^p(U)\bigr\}.
+\]
+\end{definition}
+\end{courseconcept}
+
+紧支撑测试函数 $\phi$ 自动消去了分部积分的边界项；当 $f\in C^k(U)$ 时，反复分部积分立刻还原经典导数，从而弱导数是经典导数的严格推广，且把求导负担全部转移到了光滑的测试函数上。
+
+\begin{supplement}[尖角和跳跃在弱导数中留下什么？]
+在 $U=(-1,1)$ 上取 $f(x)=|x|$。在 $0$ 两侧分别分部积分，端点 $0$ 处因 $f(0)=0$ 没有边界项，于是 $f'=\operatorname{sgn}x$ 几乎处处，$f\in W^{1,\infty}(U)$。若换成 $H(x)=\ind_{[0,1)}(x)$，同一计算却给 $-\int_0^1\phi'(x)\,dx=\phi(0)$。这个分布导数不能由 $L^1_{\rm loc}$ 函数 $v$ 表示：取 $|\phi_\varepsilon|\le1$、$\phi_\varepsilon(0)=1$、支集缩在 $(-\varepsilon,\varepsilon)$ 的光滑函数，便有 $|\int v\phi_\varepsilon|\le\int_{-\varepsilon}^\varepsilon |v|\to0$，而点值始终为 $1$。两种函数都有分布导数，只有前者具有上述定义中作为函数的弱导数。
+\end{supplement}
+
+选择 $W^{k,p}(U)$ 作为工作空间时有三个问题：区域是全空间 $\R^n$ 还是带边界开集 $U$？（有界域的导数描述与全空间的频域描述，各有适用的区域和估计。）大小用哪个 $L^p$ 范数衡量？（一般的 $p$ 只给出 Banach 空间，$p=2$ 赋予 Hilbert 内积，且文献中 $W^{k,2}$ 与 $H^k$ 指的是同一个空间。）导数阶数是整数还是实数？整数阶可以逐一数出微分次数，却无法直接说出什么是“半阶导数”或“负阶正则性”。先选定最易施展傅里叶分析的全空间 $\R^n$ 与 $p=2$，借频率权一举回答第三个问题。
+
+仍沿用第四回的对称归一化傅里叶变换 $\widehat{f}(\xi)=(2\pi)^{-n/2}\int_{\R^n}f(x)e^{-ix\cdot\xi}\,dx$ 与逆变换 $\check{h}(x)=(2\pi)^{-n/2}\int_{\R^n}h(\xi)e^{ix\cdot\xi}\,d\xi$（下文未标区域的空间积分均在 $\R^n$ 上进行）。在 Schwartz 空间 $\Schw(\R^n)$ 上（之所以从 $\Schw$ 而非 $C_c^\infty$ 出发，是因为非零紧支函数的傅里叶变换永不紧支，而 $\Schw$ 在正逆变换下双向封闭），对 $f,g\in\Schw(\R^n)$ 将 $f$ 用反演公式展开后乘以 $\overline{g}$ 积分，由 $\|\widehat{f}\|_1\|g\|_1<\infty$ 应用 Fubini 定理即得 \textbf{Plancherel / Parseval 等式}：
+\begin{align*}
+ \int f(x)\overline{g(x)}\,dx
+ &= \int\!\left[(2\pi)^{-n/2}\int\widehat{f}(\xi)e^{ix\cdot\xi}\,d\xi\right]\overline{g(x)}\,dx \\
+ &= \int\widehat{f}(\xi)\left[(2\pi)^{-n/2}\int\overline{g(x)}e^{ix\cdot\xi}\,dx\right]d\xi
+  = \int\widehat{f}(\xi)\overline{\widehat{g}(\xi)}\,d\xi.
+\end{align*}
+（务必留心复共轭的位置：$\overline{g(x)}e^{ix\cdot\xi}=\overline{g(x)e^{-ix\cdot\xi}}$，内层积分恰为 $\overline{\widehat{g}(\xi)}$。）借助 $\Schw(\R^n)$ 在 $L^2(\R^n)$ 中的稠密性，傅里叶变换唯一延拓为 $L^2(\R^n)$ 上的酉同构（注意一般 $L^2$ 函数未必在 $L^1$ 中，其变换是通过 Schwartz 逼近列的 $L^2$ 极限来定义的）。
+
+现在看 $k=1, p=2$ 的内积：利用 $\widehat{\partial_j f}=i\xi_j\widehat{f}$ 与 Parseval 等式，
+\[
+ \int\left(f\overline{g} + \sum_{j=1}^n \partial_j f\,\overline{\partial_j g}\right)dx
+ = \int (1+|\xi|^2)\,\widehat{f}(\xi)\overline{\widehat{g}(\xi)}\,d\xi.
+\]
+常数 $1$ 锁住低频（函数本身的 $L^2$ 大小），$|\xi|^2$ 惩罚高频（一阶导数的 $L^2$ 大小）。一旦把求导翻译成了乘以权 $(1+|\xi|^2)^{1/2}$，指数便立刻挣脱了非负整数的束缚，可以自由取遍全体实数！
+
+\section{全空间实数阶 Sobolev 空间 \texorpdfstring{$H^s(\R^n)$}{Hs(Rn)} 的完备化与等距刻画}
+
+引入日本括号（Japanese bracket）记号 $\langle\xi\rangle := (1+|\xi|^2)^{1/2}$ 以及 Bessel 势算子 $\Lambda_s f := (\langle\xi\rangle^s\widehat{f})^\vee$。对任意实数 $s\in\R$，在 $\Schw(\R^n)$ 上定义内积与范数：
+\[
+ (f,g)_{H^s} := \int \langle\xi\rangle^{2s}\widehat{f}(\xi)\overline{\widehat{g}(\xi)}\,d\xi
+              = (\Lambda_s f,\Lambda_s g)_{L^2},
+ \qquad
+ \|f\|_{H^s} := \|\langle\xi\rangle^s\widehat{f}\|_2.
+\]
+内积的正定性一目了然：$\|f\|_{H^s}=0$ 结合处处为正的权 $\langle\xi\rangle^{2s}$ 迫使 $\widehat{f}=0$ 几乎处处，反演即得 $f=0$。
+
+\begin{courseconcept}
+\begin{definition}[实数阶 Sobolev 空间 \texorpdfstring{$H^s(\R^n)$}{（全空间）}]
+对任意 $s\in\R$，将 $\Schw(\R^n)$ 在度量 $d_s(f,g)=\|f-g\|_{H^s}$ 下作完备化，所得的 Hilbert 空间称为 $s$ 阶 Sobolev 空间，记作 $H^s(\R^n)$。
+\end{definition}
+\end{courseconcept}
+
+可用有理数完备化为实数来类比这一构造：每个 $H^s$ 元素都是一列光滑速降函数 $(f_j)$ 的等价 Cauchy 列（$(f_j)$ 与 $(g_j)$ 代表同一元素当且仅当 $\|f_j-g_j\|_{H^s}\to 0$）；正如单个有理数写不出无理数、其极限却很丰富，光滑函数的 $H^s$ 极限也可以非常粗糙。由此派生出一条极为通用的证明策略：\textbf{先在 $\Schw(\R^n)$ 上证明与逼近指标无关的先验估计，再凭稠密性把估计传递到整个 $H^s(\R^n)$。}
+
+借助傅里叶变换，这个抽象完备化有完全具体的频域化身：记加权测度 $d\mu_s(\xi):=\langle\xi\rangle^{2s}\,d\xi$，映射 $f\mapsto\widehat{f}$ 把 $H^s(\R^n)$ 等距映满到加权平方可积空间 $L^2(\R^n,d\mu_s)$。（满射性检验：任取加权 $L^2$ 函数，先截去大球外的尾部，再在有界球内——此处权 $\langle\xi\rangle^{2s}$ 有正的上下界——用 $C_c^\infty$ 逼近，逼近项的逆变换属于 $\Schw(\R^n)$。）当 $s\ge 0$ 时，$\langle\xi\rangle^s\ge 1$，每个 $H^s$ 元素都是普通 $L^2$ 函数；当 $s<0$ 时，频域的加权 $L^2$ 极限仍定义物理空间的缓增分布：对 $\phi\in\Schw$，配对积分 $\int\widehat f(\xi)\widehat\phi(-\xi)\,d\xi$ 由 $\|f\|_{H^s}\|\phi\|_{H^{-s}}$ 控制。负阶因而允许普通 $L^2$ 函数以外的对象；具体奇性须与阶数相配，稍后将算出点质量的阈值。
+
+只比对频率权的大小，立即可直接读出四条核心性质：
+\begin{enumerate}
+ \item $H^0(\R^n)=L^2(\R^n)$（等距）；
+ \item \textbf{单调嵌套}：当 $a\ge b$ 时，因 $\langle\xi\rangle^b\le\langle\xi\rangle^a$ 有 $\|f\|_{H^b}\le\|f\|_{H^a}$，故 $H^a(\R^n)\hookrightarrow H^b(\R^n)$（$H^a$ 的 Cauchy 列必在 $H^b$ 中 Cauchy，且在每个有界频率球上具有相同的 $L^2$ 极限，因而确实代表同一对象）；
+ \item \textbf{阶数升降等距}：$\Lambda_b : H^a(\R^n)\to H^{a-b}(\R^n)$ 是等距同构，逆为 $\Lambda_{-b}$；
+ \item \textbf{微分算子的有界性}：由 $|\xi^\beta|\le\langle\xi\rangle^{|\beta|}$，对任意多重指标 $\beta$，$D^\beta : H^a(\R^n)\to H^{a-|\beta|}(\R^n)$ 连续有界，且 $\|D^\beta f\|_{H^{a-|\beta|}}\le\|f\|_{H^a}$。
+\end{enumerate}
+
+\section{对偶空间 \texorpdfstring{$(H^s)^*\cong H^{-s}$}{(Hs)* = H(-s)} 的指数变号}
+
+为什么要专门研究负阶空间 $H^{-s}$？在 PDE 的弱形式配对 $\int\nabla u\cdot\nabla\phi=\langle F,\phi\rangle$ 里，测试函数 $\phi$ 落在正阶空间 $H^1$ 中，右端允许施加的外力 $F$（包括点源 $\delta_0$ 这类奇异源项）不必是普通 $L^2$ 函数，只要作为 $H^1$ 上的连续线性泛函即可——这恰好落在对偶空间 $(H^1)^*\cong H^{-1}$ 中。
+
+在有限维 $\R^n$ 中，每个线性泛函 $T$ 都由向量 $u=(T(e_1),\dots,T(e_n))$ 经内积 $T(v)=u\cdot v$ 唯一表示。在无穷维 $H^s(\R^n)$ 上，先对测试函数 $f,g\in\Schw(\R^n)$ 定义无权的双线性配对 $T_f(g) := \int f(x)g(x)\,dx$（这种不带共轭的写法使 $T_f$ 关于 $g$ 复线性，并在频域带出一个负号）。由傅里叶反演与配对恒等式，
+\[
+ T_f(g) = \int \widehat{f}(-\xi)\widehat{g}(\xi)\,d\xi
+        = \int \bigl[\langle\xi\rangle^{-s}\widehat{f}(-\xi)\bigr]
+               \bigl[\langle\xi\rangle^s\widehat{g}(\xi)\bigr]\,d\xi.
+\]
+应用 Cauchy--Schwarz 不等式立得
+\[
+ |T_f(g)| \le \|f\|_{H^{-s}}\|g\|_{H^s}.
+\]
+对一般 $f\in H^{-s}(\R^n)$，右端的频域积分便给出了配对 $T_f(g)$ 的严格定义（此时物理空间的乘积 $fg$ 未必可积）。为了确认泛函范数恰好等于 $\|f\|_{H^{-s}}$，取测试元素 $\widehat{g}_0(\xi)=\langle\xi\rangle^{-2s}\overline{\widehat{f}(-\xi)}$：直接算得 $\|g_0\|_{H^s}=\|f\|_{H^{-s}}$ 且 $T_f(g_0)=\|f\|_{H^{-s}}^2$，从而 $\|T_f\|_{(H^s)^*}=\|f\|_{H^{-s}}$。
+
+反过来，任给连续线性泛函 $T\in (H^s)^*$，经傅里叶等距拉回得到加权空间上的连续线性泛函 $\widetilde{T}:=T\circ\Four^{-1} : L^2(\R^n,d\mu_s)\to\C$。由 Hilbert 空间的 Riesz 表示定理，存在唯一 $q\in L^2(\R^n,d\mu_s)$ 使
+\[
+ T(g) = \int \widehat{g}(\xi)\overline{q(\xi)}\langle\xi\rangle^{2s}\,d\xi.
+\]
+定义 $f\in H^{-s}(\R^n)$ 使其傅里叶变换满足 $\widehat{f}(-\xi)=\overline{q(\xi)}\langle\xi\rangle^{2s}$。立得 $\|f\|_{H^{-s}}^2 = \int |q|^2\langle\xi\rangle^{2s}\,d\xi = \|T\|^2$ 且 $T=T_f$。这就证明了等距同构 $(H^s(\R^n))^*\cong H^{-s}(\R^n)$。若采用复 Hilbert 空间常用的 $\int g\overline{f}$，它对测试元 $g$ 仍为线性，频域写作 $\int\widehat g\,\overline{\widehat f}$，此时 $f\mapsto T_f$ 是共轭线性等距对应。若写 $\int f\overline{g}$，所得泛函则对 $g$ 共轭线性。
+
+\begin{classroomqa}[Hilbert 空间的 Riesz 定理不是说它与自身对偶吗？为何这里变成 $H^{-s}$？]
+分别写出两种配对。
+\begin{itemize}
+ \item 若采用 $H^s$ 自身的带权内积 $(f,g)_{H^s}=\int \langle\xi\rangle^{2s}\widehat{f}\overline{\widehat{g}}$，频率端已经自带了 $\langle\xi\rangle^{2s}$ 的权重，于是 $H^s$ 自然与自己等距对偶；
+ \item 但在 PDE 中，我们通常固定从 $L^2$ 延拓出来的\textbf{无权配对} $\langle f,g\rangle=\int fg$（即把 $L^2$ 视作自对偶的中心枢轴空间：当 $s\ge0$ 时，$H^s\hookrightarrow L^2\hookrightarrow H^{-s}$；当 $s<0$ 时包含方向随指标对调）。为了把 $g$ 身上背着的 $\langle\xi\rangle^s$ 抵消掉，另一方 $f$ 就必须背上倒数权 $\langle\xi\rangle^{-s}$——这就是对偶空间指数反号的真正由来。
+\end{itemize}
+\end{classroomqa}
+
+负阶 Sobolev 空间最标志性的居民是 Dirac 点质量 $\delta_0$。因为 $\widehat{\delta_0}(\xi)=(2\pi)^{-n/2}$ 是非零常数，
+\[
+ \delta_0 \in H^s(\R^n)
+ \;\Longleftrightarrow\;
+ \int_{\R^n}\langle\xi\rangle^{2s}\,d\xi < \infty
+ \;\Longleftrightarrow\;
+ s < -\frac{n}{2}.
+\]
+在单位球外，球坐标径向积分与 $\int_1^\infty r^{2s+n-1}\,dr$ 同敛散，恰在 $2s+n-1<-1$ 即 $s<-n/2$ 时收敛，而在临界值 $s=-n/2$ 处对数发散。这个门槛 $n/2$ 将在下回的 Sobolev 嵌入定理中以镜像形式再度现身！
+
+\section{整数阶回归弱导数与 \texorpdfstring{$C_c^\infty(\R^n)$}{Cc-infty(Rn)} 稠密逼近}
+
+现在把频域定义的整数阶空间 $H^k(\R^n)$（$k\ge 1$ 为整数）与开头定义的弱导数空间 $W^{k,2}(\R^n)$ 接通。先考察一个看似要求更少的空间 $Y$：$f\in L^2(\R^n)$ 且只需所有\textbf{最高阶}（$|\beta|=k$）弱导数属于 $L^2(\R^n)$，赋范数 $\|f\|_Y^2 := \|f\|_2^2 + \sum_{|\beta|=k}\|D^\beta f\|_2^2$。为什么连中间阶导数都不用单独检查？看频域权即可：存在仅依赖 $n,k$ 的正常数 $c,C$ 使
+\[
+ c\left(1+\sum_{|\beta|=k}|\xi^\beta|^2\right)
+ \le (1+|\xi|^2)^k
+ \le C\left(1+\sum_{|\beta|=k}|\xi^\beta|^2\right).
+\]
+左边来自 $|\xi^\beta|\le|\xi|^k$；右边有两种简洁验证法：既可在 $|\xi|\le 1$ 与 $|\xi|>1$ 上分类展开 $(\xi_1^2+\cdots+\xi_n^2)^k$（中间各阶幂均被 $1+|\xi|^{2k}$ 吸收），也可以用此处的\textbf{单位球面紧性论证}——将两权相除，在有界球上正连续比值有上下界，在球外写 $\xi=r\theta$，分子分母最高次同为 $r^{2k}$，剩下的方向因子 $\sum_{|\beta|=k}|\theta^\beta|^2$ 在紧球面 $\Sph^{n-1}$ 上连续且处处严格为正（至少有一个坐标分量非零），从而有统一正下界与有限上界。
+
+从频域可以直接核对两个方向。若 $f\in Y$ 且 $v=D^\beta f\in L^2$ 为其最高阶弱导数，按定义对一切 $\phi\in C_c^\infty(\R^n)$ 有 $\int f D^\beta\phi=(-1)^{|\beta|}\int v\phi$；对任一 $\psi\in\Schw(\R^n)$ 取慢截断 $\phi_\varepsilon(x)=\chi(\varepsilon x)\psi(x)\in C_c^\infty(\R^n)$（$\chi\in C_c^\infty$ 且 $\chi(0)=1$），由 Leibniz 法则直接得 $\phi_\varepsilon\to\psi$ 且 $D^\beta\phi_\varepsilon\to D^\beta\psi$ 于 $L^2(\R^n)$，故该弱导数等式延拓至全体 $\Schw(\R^n)$。再由 Plancherel 等式对一切满足 $\widehat\psi\in C_c^\infty(\R^n)$ 的 $\psi\in\Schw(\R^n)$ 配对，立得 $\widehat{v}(\xi)=(i\xi)^\beta\widehat f(\xi)$ 几乎处处成立。Plancherel 和上面的权比较给出 $\langle\xi\rangle^k\widehat f\in L^2$，故 $f\in H^k$。反过来，若 $f\in H^k$，则对所有 $|\gamma|\le k$，$(i\xi)^\gamma\widehat f\in L^2$；将其逆变换与测试函数配对，即得到定义中的弱导数。这证明
+\[
+ Y = H^k(\R^n) = W^{k,2}(\R^n),
+\]
+三个范数等价。以下借此等价把频域控制转回物理空间，构造紧支光滑逼近列。
+
+\subsection{两步逼近：\texorpdfstring{$C_c^\infty(\R^n)$}{全空间紧支光滑函数} 在 \texorpdfstring{$H^k(\R^n)$}{整数阶空间}（乃至全体 \texorpdfstring{$H^s(\R^n)$}{全空间实数阶 Sobolev 空间}）中稠密}
+
+虽然 $\Schw(\R^n)$ 在 $H^s(\R^n)$ 中天然稠密，但速降函数仍可能有延伸到无穷远的尾巴；当证明需要彻底消去远处的边界项时，必须改用紧支光滑函数 $C_c^\infty(\R^n)$ 来逼近。使用\textbf{先磨光、再慢截断}两步构造：
+\begin{enumerate}
+ \item \textbf{磨光（消除局部粗糙）}：取标准非负径向光滑磨光核 $\rho(x)=c\exp(-1/(1-|x|^2))\ind_{|x|<1}$（即第二回的 $\eta$，此处为免与频域卷积变量冲突改记 $\rho$）满足 $\int\rho=1$，缩放为 $\rho_\varepsilon(x)=\varepsilon^{-n}\rho(x/\varepsilon)$（因子 $\varepsilon^{-n}$ 必不可少，否则总质量不再为 $1$），令 $f_\varepsilon := f*\rho_\varepsilon$。在频域，卷积把 $\widehat{f}$ 乘以
+ \[
+  m_\varepsilon(\xi) = (2\pi)^{n/2}\widehat{\rho_\varepsilon}(\xi) = \int \rho(z)e^{-i\varepsilon z\cdot\xi}\,dz.
+ \]
+ 由 $\rho\ge 0$ 与 $\int\rho=1$ 立得 $|m_\varepsilon(\xi)|\le 1$，并由控制收敛定理对每个 $\xi$ 有 $m_\varepsilon(\xi)\to 1$（$\varepsilon\downarrow 0$）。对所有 $|\beta|\le k$，被积函数 $|(m_\varepsilon-1)(i\xi)^\beta\widehat{f}|^2$ 被可积函数 $4|(i\xi)^\beta\widehat{f}|^2$ 控制，控制收敛定理与 Plancherel 立得 $\|D^\beta f_\varepsilon - D^\beta f\|_2\to 0$。
+ \item \textbf{慢截断（消去无穷远尾部）}：取 $\psi\in C_c^\infty(\R^n)$ 满足 $\psi(0)=1$（甚至不强求在原点邻域恒为 $1$，单靠 $\psi(0)=1$ 与连续性就足以使 $\psi(\varepsilon x)\to 1$ 逐点成立）。令 $v_\varepsilon(x) := \psi(\varepsilon x)f_\varepsilon(x)\in C_c^\infty(\R^n)$。按 Leibniz 法则展开 $D^\beta v_\varepsilon - D^\beta f$：
+ \begin{itemize}
+  \item 所有导数都落在 $f_\varepsilon$ 上的主项拆成 $\psi(\varepsilon x)(D^\beta f_\varepsilon - D^\beta f) + (\psi(\varepsilon x)-1)D^\beta f$，前项由磨光收敛趋零，后项由控制收敛定理在 $L^2$ 中趋零；
+  \item 其余交叉项至少有 $|\gamma|\ge 1$ 个导数落到慢截断 $\psi(\varepsilon x)$ 上，每次求导都吐出一个小因子 $\varepsilon$，其 $L^2$ 范数不超过 $C\varepsilon^{|\gamma|}\|D^{\beta-\gamma}f_\varepsilon\|_2\le C'\varepsilon^{|\gamma|}\|f\|_{H^k}\to 0$。
+ \end{itemize}
+ 从而 $\|v_\varepsilon - f\|_{H^k}\to 0$。
+\end{enumerate}
+
+\begin{supplement}[$L^p$ 磨光收敛与任意实数阶 $H^s$ 的 $C_c^\infty$ 稠密性]
+\textbf{（1）磨光的 $L^p$ 收敛}。将卷积换元，并把 $f(x)$ 移进积分作差。下面从这个差值出发，用平移连续性补完估计。对一般 $1\le p<\infty$，将卷积换元写为 $\int\rho(z)f(x-\varepsilon z)\,dz$，减去 $f(x)\int\rho(z)\,dz$ 后应用积分形式的 Minkowski 不等式：
+\[
+ \|f*\rho_\varepsilon - f\|_p \le \int \rho(z)\|f(\cdot-\varepsilon z)-f\|_p\,dz \longrightarrow 0 \qquad (\varepsilon\downarrow 0),
+\]
+其中对固定 $z$ 用到了 $L^p$ 平移连续性，外层被 $2\rho(z)\|f\|_p$ 控制。$p=\infty$ 时，取阶跃函数 $H=\ind_{[0,\infty)}$ 和上述偶磨光核；卷积在原点的值为 $1/2$，紧邻原点正侧的误差趋于 $1/2$，所以其本质上确界不趋于零。
+
+\textbf{（2）任意实数阶 $H^s(\R^n)$ 中 $C_c^\infty(\R^n)$ 同样稠密}：任给 $f\in H^s(\R^n)$，先由完备化定义找 $q\in\Schw(\R^n)$ 使 $\|f-q\|_{H^s}$ 任意小；再任取正整数 $m\ge \max(s,1)$，由刚证的整数阶结论找 $v\in C_c^\infty(\R^n)$ 使 $\|q-v\|_{H^m}$ 任意小。利用单调嵌入 $\|q-v\|_{H^s}\le\|q-v\|_{H^m}$，三角不等式立得 $C_c^\infty(\R^n)$ 在一切 $H^s(\R^n)$（$s\in\R$）中均稠密。
+\medskip
+\textbf{（3）为何强调全空间？} 在区间 $(0,1)$，常数 $1$ 属于 $H^1(0,1)$。若 $v_j\in C_c^\infty(0,1)$ 能在 $H^1$ 中趋于 $1$，就有 $\|v_j'\|_2\to0$；可是 $v_j(x)=\int_0^x v_j'(t)\,dt$ 给出 $\|v_j\|_\infty\le\|v_j'\|_2$，与 $v_j\to1$ 于 $L^2$ 矛盾。开集 $U$ 中 $C_c^\infty(U)$ 在 $H^1(U)$ 内的闭包记作 $H_0^1(U)$，边界条件正是从这个闭包进入的。
+\end{supplement}
+
+\subsection{用频率平移处理任意实数阶的慢截断}
+
+上一小节的补充里，我们借道整数阶范数 $H^m$（$m\ge\max(s,1)$）间接推得了 $C_c^\infty(\R^n)$ 在一般 $H^s(\R^n)$ 中的稠密性。能否不绕道物理空间的导数展开，直接在频域里用实数阶权重一次处理所有 $s\in\R$（包括负阶与非整数阶）？答案是肯定的：空间上越来越宽的慢截断，在频域里恰好变成集中到原点附近的窄卷积核，把截断误差翻译成了频率的微小平移！
+
+设 $s\in\R$。给定 $f\in H^s(\R^n)$ 与 $\varepsilon>0$，先由完备化的定义取 $g\in\Schw(\R^n)$，使 $\|f-g\|_{H^s}<\varepsilon/2$。再固定截断函数 $\chi\in C_c^\infty(\R^n)$，使它在单位球上恒为 $1$（特别地 $\chi(0)=1$），并令 $g_R(x):=\chi(x/R)g(x)\in C_c^\infty(\R^n)$（$R\ge 1$）。记对称归一化常数 $c_n:=(2\pi)^{-n/2}$。由伸缩性质 $\widehat{\chi(\cdot/R)}(\zeta)=R^n\widehat{\chi}(R\zeta)$ 与卷积定理，作变量代换 $z=R(\xi-\eta)$（其 Jacobian 因子 $R^{-n}$ 恰好抵消 $R^n$），便得
+\[
+ \widehat{g_R}(\xi)
+ = c_n\int_{\R^n} R^n\widehat{\chi}\bigl(R(\xi-\eta)\bigr)\widehat{g}(\eta)\,d\eta
+ = c_n\int_{\R^n} \widehat{\chi}(z)\,\widehat{g}(\xi-z/R)\,dz.
+\]
+又由傅里叶反演在原点处的值，$c_n\int_{\R^n}\widehat{\chi}(z)\,dz=\chi(0)=1$，于是可以把 $\widehat{g}(\xi)$ 写进同一个积分中作差：
+\[
+ \widehat{g_R}(\xi)-\widehat g(\xi)
+ = c_n\int_{\R^n}\widehat\chi(z)
+    \bigl[\widehat g(\xi-z/R)-\widehat g(\xi)\bigr]\,dz.
+\]
+两侧同乘 $\langle\xi\rangle^s$ 后在 $\xi$ 变量上取 $L^2$ 范数，并应用积分形式的 Minkowski 不等式，立得
+\[
+ \|g_R-g\|_{H^s}
+ \le c_n\int_{\R^n}|\widehat\chi(z)|\,
+ \bigl\|\langle\xi\rangle^s
+       \bigl(\widehat g(\xi-z/R)-\widehat g(\xi)\bigr)\bigr\|_{L^2_\xi}\,dz.
+\]
+对每个固定的 $z\in\R^n$，令 $R\to\infty$：一方面，由于 $\widehat{g}\in\Schw(\R^n)$ 连续速降，被积函数逐点趋于零，且对所有 $R\ge 1$ 均有 $|\widehat{g}(\xi-z/R)|\le C_{z,N}\langle\xi\rangle^{-N}$（取 $N>|s|+n/2$ 即可由控制收敛定理得出内层 $L^2_\xi$ 范数趋于零）。另一方面，为了给外层 $z$-积分找一个与 $R\ge 1$ 无关的可积控制函数，对第一项套用任意实数阶权不等式 $\langle\xi\rangle^s\le 2^{|s|/2}\langle\xi-y\rangle^s\langle y\rangle^{|s|}$（取 $y=z/R$，注意 $R\ge 1$ 时 $\langle z/R\rangle^{|s|}\le\langle z\rangle^{|s|}$），再用三角不等式即得
+\begin{align*}
+ \bigl\|\langle\xi\rangle^s\bigl(\widehat g(\xi-z/R)-\widehat g(\xi)\bigr)\bigr\|_{L^2_\xi}
+ &\le 2^{|s|/2}\langle z\rangle^{|s|}\bigl\|\langle\xi-z/R\rangle^s\widehat g(\xi-z/R)\bigr\|_{L^2_\xi}
+      + \|g\|_{H^s} \\
+ &= \bigl(1 + 2^{|s|/2}\langle z\rangle^{|s|}\bigr)\|g\|_{H^s}.
+\end{align*}
+因 $\widehat{\chi}\in\Schw(\R^n)$ 速降，$|\widehat{\chi}(z)|(1+2^{|s|/2}\langle z\rangle^{|s|})$ 在 $\R^n$ 上绝对可积。再次应用控制收敛定理，便有 $\|g_R-g\|_{H^s}\to 0$（$R\to\infty$）。取充分大的 $R$ 使 $\|g_R-g\|_{H^s}<\varepsilon/2$，三角不等式即给出 $g_R\in C_c^\infty(\R^n)$ 与 $\|f-g_R\|_{H^s}<\varepsilon$。这套论证全程只依赖实数阶权重与频域平移，负阶与分数阶情形无需任何改写。
+
+\begin{furtherreading}
+L.\ C.\ Evans, \textit{Partial Differential Equations}（第二版，2010），§§5.2--5.3（弱导数与光滑逼近）及 §5.8.5（p.\ 297 起，全空间傅里叶方法刻画 $H^k$）。阅读时可将物理空间的局部磨光与全空间的频域乘子对照体会。
+\end{furtherreading}
+
+\section{负整数阶元素作为 \texorpdfstring{$L^2$}{L2} 函数导数的表示}
+
+既然 $k$ 阶微分算子 $D^\beta$ 把 $L^2$ 送入 $H^{-k}$，反过来问：$H^{-k}(\R^n)$ 中的\emph{每一个}广义函数都能写成有限个 $L^2$ 函数及其至多 $k$ 阶分布导数的和吗？回答是肯定的，而且甚至只需要各坐标轴方向的纯 $k$ 阶导数！
+
+先借一维阶跃函数 $H(x)=\ind_{[0,\infty)}(x)$ 感受一下直觉：对任意测试函数 $\phi\in C_c^\infty(\R)$，有 $-\int_0^\infty\phi'(x)\,dx=\phi(0)$，所以 $H'=\delta_0$——一个极其奇异的点质量，原来只是普通阶跃函数的分布导数！（$H$ 本身不在 $L^2(\R)$ 中，但下面的频域构造将确保每一块都是货真价实的 $L^2$ 函数。）
+
+\begin{courseboard}
+\begin{theorem}[负整数阶 Sobolev 空间的导数表示]
+设 $k\ge 1$ 为整数。对任意 $f\in H^{-k}(\R^n)$，存在 $h_0,h_1,\dots,h_n\in L^2(\R^n)$，使得在分布意义下
+\[
+ f = h_0 + \sum_{j=1}^n \partial_j^k h_j.
+\]
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+想法是在频域人为凑出一个等价于 $\langle\xi\rangle^k$ 的分母。定义
+\[
+ B(\xi) := 1 + \sum_{j=1}^n |\xi_j|^k,
+ \qquad
+ \widehat{h}_0(\xi) := \frac{\widehat{f}(\xi)}{B(\xi)}.
+\]
+小频率区 $B(\xi)$ 与 $\langle\xi\rangle^k$ 均有正上下界；大频率区至少有一个分量满足 $|\xi_j|\ge |\xi|/\sqrt{n}$，故 $B(\xi)$ 与 $\langle\xi\rangle^k$ 上下可比。由于 $f\in H^{-k}$，立得 $\widehat{h}_0\in L^2(\R^n)$，从而 $h_0\in L^2(\R^n)$。再对 $j=1,\dots,n$ 定义
+\[
+ \widehat{h}_j(\xi) := \begin{cases}
+  \dfrac{|\xi_j|^k}{(i\xi_j)^k}\widehat{h}_0(\xi), & \xi_j\ne 0, \\[8pt]
+  0, & \xi_j = 0.
+ \end{cases}
+\]
+比值 $|\xi_j|^k/(i\xi_j)^k$ 的模恒等于 $1$（具体而言，对偶数 $k$ 仅剩常数 $i^{-k}$，对奇数 $k$ 则带有符号函数 $\operatorname{sgn}(\xi_j)$），毫无奇性，故每个 $h_j\in L^2(\R^n)$。而在几乎处处 $\xi\in\R^n$ 上有
+\[
+ \widehat{h}_0(\xi) + \sum_{j=1}^n (i\xi_j)^k \widehat{h}_j(\xi)
+ = \left(1 + \sum_{j=1}^n |\xi_j|^k\right)\widehat{h}_0(\xi)
+ = \widehat{f}(\xi).
+\]
+取逆变换即得分布等式 $f=h_0+\sum_{j=1}^n\partial_j^k h_j$（注意这种分解一般并不唯一）。上面我们放心地对任意 $L^2$ 函数直接写 $\widehat{h}_j$ 并做逆变换，但普通 $L^2$ 函数未必属于 $L^1$，积分定义甚至未必良定义——真正撑起每一步合法性的，正是 Schwartz 空间上的 Plancherel 等距把 $L^2$ Cauchy 列唯一延拓为频域的 $L^2$ 极限！
+\end{proof}
+
+\begin{supplement}[把负阶数据带回一个椭圆方程]
+在全空间解 $(1-\Delta)u=F$。傅里叶变换把方程写成 $\langle\xi\rangle^2\widehat u=\widehat F$，所以每个 $F\in H^{-1}(\R^n)$ 都有唯一的 $H^1$ 解，且 $\|u\|_{H^1}=\|F\|_{H^{-1}}$。对于测试函数 $\phi\in C_c^\infty$，这正是 $\int(u\phi+\nabla u\cdot\nabla\phi)=T_F(\phi)$；导数已经分到两个因子上。由稠密性等式延拓到 $\phi\in H^1$。
+
+一维时 $\delta_0\in H^{-1}(\R)$，对应解为 $u(x)=\tfrac12e^{-|x|}$。原点以外 $u''=u$，而 $u'(0+)-u'(0-)=-1$，分部积分给 $u-u''=\delta_0$。升高到二维时，点源恰落到 $H^{-1}$ 的对数发散端点，同一 $H^1$ 解结论已不适用。
+\end{supplement}
+
+\begin{supplement}[精选例题：两个跳点恰好损失多少阶正则性？]
+一维区间示性函数 $f(x)=\ind_{(0,1)}(x)$ 显然属于 $L^2(\R)$，但它在 $x=0$ 与 $x=1$ 处有两个有限跳跃（分布导数恰为 $\delta_0-\delta_1$）。试精确求出使 $f\in H^s(\R)$ 成立的全部实数 $s$。
+
+\medskip\noindent\textbf{解}\quad 按对称归一化直接算出傅里叶变换：
+\[
+ \widehat{f}(\xi)
+ = \frac{1}{\sqrt{2\pi}}\int_0^1 e^{-ix\xi}\,dx
+ = \frac{1-e^{-i\xi}}{i\xi\sqrt{2\pi}},
+ \qquad
+ |\widehat{f}(\xi)|^2 = \frac{2}{\pi}\frac{\sin^2(\xi/2)}{\xi^2}
+\]
+（在 $\xi=0$ 处，$\widehat f(0)=1/\sqrt{2\pi}$，故 $|\widehat f(0)|^2=1/(2\pi)$）。低频区间 $|\xi|\le 1$ 上被积函数有界，不构成任何限制；决定敛散的完全是高频尾部的加权积分 $\int_1^\infty \xi^{2s-2}\sin^2(\xi/2)\,d\xi$：
+\begin{itemize}
+ \item \textbf{当 $s<1/2$ 时}：由 $\sin^2(\xi/2)\le 1$，尾部受 $\int_1^\infty \xi^{2s-2}\,d\xi<\infty$ 控制，故 $f\in H^s(\R)$。
+ \item \textbf{当 $s\ge 1/2$ 时}：切不可只说“上界发散所以原积分发散”，因为分子 $\sin^2(\xi/2)$ 有无穷多个零点！必须找正下界：对每个正整数 $k\ge 1$，在长为 $\pi$ 的区间 $I_k=[2\pi k+\pi/2,\,2\pi k+3\pi/2]$ 上恒有 $\sin^2(\xi/2)\ge 1/2$ 且 $\xi$ 与 $k$ 上下可比。这些互不相交区间的贡献之和至少为 $c_s\sum_{k=1}^\infty k^{2s-2}$，当 $s\ge 1/2$ 时（特别在临界值 $s=1/2$ 处按调和级数）发散！
+\end{itemize}
+因此得到精确门槛：
+\[
+ \ind_{(0,1)} \in H^s(\R) \;\Longleftrightarrow\; s < \frac{1}{2}.
+\]
+对照前面“一维点质量 $\delta_0\in H^\sigma(\R)\iff\sigma<-1/2$”的结论：示性函数求一次分布导数变成 $\delta_0-\delta_1$，阶数正好下降 $1$，因此它恰好停在“差一点到半阶”的 $s<1/2$ 处——物理空间的跳跃奇性与频域的 $1/|\xi|$ 衰减在此相互印证！
+\end{supplement}
+
+\fi
+
+\ifreviewonly\else\clearpage\fi
+\BookReview{
+\ReviewSection{弱导数、实数阶空间 \texorpdfstring{$H^s$}{Hs} 与对偶}
+\begin{itemize}
+ \item \textbf{弱导数与 $H^s(\R^n)$ 定义}：称 $v=D^\beta f\in L^1_{\mathrm{loc}}(U)$ 为弱导数，若对一切 $\phi\in C_c^\infty(U)$ 有 $\int_U f D^\beta\phi=(-1)^{|\beta|}\int_U v\phi$；记 $\langle\xi\rangle=(1+|\xi|^2)^{1/2}$，将 $\Schw(\R^n)$ 在范数 $\|f\|_{H^s}=\|\langle\xi\rangle^s\widehat{f}\|_2$ 下完备化得 Hilbert 空间 $H^s(\R^n)\cong L^2(\langle\xi\rangle^{2s}\,d\xi)$。
+\end{itemize}
+\begin{courserecap}[基本性质与对偶]
+$H^0=L^2$，$a\ge b\Rightarrow H^a\hookrightarrow H^b$，$D^\beta:H^a\to H^{a-|\beta|}$ 有界；在无权 $L^2$ 配对下 $(H^s)^*\cong H^{-s}$。点质量 $\delta_0\in H^s(\R^n)\iff s<-n/2$；一维阶跃示性函数 $\ind_{(0,1)}\in H^s(\R)\iff s<1/2$。
+\end{courserecap}
+\ReviewSection{整数阶等价、光滑逼近与负阶表示}
+\begin{itemize}
+ \item \textbf{整数阶等价与稠密逼近}：由权比等价 $(1+|\xi|^2)^k\asymp 1+\sum_{|\beta|=k}|\xi^\beta|^2$ 得 $H^k(\R^n)=W^{k,2}(\R^n)$。先磨光 $f_\varepsilon=f*\rho_\varepsilon$、再慢截断 $\psi(\varepsilon x)f_\varepsilon$ 证得 $C_c^\infty(\R^n)$ 在 $H^k$ 中稠密。任意阶先以 Schwartz 函数逼近，再对其作慢截断。频域中可将误差写成 $\widehat g(\xi-z/R)-\widehat g(\xi)$ 的加权平均，由速降与控制收敛得误差趋零。另一种做法是用不低于 $\max(s,1)$ 的正整数阶范数控制截断误差。有边界时紧支闭包可更小，例如 $1\notin H^1_0(0,1)$。
+ \item \textbf{负整数阶分解}：取 $B(\xi)=1+\sum_{j=1}^n|\xi_j|^k$，$\widehat{h}_0=\widehat{f}/B$，$\widehat{h}_j=|\xi_j|^k(i\xi_j)^{-k}\widehat{h}_0$，将任意 $f\in H^{-k}(\R^n)$ 表为 $h_0+\sum_{j=1}^n\partial_j^k h_j$（$h_j\in L^2$；在 $\xi_j=0$ 上将 $\widehat h_j$ 取零）。例如 $(1-\Delta)u=F$ 的全空间 $H^1$ 解由 $\widehat u=\langle\xi\rangle^{-2}\widehat F$ 给出，恰需 $F\in H^{-1}$。
+\end{itemize}
+}

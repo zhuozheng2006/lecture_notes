@@ -1,0 +1,446 @@
+\chapter{借高斯频域演反演\quad 铸热核全域证典解}
+
+\ifreviewonly\else
+
+\begin{coursemotivation}
+且说卷二末由局部能量守恒与傅里叶定律引出了热传导方程；本回起正式开启卷三“抛物弥散”，动手求解全空间热方程：先弄清给初值、边值的方式，再寻找一种把空间求导变成代数运算的工具。这正是引入傅里叶变换的用意。先在 Schwartz 空间上建立傅里叶变换的运算规则与高斯正则化反演，再用空间变换和时空围道留数两条路线导出全空间因果热核，最后通过分部积分与近零截断严格验证形式解。
+\end{coursemotivation}
+
+\section{热方程的定解数据与 Schwartz 速降空间}
+
+设 $u(t,x)$ 表示温度，也可表示扩散物的浓度。把扩散系数先归一为 $1$，非齐次热方程写作
+\[
+ u_t - \Delta u = f \qquad (t > 0,\ x \in \Omega).
+\]
+在任一时刻，热源 $f$ 与温度的空间分布共同决定局部温度变化的快慢——无热源时，在空间局部极小（下凹）处 $\Delta u>0$ 故 $u_t>0$ 升温，在局部极大（上凸）处 $\Delta u<0$ 故 $u_t<0$ 降温，这已经直观预告了热方程削峰填谷的磨光效应与最大值原理。由于方程含有一阶时间导数，要确定系统从什么状态开始演化，必须指定初始时刻的分布 $u(0,x)=g(x)$。当 $\Omega=\R^n$ 时，这就构成全空间初值问题（Cauchy 问题）。若 $\Omega$ 有边界，还必须说明区域与外界如何交换热量。记 $\nu$ 为 $\partial\Omega$ 上的单位外法向量，$q(t,x)$ 为侧边界上给定的已知数据；初值 $g$ 给在底面 $t=0$，边值 $q$ 给在侧壁 $(0,T]\times\partial\Omega$：
+\begin{itemize}
+ \item \textbf{Dirichlet 边值条件}：$u(t,x)=q(t,x)$（$x\in\partial\Omega$）。例如 $q$ 为常数时，相当于房间墙壁始终维持恒定温度；对扩散问题则表示边界保持固定浓度。
+ \item \textbf{Neumann 边值条件}：$\partial_\nu u(t,x)=q(t,x)$。热流密度沿 $-\nabla u$，因此向外穿出边界的热通量为 $-\partial_\nu u$。$q=0$ 表示绝热边界；$q>0$ 表示外界有热量流入，$q<0$ 表示热量向外流出。判断正负号时，务必看清题目给的是温度的外法向导数还是外向热通量。
+ \item \textbf{Robin 边值条件}：$\alpha(t,x)u+\beta(t,x)\partial_\nu u=q(t,x)$，其中 $\alpha,\beta$ 是不同时为零的已知系数。这个条件把边界温度与穿过边界的热流按线性规律耦合起来（例如牛顿冷却定律）。
+\end{itemize}
+
+热方程中的拉普拉斯算子含有空间二阶导数。是否存在一套坐标系，能把这些求导运算化成乘以一个数？因为常系数算子 $\partial_{x_j}$ 与 $\Delta$ 在空间平移下不变，复指数平面波 $e^{ix\cdot\xi}$ 恰是它们的共同特征函数（$\Delta e^{ix\cdot\xi}=-|\xi|^2 e^{ix\cdot\xi}$）；把函数按平面波连续叠加，就像在线性代数里选取特征基把矩阵对角化一样，把常系数全空间偏微分方程解耦为逐频率独立的常微分方程（这也预告了第五回有界区间为何要改用满足边界条件的正弦特征函数）。这正是傅里叶变换的本质。
+
+\subsection{在哪些函数上可以放心地作傅里叶变换}
+
+完整的傅里叶分析理论将在调和分析中系统展开；为了求解热方程，我们先在可以直接作绝对收敛积分的范围内把工具搭起来。对 Lebesgue 可积函数 $f\in L^1(\R^n)$（即 $\|f\|_1=\int_{\R^n}|f(x)|\,dx<\infty$），定义对称归一化的傅里叶变换与逆变换记号：
+\begin{align*}
+ \widehat{f}(\xi) = (\Four f)(\xi)
+ &= (2\pi)^{-n/2}\int_{\R^n} f(x)\,e^{-ix\cdot\xi}\,dx, \\
+ \check{h}(x) = (\Four^{-1} h)(x)
+ &= (2\pi)^{-n/2}\int_{\R^n} h(\xi)\,e^{ix\cdot\xi}\,d\xi.
+\end{align*}
+由于 $|e^{\pm ix\cdot\xi}|=1$，两个积分均绝对收敛，且立即有 $|\widehat{f}(\xi)|\le (2\pi)^{-n/2}\|f\|_1$。需要留心的是：此刻的 $\Four^{-1}$ 还只是表示“带正指数的积分”，它确实是 $\Four$ 的逆算子仍须证明。不同文献常选取不同归一化（例如把 $(2\pi)^{-n}$ 全部放在逆变换一侧，或把 $2\pi$ 放进指数 $e^{-2\pi ix\cdot\xi}$ 中，后者甚至让 $e^{-\pi|x|^2}$ 成为傅里叶变换的精确不动点）；归一化的选择不影响方法；但要做卷积或从频域恢复热核的质量，所有公式须采用同一约定。
+
+\begin{classroomqa}[为什么不能直接按积分定义处理所有 $L^p$ 或有界函数？]
+例如常值函数 $f\equiv 1 \in L^\infty(\R^n)$：它的积分 $\int_{\R^n}e^{-ix\cdot\xi}\,dx$ 并不绝对收敛；即便退到 $L^2(\R^n)$，平方可积也不保证积分绝对收敛。在广义函数（分布）的意义下，常数 $1$ 的傅里叶变换集中在原点，按本节归一化恰为
+\[
+ \widehat{1} = (2\pi)^{n/2}\delta_0,
+\]
+其中 $\delta_0$ 是把测试函数映到原点取值的 Dirac 分布。这里先不展开分布变换理论，而是选一个“在求导、乘多项式和傅里叶变换下都封闭”的光滑速降函数类，使每一步换序和分部积分都有严格依据。
+\end{classroomqa}
+
+\begin{courseconcept}
+\begin{definition}[Schwartz 速降函数空间]
+Schwartz 空间 $\Schw(\R^n)$ 由所有满足以下条件的 $f\in C^\infty(\R^n)$ 组成：对任意非负整数 $N$ 和任意多重指标 $\alpha=(\alpha_1,\dots,\alpha_n)$，都有
+\[
+ \sup_{x\in\R^n}(1+|x|)^N |D^\alpha f(x)| < \infty,
+ \qquad D^\alpha = \partial_1^{\alpha_1}\cdots\partial_n^{\alpha_n}.
+\]
+\end{definition}
+\end{courseconcept}
+
+这意味着 $f$ 及其任意阶导数在无穷远处的衰减都快于任何负幂函数。例如，其一，任何 $f\in C_c^\infty(\R^n)$ 及其全部导数都支在同一个紧集上，连续函数在紧集上有界，自然属于 $\Schw(\R^n)$；其二，高斯函数 $f(x)=e^{-|x|^2}$ 没有紧支撑，但它的各阶导数都是多项式乘以同一个高斯，任意正幂都会被指数衰减彻底压住，因此也属于 $\Schw(\R^n)$。特别地，Schwartz 函数及其任意阶导数乘以任意多项式之后都仍属于 $L^1(\R^n)$。
+
+\section{傅里叶变换的八条性质与高斯核精确变换}
+
+下面固定 $f,g\in\Schw(\R^n)$，约定 $x$ 为空间变量、$\xi$ 为频率变量。下面的八条基本性质：前两条建立求导与乘法的对偶，第三条由此推出 $\Four$ 保持 $\Schw(\R^n)$，第四至第六条为卷积、缩放与高斯计算，第八条配对恒等式则为证明第七条反演公式铺路。
+
+\paragraph{（一）空间乘法变成频率求导。}
+记 $x^\alpha=\prod_{j=1}^n x_j^{\alpha_j}$，$|\alpha|=\sum_{j=1}^n\alpha_j$。对指数作一次 $\partial_{\xi_j}$ 会带下因子 $-ix_j$，由此得
+\[
+ D_\xi^\alpha \widehat{f}(\xi)
+ = (2\pi)^{-n/2}\int_{\R^n} (-ix)^\alpha f(x)\,e^{-ix\cdot\xi}\,dx,
+ \qquad \widehat{x^\alpha f} = i^{|\alpha|} D_\xi^\alpha \widehat{f}.
+\]
+导数移入积分号需要什么控制？以一阶偏导为例，差商中的指数满足 $|e^{-ihx_j}-1|/|h|\le |x_j|$，从而被可积函数 $|x_j f(x)|$ 一致控制，由控制收敛定理即可交换求导与积分；高阶情形递推即可。若只有 $f\in L^1(\R^n)$，可以再假设 $(1+|x|)^{|\alpha|}f\in L^1$，这样逐次求导所需的各阶矩都受控制。
+
+\paragraph{（二）空间求导变成频率乘法。}
+沿单坐标作分部积分时，速降性保证无穷远处的边界项消失；对指数求导带出 $-i\xi_j$，分部积分再翻一次符号，共得乘子 $i\xi_j$。重复此步骤即得
+\[
+ \widehat{D^\alpha f}(\xi) = (i\xi)^\alpha \widehat{f}(\xi),
+ \qquad \widehat{\Delta f}(\xi) = -|\xi|^2 \widehat{f}(\xi).
+\]
+第二条式子正是把热方程与泊松方程中的拉普拉斯算子化为代数乘法的关键。
+
+\paragraph{（三）傅里叶变换保持 Schwartz 空间。}
+仅有 $\widehat{f}\in C^\infty(\R^n)$ 还不够，还必须控制每一阶导数在无穷远处的衰减。综合前两条规则，$\xi^\beta D_\xi^\alpha \widehat{f}$ 等于 $D^\beta((-ix)^\alpha f)$ 的傅里叶变换乘以模为 $1$ 的常数，故
+\[
+ |\xi^\beta D_\xi^\alpha \widehat{f}(\xi)|
+ \le (2\pi)^{-n/2}\bigl\|D^\beta(x^\alpha f)\bigr\|_1 < \infty.
+\]
+右端与 $\xi$ 无关；用 $1+\sum_{j=1}^n |\xi_j|$ 控制 $1+|\xi|$ 并展开其 $N$ 次幂为有限个单项式，便得到 Schwartz 定义所需的全部上界。逆变换记号 $\Four^{-1}$ 同理保持 $\Schw(\R^n)$。
+
+\begin{classroomqa}[怎样直接把欧氏权 $(1+|\xi|)^m$ 移进积分号？]
+欧氏长度满足 $|\xi|^2=\sum_j\xi_j^2$。每一项 $\xi_j^2$ 对应物理空间中的 $-\partial_j^2$，因而可以整体处理径向权。给定次数 $m$，取非负整数 $N$ 使 $2N\ge m$。由 $(1+s)^2\le 2(1+s^2)$（$s\ge 0$）有
+\[
+ (1+|\xi|)^m \le 2^{m/2}(1+|\xi|^2)^N,
+ \qquad (1+|\xi|^2)^N = (1+\xi_1^2+\cdots+\xi_n^2)^N.
+\]
+因为 $\widehat{-\partial_{x_j}^2 g}=\xi_j^2\widehat{g}$，所以
+\[
+ (1+|\xi|^2)\widehat{g}(\xi)=\widehat{(1-\Delta)g}(\xi),
+ \qquad (1+|\xi|^2)^N\widehat{g}(\xi)=\widehat{(1-\Delta)^N g}(\xi).
+\]
+（例如一维 $N=1$ 时就是 $(1+\xi^2)\widehat{g}=\widehat{g-g''}$；正号来自两次分部积分的 $-\xi^2$ 与算子负号相消。）对任意多重指标 $\alpha$，取 $g(x)=(-ix)^\alpha f(x)$ 使 $D_\xi^\alpha\widehat{f}=\widehat{g}$，立即得到每个 Schwartz 半范数的紧凑上界：
+\[
+ \sup_{\xi\in\R^n}(1+|\xi|)^m |D_\xi^\alpha \widehat{f}(\xi)|
+ \le \frac{2^{m/2}}{(2\pi)^{n/2}}
+     \bigl\|(1-\Delta)^N\bigl[(-ix)^\alpha f\bigr]\bigr\|_1 < \infty.
+\]
+这个把 $(1+|\xi|^2)^N$ 与 $(1-\Delta)^N$ 互相翻译的技巧，将在第八回定义分数阶 Sobolev 空间 $H^s(\R^n)$ 时成为核心语言。
+\end{classroomqa}
+
+\paragraph{（四）卷积变成逐点相乘。}
+设 $(f*g)(x)=\int_{\R^n}f(x-y)g(y)\,dy$。将指数拆为 $e^{-i(x-y)\cdot\xi}e^{-iy\cdot\xi}$，令 $z=x-y$，有
+\begin{align*}
+ \widehat{f*g}(\xi)
+ &= (2\pi)^{-n/2}\iint_{\R^n\times\R^n} f(x-y)g(y)e^{-ix\cdot\xi}\,dy\,dx \\
+ &= (2\pi)^{-n/2}\left(\int_{\R^n} f(z)e^{-iz\cdot\xi}\,dz\right)
+                 \left(\int_{\R^n} g(y)e^{-iy\cdot\xi}\,dy\right)
+  = (2\pi)^{n/2}\widehat{f}(\xi)\widehat{g}(\xi).
+\end{align*}
+二重积分的绝对值积分为 $\|f\|_1\|g\|_1<\infty$，因此 Fubini 定理允许交换积分次序。后面证明反演公式时，我们会遇到一个形式上极像此处、却恰恰不能套用 Fubini 的积分。
+
+\paragraph{（五）空间缩放引起频率反向缩放。}
+对 $\lambda>0$，作换元 $z=x/\lambda$ 得
+\[
+ \Four\bigl[f(\,\cdot\,/\lambda)\bigr](\xi)
+ = (2\pi)^{-n/2}\lambda^n\int_{\R^n} f(z)e^{-iz\cdot(\lambda\xi)}\,dz
+ = \lambda^n \widehat{f}(\lambda\xi).
+\]
+因子 $\lambda^n$ 来自 $n$ 维体积元缩放：空间压得越窄，频谱展得越宽。
+
+\paragraph{（六）高斯的傅里叶变换仍是高斯。}
+对任意 $a>0$，
+\[
+ \Four\bigl[e^{-a|\cdot|^2}\bigr](\xi)
+ = (2a)^{-n/2} e^{-|\xi|^2/(4a)}.
+\]
+之所以必须把这里的每一个常数算得丝毫不差，是因为马上就要拿它去正则化反演积分并导出热核。先回顾一维高斯积分 $\int_\R e^{-x^2}\,dx=\sqrt{\pi}$。将积分平方后化极坐标得 $2\pi\int_0^\infty e^{-r^2}r\,dr=\pi$。
+
+第一步取 $n=1$、$a=1$。配方得
+\[
+ (2\pi)^{-1/2}\int_{\R} e^{-x^2-ix\xi}\,dx
+ = (2\pi)^{-1/2} e^{-\xi^2/4}\int_{\R} e^{-(x+i\xi/2)^2}\,dx.
+\]
+配方产生的平移 $z=x+i\xi/2$ 改变了积分路径。用矩形围道可证明沿新路径的积分与实轴上的积分相等：用两条竖直线段把区间 $[-R,R]$ 与水平线 $\Im z=\xi/2$ 围成矩形（下图画出了 $\xi>0$ 的情形；$\xi<0$ 时矩形在下半平面）。整函数 $e^{-z^2}$ 沿矩形边界的积分为零。在两条竖边 $z=\pm R+is$（$s$ 介于 $0$ 与 $\xi/2$ 之间）上，有
+\[
+ |e^{-z^2}| = e^{-R^2+s^2} \le e^{-R^2+\xi^2/4},
+\]
+每条竖边长 $|\xi|/2$，故固定 $\xi$ 令 $R\to\infty$ 时两条竖边积分趋于零。从而两水平线的向右积分相等，均为 $\sqrt{\pi}$，得到一维结果 $2^{-1/2}e^{-\xi^2/4}$。
+
+\begin{center}
+\begin{tikzpicture}[x=1.05cm,y=0.98cm]
+ \draw[->] (-2.8,0)--(2.8,0) node[right] {$\Re z$};
+ \draw[->] (0,-.35)--(0,1.85) node[above] {$\Im z$};
+ \draw[thick] (-2.0,0)--(2.0,0)--(2.0,1.05)--(-2.0,1.05)--cycle;
+ \draw[thick,->] (-1.45,0)--(-.65,0);
+ \draw[thick,->] (2.0,.25)--(2.0,.76);
+ \draw[thick,->] (1.45,1.05)--(.65,1.05);
+ \draw[thick,->] (-2.0,.80)--(-2.0,.27);
+ \node[below] at (-2.0,0) {$-R$};
+ \node[below] at (2.0,0) {$R$};
+ \node[above right] at (0.06,1.05) {$\Im z=\xi/2$};
+\end{tikzpicture}
+\end{center}
+
+第二步取一般 $n$ 维、$a=1$。由 $e^{-|x|^2-ix\cdot\xi}=\prod_{j=1}^n e^{-x_j^2-ix_j\xi_j}$ 及绝对可积性，逐坐标积分得 $2^{-n/2}e^{-|\xi|^2/4}$。第三步将 $e^{-a|x|^2}$ 视为标准高斯在 $\sqrt{a}\,x$ 处的取值，在性质（五）中取 $\lambda=a^{-1/2}$，立即得到一般公式。
+
+\section{高斯阻尼因子与傅里叶反演定理}
+
+再用\textbf{（八）配对恒等式}：对 $f,g\in\Schw(\R^n)$，
+\[
+ \int_{\R^n}\widehat{f}(\xi)g(\xi)\,d\xi
+ = \int_{\R^n} f(x)\widehat{g}(x)\,dx.
+\]
+注意这是不含共轭的双线性配对；展开后被积函数 $f(x)e^{-ix\cdot\xi}g(\xi)$ 的绝对值积分为 $\|f\|_1\|g\|_1<\infty$，由 Fubini 定理先积 $x$ 或先积 $\xi$ 即得等式。
+
+现在证明\textbf{（七）傅里叶反演公式}：对 $f\in\Schw(\R^n)$，有 $\Four^{-1}\Four f = \Four\Four^{-1} f = f$。由正负指数的对称性，只需证前一个等式。固定观察点 $y\in\R^n$。如果盲目把 $\widehat{f}$ 的定义代进 $(\Four^{-1}\widehat{f})(y)$ 再交换积分次序，会得到
+\[
+ (2\pi)^{-n}\int_{\R^n} f(x)\left(\int_{\R^n} e^{i(y-x)\cdot\xi}\,d\xi\right)dx.
+\]
+内层指数的模恒为 $1$，在 $\R^n$ 上不绝对可积。如果借助分布理论，内层积分形式上是 $(2\pi)^n\delta_y(x)$，但这等于把要证的反演隐藏进更深的理论里。
+
+使用\textbf{正则化（先加衰减参数，再取极限）}思路：给频率积分乘上衰减因子 $e^{-\lambda^2|\xi|^2}$（$\lambda>0$），使所有换序都在绝对收敛的范围内严格成立，最后再令 $\lambda\downarrow 0$。
+
+具体地，令 $\phi_{\lambda,y}(\xi)=e^{iy\cdot\xi}e^{-\lambda^2|\xi|^2}$。线性相位把变换中的 $x$ 平移为 $x-y$，由性质（六）有
+\[
+ \widehat{\phi_{\lambda,y}}(x)
+ = (2\lambda^2)^{-n/2} e^{-|x-y|^2/(4\lambda^2)}.
+\]
+为了把变换前的常数 $(2\pi)^{-n/2}$ 一并收进单位质量核里，记
+\[
+ h(z)=(4\pi)^{-n/2}e^{-|z|^2/4},
+ \qquad h_\lambda(z)=\lambda^{-n}h(z/\lambda).
+\]
+换元 $z=2w$ 立得 $\int_{\R^n}h(z)\,dz=1$，且 $(2\pi)^{-n/2}\widehat{\phi_{\lambda,y}}(x)=h_\lambda(x-y)=h_\lambda(y-x)$。用配对恒等式（八）把傅里叶变换从 $f$ 转嫁到 $\phi_{\lambda,y}$ 上，再在空间卷积中作换元 $x=y-2\lambda z$，就得到同一个量 $I_\lambda(y)$ 的两种写法：
+\begin{align*}
+ I_\lambda(y)
+ &:= (2\pi)^{-n/2}\int_{\R^n}\widehat{f}(\xi)\,e^{iy\cdot\xi}e^{-\lambda^2|\xi|^2}\,d\xi \\
+ &= (2\pi)^{-n/2}\int_{\R^n} f(x)\widehat{\phi_{\lambda,y}}(x)\,dx
+  = (f*h_\lambda)(y)
+  = \int_{\R^n} f(y-2\lambda z)\,\pi^{-n/2}e^{-|z|^2}\,dz.
+\end{align*}
+现在令 $\lambda\downarrow 0$，对同一量从两侧分别取极限：
+\begin{itemize}
+ \item 在频域写法中，$\widehat{f}\in\Schw(\R^n)\subset L^1(\R^n)$，被积函数受 $|\widehat{f}(\xi)|$ 控制，由控制收敛定理得 $I_\lambda(y)\to (\Four^{-1}\widehat{f})(y)$。
+ \item 在空域写法中，$f$ 连续有界，被积函数受 $\|f\|_\infty\pi^{-n/2}e^{-|z|^2}$ 控制，由控制收敛定理得 $I_\lambda(y)\to f(y)\int\pi^{-n/2}e^{-|z|^2}\,dz = f(y)$。
+\end{itemize}
+因此 $\check{\widehat{f}}=f$，同理 $\widehat{\check{f}}=f$。此处也可以用满足原点附近为 $1$ 的紧支光滑截断 $\chi(\lambda\xi)$ 代替高斯因子；选择高斯格外省事，是因为它的傅里叶逆变换能显式算出来。
+
+将反演与卷积公式合用，立即得到逐点乘积的变换律：
+\[
+ \widehat{fg} = (2\pi)^{-n/2}\widehat{f}*\widehat{g}.
+\]
+对两边同时作逆变换，左边直接还原为 $fg$，右边由逆变换的卷积律化为 $(2\pi)^{-n/2}\cdot (2\pi)^{n/2}\check{\widehat{f}}\,\check{\widehat{g}}=fg$。
+
+\begin{remark}[只假设 $f\in L^1(\R^n)$ 时的边界]
+若只给 $f\in L^1(\R^n)$，除了一致界 $|\widehat{f}(\xi)|\le(2\pi)^{-n/2}\|f\|_1$ 之外，由 $|e^{-ix\cdot\xi'}-e^{-ix\cdot\xi}|\le 2$ 及控制收敛定理可知 $\widehat{f}$ 必连续；Riemann--Lebesgue 引理进一步给出 $\lim_{|\xi|\to\infty}\widehat{f}(\xi)=0$。但这仍不足以保证 $\widehat{f}\in L^1(\R^n)$。若额外已知 $\widehat{f}\in L^1(\R^n)$，反演积分才绝对收敛，并给出与 $f$ 几乎处处相等的连续代表——谈逐点取值时必须指明选取这个连续代表。
+\end{remark}
+
+\section{两种推导导向同一个因果热核}
+
+现在恢复一般扩散系数 $a^2$（$a>0$），以便清楚地看见它如何进入热核与空间缩放，求解常系数全空间热方程初值问题：
+\[
+ L u := \partial_t u - a^2\Delta u = f \quad (t>0,\ x\in\R^n),
+ \qquad u(0,x)=g(x).
+\]
+先用傅里叶变换寻找候选公式，再直接回到积分式验证方程、初值与正则性。后一种检验允许我们去掉形式推导时对数据施加的速降假设。初温 $g$ 可以仅仅连续，微分方程只需在正时间 $t>0$ 逐点成立，而温度 $u(t,x)$ 要求在 $t\downarrow 0$ 时连续接到初温 $g$。另外，若空间换成环面 $\mathbb{T}^n$（例如 $2\pi$ 周期数据），允许的平面波变为离散格点 $e^{ik\cdot x}$（$k\in\Z^n$），连续傅里叶变换相应换成傅里叶级数。
+
+\subsection{路线一：空间傅里叶变换与常微分方程}
+
+只对空间变量 $x$ 作傅里叶变换。固定每个频率 $\xi\in\R^n$，热方程化为一阶线性常微分方程：
+\[
+ \partial_t \widehat{u}(t,\xi) + a^2|\xi|^2\widehat{u}(t,\xi) = \widehat{f}(t,\xi),
+ \qquad \widehat{u}(0,\xi)=\widehat{g}(\xi).
+\]
+乘以积分因子 $e^{a^2|\xi|^2 t}$ 并在 $[0,t]$ 上积分，再除回该因子，得
+\[
+ \widehat{u}(t,\xi)
+ = e^{-a^2|\xi|^2 t}\widehat{g}(\xi)
+   + \int_0^t e^{-a^2|\xi|^2(t-s)}\widehat{f}(s,\xi)\,ds.
+\]
+指数中的 $t-s$ 直观地记录了时刻 $s$ 注入的热量在时刻 $t$ 已经扩散了 $t-s$ 这么久。由高斯变换公式（六）可知，$(2\pi)^{-n/2}\Four^{-1}\bigl[e^{-a^2|\cdot|^2 t}\bigr](x) = (4\pi a^2 t)^{-n/2}e^{-|x|^2/(4a^2 t)}$。据此定义全空间\textbf{热核}（也称为热方程的 Poisson 核或基本解；位势方程的 Poisson 核在空间边界上积分，这里则在初始时刻的全空间上积分）与热半群算子 $S_t$：
+\begin{courseboard}[全空间热核与热半群]
+\[
+ K(t,x)=
+ \begin{cases}
+  (4\pi a^2 t)^{-n/2}\exp\!\left(-\dfrac{|x|^2}{4a^2 t}\right), & t>0, \\[8pt]
+  0, & t<0,
+ \end{cases}
+ \qquad
+ (S_t g)(x) := \int_{\R^n} K(t,x-y)g(y)\,dy.
+\]
+\end{courseboard}
+
+
+
+
+
+
+
+
+对空间作逆变换并利用卷积律，就得到著名的\textbf{杜阿梅尔（Duhamel）公式}：
+\begin{equation}\label{eq:ch06-duhamel}
+ u(t,x) = (S_t g)(x) + \int_0^t \bigl(S_{t-s}f(s,\cdot)\bigr)(x)\,ds.
+\end{equation}
+第一项传播初始温度，第二项将各个过去时刻的热源看作新的“瞬时初温”持续叠加起来。（至于 $t=0$ 这一零测度切片上的取值，Evans 书选择不定义 $K(0,x)$，周蜀林书则补设为 $0$——可类比于阶跃函数 $H(x)=\ind_{[0,\infty)}(x)$：在 $t\downarrow 0$ 时 $K(t,\cdot)\to\delta_0$，单改 $t=0$ 处的取值并不影响积分。）
+
+\begin{supplement}[先扩散两次，为什么等于扩散两段时间之和？]
+对 $s,t>0$，令 $K_t(x)=K(t,x)$。前面的归一化给出
+$\widehat K_t(\xi)=(2\pi)^{-n/2}e^{-a^2t|\xi|^2}$。由卷积律，
+\[
+ \widehat{K_t*K_s}(\xi)=(2\pi)^{n/2}\widehat K_t(\xi)\widehat K_s(\xi)
+ = (2\pi)^{-n/2}e^{-a^2(t+s)|\xi|^2}=\widehat K_{t+s}(\xi).
+\]
+两边都是速降函数，反演得到 $K_t*K_s=K_{t+s}$。对有界初温，核的单位质量保证可以交换两次积分，故 $S_tS_s g=S_{t+s}g$。这就是“热半群”一词所指的合成律。若 $g\in L^1$，再将 $S_tg$ 对全空间积分，Fubini 定理给出 $\int S_tg=\int g$；有界但不可积的初温则未必有有限的总热量。
+\end{supplement}
+
+\subsection{路线二：时空傅里叶变换与复平面围道选向}
+
+从概念上讲，把时间 $t$ 和空间 $x$ 一起作傅里叶变换其实是最直观的——直接把整个偏微分算子变成代数除法；只不过反变换计算较费劲（后面波动方程的时空反变换会更难做），但也恰恰因此回答了一个更深刻的问题：纯代数除法怎样记住“时间只能向未来传播”这一因果性？先考虑零初值情形，把热源 $f$ 在 $t<0$ 处作零延拓。在时空频率 $(\tau,\xi)$ 下，算子 $L=\partial_t-a^2\Delta$ 对应代数乘子 $i\tau + a^2|\xi|^2$。固定 $\xi\ne 0$，记 $b=a^2|\xi|^2>0$，把时间逆变换和卷积归一化的常数合并，对 $t\ne 0$ 要算下列振荡积分。被积函数的模在无穷远按 $1/|\tau|$ 衰减，两端各靠振荡收敛：
+\[
+ \frac{1}{2\pi}\int_{\R}\frac{e^{it\tau}}{i\tau+b}\,d\tau
+ = \frac{1}{2\pi i}\int_{\R}\frac{e^{it\tau}}{\tau-ib}\,d\tau
+ = \begin{cases}
+    e^{-bt}, & t>0, \\
+    0, & t<0.
+   \end{cases}
+\]
+
+\noindent\textbf{补充（跳点与零频率）。} 当 $t=0$ 时失去振荡，两个单侧广义积分均不收敛。取对称主值时，奇的虚部抵消，实部给出
+$(2\pi)^{-1}\int_{\R}b/(b^2+\tau^2)\,d\tau=1/2$，恰为左右极限的平均。这个单点值不影响时空卷积。空间零频率 $\xi=0$ 时 $b=0$，上面的围道证明不能直接套用；由时间方程 $v'=h$ 和零初值可知向前传播因子是 $\ind_{t>0}$，也等于 $b\downarrow0$ 时的极限。
+
+复平面上的半圆围道清楚地解释了这一分岔：写 $z=\alpha+i\beta$，则 $|e^{itz}|=e^{-t\beta}$。
+\begin{itemize}
+ \item 当 $t>0$ 时，指数在上半平面 $\beta>0$ 衰减，因此沿实轴从 $-R$ 到 $R$ 后在上半平面以半径 $R$ 逆时针闭合，围道恰好包住位于上半平面的唯一单极点 $z=ib$，留数定理给出 $e^{it(ib)}=e^{-bt}$。
+ \item 当 $t<0$ 时，指数在下半平面 $\beta<0$ 衰减，须在下半平面顺时针闭合，围道内部没有极点，积分为 $0$。
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[scale=.84]
+ \draw[->] (-2,0)--(2.25,0) node[right] {$\Re z$};
+ \draw[->] (0,-.36)--(0,1.95) node[above] {$\Im z$};
+ \draw[thick,->] (-1.55,0)--(-.40,0);
+ \draw[thick] (-1.55,0)--(1.55,0);
+ \draw[thick] (1.55,0) arc (0:180:1.55);
+ \draw[thick,->] (1.55,0) arc (0:55:1.55);
+ \fill (0,.70) circle (.055) node[right] {$ib$};
+ \node at (0,-.64) {$t>0$（包住极点）};
+ \begin{scope}[xshift=6.2cm]
+  \draw[->] (-2,0)--(2.25,0) node[right] {$\Re z$};
+  \draw[->] (0,-1.75)--(0,1.05) node[above] {$\Im z$};
+  \draw[thick,->] (-1.55,0)--(-.40,0);
+  \draw[thick] (-1.55,0)--(1.55,0);
+  \draw[thick] (1.55,0) arc (0:-180:1.55);
+  \draw[thick,->] (1.55,0) arc (0:-55:1.55);
+  \fill (0,.70) circle (.055) node[right] {$ib$};
+  \node at (0,-1.98) {$t<0$（无极点）};
+ \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{classroomqa}[Jordan 引理大圆弧估计中，两端 $\sin\theta\to 0$ 怎么办？]
+在上半圆 $z=Re^{i\theta}$ 上取 $R>2b$，则 $|z-ib|\ge R-b>R/2$，配合 $|dz|=R\,d\theta$ 得 $R/|z-ib|\le 2$，因此弧积分（暂不计常数因子 $\frac{1}{2\pi}$ 后）的模上界为 $2\int_0^\pi e^{-tR\sin\theta}\,d\theta$。$\theta=0$ 和 $\theta=\pi$ 附近 $\sin\theta$ 趋近于零，指数衰减失效，怎么保证整个弧积分趋零？
+
+把区间切作三段即可：任取 $0<\delta<\pi/2$，两端所占的角度各为 $\delta$，其上被积函数不超过 $1$；中段 $[\delta,\pi-\delta]$ 上有统一正下界 $\sin\theta\ge\sin\delta$，因此
+\[
+ 2\int_0^\pi e^{-tR\sin\theta}\,d\theta
+ \le 4\delta + 2(\pi-2\delta)e^{-tR\sin\delta}.
+\]
+先令 $R\to\infty$ 得上极限不超过 $4\delta$，再令 $\delta\downarrow 0$ 即证。也可以直接用控制收敛定理：被积函数受常数 $1$ 控制，且在 $(0,\pi)$ 内处处逐点趋零。另外，若想做一次实变量验算，直接计算 $\ind_{t>0}e^{-bt}$ 的时间傅里叶积分即可得到 $(b+i\tau)^{-1}$（对称归一化下再乘 $(2\pi)^{-1/2}$）。
+\end{classroomqa}
+
+再对空间频率 $\xi$ 取逆变换，就重新得到了因果热核 $K(t,x)$。时空卷积中热源支撑 $s>0$ 与热核因果支撑 $t-s>0$ 联立，自动圈出杜阿梅尔公式 \eqref{eq:ch06-duhamel} 的积分区间 $0<s<t$。
+
+\begin{classroomqa}[泊松方程与变系数、一般区域的障碍]
+同样取空间傅里叶变换，泊松方程 $-\Delta u=f$ 化为 $|\xi|^2\widehat{u}=\widehat{f}$。但代数乘子 $|\xi|^{-2}$ 在原点 $\xi=0$ 奇异：三维球坐标下体积元带来 $r^2\,dr$ 恰好抵消 $r^{-2}$，在无穷远处仍须依赖高频衰减——这说明单凭形式上“除以 $|\xi|^2$”远未解决收敛性问题。再者，若把热算子改成含势项的 $\partial_t-(\Delta+V(x))$，频域中的 $\widehat{Vu}$ 是卷积，会把不同频率全部耦合在一起，无法化为逐频率独立的标量常微分方程；而在有边界的一般区域上，单个欧氏平面波通常不满足指定的边界条件；一般流形也没有全局欧氏坐标——下回我们将用服从边界条件的特征函数替代平面波。
+\end{classroomqa}
+
+\section{严格验证：全空间热方程经典解的存在性}
+
+以上两条推导都只在形式（或 Schwartz 数据）层面找到了候选公式 \eqref{eq:ch06-duhamel}。现在卸下傅里叶脚手架，对一般有界初温和紧支光滑热源直接验证它确实满足方程与初值。
+
+对 $t>0$，由指数函数恒正知 $K(t,x)>0$；作换元 $x=2a\sqrt{t}\,z$ 即得单位总质量 $\int_{\R^n}K(t,x)\,dx=1$。可把热核 $K(t,\cdot)$ 类比于第二回的\textbf{磨光核（mollifier）}：同样非负、总质量为 $1$ 且随 $t\downarrow 0$ 向原点集中，区别仅在于它不具紧支撑而是高斯衰减。直接求导有
+\[
+ K_t = \left(-\frac{n}{2t}+\frac{|x|^2}{4a^2 t^2}\right)K,
+ \qquad
+ \Delta K = \left(-\frac{n}{2a^2 t}+\frac{|x|^2}{4a^4 t^2}\right)K,
+\]
+故对 $t>0$ 恒有 $LK=0$；把 $t\le 0$ 零延拓连同原点一并看作时空分布，就是 $LK=\delta_{(0,0)}$。这正是“初始瞬间在原点注入单位热量”的点热源含义。
+
+\begin{courseboard}
+\begin{theorem}[全空间热方程经典解的存在性]
+设初温 $g\in C_b(\R^n)$（有界连续），热源 $f\in C_c^{1,2}([0,\infty)\times\R^n)$（具有紧支撑，且在闭半空间上关于时间一阶、关于空间二阶连续可微）。则杜阿梅尔公式 \eqref{eq:ch06-duhamel} 定义的函数 $u$ 有界，在 $(0,\infty)\times\R^n$ 内属于 $C^{1,2}$ 且满足 $u_t-a^2\Delta u=f$，并且对任意 $x_0\in\R^n$，
+\[
+ \lim_{\substack{(t,x)\to(0,x_0)\\ t>0}} u(t,x) = g(x_0).
+\]
+\end{theorem}
+\end{courseboard}
+
+\begin{remark}[正则性上标的次序]
+不同文献对时间与空间光滑阶的记号次序未必相同（有的写 $C^{2,1}$ 把空间放前，有的写 $C^{1,2}$ 把时间放前；遇到两种上标次序，要看导数对哪个变量取）。热方程要求的阶数是\textbf{时间一阶、空间二阶}。
+\end{remark}
+
+\begin{proof}
+把候选解拆为初温项 $v=S_t g$ 与热源项 $w(t,x)=\int_0^t (S_{t-s}f(s,\cdot))(x)\,ds$，分别验证。提前看清两项的正则性分工：$v$ 在正时间立即 $C^\infty$ 光滑，所以总解 $u=v+w$ 最终只保证 $C^{1,2}$ 的瓶颈完全卡在持续输入的热源项 $w$ 上（下回开篇还将用具体反例印证这一点）。
+
+\textbf{第一步：初温项 $v=S_t g$。}
+在任意满足 $t\ge\delta>0$ 的紧时空邻域内，$K(t,x-y)$ 的任意阶时空导数都可由某个与 $(t,x)$ 无关的多项式乘以可积高斯核一致控制；结合 $g$ 有界，可将任意阶导数移入积分号，立得 $v\in C^\infty((0,\infty)\times\R^n)$、$Lv=0$，以及最大模界 $|v(t,x)|\le\|g\|_\infty$。对于初值极限，利用 $\int K=1$ 与换元 $y=x+2a\sqrt{t}\,z$：
+\[
+ v(t,x)-g(x_0)
+ = \int_{\R^n} \pi^{-n/2}e^{-|z|^2}\bigl[g(x+2a\sqrt{t}\,z)-g(x_0)\bigr]\,dz.
+\]
+被积函数受 $2\|g\|_\infty\pi^{-n/2}e^{-|z|^2}$ 一致控制；当 $(t,x)\to(0,x_0)$（$t>0$）时，对每个固定 $z$ 都有 $g(x+2a\sqrt{t}\,z)\to g(x_0)$（此处只需 $g$ 在 $x_0$ 处连续，有界性用于支配函数），由控制收敛定理即得 $v(t,x)\to g(x_0)$。
+
+\textbf{第二步：热源项 $w$。}
+把变量 $(s,y)$ 换作 $(t-s,x-y)$，改写为
+\[
+ w(t,x) = \int_0^t\!\int_{\R^n} K(s,y)\,f(t-s,x-y)\,dy\,ds.
+\]
+与 $v$ 的本质差别在于：积分始终触及奇异端点 $s=0$，因此不能盲目把导数直接打在核 $K(s,y)$ 上！经上述换元后，空间变量 $x$ 只出现在光滑的 $f$ 中，于是对 $|\alpha|\le 2$ 可以直接把 $D_x^\alpha$ 移入积分号，并由 $\int K(s,y)\,dy=1$ 得 $\|D_x^\alpha w(t)\|_\infty\le t\|D_x^\alpha f\|_\infty$。对时间求导除了积分号内对 $f$ 求导，还会多出变上限 $s=t$ 处的边界项（对应热源时刻 $t-s=0$）：
+\[
+ \partial_t w(t,x)
+ = S_t\bigl(f(0,\cdot)\bigr)(x)
+   + \int_0^t S_s\bigl(\partial_t f(t-s,\cdot)\bigr)(x)\,ds.
+\]
+特别地，$|w(t,x)|\le t\|f\|_\infty\to 0$（$t\downarrow 0$），故 $w$ 连续接到零初值；若 $f$ 在时间上的支撑长度不超过 $C$，更有全局界 $|w|\le C\|f\|_\infty$。
+
+为验证 $Lw=f$，先避开奇点 $s=0$，把积分下限截为 $\varepsilon\in(0,t)$。在 $s\in[\varepsilon,t]$ 上核光滑且对 $s$ 满足 $K_s=a^2\Delta_y K$，把空间 $\Delta_y$ 经两次分部积分移到紧支函数 $f$ 上，得
+\begin{align*}
+ \frac{d}{ds}\int_{\R^n} K(s,y)f(t-s,x-y)\,dy
+ &= \int_{\R^n}\bigl[K_s(s,y) f(t-s,x-y) - K(s,y)f_t(t-s,x-y)\bigr]\,dy \\
+ &= -\int_{\R^n} K(s,y)(Lf)(t-s,x-y)\,dy
+\end{align*}
+（其中 $Lf = f_t - a^2\Delta f$）。将上式从 $s=\varepsilon$ 积到 $s=t$，并与 $\partial_t w - a^2\Delta w$ 对比：上端 $s=t$ 处的项 $S_t(f(0,\cdot))(x)$ 恰好与 $\partial_t w$ 的变上限项完全抵消，留下
+\begin{align*}
+ (Lw)(t,x)
+ &= \int_0^\varepsilon\!\int_{\R^n} K(s,y)(Lf)(t-s,x-y)\,dy\,ds \\
+ &\quad + \int_{\R^n} K(\varepsilon,y)f(t-\varepsilon,x-y)\,dy.
+\end{align*}
+第一项的绝对值不超过 $\varepsilon\|Lf\|_\infty\to 0$。在第二项中，把 $f(t-\varepsilon,\cdot)$ 换成 $f(t,\cdot)$ 带来的误差至多为 $\varepsilon\|f_t\|_\infty\to 0$，而 $\int_{\R^n}K(\varepsilon,y)f(t,x-y)\,dy=(S_\varepsilon f(t,\cdot))(x)\to f(t,x)$（$\varepsilon\downarrow 0$）。这就严格证明了 $Lw=f$，也看清了源项 $f(t,x)$ 正是从奇异端点 $s\downarrow 0$ 涌现出来的。
+\end{proof}
+
+\begin{supplement}[精选例题：高斯波包的扩散与“倒放时间”的尽头]
+设全空间 $n$ 维热方程 $u_t-a^2\Delta u=0$ 的初始温度是一个宽度为 $\sigma>0$ 的高斯热包：
+\[
+ g(x) = \exp\!\left(-\frac{|x|^2}{4\sigma^2}\right).
+\]
+用傅里叶变换求出 $u(t,x)$ 的显式表达式，并检验总热量守恒、峰值衰减率以及时间反演的极限。
+
+\medskip\noindent\textbf{解}\quad 由性质（六），取 $a_{\text{高斯}}=(4\sigma^2)^{-1}$ 得
+\[
+ \widehat{g}(\xi) = (2\sigma^2)^{n/2} e^{-\sigma^2|\xi|^2}.
+\]
+热演化在频域只需乘以 $e^{-a^2|\xi|^2 t}$，故
+\[
+ \widehat{u}(t,\xi)
+ = (2\sigma^2)^{n/2} e^{-(\sigma^2+a^2 t)|\xi|^2}.
+\]
+再次套用性质（六）的逆变换（将 $\sigma^2$ 换成 $\sigma^2+a^2 t$），立即得到
+\[
+ u(t,x)
+ = \left(\frac{\sigma^2}{\sigma^2+a^2 t}\right)^{n/2}
+   \exp\!\left(-\frac{|x|^2}{4(\sigma^2+a^2 t)}\right).
+\]
+这一行公式浓缩了全空间热传导的三条基本规律：
+\begin{enumerate}
+ \item \textbf{扩散尺度与峰值衰减}：热包的特征半径按 $\sqrt{\sigma^2+a^2 t}$ 展宽，中心峰值按 $(1+a^2t/\sigma^2)^{-n/2}$ 衰减；维数 $n$ 越高，热量能散开的方向越多，峰值跌落越快。
+ \item \textbf{总热量守恒}：直接积分（或取 $\xi=0$ 的傅里叶值 $(2\pi)^{n/2}\widehat{u}(t,0)$）立得 $\int_{\R^n}u(t,x)\,dx = (4\pi\sigma^2)^{n/2} = \int_{\R^n}g(x)\,dx$，与时间 $t$ 无关。
+ \item \textbf{时间反演的尽头}：如果试着把时钟往回拨（$t<0$），高斯会越来越尖锐，令 $t_*=-\sigma^2/a^2$、$M=(4\pi\sigma^2)^{n/2}$，则解恰为 $M K(t-t_*,x)$。当 $t\downarrow t_*$ 时，对任意测试函数 $\psi$ 有 $\int u(t,x)\psi(x)\,dx\to M\psi(0)$，极限是质量为 $M$ 的点源。若从更早时刻的 $L^1$ 初温出发，频谱必须正比于 $e^{|\sigma^2+a^2t|\,|\xi|^2}$；这与 $L^1$ 函数的变换有界矛盾。第五回将用区间模态讨论这种倒推的稳定性。
+\end{enumerate}
+\end{supplement}
+
+\begin{furtherreading}
+L.\ C.\ Evans, \textit{Partial Differential Equations}（第二版，2010），§2.3.1（p.\ 45 起）从基本解直接构造全空间初值解与非齐次解，§4.3.1 的应用例 2（p.\ 192--193）则以傅里叶变换推导热核。阅读时只需对照高斯指数与前因子，即可辨清不同归一化带来的常数差异。
+\end{furtherreading}
+
+\fi
+
+\ifreviewonly\else\clearpage\fi
+\BookReview{
+\ReviewSection{傅里叶变换与高斯正则化反演}
+\begin{itemize}
+ \item \textbf{定解数据与边界类型}：初温给在 $t=0$，侧壁可给 Dirichlet（$u=q$）、Neumann（$\partial_\nu u=q$，外向热通量为 $-\partial_\nu u$）或 Robin（$\alpha u+\beta\partial_\nu u=q$）。
+ \item \textbf{傅里叶变换核心法则（对称归一化）}：在 $\Schw(\R^n)$ 上，$\widehat{x^\alpha f}=i^{|\alpha|}D_\xi^\alpha\widehat{f}$，$\widehat{D^\alpha f}=(i\xi)^\alpha\widehat{f}$，$\widehat{\Delta f}=-|\xi|^2\widehat{f}$，$(1+|\xi|^2)^N\widehat{g}=\widehat{(1-\Delta)^N g}$；$\widehat{f*g}=(2\pi)^{n/2}\widehat{f}\widehat{g}$；$\Four[e^{-a|\cdot|^2}](\xi)=(2a)^{-n/2}e^{-|\xi|^2/(4a)}$（一维用复平面矩形移线）。
+ \item \textbf{高斯正则化反演}：直接换序会遇发散积分 $\int e^{i(y-x)\cdot\xi}\,d\xi$；引入因子 $e^{-\lambda^2|\xi|^2}$ 并借助配对恒等式，使同一积分 $I_\lambda(y)$ 一侧由 $|\widehat{f}|\in L^1$ 趋向 $\check{\widehat{f}}(y)$，另一侧经换元 $x=y-2\lambda z$ 趋向 $f(y)$。
+\end{itemize}
+\ReviewSection{因果热核、杜阿梅尔公式与严格验证}
+\begin{courserecap}[因果热核与杜阿梅尔公式]
+空间变换化热方程为 $\widehat{u}_t+a^2|\xi|^2\widehat{u}=\widehat{f}$，时空变换中固定 $b=a^2|\xi|^2>0$，$e^{itz}$ 在上、下半平面分别对 $t>0$、$t<0$ 衰减，以相应半圆闭合并查极点 $z=ib$（$t>0$ 得 $e^{-bt}$，$t<0$ 得 $0$）。得 $u=S_t g+\int_0^t S_{t-s}f(s)\,ds$，其中 $K(t,x)=(4\pi a^2 t)^{-n/2}e^{-|x|^2/(4a^2 t)}$（$t>0$）。
+\end{courserecap}
+\begin{itemize}
+ \item \textbf{经典解验证要点}：初温项在 $t\ge\delta>0$ 上可把任意阶导数移入核内；热源项先换元为 $\int_0^t\!\int K(s,y)f(t-s,x-y)\,dy\,ds$ 把导数打在 $f$ 上，再截去 $[0,\varepsilon]$ 分部积分，上端与变上限项抵消，下端 $S_\varepsilon f(t-\varepsilon)\to f(t)$ 产生源项。两个时间段的频率乘子相乘给 $S_tS_s=S_{t+s}$；对 $L^1$ 初温，全空间齐次演化保持总热量。
+\end{itemize}
+}

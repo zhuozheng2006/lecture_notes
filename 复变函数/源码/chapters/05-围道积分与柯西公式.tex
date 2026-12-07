@@ -1,0 +1,362 @@
+\chapter{量曲长围道通原函\quad 剖三角柯西定积分}\label{ch:06}
+
+\ifreviewonly\else
+
+\begin{coursemotivation}
+却说卷一已将复平面拓扑、Cauchy--Riemann 方程与幂级数三路夯实，本回起正式开启卷二——复分析威力最盛的主线：\textbf{Cauchy 围道积分}。一上手就会碰到一个耐人寻味的对照：沿正向单位圆走一整圈，$\int_{|z|=1} z^m\,dz=0$（对一切 $m\ge 0$），偏偏 $\int_{|z|=1}\frac{dz}{z}=2\pi i\ne 0$。这一个非零积分就像一把金钥匙，将贯穿本回乃至整部讲义的后半程。我们先用折线长度上确界严格定义可求长曲线与 Riemann--Stieltjes 积分，建立路径积分的基本估值与原函数定理；再由实微积分的 Green 公式与内部多边形逼近导出有界区域上的 Cauchy 积分定理；最后把 $f(w)$ 除以 $w-z$ 并挖去内点 $z$ 旁的一枚小圆盘，让单位圆上那个 $2\pi i$ 把整个边界数据凝聚成内点取值 $f(z)$——这便是\textbf{柯西积分公式}的诞生。
+\end{coursemotivation}
+
+\section{有界变差与可求长曲线}
+
+想要沿复平面的一条弯曲路径做积分，最自然的做法是把路径切成许多小弦，在每段上取一个函数值乘以弦的复增量再求和。要让这种近似和在不断加细分割时收敛到确定极限，一个能同时控制所有连续被积函数的充分条件，是小弦长度之和有统一上界——在实微积分里我们常假定曲线分段光滑，但复分析的许多拓扑曲线未必处处可微，因此我们先用总变差给出涵盖更广的“有限弧长（可求长）”定义。
+
+\begin{definition}[有界变差与可求长曲线]
+设 $\gamma:[a,b]\to\C$。对区间 $[a,b]$ 的任一有限分割 $P=\{a=t_0<t_1<\dots<t_m=b\}$，定义分割变差与总变差分别为
+\[
+  v(\gamma;P)=\sum_{k=1}^m|\gamma(t_k)-\gamma(t_{k-1})|,\qquad
+  V(\gamma)=V(\gamma;[a,b])=\sup_P v(\gamma;P).
+\]
+若 $V(\gamma)<\infty$，称 $\gamma$ 为\textbf{有界变差}（bounded variation）函数。当 $\gamma$ 连续且有界变差时，从几何一侧称之为\textbf{可求长曲线}（rectifiable curve），$V(\gamma)$ 即为其弧长。
+\end{definition}
+
+\begin{coursemotivation}
+正如我们从矩形面积出发去定义三角形与一般图形的面积一样，这里也是先接受直线段的长度，再用内接折线长度的上确界去\emph{定义}一般曲线的长度。当长度、面积、体积不断向抽象对象推广、渐渐走出日常几何直觉的舒适区时，绝不能把“直觉上好像当然有限或守恒”当成无需检验的前提——实分析中著名的 \textbf{Banach--Tarski 悖论}便是一个极端警示：借助选择公理，三维实心球可以分割为有限块不可测的病态子集，仅经刚体旋转和平移竟能拼出两个与原球半径完全相同的实心球！类似地，在平面上也不能默认“任意连续曲线都有有限长度”。先看函数 $f(x)=\sin(1/x)$（$0<x\le1$）：令 $t_j=(\pi/2+j\pi)^{-1}$，则 $f(t_j)=(-1)^j$，相邻取样值相差 $2$。无论怎样定义 $f(0)$，包含 $t_N<\cdots<t_0$ 的分割都给出至少 $2N$ 的变差。这个有界函数在 $0$ 处没有极限。
+\end{coursemotivation}
+
+\begin{supplement}[连续曲线的长度也可以无穷大]
+为使振荡在原点连续，令 $g(0)=0$，$g(x)=x\sin(1/x)$（$0<x\le1$）。由于 $|g(x)|\le x$，连续性成立。振幅虽然缩小，相邻取样点仍给出
+\[
+  |g(t_j)-g(t_{j+1})|=t_j+t_{j+1}.
+\]
+由于 $t_j=1/[\pi(j+1/2)]$，这些增量之和按调和级数发散。因此连续曲线 $x\mapsto g(x)\in\C$ 的总变差仍为无穷。
+\end{supplement}
+
+\begin{center}
+\begin{tikzpicture}[xscale=1.18,yscale=0.86]
+  \draw[thick] plot[smooth,tension=0.9] coordinates {(0,0) (0.65,0.78) (1.58,0.08) (2.42,-0.73) (3.08,-0.32) (3.81,0.57) (4.65,0.68)};
+  \draw[dashed, accentblue] (0,0)--(0.65,0.78)--(1.58,0.08)--(2.42,-0.73)--(3.08,-0.32)--(3.81,0.57)--(4.65,0.68);
+  \foreach \x/\y in {0/0, 0.65/0.78, 1.58/0.08, 2.42/-0.73, 3.08/-0.32, 3.81/0.57, 4.65/0.68}{\fill[accentblue] (\x,\y) circle (1.7pt);}
+  \node[below left] at (0,0) {$\gamma(a)$};
+  \node[right] at (4.65,0.68) {$\gamma(b)$};
+\end{tikzpicture}
+
+{\small 实线为曲线轨迹，蓝色虚线为某次分割的内接折线；即便首尾相距很近，往返弯曲也能积起极大的总变差。}
+\end{center}
+
+总变差满足几条最基本的性质：若分割 $Q$ 加细 $P$，每条旧弦被拆成若干新弦，由三角不等式立知 $v(\gamma;P)\le v(\gamma;Q)$；对有界变差的 $\gamma,\sigma$ 及常数 $\alpha,\beta\in\C$，有 $V(\alpha\gamma+\beta\sigma)\le|\alpha|V(\gamma)+|\beta|V(\sigma)$。最常用的是分段光滑情形的弧长公式：
+
+\begin{proposition}[分段 \texorpdfstring{$C^1$}{C¹} 曲线的总变差]
+若 $\gamma:[a,b]\to\C$ 连续且分段 $C^1$，则 $\gamma$ 可求长，且
+\[
+  V(\gamma)=\int_a^b |\gamma'(t)|\,dt.
+\]
+\end{proposition}
+
+\begin{proof}
+将各光滑段端点并入分割即可归结为单段 $C^1$ 情形。一方面，对任意分点 $t_{k-1}<t_k$，由微积分基本定理与积分三角不等式有 $|\gamma(t_k)-\gamma(t_{k-1})|=\bigl|\int_{t_{k-1}}^{t_k}\gamma'(t)\,dt\bigr|\le\int_{t_{k-1}}^{t_k}|\gamma'(t)|\,dt$，求和取上确界得 $V(\gamma)\le\int_a^b|\gamma'(t)|\,dt$。另一方面，记 $\omega$ 为连续函数 $\gamma'$ 在闭区间 $[a,b]$ 上的连续模，对网格 $\|P\|=\max_k(t_k-t_{k-1})$ 有
+\[
+  \bigl|\gamma(t_k)-\gamma(t_{k-1})-\gamma'(t_{k-1})(t_k-t_{k-1})\bigr|
+  =\left|\int_{t_{k-1}}^{t_k}\bigl(\gamma'(t)-\gamma'(t_{k-1})\bigr)\,dt\right|
+  \le \omega(\|P\|)(t_k-t_{k-1}).
+\]
+由反三角不等式求和可知，$v(\gamma;P)$ 与 $|\gamma'|$ 的 Riemann 和之差至多为 $(b-a)\omega(\|P\|)\to 0$，故 $V(\gamma)\ge\int_a^b|\gamma'(t)|\,dt$。
+\end{proof}
+
+\section{Riemann--Stieltjes 积分}
+
+有了有界变差路径，我们参照实分析中 Riemann 积分的思路，用复弦增量取代区间长度 $t_k-t_{k-1}$，建立 Riemann--Stieltjes 积分。
+
+\begin{theorem}[Riemann--Stieltjes 积分的存在性与基本性质]
+设 $f:[a,b]\to\C$ 连续，$\gamma:[a,b]\to\C$ 有界变差。对分割 $P=\{a=t_0<\dots<t_m=b\}$ 及任意取样点 $\tau_k\in[t_{k-1},t_k]$，构造积分和
+\[
+  S(f,\gamma;P,\tau)=\sum_{k=1}^m f(\tau_k)\bigl(\gamma(t_k)-\gamma(t_{k-1})\bigr).
+\]
+则存在唯一的复数 $I\in\C$（记作 $I=\int_a^b f(t)\,d\gamma(t)$），使得对任意 $\varepsilon>0$，存在 $\delta>0$，只要分割网格 $\|P\|<\delta$，无论如何选取取样点 $\tau_k$，均有 $|S(f,\gamma;P,\tau)-I|<\varepsilon$。
+\end{theorem}
+
+区分定义和定理：对一般函数 $f$，“存在上述极限 $I$”是 $f$ 关于 $\gamma$ Riemann--Stieltjes 可积的\emph{定义}；而当 $f$ 连续且 $\gamma$ 有界变差时，该极限必然存在，这是一条需要证明的\emph{定理}！
+
+\begin{supplement}[存在性补证：加细分割如何控制误差]
+设 $Q$ 是 $P$ 的任一加细分割。在 $P$ 的每个粗子区间 $I_k=[t_{k-1},t_k]$ 上，所有细小弦增量首尾相接精确还原出粗弦 $\gamma(t_k)-\gamma(t_{k-1})$。把 $S(P)$ 与 $S(Q)$ 相减，每段细弦的系数之差都是同一粗区间内两取样点处函数值之差，模至多为 $f$ 的连续模 $\omega_f(\|P\|)$。于是
+\[
+  |S(P)-S(Q)|\le\omega_f(\|P\|)\sum_{J\in Q}|\Delta_J\gamma|\le \omega_f(\|P\|)\,V(\gamma).
+\]
+对任意两个细分割 $P_1,P_2$，通过共同加细 $Q=P_1\cup P_2$ 比较得 $|S(P_1)-S(P_2)|\le\bigl(\omega_f(\|P_1\|)+\omega_f(\|P_2\|)\bigr)V(\gamma)$。因 $f$ 在闭区间上一致连续（$\omega_f(\delta)\to 0$）且 $V(\gamma)<\infty$，取网格趋零的一列分割，积分和为 Cauchy 列，由 $\C$ 的完备性即得唯一极限 $I$，且误差控制与取样点无关。这里的连续性与有界变差给出一组充分条件。对特定的被积函数，即使路径没有有界变差，积分也可能存在。例如取 $f\equiv1$，每个分割的积分和都望远镜相消为 $\gamma(b)-\gamma(a)$。
+\end{supplement}
+
+Riemann--Stieltjes 积分具有以下三项运算性质，可用共同分割从定义验证：
+\[
+\begin{aligned}
+  \int_a^b(\alpha f+\beta g)\,d\gamma&=\alpha\int_a^b f\,d\gamma+\beta\int_a^b g\,d\gamma,\\
+  \int_a^b f\,d(\alpha\gamma+\beta\sigma)&=\alpha\int_a^b f\,d\gamma+\beta\int_a^b f\,d\sigma,\\
+  \int_a^b f\,d\gamma&=\sum_{k=1}^m\int_{t_{k-1}}^{t_k}f\,d\gamma\qquad(a=t_0<\dots<t_m=b).
+\end{aligned}
+\]
+当 $\gamma$ 分段 $C^1$ 时，Riemann--Stieltjes 积分退化为熟悉的普通 Riemann 积分：
+\[
+  \int_a^b f(t)\,d\gamma(t)=\int_a^b f(t)\gamma'(t)\,dt.
+\]
+（证明时可把 $\gamma$ 拆成实部与虚部对实函数用中值定理，或者把 $\Delta\gamma=\int_{t_{k-1}}^{t_k}\gamma'(t)\,dt$ 代入，误差受 $\omega_f(\|P\|)\int_a^b|\gamma'(t)|\,dt$ 控制。）
+
+\section{围道积分：基本计算、估值与原函数定理}
+
+现在把自变量从参数区间 $[a,b]$ 搬到复平面中的曲线轨迹上。
+
+\begin{courseconcept}
+\begin{definition}[复曲线积分（围道积分）]
+设 $\gamma:[a,b]\to\C$ 为连续可求长曲线，$f$ 在轨迹 $\gamma([a,b])$ 上连续（简称为“$f$ 在 $\gamma$ 上连续”）。定义 $f$ 沿 $\gamma$ 的\textbf{复曲线积分}为
+\[
+  \int_\gamma f(z)\,dz:=\int_a^b f\bigl(\gamma(t)\bigr)\,d\gamma(t)
+  \quad\left(=\int_a^b f\bigl(\gamma(t)\bigr)\gamma'(t)\,dt\quad\text{当 $\gamma$ 分段 $C^1$}\right).
+\]
+\end{definition}
+\end{courseconcept}
+
+\begin{classroomqa}[为什么要求路径 $\gamma$ 连续？不连续有界变差路径的反例]
+定义同时用到了两重连续性：$\gamma$ 连续且 $f$ 在轨迹上连续，才保证复合函数 $f\circ\gamma$ 在 $[a,b]$ 上连续，从而可以调用上节的存在性定理。还可以考察更宽的约定：若只要求 $\gamma$ 有界变差但允许跳跃，就不能自动保证 $f\circ\gamma$ 关于 $\gamma$ 可积！反例：在 $[-1,1]$ 上取阶跃路径 $\gamma(t)=0$（$-1\le t<0$）、$\gamma(t)=1$（$0\le t\le 1$），并在轨迹 $\{0,1\}$ 上取连续函数 $f(z)=z$。在任意包含跳跃点 $0$ 的分割中，只有以 $0$ 为右端点的子区间 $[t_{k-1},0]$ 具有非零增量 $\Delta\gamma=1$；若在该段选左端点取样得积分和 $0$，选右端点取样却得积分和 $1$，无论分割多细极限都不存在！因此全书此后讨论曲线积分时，一律取连续可求长路径。
+\end{classroomqa}
+
+\begin{example}[单位圆上的基准积分]
+沿正向（逆时针）单位圆 $\gamma(t)=e^{it}$（$t\in[0,2\pi]$，注意逆时针之所以规定为正向，正是因为辐角参数 $t$ 从 $0$ 增至 $2\pi$ 时圆周逆时针行进）：
+\[
+  \int_\gamma\frac{dz}{z}=\int_0^{2\pi}e^{-it}\cdot ie^{it}\,dt=2\pi i,
+\]
+而对任意非负整数 $m\ge 0$（事实上对任意整数 $m\ne -1$），
+\[
+  \int_\gamma z^m\,dz=i\int_0^{2\pi}e^{i(m+1)t}\,dt
+  =i\int_0^{2\pi}\bigl(\cos((m+1)t)+i\sin((m+1)t)\bigr)\,dt=0,
+\]
+两个三角函数都在整周期上正负完全抵消；唯有 $m=-1$ 恰好把振荡指数化为常数 $1$，抵消瞬间消失！
+\end{example}
+
+从物理直觉上看，同一条盘山公路，无论车开得快、开得慢，还是中途稍作停顿，只要始终向前不倒车，沿路的积分总该一致。严格而言，若 $\phi:[c,d]\to[a,b]$ 连续非降且 $\phi(c)=a,\ \phi(d)=b$，则 $\gamma\circ\phi$ 仍连续可求长且 $\int_{\gamma\circ\phi}f\,dz=\int_\gamma f\,dz$（可作 $\varepsilon$--$\delta$ 练习：$\phi$ 将分割保序映成 $[a,b]$ 的分割，停顿区间的增量为 $0$，一致连续确保像分割网格趋零）。若反向行进，记 $\gamma^-(t)=\gamma(a+b-t)$，所有弦增量同步变号，故
+\[
+  \int_{\gamma^-} f\,dz=-\int_\gamma f\,dz.
+\]
+
+对积分和取绝对值并令网格趋零，立刻得到复积分最常用的\textbf{弧长（$ML$）估计}：
+\[
+  \left|\int_\gamma f(z)\,dz\right|\le\int_\gamma |f(z)|\,|dz|\le V(\gamma)\sup_{z\in\gamma([a,b])}|f(z)|.
+\]
+这里 $|dz|$ 表示弧长微元——一般地，记弧长函数 $s(t)=V(\gamma;[a,t])$，则 $\int_\gamma |f|\,|dz|=\int_a^b|f(\gamma(t))|\,ds(t)$；在分段光滑情形 $ds=\sqrt{(x')^2+(y')^2}\,dt=|\gamma'(t)|\,dt$，而 $dz=(x'+iy')\,dt$。复积分与实变量曲线积分可直接对照：写 $f=u+iv$，则 $f\,dz=(u\,dx-v\,dy)+i(v\,dx+u\,dy)$ 的实虚部皆为第二类（有向）曲线积分，反向走一遍时 $dz$ 变号，而第一类弧长微元 $ds$ 始终为正！由 $ML$ 估计还立得\textbf{一致极限与围道积分可交换}：若 $f_n\to f$ 在轨迹 $\gamma([a,b])$ 上一致收敛，则 $\bigl|\int_\gamma f_n\,dz-\int_\gamma f\,dz\bigr|\le V(\gamma)\|f_n-f\|_\infty\to 0$。
+
+\begin{coursemotivation}
+\textbf{前面大费周章定义“可求长曲线”到底为了什么？} 答案就是为了拥有有限的弧长 $V(\gamma)$，从而让 $ML$ 估计与一致极限交换对最一般的几何曲线依然成立！
+\end{coursemotivation}
+
+\begin{courseboard}
+\begin{theorem}[复微积分基本定理（原函数定理）]
+设 $G\subseteq\C$ 为开集，$\gamma:[a,b]\to G$ 为从起点 $\alpha=\gamma(a)$ 到终点 $\beta=\gamma(b)$ 的可求长曲线。若 $F$ 在 $G$ 上全纯且 $F'=f$ 在 $G$ 上连续，则
+\[
+  \int_\gamma f(z)\,dz=F(\beta)-F(\alpha).
+\]
+特别地，若 $\gamma$ 为闭曲线（$\alpha=\beta$），则 $\int_\gamma f(z)\,dz=0$。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+若 $\gamma$ 分段光滑，直接利用链式法则 $\frac{d}{dt}F(\gamma(t))=f(\gamma(t))\gamma'(t)$ 对每段应用实微积分基本定理再相加即得。对于一般可求长曲线，可以用内接折线逼近（详细补全如下）：轨迹 $K=\gamma([a,b])$ 是紧区间的连续像，故为 $G$ 内的紧集；当 $G\ne\C$ 时，$K$ 到闭集 $\C\setminus G$ 的距离 $\rho>0$，从而可选 $K$ 的一个紧 $\delta$-邻域 $E\subseteq G$（$\delta<\rho$）。对充分细的分割 $P$，每段弦 $[\gamma(t_{k-1}),\gamma(t_k)]$ 完全落于 $E\subseteq G$ 内。沿每条直弦应用已证的光滑情形，得 $F(\gamma(t_k))-F(\gamma(t_{k-1}))=\int_{[\gamma(t_{k-1}),\gamma(t_k)]}f(z)\,dz$。把被积函数 $f(z)$ 替换为左端点常值 $f(\gamma(t_{k-1}))$，误差至多为该弦长乘以 $f$ 在弦上的振幅。由 $\gamma$ 与 $f|_E$ 皆一致连续，最大振幅趋于 $0$，而弦长总和不超过 $V(\gamma)$。对 $k=1,\dots,m$ 求和时 $F$ 的中间端点彼此抵消，只剩 $F(\beta)-F(\alpha)$，令网格趋零即证。
+\end{proof}
+
+回望前面的单位圆例子，原函数定理立刻给出深刻解释：多项式 $z^m$（$m\ge 0$）有全域原函数 $\frac{z^{m+1}}{m+1}$，故沿任意闭路积分为 $0$；而 $\int_{|z|=1}\frac{dz}{z}=2\pi i\ne 0$ 立刻证明 $1/z$ 在整个去心平面 $\C\setminus\{0\}$ 上\textbf{不存在单值原函数}（即不存在单值解析对数）。
+
+\section{从 Green 公式与 Goursat 引理到有界区域柯西定理}
+
+没有原函数时，沿一条闭路的积分未必为零；但如果函数在闭曲线所围的\emph{整个区域}上都全纯，情形就完全不同了。先看区域带光滑边界且函数 $C^1$ 到闭包邻域的“最理想版本”——\textbf{面对最一般的漂亮定理时，往往先多加一些方便条件把“第 0 版”做出来、看透本质机理，再设法一层层拆掉多余的架子。}
+
+设有界区域 $\Omega\subseteq\C$ 的边界 $\partial\Omega$ 由有限条两两不交的分段光滑 Jordan 曲线组成，按“沿曲线行进时区域 $\Omega$ 位于左侧”规定正向（故外边界逆时针、每个孔洞的内边界顺时针）。若 $P,Q$ 在 $\overline\Omega$ 的开邻域内 $C^1$，实微积分的 Green 公式给出
+\[
+  \int_{\partial\Omega}P\,dx+Q\,dy=\iint_\Omega(Q_x-P_y)\,dx\,dy.
+\]
+对在 $\overline\Omega$ 开邻域内 $C^1$ 的复函数 $f=u+iv$，将复积分拆为实部与虚部并两次应用 Green 公式：
+\[
+\begin{aligned}
+  \int_{\partial\Omega}f(z)\,dz
+  &=\int_{\partial\Omega}(u\,dx-v\,dy)+i\int_{\partial\Omega}(v\,dx+u\,dy)\\
+  &=\iint_\Omega\bigl[(-v_x-u_y)+i(u_x-v_y)\bigr]\,dx\,dy
+  =2i\iint_\Omega\frac{\partial f}{\partial\bar z}\,dx\,dy.
+\end{aligned}
+\]
+一旦 $f$ 全纯，Cauchy--Riemann 方程 $\partial_{\bar z}f=0$ 瞬间令面积被积函数归零！
+
+然而上述推导要求 $f$ 在边界外还有 $C^1$ 延拓。我们希望把条件削弱到最自然的形式：\textbf{仅要求 $f$ 在 $\Omega$ 内部全纯（不预设 $f'$ 连续！）、在闭包 $\overline\Omega$ 上连续。}
+
+\begin{courseboard}
+\begin{theorem}[柯西积分定理（有界多连通区域边界版）]
+设有界区域 $\Omega$ 的边界 $\partial\Omega$ 由有限条两两不交的分段光滑 Jordan 曲线组成并按正向定向。若 $f$ 在 $\Omega$ 内全纯、在 $\overline\Omega$ 上连续，则
+\[
+  \int_{\partial\Omega}f(z)\,dz=0.
+\]
+\end{theorem}
+\end{courseboard}
+
+注意这里积的是\textbf{全部}正向边界之和：对于多连通区域，单条边界分支的积分完全可以不为零（例如圆环上 $1/z$ 的外圈积分为 $+2\pi i$、内圈顺时针积分为 $-2\pi i$，两者相加方得 $0$）。此外，“在 $\overline\Omega$ 上连续”要求从 $\Omega$ 内部沿任意路径逼近边界点都趋于同一极限。
+
+\paragraph{证明框架：内部多边形逼近与三角剖分。}
+核心引擎是不需要 $f'$ 连续假设的\textbf{三角形引理}（Cauchy--Goursat 引理）：若 $f$ 在闭三角形 $T$ 的某个开邻域内全纯，则 $\int_{\partial T}f\,dz=0$（其精妙的 Goursat 四等分套叠证明见下方补充：每次把三角形分为四个半边长小三角形，使积分下界按 $4^{-n}$ 衰减，而利用单点复可微的一阶余项，小三角形上积分却按 $2^{-n}\cdot 2^{-n}\cdot\varepsilon$ 更快归零）。有了三角形引理，对一般有界区域 $\Omega$ 走两步即可：
+\begin{enumerate}
+  \item \textbf{内部多边形逼近：} 任给 $\varepsilon>0$，在 $\Omega$ 内部构造一个紧包含于 $\Omega$ 的多边形区域 $D$（即 $\overline D\subseteq\Omega$：外边界向内缩进、每个孔洞的边界向外略微包住原孔，且各折线既不自交也不掉入孔洞），使边界积分误差满足
+  \[
+    \left|\int_{\partial\Omega}f\,dz-\int_{\partial D}f\,dz\right|<\varepsilon.
+  \]
+  \item \textbf{三角剖分与内边抵消：} 将多边形区域 $D$ 剖分为有限个闭三角形 $T_1,\dots,T_N$。因为 $\overline D\subseteq\Omega$，每个闭三角形 $T_j$ 的开邻域均包含于 $\Omega$，$f$ 在其上全纯，由三角形引理知 $\int_{\partial T_j}f\,dz=0$。把所有三角形正向边界积分相加，每条内部公共边恰好按相反方向经过两次而完全抵消，留下的正是 $\int_{\partial D}f\,dz=0$。从而 $\bigl|\int_{\partial\Omega}f\,dz\bigr|<\varepsilon$，由 $\varepsilon$ 任意即证。
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.68]
+  \begin{scope}
+    \draw[thick] (0,0) circle (2.25);
+    \draw[thick] (-0.3,0.05) circle (0.58);
+    \draw[dashed, thick, accentblue] (0:1.96) \foreach \a in {45,90,...,315}{--(\a:1.96)}--cycle;
+    \begin{scope}[shift={(-0.3,0.05)}]
+      \draw[dashed, thick, accentblue] (0:0.86) \foreach \a in {60,120,...,300}{--(\a:0.86)}--cycle;
+    \end{scope}
+    \node at (-0.3,0.05) {孔};
+    \node[accentblue] at (0.85,0.92) {$D$};
+    \draw[<-, >=Stealth] (1.92,1.2)--(2.85,1.45) node[right] {$\partial\Omega$};
+    \draw[<-, >=Stealth, accentblue] (1.81,0.37)--(2.85,0.45) node[right] {$\partial D$};
+  \end{scope}
+  \begin{scope}[xshift=7.8cm, scale=0.82]
+    \draw[thick] (-3,-1.5)--(2.7,-1.5)--(3.2,1.5)--(-2.2,1.7)--cycle;
+    \draw[thick] (-0.8,-0.5)--(0.8,-0.5)--(0.45,0.65)--(-0.6,0.65)--cycle;
+    \draw[black!45] (-3,-1.5)--(-0.8,-0.5)--(-2.2,1.7)--(-0.6,0.65)--(3.2,1.5)--(0.45,0.65);
+    \draw[black!45] (0.45,0.65)--(2.7,-1.5)--(0.8,-0.5)--(-3,-1.5);
+    \draw[black!45] (-0.8,-0.5)--(-0.6,0.65);
+    \draw[->, >=Stealth, very thick, accentblue] (-2.5,-1.5)--(-1.55,-1.5);
+    \draw[->, >=Stealth, very thick, accentblue] (0.5,-0.5)--(-0.35,-0.5);
+    \node at (0,0.05) {孔};
+  \end{scope}
+\end{tikzpicture}
+
+{\small 左：外边界内缩、孔边界外包得到 $\overline D\subseteq\Omega$；右：多边形区域三角剖分，内部公共边正反抵消。}
+\end{center}
+
+对一般 Jordan 边界把内部折线严格画出来（既要借紧性在边界旁取有限个局部邻域串起折线，又要保证不同分支“蓝线不打架”也不掉进孔里，还要同时控制折线长度以保证积分差小于 $\varepsilon$）在几何拓扑上相当精细，这仍是证明纲要（到第\ref{ch:08}回我们将借 Dixon 整函数技巧给出完全绕开边界逼近的一般同调 Cauchy 定理！）。
+
+\begin{classroomqa}[三角形引理的条件更强，为何能用在仅连续到边界的区域定理上？]
+三角形引理要求 $f$ 在闭三角形的\emph{开邻域}内全纯，而定理只假设 $f$ 在 $\partial\Omega$ 上连续，若剖分三角形碰到 $\partial\Omega$ 岂不无法调用引理？这恰恰点破了证明中“先向内缩进构造 $\overline D\subseteq\Omega$”的全部玄机：因为 $\overline D$ 与 $\partial\Omega$ 保持严格正距离，剖分 $D$ 得到的每一个闭三角形都完整拥有一个落在 $\Omega$ 内部的开邻域，从而可以放心调用三角形引理；而 $\partial D$ 与 $\partial\Omega$ 之间的窄带误差，则交由 $f$ 在 $\overline\Omega$ 上的一致连续性来控制。
+\end{classroomqa}
+
+\begin{supplement}[Goursat 三角形引理、微分形式视角与圆盘/圆环显式逼近]\label{extra:8.4}
+\textbf{（1）Goursat 四等分证明三角形引理（无需假设 $f'$ 连续）。} 设 $f$ 在闭三角形 $T_0$ 的开邻域内全纯，记 $T_0$ 周长为 $\ell$、直径为 $d$。连接三边中点将 $T_0$ 分为四个相似小三角形，内边正反抵消故四块边界积分之和等于 $\int_{\partial T_0}f\,dz$，必有一块 $T_1$ 满足 $\bigl|\int_{\partial T_1}f\,dz\bigr|\ge\frac{1}{4}\bigl|\int_{\partial T_0}f\,dz\bigr|$。迭代得嵌套闭三角形列 $T_0\supseteq T_1\supseteq\dots$，第 $n$ 层周长 $2^{-n}\ell$、直径 $2^{-n}d$。由 Cantor 闭集套定理得唯一公共点 $a\in\bigcap T_n$。由 $f$ 在 $a$ 处复可微，写
+\[
+  f(z)=f(a)+f'(a)(z-a)+(z-a)\eta(z),\qquad\lim_{z\to a}\eta(z)=0.
+\]
+前两项是多项式，有原函数，沿 $\partial T_n$ 积分为零。任给 $\varepsilon>0$，取充分大 $n$ 使 $T_n$ 上 $|\eta(z)|<\varepsilon$，由 $ML$ 估计即得
+\[
+  \left|\int_{\partial T_0}f\,dz\right|\le 4^n\left|\int_{\partial T_n}(z-a)\eta(z)\,dz\right|\le 4^n\cdot(2^{-n}\ell)\cdot(2^{-n}d\,\varepsilon)=\ell d\,\varepsilon.
+\]
+令 $\varepsilon\downarrow 0$ 即证 $\int_{\partial T_0}f\,dz=0$。
+
+\textbf{（2）用微分形式记住 Green 公式的符号。} 熟悉多元微积分或微分几何的读者，可以用外微分楔积 $\wedge$ 一行记住上述符号：楔积是记录有向面积元的反对称乘法，只需记住两条法则——同元自乘为零（$dx\wedge dx=dy\wedge dy=0$）、换序变号（$dy\wedge dx=-dx\wedge dy$）。结合第\ref{ch:04}回分解 $df=(\partial_z f)\,dz+(\partial_{\bar z}f)\,d\bar z$，展开即得 $dz\wedge dz=0$ 与 $d\bar z\wedge dz=(dx-idy)\wedge(dx+idy)=2i\,dx\wedge dy$，于是 Green 公式浓缩为
+\[
+  \int_{\partial D}f\,dz=\iint_D df\wedge dz=2i\iint_D\partial_{\bar z}f\,dx\,dy.
+\]
+代入反全纯函数 $f(z)=\bar z$ 即可检验符号：$\frac{1}{2i}\int_{\partial D}\bar z\,dz=\operatorname{Area}(D)$（单位圆上 $\bar z\,dz=i\,dt$，恰得 $\pi$）。
+
+\textbf{（3）圆盘、圆环与偏心穿孔圆盘上的显式内部逼近。} 对圆盘 $\Omega=B(a,R)$，设 $C_s(t)=a+se^{it}$、$M=\sup_{\overline\Omega}|f|$，则 $\bigl|\int_{C_R}f\,dz-\int_{C_r}f\,dz\bigr|\le 2\pi\{R\omega_f(R-r)+M(R-r)\}\to 0$（$r\uparrow R$）；固定 $r$ 后以内接正 $N$ 边形代 $C_r$，弧弦误差至多 $4\pi r\omega_f(2\pi r/N)\to 0$。对同心圆环 $\{r_0<|z-a|<R\}$，取 $r_0<s<t<R$ 并在两圈取同辐角正 $N$ 边形，只要 $s\cos(\pi/N)>r_0$ 且 $t\cos(\pi/N)>s$，两多边形间区域即紧含于圆环内。对于下节圆盘柯西积分公式所需的\textbf{偏心穿孔圆盘} $B(z_0,r)\setminus\overline B(z,\varepsilon)$（$|z-z_0|+\varepsilon<r$），记 $d=|z-z_0|$，先取半径 $s,t$ 满足 $\varepsilon<s<t-d<r-d$。以 $z,z_0$ 为圆心，分别在半径 $s,t$ 的圈上内接正 $N$ 边形，取 $N$ 充分大使
+\[
+  s\cos(\pi/N)>\varepsilon,\qquad t\cos(\pi/N)>d+s .
+\]
+第一式使删去的小闭盘严格落在内多边形的内部，其每条边都在小闭盘之外。第二式使整个内多边形严格落在外多边形内部。两多边形间的闭环带遂紧含于 $\Omega$，可三角剖分并抵消所有公共边。先令 $N\to\infty$ 恢复半径 $s,t$ 的圆周积分，再令 $s\downarrow\varepsilon$、$t\uparrow r$，由上述一致连续性估计得到原来偏心穿孔圆盘的边界积分为零。
+
+更一般地，只要同向内折线 $\gamma_j$ 满足一致逼近 $\|\gamma_j-\gamma\|_\infty\to 0$ 且总变差一致有界 $V(\gamma_j)\le L$，先将 $f(\gamma_j)$ 换为 $h=f\circ\gamma$（误差 $\le L\|f\circ\gamma_j-h\|_\infty\to 0$），再固定细分割 $P$ 比较左端点和（离散化误差 $\le(L+V(\gamma))\omega_h(\|P\|)$，固定 $P$ 时两有限和差随 $j\to\infty$ 趋零），即证 $\int_{\gamma_j}f\,dz\to\int_\gamma f\,dz$。
+\end{supplement}
+
+\section{柯西积分公式（初步版）与实积分应用}
+
+柯西积分定理告诉我们：全纯函数沿区域全部正向边界的积分为零。现在向前迈出最神奇的一步：把 $f(w)$ 乘上奇异核 $\frac{1}{w-z}$（$z\in\Omega$ 为固定内点），被积函数只在 $w=z$ 一点出问题，而在该点旁挖去一枚小圆盘时，单位圆上那个 $2\pi i$ 就会把 $f(z)$ 精准地“捞”出来！
+
+\begin{courseboard}
+\begin{theorem}[柯西积分公式（有界区域初步版）]
+设 $\Omega$ 为边界由有限条两两不交分段光滑 Jordan 曲线构成的有界区域（按正向定向）。若 $f$ 在 $\Omega$ 内全纯、在 $\overline\Omega$ 上连续，则对任意内点 $z\in\Omega$，
+\[
+  f(z)=\frac{1}{2\pi i}\int_{\partial\Omega}\frac{f(w)}{w-z}\,dw.
+\]
+\end{theorem}
+\end{courseboard}
+
+\begin{coursemotivation}
+这就是复分析\textbf{刚性}的第一幕震撼展示——一旦全纯函数在\emph{边界}上的取值确定，它在区域内\emph{每一个内点}的取值就彻底被唯一锁死！（推论：两个在 $\overline\Omega$ 连续、在 $\Omega$ 全纯的函数只要在边界 $\partial\Omega$ 上重合，在整个区域内必处处相等。）
+\end{coursemotivation}
+
+\begin{proof}
+固定内点 $z\in\Omega$，取 $\varepsilon>0$ 充分小使闭圆盘 $\overline B(z,\varepsilon)\subseteq\Omega$。在挖去该闭圆盘的新区域 $\Omega_\varepsilon=\Omega\setminus\overline B(z,\varepsilon)$ 上，函数 $w\mapsto\frac{f(w)}{w-z}$ 内部全纯、闭包连续，由柯西积分定理其全部正向边界积分为零。注意新挖小洞作为 $\Omega_\varepsilon$ 的内边界正向是顺时针，移到等号右边改为通常的逆时针方向正好变一次号，于是
+\[
+  \int_{\partial\Omega}\frac{f(w)}{w-z}\,dw=\int_{|w-z|=\varepsilon}\frac{f(w)}{w-z}\,dw.
+\]
+
+\begin{center}
+\begin{tikzpicture}[scale=0.80]
+  \draw[thick, fill=accentblue!6] plot[smooth cycle,tension=0.8] coordinates {(-3,0) (-2.7,-1.4) (-0.6,-1.45) (0.5,-1.15) (2.6,-1.3) (3,0.6) (1.7,1.6) (-0.5,1.3) (-2.3,1.7)};
+  \draw[thick, fill=white] (-1.38,0.05) ellipse (0.92 and 0.5);
+  \node at (-1.38,0.05) {原有孔};
+  \draw[dashed, thick, draw=accentblue, fill=white] (0.92,0) circle (0.56);
+  \fill (0.92,0) circle (1.7pt) node[below left] {$z$};
+  \draw[->, >=Stealth] (0.92,0)--(1.48,0) node[midway, above, font=\small] {$\varepsilon$};
+  \draw[->, >=Stealth, thick, accentblue] (0.36,0) arc(180:65:0.56);
+  \draw[thin, accentblue] (1.38,-0.32)--(1.93,-0.73)--(3.33,-0.73);
+  \node[anchor=west, align=left, accentblue, font=\small] at (3.33,-0.73) {新内边界\\（顺时针）};
+\end{tikzpicture}
+\end{center}
+
+现在逐项计算小圆积分。由 $f$ 在 $z$ 处复可微，写一阶展开
+\[
+  f(w)=f(z)+f'(z)(w-z)+(w-z)\eta(w),\qquad\lim_{w\to z}\eta(w)=0.
+\]
+除以 $w-z$ 并沿正向小圆 $|w-z|=\varepsilon$ 逐项积分：
+\[
+  \int_{|w-z|=\varepsilon}\frac{f(w)}{w-z}\,dw
+  =f(z)\int_{|w-z|=\varepsilon}\frac{dw}{w-z}
+  +\int_{|w-z|=\varepsilon}f'(z)\,dw
+  +\int_{|w-z|=\varepsilon}\eta(w)\,dw.
+\]
+第一项令 $w=z+\varepsilon e^{it}$ 算得 $2\pi i f(z)$；第二项被积函数为常数 $f'(z)$，有原函数 $f'(z)w$，闭路积分为 $0$；第三项由 $ML$ 估计受 $2\pi\varepsilon\sup_{|w-z|=\varepsilon}|\eta(w)|$ 控制。将小 $o$ 记号还原为 $\varepsilon$--$\delta$ 量化：任给 $\delta_1>0$，存在 $\rho>0$ 使 $0<|w-z|<\rho$ 时 $|\eta(w)|<\delta_1$，故对 $0<\varepsilon<\rho$ 第三项模不超过 $2\pi\varepsilon\delta_1\to 0$。由于等式左边与 $\varepsilon$ 无关，令 $\varepsilon\downarrow 0$ 即得所求公式。
+\end{proof}
+
+\begin{classroomqa}[展开中心决定一次项，以及更简短的连续性估计]
+若贸然将一次项写成 $f'(w)(w-z)$，可以利用原函数 $f$ 算出 $\int f'(w)\,dw=0$，但还必须控制线性近似的余项；不过若写成 $f'(w)$，需先知 $f'$ 在 $z$ 处连续才能保证余项为 $o(|w-z|)$，而这里导数连续性要在下回经由幂级数才得证明，因此这里在展开式中固定采用 $f'(z)$。其实还有一个更短的补法——甚至根本不用复可微展开，只需在 $z$ 处连续：把 $f(w)$ 拆成 $f(z)+(f(w)-f(z))$，则余项积分的模至多为 $2\pi\varepsilon\cdot\frac{1}{\varepsilon}\sup_{|w-z|=\varepsilon}|f(w)-f(z)|=2\pi\sup_{|w-z|=\varepsilon}|f(w)-f(z)|\to 0$（圆周长与分母的 $\varepsilon$ 恰好约去！）。
+\end{classroomqa}
+
+\begin{coursemotivation}
+从数值近似与函数逼近的角度回看，柯西积分公式还给出了一类颇具启发的基函数选择。设 $\Gamma$ 为正向光滑简单闭曲线，$f$ 在 $\Gamma$ 及其内部的某个邻域内全纯。若在 $\Gamma$ 上选取一组求积节点 $\zeta_j$，把采样值 $f(\zeta_j)$、有向线元权重以及系数 $1/(2\pi i)$ 一并吸收进权重 $c_j$，边界积分的数值求积和便天然呈现出移位倒数之和的形式：
+\[
+  f(z)\ \approx\ \sum_{j=1}^m\frac{c_j}{\zeta_j-z},
+  \qquad z\text{ 位于 }\Gamma\text{ 内部}.
+\]
+仅凭边界上的有限个采样点，就能得到一组为所有内点共享的有理基函数；而当 $z$ 落在 $\Gamma$ 内部的紧子集上时，它与边界保持正距离，所有分母一致远离零，这正解释了为何同一组节点能够在内部紧集上提供稳定逼近。近年来提出的 CauchyNet 便将这一思路推广到多变量函数近似：隐藏层单元取各坐标移位倒数之积，再由输出层线性组合。值得一提的是，若待逼近函数在围道内部允许出现极点，边界积分求积所逼近的便不再单是 $f(z)$，还会混入内部极点的留数贡献——第\ref{ch:11}回的留数定理将精确说明应如何把这些奇点贡献从积分中扣除。
+\end{coursemotivation}
+
+\begin{supplement}[精选例题：用柯西积分公式一步算出实定积分]
+柯西积分公式不仅是复分析的理论基石，往往还能反过来“降维”解决难以用初等原函数计算的实积分。以整函数 $f(w)=e^w$ 为例，对单位圆周 $|w|=1$（逆时针）与内点 $z=0$ 直接套用柯西积分公式，立即得到
+\[
+  \frac{1}{2\pi i}\int_{|w|=1}\frac{e^w}{w}\,dw = e^0 = 1.
+\]
+代入参数化 $w=e^{i\theta}$（$\theta\in[0,2\pi]$），由 $dw/w=i\,d\theta$ 以及 $e^{e^{i\theta}}=e^{\cos\theta+i\sin\theta}=e^{\cos\theta}\bigl(\cos(\sin\theta)+i\sin(\sin\theta)\bigr)$，比较等式两边的实部与虚部，瞬间算得两个棘手的实定积分：
+\[
+  \int_0^{2\pi} e^{\cos\theta}\cos(\sin\theta)\,d\theta = 2\pi,\qquad
+  \int_0^{2\pi} e^{\cos\theta}\sin(\sin\theta)\,d\theta = 0.
+\]
+\end{supplement}
+
+手握圆盘上的柯西积分公式，下回只需将积分核 $\frac{1}{w-z}$ 按几何级数展开，便会一口气催生全纯函数最惊人的局部与整体刚性：一次复可微自动推出无穷次可微与泰勒展开，并顺势收获 Liouville、代数基本与恒等三大定理。且看下回分解。
+
+\begin{furtherreading}
+有界变差、Riemann--Stieltjes 积分、围道积分与原函数定理对应主教材 Conway I，第 IV 章 §1（印刷第 58--67 页），Goursat 定理对应第 IV 章 §8（印刷第 100--102 页）；中文教材可参看谭小江、伍胜健《复变函数简明教程》§3.1--§3.3（印刷第 79--92 页）；关于从 Goursat 三角形引理走向圆盘上原函数与 Cauchy 积分公式的另一条极简洁路线，推荐并读 Stein \& Shakarchi, \textit{Complex Analysis}, Ch.\ 2 §§1--2。关于移位倒数特征及其多变量网络近似，可参看 Hong-Kun Zhang、Xin Li、Sikun Yang 与 Zhihong Jeff Xia 的论文 \textit{CauchyNet: Compact and Data-Efficient Learning using Holomorphic Activation Functions}（ICML 2026，PMLR 第 306 卷）。
+\end{furtherreading}
+
+\fi
+
+\BookReview{
+\begin{enumerate}
+  \item \AddReviewBookmark{1. 可求长曲线与 Riemann–Stieltjes 积分}\textbf{可求长曲线与 Riemann--Stieltjes 积分。} 总变差 $V(\gamma)=\sup_P\sum|\gamma(t_k)-\gamma(t_{k-1})|<\infty$ 刻画有界变差（对连续曲线即弧长）；分段 $C^1$ 时 $V(\gamma)=\int_a^b|\gamma'(t)|\,dt$。反例 $\sin(1/x)$ 有界却无界变差。$f$ 连续且 $\gamma$ 有界变差时，积分 $\int_a^b f\,d\gamma$ 存在唯一（靠一致连续模 $\omega_f(\|P\|)V(\gamma)$ 控制加细误差）。若 $\gamma$ 允许跳跃，则 $f\circ\gamma$ 未必可积。
+  \item \AddReviewBookmark{2. 围道积分、ML 估计与原函数定理}\textbf{围道积分、$ML$ 估计与原函数定理。} 沿正向单位圆 $\int dz/z=2\pi i$，而 $\int z^m\,dz=0$（$m\ne -1$）。保向连续重参数化不变积分，反向变号。核心估值为 $\bigl|\int_\gamma f\,dz\bigr|\le\int_\gamma|f|\,|dz|\le V(\gamma)\sup_\gamma|f|$，保证一致收敛与围道积分可交换。若 $F'=f$ 且 $f$ 连续，则 $\int_\gamma f\,dz=F(\beta)-F(\alpha)$，从而有原函数者沿任意闭路积分为零。
+  \item \AddReviewBookmark{3. Green 公式与有界区域柯西积分定理}\textbf{Green 公式与有界区域柯西积分定理。} 复形式的 Green 公式为 $\int_{\partial\Omega}f\,dz=2i\iint_\Omega\partial_{\bar z}f\,dx\,dy$。在仅假定 $f$ 于 $\Omega$ 内全纯、$\overline\Omega$ 上连续时，先向内缩进构造 $\overline D\subseteq\Omega$ 的多边形区域，再做三角剖分（内边抵消）并逐块调用 Goursat 三角形引理（四等分套叠三角形使 $4^n\cdot 2^{-n}\cdot 2^{-n}\cdot\varepsilon=\varepsilon$ 抵消），即得 $\int_{\partial\Omega}f\,dz=0$。
+\end{enumerate}
+\AddReviewBookmark{4. 柯西积分公式（初步版）}
+\begin{courserecap}[4.\enspace 柯西积分公式（初步版）]
+对内点 $z\in\Omega$ 挖去闭小圆盘 $\overline B(z,\varepsilon)\subseteq\Omega$，在余下区域对 $f(w)/(w-z)$ 用柯西积分定理得 $\int_{\partial\Omega}=\int_{|w-z|=\varepsilon}$；拆出主值 $f(z)$ 后小圆上仅留 $2\pi i f(z)$，余项随 $\varepsilon\downarrow 0$ 消失，即得 $f(z)=\frac{1}{2\pi i}\int_{\partial\Omega}\frac{f(w)}{w-z}\,dw$。
+\end{courserecap}
+
+}
+

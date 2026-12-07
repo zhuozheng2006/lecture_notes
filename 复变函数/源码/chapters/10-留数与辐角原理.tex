@@ -1,0 +1,546 @@
+\chapter{收留数亚纯通广积\quad 借辐角鲁歇点零极}\label{ch:11}\label{ch:12}
+
+\ifreviewonly\else
+
+\begin{coursemotivation}
+话说上回已借圆环 Laurent 展开洞悉三类孤立奇点之主部，本回便合论亚纯函数、留数定理与辐角 Rouché 计数大法。既知极点主部，只要减之即可抚平奇点：知道一个极点的主部，只要减掉它就能把奇点抚平。把视野放大到整个区域，两个自然的问题随即浮现：第一，若允许函数在区域内带有一串孤立极点（即\textbf{亚纯函数}），事先指定所有极点位置与主部（或指定零点与重数），能否反过来构造出满足要求的全局函数？当定义域是紧致的黎曼球面 $\Chat$ 时，极点只能有有限个，这一套“消去主部”的手术会瞬间证明球面上的亚纯函数恰为有理函数，并一举确定 $\Aut(\Chat)=\PSL(2,\C)$。第二，如果只关心沿围道的积分，我们其实根本不需要知道整个主部，只需要挑出每个极点处唯一的负一次系数——\textbf{留数}（residue）——再乘以围道绕该点的圈数。本回将从亚纯函数的黎曼曲面视角出发，经由留数定理与无穷远留数，最终演示复分析最经典的实战应用之一：用两个半圆围道巧妙算出实广义积分 $\int_0^\infty\frac{\sin x}{x}\,dx=\frac{\pi}{2}$。
+\end{coursemotivation}
+
+\section{亚纯函数：作为到黎曼球面的全纯映射}
+
+在上回的三类孤立奇点中，可去奇点可以无痕补平，本性奇点则在任意小邻域内剧烈震荡，唯独极点既允许函数值趋向无穷、又保持着有限阶的代数可控性。允许区域内出现孤立极点的函数类，正是亚纯函数。
+
+\begin{courseconcept}
+\begin{definition}[亚纯函数]
+设 $\Omega\subseteq\Chat$ 为开集（通常取连通区域；对一般开集逐连通分支定义）。若函数 $f$ 在 $\Omega$ 中除去一个由孤立点组成的集合 $P$ 外处处全纯，且 $P$ 中的每一点皆为 $f$ 的极点，则称 $f$ 为 $\Omega$ 上的\textbf{亚纯函数}（meromorphic function）。
+\end{definition}
+\end{courseconcept}
+
+如果把值域强行限定在有限复平面 $\C$，就不得不把极点集 $P$ 从定义域中剔除；而在黎曼球面 $\Chat$ 的现代观点下，只要在每个极点 $a\in P$ 处自然赋值 $f(a)=\infty$，亚纯函数便摇身一变，成为\textbf{从 $\Omega$ 到黎曼球面 $\Chat$ 的全纯映射}（仅需排除恒等于 $\infty$ 的常值映射）。
+
+为什么在极点处也能顺畅地谈全纯性？按第\ref{ch:05}回黎曼曲面全纯映射的定义，若 $a$ 是 $f$ 的 $m$ 阶极点，像点 $f(a)=\infty$ 在目标球面 $\Chat$ 上采用倒数坐标 $\zeta=1/w$，于是局部表达式就是 $1/f(z)=(z-a)^m/h(z)$（$h(a)\ne 0$），它在 $a$ 处不仅全纯，而且恰有一个 $m$ 阶零点！（若源点是 $\infty$，源端也同步改用 $1/z$ 坐标。）反过来，若 $f:\Omega\to\Chat$ 是不恒等于 $\infty$ 的全纯映射，则在取有限值之处它在通常坐标下全纯，在取 $\infty$ 之处 $1/f$ 为局部全纯且不恒零的函数，故零点孤立且有限阶，从而原像正是 $f$ 的孤立极点。两种刻画完全等价！
+
+\begin{center}
+\begin{tikzpicture}[scale=0.84]
+  \draw[fill=accentblue!5] (0,0) ellipse (1.48 and 0.76);
+  \fill[accentblue] (0.2,0.12) circle (1.9pt) node[below] {$a$};
+  \node at (0,-1.05) {$\Omega$};
+  \draw[->, >=Stealth, thick] (1.68,0.12) to[bend left=14] node[above] {$f$} (3.42,0.38);
+  \draw[thick] (4.4,0) circle (0.88);
+  \draw (3.52,0) arc (180:360:0.88 and 0.23);
+  \draw[dashed] (5.28,0) arc (0:180:0.88 and 0.23);
+  \fill[accentblue] (4.4,0.88) circle (1.9pt) node[above] {$\infty=f(a)$};
+  \node at (4.4,-1.22) {$\Chat$};
+\end{tikzpicture}
+\end{center}
+
+\paragraph{域结构、恒等原理与流形坐标的威力。}
+区域 $\Omega$ 上全体亚纯函数对和、差、积、商（分母 $g\not\equiv 0$）封闭，构成一个\textbf{域}（在任一局部坐标下，非恒零亚纯函数形如 $t^k u(t)$，$k\in\Z,u(0)\ne 0$，乘除即指数加减，相加则提取较小幂次再看括号是否抵消）。此外，亚纯函数满足与全纯函数完全平行的三条基本性质：
+\begin{enumerate}
+  \item \textbf{恒等原理：} 若区域 $\Omega$ 上两亚纯函数 $f,g$ 在一列有域内聚点 $a\in\Omega$ 的互异点上取值相同，则 $f\equiv g$ 于整个 $\Omega$。在黎曼球面上选坐标图，可以把有限值与极点统一处理。由球面连续性必有 $f(a)=g(a)\in\Chat$；在该公共像点附近选\emph{同一张}目标坐标图，局部表达式成为两个普通全纯函数，由通常恒等定理它们在 $a$ 的邻域内重合，再由区域 $\Omega$ 的连通性传遍全域！
+  \item \textbf{紧集内仅含有限个极点（与有限个零点）：} 对紧子集 $K\subseteq\Omega$，每个有限值点有不含极点的邻域，每个极点由孤立性有仅含中心这一个极点的邻域；抽出有限子覆盖立知 $K$ 至多含有限个极点（也可用紧集内无穷多点必有聚点反证）。同理，非恒零亚纯函数在紧集内仅有有限个零点（在极点旁因 $|f|\to\infty$ 自动排除零点）。在非紧区域上，极点可以有无穷多个并向边界聚集。
+  \item \textbf{消去同主部必得 $\C$-值全纯函数：} 若两亚纯函数拥有完全相同的极点及相应主部，作差后所有负次项彻底抵消。结论的值域应写为 $\C$（即 $f-g:\Omega\to\C$ 全纯）：若只含糊写成“到 $\Chat$ 的全纯映射”，那连原来的亚纯函数本身都满足，根本没表达出极点已经全部消去！
+\end{enumerate}
+
+\section{球面亚纯函数、有理函数与 \texorpdfstring{$\Aut(\Chat)$}{Aut(黎曼球面)}}
+
+从“已知函数读出极点与主部”反过来问：\textbf{能否事先指定一串孤立极点与各自主部，或指定一串孤立零点与各自重数，反求全局函数？} 若极点或零点仅有有限个，直接把主部相加或把线性因子相乘即可；但当它们有无穷多个时，直接求级数和 $\sum L_n(z)$ 或无穷乘积 $\prod(1-z/z_n)$ 往往发散，必须为每一项配上一个不改变极点（或不引入新零点）的“收敛修正项”——对 Mittag--Leffler 级数，因为每个 $L_n$ 在原点全纯，只需在 $|z|\le |z_n|/2$ 上减去它的恰当截断 Taylor 多项式 $P_n(z)$，使 $|L_n(z)-P_n(z)|\le 2^{-n}$，从而总和在每个紧圆盘上除去有限项后都绝对一致收敛；对 Weierstrass 乘积，则给每个线性因子 $(1-z/z_n)$ 乘上无零点的指数因子 $\exp\bigl(\sum_{k=1}^{p_n}\frac{1}{k}(z/z_n)^k\bigr)$，把 $\log(1-z/z_n)$ 展开式的前 $p_n$ 项抵消掉，迫使无穷乘积局部一致收敛！这就是下面两条定理的构造精髓（完整证明见延伸阅读）。它们也清晰体现了数学中回答反问题的三个层次：\emph{存在性}、\emph{显式构造}以及\emph{可计算算法}。
+
+\begin{theorem}[Mittag--Leffler 定理与 Weierstrass / 第二 Cousin 定理（此处不作证明）]
+设 $(z_n)$ 为 $\C$ 中两两相异的点列，满足无有限聚点（即无穷列时 $|z_n|\to\infty$）。
+\begin{enumerate}
+  \item \textbf{（Mittag--Leffler 定理）} 给每个 $z_n$ 指定有限主部 $L_n(z)=\sum_{j=1}^{m_n}\frac{a_{n,j}}{(z-z_n)^j}$（$a_{n,m_n}\ne 0$），则存在 $\C$ 上的亚纯函数 $f$，其极点恰为 $\{z_n\}$ 且在各 $z_n$ 处主部恰为 $L_n$；任意两个解相差一个整函数。
+  \item \textbf{（Weierstrass 因式分解 / 指定零点定理）} 给每个 $z_n$ 指定正整数重数 $m_n$，则存在整函数 $h$，其零点恰为 $\{z_n\}$ 且各零点重数恰为 $m_n$。
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[延伸：多复变中的第一与第二 Cousin 问题]
+上面的两条定理在多复变函数论与复流形几何中对应着著名的 \textbf{Cousin 问题}（Pierre Cousin 提出）：给定复区域或复流形的一个开覆盖 $\{U_\alpha\}$，
+\begin{itemize}
+  \item \textbf{第一 Cousin 问题（加法问题）：} 在每个 $U_\alpha$ 上预先指定一个亚纯函数 $f_\alpha$（即指定局部的极点主部），要求在交集 $U_\alpha\cap U_\beta$ 上差 $f_\alpha-f_\beta$ 全纯（局部主部相容），问是否存在\emph{全局}亚纯函数 $f$ 使每个 $f-f_\alpha$ 在 $U_\alpha$ 上全纯？在单复变平面上，它正是 Mittag--Leffler 定理。
+  \item \textbf{第二 Cousin 问题（乘法问题）：} 在每个 $U_\alpha$ 上预先指定一个非恒零全纯函数 $h_\alpha$（即指定局部的零点集与重数），要求在交集 $U_\alpha\cap U_\beta$ 上商 $h_\alpha/h_\beta$ 全纯且处处非零，问是否存在\emph{全局}全纯函数 $h$ 使每个 $h/h_\alpha$ 在 $U_\alpha$ 上全纯且无零点？在单复变平面上，它正是 Weierstrass 指定零点定理。
+\end{itemize}
+在单复变中，复平面 $\C$（乃至任意平面开集）上的第一、第二 Cousin 问题总有解；但进入高维复空间 $\C^n$（$n\ge 2$）或一般复流形后，两者都不再自动可解——能否把局部数据拼成全局函数，精确地由区域的拓扑与层上同调群（是否有拓扑“障碍”）所控制。
+\end{remark}
+
+由（2）立刻得出一个极为优雅的结构推论：\textbf{复平面 $\C$ 上的任意亚纯函数 $g$ 都是两个整函数之商！} 只需取整函数 $h$ 使 $h$ 的零点与重数恰好匹配 $g$ 的极点与阶数（有限个极点直接取线性因子乘积，无极点取 $h\equiv 1$），则乘积 $f=gh$ 在每个原极点处正负幂恰好抵消变为可去奇点，补值后成为整函数，于是 $g=f/h$。
+
+而在\textbf{紧致的黎曼球面 $\Chat$} 上，无需调用任何无穷乘积，紧性与最大模原理直接把全部亚纯函数一网打尽！
+
+\begin{courseboard}
+\begin{theorem}[黎曼球面上的亚纯函数恰为有理函数]
+函数 $f$ 是整个黎曼球面 $\Chat$ 上的亚纯函数，当且仅当 $f$ 是有理函数（两个多项式之商）。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+有理函数显然在 $\Chat$ 上亚纯。反之，设 $f$ 在紧空间 $\Chat$ 上亚纯，则 $f$ 至多只有有限个极点。设有限极点为 $z_1,\dots,z_\ell$，对应主部为 $L_1(z),\dots,L_\ell(z)$；若 $\infty$ 也是极点，记其在无穷远的多项式主部为 $L_\infty(z)=b_1 z+\dots+b_d z^d$（否则取 $L_\infty\equiv 0$）。构造差函数
+\[
+  H(z)=f(z)-\bigl(L_1(z)+\dots+L_\ell(z)+L_\infty(z)\bigr).
+\]
+由于每个 $L_k$ 消去了 $f$ 在 $z_k$ 的主部且在 $\infty$ 处趋于 $0$（不引入新的无穷远奇性），而 $L_\infty$ 消去了 $\infty$ 处的主部且在有限平面全纯，故 $H:\Chat\to\C$ 是整个球面上处处全纯的\emph{有限复值}函数。由紧性，$|H|$ 在球面某点 $p\in\Chat$ 达到最大值。在包含 $p$ 的标准坐标图上调用最大模原理，知 $H$ 在该坐标邻域内恒为常数 $c$；由球面两张坐标图的交叠带（见下图）及恒等定理，常数 $c$ 立即传遍整个球面 $\Chat$。因此 $f=c+L_1+\dots+L_\ell+L_\infty$ 必为有理函数（同时给出了有理函数的部分分式分解）。
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.80]
+  \draw[thick] (0,0) circle (1.28);
+  \draw[dashed] (-1.17,0.51) arc (180:0:1.17 and 0.19);
+  \draw[accentblue] (-1.17,0.51) arc (180:360:1.17 and 0.19);
+  \draw[dashed] (-1.17,-0.51) arc (180:0:1.17 and 0.19);
+  \draw[accentblue] (-1.17,-0.51) arc (180:360:1.17 and 0.19);
+  \fill[accentblue] (-0.31,0.82) circle (1.8pt) node[left] {$p$};
+  \draw[->, >=Stealth] (2.05,0.16)--(0.68,0.06);
+  \node[right, font=\small] at (2.08,0.16) {两张坐标图的交叠带};
+\end{tikzpicture}
+\end{center}
+
+\begin{coursemotivation}
+球面上的复动力系统为何归结为有理函数的迭代：\textbf{为什么复动力系统偏偏以有理函数迭代为核心研究对象？} 正因为黎曼球面 $\Chat$ 上一切非常数全纯自映射，不多不少恰好就是有理函数！有理函数太复杂时先退到多项式，多项式太复杂再退到二次族 $z^2+c$——而单单这最简单的二次族，就孕育了至今尚未完全攻克的 Mandelbrot 集局部连通猜想（MLC）。
+\end{coursemotivation}
+
+紧接着，我们顺理成章地确定出三大标准单连通黎曼曲面（$\D,\C,\Chat$）中最后一个的自同构群！
+
+\begin{theorem}[黎曼球面的双全纯自同构群 \texorpdfstring{$\Aut(\Chat)$}{Aut(黎曼球面)}]
+黎曼球面 $\Chat$ 的双全纯自同构恰为全体 Möbius 变换：
+\[
+  \Aut(\Chat)=\PSL(2,\C)=\left\{\,z\mapsto\frac{az+b}{cz+d}:ad-bc\ne 0\,\right\}.
+\]
+\end{theorem}
+
+\begin{proof}
+任意 $f\in\Aut(\Chat)$ 是 $\Chat$ 上的全纯双射，故为非常数亚纯函数，由上一定理必为有理函数 $f(z)=P(z)/Q(z)$（$P,Q$ 互素）。令 $d=\max(\deg P,\deg Q)\ge 1$。若 $d\ge 2$，避开使最高次项抵消的一个值以及非零多项式 $P'Q-PQ'$ 的有限个根在 $f$ 下的像（临界值），对一般的 $w\in\C$，方程 $P(z)-wQ(z)=0$ 必有 $d\ge 2$ 个相异单根（互素性保证根处 $Q\ne 0$），与单射矛盾。故 $d=1$，即 $f(z)=\frac{az+b}{cz+d}$。
+
+可以用反证检验行列式条件 $ad-bc\ne 0$ 的退化后果：若 $ad=bc$，分两种情况——当 $d=0$ 时 $bc=0$，若 $c=0$ 则分母恒为零无意义，若 $c\ne 0$ 则 $b=0$ 约分得常函数 $a/c$；当 $d\ne 0$ 时 $a=bc/d$，分子成为 $\frac{b}{d}(cz+d)$，仍退化为常函数。因此双射必然要求 $ad-bc\ne 0$。
+\end{proof}
+
+\section{留数、一般多围道留数定理与无穷远留数}
+
+回到围道积分计算。在孤立奇点 $a$ 的去心邻域内，Laurent 展开 $\sum_{n=-\infty}^\infty a_n(z-a)^n$ 中几乎所有项 $(z-a)^n$（$n\ne -1$）都有单值原函数，沿绕 $a$ 的正向小圆积分全都归零；唯独 $n=-1$ 这一项留出 $2\pi i\,a_{-1}$。这唯一幸存的系数就叫作\textbf{留数}。
+
+\begin{courseconcept}
+\begin{definition}[孤立奇点的留数]
+设 $a\in\C$ 为 $f$ 的孤立奇点。定义 $f$ 在 $a$ 处的\textbf{留数}（residue）为其在 $a$ 处 Laurent 展开的 $(z-a)^{-1}$ 项系数：
+\[
+  \Res(f,a):=a_{-1}=\frac{1}{2\pi i}\int_{|z-a|=r}f(z)\,dz,
+\]
+其中 $r>0$ 充分小，使闭圆盘 $\overline B(a,r)$ 内除 $a$ 外不含 $f$ 的其他奇点（由同心圆环上的柯西定理，此值与 $r$ 无关）。
+\end{definition}
+\end{courseconcept}
+
+实际计算中，若 $a$ 是 $f$ 的\textbf{$m$ 阶极点}，不必硬算围道积分：令 $g(z)=(z-a)^m f(z)$（在 $a$ 解析延拓），对比幂次立知 $f$ 中 $(z-a)^{-1}$ 项系数恰好等于 $g$ 的 Taylor 展开中 $(z-a)^{m-1}$ 项系数，即
+\[
+  \Res(f,a)=\frac{g^{(m-1)}(a)}{(m-1)!}\qquad\text{（简单极点即 $\Res(f,a)=\lim_{z\to a}(z-a)f(z)$）}.
+\]
+
+现在将留数与第\ref{ch:08}回的一般同调柯西定理结合，得到围道积分的终极引擎：
+
+\begin{courseboard}
+\begin{theorem}[一般多围道留数定理]
+设 $G\subseteq\C$ 为开集，$a_1,\dots,a_m\in G$ 为互异点，$f$ 在 $G\setminus\{a_1,\dots,a_m\}$ 上全纯。设 $\gamma_1,\dots,\gamma_\ell$ 为 $G\setminus\{a_1,\dots,a_m\}$ 内的闭可求长曲线，记总绕数 $N(w)=\sum_{j=1}^\ell n(\gamma_j;w)$。若满足域外总绕数为零条件 $N(w)=0$（$\forall\,w\in\C\setminus G$），则
+\[
+  \frac{1}{2\pi i}\sum_{j=1}^\ell\int_{\gamma_j} f(z)\,dz
+  =\sum_{k=1}^m N(a_k)\,\Res(f,a_k).
+\]
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+证明的妙处在于\textbf{用反向补圆把删点后的绕数全部归零，让一般柯西积分定理重新生效。} 记删点开集 $G'=G\setminus\{a_1,\dots,a_m\}$。对每个奇点 $a_k$，取充分小半径 $r_k>0$ 使闭圆盘 $\overline B(a_k,r_k)\subseteq G$ 且互不相交、不碰原曲线；定义补圆
+\[
+  \widetilde\gamma_k(t)=a_k+r_k e^{-2\pi i N(a_k)t}\qquad(0\le t\le 1).
+\]
+若 $N(a_k)=3$，补圆就顺时针绕 $3$ 周；若 $N(a_k)=0$，补圆退化为常值点，积分为零。无论何种情形，都有 $n(\widetilde\gamma_k;a_k)=-N(a_k)$，而在其余所有 $a_j$（$j\ne k$）以及一切原域外点 $w\in\C\setminus G$ 处皆有 $n(\widetilde\gamma_k;w)=0$。因此将原曲线族与补圆族合在一起，逐点核对 $G'$ 外部的每一点 $w\in(\C\setminus G)\cup\{a_1,\dots,a_m\}$ 均有
+\[
+  N(w)+\sum_{k=1}^m n(\widetilde\gamma_k;w)=0.
+\]
+对全纯开集 $G'$ 上的这一大组闭曲线调用一般同调柯西积分定理，总积分为零：
+\[
+  \sum_{j=1}^\ell\int_{\gamma_j} f(z)\,dz+\sum_{k=1}^m\int_{\widetilde\gamma_k} f(z)\,dz=0.
+\]
+又因为 $\int_{\widetilde\gamma_k}f(z)\,dz=-2\pi i\,N(a_k)\Res(f,a_k)$，移项即得所求。
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[x=0.95cm,y=0.95cm]
+  \draw[fill=accentblue!4] (0,0) ellipse (3.55 and 1.62);
+  \draw[fill=black!22] (-0.56,0.03) ellipse (0.30 and 0.33);
+  \draw[fill=black!22] (2.12,0.04) ellipse (0.42 and 0.25);
+  \node[below, font=\small] at (2.12,-0.23) {洞};
+  \draw[thick] (-0.57,0) ellipse (1.69 and 1.10);
+  \draw[thick, ->, >=Stealth, accentblue] (1.12,0) arc (0:-26:1.69 and 1.10);
+  \node[accentblue] at (0.82,0.88) {$\gamma_2$};
+  \draw[thick] (-0.55,0.02) ellipse (0.83 and 0.60);
+  \draw[thick, ->, >=Stealth, accentblue] (-0.55,0.62) arc (90:126:0.83 and 0.60);
+  \node[accentblue] at (0.28,0.48) {$\gamma_1$};
+  \foreach \x/\y in {-1.82/0.10, -0.58/0.83, -0.64/-0.86}
+    {\fill (\x,\y) circle (1.6pt); \draw[dashed, accentblue] (\x,\y) circle (0.16);}
+  \fill (1.27,-0.87) circle (1.6pt);
+  \node[right, font=\small] at (1.30,-0.88) {$N=0$};
+  \node at (-0.3,-1.35) {$\Omega$};
+\end{tikzpicture}
+
+{\small 双洞区域：$\gamma_2$ 顺时针、$\gamma_1$ 逆时针，使左洞总绕数为 $-1+1=0$、右洞总绕数为 $0$；两曲线间三个奇点 $N=-1$，各补一个逆时针虚线小圆抵消。}
+\end{center}
+
+\paragraph{无穷远处的留数与球面总留数为零定律。}
+无穷远点怎样纳入留数公式？分两种情形：设 $f$ 在外区域 $|z|>R$ 全纯。在无穷远坐标 $w=1/z$ 中任取 $\rho>R$，沿正向小圆 $w=\rho^{-1}e^{it}$（$0\le t\le 2\pi$）走一圈，对应于 $z=\rho e^{-it}$——即在 $z$ 平面沿大圆\textbf{顺时针}绕行！因此将平面上的大圆仍按通常逆时针定向时，必须带上一个\textbf{负号}：
+\[
+  \Res(f,\infty):=-\frac{1}{2\pi i}\int_{|z|=\rho}f(z)\,dz=-c_{-1},
+\]
+其中 $c_{-1}$ 为 $f(z)=\sum_{n\in\Z}c_n z^n$ 在 $|z|>R$ 的 Laurent 展开中 $z^{-1}$ 项系数。换元 $z=1/w$ 给出 $f(z)\,dz=-f(1/w)w^{-2}\,dw$，可见 $\Res(f,\infty)=\Res\bigl(-w^{-2}f(1/w),\,0\bigr)$——注意微分元 $dz$ 的变换。正因如此，哪怕 $f(z)=1/z$ 在 $\infty$ 是\emph{可去奇点}，其无穷远留数仍为 $-1\ne 0$。
+
+\begin{remark}[留数的本质属于亚纯 $1$-形式 $\omega=f(z)\,dz$]
+上面之所以多出因子 $-w^{-2}$，是因为留数在黎曼曲面上本质上并非定义在“函数 $f$”上，而是定义在\textbf{亚纯 $1$-形式} $\omega=f(z)\,dz$ 上的坐标不变量：更换任意局部双全纯坐标 $z=\varphi(w)$ 时，围道积分 $\frac{1}{2\pi i}\oint\omega$ 保持不变，而形式 $\omega$ 按链式法则自动变为 $f(\varphi(w))\varphi'(w)\,dw$。取 $\varphi(w)=1/w$，立刻看到 $f(z)\,dz=-w^{-2}f(1/w)\,dw$，从而 $\Res(f(z)\,dz,\infty)$ 顺理成章地就是它在无穷远局部坐标 $w=0$ 处的普通留数！
+\end{remark}
+
+\begin{courseboard}[球面上的总留数]
+若 $f$ 在整个 $\C$ 上仅有有限个孤立奇点 $a_1,\dots,a_m$，取一个包住所有有限奇点的正向大圆 $|z|=R$：大圆内侧积分除以 $2\pi i$ 等于全部有限留数之和，而大圆外侧（反向）积分除以 $2\pi i$ 恰好等于 $\Res(f,\infty)$，于是立得球面上优美的总留数为零定律（此时 $\Omega=\Chat$，紧致球面没有外边界）：
+\[
+  \sum_{k=1}^m\Res(f,a_k)+\Res(f,\infty)=0.
+\]
+\end{courseboard}
+
+\begin{supplement}[用无穷远留数巧算多项式根对称和]\label{extra:15.2}
+设首一 $n$ 次多项式 $P(z)=\prod_{j=1}^n(z-a_j)$ 有 $n$ 个互异根 $a_1,\dots,a_n$。对任意多项式 $h$，在单极点 $a_j$ 处有 $\Res(h/P,a_j)=h(a_j)/P'(a_j)$。由总留数为零定律，所有有限留数之和等于 $-\Res(h/P,\infty)$，即 $h/P$ 在 $|z|>R$ 展开的 $z^{-1}$ 项系数！取 $h(z)=z^k$：当 $0\le k\le n-2$ 时 $z^k/P(z)=O(z^{-2})$，无 $z^{-1}$ 项；当 $k=n-1$ 时 $z^{n-1}/P(z)=z^{-1}+O(z^{-2})$，系数恰为 $1$。于是不必求任何一个根，瞬间算得
+\[
+  \sum_{j=1}^n\frac{a_j^k}{P'(a_j)}=\begin{cases} 0, & 0\le k\le n-2,\\ 1, & k=n-1.\end{cases}
+\]
+\end{supplement}
+
+\section{实战典范：缩进双半圆计算 Dirichlet 积分}
+
+最后用一道实广义积分计算——\textbf{Dirichlet 积分} $\int_0^\infty\frac{\sin x}{x}\,dx=\frac{\pi}{2}$——把围道选择、极点绕行、指数衰减与严格的极限次序演示得淋漓尽致。
+
+\begin{coursemotivation}
+动笔之前不妨体会“实问题复化”的威力：在实轴上，我们被锁死在一条直线上动弹不得；把变量扩充到复平面后，不仅能优雅地移动积分路径绕开奇点，还能利用复指数的虚部控制模的衰减。正如现代数学中大量纯粹的实分析与实动力系统难题——例如一维实区间映射 $x\mapsto x^2+c$ 的重整化与拓扑刚性问题，Sebastian van Strien 等学者将其延拓为复平面上的全纯映射，从而动用 Schwarz--Pick、Koebe 畸变定理与 Poincaré 双曲压缩建立起实方法难以触及的“\textbf{复先验界}”（complex bounds），一举取得突破；反过来，当复分析走向高维拟正则映射时，由于高维映射未必处处 $C^1$ 光滑，又需要请回实分析与偏微分方程中的 \textbf{Sobolev 空间 $W^{1,p}$}（由 $L^p$ 可积且其经分部积分定义的“弱偏导数”同样属于 $L^p$ 的函数组成，用以刻画几乎处处存在微分矩阵 $Df$ 的低正则性映射）来作为严格分析工具。基础理论依自身规律生长，最终常在看似遥远的领域结出奇效。
+\end{coursemotivation}
+
+\begin{example}[计算 Dirichlet 积分 \texorpdfstring{$\int_0^\infty\frac{\sin x}{x}\,dx=\frac{\pi}{2}$}{∫ sin(x)/x dx = π/2}]
+考虑复函数 $f(z)=\dfrac{e^{iz}}{z}$。为什么选 $e^{iz}$ 而非直接选 $\sin z$？因为当 $z=x+iy$ 落在上半平面（$y\ge 0$）时，$|e^{iz}|=e^{-y}\le 1$ 随高度呈指数衰减（而 $|\sin z|$ 在上下半平面都会指数爆炸），同时对称实轴两段之和正好凑出 $\frac{e^{ix}-e^{-ix}}{x}=2i\frac{\sin x}{x}$。
+
+由于 $z=0$ 是 $f$ 的简单极点且挡在实轴路径上，取 $0<r<1<R$，用\textbf{顺时针}小上半圆 $\gamma_r$ 绕开原点，外接\textbf{逆时针}大上半圆 $\gamma_R$ 构成封闭的缩进半圆环围道（见下图）。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.92]
+  \draw[thick] (-3,0)--(-0.52,0) arc (180:0:0.52)--(3,0) arc (0:180:3);
+  \draw[dotted] (-0.52,0)--(0.52,0);
+  \draw[->, >=Stealth, thick, accentblue] (-2.0,0)--(-1.55,0);
+  \draw[->, >=Stealth, thick, accentblue] (1.55,0)--(2.0,0);
+  \draw[->, >=Stealth, thick, accentblue] (0.26,0.4503) arc (60:24:0.52);
+  \draw[->, >=Stealth, thick, accentblue] (1.5,2.598) arc (60:84:3);
+  \foreach \x/\label in {-3/{-R}, -0.52/{-r}, 0/0, 0.52/r, 3/R}{\node[below] at (\x,0) {$\label$};}
+  \node[accentblue] at (2.68,1.78) {$\gamma_R$};
+  \node[accentblue] at (0.12,0.88) {$\gamma_r$};
+\end{tikzpicture}
+\end{center}
+
+\textbf{第一步：柯西积分定理拆四段。} 围道内部无奇点，从 $r$ 出发按正向行走一周得
+\[
+  0=\int_r^R\frac{e^{ix}}{x}\,dx+\int_{\gamma_R}\frac{e^{iz}}{z}\,dz+\int_{-R}^{-r}\frac{e^{ix}}{x}\,dx+\int_{\gamma_r}\frac{e^{iz}}{z}\,dz.
+\]
+在负实轴段令 $x=-t$（积分限从 $R$ 到 $r$，换序消去一重负号），两段实轴积分合并为
+\[
+  \int_{-R}^{-r}\frac{e^{ix}}{x}\,dx+\int_r^R\frac{e^{ix}}{x}\,dx
+  =\int_r^R\frac{e^{ix}-e^{-ix}}{x}\,dx=2i\int_r^R\frac{\sin x}{x}\,dx.
+\]
+
+\textbf{第二步：小圆弧 $\gamma_r$ 贡献 $-i\pi$。} 拆分 $f(z)=\frac{1}{z}+\frac{e^{iz}-1}{z}$。第二项在原点可去（由 $e^{iz}=1+iz+O(z^2)$ 知其趋于 $i$），因而在 $|z|\le 1$ 上有界 $|\frac{e^{iz}-1}{z}|\le M$，沿弧长为 $\pi r$ 的小半圆积分模至多为 $M\pi r\to 0$。第一项沿\emph{顺时针}小半圆（$z=re^{i\theta}$，$\theta$ 由 $\pi$ 减至 $0$）直接算得
+\[
+  \int_{\gamma_r}\frac{dz}{z}=\int_\pi^0 i\,d\theta=-i\pi.
+\]
+故 $\lim_{r\downarrow 0}\int_{\gamma_r}\frac{e^{iz}}{z}\,dz=-i\pi$。
+
+\textbf{第三步：大圆弧 $\gamma_R$ 积分趋于 $0$（无需测度论的初等 $\varepsilon$-截断法）。} 若仅粗暴估计 $|e^{iz}|\le 1$，弧长 $\pi R$ 与分母 $1/R$ 抵消只给出常数 $\pi$，不足以证其趋于 $0$。从几何上看，把绝对值塞进积分号内相当于把不同方向复向量之间相互抵消的\textbf{相位振荡信息}（角度相消）全部扔掉了；在解析数论与动力系统前沿（如第\ref{ch:13}回将提到的 Dolgopyat 型估计）中，精细捕获复向量的角度相消往往是突破平凡上界的决定性武器。不过在这道积分里，甚至不必动用相位相消，只需保留复指数自带的实衰减因子就已足够：参数化 $z=Re^{i\theta}$（$0\le\theta\le\pi$），有 $\frac{dz}{z}=i\,d\theta$ 且 $e^{iz}=e^{-R\sin\theta}\,e^{iR\cos\theta}$（前者管模、后者管相位），故
+\[
+  \left|\int_{\gamma_R}\frac{e^{iz}}{z}\,dz\right|\le\int_0^\pi e^{-R\sin\theta}\,d\theta
+  =2\int_0^{\pi/2} e^{-R\sin\theta}\,d\theta.
+\]
+尽管在每个内点 $\theta\in(0,\pi/2]$ 上被积函数随 $R\to\infty$ 指数趋于 $0$，左端点 $\theta=0$ 处却始终恒等于 $1$，绝不能不加论证直接“交换极限与积分”。在不依赖实变函数控制收敛定理的前提下，最干净的初等思路是\textbf{把唯一的“捣蛋点”$\theta=0$ 隔离在一个任意小的安全区 $[0,\varepsilon]$ 内}：任取固定 $0<\varepsilon<\pi/2$，把 $[0,\pi/2]$ 切为 $[0,\varepsilon]$（被积函数受控于 $1$，整段贡献不超过区间宽度）与 $[\varepsilon,\pi/2]$（远离 $\theta=0$ 后 $\sin\theta\ge\sin\varepsilon>0$ 一致有正下界），立得
+\[
+  2\int_0^{\pi/2}e^{-R\sin\theta}\,d\theta
+  \le 2\varepsilon+2\left(\frac{\pi}{2}-\varepsilon\right)e^{-R\sin\varepsilon}
+  \le 2\varepsilon+\pi e^{-R\sin\varepsilon}.
+\]
+\textbf{先固定 $\varepsilon$ 令 $R\to\infty$}，得 $\limsup_{R\to\infty}\bigl|\int_{\gamma_R}f(z)\,dz\bigr|\le 2\varepsilon$；\textbf{再令 $\varepsilon\downarrow 0$}，即证 $\lim_{R\to\infty}\int_{\gamma_R}f(z)\,dz=0$。
+
+\textbf{第四步：按正确次序取极限。} 先固定 $r>0$ 令 $R\to\infty$，知广义积分 $\int_r^\infty\frac{\sin x}{x}\,dx$ 存在且满足 $2i\int_r^\infty\frac{\sin x}{x}\,dx+\int_{\gamma_r}f(z)\,dz=0$；再令 $r\downarrow 0$（注意 $\frac{\sin x}{x}$ 在 $x=0$ 连续无奇性），最终得出
+\[
+  2i\int_0^\infty\frac{\sin x}{x}\,dx-i\pi=0\implies\int_0^\infty\frac{\sin x}{x}\,dx=\frac{\pi}{2}.
+\]
+\end{example}
+
+\begin{coursemotivation}
+练习：用 $e^{iz}/z$ 重算 Dirichlet 积分。标出两条实轴线段及大小半圆弧的方向，说明内弧为何贡献 $-i\pi$、外弧为何趋于零，并解释为何先令 $R\to\infty$、再令 $r\downarrow0$。
+\end{coursemotivation}
+
+\begin{supplement}[精选例题：留数计算实积分的另外三类经典围道模板]
+除了上面的“缩进半圆”，用留数算实积分还有三类最常遇到、各具巧思的围道模板。以下每类精选一题，读懂围道为何这样选，即可通解一整类积分：
+
+\textbf{模板一（三角有理积分 $\to$ 单位圆周围道）：} 计算 $I_1=\displaystyle\int_0^{2\pi}\frac{d\theta}{a+\cos\theta}$（$a>1$）。\\
+\textbf{做法：} 令 $z=e^{i\theta}$，则 $\cos\theta=\frac{1}{2}(z+z^{-1})$，$d\theta=\frac{dz}{iz}$，积分化为正向单位圆周上的有理积分：
+\[
+  I_1=\oint_{|z|=1}\frac{1}{a+\frac{1}{2}(z+z^{-1})}\frac{dz}{iz}
+  =\frac{2}{i}\oint_{|z|=1}\frac{dz}{z^2+2az+1}.
+\]
+分母两根为 $z_{\pm}=-a\pm\sqrt{a^2-1}$。因 $a>1$ 且 $z_+z_-=1$，易见 $|z_-|>1$ 落在圆外，唯有 $z_+=-a+\sqrt{a^2-1}\in(-1,0)$ 落在单位圆盘内，且为简单极点！留数定理立得
+\[
+  I_1=\frac{2}{i}\cdot 2\pi i\,\Res\!\left(\frac{1}{z^2+2az+1},\,z_+\right)
+  =4\pi\cdot\frac{1}{2z_+ +2a}=\frac{2\pi}{\sqrt{a^2-1}}.
+\]
+
+\textbf{模板二（Fourier 型实轴积分 $\to$ 上半圆周与指数衰减）：} 计算 $I_2=\displaystyle\int_0^\infty\frac{\cos(ax)}{x^2+b^2}\,dx$（$a>0,\ b>0$）。\\
+\textbf{做法：} 切忌直接对 $\frac{\cos(az)}{z^2+b^2}$ 围道积分（因 $|\cos(az)|$ 在上下半平面均按 $e^{a|y|}$ 爆炸！）。改取上半平面衰减的复函数 $f(z)=\frac{e^{iaz}}{z^2+b^2}$，沿 $[-R,R]$ 与上半圆 $\gamma_R$（$R>b$）积分。圆内唯一极点为简单极点 $z=ib$，留数为 $\frac{e^{-ab}}{2ib}$。在大半圆 $\gamma_R$ 上，因 $a>0,\ \Im z\ge 0$ 有 $|e^{iaz}|=e^{-a\Im z}\le 1$，故最朴素的 $ML$ 估计已足够：
+\[
+  \left|\int_{\gamma_R}f(z)\,dz\right|\le\frac{\pi R}{R^2-b^2}\longrightarrow 0\qquad(R\to\infty).
+\]
+由偶函数对称性取实部即得
+\[
+  2I_2=\Re\left(2\pi i\cdot\frac{e^{-ab}}{2ib}\right)=\frac{\pi}{b}e^{-ab}
+  \implies I_2=\frac{\pi}{2b}e^{-ab}.
+\]
+
+\textbf{模板三（利用旋转对称性化繁为简 $\to$ 扇形围道）：} 计算 $I_3=\displaystyle\int_0^\infty\frac{dx}{1+x^3}$。\\
+\textbf{巧思：} 被积函数不是偶函数，无法用 $[-R,R]$ 合并；若用整圆又会遇到三个极点。注意到把 $z$ 旋转 $e^{2\pi i/3}$ 时分母 $1+z^3$ \textbf{保持不变}！于是取张角为 $\frac{2\pi}{3}$ 的扇形围道 $\Gamma_R$：由实轴段 $[0,R]$、圆弧 $C_R=\{Re^{i\theta}:0\le\theta\le 2\pi/3\}$ 与斜射线回段 $L_R=\{te^{2\pi i/3}:t\text{ 从 }R\text{ 到 }0\}$ 组成。扇形内\textbf{仅含一个简单极点} $z_0=e^{i\pi/3}$，其留数为
+\[
+  \Res\!\left(\frac{1}{1+z^3},\,z_0\right)=\frac{1}{3z_0^2}=\frac{z_0}{3z_0^3}=-\frac{e^{i\pi/3}}{3}.
+\]
+沿 $C_R$ 有 $\bigl|\int_{C_R}\frac{dz}{1+z^3}\bigr|\le\frac{2\pi R/3}{R^3-1}\to 0$；而沿回段 $L_R$ 写 $z=te^{2\pi i/3}$ 得 $\int_{L_R}\frac{dz}{1+z^3}=-e^{2\pi i/3}\int_0^R\frac{dt}{1+t^3}$。令 $R\to\infty$，留数定理一步合并两条射线：
+\[
+  \bigl(1-e^{2\pi i/3}\bigr)I_3=2\pi i\left(-\frac{e^{i\pi/3}}{3}\right)
+  \implies I_3=\frac{2\pi i}{3\bigl(e^{i\pi/3}-e^{-i\pi/3}\bigr)}
+  =\frac{2\pi i}{3\cdot 2i\sin(\pi/3)}=\frac{2\pi}{3\sqrt{3}}.
+\]
+一般地，对任意 $\int_0^\infty\frac{dx}{1+x^n}$（$n\ge 2$），取张角 $2\pi/n$ 的扇形围道同样只含一个极点，立刻统一算得 $\frac{\pi/n}{\sin(\pi/n)}$。
+\end{supplement}
+
+留数定理把围道内部的奇点信息浓缩成了单一的边界积分；下面把被积函数专门取作亚纯函数 $f$ 的对数导数 $f'/f$，留数便立刻化作零极点阶数的整数计数，直接引出辐角原理与 Rouché 定理。
+
+
+
+\section{辐角原理与带权辐角原理}
+
+“数零点”是复分析最古老、最实用也最深邃的主题之一。只凭边界值而不求任何一个根，能否精确清点围道内部的零极点数？将留数定理施用于对数导数 $f'/f$，便立刻架起定义域与像平面之间的桥梁，并顺势导出威力惊人的 Rouché 定理与 Hurwitz 定理。
+
+先看对数导数在局部的代数机制：若亚纯函数 $f$ 在 $a$ 处有阶数为 $\nu\in\Z\setminus\{0\}$ 的零点（$\nu>0$）或极点（$\nu<0$），则可写成 $f(z)=(z-a)^\nu h(z)$（$h$ 在 $a$ 邻域全纯且 $h(a)\ne 0$），取对数导数立得 $f'(z)/f(z)=\nu/(z-a)+h'(z)/h(z)$，其在 $a$ 处的留数恰为整数 $\nu$。将这一局部现象同一般同调柯西定理与绕数定义合龙，便得到全章的起点。
+
+\begin{courseboard}
+\begin{theorem}[辐角原理（Argument Principle）]
+设 $G\subseteq\C$ 为开集，$f$ 在 $G$ 上亚纯，在每个连通分支上均不恒为零。设 $\gamma$ 为 $G$ 中的闭可求长曲线，避开 $f$ 的零点和极点，且 $n(\gamma;a)=0$ 对一切 $a\notin G$ 成立。令 $z_1,\ldots,z_n$ 和 $p_1,\ldots,p_m$ 分别为绕数非零处的零点和极点，按重数重复列出。这两张表都是有限的，且
+\[
+  n(f\circ\gamma;\,0)=\frac{1}{2\pi i}\int_\gamma\frac{f'(z)}{f(z)}\,dz
+  =\sum_{k=1}^n n(\gamma;z_k)-\sum_{j=1}^m n(\gamma;p_j).
+\]
+特别地，若 $\gamma$ 是正向简单闭曲线（Jordan 曲线）且其内部 $D$ 连同边界均包含于 $G$，记 $Z_f,P_f$ 分别为 $f$ 在 $D$ 内按重数计的零点总数与极点总数，则
+\[
+  n(f\circ\gamma;\,0)=\frac{1}{2\pi i}\int_\gamma\frac{f'(z)}{f(z)}\,dz=Z_f-P_f.
+\]
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+即使 $f$ 在 $G$ 内有无穷多个零点或极点，曲线也只探测到其中有限个。记 $\Gamma=\gamma([a,b])$（以 $[a,b]$ 为参数区间），如第\ref{ch:08}回的原像计数证明，令
+\[
+  K=\Gamma\cup\{w\notin\Gamma:n(\gamma;w)\ne0\}.
+\]
+补集由绕数为零的开分支组成，且大圆外绕数为零，所以 $K$ 闭且有界；由域外绕数条件知 $K\subset G$。取有限个闭包包含于 $G$ 的开圆盘覆盖 $K$，记其并为 $U$。于是 $K\subset U$ 且 $\overline U$ 是 $G$ 内的紧集。由零极点的孤立性，$U$ 内只有有限多个零点 $b_1,\ldots,b_s$ 和极点 $c_1,\ldots,c_t$（均按重数列出）。在 $U$ 中剥离这些因子，定义
+\[
+  h(z)=f(z)\frac{\prod_{j=1}^t(z-c_j)}{\prod_{k=1}^s(z-b_k)}
+\]
+在各零点和极点用局部分解补值，得到 $U$ 上全纯且处处非零的 $h$。曲线 $\gamma$ 上两边取对数导数得
+\[
+  \frac{f'(z)}{f(z)}=\sum_{k=1}^s\frac{1}{z-b_k}-\sum_{j=1}^t\frac{1}{z-c_j}+\frac{h'(z)}{h(z)}.
+\]
+因 $K\subset U$，$U$ 外各点的绕数仍为零。对 $U$ 上的全纯函数 $h'/h$ 应用一般同调柯西积分定理，得 $\int_\gamma(h'/h)\,dz=0$。其余各项沿 $\gamma$ 积分并除以 $2\pi i$，分别给出点 $b_k,c_j$ 的绕数；删去绕数为零的项，剩下的正是陈述中的两张表。第一等号由像曲线换元 $w=f(z)$ 得到，见第\ref{ch:08}回。
+\end{proof}
+
+为什么这条定理叫作“\textbf{辐角原理}”？在像曲线上写 $f(\gamma(t))=r(t)e^{i\theta(t)}$ 并沿参数 $t\in[0,1]$ 连续跟踪辐角 $\theta(t)$。由于曲线闭合，终点模值回到起点，对数实部 $\log r(1)-\log r(0)=0$ 自动抵消，虚部恰好留下辐角的总改变量 $i(\theta(1)-\theta(0))$，除以 $2\pi i$ 正是像曲线绕原点转过的圈数 $\frac{1}{2\pi}\Delta_\gamma\arg f$。
+
+\begin{coursemotivation}
+两种负号的含义不同：\textbf{极点为什么带负号？} 因为把极点取倒数就变成 $1/f$ 的零点，而 $\arg(1/f)=-\arg f$，每绕一个 $m$ 阶极点正向走一圈，像曲线反向绕原点转 $m$ 圈。这与\textbf{把围道 $\gamma$ 本身反向走}完全不同——反向走曲线会让所有内部点绕数从 $+1$ 变 $-1$，使整项 $Z_f-P_f$ 整体反号变成 $P_f-Z_f$。
+\end{coursemotivation}
+
+\subsection{带权辐角原理}
+
+辐角原理只告诉我们围道内部零点与极点的“个数差”；如果想知道这些零点与极点的\textbf{具体位置信息}（例如所有零点的和 $\sum z_k$、平方和 $\sum z_k^2$，或按某个函数加权的平均值），只需在积分里乘上一个在 $G$ 上全纯的权函数 $g(z)$——边界上的积分便能精准地把内部每个零点、极点处的权值 $g(z_k),\,g(p_j)$ 分别读取出来。
+
+\begin{courseboard}
+\begin{theorem}[带权辐角原理]
+设 $f$ 满足上面辐角原理的假设，即在开集 $G$ 上亚纯且在各分支上不恒为零。闭可求长曲线 $\gamma\subset G$ 避开零极点，并对域外每一点绕数为零。再取全纯权函数 $g:G\to\C$。则按重数重复列出零点 $z_k$ 与极点 $p_j$ 时，成立
+\[
+  \frac{1}{2\pi i}\int_\gamma g(z)\frac{f'(z)}{f(z)}\,dz
+  =\sum_{k=1}^n g(z_k)\,n(\gamma;z_k)-\sum_{j=1}^m g(p_j)\,n(\gamma;p_j).
+\]
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+沿用辐角原理证明中的紧壳 $K=\Gamma\cup\{w\notin\Gamma:n(\gamma;w)\ne 0\}\subseteq G$ 及紧闭包开邻域 $U$（$K\subseteq U\subseteq\overline U\subseteq G$），使 $f$ 在 $U$ 内仅有有限个零点与极点（且 $U$ 外各点绕数仍为零）。对 $U$ 内 $f$ 的任意一个零点或极点 $a$，局部写 $f(z)=(z-a)^\nu h(z)$（$h$ 在 $a$ 全纯且 $h(a)\ne 0$；零点取正整数 $\nu>0$，极点取负整数 $\nu<0$）。计算乘上权函数 $g$ 后的表达式：
+\[
+  g(z)\frac{f'(z)}{f(z)}=\nu\,\frac{g(z)}{z-a}+g(z)\frac{h'(z)}{h(z)}.
+\]
+第二项在 $a$ 处全纯（留数为 $0$），第一项在 $a$ 处至多为简单极点，其留数恰为 $\nu\,g(a)$。在开集 $U$ 上调用一般留数定理，将各相异孤立奇点的留数乘以各自绕数相加，再把每个重数 $|\nu|$ 展开为重复项求和即证。（注意避免重复记数：按互异点求和时保留系数 $\nu$，按重数重复列表求和时每项系数仅为 $\pm 1$，切忌两处同时乘重数。）
+\end{proof}
+
+\begin{classroomqa}[极点留数的代入点]
+若 $p_j$ 是 $f$ 的 $m_j$ 阶极点（$m_j>0$），则 $f(z)=(z-p_j)^{-m_j}h(z)$，直接取极限核验留数：
+\[
+  \Res\!\left(g\frac{f'}{f},\,p_j\right)
+  =\lim_{z\to p_j}(z-p_j)g(z)\frac{f'(z)}{f(z)}=-m_j\,g(p_j).
+\]
+在 $p_j$ 处计算极点留数，权函数应在 $p_j$ 处取值，因此这一项是 $-m_j g(p_j)$；零点处的权重才是 $g(z_j)$。
+\end{classroomqa}
+
+\section{Rouché 定理、重根分裂与 Hurwitz 定理}
+
+直接解方程 $f(z)=0$ 往往毫无头绪，但如果我们能把复杂函数 $f$ 与一个很容易数根的简单函数 $g$ 放在边界上比一比，只要在边界 $\Gamma$ 上两向量 $f(z)$ 与 $-g(z)$ 永远不会严格反向（等价于商 $f(z)/g(z)$ 避开非负实轴 $[0,+\infty)$，即 $|f+g|<|f|+|g|$），两者的像曲线就始终“步调一致、转过相同圈数”，从而在内部拥有相同的零极点差！
+
+\begin{courseboard}
+\begin{theorem}[对称型 Rouché 定理]
+设 $D\subseteq\C$ 为有界区域，其边界 $\Gamma=\partial D$ 为正向可求长 Jordan 曲线。设 $f,g$ 在 $\overline D$ 的某开邻域内亚纯，且在 $\Gamma$ 上均无零点与极点。若在边界 $\Gamma$ 上处处成立严格不等式
+\[
+  |f(z)+g(z)|<|f(z)|+|g(z)|\qquad(\forall\,z\in\Gamma),
+\]
+则 $f$ 与 $g$ 在 $D$ 内按重数计的零极点之差相等：$Z_f-P_f=Z_g-P_g$。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+为什么这里必须是\textbf{严格小于号}？两边同除以正数 $|g(z)|$，条件化为
+\[
+  \left|\frac{f(z)}{g(z)}+1\right|<\left|\frac{f(z)}{g(z)}\right|+1\qquad(\forall\,z\in\Gamma).
+\]
+回忆复数三角不等式何时取等：对任意非负实数 $t\in[0,\infty)$ 恒有 $|t+1|=t+1$。因此严格不等式迫使商函数 $f/g$ 在整条边界 $\Gamma$ 上的像完全避开非负实射线 $[0,+\infty)$。
+
+接下来用紧性留出“安全余量”：$(f/g)(\Gamma)$ 是紧集且与闭射线 $[0,+\infty)$ 不交，两者距离严格为正；由连续性，在 $\Gamma$ 的某个开邻域 $U$ 内，$f/g$ 依然取值于割平面 $\C\setminus[0,+\infty)$。在割平面上选定一个单值解析对数分支 $L$，则复合函数 $L\circ(f/g)$ 在边界邻域 $U$ 上单值全纯，且其导数为
+\[
+  \bigl(L(f/g)\bigr)'=\frac{(f/g)'}{f/g}=\frac{f'}{f}-\frac{g'}{g}.
+\]
+沿闭曲线 $\Gamma$ 积分，这里由\textbf{原函数定理}得出积分为零，直接使用 Cauchy 定理则需另行验证区域和围道的假设：因为 $f/g$ 在区域 $D$ 内部完全允许有零点和极点，$(f/g)'/(f/g)$ 并不在内部全纯，不能调用柯西定理；它之所以沿 $\Gamma$ 积分为零，恰恰是因为在\emph{边界附近}找到了单值原函数 $L(f/g)$。于是
+\[
+  0=\frac{1}{2\pi i}\int_\Gamma\bigl(L(f/g)\bigr)'\,dz
+  =\frac{1}{2\pi i}\int_\Gamma\left(\frac{f'}{f}-\frac{g'}{g}\right)dz
+  =(Z_f-P_f)-(Z_g-P_g).
+\]
+\end{proof}
+
+回到全纯函数（$P_f=P_g=0$），对称型 Rouché 定理立刻派生出解题时最常用的两种标准形式：
+
+\begin{corollary}[全纯函数的两种 Rouché 判据]
+设 $f,g$ 在 $\overline D$ 的开邻域内全纯。
+\begin{enumerate}
+  \item 若在边界 $\Gamma$ 上处处有 $|g(z)|<|f(z)|$，则 $Z_{f+g}=Z_f$（将 $f+g$ 与 $-f$ 代入对称型：两者在边界均非零，且 $|(f+g)+(-f)|=|g|<|f|\le|f+g|+|f|$）。
+  \item 若在边界 $\Gamma$ 上处处有 $|f(z)-g(z)|<|f(z)|$，则 $Z_f=Z_g$（可倒推代入法：可直接将 $f$ 与 $-g$ 代入对称型，得 $|f+(-g)|=|f-g|<|f|\le|f|+|g|$；也可写 $g=f+(g-f)$ 套用第（1）条）。
+\end{enumerate}
+\end{corollary}
+
+\begin{example}[补充算例：比较主项未必取最高次项]
+求多项式 $p(z)=z^5+3z+1$ 在开单位圆盘 $\D$ 内的零点个数（按重数计）。在边界 $|z|=1$ 上，最大的项并非最高次项 $z^5$，而是中间项 $q(z)=3z$。检验边界不等式：
+\[
+  |p(z)-q(z)|=|z^5+1|\le |z|^5+1=2<3=|q(z)|\qquad(|z|=1).
+\]
+由 Rouché 定理，$p$ 与 $q$ 在单位圆盘内有相同的零点总重数，故 $p$ 在 $\D$ 内恰有 $1$ 个零点。切记：只需检验\emph{边界}上的相对大小，盘内各点谁大谁小毫不相干。
+\end{example}
+
+\begin{supplement}[精选例题：圆环内的多项式根数，与超越方程在单位圆盘内的唯一根]
+\textbf{（1）求多项式 $p(z)=z^4+4z^3+2z+1$ 在圆环 $1<|z|<2$ 内的零点个数（按重数计）。}
+\textbf{通用策略（内外两圆各找占优项再相减）：}
+\begin{itemize}
+  \item 在内圆周 $|z|=1$ 上，最高项与常数项都很小，中间项 $4z^3$ 独大：对比 $f_1(z)=4z^3$，有
+  \[
+    |p(z)-f_1(z)|=|z^4+2z+1|\le 1+2+1=4=|f_1(z)|
+  \]
+  ——等号可能取到。\textbf{警惕陷阱：} 此时不能直接套用经典 Rouché 不等式，必须检查等号能否在 $|z|=1$ 上实际达到：$|z^4+2z+1|=4$ 要求 $z^4,2z,1$ 三个向量同向正实，故只能 $z=1$，但 $p(1)=8\ne 0$；若改用\textbf{对称型 Rouché 不等式}，在 $|z|=1$ 上核对 $|p(z)-f_1(z)|<|p(z)|+|f_1(z)|$：唯一使 $|p-f_1|=|f_1|=4$ 的点 $z=1$ 处，$|p(1)|+|f_1(1)|=8+4=12>4$ 仍严格成立。故 $p$ 与 $4z^3$ 在 $|z|<1$ 内同有 $3$ 个零点，且在 $|z|=1$ 上无零点。
+  \item 在外圆周 $|z|=2$ 上，$4z^3$ 的模高达 $32$，而其余项之和 $|z^4+2z+1|\le 16+4+1=21<32$，故在 $|z|<2$ 内 $p$ 依然恰有 $3$ 个零点。
+\end{itemize}
+两数相减，圆环 $1<|z|<2$ 内恰有 $3-3=0$ 个零点（余下第 $4$ 个零点必落在 $|z|>2$ 外）。这道题既演练了圆环计数，更精准展示了\textbf{对称型 Rouché 定理}在经典型 $|g|<|f|$ 刚好卡出等号时的独特威力。
+
+\textbf{（2）设实参数 $\lambda>1$，证明超越方程 $z e^{\lambda-z}=1$ 在开单位圆盘 $\D$ 内恰有一个根，且该根必为正实数。}
+\textbf{做法（复分析数总根 $+$ 实分析定实根）：} 先将方程改写为不含负指数的等价全纯形式 $h(z)=z-e^{z-\lambda}=0$。在单位圆周 $|z|=1$ 上，$\Re z\le 1<\lambda$，于是比较主项 $f(z)=z$ 与扰动项 $g(z)=-e^{z-\lambda}$：
+\[
+  |g(z)|=e^{\Re z-\lambda}\le e^{1-\lambda}<1=|f(z)|\qquad(|z|=1).
+\]
+由 Rouché 定理，$h$ 与 $f(z)=z$ 在 $\D$ 内同有\textbf{唯一一个单根}。最后回到实轴区间 $[0,1]$：连续实函数 $h(x)=x-e^{x-\lambda}$ 满足 $h(0)=-e^{-\lambda}<0$ 而 $h(1)=1-e^{1-\lambda}>0$，由介值定理它在 $(0,1)$ 内至少有一个实根——结合 $\D$ 内根的唯一性，这唯一的复根必然落在正实区间 $(0,1)$ 上！
+\end{supplement}
+
+\subsection{用 Rouché 定理重证重根分裂、开映射与 Hurwitz 定理}
+
+第\ref{ch:08}回我们通过追踪像曲线绕目标值的圈数，证明了局部重根分裂定理与开映射定理。现在手握 Rouché 定理，同一套结论可以被大幅“打包”压缩成一个极其利落的几行证明！
+
+\begin{theorem}[重证：局部重根分裂与开映射定理]
+设 $f$ 在区域 $G$ 上全纯且非常数，$w_0=f(z_0)$，且 $z_0$ 为 $f-w_0$ 的 $m\ge 1$ 重零点。则存在 $\delta,\rho>0$（$B(z_0,\delta)\subseteq G$），使得对每个满足 $0<|w-w_0|<\rho$ 的目标值 $w$，方程 $f(z)=w$ 在 $B(z_0,\delta)$ 内的\textbf{全部根}恰为 $m$ 个相异单根。从而 $f$ 是开映射，且单叶时处处 $f'\ne 0$。
+\end{theorem}
+
+\begin{proof}
+因 $f-w_0$ 与 $f'$ 均不恒为零，由零点孤立性可选 $\delta>0$ 使 $B(z_0,2\delta)\subseteq G$，且在去心圆盘 $0<|z-z_0|<2\delta$ 内同时有 $f(z)\ne w_0$ 与 $f'(z)\ne 0$。在紧圆周 $\gamma=\{|z-z_0|=\delta\}$ 上定义正数
+\[
+  \rho=\min_{|z-z_0|=\delta}|f(z)-w_0|>0
+\]
+（$\rho$ 即 $w_0$ 到紧像曲线 $f(\gamma)$ 的距离，像曲线即使自交也毫不影响 $\rho>0$）。对任意满足 $|w-w_0|<\rho$ 的目标值 $w$，在圆周 $\gamma$ 上处处成立
+\[
+  \bigl|(f(z)-w)-(f(z)-w_0)\bigr|=|w-w_0|<\rho\le|f(z)-w_0|.
+\]
+请留意式中的两个不等号来源各不相同：左边严格的 $<$ 来自目标点落于开圆盘 $B(w_0,\rho)$，右边非严格的 $\le$ 来自 $\rho$ 是边界最小值！由 Rouché 定理，$f-w$ 与 $f-w_0$ 在 $B(z_0,\delta)$ 内拥有相同的零点总重数 $m$。当 $w\ne w_0$ 时，圆内所有满足 $f(z)=w$ 的根均异于 $z_0$，故在每根处皆有 $f'(z)\ne 0$，即全部为单根，从而恰有 $m$ 个相异单根！
+
+若 $U\subseteq G$ 开、$z_0\in U$，只需将 $B(z_0,2\delta)$ 取在 $U$ 内，即得 $B(w_0,\rho)\subseteq f(B(z_0,\delta))\subseteq f(U)$，故 $f(U)$ 开；若 $f$ 单射则必有 $m=1$，即处处 $f'\ne 0$。
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.86]
+  \draw (0,0) circle (1.28);
+  \draw[dashed, thick, accentblue] (0,0) circle (0.68);
+  \fill (0,0) circle (1.6pt) node[below] {$z_0$};
+  \node[font=\small] at (0,1.58) {$B(z_0,2\delta)$};
+  \node[accentblue, font=\small] at (0,-1.55) {虚线圆 $|z-z_0|=\delta$ 为计数边界};
+  \draw[->, >=Stealth, thick] (1.62,0)--(3.22,0) node[midway, above] {$f$};
+  \draw[fill=accentblue!6] (4.7,0) circle (0.96);
+  \fill (4.7,0) circle (1.6pt) node[below] {$w_0$};
+  \fill[accentblue] (5.14,0.36) circle (1.7pt) node[above] {$w$};
+  \node[font=\small] at (4.7,-1.55) {$B(w_0,\rho)$};
+\end{tikzpicture}
+\end{center}
+
+\begin{classroomqa}[移动的是哪个量？为何给同一结论两种证明？]
+“证明里轻轻移动的到底是 $z$ 还是 $w$？”映射 $f$ 和围住 $z_0$ 的计数圆盘 $B(z_0,\delta)$ 都\textbf{固定不动}（先把重根“框住”），轻微移动的是目标值 $w$。当 $w$ 离开 $w_0$ 但仍留在 $B(w_0,\rho)$ 内时，原本叠在 $z_0$ 一处的 $m$ 重根裂成圆内 $m$ 个互异单根。
+
+这也说明数学写作中引理的作用：若把所有细节从头展开，证明会非常冗长（正如人们有时批评某些自动生成的证明不懂模块化、把一切展开到底）；而一旦将绕数稳定性“打包”进 Rouché 定理，新证明只需查核两个边界不等式便大功告成！同时，哪怕读者已经熟悉模型 $\zeta\mapsto\zeta^m$，落笔时仍必须清楚交代哪一步保证“总重数恰为 $m$（没有遗漏也无多余）”，哪一步保证“每个根都是单根”。
+\end{classroomqa}
+
+\begin{supplement}[把单次扰动换成函数列：Hurwitz 零点稳定性定理]\label{extra:16.3}
+设全纯函数列 $(f_j)$ 在区域 $D$ 上局部一致收敛（即在每个紧子集上一致收敛）于 $f$（由小圆上的柯西公式取极限立知 $f$ 全纯）。假设 $f\not\equiv 0$，且 $a\in D$ 为 $f$ 的 $m$ 阶零点。取闭圆盘 $\overline B(a,r)\subseteq D$ 使其中仅含 $a$ 这一个零点，则圆周最小值 $\delta=\min_{|z-a|=r}|f(z)|>0$。由一致收敛，充分大的 $j$ 满足 $|f_j(z)-f(z)|<\delta$ 于 $|z-a|=r$，Rouché 定理立刻断言 $f_j$ 在 $B(a,r)$ 内恰有 $m$ 个按重数计的零点（注意总重数守恒，未必分裂成相异单根）。
+
+由此立得两条极为常用的 \textbf{Hurwitz 推论}：（1）若每个 $f_j$ 在区域 $D$ 上处处非零，则极限函数 $f$ 要么处处非零，要么恒等于零（常函数列 $f_j\equiv 1/j\to 0$ 说明“恒为零”情形绝不能省；若退化为逐点收敛，则无法用同一指标 $j$ 控住整条圆周）；（2）若每个 $f_j$ 在区域 $D$ 上都是单射（单叶函数），则极限函数 $f$ 要么仍为单射，要么恒为常数——只需对任一点 $z_0\in D$ 考察函数列 $g_j(z)=f_j(z)-f_j(z_0)$，它们在去心区域 $D\setminus\{z_0\}$ 上处处非零且局部一致收敛于 $f(z)-f(z_0)$，调用（1）即证（此推论是构造 Riemann 映射的关键一步）。
+\end{supplement}
+
+留数、辐角与 Rouché 三箭齐发，卷三的双曲几何、奇点主部与零极点计数至此圆满收官。下一步我们将跨出单个既定区域，追问全纯函数沿路径能开拓多远、何时保持单值、又如何跨越直线与圆弧作镜像反射——且看卷四第十一回分解。
+
+\begin{furtherreading}
+亚纯函数、留数定理、无穷远留数与实积分计算对应主教材 Conway I，第 V 章 §2（印刷第 112--122 页）；Mittag--Leffler 定理与 Weierstrass 因式分解定理见 Conway I，第 VII 章 §5（印刷第 164--173 页）及第 VIII 章 §3（印刷第 204--209 页）。中文教材可参看谭小江、伍胜健《复变函数简明教程》§4.3、§5.1、§5.3（印刷第 133--144、154--160 页），以及王晓光《复变函数》第 23.2--23.4 节（按被积函数形状系统归类围道实积分）。关于 MLC 与实动力系统复先验界研究背景，见 D.\ Dudko \& M.\ Lyubich, \textit{MLC at Feigenbaum points}, Publ.\ Math.\ IHÉS (2023), 97--141，以及 T.\ Clark, S.\ van Strien \& S.\ Trejo, \textit{Complex bounds for real maps}, Comm.\ Math.\ Phys.\ 355 (2017), 1001--1119。
+
+辐角原理、Rouché 定理与带权辐角原理对应主教材 Conway I，第 V 章 §3（印刷第 123--127 页），Hurwitz 定理及无零点推论见 Conway I，第 VII 章 §2 定理 2.5 与推论 2.6（印刷第 152 页）；中文教材可参看谭小江、伍胜健《复变函数简明教程》§5.2（印刷第 145--153 页），以及王晓光《复变函数》第 18--19 章；亦可并读 Stein \& Shakarchi 第 3 章 §4。
+\end{furtherreading}
+
+\fi
+
+\BookReview{
+\begin{enumerate}
+  \item \AddReviewBookmark{1. 亚纯函数与球面有理函数}\textbf{亚纯函数与球面有理函数。} 亚纯函数在孤立极点赋值 $\infty$ 即等价于到 $\Chat$ 的不恒等于 $\infty$ 的全纯映射，在每个固定的连通区域上，全体亚纯函数构成域，满足恒等原理，且在每个紧子集上仅有有限个极点。若函数在所论连通域上不恒为零，紧子集上的零点也只有有限个。在紧球面 $\Chat$ 上，减去有限个有限极点主部与无穷远多项式主部后，余差是球面全纯有限复值函数，由最大模与交叠坐标图必为常数，故\textbf{$\Chat$ 上亚纯函数恰为有理函数}，进而\textbf{$\Aut(\Chat)=\PSL(2,\C)$}。在 $\C$ 上，由指定零点（第二 Cousin / Weierstrass）知任意亚纯函数为两整函数之商。
+\end{enumerate}
+\AddReviewBookmark{2. 一般留数定理与无穷远留数}
+\begin{courserecap}[2.\enspace 一般留数定理与无穷远留数]
+$\Res(f,a)=a_{-1}=\frac{1}{2\pi i}\int_{|z-a|=r}f\,dz$；$m$ 阶极点用 $\frac{g^{(m-1)}(a)}{(m-1)!}$（$g=(z-a)^m f$）。对满足域外总绕数 $N(w)=0$ 的多条闭曲线，围绕每个奇点添反向绕 $N(a_k)$ 周的小圆 $\widetilde\gamma_k$ 抵消删点绕数后用柯西定理，立得 $\frac{1}{2\pi i}\sum_j\int_{\gamma_j}f\,dz=\sum_k N(a_k)\Res(f,a_k)$。若 $f$ 在 $|z|>R$ 全纯，任取 $\rho>R$，无穷远留数 $\Res(f,\infty)=-\frac{1}{2\pi i}\int_{|z|=\rho}f\,dz=-c_{-1}=\Res(-w^{-2}f(1/w),0)$；有限个孤立奇点时总留数和为零。
+\end{courserecap}
+\begin{enumerate}[start=3]
+  \item \AddReviewBookmark{3. Dirichlet 积分的重建骨架}\textbf{Dirichlet 积分的重建骨架。} 取 $f(z)=e^{iz}/z$ 与缩进上半圆环（小半圆 $\gamma_r$ 顺时针、大半圆 $\gamma_R$ 逆时针）：两实段合成 $2i\int_r^R\frac{\sin x}{x}\,dx$；小弧拆 $1/z$ 得 $-i\pi$（余项有界故 $\to 0$）；大弧取模得 $2\int_0^{\pi/2}e^{-R\sin\theta}\,d\theta\le 2\varepsilon+\pi e^{-R\sin\varepsilon}$，先令 $R\to\infty$ 再令 $\varepsilon\downarrow 0$ 得大弧贡献为 $0$，最终得 $\int_0^\infty\frac{\sin x}{x}\,dx=\frac{\pi}{2}$。
+\end{enumerate}
+\begin{enumerate}[start=4]
+  \item \AddReviewBookmark{4. 辐角原理与带权形式}\textbf{辐角原理与带权形式。} 设 $f$ 在开集 $G$ 上亚纯（在各连通分支不恒为零），$g$ 在 $G$ 上全纯。在零/极点 $a$ 处写 $f=(z-a)^\nu h$（$h(a)\ne 0$，极点取 $\nu<0$），得 $g\frac{f'}{f}=\nu\frac{g}{z-a}+g\frac{h'}{h}$，留数恰为 $\nu g(a)$。当闭可求长曲线 $\gamma$ 避开零极点且域外绕数为零时，$\frac{1}{2\pi i}\int_\gamma g\frac{f'}{f}\,dz=\sum_k g(z_k)n(\gamma;z_k)-\sum_j g(p_j)n(\gamma;p_j)$；取 $g\equiv 1$ 恢复 $n(f\circ\gamma;0)=\frac{1}{2\pi i}\int_\gamma\frac{f'}{f}\,dz=Z_f-P_f$（正向 Jordan 曲线内部）。
+\end{enumerate}
+\AddReviewBookmark{5. Rouché 定理}
+\begin{courserecap}[5.\enspace Rouché 定理]
+对称型：设 $f,g$ 在有界 Jordan 区域闭包的某邻域内亚纯，且在正向可求长边界 $\Gamma$ 上没有零点或极点。若边界上处处有 $|f+g|<|f|+|g|$，迫使 $f/g$ 避开射线 $[0,\infty)$；由紧性留出余量，在 $\Gamma$ 邻域存在单值原函数 $L(f/g)$，由\textbf{原函数定理}（非内部柯西定理！）知 $\int_\Gamma(f'/f-g'/g)\,dz=0$，故 $Z_f-P_f=Z_g-P_g$。常用全纯形式：边界上 $|g|<|f|\Rightarrow Z_{f+g}=Z_f$，或 $|f-g|<|f|\Rightarrow Z_f=Z_g$。
+\end{courserecap}
+\begin{enumerate}[start=6]
+  \item \AddReviewBookmark{6. 重证局部重根分裂、开映射与 Hurwitz 定理}\textbf{重证局部重根分裂、开映射与 Hurwitz 定理。} 在 $f-w_0$ 的 $m$ 重根 $z_0$ 旁先取闭圆盘 $\overline B(z_0,\delta)$，使其去心部分不含 $f-w_0$ 与 $f'$ 的零点，令 $\rho=\min_{|z-z_0|=\delta}|f-w_0|>0$；对 $0<|w-w_0|<\rho$ 用 Rouché 比较 $f-w$ 与 $f-w_0$ 得圆内总重数为 $m$，新根都异于 $z_0$，故其上 $f'\ne 0$，恰有 $m$ 个相异单根，即推开映射。把单次扰动换成局部一致收敛的全纯函数列 $f_j\to f$，同法给出 Hurwitz 定理（在连通区域上，无零点全纯函数列的内闭一致极限要么无零点，要么恒为零）。
+\end{enumerate}
+}
+

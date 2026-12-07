@@ -1,0 +1,320 @@
+\chapter{拉弯界有域解边值\quad 乘缺标普适定嵌入}
+\ifreviewonly\else
+
+\begin{coursemotivation}
+话说上回已将平坦半空间上的有界延拓、复插值与差商半范数全数打通；本回作为五卷十二回之压轴，先以边界拉直与单位分解将全空间嵌入、Rellich 紧性与曲面迹搬入一般光滑有界域 $\Omega$，在现代弱解框架下彻底求解椭圆 Dirichlet 边值问题；继而跳出 $L^2$ 走向一般可积指数空间 $W^{k,p}$，以精妙的缺坐标乘积 Loomis--Whitney 不等式一举证出 Gagliardo--Nirenberg--Sobolev 临界嵌入，为偏微分方程初阶之旅画上圆满句点。
+\end{coursemotivation}
+
+\section{边界拉直、单位分解与光滑有界域上的 \texorpdfstring{$H^s(\Omega)$}{Hs(Omega)}}
+\label{sec:domain-transfer}
+
+设 $\Omega\subset\R^n$ 是有界光滑区域。按限制定义，每个 $f\in H^s(\Omega)$ 都自带全空间代表；但若面对一列有界函数时各自随手挑一个代表，所得全空间序列的范数或支撑可能完全失控。要把第九、十回的 Sobolev 嵌入、Rellich 紧性与边界迹定理原汁原味地搬进 $\Omega$，我们需要一台按统一规则运行的“组装机器”：把弯曲边界切成有限块、逐块拉平并用半空间算子延拓，最后用单位分解拼回全空间。
+
+\subsection{把边界片拉平，再把延拓拼回去}
+
+固定任意 $s\ge 0$。我们要构造有界线性延拓算子
+\[
+ E:H^s(\Omega)\longrightarrow H^s(\R^n),\qquad
+ (Ef)|_\Omega=f,\qquad \|Ef\|_{H^s(\R^n)}\le C_{\Omega,s}\|f\|_{H^s(\Omega)} .
+\]
+构造按四步推进：
+\begin{enumerate}[topsep=0.25em,itemsep=0.15em]
+  \item \textbf{有限覆盖与边界拉直。} 利用 $\partial\Omega$ 的紧致性，取有限个开球（或边界坐标邻域）$U_1,\dots,U_M$ 覆盖 $\partial\Omega$，在每个 $U_j$ 上配备光滑微分同胚 $\Psi_j:U_j\to V_j$，把 $U_j\cap\Omega$ 映为对称圆柱 $V_j\cap\R^n_+$、把 $U_j\cap\partial\Omega$ 映为 $V_j\cap\{y_n=0\}$（例如当边界写成 $x_n=b(x')$ 且域内在图像上方时，取 $\Psi_j(x',x_n)=(x',x_n-b(x'))$）。剩余未覆盖的内部紧集包入一个紧含于 $\Omega$ 的开集 $U_0\Subset\Omega$。
+  \item \textbf{从属的光滑单位分解。} 取光滑函数 $\phi_0,\phi_1,\dots,\phi_M$，满足 $\phi_j\in C_c^\infty(U_j)$ 且在 $\overline\Omega$ 的一个邻域上 $\sum_{j=0}^M\phi_j\equiv 1$。对每个 $j\ge 1$，再选一个留足余量的局部截断 $\eta_j\in C_c^\infty(U_j)$，使 $\eta_j\equiv 1$ 于 $\supp\phi_j$ 上。
+  \item \textbf{逐片拉平、半空间延拓并拉回。} 内部项 $\phi_0 f$ 的支撑远离边界，直接零延拓到全空间即得 $(\phi_0 f)_{\mathrm{zero}}$。对每块边界片 $j\ge 1$，把 $\phi_j f$ 经 $\Psi_j$ 送到上半空间，记 $g_j:=(\phi_j f)\circ\Psi_j^{-1}$（在 $V_j\cap\R^n_+$ 外补零）；在选定的整数阶 $k\ge s$ 下施用 §11.1 的半空间多尺度反射 $E_+=E_k$ 跨过 $\{y_n=0\}$（注意缩小支集使反射后仍在 $V_j$ 内，从而拉回 $(E_+ g_j)\circ\Psi_j$ 在 $\supp\eta_j\subset U_j$ 上良定义），再用 $\eta_j$ 截断并在 $U_j$ 外补零。
+  \item \textbf{拼合验证。} 将全部 $M+1$ 块相加，定义
+  \[
+    Ef:=(\phi_0 f)_{\mathrm{zero}}+\sum_{j=1}^M \eta_j\,\bigl[(E_+ g_j)\circ\Psi_j\bigr].
+  \]
+  在区域内部任意一点 $x\in\Omega$ 处，若 $x\in U_j\cap\Omega$ 则 $\Psi_j(x)\in\R^n_+$，故 $(E_+ g_j)(\Psi_j(x))=g_j(\Psi_j(x))=\phi_j(x)f(x)$；又因 $\eta_j\equiv 1$ 于 $\supp\phi_j$ 上，恒有 $\eta_j(x)\phi_j(x)f(x)=\phi_j(x)f(x)$（而在 $U_j$ 外两因子均为零）。因此 $(Ef)|_\Omega=\sum_{j=0}^M\phi_j f=f$。
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[x=0.85cm,y=0.85cm,>=Stealth,font=\small]
+ \begin{scope}
+   \clip (0,0) rectangle (3.6,2);
+   \fill[accentblue!10] (0,.70) .. controls (1.1,.22) and (2.3,1.32) .. (3.6,.80)
+                   -- (3.6,2) -- (0,2) -- cycle;
+   \draw[accentblue,thick] (0,.70) .. controls (1.1,.22) and (2.3,1.32) .. (3.6,.80);
+   \node at (1.7,1.55) {$U_j\cap\Omega$};
+   \node at (1.9,.25) {$x_n=b(x')$};
+ \end{scope}
+ \draw (0,0) rectangle (3.6,2);
+ \draw[->] (3.9,1) -- node[above] {$\Psi_j$} (5.05,1);
+ \begin{scope}[xshift=5.35cm]
+   \fill[accentblue!10] (0,.85) rectangle (3.6,2);
+   \draw[accentblue,thick] (0,.85)--(3.6,.85);
+   \draw (0,0) rectangle (3.6,2);
+   \node at (1.8,1.55) {$y_n>0$};
+   \node at (1.8,.37) {$y_n=0$};
+ \end{scope}
+\end{tikzpicture}
+\end{center}
+
+至于有界性估计，只需先对选定的整数阶 $k\ge s$ 与零阶 $L^2$ 核对每一块：在紧支撑 $\supp\phi_j$ 与 $\supp\eta_j$ 上，截断函数、坐标变换 $\Psi_j$ 及其逆 $\Psi_j^{-1}$ 的各阶导数均有界，且 Jacobi 行列式有正下界，于是乘积法则、链式法则与变量替换立知乘法与拉回算子在 $L^2$ 与 $H^k$ 上均有界；而同一个半空间算子 $E_k$ 同时在 $L^2$ 与 $H^k$ 上有界，有限个分片相加即得 $E$ 在 $L^2$ 与 $H^k$ 两端的有界性，再借 §11.3 的复插值一步覆盖全部中间实数阶 $0\le s\le k$。这套“局部拉平 + 欧氏估计 + 单位分解拼合”的流程，也正是现代几何分析在光滑流形上定义与研究 Sobolev 空间的通用范式。
+
+\section{有界域上的迹、紧嵌入与椭圆 Dirichlet 问题弱解}
+
+手握有界延拓算子 $E$ 之后，全空间的全部主力定理几乎瞬间落地到有界光滑区域 $\Omega$ 上。
+
+先看\textbf{连续嵌入}：若 $k\in\N$ 且 $s>n/2+k$，对任一 $f\in H^s(\Omega)$，其延拓 $Ef\in H^s(\R^n)$ 由第九回的 Sobolev 嵌入定理拥有 $C^k(\R^n)$ 代表，直接限制回 $\overline\Omega$ 即得 $C^k(\overline\Omega)$ 代表及范数估计 $\|f\|_{C^k(\overline\Omega)}\le C\|f\|_{H^s(\Omega)}$；同理，当 $s=n/2+k+\alpha$（$0<\alpha<1$）时，连续嵌入 $C^{k,\alpha}(\overline\Omega)$（端点 $\alpha=1$ 的双对数反例同样阻止直接换成 Lipschitz 空间）。
+
+再看\textbf{紧嵌入与曲面迹}：
+\begin{courseboard}
+\begin{theorem}[有界光滑域的紧嵌入与边界迹]\label{thm:domain-rellich-trace}
+设 $\Omega\subset\R^n$ 为有界光滑区域：
+\begin{enumerate}[topsep=0.2em,itemsep=0.15em]
+  \item \textbf{Rellich--Kondrachov 紧嵌入：} 若 $s>t\ge 0$，则 $H^s(\Omega)$ 中的每个有界序列 $(f_j)$ 皆含有在 $H^t(\Omega)$ 中强收敛的子列；采用限制商范数 $H^s_{\mathrm{res}}(\Omega)$ 时，这一紧性对任意实数 $t<s$（包括负阶）均成立。
+  \item \textbf{光滑边界迹定理：} 若 $s>1/2$，定义在 $C^\infty(\overline\Omega)$ 上的边界限制算子 $f\mapsto f|_{\partial\Omega}$ 唯一连续延拓为有界线性算子
+  \[
+    \gamma:H^s(\Omega)\longrightarrow H^{s-1/2}(\partial\Omega),
+    \qquad
+    \|\gamma f\|_{H^{s-1/2}(\partial\Omega)}\le C_{\Omega,s}\|f\|_{H^s(\Omega)} .
+  \]
+\end{enumerate}
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+\textbf{紧嵌入的证明。} 先取一个固定的紧支光滑截断 $\chi\in C_c^\infty(\R^n)$，使它在 $\overline\Omega$ 的某个开邻域上恒等于 $1$。对 $s>t\ge 0$ 中的有界列 $(f_j)\subset H^s(\Omega)$，先用有界延拓送往全空间，再乘上截断得 $F_j:=\chi(E f_j)$。根据第十回的 Peetre 光滑乘子有界性，序列 $(F_j)$ 在 $H^s(\R^n)$ 中一致有界，且所有项的支撑统统装进同一个紧集 $K:=\supp\chi$ 中！直接调用定理 \ref{thm:rellich-compact}（共同紧支撑 Rellich 紧嵌入），抽出在 $H^t(\R^n)$ 中强收敛的子列 $(F_{j_m})$，再把极限限制回 $\Omega$，便因 $F_{j_m}|_\Omega=f_{j_m}$ 得到在 $H^t(\Omega)$ 中的强收敛子列。
+
+若采用限制空间 $H^s_{\mathrm{res}}(\Omega)$（允许任意实数 $t<s$），甚至无须构造负阶反射公式：直接按下确界定义，对每个 $j$ 挑选全空间代表 $\widetilde F_j\in H^s(\R^n)$ 使 $\widetilde F_j|_\Omega=f_j$ 且 $\|\widetilde F_j\|_{H^s(\R^n)}\le\|f_j\|_{\mathrm{res}}+1/j$，再令 $F_j:=\chi\widetilde F_j$。由于 $\chi\equiv 1$ 于 $\overline\Omega$ 的开邻域上，仍有 $F_j|_\Omega=f_j$（即便 $s<0$ 也不触发分布导数边界项），随后原样套用共同紧支撑 Rellich 定理即可。请留意，定理中的\textbf{有界性}假设绝不可省——单凭 $(f_j)\subset H^s(\Omega)$，连序列 $j f_0$（$f_0\ne 0$）都不存在任何收敛子列。
+
+\textbf{曲面迹的证明。} 边界空间 $H^{s-1/2}(\partial\Omega)$ 正是借前面同一套有限边界图册 $\{(U_j,\Psi_j)\}_{j=1}^M$ 与单位分解 $\{\phi_j\}_{j=1}^M$ 定义的：对 $g\in C^\infty(\partial\Omega)$，规定
+\[
+  \|g\|_{H^{s-1/2}(\partial\Omega)}^2
+  :=\sum_{j=1}^M \bigl\|(\phi_j g)\circ\Psi_j^{-1}(\cdot,0)\bigr\|_{H^{s-1/2}(\R^{n-1})}^2
+\]
+（更换光滑图册与单位分解给出等价范数）。对 $f\in C^\infty(\overline\Omega)$，将每个局部片 $(\phi_j f)\circ\Psi_j^{-1}$ 经半空间延拓到 $H^s(\R^n)$ 后，在超平面 $\{y_n=0\}$ 上应用第十回的超平面迹定理 \ref{thm:trace}，即得
+\[
+  \bigl\|(\phi_j f)\circ\Psi_j^{-1}(\cdot,0)\bigr\|_{H^{s-1/2}(\R^{n-1})}
+  \le C\bigl\|E_+\bigl((\phi_j f)\circ\Psi_j^{-1}\bigr)\bigr\|_{H^s(\R^n)}
+  \le C'\|f\|_{H^s(\Omega)}.
+\]
+对有限个边界片求和并凭稠密性连续延拓，即得有界迹算子 $\gamma$。可见，跨过光滑坐标拉直不会额外损失正则阶数，全部的半阶损失纯粹来自从 $n$ 维区域压缩到 $(n-1)$ 维超曲面。
+\end{proof}
+
+\begin{classroomqa}[能用同一条子列，同时对一切较低阶数 $t<s$ 强收敛吗？]
+从定理的字面陈述看，似乎是“先固定一个 $t<s$，再据此抽取一条子列”，让人不禁发问：能否交换量词次序，找到\textbf{同一条}子列，使其对\emph{所有}严格低于 $s$ 的阶数 $t<s$ 全部强收敛？答案是肯定的！除了第十回紧嵌入证明中的频域方法外，还可以用一个纯抽象、适用于任何有界域的\textbf{对角线论证}：
+
+固定任一 $t_0<s$ 后，由连续嵌入 $H^{t_0}(\Omega)\hookrightarrow H^t(\Omega)$，在 $H^{t_0}$ 中收敛自动蕴含在一切更低阶 $t\le t_0$ 中收敛。要让阶数一路逼近 $s$，只需取一列严格递增趋于 $s$ 的阶数 $t_m:=s-1/m$（$m=1,2,\dots$）：先从原序列中抽出在 $H^{t_1}(\Omega)$ 收敛的子列 $(f_{j^{(1)}_k})$，再从中抽出在 $H^{t_2}(\Omega)$ 收敛的子列 $(f_{j^{(2)}_k})$，如此逐层嵌套；各层极限在最低层 $H^{t_1}(\Omega)$（乃至分布意义）下必然重合为同一个元素 $f$。取对角子列 $f_{j^{(m)}_m}$，对任意给定的 $t<s$，总存在某个 $m_0$ 使 $t\le t_{m_0}$，而对角列的尾部（$m\ge m_0$）完全落在第 $m_0$ 层子列中，因而在 $H^{t_{m_0}}(\Omega)$ 从而在 $H^t(\Omega)$ 中强收敛到 $f$。
+\end{classroomqa}
+
+至此，我们也能更透彻地理解 §11.2 为何要把零边界空间 $H_0^s(\Omega)$ 单独请出来：求解有界光滑域上的零 Dirichlet 边值问题 $-\Delta u=g$（$u|_{\partial\Omega}=0$）时，弱形式 $\int_\Omega\nabla u\cdot\nabla\varphi\,dx=\langle g,\varphi\rangle$ 正是以 $H_0^1(\Omega)$（由迹定理等价于 $\{u\in H^1(\Omega):\gamma u=0\}$）作为试探与检验空间，因而右端外力项 $g$ 最自然的家园恰好是对偶空间 $H^{-1}(\Omega)=(H_0^1(\Omega))^*$。下面的精选例题把第八至十二回的弱导数、Poincaré 不等式、边界迹与右逆全部串联起来，一口气完成一般有界光滑域上椭圆 Dirichlet 问题的弱适定性证明。
+
+\begin{supplement}[精选例题：用 Poincaré 不等式、迹右逆与 Riesz 表示定理求解椭圆 Dirichlet 问题]
+设 $\Omega\subset\R^n$ 是有界光滑区域。给定右端分布 $g\in H^{-1}(\Omega)=(H_0^1(\Omega))^*$ 与边界数据 $h\in H^{1/2}(\partial\Omega)$，求 $u\in H^1(\Omega)$ 满足弱形式 Dirichlet 边值问题
+\[
+  \int_\Omega\nabla u\cdot\nabla\varphi\,dx=\langle g,\varphi\rangle
+  \quad\text{对一切 }\varphi\in H_0^1(\Omega),
+  \qquad
+  \gamma u = h .
+\]
+证明该问题存在唯一弱解 $u\in H^1(\Omega)$，且满足连续依赖估计 $\|u\|_{H^1(\Omega)}\le C_\Omega'\bigl(\|g\|_{H^{-1}(\Omega)}+\|h\|_{H^{1/2}(\partial\Omega)}\bigr)$。
+
+\medskip\noindent\textbf{证}\quad \textbf{第一步：先解决零边值情形（$h=0$）。} 在 Hilbert 空间 $H_0^1(\Omega)$ 上引入 Dirichlet 内积 $(u,v)_D:=\int_\Omega\nabla u\cdot\nabla v\,dx$。回顾第十回借 Rellich 紧嵌入证得的 \textbf{Poincaré 不等式} $\|u\|_{L^2(\Omega)}\le C_\Omega\|\nabla u\|_{L^2(\Omega)}$（$u\in H_0^1(\Omega)$），我们立刻有双边等价估计
+\[
+  \|\nabla u\|_{L^2(\Omega)}
+  \le \|u\|_{H^1(\Omega)}
+  \le \sqrt{1+C_\Omega^2}\,\|\nabla u\|_{L^2(\Omega)}.
+\]
+因此 $(\cdot,\cdot)_D$ 是 $H_0^1(\Omega)$ 上与原范数等价的完备内积！既然 $g\in H^{-1}(\Omega)$ 在该内积下仍是连续线性泛函，Hilbert 空间的 \textbf{Riesz 表示定理}立刻给出\textbf{唯一}元素 $v\in H_0^1(\Omega)$ 使 $(v,\varphi)_D=\langle g,\varphi\rangle$ 对一切 $\varphi\in H_0^1(\Omega)$ 成立，并满足
+\[
+  \|\nabla v\|_{L^2(\Omega)}
+  =\sup_{\|\nabla\varphi\|_2\le 1}\bigl|\langle g,\varphi\rangle\bigr|
+  \le \sqrt{1+C_\Omega^2}\,\|g\|_{H^{-1}(\Omega)},
+  \qquad
+  \|v\|_{H^1(\Omega)}\le (1+C_\Omega^2)\|g\|_{H^{-1}(\Omega)}.
+\]
+
+\textbf{第二步：用迹的有界右逆提升非齐次边值。} 把第十回命题 \ref{prop:trace-surjective} 的超平面迹右逆沿本回同一套有限边界图册与单位分解拼合，即得曲面迹算子 $\gamma:H^1(\Omega)\to H^{1/2}(\partial\Omega)$ 的有界右逆：存在 $w\in H^1(\Omega)$ 满足 $\gamma w=h$ 且 $\|w\|_{H^1(\Omega)}\le C_1\|h\|_{H^{1/2}(\partial\Omega)}$。令未知量分解为 $u=v+w$（其中 $v\in H_0^1(\Omega)$ 保证 $\gamma u=\gamma v+\gamma w=h$），弱方程改写为
+\[
+  \int_\Omega\nabla v\cdot\nabla\varphi\,dx
+  =\langle g,\varphi\rangle-\int_\Omega\nabla w\cdot\nabla\varphi\,dx
+  =:\langle\widetilde g,\varphi\rangle
+  \qquad (\varphi\in H_0^1(\Omega)).
+\]
+由 Cauchy--Schwarz 不等式 $\bigl|\int_\Omega\nabla w\cdot\nabla\varphi\bigr|\le\|\nabla w\|_2\|\varphi\|_{H^1(\Omega)}$，知修正右端 $\widetilde g\in H^{-1}(\Omega)$ 且 $\|\widetilde g\|_{H^{-1}}\le\|g\|_{H^{-1}}+\|w\|_{H^1}$。调用第一步得到唯一的 $v\in H_0^1(\Omega)$，从而 $u=v+w$ 是所求弱解且满足
+\[
+  \|u\|_{H^1(\Omega)}\le \|v\|_{H^1(\Omega)}+\|w\|_{H^1(\Omega)}
+  \le C_\Omega'\bigl(\|g\|_{H^{-1}(\Omega)}+\|h\|_{H^{1/2}(\partial\Omega)}\bigr).
+\]
+若 $u_1,u_2\in H^1(\Omega)$ 均为弱解，则差 $z:=u_1-u_2$ 满足 $\gamma z=0$（即 $z\in H_0^1(\Omega)$）且 $\int_\Omega\nabla z\cdot\nabla\varphi\,dx=0$；取 $\varphi=z$ 得 $\|\nabla z\|_2=0$，再由 Poincaré 不等式知 $z=0$，唯一性（及与提升 $w$ 选法的无关性）随之确立。这也把第一回的 Hadamard 适定性与第二、三回的调和边值问题，在一般有界光滑区域上以现代函数空间语言圆满收束！
+\end{supplement}
+
+\section{一般可积指数空间 \texorpdfstring{$W^{k,p}$}{Wkp} 的稠密性与 \texorpdfstring{$p=\infty$}{p=infty} 反例}
+
+前面整套 $H^s$ 理论的优雅，很大程度上归功于 Hilbert 空间结构与 Plancherel 等距——它把“求几阶导数”和“用 $L^2$ 积分衡量大小”牢牢绑在了一起。然而，处理非线性偏微分方程时，$L^2$ 往往不够用（例如两个 $L^2$ 函数的乘积只落在 $L^1$ 中，而拟线性方程更常需要在 $L^p$ 尺度下控制梯度）。保持分布弱导数的核心思想，仅仅把积分指数 $2$ 放宽为一般的 $p\in[1,\infty]$，我们便迈入物理空间 Sobolev 空间的广阔天地。
+
+\begin{courseboard}
+\begin{definition}[一般可积指数的整数阶 Sobolev 空间]
+设 $k\in\N$ 为非负整数，$1\le p\le\infty$，$\Omega\subset\R^n$ 为开集。定义
+\begin{align*}
+ W^{k,p}(\Omega)&:=
+   \bigl\{f\in L^p(\Omega) : D^\alpha f\in L^p(\Omega)
+          \text{ 对一切 }|\alpha|\le k\bigr\},\\
+ \|f\|_{W^{k,p}(\Omega)}&:=\sum_{|\alpha|\le k}\|D^\alpha f\|_{L^p(\Omega)} .
+\end{align*}
+其中所有偏导数 $D^\alpha f$ 均取分布弱导数意义（等价地，对 $1\le p<\infty$ 亦常取 $\bigl(\sum_{|\alpha|\le k}\|D^\alpha f\|_{L^p}^p\bigr)^{1/p}$，对 $p=\infty$ 取 $\max_{|\alpha|\le k}\|D^\alpha f\|_{L^\infty}$）。特别地，$W^{0,p}(\Omega)=L^p(\Omega)$；在光滑域上 $W^{k,2}(\Omega)=H^k(\Omega)$ 且范数等价。
+\end{definition}
+\end{courseboard}
+
+如果还希望在一般指数 $p$ 下容纳任意实数阶 $s\in\R$，全空间上可以仿照第八回引入\textbf{Bessel 势空间}（Bessel potential space）：记频率乘子算子 $\Lambda_s f:=\mathcal F^{-1}\bigl(\langle\xi\rangle^s\widehat f\bigr)$（在缓增分布 $\Schw'(\R^n)$ 意义下理解），定义
+\[
+ H^{s,p}(\R^n):=\bigl\{f\in\Schw'(\R^n) : \Lambda_s f\in L^p(\R^n)\bigr\},
+ \qquad
+ \|f\|_{H^{s,p}(\R^n)}:=\|\Lambda_s f\|_{L^p(\R^n)}.
+\]
+请特别留意这里与 $p=2$ 的根本区别：在乘上频率权 $\langle\xi\rangle^s$ 之后，\textbf{必须先作傅里叶逆变换回到物理空间，再取 $L^p$ 范数}！只有在 $p=2$ 时，Plancherel 定理才允许我们省去逆变换而直接在频域积分。对 $1<p<\infty$ 与非负整数 $k\in\N$，调和分析中的 Calderón--Zygmund / Mihlin 乘子理论证明 $H^{k,p}(\R^n)=W^{k,p}(\R^n)$ 且范数等价（因而不少文献也将势空间记作 $W^{s,p}$）；但务必警醒两点：第一，当 $p\ne 2$ 且 $s$ 非整数时，Fourier 乘子定义的 Bessel 势空间 $H^{s,p}$ 与物理空间 $L^p$ 差商定义的 Slobodeckij 空间 $W^{s,p}$ 并不相同；第二，在端点 $p=1$ 与 $p=\infty$ 处，即便对整数阶 $k\ge 1$，上述乘子等价性也会失效。在区域 $\Omega$ 上，势空间同样可以通过对 $\ker R_\Omega$ 取商并取全空间延拓的下确界来定义。
+
+\subsection{紧支光滑函数何时在 \texorpdfstring{$W^{k,p}(\R^n)$}{整数阶 Sobolev 空间} 中稠密？}
+
+把第八回的“先截断、再磨光”两步逼近从 $p=2$ 搬到一般可积指数，可以完整保留下来——只要避开 $p=\infty$ 这一临界端点！
+
+\begin{proposition}[紧支光滑函数在一般整数阶空间中的稠密性]
+对任意 $k\in\N$ 与 $1\le p<\infty$，紧支光滑函数类 $C_c^\infty(\R^n)$ 在 $W^{k,p}(\R^n)$ 中稠密。
+\end{proposition}
+
+\begin{proof}
+任给 $f\in W^{k,p}(\R^n)$ 与 $\varepsilon>0$。第一步，取 $\chi\in C_c^\infty(\R^n)$ 满足在单位球上恒等于 $1$，令 $\chi_R(x):=\chi(x/R)$。对任意 $|\alpha|\le k$ 展开 Leibniz 公式：
+\[
+  D^\alpha(\chi_R f-f)
+  =(\chi_R-1)D^\alpha f
+  +\sum_{\beta<\alpha}\binom{\alpha}{\beta}R^{-|\alpha-\beta|}(D^{\alpha-\beta}\chi)(x/R)\,D^\beta f.
+\]
+因为 $p<\infty$，第一项由 $|(\chi_R-1)D^\alpha f|^p\le(1+\|\chi\|_\infty)^p|D^\alpha f|^p\in L^1(\R^n)$ 与控制收敛定理知其 $L^p$ 范数趋于零；求和号中每项均带有至少一个因子 $R^{-1}$ 乘以有界 $L^p$ 范数，故同样趋于零。选定充分大的 $R$，使 $\|\chi_R f-f\|_{W^{k,p}}<\varepsilon/2$。
+
+第二步，固定上述 $R$，取紧支光滑近似单位 $\rho_\delta(x)=\delta^{-n}\rho(x/\delta)$，令 $v_\delta:=\rho_\delta*(\chi_R f)\in C_c^\infty(\R^n)$。由于弱导数与卷积可交换，$D^\alpha v_\delta=\rho_\delta*D^\alpha(\chi_R f)$，再由 $1\le p<\infty$ 时近似单位在 $L^p(\R^n)$ 中的强收敛性，取充分小的 $\delta>0$ 使 $\|v_\delta-\chi_R f\|_{W^{k,p}}<\varepsilon/2$，两步相加即证。
+\end{proof}
+
+为什么必须排除 $p=\infty$？这里同时存在两重不可逾越的障碍：其一，在远处截断环节，常函数 $1\in W^{k,\infty}(\R^n)$ 与任何紧支函数在支撑之外都精确相差 $1$，故其 $L^\infty$ 距离恒不少于 $1$；其二，即便把视野缩到有界区间上，光滑函数列的一致极限必定连续，而 $W^{1,\infty}$ 包含带尖角的函数（如 $|x|$ 的弱导数为不连续的符号函数 $\operatorname{sgn}(x)$），它在 $L^\infty$ 范数下绝不可能被连续函数逼近！
+
+\section{Loomis--Whitney 不等式与 Gagliardo--Nirenberg--Sobolev 嵌入}
+
+抛开傅里叶变换之后，怎样纯粹在物理空间里从一阶导数 $D u\in L^p(\R^n)$ 推出函数自身具有更高的可积指数 $u\in L^{p^*}(\R^n)$？直觉上，沿着第 $j$ 条坐标直线积分偏导数 $|\partial_j u|$，就会把第 $j$ 个坐标“积掉”，留下一个只依赖于其余 $n-1$ 个坐标的控制函数！把 $n$ 个坐标方向各自得到的控制函数乘在一起，要想重新压出全空间的 $n$ 重积分，就需要一条精妙的组合分析不等式——它正是下面专门利用“每个因子恰好缺一个坐标”的 \textbf{Loomis--Whitney 不等式}。
+
+记缺去第 $j$ 个坐标的 $(n-1)$ 维向量为 $x_{\widehat j}:=(x_1,\dots,x_{j-1},x_{j+1},\dots,x_n)\in\R^{n-1}$。
+
+\begin{courseboard}
+\begin{lemma}[Loomis--Whitney 不等式的函数形式]\label{lem:loomis-whitney}
+设维数 $n\ge 2$，函数 $f_j\in L^{n-1}(\R^{n-1})$（$j=1,\dots,n$）。则
+\[
+ \int_{\R^n}\prod_{j=1}^n \bigl|f_j(x_{\widehat j})\bigr|\,dx
+       \le \prod_{j=1}^n\|f_j\|_{L^{n-1}(\R^{n-1})}.
+\]
+\end{lemma}
+\end{courseboard}
+
+先看最简单的二维情形 $n=2$：此时 $x_{\widehat 1}=x_2$、$x_{\widehat 2}=x_1$，由 Tonelli 定理直接分离变量，左边
+\[
+  \iint_{\R^2}|f_1(x_2)|\,|f_2(x_1)|\,dx_1\,dx_2
+  =\|f_1\|_{L^1(\R)}\|f_2\|_{L^1(\R)}
+\]
+精确取等。这一观察自然启发我们\textbf{按维数 $n$ 作数学归纳}：从 $n-1$ 维升到 $n$ 维（$n\ge 3$）时，先把 $x=(x',x_n)\in\R^{n-1}\times\R$ 拆开，固定 $x'$ 对最后一个坐标 $x_n$ 积分。此时最后一个因子 $f_n(x')$ 恰好不含 $x_n$，可以直接提出内层积分号；剩下的恰好是 $n-1$ 个依赖 $x_n$ 的因子 $\prod_{j=1}^{n-1}|f_j(x'_{\widehat j},x_n)|$。对这 $n-1$ 个因子施以指数全取 $n-1$ 的广义 Hölder 不等式（$\sum_{j=1}^{n-1}\frac{1}{n-1}=1$），立刻得到
+\[
+ \int_\R\prod_{j=1}^{n-1}\bigl|f_j(x'_{\widehat j},x_n)\bigr|\,dx_n
+   \le \prod_{j=1}^{n-1}g_j(x'_{\widehat j}),\qquad
+ g_j(x'_{\widehat j}):=
+   \left(\int_\R \bigl|f_j(x'_{\widehat j},x_n)\bigr|^{n-1}\,dx_n\right)^{\frac{1}{n-1}}.
+\]
+妙极了——积掉 $x_n$ 之后，新生成的 $n-1$ 个函数 $g_1,\dots,g_{n-1}$ 恰好又是 $\R^{n-1}$ 上各自缺去一个坐标的函数！接下来只需先把刚才提出来的 $f_n(x')$ 用一次 Hölder 分离，剩下的乘积正好精准落入 $(n-1)$ 维的归纳假设。
+
+\begin{supplement}[完成 Loomis--Whitney 引理的维数归纳步]
+设 $n\ge 3$ 且引理对 $n-1$ 维已成立。令 $q:=\frac{n-1}{n-2}$，它恰是 $n-1$ 的共轭指数（$\frac{1}{n-1}+\frac{1}{q}=1$）。对 $x'\in\R^{n-1}$ 积分并应用这对共轭指数的 Hölder 不等式：
+\[
+ \int_{\R^{n-1}}|f_n(x')|\prod_{j=1}^{n-1}g_j(x'_{\widehat j})\,dx'
+ \le \|f_n\|_{L^{n-1}(\R^{n-1})}
+     \left(\int_{\R^{n-1}}\prod_{j=1}^{n-1}g_j(x'_{\widehat j})^q\,dx'\right)^{1/q}.
+\]
+对右端积分中的 $n-1$ 个缺坐标函数 $h_j:=g_j^q$ 调用 $(n-1)$ 维归纳假设（所需可积指数为 $n-2$）。令人赞叹的指数匹配在此发生：$q(n-2)=\frac{n-1}{n-2}\cdot(n-2)=n-1$，正好还原出 $g_j$ 定义里的 $(n-1)$ 次幂！于是
+\begin{align*}
+ \left(\int_{\R^{n-1}}\prod_{j=1}^{n-1}g_j(x'_{\widehat j})^q\,dx'\right)^{1/q}
+ &\le \prod_{j=1}^{n-1}\|g_j^q\|_{L^{n-2}(\R^{n-2})}^{1/q}
+  = \prod_{j=1}^{n-1}\|g_j\|_{L^{n-1}(\R^{n-2})} \\
+ &= \prod_{j=1}^{n-1}\left(\int_{\R^{n-2}}\!\!\int_\R |f_j(x'_{\widehat j},x_n)|^{n-1}\,dx_n\,dx'_{\widehat j}\right)^{\frac{1}{n-1}} \\
+ &= \prod_{j=1}^{n-1}\|f_j\|_{L^{n-1}(\R^{n-1})}.
+\end{align*}
+再与前面提出来的 $\|f_n\|_{L^{n-1}(\R^{n-1})}$ 相乘，即从 $n-1$ 维完满推得 $n$ 维！
+\end{supplement}
+
+\begin{supplement}[精选例题：从几何投影界到 Gagliardo--Nirenberg--Sobolev 嵌入不等式]
+Loomis--Whitney 引理不仅本身极富几何美感，更是一步推出物理空间经典 Sobolev 嵌入（\textbf{Gagliardo--Nirenberg--Sobolev 不等式}）的核心引擎：
+
+\textbf{（1）几何投影体积不等式。} 先设 $E\subset\R^n$ 为紧集，因而每个坐标投影也是紧集。记 $\pi_j(E)\subset\R^{n-1}$ 为 $E$ 在第 $j$ 个坐标超平面 $\{x_j=0\}$ 上的正交投影。由于 $\ind_E(x)\le\prod_{j=1}^n\ind_{\pi_j(E)}(x_{\widehat j})$，直接对 $f_j=\ind_{\pi_j(E)}$ 套用引理 \ref{lem:loomis-whitney} 立得
+\[
+  |E|\le\prod_{j=1}^n |\pi_j(E)|^{\frac{1}{n-1}}
+  \quad\Longleftrightarrow\quad
+  |E|^{n-1}\le\prod_{j=1}^n |\pi_j(E)|.
+\]
+对任意 Lebesgue 可测集 $E$，其投影未必可测。对紧集 $K\subset E$ 使用上式，再用 $|\pi_j(K)|\le |\pi_j(E)|^*$ 与 Lebesgue 测度的内正则性，即得相同估计，右端各投影取外测度。当投影均可测时可直接使用它们的测度。例如三维紧立体的体积平方不超过它在三个坐标平面上投影面积的乘积。
+
+\textbf{（2）端点 $p=1$ 的一阶 Sobolev 嵌入。} 设 $u\in C_c^\infty(\R^n)$（$n\ge 2$）。固定 $x_{\widehat j}$，沿第 $j$ 条坐标直线应用微积分基本定理：
+\[
+ |u(x)|=\left|\int_{-\infty}^{x_j}\partial_j u(x_1,\dots,t,\dots,x_n)\,dt\right|
+       \le\int_\R |\partial_j u(x_1,\dots,t,\dots,x_n)|\,dt
+       =: A_j(x_{\widehat j}).
+\]
+将 $n$ 个方向的估计相乘得 $|u(x)|^n\le\prod_{j=1}^n A_j(x_{\widehat j})$，两边同取 $\frac{1}{n-1}$ 次幂，令 $f_j:=A_j^{1/(n-1)}$ 代入引理 \ref{lem:loomis-whitney}，立即收获
+\[
+  \int_{\R^n}|u(x)|^{\frac{n}{n-1}}\,dx
+  \le \prod_{j=1}^n\|A_j^{1/(n-1)}\|_{L^{n-1}(\R^{n-1})}
+  = \left(\prod_{j=1}^n\|\partial_j u\|_{L^1(\R^n)}\right)^{\frac{1}{n-1}}.
+\]
+两边再取 $\frac{n-1}{n}$ 次幂并由算术--几何平均不等式，便得端点估计：
+\[
+ \|u\|_{L^{\frac{n}{n-1}}(\R^n)}
+ \le \left(\prod_{j=1}^n\|\partial_j u\|_{L^1(\R^n)}\right)^{\frac{1}{n}}
+ \le \frac{1}{n}\sum_{j=1}^n\|\partial_j u\|_{L^1(\R^n)}
+ \qquad (u\in C_c^\infty(\R^n)).
+\]
+
+\textbf{（3）推广至一般 $1\le p<n$、传至全体 $W^{1,p}(\R^n)$ 与伸缩检验。} 给定 $1<p<n$，定义 \textbf{Sobolev 共轭指数} $p^*:=\frac{np}{n-p}$（满足 $\frac{1}{p^*}=\frac{1}{p}-\frac{1}{n}$），并令 $\gamma:=\frac{p(n-1)}{n-p}$。因为 $p>1$ 等价于 $p(n-1)>n-p$，故严格有 $\gamma>1$，从而标量函数 $t\mapsto |t|^\gamma$ 属于 $C^1(\R)$（导数为 $\gamma|t|^{\gamma-2}t$，在零点为零），复合函数 $|u|^\gamma$ 落在 $C_c^1(\R^n)$ 中，步骤（2）的微积分基本定理照常适用！由链式法则 $|\partial_j(|u|^\gamma)|\le\gamma|u|^{\gamma-1}|\partial_j u|$，再对右端应用共轭指数 $(p,p')$ 的 Hölder 不等式（注意 $(\gamma-1)p'=\frac{p(n-1)-(n-p)}{n-p}\cdot\frac{p}{p-1}=\frac{np}{n-p}=p^*$ 且 $\gamma\frac{n}{n-1}=p^*$）：
+\[
+  \left(\int_{\R^n}|u|^{p^*}\,dx\right)^{\frac{n-1}{n}}
+  \le \frac{\gamma}{n}\sum_{j=1}^n\int_{\R^n}|u|^{\gamma-1}|\partial_j u|\,dx
+  \le \frac{\gamma}{n}\left(\int_{\R^n}|u|^{p^*}\,dx\right)^{\frac{p-1}{p}}\sum_{j=1}^n\|\partial_j u\|_{L^p(\R^n)}.
+\]
+消去左侧与右侧公共的 $\|u\|_{L^{p^*}}$ 幂次（$\frac{n-1}{n}-\frac{p-1}{p}=\frac{n-p}{np}=\frac{1}{p^*}$），先对所有 $u\in C_c^\infty(\R^n)$ 得到著名的 \textbf{Gagliardo--Nirenberg--Sobolev 不等式}：
+\[
+  \|u\|_{L^{p^*}(\R^n)}\le C_{n,p}\|\nabla u\|_{L^p(\R^n)}
+  \qquad \Bigl(1\le p<n,\quad p^*=\frac{np}{n-p}\Bigr).
+\]
+再借上一小节刚刚证得的稠密性：对任意 $u\in W^{1,p}(\R^n)$（$1\le p<n$），取 $u_m\in C_c^\infty(\R^n)$ 在 $W^{1,p}(\R^n)$ 中收敛到 $u$，由上述估计知 $(u_m)$ 是 $L^{p^*}(\R^n)$ 中的 Cauchy 列，结合子列几乎处处收敛到 $u$，立知 $u\in L^{p^*}(\R^n)$ 且同一不等式对全体 $W^{1,p}(\R^n)$ 成立。（最后作一次\textbf{量纲伸缩检验}：将 $u_\lambda(x):=u(\lambda x)$ 代入 $\|u_\lambda\|_{L^q}\le C\|\nabla u_\lambda\|_{L^p}$，左端伸缩为 $\lambda^{-n/q}\|u\|_{L^q}$，右端伸缩为 $\lambda^{1-n/p}\|\nabla u\|_{L^p}$；要使不等式对一切 $\lambda>0$ 一致成立，必须有 $-\frac{n}{q}=1-\frac{n}{p}$，即 $q=p^*$，可见 $p^*$ 是尺度变换唯一允许的精确指数。）
+\end{supplement}
+
+把这一结果与第九回的 $H^s(\R^n)$ 嵌入对照，全空间一阶 Sobolev 空间 $W^{1,p}(\R^n)$ 按可积指数 $p$ 与空间维数 $n$ 的大小关系，在 $n\ge 2$ 时分成三个层次：
+\begin{itemize}[topsep=0.2em,itemsep=0.12em]
+  \item \textbf{次临界 $1\le p<n$：} 导数的 $L^p$ 控制换来更高的积分指数 $W^{1,p}(\R^n)\hookrightarrow L^{p^*}(\R^n)$（$p^*=\frac{np}{n-p}$），尚不足以保证连续性；
+  \item \textbf{临界 $p=n$：} 恰好落在分水岭上（类似第九回的 $H^{n/2}(\R^n)$），虽嵌入一切有限指数 $L^q_{\mathrm{loc}}$（$q<\infty$），但仍不能嵌入 $L^\infty$（例如 $n\ge 2$ 时原点附近带截断的对数奇性 $\log\log(e/|x|)\in W^{1,n}$ 却无界）；
+  \item \textbf{超临界 $p>n$：} 导数的强可积性直接换来逐点连续性与 Hölder 正则性（\textbf{Morrey 不等式}：$W^{1,p}(\R^n)\hookrightarrow C^{0,1-n/p}(\R^n)$，正与第九回 $s>n/2$ 时的 $H^s\hookrightarrow C^{0,\alpha}$ 遥相呼应）。
+\end{itemize}
+一维的临界情形 $n=p=1$ 另有结论。对 $u\in C_c^\infty(\R)$，沿直线积分即得 $|u(x)|\le\int_\R|u'|$。由 $W^{1,1}$ 稠密逼近，光滑逼近列一致收敛到 $u$ 的连续代表，故 $\|u\|_\infty\le\|u'\|_1$。
+
+至此，五卷十二回偏微分方程长卷圆满收官：自一阶特征输运起笔，纵览调和、热传导与波动三大经典模型，终以全空间与有界域上的 Sobolev 理论与 $W^{1,p}$ 临界嵌入打通现代偏微分方程之门。
+
+\begin{furtherreading}
+L.\ C.\ Evans，\textit{Partial Differential Equations}（第 2 版，2010），第 5 章 §5.6.1（印刷第 276 页起）沿坐标方向积分并借助上述归纳法建立 Gagliardo--Nirenberg--Sobolev 不等式；第 5 章 §§5.3--5.5 系统展开有界域上的光滑逼近、延拓与迹理论。可与第九、十回全空间 $H^s$ 嵌入的傅里叶证明对读，细细体会频域乘子与物理空间积分这两条路线各自如何读出临界指数。
+\end{furtherreading}
+
+\fi
+
+\BookReview{
+\ReviewSection{边界拉直、区域紧嵌入、曲面迹与 Dirichlet 弱解}
+在有界光滑区域 $\Omega$ 上，取有限边界球覆盖 $\partial\Omega$、坐标变换 $\Psi_j(x',x_n)=(x',x_n-b(x'))$（保体积）拉平边界、外加内部开集 $U_0\Subset\Omega$ 及单位分解 $\{\phi_j\}$，用 $Ef=(\phi_0 f)_{\mathrm{zero}}+\sum_{j=1}^M\eta_j[(E_+ g_j)\circ\Psi_j]$（$\eta_j\equiv 1$ 于 $\supp\phi_j$）拼出 $H^s(\Omega)\to H^s(\R^n)$ 有界延拓（整数阶直接估计，分数阶由复插值）。
+
+\begin{itemize}[topsep=0.15em,itemsep=0.1em]
+\item \textbf{区域嵌入、紧性与迹：} 先延拓再乘 $\overline\Omega$ 邻域恒为 $1$ 的固定截断 $\chi\in C_c^\infty(\R^n)$，借第十回 Rellich 定理立得 $H^s(\Omega)\hookrightarrow\hookrightarrow H^t(\Omega)$（$s>t\ge 0$；商范数对任意实数 $t<s$ 成立）；取 $t_m=s-1/m$ 嵌套抽子列并取对角线，得\emph{同一条}子列对一切 $t<s$ 强收敛。$s>n/2+k$ 时嵌入 $C^k(\overline\Omega)$；$s>1/2$ 时经图册得迹 $\gamma:H^s(\Omega)\to H^{s-1/2}(\partial\Omega)$。对 Dirichlet 问题 $-\Delta u=g\in H^{-1}(\Omega)$、$\gamma u=h\in H^{1/2}(\partial\Omega)$，用迹右逆提升 $h$ 至 $w\in H^1(\Omega)$，再在 $H_0^1(\Omega)$ 上借 Poincaré 不等式与 Riesz 表示定理唯一解出 $v=u-w$，得 $\|u\|_{H^1}\le C(\|g\|_{H^{-1}}+\|h\|_{H^{1/2}})$。
+\end{itemize}
+
+\ReviewSection{一般可积指数与 Loomis--Whitney 嵌入}
+\begin{courserecap}[Loomis--Whitney 不等式与 Gagliardo--Nirenberg--Sobolev 嵌入]
+设 $n\ge 2$，缺第 $j$ 坐标的函数 $f_j\in L^{n-1}(\R^{n-1})$ 满足
+\[
+  \int_{\R^n}\prod_{j=1}^n\bigl|f_j(x_{\widehat j})\bigr|\,dx
+  \le \prod_{j=1}^n\|f_j\|_{L^{n-1}(\R^{n-1})}.
+\]
+二维为 Tonelli 分离变量；由 $n-1$ 维归纳至 $n$ 维时，提出 $f_n(x')$ 后对余下 $n-1$ 项沿 $x_n$ 作 $(n-1)$-Hölder 得 $g_j(x'_{\widehat j})$，再在 $x'$ 上以共轭指数 $(n-1,\frac{n-1}{n-2})$ 用 Hölder 并套用 $(n-1)$ 维归纳假设（$q(n-2)=n-1$）。
+\end{courserecap}
+
+整数阶空间 $W^{k,p}(\Omega)$ 用 $\sum_{|\alpha|\le k}\|D^\alpha f\|_{L^p(\Omega)}$ 度量；$1\le p<\infty$ 时先截断再磨光证得 $C_c^\infty(\R^n)$ 在 $W^{k,p}(\R^n)$ 稠密（$p=\infty$ 被常函数 $1$ 与 $|x|$ 的不连续弱导数同时否定）。一般实数阶取 Bessel 势空间 $\|f\|_{H^{s,p}}=\|\mathcal F^{-1}(\langle\xi\rangle^s\widehat f)\|_{L^p}$（须先反演再取 $L^p$；$1<p<\infty$ 时整数阶 $H^{k,p}=W^{k,p}$，端点与非整数阶须区分）。对 $u\in C_c^\infty(\R^n)$ 沿各坐标轴积分 $|u|\le A_j(x_{\widehat j})=\int_\R|\partial_j u|\,dx_j$，施引理于 $f_j=A_j^{1/(n-1)}$ 立得 $\|u\|_{L^{n/(n-1)}}\le\frac1n\sum_j\|\partial_j u\|_{L^1}$；再对 $|u|^\gamma\in C_c^1$（$\gamma=\frac{p(n-1)}{n-p}>1$）套用 Hölder 并借稠密性延拓，即得 $1\le p<n$ 时的 Gagliardo--Nirenberg--Sobolev 不等式 $\|u\|_{L^{p^*}}\le C_{n,p}\|\nabla u\|_{L^p}$（$p^*=\frac{np}{n-p}$，由伸缩 $u(\lambda x)$ 唯一确定）。当 $n\ge 2$ 时，全空间 $W^{1,p}$ 分三档：$p<n$ 嵌入 $L^{p^*}$；$p=n$ 临界失效于 $L^\infty$；$p>n$ 由 Morrey 不等式嵌入 $C^{0,1-n/p}$。一维端点 $n=p=1$ 沿直线积分给出 $\|u\|_\infty\le\|u'\|_1$。
+}

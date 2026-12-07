@@ -1,0 +1,48 @@
+\ifdefined\ReviewEdition
+  \PassOptionsToClass{11pt}{ctexrep}
+\else
+  \PassOptionsToClass{12pt}{ctexrep}
+\fi
+\documentclass[UTF8,a4paper,oneside,openany,fontset=fandol]{ctexrep}
+
+\def\CourseName{复变函数}
+\def\CourseCoverNote{据课堂录像与板书整理}
+\usepackage{course-notes-style}
+
+% 本课专用记号。数集记号集中在 记号约定.tex，正文内 \input，此处不重复定义。
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\Chat}{\widehat{\mathbb{C}}}
+\newcommand{\CPone}{\mathbb{P}^1(\mathbb{C})}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\DeclareMathOperator{\Arg}{Arg}
+\DeclareMathOperator{\Ln}{Ln}
+\DeclareMathOperator{\Log}{Log}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\PSL}{PSL}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\card}{card}
+\DeclareMathOperator{\ord}{ord}
+% 复习版在 \BookReview 内插三级书签，沿用旧稿的调用点
+\makeatletter
+\providecommand{\AddReviewBookmark}[1]{%
+  \ifreviewonly\phantomsection\bookmark[level=subsection,dest=\@currentHref]{#1}\fi}
+\makeatother
+\newcommand{\dbar}{\bar{\partial}}
+\newcommand{\sets}[1]{\left\{#1\right\}}
+\newcommand{\conjdenom}[1]{\mathchoice
+  {\raisebox{0pt}[\dimexpr\height+0.45ex\relax]{$\displaystyle\overline{#1}$}}%
+  {\raisebox{0pt}[\dimexpr\height+0.4ex\relax]{$\textstyle\overline{#1}$}}%
+  {\raisebox{0pt}[\dimexpr\height+0.35ex\relax]{$\scriptstyle\overline{#1}$}}%
+  {\raisebox{0pt}[\dimexpr\height+0.3ex\relax]{$\scriptscriptstyle\overline{#1}$}}}
+\tikzset{
+  midarrow/.style={
+    postaction={decorate},
+    decoration={markings, mark=at position #1 with {\arrow{Stealth[length=5pt]}}}
+  },
+  midarrow/.default=0.55
+}
+

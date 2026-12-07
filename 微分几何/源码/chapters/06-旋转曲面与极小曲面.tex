@@ -1,0 +1,549 @@
+\chapter{旋常曲伪球现奇棱\quad 借全纯极小铸双面}
+
+\ifreviewonly\else
+
+\begin{coursemotivation}
+且说上回既已立起第二基本形式、主曲率与面积变分的完整骨架，本回便将其投入旋转曲面、常曲率伪球面与极小曲面三大战场，循“正向计算 $\to$ 逆向构造 $\to$ 全纯极小面”三步层层推进：首先为两类最常见的曲面——旋转曲面与函数图面——推导出极其精炼的曲率公式；接着反过来求解“已知常 Gauss 曲率，如何反求旋转曲面”的逆问题，由此亲手造出负常曲率模型\textbf{伪球面}，并透过其奇异边界初识 Hilbert 定理与 Nash--Kuiper 定理的深刻对比；最后借双圈肥皂膜、一维 Dirichlet 特征值尺度效应与共形参数，顺势步入共形坐标下的极小曲面与 Enneper--Weierstrass 全纯表示、校准极小性及 Bernstein 刚性定理。
+\end{coursemotivation}
+
+\section{旋转曲面与高度图面的曲率公式}
+
+旋转对称能降低方程的维数：一般曲面上的曲率方程是极其复杂的二阶非线性偏微分方程，但在绕轴旋转的对称假设下，沿经线旋转任意角度几何完全一致——虽然每个纬圈的周长 $2\pi\phi(v)$ 随母线位置变化，度量系数却完全不依赖经度变量 $u$，原本的偏微分问题瞬间坍缩为只有一个自变量的常微分方程！
+
+设 $(\phi(v),\psi(v))$ 是母线在半径--高度平面内的\textbf{弧长参数化}，满足 $\phi(v)>0$ 且 $(\phi')^2+(\psi')^2\equiv 1$。绕 $z$ 轴旋转一周得
+\[
+  r(u,v)=\bigl(\phi(v)\cos u,\,\phi(v)\sin u,\,\psi(v)\bigr).
+\]
+易算切向量 $r_u=(-\phi\sin u,\phi\cos u,0)$、$r_v=(\phi'\cos u,\phi'\sin u,\psi')$，它们彼此正交且长度分别为 $\phi(v)$ 与 $1$，故第一基本形式极为清爽：
+\[
+  \I=\phi(v)^2\,du^2+dv^2.
+\]
+选取单位法向量 $n=(\psi'\cos u,\psi'\sin u,-\phi')$（验证 $|n|^2=(\psi')^2+(\phi')^2=1$ 且 $n\perp r_u,r_v$），直接对 $n$ 求偏导并与 $r_u,r_v$ 取内积得
+\[
+  h_{11}=\langle n_u,r_u\rangle=\phi\psi',\qquad h_{12}=0,\qquad h_{22}=\langle n_v,r_v\rangle=\phi'\psi''-\psi'\phi''.
+\]
+两张基本形式同时对角化！对弧长条件 $(\phi')^2+(\psi')^2=1$ 求导得 $\phi'\phi''+\psi'\psi''=0$，代入 $K=\det h/\det g$ 化简，竟发生奇迹般的消元：
+\begin{courseboard}[弧长母线给出的 Gauss 曲率]
+\begin{equation}\label{eq:rev-K}
+  \begin{aligned}
+    K&=\frac{h_{11}h_{22}}{\phi^2}=\frac{\psi'(\phi'\psi''-\psi'\phi'')}{\phi} \\
+    &=\frac{\phi'(-\phi'\phi'')-(\psi')^2\phi''}{\phi} \\
+    &=-\frac{\bigl((\phi')^2+(\psi')^2\bigr)\phi''}{\phi}=-\frac{\phi''}{\phi}.
+  \end{aligned}
+\end{equation}
+\end{courseboard}
+务必记住：将 $\psi$ 彻底消去的前提是 $v$ 必须是母线的\textbf{弧长参数}。这个公式极为优雅：半径函数 $\phi(v)$ 沿母线向下凹（$\phi''<0$）处曲率为正，向上凸（$\phi''>0$）处曲率为负，圆柱半径恒定（$\phi''=0$）处曲率为零。拿半径 $R$ 的球面作一秒检验：取母线 $\phi(v)=R\sin(v/R)$，立得 $K=-\phi''/\phi=1/R^2$。为什么离旋转轴越远的部分看起来越平坦？公式 \eqref{eq:rev-K} 给出精准回答：在 $|\phi''|$ 相同的两处，纬圈半径 $\phi$ 较大处的 $|K|$ 确实更小；但若 $|\phi''|$ 不同，单凭半径大小还不能直接比较两点的弯曲程度。
+
+\subsection{图面的 Gauss 曲率、Hessian 与中曲率散度式}
+
+另一类无处不在的模型是高度图 $z=f(x,y)$。任何满足 $dF\ne 0$ 的正则隐式水平集 $F(x,y,z)=0$，由隐函数定理在局部都可以解成某两个坐标的函数图像（如 $F_z\ne 0$ 时解出 $z=f(x,y)$），因此把图面的曲率算透，就等于掌握了一般正则水平集的局部计算。
+
+取参数化 $r(x,y)=(x,y,f(x,y))$，记梯度 $p=\nabla f=(f_x,f_y)^{\mathsf T}$ 与斜率因子 $w=\sqrt{1+f_x^2+f_y^2}=\sqrt{1+|p|^2}$。向上单位法向量为 $n=\frac{1}{w}(-f_x,-f_y,1)$，第一基本形式矩阵为
+\[
+  g=\begin{pmatrix}1+f_x^2 & f_xf_y\\ f_xf_y & 1+f_y^2\end{pmatrix}=\Id+pp^{\mathsf T},\qquad \det g=1+f_x^2+f_y^2=w^2.
+\]
+因子 $w$ 具有鲜明的几何含义：法向 $n$ 与竖直单位向量 $e_3$ 的夹角 $\alpha$ 满足 $\cos\alpha=1/w$，故切平面上单位面积的图形垂直投影到水平 $xy$-平面后，面积恰好收缩为 $1/w$。
+
+求逆矩阵 $g^{-1}$ 时，不必硬套伴随矩阵，直接观察 $g=\Id+pp^{\mathsf T}$ 的秩一扰动结构即可：垂直于梯度 $p$ 的方向特征值为 $1$，沿着 $p$ 的方向特征值为 $1+|p|^2=w^2$（Sherman--Morrison 秩一求逆公式），由此一眼写出逆矩阵：
+\[
+  g^{-1}=\Id-\frac{pp^{\mathsf T}}{1+|p|^2}=\frac{1}{w^2}\begin{pmatrix}1+f_y^2 & -f_xf_y\\ -f_xf_y & 1+f_x^2\end{pmatrix}.
+\]
+
+计算第二基本形式 $h_{ij}=\langle n_i,r_j\rangle$ 时，比较直接求 $n_i$ 和利用 $h_{ij}=-\langle r_{ij},n\rangle$ 的两种算法：
+\begin{itemize}
+  \item \emph{直接求 $n_i$：} 记 $m=(-f_x,-f_y,1)$ 使 $n=m/w$，按乘积法则求导得
+  \[
+    n_i=\frac{(-f_{xi},-f_{yi},0)}{w}-\frac{f_xf_{xi}+f_yf_{yi}}{w^2}\,n\qquad (i=x,y).
+  \]
+  注意第二项完全平行于 $n$，与切向量 $r_j$ 点乘后自动蒸发；第一项与 $r_j$ 点乘立得 $h_{ij}=-f_{ij}/w$。
+  \item \emph{巧用正交求导：} 由 $r_{ij}=(0,0,f_{ij})$ 直接代入 $h_{ij}=-\langle r_{ij},n\rangle$，一步读出 $h=-\frac{1}{w}D^2 f$。
+\end{itemize}
+\begin{courseboard}[高度图的 Gauss 曲率]
+由 $K=\det h/\det g$ 立刻得到图面的 \textbf{Gauss 曲率公式}：
+\begin{equation}\label{eq:graph-K}
+  K=\frac{f_{xx}f_{yy}-f_{xy}^2}{\bigl(1+f_x^2+f_y^2\bigr)^2}=\frac{\det D^2 f}{(1+|\nabla f|^2)^2}.
+\end{equation}
+\end{courseboard}
+请细品这个方程：二次导数 Hessian 的行列式控制曲率的正负号，而一阶斜率 $|\nabla f|$ 通过分母拉低曲率的数值。如果反过来指定 $K(x,y)$ 求解高度函数 $f$，就得到著名的\textbf{完全非线性二阶偏微分方程}——Monge--Ampère 型方程 $\det D^2 f=K(1+|\nabla f|^2)^2$。
+
+\begin{courseboard}
+\begin{proposition}[图面的中曲率散度公式]
+对高度图 $z=f(x,y)$ 取向上单位法向 $n=(-f_x,-f_y,1)/w$（$w=\sqrt{1+|\nabla f|^2}$），其中曲率 $H=\tr(g^{-1}h)$ 恰具有优美的散度形式：
+\begin{equation}\label{eq:graph-H}
+  H=-\frac{(1+f_y^2)f_{xx}-2f_xf_yf_{xy}+(1+f_x^2)f_{yy}}{(1+f_x^2+f_y^2)^{3/2}}
+  =-\divg\!\left(\frac{\nabla f}{\sqrt{1+|\nabla f|^2}}\right).
+\end{equation}
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+由 $H=\tr(g^{-1}h)$ 代入上面的 $g^{-1}$ 与 $h=-D^2 f/w$ 立即得到中间的分式；按商的求导法则展开 $-\partial_x(f_x/w)-\partial_y(f_y/w)$ 即可验证与散度式完全一致。
+\end{proof}
+
+\begin{classroomqa}[公式检验：为什么散度式里不多出一个 $w$？欧氏与 Minkowski 图面的对比]
+取 $H$ 为两主曲率之和，单位球便有 $H=2$。我们用\textbf{竖直变分}一招即可彻底消除任何因子与正负号疑虑：让图面竖直扰动 $f\mapsto f+s\eta$（$\eta\in C_c^\infty$）。此时每一点沿向上单位法向的分速度为 $\langle(0,0,\eta),n\rangle=\eta/w$，而面积元为 $dA=w\,dx\,dy$，两个 $w$ 竟然恰好一乘一除完美抵消！于是面积一阶变分定理 \eqref{eq:first-var-area} 给出
+\[
+  A'(0)=\iint H\cdot\frac{\eta}{w}\cdot w\,dx\,dy=\iint H\eta\,dx\,dy.
+\]
+另一方面，直接对图面面积 $A(s)=\iint\sqrt{1+|\nabla(f+s\eta)|^2}\,dx\,dy$ 求导并分部积分：
+\[
+  A'(0)=\iint \frac{\nabla f\cdot\nabla\eta}{\sqrt{1+|\nabla f|^2}}\,dx\,dy
+  =-\iint \divg\!\left(\frac{\nabla f}{\sqrt{1+|\nabla f|^2}}\right)\eta\,dx\,dy.
+\]
+由 $\eta$ 任意即铁定导出 $H=-\divg(\nabla f/w)$，丝毫不差。（用北极附近的上半球 $f(x,y)=\sqrt{R^2-x^2-y^2}$ 速检：原点处 $D^2 f=-R^{-1}\Id$，$w=1$，立得 $H=2/R>0$。）
+
+对照狭义相对论中的 \textbf{Minkowski 空间}（度量 $dx^2+dy^2-dz^2$）：对于类空图面（满足 $|\nabla f|<1$），诱导度量仍正定，面积密度变为 $\sqrt{1-|\nabla f|^2}$，同样作竖直变分便得极大类空曲面方程 $\divg\bigl(\nabla f/\sqrt{1-|\nabla f|^2}\bigr)=0$。有趣的是，无论是欧氏极小曲面方程（分母取加号）还是 Minkowski 极大曲面方程（分母取减号），在水平平面 $f\equiv 0$ 附近做一阶线性化，得到的竟然是同一个经典的线性调和方程 $\Delta f=0$。
+\end{classroomqa}
+
+\section{常 Gauss 曲率旋转曲面与伪球面}
+
+现在把方向倒过来：给定一个常数 $k\in\R$，要求找出所有具有常 Gauss 曲率 $K\equiv k$ 的旋转曲面！为了直接看清母线的几何形状，这里改用纬圈半径 $u>0$ 作为自变量（假设母线局部可表为高度图 $z=f(u)$；注意竖直圆柱半径恒定，需单独列出）：
+\[
+  r(u,v)=\bigl(u\cos v,\,u\sin v,\,f(u)\bigr).
+\]
+取向上单位法向，容易算得
+\[
+  (E,F,G)=(1+f'^2,\,0,\,u^2),\qquad
+  (h_{11},h_{12},h_{22})=-\frac{1}{\sqrt{1+f'^2}}(f'',\,0,\,uf').
+\]
+于是常曲率方程 $K=\frac{h_{11}h_{22}}{EG}=k$ 化为
+\[
+  k=\frac{f'f''}{u(1+f'^2)^2}
+  \iff 2uk=\frac{2f'f''}{(1+f'^2)^2}=-\frac{d}{du}\!\left(\frac{1}{1+f'^2}\right).
+\]
+两侧对 $u$ 轻松完成第一次积分，引入积分常数 $C$：
+\begin{equation}\label{eq:const-K-first-int}
+  \frac{1}{1+f'^2}+ku^2=C.
+\end{equation}
+在使 $0<C-ku^2\le 1$ 成立且选定斜率符号的区间上，解出 $f'$ 再积分一次即得全部解的显式积分表达：
+\[
+  f(u)=c_0\pm\int\sqrt{\frac{1-C+ku^2}{C-ku^2}}\,du.
+\]
+（当 $k\ne 0$ 且 $u>0$ 时，由曲率公式知光滑高度图内部必有 $f'\ne 0$，故严格满足 $0<C-ku^2<1$。）二阶常微分方程需要两个初值条件（对应 $C$ 与平移常数 $c_0$），取三个代表性的分支：
+\begin{enumerate}
+  \item \textbf{零曲率 $k=0$：} 由 \eqref{eq:const-K-first-int} 知 $f'$ 为常数，母线为直线 $f(u)=au+b$，旋转给出水平平面（$C=1$）或圆锥面的正则片（$0<C<1$）；连同另行处理的竖直圆柱，这正好与第四回可展直纹面呼应。
+  \item \textbf{正常曲率 $k=1/a^2>0$ 且 $C=1$：} 解得 $f(u)=c_0\pm\sqrt{a^2-u^2}$，旋转恰为半径 $a$ 的标准球面片！（注意若 $C\ne 1$，会得到带锥点或赤道尖棱的常正曲率旋转面，绝不可把一切局部解都误认作标准球面。）
+  \item \textbf{负常曲率 $k=-1/a^2<0$ 且 $C=0$：} 此时 $1/(1+f'^2)=u^2/a^2$（定义域 $0<u<a$），解得 $f'(u)=\pm\sqrt{a^2-u^2}/u$。作三角代换 $u=a\cos\varphi$（$0<\varphi<\pi/2$），利用 $\int\sec\varphi\,d\varphi=\log(\sec\varphi+\tan\varphi)$ 显式积出：
+  \[
+    f(u)=c_0\pm a\bigl(\log(\sec\varphi+\tan\varphi)-\sin\varphi\bigr).
+  \]
+  这条著名的母线称为\textbf{曳物线}（tractrix），绕 $z$ 轴旋转一周所得的常负曲率曲面称为\textbf{伪球面}（pseudosphere）。
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.05,>=Stealth]
+\draw[->](-.22,0)--(3.05,0) node[right]{$u$};
+\draw[->](0,-1.85)--(0,2.0) node[above]{$z$};
+\draw[thick,accentblue,domain=0:1.93,samples=55,smooth]
+  plot ({2.4/cosh(\x)},{1.7*(\x-tanh(\x))});
+\draw[thick,accentblue,domain=0:1.93,samples=55,smooth]
+  plot ({2.4/cosh(\x)},{-1.7*(\x-tanh(\x))});
+\fill (2.4,0) circle (1.6pt);
+\node[below right] at (2.38,0) {$(a,0)$};
+\node[right,accentblue] at (1.2,1.42) {曳物线两支};
+\node[left] at (0,.6) {旋转轴（渐近线）};
+\end{tikzpicture}
+\end{center}
+
+观察上图（取 $c_0=0$）：当 $u\downarrow 0$ 时 $|z|\to\infty$，窄端沿着旋转轴无限延伸，以 $z$ 轴为渐近线；而宽端在平面图上虽只是一个点 $(a,0)$，绕 $z$ 轴旋转后却生成了\textbf{一整条奇异圆周}。为什么上下两支母线在 $u=a$ 处接不光滑？当 $\varphi\downarrow 0$ 时作 Taylor 展开：
+\[
+  a-u=\frac{a}{2}\varphi^2+O(\varphi^4),\qquad z=\pm\frac{a}{3}\varphi^3+O(\varphi^5).
+\]
+这活脱脱就是第一回见过的半立方抛物线尖点！上下两支在 $u=a$ 处水平折返，旋转后形成一道锋利的奇异尖棱，故每一支的正则范围仅限 $0<u<a$。负常曲率 $k=-1/a^2$ 与一般积分常数 $C$ 的完整分类可直接由定义域 $0<C+u^2/a^2<1$ 读出：当 $C\ge 1$ 时对一切 $u>0$ 均有 $C+u^2/a^2>1$，无实解；当 $0<C<1$ 时得 $0<u<a\sqrt{1-C}$，且当 $u\downarrow 0$ 时 $|f'(u)|\to\sqrt{(1-C)/C}$ 为有限正斜率，母线以非零斜率撞上旋转轴形成锥点（圆锥型伪球面）；当 $C=0$ 时即为上述曳物线伪球面；当 $C<0$ 时得 $a\sqrt{-C}<u<a\sqrt{1-C}$，靠近左端 $u\downarrow a\sqrt{-C}$ 时 $|f'|\to\infty$（母线切线变为竖直，形成绕轴的筒腰形常负曲率面）。
+
+\paragraph{为什么在 $\R^3$ 中造不出完备光滑的双曲平面？Hilbert 定理与 Nash--Kuiper 定理。}
+沿着伪球面的一条经线向宽端 $u=a$ 行走，弧长微元为 $ds=\sqrt{1+f'^2}\,du=\frac{a}{u}\,du$。从任意 $u_0>0$ 走到奇异圆周 $u=a$ 只需\emph{有限}弧长 $a\log(a/u_0)<\infty$。也就是说，伪球面在有限距离处就撞上了奇异墙，它是\textbf{测地不完备}的。
+
+这不是因为我们挑母线挑得不够巧妙，而是三维欧氏空间里一条不可逾越的铁律。完备性使正、负常曲率的情形出现显著差异：
+\begin{itemize}
+  \item \textbf{Hilbert 定理（1901）：} 完备的常负曲率双曲平面 $\Hy^2$ \textbf{不可能}光滑（$C^2$ 及以上）等距浸入三维欧氏空间 $\R^3$（局部一小片总能浸入，比如伪球面，但一延拓成完备曲面必然在有限远处撞出奇点）。
+  \item \textbf{Nash--Kuiper 定理（1954--1955）：} 一旦把光滑性要求放宽到仅需 $C^1$，奇迹发生——双曲平面竟可以 \textbf{$C^1$ 等距嵌入} $\R^3$。
+\end{itemize}
+才 $C^1$ 可微，连二阶导数都没有，凭什么还能谈“等距”？拉回度量的定义 $(\Phi^*g_{\mathrm{Euc}})(X,Y)=\langle d\Phi(X),d\Phi(Y)\rangle$ 只用到一阶导数 $d\Phi$，因此 $C^1$ 映射已经完全足以定义弧长与等距。只是掉到 $C^1$ 之后，依赖二阶导数的经典第二基本形式与 Gauss 方程不再成立，弯曲的刚性束缚随之瓦解，曲面得以通过无限精细的“皱褶”装进 $\R^3$ 中。
+
+\subsection{通向极小曲面：稳定性尺度效应与共形参数入口}
+
+\begin{coursemotivation}
+上一节刚刚解决了“指定 Gauss 曲率 $K\equiv k$ 反求曲面”的逆问题；对称地，另一条贯穿曲面论的主线，则是指定中曲率 $H\equiv 0$ 来寻找并刻画\textbf{极小曲面}。与常 Gauss 曲率方程类似，极小曲面方程在一般坐标下也是高度非线性的偏微分方程；但它既有清晰的面积变分背景（驻值是否真正极小？），又能借共形参数化身为极其干净的线性调和方程。本节先厘清极小曲面的稳定性尺度效应与图面凸性比较，再打开通往第六回的共形参数入口。
+\end{coursemotivation}
+
+\paragraph{驻值不等于最小：双铁丝圈肥皂膜与一维 Dirichlet 谱。}
+取两个等大、共轴、位于平行平面内的圆形铁丝圈：把两只沾满皂液的铁丝圈靠得很近，它们之间会张出一张腰部微收的光滑极小曲面（本回稍后构造的\textbf{悬链面}）；缓缓拉大两圈距离，到某一临界间距时，这层悬链面皂膜会突然“啪”地崩断，各自塌缩成两张互不相连的圆形平面膜。跨接的悬链面处处满足 $H=0$。在悬链面仍存在的某些间距下，两张独立圆盘的总面积已经较小。这足以排除所有同边界曲面中的全局最小性；圆盘与悬链面的拓扑类型不同，直接比较它们的面积，还不能判断悬链面对小扰动是否稳定。
+
+若某个固定边界的法向扰动使面积的\textbf{二阶变分}为负，沿该扰动面积就会下降。称所有这样的二阶变分均非负为稳定；当二次型有零方向时，仅凭这一条件还无法判定局部面积极小。如果只把扰动限制在一块足够小的区域上，剧烈起伏的梯度项能否压倒曲率带来的负项？先看下列\textbf{一维模型}：
+
+考虑区间 $(0,\ell)$ 上两端为零的 Dirichlet 特征值问题 $-y''=\lambda y$（$y(0)=y(\ell)=0$）。其第一特征函数是 $y(t)=\sin(\pi t/\ell)$，第一特征值高达 $\lambda_1=\pi^2/\ell^2$。当区间长度 $\ell\downarrow 0$ 时，$\lambda_1\to+\infty$。换言之，Poincaré 不等式
+\[
+  \int_0^\ell |y'(t)|^2\,dt\ge \frac{\pi^2}{\ell^2}\int_0^\ell y(t)^2\,dt
+\]
+表明：对于形如 $\int_0^\ell\bigl(|y'|^2-q(t)y^2\bigr)\,dt$（$q$ 有上界）的二阶变分二次型，只要把考察区域缩得足够小（$\ell$ 足够小），正的梯度平方项必然彻底压过低阶势能项，这个一维计算说明了小尺度为何有利于稳定。要回到曲面本身，可将充分小的曲面片写成切平面上的极小图：下面先比较同边界的图面，本回最后再用校准证明柱域内同边界、同调的定向竞争片具有不小于它的面积，从而得到小片的稳定性。（测地线有相似的尺度效应：足够短的测地弧总是最短路，但拉长之后——比如球面上走过半圈的大圆弧——就会失去最短性。）
+
+\begin{supplement}[极小图面的凸性比较：同边界图面中必取最小面积]
+对于\emph{高度图}形式的极小曲面，我们甚至可以绕开二阶变分，用初等凸性一步证明它在所有同边界图面中面积最小。设 $f$ 是有界区域 $\Omega$ 上的光滑极小图高度函数（满足 $\divg(\nabla f/\sqrt{1+|\nabla f|^2})=0$），$u$ 是同域上满足 $u|_{\partial\Omega}=f|_{\partial\Omega}$ 的任意光滑竞争图面。由于函数 $F(p)=\sqrt{1+|p|^2}$ 是严格凸函数，其图像总位于切平面之上：
+\[
+  \sqrt{1+|\nabla u|^2}-\sqrt{1+|\nabla f|^2}\ge \frac{\nabla f}{\sqrt{1+|\nabla f|^2}}\cdot\nabla(u-f).
+\]
+在 $\Omega$ 上积分并对右端分部积分，边界项因 $u-f=0$ 消失，内部项恰为 $-\iint(u-f)\divg(\nabla f/\sqrt{1+|\nabla f|^2})\,dx\,dy=0$，立得 $\Area(u)\ge\Area(f)$。第六回我们将把这一比较大幅升华：借助三维无散单位法向量场（校准法），可把比较对象推广到柱域内同边界、同调的定向曲面，包括无法写成图面的情形。
+\end{supplement}
+
+\paragraph{共形参数把极小曲面方程化为调和方程。}
+在一般参数下，中曲率方程 $H=0$ 看起来既庞大又非线性。然而，如果我们换用第四回建立的\textbf{共形参数}（等温坐标），使 $r_u\perp r_v$ 且 $|r_u|=|r_v|=\lambda(u,v)>0$（即 $\I=\lambda^2(du^2+dv^2)$），整个非线性几何方程将发生不可思议的奇迹蜕变：
+\begin{equation}\label{eq:conformal-lap}
+  r_{uu}+r_{vv}=-\lambda^2 Hn,\qquad \Delta_\Sigma r=-Hn.
+\end{equation}
+因此，\textbf{在共形参数下，一张曲面是极小曲面（$H\equiv 0$），当且仅当它的三个欧氏坐标函数 $(x(u,v),y(u,v),z(u,v))$ 全都是参数平面上的调和函数！} 比例因子须取平方：平面的坐标拉普拉斯 $r_{uu}+r_{vv}$ 必须除以 $\lambda^2$ 才等于曲面内蕴度量诱导的 Laplace--Beltrami 算子 $\Delta_\Sigma r$；并且当法向 $n$ 翻转时，$H$ 与 $n$ 同时变号，因此\textbf{中曲率向量} $Hn$ 完全独立于法向选取（同样可用外法向单位球 $\Delta_{S^2}r=-2r=-Hn$ 速检符号）。式 \eqref{eq:conformal-lap} 的完整证明与复分析 Weierstrass 表示，将在下回全面展开。
+
+回头整理本回的几类计算工具，不难看出其清晰分工：只要问题聚焦于长度、角度与等距铺平，紧盯第一基本形式 $\I$；一旦涉及法向转动、局部凹凸、主弯曲、面积变化率，或者要把曲率条件翻译成高度函数与共形坐标下的偏微分方程（$K=\det D^2 f/w^4$、$H=-\divg(\nabla f/w)$、$\Delta r=-\lambda^2 Hn$），第二基本形式与 Weingarten 算子便顺理成章地成为主角。
+
+
+
+\section{共形坐标下的极小曲面与调和方程}
+
+沿上节末尾的共形参数线索继续深入：一般坐标下高度非线性的极小曲面方程 $H\equiv 0$，一旦换用等温坐标，立刻坍缩为三个坐标函数同时调和的线性方程 $r_{uu}+r_{vv}=0$，由此打通三维微分几何与复分析、几何分析之间的高速通道。
+
+设 $r(u,v)=(x(u,v),y(u,v),z(u,v))$ 是定义在带欧氏直角坐标 $(u,v)$ 的平面参数域上的正则曲面。如果随意挑三个独立的光滑函数 $(x,y,z)$，很难控制拼出来的曲面的中曲率；而\textbf{共形参数}（等温坐标）恰好把几何约束干脆利落地剖成两个可以分步检验的条件：
+\[
+  \langle r_u,r_v\rangle=0,\qquad |r_u|^2=|r_v|^2=\lambda(u,v)^2>0,\qquad \I=\lambda^2(du^2+dv^2).
+\]
+（注意：如果参数域本身采用极坐标，比较的是拉回度量与 $d\rho^2+\rho^2 d\varphi^2$ 成正比，而非直接要求 $|r_\rho|=|r_\varphi|$。）
+
+\begin{courseboard}
+\begin{theorem}[共形参数下的 Laplace 公式]\label{thm:conf-lap}
+设 $r(u,v)$ 是以直角共形参数给出的正则曲面，单位法向为 $n$，沿用 $H=\tr(dn)$ 的约定，则恒有
+\begin{equation}\label{eq:conf-lap-thm}
+  r_{uu}+r_{vv}=-\lambda^2 Hn,\qquad \Delta_\Sigma r=-Hn.
+\end{equation}
+特别地，在共形参数下，曲面是极小曲面（$H\equiv 0$）当且仅当三个坐标函数 $x(u,v)$、$y(u,v)$ 与 $z(u,v)$ 全都是调和函数。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+首先证明向量 $r_{uu}+r_{vv}$ 没有切向分量，即它同时垂直于 $r_u$ 和 $r_v$。由于正交性 $\langle r_u,r_v\rangle\equiv 0$ 与等长性 $|r_u|^2=|r_v|^2$ 在\emph{整个坐标邻域}内恒成立（仅仅在单点处正交等长是无法求偏导的！），分别对 $u,v$ 求导：
+\begin{itemize}
+  \item 与 $r_u$ 取内积：由 $\partial_v\langle r_u,r_v\rangle=0$ 得 $\langle r_{uv},r_v\rangle+\langle r_u,r_{vv}\rangle=0$，故
+  \[
+    \langle r_{uu}+r_{vv},\,r_u\rangle=\tfrac12\partial_u|r_u|^2-\langle r_v,r_{uv}\rangle
+    =\tfrac12\partial_u\bigl(|r_u|^2-|r_v|^2\bigr)=0;
+  \]
+  \item 与 $r_v$ 取内积：由 $\partial_u\langle r_u,r_v\rangle=0$ 得 $\langle r_{uu},r_v\rangle=-\langle r_u,r_{uv}\rangle$，又 $\langle r_{vv},r_v\rangle=\frac12\partial_v|r_v|^2=\frac12\partial_v|r_u|^2=\langle r_{uv},r_u\rangle$，两式相加立得 $\langle r_{uu}+r_{vv},\,r_v\rangle=0$。
+\end{itemize}
+既然 $r_{uu}+r_{vv}$ 纯粹沿法向 $n$，只需与 $n$ 取内积定出其系数：由 $h_{ii}=-\langle r_{ii},n\rangle$ 及 $g=\lambda^2 I$ 得
+\[
+  \langle r_{uu}+r_{vv},\,n\rangle=-(h_{11}+h_{22})=-\lambda^2\bigl(\lambda^{-2}h_{11}+\lambda^{-2}h_{22}\bigr)=-\lambda^2\tr(g^{-1}h)=-\lambda^2 H.
+\]
+故 $r_{uu}+r_{vv}=-\lambda^2 Hn$。而在共形坐标下，曲面内蕴的 Laplace--Beltrami 算子作用于任意标量函数 $w$ 恰为 $\Delta_\Sigma w=\lambda^{-2}(w_{uu}+w_{vv})$，两边同除以 $\lambda^2$ 即得 $\Delta_\Sigma r=-Hn$。
+\end{proof}
+
+\textbf{要想理解 $\R^3$ 里的曲面乃至抽象黎曼流形的几何性质，一个极其强大的手段，就是研究定义在它上面的函数——特别是其 Laplace 算子的调和函数与特征函数。} 这里的三个位置坐标函数 $(x,y,z)$ 正是曲面上最天然的第一批试验函数。事实上，在任意一般正则坐标下，记 $g=\det(g_{ij})$，内蕴 Laplace--Beltrami 算子写作
+\[
+  \Delta_\Sigma r=\frac{1}{\sqrt g}\partial_i\bigl(\sqrt g\,g^{ij}r_j\bigr)=g^{ij}\bigl(r_{ij}-\Gamma^k_{ij}r_k\bigr).
+\]
+下回的曲面运动方程立刻表明括号里正是 $r_{ij}$ 的法向分量 $b_{ij}n=-h_{ij}n$，取迹后对一切参数都成立 $\Delta_\Sigma r=-Hn$。拿外法向单位球面速检：$n=r,H=2$，于是 $\Delta_{S^2}r=-2r$，表明球面的三个坐标函数恰是球面 Laplace 算子的第一特征函数（特征值 $2$）。
+
+\section{悬链面、螺旋面与 Enneper--Weierstrass 全纯表示}
+
+手握定理 \ref{thm:conf-lap}，我们来检验微分几何中最负盛名的两张非平面极小曲面。
+
+\paragraph{1. 悬链面（Catenoid）。}
+将悬链线绕 $z$ 轴旋转（$a\ne 0$），取参数化
+\[
+  C(u,v)=a(\cosh v\cos u,\,\cosh v\sin u,\,v).
+\]
+易算 $C_u=a(-\cosh v\sin u,\cosh v\cos u,0)$、$C_v=a(\sinh v\cos u,\sinh v\sin u,1)$，两者正交且等长，直接就是共形参数：$\I=a^2\cosh^2 v(du^2+dv^2)$。再逐分量算坐标拉普拉斯：前两分量对 $u$ 求两次导变号、对 $v$ 求两次导复原，相加恰好为零；第三分量 $av$ 是线性的，二阶导为零。因此 $C_{uu}+C_{vv}=0$，立得 $H\equiv 0$。
+
+\paragraph{2. 螺旋面（Helicoid）。}
+让水平直线沿着螺旋线 $(\cos t,\sin t,at)$ 匀速旋转上升，扫出直纹面
+\[
+  X(s,t)=(s\cos t,\,s\sin t,\,at).
+\]
+这组直观参数给出的度量为 $\I=ds^2+(s^2+a^2)\,dt^2$，虽正交却不共形，不能直接拿 $X_{ss}+X_{tt}$ 套用调和判据。寻找共形参数需要如下换元：令 $t=u$ 并要求 $(ds/dv)^2=s^2+a^2$，自然解出 $s=a\sinh v$，得到共形参数化
+\[
+  S(u,v)=a(\sinh v\cos u,\,\sinh v\sin u,\,u).
+\]
+此时 $\I=a^2\cosh^2 v(du^2+dv^2)$ 与悬链面完全相同，且立刻检验 $S_{uu}+S_{vv}=0$，故螺旋面亦为极小曲面！进一步看它们的\textbf{完备性}（内蕴度量下一切 Cauchy 列收敛）：两张面的度量处处满足 $\I=a^2\cosh^2 v(du^2+dv^2)\ge a^2(du^2+dv^2)$，因此在螺旋面的参数平面 $\R^2$ 与悬链面的参数圆柱 $(\R/2\pi\Z)\times\R$ 上，任何内蕴 Cauchy 列必先在下方较小的平坦欧氏度量下收敛，极限点附近两种度量又彼此等价，故悬链面与螺旋面都是\textbf{完备极小曲面}。两者的同名参数 $(u,v)$ 给出局部等距，但注意悬链面的 $u$ 是周角（绕 $2\pi$ 闭合），而螺旋面每绕 $2\pi$ 竖直升高 $2\pi a$，故局部等距不能延拓为整体双射。
+
+\begin{supplement}[为什么旋转极小曲面只能是平面或悬链面？]
+若在旋转曲面中搜寻极小曲面，除了平面之外只会找到悬链面。在母线可写为高度图 $z=f(\rho)$ 的一段上，将图面极小方程 $\divg(\nabla f/\sqrt{1+|\nabla f|^2})=0$ 改写为平面极坐标形式：
+\[
+  \frac{1}{\rho}\frac{d}{d\rho}\!\left(\frac{\rho f'(\rho)}{\sqrt{1+f'(\rho)^2}}\right)=0.
+\]
+积分立得 $\dfrac{\rho f'}{\sqrt{1+f'^2}}=c$（常数）。若 $c=0$ 则 $f$ 为常数，得水平平面；若 $c\ne 0$，解出 $f'(\rho)=c/\sqrt{\rho^2-c^2}$，积分得 $f(\rho)=c\arcosh(\rho/|c|)+z_0$。反解写为 $\rho=|c|\cosh\bigl((z-z_0)/c\bigr)$ 后，即可光滑跨过 $z=z_0$ 处的最细腰圈把上下两支无缝接成整张悬链面！
+\end{supplement}
+
+\begin{supplement}[图解：局部等距下悬链面的腰圈为何变成了螺旋面的直轴？]
+下图取 $a=1$，画出同名共形参数小片 $u\in[-75^\circ,75^\circ]$、$v\in[-1.05,1.05]$。细线为 $(u,v)$ 共形坐标网，粗线对应 $v=0$：在左图悬链面上，粗线是半径为 $1$ 的腰圈圆弧；在右图螺旋面上，它竟变成了一段笔直的中心竖轴！
+\begin{center}
+\begin{tikzpicture}[line join=round,scale=1.02,>=Stealth]
+\begin{scope}[xshift=-3.3cm,x={(0cm,-.32cm)},y={(1.1cm,0cm)},z={(0cm,1cm)}]
+  \foreach \v in {-1.05,-.84,...,1.051}{
+    \draw[gray!65,thin] plot[domain=-75:75,samples=37,variable=\t]
+      ({cosh(\v)*cos(\t)},{cosh(\v)*sin(\t)},{\v});}
+  \foreach \t in {-75,-60,...,75}{
+    \draw[gray!65,thin] plot[domain=-1.05:1.05,samples=20,variable=\v]
+      ({cosh(\v)*cos(\t)},{cosh(\v)*sin(\t)},{\v});}
+  \draw[very thick,accentblue] plot[domain=-75:75,samples=45,variable=\t]
+    ({cos(\t)},{sin(\t)},0);
+  \fill[accentblue] (1,0,0) circle (1.6pt);
+  \node[anchor=north,font=\small] at (0,0,-1.68) {悬链面的腰圈弧};
+\end{scope}
+\begin{scope}[xshift=3.3cm,x={(1cm,-.23cm)},y={(.33cm,.28cm)},z={(0cm,.84cm)}]
+  \foreach \v in {-1.05,-.84,...,1.051}{
+    \draw[gray!65,thin] plot[domain=-75:75,samples=35,variable=\t]
+      ({sinh(\v)*cos(\t)},{sinh(\v)*sin(\t)},{rad(\t)});}
+  \foreach \t in {-75,-60,...,75}{
+    \draw[gray!65,thin] ({-sinh(1.05)*cos(\t)},{-sinh(1.05)*sin(\t)},{rad(\t)})
+                      -- ({sinh(1.05)*cos(\t)},{sinh(1.05)*sin(\t)},{rad(\t)});}
+  \draw[very thick,accentblue](0,0,{rad(-75)})--(0,0,{rad(75)});
+  \fill[accentblue] (0,0,0) circle (1.6pt);
+  \node[anchor=north,font=\small] at (0,0,-2) {螺旋面的轴线段};
+\end{scope}
+\draw[->,thick](-.87,0)--(.81,0) node[midway,above] {$\scriptstyle(u,v)$};
+\end{tikzpicture}
+\end{center}
+腰圈与轴线的切向速度同为 $1$，为何空间曲率一个是 $1$、一个是 $0$ 却完全不妨碍等距？因为腰圈的向心加速度径直指向旋转轴，恰好完全垂直于悬链面的切平面！因此它在曲面切平面内的加速度与直轴一样恒为零——两者都是各自曲面上的\textbf{测地线}！
+\end{supplement}
+
+\subsection{Enneper--Weierstrass 表示：从两个全纯函数构造极小曲面}
+
+\begin{coursemotivation}
+既然共形极小曲面的三个坐标函数都是平面调和函数，而复分析告诉我们平面单连通域上的调和函数恰是全纯函数的实部（多连通域则可能有周期障碍，如穿孔平面上的 $\log|\zeta|$ 共轭函数辐角绕原点一周跳变 $2\pi$），我们自然要问：能不能反过来用全纯函数批量构造出无穷无尽的极小曲面？
+\end{coursemotivation}
+
+这里真正的挑战不在于找三个调和函数，而在于\textbf{同时满足共形条件}！引入复参数 $\zeta=u+iv$ 与 Wirtinger 复微分算子
+\[
+  \partial_\zeta=\tfrac12(\partial_u-i\partial_v),\qquad \partial_{\bar\zeta}=\tfrac12(\partial_u+i\partial_v),
+\]
+并定义复向量函数
+\[
+  \Phi(\zeta)=2\partial_\zeta r=r_u-i r_v=(\Phi_1,\Phi_2,\Phi_3).
+\]
+（对 $\zeta$ 求偏导时究竟固定什么变量：由实线性换元 $u=(\zeta+\bar\zeta)/2$、$v=(\zeta-\bar\zeta)/(2i)$ 直接算得 $\partial_\zeta\zeta=1$、$\partial_\zeta\bar\zeta=0$，因此在代数运算时形式上把 $\bar\zeta$ 视作独立常量固定不变，并不需要在实平面上找一条改变 $\zeta$ 却固定 $\bar\zeta$ 的曲线。）
+
+将复向量的三个分量直接平方相加（\emph{双线性}平方和，不取复共轭！），奇迹般地把两个共形条件一口气打包进了实部与虚部：
+\[
+  \Phi_1^2+\Phi_2^2+\Phi_3^2=(|r_u|^2-|r_v|^2)-2i\langle r_u,r_v\rangle.
+\]
+同时，$\partial_{\bar\zeta}\Phi=\frac12(\partial_u+i\partial_v)(r_u-ir_v)=\frac12(r_{uu}+r_{vv})$。因此，定理 \ref{thm:conf-lap} 瞬间翻译成两条晶莹剔透的复分析条件：
+\begin{enumerate}
+  \item $r$ 为共形浸入 $\iff$ $\sum_{j=1}^3\Phi_j^2\equiv 0$ 且 $\sum_{j=1}^3|\Phi_j|^2=2|r_u|^2>0$（即 $\Phi$ 处处非零）；
+  \item 共形浸入 $r$ 为极小曲面 $\iff$ $\partial_{\bar\zeta}\Phi\equiv 0$，即 $\Phi_1,\Phi_2,\Phi_3$ 皆为\textbf{全纯函数}。
+\end{enumerate}
+（能否随便挑三个全纯函数取实部拼成极小曲面：那样虽然保证了坐标调和，却破坏了共形条件 $\sum\Phi_j^2=0$。例如 $r=(u,v,u^2-v^2)$ 三个分量都是全纯函数的实部，但代入极小图方程 \eqref{eq:graph-H} 分子为 $8(v^2-u^2)\not\equiv 0$，并非极小曲面。）
+
+怎样系统解出二次齐次方程 $\Phi_1^2+\Phi_2^2+\Phi_3^2=0$？把前两项移位因式分解：$(\Phi_1-i\Phi_2)(\Phi_1+i\Phi_2)=-\Phi_3^2$。在 $\Phi_1-i\Phi_2\ne 0$ 处令 $2f=\Phi_1-i\Phi_2$、$g=\Phi_3/(2f)$，反解即得著名的 \textbf{Enneper--Weierstrass 表示公式}：
+
+\begin{courseboard}
+\begin{theorem}[Enneper--Weierstrass 表示]
+在单连通区域 $\Omega\subset\C$ 上，任取全纯函数 $f$ 与全纯（或亚纯）函数 $g$，令复向量
+\begin{equation}\label{eq:weierstrass}
+  P(\zeta)=f(\zeta)\Bigl(1-g(\zeta)^2,\;i\bigl(1+g(\zeta)^2\bigr),\;2g(\zeta)\Bigr).
+\end{equation}
+只要 $P$ 在 $\Omega$ 上全纯且处处非零（即在 $g$ 全纯之处须 $f\ne 0$，而在 $g$ 的任一 $m$ 阶极点处须 $f$ 恰有 $2m$ 阶零点，使 $fg^2$ 全纯非零且 $P$ 处处不退化），则对固定基点 $\zeta_0\in\Omega$，
+\[
+  r(\zeta)=r_0+\Re\int_{\zeta_0}^\zeta P(w)\,dw
+\]
+给出一条正则、共形的极小曲面浸入，其诱导度量的共形因子为 $\lambda^2=|r_u|^2=\frac12\sum_{j=1}^3|P_j|^2=|f|^2(1+|g|^2)^2$。
+\end{theorem}
+\end{courseboard}
+
+直接检验代数恒等式 $(1-g^2)^2+\bigl[i(1+g^2)\bigr]^2+(2g)^2=(1-2g^2+g^4)-(1+2g^2+g^4)+4g^2\equiv 0$，且对 $r(\zeta)$ 求导立得 $r_u=\Re P$、$r_v=-\Im P$，即 $2\partial_\zeta r=P$。需要留意记号尺度：另一种约定在积分前乘 $\frac12$（写作 $\frac12\Re\int P\,dw$），那只是将所得极小曲面整体缩小为 $1/2$ 倍，核对归一化时直接对 $r$ 求一次 $u$ 导数即可一清二楚。此外，若把定义域放宽到\emph{多连通区域} $\Omega$，为使积分与路径无关而得到单值曲面 $r(\zeta)$，还必须检验\textbf{周期条件}：沿 $\Omega$ 内任意闭路 $\gamma$ 均有 $\Re\oint_\gamma P(w)\,dw=0$。
+
+\begin{example}[Enneper 极小曲面与完备性检验]
+在全复平面 $\C$ 上取最简单的一对非平凡数据 $f(\zeta)=1$、$g(\zeta)=\zeta$，直接积分得到著名的 \textbf{Enneper 极小曲面}：
+\[
+  r(\zeta)=\Re\left(\zeta-\frac{\zeta^3}{3},\;i\left(\zeta+\frac{\zeta^3}{3}\right),\;\zeta^2\right)
+  =\left(u-\frac{u^3}{3}+uv^2,\;-v+\frac{v^3}{3}-u^2v,\;u^2-v^2\right).
+\]
+进一步的问题是，怎样从 Weierstrass 数据判断诱导度量的完备性？检验 Enneper 曲面：其定义域是整个 $\C$，诱导长度元为 $ds=|f|(1+|g|^2)|d\zeta|=(1+|\zeta|^2)|d\zeta|\ge |d\zeta|$，处处大于等于平面欧氏长度元且在每个紧圆盘上与之等价，故 Enneper 曲面是\textbf{完备}的（但它有自交，并非嵌入）。
+\end{example}
+
+\section{校准法、全局面积极小性与 Bernstein 定理}
+
+上一节的 Weierstrass 表示表明，只要允许自交或不必写成全平面上的单值函数图像，极小曲面几乎无穷无尽（如悬链面、螺旋面、Enneper 曲面）。然而，一旦要求一张极小曲面是定义在\emph{整个}平面 $\R^2$ 上的单值函数图 $z=w(x,y)$，如此丰富的世界竟会瞬间坍缩为最平凡的一类——平面！要证明这一惊人的整体刚性定理（Bernstein 定理），第一步是把此前“极小图在同边界\emph{图面}中面积最小”的凸性比较，用\textbf{校准法（calibration）}大幅升级到柱域中\emph{任意光滑定向曲面}。
+
+\begin{courseboard}
+\begin{theorem}[极小图面的全局面积极小性]\label{thm:min-graph-calib}
+设 $D\subset\R^2$ 为开域（例如凸开域），$\Sigma=\{(x,y,w(x,y)):(x,y)\in D\}$ 是 $D$ 上的光滑极小曲面图像（即满足 $\divg_{\R^2}(\nabla w/\sqrt{1+|\nabla w|^2})=0$）。设 $\Sigma'\subset D\times\R$ 是任意一张在某个紧集之外与 $\Sigma$ 重合、且在替换处具有相同边界与定向的光滑竞争曲面，使替换片 $\Sigma_1,\Sigma_1'$ 在 $D\times\R$ 内共同围出有界区域 $\Omega$，则必有
+\[
+  \Area(\Sigma_1)\le\Area(\Sigma_1').
+\]
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+核心构想是把原本只定义在二维曲面 $\Sigma$ 上的单位法向量场 $n$，无散度地延拓到整个三维柱域 $D\times\R$ 上！怎样最自然地找到这个延拓？将图面 $\Sigma$ 沿竖直 $z$ 方向平移，生成铺满整个柱域的一族极小图叶层 $\Sigma_c=\{z=w(x,y)+c\}$（$c\in\R$）。柱域中的每一点 $(x,y,z)$ 恰好落在唯一一张叶片 $\Sigma_c$ 上（它们是函数 $\Psi(x,y,z)=z-w(x,y)$ 的等值面），于是让延拓向量场 $V(x,y,z)$ 在每一点就取所在叶片的向上单位法向量：
+\[
+  W(x,y)=\sqrt{1+|\nabla w(x,y)|^2},\qquad
+  V(x,y,z)=\frac{\nabla_{\R^3}\Psi}{|\nabla_{\R^3}\Psi|}=\frac{(-w_x,-w_y,1)}{W(x,y)}.
+\]
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=0.8cm,>=Stealth]
+\draw[thin,->](-0.5,0)--(7.1,0) node[right]{$x$};
+\draw[dashed](0.45,0)--(0.45,2.75) (6.65,0)--(6.65,2.75);
+\draw[thick,accentblue] plot[smooth] coordinates{(0.45,0.8)(1.3,1.0)(2.1,1.15)(3.5,1.16)(4.8,1.08)(5.8,0.96)(6.65,0.85)};
+\draw[thick,qabar] plot[smooth] coordinates{(2.1,1.15)(2.65,1.65)(3.4,2.35)(3.9,2.4)(4.5,1.85)(4.8,1.08)};
+\node at(3.5,1.6){$\Omega$};\node[accentblue] at(6.35,1.25){$\Sigma$};
+\node[qabar] at(4.4,2.65){$\Sigma'$};
+\draw[->,accentblue](3.5,1.17)--(3.5,1.52);
+\draw[->,accentblue](3.5,2.38)--(3.5,2.73);
+\end{tikzpicture}
+\end{center}
+如上图所示，在同一条竖直线上，$V$ 与 $z$ 无关，因此求三维散度时第三个偏导 $\partial_z V_3=0$ 自动消失！于是
+\[
+  \divg_{\R^3}V=\partial_x\!\left(-\frac{w_x}{W}\right)+\partial_y\!\left(-\frac{w_y}{W}\right)+0
+  =-\divg_{\R^2}\!\left(\frac{\nabla w}{W}\right)\equiv 0.
+\]
+极小图方程恰恰保证了三维单位向量场 $V$ 处处无散度！设 $\Sigma_1$ 与 $\Sigma_1'$ 共同围出有界三维区域 $\Omega$（若二者横截相交，只需沿交线分块应用散度定理再按一致定向相加，内部交界面通量抵消）。对 $\Omega$ 应用三维散度定理 $\iiint_\Omega \divg_{\R^3}V\,dV=0$，立知 $V$ 向上穿过 $\Sigma_1$ 与 $\Sigma_1'$ 的通量严格相等！又因 $\Sigma_1$ 上 $V=n$，Cauchy--Schwarz 不等式在此取等号，而在竞争面 $\Sigma_1'$ 上恒有 $V\cdot n'\le |V||n'|=1$，两行收官：
+\[
+  \Area(\Sigma_1)=\int_{\Sigma_1}V\cdot n\,dA=\int_{\Sigma_1'}V\cdot n'\,dA\le\int_{\Sigma_1'}1\,dA=\Area(\Sigma_1').
+\]
+\end{proof}
+
+\begin{remark}
+几何测度论中还有相应的弱正则性概念：若放宽光滑边界假设，怎样界定一个三维区域的“边界面积”？在几何测度论中，若集合 $U$ 的特征函数 $\mathbf{1}_U$ 的分布导数在每个紧集上具有有限总变差，则称 $U$ 为\textbf{局部有限周长集}（Caccioppoli 集，关联 BV 有界变差函数空间），总变差测度 $|D\mathbf{1}_U|$ 精确推广了光滑情形的边界面积。
+\end{remark}
+
+整图情形有如下整体刚性定理。
+
+\begin{courseboard}
+\begin{theorem}[Bernstein 定理]\label{thm:bernstein}
+设 $w:\R^2\to\R$ 是定义在\emph{整个}平面 $\R^2$ 上的光滑函数，且其图像 $\Sigma=\{(x,y,w(x,y))\}$ 为极小曲面（$H\equiv 0$）。则 $w$ 必为仿射线性函数 $w(x,y)=ax+by+c$，即 $\Sigma$ 是一张平面。
+\end{theorem}
+\end{courseboard}
+
+（注：高维推广 $\Sigma=\{(x,w(x)):x\in\R^m\}\subset\R^{m+1}$ 呈现出令人瞠目的维数跃迁——当自变量个数 $m\le 7$ 时 Bernstein 定理依然成立；而自 $m\ge 8$ 起存在非仿射的完备极小整图！此外，悬链面与螺旋面虽然完备极小，却不是定义在全平面上的单值函数图，因此并不违反本定理。）
+
+\begin{proof}[Bernstein 定理的三步证明]
+\textbf{第一步：用球面截出二次面积增长界。} 以原点（不妨设为 $\Sigma$ 上一点）为中心作半径为 $R$ 的三维球 $B_R$。整图 $\Sigma$ 将三维空间完整劈为上下两个无界开集 $\Omega^+,\Omega^-$，从而把球面 $\partial B_R$ 也切为上下两片竞争曲面 $\partial B_R\cap\Omega^+$ 与 $\partial B_R\cap\Omega^-$（对几乎所有 $R$ 横截相交，一般 $R$ 取极限）。两片球面与 $\Sigma\cap B_R$ 共享同一边界，且两片面积之和为 $4\pi R^2$，故其中面积较小的一片必满足 $\le 2\pi R^2$。调用定理 \ref{thm:min-graph-calib} 的全局面积极小性，立得关键的\textbf{二次面积增长估计}：
+\[
+  \Area(\Sigma\cap B_R)\le 2\pi R^2,\qquad \forall\,R>0.
+\]
+\begin{center}
+\begin{tikzpicture}[scale=.86,>=Stealth]
+ \fill[accentblue!8] (-1.99,.2) arc[start angle=174.26,end angle=5.74,radius=2]
+    .. controls (1.0,.72) and (-.7,-.13) .. cycle;
+ \draw[semithick] (0,0) circle[radius=2];
+ \draw[very thick,accentblue] (-1.99,.2) .. controls (-.7,-.13) and (1.0,.72) .. (1.99,.2);
+ \draw[thin,dashed] (0,0)--(0,-2) node[midway,right]{$R$};
+ \fill (0,0) circle[radius=1.6pt];
+ \fill[accentblue] (-1.99,.2) circle[radius=2.1pt];
+ \fill[accentblue] (1.99,.2) circle[radius=2.1pt];
+ \node at (.28,1.1){$\Omega^+$};
+ \node at (-.60,-.92){$\Omega^-$};
+ \draw[->] (3.25,1.45) node[right,font=\small]{$\partial B_R\cap\Omega^+$} -- (1.25,1.55);
+ \draw[->] (3.25,.45) node[right,font=\small]{$\Sigma\cap B_R$} -- (1.15,.39);
+ \draw[->] (3.25,-.9) node[right,font=\small]{$\partial B_R\cap\Omega^-$} -- (1.70,-1.04);
+\end{tikzpicture}
+\end{center}
+
+\textbf{第二步：由面积极小推出稳定性不等式。} 既然 $\Sigma$ 是面积极小曲面，其对任意紧支撑法向变分 $\eta\in C_c^\infty(\Sigma)$ 的面积二阶变分必非负（此处引述欧氏空间极小曲面的经典二阶变分公式）：
+\[
+  \int_\Sigma |A|^2\eta^2\,dA\le \int_\Sigma |\nabla_\Sigma\eta|^2\,dA,
+\]
+其中 $|A|^2=k_1^2+k_2^2$ 为第二基本形式（形算子）模长的平方。
+
+\textbf{第三步：对数截断令右端能量归零。} 固定任意半径 $R_0>0$，设法在 $B_{R_0}$ 上取 $\eta\equiv 1$，向外让 $\eta$ 极其缓慢地按\textbf{对数函数}衰减至零，看二次面积增长刚好能把右端梯度能量压到零！两种等价的算法如下。
+\begin{itemize}
+  \item \emph{分段环带法：} 任取正整数 $m$，在第 $j$ 个二进环带 $2^j R_0\le|r|\le 2^{j+1}R_0$（$j=0,1,\dots,m-1$）上，令 $\eta$ 随 $|r|$ 线性地从 $1-j/m$ 降至 $1-(j+1)/m$（在 $|r|\ge 2^m R_0$ 置零，由 Lipschitz 函数可用光滑紧支撑函数在 $H^1$ 中逼近，稳定性不等式照常适用）。由于空间距离函数 $\rho=|r|$ 满足 $|\nabla_\Sigma\rho|\le 1$，第 $j$ 个环带上 $|\nabla_\Sigma\eta|\le (m\cdot 2^j R_0)^{-1}$，结合第一步的面积上界 $2\pi(2^{j+1}R_0)^2$，单环带能量至多为 $(m\cdot 2^j R_0)^{-2}\cdot 2\pi(2^{j+1}R_0)^2=8\pi/m^2$。将 $m$ 个环带相加，总能量至多为 $8\pi/m$。令 $m\to\infty$ 立得 $\int_{\Sigma\cap B_{R_0}}|A|^2\,dA=0$。
+  \item \emph{连续对数截断与分部积分：} 记 $\rho=|r|$、$A(t)=\Area(\Sigma\cap B_t)\le Ct^2$（$C=2\pi$）。对大 $R>R_0$，在 $R_0<\rho<R$ 上取 Lipschitz 截断函数 $\eta=\log(R/\rho)/\log(R/R_0)$（内侧 $1$、外侧 $0$，同样可由光滑紧支撑函数逼近）。由 $|\nabla_\Sigma\rho|^2\le 1$ 及 Stieltjes 分部积分直接估计：
+  \begin{align*}
+    \log^2(R/R_0)\int_\Sigma|\nabla_\Sigma\eta|^2\,dA
+    &=\int_{\Sigma\cap\{R_0<\rho\le R\}}\frac{|\nabla_\Sigma\rho|^2}{\rho^2}\,dA
+     \le \int_{(R_0,R]}\frac{1}{t^2}\,dA(t)\\
+    &=\left.\frac{A(t)}{t^2}\right|_{R_0}^R+2\int_{R_0}^R\frac{A(t)}{t^3}\,dt
+     \le C+2C\log(R/R_0).
+  \end{align*}
+  两边同除以 $\log^2(R/R_0)$ 并令 $R\to\infty$，右端趋于 $0$。
+\end{itemize}
+由此对任意 $R_0>0$ 均有 $|A|\equiv 0$，即整张曲面的第二基本形式处处为零；由第五回定理 \ref{thm:all-umbilic}（$B\equiv 0$ 必为平面），$\Sigma$ 必是一张仿射平面。
+\end{proof}
+
+\begin{classroomqa}[去掉“整图”假设，一般完备稳定极小曲面是否仍是平面？]
+如果只知道三维或高维空间中的完备极小超曲面是\textbf{稳定的}（即满足二阶变分非负），但不再假设它是单值函数整图，它是不是仍然被迫是平面？困难在于原论证两处用到了整图假设。上述三步证明里，“整图”假设干了两件至关重要的事——既提供了沿竖直方向平移的无散校准场，又把大球面干净地一劈为二，直接免费送出了二次面积增长估计 $\Area(\Sigma\cap B_R)\le 2\pi R^2$。一旦拿掉整图假设，单从稳定不等式出发并不能照搬面积增长估计（在 $\R^3$ 中，Fischer-Colbrie--Schoen、do Carmo--Peng 与 Pogorelov 后来确实证明了任意完备稳定极小曲面必为平面，而高维稳定极小超曲面的 Bernstein 型问题则是近几年几何分析领域最活跃的前沿之一）。
+\end{classroomqa}
+
+\begin{supplement}[精选例题：用 Weierstrass 表示构造悬链面与螺旋面并检验周期条件]
+前面我们只是从现成的参数方程验证了悬链面与螺旋面是极小曲面；现在用 Weierstrass 表示反过来从零“造”出它们，并亲眼看见\textbf{多连通域上的周期条件}如何一针见血地区分出闭合的悬链面与不断旋升的螺旋面！
+
+\textbf{题目：} 在去心复平面 $\Omega=\C\setminus\{0\}$（多连通域）上，取 Weierstrass 数据
+\[
+  f(\zeta)=-\frac{a}{2\zeta^2},\qquad g(\zeta)=\zeta\qquad (a>0).
+\]
+（1）写出复向量 $P(\zeta)=f(\zeta)(1-g^2,\,i(1+g^2),\,2g)$，并检验其在任意绕原点闭路 $\gamma$ 上的实部周期 $\Re\oint_\gamma P(\zeta)\,d\zeta$ 是否为零；\\
+（2）作极坐标代换 $\zeta=e^{v-iu}$ 显式积出曲面 $r(u,v)$，认出它正是悬链面！\\
+（3）若将 $f(\zeta)$ 乘以虚数单位 $i$（即取共轭数据 $\tilde f(\zeta)=i f(\zeta),\tilde g(\zeta)=\zeta$），检验周期条件有何变化，并积出所得的新极小曲面。
+
+\emph{思路与解答：} （1）直接代入 \eqref{eq:weierstrass} 得
+\[
+  P(\zeta)=\left(\frac{a}{2}\left(1-\frac{1}{\zeta^2}\right),\;-\frac{ia}{2}\left(1+\frac{1}{\zeta^2}\right),\;-\frac{a}{\zeta}\right).
+\]
+在多连通域 $\C\setminus\{0\}$ 上，只需检验沿单位圆周 $\gamma=\{|\zeta|=1\}$ 的复积分（留数定理！）：$1$ 与 $\zeta^{-2}$ 均有全局原函数，环路积分为零；唯一贡献留数的是第三分量 $-a/\zeta$：
+\[
+  \oint_{|\zeta|=1} P(\zeta)\,d\zeta=\bigl(0,\,0,\,-2\pi i a\bigr).
+\]
+妙极了！这个环路积分是一个\textbf{纯虚向量}，因此它的实部 $\Re\oint_{|\zeta|=1}P(\zeta)\,d\zeta=(0,0,0)$ 严格归零！这保证了实部积分 $r(\zeta)=\Re\int_1^\zeta P(w)\,dw$ 在整个去心平面 $\C\setminus\{0\}$ 上严格单值无歧义！
+
+（2）显式积分得（选基点 $\zeta_0=1$ 并适当平移常数）：
+\[
+  \int P(\zeta)\,d\zeta=\left(\frac{a}{2}\left(\zeta+\frac{1}{\zeta}\right),\;-\frac{ia}{2}\left(\zeta-\frac{1}{\zeta}\right),\;-a\log\zeta\right).
+\]
+令 $\zeta=e^{v-iu}$（$u\in\R/2\pi\Z,v\in\R$），由 $\frac12(e^{v-iu}+e^{-v+iu})=\cosh v\cos u-i\sinh v\sin u$ 与 $\frac12(e^{v-iu}-e^{-v+iu})=\sinh v\cos u-i\cosh v\sin u$，立刻读出三个分量的实部：
+\[
+  r(u,v)=\Re\int P(\zeta)\,d\zeta=\bigl(a\cosh v\cos u,\;-a\cosh v\sin u,\;-av\bigr),
+\]
+（换 $(u,v)\mapsto(-u,-v)$）这分毫不差就是半径为 $a$ 的\textbf{悬链面}！
+
+（3）现在把 $f$ 换为 $\tilde f=i f$（几何上相当于把原全纯向量 $P$ 乘以 $i$，即取共轭极小曲面），于是 $\tilde P=iP$。再算绕原点一周的周期：
+\[
+  \oint_{|\zeta|=1}\tilde P(\zeta)\,d\zeta=i(0,0,-2\pi i a)=(0,0,2\pi a).
+\]
+这一次环路积分变成了\textbf{非零实向量} $(0,0,2\pi a)$，周期条件被打破。因此它无法在去心平面 $\C\setminus\{0\}$ 上单值定义，必须提升到万有覆盖 $\C$（即允许 $u\in\R$ 无限盘旋而不模 $2\pi$）。直接取 $\Re\bigl(i\int P\,d\zeta\bigr)=-\Im\int P\,d\zeta$，立得
+\[
+  \tilde r(u,v)=\bigl(a\sinh v\sin u,\;a\sinh v\cos u,\;-au\bigr).
+\]
+这正是\textbf{螺旋面}。第三个分量可直接核对：$-a\log\zeta=-av+iau$，故其负虚部等于 $-au$。在 $\zeta$ 平面内正向绕原点一周时，$u$ 减少 $2\pi$，高度增加 $2\pi a$。这个非零实周期 $2\pi a$，在几何上恰恰对应螺旋面每绕轴旋转一周所升高的\textbf{螺距} $2\pi a$。一道简单的留数计算，把复分析周期、悬链面与螺旋面的局部等距共轭关系（$\Re(e^{i\alpha}\int P\,d\zeta)$ 恰给出第四回的整族连续等距弯曲）全都贯通在了一起！
+\end{supplement}
+
+旋转面、伪球面与极小曲面的奇观既已尽收眼底，一个根本性的结构问题随之浮现：给定平面区域上的一张第一基本形式与一张第二基本形式，它们必须满足怎样的微分相容方程，方能在三维空间中唯一铸就一张曲面？且看下回分解。
+
+\begin{furtherreading}
+陈维桓《微分几何》（第 2 版，2017）§4.4（第 159 页起）可对照曲率的坐标计算。§4.6（第 176--180 页）从旋转曲面得到常曲率模型和悬链面。do Carmo，\emph{Differential Geometry of Curves and Surfaces}（第 2 版，2016），§3-3（第 155 页起）讨论曲率公式。§5-11（第 451 页起，第 457 页完成证明）讨论 Hilbert 定理。Urs Lang，\emph{Differential Geometry I}（2025），§7.4 定理 7.3，可对照 Hilbert 定理及降低正则性之后的情形。
+
+陈维桓《微分几何》（第 2 版，2017）§4.6（第 178--182 页）讨论极小曲面、悬链面及螺旋面习题。do Carmo，\emph{Differential Geometry of Curves and Surfaces}（第 2 版，2016），§3-5（第 204--208 页）比较悬链面、螺旋面与 Enneper 曲面；第 216 页习题 14 讨论共轭曲面。Weierstrass 表示见 Ilkka Holopainen，\emph{Minimal Surfaces}（2015），第 5 章引理 5.15、定理 5.17，可逐项核对全纯数据与极点的阶。Otis Chodosh，\emph{Stable Minimal Surfaces and Positive Scalar Curvature}（2021），§§1、3，特别是注记 3.2、定理 3.3（第 7--8 页），可对照面积增长与稳定性。有限周长集另见 Roberto Monti 的讲义第 13 章。
+\end{furtherreading}
+
+\fi
+
+\BookReview{
+\ReviewSection{旋转面与图面的曲率公式}
+\begin{itemize}
+  \item \textbf{旋转曲面（弧长母线）：} 取母线 $(\phi(v),\psi(v))$ 满足 $\phi>0$、$(\phi')^2+(\psi')^2=1$，则 $\I=\phi^2du^2+dv^2$，两基本形式同时对角化，且 $K=-\phi''/\phi$（半径下凹则 $K>0$，上凸则 $K<0$）。
+  \item \textbf{高度图 $z=f(x,y)$：} 记 $w=\sqrt{1+|\nabla f|^2}$，则 $\det g=w^2$、$g^{-1}=\Id-\frac{\nabla f(\nabla f)^{\mathsf T}}{w^2}$；取向上法向 $n=(-f_x,-f_y,1)/w$ 得 $h=-D^2f/w$，从而
+  \[
+    K=\frac{\det D^2f}{(1+|\nabla f|^2)^2},\qquad H=-\divg\!\left(\frac{\nabla f}{\sqrt{1+|\nabla f|^2}}\right).
+  \]
+\end{itemize}
+
+\ReviewSection{常 Gauss 曲率旋转面与极小曲面入口}
+\begin{courserecap}[常曲率旋转面的第一积分]
+以半径 $u>0$ 参数化旋转图 $z=f(u)$，常曲率方程 $K=k$ 化为 $-[1/(1+f'^2)]'=2uk$，一次积分得 $\frac{1}{1+f'^2}+ku^2=C$（$0<C-ku^2\le 1$）。
+\end{courserecap}
+代表解包括：$k=0$ 给平面（$C=1$）与圆锥（$0<C<1$），另含圆柱；$k=1/a^2,C=1$ 给半径 $a$ 球面；$k=-1/a^2,C=0$ 给曳物线旋转出的\textbf{伪球面}（$0<u<a$），窄端以旋转轴为渐近线，宽端 $u=a$ 在有限经线弧长内撞出半立方尖棱形成的奇异圆周。Hilbert 定理禁止完备双曲平面光滑等距浸入 $\R^3$，而 Nash--Kuiper 定理允许 $C^1$ 等距嵌入（拉回度量仅需一阶导数）。
+
+极小曲面（$H\equiv 0$）只是面积一阶驻值点，双铁丝圈肥皂膜拉远后会崩断成双圆盘；一维 Dirichlet 第一特征值 $\pi^2/\ell^2$ 说明缩小区域会增大梯度项的相对作用。曲面的小片可写成极小图：凸性给出同边界图面中的面积最小性，校准可处理柱域内同边界、同调的定向曲面。在共形参数 $\I=\lambda^2(du^2+dv^2)$ 下有 $r_{uu}+r_{vv}=-\lambda^2Hn$，于是曲面极小当且仅当三个坐标函数全部调和。
+
+\ReviewSection{共形参数、经典极小面与 Weierstrass 表示}
+\begin{courserecap}[共形参数下的极小曲面]
+在共形参数 $\I=\lambda^2(du^2+dv^2)$ 下，由邻域内的正交性与等长性求导可证 $r_{uu}+r_{vv}$ 无切向分量，与 $n$ 内积即得 $r_{uu}+r_{vv}=-\lambda^2Hn$（内蕴形式 $\Delta_\Sigma r=-Hn$）。故共形参数下曲面极小等价于三个坐标函数全部调和。
+\end{courserecap}
+悬链面与经 $s=a\sinh v$ 重参数化的螺旋面分别为
+\[
+  a(\cosh v\cos u,\cosh v\sin u,v),\qquad a(\sinh v\cos u,\sinh v\sin u,u).
+\]
+两者共享共形度量 $a^2\cosh^2 v(du^2+dv^2)$，均完备极小且局部等距。
+
+复化构造置 $\zeta=u+iv$、$\Phi=2\partial_\zeta r=r_u-ir_v$，则 $\sum\Phi_j^2=0$ 表共形、$\Phi$ 全纯表调和。在单连通域上取全纯（或亚纯配零点消极点）数据 $(f,g)$，令 $P=f(1-g^2,i(1+g^2),2g)$，只要 $P$ 全纯非零，$r=\Re\int P\,d\zeta$ 即为正则共形极小浸入（多连通域还须验周期条件 $\Re\oint P\,d\zeta=0$）。
+
+\ReviewSection{校准法面积极小性与 Bernstein 定理}
+将极小图 $z=w(x,y)$ 沿竖直平移为叶层 $\Sigma_c=\{z=w(x,y)+c\}$，各点取所在叶片向上单位法向 $V=(-w_x,-w_y,1)/\sqrt{1+|\nabla w|^2}$，极小方程使 $\divg_{\R^3}V=0$。若定向替换片与原片在柱域 $D\times\R$ 内共同围成紧致区域，由散度定理，该替换片 $\Sigma_1'$ 满足 $\Area(\Sigma_1)=\int_{\Sigma_1}V\cdot n\,dA=\int_{\Sigma_1'}V\cdot n'\,dA\le\Area(\Sigma_1')$。对定义在全 $\R^2$ 上的极小整图，Bernstein 定理（三维中 $\R^2\to\R$ 必为平面；推广到 $\R^m\to\R$ 时 $m\le 7$ 成立，$m\ge 8$ 有反例）的证明链为：用球面截出两片取小者得 $\Area(\Sigma\cap B_R)\le 2\pi R^2$ $\to$ 稳定性不等式 $\int|A|^2\eta^2\,dA\le\int|\nabla_\Sigma\eta|^2\,dA$（其中 $|A|^2=k_1^2+k_2^2$ 为第二基本形式模长平方）$\to$ 对数截断令能量趋零，迫使 $|A|\equiv 0$，故为平面。
+}

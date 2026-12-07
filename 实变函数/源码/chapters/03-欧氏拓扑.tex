@@ -1,0 +1,503 @@
+\chapter{剖闭集康托筑魔梯\quad 论稠密贝尔定纲理}\label{ch:03}
+
+\ifreviewonly\else
+
+\begin{coursemotivation}
+且说上回已在抽象集合之境立定基数与集合极限的法度。然而实变函数终究要回到欧氏空间 $\R^n$ 中研究点集的大小与函数的性质。一旦集合有了「距离」与「开集」等拓扑结构，许多令人惊叹的新现象便接踵而至：比如既有实数那么多点、又「薄得没有长度」的 Cantor 集；导数几乎处处为零却连续爬升的魔鬼阶梯；以及用连续函数把复杂集合隔离开、把闭集上的连续函数无损延拓到全空间的强力工具（Baire 纲定理、Urysohn 引理、Tietze 延拓定理）。本回搭起这些欧氏点集与连续函数的核心工具，它们将直接支撑后续的测度构造、Lusin 定理与 $L^1$ 逼近。
+\end{coursemotivation}
+
+\section{欧氏拓扑与 Borel 集合族}
+
+\subsection{拓扑、欧氏开集与相对拓扑}
+
+在数学分析中，我们早已习惯用开球 $B_r(x)$ 来刻画「点的邻近」与函数的连续性：一个集合是开集，当且仅当其中每一点都自带一个完全落在该集合内部的小开球。由此立刻观察到欧氏开集在集合运算下的两条规律——任意多个开集的并仍是开集（只要点落在某一个里，小球就在并集里），而有限多个开集的交仍是开集（取有限个半径的最小值仍严格为正），但无穷多个开集的交未必再开（因为半径下确界可能跌至 $0$）。把这两条运算规律抽离出来作为公理，便得到一般\textbf{拓扑空间}的概念；而下一小节引入的 $\sigma$-代数与 Borel 集，则是为弥补拓扑不对可数交和补集封闭的不足而迈出的关键一步。
+
+\begin{definition}[拓扑空间]
+设 $X$ 非空。称子集族 $\mathcal{T}\subseteq\mathcal{P}(X)$ 为 $X$ 上的一个\textbf{拓扑}，若它满足三条公理：（1）$\varnothing,X\in\mathcal{T}$；（2）若 $U,V\in\mathcal{T}$，则 $U\cap V\in\mathcal{T}$（归纳即对任意有限交封闭）；（3）对任意指标集 $I$ 与 $U_\alpha\in\mathcal{T}$，有 $\bigcup_{\alpha\in I}U_\alpha\in\mathcal{T}$（对任意并封闭）。二元组 $(X,\mathcal{T})$ 称为\textbf{拓扑空间}，$\mathcal{T}$ 的成员称为\textbf{开集}，开集在 $X$ 中的补集称为\textbf{闭集}。
+\end{definition}
+
+在欧氏空间 $\R^n$ 中，记以 $x$ 为心、$r>0$ 为半径的开球为
+\[
+ B(x,r)=B_r(x):=\{y\in\R^n:|y-x|<r\}.
+\]
+通常所说的\textbf{欧氏拓扑}，是\emph{包含全体开球的最小拓扑}。为什么这样的「最小拓扑」一定存在？因为幂集 $\mathcal{P}(\R^n)$ 本身就是一个包含全体开球的拓扑，候选族非空；而把所有包含全体开球的拓扑取交，容易验证交集仍满足拓扑的三条公理且包含全部开球，同时落在每一个候选之中，因而正是唯一的最小拓扑。（如果删去「包含全部开球」这一要求，任何非空集上的最小拓扑是平凡拓扑 $\{\varnothing,X\}$；但在 $\R^n$ 上存在大量既非空又非全空间的开球，平凡拓扑并不入选。）
+
+进一步看，欧氏开集恰恰可以刻画为「若干开球的并」。这里有一个初学者容易滑过的细节：拓扑公理原本允许先对生成元做\emph{有限交}再做\emph{任意并}；为什么这里不需要先写有限交？原因在于开球本身构成欧氏拓扑的\textbf{基}——如果点 $z$ 同时落在有限个开球 $B(x_1,r_1),\dots,B(x_k,r_k)$ 的交中，只要取半径 $\rho=\min_{1\le i\le k}(r_i-|z-x_i|)>0$，三角不等式就保证整个小球 $B(z,\rho)$ 仍包含在它们的交内。因此有限个开球的交本身就能写成开球的并，于是任意欧氏开集都等于开球的并。不仅如此，因为有理坐标中心、有理半径的开球只有可数多个，且任一开球内围绕每一点都塞得进这样的有理小球，所以 $\R^n$ 中的任何开集都可以写成\textbf{可数个}开球的并。特别地，在一维实轴 $\R$ 上，每个非空开集甚至能唯一地分解为\textbf{至多可数个两两不相交的开区间之并}（验证提示：把开集 $U$ 中的点按「两点之间整段闭区间都落在 $U$ 内」划分等价类，每个等价类即 $U$ 的一个极大开区间连通分支，再由引理~\ref{lem:disjoint-intervals} 知其至多可数）。
+
+在后续讨论闭集上的连续延拓（Tietze 定理）以及 Lusin 定理时，我们经常面对定义在子集 $A\subseteq\R^n$ 上的函数。此时必须明确\textbf{相对拓扑}的含义：子集 $V\subseteq A$ 称为在 $A$ 中\textbf{相对开}，是指存在全空间的欧氏开集 $U\subseteq\R^n$ 使得 $V=A\cap U$（例如 $[0,1/2)$ 不是 $\R$ 的开集，却是 $[0,1]$ 的相对开集）；函数 $f:A\to\R$ 在 $A$ 上连续，等价于对 $\R$ 中任意开集 $J$，原像 $f^{-1}(J)$ 在 $A$ 中相对开。
+
+\subsection{\texorpdfstring{$F_\sigma$ 集、$G_\delta$ 集与 Borel $\sigma$-代数}{Fσ 集、Gδ 集与 Borel σ-代数}}
+
+有限个开集的交仍是开集，但一旦涉及\emph{可数个}开集的交，开性就可能丧失。最简单的例子是
+\[
+ \bigcap_{n=1}^{\infty}\left(-\frac{1}{n},\,\frac{1}{n}\right)=\{0\},
+\]
+它在 $\R$ 中是闭集而非开集。在分析学中，将可数个闭集的并称为 \textbf{$F_\sigma$ 集}（法语 \emph{fermé} 表闭、\emph{somme} 表并），将可数个开集的交称为 \textbf{$G_\delta$ 集}（德语 \emph{Gebiet} 表开域、\emph{Durchschnitt} 表交）。取补集恰好把两类集合互换。
+
+前面第\ref{ch:02}回已经看到，逐点收敛点集需要连续做可数交、可数并和补运算，而拓扑并不对可数交或补运算封闭。于是我们自然引入测度论最核心的集合结构——$\sigma$-代数。
+
+\begin{courseconcept}
+\begin{definition}[\texorpdfstring{$\sigma$-代数与 Borel $\sigma$-代数}{σ-代数与 Borel σ-代数}]
+设 $X$ 非空。称子集族 $\mathcal{A}\subseteq\mathcal{P}(X)$ 为 $X$ 上的一个 \textbf{$\sigma$-代数}，若满足：（1）$\varnothing\in\mathcal{A}$；（2）对补封闭：$A\in\mathcal{A}\Rightarrow A^c:=X\setminus A\in\mathcal{A}$；（3）对可数并封闭：$A_1,A_2,\dots\in\mathcal{A}\Rightarrow\bigcup_{n=1}^{\infty}A_n\in\mathcal{A}$。
+
+对拓扑空间 $(X,\mathcal{T})$，包含全体开集的最小 $\sigma$-代数称为 $X$ 上的 \textbf{Borel $\sigma$-代数}，记作
+\[
+ \mathcal{B}(X):=\bigcap\bigl\{\mathcal{A}\subseteq\mathcal{P}(X):\mathcal{A}\text{ 为 }\sigma\text{-代数且 }\mathcal{T}\subseteq\mathcal{A}\bigr\},
+\]
+其成员称为 \textbf{Borel 集}。
+\end{definition}
+\end{courseconcept}
+
+由三条公理与 De Morgan 律立得 $X=\varnothing^c\in\mathcal{A}$，$\bigcap_{n=1}^{\infty}A_n=(\bigcup_{n=1}^{\infty}A_n^c)^c\in\mathcal{A}$，$A\setminus B=A\cap B^c\in\mathcal{A}$，即 $\sigma$-代数对补集、差集以及一切可数并、可数交均封闭。（须区分这里的「$\sigma$-代数」与高等代数里带乘法运算的「代数」。这里的「代数」沿用的是布尔代数的历史称谓，前缀 $\sigma$ 提示「可数运算」。）同样，由于 $\mathcal{P}(X)$ 是包含 $\mathcal{T}$ 的 $\sigma$-代数，所有此类 $\sigma$-代数之交仍是 $\sigma$-代数，因此 $\mathcal{B}(X)$ 良定义。显然全体开集、闭集、$F_\sigma$ 集、$G_\delta$ 集、$F_{\sigma\delta}$ 集等统统属于 $\mathcal{B}(X)$。
+
+\begin{classroomqa}[只做有限轮可数交并，能把全部 Borel 集造出来吗？]
+从开集出发做一次可数交得到 $G_\delta$，再做可数并得到 $G_{\delta\sigma}$，如此重复有限轮，能不能穷尽全部 Borel 集？\textbf{不能。}必须严格区分「每轮允许可数个操作数」与「运算的层数（深度）」两件事。把第 $1$ 层的某集、第 $2$ 层的某集、第 $3$ 层的某集……再取一次可数并，新集合的构造深度就没有统一的有限上界。实轴上确实有不属于任何有限层次的 Borel 集。早期波兰学派曾系统研究这类集合的层次。用「包含全体开集的最小 $\sigma$-代数」来定义，就无须为每个 Borel 集先指定具体的构造层数。
+\end{classroomqa}
+
+\section{一般 Cantor 集的构造、拓扑性质与编码}
+
+在建立测度之前，我们来看一个足以彻底刷新几何直觉的点集：它与整条实轴拥有一样多的点（不可数、连续统势），却「千疮百孔」——没有任何内点，甚至连任何两个不同的点都不连通，而且总长度可以压缩到零！
+
+\subsection{一般构造与剩余长度}
+
+从单位闭区间 $F_0=I=[0,1]$ 出发，任选一列正数 $\{a_n\}_{n=1}^{\infty}$ 满足 $0<a_n<1$ 且总删去长度不超过 $1$：
+\[
+ \sum_{n=1}^{\infty}2^{n-1}a_n \le 1.
+\]
+构造按如下步骤逐层进行：第 $1$ 步，从 $I$ 的正中央（以 $1/2$ 为中心）挖去长度为 $a_1$ 的\emph{开}区间，剩下的两个闭区间之并记为 $F_1$；第 $2$ 步，在这两个闭区间的正中央\emph{各}挖去长度为 $a_2$ 的开区间，余下四个闭区间之并记为 $F_2$；一般地，第 $n$ 步共有 $2^{n-1}$ 个等长闭区间待切，从每一段正中央挖去长为 $a_n$ 的开区间，留下的 $2^n$ 个两两不交的闭区间之并记为 $F_n$。
+
+\begin{center}
+\begin{tikzpicture}[x=0.95cm,y=0.78cm,>=Stealth,font=\small]
+  \newcommand{\seg}[3]{%
+    \draw[line width=1.1pt] (#1,#3)--(#2,#3);
+    \draw (#1,{#3-.1})--(#1,{#3+.1}) (#2,{#3-.1})--(#2,{#3+.1});
+  }
+  \node[left] at (-0.2,3) {$F_0=I$}; \seg{0}{9}{3}
+  \node[left] at (-0.2,2) {$F_1$}; \seg{0}{3.6}{2}\seg{5.4}{9}{2}
+  \node[left] at (-0.2,1) {$F_2$}; \foreach \x in {0,2.15,5.4,7.55}{\seg{\x}{\x+1.45}{1}}
+  \node[left] at (-0.2,0) {$F_3$}; \foreach \x in {0,2.15,5.4,7.55}{\seg{\x}{\x+0.60}{0}\seg{\x+0.85}{\x+1.45}{0}}
+  \node[above=3pt] at (0,3) {$0$}; \node[above=3pt] at (9,3) {$1$};
+  \draw[<->,thin,accentblue] (3.62,2.24)--node[above,inner sep=1.5pt] {$a_1$} (5.38,2.24);
+  \draw[<->,thin,accentblue] (1.47,1.24)--node[above,inner sep=1.5pt] {$a_2$} (2.13,1.24);
+  \node[above,accentblue] at (0.725,0.06) {$\scriptstyle a_3$};
+\end{tikzpicture}
+
+{\small 一般 Cantor 集的前三步：第 $n$ 步从每个旧闭段正中央删去长为 $a_n$ 的开区间，端点全部保留。}
+\end{center}
+
+记第 $n$ 步后每个基本闭区间的长度为 $\ell_n$。由递推式 $\ell_0=1$、$\ell_n=(\ell_{n-1}-a_n)/2$ 易归纳算得
+\[
+ \ell_n=\frac{1-\sum_{j=1}^{n}2^{j-1}a_j}{2^n}.
+\]
+因为级数各项皆严格为正，对每个有限的 $n$，部分和严格小于总和（$\le 1$），故 $\ell_n>0$——这保证了每一步的开区间确实落在上一步闭段的严格内部，不会中途把区间挖穿！同时显然有 $0<\ell_n<2^{-n}\to 0$。
+
+每个 $F_n$ 是有限个闭区间的并，因而是闭集，且 $F_0\supseteq F_1\supseteq F_2\supseteq\cdots$。定义\textbf{一般 Cantor 集}为它们的交：
+\[
+ C:=\bigcap_{n=1}^{\infty}F_n.
+\]
+作为一族闭集的交，$C$ 是闭集；每次只挖去开区间，因此所有基本闭区间的端点都永久留在 $C$ 中（特别地 $0,1\in C$）。
+
+\subsection{拓扑性质：无孤立点、无内点、完全不连通}
+
+\begin{courseboard}
+\begin{proposition}[一般 Cantor 集的拓扑性质]
+一般 Cantor 集 $C$ 具有以下性质：（1）闭且有界（故紧致），也是完备度量空间；（2）\textbf{无孤立点}（闭且无孤立点，即\textbf{完全集}，perfect set）；（3）\textbf{无内点}（闭且无内点，即\textbf{无处稠密集}）；（4）每个连通分支都是单点集。
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+（1）$C\subseteq[0,1]$ 有界且闭，由 Heine--Borel 定理它是紧集；作为完备空间 $\R$ 的闭子集，它自身在欧氏距离下也是完备的。
+
+（2）任取 $x\in C$。对每个 $n\ge 1$，$x$ 落在 $F_n$ 的某个长为 $\ell_n$ 的基本闭段 $[u_n,v_n]$ 内。该闭段有两个不同的端点 $u_n<v_n$，至少有一个端点 $e_n$ 异于 $x$。由于端点永不被删去，$e_n\in C$，且 $0<|e_n-x|\le\ell_n\to 0$。因此 $x$ 是 $C$ 的聚点，不是孤立点。（这一证法统一处理了内点与 $0,1$ 两个端点；对于 $x\in C\cap(0,1)$，亦可从补集角度看出：被挖去的开区间两两不交且不共享端点，若 $x$ 孤立，则其左右两侧将各有一个被挖开区间以 $x$ 为共同端点，矛盾。）
+
+（3）若 $C$ 有内点，则它包含某个非退化闭区间 $[u,v]$（$u<v$）。对每个 $n$，因 $[u,v]\subseteq C\subseteq F_n$ 且 $F_n$ 的不同基本闭段之间隔着空隙，连通区间 $[u,v]$ 必须整体落在 $F_n$ 的\emph{同一个}基本闭段内，从而 $v-u\le\ell_n$。令 $n\to\infty$ 得 $v-u\le 0$，矛盾。故 $\operatorname{int}(C)=\varnothing$。
+
+（4）在实轴 $\R$ 上，连通子集必为区间；如果 $C$ 的某个连通分支包含两个不同点 $u<v$，它就必须包含整段 $[u,v]$，与 $C$ 无内点矛盾。故 $C$ 的每个连通分支只能是单点。
+\end{proof}
+
+\begin{classroomqa}[完备、紧致与完全集怎么区分？]
+\textbf{完备}（complete）、\textbf{紧致}（compact）和\textbf{完全集}（perfect set）分别涉及距离的极限、开覆盖与聚点。以 $\R$ 及其子集为例。
+\begin{itemize}
+  \item \textbf{完备}是度量性质，指空间中每个 Cauchy 列都有极限。例如 $\R$ 是完备的，但它无界、因而不是\textbf{紧致}的（紧致在欧氏空间等价于闭且有界，在一般度量空间等价于列紧或任意开覆盖有有限子覆盖）。
+  \item \textbf{完全集}是点集拓扑性质，指「闭且无孤立点」（每个点都是聚点）。例如闭区间 $[0,1]$ 和 Cantor 集 $C$ 都是完全集；单点集 $\{0\}$ 虽紧且完备，却有孤立点，不是完全集；有理数集 $\Q$ 虽无孤立点，却不闭，也不是完全集。
+\end{itemize}
+\end{classroomqa}
+
+\subsection{左右分支编码与连续统势}
+
+尽管 $C$ 没有任何内点，它的点却出奇地多。我们可以给每一步的基本闭区间按「左、中、右」贴上符号 $0,1,2$：第 $1$ 步把 $I$ 分成左闭段 $I_0$、被删的中间开段 $I_1$ 和右闭段 $I_2$；第 $2$ 步再把 $I_0$ 拆为 $I_{00},I_{01},I_{02}$，把 $I_2$ 拆为 $I_{20},I_{21},I_{22}$，删去末尾为 $1$ 的中段，保留 $I_{00},I_{02},I_{20},I_{22}$。一般地，第 $n$ 步保留的 $2^n$ 个基本闭区间由长度 $n$ 的 $0,2$ 字 $k_1\cdots k_n\in\{0,2\}^n$ 唯一标记，记作 $I_{k_1\cdots k_n}$。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=0.75cm,font=\small]
+  \draw[line width=1.2pt] (0,0)--(2.3,0) (4.3,0)--(6.6,0);
+  \draw[dashed,accentblue] (2.3,0)--(4.3,0);
+  \foreach \x in {0,2.3,4.3,6.6}{\draw (\x,-0.14)--(\x,0.14);}
+  \node[above=2pt] at (1.15,0) {左闭段 $L$}; \node[below=2pt] at (1.15,0) {$0$};
+  \node[above=2pt,accentblue] at (3.3,0) {删去中段 $M$}; \node[below=2pt,accentblue] at (3.3,0) {$1$};
+  \node[above=2pt] at (5.45,0) {右闭段 $R$}; \node[below=2pt] at (5.45,0) {$2$};
+\end{tikzpicture}
+\end{center}
+
+由此建立 $C$ 与全体无穷 $\{0,2\}$-序列空间 $\{0,2\}^{\Z_+}$ 之间的自然双射：
+\begin{itemize}
+  \item \textbf{从点读出编码：}对任意 $x\in C$，它在第 $n$ 层恰落在唯一一个基本闭段 $I_n(x)$ 中（因为同层闭段之间有正空隙，连端点也不共享）；由 $I_n(x)$ 的左、右两支走向唯一确定下一位 $k_{n+1}\in\{0,2\}$。这就给每个 $x\in C$ 指派了一串无穷字 $(k_1,k_2,\dots)\in\{0,2\}^{\Z_+}$，且因区间长度 $\ell_n\to 0$，有 $\{x\}=\bigcap_{n=1}^{\infty}I_{k_1\cdots k_n}$。
+  \item \textbf{验证单射与满射：}任给不同两点 $x\ne y\in C$，因 $\ell_n\to 0$，必有某层满足 $\ell_n<|x-y|$，该层上 $x$ 与 $y$ 不能落在同一基本段内，故它们的编码必不相同（单射性）。反过来，任给一串无穷字 $(k_1,k_2,\dots)\in\{0,2\}^{\Z_+}$，对应的基本闭段构成长度趋零的套闭区间列 $I_{k_1}\supseteq I_{k_1k_2}\supseteq\cdots$，由闭区间套定理存在唯一公共点 $x\in\bigcap_{n=1}^{\infty}I_{k_1\cdots k_n}\subseteq C$，其编码恰为 $(k_1,k_2,\dots)$（满射性）。
+\end{itemize}
+把序列里的数字 $2$ 改写成 $1$，再与第\ref{ch:02}回的结果衔接，立即得到
+\[
+ C \;\sim\; \{0,2\}^{\Z_+} \;\sim\; \{0,1\}^{\Z_+} \;\sim\; \mathcal{P}(\N) \;\sim\; \R.
+\]
+值得注意的是，上述编码丝毫不依赖每步具体删去多长（只需满足 $\sum_{n=1}^{\infty}2^{n-1}a_n\le 1$）。特别地，当总删去长度恰好等于 $1$（例如标准三分 Cantor 集 $a_n=3^{-n}$，$\sum_{n=1}^{\infty}2^{n-1}3^{-n}=1$）时，第 $n$ 层剩余总长 $2^n\ell_n\to 0$，按下回的 Lebesgue 测度可知 $m(C)=0$，而它竟与整条实轴等势！反之，若总删去长度严格小于 $1$（例如取 $a_n=\alpha 3^{-n}$ 且 $0<\alpha<1$），则下回可数可加性会给出 $m(C)=1-\sum_{j=1}^{\infty}2^{j-1}a_j>0$——这就是著名的\textbf{胖 Cantor 集}（正测度、无内点、完全集）。点集「基数有多大」与「测度有多长」，从此彻底分道扬镳。
+
+\section{Cantor 函数与魔鬼阶梯}
+
+标准三分 Cantor 集（$a_n=3^{-n}$）不但颠覆了我们对集合大小的直觉，更孕育了一个令经典微积分大吃一惊的奇异函数——\textbf{Cantor 函数}（俗称「魔鬼阶梯」）：它在 $[0,1]$ 上连续、单调不减，从 $F(0)=0$ 一路上升到 $F(1)=1$，却在几乎所有点上导数为零！有两种对称的构造。
+
+\subsection{构造一：先在被删去的开中段上铺好台阶，再连续延拓}
+
+在标准三分构造中，记第 $n$ 层闭基本段为 $I_{k_1\cdots k_n}$（$k_i\in\{0,2\}$），其左端点为 $\sum_{i=1}^n k_i 3^{-i}$、长度为 $3^{-n}$；从中挖去的开中段记为 $I_{k_1\cdots k_n 1}$。于是补集 $D:=[0,1]\setminus C$ 正是全体开中段的两两不交并：
+\[
+ D=[0,1]\setminus C=\bigsqcup_{n=0}^{\infty}\ \bigsqcup_{k_1,\dots,k_n\in\{0,2\}}I_{k_1\cdots k_n 1}.
+\]
+怎样让函数在每个被删开的间隙上保持平坦，同时总体从 $0$ 连续递增到 $1$？最自然的办法是「平分值域」：第一层中间的 $I_1=(1/3,2/3)$ 居正中，赋值为 $1/2$；剩下的左半段 $I_0$ 承接 $[0,1/2]$，故其中段 $I_{01}$ 取中点 $1/4$；右半段 $I_2$ 承接 $[1/2,1]$，故其中段 $I_{21}$ 取中点 $3/4$；再下一层的四个开中段从左到右依次取 $1/8,3/8,5/8,7/8$。一般地，基本段 $I_{k_1\cdots k_n}$ 所承接的值域恰为长为 $2^{-n}$ 的闭区间 $[s_n,\,s_n+2^{-n}]$（其中 $s_n=\sum_{i=1}^n \frac{k_i}{2^{i+1}}$），在其开中段上定义常值函数
+\[
+ f\big|_{I_{k_1\cdots k_n 1}} := s_n + \frac{1}{2^{n+1}} \qquad (n\ge 0,\ \text{约定 }s_0=0).
+\]
+按位置从左到右，$f$ 在稠密开集 $D$ 上显然单调不减且局部常值。
+
+\begin{center}
+\begin{tikzpicture}[x=7.2cm,y=2.9cm,>=Stealth,font=\small]
+  \draw[->] (0,0)--(1.08,0) node[right]{$x$};
+  \draw[->] (0,0)--(0,1.08) node[above]{$F(x)$};
+  \foreach \v/\t in {0.25/{1/4},0.5/{1/2},0.75/{3/4},1/{1}}{
+    \draw (0,\v)--(-0.012,\v) node[left]{$\t$};
+  }
+  \foreach \a/\b/\h in {1/2/0.125,3/6/0.25,7/8/0.375,9/18/0.5,19/20/0.625,21/24/0.75,25/26/0.875}{
+    \draw[densely dotted,black!40] (\a/27,0)--(\a/27,\h) (\b/27,0)--(\b/27,\h);
+    \draw[line width=1.4pt,accentblue] (\a/27,\h)--(\b/27,\h);
+  }
+  \foreach \p/\v in {0/0,9/{1/3},18/{2/3},27/1}{\draw (\p/27,0)--(\p/27,-0.025) node[below]{$\v$};}
+  \fill (0,0) circle[radius=1.2pt] (1,1) circle[radius=1.2pt];
+  % Rulers below
+  \draw (0,-0.24)--(1,-0.24);
+  \foreach \p in {0,1,2,3}{\draw (\p/3,-0.215)--(\p/3,-0.265);}
+  \node at (1/6,-0.325) {$I_0$};
+  \node at (1/2,-0.325) {$I_1$};
+  \node at (5/6,-0.325) {$I_2$};
+  \draw (0,-0.445)--(1,-0.445);
+  \foreach \p in {0,1,2,3,6,7,8,9}{\draw (\p/9,-0.42)--(\p/9,-0.47);}
+  \foreach \p/\w in {1/00,3/01,5/02,9/1,13/20,15/21,17/22}{\node at (\p/18,-0.525) {$I_{\w}$};}
+\end{tikzpicture}
+
+{\small Cantor 函数（魔鬼阶梯）前三层删去的七个平台及其高度；下方标尺标出第一、二层区间编号。}
+\end{center}
+
+现在要把 $f$ 延拓到 $C$ 上。任取 $x\in C\cap(0,1)$，由于 $D$ 在 $[0,1]$ 中稠密（$C$ 无内点），$x$ 的左右两侧总有 $D$ 中的点。考察沿 $D$ 逼近 $x$ 的左极限与右极限：
+\[
+ L(x):=\sup_{\substack{y\in D\\y<x}} f(y),\qquad
+ R(x):=\inf_{\substack{y\in D\\y>x}} f(y).
+\]
+由单调性自然有 $L(x)\le R(x)$。会不会在 $x$ 处跳开一个缝隙？不会！对任意 $n\ge 1$，$x$ 落在某个第 $n$ 层基本段 $I_n(x)$ 内，而紧贴 $I_n(x)$ 左侧的开中段取值恰好是 $s_n$（若 $I_n(x)$ 不靠 $0$），右侧开中段取值恰好是 $s_n+2^{-n}$（若不靠 $1$），即便落在 $I_n(x)$ 内部，所有 $D\cap I_n(x)$ 上的函数值也都落在 $[s_n,s_n+2^{-n}]$ 里。因此 $0\le R(x)-L(x)\le 2^{-n}$ 对一切 $n$ 成立，从而 $L(x)=R(x)$。于是在 $C$ 上令 $F(x):=\lim_{D\ni y\to x}f(y)$（在端点 $0,1$ 处自然得 $F(0)=0$、$F(1)=1$），在 $D$ 上仍令 $F(x)=f(x)$。这就得到了 $[0,1]$ 上单调不减且连续的 Cantor 函数 $F$；又因为 $D$ 稠密，这一连续延拓还是\textbf{唯一}的。
+
+\begin{supplement}[连续性的折线一致逼近证法]
+也可以把第 $n$ 层已经铺好的 $2^n-1$ 个水平台阶之间尚未赋值的 $2^n$ 个基本闭段，全部用连接两端值的斜线段补齐，得到连续递增折线 $F_n:[0,1]\to[0,1]$。从第 $n$ 层往后，每个基本闭段上的值域已被锁死在宽 $2^{-n}$ 的区间内，故 $\sup_{[0,1]}|F_m-F_n|\le 2^{-n}$（$m\ge n$）。于是连续函数列 $\{F_n\}$ 一致收敛，极限正是连续的 Cantor 函数 $F$。
+\end{supplement}
+
+\subsection{构造二：先在 Cantor 集上换进制，再向右填平间隙}
+
+第二种思路反其道而行之：先直接给 Cantor 集 $C$ 上的点赋函数值。标准三分 Cantor 集中的每个点 $x\in C$ 都有唯一的只含数字 $0,2$ 的三进制展开（注意 $1=0.222\dots_3$）：
+\[
+ x=\sum_{i=1}^{\infty}\frac{k_i}{3^i}\qquad(k_i\in\{0,2\}).
+\]
+把每个数字除以 $2$（即 $0\mapsto 0$、$2\mapsto 1$），改当作\textbf{二进制小数}读出：
+\[
+ g(x):=\sum_{i=1}^{\infty}\frac{k_i/2}{2^i}=\sum_{i=1}^{\infty}\frac{k_i}{2^{i+1}}\in[0,1].
+\]
+（这一思路也适用于一般 Cantor 集，只需把「三进制数字」换作前节定义的左右分支编码序列即可。）容易检查 $g$ 在 $C$ 上单调不减且连续：若 $x,y\in C$ 落在同一个第 $n$ 层基本闭段内，它们的前 $n$ 位编码相同，故 $|g(x)-g(y)|\le\sum_{i>n}2^{-i}=2^{-n}$；而第 $n$ 层不同基本段之间有正空隙 $3^{-n}$，故充分接近的两点必属同一基本段。
+
+最美妙的一幕发生在每个被删去开中段 $(a,b)$ 的左右两端点上：在共同前缀之后，左端点 $a$ 的编码是 $0\,222\dots_3$，右端点 $b$ 的编码是 $2\,000\dots_3$；换算成二进制后，前者变成 $0\,111\dots_2$，后者变成 $1\,000\dots_2$——两个二进制数\textbf{完全相等}！例如 $g(1/3)=g(2/3)=1/2$。于是可以把这个共同的端值平铺到整段开区间 $(a,b)$ 上，用一个紧凑的统一公式写出来就是：
+\[
+ \widetilde{g}(x):=\sup\{g(y):y\in C,\ y\le x\}\qquad(0\le x\le 1).
+\]
+（当 $x\in C$ 时上确界在 $y=x$ 处取到，等于 $g(x)$；当 $x\in(a,b)$ 时，左方最后一个 Cantor 点是 $a$，故 $\widetilde{g}(x)=g(a)=g(b)$。）对照每段平台上的高度立知 $\widetilde{g}\equiv F$，两种构造殊途同归！
+
+这两种视角合起来还带来两个附赠收获：
+\begin{enumerate}
+  \item \textbf{从满射性另证 $|C|=|\R|$：}一方面，由连续性及 $F(0)=0,F(1)=1$，介值定理给出 $F([0,1])=[0,1]$，又每个开中段上的值已在属于 $C$ 的端点取到，故 $F(C)=[0,1]$；另一方面，从二进制编码直接看，任取 $t\in[0,1]$ 的一个二进制展开，将每位乘 $2$ 即得 $x\in C$ 使 $g(x)=t$。若对每个 $t\in[0,1]$ 固定选取一种二进制展开（例如对 $t<1$ 选不以无穷个 $1$ 结尾的展开），便得到单射 $[0,1]\hookrightarrow C$，配合自然包含 $C\hookrightarrow[0,1]$ 与 Cantor--Bernstein 定理，再次证明 $C\sim[0,1]\sim\R$。
+  \item \textbf{几乎处处导数为零的奇异上升：}在每个被删去的开中段上 $F$ 恒为常数，故 $F'(x)=0$ 处处成立。而标准三分 Cantor 集总长度为零（被删开区间总长 $\sum_{j\ge 1}2^{j-1}3^{-j}=1$），因此 $F'=0$ \textbf{几乎处处}成立，却有 $\int_0^1 F'(x)\,dx=0\ne 1=F(1)-F(0)$。这正是第\ref{ch:01}回强调「微积分基本定理需要绝对连续性」的绝佳反例——Cantor 函数连续、单调（从而有界变差），却\emph{不}绝对连续。
+\end{enumerate}
+
+\begin{supplement}[Cantor 集上的导数行为：警惕「导数处处为 $+\infty$」的误解]
+取中间开区间的左端点 $a=1/3$。在右边的平台上 $F(a+h)=F(a)=1/2$，故右导数为零。左边可利用 Cantor 集的编码找到一串便于计算的端点。对 $n\ge2$ 令
+\[
+ x_n=a-3^{-n}=\sum_{j=2}^{n}2\cdot3^{-j}\in C.
+\]
+其三进制第 $2$ 至第 $n$ 位均为 $2$，其余位为 $0$。换成二进制得 $F(x_n)=\sum_{j=2}^n2^{-j}=1/2-2^{-n}$。沿这些端点，差商等于 $(3/2)^n$。为了求左导数，还须控制落在相邻端点之间的任意一点。若 $3^{-n-1}\le h\le 3^{-n}$，则 $a-h\le x_{n+1}$。由 $F$ 单调，
+\[
+ \frac{F(a)-F(a-h)}{h}\ge\frac{F(a)-F(x_{n+1})}{3^{-n}}
+ =\frac12\left(\frac32\right)^n.
+\]
+当 $h\downarrow0$ 时 $n\to\infty$，故左导数在广义意义下为 $+\infty$。这给出一个属于 $C$、双侧导数却不存在的具体点。
+\end{supplement}
+
+\section{连续点集的结构与 Baire 纲定理}
+
+\subsection{\texorpdfstring{用振幅把连续性刻画为 $G_\delta$ 集}{用振幅把连续性刻画为 Gδ 集}}
+
+任意给定一个函数 $f:\R^n\to\R$（完全不预设任何连续性甚至可测性），它在哪些点上连续？为了把「在 $x$ 处连续」的 $\varepsilon$--$\delta$ 叙述改写成集合运算，引入点 $x$ 处的\textbf{振幅}（oscillation）：
+\[
+ \omega_f(x):=\lim_{\delta\downarrow 0}\sup_{u,v\in B_\delta(x)}|f(u)-f(v)|
+ =\inf_{\delta>0}\sup_{u,v\in B_\delta(x)}|f(u)-f(v)|\in[0,+\infty].
+\]
+随着半径 $\delta$ 缩小，球内任意两点函数值差的上确界单调不增，故极限总在 $[0,+\infty]$ 中存在。
+
+\begin{coursemotivation}
+为什么定义里要在球内同时任取\emph{两个动点} $u,v$，而不是把其中一点固定成球心 $x$？看看下面的开性证明就会豁然开朗：如果只看 $|f(u)-f(x)|$，一旦把球心从 $x$ 挪到邻近的点 $y$，参照高度 $f(x)$ 换成了 $f(y)$，两球之间的上确界无法直接比较；而采用双点振幅 $\sup_{u,v\in B}|f(u)-f(v)|$ 后，它只取决于球本身，只要小一点的球落在大球里面，上确界就单调不增！
+\end{coursemotivation}
+
+\begin{theorem}[\texorpdfstring{连续点集是 $G_\delta$ 集}{连续点集是 Gδ 集}]\label{thm:cont-gdelta}
+对任意函数 $f:\R^n\to\R$，其连续点集 $C(f)$ 必为 $G_\delta$ 集，从而间断点集 $\R^n\setminus C(f)$ 必为 $F_\sigma$ 集。
+\end{theorem}
+
+\begin{proof}
+先证明 $f$ 在 $x$ 处连续当且仅当 $\omega_f(x)=0$：若连续，对任意 $\varepsilon>0$ 取 $\delta>0$ 使 $B_\delta(x)$ 上总有 $|f(u)-f(x)|<\varepsilon/2$，三角不等式给出球内任意两点 $|f(u)-f(v)|<\varepsilon$，故 $\omega_f(x)\le\varepsilon$，令 $\varepsilon\downarrow 0$ 得 $\omega_f(x)=0$；反之若 $\omega_f(x)=0$，对任意 $\varepsilon>0$ 存在 $\delta>0$ 使球内任意两点差小于 $\varepsilon$，取 $v=x$ 即得连续性定义。
+
+因此，可以把连续点集写成可数交：
+\[
+ C(f)=\{x\in\R^n:\omega_f(x)=0\}=\bigcap_{k=1}^{\infty}U_k,\qquad
+ U_k:=\{x\in\R^n:\omega_f(x)<1/k\}.
+\]
+只需证明每个 $U_k$ 都是开集。固定 $k$ 并任取 $x\in U_k$。由下确界定义，存在半径 $\delta>0$ 使得
+\[
+ \sup_{u,v\in B_\delta(x)}|f(u)-f(v)|<\frac{1}{k}.
+\]
+现在取以 $x$ 为心、半半径 $\delta/2$ 的小球 $B_{\delta/2}(x)$。对任意 $y\in B_{\delta/2}(x)$，由三角不等式有 $B_{\delta/2}(y)\subseteq B_\delta(x)$（任取 $z\in B_{\delta/2}(y)$，$|z-x|\le|z-y|+|y-x|<\delta/2+\delta/2=\delta$），从而
+\[
+ \omega_f(y)\le \sup_{u,v\in B_{\delta/2}(y)}|f(u)-f(v)|
+ \le \sup_{u,v\in B_\delta(x)}|f(u)-f(v)|<\frac{1}{k}.
+\]
+这就说明整个邻域 $B_{\delta/2}(x)\subseteq U_k$，故 $U_k$ 为开集，继而 $C(f)$ 为 $G_\delta$ 集。
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.88,>=Stealth,font=\small]
+  \draw[thick] (0,0) circle (1.6);
+  \draw[dashed,black!60] (0,0) circle (0.8);
+  \draw[accentblue,thick] (-0.52,-0.16) circle (0.8);
+  \fill (0,0) circle (1.5pt) node[above] {$x$};
+  \fill (-0.52,-0.16) circle (1.5pt) node[below] {$y$};
+  \draw[->] (0,0)--(1.48,0.61) node[midway,above] {$\delta$};
+  \draw[->,accentblue] (-0.52,-0.16)--(-1.25,0.16) node[midway,above,font=\scriptsize] {$\delta/2$};
+  \node[right] at (1.95,0) {$y\in B_{\delta/2}(x)\ \Longrightarrow\ B_{\delta/2}(y)\subseteq B_\delta(x)$};
+\end{tikzpicture}
+\end{center}
+
+这一结论还有一个令人惊喜的推论：无论函数 $f$ 多么病态（甚至不可测！），它的连续点集与间断点集都是 Borel 集，因而在下回建立 Lebesgue 测度后自动可测。此外，如果我们想知道一个集合能否成为某个函数的连续点集（例如：是否存在只在有理数上连续、在无理数上不连续的函数？），下面的 Baire 纲定理会立刻给出强有力的否定工具。
+
+\subsection{Baire 纲定理及其应用}
+
+一个内部为空的闭集（如单点、直线、Cantor 集）在空间里显得「极薄」。把有限个这样的薄闭集并起来，依然没有内点；如果把\emph{可数个}内部为空的闭集并起来呢？完备度量空间的拓扑刚性保证：它们依然撑不起哪怕一个极小的开球！
+
+\begin{courseboard}
+\begin{theorem}[Baire 纲定理]\label{thm:baire}
+设 $\{F_j\}_{j=1}^{\infty}$ 是 $\R^n$ 中的一列闭集，且每个 $F_j$ 都无内点（$\operatorname{int}(F_j)=\varnothing$）。则它们的可数并也没有内点：
+\[
+ \operatorname{int}\!\left(\bigcup_{j=1}^{\infty}F_j\right)=\varnothing.
+\]
+等价地（取补集表述）：$\R^n$ 中可数个稠密开集的交仍稠密。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+用套闭球构造。只需证明对任意非空开球 $B_0=B(x_0,r_0)\subseteq\R^n$，必存在一点 $x_*\in B_0\setminus\bigcup_{j=1}^{\infty}F_j$，从而 $B_0$ 不可能包含在 $\bigcup_{j=1}^{\infty}F_j$ 中。
+
+因为 $\operatorname{int}(F_1)=\varnothing$，$F_1$ 不能包住开球 $B_0$，故可取一点 $x_1\in B_0\setminus F_1$。又因 $F_1$ 闭，$B_0\setminus F_1$ 是包含 $x_1$ 的开集，故可选正半径 $0<r_1<r_0/2$ 使得\emph{闭球} $\overline{B}_1:=\overline{B}(x_1,r_1)\subseteq B_0\setminus F_1$。
+
+对开球 $B_1=B(x_1,r_1)$ 重复同样的步骤（它不被无内点的闭集 $F_2$ 盖住，且 $B_1\setminus F_2$ 开），归纳构造一列嵌套闭球 $\overline{B}_j=\overline{B}(x_j,r_j)$ 满足
+\[
+ \overline{B}_j\subseteq B_{j-1}\setminus F_j,\qquad 0<r_j<\frac{r_{j-1}}{2}\qquad(j=1,2,\dots).
+\]
+这些非空紧闭球单调嵌套 $\overline{B}_1\supseteq\overline{B}_2\supseteq\cdots$ 且半径 $r_j<2^{-j}r_0\to 0$。由 $\R^n$ 的完备性（闭球套定理；亦可由球心构成 Cauchy 列看出极限 $x_*=\lim_j x_j$ 落在每个闭球 $\overline{B}_j$ 内），它们的交非空：存在 $x_*\in\bigcap_{j=1}^{\infty}\overline{B}_j$。因为对每个 $j\ge 1$ 都有 $\overline{B}_j\subseteq B_0\setminus F_j$，故 $x_*\in B_0$ 且 $x_*\notin F_j$ 对一切 $j$ 成立，即 $x_*\in B_0\setminus\bigcup_{j=1}^{\infty}F_j$。证毕。
+\end{proof}
+
+细看证明就会明白两条假设各自用在哪一步：「无内点」用来在每步找到逃出 $F_j$ 的点 $x_j$；「闭集」保证 $B_{j-1}\setminus F_j$ 为开集，才能把整个小\emph{闭球} $\overline{B}_j$ 塞进去——之所以必须嵌套\emph{闭}球而不是开球，正是为了防备极限点 $x_*$ 跌落在某个开球的边界上而被 $F_j$ 捕获。
+
+\begin{example}[实数集不可数的拓扑证法]
+如果 $\R$ 可数，写 $\R=\bigcup_{j=1}^{\infty}\{x_j\}$。每个单点集 $\{x_j\}$ 都是闭集且无内点，由 Baire 纲定理推出 $\operatorname{int}(\R)=\varnothing$，荒谬！类似地，因为 $\Q$ 可数，若存在函数 $f:\R\to\R$ 恰在 $\Q$ 上连续、在 $\R\setminus\Q$ 上不连续，则由定理~\ref{thm:cont-gdelta} 可写 $\Q=\bigcap_k U_k$（$U_k$ 开且稠密），于是 $\R=\Q\cup(\R\setminus\Q)=(\bigcup_{q\in\Q}\{q\})\cup(\bigcup_k U_k^c)$ 成了可数个无内点闭集之并，再次与 Baire 纲定理矛盾！（对照一下：在既约分数 $p/q$ 处取 $1/q$、在无理数处取 $0$ 的 Riemann 函数恰在无理数集 $\R\setminus\Q$ 上连续、在 $\Q$ 上不连续，这完全没问题，因为 $\R\setminus\Q=\bigcap_{q\in\Q}(\R\setminus\{q\})$ 正是 $G_\delta$ 集。）
+\end{example}
+
+\begin{example}[逐点某阶导数为零的光滑函数]
+设 $f:\R\to\R$ 无穷次可微（$f\in C^\infty(\R)$），并且对每个 $x\in\R$，都存在某个依赖 $x$ 的非负整数 $k=k(x)$ 使 $f^{(k)}(x)=0$。阶数随点变化，乍看似乎很难断定存在统一的阶数。令
+\[
+ F_k:=\{x\in\R:f^{(k)}(x)=0\}\qquad(k=0,1,2,\dots,\ f^{(0)}:=f).
+\]
+因为 $f\in C^\infty(\R)$，每阶导函数 $f^{(k)}$ 都连续，故 $F_k=(f^{(k)})^{-1}(\{0\})$ 是闭集；由题设 $\bigcup_{k=0}^{\infty}F_k=\R$。由 Baire 纲定理的逆否命题（$\R$ 有内点），必存在某个固定的 $k_0$ 使 $\operatorname{int}(F_{k_0})\ne\varnothing$，即 $F_{k_0}$ 包含某个非空开区间 $I$。于是在整段 $I$ 上恒有 $f^{(k_0)}\equiv 0$：若 $k_0=0$，则 $f|_I\equiv 0$；若 $k_0\ge 1$，逐次积分即知 $f|_I$ 是次数不超过 $k_0-1$ 的多项式。
+\end{example}
+
+\begin{supplement}[上述 $f$ 其实是整条实轴 $\R$ 上的多项式]
+这个结论还可以加强：$f$ 在整条实轴 $\R$ 上都是同一个多项式。如何从「在某个小区间上是多项式」推进到「在整条实轴上是多项式」？巧妙之处是把 Baire 纲定理用到「坏点集」的完备度量空间上。
+
+令 $U$ 为所有满足「$f$ 在 $x$ 的某个开邻域上是多项式」的点 $x\in\R$ 构成的集合。显然 $U$ 是开集，且由上例知 $U$ 在 $\R$ 中稠密（对任意开区间 $J$，同样在 $J$ 上用 Baire 纲定理即知 $U\cap J\ne\varnothing$）。记余集 $K:=\R\setminus U$（闭集）。我们要证明 $K=\varnothing$。
+
+反设 $K\ne\varnothing$。作为 $\R$ 的闭子集，$K$ 本身是完备度量空间（Baire 纲定理对任意完备度量空间同样成立，套闭球论证原封不动）。又 $K=\bigcup_{k=0}^{\infty}(K\cap F_k)$，其中每个 $K\cap F_k$ 在 $K$ 中相对闭，故存在某个 $k_0$ 与开区间 $I$ 使 $K\cap I\ne\varnothing$ 且 $K\cap I\subseteq F_{k_0}$。
+
+断言在整段 $I$ 上都有 $f^{(k_0)}\equiv 0$。事实上，对 $x\in K\cap I$ 已有 $f^{(k_0)}(x)=0$；而 $I\setminus K=I\cap U$ 是开集，分解为至多可数个极大开区间连通分支 $(a,b)$。如果 $(a,b)$ 至少有一个端点（比如 $a$）落在 $K\cap I$ 中，由 $f$ 在 $(a,b)$ 上逐点局部为多项式（连通性推出它在整段 $(a,b)$ 上是\emph{同一个}多项式），其各阶导数在 $a$ 处连续，再考察 $I\cap K$ 中是否有聚点或孤立点：
+\begin{itemize}
+  \item 若 $x\in K\cap I$ 是 $K$ 的孤立点，则紧邻 $x$ 的左右两段连通分支 $(a,x)$ 与 $(x,b)$ 上 $f$ 均为多项式（设为 $P_1,P_2$）；由于 $f\in C^\infty(\R)$，在 $x$ 处左右各阶导数全部相等，故 $P_1$ 与 $P_2$ 在 $x$ 处的 Taylor 系数完全一致，即 $P_1\equiv P_2$。这就说明 $f$ 在 $(a,b)$ 上本就是同一个多项式，从而 $x\in U$，矛盾。
+  \item 因此 $K\cap I$ 不含孤立点——每个 $x\in K\cap I$ 都是 $K\cap I$ 的聚点。由此对 $k\ge k_0$ 归纳可证 $K\cap I\subseteq F_k$ 对\emph{一切} $k\ge k_0$ 成立：基础步 $k=k_0$ 已成立；若已知 $K\cap I\subseteq F_k$，对任一点 $x\in K\cap I$ 取点列 $x_m\in(K\cap I)\setminus\{x\}$ 使 $x_m\to x$，由 $f^{(k)}(x_m)=f^{(k)}(x)=0$ 令差商取极限即得 $f^{(k+1)}(x)=0$，故 $K\cap I\subseteq F_{k+1}$。进而对任意连通分支 $(a,b)\subseteq I\cap U$（必有至少一端点属于 $K\cap I$，否则 $I\cap K=\varnothing$），多项式 $f|_{(a,b)}$ 在该端点处第 $k_0$ 阶及更高阶导数全为零，故其次数至多 $k_0-1$，从而在 $(a,b)$ 上亦恒有 $f^{(k_0)}\equiv 0$。
+\end{itemize}
+于是 $f^{(k_0)}$ 在整段开区间 $I$ 上恒为零，$f$ 在 $I$ 上为多项式，这推出 $I\subseteq U$，与 $K\cap I\ne\varnothing$ 矛盾！因此 $K=\varnothing$，$U=\R$；再由 $\R$ 连通，局部多项式必然拼成全实轴上的同一个多项式。
+\end{supplement}
+
+\section{用距离分离闭集与 Tietze 连续延拓}
+
+上一节我们借助振幅与 Baire 纲定理从「障碍」的侧面认识了连续函数：例如任何函数的连续点集都必须是 $G_\delta$ 集，从而不存在只在 $\Q$ 上连续的函数。接下来转向相反的建设性问题：怎样在 $\R^n$ 中按需\emph{亲手造出}连续函数——既能用连续函数把两个不相交的闭集分开，又能把闭集上已有的连续函数保界延拓到全空间？这两件工具（Urysohn 引理与 Tietze 延拓定理）正是后面从 Lusin 定理走向全域连续逼近、并在 $L^1$ 中建立紧支连续函数稠密性的核心引擎。
+
+\subsection{距离函数与 Urysohn 引理}
+
+在欧氏空间中，点到集合的距离是制造连续函数最质朴的原材料。给定非空子集 $E\subseteq\R^n$，定义点 $x\in\R^n$ 到 $E$ 的距离为
+\[
+ d(x,E):=\inf_{z\in E}|x-z|\ge 0.
+\]
+
+\begin{proposition}[距离函数的两条基本性质]
+设 $\varnothing\ne E\subseteq\R^n$，则：（1）$x\mapsto d(x,E)$ 是 $1$-Lipschitz 连续的，即 $|d(x,E)-d(y,E)|\le|x-y|$；（2）$d(x,E)=0$ 当且仅当 $x\in\overline{E}$。特别地，当 $E$ 闭时，$E=\{x\in\R^n:d(x,E)=0\}$。
+\end{proposition}
+
+\begin{proof}
+（1）对任意 $z\in E$，三角不等式给出 $d(x,E)\le|x-z|\le|x-y|+|y-z|$。对右端关于 $z\in E$ 取下确界，得 $d(x,E)\le|x-y|+d(y,E)$；交换 $x,y$ 角色即得 $|d(x,E)-d(y,E)|\le|x-y|$。
+
+（2）若 $x\in\overline{E}$，对每个 $k\ge 1$ 可取 $z_k\in E\cap B_{1/k}(x)$，于是 $0\le d(x,E)\le|z_k-x|<1/k$，令 $k\to\infty$ 得 $d(x,E)=0$。反之，若 $d(x,E)=0$，则对每个 $k\ge 1$ 必存在 $z_k\in E$ 使 $|z_k-x|<1/k$（否则 $1/k$ 成了距离的正下界），于是 $z_k\to x$，故 $x\in\overline{E}$。（注意这里无需下确界在 $E$ 中被实际达到。）
+\end{proof}
+
+\begin{coursemotivation}
+假设 $A,B$ 是 $\R^n$ 中两个不相交的非空闭集，在 $A\cup B$ 上规定一个只取两个值的函数——在 $A$ 上恒为 $0$，在 $B$ 上恒为 $1$（因为 $A,B$ 在 $A\cup B$ 中互为补集且相对闭，故也相对开，这确实是 $A\cup B$ 上的连续函数）。我们能否把它平滑无损地延拓成全空间 $\R^n$ 上的连续函数？用距离函数就能一眼写出显式公式！
+\end{coursemotivation}
+
+\begin{lemma}[Urysohn 引理（欧氏空间版）]\label{lem:urysohn}
+设 $A,B\subseteq\R^n$ 为两个互不相交的非空闭集，则存在连续函数 $u:\R^n\to[0,1]$，使得 $u^{-1}(\{0\})=A$ 且 $u^{-1}(\{1\})=B$。
+\end{lemma}
+
+\begin{proof}
+直接构造
+\[
+ u(x):=\frac{d(x,A)}{d(x,A)+d(x,B)}.
+\]
+因为 $A,B$ 均为闭集且 $A\cap B=\varnothing$，任何点 $x\in\R^n$ 都不可能同时满足 $d(x,A)=0$ 与 $d(x,B)=0$，故分母处处严格为正！由距离函数的连续性知 $u$ 在全空间连续且取值于 $[0,1]$。又 $u(x)=0\iff d(x,A)=0\iff x\in A$，$u(x)=1\iff d(x,B)=0\iff x\in B$。
+\end{proof}
+
+注意这里丝毫不要求 $A$ 与 $B$ 之间有正的整体距离 $d(A,B)>0$（例如平面上的 $x$ 轴与双曲线 $y=1/x$ 间距为零，但分母仍然逐点严格为正）。经仿射变换 $x\mapsto a+(b-a)u(x)$，可以把两端的规定值自由改为任意实数 $a<b$。
+
+\subsection{Tietze 连续延拓定理}
+
+Urysohn 引理解决了「在闭集上只取两个常数」的延拓问题。那么如果闭集 $A$ 上给定的是\emph{任意}连续函数 $f:A\to[-M,M]$，还能否延拓到全空间 $\R^n$，并且不突破原来的上下界 $[-M,M]$？直接去猜 $A^c$ 上的显式公式几乎无从下手，因为 $A$ 的边界可能像 Cantor 集一样千疮百孔。Tietze 的天才构想是\textbf{逐次逼近（级数算法）}：每次只用 Urysohn 引理造出一个在全空间连续、幅度不超过 $M/3$ 的粗略近似 $g_1$，让它在 $A$ 上把残差压低到原来的 $2/3$；接着对残差重复同样的操作，把所有修正项加起来，几何级数既保证全空间一致收敛（从而连续），又在 $A$ 上把残差彻底清零！
+
+\begin{courseboard}
+\begin{theorem}[Tietze 有界连续延拓定理]\label{thm:tietze}
+设 $A\subseteq\R^n$ 非空闭集，$f:A\to[-M,M]$ 在 $A$ 上连续（$M\ge 0$）。则存在全空间上的连续函数 $\widetilde{f}:\R^n\to[-M,M]$，满足 $\widetilde{f}|_A=f$。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+$M=0$ 时取 $\widetilde{f}\equiv 0$ 即可，下面设 $M>0$。
+
+\emph{第一步：一次 $2/3$ 压缩近似。}为了直观起见，先把值域 $[-M,M]$ 三等分，把 $f$ 截断到中间那一段 $[-M/3,M/3]$ 上，考察在 $A$ 上触发截断的两个端值闭集：
+\[
+ E:=\{x\in A:f(x)\le -M/3\},\qquad
+ H:=\{x\in A:f(x)\ge M/3\}.
+\]
+因为 $f$ 在 $A$ 上连续，$E$ 与 $H$ 在 $A$ 中相对闭，又 $A$ 在 $\R^n$ 中闭，故 $E,H$ 是 $\R^n$ 中两个互不相交的闭集。我们构造全空间连续函数 $g_1:\R^n\to[-M/3,M/3]$：
+\begin{itemize}
+  \item 若 $E,H$ 皆非空，由 Urysohn 引理~\ref{lem:urysohn} 取连续 $u:\R^n\to[0,1]$ 使 $u|_E\equiv 0,u|_H\equiv 1$，令 $g_1:=\frac{M}{3}(2u-1)$，则 $g_1|_E\equiv -M/3$、$g_1|_H\equiv M/3$ 且 $|g_1|\le M/3$；
+  \item 若 $E=\varnothing$ 而 $H\ne\varnothing$，直接令 $g_1\equiv M/3$；若 $H=\varnothing$ 而 $E\ne\varnothing$，令 $g_1\equiv -M/3$；若二者皆空，令 $g_1\equiv 0$。
+\end{itemize}
+分三种情形逐点估计 $A$ 上的残差 $|f(x)-g_1(x)|$：
+\begin{itemize}
+  \item 若 $x\in E$，则 $f(x)\in[-M,-M/3]$ 而 $g_1(x)=-M/3$，故 $|f(x)-g_1(x)|\le 2M/3$；
+  \item 若 $x\in H$，则 $f(x)\in[M/3,M]$ 而 $g_1(x)=M/3$，故 $|f(x)-g_1(x)|\le 2M/3$；
+  \item 若 $x\in A\setminus(E\cup H)$，则 $f(x)$ 与 $g_1(x)$ 同时落在长为 $2M/3$ 的区间 $[-M/3,M/3]$ 内，故两者的差天然不超过 $2M/3$。
+\end{itemize}
+（这正是为什么我们无需知道 $g_1$ 在中间区域具体怎么走，只锁死 $E,H$ 两端就够了！）因此
+\[
+ \sup_{\R^n}|g_1|\le\frac{M}{3},\qquad \sup_{A}|f-g_1|\le\frac{2}{3}M.
+\]
+
+\emph{第二步：迭代与一致收敛。}记第一步残差 $r_1:=f-g_1|_A$，它是 $A$ 上取值于 $[-\frac{2}{3}M,\frac{2}{3}M]$ 的连续函数。对 $r_1$ 重复第一步，得到 $g_2:\R^n\to\R$ 满足 $\sup_{\R^n}|g_2|\le\frac{1}{3}(\frac{2}{3}M)$ 且 $\sup_A|r_1-g_2|\le(\frac{2}{3})^2M$。如此归纳，得全空间连续函数列 $\{g_j\}_{j=1}^{\infty}$ 满足
+\[
+ \sup_{\R^n}|g_j|\le \frac{M}{3}\left(\frac{2}{3}\right)^{j-1},\qquad
+ \sup_{A}\left|f-\sum_{i=1}^{j}g_i\right|\le M\left(\frac{2}{3}\right)^j\qquad(j\ge 1).
+\]
+令 $\widetilde{f}(x):=\sum_{j=1}^{\infty}g_j(x)$。由 Weierstrass $M$-判别法及 $\sum_{j=1}^{\infty}\frac{M}{3}(\frac{2}{3})^{j-1}=M$，级数在全空间 $\R^n$ 上一致收敛（且前 $k$ 项部分和的余项一致不超过 $M(2/3)^k$），因此 $\widetilde{f}$ 在 $\R^n$ 上连续，并且处处满足 $|\widetilde{f}(x)|\le M$。再看 $A$ 上，第二个估计令 $j\to\infty$ 立得 $\widetilde{f}|_A=f$。
+\end{proof}
+
+\begin{supplement}[一般（允许无界）实值连续函数的延拓]
+若闭集 $A\subseteq\R^n$ 上的连续函数 $f:A\to\R$ 未必有界，依然可以连续延拓到全空间 $\R^n$。思路是用同胚 $t\mapsto\frac{t}{1+|t|}$ 把 $\R$ 压缩进开区间 $(-1,1)$：令 $u(x):=\frac{f(x)}{1+|f(x)|}$（$x\in A$），则 $u$ 连续且 $|u|<1$。由定理~\ref{thm:tietze} 将 $u$ 延拓为连续函数 $U:\R^n\to[-1,1]$。注意 $U$ 在 $A$ 外某些点可能触及端值 $\pm 1$，届时反变换会分母为零；一个极其轻巧的修补是用距离函数把 $A$ 外的值稍微往 $0$ 压回一点：
+\[
+ V(x):=\frac{U(x)}{1+d(x,A)},\qquad
+ \widetilde{f}(x):=\frac{V(x)}{1-|V(x)|}.
+\]
+在 $A$ 上 $d(x,A)=0$，故 $V=u$ 且 $|V|<1$；在 $A$ 外 $d(x,A)>0$，故 $|V(x)|\le\frac{1}{1+d(x,A)}<1$。因此 $|V|<1$ 在全空间严格成立，$\widetilde{f}$ 处处良定义、连续，且在 $A$ 上精确还原 $f$。（到了第\ref{ch:09}回证明 Lusin 定理一般情形时，我们还会再次重逢这个美妙的压缩同胚 $t\mapsto\frac{t}{1+|t|}$。）
+\end{supplement}
+
+\section{哪些集合的示性函数能由连续函数逐点逼近}
+
+回到第\ref{ch:01}回开篇的 Dirichlet 函数 $\ind_\Q$：我们知道 $\ind_\Q$ 是可数个连续函数列之极限的极限（双层极限），但它本身能不能直接写成\emph{一列}连续函数的逐点极限？答案其实藏在刚刚学过的 Baire 纲定理里——$\Q$ 虽然是 $F_\sigma$ 集，却不是 $G_\delta$ 集。作为本回点集拓扑、Baire 层次与 Urysohn 引理的一次精彩合流，我们顺理成章地提出一个承上启下的问题：给定子集 $E\subseteq\R^n$，什么时候存在一列全空间上的连续函数 $f_k:\R^n\to\R$ 逐点收敛到示性函数 $\ind_E$？
+
+\begin{theorem}[示性函数为连续函数列逐点极限的充要条件]
+存在连续函数列 $f_k:\R^n\to\R$ 使得对一切 $x\in\R^n$ 都有 $\lim_{k\to\infty}f_k(x)=\ind_E(x)$，当且仅当 $E$ 同时是 $F_\sigma$ 集和 $G_\delta$ 集。
+\end{theorem}
+
+\begin{proof}
+（$\Leftarrow$）设 $E\in F_\sigma\cap G_\delta$。先排除平凡情形：若 $E=\varnothing$ 取 $f_k\equiv 0$，若 $E=\R^n$ 取 $f_k\equiv 1$。以下设 $\varnothing\subsetneq E\subsetneq\R^n$。写 $E=\bigcup_{k=1}^{\infty}F_k=\bigcap_{k=1}^{\infty}G_k$，其中 $F_k$ 闭、$G_k$ 开。通过将 $F_k$ 换作前 $k$ 项之并、将 $G_k$ 换作前 $k$ 项之交，不妨设 $F_k$ 递增、$G_k$ 递减，并且从某项起 $F_k\ne\varnothing$、$G_k^c\ne\varnothing$（舍去有限初项即可）。由于 $F_k\subseteq E\subseteq G_k$，$F_k$ 与 $G_k^c$ 是两个互不相交的非空闭集。由 Urysohn 引理~\ref{lem:urysohn}，存在连续函数 $f_k:\R^n\to[0,1]$ 满足 $f_k|_{F_k}\equiv 1$ 且 $f_k|_{G_k^c}\equiv 0$。检验逐点极限：若 $x\in E=\bigcup_k F_k$，则从某个 $k_0$ 起 $x\in F_k$，故 $f_k(x)=1$ 对一切 $k\ge k_0$ 成立；若 $x\notin E=\bigcap_k G_k$，则从某个 $k_0$ 起 $x\in G_k^c$，故 $f_k(x)=0$ 对一切 $k\ge k_0$ 成立。于是 $f_k\to\ind_E$ 处处成立。
+
+（$\Rightarrow$）设连续函数列 $f_k\to\ind_E$ 处处成立。为了从 $\{f_k\}$ 读回集合 $E$，不能直接问「$f_k(x)=1$」，因为趋于 $1$ 的数列可以每项都严格小于 $1$。取 $0$ 与 $1$ 之间的任意固定中间阈值（例如 $1/2$）：若 $x\in E$，则 $f_k(x)\to 1$，从某项起必有 $f_k(x)\ge 1/2$（亦必有无穷多项 $>1/2$）；若 $x\notin E$，则 $f_k(x)\to 0$，从某项起必有 $f_k(x)<1/2$（不会有无穷多项 $>1/2$，更不会从某项起一直 $\ge 1/2$）。因此 $E$ 同时满足下面两个集合极限等式：
+\[
+ E=\bigcup_{m=1}^{\infty}\bigcap_{k=m}^{\infty}\bigl\{x\in\R^n:f_k(x)\ge 1/2\bigr\}
+  =\bigcap_{m=1}^{\infty}\bigcup_{k=m}^{\infty}\bigl\{x\in\R^n:f_k(x)>1/2\bigr\}.
+\]
+因为每个 $f_k$ 连续，闭水平集 $\{f_k\ge 1/2\}$ 是闭集，任意交 $\bigcap_{k\ge m}\{f_k\ge 1/2\}$ 仍闭，再对 $m$ 取可数并，第一式给出 $E\in F_\sigma$；同理，开水平集 $\{f_k>1/2\}$ 是开集，任意并 $\bigcup_{k\ge m}\{f_k>1/2\}$ 仍开，再对 $m$ 取可数交，第二式给出 $E\in G_\delta$。
+\end{proof}
+
+回味一下上面反向证明的巧妙之处：在一般集合列里，下极限与上极限并不相等；这里恰恰因为\emph{预先知道每一点极限都存在且非 $0$ 即 $1$}，才让闭水平集的\emph{下极限}与开水平集的\emph{上极限}神奇地重合到同一个集合 $E$，一箭双雕地同时给出了 $F_\sigma$ 与 $G_\delta$ 两种表示！
+
+\begin{furtherreading}
+本章对应周民强《实变函数论》（第 3 版）第一章 §§1.4--1.6 及章末注记（印刷第 25--63 页），其中连续点集为 $G_\delta$ 见 §1.5(三) 例 11（第 40 页），Baire 纲定理见第 43 页（带星号选读），Urysohn 引理与 Tietze 延拓定理见第 49--52 页。一般正规拓扑空间上的 Urysohn 引理、Tietze 延拓定理及完备度量空间的 Baire 纲定理，可对照参阅 James R. Munkres, \emph{Topology}（2nd ed., Prentice Hall, 2000）Thm.~33.1、Thm.~35.1 与 Thm.~48.2（印刷第 296 页），以及 Folland, \emph{Real Analysis}（2nd ed.）§4.2（Lemma~4.14, Thm.~4.16）与 §5.3（Thm.~5.9，其中展示 Baire 纲定理如何推出泛函分析三大基本定理）。局部紧 Hausdorff 空间上的紧支 Tietze 延拓还可参见 Rudin, \emph{Real and Complex Analysis}（3rd ed.）Thm.~20.4（印刷第 389 页）。
+\end{furtherreading}
+
+\CourseReviewHeading
+
+\fi
+
+\ReviewSection{\texorpdfstring{欧氏拓扑、$F_\sigma/G_\delta$ 与 Borel $\sigma$-代数}{欧氏拓扑、Fσ/Gδ 与 Borel σ-代数}}
+
+拓扑 $\mathcal{T}$ 含 $\varnothing,X$ 且对有限交、任意并封闭；$\R^n$ 的欧氏拓扑是含全体开球 $B_r(x)$ 的最小拓扑（全体包含开球的拓扑之交）。因为有限个开球的交在每点处仍含小球，开球构成拓扑的基，故欧氏开集恰是开球的并（有理中心、有理半径开球给出可数基；一维开集是至多可数个不交开区间的并）。在子集 $A$ 上，相对开集形如 $A\cap U$（$U$ 开）。
+
+$F_\sigma$ 是可数个闭集之并，$G_\delta$ 是可数个开集之交（如 $\{0\}=\bigcap(-1/n,1/n)$）。$\sigma$-代数含 $\varnothing$ 且对补、可数并封闭（进而对可数交、差封闭）。Borel $\sigma$-代数 $\mathcal{B}(X)$ 是含全体开集的最小 $\sigma$-代数；仅用有限轮可数交并无法穷尽 $\mathcal{B}(\R)$（需超限递归）。
+
+\ReviewSection{一般 Cantor 集与 Cantor 函数}
+
+取 $0<a_n<1$ 且 $\sum_{n=1}^{\infty}2^{n-1}a_n\le 1$，第 $n$ 步从上层每个基本闭段正中央删去长为 $a_n$ 的开区间，余 $2^n$ 段长为 $\ell_n=(1-\sum_{j=1}^n 2^{j-1}a_j)/2^n\in(0,2^{-n})$ 的闭区间之并 $F_n$，令 $C=\bigcap F_n$。
+\begin{itemize}
+  \item \textbf{拓扑性质：}闭且有界（紧、完备）；无孤立点（对任意 $x\in C$，第 $n$ 层基本闭段至少有一端点 $e_n\ne x$，且 $e_n\in C,|e_n-x|\le\ell_n\to 0$，故为\textbf{完全集}）；无内点（任何 $[u,v]\subseteq F_n$ 必落于同段，故 $v-u\le\ell_n\to 0$）；连通分支皆为单点。注意区分完备、紧致与完全集（如 $\R$ 完备不紧，$\{0\}$ 紧不完全）。
+  \item \textbf{编码与势：}将左、中、右标为 $0,1,2$，删 $1$ 留 $0,2$，由套闭区间定理建立双射 $C\sim\{0,2\}^{\Z_+}\sim\mathcal{P}(\N)\sim\R$。当 $\sum 2^{n-1}a_n=1$ 时 $m(C)=0$ 却与 $\R$ 等势；当和 $<1$ 时得正测度胖 Cantor 集。
+\end{itemize}
+
+\textbf{Cantor 函数（标准三分 $a_n=3^{-n}$）：}两种等价构造：
+\begin{enumerate}
+  \item 先在删去的开中段 $I_{k_1\cdots k_n 1}$ 上赋常值 $\sum_{i=1}^n\frac{k_i}{2^{i+1}}+\frac{1}{2^{n+1}}$，再对 $x\in C$ 沿稠密补集 $D=[0,1]\setminus C$ 取极限（左右极限夹在第 $n$ 层宽 $2^{-n}$ 的值域内必相等）。
+  \item 先在 $C$ 上将 $0,2$-三进制数直接按 $0,1$-二进制读出为 $g(x)$，同一中段两端点 $0222\dots_3$ 与 $2000\dots_3$ 映到同一二进制数（$0111\dots_2=1000\dots_2$），故 $F(x)=\sup\{g(y):y\in C,y\le x\}$ 连续单调填平所有间隙。
+\end{enumerate}
+结论：$F$ 连续单调不减，$F(0)=0,F(1)=1$，$F(C)=[0,1]$（另证 $|C|=|\R|$），且 $F'=0\ \aeq$（但在 $C$ 上端点等处差商可发散到 $+\infty$，不是绝对连续函数）。
+
+\ReviewSection{振幅、Baire 纲定理、Urysohn 与 Tietze}
+
+\textbf{振幅与连续点集：}定义 $\omega_f(x)=\inf_{\delta>0}\sup_{u,v\in B_\delta(x)}|f(u)-f(v)|$。连续等价于 $\omega_f(x)=0$。对 $U_k=\{\omega_f<1/k\}$，若 $B_\delta(x)$ 上双点振幅 $<1/k$，则 $y\in B_{\delta/2}(x)$ 有 $B_{\delta/2}(y)\subseteq B_\delta(x)$，故 $U_k$ 开，连续点集 $C(f)=\bigcap_k U_k$ 为 $G_\delta$ 集，间断点集为 $F_\sigma$ 集。
+
+\begin{courserecap}[闭集无内点与开集稠密]
+\textbf{Baire 纲定理：}可数个无内点闭集 $F_j\subseteq\R^n$ 之并仍无内点（等价于可数个稠密开集之交仍稠密）。
+\end{courserecap}
+证明：对任意开球 $B_0$，递归取嵌套闭球 $\overline{B}_j\subseteq B_{j-1}\setminus F_j$ 且 $r_j<r_{j-1}/2$，交点 $x_*\in\bigcap\overline{B}_j$ 落在 $B_0\setminus\bigcup F_j$ 内。应用：（1）$\R$ 不可数，且不存在只在 $\Q$ 上连续的函数；（2）若 $f\in C^\infty(\R)$ 逐点有某阶导数为零，则 $F_k=\{f^{(k)}=0\}$ 闭且覆盖 $\R$，某 $F_{k_0}$ 含开区间 $I$，故 $f|_I$ 为多项式（补充：进一步在非多项式点的闭集上再用一次 Baire 纲定理，可证 $f$ 在全实轴上为多项式）。
+
+\textbf{距离、Urysohn 与 Tietze：}$d(x,E)$ 为 $1$-Lipschitz 连续，零点集为 $\overline{E}$。对不交非空闭集 $A,B$，Urysohn 函数 $u(x)=\frac{d(x,A)}{d(x,A)+d(x,B)}\in[0,1]$ 连续且恰在 $A$ 取 $0$、在 $B$ 取 $1$（分母逐点为正）。对闭集 $A$ 上连续 $f:A\to[-M,M]$，\textbf{Tietze 延拓}令 $E=\{f\le -M/3\},H=\{f\ge M/3\}$，用 Urysohn 造全空间连续 $g_1$ 满足 $|g_1|\le M/3$ 且在 $A$ 上 $|f-g_1|\le 2M/3$；对残差迭代得 $\sum g_j$ 一致收敛到保界延拓 $\widetilde{f}$。（无界情形用 $u=f/(1+|f|)$ 延拓为 $U$，再令 $V=U/(1+d(\cdot,A))$ 后反解 $V/(1-|V|)$。）
+
+\textbf{示性函数的连续逐点逼近：}存在连续 $f_k\to\ind_E$ 逐点 $\iff E\in F_\sigma\cap G_\delta$。充分性取递增 $F_k\subseteq E\subseteq G_k$ 递减，用 Urysohn 令 $f_k|_{F_k}=1,f_k|_{G_k^c}=0$；必要性取中间阈值 $1/2$，写出 $E=\bigcup_m\bigcap_{k\ge m}\{f_k\ge 1/2\}=\bigcap_m\bigcup_{k\ge m}\{f_k>1/2\}$，同得 $F_\sigma$ 与 $G_\delta$。

@@ -1,8 +1,8 @@
-\chapter{Sobolev 空间的紧性、迹与延拓}
+\chapter{锁紧支雷氏抽强列\quad 取边迹半轴接反射}
 \label{chap:rellich-trace}
 \ifreviewonly\else
 \begin{coursemotivation}
-前两章用频率权 $\langle\xi\rangle^s$ 在全空间上搭起了实数阶 Sobolev 空间 $H^s(\R^n)$ 的大厦，并借嵌入定理把积分范数翻译成了逐点取值与连续模。然而，一旦真正用这套工具去构造非线性方程的解或求解有界区域上的边值问题，立刻会撞上三个绕不开的根本问题：第一，先验估计往往只告诉我们一列近似解在 $H^s$ 中一致有界，怎样才能从中抽出一个强收敛的子列来取极限？第二，Sobolev 函数只确定到几乎处处相等，而区域的边界在原空间中测度为零，边值条件 $u|_{\partial\Omega}=g$ 究竟在什么意义下成立？第三，反过来，如果函数只定义在带边界的区域 $\Omega$ 内，怎样把它跨过边界延拓到全空间，而不让接缝处的跳跃或尖角破坏导数范数？本章围绕\textbf{紧嵌入}、\textbf{迹}与\textbf{延拓}三个主题，继续用频域权与分部积分逐一回答这些问题。
+话说第八、九两回已用频率权 $\langle\xi\rangle^s$ 在全空间搭起 $H^s(\R^n)$ 大厦，并借嵌入定理把积分范数译成逐点取值与连续模。然而，一旦真正用这套工具去构造非线性方程的解或求解有界区域上的边值问题，立刻会撞上三个绕不开的根本问题：第一，先验估计往往只告诉我们一列近似解在 $H^s$ 中一致有界，怎样才能从中抽出一个强收敛的子列来取极限？第二，Sobolev 函数只确定到几乎处处相等，而区域的边界在原空间中测度为零，边值条件 $u|_{\partial\Omega}=g$ 究竟在什么意义下成立？第三，反过来，如果函数只定义在带边界的区域 $\Omega$ 内，怎样把它跨过边界延拓到全空间，而不让接缝处的跳跃或尖角破坏导数范数？本回围绕\textbf{紧嵌入}、\textbf{迹}与\textbf{延拓}三个主题，继续用频域权与分部积分逐一回答这些问题。
 \end{coursemotivation}
 
 回顾整个函数空间的版图，从实变函数进入偏微分方程，一个核心跃升在于衡量对象的方式发生了改变：在 $L^p$ 中衡量函数，看到的只是它的整体大小；把导数也计入范数，才看得到同样大小的函数在空间中振荡得有多剧烈。面对不同方程，先验估计给出的控制方式也会引导我们选定不同的函数空间：
@@ -10,13 +10,13 @@
  \item 在全空间 $\R^n$ 上处理热方程、波动方程等演化问题时，空间傅里叶变换与 $L^2$ 内积天然契合，以频率权定义的实数阶空间 $H^s(\R^n)$ 尤其顺手；
  \item 走进带边界的椭圆边值问题后，往往要从区域 $\Omega$ 内的弱导数及其积分估计出发。沿着这条脉络有两条可以分开推进的推广方向：一是把全空间 $H^s(\R^n)$ 过渡到区域上的 $H^s(\Omega)$，二是把衡量导数所用的 $L^2$ 范数推广为一般 $L^p$ 范数，得到经典整数阶空间 $W^{k,p}(\Omega)$。
 \end{itemize}
-本章先在 $H^s(\R^n)$ 的框架下把紧性、超平面迹与半轴延拓的机制彻底看清，正是从全空间走向区域 Sobolev 理论的桥梁。
+本回先在 $H^s(\R^n)$ 的框架下把紧性、超平面迹与半轴延拓的机制彻底看清，正是从全空间走向区域 Sobolev 理论的桥梁。
 
 \begin{furtherreading}
 H.\ Triebel，\textit{Theory of Function Spaces II}（1992），第 1 章（印刷页 1--86）系统比较衡量光滑性的各类方法，第 5 章（印刷页 237--253）专门讨论区域上的函数空间；可与全空间实数阶 $H^s(\R^n)$ 的频率权视角对照阅读。
 \end{furtherreading}
 
-\section{Rellich 紧嵌入：从有界列中取出强收敛子列}
+\section{共同紧支撑下的 Rellich 紧嵌入定理}
 
 在实数轴上，Bolzano--Weierstrass 定理保证任何有界数列都含有收敛子列；但踏入无穷维函数空间后，单位球不再紧致。面对一列函数 $(f_j)$，必须同时问清两个问题：它在哪一种范数下有界？又希望在哪一种范数下取得强收敛子列？
 
@@ -63,9 +63,9 @@ H.\ Triebel，\textit{Theory of Function Spaces II}（1992），第 1 章（印�
 \end{minipage}
 \end{center}
 
-由第 13 章 $C_c^\infty(\R^n)$ 在 $H^s(\R^n)$ 中的稠密性，对每个 $j\ge 1$ 选取 $g_j\in C_c^\infty(\R^n)$ 满足 $\|g_j-f_j\|_{H^s}\le 2^{-j}$。尽管每个 $g_j$ 各自紧支，它们的支撑却可能随 $j$ 不断膨胀；为此截断为 $h_j:=\chi g_j\in C_c^\infty(\R^n)$，使其满足 $\supp h_j\subset K_1$。
+由第八回 $C_c^\infty(\R^n)$ 在 $H^s(\R^n)$ 中的稠密性，对每个 $j\ge 1$ 选取 $g_j\in C_c^\infty(\R^n)$ 满足 $\|g_j-f_j\|_{H^s}\le 2^{-j}$。尽管每个 $g_j$ 各自紧支，它们的支撑却可能随 $j$ 不断膨胀；为此截断为 $h_j:=\chi g_j\in C_c^\infty(\R^n)$，使其满足 $\supp h_j\subset K_1$。
 
-下面确认乘以 $\chi$ 在 $H^s(\R^n)$ 上是有界算子，且保持 $\chi f_j=f_j$。回顾第 14 章的 Peetre 权不等式（交换 $\eta$ 与 $\xi-\eta$）：对任意实数 $s\in\R$，
+下面确认乘以 $\chi$ 在 $H^s(\R^n)$ 上是有界算子，且保持 $\chi f_j=f_j$。回顾第九回的 Peetre 权不等式（交换 $\eta$ 与 $\xi-\eta$）：对任意实数 $s\in\R$，
 \[
   \langle\xi\rangle^s \le 2^{|s|/2}\langle\xi-\eta\rangle^s\langle\eta\rangle^{|s|}.
 \]
@@ -194,7 +194,7 @@ H.\ Triebel，\textit{Theory of Function Spaces II}（1992），第 1 章（印�
 G.\ B.\ Folland，\textit{Real Analysis: Modern Techniques and Their Applications}（第 2 版），§9.3 的引理 9.19、推论 9.21 和定理 9.22 依次处理频率权的平移、光滑乘子有界性以及公共紧支撑下的 Rellich 紧性；同节习题 36 用空间平移检验支撑假设。
 \end{furtherreading}
 
-\section{怎样给 Sobolev 函数取边界值}
+\section{超平面迹定理、有界右逆与频率限制对照}
 
 离开全空间、求解有界域上的边值问题时，我们立刻要面对“边值 $u|_{\partial\Omega}$ 究竟是什么”的追问。先从最平整的边界模型——欧氏空间中的超平面——出发：设 $n\ge 2$，将变量拆为切向与法向分量 $x=(x',x_n)\in\R^{n-1}\times\R$。对光滑速降函数 $f\in\Schw(\R^n)$，直接令 $x_n=0$ 即得超平面上的限制函数 $(\tau f)(x'):=f(x',0)\in\Schw(\R^{n-1})$，称为 $f$ 在超平面 $\{x_n=0\}$ 上的\textbf{迹（trace）}。
 
@@ -292,7 +292,7 @@ G.\ B.\ Folland，\textit{Real Analysis: Modern Techniques and Their Application
   \int_{\R^k}(A^2+|\xi''|^2)^{-s}\,d\xi''
   = A^{k-2s}\int_{\R^k}(1+|z|^2)^{-s}\,dz.
 \]
-转用 $k$ 维球坐标，无穷远处的径向被积幂次为 $k-1-2s$，积分有限当且仅当 $s>k/2$。同样的加权估计立得：当 $s>k/2$ 时，限制算子连续地把 $H^s(\R^n)$ 映入 $H^{s-k/2}(\R^{n-k})$——\textbf{每增加一维余维，正好再多损失半阶正则性}！取极限情形 $k=n$（限制到一个孤立点），阈值恰为 $s>n/2$，与第 14 章的 Sobolev 逐点嵌入定理严丝合缝。若 $\partial\Omega$ 是紧致光滑超曲面，可用有限单位分解把边界切成若干局部片，在每一片上用光滑微分同胚把曲面局部拉平为超平面 $\{y_n=0\}$，便可直接套用超平面迹定理。可对读 Folland，\textit{Real Analysis}（第 2 版），§9.3 习题 35。
+转用 $k$ 维球坐标，无穷远处的径向被积幂次为 $k-1-2s$，积分有限当且仅当 $s>k/2$。同样的加权估计立得：当 $s>k/2$ 时，限制算子连续地把 $H^s(\R^n)$ 映入 $H^{s-k/2}(\R^{n-k})$——\textbf{每增加一维余维，正好再多损失半阶正则性}！取极限情形 $k=n$（限制到一个孤立点），阈值恰为 $s>n/2$，与第九回的 Sobolev 逐点嵌入定理严丝合缝。若 $\partial\Omega$ 是紧致光滑超曲面，可用有限单位分解把边界切成若干局部片，在每一片上用光滑微分同胚把曲面局部拉平为超平面 $\{y_n=0\}$，便可直接套用超平面迹定理。可对读 Folland，\textit{Real Analysis}（第 2 版），§9.3 习题 35。
 \end{supplement}
 
 \subsection{反过来构造具有指定迹的函数：满射性与有界右逆}
@@ -326,7 +326,7 @@ G.\ B.\ Folland，\textit{Real Analysis: Modern Techniques and Their Application
   &= \frac{2\pi}{J_s}\int_{\R^{n-1}}|\widehat{v}(\xi')|^2 A^{2s-1}\,d\xi'
    = \frac{2\pi}{J_s}\,\|v\|_{H^{s-1/2}(\R^{n-1})}^2 < \infty.
 \end{align*}
-由第 13 章 $H^s(\R^n)$ 与加权空间 $L^2(\R^n,\langle\xi\rangle^{2s}\,d\xi)$ 的等距同构，上式唯一确定了一个元素 $u=Ev\in H^s(\R^n)$，且 $E$ 是线性等距放缩算子。再代入定理 \ref{thm:trace} 末尾已证的几乎处处切片公式，对几乎每个 $\xi'\in\R^{n-1}$ 均有
+由第八回 $H^s(\R^n)$ 与加权空间 $L^2(\R^n,\langle\xi\rangle^{2s}\,d\xi)$ 的等距同构，上式唯一确定了一个元素 $u=Ev\in H^s(\R^n)$，且 $E$ 是线性等距放缩算子。再代入定理 \ref{thm:trace} 末尾已证的几乎处处切片公式，对几乎每个 $\xi'\in\R^{n-1}$ 均有
 \[
   \widehat{\tau u}(\xi')
   = \frac{1}{\sqrt{2\pi}}\int_{\R}\widehat{u}(\xi',\xi_n)\,d\xi_n
@@ -345,7 +345,7 @@ G.\ B.\ Folland，\textit{Real Analysis: Modern Techniques and Their Application
 \[
   \Four_{x'}(Ev)(\xi',x_n) = \widehat{v}(\xi')\,e^{-\langle\xi'\rangle|x_n|}.
 \]
-在 $x_n>0$ 上，它恰好满足修正 Helmholtz 方程 $(1-\Delta)(Ev)=0$ 且边值为 $v$——这正是第 5 章半空间泊松延拓 $e^{-|\xi'|x_n}$ 的“低频阻尼版”：把 $|\xi'|$ 换成 $\langle\xi'\rangle=(1+|\xi'|^2)^{1/2}$，既保留了高频迅速衰减的平滑效应，又让零频附近也指数衰减，从而保证整个延拓稳稳落在 $H^1(\R^n)$ 中！
+在 $x_n>0$ 上，它恰好满足修正 Helmholtz 方程 $(1-\Delta)(Ev)=0$ 且边值为 $v$——这正是第三回半空间泊松延拓 $e^{-|\xi'|x_n}$ 的“低频阻尼版”：把 $|\xi'|$ 换成 $\langle\xi'\rangle=(1+|\xi'|^2)^{1/2}$，既保留了高频迅速衰减的平滑效应，又让零频附近也指数衰减，从而保证整个延拓稳稳落在 $H^1(\R^n)$ 中！
 \end{supplement}
 
 \begin{furtherreading}
@@ -408,7 +408,7 @@ M.\ E.\ Taylor，\textit{Partial Differential Equations I: Basic Theory}，第 4
 当 $p>1$ 且 $R\to\infty$ 时，右端 $R^{1/p-1}\to 0$，而左端 $\|\widehat{f}_R|_S\|_{L^q(S)}=|\widehat{h}(0)|\,\|\widehat{g}\|_{L^q(S)}>0$ 纹丝不动，因而不存在任何 $p>1$ 的平面频率限制估计。
 \end{supplement}
 
-\section{从半轴延拓到全直线：接缝处的弱导数}
+\section{半轴延拓：零延拓跳跃、偶反射与高阶多尺度反射}
 
 上一节的右逆 $E$ 是从低一维的超平面边界数据出发，往全空间“长”出一个函数。而在研究有界域或半空间上的偏微分方程时，更常遇到另一类\textbf{区域延拓问题}：已知函数 $f$ 定义在开集 $\Omega\subset\R^n$ 内，能否构造全空间函数 $\widetilde{f}$，使其在 $\Omega$ 上与 $f$ 几乎处处相等，并且范数受原区域上的范数线性控制？有界延拓使全空间的 Sobolev 范数估计可以限制回 $\Omega$。要搬用上面的 Rellich 定理，还须控制支撑：若 $\Omega$ 有界，可将延拓乘以在 $\overline\Omega$ 邻域为一的固定光滑紧支截断，再应用共同紧支撑的结论。
 
@@ -491,13 +491,16 @@ M.\ E.\ Taylor，\textit{Partial Differential Equations I: Basic Theory}，第 4
 其系数矩阵是以两两相异节点 $-1,-2,\dots,-m$ 构成的 $m\times m$ Vandermonde 矩阵，必有唯一解 $(c_1,\dots,c_m)$。先对在 $[0,\infty)$ 上光滑紧支的函数验证，各阶导数在 $(-\infty,0)$ 上的 $L^2$ 范数满足 $\|(Ef)^{(k)}\|_{L^2(-\infty,0)}\le\sum_{j=1}^m |c_j|j^{k-1/2}\|f^{(k)}\|_{L^2(0,\infty)}$，再凭稠密性延拓，即得有界线性延拓算子 $E:H^m(0,\infty)\to H^m(\R)$。把这一公式原样施于法向变量 $x_n$，便可从半空间 $\R^n_+$ 延拓至全空间 $\R^n$。
 \end{supplement}
 
+至此，紧嵌入、边界迹算子与高阶反射延拓三块拼图都在全空间与半空间模型中打磨成型。第十二回将借单位分解把这套工具搬到一般有界光滑区域 $U$ 上，用 Riesz--Thorin 插值与 Slobodeckij 范数打通分数阶空间 $H^s(U)$，并迈出 $L^2$ 之外，以 Loomis--Whitney 不等式建立一般 $W^{1,p}$ 的 Gagliardo--Nirenberg--Sobolev 嵌入定理。
+
+全空间的紧嵌入、超平面迹与半轴多尺度反射三大利器至此悉数备齐。下回我们将正式步入半空间，打通三种正阶等价描述，并借三线引理与复插值导出物理空间 Slobodeckij 差商半范数。且看下回分解。
+
 \begin{furtherreading}
 L.\ C.\ Evans, \textit{Partial Differential Equations}（第二版，2010），第 5 章 §5.4（在有界 $C^1$ 区域上构造 $W^{1,p}$ 的有界延拓）、§5.5（有界域上的迹定理）及 §5.7（Rellich--Kondrachov 紧嵌入定理）。将本章的全空间频域与半轴模型同 Evans 第 5 章的区域化步骤拼合，便构成处理一般有界域偏微分方程的标准工具链。
 \end{furtherreading}
 
 \fi
 
-\ifreviewonly\else\clearpage\fi
 \BookReview{
 \ReviewSection{共同紧支撑下的 Rellich 紧嵌入}
 \begin{courserecap}[Rellich 紧嵌入（共同紧支撑形式）]

@@ -1,0 +1,107 @@
+\CourseCover
+
+\CourseFrontChapter{知识框架}
+\input{记号约定.tex}
+
+\section*{数据怎样影响解}
+
+在河水中投入一团染料，随河流平移和分子扩散会给出两种不同的观察结果。理想输运保留染料团的形状，给定一点的浓度可以沿一条曲线追溯。纯扩散会磨平原来的边缘，任意正时刻一点的温度已经受到整个初始温度场的影响。振动弦提供第三个对照：远处的扰动需要时间才能传到手边。静电势则没有演化时间，区域内部一点的值已经受到整个边界的约束。前七回（卷一至卷四）反复问两个问题：\textbf{哪些数据能影响观察点？这些数据有一点误差时，解会改变多少？}
+
+\begin{center}
+\begin{tikzpicture}[
+  box/.style={draw=accentblue!65,rounded corners=2pt,align=center,font=\small,inner sep=4pt,text width=3.85cm,minimum height=1.22cm},
+  wide/.style={box,text width=9.1cm,fill=accentblue!5},
+  arr/.style={->,>=Stealth,semithick,black!65}]
+\node[wide] (top) at (0,0) {\textbf{卷一（第一回）}\quad 方程总纲、适定性与输运特征线\\利用特征线把输运化成常微分方程};
+\node[box] (ell) at (-4.65,-2.05) {\textbf{卷二（第 2--3 回）}\\球平均与边界值\\调和函数、点源与位势};
+\node[box] (heat) at (0,-2.05) {\textbf{卷三（第 4--5 回）}\\高斯核与耗散\\热传导的正向和反向};
+\node[box] (wave) at (4.65,-2.05) {\textbf{卷四（第 6--7 回）}\\球面平均与局部能量\\波锥、反射与共振};
+\node[wide] (end) at (0,-4.15) {\textbf{卷五（第 8--12 回）}\quad 用函数空间度量数据与解\\弱导数、紧嵌入与迹；区域延拓、差商与积分指数};
+\draw[arr] (top.south west) -- (ell.north);
+\draw[arr] (top.south) -- (heat.north);
+\draw[arr] (top.south east) -- (wave.north);
+\draw[arr] (ell.south) -- (end.north west);
+\draw[arr] (heat.south) -- (end.north);
+\draw[arr] (wave.south) -- (end.north east);
+\end{tikzpicture}
+\end{center}
+
+\textbf{怎样读这张图。} 从中间一排任选一个方程，先找它的表示公式，再找不必写出解也能成立的估计。比如全空间的热核直接给出瞬时扩散；换到没有显式热核的区域，比较原理仍能控制温度。波的表示公式随空间维数改变，收缩球上的能量估计却在每一维都给出同一个速度上界。
+
+\begin{coursemotivation}
+\textbf{为什么最后转入函数空间？} 热方程正向时间把频率 $\xi$ 的振幅乘以 $e^{-a^2t|\xi|^2}$，反过来恢复初温就要除以这个很小的数。怎样描述“误差很小”直接决定连续依赖性。第八、九回引入频率权 $\langle\xi\rangle^s$，使“多控制几阶导数”成为可以计算的条件，并阐明点值何时有意义、乘积何时仍在同一空间；第十回考察紧嵌入与边界迹的存在门槛；第十一、十二回则将全空间理论搬入半空间与光滑有界域，在复插值、差商与弱导数中追踪边界和一般可积指数 $W^{k,p}$。
+\end{coursemotivation}
+
+\section*{记号与阅读}
+用 $\Delta=\sum_{j=1}^n\partial_{x_j}^2$，并让 $-\Delta\Gamma=\delta_0$。记 $\alpha_n=|B_1(0)|$，$\sigma_{n-1}=|\partial B_1(0)|=n\alpha_n$。傅里叶变换取对称归一化
+\[
+ \widehat f(\xi)=(2\pi)^{-n/2}\int_{\R^n} f(x)e^{-ix\cdot\xi}\,dx,
+ \qquad \langle\xi\rangle=(1+|\xi|^2)^{1/2}.
+\]
+\ifreviewonly\else
+\begin{coursemotivation}
+读构造性证明时，可先写明已有的估计在哪一步失效，再检查新引入的对象如何解决这个困难。读高斯正则化时就可以这样做：先找出直接反演时哪一步不能换序，再问乘上高斯因子改变了哪个可积性条件。
+\end{coursemotivation}
+\fi
+
+\clearpage
+\section*{四个模型的检验方法}
+\begin{center}
+\small\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{2.1cm}>{\raggedright\arraybackslash}p{4cm}>{\raggedright\arraybackslash}p{7.25cm}@{}}
+\toprule
+模型 & 数据从哪里来 & 从公式或估计看什么 \\
+\midrule
+匀速输运 & 从观察点沿特征线向后追踪 & 齐次解是平移，尖角随流移动。源项沿同一条特征累积；在特征线上给数据，可能无解或不唯一。\\
+\addlinespace
+位势 & 源分布与边界值共同决定解 & 格林函数积分源项，泊松核积分边值。半空间上 $u(x)=x_n$ 的边值也为零，说明只给边值而不限制无穷远行为，可能失去唯一性。\\
+\addlinespace
+热传导 & 全空间热核在任意正时间处处为正 & 齐次解立即磨光。热核在全空间积分为一；有吸收边界的区间会流失热量。倒推时要放大每个已衰减的高频模态。\\
+\addlinespace
+波动 & 初位移、初速度与锥内的源决定观察点 & 传播速度至多为 $a$。三维齐次波读取球面上的初速度、初位移及其径向导数；二维还读取圆盘内部。两者都可由后向锥能量证明唯一性。\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{验证核。} 先问核积分的是体源、边值还是初值。检查 $-\Delta$ 的基本解时，须在小球面上验证点源通量。检查全空间热核和球内泊松核时，先代入常数数据，再把误差分为近处和远处：近处用数据的连续性，远处要证明那里所占的\emph{总质量}趋零。单独知道每个远点处的核趋零还不足以换极限。
+
+\textbf{验证估计。} 对同一线性方程的两解作差，右端之差和数据之差都要保留，才能读出对哪一种误差有控制。证明唯一性时再把两类差置零。分部积分后留意通量在什么边界上消失；若能量满足 $E'\le CE+F$，乘 $e^{-Ct}$ 后积分，就能区分初始误差和持续外力的影响。
+
+\textbf{核对初始面与边界交点。} 设端点 $b$ 的位移或温度为 $q(t)$，初始函数为 $g$。若解的相应导数连续到角点，热方程要求 $q'(0)=a^2g''(b)+f(0,b)$，波方程要求 $q''(0)=a^2g''(b)+f(0,b)$，另有 $q'(0)=h(b)$ 匹配初速度。两者都先要求 $q(0)=g(b)$。
+
+\textbf{检验临界指数。} 从 $\widehat u$ 的可积性推回点值时，会遇到 $\int\langle\xi\rangle^{-2s}\,d\xi$。在 $s=n/2$，大频率部分只差一个对数就能收敛。第九回把高频截在半径 $R$，构造范数有界而点值随 $R$ 增长的函数；这一步才表明嵌入本身在端点失效。
+
+\clearpage
+\section*{用反例检验假设}
+
+\begin{description}[style=nextline,leftmargin=1.45em,font=\normalfont\bfseries,topsep=.2em,itemsep=.10em]
+\item[数据曲线的方向（第一回）]
+对 $u_x+yu_y=0$，直线 $y=0$ 自身就是一条特征。沿线的解只能是常数。给非常数数据没有经典解；给常数 $c$，任意满足 $F(0)=c$ 的光滑函数都给出解 $u=F(ye^{-x})$。
+
+\item[内点估计中的常数（第二回）]
+每次把球半径减半仍给出各阶导数的有限界，但这些界随阶数增长过快，不能用它们推出解析性。先定好最终的阶数，再把可用的半径分给每一步，才有希望用 Taylor 余项中的阶乘抵消导数的增长。
+
+\item[点源在远处的行为（第三回）]
+若紧支光滑源的积分非零，三维牛顿势在远处衰减，二维则有非零的对数主项。这个差异来自基本解。
+
+\item[增长界的量词（第五回）]
+Tychonoff 级数给出零初温的非零全空间解。书中所取的这一例在每个固定正时刻还是关于空间有界的；唯一性需要一组常数对整段时间给出高斯增长界。
+
+\item[反向问题中的误差（第五回）]
+取热扩散系数为 $1$，固定 $T>0$，在 $(0,\pi)$ 零边值下给终温 $k^{-1}\sin(kx)$。终温误差趋零，但倒推到 $t=0$ 的振幅为 $e^{k^2T}/k$，趋于无穷。
+
+\item[振幅与初速度（第七回）]
+在时空方形 $(0,\pi)\times(0,\pi)$ 上，驻波 $\sin t\sin x$ 四边为零而内部恒正且取到 $1$。初速度并不为零。另一个三维径向例把初速度也取成零，单靠初位移的上确界仍不能一致控制后来的振幅。
+
+\item[跳跃与点值（第八、九回）]
+一维区间示性函数属于 $H^s$ 当且仅当 $s<1/2$。对一般维数，临界阶 $s=n/2$ 也不足以控制点值：归一化频率截断例的点值按 $\sqrt{\log R}$ 增长。
+
+\item[连续模的端点（第九回）]
+对 $0<\alpha<1$，$H^{n/2+\alpha}$ 控制 $\alpha$ 阶 Hölder 半范数。把 $\alpha$ 直接改为 $1$ 会失败。一维例子在原点附近等于 $x\log\log(e/|x|)$，属于 $H^{3/2}$，但其相对于原点的差商无界。
+
+\item[紧性、迹与延拓的临界条件（第十回）]
+取非零 $\phi\in C_c^\infty(0,1)$。平移列 $\phi(x-j)$ 的 $H^s$ 范数不变，各项两两的 $L^2$ 距离为 $\sqrt2\|\phi\|_2$；高频调制则排除同阶紧性。超平面迹在 $s=1/2$ 失效：截断的 $1/\xi_n$ 频谱使边界 $L^2$ 范数按 $\sqrt{\log R}$ 增长。半轴 $e^{-x}$ 零延拓的一阶导数含 $\delta_0$；偶延拓 $e^{-|x|}$ 到二阶导数才出现 $-2\delta_0$。
+
+\item[区域边界权与端点可积指数（第十一、十二回）]
+常函数 $1\in H_0^{1/2}(0,1)$ 的域内差商为零。零延拓的全空间半阶差商平方却为 $2\int_0^1(x^{-1}+(1-x)^{-1})\,dx=\infty$，两种闭包的对偶在此处分开。$C_c^\infty(\R^n)$ 在 $W^{k,\infty}$ 中也不稠密：常数 $1$ 与紧支函数相距至少 $1$；即使只看有界区间，$|x|$ 的弱导数也无法用连续函数按 $L^\infty$ 范数逼近。
+\end{description}

@@ -1,0 +1,507 @@
+\chapter{拉度量等距通保角\quad 移导曲直纹辨可展}
+
+\ifreviewonly\else
+
+\begin{coursemotivation}
+话说上回既已为曲面配上内蕴尺码 $\I$ 并织就局部正交坐标网，本回便进而考察\emph{两张曲面之间的保长与保角对应}，并借直纹面查明曲面无伸缩铺平之奥秘：在什么时候，两张在三维空间里长相迥异的曲面，对生活在它们上面的蚂蚁来说却是完全一样的？如果无法做到严丝合缝地保持一切长度（例如把球面铺到地图纸上），退一步只要求保持航线夹角（保角）又会留下怎样的几何自由度？这一章系统建立拉回度量、等距映射、保角映射以及等温坐标的理论框架。
+\end{coursemotivation}
+
+\section{切映射、拉回度量与局部等距（螺旋面与悬链面）}
+
+\begin{coursemotivation}
+在线性代数中，两个向量空间之间只需可逆线性映射即可保持线性结构；一旦赋予内积，要求保持内积的变换在标准正交基下便被收紧为满足 $Q^{\mathsf T}Q=I$ 的正交矩阵——\textbf{指定越多的几何结构，允许的变换就越少}。利用这一类比，可以从所有光滑曲面映射中筛出保持第一基本形式的保长映射。
+\end{coursemotivation}
+
+先回顾欧氏平面上的经典事实：任何保持任意两点欧氏距离的映射 $f:\R^2\to\R^2$ 必定是刚体运动 $f(x)=Qx+b$（$Q$ 正交）。验证非常干净：令 $g=f-f(0)$，对 $|g(x)-g(y)|^2=|x-y|^2$ 展开并结合 $|g(x)|=|x|$，立刻得 $\langle g(x),g(y)\rangle=\langle x,y\rangle$；取正交单位基 $g(e_1),g(e_2)$ 展开 $g(x)$ 即知 $g$ 是正交线性变换。在平面上，两点间的内在测地距离恰好等于空间弦长；而在弯曲曲面上，我们必须从\emph{面上每一段道路的弧长}出发。
+
+设 $\sigma:S_1\to S_2$ 是两张正则曲面之间的光滑映射。在 $p\in S_1$ 与 $\sigma(p)\in S_2$ 附近分别取正则参数图 $r_1:D_1\to S_1$ 与 $r_2:D_2\to S_2$，则 $\sigma$ 的局部坐标表示为 $(u_2,v_2)=\bigl(f(u_1,v_1),h(u_1,v_1)\bigr)=(r_2^{-1}\circ\sigma\circ r_1)(u_1,v_1)$。对 $S_1$ 上过 $p$ 的光滑曲线 $\gamma(t)$（速度 $X=\dot\gamma(0)\in T_p S_1$），像曲线 $\sigma\circ\gamma$ 在 $\sigma(p)$ 处的速度向量只依赖于 $X$，记作\textbf{切映射} $d\sigma_p(X)=(\sigma\circ\gamma)'(0)\in T_{\sigma(p)}S_2$。下面的交换图给出几何映射与坐标映射的对应：
+\begin{center}
+\begin{tikzpicture}[>=Stealth,baseline,inner sep=3.5pt]
+ \node (p) at (0,1.35) {$p\in S_1$};
+ \node (q) at (5.4,1.35) {$\sigma(p)\in S_2$};
+ \node (u) at (0,0) {$(u_1,v_1)\in D_1$};
+ \node (v) at (5.4,0) {$(u_2,v_2)\in D_2$};
+ \draw[->,thick] (p)--node[above] {$\sigma$}(q);
+ \draw[->,thick] (u)--node[left] {$r_1$}(p);
+ \draw[->,thick] (v)--node[right] {$r_2$}(q);
+ \draw[->,thick,accentblue] (u)--node[below] {$r_2^{-1}\circ\sigma\circ r_1$}(v);
+\end{tikzpicture}
+\end{center}
+对这个交换图求微分可知，切映射 $d\sigma_p:T_p S_1\to T_{\sigma(p)}S_2$ 在两组坐标切基下的矩阵，恰好就是下方坐标映射的雅可比矩阵
+\[
+  J=\begin{pmatrix}f_{u_1} & f_{v_1}\\ h_{u_1} & h_{v_1}\end{pmatrix}.
+\]
+为了把目标曲面 $S_2$ 上的尺子 $\I_2$ 搬回到出发点 $T_p S_1$ 上与 $\I_1$ 当面比较，定义\textbf{拉回度量} $\sigma^*\I_2$：
+\[
+  (\sigma^*\I_2)_p(X,Y)=(\I_2)_{\sigma(p)}\bigl(d\sigma_p(X),\,d\sigma_p(Y)\bigr),\qquad \forall\,X,Y\in T_p S_1.
+\]
+它在 $S_1$ 的局部参数图 $(u_1,v_1)$ 中的系数矩阵为 $J^{\mathsf T}(g_2\circ\sigma)J$（若用行向量记录坐标微分记 $A=J^{\mathsf T}$，则写作 $A(g_2\circ\sigma)A^{\mathsf T}$）。
+
+\begin{courseboard}
+\begin{theorem}[局部等距的拉回度量判据]
+设 $\sigma:S_1\to S_2$ 为正则曲面之间的光滑局部微分同胚，则 $\sigma$ 保持 $S_1$ 上每一段光滑曲线的长度（即称为\textbf{局部等距}），当且仅当处处满足
+\[
+  \sigma^*\I_2=\I_1.
+\]
+若 $\sigma$ 同时是全局微分同胚，则称为\textbf{（整体）等距}。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+先证充分性：若 $\sigma^*\I_2=\I_1$，则对任意曲线 $\gamma(t)$ 处处有 $|d\sigma(\dot\gamma)|=|\dot\gamma|$，积分即得 $L(\sigma\circ\gamma)=L(\gamma)$。
+
+反之，设 $\sigma$ 保持每段光滑曲线的弧长。任取 $p\in S_1$ 及非零切向量 $X\in T_p S_1$，选一条过 $p$ 的单位速曲线 $\gamma$ 使 $\gamma(0)=p$、$\dot\gamma(0)=X/|X|$。对任意足够小的 $s>0$，由保长假设有
+\[
+  \int_0^s |\dot\gamma(t)|\,dt=\int_0^s |d\sigma_{\gamma(t)}\dot\gamma(t)|\,dt.
+\]
+两边在 $s=0$ 处求右导数，因被积函数连续，立得 $|d\sigma_p(X/|X|)|=1$。由线性齐次性，对一切 $X\in T_p S_1$ 均有 $(\sigma^*\I_2)_p(X,X)=(\I_1)_p(X,X)$；再对 $X+Y$ 展开极化恒等式，立刻推得 $(\sigma^*\I_2)_p(X,Y)=(\I_1)_p(X,Y)$。
+\end{proof}
+
+这一证明揭示了一个精妙的双向对应：由局部内积可以积分出一切道路的弧长，进而在连通曲面上把两点间的内蕴距离定义为连接它们的所有道路长度的下确界；反过来，只要保持所有曲线的弧长，求一次导就能还原出每一点的内积。可以类比分析中的情形：就像一列光滑函数在 $L^p$ 范数下的极限未必再光滑一样，一列光滑曲面在度量空间意义下取极限时，极限对象可能依然保留着“两点间距离”，却失去了光滑结构与切空间——现代\textbf{度量几何}正是直接从距离出发，无需先对坐标求导便能研究这样的奇异极限空间。
+
+\begin{classroomqa}[辨析：为何教材常说“等距即在相配坐标下 $E,F,G$ 分别相等”？]
+为什么能把坐标映射化作恒等？若两张曲面早已各自固定了参数图 $r_1,r_2$，坐标映射 $r_2^{-1}\circ\sigma\circ r_1$ 一般绝不是恒等映射。只要在目标曲面上重新选一幅\textbf{相配参数图} $\tilde r_2=\sigma\circ r_1$，同一个参数点 $(u,v)$ 在 $r_1$ 和 $\tilde r_2$ 中就描出互为像的两个点，此时 $J=I$，条件 $\sigma^*\I_2=\I_1$ 才化简为 $\tilde E_2=E_1,\tilde F_2=F_1,\tilde G_2=G_1$。当然，实际问题里构造相配参数本身往往就是全部难点，这一改写只是把求解映射的困难打包进了新图的选择中。此外，务必牢记等距保持的是\emph{曲面内部道路}的长度——把一张纸卷成圆柱时，纸上两点在三维空间里的直线弦长显然缩短了，但纸面内蕴长度纹丝未动。
+\end{classroomqa}
+
+\subsection{经典反例：为什么球面的任意一小片都不能保长铺平？}
+
+直接从方程 $J^{\mathsf T}g_2 J=g_1$ 判断两张曲面是否局部等距，往往陷入互相耦合的非线性偏微分方程组。要\emph{否定}等距的存在，数学中最犀利的策略是寻找\textbf{等距不变量}——正如线性代数用维数、拓扑学用基本群区分空间一样！第七回将证明高斯绝妙定理：Gauss 曲率 $K$ 是纯内蕴的等距不变量；半径为 $R$ 的球面处处有 $K=1/R^2>0$，而平面处处有 $K=0$，故球面的任意非空开片绝不可能与平面局部等距。
+
+在还没学到高斯绝妙定理之前，能不能绕开曲率、纯靠初等几何直观看出球面铺不平？在半径为 $R$ 的球面上，取赤道与两条相交成直角的经线围成八分之一球面，这个球面三角形三个内角均为 $90^\circ$（角和 $270^\circ$），且三条边都是局部最短的大圆弧；若能保长铺平到平面上，大圆弧必须变成直线段，而平面三角形内角和只有 $180^\circ$，矛盾！
+
+\begin{supplement}[绕开曲率排除“任意微小球面片”的铺平，以及房间墙角三直角问题]
+上述八分之一球面三角形能排除整块较大球面的铺平，但对任意极小的球面开片未必放得下它。其实只需比较小圆周长就能排除\emph{任意小片}：以球面片内一点为北极建立球面坐标，$ds^2=R^2(d\varphi^2+\sin^2\varphi\,d\theta^2)$。从北极出发到余纬 $\varphi$ 处的任意曲面曲线弧长 $\int\sqrt{\dot\varphi^2+\sin^2\varphi\,\dot\theta^2}\,R\,dt\ge R\varphi$，沿经线恰好取等，因此距北极内蕴距离为 $s$ 的测地圆周正是余纬 $\varphi=s/R$ 的纬圈，其周长为 $2\pi R\sin(s/R)$。若小片能保长铺平，则平面上半径为 $s$ 的圆周长 $2\pi s$ 必与之相等，但对一切 $s>0$ 恒有 $2\pi R\sin(s/R)<2\pi s$，矛盾。
+
+同一比较也可用于\textbf{房间墙角}：设多面体一个顶点处恰有三个平面直角相交（如正方体一角）。以该顶点为中心在三张面上画出内蕴半径为 $s$ 的小圆，它被切成三段四分之一圆弧，总周长为 $\frac32\pi s<2\pi s$。因此三张面固然可以剪开摊成一个 $270^\circ$ 的平面扇形，却绝不可能在保持全部内蕴距离的前提下把顶点邻域摊成一个完整的平面开圆盘（三个直角合起来填不满 $360^\circ$）。
+\end{supplement}
+
+\subsection{实例演练：螺旋面与单叶双曲面的局部等距}
+
+一个配方算例说明怎样寻找两张曲面之间的局部等距坐标变换。考虑如下两张面：
+\begin{itemize}
+  \item 斜螺旋面 $S_1$：$r(u,v)=(u\cos v,\,u\sin v,\,u+v)$。算得 $r_u=(\cos v,\sin v,1)$、$r_v=(-u\sin v,u\cos v,1)$，从而
+  \[
+    \I_1=2\,du^2+2\,du\,dv+(1+u^2)\,dv^2.
+  \]
+  \item 单叶双曲面 $x^2+y^2-z^2=1$ 的上半部 $S_2$（$\rho>1$）：$\bar r(\rho,\theta)=(\rho\cos\theta,\,\rho\sin\theta,\,\sqrt{\rho^2-1})$。算得其第一基本形式无交叉项：
+  \[
+    \I_2=\frac{2\rho^2-1}{\rho^2-1}\,d\rho^2+\rho^2\,d\theta^2.
+  \]
+\end{itemize}
+一边有交叉项 $2\,du\,dv$，一边没有，怎样猜出配对变换？核心手法是\textbf{把含 $dv$ 的项配方成完全平方}：
+\[
+  \I_1=\left(2-\frac{1}{1+u^2}\right)du^2+(1+u^2)\left(dv+\frac{du}{1+u^2}\right)^2.
+\]
+奇迹就在这一瞬间发生：第二个完全平方里的 $dv+\frac{du}{1+u^2}$ 恰好是全微分 $d(v+\arctan u)$。对照 $\I_2$ 的第二项 $\rho^2 d\theta^2$，自然立刻令
+\[
+  \rho=\sqrt{1+u^2},\qquad \theta=v+\arctan u.
+\]
+检验第一项系数：由 $d\rho=\frac{u}{\sqrt{1+u^2}}\,du$，代入 $\I_2$ 的第一项得
+\[
+  \frac{2\rho^2-1}{\rho^2-1}\left(\frac{d\rho}{du}\right)^2
+  =\frac{2(1+u^2)-1}{u^2}\cdot\frac{u^2}{1+u^2}=\frac{1+2u^2}{1+u^2}=2-\frac{1}{1+u^2}.
+\]
+完全吻合！于是在 $u>0$ 或 $u<0$ 的每个小片上，我们就成功构造出了局部等距。这些局部等距小片能否拼成一个整体的一一等距？这里存在角度周期与自交等拓扑障碍（可比较将平面按两条独立平移粘合而成的平坦环面：它局部完全等同于欧氏平面，但一圈绕回后会在商空间闭合）。
+
+\begin{supplement}[消除腰圈坐标退化的全域覆盖视角]
+上述 $\rho$ 坐标在单叶双曲面腰圈（$\rho=1$）处退化，其实可以彻底消除：改用高度 $z$ 与经度 $\theta$ 参数化整张单叶双曲面 $R(z,\theta)=(\sqrt{1+z^2}\cos\theta,\sqrt{1+z^2}\sin\theta,z)$。令 $z=u,\theta=v+\arctan u$，配方恒等式在 $u=0$ 处依然无损成立，从而给出从整个带有度量 $\I_1$ 的参数平面 $\R^2$ 到整张双曲面 $\R\times(\R/2\pi\Z)$ 的局部等距覆盖映射 $(u,v)\mapsto(u,[v+\arctan u])$，每相差 $2\pi$ 的 $v$ 落在同一点。此外须留意，原螺旋面映射 $r(u,v)$ 在三维空间中的像本身存在自交（例如 $r(\pi/2,0)=r(-\pi/2,\pi)=(\pi/2,0,\pi/2)$，而这两点对应的双曲面高度 $z=\pm\pi/2$ 截然相反），因此它不能直接作为两张三维空间点集之间的整体双射。
+\end{supplement}
+
+\section{保角映射、等温坐标与墨卡托投影}
+\label{sec:dg-stereographic}
+
+既然连球面的一丁点小片都无法保长铺到平面上，航海家与制图师退而求其次：允许地图在不同位置有不同的缩放倍率，只要求\textbf{在每一点处保持任意两条道路的夹角不变}。这种放宽极大地解放了几何空间——例如在复变函数中见过的球极投影，竟然可以把三维空间里有界的穿孔球面 $S^2\setminus\{N\}$ 保角地映到整个无界的平面 $\R^2$ 上！
+
+\begin{supplement}[用第一基本形式验证球极投影的保角性]
+回到导言中从北极 $N=(0,0,1)$ 向赤道平面 $(s,t)$ 所作的球极投影。令 $q=s^2+t^2$，反投影参数化整张穿孔单位球面为
+\[
+  r(s,t)=\left(\frac{2s}{1+q},\,\frac{2t}{1+q},\,\frac{q-1}{1+q}\right).
+\]
+直接求偏导并计算点积（利用对称性化简），得到极其简洁的第一基本形式：
+\[
+  \I=\frac{4}{(1+s^2+t^2)^2}(ds^2+dt^2).
+\]
+它在平面欧氏度量 $ds^2+dt^2$ 前仅仅多乘了一个严格为正的标量函数 $\lambda(s,t)=4/(1+q)^2$：在每一点处，各个切方向的伸缩倍率完全相同（尽管随离原点距离变化），这正是下面的保角映射充要判据！
+\end{supplement}
+
+\begin{courseboard}
+\begin{theorem}[保角映射的拉回度量判据]
+设 $\sigma:S_1\to S_2$ 是两张正则曲面之间的光滑局部微分同胚，则 $\sigma$ 保持每一点处任意两非零切向量的夹角（称为\textbf{保角映射}或\textbf{共形映射}），当且仅当存在处处为正的光滑函数 $\lambda:S_1\to(0,\infty)$，使得
+\[
+  \sigma^*\I_2=\lambda\,\I_1.
+\]
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+若 $\sigma^*\I_2=\lambda\I_1$（$\lambda>0$），代入夹角余弦公式，分子分母中的正因子 $\lambda$ 约去，保角性立得。
+
+反之，设 $\sigma$ 保角，即对一切非零切向量 $X,Y\in T_p S_1$ 均有
+\[
+  \frac{\I_1(X,Y)}{\sqrt{\I_1(X,X)\I_1(Y,Y)}}
+  =\frac{(\sigma^*\I_2)(X,Y)}{\sqrt{(\sigma^*\I_2)(X,X)(\sigma^*\I_2)(Y,Y)}}.
+\]
+在选取特殊向量前，先把上式写成可以直接比较的标量式。设 $x=(a_1,b_1)$、$y=(a_2,b_2)$ 分别是 $X,Y$ 在 $(r_u,r_v)$ 下的分量，记
+\[
+ B_g(x,y)=E a_1a_2+F(a_1b_2+a_2b_1)+G b_1b_2.
+\]
+左侧是 $B_g(x,y)/\sqrt{B_g(x,x)B_g(y,y)}$；右侧只将 $E,F,G$ 换成拉回度量的系数。这个等式对任意两组非零分量成立，所以可以选最能消去交叉项的分量。
+\begin{itemize}
+  \item \emph{坐标分量法（选取特殊切向量）：} 在固定点 $p$ 记原度量系数为 $E,F,G$，拉回度量系数为 $\tilde E,\tilde F,\tilde G$，令 $\lambda=\tilde E/E>0$。先取 $X=r_u$、$Y=r_v-(F/E)r_u$，两者按 $\I_1$ 正交，由保角性知它们按 $\sigma^*\I_2$ 亦正交，即 $\tilde F-(F/E)\tilde E=0$，故 $\tilde F=\lambda F$。再取 $Z=X+Y$：易算 $\I_1(X,Z)=E$、$(\sigma^*\I_2)(X,Z)=\tilde E$。比较 $X$ 与 $Z$ 的夹角余弦平方得 $E/\I_1(Z,Z)=\tilde E/(\sigma^*\I_2)(Z,Z)$，故 $(\sigma^*\I_2)(Z,Z)=\lambda\I_1(Z,Z)$。将 $Z=(1-F/E)r_u+r_v$ 展开，含 $E,F$ 的项已按 $\lambda$ 倍对齐，余下立得 $\tilde G=\lambda G$。这套特值甚至无需单独避开 $F=0$。
+  \item \emph{正交基速证（仅需保两对直角）：} 在 $T_p S_1$ 取 $\I_1$-标准正交基 $\{e_1,e_2\}$。保直角保证 $\langle d\sigma(e_1),d\sigma(e_2)\rangle=0$；再看另一对原本正交的向量 $e_1+e_2$ 与 $e_1-e_2$，保直角立得 $|d\sigma(e_1)|^2-|d\sigma(e_2)|^2=0$。故 $\sigma^*\I_2$ 在该基下为 $\lambda I$，即 $\sigma^*\I_2=\lambda\I_1$。
+\end{itemize}
+\end{proof}
+
+\subsection{等温坐标与广义 Cauchy--Riemann 方程}
+
+第三回用特征线法保证了每点附近都有正交坐标（$F=0$）；如今有了保角概念，我们自然要追问更高一层的存在性问题：能否在任意光滑正则曲面的每一点附近找到\textbf{等温坐标}（isothermal coordinates，亦称\textbf{共形参数}）$(u,v)$，使得第一基本形式化为平面直角度量的正倍数
+\[
+  \I=m(u,v)^2(du^2+dv^2),\qquad m(u,v)>0?
+\]
+“等温”这一名称源自二维稳态热传导：设 $u$ 是稳态温度，在 $du\ne0$ 的定向小片上选取它的调和共轭 $v$，使 $\nabla v$ 等于 $\nabla u$ 正向旋转 $90^\circ$ 的结果。于是 $u$ 的等值线与 $v$ 的等值线分别给出等温线与热流线。两梯度正交且等长，所以等量的坐标增量在两个方向上具有相同的无穷小长度。仅有两个独立的调和坐标函数仍不够：在欧氏平面上，$u=x$、$v=x+y$ 都调和，梯度内积却等于 $1$。若能证明等温坐标局部存在，就意味着\emph{任何}光滑曲面的局部小片都与平面小圆盘保角等价，进而任意两张光滑曲面在各自任意一点附近都是局部保角等价的。以下用椭圆偏微分方程来推导，并诚实标出其中借用的偏微分方程局部存在性定理。
+
+为什么直接从实方程里同时要求 $E=G$ 与 $F=0$ 很难下手，却一转进复数就能迎刃而解？关键在于把目标 $du^2+dv^2=|du+i\,dv|^2$ 视作一个复 $1$-形式的模平方，从而把两条耦合的实非线性条件一口气合并为“寻找复积分因子”的线性关系。设曲面在旧参数 $(p,q)$ 下的第一基本形式为 $\I=E\,dp^2+2F\,dp\,dq+G\,dq^2$，记判别式 $D=EG-F^2>0$。仿照配方与复共轭相乘，将实二次型因式分解为一个复 $1$-形式的模平方：
+\[
+  \I=\left|\sqrt E\,dp+\frac{F+i\sqrt D}{\sqrt E}\,dq\right|^2.
+\]
+我们希望寻找实坐标 $(u,v)$ 及非零复值积分因子 $\mu$，使 $du+i\,dv=\mu\left(\sqrt E\,dp+\frac{F+i\sqrt D}{\sqrt E}\,dq\right)$，这样立刻就有 $|du+i\,dv|^2=du^2+dv^2=|\mu|^2\I$。比较 $dp,dq$ 的复系数并消去 $\mu$，分离实部与虚部，得到\textbf{广义 Cauchy--Riemann 方程}（Beltrami 系统的实形式）：
+\begin{equation}\label{eq:gen-cr}
+  E u_q=F u_p-\sqrt D\,v_p,\qquad E v_q=\sqrt D\,u_p+F v_p.
+\end{equation}
+当原度量已经是平面欧氏度量（$E=G=1,F=0$）时，方程 \eqref{eq:gen-cr} 恰好退化为复分析中熟悉的 $u_q=-v_p,v_q=u_p$。
+
+\begin{classroomqa}[把方程 \eqref{eq:gen-cr} 合并成复方程，能直接套用上回的特征线法吗？]
+把 \eqref{eq:gen-cr} 的两式分别乘以 $1$ 和 $i$ 相加，令 $w=u+iv$，不就合并成一条一阶线性方程 $Ew_q=(F+i\sqrt D)w_p$ 了吗？能不能直接套用第三回的特征线法？从实域跨入复域万不可大意！考察系数便一目了然：由于 $D>0$，右端系数 $F+i\sqrt D$ 具有严格非零的虚部，而第三回的特征线是由实 $(p,q)$ 平面上的\emph{实向量场}积分生成的；代数形式上虽合二为一，却并不存在能在实平面上积分的特征曲线！这正是实双曲型方程与复椭圆型方程的本质鸿沟，也是为什么从正交坐标迈向等温坐标必须动用二阶椭圆方程理论。
+\end{classroomqa}
+
+从 \eqref{eq:gen-cr} 反解出 $v$ 的两个一阶偏导数（利用 $EG-F^2=D$ 化简第二式）：
+\[
+  v_p=\frac{Fu_p-Eu_q}{\sqrt D},\qquad v_q=\frac{Gu_p-Fu_q}{\sqrt D}.
+\]
+要使右端给出的 $1$-形式 $dv$ 局部存在原函数 $v$，充要相容条件是 $\partial_p v_q-\partial_q v_p=0$，即 $u$ 必须满足度量诱导的\textbf{调和方程}（Laplace--Beltrami 方程 $\Delta_\Sigma u=0$）：
+\begin{equation}\label{eq:beltrami-harm}
+  \partial_p\!\left(\frac{Gu_p-Fu_q}{\sqrt D}\right)+\partial_q\!\left(\frac{Eu_q-Fu_p}{\sqrt D}\right)=0.
+\end{equation}
+由此也能检验 $v$ 的调和性：将 $v$ 代入同一左端算子，利用 \eqref{eq:gen-cr} 可检验其两个通量分量恰为 $(Gv_p-Fv_q)/\sqrt D=-u_q$ 与 $(Ev_q-Fv_p)/\sqrt D=u_p$，散度 $\partial_p(-u_q)+\partial_q(u_p)=0$ 自动消失！但反过来构造等温坐标时，不能随便各挑一个调和函数，而必须先求一个合适的 $u$，再由一阶关系配出它的“共轭调和函数” $v$。
+
+这里我们引述椭圆偏微分方程的标准局部存在性结论：在指定点 $p_0$ 附近，存在方程 \eqref{eq:beltrami-harm} 的光滑局部解 $u$，且满足 $du(p_0)\ne 0$（常数虽然调和，但无法充当坐标）。局部扰动解释了这一步：在充分小的曲面邻域里，度量系数几乎冻结为常数，此时平面上的线性函数 $ap+bq$ 就是梯度非零的调和函数；通过椭圆估计将其微扰成变系数方程的真正解，同时控制导数误差使梯度在 $p_0$ 仍保持非零。
+
+一旦取到满足 $du(p_0)\ne 0$ 的局部调和解 $u$，缩小邻域为单连通小圆盘，由相容性即可积分求得共轭函数 $v$（为便于检验，先在该点旋转旧坐标并缩放 $u$ 使 $(u_p,u_q)=(1,0)$）。事实上无需归一化，直接计算新坐标的雅可比行列式即得
+\[
+  u_p v_q-u_q v_p=\frac{Gu_p^2-2Fu_p u_q+Eu_q^2}{\sqrt D}>0
+\]
+（因 $g$ 正定且 $(u_p,u_q)\ne(0,0)$），故逆函数定理确保 $(u,v)$ 确为光滑局部坐标，且由上述因式分解立知 $\I=m^2(du^2+dv^2)$。
+
+值得一提的是，如果在定向曲面上统一选取保定向的等温坐标图，那么任意两张图在重叠区域上的坐标变换都是保向保角映射，从而满足标准 Cauchy--Riemann 方程（全纯映射）——这正是三维欧氏空间里的光滑定向曲面自动带有\textbf{黎曼曲面}（一维复流形）结构的根源！
+
+\begin{classroomqa}[从局部等温坐标走向全局一致化与 Plateau 问题]
+对于嵌在 $\R^3$ 中的整张曲面或整块区域，怎样判断它的全局共形类型？要区分局部与全局：等温坐标的局部存在性允许我们随时缩小定义域；对于整张紧致曲面，拓扑限制万有覆盖的类型，而曲面自身的共形结构还需要更多信息。对于紧致、连通、无边界的黎曼曲面，经典\textbf{一致化定理}（Uniformization Theorem）指出，按亏格 $g=0$、$g=1$ 或 $g\ge 2$，其万有覆盖分别共形等价于黎曼球面、复平面或开单位圆盘（亏格零时共形类型唯一。正亏格时，同一亏格可有无穷多个互不同构的共形结构。非紧或带边界时还需检验额外假设）。对平面上的非空单连通真域 $U\subsetneq\C$，黎曼映射定理保证存在到单位圆盘的双全纯映射。定义域的边界以及映射能否连续延拓，还须分开考察。这还联系到 Dirichlet 能量变分法与二维 Plateau 问题，详见 R. Courant 的《Dirichlet 原理、保角映射与极小曲面》。阅读证明前，可先试着分别处理全局单射性、满射性与边界延拓。遇到障碍的步骤提示了应当寻找的构造。
+\end{classroomqa}
+
+\begin{supplement}[为什么黎曼映射定理要排除整个复平面]
+$\C$ 和单位圆盘均单连通。若有双全纯映射 $F:\C\to\{z:|z|<1\}$，则 $F$ 是有界整函数，由 Liouville 定理为常数，这与双射矛盾。两者给出不同的全局共形模型。
+\end{supplement}
+
+\subsection{球面到圆柱的保角地图（墨卡托原型）}
+
+最后来看航海制图史上最著名的保角映射：把去掉南北两极的单位球面保角地映到一张直圆柱面（剪开后就是矩形海图）上。
+
+单位球面沿用第三回的记号，以余纬 $\varphi\in(0,\pi)$ 与经度 $\theta$ 参数化为 $r(\theta,\varphi)=(\sin\varphi\cos\theta,\sin\varphi\sin\theta,\cos\varphi)$，其第一基本形式提出公因子 $\sin^2\varphi$ 后写作
+\[
+  \I_{\mathrm{sph}}=d\varphi^2+\sin^2\varphi\,d\theta^2=\sin^2\varphi\left(\frac{d\varphi^2}{\sin^2\varphi}+d\theta^2\right).
+\]
+而单位圆柱 $(\cos u,\sin u,v)$ 的第一基本形式为 $\I_{\mathrm{cyl}}=du^2+dv^2$。对照两式，为了使圆柱度量拉回后恰与球面度量成正比，只需保持经度不变 $u=\theta$，并令竖直高度微分满足 $dv=d\varphi/\sin\varphi$。必须从一个\emph{内部基点} $\varphi_0\in(0,\pi)$ 开始积分（不能从极点 $0$ 起积，因为 $1/\sin t$ 在两端不可积发散）；取赤道 $\varphi_0=\pi/2$ 为高度零点，积出初等原函数：
+\[
+  v(\varphi)=\int_{\pi/2}^\varphi \frac{dt}{\sin t}=\log\tan\frac{\varphi}{2}.
+\]
+由此拉回度量满足 $\sigma^*\I_{\mathrm{cyl}}=\frac{1}{\sin^2\varphi}\,\I_{\mathrm{sph}}$。当经度 $\theta$ 按模 $2\pi$ 认同时，$\varphi\mapsto v(\varphi)$ 将 $(0,\pi)$ 严格递增双射到整条实轴 $\R$，从而给出删去两极的球面与整张无限高圆柱之间的\textbf{整体保角双射}。这也直观解释了为什么墨卡托世界地图上格陵兰岛看起来如此庞大：靠近两极时 $\sin\varphi\to 0$，地图的长度放大倍率 $1/\sin\varphi\to\infty$。
+
+\begin{supplement}[精选例题：悬链面与螺旋面的局部等距及其单参数等距弯曲族]
+在经典曲面论中，最令人惊叹的局部等距莫过于\textbf{悬链面}（旋转曲面）与\textbf{螺旋面}（直纹面）之间的等距弯曲——两张肉眼看来风马牛不相及的曲面，不仅局部完全等距，还能在三维空间中连续地、毫不拉伸地从一张扭转成另一张（第六回我们将看到它们同时都是极小曲面）！下面用本回的拉回度量方法把这一奇观完整算透。
+
+\textbf{题目：} 设 $a>0$，悬链面与螺旋面分别参数化为
+\[
+  C(u,v)=a(\cosh v\cos u,\,\cosh v\sin u,\,v),\qquad X(s,t)=(s\cos t,\,s\sin t,\,at).
+\]
+（1）求出 $X(s,t)$ 的第一基本形式，并通过寻参变换将 $X$ 化为与 $C(u,v)$ 具有完全相同第一基本形式的相配参数化 $S(u,v)$；\\
+（2）在同一悬链面上另选参数化 $\widetilde C$，使 $\widetilde C_u=S_v$、$\widetilde C_v=-S_u$。证明对每个 $\alpha\in[0,\pi/2]$，混合族 $r_\alpha=\cos\alpha\,\widetilde C+\sin\alpha\,S$ 都有同一第一基本形式。
+
+\emph{思路与解答：} （1）先算悬链面 $C(u,v)$ 的第一基本形式：
+\[
+  C_u=a(-\cosh v\sin u,\,\cosh v\cos u,\,0),\qquad C_v=a(\sinh v\cos u,\,\sinh v\sin u,\,1),
+\]
+立得 $E_C=a^2\cosh^2 v$、$F_C=0$、$G_C=a^2(\sinh^2 v+1)=a^2\cosh^2 v$，即等温形式 $\I_C=a^2\cosh^2 v\,(du^2+dv^2)$。
+
+再算螺旋面 $X(s,t)$：$X_s=(\cos t,\sin t,0)$、$X_t=(-s\sin t,s\cos t,a)$，故
+\[
+  \I_X=ds^2+(s^2+a^2)\,dt^2.
+\]
+如何把 $\I_X$ 化成与 $\I_C$ 一模一样的相配参数？观察 $dt^2$ 前系数是 $s^2+a^2$，自然令 $t=u$ 并让 $s$ 仅依赖于 $v$，要求系数配平 $(ds/dv)^2=s^2+a^2$。解这个最熟悉的双曲微分方程，立取 $s=a\sinh v$，此时 $ds=a\cosh v\,dv$ 且 $s^2+a^2=a^2\cosh^2 v$，代入得
+\[
+  S(u,v)=a(\sinh v\cos u,\,\sinh v\sin u,\,u),\qquad \I_S=a^2\cosh^2 v\,(du^2+dv^2)=\I_C.
+\]
+于是按同名参数 $(u,v)$ 配对，悬链面与螺旋面局部完全等距（注意悬链面的腰圈 $v=0$ 对应螺旋面的中心竖轴，且悬链面上 $u$ 以 $2\pi$ 为周期，而螺旋面每绕一圈高度升高 $2\pi a$，故局部等距无法拼成全局双射）。
+
+（2）两张曲面的度量相同，只给出了各自偏导数的长度和夹角，尚未控制两组偏导数之间的交叉项。直接用 $C$，有 $\langle C_u,S_u\rangle=a^2\cosh v\sinh v$，一般不为零。为消去交叉项，试着将 $S_u$、$S_v$ 在切平面内转过直角，取 $\widetilde C_u=S_v$、$\widetilde C_v=-S_u$。相应的参数化就是先将经度平移，再反转母线参数：
+\[
+ \widetilde C(u,v)=C(u-\pi/2,-v)=a(\cosh v\sin u,-\cosh v\cos u,-v).
+\]
+逐项求导检验，
+\begin{align*}
+ \widetilde C_u&=a(\cosh v\cos u,\cosh v\sin u,0)=S_v,\\
+ \widetilde C_v&=a(\sinh v\sin u,-\sinh v\cos u,-1)=-S_u.
+\end{align*}
+因此混合族的两根坐标切向量为
+\begin{align*}
+  (r_\alpha)_u&=\cos\alpha\,S_v+\sin\alpha\,S_u,\\
+  (r_\alpha)_v&=-\cos\alpha\,S_u+\sin\alpha\,S_v.
+\end{align*}
+因为 $S_u\perp S_v$ 且 $|S_u|=|S_v|=a\cosh v$，$(r_\alpha)_u$ 与 $(r_\alpha)_v$ 无非是把正交等长基 $(S_u,S_v)$ 在切平面里旋转了角度 $\alpha$。因此对\emph{每一个} $\alpha\in[0,\pi/2]$，均有
+\[
+  |(r_\alpha)_u|^2=|(r_\alpha)_v|^2=a^2\cosh^2 v,\qquad \langle(r_\alpha)_u,(r_\alpha)_v\rangle=0.
+\]
+我们由此完整见证了微分几何中最经典的变形：一片剪开的悬链面（$\alpha=0$）可以在丝毫不发生伸缩变形的情况下，平滑连续地旋转展开成一片螺旋面（$\alpha=\pi/2$）。
+\end{supplement}
+
+
+
+\section{直纹面与正交导曲线选取}
+
+看完了曲面间保长与保角的抽象判据，下面把目光落到由一族直线扫出的\textbf{直纹面}（ruled surface）：球面绝不可能保长铺平，圆柱却能剪开摊平，而单叶双曲面与马鞍面虽布满直线也展不开。究竟是什么几何机制区分了可展与不可展直纹面？先从沿直母线移动导曲线入手。
+
+回顾第三回，一条直纹面由空间导曲线 $a(u)$ 与随 $u$ 变化的单位直母线方向向量 $\ell(u)$（$|\ell(u)|\equiv 1$）共同生成：
+\[
+  r(u,v)=a(u)+v\ell(u).
+\]
+直观上，在每一条直母线上，究竟把哪一个点规定为“起点 $v=0$”其实是完全自由的。如果我们沿着每条母线滑动原点，将导曲线改换为
+\[
+  b(u)=a(u)+\lambda(u)\ell(u),
+\]
+同时令新参数 $t=v-\lambda(u)$，那么曲面上原来的每一点依然精确表示为 $r=b(u)+t\ell(u)$。
+
+一个非常自然的简化愿望是：能不能适当调节 $\lambda(u)$，让新导曲线 $b(u)$ 处处与它所穿过的直母线\textbf{正交}（即 $\langle b'(u),\ell(u)\rangle\equiv 0$）？对 $|\ell|^2=1$ 求导知 $\langle\ell',\ell\rangle=0$，因此
+\[
+  \langle b',\ell\rangle=\langle a'+\lambda'\ell+\lambda\ell',\,\ell\rangle=\langle a',\ell\rangle+\lambda'.
+\]
+只需取积分
+\[
+  \lambda(u)=\lambda(u_0)-\int_{u_0}^u \langle a'(x),\ell(x)\rangle\,dx,
+\]
+便立刻使 $\langle b',\ell\rangle\equiv 0$ 处处成立！适当选取初值 $\lambda(u_0)$ 还可让新导曲线恰好穿过指定的正则点（在该点处 $b'\times\ell=r_u\times r_v\ne 0$，从而 $|b'|>0$），在小区间内再按 $b$ 的弧长 $s$ 重新参数化，便得到极其整洁的正交单位速导曲线。检验新旧参数变换 $(u,v)\mapsto(s,t)$ 的局部可逆性，只须计算雅可比行列式：由于 $s=s(u)$ 且 $t=v-\lambda(u)$，其雅可比矩阵为下三角阵，行列式恰为
+\[
+  \frac{\partial(s,t)}{\partial(u,v)}=s'(u)=|b'(u)|>0.
+\]
+
+\subsection{三种可以局部铺到平面的直纹面}
+
+在建立一般可展判据之前，我们先亲自检验三种最经典的直纹面模型——柱面、锥面与切线面——看看它们的第一基本形式如何各自化为平面度量。
+
+\paragraph{1. 广义柱面（母线方向恒定：$\ell'\equiv 0$）。}
+当直母线的单位方向向量 $\ell$ 恒定时，直纹面是平行于固定方向 $\ell$ 的广义柱面（准线可以是任意正则空间曲线，不必是圆）。按上一节构造正交单位速导曲线 $b(s)$，则 $r(s,t)=b(s)+t\ell$ 满足 $r_s=b'$、$r_t=\ell$，且 $|b'|=|\ell|=1$、$\langle b',\ell\rangle=0$。于是第一基本形式瞬间化为欧氏直角度量
+\[
+  \I=ds^2+dt^2.
+\]
+因此映射 $r(s,t)\mapsto(s,t)$ 立刻给出到欧氏平面的局部等距！（当然，像闭合圆柱那样整体展开还须沿母线剪开切缝，这里只谈局部等距。）
+
+\paragraph{2. 广义锥面（所有母线交于定点 $a_0$）。}
+设所有直母线都通过同一个顶点 $a_0$。把坐标系原点移至 $a_0$ 后，同侧每条母线射线恰好与单位球面 $S^2$ 交于一点，交点向量正是单位方向 $\ell(u)$，这解释了研究锥面时为何自然地把 $\ell(u)$ 看作一条球面曲线。恢复一般顶点写作 $r(u,v)=a_0+v\ell(u)$。在避开顶点（$v\ne 0$）且 $\ell'(u)\ne 0$ 的正则片上，由 $r_u=v\ell'(u)$、$r_v=\ell(u)$ 及 $\langle\ell',\ell\rangle=0$ 立得
+\[
+  \I=v^2|\ell'(u)|^2\,du^2+dv^2.
+\]
+引入球面方向曲线 $\ell(u)$ 的弧长参数 $t(u)=\int_{u_0}^u|\ell'(x)|\,dx$，度量立刻化为标准的\textbf{平面极坐标度量}：
+\[
+  \I=dv^2+v^2\,dt^2.
+\]
+在 $v>0$ 的任意小片上，按 $(\rho,\theta)=(v,t)$ 映到欧氏平面即为局部等距（$v<0$ 只需将母线反向即可；锥顶 $v=0$ 为奇点须单独排除）。
+
+\paragraph{3. 切线面（母线为空间曲线的切线族）。}
+取一条弧长参数化的正则空间曲线 $a(s)$（设其曲率 $\kappa(s)>0$），让直线沿着它的单位切向量 $T(s)=a'(s)$ 扫出曲面：
+\[
+  r(s,v)=a(s)+vT(s).
+\]
+由 Frenet 公式 $T'=\kappa N$ 及 $T\perp N$，算得 $r_s=T+v\kappa N$、$r_v=T$，从而第一基本形式为
+\[
+  \I=(1+v^2\kappa(s)^2)\,ds^2+2\,ds\,dv+dv^2.
+\]
+盯着这个表达式看一秒钟——令人拍案叫绝的现象出现了：\textbf{空间曲线 $a(s)$ 的挠率 $\tau(s)$ 竟然在度量里彻底消失了！} 第一基本形式只依赖于曲率函数 $\kappa(s)$。
+
+受第一回空间曲线基本定理（或第二回平面曲线反求）的启发，我们只需在欧氏平面里构造一条弧长参数化的\emph{平面曲线} $\widetilde a(s)$，使其曲率恰等于 $\kappa(s)$（即强行把挠率置为零；显式做法是令 $\alpha(s)=\int\kappa(s)\,ds$，再积分 $\widetilde a(s)=\int(\cos\alpha,\sin\alpha)\,ds$），然后用 $\widetilde a(s)$ 的切线在平面内扫出平面参数图 $\tilde r(s,v)=\widetilde a(s)+v\widetilde a'(s)$。按完全相同的计算，$\tilde r$ 拥有一模一样的第一基本形式 $(1+v^2\kappa^2)\,ds^2+2\,ds\,dv+dv^2$。在 $v\kappa(s)\ne 0$ 的正则片上（空间曲线本身的边缘 $v=0$ 称为回归棱，在此 $r_s\times r_v=-v\kappa B=0$ 失秩须排除），同名参数配对 $r(s,v)\mapsto\tilde r(s,v)$ 即刻给出切线面到平面的局部等距。
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=.95]
+ \draw[thick,accentblue,domain=-1.8:1.65,smooth] plot (\x,{.20*(\x+1.5)^2});
+ \foreach \q in {-1.35,-.5,.4}{
+   \draw[->,semithick] ({\q-.4},{.20*(\q+1.5)^2-.4*.40*(\q+1.5)})
+      --({\q+.95},{.20*(\q+1.5)^2+.95*.40*(\q+1.5)});
+   \fill[accentblue] (\q,{.20*(\q+1.5)^2}) circle (1.5pt);
+ }
+ \node[accentblue] at (-1.75,.45) {$a(s)$};
+ \node[anchor=west] at (1.54,.67) {切线作直母线};
+\end{tikzpicture}
+\end{center}
+如上图所示，固定 $s$ 改变 $v$ 即沿一条切线前进；正是把三维切线面与平面切线网置于同一套 $(s,v)$ 参数下，两边才展现出完全相同的交叉项 $2\,ds\,dv$。
+
+\section{可展曲面的混合积判据与三种局部标准模型}
+
+\begin{coursemotivation}
+上面三种能铺到平面的直纹面——柱面、锥面、切线面——在三维空间里共享着一个极其显眼的几何特征：拿一块直尺贴着圆柱、圆锥或切线面的任意一条直母线滚动，你会发现沿着同一条直母线从一头走到另一头，曲面的\textbf{切平面始终是同一张平面，绝不发生扭转}！反观螺旋面（像旋转楼梯一样），沿着同一根水平的扶手直母线从轴心向外走，切平面一直在不断翻转。这正是“可展性”的几何定义。
+\end{coursemotivation}
+
+\begin{courseconcept}
+\begin{definition}[可展直纹面]
+称直纹面 $r(u,v)=a(u)+v\ell(u)$（$|\ell|\equiv 1$）的一个正则片为\textbf{可展的}（developable），如果沿着每一条直母线的正则段，曲面的切平面方向保持恒定（由于同一母线上各点的切平面都包含这条直线，方向相同即意味着它们完全重合为同一张平面）。
+\end{definition}
+\end{courseconcept}
+
+\begin{courseboard}
+\begin{theorem}[直纹面可展的混合积判据]\label{thm:dev-crit}
+正则直纹面片 $r(u,v)=a(u)+v\ell(u)$（$|\ell|\equiv 1$）是可展的，当且仅当三个向量 $a'(u),\ell(u),\ell'(u)$ 的混合积恒为零：
+\begin{equation}\label{eq:dev-crit}
+  (a',\ell,\ell')=\det(a',\ell,\ell')\equiv 0.
+\end{equation}
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+固定参数 $u$，沿该条母线未单位化的法向量为 $v$ 的一次向量函数：
+\[
+  W(v)=r_u\times r_v=a'\times\ell+v(\ell'\times\ell)=P+vQ,
+\]
+其中 $P=a'\times\ell$ 为常向量，$Q=\ell'\times\ell$ 为一次项系数。整条正则段上切平面不变，等价于对任意 $v_1\ne v_2$，法向量 $W(v_1)$ 与 $W(v_2)$ 彼此平行，即 $W(v_1)\times W(v_2)=0$。
+
+直接展开叉积，由于 $P\times P=Q\times Q=0$，立得
+\[
+  W(v_1)\times W(v_2)=(v_2-v_1)\,P\times Q=(v_1-v_2)\,Q\times P.
+\]
+利用向量三重积公式 $P\times(\ell'\times\ell)=\ell'(P\cdot\ell)-\ell(P\cdot\ell')$，因 $P=a'\times\ell$ 与 $\ell$ 正交（即 $P\cdot\ell=0$），而 $P\cdot\ell'=(a'\times\ell)\cdot\ell'=(a',\ell,\ell')$，从而
+\[
+  W(v_1)\times W(v_2)=(v_1-v_2)(a',\ell,\ell')\,\ell.
+\]
+因为 $|\ell|=1\ne 0$，上式对一切 $v_1\ne v_2$ 恒为零，当且仅当 $(a',\ell,\ell')=0$。若 $\ell'\ne 0$，则由 $\langle\ell,\ell'\rangle=0$ 知 $\ell,\ell'$ 线性无关，该判据恰好表明 $a'$ 落在 $\ell$ 与 $\ell'$ 张成的平面内；若 $\ell'=0$，判据自动成立。
+\end{proof}
+
+\subsection{可展曲面的局部分类：为什么通常只有三种模型？}
+
+既然柱面、锥面与切线面都满足可展判据 $(a',\ell,\ell')=0$，反过来，任意一条满足 $(a',\ell,\ell')=0$ 的可展直纹面，是不是局部上只能长成这三种模样？下面的推导将给出肯定回答，同时也会诚实地揭示光滑函数在“零与非零交界处”可能出现的微妙过渡现象。
+
+\begin{courseboard}
+\begin{theorem}[可展直纹面的局部分类]
+设直纹面 $r(u,v)=a(u)+v\ell(u)$（$|\ell|\equiv 1$）在正则开片上可展，即 $(a',\ell,\ell')\equiv 0$。则对参数区间中一个稠密开集里的每一点 $u_0$，其附近的小片必属于柱面、锥面或切线面三者之一。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+先处理情形 $\ell'(u_0)\ne0$。由连续性，$\ell'(u)$ 在 $u_0$ 的某个开区间 $I_0$ 上处处非零，且因 $\ell\perp\ell'$，$\ell$ 与 $\ell'$ 线性无关。可展判据 $(a',\ell,\ell')=0$ 说明 $a'$ 是它们的线性组合：
+\[
+  a'(u)=\alpha(u)\ell(u)+\beta(u)\ell'(u),
+\]
+其中 $\alpha(u)=\langle a',\ell\rangle$、$\beta(u)=\langle a',\ell'\rangle/|\ell'|^2$ 皆为光滑函数。
+
+为了认出这是锥面还是切线面，我们沿母线移动导曲线 $b(u)=a(u)+\lambda(u)\ell(u)$，试图让新导曲线的切向量 $b'(u)$ 彻底平行于母线方向 $\ell(u)$。求导代入 $a'$ 的分解：
+\[
+  b'(u)=a'+\lambda'\ell+\lambda\ell'=(\alpha+\lambda')\ell+(\beta+\lambda)\ell'.
+\]
+要想消去 $\ell'$ 项，唯一自然的选择就是令 $\lambda(u)=-\beta(u)$。取定新导曲线 $b(u)=a(u)-\beta(u)\ell(u)$（并记新参数 $t=v+\beta(u)$），于是 $r(u,v)=b(u)+t\ell(u)$，且
+\[
+  b'(u)=\bigl(\alpha(u)-\beta'(u)\bigr)\ell(u).
+\]
+接下来分类一目了然：
+\begin{itemize}
+  \item 若在某开区间上 $\alpha-\beta'$ 处处非零，则 $b(u)$ 是正则曲线，且其切方向恰为母线方向 $\ell(u)$，曲面片正是 $b$ 的\textbf{切线面}；
+  \item 若在某开区间上 $\alpha-\beta'\equiv 0$，则 $b(u)\equiv b_0$ 为固定点，所有母线汇聚于定点 $b_0$，曲面片正是\textbf{锥面}；
+  \item 而在 $\ell'(u)\equiv 0$ 的开区间上，母线方向恒定，曲面片正是\textbf{柱面}。
+\end{itemize}
+
+\textbf{为什么结论限于“稠密开集”（过渡母线的分析）？} 这里要用实分析中的一个基本拓扑事实：一个光滑函数 $f$ 可以一半区间恒为零、另一半区间非零，在交界点 $u^*$ 的任何小邻域内既非恒零也非处处非零！记开集 $J=\{u:f(u)\ne 0\}$，则在其补集的内部 $\R\setminus\overline{J}$ 上 $f$ 局部恒零；于是 $J\cup(\R\setminus\overline{J})$ 是一个\textbf{稠密开集}，唯有边界点 $\partial J$ 是两类形态粘接的过渡处（为何要取闭包 $\overline J$：正是因为 $\R\setminus J$ 既包含“附近恒零的点”，也混杂着过渡边界点，只有剥离 $\partial J$ 取 $\R\setminus\overline J$ 才精准分离出局部恒零开集）。先对 $f_1=|\ell'|$ 作此划分（区分出柱面开片与 $\ell'\ne 0$ 开片），再在 $\ell'\ne 0$ 的开片内对 $f_2=\alpha-\beta'$ 作同样划分（区分出切线面开片与锥面开片），即得在一个稠密开集上每点邻域都严格归入三种标准模型之一；而在退化的过渡母线上，原判据 $(a',\ell,\ell')=0$ 依然无缝成立。
+\end{proof}
+
+按几何外形分类时，退化的过渡点需要单独处理。类似于用 Euler 公式联系不同面数的多面体，这里也可寻找一个\textbf{在所有正则点（包括过渡母线）都统一光滑可算的简洁不变量}！正则可展直纹面上处处有 Gauss 曲率 $K\equiv 0$，正是这样一个完美不变量。反过来，任意光滑曲面的某邻域上只要处处 $K\equiv 0$，每一点附近就必然与平面局部等距（第七回将用相容方程与曲面基本定理给出完整证明）。
+
+\begin{classroomqa}[如果曲面已经能局部铺平，能反推出它是可展直纹面吗？]
+已知一张曲面局部与平面等距，能不能反推它可展？这需要第二基本形式与 Gauss 曲率的行列式公式，一般光滑曲面的逆命题需要额外的论证。这里必须分清两个前提：
+\begin{enumerate}
+  \item \textbf{若已给定它是正则直纹面 $r=a+v\ell$（学完第五回后可立即核算）：} 令 $W=r_u\times r_v$，单位法向 $n=W/|W|$。由 $r_{vv}=0$ 知第二基本形式系数 $N=\langle r_{vv},n\rangle=0$，由 $r_{uv}=\ell'$ 知 $M=\langle\ell',n\rangle=(a',\ell,\ell')/|W|$，于是其 Gauss 曲率恰为
+  \[
+    K=\frac{LN-M^2}{EG-F^2}=-\frac{(a',\ell,\ell')^2}{|W|^4}\le 0.
+  \]
+  由此立得美妙推论：\textbf{任何直纹面的 Gauss 曲率必满足 $K\le 0$}；且直纹面局部与平面等距（从而 $K\equiv 0$）当且仅当 $(a',\ell,\ell')\equiv 0$，即确为可展直纹面！
+  \item \textbf{若只知道是一般的光滑曲面局部等距于平面（手头还没有直母线）：} 则必须先在非脐平坦邻域内借 Codazzi 方程构造出那族隐藏的直母线——这正是第七回“零曲率怎样给出直母线”要完成的精彩一击。
+\end{enumerate}
+\end{classroomqa}
+
+\begin{supplement}[精选例题：直纹面可展性实战判定——单叶双曲面 vs 三次曲线切线面]
+为了掌握如何动手检验一张具体直纹面是否可展、并识别它的局部分型，我们来对比两张经典直纹面。
+
+\textbf{例题 A（单叶双曲面处处布满直线，为何绝不可展？）。} 单叶双曲面 $x^2+y^2-z^2=1$ 可写成直纹面
+\[
+  r(u,v)=(\cos u-v\sin u,\,\sin u+v\cos u,\,v)
+  =(\cos u,\sin u,0)+v(-\sin u,\cos u,1).
+\]
+检验它是否可展，并计算其 Gauss 曲率（提示：先将母线方向单位化，或直接检验三向量混合积）。
+
+\emph{思路与解答：} 记导曲线 $a(u)=(\cos u,\sin u,0)$（即腰圆），直母线方向向量为 $\tilde\ell(u)=(-\sin u,\cos u,1)$。注意 $|\tilde\ell|=\sqrt 2$，单位化得 $\ell(u)=\frac{1}{\sqrt 2}(-\sin u,\cos u,1)$（其实混合积是否归零不受常倍数影响）。求导：
+\[
+  a'(u)=(-\sin u,\cos u,0),\qquad \ell'(u)=\frac{1}{\sqrt 2}(-\cos u,-\sin u,0).
+\]
+计算混合积行列式：
+\[
+  (a',\ell,\ell')=\frac{1}{2}\det\begin{pmatrix}-\sin u & \cos u & 0\\ -\sin u & \cos u & 1\\ -\cos u & -\sin u & 0\end{pmatrix}
+  =-\frac{1}{2}(\sin^2 u+\cos^2 u)=-\frac{1}{2}\ne 0.
+\]
+混合积处处非零。由定理 \ref{thm:dev-crit} 立知：单叶双曲面在任何小片上都\textbf{不可展}，沿每条直母线行走时切平面都在不停旋转（而且由上面的曲率公式立知它处处 $K<0$，像马鞍一样向两侧反弯，因此无法摊平）。顺便计算单位母线参数 $\tilde r(u,t)=a(u)+t\ell(u)$（其中 $t=\sqrt 2\,v$）下的法向量 $W=\tilde r_u\times\tilde r_t=a'\times\ell+t(\ell'\times\ell)$：算得 $a'\times\ell=\frac{1}{\sqrt 2}(\cos u,\sin u,0)$、$\ell'\times\ell=\frac{1}{2}(-\sin u,\cos u,-1)$，两者正交，且 $|a'\times\ell|^2=\frac12$、$|\ell'\times\ell|^2=\frac12$，故 $|W|^2=\frac12(1+t^2)=\frac12(1+2v^2)$，于是
+\[
+  K=-\frac{(-1/2)^2}{\bigl[\frac12(1+2v^2)\bigr]^2}=-\frac{1}{(1+2v^2)^2}<0.
+\]
+腰圆 $v=0$ 处弯曲最急（$K=-1$），越向两端延伸 $|K|$ 越趋近于零。
+
+\textbf{例题 B（反演识别一张隐藏的切线面）。} 考察直纹面 $r(u,v)=(u+v,\,u^2+2uv,\,u^3+3u^2v)$（$v\ne 0$）。检验它是否可展，并用本节的移动导曲线法判断它的几何类型。
+
+\emph{思路与解答：} 拆出导曲线 $a(u)=(u,u^2,u^3)$ 与母线方向 $\tilde\ell(u)=(1,2u,3u^2)$。这里不急着单位化 $\tilde\ell$（因为设 $\ell=\tilde\ell/|\tilde\ell|$，有 $\ell'=\tilde\ell'/|\tilde\ell|+(\cdots)\tilde\ell$，混合积 $(a',\ell,\ell')=(a',\tilde\ell,\tilde\ell')/|\tilde\ell|^2$，零点完全一致，这是一个很省计算量的技巧）。一眼发现
+\[
+  a'(u)=(1,2u,3u^2)=\tilde\ell(u).
+\]
+既然 $a'$ 与 $\tilde\ell$ 已经共线，三向量混合积 $(a',\tilde\ell,\tilde\ell')\equiv 0$ 自动恒为零，因此该直纹面\textbf{处处可展}。并且无需再移动导曲线（已经满足 $a'\parallel\ell$ 且 $a'\ne 0$），我们一眼认出它就是空间三次曲线 $a(u)=(u,u^2,u^3)$ 的\textbf{切线面}（回归棱为 $v=0$）。
+
+若题目把导曲线伪装一下，比如改写为 $\bar a(u)=a(u)+u\tilde\ell(u)=(2u,3u^2,4u^3)$，直接算 $\bar a'=(2,6u,12u^2)=2\tilde\ell+u\tilde\ell'$，同样立刻看出 $\bar a'\in\spanop\{\tilde\ell,\tilde\ell'\}$（混合积为零），再按分类证明取 $\lambda=-u$ 把导曲线移回 $b=\bar a-u\tilde\ell=(u,u^2,u^3)$，即可把隐藏的切线面原形毕露地还原出来！
+\end{supplement}
+
+到这里，我们用第一基本形式已经完整刻画了曲面的内蕴度量、局部等距以及直纹面何时可以无伸缩地摊平到平面上。然而，一张可展曲面在三维空间里依然可以卷成圆柱或圆锥——第一基本形式完全看不出这种“外在弯曲”。下回起，我们引入法向变化、Gauss 映射与第二基本形式，正式度量曲面在 $\R^3$ 中的弯曲程度。
+
+至此，卷二“内蕴初度”的两回已尽述第一基本形式、正交与等温坐标、保长保角映射及可展直纹面。然而平纸卷成圆柱后内蕴度量丝毫未变，要从数学上辨明曲面在三维空间中的法向弯曲，必得立起第二基本形式。且看卷三如何揭幕。
+
+\begin{furtherreading}
+陈维桓《微分几何》（第 2 版，2017）§3.5（第 106 页起）比较两张曲面的保长与保角对应。do Carmo，\emph{Differential Geometry of Curves and Surfaces}（第 2 版，2016），§4-2（第 221 页起）讨论等距与共形映射。§3-5 第 216 页习题 14 把共轭极小曲面与保持度量的单参数族联系起来。参见 R. Courant，\emph{Dirichlet’s Principle, Conformal Mapping, and Minimal Surfaces}（1950）。第 5--43 页讨论 Dirichlet 原理，第 45--93 页转向保角映射，第 95--139 页讨论 Plateau 问题。
+
+陈维桓《微分几何》（第 2 版，2017）§3.6（第 121 页起）给出可展曲面的判别与局部模型。do Carmo，\emph{Differential Geometry of Curves and Surfaces}（第 2 版，2016），§3-5（第 191 页起）从直母线计算第一、第二基本形式并讨论可展性。
+\end{furtherreading}
+
+\fi
+
+\BookReview{
+\ReviewSection{切映射、拉回度量与保长/保角判据}
+\begin{courserecap}[等距与保角的两个判据]
+对光滑映射 $\sigma:S_1\to S_2$，坐标映射的列雅可比矩阵 $J$ 给出拉回度量的矩阵表示 $\sigma^*g_2=J^{\mathsf T}(g_2\circ\sigma)J$。对光滑局部微分同胚 $\sigma$：
+\begin{itemize}
+  \item \textbf{局部等距（保每段曲线长）：} 等价于 $\sigma^*\I_2=\I_1$（反向由对弧长积分上限求右导数并极化证得）；
+  \item \textbf{保角（保任意两切向量夹角）：} 等价于 $\sigma^*\I_2=\lambda\I_1$，其中 $\lambda>0$ 为光滑正函数（仅靠保持正交基与对角线两对直角即可推出）。
+\end{itemize}
+\end{courserecap}
+球面的任意小片都不能保长铺平（除 Gauss 曲率外，小测地圆周长 $2\pi R\sin(s/R)<2\pi s$ 给出初等反证）；三个平面直角围成的墙角小圆周长 $\frac32\pi s<2\pi s$ 同理不能保长摊成完整平面邻域。计算配对的经典招式是对含交叉项的度量配方（如螺旋面配出 $dv+du/(1+u^2)=d(v+\arctan u)$ 匹配单叶双曲面），以及从球面度量（$\varphi\in(0,\pi)$ 为余纬，$\theta$ 为经度）提出 $\sin^2\varphi$ 后积分 $d\varphi/\sin\varphi$ 得墨卡托保角高度 $v=\log\tan(\varphi/2)$（须取内部基点，两极发散）。
+
+\ReviewSection{等温坐标与广义 Cauchy--Riemann 方程}
+把一般第一基本形式分解为复 $1$-形式的模平方 $\I=|\sqrt E\,dp+\frac{F+i\sqrt D}{\sqrt E}\,dq|^2$，求复积分因子导出广义 Cauchy--Riemann 方程 $Eu_q=Fu_p-\sqrt D\,v_p$、$Ev_q=\sqrt D\,u_p+Fv_p$。因系数带虚部，不能套用实特征线法，而须消去 $v$ 导出调和方程 $\partial_p\bigl(\frac{Gu_p-Fu_q}{\sqrt D}\bigr)+\partial_q\bigl(\frac{Eu_q-Fu_p}{\sqrt D}\bigr)=0$。借助椭圆偏微分方程理论局部选取 $du\ne 0$ 的调和解 $u$，在小单连通域内积分得共轭调和函数 $v$，由 $u_pv_q-u_qv_p>0$ 即构成等温坐标（$\I=m^2(du^2+dv^2)$）。定向曲面上的保向等温图自然赋予其黎曼曲面结构。
+
+\ReviewSection{直纹面、三种标准可展模型与混合积判据}
+对直纹面 $r(u,v)=a(u)+v\ell(u)$（$|\ell|\equiv 1$），沿母线移动导曲线 $b=a+\lambda\ell$ 有两种经典用法：令 $\lambda'=-\langle a',\ell\rangle$ 得到与母线处处\textbf{正交}的导曲线；在可展面且 $\ell'\ne 0$ 处分解 $a'=\alpha\ell+\beta\ell'$ 并令 $\lambda=-\beta$，则使新导曲线切向量 $b'=(\alpha-\beta')\ell$ 处处\textbf{沿着}母线。
+
+三种可直接局部铺平到平面的直纹面模型为：
+\begin{itemize}
+  \item \textbf{柱面（$\ell'\equiv 0$）：} 用正交单位速导曲线得 $\I=ds^2+dt^2$；
+  \item \textbf{锥面（过定点 $a_0$）：} 用球面方向曲线 $\ell(u)$ 的弧长 $t$ 得平面极坐标度量 $\I=dv^2+v^2\,dt^2$（排除锥顶 $v=0$）；
+  \item \textbf{切线面（$r=a(s)+vT(s)$）：} 度量 $\I=(1+v^2\kappa^2)\,ds^2+2\,ds\,dv+dv^2$ 不含挠率，取同曲率平面曲线的切线面即可展开（排除回归棱 $v\kappa=0$）。
+\end{itemize}
+\begin{courserecap}[直纹面可展的判据]
+记未单位化的法向量为 $W=r_u\times r_v$。沿每条母线切平面恒定（可展），由 $W(v_1)\times W(v_2)=(v_1-v_2)(a',\ell,\ell')\ell$ 给出充要判据 $(a',\ell,\ell')\equiv 0$（等价于直纹面 Gauss 曲率 $K=-(a',\ell,\ell')^2/|W|^4\equiv 0$）。
+\end{courserecap}
+在参数域的稠密开集上（排除 $\ell'$ 与 $\alpha-\beta'$ 从零过渡到非零的边界母线），可展直纹面局部必归入柱面、锥面或切线面三者之一。
+}

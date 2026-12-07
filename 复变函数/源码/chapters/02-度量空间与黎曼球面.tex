@@ -1,0 +1,626 @@
+\chapter{论连通闭套守完备\quad 覆有限球极现黎曼}\label{ch:02}\label{ch:03}
+
+\ifreviewonly\else
+
+\begin{coursemotivation}
+却说上回已在复平面上立定虚数与旋转乘法之规，本回便合论复平面之拓扑根基与黎曼球面。既得距离 $|z-w|$，分析学最根本的几何拓扑问题随之上场：第一，给定集合中的一点，它周围是否还能放下一个完整的小圆盘（开集、闭集与边界）？第二，集合是否连成一整块，任意两点能否在不离开集合的前提下用曲线甚至折线相连（连通、道路连通与区域）？第三，一列彼此越来越贴近的点，其极限会不会“逃出”集合之外（Cauchy 列、完备性与闭集套）？把圆盘换成一般度量球，这套语言几乎全部适用于任意度量空间；但其中“平面连通开集必折线连通”的结论，则巧妙地用到了欧氏圆盘的凸性——任意两点间的线段完全留在盘内。
+\end{coursemotivation}
+
+\section{度量空间、开集与点集拓扑基础}
+
+在复平面 $\C$ 上，距离 $d(z,w)=|z-w|$ 具有非负性、正定性、对称性与三角不等式。把这四条抽象出来，就得到一般度量空间的定义。
+
+\begin{courseconcept}
+\begin{definition}[度量空间与三类球]
+设 $X$ 为非空集合，函数 $d:X\times X\to[0,\infty)$ 满足对任意 $x,y,z\in X$：
+\begin{enumerate}
+  \item $d(x,y)\ge 0$，且 $d(x,y)=0\iff x=y$；
+  \item $d(x,y)=d(y,x)$；
+  \item $d(x,y)\le d(x,z)+d(z,y)$。
+\end{enumerate}
+则称 $(X,d)$ 为\textbf{度量空间}。对 $x\in X$ 及 $r\ge 0$，定义以 $x$ 为心、$r$ 为半径的\textbf{开球}、\textbf{闭球}与\textbf{去心开球}分别为
+\begin{gather*}
+  B(x,r)=\{y\in X:d(x,y)<r\},\qquad
+  \overline B(x,r)=\{y\in X:d(x,y)\le r\},\\
+  B_0(x,r)=B(x,r)\setminus\{x\}.
+\end{gather*}
+\end{definition}
+\end{courseconcept}
+
+在通常的邻域判据里半径取 $r>0$；若允许退化情形 $r=0$，则 $B(x,0)=\varnothing$ 而 $\overline B(x,0)=\{x\}$，半径为零的开球并不包含圆心，因此不能充当 $x$ 的邻域。此外，记号 $\overline B(x,r)$ 只是按 $d(x,y)\le r$ 定义的闭球，在一般度量空间中，开球 $B(x,r)$ 的闭包是否一定等于闭球 $\overline B(x,r)$？答案是否定的！在复平面 $\C$ 中这当然成立，但只要离开欧氏空间就会出错：在至少含两个点的离散度量空间中（不同点距离恒为 $1$），开单位球 $B(x,1)=\{x\}$ 本身已是闭集，其闭包仍为单点 $\{x\}$，而闭单位球 $\overline B(x,1)$ 却是整个空间 $X$。\textbf{数学的力量在于每一步都很简单，走很多步便能超越直觉；但反过来最危险的陷阱，是把在熟悉对象（欧氏平面）上的直觉照搬到不熟悉的对象（一般度量空间）上去——科研论文里最容易出错的地方，往往正是作者轻描淡写写下“显然”之处。}
+
+\begin{definition}[开集、闭集与内部、闭包、边界]
+设 $(X,d)$ 为度量空间（按照数学记号传统，开集惯用 $U,V,W,G$ 等字母，闭集惯用 $F$）。称子集 $G\subseteq X$ 为\textbf{开集}，若对每个 $x\in G$，均存在 $r_x>0$（允许随 $x$ 变化），使得 $B(x,r_x)\subseteq G$。称子集 $F\subseteq X$ 为\textbf{闭集}，若补集 $X\setminus F$ 为开集。对任意 $A\subseteq X$，定义其\textbf{内部}、\textbf{闭包}与\textbf{边界}为
+\[
+  \operatorname{int}A=\bigcup_{\substack{G\subseteq A\\G\text{ 开}}}G,\qquad
+  \overline A=\bigcap_{\substack{F\supseteq A\\F\text{ 闭}}}F,\qquad
+  \partial A=\overline A\cap\overline{X\setminus A}.
+\]
+\end{definition}
+
+先验证几个最基本的事实。首先，任一开球 $B(x,r)$ 本身就是开集：对任意 $y\in B(x,r)$，取正半径 $\delta=r-d(x,y)>0$，由三角不等式立知 $B(y,\delta)\subseteq B(x,r)$。其次，检验两个极端情形：全空间 $X$ 显然是开集；而对空集 $\varnothing$，“对每个 $x\in\varnothing$ 皆有某开球含于 $\varnothing$”这一全称断言不存在反例（空真），故 $\varnothing$ 亦为开集。进一步，\textbf{开集对任意并、有限交封闭}：并集中的任一点必落于某一个成员开集内，直接沿用该成员提供的开球即可；有限交 $G_1\cap\dots\cap G_m$ 中的任一点 $x$ 在各 $G_j$ 中各有半径 $r_j>0$，取正数 $r=\min\{r_1,\dots,r_m\}>0$ 便有 $B(x,r)\subseteq\bigcap_{j=1}^m G_j$。无限多个开集的交则未必仍开，例如复平面中 $\bigcap_{n=1}^\infty B(0,1/n)=\{0\}$ 没有内点。对补集取 De Morgan 律，立知\textbf{闭集对任意交、有限并封闭}。
+
+\begin{classroomqa}[内部是开集族，还是其中各开集的并？]
+内部的定义究竟是一族开集，还是把这些开集合并成一个点集？花括号 $\{G\subseteq A:G\text{ 开}\}$ 本身是一个以开集为元素的集合族 $\mathcal{A}$，而大并号 $\bigcup\mathcal{A}=\bigcup_{G\in\mathcal{A}}G$ 负责把族中所有开集里的点收集到一起，得到 $A$ 所含的最大开集。同理，求闭包时的 $\bigcap$ 是把包含 $A$ 的所有闭集取交，得到包含 $A$ 的最小闭集。这里必须固定环境空间 $X$——更换环境空间后，哪些集合闭、闭包里包含哪些点都可能彻底改变。
+\end{classroomqa}
+
+用度量球可以把内部、闭包与边界翻译成极其好用的逐点判据：
+\[
+  x\in\operatorname{int}A\iff \exists\,r>0,\ B(x,r)\subseteq A,\qquad
+  x\in\overline A\iff \forall\,r>0,\ B(x,r)\cap A\ne\varnothing,
+\]
+而 $x\in\partial A$ 当且仅当以 $x$ 为心的每个正半径开球都同时碰到 $A$ 与 $X\setminus A$（例如开单位圆盘 $\D$ 的边界为单位圆周 $\partial\D=\{|z|=1\}$）。其中第二条等价性直接来自取补：存在一个开球 $B(x,r)$ 碰不到 $A$，当且仅当 $B(x,r)\subseteq X\setminus A$，即 $x\in\operatorname{int}(X\setminus A)$。可从定义逐一验证六条恒等式：
+\[
+\begin{aligned}
+  A\text{ 开}&\iff A=\operatorname{int}A, & A\text{ 闭}&\iff A=\overline A,\\
+  \operatorname{int}A&=X\setminus\overline{X\setminus A}, & \overline A&=X\setminus\operatorname{int}(X\setminus A),\\
+  \partial A&=\overline A\setminus\operatorname{int}A, & \overline{A\cup B}&=\overline A\cup\overline B.
+\end{aligned}
+\]
+核对这六条时值得分清“哪些只用拓扑、哪些才用度量”：前两行与第三行全部可以直接从“最大开集／最小闭集”与 De Morgan 补集对应推出，完全不需要距离公式（例如 $\overline{A\cup B}=\overline A\cup\overline B$ 中，右端作为两闭集之并是包含 $A\cup B$ 的闭集，而左端作为包含 $A,B$ 的闭集同时包含 $\overline A$ 与 $\overline B$）；只有把它们进一步写成以 $x$ 为心的球判据时，才真正调用了度量。
+
+顺便指出，映射的连续性也可以完全用开集来刻画：$f:X\to Y$ 连续，当且仅当 $Y$ 中每个开集的原像在 $X$ 中开。这是因为若 $f$ 连续且 $G\subseteq Y$ 开，对任一 $x\in f^{-1}(G)$ 可取 $B_Y(f(x),\varepsilon)\subseteq G$，再由 $\varepsilon$--$\delta$ 条件得 $B_X(x,\delta)\subseteq f^{-1}(G)$；反之将开集判据施于 $B_Y(f(x),\varepsilon)$ 立即恢复 $\varepsilon$--$\delta$ 连续性。
+
+\section{连通性、道路连通与平面开集的折线刻画}
+
+如何用严格的数学语言表达一个集合“浑然一体、没有断裂成互不搭界的两片”？
+
+\begin{definition}[连通与道路连通]
+设 $X$ 为度量空间。
+\begin{enumerate}
+  \item 若 $X$ 中同时为开集又为闭集的子集只有 $\varnothing$ 与 $X$，称 $X$ \textbf{连通}（等价地，$X$ 不能表为两个不交的非空开集之并）。对子集 $G\subseteq\C$ 讨论连通性时，取其诱导的相对拓扑。
+  \item 若对任意两点 $z,w\in X$，均存在连续映射 $\gamma:[0,1]\to X$ 满足 $\gamma(0)=z$ 与 $\gamma(1)=w$，则称 $X$ \textbf{道路连通}。
+\end{enumerate}
+\end{definition}
+
+直观上，如果两点之间总能拉出一条不间断的道路，集合自然不可能被劈成两片——严格而言，\textbf{道路连通必推出连通}。证明很短：假设 $X=U\cup V$ 为两个不交非空开集之并，任取 $z\in U,w\in V$ 及连接两者的连续道路 $\gamma:[0,1]\to X$，则原像 $\gamma^{-1}(U)$ 与 $\gamma^{-1}(V)$ 便成为分割闭区间 $[0,1]$ 的两个不交非空相对开集，与实区间 $[0,1]$ 的连通性矛盾。这个反证同时也解释了“既开又闭”何以等价于“断开”：分割的一半是开集，又因其补集（另一半）开而必为闭集。
+
+那么反过来，连通是否一定意味着道路连通？在一般空间里，答案是否定的。一个反例是拓扑学家的正弦曲线。
+
+\begin{example}[拓扑学家的正弦曲线]
+在实平面 $\R^2$ 中考虑函数图像 $S=\{(x,\sin(1/x)):0<x\le 1\}$，并取其\textbf{闭包}
+\[
+  \overline S=S\cup\bigl(\{0\}\times[-1,1]\bigr).
+\]
+这里必须取闭包：原曲线 $S$ 是区间 $(0,1]$ 的连续像，因而连通；连通集的闭包依然连通（任何覆盖 $\overline S$ 的不交开分割必同时分割 $S$）。然而，$\overline S$ 并不是道路连通的——没有任何连续道路能从竖线段 $\{0\}\times[-1,1]$ 出发走到右侧曲线 $S$ 上。
+\end{example}
+
+\begin{center}
+\begin{tikzpicture}[x=6.8cm,y=0.78cm]
+  \draw[->, >=Stealth] (-0.07,0)--(1.12,0) node[right] {$x$};
+  \draw[->, >=Stealth] (0,-1.4)--(0,1.55) node[above] {$y$};
+  \draw[very thick, accentblue] (0,-1)--(0,1);
+  \draw[thin] plot[domain=1:110,samples=850,variable=\t] ({1/\t},{sin(deg(\t))});
+  \node[left] at (0,1) {$1$};
+  \node[left] at (0,-1) {$-1$};
+  \node[above] at (0.62,1.08) {$y=\sin(1/x)$};
+\end{tikzpicture}
+
+{\small 曲线逼近纵轴时剧烈振荡；闭包新添的竖线段 $\{0\}\times[-1,1]$ 以蓝粗线标出。}
+\end{center}
+
+\begin{supplement}[振荡如何破坏道路连续性]
+反设存在连续道路 $\gamma(t)=(x(t),y(t))\in\overline S$（$t\in[0,1]$），使 $x(0)=0$ 且 $x(1)>0$。由于 $x^{-1}(\{0\})$ 是 $[0,1]$ 的非空闭子集，它必有最大元 $t_0<1$（即道路最后一次触碰竖线段的时刻）。对一切 $t\in(t_0,1]$ 皆有 $x(t)>0$，因而 $y(t)=\sin(1/x(t))$。任取充分靠近 $t_0$ 的 $t>t_0$，由实连续函数的介值定理，$x$ 在 $[t_0,t]$ 上取遍 $[0,x(t)]$，其中必然包含令 $\sin(1/x)$ 分别等于 $1$ 与 $-1$ 的正横坐标。这意味着在 $t_0$ 右侧任意短的时间区间 $[t_0,t]$ 内，纵坐标 $y$ 的振幅始终为 $2$，与 $y(t)$ 在 $t_0$ 处连续矛盾。
+\end{supplement}
+
+拓扑学家的正弦曲线之所以出问题，是因为它在竖线段处没有“腾挪的余地”——它不是开集。一旦回到复分析最常打交道的\textbf{平面开集}，局部圆盘的凸性就把“连通”、“道路连通”和最便于积分计算的“折线连通”彻底打通了。
+
+\begin{courseboard}
+\begin{theorem}[平面开集的连通性等价刻画]
+设 $G\subseteq\C$ 为开集，则以下三项等价：
+\begin{enumerate}
+  \item $G$ 连通；
+  \item $G$ 道路连通；
+  \item $G$ 中任意两点均可用完全落在 $G$ 内的\textbf{有限段折线}连接（即存在有限分点 $0=t_0<t_1<\dots<t_N=1$，使参数映射在每个子区间上为仿射函数）。
+\end{enumerate}
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+（3）$\Rightarrow$（2）$\Rightarrow$（1）对任意子集都成立，且空集情形空真成立。下设 $G$ 非空且连通，来证明（3）。
+
+观察连通性的定义：只要构造一个非空子集 $\Omega\subseteq G$，证明它与补集 $G\setminus\Omega$ 均在 $G$ 中开，就能立刻断定 $\Omega=G$。固定一个起点 $z\in G$，令
+\[
+  \Omega=\{w\in G:\text{$z$ 与 $w$ 可在 $G$ 内用有限段折线连接}\}.
+\]
+显然 $z\in\Omega$（零步或退化单线段可达），故 $\Omega\ne\varnothing$。任取 $w\in G$，由 $G$ 开，存在开圆盘 $B(w,r)\subseteq G$。因为欧氏圆盘是凸的，圆心 $w$ 可用一条完全落在 $B(w,r)\subseteq G$ 内的直线段连向盘中任何一点 $w'$：
+\begin{itemize}
+  \item 若 $w\in\Omega$，把线段 $[w,w']$ 拼接到连接 $z$ 与 $w$ 的有限折线末尾，即知整个圆盘 $B(w,r)\subseteq\Omega$，故 $\Omega$ 开；
+  \item 若 $w\in G\setminus\Omega$，则盘中绝不可能存在可达点 $w'\in\Omega$（否则将线段 $[w',w]$ 接在连向 $w'$ 的折线后，便推出 $w\in\Omega$），于是整个圆盘 $B(w,r)\subseteq G\setminus\Omega$，故 $G\setminus\Omega$ 亦开。
+\end{itemize}
+由 $G$ 的连通性即得 $\Omega=G$。
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.86]
+  \draw[smooth cycle, fill=accentblue!5] plot coordinates {(-0.8,0) (-0.3,1.4) (1,1.7) (2.2,1.45) (3.4,1.7) (4.35,0.9) (4.25,-0.3) (3,-0.55) (1.85,-0.2) (0.45,-0.65)};
+  \draw[dashed, accentblue] (2.7,0.7) circle (0.58);
+  \draw[thick] (0,0.2)--(0.8,1)--(1.5,0.35)--(2.7,0.7)--(3.12,0.98);
+  \fill (0,0.2) circle(1.7pt) node[below] {$z$};
+  \fill (2.7,0.7) circle(1.7pt) node[below] {$w$};
+  \fill (3.12,0.98) circle(1.7pt) node[above right, font=\small] {$w'$};
+  \node at (3.85,0.35) {$G$};
+\end{tikzpicture}
+\end{center}
+
+请留意证明中两个假设各自的分工：\textbf{开性}保证了“可达性在小圆盘内局部不变”，\textbf{连通性}再把这种局部不变性传播到整个集合。后文证明恒等定理时，我们将再次见到完全相同的“开闭集传播”手法。
+
+\section{曲线、区域、连通分支与 Jordan 曲线定理}
+
+为了在第\ref{ch:06}回沿曲线积分，我们先理清复平面中曲线、区域、连通分支以及简单闭曲线的基本概念。
+
+一条\textbf{连续曲线}（curve / path）是指连续映射 $\gamma:[a,b]\to\C$，常写成分量形式 $\gamma(t)=x(t)+iy(t)$。若 $x,y$ 在 $[a,b]$ 上连续可微（端点处取单侧导数）且速度处处非零，即 $x'(t)^2+y'(t)^2>0$，称之为\textbf{光滑曲线}（注意不同文献里“光滑”可能指 $C^\infty$，读教材时须确认阶数）；若能把 $[a,b]$ 分为有限个子区间，使 $\gamma$ 在每段上光滑，则称为\textbf{分段光滑曲线}。务必区分\emph{参数曲线} $\gamma$ 与它在平面上留下的\emph{轨迹（像集）} $\gamma([a,b])$：沿单位圆走一圈和走两圈拥有完全相同的像集，却是两条不同的曲线（尽管书写中常沿用同一字母指代轨迹）。
+
+曲线的长度定义为沿曲线所有有限分割所得内接折线长度的上确界；该上确界有限时称曲线\textbf{可求长}（第\ref{ch:06}回将用有界变差严格重述）。在分段光滑情形，长度由速度模的积分给出：
+\[
+  L(\gamma)=\int_a^b |\gamma'(t)|\,dt=\int_a^b\sqrt{x'(t)^2+y'(t)^2}\,dt.
+\]
+需要区分以下假设：分段 $C^1$ 时速度连续，积分自动有限；若仅知坐标函数处处可导但导数未必连续，就必须另行核对速度的可积性与有限性；而对仅连续的曲线，折线长度上确界依然有良好定义。
+
+\paragraph{区域与连通分支。}
+复分析最主要的工作舞台是\textbf{区域}（region / domain）——即非空连通开集。区域的外形不必规整：允许带有多个孔洞，也允许从边界伸入一条乃至蜿蜒蜷曲的切口，只要把外边界、孔的边界与切口本身都排除在外，剩下的阴影部分依然既开又连通（可用前一节的折线判据直观检验）。反之，若把一块与外界完全隔断的小孤岛放回集合里，就破坏了连通性。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.68]
+  \filldraw[fill=accentblue!12,draw=black,thick] plot[smooth cycle,tension=0.7] coordinates {(-3,0.9) (-2.4,1.5) (-1.5,1.1) (-0.5,1.5) (1.1,1.3) (2.5,1.65) (3,1) (2.5,-0.2) (1.4,-0.9) (0.1,-1.4) (-1.6,-0.65) (-2.9,-0.7)};
+  \filldraw[fill=white,draw=black] (-1.7,0.48) ellipse (0.48 and 0.31);
+  \filldraw[fill=white,draw=black] (0.45,-0.47) ellipse (0.45 and 0.3);
+  \draw[thick] (2.5,1.65)..controls (2.15,1.45) and (1.35,0.76)..(1.68,0.44)..controls (2.09,0.06) and (2.47,0.76)..(2.1,0.82);
+  \draw[densely dashed,->, >=Stealth, accentblue] (-2.4,-0.3)..controls (-1.75,-0.45) and (-1.25,-0.04)..(-0.96,0.17)..controls (-0.58,0.53) and (-0.2,0.78)..(0.68,0.68);
+  \fill (-2.4,-0.3) circle (2pt);
+  \fill (0.68,0.68) circle (2pt);
+\end{tikzpicture}
+
+{\small 带两个孔洞与一条蜷曲切口的区域（边界与切口均不含在内）；虚线示绕开障碍的通道。}
+\end{center}
+
+如果一个集合不连通，如何将它自然拆解为若干“最大整块”？关键引理是：\textbf{一族两两相交的非空连通子集之并仍然连通}（各成员不必是开集；若各成员本来都是区域，则并仍为区域）。证明可从反证入手：若并集能被不交相对开集 $U,V$ 分割，则每个连通成员必完整落于 $U$ 或 $V$ 之一，于是落于不同侧的两个成员不可能相交，矛盾。由此定义集合 $E$ 的\textbf{连通分支}（connected component）为 $E$ 的极大连通子集：没有比它严格更大的连通子集包含它。
+
+\begin{classroomqa}[“极大连通子集”为何一定存在？以及 $\subsetneq$ 的严谨表述]
+仅写下“极大连通子集”作为定义，如何保证对每个点 $p\in E$ 确实存在包含 $p$ 的连通分支？按包含关系偏序，一串全序连通子集两两可比故两两相交，其并仍连通；但对指定的点 $p\in E$ 还有更直接的构造——所有包含 $p$ 的连通子集共享公共点 $p$，因此它们的并
+\[
+  C_p=\bigcup\{\,A\subseteq E: p\in A,\ A\text{ 连通}\,\}
+\]
+本身就连通，而且显然是包含 $p$ 的唯一极大连通子集（若两分支相交，其并仍连通，由极大性迫使两者重合）。“极大”不等于“最大”（并不要求包含别的分支），而且定义中“不存在连通子集 $B$ 使得 $C\subsetneq B$”的\textbf{真包含} $\subsetneq$ 绝不能写成 $\subseteq$（因为任何集合总包含自身），正如 $x>0$（strictly positive）区别于 $x\ge 0$（nonnegative），是否允许取等会彻底改变命题真假。
+\end{classroomqa}
+
+\paragraph{Jordan 曲线定理。}
+称连续曲线 $\gamma:[0,1]\to\C$ 为 \textbf{Jordan 曲线}（即\textbf{简单闭曲线}），若 $\gamma(0)=\gamma(1)$ 且 $\gamma$ 在 $[0,1)$ 上单射（等价地，对任意 $0<t<s\le 1$ 皆有 $\gamma(t)\ne\gamma(s)$）。这样允许首尾两点重合，又禁止其余任何时刻自交。
+
+\begin{coursemotivation}
+同一条视觉上毫无自交的闭环，是否可能由一条\emph{非简单}的参数曲线画出？答案是肯定的：只需沿圆周走一圈，中途在某处停驻片刻，再加速走完——轨迹纹丝未动，但停驻时段内无穷多个不同参数对应同一点，破坏了 $[0,1)$ 上的单射性。
+\end{coursemotivation}
+
+\begin{theorem}[Jordan 曲线定理，此处引用]
+若 $\gamma:[0,1]\to\C$ 为 Jordan 曲线，则补集 $\C\setminus\gamma([0,1])$ 恰有两个连通分支：一个有界（称为\textbf{内部}），一个无界（称为\textbf{外部}），且两者的公共边界恰为 $\gamma([0,1])$。
+\end{theorem}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.76]
+  \draw[thick, fill=accentblue!8] plot[smooth cycle,tension=0.72] coordinates {(-2,0) (-1.6,1.2) (-0.75,0.65) (0.2,1.55) (1.7,1.35) (2.2,0.1) (1.7,-1.1) (0.6,-1.2) (0.45,-0.4) (-0.4,-0.75) (-1.6,-0.85)};
+  \fill (1,0.45) circle (2pt) node[left] {内部};
+  \fill (2.65,1) circle (2pt) node[right] {外部};
+\end{tikzpicture}
+\end{center}
+
+不要把简单闭曲线想象成光滑的圆圈：Jordan 曲线的定义不要求任何光滑性，它甚至可以像毛线团那样向内剧烈缠绕无数次而不自交，以致一眼根本分不清哪一点在“里面”。定理断言的“恰有两个分支”同时排除了“补集连通（分不出内外）”和“裂出第三个分支”两种可能，直觉上虽似理所当然，严格证明却极具挑战。思考题：独立对读 Jordan 的原始论证与 Conway 第二卷的现代讨论（不依赖自动工具代写，正如学术审稿与论文写作中把关每一句论证的严谨性不可外包给 AI 润色一样），分别找出排除“内外相通”和排除“第三个分支”的步骤。凡是凭图形断言某条路能绕开曲线的地方，都要说明这条路的构造为何对任意 Jordan 曲线有效。
+
+\section{收敛、完备性与 Cantor 闭集套定理}
+
+下面转向第三类问题：度量空间中的极限会不会“漏掉”？
+
+在度量空间 $(X,d)$ 中，点列 $(x_n)$ 收敛于 $x\in X$（记作 $x_n\to x$），指对任意 $\varepsilon>0$，存在 $N$ 使一切 $n\ge N$ 皆有 $d(x_n,x)<\varepsilon$。在复平面 $\C$ 中，写 $z_n=a_n+ib_n$、$z=a+ib$，由双向估计
+\[
+  \max\bigl(|a_n-a|,\,|b_n-b|\bigr)\le |z_n-z|\le |a_n-a|+|b_n-b|
+\]
+立刻看出：$z_n\to z$ 当且仅当实部 $a_n\to a$ 且虚部 $b_n\to b$。
+
+\begin{definition}[Cauchy 列与完备度量空间]
+若对任意 $\varepsilon>0$，存在 $N$ 使得对一切 $m,n\ge N$ 皆有 $d(x_m,x_n)<\varepsilon$，称 $(x_n)$ 为 \textbf{Cauchy 列}。若 $(X,d)$ 中每一个 Cauchy 列都在 $X$ 内收敛，则称 $(X,d)$ 为\textbf{完备度量空间}。（英文写作中，这里宜用单数 \textit{every Cauchy sequence converges} 而尽量避开复数 \textit{all Cauchy sequences converge}——数学写作指南常提醒“能用单数就不用复数”，因为复数主语可能被误读为“所有 Cauchy 列都收敛到\emph{同一个}极限点”。）
+\end{definition}
+
+复平面 $\C$ 是完备的。有两种常见的研究路线：
+\begin{enumerate}
+  \item \textbf{复用已有结论（坐标化归法）：} 复 Cauchy 列 $(z_n)$ 的实部与虚部分别是 $\R$ 中的 Cauchy 列；由实数完备性得实极限 $a,b\in\R$，于是 $z_n\to a+ib\in\C$。
+  \item \textbf{复用证明结构（嵌套正方形法）：} 直接把实轴上二分闭区间套的证明思想搬到二维平面。
+\end{enumerate}
+
+\begin{supplement}[嵌套闭正方形证明 \texorpdfstring{$\C$}{C} 的完备性]
+设 $(z_n)$ 为 $\C$ 中的 Cauchy 列。取 $N$ 使 $n\ge N$ 时 $|z_n-z_N|<1$，连同前 $N-1$ 项可将该点列整个装入一个大闭正方形 $Q_0$ 中。将 $Q_0$ 四等分为四个全等小闭正方形，必至少有一个含无穷多个下标对应的项，记作 $Q_1$；继续四等分得嵌套闭正方形列 $Q_0\supseteq Q_1\supseteq\dots$，边长趋于 $0$。它们在实轴、虚轴上的投影各成闭区间套，故 $\bigcap_{k=0}^\infty Q_k=\{z\}$ 为单点。逐层选取严格递增下标 $n_k$ 使 $z_{n_k}\in Q_k$，则 $|z_{n_k}-z|\le\diam Q_k\to 0$，即有收敛子列 $z_{n_k}\to z$。最后由 $(z_n)$ 的 Cauchy 性立得整列 $z_n\to z$。
+\end{supplement}
+
+在实轴上，完备性与闭区间套定理彼此呼应；进入没有大小次序的一般度量空间，用什么取代“闭区间”和“区间长度”？自然是\textbf{非空闭集}与\textbf{直径} $\diam F=\sup_{u,v\in F}d(u,v)$。由此诞生了度量空间完备性的几何判据。
+
+\begin{courseboard}
+\begin{theorem}[Cantor 闭集套定理]
+度量空间 $(X,d)$ 完备，当且仅当对任意递减非空闭集列
+\[
+  F_1\supseteq F_2\supseteq\dots,\qquad \lim_{n\to\infty}\diam F_n=0,
+\]
+交集 $\bigcap_{n=1}^\infty F_n$ 恰含一个点，即 $\card\bigl(\bigcap_{n=1}^\infty F_n\bigr)=1$。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+先比较唯一性与存在性：若 $x,y\in\bigcap_{n=1}^\infty F_n$，则对一切 $n$ 有 $d(x,y)\le\diam F_n\to 0$，故 $x=y$，唯一性不依赖完备性即自动成立；真正需要完备性的是\textbf{存在性}。
+
+\textbf{（$\Rightarrow$）} 设 $X$ 完备。从每个非空集合 $F_n$ 中任取一点 $x_n\in F_n$。给定任意 $N$，当 $m,n\ge N$ 时，因集列递减有 $x_m,x_n\in F_N$，从而 $d(x_m,x_n)\le\diam F_N\to 0$，故 $(x_n)$ 为 Cauchy 列。由 $X$ 完备，存在极限 $x\in X$。固定任意 $N$，自第 $N$ 项起的整个尾部 $\{x_n:n\ge N\}$ 全部落在闭集 $F_N$ 中，故极限 $x\in F_N$。于是 $x\in\bigcap_{n=1}^\infty F_n$，结合前述唯一性得 $\card(\bigcap_n F_n)=1$。
+
+\textbf{（$\Leftarrow$）} 设闭集套性质成立，任取 Cauchy 列 $(x_n)$。为构造递减非空闭集列，定义各尾集及其闭包：
+\[
+  E_N=\{x_N,x_{N+1},\dots\},\qquad F_N=\overline{E_N}.
+\]
+显然 $F_1\supseteq F_2\supseteq\dots$ 为递减非空闭集列。对任意 $u,v\in\overline{E_N}$ 与 $\varepsilon>0$，可选 $x_m,x_n\in E_N$ 使 $d(u,x_m)<\varepsilon$、$d(v,x_n)<\varepsilon$，由三角不等式得 $d(u,v)\le\diam E_N+2\varepsilon$，令 $\varepsilon\downarrow 0$ 即证取闭包不增直径，故 $\diam F_N=\diam E_N\to 0$（由 Cauchy 性保证）。于是闭集套性质给出唯一公共点 $x\in\bigcap_{N=1}^\infty F_N$。对一切 $n\ge N$，皆有 $x,x_n\in F_N$，从而 $d(x_n,x)\le\diam F_N\to 0$，即 $x_n\to x$。
+\end{proof}
+
+\begin{remark}[记号辨析与证明详略尺度]
+务必分清 $\card$（集合基数，即元素个数）与 $\diam$（度量直径，即两点距离上确界）。写证明时，能省略哪些步骤取决于已经建立的结论：既然已假定 $X$ 完备，从 Cauchy 列直接得出极限 $x$ 可以简写；但“极限 $x$ 落入每一层 $F_N$”一步必须写明“固定 $N$ 后尾部全在 $F_N$ 内，而 $F_N$ 是闭集”，切不可一笔带过，否则就掩盖了“闭性”究竟在何处发力。
+\end{remark}
+
+\subsection{完备子空间、稠密与测度，以及可计算性思考}
+
+完备空间的哪些子空间仍然是完备的？答案恰好是闭子集。
+
+\begin{proposition}[完备子空间与闭集]
+设 $(X,d)$ 为完备度量空间，子集 $Y\subseteq X$ 赋予限制度量。则 $(Y,d)$ 完备当且仅当 $Y$ 在 $X$ 中闭。
+\end{proposition}
+
+\begin{proof}
+若 $Y$ 在 $X$ 中闭，则 $Y$ 中任一 Cauchy 列也是 $X$ 中的 Cauchy 列，因而在 $X$ 中收敛于某点 $x\in X$，再由 $Y$ 闭即知 $x\in Y$。反过来，若 $Y$ 完备且 $x\in\overline Y$，对每个 $n\in\Z_+$ 可在 $B(x,1/n)$ 内取 $y_n\in Y$，于是 $y_n\to x$；收敛列必为 Cauchy 列，故由 $Y$ 完备知 $(y_n)$ 收敛于某 $y\in Y$，由极限唯一性得 $x=y\in Y$，因此 $Y$ 闭（注意这一方向其实不需要预设 $X$ 完备）。
+\end{proof}
+
+\begin{supplement}[用 Cantor 闭集套重证上述命题]
+另一种证明使用闭集套判据：若 $Y$ 在完备空间 $X$ 中闭，则 $Y$ 中任意递减非空相对闭集列 $F_n$ 同时也是 $X$ 中的闭集，当 $\diam F_n\to 0$ 时，$X$ 的 Cantor 判据给出唯一公共点 $x\in\bigcap F_n\subseteq F_1\subseteq Y$，故 $Y$ 完备。反之，若 $Y$ 完备且 $x\in\overline Y$，令 $F_n=Y\cap\overline B(x,1/n)$，则 $(F_n)$ 为 $Y$ 中递减非空闭集列且 $\diam F_n\le 2/n\to 0$，由 $Y$ 的完备性得公共点 $y\in Y$ 满足 $d(y,x)\le 1/n$ 对所有 $n$ 成立，只能 $x=y\in Y$。
+\end{supplement}
+
+\begin{supplement}[完备性不是纯拓扑性质]\label{extra:3.1}
+完备性依赖于具体选取的\textbf{度量}，而不仅仅是开集（拓扑）。在实轴 $\R$ 上比较两个度量：
+\[
+  d(x,y)=|x-y|,\qquad \rho(x,y)=|\arctan x-\arctan y|.
+\]
+由于 $\arctan:\R\to(-\pi/2,\pi/2)$ 是同胚，两种度量诱导出完全相同的开集族与收敛点列。然而 $(\R,d)$ 完备，而 $(\R,\rho)$ 不完备：点列 $x_n=n$ 满足 $\arctan n\to\pi/2$，故在 $\rho$ 下是 Cauchy 列，却在 $\R$ 中没有极限。若希望换度量后依然保留 Cauchy 性，仅逐点连续是不够的，需要对所有点对给出统一控制（例如两方向的恒等映射皆一致连续）。
+\end{supplement}
+
+\paragraph{稠密性：拓扑上的“大”与测度上的“大”。}
+称子集 $A\subseteq X$ 在 $X$ 中\textbf{稠密}，若 $\overline A=X$（即每个非空开球都碰到 $A$）。稠密性在复分析中很快就会反复登场：例如第\ref{ch:08}回将证明非常数整函数的像在 $\C$ 中稠密，第\ref{ch:10}回的 Casorati--Weierstrass 定理则断言函数在本性奇点任意小去心邻域内的像在 $\C$ 中稠密。更一般地，在分析学和动力系统中，当某个性质出现反例时，我们常问：“它是否在绝大多数点上依然成立？”但“绝大多数”究竟指拓扑上稠密，还是指测度（概率）上几乎处处？这两把尺子给出的答案往往截然相反。
+
+最朴素的警示是 $\Q\subseteq\R$：有理数处处稠密，却因可数而仅有零长度测度。为了刻画不同语境下的“绝大多数（典型性）”，不同数学分支各自发展出了不同的尺子：
+\begin{itemize}
+  \item \textbf{拓扑意义下的“通有”（generic / $G_\delta$ 稠密集）：} 单个稠密集太弱，例如 $\Q$ 与 $\R\setminus\Q$ 皆稠密而交集为空；若把“开且稠密”放宽为“\textbf{可数个开稠密集之交}”（拓扑中记作 $G_\delta$ 稠密集），则著名的 \textbf{Baire 纲定理}保证：在完备度量空间中，可数个开稠密集的交依然稠密，因而任意可数多个“通有性质”同时成立的点集仍然处处稠密——这恰好充当了拓扑版的“满测集”。
+  \item \textbf{无穷维空间中的普遍性（prevalence）。} 在 $\R^n$ 中可以用 Lebesgue 零测集刻画例外情形。无穷维 Banach 空间却没有同时具有平移不变性、局部有限性且给每个非空开球正测度的 Borel 测度。事实上，由 Riesz 引理可在单位球内选出彼此相距至少 $1/2$ 的无穷点列；以这些点为中心的半径 $1/5$ 的开球互不相交，平移不变性使它们具有相同的正测度，缩放这组球便知任意原点邻域的测度都无穷大。对 Banach 空间 $X$ 的 Borel 子集 $S$，若存在紧支概率测度 $\mu$，使\emph{每个} $x\in X$ 都满足 $\mu\{v:x+v\in S\}=1$，就称 $S$ 普遍。常用办法是在固定的有限维子空间里随机选取扰动 $v$。基点 $x$ 可以任意指定，概率针对的是扰动 $v$。
+  \item \textbf{代数几何中的 Zariski 稠密：} 在代数几何里，人们不靠距离画球，而是把所有多项式方程组的公共零点集规定为闭集、其补集规定为开集，构成 \textbf{Zariski 拓扑}。在复直线 $\C$ 中，非零一元多项式至多只有有限个根，故非空 Zariski 开集不过是“去掉有限个点的平面”；因此整数集 $\Z$ 虽在欧氏拓扑下稀疏离散，却碰到每一个非空 Zariski 开集，在 Zariski 拓扑下处处稠密。
+\end{itemize}
+
+回到拓扑与测度这两把最基本的尺子，一个极为尖锐的问题立刻浮现：\textbf{能否使 $X\setminus Y$ 开且稠密，同时 $Y$ 具有全测度？}
+
+\begin{classroomqa}[从“开且稠密”到“可数个开稠密集之交”的区别]
+如果把空间定为 $[0,1]$ 并采用通常长度（Lebesgue）测度，任何非空开集都包含一段正长度区间，绝不可能为零测集，因此原题在通常长度下无解。
+
+因此将问题改写为：固定空间 $X=[0,1]$ 与通常的 Lebesgue 测度 $m$，将 $X\setminus Y$ 的条件从“开且稠密”改为\textbf{“可数个开稠密集的交”}（即上述拓扑意义下的 \textbf{generic} 集或 $G_\delta$ 稠密集），要求它测度为零而余集 $Y$ 具有全测度 $m(Y)=1$。
+\end{classroomqa}
+
+\begin{supplement}[上述问题的显式构造]
+先看选取测度的作用。若在 $[0,1]$ 上取集中于 $0$ 的 Dirac 点质量 $\delta_0$，令 $Y=\{0\}$，则开稠密集 $(0,1]$ 的测度为零，而 $Y$ 具有全测度。取 Lebesgue 测度，可对修正后的问题作如下构造。
+将 $[0,1]\cap\Q$ 排成一列 $q_1,q_2,\dots$。对每个 $n\in\Z_+$，令
+\[
+  U_n=[0,1]\cap\bigcup_{j=1}^\infty\bigl(q_j-2^{-n-j-1},\,q_j+2^{-n-j-1}\bigr).
+\]
+每个 $U_n$ 都是在 $[0,1]$ 中相对开的集合，且包含全体有理点，故在 $[0,1]$ 中稠密；同时其总长度至多为 $\sum_{j=1}^\infty 2^{-n-j}=2^{-n}$。取可数交 $E=\bigcap_{n=1}^\infty U_n$，则 $E$ 是可数个开稠密集之交（且因含所有有理点仍稠密），但对每个 $n$ 皆有 $m(E)\le m(U_n)\le 2^{-n}$，故 $m(E)=0$。令 $Y=[0,1]\setminus E$，便同时满足 $m(Y)=1$（测度上占满全空间）而 $X\setminus Y=E$ 为拓扑典型集。诀窍在于每一层都保住同一个可数稠密骨架，却把总宽度压成趋零的几何级数。
+\end{supplement}
+
+\paragraph{研究视角：为何逼近测度比画出支集更容易？}
+回到第\ref{ch:01}回末尾预告的可计算性对比，考察二次多项式 $P_c(z)=z^2+c$ 的 Julia 集 $J_c$。要让计算机逼近它，有两种截然不同的数学任务与误差尺度：
+\begin{itemize}
+  \item \textbf{画出几何图形 $J_c$（Hausdorff 距离）：} 对两个非空紧集 $A,B\subseteq\C$，其 \textbf{Hausdorff 距离}定义为
+  \[
+    d_H(A,B)=\max\left\{\,\sup_{a\in A}\dist(a,B),\ \sup_{b\in B}\dist(b,A)\,\right\},
+  \]
+  即把 $A$ 放入 $B$ 的 $\varepsilon$-邻域且同时把 $B$ 放入 $A$ 的 $\varepsilon$-邻域所需的最小半径 $\varepsilon$。这一标准对几何外形极其苛刻：只要漏掉远处一根极细的触须，Hausdorff 误差就会居高不下。研究结果表明，存在可计算参数 $c$（程序能输出 $c$ 的任意精度近似），但对应的 Julia 集 $J_c$ 在 Hausdorff 距离下却\emph{不可计算}。
+  \item \textbf{逼近最大熵测度 $\mu_c$（弱拓扑）：} 什么是 $P_c$ 上的\textbf{最大熵测度（Brolin--Lyubich 测度）}？直观上，对复平面上几乎任意一点 $w\in\C$，逆向求解方程 $P_c^n(z)=w$ 可得 $2^n$ 个 $n$ 步原像；把总质量 $1$ 均分给这 $2^n$ 个原像点，构成离散概率测度 $\nu_n=2^{-n}\sum_{P_c^n(z)=w}\delta_z$。当 $n\to\infty$ 时，$\nu_n$ 收敛到一个与 $w$ 无关、支集恰为 $J_c$ 的 $P_c$-不变概率测度 $\mu_c$（它在所有 $P_c$-不变概率测度中使测度论熵达到最大值 $\log 2$，反映动力系统轨道最均匀的统计分布）。这里概率测度的收敛取\textbf{弱拓扑}（弱-$*$ 拓扑），即要求对一切连续测试函数 $\varphi$ 皆有 $\int\varphi\,d\mu_n\to\int\varphi\,d\mu$。尽管 $\mu_c$ 的支集就是 $J_c$，但只要能提供参数 $c$ 的任意精度近似，就能在弱拓扑下有效计算 $\mu_c$（特别地，当 $c$ 可计算时 $\mu_c$ 必可计算）。奥秘正在于弱拓扑只通过积分 $\int\varphi\,d\mu$ 探测质量分布：若某根细长触须仅承载微乎其微的概率质量，漏掉它对有界测试函数积分的影响也微乎其微。
+\end{itemize}
+
+\begin{supplement}[弱收敛不蕴含支集 Hausdorff 收敛的玩具模型]
+在 $[0,1]$ 上取概率测度列 $\mu_n=(1-\frac{1}{n})\delta_0+\frac{1}{n}\delta_1$（$n\ge 2$）。对任意连续函数 $\varphi\in C([0,1])$，
+\[
+  \left|\int_{[0,1]}\varphi\,d\mu_n-\int_{[0,1]}\varphi\,d\delta_0\right|=\frac{|\varphi(1)-\varphi(0)|}{n}\longrightarrow 0,
+\]
+即 $\mu_n$ 弱收敛于 $\delta_0$。然而每个 $\mu_n$ 的支集恒为 $\{0,1\}$，与极限测度支集 $\{0\}$ 之间的 Hausdorff 距离始终等于 $1$。这直观解释了为何两种可计算性结论毫不矛盾。
+\end{supplement}
+
+
+
+\section{紧性的四重等价刻画与 Heine--Borel 定理}
+
+前面四节已经立稳了度量、连通与完备性的基础；然而开集允许各点各自选取小半径，越靠近边界半径可能缩得没有正下界。何时能把无穷多个各自为政的局部控制收拢成\emph{有限个}或\emph{一致有效}的全局控制？这正是\textbf{紧性}（compactness）的核心使命。
+
+\subsection{紧集：把任意开覆盖化为有限子覆盖}
+
+有限点集有一个近乎平凡却极其便利的性质：无论给它多少个开集来覆盖，只要为每个点各挑一个盖住它的成员，有限个开集就足够了。\textbf{紧性正是集合论中的“有限性”在拓扑学里的完美类比。} 自微积分诞生以来，数学家一直在用有限的逻辑理性去驾驭无穷；哪怕在前沿研究中面对非紧空间，也往往先把紧致世界的结构理解透彻。紧性正是把“只需有限次挑选即可覆盖”的威力，从有限集推广到了含无穷多个点的空间。
+
+\begin{courseconcept}
+\begin{definition}[紧集]
+设 $(X,d)$ 为度量空间，$K\subseteq X$。若对 $K$ 的任意一个开覆盖 $\mathcal{G}$（即 $\mathcal{G}$ 是 $X$ 中的一族开集，满足 $K\subseteq\bigcup_{G\in\mathcal{G}}G$），均存在有限个成员 $G_1,\dots,G_m\in\mathcal{G}$ 使 $K\subseteq\bigcup_{j=1}^m G_j$，则称 $K$ 为\textbf{紧集}。取 $K=X$ 即得\textbf{紧度量空间}的定义。
+\end{definition}
+\end{courseconcept}
+
+定义中允许覆盖成员彼此重叠，也允许它们伸出 $K$ 外；唯一严格的是必须从\emph{原覆盖 $\mathcal{G}$ 中}抽取有限个成员。由此立刻得出紧集与闭集之间两条最常用的联系。
+
+\begin{proposition}[紧集必闭，紧集中的闭子集必紧]
+设 $(X,d)$ 为度量空间，$K\subseteq X$ 为紧集。则：
+\begin{enumerate}
+  \item $K$ 在 $X$ 中是闭集；
+  \item 若 $F\subseteq K$ 且 $F$ 在 $X$ 中闭，则 $F$ 也是紧集。
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\textbf{（1）} 欲证 $K$ 闭，反设存在 $x\in\overline K\setminus K$。于是对每个 $n\in\Z_+$，开球 $B(x,1/n)$ 都与 $K$ 相交。另一方面，令
+\[
+  U_n=X\setminus\overline B(x,1/n)=\{y\in X:d(y,x)>1/n\}.
+\]
+因闭球 $\overline B(x,1/n)$ 是闭集，每个 $U_n$ 都是开集（注意必须挖去\emph{闭}球而非开球，才能保证余集 $U_n$ 开）。随着 $n$ 增大，$U_n$ 逐层扩张，它们的并覆盖了除 $x$ 以外的所有点，自然覆盖 $K$（因 $x\notin K$）。由 $K$ 的紧性，存在有限子覆盖，取其中最大下标 $N$ 便有 $K\subseteq U_N$，从而 $K\cap B(x,1/N)=\varnothing$，与 $x\in\overline K$ 矛盾。
+
+\textbf{（2）} 设 $\mathcal{G}$ 是 $F$ 的任一由 $X$ 中开集构成的开覆盖。由于 $F$ 在 $X$ 中闭，补集 $X\setminus F$ 开，于是 $\mathcal{G}\cup\{X\setminus F\}$ 构成整个 $K$ 的开覆盖。利用 $K$ 的紧性抽取有限子覆盖，再删去可能入选的 $X\setminus F$，余下的有限个 $\mathcal{G}$ 中成员依然覆盖 $F$。
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.86]
+  \draw[thin] (0,0) circle (0.5);
+  \draw[thin] (0,0) circle (1.0);
+  \draw[thin] (0,0) circle (1.52);
+  \fill (0,0) circle (1.6pt) node[below left] {$x$};
+  \foreach \a/\b in {0.17/0.06, 0.31/0.13, 0.59/0.28, 0.91/0.38, 1.35/0.56, 1.76/0.71}
+    {\fill[accentblue] (\a,\b) circle (1.8pt);}
+  \node[right, accentblue] at (1.82,0.74) {$K$ 中逼近 $x$ 的点};
+  \node[left] at (-1.58,0.62) {$U_N=\{d(x,y)>1/N\}$};
+  \draw[->, >=Stealth] (-1.62,0.48)--(-1.25,0.16);
+\end{tikzpicture}
+
+{\small 外部开集 $U_n$ 逐层向圆心逼近；只取有限层必留下一个完整小球 $B(x,1/N)$，而 $x\in\overline K$ 保证此球内仍有 $K$ 的点。}
+\end{center}
+
+\begin{classroomqa}[（1）点列出发点与已建结论；（2）“闭”在哪个空间里？]
+要证明紧集必闭，可以尝试先从 $K$ 中取一列点收敛到 $K$ 外的 $x$，再对 $x$ 的邻域取补。要清楚手头已经建立了哪些命题。此时从“$K$ 不闭”直接按定义得到的是外点 $x\in\overline K\setminus K$，利用“每个球都碰到 $K$”的刻画即可不绕道点列直接完成反证。
+
+证明命题（2）要区分两个补集：应当向覆盖中加入 $X\setminus F$ 还是 $K\setminus F$？这里把 $K$ 的开覆盖定义为环境空间 $X$ 中的开集族，命题中的 $F$ 是包含于 $K$ 且在 $X$ 中闭的集合，因此加入的是 $X\setminus F$；若只含糊地写“$F$ 是 $K$ 的闭子集”，读者可能按 $K$ 的相对拓扑理解而产生歧义。
+\end{classroomqa}
+
+\begin{supplement}[相对拓扑版本与紧集必闭的分离球另证]
+\textbf{（1）相对拓扑版本。} 若一开始就把 $K$ 视为独立度量空间，讨论 $F$ 在 $K$ 中相对闭，则开覆盖取 $K$ 中的相对开集，证明时相应添入相对开集 $K\setminus F$。两种表述结论完全一致，关键是在同一个证明里始终固定所处环境空间。
+
+\textbf{（2）“紧集必闭”的分离球证法。} 对任意 $p\notin K$，可不借同心球而直接把 $p$ 与 $K$ 用开球隔开：对每个 $q\in K$，开球 $B(p,\,d(p,q)/3)$ 与 $B(q,\,d(p,q)/3)$ 互不相交。族 $\{B(q,d(p,q)/3):q\in K\}$ 覆盖 $K$，抽出有限子覆盖对应点 $q_1,\dots,q_m$，则有限交 $\bigcap_{j=1}^m B(p,d(p,q_j)/3)$ 是包含 $p$ 的开球且与 $K$ 不交，故 $X\setminus K$ 开。
+\end{supplement}
+
+接下来连接紧性与第\ref{ch:02}回的完备性。从定义上看，紧性管开覆盖，完备性管 Cauchy 列，表面毫无交集；为什么偏偏想到用 Cantor 闭集套定理做桥梁？因为 Cantor 判据把“完备”翻译成了关于\emph{闭集}的命题，而给嵌套闭集取补，恰好又回到了\emph{开集}！
+
+\begin{proposition}[紧度量空间必完备]
+若度量空间 $(X,d)$ 紧，则 $(X,d)$ 完备。
+\end{proposition}
+
+\begin{proof}
+反设紧空间 $X$ 不完备。由 Cantor 闭集套定理，存在递减非空闭集列 $F_1\supseteq F_2\supseteq\dots$ 满足 $\diam F_n\to 0$，但其交集 $\bigcap_{n=1}^\infty F_n$ 不含恰一个点；因 $\diam F_n\to 0$ 已经排除了存在两个公共点的可能，只能有 $\bigcap_{n=1}^\infty F_n=\varnothing$。取补集得一族递增开集 $\{X\setminus F_n\}_{n\ge 1}$，且 $\bigcup_{n=1}^\infty(X\setminus F_n)=X$，即构成 $X$ 的开覆盖。由紧性抽出有限子覆盖，记选中最大下标为 $N$，则 $X=X\setminus F_N$，迫使 $F_N=\varnothing$，矛盾。
+\end{proof}
+
+\subsection{紧性的四重等价刻画与 Lebesgue 覆盖引理}
+
+在一般拓扑空间里，开覆盖紧性与点列收敛子列并不总是一回事；但一旦拥有\textbf{度量}，四个来自不同角度的“有限性”条件便奇迹般地合而为一。不过仅凭“完备且有界”还不够——例如无穷多点配离散度量 $d(x,y)=1$（$x\ne y$）完备且有界，却能塞进彼此距离恒为 $1$ 的无穷序列而毫无收敛子列。要真正刻画“空间在任意小的尺度上都不至于散成无穷多个彼此隔离的孤岛”，就需要把有界性加强为下面定义的\textbf{全有界性}。
+
+\begin{definition}[聚点与全有界]
+设 $(X,d)$ 为度量空间。
+\begin{itemize}
+  \item 称 $x\in X$ 为子集 $E\subseteq X$ 的\textbf{聚点}（limit point），若对任意 $r>0$，去心开球 $B_0(x,r)$ 均与 $E$ 相交。
+  \item 称 $X$ 为\textbf{全有界}（totally bounded），若对任意 $\varepsilon>0$，均存在有限个中心 $a_1,\dots,a_N\in X$，使 $X=\bigcup_{j=1}^N B(a_j,\varepsilon)$（称这组球为有限 $\varepsilon$-球网）。
+\end{itemize}
+\end{definition}
+
+务必把聚点与闭包点分清：区别全在\textbf{去心}二字。一个孤立点属于集合闭包，却不是聚点；反过来，聚点也未必属于 $E$ 自身。例如取紧空间 $X=[0,1]$ 和子集 $E=\{1/n:n\in\Z_+\}$。它在 $X$ 中的唯一聚点是 $0$，但 $0\notin E$。如果把定理误记为“每个无限子集都含有自己的聚点”，就会出错；而若把环境空间换成 $(0,2)$，同一个集合 $E$ 就失去了聚点。这与实空间中的 Bolzano--Weierstrass 定理相呼应：$\R^n$ 中有界序列必有收敛子列，但唯有在闭集 $K$ 中才能留住极限。同样地，全有界远强于普通有界——普通有界只要求装进某一个大球，全有界则要求对\emph{任意小}的半径都能用有限个球盖完。
+
+\begin{courseboard}
+\begin{theorem}[度量空间紧性的四重等价]
+对度量空间 $(X,d)$，以下四条等价（所涉聚点与极限均要求属于 $X$）：
+\begin{enumerate}
+  \item[(i)] $X$ 紧（任意开覆盖有有限子覆盖）；
+  \item[(ii)] $X$ 中每个无限子集 $E$ 在 $X$ 中至少有一个聚点；
+  \item[(iii)] $X$ \textbf{序列紧}，即每个序列 $(x_n)_{n\ge 1}$ 都有在 $X$ 中收敛的子列 $(x_{n_j})_{j\ge 1}$（下标严格递增 $n_1<n_2<\dots$，项值允许重复）；
+  \item[(iv)] $X$ 完备且全有界。
+\end{enumerate}
+\end{theorem}
+\end{courseboard}
+
+在打通全部循环之前，最巧妙的一步是从序列紧性回到开覆盖紧性：全有界给出的球网半径必须\emph{事先统一固定}，而任意开覆盖只给每个点配了一个因点而异的局部小球。怎样在两者之间架桥？这正是下面引理的使命。
+
+\begin{lemma}[Lebesgue 覆盖引理]
+设 $(X,d)$ 序列紧，$\mathcal{G}$ 是 $X$ 的任一开覆盖。则存在统一的正数 $\delta>0$（称为 Lebesgue 数），使得\emph{对每个} $x\in X$，均\emph{存在} $G_x\in\mathcal{G}$ 满足 $B(x,\delta)\subseteq G_x$。
+\end{lemma}
+
+\begin{proof}
+反设这样的统一半径 $\delta>0$ 不存在。依次令候选半径为 $1/n$（$n\in\Z_+$），则对每个 $n$ 皆可挑出坏点 $x_n\in X$，使开球 $B(x_n,1/n)$ 不能完整落入 $\mathcal{G}$ 的任何一个成员中。由序列紧性，$(x_n)$ 有收敛子列 $x_{n_k}\to x\in X$。既然 $\mathcal{G}$ 覆盖 $X$，必存在开集 $G\in\mathcal{G}$ 含 $x$，从而存在 $r>0$ 使 $B(x,r)\subseteq G$。取充分大的 $k$ 同时满足 $d(x_{n_k},x)<r/2$ 与 $1/n_k<r/2$，则对任意 $y\in B(x_{n_k},1/n_k)$，由三角不等式有
+\[
+  d(y,x)\le d(y,x_{n_k})+d(x_{n_k},x)<\frac{r}{2}+\frac{r}{2}=r,
+\]
+故 $B(x_{n_k},1/n_k)\subseteq B(x,r)\subseteq G$，与坏球选取矛盾！
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.85]
+  \draw[smooth cycle, fill=accentblue!5] plot coordinates {(-2.6,0) (-2.15,1.4) (-0.6,1.8) (0.85,1.55) (2.2,1.2) (2.45,-0.1) (1.55,-1.2) (0.1,-1.65) (-1.7,-1.3)};
+  \node at (1.85,1.02) {$G$};
+  \draw (0,0) circle (1.2);
+  \draw[thick, accentblue] (0.43,0.22) circle (0.42);
+  \fill (0,0) circle (1.6pt) node[below left] {$x$};
+  \fill[accentblue] (0.43,0.22) circle (1.5pt) node[right, font=\small] {$x_{n_k}$};
+  \node at (0,-0.83) {$B(x,r)$};
+\end{tikzpicture}
+\end{center}
+
+\begin{proof}[四重等价定理的证明]
+按 $\text{(i)}\Rightarrow\text{(ii)}\Rightarrow\text{(iii)}\Rightarrow\text{(iv)}\Rightarrow\text{(iii)}$ 以及 $\text{(iii)}\Rightarrow\text{(i)}$ 的路线逐段推进。
+
+\textbf{（i）$\Rightarrow$（ii）（尾集否定有限覆盖）：} 反设无限集 $E\subseteq X$ 在 $X$ 中无聚点。从中任选一列两两相异的点 $x_1,x_2,\dots\in E$，定义尾集 $F_i=\{x_i,x_{i+1},\dots\}$。每个 $F_i$ 皆为闭集：若存在 $y\in\overline{F_i}\setminus F_i$，则 $y$ 的每个去心球都碰到 $F_i\subseteq E$，使 $y$ 成为 $E$ 的聚点，矛盾。又因诸 $x_k$ 互异，有 $\bigcap_{i=1}^\infty F_i=\varnothing$，故开集族 $\{X\setminus F_i\}_{i\ge 1}$ 覆盖 $X$。但任选有限个补集（设最大下标为 $N$）都将漏掉非空集合 $F_N$，与紧性矛盾。
+
+\textbf{（ii）$\Rightarrow$（iii）（从聚点抽递增下标）：} 给定序列 $(x_n)$。若某个值出现无穷多次，直接抽取常值子列即收敛。否则其取值构成无限集 $E=\{x_n:n\in\Z_+\}$，由（ii）有聚点 $x\in X$。注意 $x$ 的每个开球 $B(x,r)$ 内必含\emph{无穷多个}不同的 $E$ 中点（否则可缩小半径避开球内有限个异于 $x$ 的点）。因此可逐次选取严格递增下标 $n_1<n_2<\dots$ 使 $x_{n_k}\in B(x,1/k)$，即得 $x_{n_k}\to x$。
+
+\textbf{（iii）$\Rightarrow$（iv）（反造分离点列）：} 先证完备性：任给 Cauchy 列 $(x_n)$，由序列紧性取收敛子列 $x_{n_k}\to x$；对任意 $\varepsilon>0$，取尾部直径及 $d(x_{n_k},x)$ 均小于 $\varepsilon/2$，三角不等式立得整列 $x_n\to x$。再证全有界：反设存在 $\varepsilon>0$ 使 $X$ 不能被有限个 $\varepsilon$-球覆盖。任取 $x_1\in X$，已选 $x_1,\dots,x_n$ 后总可再取
+\[
+  x_{n+1}\in X\setminus\bigcup_{j=1}^n B(x_j,\varepsilon).
+\]
+这样递归得到的序列任意两不同项相距至少 $\varepsilon$，绝不可能有 Cauchy 子列，更无收敛子列，矛盾。
+
+\textbf{（iv）$\Rightarrow$（iii）（对角筛取下标）：} 给定序列 $(x_n)$。先用半径 $1$ 的有限球网覆盖 $X$，由鸽巢原理必有某个球含无穷多项，记对应下标集为 $I_1$；再在 $I_1$ 对应的点中，用半径 $1/2$ 的有限球网挑出仍含无穷多项的一球，记下标集为 $I_2\subseteq I_1$。依此递推，得递减无限下标集列 $I_1\supseteq I_2\supseteq\dots$，使对每个 $k$，所有 $\{x_n:n\in I_k\}$ 均落于同一半径 $1/k$ 的球内（注意嵌套的是下标集，各层选出的球本身不必彼此包含）。依次取 $n_k\in I_k$ 使 $n_1<n_2<\dots$；对任意 $j,\ell\ge k$，均有 $n_j,n_\ell\in I_k$，故 $d(x_{n_j},x_{n_\ell})<2/k$。因此 $(x_{n_k})$ 为 Cauchy 列，由完备性即收敛。
+
+\textbf{（iii）$\Rightarrow$（i）（Lebesgue 引理对接有限球网）：} 任给 $X$ 的开覆盖 $\mathcal{G}$。先由 Lebesgue 覆盖引理取得统一半径 $\delta>0$，再由已证的（iii）$\Rightarrow$（iv）取得有限个中心 $a_1,\dots,a_N$ 使 $X=\bigcup_{j=1}^N B(a_j,\delta)$。对每个 $j$，按 Lebesgue 引理挑选一个覆盖成员 $G_j\in\mathcal{G}$ 满足 $B(a_j,\delta)\subseteq G_j$，则 $G_1,\dots,G_N$ 即为 $\mathcal{G}$ 的有限子覆盖。（切记顺序不可颠倒：必须先按开覆盖定 $\delta$，再取 $\delta$-球网！）
+\end{proof}
+
+\subsection{欧氏空间的 Heine--Borel 定理}
+
+在一般度量空间中，“闭且有界”并不足以保证紧性——例如无限集配离散度量 $d(x,y)=1$（$x\ne y$）时，全空间闭且有界，却无法用有限个半径 $1/2$ 的球覆盖（不全有界）。但回到欧氏空间 $\R^n$（特别是 $n=2$ 即复平面 $\C$），有限维几何把紧性化简成了最易检验的判据。
+
+\begin{courseboard}
+\begin{theorem}[Heine--Borel 定理]
+子集 $K\subseteq\R^n$（特别地 $K\subseteq\C$）紧，当且仅当 $K$ 闭且有界。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+\textbf{（$\Rightarrow$）} 前已证明紧集必闭。至于有界性（空集平凡），以原点为心的递增开球族 $\{B(0,m):m\in\Z_+\}$ 覆盖 $K$（半径须取正整数 $m\in\Z_+$：$\N$ 含 $0$，取 $m=0$ 只会给出空球；同时在多字母证明中应避免同一字母大小写混用造成歧义）。由紧性抽取有限子覆盖，将选中的正整数半径从小到大排列为 $m_1<\dots<m_L$，由于同心球逐层包含，它们的并集恰好是最大的那个球：
+\[
+  K\subseteq\bigcup_{k=1}^L B(0,m_k)=B(0,m_L),
+\]
+故 $K$ 有界。
+
+\textbf{（$\Leftarrow$）} 设 $K\subseteq\R^n$ 闭且有界（空集平凡）。因为 $K$ 有界，存在 $A>0$ 使 $K$ 落于闭超立方体 $B=[-A,A]^n$ 之内。有两条路线可完成证明：
+\begin{enumerate}
+  \item \textbf{自洽路线（完备 $+$ 全有界）：} 直接调用刚证的四重等价定理。一方面，$\R^n$ 完备而 $K$ 是其中的闭子集，由第\ref{ch:02}回命题知 $K$ 完备；另一方面，任给 $\varepsilon>0$，取正整数 $N$ 使小立方体边长 $2A/N<\varepsilon/\sqrt{n}$，将每条坐标边分为 $N$ 段，把 $[-A,A]^n$ 剖分为 $N^n$ 个闭小立方体 $Q_\alpha$，每个 $Q_\alpha$ 的欧氏直径皆为 $\sqrt{n}\cdot(2A/N)<\varepsilon$。对每个与 $K$ 相交的 $Q_\alpha$ 任选一点 $a_\alpha\in K\cap Q_\alpha$，则 $K\cap Q_\alpha\subseteq B(a_\alpha,\varepsilon)$，从而至多 $N^n$ 个以 $K$ 中点为心的 $\varepsilon$-开球覆盖整个 $K$，即 $K$ 全有界。于是 $K$ 紧。
+  \item \textbf{两行拓扑捷径（借助 Tychonoff 定理）：} 若已知实分析中一维闭区间 $[-A,A]$ 紧，则由一般拓扑学中的 \textbf{Tychonoff 定理}可知乘积空间 $B=[-A,A]^n$ 紧；而 $K\subseteq B$ 在 $\R^n$ 中闭，由紧集的闭子集必紧立得 $K$ 紧。
+\end{enumerate}
+\end{proof}
+
+\begin{remark}[什么是 Tychonoff 定理？]
+点集拓扑学中著名的 \textbf{Tychonoff 定理}断言：\emph{任意一族（不仅限于有限个，甚至可以是不可数无穷多个）紧拓扑空间的笛卡尔乘积，在乘积拓扑下依然是紧空间。} 它是“闭立方体 $[-A,A]^n$ 紧”这一有限维事实向任意无穷维乘积空间的极致推广（在集合论公理体系中与选择公理等价，泛函分析中的 Banach--Alaoglu 弱-$*$ 紧性定理便是其核心应用）。单为证明有限维方体 $[-A,A]^n$ 紧而搬出 Tychonoff 定理，不免有些“杀鸡用牛刀”（有限乘积完全可按逐坐标抽取收敛子列初等证出），但把它与上述自洽证明对照来看，能清楚看出有限维分析定理如何嵌在更宏大的拓扑框架之中。
+\end{remark}
+
+\section{一般点集上的复极限、连续映射与黎曼球面}
+
+在复分析中，函数的定义域 $S\subseteq\C$ 不一定总是开圆盘，也可能是曲线、闭圆盘甚至带孤立点的集合。下面把实微积分的极限与连续性严密地移植到任意子集 $S\subseteq\C$ 上。
+
+设 $z_0\in\C$ 是 $S$ 的聚点（$z_0$ 不必属于 $S$），函数 $f:S\to\C$。称 $\lim_{S\ni z\to z_0}f(z)=A$，是指
+\[
+  \forall\,\varepsilon>0\ \exists\,\delta>0\ \forall\,z\in S,\qquad 0<|z-z_0|<\delta\implies |f(z)-A|<\varepsilon.
+\]
+注意一切比较仅在 $S$ 的去心邻域内进行，与 $f(z_0)$ 的取值无关。考虑单位圆盘：把一个连续函数仅仅在圆心处改掉取值，沿去心圆盘趋向圆心时极限依然不变，改变的只是连续性。之所以要求 $z_0$ 为聚点，是因为若 $z_0$ 是孤立点，取充分小 $\delta$ 后前提 $0<|z-z_0|<\delta$ 对所有 $z\in S$ 皆不成立，从而任意复数 $A$ 都会空真地成为“极限”，失去唯一性。将 $f=u+iv$ 与 $A=\alpha+i\beta$ 拆成实虚部，由 $\max(|\Re w|,|\Im w|)\le|w|\le|\Re w|+|\Im w|$ 立知复极限等价于 $u\to\alpha$ 且 $v\to\beta$。
+
+\textbf{连续性}则定义在 $z_0\in S$ 上：若 $z_0$ 是 $S$ 的聚点，要求 $\lim_{S\ni z\to z_0}f(z)=f(z_0)$；若 $z_0$ 是 $S$ 的孤立点，规定\emph{任何}函数都在 $z_0$ 连续（这与 $\varepsilon$--$\delta$ 定义中把 $0<|z-z_0|<\delta$ 换成 $|z-z_0|<\delta$ 完全统一）。可以把孤立点想成地图上远离大陆的一座岛——例如 $S=\overline B(0,1)\cup\{3\}$，半径小于 $2$ 的圆盘把点 $3$ 与闭圆盘彻底隔开，因此无论 $f(3)$ 取何值，$f$ 在点 $3$ 都自动连续。记 $S$ 上连续复值函数全体为 $C(S,\C)$。
+
+\begin{proposition}[连续函数的七条基本性质与四则运算]
+设 $f\in C(S,\C)$，则：
+\begin{enumerate}
+  \item 对 $\C$ 中任意开集 $U$，原像 $f^{-1}(U)$ 在 $S$ 的相对拓扑中开（例如在 $S=\overline B(0,1)\cup\{3\}$ 中，$\{3\}=S\cap B(3,1)$ 相对开，但并非 $\C$ 中的开集——这说明何时必须使用诱导拓扑）；
+  \item 若 $S$ 连通，则像 $f(S)$ 连通（拉回像上的开分割即分割 $S$）；
+  \item 模函数 $z\mapsto|z|$ 连续（由反三角不等式 $\bigl||z|-|w|\bigr|\le|z-w|$）；
+  \item 若 $S$ 紧，则像 $f(S)$ 紧（把像的开覆盖拉回为 $S$ 的相对开覆盖，抽出有限子覆盖再送回）；
+  \item 若 $g\in C(\C,\C)$，则复合 $g\circ f\in C(S,\C)$；此外，若 $f,g\in C(S,\C)$，则 $f\pm g$、$fg$ 在 $S$ 上连续，$f/g$ 在 $\{z\in S:g(z)\ne 0\}$ 上连续；
+  \item 若 $S$ 非空且闭有界（即紧），则 $|f|$ 在 $S$ 上有界且\textbf{达到}最大值与最小值，即存在 $z_M,z_m\in S$ 使 $|f(z_M)|=\sup_S|f|$、$|f(z_m)|=\inf_S|f|$（由 Heine--Borel 及第 3--5 条，$|f|(S)\subseteq\R$ 非空紧）；
+  \item 若 $S$ 紧，则 $f$ 在 $S$ 上\textbf{一致连续}：$\forall\,\varepsilon>0\ \exists\,\delta>0\ \forall\,z,w\in S,\ |z-w|<\delta\implies|f(z)-f(w)|<\varepsilon$。
+\end{enumerate}
+\end{proposition}
+
+\begin{supplement}[紧集上连续必一致连续的补证]
+反设存在 $\varepsilon_0>0$ 及点列 $z_n,w_n\in S$ 满足 $|z_n-w_n|<1/n$ 而 $|f(z_n)-f(w_n)|\ge\varepsilon_0$。因 $S$ 紧（序列紧），$(z_n)$ 有收敛子列 $z_{n_k}\to p\in S$；由 $|w_{n_k}-p|\le|w_{n_k}-z_{n_k}|+|z_{n_k}-p|\to 0$ 知对应的 $w_{n_k}\to p$。由 $f$ 在 $p$ 处连续，两列函数值均趋于 $f(p)$，与 $|f(z_{n_k})-f(w_{n_k})|\ge\varepsilon_0$ 矛盾。
+\end{supplement}
+
+\subsection{扩充复平面与黎曼球面}
+
+Heine--Borel 定理立刻提醒我们：整个复平面 $\C$ 因为无界而\textbf{不是紧空间}。但在复分析中，处理像 $1/z$ 或有理函数这样趋向无穷的映射时，如果能像紧空间那样把“无穷远”纳入统一视野，许多分类与极值定理都会变得干净得多。实轴 $\R$ 有左右两端，通常添入 $+\infty$ 与 $-\infty$ 两个无穷远点；而在复平面 $\C$ 中，从任何方向沿射线走向无穷都彼此连通，复分析只需要添入\textbf{唯一一个无穷远点} $\infty$（拓扑学中称为\textbf{单点紧化}——对局部紧非紧空间添入一个新点 $\infty$，并把“原空间中紧集的补集再加上 $\infty$”规定为 $\infty$ 的开邻域，从而用最经济的方式把空间补紧），记
+\[
+  \Chat=\C\cup\{\infty\},
+\]
+称为\textbf{扩充复平面}。代数上约定：$a+\infty=\infty+a=\infty$（$a\in\C$），$b\cdot\infty=\infty\cdot b=\infty$ 及 $b/0=\infty$（$b\in\Chat\setminus\{0\}$，含 $b=\infty$），以及 $a/\infty=0$（$a\in\C$）；而 $\infty+\infty$、$0/0$、$0\cdot\infty$ 保持无定义（例如 $n,-n,-2n$ 皆趋于同一个 $\infty$，但 $n+(-n)=0$ 而 $n+(-2n)=-n\to\infty$，故无法连续赋予 $\infty+\infty$ 确定值）。
+
+要真正看清 $\infty$ 附近的几何与拓扑，最漂亮的模型是\textbf{球极投影}（stereographic projection）。在三维空间 $\R^3$ 中取单位球面
+\[
+  S^2=\{(x_1,x_2,x_3)\in\R^3:x_1^2+x_2^2+x_3^2=1\},
+\]
+令复平面 $\C$ 为赤道平面 $\{x_3=0\}$，记北极为 $N=(0,0,1)$、南极为 $S=(0,0,-1)$。对每个有限复数 $z=x+iy\in\C$，作过北极 $N$ 与 $(x,y,0)$ 的直线，它与单位球面 $S^2$ 交于除 $N$ 外的唯一一点 $P(z)$。显然 $P(0)$ 为南极，单位圆周 $\{|z|=1\}$ 恰为赤道，开单位圆盘 $\D$ 映为南半球，单位圆外部映为北半球；当 $|z|\to\infty$ 时，$P(z)$ 从各个方向一致逼近北极 $N$。从地图制图的角度看，想把整个球面标在平面地图上，唯有投影中心北极 $N$ 在有限平面上无处落脚——令 $P(\infty)=N$，就建立了 $\Chat$ 与紧致球面 $S^2$ 之间完美的一一对应！
+
+\begin{center}
+\begin{tikzpicture}[scale=1.32]
+  \draw[thick] (0,0) circle (1);
+  \draw[->, >=Stealth] (-1.4,0)--(2.2,0) node[right] {赤道平面 $\C$};
+  \draw[dotted] (0,-1.18)--(0,1.28);
+  \draw[thick, accentblue] (0,1)--(1.6,0);
+  \fill (0,1) circle (1.6pt) node[above left] {$N=P(\infty)$};
+  \fill (0,-1) circle (1.6pt) node[below] {南极 $P(0)$};
+  \fill[accentblue] (0.899,0.438) circle (1.6pt) node[above right] {$P(z)$};
+  \fill[accentblue] (1.6,0) circle (1.6pt) node[below] {$z$};
+  \node[below left] at (0,0) {$0$};
+\end{tikzpicture}
+\end{center}
+
+\begin{coursemotivation}
+笛卡尔（Descartes）的解析几何把位置转化为坐标，使几何量可以用代数方法精确计算。在球面上量两点距离有两把尺：沿球面最短大圆弧的\textbf{球面内蕴距离} $\sigma\in[0,\pi]$，以及三维欧氏空间中直线段长度的\textbf{弦距离} $2\sin(\sigma/2)$。两者在局部等价且诱导出完全相同的紧拓扑，这里采用更便于代数计算的弦距离：
+\end{coursemotivation}
+
+\begin{courseboard}
+\begin{proposition}[球极投影公式与弦距离]
+对 $z\in\C$，北极球极投影的显式坐标为
+\[
+  P(z)=\left(\frac{2\Re z}{1+|z|^2},\,\frac{2\Im z}{1+|z|^2},\,\frac{|z|^2-1}{1+|z|^2}\right),\qquad P(\infty)=(0,0,1).
+\]
+由此诱导的 $\Chat$ 上的\textbf{弦距离}（chordal metric）为
+\[
+  d(z,w)=\frac{2|z-w|}{\sqrt{1+|z|^2}\sqrt{1+|w|^2}}\quad(z,w\in\C),\qquad
+  d(z,\infty)=\frac{2}{\sqrt{1+|z|^2}}.
+\]
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+过 $N=(0,0,1)$ 与 $(x,y,0)$ 的直线可参数化为 $(tx,\,ty,\,1-t)$（$t\in\R$）。代入单位球方程 $t^2(x^2+y^2)+(1-t)^2=1$，整理得 $t\bigl((1+|z|^2)t-2\bigr)=0$。舍去对应北极的 $t=0$，得 $t=\frac{2}{1+|z|^2}$，代回即得 $P(z)$。直接展开空间欧氏距离平方 $|P(z)-P(w)|^2=2-2\langle P(z),P(w)\rangle$ 化简即得第一式，令 $P(w)=N$ 即得第二式。
+\end{proof}
+
+配备弦距离的 $\Chat$ 称为\textbf{黎曼球面}（Riemann sphere），它是紧度量空间（与 $S^2\subset\R^3$ 等距同胚），从而任何复平面上的无界序列在球面上都有收敛于 $\infty$ 的子列；同时 $d(z,\infty)\to 0\iff|z|\to\infty$。不同教材选取球心或半径（如直径为 $1$、相切于原点的球面）时，公式中常数因子可能略有不同。
+
+\begin{supplement}[齐次坐标与复射影直线 \texorpdfstring{$\CPone$}{CP1}]\label{extra:4.4}
+弦距离为什么分成有限点与 $\infty$ 两条公式？用射影几何的\textbf{齐次坐标}就能把它们合一。在 $\C^2\setminus\{(0,0)\}$ 中，把共线的非零向量视为等价，记 $(u_0,u_1)$ 所在的复直线为 $[u_0:u_1]\in\CPone$。当 $u_1\ne 0$ 时令它对应复数 $z=u_0/u_1$，唯一剩余的点 $[1:0]$ 恰好对应 $\infty$。于是弦距离对 $\Chat$ 上所有点对统一写为
+\[
+  d([u],[v])=\frac{2\,|u_0v_1-u_1v_0|}{\|u\|\,\|v\|},\qquad \|u\|=\sqrt{|u_0|^2+|u_1|^2}.
+\]
+将代表向量缩放 $u\mapsto\lambda u,v\mapsto\mu v$ 时，分子分母同乘 $|\lambda\mu|$ 而保持不变；分别代入 $(z,1),(w,1)$ 与 $(z,1),(1,0)$ 立即还原这两条公式。到第\ref{ch:09}回，分式线性变换也将直接体现为 $2\times 2$ 矩阵在齐次坐标上的线性作用。
+\end{supplement}
+
+拓扑与黎曼球面的舞台至此全部搭就：开集、连通、完备、紧致与无穷远点各就各位。下一回便将正式叩开复分析的大门，看“复可微”三个字如何在平面上锁死 Cauchy--Riemann 方程与保角刚性。
+
+\begin{furtherreading}
+度量空间、连通性、完备性与 Cantor 闭集套定理对应主教材 Conway I，第 II 章 §§1--3（印刷第 11--20 页）与 §5（印刷第 24--28 页）；中文教材可参看谭小江、伍胜健《复变函数简明教程》§1.2（印刷第 7--17 页）。关于二次多项式最大熵测度（Brolin--Lyubich 测度）与 Julia 集可计算性的对比，见 I.\ Binder, M.\ Braverman, C.\ Rojas, M.\ Yampolsky, \textit{Computability of Brolin--Lyubich measure}, arXiv:1009.3464v2，定理 A。
+
+紧性、四重等价、Lebesgue 覆盖引理、Heine--Borel 定理与连续性对应主教材 Conway I，第 II 章 §§4--5（印刷第 20--28 页）；扩充复平面与球极投影对应 Conway I，第 I 章 §6（印刷第 8--10 页）。中文教材可参看谭小江、伍胜健《复变函数简明教程》§1.2--§1.4（印刷第 7--27 页），以及王晓光《复变函数》第 3.4--3.5 节（球极投影）与第 13.1 节（齐次坐标与分式线性变换）。
+\end{furtherreading}
+
+\fi
+
+\BookReview{
+\begin{enumerate}
+  \item \AddReviewBookmark{1. 邻域判据与拓扑运算}\textbf{邻域判据与拓扑运算。} $x\in\operatorname{int}A\iff\exists r>0,\,B(x,r)\subseteq A$；$x\in\overline A\iff\forall r>0,\,B(x,r)\cap A\ne\varnothing$；$x\in\partial A\iff$ 每个球同时碰到 $A$ 与 $X\setminus A$。开集对任意并、有限交封闭；闭集对任意交、有限并封闭。注意一般度量空间中开球的闭包未必等于闭球（离散空间反例）。
+  \item \AddReviewBookmark{2. 连通、道路连通与折线连通}\textbf{连通、道路连通与折线连通。} 道路连通恒推出连通，反之一般不成立（拓扑学家的正弦曲线 $\overline{\{(x,\sin(1/x)):0<x\le 1\}}$ 连通但不道路连通）。但在平面开集 $G\subseteq\C$ 上，连通、道路连通与有限段折线连通三者等价：固定起点 $z$，借助小圆盘凸性证可达集 $\Omega$ 及其补集均开，由连通性得 $\Omega=G$。
+  \item \AddReviewBookmark{3. 曲线、区域、连通分支与 Jordan 定理}\textbf{曲线、区域、连通分支与 Jordan 定理。} 区域即非空连通开集；分段光滑曲线长度为 $\int_a^b|\gamma'(t)|\,dt$。两两相交的连通集之并仍连通，从而含 $p$ 的一切连通子集之并即为 $p$ 所在的唯一极大连通分支。Jordan 曲线（首尾重合、$[0,1)$ 单射的闭曲线）将 $\C$ 恰分为有界内部与无界外部两个连通分支。
+\end{enumerate}
+\AddReviewBookmark{4. 完备性与 Cantor 闭集套}
+\begin{courserecap}[4.\enspace 完备性与 Cantor 闭集套]
+$\C$ 完备（坐标化归法或嵌套正方形法）。在完备空间 $X$ 中，子空间 $Y$ 完备 $\iff Y$ 在 $X$ 中闭。Cantor 判据要求四要素：递减、非空、闭、直径趋零，缺一不可；正向每层选点证 Cauchy 并用闭性留住极限，逆向取尾部闭包 $F_N=\overline{\{x_n:n\ge N\}}$。注意完备性是度量性质而非拓扑性质（$\arctan$ 度量反例）。
+\end{courserecap}
+\begin{enumerate}[start=5]
+  \item \AddReviewBookmark{5. 拓扑典型性与测度全集}\textbf{拓扑典型性与测度全集。} 在 $[0,1]$ 上用总长不超过 $2^{-n}$ 的开区间族覆盖全部有理点，其可数交 $E=\bigcap U_n$ 为可数个开稠密集之交（拓扑上大），却有 Lebesgue 测度 $0$（测度上小）。
+
+  \item \AddReviewBookmark{6. 紧集与闭集、完备性的关系}\textbf{紧集与闭集、完备性的关系。} 紧集必闭（用外部递增开集 $X\setminus\overline B(x,1/n)$ 覆盖反证）；紧集的闭子集必紧（给开覆盖添入补集 $X\setminus F$）；紧度量空间必完备（对 Cantor 闭集套取补集得开覆盖）。
+\end{enumerate}
+\AddReviewBookmark{7. 度量空间紧性的四重等价}
+\begin{courserecap}[7.\enspace 度量空间紧性的四重等价]
+开覆盖紧 $\iff$ 每无限子集有聚点 $\iff$ 序列紧 $\iff$ 完备且全有界。由序列紧回到开覆盖紧的关键枢纽是 \textbf{Lebesgue 覆盖引理}：先取统一 Lebesgue 数 $\delta>0$，再借全有界取有限 $\delta$-球网，逐一换回原覆盖成员。注意聚点要求属于环境空间 $X$ 而不必属于 $E$（如 $[0,1]$ 中的 $\{1/n\}$）。
+\end{courserecap}
+\begin{enumerate}[start=8]
+  \item \AddReviewBookmark{8. Heine–Borel 定理}\textbf{Heine--Borel 定理。} 在 $\R^n$（及 $\C$）中，紧 $\iff$ 闭且有界。闭有界集完备且全有界，也可视为紧立方体 $[-A,A]^n$ 的闭子集。无限离散空间说明一般度量空间中闭且有界未必紧。
+  \item \AddReviewBookmark{9. 一般集合上的极限与连续性}\textbf{一般集合上的极限与连续性。} 在 $S$ 的聚点取极限时只看 $S$ 内异于该点的值。孤立点处自动连续。连续像保持连通性和紧性。连续函数在紧集上一致连续，非空时其模取得最值。
+  \item \AddReviewBookmark{10. 扩充复平面与黎曼球面}\textbf{扩充复平面与黎曼球面。} $\Chat=\C\cup\{\infty\}$ 经球极投影对应单位球面 $S^2$。弦距离为 $d(z,w)=\frac{2|z-w|}{\sqrt{1+|z|^2}\sqrt{1+|w|^2}}$ 与 $d(z,\infty)=\frac{2}{\sqrt{1+|z|^2}}$。故 $|z|\to\infty$ 时均趋于同一球面点。
+\end{enumerate}
+}
+

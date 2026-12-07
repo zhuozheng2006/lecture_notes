@@ -1,0 +1,353 @@
+\chapter{立复导方程锁刚性\quad 求共轭调和保夹角}\label{ch:04}
+
+\ifreviewonly\else
+
+\begin{coursemotivation}
+且说前两回已将复平面几何、度量紧性与黎曼球面铺陈就绪，本回终于正式叩开复分析的大门——\textbf{复可微}（全纯函数）。为什么仅仅把一元微积分的差商 $\frac{f(a+h)-f(a)}{h}$ 中的增量 $h$ 从实数换成复数，就会引发翻天覆地的变化？先看一个最朴素的对照：平面上的线性拉伸 $T(x+iy)=2x+iy$ 作为 $\R^2\to\R^2$ 的映射拥有完美无缺的实微分，但它把水平方向拉长两倍、竖直方向保持原长，无法表示成“乘以同一个复数”。复导数 $c=f'(a)$ 要求一阶线性近似 $f(a+h)-f(a)=ch+o(|h|)$ 对平面上\emph{一切方向}的复增量 $h$ 统一有效——换言之，一旦知道一阶近似把单位向量 $1$ 送到哪里，它把 $i$ 送到哪里就被完全锁死了。
+\end{coursemotivation}
+
+这一几何刚性翻译成实坐标，便是著名的 \textbf{Cauchy--Riemann 方程}。沿着这两条方程往前走，我们将立刻看到三个美妙的后果：全纯函数的实部与虚部必然调和，而且在单连通区域上仅凭实部就能通过路径积分恢复整个全纯函数；当导数非零时，映射不仅在局部精确保持有向夹角，还借助 Jacobi 行列式 $|f'|^2>0$ 拥有解析的局部逆映射。
+
+\section{复导数、全纯性与局部保角几何}
+
+为了把上述“对一切方向一致成立的一阶复线性近似”落成精确的分析定义，我们直接沿用一元微积分的差商极限，只是让复增量 $h$ 在原点周围的二维平面内沿任意路径趋于零。
+
+\begin{courseconcept}
+\begin{definition}[复可微与全纯函数]
+设 $G\subseteq\C$ 为开集，$a\in G$，$f:G\to\C$。若极限
+\[
+  f'(a)=\lim_{h\to 0}\frac{f(a+h)-f(a)}{h}
+\]
+在 $\C$ 中存在且有限（等价地，存在 $c\in\C$ 使 $f(a+h)=f(a)+ch+o(|h|)$），则称 $f$ 在点 $a$ \textbf{复可微}（complex differentiable），$f'(a)$ 称为 $f$ 在 $a$ 处的复导数。若 $f$ 在开集 $G$ 的每一点都复可微，称 $f$ 在 $G$ 上\textbf{全纯}（holomorphic）或\textbf{解析}（analytic）。
+\end{definition}
+\end{courseconcept}
+
+这里，在开集上“处处复可微”“全纯”“解析”三者同义（第\ref{ch:07}回将证明复可微与局部幂级数展开完全等价）；阅读其他文献时须留意，conformal（共形）有时额外要求单叶或导数非零，应以作者约定为准。
+
+复可微必然推出连续：对 $z\ne a$，写
+\[
+  |f(z)-f(a)|=\left|\frac{f(z)-f(a)}{z-a}\right|\,|z-a|.
+\]
+验证连续性的连等式要注意逻辑次序：写连等式虽然从左往右，论证却要\textbf{从右往左}——先由复可微知右端第一因子趋于 $|f'(a)|$、第二因子趋于 $0$，乘积法则才保证左端极限存在且等于 $0$。反之连续远推不出复可微，下一节的 $f(z)=\bar z$ 处处连续（甚至实光滑）却处处不复可微。
+
+\begin{classroomqa}[非开集上的解析性定义与量词补齐]
+在解析数论中（如讨论 Riemann $\zeta$ 函数的解析区域），常会遇到包含部分边界点的非开集合 $A\subseteq\C$。这里采用标准的邻域约定：称 $f:A\to\C$ 在一般子集 $A$ 上解析，是指它在包含 $A$ 的某个开集上有解析延拓。“若 $f$ 本来只在 $A$ 上有定义，怎能说它在更大的开集上解析？”
+
+把量词写全，所谓 $f:A\to\C$ 在 $A$ 上解析，准确含义是\textbf{存在}开集 $U\supseteq A$ 以及 $U$ 上的全纯函数 $F:U\to\C$，满足限制等式 $F|_A=f$。脑中已经默许的量词和对象如果不白纸黑字写明，读者就无法仅靠定义重建证明。
+\end{classroomqa}
+
+复导数的四则运算与链式法则完全沿用一元实微积分的形式：
+\[
+\begin{aligned}
+  (f\pm g)'&=f'\pm g', & (fg)'&=f'g+fg',\\
+  \left(\frac{f}{g}\right)'&=\frac{f'g-fg'}{g^2}\quad(g\ne 0), & (h\circ f)'(a)&=h'\bigl(f(a)\bigr)f'(a).
+\end{aligned}
+\]
+证明链式法则时，使用一阶展开 $f(a+k)=f(a)+f'(a)k+o(|k|)$ 与 $h(w_0+\eta)=h(w_0)+h'(w_0)\eta+o(|\eta|)$ 格外干净：因 $\eta=f(a+k)-f(a)=O(|k|)$，故 $o(|\eta|)=o(|k|)$，自然避开了把 $f(a+k)-f(a)$ 当作分母可能为零的麻烦。
+
+\paragraph{导数非零时的几何意义与拟共形视野。}
+当 $c=f'(a)\ne 0$ 时，一阶线性主部 $h\mapsto ch$ 把点 $a$ 处所有无穷小向量同步旋转 $\arg c$、并按与方向无关的同一倍率 $|c|$ 缩放：
+\[
+  \lim_{h\to 0}\frac{|f(a+h)-f(a)|}{|h|}=|f'(a)|.
+\]
+\begin{coursemotivation}
+想象在 $a$ 附近画一个越来越小的圆，一阶近似把它映成另一个圆，不发生任何方向上的压扁或拉长。还可以把“精确保持圆形”放宽：结合下节实微分的分解 $df=f_z\,dz+f_{\bar z}\,d\bar z$（保向时 $|f_z|>|f_{\bar z}|$），单位圆周 $|dz|=1$ 在一阶近似下被映成半长轴为 $|f_z|+|f_{\bar z}|$、半短轴为 $|f_z|-|f_{\bar z}|$ 的椭圆；\textbf{拟共形映射}正是允许把无穷小圆拉成无穷小椭圆，但要求轴比 $K(z)=\frac{|f_z|+|f_{\bar z}|}{|f_z|-|f_{\bar z}|}$ 在整个区域上存在统一上界 $K<\infty$（取 $K=1$ 即迫使 $f_{\bar z}=0$，退化回全纯共形映射）。正是借助拟共形形变和 Sullivan 字典，Sullivan 证明了次数 $\ge 2$ 的有理函数 Fatou 集没有游荡域；对一个已有定论的定理尝试“换一种工具重证”，往往本身就是极具价值的研究课题，因为它常会揭示原本隐蔽的结构联系。同样，在现代研究中即便借助 AI 获得了新思路，也必须由研究者共同逐行检验每一步前提与推导，把直觉落实为可靠证明。
+\end{coursemotivation}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.80]
+  \draw[thick,->, >=Stealth] (0,0)--(1.55,0);
+  \draw[thick,->, >=Stealth] (0,0)--(0.95,0.95);
+  \draw[accentblue] (0.52,0) arc (0:45:0.52);
+  \node[accentblue] at (0.78,0.28) {$\alpha$};
+  \draw[->, >=Stealth] (2.0,0.35)--(3.15,0.35) node[midway,above] {$f'(a)$};
+  \draw[thick,->, >=Stealth] (3.6,-0.05)--(5.05,0.48);
+  \draw[thick,->, >=Stealth] (3.6,-0.05)--(4.25,1.38);
+  \draw[accentblue] (4.05,0.11) arc (20:65:0.48);
+  \node[accentblue] at (4.22,0.52) {$\alpha$};
+\end{tikzpicture}
+
+{\small 两切向量同时乘以非零复数 $f'(a)$ 时同步旋转、等比伸缩，有向夹角 $\alpha$ 保持不变。}
+\end{center}
+
+单射的全纯函数称为\textbf{单叶函数}（univalent）；若 $f:G_1\to G_2$ 全纯、双射且逆映射 $f^{-1}$ 亦全纯，则称 $f$ 为\textbf{双全纯映射}（biholomorphism），称 $G_1,G_2$ \textbf{共形等价}。第\ref{ch:08}回将用原像计数证明一个重要结论：只要 $f:G\to\C$ 单叶，则自动有 $f'$ 处处非零、$f(G)$ 为开集、$f^{-1}$ 全纯且 $(f^{-1})'(f(z))=1/f'(z)$。眼下在导数非零的局部情形，我们可以先借实反函数定理走通第一步。
+
+\section{Cauchy--Riemann 方程：从实偏导判别复可微}
+
+把复函数拆为实部与虚部 $f(x+iy)=u(x,y)+iv(x,y)$，何时它才是复可微的？先从两个最特殊的方向（水平与竖直）做必要检验。
+
+\begin{courseboard}
+\begin{theorem}[Cauchy--Riemann 判别准则]
+设 $G\subseteq\C$ 为开集，$f=u+iv:G\to\C$。
+\begin{enumerate}
+  \item \textbf{（必要性）} 若 $f$ 在 $z_0=x_0+iy_0\in G$ 处复可微，则 $u,v$ 在 $(x_0,y_0)$ 处四个一阶偏导数均存在，满足 \textbf{Cauchy--Riemann 方程}
+  \[
+    u_x=v_y,\qquad u_y=-v_x, \tag{CR}
+  \]
+  并且 $f'(z_0)=u_x+iv_x=v_y-iu_y$。
+  \item \textbf{（充分性）} 若 $u,v\in C^1(G,\R)$ 且在 $z_0\in G$ 满足 \textnormal{(CR)}，则 $f$ 在 $z_0$ 复可微；特别地，对 $u,v\in C^1(G,\R)$，$f$ 在 $G$ 上全纯当且仅当 $u,v$ 在 $G$ 上处处满足 \textnormal{(CR)}。
+\end{enumerate}
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+\textbf{（1）必要性。} 沿实方向取 $h=t\in\R\setminus\{0\}$，又沿虚方向取 $h=it$（$t\in\R\setminus\{0\}$），令 $t\to 0$。既然复导数存在，两条路径的差商必趋于同一极限：
+\[
+  f'(z_0)=\lim_{t\to 0}\frac{f(z_0+t)-f(z_0)}{t}=u_x+iv_x,
+\]
+以及
+\[
+  f'(z_0)=\lim_{t\to 0}\frac{f(z_0+it)-f(z_0)}{it}=\frac{u_y+iv_y}{i}=v_y-iu_y.
+\]
+比较两式实部与虚部即得 (CR)。
+
+\textbf{（2）充分性。} 关键在于由 $C^1$ 条件把二维增量精确写成一阶线性主部加 $o(|h|)$ 余项。令 $h=\Delta x+i\Delta y$，因为 $G$ 开，取 $|h|$ 充分小使连接 $(x_0,y_0)\to(x_0,y_0+\Delta y)\to(x_0+\Delta x,y_0+\Delta y)$ 的整段折线（先竖直、再水平）完全落于 $G$ 内。在起点与终点间插入角点 $(x_0,y_0+\Delta y)$：
+\[
+\begin{split}
+  u(x_0+\Delta x,y_0+\Delta y)-u(x_0,y_0)
+  ={}&\bigl[u(x_0+\Delta x,y_0+\Delta y)-u(x_0,y_0+\Delta y)\bigr]\\
+     &+\bigl[u(x_0,y_0+\Delta y)-u(x_0,y_0)\bigr].
+\end{split}
+\]
+对括号中两段分别应用一元微分中值定理（若某增量为零则该项直接为零），存在介于 $x_0$ 与 $x_0+\Delta x$ 之间的 $\xi$、介于 $y_0$ 与 $y_0+\Delta y$ 之间的 $\eta$，使得
+\[
+  \Delta u=u_x(\xi,y_0+\Delta y)\,\Delta x+u_y(x_0,\eta)\,\Delta y.
+\]
+现在由 $u_x,u_y$ 在 $(x_0,y_0)$ 连续，当 $h\to 0$ 时 $(\xi,y_0+\Delta y)\to(x_0,y_0)$ 且 $(x_0,\eta)\to(x_0,y_0)$，故误差系数 $\varepsilon_1=u_x(\xi,y_0+\Delta y)-u_x(z_0)\to 0$、$\varepsilon_2=u_y(x_0,\eta)-u_y(z_0)\to 0$。结合 $|\Delta x|,|\Delta y|\le|h|$，总误差 $|\varepsilon_1\Delta x+\varepsilon_2\Delta y|\le(|\varepsilon_1|+|\varepsilon_2|)|h|=o(|h|)$（亦可直接调用二元实函数的 $C^1$ 一阶 Taylor 展开）。于是
+\[
+  \Delta u=u_x(z_0)\Delta x+u_y(z_0)\Delta y+o(|h|),\qquad
+  \Delta v=v_x(z_0)\Delta x+v_y(z_0)\Delta y+o(|h|).
+\]
+合写为复增量，并代入 (CR) 所给出的 $u_y+iv_y=-v_x+iu_x=i(u_x+iv_x)$，便得到
+\[
+  \Delta f=(u_x+iv_x)\Delta x+(u_y+iv_y)\Delta y+o(|h|)=(u_x+iv_x)(\Delta x+i\Delta y)+o(|h|).
+\]
+两边同除以 $h=\Delta x+i\Delta y$ 并令 $h\to 0$，即证 $f'(z_0)=u_x(z_0)+iv_x(z_0)$。
+\end{proof}
+
+\begin{classroomqa}[为何充分性要加 $C^1$ 假设？以及“从地下室或一楼进同一座房子”]
+既然全纯函数最终会被证明无穷次可微，为什么充分性定理里还要额外多写 $C^1$ 假设？不同教材的逻辑起点，就像\textbf{从地下室或者从一楼进入同一座房子}——最终到达的房间完全一样（第\ref{ch:07}回后确实会证明全纯自动蕴含 $C^\infty$），但此刻站在门口，必须分清哪些条件已经证明、哪些尚未建立。充分性定理是从容易直接验算的实偏导条件推出全纯，因此必须写明足以保证实可微的 $C^1$ 条件（仅在单点验证时，只要 $u,v$ 在该点\emph{实可微}且满足 (CR) 即可，甚至不必在邻域连续；反之仅在单点复可微也推不出邻域全纯）。
+\end{classroomqa}
+
+作为反面检验，对于复共轭映射 $f(z)=\bar z=x-iy$，它在 $\R^2$ 上处处光滑，却有 $u_x=1\ne -1=v_y$（沿 $h=t$ 差商恒为 $1$，沿 $h=it$ 差商恒为 $-1$），因此处处不复可微。
+
+\begin{supplement}[精选例题：在一点满足 Cauchy--Riemann 方程就够了吗？]
+令 $f(0)=0$，在 $z=x+iy\ne0$ 时取实值函数
+\[
+    f(z)=\frac{xy}{\sqrt{x^2+y^2}}.
+\]
+要说明问题出在实可微性，就让函数在两条坐标轴上恒为零，而在斜线上仍有一阶变化。由 $2|xy|\le x^2+y^2$，有 $|f(z)|\le |z|/2$，故 $f$ 在原点连续。其实部在原点的两个偏导均为零，虚部恒为零，Cauchy--Riemann 方程在原点成立。沿实轴的差商恒为 $0$；沿 $z=(1+i)t$，$t>0$，差商为 $1/[\sqrt{2}(1+i)]$。两条路径给出不同极限。偏导只测到了坐标方向；实可微还要求同一个线性主部的误差在任意趋近方式下都是 $o(|z|)$。
+
+即使检验了过原点的每条直线，仍可能漏掉弯曲的趋近路径。令 $F(0)=0$，对 $z=x+iy\ne0$ 定义
+\[
+ F(z)=z\,\frac{x^2y}{x^4+y^2}.
+\]
+由 $2|x^2y|\le x^4+y^2$ 可知 $F$ 在原点连续。沿 $y=kx$（$k\ne0$），差商 $F(z)/z=kx/(x^2+k^2)\to0$；沿两条坐标轴，差商恒为零。沿抛物线 $y=x^2$ 却有 $F(z)/z=1/2$。这就区分了逐条直线的极限与真正的复导数。
+\end{supplement}
+
+\paragraph{从实微分的复线性分解引出 Wirtinger 算子。}
+怎样一眼从实可微映射的微分 $L(h)=f_x\Delta x+f_y\Delta y$ 中看出它是不是复线性的？把任意实线性映射 $L:\C\to\C$ 拆成复线性部分与共轭线性部分之和 $L(h)=Ah+B\bar h$，只需代入 $h=1$（得 $A+B=f_x$）与 $h=i$（得 $i(A-B)=f_y$），联立立刻唯一解出两个 \textbf{Wirtinger 偏导算子}：
+\[
+  \frac{\partial f}{\partial z}:=A=\frac{1}{2}(\partial_x-i\partial_y)f,\qquad
+  \frac{\partial f}{\partial\bar z}:=B=\frac{1}{2}(\partial_x+i\partial_y)f=\frac{1}{2}(u_x-v_y)+\frac{i}{2}(v_x+u_y).
+\]
+于是实可微函数的一阶展开可紧凑地写成 $df=(\partial_z f)\,dz+(\partial_{\bar z}f)\,d\bar z$，即 $f(z_0+h)-f(z_0)=Ah+B\bar h+o(|h|)$。两边除以 $h$ 得 $A+B(\bar h/h)+o(1)$；随着 $h$ 绕原点旋转，$\bar h/h$ 扫遍整个单位圆周，差商极限存在当且仅当共轭线性系数 $B=0$，即
+\[
+  \frac{\partial f}{\partial\bar z}=0
+\]
+（此时复导数恰为 $f'(z_0)=A=\partial_z f$）。在 $u,v\in C^1$ 条件下，(CR) 两条实方程就这样浓缩为一个极其优雅的复方程，直观上意味着“$f$ 只依赖于 $z$，不显含 $\bar z$”（例如 $f(z)=|z|^2=z\bar z$ 的一阶项为 $\bar z h+z\bar h$，一眼即知它仅在原点 $z=0$ 复可微，其余处处不复可微）。这种写法在多复变函数论中将直接充当全纯定义的起点。
+
+\section{调和函数与单连通区域上的调和共轭}
+
+Cauchy--Riemann 方程把实部 $u$ 与虚部 $v$ 如此紧密地绑在一起，以至于我们不能随意挑选一个光滑函数 $u(x,y)$ 当作全纯函数的实部。对 (CR) 再次求偏导，立刻暴露出一道隐藏的二阶约束。
+
+\begin{definition}[调和函数与调和共轭]
+若 $u\in C^2(G,\R)$ 在开集 $G\subseteq\C$ 上满足 Laplace 方程
+\[
+  \Delta u:=u_{xx}+u_{yy}=0,
+\]
+则称 $u$ 为 $G$ 上的\textbf{调和函数}（harmonic function）。若 $u,v\in C^2(G,\R)$ 且 $f=u+iv$ 在 $G$ 上全纯，则称 $v$ 为 $u$ 的\textbf{调和共轭}（harmonic conjugate）。
+\end{definition}
+
+若 $f=u+iv$ 满足 $u,v\in C^2(G,\R)$ 且全纯，将 $u_x=v_y$ 对 $x$ 求偏导、将 $u_y=-v_x$ 对 $y$ 求偏导，由混合偏导相等 $v_{yx}=v_{xy}$ 立得 $u_{xx}+u_{yy}=0$，同理 $\Delta v=0$。注意共轭关系是反对称的：若 $v$ 是 $u$ 的调和共轭，则 $u$ 是 $-v$ 的调和共轭，因为 $-v+iu=i(u+iv)$ 全纯。
+
+若同一调和函数 $u$ 有两个调和共轭 $v_1,v_2$，它们相差多少？作差得实部恒零的全纯函数 $i(v_1-v_2)$，由 (CR) 知 $(v_1-v_2)_x=(v_1-v_2)_y=0$，沿区域（或每个连通分支）内折线逐段用一元中值定理，立知 $v_1-v_2$ 在每个连通分支上恒为常数。
+
+更深刻的问题是反过来：\textbf{给定一个调和函数 $u$，是否总能找回它的调和共轭 $v$？} 从 (CR) 看出，我们实际上已经知道了目标函数 $v$ 的完整梯度：$(v_x,v_y)=(-u_y,u_x)$。恢复原函数只需沿路径做曲线积分——而曲线积分何时与路径无关？一个对所有调和函数都适用的充分条件是区域\textbf{单连通}。
+
+\begin{definition}[单连通区域]
+区域 $\Omega\subseteq\C$ 称为\textbf{单连通}（simply connected），若 $\Omega$ 中任意闭路 $\gamma:[0,1]\to\Omega$（$\gamma(0)=\gamma(1)$）都可以在 $\Omega$ 内连续收缩为一点，即存在连续同伦 $H:[0,1]^2\to\Omega$ 满足 $H(0,t)=\gamma(t)$，$H(1,t)$ 与 $t$ 无关，且对一切 $s\in[0,1]$ 有 $H(s,0)=H(s,1)$。
+\end{definition}
+
+对平面区域而言，单连通等价于“区域内任意 Jordan 曲线所围的有界内部皆完全包含于 $\Omega$”，特别地，落在 $\Omega$ 内的任意简单多边形的内部也不含定义域之外的孔洞，从而可在其上调用 Green 公式。两个方向的证明及简单多边形判据见第\ref{ch:14}回的补充“为什么检验简单多边形已经足够”。
+
+\begin{courseboard}
+\begin{theorem}[单连通区域上调和共轭的存在性]
+设 $\Omega\subseteq\C$ 为单连通区域，$u\in C^2(\Omega,\R)$ 为调和函数。则存在 $u$ 的调和共轭 $v\in C^2(\Omega,\R)$，使 $f=u+iv$ 在 $\Omega$ 上全纯；且 $v$ 在相差一个实常数的意义下唯一。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+固定基点 $p_0\in\Omega$。由第\ref{ch:02}回折线连通性，对任意 $z\in\Omega$ 存在位于 $\Omega$ 内连接 $p_0$ 与 $z$ 的有限段折线 $\gamma$。试定义
+\[
+  v(z)=\int_\gamma (-u_y\,dx+u_x\,dy).
+\]
+\textbf{第一步：验证积分与折线选取无关。} 设 $\gamma_1,\gamma_2$ 为 $\Omega$ 内从 $p_0$ 到 $z$ 的两条折线。若 $\gamma_1-\gamma_2$ 恰好围成一条正向简单多边形，其内部区域 $D$ 由单连通性完全落于 $\Omega$ 内，Green 公式立得
+\[
+  \int_{\gamma_1-\gamma_2}(-u_y\,dx+u_x\,dy)=\iint_D\bigl(\partial_x(u_x)-\partial_y(-u_y)\bigr)\,dx\,dy=\iint_D\Delta u\,dx\,dy=0
+\]
+（反向时仅变号，仍为零）。若 $\gamma_1$ 与 $\gamma_2$ 发生交错或共线重叠，可将两条折线的所有顶点、横截交点以及重叠子线段的端点一并作为细分顶点，把每条边拆成仅在端点相交的有限段有向基本边；同向或反向重合的基本边先合并或抵消后，剩余有向回路（每顶点出入度相等）必可分解为有限条简单多边形回路之代数和，逐块应用 Green 公式同样得到积分为零。因此 $v(z)$ 良定义。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.88]
+  \fill[accentblue!10] (0,0)--(1,1.25)--(2.7,1.48)--(4,0.55)--(3.25,-0.5)--(1.3,-0.7)--cycle;
+  \draw[thick, midarrow=0.52] (0,0)--(1,1.25)--(2.7,1.48)--(4,0.55);
+  \draw[thick, dashed, midarrow=0.52] (0,0)--(1.3,-0.7)--(3.25,-0.5)--(4,0.55);
+  \fill (0,0) circle(1.8pt) node[left] {$p_0$};
+  \fill (4,0.55) circle(1.8pt) node[right] {$z$};
+  \node[above] at (1.85,1.38) {$\gamma_1$};
+  \node[below] at (2.2,-0.58) {$\gamma_2$};
+  \node at (2,0.35) {$D$};
+  \begin{scope}[xshift=6.0cm]
+    \fill[accentblue!10] (0,0)--(1,0.8)--(2,0)--(1,-0.8)--cycle;
+    \fill[accentblue!22] (2,0)--(3,-0.8)--(4,0)--(3,0.8)--cycle;
+    \draw[thick] (0,0)--(1,0.8)--(3,-0.8)--(4,0);
+    \draw[thick, dashed] (0,0)--(1,-0.8)--(3,0.8)--(4,0);
+    \fill (0,0) circle(1.8pt) node[left] {$p_0$};
+    \fill (4,0) circle(1.8pt) node[right] {$z$};
+  \end{scope}
+\end{tikzpicture}
+
+{\small 左图：两折线围成简单多边形 $D$；右图：相交折线在交点拆为绕向相反的两块简单多边形。}
+\end{center}
+
+\textbf{第二步：求偏导并检验 $C^2$、调和性与解析性。} 对任意 $z=x+iy\in\Omega$，取充分小实数 $h$，在通向 $z$ 的折线末端分别接上一小段水平线段（$dy=0$）或竖直线段（$dx=0$），得
+\[
+  v(x+h,y)-v(x,y)=-\int_x^{x+h}u_y(t,y)\,dt,\qquad
+  v(x,y+h)-v(x,y)=\int_y^{y+h}u_x(x,t)\,dt.
+\]
+除以 $h$ 并令 $h\to 0$，由连续函数微积分基本定理立得 $v_x=-u_y$ 与 $v_y=u_x$。最后分两步收尾：一方面，因 $u\in C^2$，故 $v_x,v_y\in C^1$，从而 $v\in C^2$ 且 $\Delta v=-u_{yx}+u_{xy}=0$（$v$ 确实调和）；另一方面，$u,v\in C^1$ 且满足 (CR)，由上节充分性定理才真正推出 $u+iv$ 在 $\Omega$ 上全纯。
+\end{proof}
+
+若去掉单连通性，定理会立刻失败。反例：在去心平面 $\C\setminus\{0\}$ 上，函数 $u(x,y)=\log(x^2+y^2)$ 直接求偏导可验证 $\Delta u=0$，但若存在全域单值调和共轭 $v$，沿单位圆周逆时针积分就会导出矛盾：
+\[
+  0=\oint_{|z|=1} dv=\oint_{|z|=1}\frac{-2y\,dx+2x\,dy}{x^2+y^2}=\int_0^{2\pi} 2\,dt=4\pi.
+\]
+因为单位圆内部套住了定义域之外的原点，不能直接应用 Green 公式——这清清楚楚地指出了“无洞”究竟卡在哪一步。
+
+\begin{classroomqa}[单连通区域的边界一定是简单闭曲线吗？]
+单连通区域的边界是否必然是一条 Jordan 曲线？反例是割去一条半径的开圆盘 $\Omega=\D\setminus[0,1)$。在 $\Omega$ 内可取连续辐角 $\theta\in(0,2\pi)$，极坐标将 $\Omega$ 同胚于开矩形 $(0,1)\times(0,2\pi)$，因而 $\Omega$ 显然单连通；但它的边界是单位圆周并上线段 $[0,1]$，绝非简单闭曲线！前文应用 Green 公式针对的是区域\emph{内部}的简单折线回路，从未要求区域自身的外边界简单。
+\end{classroomqa}
+
+\begin{supplement}[精选例题：由实部反求调和共轭与全纯函数的两条通用路]
+\textbf{题目。} 验证 $u(x,y)=e^x(x\cos y-y\sin y)$ 在 $\C$ 上调和，求其调和共轭 $v(x,y)$，并用复变量 $z$ 写出对应的全纯函数 $f(z)=u+iv$。
+
+\textbf{思路与解法一（偏积分／折线积分法，通用于一切单连通区域）。} 直接求偏导得
+\begin{align*}
+  u_x &= e^x\bigl((x+1)\cos y-y\sin y\bigr), & u_{xx} &= e^x\bigl((x+2)\cos y-y\sin y\bigr),\\
+  u_y &= -e^x\bigl((x+1)\sin y+y\cos y\bigr), & u_{yy} &= -e^x\bigl((x+2)\cos y-y\sin y\bigr),
+\end{align*}
+故 $\Delta u=u_{xx}+u_{yy}=0$。由 (CR) 方程 $v_y=u_x$，先对 $y$ 积分（用分部积分处理 $-y\sin y$）：
+\[
+  v(x,y)=\int u_x\,dy=e^x\bigl((x+1)\sin y+y\cos y-\sin y\bigr)+\varphi(x)=e^x(x\sin y+y\cos y)+\varphi(x).
+\]
+再对 $x$ 求偏导并与另一条 (CR) 方程 $v_x=-u_y$ 比较：
+\[
+  v_x=e^x\bigl((x+1)\sin y+y\cos y\bigr)+\varphi'(x)=-u_y=e^x\bigl((x+1)\sin y+y\cos y\bigr),
+\]
+立得 $\varphi'(x)\equiv 0$，即 $\varphi(x)\equiv C\in\R$。为将结果写成复变量 $z$ 的紧凑形式，暂且记复指数 $e^{x+iy}:=e^x(\cos y+i\sin y)$（直接验算 C--R 方程立知它在 $\C$ 上全纯且导数为自身，第\ref{ch:05}回将由幂级数严格构造它），合并实虚部即得
+\[
+  f(z)=e^x(x+iy)(\cos y+i\sin y)+iC=ze^z+iC.
+\]
+
+\textbf{思路与解法二（Milne--Thomson 复化捷径，先猜出 $f(z)$ 再验算）。} 若已知 $f(z)=u(x,y)+iv(x,y)$ 在全平面全纯，则 $f'(z)=u_x(x,y)-iu_y(x,y)$。在实轴 $y=0$ 上 $z=x$，代入 $y=0$ 直接读出导数在实轴上的表达式：
+\[
+  f'(x)=u_x(x,0)-iu_y(x,0)=(x+1)e^x-i\cdot 0=(x+1)e^x.
+\]
+自然猜测全纯导数为 $f'(z)=(z+1)e^z$，积分即得候选 $f(z)=ze^z+iC$（取纯虚常数 $iC$ 以保实部不变）。展开 $ze^z=(x+iy)e^x(\cos y+i\sin y)$，一眼核实其实部恰为 $u(x,y)$，由调和共轭在连通域上差实常数的唯一性，直接锁定全部解！遇到任何含实轴段的单连通区域，先沿实轴令 $y=0$ 读出 $f'(z)$ 再反验实部，往往比硬算偏积分快数倍。
+\end{supplement}
+
+\section{局部反函数定理与保角性}
+
+现在我们从微分几何的另一侧审视全纯函数：已知 $f$ 全纯且在某点导数非零，能否像实微积分那样在局部反解出全纯的逆映射？先计算平面映射 $(x,y)\mapsto(u,v)$ 的实 Jacobi 行列式。利用 (CR) 将 $u_y=-v_x$、$v_y=u_x$ 代入微分矩阵：
+\[
+  Df=\begin{pmatrix} u_x & u_y \\ v_x & v_y \end{pmatrix}=\begin{pmatrix} u_x & -v_x \\ v_x & u_x \end{pmatrix},
+  \qquad J_f=\det(Df)=u_x^2+v_x^2=|f'(z)|^2.
+\]
+这既说明一阶面积放大率恰好是长度放大率 $|f'(z)|$ 的平方，更告诉我们：只要 $f'(z_0)\ne 0$，实微分 $Df(z_0)$ 就自动可逆且保定向！
+
+\begin{courseboard}
+\begin{theorem}[局部反函数定理]
+设 $f:\Omega\to\C$ 全纯，暂设 $f'$ 连续（第\ref{ch:07}回后此条件自动成立），且 $f'(z_0)\ne 0$。则存在 $z_0$ 的开邻域 $D\subseteq\Omega$，使得 $f(D)$ 为开集，$f:D\to f(D)$ 为双射，逆映射 $f^{-1}:f(D)\to D$ 全纯，且
+\[
+  (f^{-1})'\bigl(f(z)\bigr)=\frac{1}{f'(z)}\qquad (\forall\,z\in D).
+\]
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+由 $f'$ 连续及 (CR) 知 $u,v\in C^1(\Omega,\R)$，又 $J_f(z_0)=|f'(z_0)|^2>0$。由多元实微积分的 $C^1$ 反函数定理，存在 $z_0$ 的开邻域 $D\subseteq\Omega$（可进一步缩小使 $f'$ 在 $D$ 上处处非零），使 $f(D)$ 开、$f:D\to f(D)$ 为同胚（双射且逆映射 $f^{-1}$ 连续）。为验证 $f^{-1}$ 复可微，任取 $w_0=f(p)\in f(D)$（$p\in D$），令 $w=f(z)\to w_0$（$w\ne w_0$）。由于 $f^{-1}$ 连续且单射，必有 $z\to p$ 且 $z\ne p$，于是
+\[
+  \frac{f^{-1}(w)-f^{-1}(w_0)}{w-w_0}=\frac{z-p}{f(z)-f(p)}=\left(\frac{f(z)-f(p)}{z-p}\right)^{-1}\longrightarrow\frac{1}{f'(p)}.
+\]
+因此 $f^{-1}$ 在 $f(D)$ 上处处复可微且满足所求导数公式。
+\end{proof}
+
+请注意，此定理只保证在 $z_0$ 的\emph{局部邻域}内可逆（例如 $e^z$ 导数处处非零，却因周期 $2\pi i$ 而非全局单射）。反过来，若已知 $f$ 全局单叶，其导数是否必处处非零？这个问题需要用到第\ref{ch:08}回的局部重根分裂定理。
+
+最后，我们把第一节的“一阶保角”写成关于两条光滑曲线交角的严格定理。设两条 $C^1$ 曲线 $\gamma_1,\gamma_2:[-1,1]\to\Omega$ 在 $t=0$ 处交于 $z=\gamma_1(0)=\gamma_2(0)$，且切向量 $\gamma_1'(0),\gamma_2'(0)$ 均非零。两曲线在 $z$ 处的有向夹角定义为切向量辐角之差（按模 $2\pi$ 理解）。若 $f$ 在 $z$ 处复可微且 $f'(z)\ne 0$，由链式法则有
+\[
+  (f\circ\gamma_j)'(0)=f'(z)\,\gamma_j'(0)\qquad (j=1,2).
+\]
+因 $f'(z)\ne 0$，两条像曲线在 $f(z)$ 处的切向量依然非零，且各自辐角同时增加了 $\arg f'(z)$，相减后旋转角恰好抵消：
+\[
+  \Arg\bigl((f\circ\gamma_1)'(0)\bigr)-\Arg\bigl((f\circ\gamma_2)'(0)\bigr)\equiv \Arg\bigl(\gamma_1'(0)\bigr)-\Arg\bigl(\gamma_2'(0)\bigr)\pmod{2\pi}.
+\]
+若给每个辐角分别强行取主值，两式可能差一个 $2\pi$ 的整数倍，因此先按模 $2\pi$ 表述最为妥当；当切向量连续变化且不经过原点时，局部连续选取的辐角不会突然跳变。当 $f'(z)=0$ 时，像曲线一阶切向量消失，保角性失效（例如 $z\mapsto z^2$ 在原点将夹角加倍）。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.88]
+  \begin{scope}
+    \draw[black!45] (0,0) ellipse (1.65 and 1.25);
+    \draw[thick] (-1.3,-0.20) .. controls (-0.59,-0.1) and (0.52,0.08) .. (1.31,0.34);
+    \draw[thick] (-0.43,-1.05) .. controls (-0.13,-0.49) and (0.16,0.53) .. (0.31,1.08);
+    \draw[->, >=Stealth, accentblue] (0,0)--(1.0,0.17);
+    \draw[->, >=Stealth, accentblue] (0,0)--(0.25,0.83);
+    \draw[->, >=Stealth] (0.45,0.077) arc (10:72:0.457);
+    \node at (0.55,0.42) {$\theta$};
+    \fill (0,0) circle (1.6pt) node[below right] {$z$};
+  \end{scope}
+  \draw[->, >=Stealth, thick] (1.88,0)--(3.02,0) node[midway,above] {$f$};
+  \begin{scope}[shift={(4.95,0)}]
+    \draw[black!45] (0,0) ellipse (1.68 and 1.38);
+    \begin{scope}[rotate=30]
+      \draw[thick] (-1.3,-0.27) .. controls (-0.67,-0.14) and (0.57,0.095) .. (1.34,0.15);
+      \draw[thick] (-0.51,-0.94) .. controls (-0.14,-0.52) and (0.17,0.53) .. (0.24,1.22);
+      \draw[->, >=Stealth, accentblue] (0,0)--(1.0,0.17);
+      \draw[->, >=Stealth, accentblue] (0,0)--(0.25,0.83);
+      \draw[->, >=Stealth] (0.45,0.077) arc (10:72:0.457);
+    \end{scope}
+    \node at (0.22,0.60) {$\theta$};
+    \fill (0,0) circle (1.6pt) node[below right] {$f(z)$};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{furtherreading}
+复可微、Cauchy--Riemann 方程、调和函数与保角性对应主教材 Conway I，第 III 章 §§2--3（印刷第 33--47 页）及第 X 章 §1（印刷第 252--255 页）；中文教材可参看谭小江、伍胜健《复变函数简明教程》§2.1--§2.3（印刷第 32--47 页），以及王晓光《复变函数》第 4.2--4.3 节（复偏导数 $\partial_z,\partial_{\bar z}$ 与实、复可微辨析）。关于单连通区域上调和共轭的进一步研究，亦可参阅 Rudin RCA，第 11 章（印刷第 231--233 页）。
+\end{furtherreading}
+
+\fi
+
+\BookReview{
+
+\AddReviewBookmark{1. 复可微与 Cauchy–Riemann 方程}
+\begin{courserecap}[1.\enspace 复可微与 Cauchy--Riemann 方程]
+复可微要求差商在 $h\to0$ 的任意趋近方式下都有同一极限，从而必然连续（按 $|f(z)-f(a)|=\bigl|\frac{f(z)-f(a)}{z-a}\bigr||z-a|$ 从右往左推）。设 $f=u+iv$，沿实、虚轴趋零给出必要条件 $u_x=v_y,\ u_y=-v_x$ 及 $f'=u_x+iv_x=v_y-iu_y$。反之，在 $u,v\in C^1$（或单点实可微）条件下，(CR) 使一阶实微分简化为乘以复数 $u_x+iv_x$，等价地 $\partial_{\bar z}f=\frac{1}{2}(f_x+if_y)=0$。反例 $f(z)=\bar z$ 与 $2x+iy$ 皆实光滑却不复可微。
+\end{courserecap}
+\begin{enumerate}[start=2]
+  \item \AddReviewBookmark{2. 调和函数与调和共轭}\textbf{调和函数与调和共轭。} 若 $u,v\in C^2$ 且 $u+iv$ 全纯，则 $\Delta u=\Delta v=0$；同一 $u$ 的两个调和共轭在每个连通分支上只差实常数。在\textbf{单连通}区域 $\Omega$ 上，给定调和函数 $u\in C^2$，沿折线积分 $v(z)=\int_{p_0}^z(-u_y\,dx+u_x\,dy)$ 借助 Green 公式与 $\Delta u=0$ 证明路径无关，从而构造出调和共轭。在去心平面 $\C\setminus\{0\}$ 上，调和函数 $\log(x^2+y^2)$ 沿单位圆的候选积分等于 $4\pi\ne 0$，故无全域单值共轭。
+  \item \AddReviewBookmark{3. 局部反演与保角性}\textbf{局部反演与保角性。} 全纯映射的实 Jacobi 行列式为 $J_f=|f'(z)|^2$。当 $f'$ 连续且 $f'(z_0)\ne 0$ 时，由实反函数定理得连续局部逆，再借差商倒数得逆映射全纯且 $(f^{-1})'(f(z))=1/f'(z)$。同时，由 $(f\circ\gamma_j)'(0)=f'(z)\gamma_j'(0)$ 知非零导数使所有切向量同步旋转 $\arg f'(z)$ 并等比伸缩 $|f'(z)|$ 倍，故在交点精确保持有向夹角。
+\end{enumerate}
+}
+

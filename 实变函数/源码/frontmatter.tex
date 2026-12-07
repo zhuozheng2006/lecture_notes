@@ -1,0 +1,132 @@
+\CourseCover
+
+\ifreviewonly
+
+\CourseFrontChapter{知识框架}
+\input{记号约定.tex}
+
+各回的蓝色标题框集中列出需要记住的条件、结论或比较公式。几乎处处、依测度收敛与近一致收敛分别记为 $\aeq$、$\meas$ 与 $\auconv$；第十三回乘积空间的两组坐标记为 $\R^p\times\R^q$。
+
+\section*{一、全书脉络：从集合、积分到微分问题}
+
+实变函数的核心目标是建立一套比 Riemann 积分更完备、更能与极限运算和谐共处的积分理论。全书分五卷十五回：前四卷十三回依次建立集合与拓扑、测度、可测函数与积分理论；卷五两回转入微分理论，最终在第十五回收束全书六问：
+
+\begin{center}
+\begin{tikzpicture}[
+  node distance=1.05cm and 0.65cm,
+  box/.style={draw=black!65, rounded corners=3pt, align=center, font=\small, inner sep=5.5pt, minimum width=5.9cm, minimum height=1.15cm},
+  arr/.style={->, >=Stealth, thick, black!70}
+]
+\node[box] (s1) {\textbf{卷一：集合与拓扑}\\第 1--3 回\\基数、Cantor 集、Baire、Tietze};
+\node[box, right=of s1] (s2) {\textbf{卷二：测度与几何}\\第 4--5 回\\外测度、Steinhaus、Brunn--Minkowski};
+\node[box, below=of s2] (s3) {\textbf{卷三：可测函数}\\第 6--8 回\\水平集、逼近、收敛、Lusin};
+\node[box, left=of s3] (s4) {\textbf{卷四：Lebesgue 积分}\\第 9--13 回\\MCT/Fatou/DCT、$L^1$、Tonelli/Fubini};
+\draw[arr] (s1) -- (s2);
+\draw[arr] (s2) -- (s3);
+\draw[arr] (s3) -- (s4);
+\node[box, below=of s4] (s5) {\textbf{卷五：覆盖与微分}\\第 14--15 回\\Vitali 覆盖、有界变差与球平均};
+\draw[arr] (s4) -- (s5);
+\draw[arr, dashed, black!55] (s5.west) -- ++(-0.55,0) |- node[pos=0.25, left=2pt, font=\scriptsize, align=right]{压轴回望\\六大问题} (s1.west);
+\end{tikzpicture}
+\end{center}
+
+\textbf{卷一（第 1--3 回）：点集、基数与欧氏拓扑。}
+第一回从 Riemann 积分暴露出的六个结构性难题出发，引出 Lebesgue「按值域分层、对集合量大小」的根本想法。第二回建立集合列上下极限与基数理论（Cantor--Bernstein 定理、选择公理与 Zorn 引理、可数集与不可数集），为无穷次集合运算打下语言基础。第三回进入 $\R^n$ 的欧氏拓扑，构造出一般 Cantor 集与 Cantor 函数（魔鬼阶梯）——标准三分 Cantor 集与 $\R$ 等势，却可被总长任意小的区间覆盖；胖 Cantor 集同样无内点且与 $\R$ 等势，但因删去的开区间总长小于 $1$ 而有正测度。两例区分了基数、拓扑与测度；建立在标准三分 Cantor 集上的 Cantor 函数则展示出导数几乎处处为零却连续上升的奇异现象。随后建立振幅与 $G_\delta$ 连续点集、Baire 纲定理、Urysohn 引理与 Tietze 连续延拓定理，这些工具将在后文的 Lusin 定理与 $L^1$ 连续逼近中反复发挥威力。
+
+\textbf{卷二（第 4--5 回）：Lebesgue 测度与欧氏几何。}
+Vitali 有理平移反例表明：不可能在 $\R^n$ 的全体子集上同时维持「盒体积、平移不变、可数可加」三条直觉要求。于是构造分为两步：先对所有子集定义满足单调性与可数次可加性的外测度 $m^*$；再用 Carathéodory 切分条件
+\[
+  m^*(T)=m^*(T\cap E)+m^*(T\setminus E)\qquad(\forall\,T\subseteq\R^n)
+\]
+挑出行为良好的可测集族 $\mathcal{L}(\R^n)$，使它构成包含全体 Borel 集且完备的 $\sigma$-代数。由此自然生出两条主线：其一是逼近与正则性（外开内闭、有限测度下紧内逼近与有限方体对称差逼近，即 Littlewood 第一原则）；其二是平移不变性与欧氏几何的深层后果——紧集邻域收缩、计数引理、Steinhaus 差集定理、Hamel 基构造无穷外测度 Vitali 代表集、Brunn--Minkowski 和集体积不等式，以及保持可测性的 Luzin $N$ 性质与维数条件。
+
+\textbf{卷三（第 6--8 回）：抽象测度空间与可测函数。}
+第六回抽取出可测空间 $(X,\mathcal{A})$、测度空间 $(X,\mathcal{A},m)$ 与可测映射的一般框架，并通过由 Cantor 函数 $F$ 构造的同胚 $h(x)=(x+F(x))/2$ 把零测 Cantor 集映成正测胖 Cantor 集，揭示了为什么 Lebesgue 可测性只在定义域端完备化，以及「外连续内可测」与「外可测内连续」的本质区别。第七回用水平集刻画广义实值可测函数，证明运算与可数极限封闭、非负可测函数的二进简单递增逼近、单调类定理、Borel 代表元，以及 Cauchy 加性方程的可测必线性定理。第八回将收敛体系与连续逼近合为一回：先理清几乎处处收敛、依测度收敛与近一致收敛（Lebesgue、Egoroff、依测度完备性与 Riesz 子列定理），再借 Lusin 定理与 Littlewood 三原则（附近似有界性）回答「可测函数究竟有多接近连续函数」。
+
+\textbf{卷四（第 9--13 回）：Lebesgue 积分、$L^1$ 逼近与乘积空间。}
+第九回由非负简单函数分层求和出发，取简单下界上确界定义一般非负积分，证明 Levi 单调收敛定理与 Fatou 引理，并从下方图像 $G_f$ 给出直观几何解释。第十回拆分正负部定义一般实值、复值可积函数（可积自动等价于绝对可积），用「对控制函数一加一减」由 Fatou 导出 Lebesgue 控制收敛定理（DCT）及其变动控制函数推广。第十一回引入 $L^1$ 范数，证明 $L^1$ 完备性、Scheffé 引理（两证）、DCT 的等价刻画、积分绝对连续性与尾部控制、依测度版 DCT（分域法与子列法）以及含参积分求导。第十二回将 $L^1$ 稠密逼近（简单函数、阶梯函数、$C_c(\R^n)$、平移连续、变分基本引理与 Riemann--Lebesgue/Fejér 振荡积分）与 Riemann 可积性的 Lebesgue 测度判别准则合为一回。第十三回转向乘积空间上的累次积分，以零测直线上的不可测切片为警示，从半开矩体出发证明 Tonelli 定理，再由正负部分解得到 Fubini 定理，并应用于卷积的 $L^1$ 估计、分布函数公式、整数层级数判据与下方图像体积。
+
+\textbf{卷五（第 14--15 回）：覆盖定理与实函数的微分。} 设 $m^*(E)<\infty$，且 $E$ 中每点都有任意小的候选球包含它。Vitali 覆盖定理给出一列两两不交的球（也可能有限），使 $E$ 的未覆盖部分外测度为零。任给误差 $\varepsilon>0$，取其中有限多个即可使余集的外测度小于 $\varepsilon$。证明把球的相交关系转化为同心五倍球的尾和估计。由此可比较两族斜率不同的区间，借四个 Dini 导数的循环不等式与 Fatou 引理证明单调函数几乎处处可微且 $\int_a^b f'\le f(b)-f(a)$；随后讨论可数例外的零导数常值判据、单调函数级数的 Fubini 逐项微分，并经全变差与 Jordan 分解把几乎处处可微性推广到有界变差函数类 $\mathrm{BV}[a,b]$。在高维空间，借助 Hardy--Littlewood 极大函数的弱 $(1,1)$ 估计与 $C_c(\R^n)$ 稠密逼近，球平均微分定理从局部可积函数恢复几乎处处点值，并推出 Lebesgue 密度定理与变上限积分几乎处处可导。
+
+\section*{二、四类收敛的关系与核心反例}
+
+设 $E\subseteq\R^n$ 为 Lebesgue 可测集，所涉函数均几乎处处有限。四种收敛各自控制的对象截然不同：
+\begin{description}
+  \item[几乎处处收敛（$f_k\to f\ \aeq$）] 剔除一个固定零测集后，在余下每一点逐点收敛；达到精度 $\varepsilon$ 所需指标 $K$ 允许随点 $x$ 变化。
+  \item[近一致收敛（$f_k\auconv f$）] 任给测度容忍度 $\eta>0$，能一次挖去一个测度小于 $\eta$ 的坏集 $B$，使整列在 $E\setminus B$ 上一致收敛；选定 $B$ 后指标 $K$ 对所有好点统一有效。
+  \item[依测度收敛（$f_k\meas f$）] 对任意固定阈值 $\varepsilon>0$，坏集 $E_k(\varepsilon)=\{|f_k-f|>\varepsilon\}$ 的测度趋于零；坏集允许随 $k$ 不断移动。
+  \item[$L^1$ 收敛（$\|f_k-f\|_1\to 0$）] {\raggedright 同时控制误差出现的范围与高度，由 Chebyshev/Markov 估计 $\varepsilon\,m(E_k(\varepsilon))\le\|f_k-f\|_1$ 无条件推出依测度收敛。\par}
+\end{description}
+
+\begin{center}
+\begin{tikzpicture}[
+  nd/.style={draw=black!65, rounded corners=3pt, fill=accentblue!5, font=\small, inner sep=5.5pt, align=center, minimum width=2.45cm},
+  solidarr/.style={->, >=Stealth, thick},
+  subarr/.style={->, >=Stealth, thick, dashed, accentblue}
+]
+\node[nd] (L1) at (0,3.9) {$L^1$ 收敛};
+\node[nd] (M)  at (7.6,3.9) {依测度收敛};
+\node[nd] (P)  at (0,0) {几乎处处收敛};
+\node[nd] (U)  at (7.6,0) {近一致收敛};
+
+\draw[solidarr] (L1.12) to[bend left=12] node[above, font=\scriptsize]{无条件（Markov）} (M.168);
+\draw[solidarr] (M.192) to[bend left=10] node[below, pos=0.56, font=\scriptsize, fill=white, inner sep=1.5pt]{$+|f_k|\le g\in L^1$（依测度 DCT）} (L1.-12);
+
+\draw[solidarr] (P.34) to[bend left=7] node[above, sloped, pos=0.40, font=\scriptsize, fill=white, inner sep=1pt]{$m(E)<\infty$（Lebesgue）} (M.212);
+\draw[subarr] (M.226) to[bend left=7] node[below, sloped, pos=0.62, font=\scriptsize, fill=white, inner sep=1pt]{取子列（Riesz）} (P.18);
+
+\draw[solidarr] (P.-12) to[bend right=14] node[below, font=\scriptsize]{$m(E)<\infty$（Egoroff）} (U.192);
+\draw[solidarr] (U.168) to[bend right=10] node[above, pos=0.48, font=\scriptsize, fill=white, inner sep=1pt]{无条件} (P.12);
+
+\draw[solidarr] (U.78) to[bend right=16] node[right=2pt, font=\scriptsize]{无条件} (M.-78);
+\draw[subarr] (M.-102) to[bend right=16] node[left=2pt, pos=0.70, font=\scriptsize, align=center, fill=white, inner sep=1pt]{取子列\\（Riesz）} (U.102);
+
+\draw[solidarr] (P.105) to[bend left=18] node[left=3pt, font=\scriptsize, align=right]{$|f_k|\le g\in L^1$\\（DCT）或\\$f_k,f\in L^1$ 且\\$\|f_k\|_1\to\|f\|_1$（Scheffé）} (L1.-105);
+\end{tikzpicture}
+\end{center}
+\noindent{\small 图中实线箭头表示整列蕴含，虚线箭头表示存在相应收敛的子列。}
+
+\vspace{0.5em}
+\noindent\textbf{必记的七个标志性反例（各自检验一条不可或缺的前提）：}
+\begin{center}
+\small
+\begin{tabular}{@{}p{4.3cm}p{4.2cm}p{6.5cm}@{}}
+\toprule
+反例构造 & 性质表现 & 精确否定的断言 \\
+\midrule
+$f_k=\ind_{(k,k+1)}$ 于 $\R$ & 处处 $\to 0$，但 $m\{|f_k|>1/2\}=1$ & 去掉 $m(E)<\infty$ 后，a.e.\ 收敛推不出依测度、近一致或积分收敛 \\
+打字机序列于 $[0,1]$ & 依测度 $\to 0$、$L^1\to 0$，却处处发散 & 依测度或 $L^1$ 收敛推不出整列 a.e.\ 收敛（仅能抽子列） \\
+$f_k(x)=x^k$ 于 $[0,1]$ & 处处 $\to 0$（除去 $\{1\}$），近一致收敛 & Egoroff 不能加强为「剔除零测集后一致收敛」 \\
+$f_k=k\ind_{(0,1/k)}$ 于 $[0,1]$ & 处处 $\to 0$、依测度 $\to 0$，但 $\int f_k=1$ & 无公共可积控制时，a.e.\ 与依测度收敛都推不出积分收敛 \\
+$f_k=k\ind_{(0,1/k)}-k\ind_{(1,1+1/k)}$ & 处处 $\to 0$ 且 $\int f_k=0$，但 $\|f_k\|_1=2$ & {\raggedright 带符号积分收敛推不出 $L^1$ 收敛或 $\|f_k\|_1\to\|f\|_1$\par} \\
+$f_k=\ind_{(k,k+1/k)}$ 于 $\R$ & 处处 $\to 0$ 且 $\int f_k=1/k\to 0$，无公共 $g\in L^1$ & 经典 DCT 只是充分条件（需用变动上界或 Scheffé） \\
+$D=\{0\}\times A\subset\R^2$（$A$ 不可测） & 平面零测故可测，但 $x=0$ 切片不可测 & Tonelli 的切片可测性只能保证对「几乎所有 $x$」成立 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{三、处理积分、逼近与微分题的工具选择}
+
+\begin{enumerate}
+  \item \textbf{单调非负首选用 Levi（MCT）。} 只要 $0\le f_k\uparrow f\ \aeq$，无需寻找控制函数即可直接交换积分与极限，结果允许为 $+\infty$；非负级数逐项积分即是对部分和用 MCT。
+  \item \textbf{仅有非负性时用 Fatou 抢单边。} Fatou 永远给出 $\int\liminf f_k\le\liminf\int f_k$。若想控制某个量的\emph{上极限}（如证明 DCT 或 Scheffé 引理），关键技巧是将其带上负号放进一个非负组合里（例如 $g-f_k\ge 0$ 或 $|f_k|+|f|-|f_k-f|\ge 0$）。
+  \item \textbf{有公共可积上界时用 DCT。} 含参积分求导时，先用一元中值定理把差商转化为某中间点处的偏导数，再用独立于参数的 $g\in L^1$ 统一控制。若控制函数本身随 $k$ 变化，检查是否满足 $\|g_k-g\|_1\to 0$，再用推广版 DCT 或直接检验 $\|f_k\|_1\to\|f\|_1$（Scheffé）。
+  \item \textbf{只知依测度收敛时有两条路。} 一条是「坏子列中再抽几乎处处收敛子子列」的归约法（最省力）；另一条是「截球外尾积分 + 球内好集 + 球内坏集绝对连续」的三段分域法（直接看清误差来源）。
+  \item \textbf{对全体 $f\in L^1$ 证明积分恒等式或极限时走「三步稠密法」。} 依次验证区间示性函数 $\to$ 阶梯函数（或 $C_c$ 函数）$\to$ 一般 $L^1$ 函数；核心检查的是把 $f$ 换成逼近函数 $\psi$ 时的误差能否被「与指标无关的常数乘 $\|f-\psi\|_1$」统一压住（平移连续性、乘积积分传递、Riemann--Lebesgue 型定理皆是典范）。
+  \item \textbf{交换累次积分次序牢记「先 Tonelli，再 Fubini」。} 在两个 $\sigma$ 有限测度空间的乘积上，Tonelli 定理允许对非负可测函数换序，结果可以是 $+\infty$。对变号或复值函数，先用 Tonelli 检验 $|f|$ 的积分有限，再用 Fubini 换序。若反常积分仅条件收敛，去掉截断还需要估计余项。以第\ref{ch:15}回的 Dirichlet 积分为例，先在 $0<x<R$ 上换序；所得关于 $y$ 的余项逐点趋于零，且当 $R\ge1$ 时被 $2e^{-y}$ 控制，这时可用 DCT。
+  \item \textbf{处理微分、变差与球平均问题抓「覆盖、分解、弱型」三条线。} 目标集外测度有限且有任意小的候选球时，用 Vitali 覆盖定理；每个点仅有一个合格球时改在紧子集上用有限三倍球引理。判定或利用可微性时，能归结为单调函数或 $\mathrm{BV}[a,b]$ 就先走 Jordan 分解；证明几乎处处球平均收敛时，以「弱 $(1,1)$ 极大不等式 + $C_c(\R^n)$ 稠密逼近 + 可数阈值并」一举压住坏集外测度。
+\end{enumerate}
+
+\else
+
+\CourseFrontChapter{前言与阅读说明}
+\input{记号约定.tex}
+
+除上文所记的记号，体例上另有几点：
+\begin{itemize}
+  \item \textbf{全书脉络。} 全书分五卷十五回：自第一回微积分六问起兴，依次历经集合拓扑（卷一）、测度几何（卷二）、可测函数与收敛逼近（卷三）、Lebesgue 积分与乘积空间（卷四），终在卷五（第十四、十五回）以 Vitali 覆盖、有界变差、Hardy--Littlewood 极大函数与球平均微分定理合拢微积分闭环。
+  \item \textbf{阅读层次。} 赭色标题框标出核心定义，青绿色标题框列出主要结果，蓝色标题框提取各回的复习要点。框内用宋体陈述条件和结论，证明另起段落。
+  \item \textbf{专用记号。} 广义实数系记为 $\RR=\R\cup\{-\infty,+\infty\}$，示性函数记为 $\ind_E$，对称差记为 $A\symd B=(A\setminus B)\cup(B\setminus A)$，两两不交之并记为 $\dcup$。
+\end{itemize}
+
+\fi

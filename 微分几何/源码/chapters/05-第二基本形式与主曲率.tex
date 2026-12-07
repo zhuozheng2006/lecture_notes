@@ -1,0 +1,562 @@
+\CourseVolume{卷三}{外弯奇观（第二基本形式、特殊曲面与绝妙定理）}
+\chapter{剖法截映射立算子\quad 合主曲凹凸掌面积}
+
+\ifreviewonly\else
+
+\begin{coursemotivation}
+却说卷二两回专论第一基本形式 $\I$ 所掌管的内蕴尺码与等距铺平；本回起迈入卷三“外弯奇观”，将法截线、Gauss 映射、主曲率与面积一阶变分融为一炉。此前长度、夹角与面积虽可全在面内测出，但正如我们在圆柱与平面的对比中反复看到的，把一张平纸卷成圆柱后，这把内在尺子在局部丝毫未变！要想从数学上辨认出“圆柱确实在三维空间里弯了”，我们必须跳出切平面，去测量曲面离开切平面的\textbf{法向弯曲}。本回先从直观的法截线加速度引入第二基本形式 $B$，借全脐点分类初次领略微分相容性的威力，再通过 Gauss 映射与自伴 Weingarten 算子把各个方向的法曲率优雅地纳入二维线性代数的特征值框架，最终导出 Euler 公式，并确立全书统一的曲率符号约定。
+\end{coursemotivation}
+
+\section{法截线、第二基本形式与全脐点曲面}
+
+在正则曲面 $\Sigma$ 的一点 $p$ 处，任取一个非零切向量 $X\in T_p\Sigma$，并局部选定曲面的一个单位法向量 $n$。经过点 $p$ 且由 $X$ 与 $n$ 张成的二维平面 $\Pi$ 称为曲面在 $p$ 处沿方向 $X$ 的\textbf{法截面}。因为法截面 $\Pi$ 的法向落在 $T_p\Sigma$ 内，与曲面的法向 $n$ 线性无关，隐函数定理保证交线 $\Pi\cap\Sigma$ 在 $p$ 附近是一条正则平面曲线，其在 $p$ 处的切线恰为 $\R X$。
+
+\begin{center}
+\begin{tikzpicture}[x=1.35cm,y=1.15cm,>=Stealth]
+ \fill[gray!12] (-1.55,-.33) rectangle (1.55,1.42);
+ \draw[gray] (-1.55,-.33) rectangle (1.55,1.42);
+ \node[anchor=north east] at (1.53,1.40) {$\Pi$};
+ \foreach \v in {-1,-.5,.5,1}{
+  \draw[thin,gray!65,domain=-1.52:1.52,samples=23,smooth]
+    plot ({\x+.48*\v},{.23*\x^2+.08*\v^2+.30*\v});
+ }
+ \foreach \u in {-1.5,-.75,.75,1.5}{
+  \draw[thin,gray!65,domain=-1:1,samples=13,smooth]
+    plot ({\u+.48*\x},{.23*\u^2+.08*\x^2+.30*\x});
+ }
+ \draw[accentblue,very thick,domain=-1.52:1.52,samples=34,smooth] plot (\x,{.23*\x^2});
+ \node[anchor=east,accentblue] at (-1.56,.6) {$\Pi\cap\Sigma$};
+ \node[anchor=west] at (2.02,.9) {$\Sigma$};
+ \draw[->,thick] (0,0)--(1.05,0) node[below right] {$X$};
+ \draw[->,thick] (0,0)--(0,1.1) node[above] {$n$};
+ \fill (0,0) circle (1.4pt) node[below left] {$p$};
+\end{tikzpicture}
+\end{center}
+
+重画这幅剖面图，特别辨清截线在平面 $\Pi$ 内的单位法向 $\beta$：在点 $p$ 处，切线沿 $X$，而 $\Pi$ 内垂直于 $X$ 的单位向量恰好是 $\pm n$，因此只要为法截面选好定向使 $\beta(p)=n(p)$，哪怕截线在该点的曲率为零，$\beta$ 依然光滑有定义，无需去单位化可能为零的加速度。然而，这里立刻浮现出一个令人疑惑的关键问题：法截线的弯曲涉及曲线的\emph{二阶导数}，凭什么仅仅指定一个\emph{一阶}切方向 $X$，就能唯一确定曲面沿该方向的法向弯曲？
+
+答案藏在下面两行极其干净的链式求导里！任取曲面上过 $p$ 的一条\emph{任意}单位速曲线 $\gamma(s)=r(u(s),v(s))$（不必是法截线），两次求导得
+\begin{align*}
+  \gamma'&=r_u u'+r_v v',\\
+  \gamma''&=r_{uu}(u')^2+2r_{uv}u'v'+r_{vv}(v')^2+r_u u''+r_v v''.
+\end{align*}
+将加速度 $\gamma''$ 与曲面单位法向量 $n$ 作内积——奇迹发生了！因为 $r_u,r_v\perp n$，包含二阶参数导数 $u'',v''$ 的最后两项彻底消失：
+\[
+  \langle\gamma'',n\rangle=\langle r_{uu},n\rangle (u')^2+2\langle r_{uv},n\rangle u'v'+\langle r_{vv},n\rangle (v')^2.
+\]
+这表明：\textbf{过同一点 $p$、具有相同单位切向量 $X$ 的一切曲面曲线，其加速度在曲面法向上的投影完全相同。} 特别地，对法截线而言，它的曲率向量 $\gamma''$ 本身就躺在法截面 $\Pi$ 内且垂直于切线 $X$，故只能沿着 $n$，因此 $\langle\gamma'',n\rangle$ 恰等于法截线沿 $n$ 方向量取的\textbf{有符号法曲率} $k_n(X)$。
+
+把这一投影关系写到任意过 $p$、沿 $X$ 且曲率 $\kappa>0$ 的曲面曲线（特别是斜截面截线）上，记其主法向量 $N$ 与曲面单位法向量 $n$ 的夹角为 $\theta$，立刻就得到古典几何的 \textbf{Meusnier 定理}：
+\[
+  \kappa\cos\theta=\langle\kappa N,\,n\rangle=\langle\gamma'',n\rangle=k_n(X).
+\]
+当 $k_n(X)\ne 0$ 时，斜截线的曲率半径 $R_{\text{斜}}=1/\kappa$ 与法截线的曲率半径 $R_{\text{法}}=1/|k_n|$ 满足 $R_{\text{斜}}=R_{\text{法}}|\cos\theta|$——即斜截线的密切圆恰好是法截线密切圆在斜截面上的正交投影。拿单位球面上余纬为 $\varphi$ 的纬圈作一秒验证：纬圈所在水平面与过其切线的法截面（大圆平面）夹角恰为 $\theta=\frac{\pi}{2}-\varphi$，大圆半径为 $1$，而纬圈半径正是 $\sin\varphi=\cos\theta$。
+
+\begin{courseconcept}
+\begin{definition}[第二基本形式与法曲率]
+对正则参数曲面 $r(u,v)$ 及选定的单位法向 $n$，记 $r_1=r_u,r_2=r_v$，定义
+\[
+  L=b_{11}=\langle r_{uu},n\rangle,\qquad M=b_{12}=\langle r_{uv},n\rangle,\qquad N=b_{22}=\langle r_{vv},n\rangle,
+\]
+以及切平面 $T_p\Sigma$ 上的对称双线性形式——\textbf{第二基本形式}（用法截线定义时记为 $B$，系数矩阵记为 $b=(b_{ij})$）：
+\[
+  B=L\,du^2+2M\,du\,dv+N\,dv^2.
+\]
+对任意非零切向量 $X=ar_u+br_v\in T_p\Sigma$，定义沿方向 $X$ 的\textbf{法曲率}为二次型之商（Rayleigh 商）：
+\begin{equation}\label{eq:normal-curv}
+  k_n(X)=\frac{B(X,X)}{\I(X,X)}=\frac{La^2+2Mab+Nb^2}{Ea^2+2Fab+Gb^2}.
+\end{equation}
+\end{definition}
+\end{courseconcept}
+
+对正交关系 $\langle r_i,n\rangle=0$ 求偏导，立得极有用的等价公式 $b_{ij}=\langle r_{ij},n\rangle=-\langle r_i,n_j\rangle$。当更换局部参数时，二阶导数多出的链式法则一阶导数项全都落在切平面 $\spanop\{r_u,r_v\}$ 内，与 $n$ 点乘后自动归零，因此 $B$ 严格按对称张量规则变换，确为独立于参数选取的几何二次型（注意：$du,dv$ 是切向量的对偶坐标函数，$B(X,X)$ 表示将同一个向量 $X$ 代入二次型的两个槽位）。容易看出，反向 $X\mapsto -X$ 不改变 $k_n(X)$，而将曲面法向翻面 $n\mapsto -n$ 则使 $B$ 与 $k_n$ 整体变号。
+
+\begin{example}[平面、圆柱、单位球面与可展直纹面的对比]
+\leavevmode
+\begin{enumerate}
+  \item \textbf{平面与圆柱：} 平面 $r(u,v)=(u,v,0)$ 的所有二阶导数为零，故 $B\equiv 0$。单位圆柱 $r(u,v)=(\cos u,\sin u,v)$ 取外法向 $n=(\cos u,\sin u,0)$，算得 $r_{uu}=-n$、$r_{uv}=r_{vv}=0$，于是 $\I=du^2+dv^2$ 而 $B=-du^2$。沿纬圈方向法曲率为 $-1$，沿母线方向为 $0$，一般方向 $(a,b)$ 的法曲率为 $-a^2/(a^2+b^2)$。两张局部等距的曲面，在第二基本形式下立刻高下立判。
+  \item \textbf{单位球面：} 用余纬 $\varphi\in(0,\pi)$ 与经度 $\theta$ 参数化 $r=(\sin\varphi\cos\theta,\sin\varphi\sin\theta,\cos\varphi)$，取外法向 $n=r$。由 $r_{\varphi\varphi}=-r$、$r_{\varphi\theta}\perp r$ 及 $\langle r_{\theta\theta},r\rangle=-\sin^2\varphi$ 立得 $\I=d\varphi^2+\sin^2\varphi\,d\theta^2$ 与 $B=-\I$。其实只需直接对 $n=r$ 求导便知 $b_{ij}=-\langle r_i,n_j\rangle=-\langle r_i,r_j\rangle=-g_{ij}$，一步到位且完全绕开了两极坐标退化：单位球面上每一个切方向的法向加速度都是 $-1$。
+  \item \textbf{可展直纹面：} 对正则直纹面 $r(u,v)=a(u)+v\ell(u)$（$|\ell|\equiv 1$），总有 $r_{vv}=0$ 故 $N=0$；再看混合项 $M=\langle r_{uv},n\rangle=\langle\ell',n\rangle$，因 $n\parallel (a'+v\ell')\times\ell$，分子恰好正比于可展混合积 $(a',\ell,\ell')$。因此\textbf{可展直纹面必满足 $N=M=0$，即 $B=L\,du^2$}。一般不可展直纹面虽也有 $N=0$，却会留下非零混合项 $M$。
+\end{enumerate}
+\end{example}
+
+\begin{classroomqa}[圆柱到底能不能展平？曲面内的居民能知道哪种基本形式？]
+圆柱的局部度量会引出两个问题。第一，圆柱到底能不能展开成平面？必须分清\textbf{局部}与\textbf{整体}：沿一条母线剪开后，半径 $R$ 的圆柱经 $(\theta,z)\mapsto(R\theta,z)$ 可以无拉伸地铺成一条平面带，因为 $\I=R^2d\theta^2+dz^2$；但不剪开时，$\theta$ 与 $\theta+2\pi$ 是圆柱上同一个点，该公式却把它们送到了平面上相隔 $2\pi R$ 的两个不同点，因此整张未剪开的闭合圆柱不能整体等距嵌入平面。至于一般曲面在一点附近局部等距于平面的判据，则是 Gauss 曲率 $K$ 在整个邻域内处处为零（第七回证明）。
+
+第二，完全生活在曲面内部的“蚂蚁”能测出哪些基本形式？只靠内在测长、测角可以完全测出第一基本形式 $\I$，并且由第七回的高斯绝妙定理还能间接算出 $K$；但平面与圆柱局部第一基本形式相同，第二基本形式 $B$ 却截然不同，因此内在居民绝不可能从 $\I$ 恢复全部第二基本形式！
+\end{classroomqa}
+
+\subsection{全脐点曲面：为什么处处各向同弯只能是平面或球面？}
+
+作为第二基本形式威力的第一次实战检验，我们提出两个最自然的刚性问题：如果一张连通曲面处处不发生法向弯曲（$B\equiv 0$），它是不是只能是一片平面？更进一步，如果每一点处各个方向的法曲率全都相等，它是不是只能是一片平面或球面？
+
+\begin{courseconcept}
+\begin{definition}[脐点]
+称正则曲面 $\Sigma$ 上一点 $p$ 为\textbf{脐点}（umbilic point），如果在该点处第二基本形式与第一基本形式成比例，即存在实数 $\lambda(p)$ 使得 $B_p=\lambda(p)\I_p$（等价于过 $p$ 的所有切方向具有相同的法曲率 $\lambda(p)$）。
+\end{definition}
+\end{courseconcept}
+
+\begin{courseboard}
+\begin{theorem}[全脐点曲面分类定理]\label{thm:all-umbilic}
+设 $\Sigma\subset\R^3$ 是连通的光滑正则曲面，且每一点都是脐点（即处处有 $B=\lambda\I$）。则 $\Sigma$ 必包含于某张固定平面或某个固定球面之中。特别地，若处处 $B\equiv 0$，则 $\Sigma$ 必包含于一张平面之中。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+先在任意局部正则参数片 $r(u,v)$ 上考察。条件 $B=\lambda\I$ 即 $L=\lambda E,M=\lambda F,N=\lambda G$。由 $b_{ij}=-\langle n_i,r_j\rangle$ 可知向量 $n_u+\lambda r_u$ 与 $n_v+\lambda r_v$ 均同时垂直于 $r_u,r_v$；又因为 $|n|\equiv 1$，导向量 $n_u,n_v$ 本身也落在切平面 $\spanop\{r_u,r_v\}$ 中！切平面内既在其中又垂直于它的向量只能为零向量，于是
+\[
+  n_u=-\lambda r_u,\qquad n_v=-\lambda r_v.
+\]
+若一开始就有 $B\equiv 0$（即 $\lambda\equiv 0$），上式立刻给出 $n_u=n_v=0$，法向为常向量 $n_0$；进而 $\langle r,n_0\rangle$ 的两个偏导皆为零，$\langle r,n_0\rangle$ 为常数，曲面片落在法向为 $n_0$ 的固定平面内。
+
+对一般全脐点片，利用二阶混合偏导交换 $n_{uv}=n_{vu}$ 兼 $r_{uv}=r_{vu}$：对第一式求 $v$ 导、第二式求 $u$ 导并相减，二阶导数消去，竟留下
+\[
+  -\lambda_v r_u-\lambda r_{uv}=-\lambda_u r_v-\lambda r_{vu}
+  \implies \lambda_v r_u-\lambda_u r_v=0.
+\]
+由正则性 $r_u,r_v$ 线性无关，必有 $\lambda_u=\lambda_v\equiv 0$，故 $\lambda$ 在每个连通参数片上都是\textbf{常数}！若 $\lambda=0$，退回上述平面情形；若 $\lambda\ne 0$，考察位置向量 $c(u,v)=r(u,v)+\frac{1}{\lambda}n(u,v)$，直接求偏导：
+\[
+  c_u=r_u+\frac{1}{\lambda}n_u=0,\qquad c_v=r_v+\frac{1}{\lambda}n_v=0.
+\]
+故 $c\equiv c_0$ 为固定点，且 $|r(u,v)-c_0|=|n/\lambda|=1/|\lambda|$ 为固定半径，整张参数片落在以 $c_0$ 为球心、半径 $1/|\lambda|$ 的球面上！最后由曲面 $\Sigma$ 的整体连通性（在重叠参数片上常数 $\lambda$ 与平面/球心必然吻合，或更细致地说按法向可能差正负号，$|\lambda|$ 与所含平面或球面依然唯一确定），整个连通曲面 $\Sigma$ 必含于同一张平面或同一个球面中（注意结论只说“包含于”，原曲面可以是球面或平面上任意形状的一块开片）。
+\end{proof}
+
+请停下来回味一下上述证明中“交换混合偏导推出 $\lambda$ 必为常数”这一步——它提前揭示了一个深远的秘密！如果有人随手给定一对对称矩阵场 $(\I,B)$（即便 $\I$ 正定），能不能总在 $\R^3$ 中找到一张曲面来实现它们？绝不能！刚才的证明给出了最直白的反例：取 $B=\lambda\I$ 而让 $\lambda$ 随点变化，这样的 $(\I,B)$ 就不可能由任何光滑曲面实现！可类比线性方程组 $Ax=b$：即便给定了系数矩阵与右端项，还要检验增广矩阵的秩是否与系数矩阵相等（相容性条件）；在曲面论里，交换二阶混合偏导所产生的限制，正是第七回将要全面登场的 \textbf{Gauss--Codazzi 相容方程}！
+
+\section{Gauss 映射、Weingarten 算子与 Euler 公式}
+
+第二基本形式记录了沿各个切方向的法向弯曲，但有没有一种更整体、更几何的办法，把曲面的弯曲变成线性代数中最得心应手的\emph{线性算子}？这就是大数学家高斯的天才构想——\textbf{Gauss 映射}。
+
+前面推导出 $b_{ij}=\langle r_{ij},n\rangle=-\langle r_i,n_j\rangle$，它已经透露了关键线索：曲面沿各方向的法向弯曲，完全由单位法向量 $n$ 随位置的变化率 $n_j$ 控制。于是只需把曲面每一点处的单位法向量 $n(p)$ 的起点统统平移到三维空间的原点，让它的终点落在单位球面 $S^2$ 上，就从曲面自身自然生出了高斯的 \textbf{Gauss 映射}：
+\[
+  \nu:\Sigma\longrightarrow S^2,\qquad p\longmapsto n(p)
+\]
+（若曲面不可定向，则在局部选定单位法向的开片上定义）。对于连通平面片，各点法向恒定，Gauss 映射退化为常值映射——这一点恰恰精确记录了“切平面沿曲面丝毫不曾转动”。
+
+接下来求 Gauss 映射在点 $p$ 处的微分 $d\nu_p$（简记作 $dn_p$）。按定义，$dn_p$ 应该把曲面的切平面 $T_p\Sigma$ 线性映到球面的切平面 $T_{n(p)}S^2$。然而，在欧氏空间 $\R^3$ 中，$T_p\Sigma$ 和 $T_{n(p)}S^2$ 平移到原点后竟然都是同一个二维子空间 $n(p)^\perp$。因此，\textbf{$dn_p$ 可以直接看作同一个二维内积空间 $T_p\Sigma$ 上的线性自同态}：$dn_p:T_p\Sigma\to T_p\Sigma$。
+
+\begin{courseboard}
+\begin{proposition}[Weingarten 映射的自伴性与矩阵表示]
+对于正则曲面 $\Sigma$ 上每一点 $p$，线性算子 $dn_p:T_p\Sigma\to T_p\Sigma$ 以及\textbf{Weingarten 映射（形算子）} $W_p=-dn_p$ 关于第一基本形式 $\I_p$ 都是\textbf{自伴算子}，且满足
+\[
+  B_p(X,Y)=\I_p\bigl(W_p(X),Y\bigr)=-\I_p\bigl(dn_p(X),Y\bigr),\qquad \forall\,X,Y\in T_p\Sigma.
+\]
+在局部坐标切基 $\{r_u,r_v\}$ 下，按列存储坐标向量时，它们的矩阵表示分别为
+\[
+  [dn]=-g^{-1}b,\qquad [W]=g^{-1}b.
+\]
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+在坐标基 $\{r_1,r_2\}=\{r_u,r_v\}$ 上直接检验内积：
+\[
+  \I\bigl(dn(r_i),r_j\bigr)=\langle n_i,r_j\rangle=-\langle n,r_{ij}\rangle=-b_{ij}=-b_{ji}=\langle r_i,n_j\rangle=\I\bigl(r_i,dn(r_j)\bigr),
+\]
+核心对称性归功于 $r_{ij}=r_{ji}$。由双线性性即知 $dn_p$ 与 $W_p=-dn_p$ 对一切 $X,Y\in T_p\Sigma$ 自伴，且 $B(X,Y)=\I(WX,Y)$。
+
+按列向量展开 $n_u=a_{11}r_u+a_{21}r_v$、$n_v=a_{12}r_u+a_{22}r_v$，分别与 $r_u,r_v$ 取内积得四条方程：
+\begin{align*}
+  Ea_{11}+Fa_{21}&=-L, & Ea_{12}+Fa_{22}&=-M,\\
+  Fa_{11}+Ga_{21}&=-M, & Fa_{12}+Ga_{22}&=-N.
+\end{align*}
+合并为矩阵等式即 $g[dn]=-b$。因正则性保证 $g$ 正定可逆，左乘 $g^{-1}$ 立得 $[dn]=-g^{-1}b$ 与 $[W]=g^{-1}b$（注意：在一般非正交坐标基下，$g^{-1}b$ 的普通矩阵转置未必等于自身；自伴性永远是关于内积矩阵 $g$ 而言的，即 $g[W]=[W]^{\mathsf T}g$；若采用行向量右乘，则对应矩阵需转置）。
+\end{proof}
+
+\begin{supplement}[图解：从 Gauss 映射的像直观读出算子 $dn$ 的秩]
+考察单位圆柱 $r(u,v)=(\cos u,\sin u,v)$ 及外法向 $n(u,v)=(\cos u,\sin u,0)$。沿着同一条竖直母线上下移动时，点 $r$ 在变，法向 $n$ 却纹丝不动；沿着纬圈绕行时，$n$ 在单位球面的赤道上转动。
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=.95]
+\begin{scope}[xshift=-3cm]
+ \draw[gray] (0,1) ellipse (1.15 and .29);
+ \draw[gray](-1.15,1)--(-1.15,-1) (1.15,1)--(1.15,-1);
+ \draw[gray](-1.15,-1) arc (180:360:1.15 and .29);
+ \draw[dashed,gray](1.15,-1) arc (0:180:1.15 and .29);
+ \draw[very thick,accentblue](.38,-1.27)--(.38,.73);
+ \foreach \y in {-.77,.23}{
+   \fill[accentblue] (.38,\y) circle(1.7pt);
+   \draw[->,thick](.38,\y)--(.78,\y-.28);}
+ \node[font=\small] at(0,-1.72){圆柱上的一条母线};
+\end{scope}
+\draw[->,thick](-.86,0)--(.75,0)node[midway,above]{$\nu$};
+\begin{scope}[xshift=3cm]
+ \draw[gray] (0,0) circle (1.2);
+ \draw[very thick,accentblue](-1.2,0) arc (180:360:1.2 and .32);
+ \draw[dashed,accentblue](1.2,0) arc (0:180:1.2 and .32);
+ \fill[accentblue](.4,-.302) circle(2pt);
+ \node[right] at (.46,-.51){$n$};
+ \node[font=\small] at(0,-1.72){单位球面上的像（赤道）};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+整条直母线在 Gauss 映射下塌缩为赤道上的同一个点！直接求导得 $dn(r_u)=r_u$、$dn(r_v)=0$，算子 $dn$ 的秩恰为 $1$。对照另外两个极端：平面的像只剩一个孤立点，秩为 $0$；外法向单位球面满足 $n=r$，像铺满整张球面，秩为 $2$。
+\end{supplement}
+
+\subsection{法曲率的极值、主方向与 Euler 公式}
+
+物理上，设质点沿曲面曲线 $c(t)$ 以速率 $v=ds/dt>0$ 运动，由导言的加速度分解 $d^2c/dt^2=v'T+v^2 dT/ds$，其加速度在曲面单位法向 $n$ 上的投影恰为 $v^2 k_n$。用半径为 $R$ 的圆柱纬圆上的匀速圆周运动检验：取外法向时 $k_n=-1/R$，法向加速度为 $-v^2/R$，大小恰为向心加速度且指向轴心！
+
+现在提出一个最核心的几何问题：固定曲面上一点 $p$，绕着切平面旋转一圈考察所有方向 $X\ne 0$，法曲率 $k_n(X)=B(X,X)/\I(X,X)$ 在哪些方向取得最大值与最小值？
+
+因为 $k_n(X)$ 是零次齐次的（只依赖方向），等价于在紧致单位圆周 $\I(X,X)=1$ 上求二次型 $B(X,X)$ 的极值。紧集上的连续函数必达最大与最小值。对任意极值单位方向 $x$（令 $\mu=B(x,x)$）及任意切向量 $y$，考察一元函数 $\varphi(t)=B(x+ty,x+ty)/\I(x+ty,x+ty)$ 在 $t=0$ 处的导数为零，立得
+\[
+  B(x,y)=\mu\,\I(x,y),\qquad \forall\,y\in T_p\Sigma,
+\]
+写成矩阵即广义特征值方程 $bx=\mu gx$（仅在 $\I$ 的标准正交基下才化为通常的 $bx=\mu x$）。
+
+另一方面，既然我们已经证明 $W=-dn$ 是二维欧氏空间 $(T_p\Sigma,\I_p)$ 上的自伴线性算子，线性代数的\textbf{实对称算子谱定理}立刻一锤定音：存在 $(T_p\Sigma,\I_p)$ 的一组标准正交基 $\{e_1,e_2\}$，使得 $W(e_1)=\mu_1 e_1$、$W(e_2)=\mu_2 e_2$。对任意与 $e_1$ 成角 $\theta$ 的单位切向量 $X=\cos\theta\,e_1+\sin\theta\,e_2$，直接展开 $B(X,X)=\I(WX,X)$ 即得著名的 \textbf{Euler 公式}：
+\begin{courseboard}[Euler 法曲率公式]
+\begin{equation}\label{eq:euler-kn}
+  k_n(X)=\mu_1\cos^2\theta+\mu_2\sin^2\theta.
+\end{equation}
+\end{courseboard}
+由此立见：$\mu_1,\mu_2$ 恰是所有方向法曲率的最大值与最小值；当 $\mu_1\ne\mu_2$ 时，两条相互正交的特征直线 $\R e_1,\R e_2$ 唯一确定，称为点 $p$ 处的\textbf{主方向}；当 $\mu_1=\mu_2$ 时，$p$ 正是脐点，一切方向均为特征方向。
+
+务必牢记：Euler 公式里的夹角 $\theta$ 与垂直关系 $e_1\perp e_2$ 全部是\textbf{用第一基本形式 $\I$ 测量}的！下图以 $E=G=1,F=1/2$ 为例，直观对比了斜坐标参数纸与正交单位主标架之间的差别：左图单位约束 $a^2+ab+b^2=1$ 是一个倾斜椭圆，几何上正交的主方向 $e_1,e_2$ 在纸面上看来斜交；只有换到右图的正交单位主标架后，单位约束才成为正圆，纸上量出的角度 $\theta$ 才能直接代入 Euler 公式。
+
+\begin{center}
+\begin{tikzpicture}[scale=1.18,>=Stealth]
+\begin{scope}
+\draw[->,gray](-1.45,0)--(1.55,0) node[below]{$a$};
+\draw[->,gray](0,-1.32)--(0,1.45) node[right]{$b$};
+\draw[domain=0:360,samples=100,smooth] plot ({cos(\x)-sin(\x)/sqrt(3)},{2*sin(\x)/sqrt(3)});
+\draw[->,thick,accentblue](0,0)--(1,0) node[below left]{$e_1$};
+\draw[->,thick,accentblue](0,0)--(-.577,1.155) node[above left]{$e_2$};
+\draw[->,thick](0,0)--(.299,.816) node[above right]{$X$};
+\node[font=\small] at (0,-1.67){$X=ar_u+br_v$ 的斜坐标};
+\end{scope}
+\begin{scope}[xshift=5.2cm]
+\draw (0,0) circle (1);
+\draw[->,gray](-1.23,0)--(1.38,0);
+\draw[->,gray](0,-1.2)--(0,1.37);
+\draw[->,thick,accentblue](0,0)--(1,0) node[below right]{$e_1$};
+\draw[->,thick,accentblue](0,0)--(0,1) node[above left]{$e_2$};
+\draw[->,thick](0,0)--(.707,.707) node[above right]{$X$};
+\draw (.43,0) arc(0:45:.43);
+\node at (.58,.2){$\theta$};
+\node[font=\small] at (0,-1.67){正交单位主标架中的坐标};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{classroomqa}[主曲率如何排序？为何把特征值改写成约束极值？]
+两个特征值究竟该把哪一个排作第一主曲率？如果曲面有直母线（像圆柱），要不要优先把零主曲率排在第一？标号顺序完全可以自行约定（比如按大小排，或指明对应的主方向），互换编号绝不改变几何事实，只需注意 Euler 公式里的角度 $\theta$ 必须从所选定的 $e_1$ 起量。同时还要分清“有符号极值”与“绝对值最大弯曲”：两个主方向给出有符号法曲率的最大值与最小值，若问哪里弯得最急，还需比较 $|\mu_1|$ 与 $|\mu_2|$。球面的经纬线提供另一个例子：特选坐标虽然顺手，有时却会掩盖几何本身的各向同性对称。
+
+此外，求特征值也可用\textbf{约束极值（Rayleigh 商）}。在二维有限维空间里当然可以解二次特征多项式，但把特征值改写成能量比值的极值问题后，整套思想便能无缝推广到\textbf{无穷维函数空间}！例如第六回将在 $(0,\ell)$ 上固定 $\int_0^\ell y^2\,dt=1$ 而极小化 Dirichlet 能量 $\int_0^\ell |y'|^2\,dt$：对所有端值为零的试验函数 $v$ 写出变分乘子方程 $\int_0^\ell y'v'\,dt=\lambda\int_0^\ell yv\,dt$，分部积分立得特征值微分方程 $-y''=\lambda y$——其中的“对一切试验函数 $v$”恰与本节 $B(x,y)=\mu\I(x,y)$ 中的“对一切 $y\in T_p\Sigma$”一脉相承！
+\end{classroomqa}
+
+\begin{supplement}[全书重要符号衔接：$B$ 与 $h$ 的对应以及 $H=\tr(dn)$]
+本节沿袭从法截线加速度引入的记号 $B(X,Y)=\langle r_{ij},n\rangle X^i Y^j$（对应 $W=-dn$，特征值记为 $\mu_1,\mu_2$）。在第五回后半与第六回研究主曲率、面积变分与极小曲面时，为使外法向球面的主曲率与中曲率为正，改用 Gauss 映射微分 $dn$ 所对应的二次型：
+\[
+  h(X,Y)=\I\bigl(dn(X),Y\bigr)=-B(X,Y),\qquad h_{ij}=\langle n_i,r_j\rangle=-b_{ij},
+\]
+并以 $k_1,k_2$ 记 $dn$ 的两个特征值（即 $k_i=-\mu_i$），定义中曲率与 Gauss 曲率为
+\[
+  H=k_1+k_2=\tr(dn),\qquad K=k_1k_2=\det(dn).
+\]
+（到第七至第八回写 Gauss--Weingarten 运动方程 $\partial_i r_j=\Gamma^k_{ij}r_k+b_{ij}n$ 与 Darboux 标架时，还会自然回到法向加速度记号 $b_{ij}=-h_{ij}$，届时会再次显式标明。）\textbf{一秒校验口诀：} 在半径 $R$ 的球面上取\textbf{外法向} $n=r/R$，立刻有 $dn=\frac{1}{R}\Id$、$h=\frac{1}{R}\I$、$B=-\frac{1}{R}\I$，从而 $k_1=k_2=1/R>0$、$H=2/R>0$、$K=1/R^2>0$。（注意：若反转法向 $n\mapsto -n$，则 $b,h,\mu_i,k_i,H$ 全部反号，唯有主方向与 Gauss 曲率 $K=k_1k_2$ 保持不变；do Carmo 取 $-dN$ 的特征值为主曲率，并视其算术平均为平均曲率。固定同一单位法向时，$H_{\mathrm{do\ Carmo}}=-H/2$；外法向球面在该书记为 $-1/R$。）
+\end{supplement}
+
+
+
+\section{Gauss 曲率、中曲率、主方向坐标与第三基本形式}
+
+主曲率 $k_1,k_2$ 既作为二维自伴算子 $dn$ 的特征值脱颖而出，该算子最基本、且完全不依赖基底的两个不变量便是它的行列式（Gauss 曲率 $K=k_1k_2$）与迹（中曲率 $H=k_1+k_2$）——前者主宰局部凹凸与球面像伸缩，后者直接掌管法向面积变分。
+
+承接上一节的符号约定，本节先由自伴算子 $dn$ 的行列式与迹定义 Gauss 曲率与中曲率，再写出一般坐标下的显式公式，并进一步探讨曲率线坐标与度量法向变化的第三基本形式。
+
+\begin{courseboard}[Gauss 曲率与中曲率的符号约定]
+沿用上一节的记号：$h_{ij}=\langle n_i,r_j\rangle=-b_{ij}$，主曲率 $k_1,k_2$ 为自伴算子 $dn$ 的两个特征值。由此立刻定义曲面上最重要的两个曲率不变量：
+\begin{equation}\label{eq:K-H-def}
+  K=k_1k_2=\det(dn)=\frac{\det h}{\det g},\qquad
+  H=k_1+k_2=\tr(dn)=\sum_{i,j=1}^2 g^{ij}h_{ij},
+\end{equation}
+其中 $(g^{ij})=g^{-1}$ 为第一基本形式系数矩阵的逆，称 $K$ 为 \textbf{Gauss 曲率}，称 $H$ 为\textbf{中曲率}（或平均曲率；务必牢记这里对 $H$ 直接取迹，\textbf{不除以 $2$}）。
+\end{courseboard}
+
+在具体计算中，若手里已有按法截线算出的系数 $L,M,N$（即 $b_{ij}=-h_{ij}$），展开特征方程 $\det(\mu g-b)=0$（其中 $\mu=-k$ 为 $W=-dn$ 的特征值）得
+\[
+  (EG-F^2)\mu^2-(LG+EN-2MF)\mu+(LN-M^2)=0.
+\]
+由韦达定理立刻读出一般坐标下的经典公式：
+\[
+  K=\frac{LN-M^2}{EG-F^2},\qquad H=-\frac{LG+EN-2MF}{EG-F^2}
+\]
+（若代入 $h_{ij}$ 系数，则 $H$ 公式前取正号）。用两根之和与积讨论曲面几何，其显式值为$k_{1,2}=\frac12\bigl(H\pm\sqrt{H^2-4K}\bigr)$，其判别式 $H^2-4K=(k_1-k_2)^2\ge 0$ 恒非负，恰在脐点处归零。
+
+\paragraph{非脐点附近的主方向坐标（曲率线坐标）。}
+在任意非脐点 $p$（即 $k_1(p)\ne k_2(p)$）附近，由于连续性，$k_1$ 与 $k_2$ 在一个小邻域内依然严格相异。此时求根公式中的平方根光滑，而且我们可以用\textbf{谱投影算子}
+\[
+  P_1=\frac{dn-k_2\Id}{k_1-k_2}
+\]
+证明第一主方向可以\emph{局部光滑选取}！事实上，在第一主方向上 $P_1=\Id$，在第二主方向上 $P_1=0$，因此 $P_1$ 是随点光滑变化的正交投影算子；任取一个在该点投影非零的光滑切向量场，将其投影并单位化，即得光滑的第一主方向场（重根脐点处分母 $k_1-k_2=0$，这正是为什么主方向坐标必须避开脐点！）。
+
+借用第三回把一对光滑正交方向场变成坐标网的方法（只要求坐标切向量 $r_u,r_v$ 分别\emph{平行}于两个主方向，不强求单位化），我们在非脐点邻域内便获得\textbf{主方向坐标}（或称\textbf{曲率线坐标}）：坐标曲线处处沿主方向行进。可直接由特征方程检验系数：因为 $dn(r_u)=k_1 r_u$、$dn(r_v)=k_2 r_v$ 且不同特征值对应特征向量正交（$F=\langle r_u,r_v\rangle=0$），立刻有 $h_{11}=\langle dn(r_u),r_u\rangle=k_1 E$、$h_{12}=\langle dn(r_u),r_v\rangle=k_1 F=0$、$h_{22}=k_2 G$。于是两张基本形式在整片邻域内\textbf{同时对角化}：
+\[
+  \I=E\,du^2+G\,dv^2,\qquad h=k_1 E\,du^2+k_2 G\,dv^2.
+\]
+平面极坐标在原点失效是一个类比：主方向坐标极大简化了局部公式（第七回分析平坦曲面直母线时将大显神威），代价是在脐点处退化；一旦回到一般坐标，行列式与迹公式 \eqref{eq:K-H-def} 则处处平滑有效。
+
+\paragraph{第三基本形式及其代数恒等式。}
+既然 Gauss 映射 $\nu:\Sigma\to S^2$ 把曲面映到单位球面上，将球面度量拉回曲面便自然定义了\textbf{第三基本形式}：
+\[
+  \III(X,Y)=(\nu^*\I_{S^2})(X,Y)=\langle dn(X),dn(Y)\rangle.
+\]
+它直接测量单位法向沿两个方向变化的内积（在 $dn$ 退化处 $\III$ 亦随之退化）。然而第三基本形式并不是独立的新量，它完全可以由前两种基本形式线性表出：
+
+\begin{proposition}[第三基本形式恒等式]
+在曲面上每一点处，三种基本形式恒满足线性关系
+\begin{equation}\label{eq:third-form}
+  \III=Hh-K\I.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+二维线性算子 $A=dn$ 的特征多项式为 $\lambda^2-H\lambda+K=0$。由二维 Cayley--Hamilton 定理，算子恒等式 $A^2-HA+K\Id=0$ 处处成立。将它作用在切向量 $X$ 上再与 $Y$ 作内积，并利用 $A=dn$ 的自伴性 $\langle A^2 X,Y\rangle=\langle AX,AY\rangle=\III(X,Y)$，立得
+\[
+  \III(X,Y)-H\,h(X,Y)+K\,\I(X,Y)=0,
+\]
+即 $\III=Hh-K\I$（用矩阵也可验算：$[\III]=[dn]^{\mathsf T}g[dn]=hg^{-1}h=Hh-Kg$）。
+\end{proof}
+
+这条恒等式将在下一节立即显现出意想不到的妙用：当曲面满足 $H\equiv 0$（极小曲面）时，它立刻退化为 $\III=-K\I$，意味着 Gauss 映射自动成为保角映射，从而为第六回把极小曲面与复分析连通埋下伏笔。
+
+\section{面积的一阶变分与中曲率的几何意义}
+
+\begin{coursemotivation}
+中曲率 $H=k_1+k_2$ 乍看只是两个主曲率的和，为什么它在物理与几何分析中享有与 Gauss 曲率比肩的崇高地位？从经典的\textbf{最速降线问题}看变分法：重力下小珠从高处滑到低处，比较的不是几个实数，而是\emph{一整族可选轨道}的用时；曲面上的对应问题则是——给定边界，轻轻扰动一整张曲面，它的面积最先如何增减？
+\end{coursemotivation}
+
+在正则参数片 $r:D\to\R^3$ 内，任取一个光滑紧支撑速度函数 $\eta\in C_c^\infty(D)$，并取包含 $\operatorname{supp}\eta$ 且闭包紧含于 $D$ 的子区域 $\Omega$。令曲面沿单位法向 $n$ 作单参数\textbf{法向变分}：
+\[
+  r^s(u,v)=r(u,v)+s\eta(u,v)\,n(u,v),\qquad A(s)=\iint_\Omega |r^s_u\times r^s_v|\,du\,dv.
+\]
+紧支撑条件保证了变分在边界 $\partial\Omega$ 附近完全固定；在紧支撑集上 $|r_u\times r_v|$ 有正下界，故 $|s|$ 充分小时 $r^s$ 仍正则，可在积分号下求导。
+
+\begin{courseboard}
+\begin{theorem}[面积的一阶变分公式]\label{thm:first-var-area}
+对上述任意光滑紧支撑法向变分 $r^s=r+s\eta n$，面积函数 $A(s)$ 在 $s=0$ 处的一阶导数为
+\begin{equation}\label{eq:first-var-area}
+  A'(0)=\int_\Sigma \eta H\,dA.
+\end{equation}
+特别地，曲面对一切紧支撑法向变分均为面积临界点（$A'(0)=0$），当且仅当中曲率恒为零：$H\equiv 0$（称此类曲面为\textbf{极小曲面}）。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+记 $Z(s)=r^s_u\times r^s_v$，暂取 $n=Z(0)/|Z(0)|$。对同一个变分，换用 $\tilde n=-n$ 时法向速度写成 $\tilde\eta=-\eta$，且 $\tilde H=-H$，故乘积 $\tilde\eta\tilde H=\eta H$ 与面积导数都保持不变。对向量模长求导时，对 $|Z(s)|^2=\langle Z(s),Z(s)\rangle$ 求导得 $2|Z|\frac{d}{ds}|Z|=2\langle Z,Z'\rangle$，因正则性保证 $|Z(0)|>0$，两边除以 $2|Z(0)|$ 即得
+\[
+  \left.\frac{d}{ds}|Z(s)|\right|_{s=0}=\langle n,\,Z'(0)\rangle.
+\]
+接下来对 $r^s_u=r_u+s(\eta_u n+\eta n_u)$ 与 $r^s_v=r_v+s(\eta_v n+\eta n_v)$ 的叉积在 $s=0$ 处求导：
+\[
+  Z'(0)=\underbrace{\eta_u(n\times r_v)+\eta_v(r_u\times n)}_{\perp\,n}
+  +\eta\,(n_u\times r_v+r_u\times n_v).
+\]
+由叉积正交性，前两项均垂直于 $n$，与 $n$ 点乘后彻底消失。再把 Weingarten 算子 $dn$ 按坐标基展开为 $n_u=a_{11}r_u+a_{21}r_v$、$n_v=a_{12}r_u+a_{22}r_v$，代入后两项，因 $r_v\times r_v=r_u\times r_u=0$，非对角项 $a_{21},a_{12}$ 同样消失，奇迹般地只留下对角项之和：
+\[
+  n_u\times r_v+r_u\times n_v=(a_{11}+a_{22})(r_u\times r_v)=\tr(dn)\,Z(0)=H\,|Z(0)|\,n.
+\]
+与 $n$ 取内积得 $\langle n,Z'(0)\rangle=\eta H\,|r_u\times r_v|$，在 $\Omega$ 上积分即证 $A'(0)=\int_\Sigma \eta H\,dA$。（对一般正则曲面上的紧支撑变分，借助有限开覆盖与单位分解将 $\eta$ 拆为支撑落在单张坐标片上的光滑函数之和，由一阶变分的线性性立刻归结为上述单图计算。）
+
+最后用变分法基本引理证极小曲面判据：若某点 $p$ 处 $H(p)>0$，由连续性在 $p$ 的小邻域上 $H>0$，取支撑落在该邻域内的非负非零光滑函数 $\eta$，立得 $A'(0)>0$，矛盾；$H(p)<0$ 同理。故 $A'(0)=0$ 对一切 $\eta$ 成立等价于 $H\equiv 0$。
+\end{proof}
+
+这一公式的几何直觉清晰得令人赞叹：一小块矩形面积等于两个主方向边长之积；沿法向以单位速度外推距离 $s$ 时，两条边长分别按 $(1+sk_1)$ 与 $(1+sk_2)$ 伸缩，面积按 $(1+sk_1)(1+sk_2)=1+s(k_1+k_2)+s^2k_1k_2$ 变化——一阶线性变化率恰好就是两个主曲率之和 $H=k_1+k_2$。拿半径 $R$ 的外法向球面作个一秒校验：取 $\eta\equiv 1$，$A(s)=4\pi(R+s)^2$ 给出 $A'(0)=8\pi R$，而 $\int_{S^2(R)} (2/R)\,dA=(2/R)\cdot 4\pi R^2=8\pi R$，符号与系数严丝合缝。
+
+与之形成鲜明对比的是 Gauss 曲率 $K$ 的面积意义：将 Gauss 映射 $\nu$ 作用在一小块曲面片 $U$ 上，算子 $dn$ 的两个主伸缩率相乘，决定了它在单位球面上的\emph{有向面积伸缩比}恰好是 $K$（不计定向时面积比值为 $|K|$）。请注意区分：$\int \eta H\,dA$ 比较的是原曲面沿法向微移后的面积变化，而 $|K|$ 比较的是原曲面与它在球面上 Gauss 像的面积之比。
+
+\paragraph{肥皂膜、肥皂泡与常中曲率刚性定理。}
+把一只铁丝圈浸入肥皂水再提起来，忽略重力与空气压差时，均匀表面张力使肥皂膜自发追求面积极小——寻找以给定空间闭曲线为边界的面积最小曲面，就是著名的 \textbf{Plateau 问题}，而 $H\equiv 0$ 正是它的一阶 Euler--Lagrange 方程（当然，一阶驻值尚不足以保证全局最小，第六回将专门讨论极小曲面的稳定性与面积极小性）。这还引出另一个问题：为何极小曲面能和\textbf{复变函数}深度结缘？从第三基本形式恒等式 \eqref{eq:third-form} 已经能窥见端倪：当 $H\equiv 0$ 时，立得 $\III=-K\I$；在 $K<0$ 的点，Gauss 映射 $\nu:\Sigma\to S^2$ 把切向长度统一乘以 $\sqrt{-K}$，竟然自动是一个\textbf{保角映射}！
+
+那么吹出来的闭合\textbf{肥皂泡}为什么总是圆球形？因为泡内封着固定体积的空气，表面张力要在\emph{固定包围体积 $V$} 的约束下极小化表面积 $A$。一小块面积 $dA$ 沿外法向平移 $s\eta$ 扫过的一阶有向体积为 $s\eta\,dA$，故体积一阶变分为 $V'(0)=\int_\Sigma \eta\,dA$。对一切满足一阶保体积条件 $\int_\Sigma \eta\,dA=0$ 的变分速度 $\eta$，面积取驻值要求 $\int_\Sigma \eta H\,dA=0$。在紧致闭曲面上取 $\eta=H-\overline H$（$\overline H$ 为 $H$ 的平均值），立得 $\int_\Sigma (H-\overline H)^2\,dA=0$，因此肥皂泡必然满足\textbf{常中曲率方程} $H\equiv\text{const}$。
+
+反过来，三维空间中的闭合常中曲率（CMC）曲面是否一定是标准圆球？以下三条整体定理可作对照，以凸显每一个几何与拓扑假设的千钧分量：
+\begin{itemize}
+  \item \textbf{Alexandrov 定理（1956）：} 任何连通、紧致、无边界且\textbf{嵌入} $\R^3$ 的常中曲率光滑曲面必是圆球。其中的\textbf{移动平面法}如下：选定任意方向，将一张垂直于该方向的平面从无穷远缓缓推向曲面，不断把已扫过的一侧反射到另一侧，直至反射面与曲面另一侧发生首次接触；利用常中曲率方程的椭圆最大值原理，证明曲面关于该平面完全对称！既然沿一切方向都有对称面，曲面只能是圆球。
+  \item \textbf{Wente 环面（1984）：} 如果把“嵌入”放宽为允许自交的\textbf{浸入}，结论立刻打破——Wente 构造出浸入 $\R^3$ 中的紧致常中曲率环面！
+  \item \textbf{Hopf 定理（1951）：} 但若虽仅要求浸入，却额外限定曲面的拓扑类型为\textbf{球面}（亏格为零），则常中曲率浸入球面仍必定是标准圆球（其证明用到了与复分析全纯二次微分相关的 Hopf 微分）。
+\end{itemize}
+
+\section{接触抛物面、Dupin 指标与旋转环面}
+
+现在把目光拉回曲面的一点 $p$ 附近：主曲率的正负号究竟如何塑造曲面在切平面附近的真实模样？
+
+将点 $p$ 移至原点，取该点处的一对正交单位主方向作 $x,y$ 轴，单位法向 $n(p)$ 作 $z$ 轴。由于切平面投影在 $p$ 处微分为恒等同构，曲面在 $p$ 附近可光滑表为高度图 $z=f(x,y)$，满足 $f(0,0)=0$ 与 $df(0,0)=0$。直接计算图面二阶导数可知高度函数在原点的 Hessian 矩阵恰为 $B_p$（记 $\mu_i=-k_i$），由此立得二阶 Taylor 展开：
+\begin{equation}\label{eq:osculating-parab}
+  z=f(x,y)=\tfrac12(\mu_1 x^2+\mu_2 y^2)+o(x^2+y^2)
+  =-\tfrac12(k_1 x^2+k_2 y^2)+o(x^2+y^2).
+\end{equation}
+从一般参数展开 $r(u,v)$ 出发，细致辨析了参数坐标 $(u,v)$ 与切平面直角坐标 $(x,y)$ 在余项阶数上的微妙差别：选取参数原点在 $p$，并线性变换参数使 $r_u(0),r_v(0)$ 在 $p$ 点恰为正交单位主向量。记 $\rho^2=u^2+v^2$，向量 Taylor 展开给出
+\[
+  r(u,v)-r(0)=u r_u+v r_v+\tfrac12(u^2 r_{uu}+2uv r_{uv}+v^2 r_{vv})+o(\rho^2).
+\]
+投影到 $x,y$ 两切轴上时，由于 $r_{uu},r_{uv},r_{vv}$ 往往带有非零切向分量，只能得到 $x=u+O(\rho^2)$、$y=v+O(\rho^2)$（保留大 $O$）；而投影到法轴 $n(p)$ 时一次项消失且 $B(r_u,r_v)=0$，故高度为 $z=\frac12(\mu_1 u^2+\mu_2 v^2)+o(\rho^2)$（保留小 $o$）。把 $(u,v)$ 替换回 $(x,y)$ 时，因为 $x^2-u^2=(x-u)(x+u)=O(\rho^3)=o(\rho^2)$，$y^2-v^2$ 同理，且 $(x^2+y^2)/\rho^2\to 1$，替换后小 $o$ 余项毫发无损！如果 $p$ 是脐点，附近未必能光滑选出主方向坐标，公式 \eqref{eq:osculating-parab} 还成立吗？当然成立！上面的推导只在\emph{单点 $p$} 处选轴，脐点处 $B_p=\mu\I_p$ 对任意正交单位切轴都成立，展开式恒为 $\frac12\mu(x^2+y^2)+o(x^2+y^2)$。
+
+\paragraph{接触抛物面与 Dupin 指标。}
+去掉高阶余项得到的二次曲面 $z=\frac12 B_p((x,y),(x,y))=\frac12(\mu_1 x^2+\mu_2 y^2)$ 称为曲面在 $p$ 处的\textbf{接触抛物面}。用一对靠近切平面的水平截平面 $z=\pm\varepsilon$（$\varepsilon>0$）去截它，再把截线按尺度 $(x,y)=\sqrt{2\varepsilon}\,X$ 放大，就得到切平面上刻画局部形状的 \textbf{Dupin 指标}：
+\[
+  B_p(X,X)=\mu_1 x^2+\mu_2 y^2=\pm 1.
+\]
+（右端须取 $\pm 1$——这两个符号在双曲点不可或缺，因为曲面同时穿过切平面的上下两侧，$z=+\varepsilon$ 与 $z=-\varepsilon$ 截出的各是一对双曲线分支！）按 Gauss 曲率 $K=\mu_1\mu_2=k_1k_2$ 的符号，曲面上的点分为四类：
+\begin{itemize}
+  \item \textbf{椭圆点（$K>0$）：} $\mu_1,\mu_2$ 同号，Dupin 指标为椭圆，接触抛物面是椭圆抛物面，曲面局部完全落在切平面的同一侧；
+  \item \textbf{双曲点（$K<0$）：} $\mu_1,\mu_2$ 异号，Dupin 指标为一对共轭双曲线，接触抛物面呈马鞍状，切平面切穿曲面，双曲线的两条渐近线方向（$B_p(X,X)=0$，即法曲率为零的方向）称为\textbf{渐近方向}；
+  \item \textbf{抛物点（$K=0$ 且仅一根为零）：} 非空 Dupin 指标退化为两条平行直线，接触抛物面为抛物柱面；
+  \item \textbf{平点（$\mu_1=\mu_2=0$）：} 二阶项全零，须看三阶及以上展开才能辨别形状（如猴鞍面 $z=x^3-3xy^2$）。
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[scale=.82,>=Stealth]
+\begin{scope}[xshift=-4.4cm]
+\draw[->,gray](-1.45,0)--(1.55,0);\draw[->,gray](0,-1.0)--(0,1.1);
+\draw[thick,accentblue] (0,0) ellipse (1.05 and .62);
+\node[font=\small] at (0,-1.4){椭圆点（$K>0$）};
+\end{scope}
+\begin{scope}
+\draw[->,gray](-1.5,0)--(1.55,0);\draw[->,gray](0,-1)--(0,1.1);
+\draw[dashed,qabar](-1.42,-.85)--(1.42,.85);\draw[dashed,qabar](-1.42,.85)--(1.42,-.85);
+\draw[thick,accentblue,domain=-1:1,samples=40] plot ({.60*cosh(\x)},{.36*sinh(\x)});
+\draw[thick,accentblue,domain=-1:1,samples=40] plot ({-.60*cosh(\x)},{.36*sinh(\x)});
+\draw[thick,accentblue,domain=-1:1,samples=40] plot ({.60*sinh(\x)},{.36*cosh(\x)});
+\draw[thick,accentblue,domain=-1:1,samples=40] plot ({.60*sinh(\x)},{-.36*cosh(\x)});
+\node[font=\small] at (0,-1.4){双曲点（$K<0$）};
+\end{scope}
+\begin{scope}[xshift=4.4cm]
+\draw[->,gray](-1.45,0)--(1.55,0);\draw[->,gray](0,-1)--(0,1.1);
+\draw[thick,accentblue](-.68,-.85)--(-.68,.85);\draw[thick,accentblue](.68,-.85)--(.68,.85);
+\node[font=\small] at (0,-1.4){抛物点（$K=0$）};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+这样研究一点处的局部二阶形状能走多远？即使在研究整张曲面随平均曲率流等全局方程演化时，一旦光滑演化在某处形成奇点而中止，几何分析家也必须立刻放大该点附近，通过局部切近似与标准模型辨清奇点的形状，才能决定演化能否穿过奇点继续前进。接触抛物面正是“以局部模型理解整体形态”的第一块基石。
+
+\begin{example}[在一张旋转环面上同时看见三类点，以及薄管的中曲率]
+考虑大半径 $a$、管半径 $r$（$a>r>0$）的旋转环面
+\[
+  X(u,v)=\bigl((a+r\cos u)\cos v,\,(a+r\cos u)\sin v,\,r\sin u\bigr).
+\]
+我们在第三回已算得 $E=r^2,F=0,G=(a+r\cos u)^2$。取外向单位法向量 $n(u,v)=(\cos u\cos v,\cos u\sin v,\sin u)$，直接对 $n$ 求偏导惊喜地发现 $X_u,X_v$ 已经是主方向：
+\[
+  n_u=\frac{1}{r}X_u,\qquad n_v=\frac{\cos u}{a+r\cos u}X_v.
+\]
+因此两个主曲率一眼读出：$k_1=\dfrac{1}{r}$、$k_2=\dfrac{\cos u}{a+r\cos u}$，从而 Gauss 曲率为
+\[
+  K(u,v)=k_1k_2=\frac{\cos u}{r(a+r\cos u)}.
+\]
+一张轮胎面上完美集齐了三类点：远轴的外半圈（$\cos u>0$）全是椭圆点（$K>0$），拿一块平板抵住轮胎外侧，轮胎局部完全留在平板一侧；靠轴的内半圈（$\cos u<0$）全是双曲点（$K<0$），切平面会像切马鞍一样穿透轮胎；上下两道顶底圆周（$\cos u=0$）则是抛物点（$K=0$），水平木板恰能同时托住整条圆周！
+
+\begin{center}
+\begin{tikzpicture}[scale=.83,>=Stealth]
+\draw[->](-.18,0)--(5.15,0) node[right]{$x$};
+\draw[->](0,-1.55)--(0,1.75) node[left]{$z$};
+\draw[dashed] (2.5,-1.22)--(2.5,1.22);
+\draw[thick,accentblue] (2.5,0) circle (1.17);
+\fill (2.5,1.17) circle(1.8pt) node[above]{$K=0$（顶圈）};
+\fill (2.5,-1.17) circle(1.8pt) node[below]{$K=0$（底圈）};
+\node at (1.65,.33){$K<0$}; \node at (3.35,.33){$K>0$};
+\node[below] at (2.5,0){$a$};
+\end{tikzpicture}
+\end{center}
+
+\textbf{计算（薄轮胎的中曲率）：} 算出 $K$ 后，我们再求中曲率 $H$ 并考察管径 $r\downarrow 0$ 时的极限行为。将两主曲率相加得
+\[
+  H(u,v)=\frac{1}{r}+\frac{\cos u}{a+r\cos u}=\frac{a+2r\cos u}{r(a+r\cos u)}.
+\]
+有趣的分岔立刻出现：只要 $a>2r$（较细的轮胎），分子 $a+2r\cos u\ge a-2r>0$，于是\textbf{整张环面处处 $H>0$}——尽管内侧处处有 $K<0$，但小圆正弯曲的强劲程度完全压过了内侧绕轴方向的负弯曲！当 $a=2r$ 时内赤道处 $H=0$；当 $r<a<2r$（胖轮胎）时内赤道附近才出现 $H<0$。固定 $a$ 而令管径 $r\downarrow 0$ 时，$1/r\to+\infty$ 而第二项一致有界，整张细管的中曲率一致趋于 $+\infty$。
+\end{example}
+
+\begin{classroomqa}[怎样从截线认出主曲率？为什么 $K>0$ 必导致曲面局部凸出？]
+给一点、法向和两个切方向，怎么直接看出两个特征值？过点 $p$ 与法向 $n$ 沿任意切方向作法截面，读出的只是该方向的法曲率；只有当两个切方向恰好取在\emph{主方向}上时，这两条截线读出的才是最大、最小两个极值（如环面外赤道沿小圆与大圆的两条截线给出 $k_1=1/r,k_2=1/(a+r)$）。
+
+代数上只知道 $K>0$（即 Hessian 行列式为正），为什么几何上曲面就一定严格凸向切平面一侧，不会因为高阶余项 $o(x^2+y^2)$ 穿到另一侧去？将曲面写成高度图 $z=f(x,y)$，考察定号二次型：当 $K(p)>0$ 时，$D^2 f(0)$ 的两个特征值 $\mu_1,\mu_2$ 同号。不妨设 $0<m=\min(\mu_1,\mu_2)$（两根皆负时完全对称），则二次主部满足 $\frac12(\mu_1 x^2+\mu_2 y^2)\ge \frac{m}{2}(x^2+y^2)$。按小 $o$ 定义，存在小半径 $\delta>0$，使当 $0<x^2+y^2<\delta^2$ 时余项满足 $|R(x,y)|\le\frac{m}{4}(x^2+y^2)$。两项相加即得
+\[
+  f(x,y)\ge \frac{m}{4}(x^2+y^2)>0\qquad (0<x^2+y^2<\delta^2).
+\]
+因此除切点 $p$ 本身外，整个小邻域严格停留在切平面的同一侧！行列式 $K>0$ 保证了同号，至于究竟朝法向哪一侧凸出，则由两主曲率共同的正负号决定。
+\end{classroomqa}
+
+\begin{supplement}[精选例题：双曲抛物面在非原点处的主曲率、主方向与渐近方向]
+初学者在练习本上经常只会算“坐标恰好正交（$F=0$）”或“恰好在原点处梯度为零”的简单情形；一旦遇到一般点处 $F\ne 0$，常常在求 $[dn]=g^{-1}h$ 与正交主方向时手忙脚乱。下面以最经典的马鞍面 $z=xy$ 为例，同时展示原点与一般非原点 $(1,1,1)$ 处的完整实战计算！
+
+\textbf{题目：} 考虑双曲抛物面 $\Sigma:r(x,y)=(x,y,xy)$，取向上单位法向 $n$。\\
+（1）求任意点 $(x,y)$ 处的 $g,h,K,H$；\\
+（2）分别求原点 $p_0=(0,0,0)$ 以及非原点 $p_1=(1,1,1)$ 处的主曲率 $k_1,k_2$、主方向与渐近方向，并检验主方向确实关于第一基本形式 $g$ 正交。
+
+\emph{思路与解答：} （1）求偏导：$r_x=(1,0,y)$、$r_y=(0,1,x)$，叉积 $r_x\times r_y=(-y,-x,1)$，记 $w=\sqrt{1+x^2+y^2}$，向上单位法向为 $n=\frac{1}{w}(-y,-x,1)$。立得第一基本形式矩阵：
+\[
+  g=\begin{pmatrix}1+y^2 & xy\\ xy & 1+x^2\end{pmatrix},\qquad \det g=1+x^2+y^2=w^2.
+\]
+再算二阶导：$r_{xx}=0,r_{xy}=(0,0,1),r_{yy}=0$。由 $h_{ij}=-\langle r_{ij},n\rangle$ 得 $h_{11}=h_{22}=0$、$h_{12}=-1/w$，即
+\[
+  h=\frac{1}{w}\begin{pmatrix}0 & -1\\ -1 & 0\end{pmatrix},\qquad \det h=-\frac{1}{w^2}.
+\]
+逆矩阵为 $g^{-1}=\frac{1}{w^2}\begin{pmatrix}1+x^2 & -xy\\ -xy & 1+y^2\end{pmatrix}$，于是 Weingarten 算子矩阵为
+\[
+  [dn]=g^{-1}h=\frac{1}{w^3}\begin{pmatrix}xy & -(1+x^2)\\ -(1+y^2) & xy\end{pmatrix}.
+\]
+令 $A=[dn]$。在一般坐标基下，自伴性写成 $A^{\mathsf T}g=gA=h$。由上式，普通矩阵 $A$ 恰在 $x^2=y^2$ 时对称，下文的 $(1,1)$ 就在这两条直线上。直接取行列式与迹，立得全域曲率公式：
+\[
+  K=\frac{\det h}{\det g}=-\frac{1}{(1+x^2+y^2)^2}<0,\qquad H=\tr(g^{-1}h)=\frac{2xy}{(1+x^2+y^2)^{3/2}}.
+\]
+（2）\textbf{在原点 $p_0=(0,0,0)$：} $w=1$，$g=I$，$[dn]=\left(\begin{smallmatrix}0&-1\\-1&0\end{smallmatrix}\right)$。主曲率为 $k_1=1,k_2=-1$（$H=0,K=-1$），主方向对应坐标分量 $(1,-1)$ 与 $(1,1)$，即 $r_x-r_y=(1,-1,0)$ 与 $r_x+r_y=(1,1,0)$。渐近方向满足 $h(X,X)=-\frac{2ab}{w}=0$，即 $ab=0$，恰好是两条坐标直母线方向 $r_x$ 与 $r_y$。
+
+\textbf{在非原点 $p_1=(1,1,1)$：} 此时 $w=\sqrt 3$，
+\[
+  g=\begin{pmatrix}2 & 1\\ 1 & 2\end{pmatrix},\qquad
+  h=-\frac{1}{\sqrt 3}\begin{pmatrix}0 & 1\\ 1 & 0\end{pmatrix},\qquad
+  [dn]=\frac{1}{3\sqrt 3}\begin{pmatrix}1 & -2\\ -2 & 1\end{pmatrix}.
+\]
+求 $[dn]$ 的特征值：$\tr[dn]=\frac{2}{3\sqrt 3}$、$\det[dn]=-\frac{1}{9}$，解得特征值（主曲率）为
+\[
+  k_1=\frac{1+2}{3\sqrt 3}=\frac{1}{\sqrt 3},\qquad k_2=\frac{1-2}{3\sqrt 3}=-\frac{1}{3\sqrt 3}.
+\]
+求对应的特征向量（坐标列向量 $(a,b)^{\mathsf T}$）：
+\begin{itemize}
+  \item $k_1=\frac{1}{\sqrt 3}$ 时，$\left(\begin{smallmatrix}-2&-2\\-2&-2\end{smallmatrix}\right)\binom{a}{b}=0\implies (a,b)=(1,-1)$，主方向为 $v_1=r_x-r_y=(1,-1,0)$；
+  \item $k_2=-\frac{1}{3\sqrt 3}$ 时，$\left(\begin{smallmatrix}2&-2\\-2&2\end{smallmatrix}\right)\binom{a}{b}=0\implies (a,b)=(1,1)$，主方向为 $v_2=r_x+r_y=(1,1,2)$。
+\end{itemize}
+来检验两者关于第一基本形式 $g$ 的正交性：
+\[
+  \I(v_1,v_2)=\begin{pmatrix}1 & -1\end{pmatrix}\begin{pmatrix}2 & 1\\ 1 & 2\end{pmatrix}\binom{1}{1}=0
+\]
+（在 $\R^3$ 中 $(1,-1,0)\cdot(1,1,2)=0$ 同样一目了然）！而渐近方向依然由 $h(X,X)=-\frac{2ab}{\sqrt 3}=0$ 决定，故在每一点处渐近方向都是 $r_x=(1,0,y)$ 与 $r_y=(0,1,x)$（因为这两族坐标线本身就是双曲抛物面的两族直母线，沿直线法向加速度自然处处为零）！这道题完整示范了在 $F\ne 0$ 时使用 $[dn]=g^{-1}h$ 的规范流程：绝不要把 $h$ 的普通特征向量误当作主方向，必须求 $g^{-1}h$ 的特征向量！
+\end{supplement}
+
+Gauss 曲率与中曲率的几何与变分意义至此纤毫毕现。下一回，我们将把这套曲率公式落到旋转面与高度图面上实战演算，反求常负曲率伪球面，并大步跨入极小曲面的全纯复表示与 Bernstein 刚性世界。
+
+\begin{furtherreading}
+陈维桓《微分几何》（第 2 版，2017）§§4.1--4.3（第 132、141、151 页起）将第二基本形式、法曲率与 Weingarten 映射联系起来。do Carmo，\emph{Differential Geometry of Curves and Surfaces}（第 2 版，2016），§3-2（第 137 页起）的定义 6 在第 148 页。该书取 $-dN$ 的特征值为主曲率，故固定与这里相同的法向时，其平均曲率为这里 $H$ 的 $-1/2$ 倍。
+
+陈维桓《微分几何》（第 2 版，2017）§§4.3--4.5（第 151、159、168 页起）讨论主曲率、方向计算与 Dupin 标形。do Carmo，\emph{Differential Geometry of Curves and Surfaces}（第 2 版，2016），§3-3（第 155 页起）将 Gauss 映射写成局部坐标公式，适合与本章的矩阵计算对照。关于常中曲率曲面的嵌入假设与浸入环面，见 Lan-Hsuan Huang，\emph{On the Center of Mass and Constant Mean Curvature Surfaces of Asymptotically Flat Initial Data Sets}，§2 定理 2.4 及其后注记（第 8 页），§3.1 回顾一阶变分。
+\end{furtherreading}
+
+\fi
+
+\BookReview{
+\ReviewSection{法截线、第二基本形式与全脐点分类}
+沿曲面上任意单位速曲线 $c(s)$ 求二阶导并与单位法向 $n$ 内积，含 $(u^i)''$ 的切向项消失，仅留法向加速度 $B(c',c')=\sum b_{ij}(u^i)'(u^j)'$（其中 $b_{ij}=\langle r_{ij},n\rangle=-\langle r_i,n_j\rangle$，系数记为 $L,M,N$）。
+\begin{courserecap}[法曲率与两个基本形式]
+对非零切向量 $X$，法曲率为 $k_n(X)=B(X,X)/\I(X,X)$（由 Meusnier 定理，过同一点沿方向 $X$ 的任意曲线满足 $\kappa\cos\theta=k_n(X)$）。
+\end{courserecap}
+平面有 $B=0$；外法向单位球有 $B=-\I$；可展直纹面因 $r_{vv}=0$ 及 $(a',\ell,\ell')=0$ 有 $N=M=0$。若连通光滑曲面处处为脐点（$B=\lambda\I$），则 $n_i=-\lambda r_i$，交换混合偏导迫使 $\lambda$ 为常数：$\lambda=0$ 推出常法向（平面片），$\lambda\ne 0$ 推出 $c=r+n/\lambda$ 为常球心（球面片）。
+
+\ReviewSection{Gauss 映射、Weingarten 算子与 Euler 公式}
+将各点单位法向平移到原点即得 Gauss 映射 $\nu:\Sigma\to S^2$。因 $T_p\Sigma$ 与 $T_{n(p)}S^2$ 均为 $n(p)^\perp$，微分 $dn_p$ 是 $T_p\Sigma$ 上关于 $\I_p$ 的自伴算子（自伴性来自 $r_{uv}=r_{vu}$），列向量矩阵为 $[dn]=-g^{-1}b$、$[W]=[-dn]=g^{-1}b$。在 $\I$-标准正交特征基 $\{e_1,e_2\}$（主方向）下，任意方向法曲率满足 Euler 公式 $k_n(X)=\mu_1\cos^2\theta+\mu_2\sin^2\theta$（角 $\theta$ 按 $\I$ 测量）。自本回后半起统一记 $h=-B$、$k_i=-\mu_i$ 为 $dn$ 特征值、$H=\tr(dn)=k_1+k_2$、$K=\det(dn)=k_1k_2$，用外法向单位球 $H=2,K=1$ 可随时检验符号。
+
+\ReviewSection{两种曲率、主方向坐标与第三基本形式}
+\begin{courserecap}[同一算子的行列式与迹]
+以 $h_{ij}=\langle n_i,r_j\rangle=-b_{ij}$ 为准，$dn$ 的两个主曲率 $k_1,k_2$ 给出
+\[
+  K=k_1k_2=\det(dn)=\frac{\det h}{\det g},\qquad
+  H=k_1+k_2=\tr(dn)=\sum g^{ij}h_{ij}.
+\]
+\end{courserecap}
+用 $L,M,N$ 表示时 $K=(LN-M^2)/(EG-F^2)$、$H=-(LG+EN-2MF)/(EG-F^2)$；两主曲率满足 $k_{1,2}=\frac12(H\pm\sqrt{H^2-4K})$。在非脐点附近借光滑谱投影 $P_1=(dn-k_2\Id)/(k_1-k_2)$ 可构造主方向坐标，使 $\I=E\,du^2+G\,dv^2$ 与 $h=k_1E\,du^2+k_2G\,dv^2$ 同时对角化。第三基本形式 $\III(X,Y)=\langle dn(X),dn(Y)\rangle$ 由 Cayley--Hamilton 定理恒满足 $\III=Hh-K\I$（由此立见极小曲面 $H=0$ 的 Gauss 映射在 $K<0$ 处保角）。
+
+\ReviewSection{面积一阶变分与局部二阶形状}
+对光滑紧支撑法向变分 $r^s=r+s\eta n$，对 $Z(s)=r^s_u\times r^s_v$ 求导并与 $n$ 内积，导数项与非对角项相消，得 $A'(0)=\int_\Sigma \eta H\,dA$。故面积驻值等价于极小曲面方程 $H\equiv 0$；保体积驻值（肥皂泡）给出常中曲率 $H\equiv\text{const}$（紧致无边嵌入 $\R^3$ 时由 Alexandrov 定理必为圆球，浸入则有 Wente 环面反例，拓扑球面浸入由 Hopf 定理仍为圆球）。
+
+在一点取主方向为 $x,y$ 轴、$n(p)$ 为 $z$ 轴，高度展开为 $z=-\frac12(k_1x^2+k_2y^2)+o(x^2+y^2)$，缩放截面 $z=\pm\varepsilon$ 得 Dupin 指标 $B_p(X,X)=\pm 1$：$K>0$ 椭圆点（局部严格凸在切平面一侧）、$K<0$ 双曲点（共轭双曲线，零方向为渐近方向）、$K=0$ 抛物点（平行直线）或平点。大半径 $a$、管半径 $r$（$a>r>0$）的旋转环面有 $K=\frac{\cos u}{r(a+r\cos u)}$（外正、内负、顶底圈零）及外法向 $H=\frac{a+2r\cos u}{r(a+r\cos u)}$（当 $a>2r$ 时全环面 $H>0$）。
+}

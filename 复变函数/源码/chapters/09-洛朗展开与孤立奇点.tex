@@ -1,0 +1,358 @@
+\chapter{展圆环洛朗析主部\quad 探本性奇点密全空}\label{ch:10}
+
+\ifreviewonly\else
+
+\begin{coursemotivation}
+且说上回既已明晰圆盘双曲度量与对称变换，本回转而探查全纯函数在孤立奇点处的风云变幻。实分析研究连续函数必辨间断点；在复分析中，全纯函数性质固然刚强，但哪怕只把圆盘中心的一个点 $a$ 挖掉，函数在去心圆盘 $0<|z-a|<R$ 上处处全纯，原本的 Taylor 展开也可能瞬间失效（最简单的例子是 $1/(z-a)$）。这些坏点称作\textbf{孤立奇点}。怎样辨认一个“假奇点”（可以平滑补回）、一个“温和的极点”（乘有限次幂即可消除），以及一个“本质上无法消除的本性奇点”？本回沿着两条殊途同归的道路推进：先借 Riemann 判据与 Morera 定理从函数自身的行为刻画可去奇点与极点；再把柯西积分公式搬到圆环上，导出同时包含正负次幂的 \textbf{Laurent 展开}。两条路最终汇合成同一套精准分类，不仅催生了描绘本性奇点狂野行为的 \textbf{Casorati--Weierstrass 定理}（及大 Picard 视野），还能原封不动地搬到无穷远点，一举确定整个复平面的自同构群 $\Aut(\C)$。
+\end{coursemotivation}
+
+\section{可去奇点与 Morera 定理}
+
+设 $f$ 在去心圆盘 $B_0(a,R)=\{z:0<|z-a|<R\}$ 上全纯，称 $a$ 为 $f$ 的\textbf{孤立奇点}（isolated singularity）。若存在整个圆盘 $B(a,R)$ 上的全纯函数 $\tilde f$ 满足 $\tilde f|_{B_0(a,R)}=f$，则称 $a$ 为\textbf{可去奇点}（removable singularity）。
+
+什么时候一个被挖掉的点能够“毫发无损地补回来”？答案出人意料地宽松——甚至不必预先知道 $f(z)$ 在 $a$ 附近有极限，只要它增长得比 $1/|z-a|$ 慢就行！
+
+\begin{courseboard}
+\begin{theorem}[Riemann 可去奇点判据]
+设 $a$ 为 $f$ 的孤立奇点。则 $a$ 可去，当且仅当
+\[
+  \lim_{z\to a}(z-a)f(z)=0.
+\]
+特别地，若 $f$ 在 $a$ 的某个去心邻域内有界，则 $a$ 必为可去奇点。
+\end{theorem}
+\end{courseboard}
+
+必要性显而易见（解析延拓在 $a$ 连续故局部有界）。为证明充分性，先构造辅助函数
+\[
+  g(z)=\begin{cases}
+    (z-a)f(z), & 0<|z-a|<R,\\
+    0, & z=a.
+  \end{cases}
+\]
+由条件知 $g$ 在整个圆盘 $B(a,R)$ 上\emph{连续}，且在去心圆盘 $B_0(a,R)$ 上全纯。只要证明\textbf{$g$ 在中心 $a$ 处也全纯}，就能从 $g(a)=0$ 提出一个零因子 $g(z)=(z-a)h(z)$，其中 $h$ 在 $B(a,R)$ 全纯且在 $B_0(a,R)$ 上恰等于 $f$。
+
+怎样证明一个“处处连续、仅差一点不知是否复可微”的函数其实处处全纯？这就自然引出了柯西积分定理的绝佳逆定理——\textbf{Morera 定理}。
+
+\begin{theorem}[Morera 定理]
+设 $f$ 在开集 $G\subseteq\C$ 上连续。若对每个连同内部完全包含于 $G$ 的闭三角形 $T$，均有 $\int_{\partial T}f(z)\,dz=0$，则 $f$ 在 $G$ 上全纯。
+\end{theorem}
+
+\begin{proof}
+全纯性是局部性质，只需证 $f$ 在 $G$ 内任意小圆盘 $B(p,r)\subseteq G$ 上全纯。利用圆盘的凸性，对任意 $s\in B(p,r)$ 定义沿直线段的积分
+\[
+  F(s)=\int_{[p,s]}f(w)\,dw.
+\]
+任取 $z_0\in B(p,r)$ 及邻近点 $s\in B(p,r)$，三点 $p,z_0,s$ 构成的闭三角形完全落于凸圆盘 $B(p,r)\subseteq G$ 内，由假设其边界积分为零，故
+\[
+  F(s)-F(z_0)=\int_{[z_0,s]}f(w)\,dw.
+\]
+减去常数 $f(z_0)$ 沿同一线段的积分 $f(z_0)(s-z_0)=\int_{[z_0,s]}f(z_0)\,dw$，由 $ML$ 估计得
+\begin{align*}
+  \left|\frac{F(s)-F(z_0)}{s-z_0}-f(z_0)\right|
+  &=\left|\frac{1}{s-z_0}\int_{[z_0,s]}\bigl(f(w)-f(z_0)\bigr)\,dw\right|\\
+  &\le\sup_{w\in[z_0,s]}|f(w)-f(z_0)|\longrightarrow 0\qquad(s\to z_0).
+\end{align*}
+因此 $F$ 在 $B(p,r)$ 上全纯且 $F'=f$。由第\ref{ch:07}回，全纯函数的导数依然全纯，故 $f$ 全纯！
+\end{proof}
+
+\begin{proof}[用 Morera 定理完成 Riemann 可去奇点判据的证明]
+欲证前述 $g$ 在 $B(a,R)$ 全纯，由 Morera 定理只需检验对每个含于 $B(a,R)$ 的闭三角形 $T$ 皆有 $\int_{\partial T}g\,dz=0$。若 $a\notin T$，由柯西积分定理直接为零；若 $a\in T$，分三种位置处理（如下图所示）：
+\begin{enumerate}
+  \item \textbf{$a$ 是 $T$ 的一个顶点：} 沿过 $a$ 的两条边各截去比例为 $\lambda\in(0,1)$ 的短边，将 $T$ 分为一个顶角在 $a$ 的小相似三角形 $T_\lambda$ 与一个避开 $a$ 的梯形 $Q_\lambda$。公共截边正反抵消，在避开 $a$ 的梯形上由柯西定理得 $\int_{\partial Q_\lambda}g\,dz=0$，于是
+  \[
+    \left|\int_{\partial T}g\,dz\right|=\left|\int_{\partial T_\lambda}g\,dz\right|
+    \le \lambda\,\ell(\partial T)\sup_{T_\lambda}|g|\longrightarrow 0\qquad(\lambda\downarrow 0),
+  \]
+  故 $\int_{\partial T}g\,dz=0$。
+  \item \textbf{$a$ 在 $T$ 的一条边上：} 连接 $a$ 与对顶点，把 $T$ 拆成两个以 $a$ 为顶点的三角形，公共边抵消，归约到情形（1）。
+  \item \textbf{$a$ 在 $T$ 的内部：} 连接 $a$ 与三个顶点，把 $T$ 拆成三个以 $a$ 为顶点的三角形，公共边抵消，同样归约到情形（1）。
+\end{enumerate}
+从而 $g$ 在整个 $B(a,R)$ 全纯，进而 $h(z)=g(z)/(z-a)$ 给出 $f$ 的全纯延拓。
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.84]
+  \draw (0,0) node[below] {$a$} -- (1,1.5) -- (2.4,0) -- cycle;
+  \draw[thick, accentblue] (0.35,0.525) -- (0.84,0);
+  \node[font=\small] at (1.2,-0.55) {（1）顶点处截小三角形};
+  \begin{scope}[xshift=4.4cm]
+    \draw (0,0)--(1,1.5)--(2.4,0)--cycle;
+    \draw[thick, accentblue] (1,1.5)--(1.35,0) node[below] {$a$};
+    \node[font=\small] at (1.2,-0.55) {（2）边上连对顶点};
+  \end{scope}
+  \begin{scope}[xshift=8.8cm]
+    \draw (0,0)--(1,1.5)--(2.4,0)--cycle;
+    \coordinate (a) at (1.22,0.5);
+    \draw[thick, accentblue] (0,0)--(a)--(1,1.5) (a)--(2.4,0);
+    \fill (a) circle(1.6pt) node[right] {$a$};
+    \node[font=\small] at (1.2,-0.55) {（3）内部连三顶点};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{supplement}[绕开 Morera 定理的直接证法]
+也可以少调用一条定理，一步到位：直接令 $H(z)=(z-a)^2 f(z)$（$z\ne a$）并补 $H(a)=0$。在中心 $a$ 处直接算差商：$\frac{H(z)-H(a)}{z-a}=(z-a)f(z)\to 0$，故 $H$ 在 $a$ 处复可微且 $H(a)=H'(a)=0$。从而 $H$ 在整个 $B(a,R)$ 全纯，其 Taylor 展开从二次项起步，$H(z)/(z-a)^2$ 即为所求的全纯延拓。
+\end{supplement}
+
+\section{极点、本性奇点与极点的阶}
+
+若孤立奇点不可去，函数在 $a$ 附近还可能出现哪两类行为？
+
+\begin{courseconcept}
+\begin{definition}[极点与本性奇点]
+设 $a$ 为 $f$ 的孤立奇点。
+\begin{itemize}
+  \item 若 $\lim_{z\to a}|f(z)|=+\infty$，称 $a$ 为 $f$ 的\textbf{极点}（pole）。
+  \item 若 $a$ 既不可去又不是极点，称 $a$ 为 $f$ 的\textbf{本性奇点}（essential singularity）——意指奇性无法通过补值或倒数消去，本质上就是奇点。
+\end{itemize}
+\end{definition}
+\end{courseconcept}
+
+三个例子一眼分清三类奇点在 $z=0$ 处的表现：
+\[
+  \frac{\sin z}{z}\longrightarrow 1\text{（可去）},\qquad
+  \left|\frac{1}{z}\right|\longrightarrow\infty\text{（极点）},\qquad
+  e^{1/z}\longrightarrow\begin{cases} +\infty, & z\to 0^+,\\ 0, & z\to 0^-\end{cases}\text{（本性奇点）}.
+\]
+
+\begin{proposition}[极点的因式分解与阶]
+设 $f$ 在 $G\setminus\{a\}$ 上全纯，且 $a\in G$ 为极点。则存在唯一的 $m\in\Z_+$ 以及在 $G$ 上全纯的函数 $g$，满足 $g(a)\ne 0$ 且
+\[
+  f(z)=\frac{g(z)}{(z-a)^m}\qquad(\forall\,z\in G\setminus\{a\}).
+\]
+称该唯一正整数 $m$ 为极点 $a$ 的\textbf{阶}（order）。
+\end{proposition}
+
+\begin{proof}
+因 $|f(z)|\to\infty$，在充分小去心圆盘 $B_0(a,r)$ 内 $|f(z)|>1$，故倒数 $h=1/f$ 在 $B_0(a,r)$ 全纯且 $h(z)\to 0$（$z\to a$）。由可去奇点定理，$h$ 可全纯延拓至 $h(a)=0$。因为 $h$ 不恒为零，其零点 $a$ 有唯一有限阶 $m\ge 1$，可写 $h(z)=(z-a)^m u(z)$（$u$ 全纯且 $u(a)\ne 0$）。在 $a$ 附近令 $g=1/u$（全纯且 $g(a)\ne 0$），在 $G\setminus\{a\}$ 上令 $g(z)=(z-a)^m f(z)$，两者重合粘成整个 $G$ 上的全纯函数。
+\end{proof}
+
+比较极点阶数与倒数零点阶数的两个相反极值：若允许分子在 $a$ 处取零，同一函数可以写成 $f(z)=\frac{(z-a)^k g(z)}{(z-a)^{m+k}}$，此时极点阶 $m$ 是使 $(z-a)^n f(z)$ 可全纯延拓到 $a$ 的\textbf{最小}非负整数 $n$；而反观 $1/f$，$m$ 是能从其 Taylor 展开中提出且商仍全纯的\textbf{最大}幂次。
+
+\section{圆环上的 Laurent 展开}
+
+在完整圆盘上，柯西积分公式只涉及一条外圆周边界，将柯西核按 $|z-a|/|w-a|<1$ 展开便自然生出非负次幂的 Taylor 级数。现在把圆盘中心挖出一个洞，变成圆环 $A=\{z:R_1<|z-a|<R_2\}$（$0\le R_1<R_2\le\infty$）。圆环同时拥有外、内两条边界：外圆周上的积分仍给出控制内部行为的正次幂，而内圆周上满足 $|w-a|<|z-a|$，将柯西核反向展开就必然涌现出控制内洞奇性的\textbf{负次幂}。这就是双边幂级数——Laurent 展开——的几何根源。
+
+先明确双边无穷级数 $\sum_{n=-\infty}^\infty u_n$ 的收敛约定：它收敛是指正半边 $\sum_{n=0}^\infty u_n$ 与负半边 $\sum_{k=1}^\infty u_{-k}$ \textbf{各自独立收敛}，其和为两者之和（绝对收敛与一致收敛亦分别要求两半边满足），由此避免正负指标人为配对抵消制造假收敛。
+
+\begin{courseboard}
+\begin{theorem}[Laurent 展开定理]
+设 $0\le R_1<R_2\le\infty$，$f$ 在圆环 $A=\{z\in\C:R_1<|z-a|<R_2\}$ 上全纯。则 $f$ 可唯一表为双边幂级数（\textbf{Laurent 级数}）
+\[
+  f(z)=\sum_{n=-\infty}^\infty c_n(z-a)^n,
+\]
+该级数在 $A$ 的任意闭子圆环 $\{r_1'\le|z-a|\le r_2'\}$（$R_1<r_1'<r_2'<R_2$）上绝对且一致收敛，且对任意 $r\in(R_1,R_2)$，系数由与 $r$ 无关的正向圆周积分给出：
+\[
+  c_n=\frac{1}{2\pi i}\int_{|w-a|=r}\frac{f(w)}{(w-a)^{n+1}}\,dw\qquad(n\in\Z).
+\]
+\end{theorem}
+\end{courseboard}
+
+特别地，若 $f$ 在整个圆盘 $|z-a|<R_2$ 上全纯，则对所有负整数 $n=-k<0$，被积函数 $f(w)(w-a)^{k-1}$ 全盘全纯，积分全为零，Laurent 级数自动退化回 Taylor 级数（但仅令 $R_1=0$ 而不补中心时仍可有负幂，如 $1/(z-a)$）。
+
+\begin{proof}
+任取闭子圆环 $K=\{r_1'\le|z-a|\le r_2'\}\subseteq A$，再在内外各留缓冲带，取 $R_1<r_1<r_1'\le r_2'<r_2<R_2$，记 $\gamma_1,\gamma_2$ 分别为半径 $r_1,r_2$ 的正向圆周。对 $z\in K$，多曲线柯西积分公式（外圈逆时针、内圈顺时针）将 $f(z)$ 拆成两半：
+\[
+  f(z)=\underbrace{\frac{1}{2\pi i}\int_{\gamma_2}\frac{f(w)}{w-z}\,dw}_{f_2(z)}
+  +\underbrace{\left(-\frac{1}{2\pi i}\int_{\gamma_1}\frac{f(w)}{w-z}\,dw\right)}_{f_1(z)}.
+\]
+\begin{center}
+\begin{tikzpicture}[scale=0.90]
+  \fill[accentblue!8, even odd rule] (0,0) circle(1.95) (0,0) circle(0.42);
+  \draw[dashed] (0,0) circle(0.42) (0,0) circle(1.95);
+  \foreach \r in {0.80, 1.57}{\draw[thick] (0,0) circle(\r);}
+  \draw[->, >=Stealth, thick, accentblue] (1.57,0) arc(0:40:1.57);
+  \draw[->, >=Stealth, thick, accentblue] (0.80,0) arc(0:-48:0.80);
+  \fill (0,0) circle(1.5pt) node[below] {$a$};
+  \fill[accentblue] (-0.94,0.58) circle(1.7pt) node[above] {$z$};
+  \node[align=left, anchor=west, font=\small] at (2.25,0.05)
+    {由内至外半径依次为 $R_1,r_1,r_2,R_2$。\\
+     $z$ 夹在两积分圆 $\gamma_1,\gamma_2$ 之间，\\
+     正向边界按 $\gamma_2-\gamma_1$ 行进。};
+\end{tikzpicture}
+\end{center}
+\textbf{外圈负责非负幂：} $f_2$ 在圆盘 $|z-a|<r_2$ 内全纯，直接展成 Taylor 级数 $\sum_{n=0}^\infty c_n(z-a)^n$（在 $|z-a|\le r_2'$ 上绝对且一致收敛）。
+
+\textbf{内圈负责负幂（反演技巧）：} $f_1$ 在外区域 $|z-a|>r_1$ 全纯，且记 $M_1=\max_{\gamma_1}|f|$，由 $|w-z|\ge|z-a|-r_1$ 有显式衰减估计
+\[
+  |f_1(z)|\le\frac{r_1 M_1}{|z-a|-r_1}\longrightarrow 0\qquad(|z-a|\to\infty).
+\]
+作反演代换 $g(\zeta)=f_1(a+1/\zeta)$（$0<|\zeta|<1/r_1$）。由上述衰减知 $\lim_{\zeta\to 0}g(\zeta)=0$，由可去奇点定理补 $g(0)=0$ 后，$g$ 在圆盘 $|\zeta|<1/r_1$ 全纯且常数项为零！故 $g(\zeta)=\sum_{k=1}^\infty b_k\zeta^k$（在 $|\zeta|\le 1/r_1'$ 绝对且一致收敛），代回 $\zeta=1/(z-a)$ 即得 $f_1(z)=\sum_{k=1}^\infty b_k(z-a)^{-k}$。
+
+\textbf{系数公式与唯一性（练习，补全如下）：} 在外圆 $\gamma_2$ 上将 $\frac{1}{w-z}$ 按公比 $\frac{z-a}{w-a}$ 展开即得 $c_n$（$n\ge 0$）；在内圆 $\gamma_1$ 上将 $-\frac{1}{w-z}=\frac{1}{z-a}\sum_{j=0}^\infty\bigl(\frac{w-a}{z-a}\bigr)^j$ 逐项积分（公比模 $<1$ 一致收敛），即得 $b_k=\frac{1}{2\pi i}\int_{\gamma_1}f(w)(w-a)^{k-1}\,dw=c_{-k}$。由同心圆环的柯西积分定理，所有 $c_n$ 均与半径 $r\in(R_1,R_2)$ 无关。反之，若任意双边幂级数 $\sum_{k\in\Z}d_k(z-a)^k$ 在圆环内局部一致收敛于 $f$，乘以 $(z-a)^{-n-1}$ 后沿 $|z-a|=r$ 逐项积分，唯独 $k=n$ 留出 $2\pi i\,d_n$，立证 $d_n=c_n$（展开唯一）。
+\end{proof}
+
+\begin{supplement}[同一函数在不同圆环上的 Laurent 展开截然不同]\label{extra:13.4}
+固定 $b\ne 0$，以原点 $0$ 为中心展开 $f(z)=\frac{1}{z-b}$。为使几何级数公比模严格小于 $1$，在两个不同圆环上必须提取不同因子：
+\[
+  |z|<|b|:\ f(z)=-\frac{1}{b}\sum_{n=0}^\infty\left(\frac{z}{b}\right)^n,\qquad
+  |z|>|b|:\ f(z)=\frac{1}{z}\sum_{n=0}^\infty\left(\frac{b}{z}\right)^n.
+\]
+内圆盘展开的 $z^{-1}$ 系数是 $0$，外区域展开的 $z^{-1}$ 系数却是 $1$。因为圆周跨过极点 $b$ 后，两圆周间不再全纯，外圆积分实际上把圆内极点 $b$ 的贡献也记了进去。这也解释了为何下回定义孤立奇点留数时，必须取\emph{不含其他奇点的小去心邻域}。
+\end{supplement}
+
+\begin{supplement}[精选例题：有理函数三圆环 Laurent 展开与奇点类型速判]
+\textbf{（1）将 $f(z)=\dfrac{1}{(z-1)(z-2)}$ 在以原点为心的三个同心解析区域 $D_1=\{|z|<1\}$、$D_2=\{1<|z|<2\}$、$D_3=\{|z|>2\}$ 内分别展为 Laurent 级数。}
+\textbf{通用套路（先拆部分分式，再“提大留小”）：} 先做部分分式分解：
+\[
+  f(z)=\frac{1}{z-2}-\frac{1}{z-1}.
+\]
+对每个简单分式 $\frac{1}{z-b}$，只需比较 $|z|$ 与 $|b|$ 谁大，始终把\textbf{模更大的一项}提出分母，使几何级数公比严格小于 $1$：
+\begin{itemize}
+  \item 在 $D_1=\{|z|<1\}$：$|z|<1$ 且 $|z|<2$，分别提 $-2$ 与 $-1$，得纯 Taylor 级数
+  \[
+    f(z)=-\frac{1}{2}\cdot\frac{1}{1-z/2}+\frac{1}{1-z}=\sum_{n=0}^\infty\left(1-\frac{1}{2^{n+1}}\right)z^n.
+  \]
+  \item 在 $D_2=\{1<|z|<2\}$：$|z|>1$（对 $z-1$ 提 $z$）而 $|z|<2$（对 $z-2$ 提 $-2$），正负幂同时出现：
+  \[
+    f(z)=-\frac{1}{2}\sum_{n=0}^\infty\left(\frac{z}{2}\right)^n-\frac{1}{z}\sum_{k=0}^\infty\frac{1}{z^k}
+    =-\sum_{k=1}^\infty z^{-k}-\sum_{n=0}^\infty\frac{z^n}{2^{n+1}}.
+  \]
+  \item 在 $D_3=\{|z|>2\}$：$|z|>2$ 且 $|z|>1$，均提 $z$，得纯负幂展开：
+  \[
+    f(z)=\frac{1}{z}\sum_{k=0}^\infty\left(\frac{2}{z}\right)^k-\frac{1}{z}\sum_{k=0}^\infty\frac{1}{z^k}
+    =\sum_{n=2}^\infty\frac{2^{n-1}-1}{z^n}.
+  \]
+\end{itemize}
+顺便验证：在 $D_3$ 中 $z^{-1}$ 项系数恰为 $0$（因为 $\frac{1}{(z-1)(z-2)}=O(z^{-2})$），这预示着下回中该函数在 $z=1,2$ 两处的留数之和必为零！
+
+\textbf{（2）判别 $g(z)=\dfrac{1}{\sin z}-\dfrac{1}{z}$ 在 $z=0$ 处的奇点类型，以及 $h(z)=z^2\sin(1/z)$ 在 $z=0$ 与 $z=\infty$ 处的奇点类型。}
+\textbf{分析：} 对 $g(z)$，切忌望文生义认为两项各有一阶极点相减后仍是极点——通分并用 Taylor 截断展开：
+\[
+  g(z)=\frac{z-\sin z}{z\sin z}=\frac{\frac{1}{6}z^3+O(z^5)}{z\bigl(z-\frac{1}{6}z^3+O(z^5)\bigr)}=\frac{\frac{1}{6}z+O(z^3)}{1+O(z^2)}\longrightarrow 0\qquad(z\to 0),
+\]
+主部完全抵消，故 $z=0$ 是 $g$ 的\textbf{可去奇点}（补值 $g(0)=0$）。对 $h(z)$，直接写出其全平面去心邻域的 Laurent 展开：
+\[
+  h(z)=z^2\sum_{k=0}^\infty\frac{(-1)^k}{(2k+1)!\,z^{2k+1}}=z-\frac{1}{3!\,z}+\frac{1}{5!\,z^3}-\cdots
+\]
+从同一展开式一眼读出两端奇性：负次幂有无穷多项非零，故 $z=0$ 是\textbf{本性奇点}；而正次幂仅剩最高一次项 $z$，故 $z=\infty$ 是\textbf{一阶极点}！
+\end{supplement}
+
+\section{从 Laurent 主部刻画三类孤立奇点}
+
+将上节的圆环展开令内半径 $R_1=0$，就得到孤立奇点 $a$ 处去心圆盘 $0<|z-a|<R$ 内的 Laurent 展开：
+\[
+  f(z)=\underbrace{\sum_{j=1}^\infty a_{-j}(z-a)^{-j}}_{\text{主部（principal part）}}
+  +\sum_{j=0}^\infty a_j(z-a)^j.
+\]
+后半段是收敛至圆心的普通幂级数，奇点的全部“脾气”都写在前半段\textbf{主部}里！
+
+\begin{courseboard}
+\begin{theorem}[孤立奇点的 Laurent 主部刻画]
+设 $f$ 在 $0<|z-a|<R$ 全纯，其 Laurent 展开为 $\sum_{n=-\infty}^\infty a_n(z-a)^n$。
+\begin{enumerate}
+  \item \textbf{可去奇点的四重等价：} 以下四项等价：
+  （i）$a$ 为可去奇点；
+  （ii）$\lim_{z\to a}f(z)$ 存在且有限；
+  （iii）$f$ 在 $a$ 的某去心邻域内有界；
+  （iv）主部全零，即 $a_{-j}=0$（$\forall\,j\ge 1$）。
+  \item \textbf{极点：} $a$ 为 $m$ 阶极点，当且仅当主部恰为有限项且最低非零次为 $-m$（即 $a_{-m}\ne 0$ 而 $a_{-j}=0\ \forall\,j>m$）；等价地，$\lim_{z\to a}(z-a)^m f(z)=a_{-m}\in\C\setminus\{0\}$。
+  \item \textbf{本性奇点：} $a$ 为本性奇点，当且仅当主部有无穷多个非零负次项。
+\end{enumerate}
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+（1）中（i）$\Rightarrow$（ii）$\Rightarrow$（iii）显然。可用（iii）$\Rightarrow$（iv）$\Rightarrow$（i）以显式打通局部有界与 Laurent 系数的联系：若在去心邻域内 $|f|\le M$，取任意小圆 $|\zeta-a|=r$，对每个 $j\ge 1$ 有
+\[
+  |a_{-j}|=\left|\frac{1}{2\pi i}\int_{|\zeta-a|=r}f(\zeta)(\zeta-a)^{j-1}\,d\zeta\right|\le\frac{1}{2\pi}\cdot 2\pi r\cdot M r^{j-1}=M r^j.
+\]
+左边与 $r$ 无关，右边因指数 $j\ge 1$ 为正，令 $r\downarrow 0$ 即得 $a_{-j}=0$。再由（iv）推（i）：删去主部后，留下的幂级数 $\sum_{j=0}^\infty a_j(z-a)^j$ 在每个 $0<|z-a|<R$ 处皆收敛，故其收敛半径至少为 $R$（若收敛半径 $\rho<R$，取 $\rho<|z-a|<R$ 即与收敛圆外发散矛盾，见下图）；因此它定义了整个 $B(a,R)$ 上的全纯函数，取中心值 $a_0$ 即得全纯延拓。
+
+\begin{center}
+\begin{tikzpicture}[scale=0.74]
+  \draw[thick] (0,0) circle (1.62);
+  \draw[dashed, accentblue] (0,0) circle (1.07);
+  \draw (0,0)--(0,1.62) node[midway, left, font=\small] {$R$};
+  \draw[accentblue] (0,0)--(1.07,0) node[midway, below, font=\small] {$\rho$};
+  \draw[thick, ->, >=Stealth] (0,0)--(1.22,0.58) node[above right, font=\small] {$z$};
+  \fill (0,0) circle (1.8pt) node[below left] {$a$};
+  \node[right, align=left, font=\small] at (1.95,0) {若 $\rho<R$，则在 $\rho<|z-a|<R$ 处\\Laurent 级数收敛与收敛半径矛盾};
+\end{tikzpicture}
+\end{center}
+
+（2）若主部最低非零次为 $-m$，则 $(z-a)^m f(z)=a_{-m}+a_{-m+1}(z-a)+\dots$ 在 $a$ 全纯且取非零值 $a_{-m}$，故 $|f(z)|\to\infty$ 且 $a$ 为 $m$ 阶极点；反之若 $f(z)=(z-a)^{-m}h(z)$（$h(a)\ne 0$），将 $h$ 在 $a$ 处展为 Taylor 级数即得主部条件（乘少一阶则模仍趋 $\infty$，乘多一阶则极限为 $0$）。（3）由穷尽排除法立得。
+\end{proof}
+
+\section{Casorati--Weierstrass 定理、大 Picard 与 \texorpdfstring{$\Aut(\C)$}{Aut(C)}}
+
+可去奇点趋于有限值，极点趋于 $\infty$；那么有无穷多负幂项的\textbf{本性奇点}附近，函数值究竟有多狂野？
+
+\begin{theorem}[Casorati--Weierstrass 定理]
+设 $a$ 为 $f$ 的本性奇点（$f$ 在 $0<|z-a|<R$ 全纯）。则对任意 $0<\delta<R$，像集 $f\bigl(B_0(a,\delta)\bigr)$ 在 $\C$ 中稠密。
+\end{theorem}
+
+注意这里蕴含两重任意性：对每个目标值 $b\in\C$，都存在趋于 $a$ 的点列 $z_n\to a$（$z_n\ne a$）使 $f(z_n)\to b$。
+
+\begin{proof}
+反设存在 $\delta\in(0,R)$、$b\in\C$ 与 $\varepsilon>0$，使对一切 $z\in B_0(a,\delta)$ 皆有 $|f(z)-b|\ge\varepsilon$。取倒数构造有界全纯函数
+\[
+  g(z)=\frac{1}{f(z)-b},\qquad |g(z)|\le\frac{1}{\varepsilon}\quad(z\in B_0(a,\delta)).
+\]
+由有界型可去奇点定理，$g$ 可全纯延拓到 $a$。分两种情形：
+\begin{itemize}
+  \item 若 $g(a)\ne 0$，则 $f(z)=b+\frac{1}{g(z)}$ 在 $a$ 处可全纯延拓，故 $a$ 为可去奇点，矛盾；
+  \item 若 $g(a)=0$，由于 $g$ 在去心邻域处处非零，故 $a$ 为 $g$ 的有限 $k$ 阶零点，写 $g(z)=(z-a)^k h(z)$（$h(a)\ne 0$），则 $f(z)=b+\frac{(z-a)^{-k}}{h(z)}$ 的最低负幂为 $-k$（$1/h(a)\ne 0$ 且常数 $b$ 不抵消负幂），故 $a$ 为 $k$ 阶极点，仍与本性奇点矛盾！
+\end{itemize}
+\end{proof}
+
+\begin{classroomqa}[简化：根本不需要求极点阶数]
+在 $g(a)=0$ 这一支里，我们只打算排除本性奇点，根本不必大费周章对 $g$ 做零点分解去求极点阶数 $k$。因为 $g(z)\to 0$ 且在去心邻域 $g(z)\ne 0$，对任意 $M>0$，只要 $z$ 充分靠近 $a$ 使 $0<|g(z)|<\frac{1}{M+|b|}$，就有 $|f(z)|=\bigl|b+\frac{1}{g(z)}\bigr|\ge\frac{1}{|g(z)|}-|b|>M$，即 $|f(z)|\to\infty$——按定义 $a$ 已经是极点了。
+\end{classroomqa}
+
+\paragraph{大 Picard 定理与前沿旁谈。}
+更强的结论是——\textbf{大 Picard 定理}：在本性奇点 $a$ 的\emph{任意小}去心邻域内，$f$ 的像在 $\C$ 中\textbf{至多遗漏一个值}（由此反证立推：除至多一个例外值外，每个复数值都被取到\textbf{无穷多次}——若有两个值各仅取有限次，缩小半径即可同时漏掉两个值）。例如 $e^{1/z}$ 在 $0$ 处仅漏掉 $0$，而对任何 $b\ne 0$，取对数 $L$ 则 $z_k=(L+2\pi ik)^{-1}\to 0$ 皆满足 $e^{1/z_k}=b$。
+
+\begin{coursemotivation}
+很多数学理论在要求略低时无比优雅简洁（如三行证明 Casorati--Weierstrass），但只要再往前推进半步——从“稠密”推进到“至多漏一值”，或像 \textbf{Riemann 猜想}那样把 $\zeta(s)$ 在\textbf{临界带} $0<\Re s<1$（$\zeta$ 的全部非平凡零点均落于此带内，负偶整数 $-2,-4,\dots$ 称为平凡零点；临界带内无零点区域越宽，素数定理的误差估计就越精细）中的已知无零区推进到\textbf{临界线} $\Re s=1/2$——难度便骤然跃升至人类知识的前沿。
+
+在更高维欧氏空间 $\R^n$（$n\ge 3$）中，Liouville 刚性定理表明局部共形映射极其稀少（只有 Möbius 变换的限制），因此无法直接照搬平面全纯函数理论。真正把单复变全纯函数推广到高维空间的，是\textbf{拟正则映射}（quasiregular mapping）：它既放宽了“保持无穷小圆”的条件（允许将无穷小球映成轴比有界的椭球，即在局部 Sobolev 空间 $W^{1,n}_{\mathrm{loc}}$ 中几乎处处满足 $|Df(x)|^n\le K\,J_f(x)$，其中 $J_f=\det Df$ 为 Jacobi 行列式、$K\ge 1$ 为畸变常数），又去掉了拟共形映射的单射要求（从而允许像平面全纯函数 $z\mapsto z^m$ 那样出现局部多叶分歧）。在这类高维映射上，芬兰数学家 Seppo Rickman 建立了著名的 \textbf{Rickman--Picard 定理}：对任意给定维数 $n\ge 2$ 与畸变上界 $K\ge 1$，存在仅依赖 $(n,K)$ 的有限正整数 $q(n,K)<\infty$，使得任何非常值 $K$-拟正则映射 $f:\R^n\to\R^n$ 在空间中至多遗漏 $q(n,K)$ 个值（当 $n=2,\ K=1$ 时即退化回经典小 Picard 定理的 $q=1$）。
+\end{coursemotivation}
+
+\paragraph{把无穷远搬到原点，并确定 $\Aut(\C)$。}
+若 $f$ 在外区域 $|z|>R$ 全纯，借助倒数坐标 $w=1/z$（将 $|z|>R$ 一一映成 $0<|w|<1/R$），定义 $f$ 在 $\infty$ 处的奇点类型（可去、$m$ 阶极点、本性）就是 $F(w)=f(1/w)$ 在 $w=0$ 处的相应类型！将 $f(z)=\sum_{n\in\Z}a_n z^n$ 代入得 $F(w)=\sum_{n\in\Z}a_n w^{-n}$，此时变成检验 $z$ 的\textbf{正次幂}：
+\begin{itemize}
+  \item 正次幂全零 $\iff\infty$ 可去；
+  \item 最高正次幂为 $m\ge 1$ $\iff\infty$ 为 $m$ 阶极点；
+  \item 无穷多个正次幂非零 $\iff\infty$ 为本性奇点。
+\end{itemize}
+特别地，对整函数 $f$ 而言，它在有限圆心的 Taylor 级数在无穷远坐标里摇身变成了主部：常数在 $\infty$ 可去，$d$ 次多项式在 $\infty$ 有 $d$ 阶极点，非多项式的整函数（称作\textbf{超越整函数}，即 Taylor 级数有无穷多非零项、从而在 $\infty$ 处具有本性奇点的整函数，如 $e^z,\sin z$）在 $\infty$ 附近表现得和本性奇点一样剧烈。
+
+最后，我们用无穷远奇点分类收获一条极漂亮的\textbf{刚性定理}（数学里每次得到一条刚性定理，我们对这类对象的认知就彻底透明了）：
+
+\begin{theorem}[复平面的双全纯自同构群 \texorpdfstring{$\Aut(\C)$}{Aut(C)}]
+复平面 $\C$ 的双全纯自同构（双射且 $f,f^{-1}$ 皆全纯）恰为全体非常数仿射变换：
+\[
+  \Aut(\C)=\bigl\{\,z\mapsto az+b:a\in\C\setminus\{0\},\ b\in\C\,\bigr\}.
+\]
+\end{theorem}
+
+\begin{proof}
+设 $f\in\Aut(\C)$，则 $f$ 为整函数。穷举 $f$ 在 $\infty$ 处的三种奇点可能：
+\begin{enumerate}
+  \item \textbf{若 $\infty$ 可去：} $f$ 在某大圆盘外有界，在闭圆盘内连续有界，由 Liouville 定理 $f$ 为常数，与双射矛盾。
+  \item \textbf{若 $\infty$ 为本性奇点：} 取外区域 $E=\{|z|>1\}$。用大 Picard 固然一步矛盾，但既然 $f(E)$ 在 $\C$ 中稠密，存在点列 $z_n\in E$ 使 $f(z_n)\to f(0)$。现在关键一步来了——因为\textbf{逆映射 $f^{-1}$ 连续}，立即推出 $z_n=f^{-1}(f(z_n))\to f^{-1}(f(0))=0$，与 $|z_n|>1$ 矛盾！（用闭包写同一步：$f$ 是同胚故 $f(\overline E)=\overline{f(E)}=\C$，单位开盘内无值可取；\textbf{仅凭 $f$ 连续绝推不出 $f(\overline E)=\overline{f(E)}$，因为 $\overline E$ 在 $\C$ 中并不紧！必须用到 $f^{-1}$ 连续}。）
+  \item \textbf{故 $\infty$ 必为极点：} 从而 $f$ 为非常数多项式，设次数为 $d\ge 1$。若 $d\ge 2$，则 $f'$ 为非常数多项式，由代数基本定理必有零点 $z_0$，与链式法则 $(f^{-1})'(f(z_0))f'(z_0)=1$ 矛盾！故 $d=1$，即 $f(z)=az+b$（$a\ne 0$）。反之仿射变换的逆 $(w-b)/a$ 显然全纯。
+\end{enumerate}
+\end{proof}
+
+\begin{furtherreading}
+可去奇点、Morera 定理、Laurent 展开、孤立奇点分类与 Casorati--Weierstrass 定理对应主教材 Conway I，第 IV 章 §5（Morera，印刷第 86 页）与第 V 章 §1（印刷第 103--111 页），大小 Picard 定理见第 XII 章 §§2、4（印刷第 296--302 页）；中文教材可参看谭小江、伍胜健《复变函数简明教程》§4.1--§4.2（印刷第 120--132 页），以及王晓光《复变函数》第 21.1--21.2 节。关于拟正则映射的 Rickman--Picard 定理，见 M.\ Bonk \& P.\ Poggi-Corradini, \textit{The Rickman--Picard theorem}, Ann.\ Acad.\ Sci.\ Fenn.\ Math.\ 44 (2019), 615--633，§1 定理 1.1（第 616 页）。
+\end{furtherreading}
+
+\fi
+
+\BookReview{
+\begin{enumerate}
+  \item \AddReviewBookmark{1. 可去奇点与 Morera 定理}\textbf{可去奇点与 Morera 定理。} 孤立奇点 $a$ 可去 $\iff\lim_{z\to a}(z-a)f(z)=0$（局部有界即充分）。两条证明路：令 $g(z)=(z-a)f(z)$（$g(a)=0$）用 Morera 定理（连续且任意闭三角形积分零 $\Rightarrow$ 全纯，按 $a$ 在顶点/边/内部三类切分检验）；或令 $H(z)=(z-a)^2f(z)$ 直接算得 $H'(a)=0$ 并约去 $(z-a)^2$。
+\end{enumerate}
+\AddReviewBookmark{2. Laurent 展开}
+\begin{courserecap}[2.\enspace Laurent 展开]
+在圆环 $R_1<|z-a|<R_2$ 上全纯的 $f$ 唯一展为 $f(z)=\sum_{n=-\infty}^\infty c_n(z-a)^n$，在闭子圆环上绝对且一致收敛，系数 $c_n=\frac{1}{2\pi i}\int_{|w-a|=r}\frac{f(w)}{(w-a)^{n+1}}\,dw$ 与 $r\in(R_1,R_2)$ 无关。外圆给出非负次幂，内圆经反演 $\zeta=1/(z-a)$ 给出负次幂；展开强烈依赖所选圆环（如 $1/(z-b)$ 在 $|z|<|b|$ 与 $|z|>|b|$ 截然不同）。
+\end{courserecap}
+\begin{enumerate}[start=3]
+  \item \AddReviewBookmark{3. 三类奇点与主部、Casorati–Weierstrass}\textbf{三类奇点与主部、Casorati--Weierstrass。} 可去 $\iff$ 局部有界 $\iff$ 主部全零（$|a_{-j}|\le Mr^j\to 0$）；$m$ 阶极点 $\iff$ 最低非零负幂为 $-m\iff\lim_{z\to a}(z-a)^mf(z)=a_{-m}\ne 0$；本性奇点 $\iff$ 无穷多负幂非零。本性奇点任意小去心邻域像在 $\C$ 中稠密（反设漏掉圆盘 $B(b,\varepsilon)$，则 $g=1/(f-b)$ 有界可去，$g(a)\ne 0$ 得可去、$g(a)=0$ 得 $|f|\to\infty$ 为极点，矛盾；大 Picard 加强为至多漏一值）。
+  \item \AddReviewBookmark{4. 无穷远奇点与 Aut(C)}\textbf{无穷远奇点与 $\Aut(\C)$。} 经 $w=1/z$ 检验 $f(1/w)$ 在 $0$ 处奇性（看 $z$ 的正次幂）。对 $f\in\Aut(\C)$：$\infty$ 可去则常（Liouville），本性则与同胚连续逆 $f^{-1}$ 矛盾（Casorati--Weierstrass），故必为极点即多项式；又 $f'$ 无零点迫使次数为 $1$，得 $\Aut(\C)=\{az+b:a\ne 0\}$。
+\end{enumerate}
+}
+

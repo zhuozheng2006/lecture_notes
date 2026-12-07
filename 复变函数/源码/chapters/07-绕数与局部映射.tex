@@ -1,0 +1,406 @@
+\chapter{计绕数同调成通式\quad 论开映极值守边疆}\label{ch:08}
+
+\ifreviewonly\else
+
+\begin{coursemotivation}
+话说上回借柯西核展开已证全纯必解析与恒等唯一之奇观，本回更进一步：欲知方程 $f(z)=w$ 在区域内究竟藏有多少个解，岂必逐点搜寻？不妨先在最简单的模型 $f(z)=z^m$ 上试探：当 $z$ 沿圆周逆时针走一圈时，像点 $f(z)$ 恰好绕原点走 $m$ 圈；与此同时，圆盘内部每个非零目标值 $w$ 恰有 $m$ 个相异单根，而原点本身是一个 $m$ 重根。两个计数之所以严格相等，秘密全藏在边界上的\textbf{总转角}里——只要目标点 $w$ 移动时没有撞上像曲线，它看到的“绕行圈数”作为一个整数，就绝对不可能发生突变！
+\end{coursemotivation}
+
+怎样把这套直觉推广到带任意多孔洞的开集、任意自交闭曲线以及一般的全纯函数？本回先用复积分 $\frac{1}{2\pi i}\int_\gamma\frac{dz}{z-a}$ 将\textbf{绕数}（winding number）严格定义为一个拓扑整数；再借助 Dixon 拼凑整函数的绝妙技巧，一举建立不依赖任何 Jordan 边界逼近的\textbf{一般同调柯西积分公式与柯西积分定理}。手握这把利器，我们把对数导数积分 $\frac{1}{2\pi i}\int_\gamma\frac{f'}{f-w}\,dz$ 转化为像曲线绕 $w$ 的绕数，顺势证明\textbf{局部重根分裂定理}、\textbf{开映射定理}、\textbf{单叶反函数定理}、\textbf{最大模原理}，并收束于整函数的像稠密性（Weierstrass 定理）、小 Picard 视野以及圆周与面积均值不等式。
+
+\section{绕数：沿闭曲线走完一圈辐角改变多少}
+
+设 $\gamma:[0,1]\to\C$ 是一条闭的可求长曲线（即 $\gamma(0)=\gamma(1)$；英文习惯写 closed rectifiable curve，语义顺序略有细微讲究），记其轨迹为 $\Gamma=\gamma([0,1])$。对任意不在轨迹上的测试点 $a\notin\Gamma$，如果 $\gamma$ 是正向绕 $a$ 一周的圆，已知 $\frac{1}{2\pi i}\int_\gamma\frac{dz}{z-a}=1$。对任意复杂自交、往返缠绕的闭曲线，这个积分是否依然总是一个整数？
+
+\begin{courseboard}
+\begin{theorem}[绕数的整数性与基本性质]
+设 $\gamma:[0,1]\to\C$ 为闭的可求长曲线，$\Gamma=\gamma([0,1])$。对任意 $a\notin\Gamma$，定义曲线 $\gamma$ 关于点 $a$ 的\textbf{绕数}（winding number，亦称指数 index）为
+\[
+  n(\gamma;a):=\frac{1}{2\pi i}\int_\gamma\frac{dz}{z-a}.
+\]
+则：
+\begin{enumerate}
+  \item $n(\gamma;a)\in\Z$；
+  \item 反向变号：$n(\gamma^-;a)=-n(\gamma;a)$；若两闭路共享起点，首尾拼接记为 $\gamma+\sigma$，则 $n(\gamma+\sigma;a)=n(\gamma;a)+n(\sigma;a)$；
+  \item 函数 $a\mapsto n(\gamma;a)$ 在补集 $\C\setminus\Gamma$ 上连续，从而在 $\C\setminus\Gamma$ 的每一个连通分支上取常整数；
+  \item 补集 $\C\setminus\Gamma$ 恰有一个无界连通分支，且在该无界分支上 $n(\gamma;a)\equiv 0$。
+\end{enumerate}
+\end{theorem}
+\end{courseboard}
+
+\begin{coursemotivation}
+“index（指数）这个名字听起来云里雾里，winding number（绕数）却一目了然——就是曲线绕着 $a$ 转了几圈！”
+\end{coursemotivation}
+
+\begin{proof}
+\textbf{（1）整数性。} 先设 $\gamma$ 分段光滑。若能沿路连续选取对数 $\log(\gamma(t)-a)$，它的导数正是 $\frac{\gamma'(t)}{\gamma(t)-a}$；为了绕开对数分支的选取，直接定义积分函数并对其取指数：令
+\[
+  g(t)=\int_0^t\frac{\gamma'(s)}{\gamma(s)-a}\,ds\qquad(t\in[0,1]),
+\]
+并考察辅助函数 $h(t)=e^{-g(t)}(\gamma(t)-a)$。在每个光滑段内求导：
+\[
+  h'(t)=e^{-g(t)}\bigl[\gamma'(t)-g'(t)(\gamma(t)-a)\bigr]=0.
+\]
+因为 $h$ 在 $[0,1]$ 上连续（跨过有限个分段点不跳变），故 $h$ 为常数，从而 $h(1)=h(0)$，即
+\[
+  e^{-g(1)}(\gamma(1)-a)=\gamma(0)-a\ne 0.
+\]
+由闭性 $\gamma(1)=\gamma(0)$ 约去非零因子即得 $e^{g(1)}=1$，故 $g(1)\in 2\pi i\Z$，亦即 $n(\gamma;a)=\frac{g(1)}{2\pi i}\in\Z$。从 $h(t)=\gamma(0)-a$ 还可直观读出：$\Im g(t)$ 正是沿曲线行进时辐角相对于起点的连续总增量。
+
+如何去掉分段光滑的暂设？可尝试“用附近光滑闭曲线逼近，借整数集 $\Z$ 闭从而极限仍为整数”的思路，并坦诚点出其几何难点：要严格证明近似光滑曲线既不穿过 $a$、又保证积分收敛，不如直接用下面的\textbf{局部解析对数法}一步到位（见下方补充）。
+
+\textbf{（2）反向与拼接。} 反向变号直接由曲线积分反向公式得；两闭路共享基点时，将参数区间 $[0,1]$ 前半段参数化为 $\gamma$、后半段参数化为 $\sigma$，积分按区间可加性直接相加（两圈在别处是否相交毫不影响）。
+
+\textbf{（3）分片常值。} 当测试点 $a\in\C\setminus\Gamma$ 局部变动时，分母与零保持正距离，下节的柯西核引理立即保证 $a\mapsto n(\gamma;a)$ 连续（甚至全纯）。在连通集上连续的整数值函数只能取常数，故绕数在 $\C\setminus\Gamma$ 的每个连通分支上恒定。
+
+\textbf{（4）唯一无界分支且绕数为零。} 因为轨迹 $\Gamma$ 是紧集，存在大圆盘 $\overline B(0,R)\supseteq\Gamma$。圆盘外部 $\{|z|>R\}$ 是连通的（任意两点可先沿射线外行，再沿大圆弧相连——注意不能直接连直线，以免弦穿回圆盘内部！）。任何无界连通分支必然与 $\{|z|>R\}$ 相交，从而包含整个 $\{|z|>R\}$，因此无界分支\textbf{唯一}！在该分支上令 $|a|\to\infty$，由 $ML$ 估计得
+\[
+  |n(\gamma;a)|\le\frac{V(\gamma)}{2\pi\dist(a,\Gamma)}\longrightarrow 0.
+\]
+整数值常函数趋于 $0$，只能恒等于 $0$。
+\end{proof}
+
+\begin{classroomqa}[怎样理解绕无穷远点的圈数？]
+“既然曲线画在黎曼球面上，能否直接代入平面公式去算绕 $\infty$ 的圈数？”不能。平面绕数的定义悄悄固定了一个参照点：它把通向 $\infty$ 的那个无界补分支规定为 $0$ 圈。若想在黎曼球面上讨论一条曲线绕某个点（特别是原来的 $\infty$）转了几圈，必须先在曲线之外另选一个参照点，用分式线性变换把该参照点送往新坐标图的无穷远，使原来的 $\infty$ 变成有限点后再计算平面积分。换言之，球面上真正坐标无关的不是单个点的绕数，而是“相对参照点的绕数差”。
+\end{classroomqa}
+
+\begin{supplement}[改变参照点时，两个平面绕数怎样相减]
+设闭的可求长平面曲线 $\gamma$ 避开两个相异有限点 $a,b$。作分式线性变换 $M(z)=(z-a)/(z-b)$，把待考察点 $a$ 送到原点、把参照点 $b$ 送往无穷远。由对数导数与换元立得
+\[
+  n(M\circ\gamma;0)=\frac{1}{2\pi i}\int_\gamma
+  \left(\frac{1}{z-a}-\frac{1}{z-b}\right)dz=n(\gamma;a)-n(\gamma;b).
+\]
+例如，将逆时针单位圆 $\gamma(t)=e^{2\pi it}$ 置于反演坐标 $w=1/z$ 中（即以原点 $0$ 为参照、把原来的 $\infty$ 移至 $w=0$），像曲线变为顺时针单位圆 $e^{-2\pi it}$，绕新原点的圈数恰好为 $-1$。
+\end{supplement}
+
+\begin{supplement}[一般可求长闭曲线绕数为整数的直接补证与 Brouwer 不动点定理]\label{extra:10.1}
+\textbf{（1）一般可求长闭曲线。} 因为 $\gamma$ 在 $[0,1]$ 上一致连续且 $d=\dist(a,\Gamma)>0$，将 $[0,1]$ 细分为有限段 $0=t_0<t_1<\dots<t_m=1$，使每段子曲线 $\gamma_k=\gamma|_{[t_{k-1},t_k]}$ 的直径小于 $d$，从而完整落在一个避开 $a$ 的开圆盘 $D_k$ 内。在单连通圆盘 $D_k$ 上存在解析对数 $L_k(z)$ 满足 $e^{L_k(z)}=z-a$ 与 $L_k'(z)=\frac{1}{z-a}$。由一般可求长曲线的原函数定理，每段积分为 $\int_{\gamma_k}\frac{dz}{z-a}=L_k(\gamma(t_k))-L_k(\gamma(t_{k-1}))$，取指数即得 $\exp\bigl(\int_{\gamma_k}\frac{dz}{z-a}\bigr)=\frac{\gamma(t_k)-a}{\gamma(t_{k-1})-a}$。将 $k=1,\dots,m$ 全部相乘，右端首尾相消且 $\gamma(1)=\gamma(0)$，积恰等于 $1$，即证 $\int_\gamma\frac{dz}{z-a}\in 2\pi i\Z$。
+
+\textbf{（2）拓扑应用：用绕数证明二维 Brouwer 不动点定理。} \textbf{Brouwer 不动点定理}是代数拓扑与不动点理论的基石之一：它断言闭圆盘 $\overline\D$（更一般地，任意维闭球 $\overline B^n$）上的任何连续自映射 $F:\overline\D\to\overline\D$ 都至少有一个不动点 $z_*$ 满足 $F(z_*)=z_*$（直观上，把一张平整地图揉皱或折叠后仍完全放回原区域边界内，总有至少一个点恰好落在自己原来的位置上）。按上述分段局部辐角增量除以 $2\pi$，绕数可推广到任意连续闭路，且同伦不变（两充分接近的圆周映射之商落在 $B(1,1)$ 中，单值对数保证其绕数差为 $0$，紧凑同伦分有限步即得绕数不变）。现设连续自映射 $F:\overline\D\to\overline\D$ 没有不动点，则 $u(z)=\frac{z-F(z)}{|z-F(z)|}$ 在 $\overline\D$ 上连续且取值于单位圆周。一方面，沿 $\partial\D$ 构造同伦 $u_t(z)=\frac{z-tF(z)}{|z-tF(z)|}$（$t\in[0,1]$，当 $t<1$ 时 $|tF|<1$，当 $t=1$ 时无不动点保分母非零），将 $u|_{\partial\D}$ 同伦到恒等映射 $u_0(z)=z$，故 $u|_{\partial\D}$ 绕数为 $1$；另一方面，$v_t(z)=u((1-t)z)$ 把 $u|_{\partial\D}$ 在闭圆盘内连续收缩为常值 $u(0)$，故其绕数又应为 $0$，矛盾。因此 $F$ 必有不动点。
+\end{supplement}
+
+\section{柯西型积分的逐项求导引理}
+
+上面我们用积分 $\int_\gamma\frac{dz}{z-a}$ 定义了绕数，接下来还将在一般区域上反复构造形如 $\int_\gamma\frac{\varphi(w)}{w-z}\,dw$ 的“柯西型积分”。为了不必每次都重复检验它们对参数 $z$ 的连续性与全纯性，我们先准备一条通用引理（注意本引理只要求曲线 $\gamma$ 可求长，不必闭合）。
+
+\begin{lemma}[柯西型积分的求导公式]
+设 $\gamma$ 为可求长曲线（轨迹为 $\Gamma$），$\varphi:\Gamma\to\C$ 连续。对每个 $m\in\Z_+$ 及 $z\notin\Gamma$，定义
+\[
+  F_m(z)=\int_\gamma\frac{\varphi(w)}{(w-z)^m}\,dw.
+\]
+则 $F_m$ 在开集 $\C\setminus\Gamma$ 上全纯，且满足 $F_m'(z)=m\,F_{m+1}(z)$。
+\end{lemma}
+
+\begin{proof}
+固定 $a\notin\Gamma$，令 $d=\dist(a,\Gamma)>0$，考察 $|z-a|<d/2$（$z\ne a$）。此时对一切 $w\in\Gamma$，均有 $|w-a|\ge d$ 且 $|w-z|>d/2$。利用 $m$ 次幂差因式分解重写被积核的差商：
+\[
+  \frac{(w-z)^{-m}-(w-a)^{-m}}{z-a}=\sum_{j=0}^{m-1}\frac{1}{(w-z)^{m-j}(w-a)^{j+1}}.
+\]
+由于分母在 $\Gamma$ 上有统一正下界，当 $z\to a$ 时右端每一项关于 $w\in\Gamma$ 一致收敛于 $(w-a)^{-m-1}$，共 $m$ 项之和一致收敛于 $m(w-a)^{-m-1}$。乘以紧集上有界的连续函数 $\varphi(w)$ 后仍一致收敛，由一致极限与曲线积分可交换即得 $F_m'(a)=mF_{m+1}(a)$。
+\end{proof}
+
+取 $\varphi\equiv 1,\ m=1$ 即立刻证实了上节用到的绕数连续性（乃至全纯性）。
+
+\section{一般同调柯西积分公式（Dixon 证法）}
+
+现在我们来突破第\ref{ch:06}回的局限，把柯西积分公式推广到\textbf{任意开集 $G$（允许有任意多个洞）与任意可求长闭曲线（允许自交、反复绕圈）}。唯一的拓扑条件是：曲线在域外不圈住任何洞，即对一切域外点 $w\notin G$ 都有 $n(\gamma;w)=0$。这里称它为\textbf{同调}（homological）版本，是与“\textbf{同伦}（homotopic）版本”相区分：同伦条件要求闭曲线能在 $G$ 内连续拉缩成一个点（例如把 $G$ 限为单连通），而同调条件宽松得多——它只关心曲线（乃至后文多条闭曲线的代数和，在代数拓扑中称为\textbf{闭链 / cycle}）绕过 $G$ 外每个洞的\emph{总代数圈数}为零（哪怕曲线先绕某个洞正转一圈、再反转一圈，甚至在两洞之间来回穿行而无法在 $G$ 内缩成一点，只要总绕数为零，同调柯西公式依然严格成立）。
+
+\begin{courseboard}
+\begin{theorem}[一般同调柯西积分公式（单曲线版）]
+设 $G\subseteq\C$ 为开集，$f:G\to\C$ 全纯，$\gamma$ 为落在 $G$ 内的闭可求长曲线（轨迹 $\Gamma\subseteq G$），满足域外零绕数条件
+\[
+  n(\gamma;w)=0\qquad(\forall\,w\notin G).
+\]
+则对一切 $a\in G\setminus\Gamma$，成立
+\[
+  n(\gamma;a)\,f(a)=\frac{1}{2\pi i}\int_\gamma\frac{f(w)}{w-a}\,dw.
+\]
+\end{theorem}
+\end{courseboard}
+
+在动手证明之前，先考察一个带洞区域和一条绕洞曲线，以检验为何域外零绕数条件绝不可省。用具体算例一眼看穿：取 $G=\C\setminus\{0\}$，$\gamma$ 为正向单位圆，$f(w)=1/w$，$a=1/2$。域外点 $0\notin G$ 满足 $n(\gamma;0)=1\ne 0$；直接用部分分式 $\frac{1}{w(w-a)}=\frac{1}{a}\bigl(\frac{1}{w-a}-\frac{1}{w}\bigr)$ 积分得左端为 $0$，而右端 $n(\gamma;a)f(a)=1\cdot 2=2$，公式立刻失效。
+
+\begin{coursemotivation}
+用曲线形变或围出窄区域来简化证明，会遇到循环论证：如果把两条相邻曲线夹成区域并断言内外边界积分相等，这本身已经偷偷调用了待证的柯西定理，陷入循环论证；而如果试图用多项式一致逼近曲线参数，仅凭曲线位置一致逼近并不足以让一般连续函数的积分收敛——例如极速振荡的圆 $\gamma_n(t)=n^{-1}e^{2\pi i n^2 t}$ 一致收敛于常值 $0$，但 $\int_{\gamma_n}\bar z\,dz=2\pi i\not\to 0$（绕行圈数的飙升抵消了半径的缩小）。真正绕开一切几何泥潭的，是下面这个堪称复分析中最惊艳的证明之一（John Dixon 证明）。
+\end{coursemotivation}
+
+\begin{proof}[Dixon 整函数证明]
+观察待证等式，把 $n(\gamma;a)f(a)=\frac{1}{2\pi i}\int_\gamma\frac{f(a)}{w-a}\,dw$ 移到同一侧，我们要证的等价于
+\[
+  \int_\gamma\frac{f(w)-f(a)}{w-a}\,dw=0.
+\]
+怎样不碰曲线几何就证出一个积分恒等于零？Dixon 的绝妙构想是把固定的 $a$ 解放为动点 $z$，把待证等式的左端拼成一个\textbf{全平面整函数 $H(z)$}，再看它在无穷远处的衰减，直接请 Liouville 定理迫使它恒为零。
+
+第一步，在 $G\times G$ 上定义差商核
+\[
+  \Phi(z,w)=\begin{cases}
+    \dfrac{f(w)-f(z)}{w-z}, & z\ne w,\\[6pt]
+    f'(w), & z=w.
+  \end{cases}
+\]
+检验 $\Phi$ 在 $G\times G$ 上的连续性与关于 $z$ 的全纯性：在离对角线之处（$z\ne w$），分母非零，由 $f$ 全纯立知 $\Phi$ 连同 $\partial_z\Phi$ 关于 $(z,w)$ 皆连续；而在对角线附近，对任意小圆盘 $B(z_0,r)\subseteq G$ 及 $z,w\in B(z_0,r)$，既可用第\ref{ch:07}回的局部 Taylor 级数 $f(z)=\sum_{n=0}^\infty a_n(z-z_0)^n$ 将差商直接化去分母：
+\[
+  \Phi(z,w)=\sum_{n=1}^\infty a_n\sum_{k=0}^{n-1}(w-z_0)^k(z-z_0)^{n-1-k}
+\]
+（此双重幂级数在任意较小闭圆盘上绝对且一致收敛，一眼看出 $\Phi$ 联合连续、关于 $z$ 全纯且 $\partial_z\Phi$ 亦联合连续），也可由微积分基本定理写成紧凑的积分表达式 $\Phi(z,w)=\int_0^1 f'\bigl(z+t(w-z)\bigr)\,dt$ 与 $\partial_z\Phi(z,w)=\int_0^1(1-t)f''\bigl(z+t(w-z)\bigr)\,dt$，两者都立刻给出 $\Phi$ 与 $\partial_z\Phi$ 在整个 $G\times G$ 上联合连续且对固定 $w$ 关于 $z$ 全纯。
+
+第二步，记开集 $V=\{z\in\C\setminus\Gamma:n(\gamma;z)=0\}$，分段定义函数
+\[
+  H(z)=\begin{cases}
+    \displaystyle\int_\gamma\Phi(z,w)\,dw, & z\in G,\\[8pt]
+    \displaystyle\int_\gamma\frac{f(w)}{w-z}\,dw, & z\in V.
+  \end{cases}
+\]
+核验支撑这一构造的三根支柱：
+\begin{enumerate}
+  \item \textbf{覆盖全平面：} 域外零绕数条件 $n(\gamma;w)=0\ (\forall\,w\notin G)$ 恰好保证 $\C\setminus G\subseteq V$，故 $G\cup V=\C$（包括 $G$ 中所有孔洞）。
+  \item \textbf{交集上良定义：} 对任意 $z\in G\cap V$，两式之差为
+  \[
+    \int_\gamma\frac{f(w)}{w-z}\,dw-\int_\gamma\frac{f(w)-f(z)}{w-z}\,dw
+    =f(z)\int_\gamma\frac{dw}{w-z}=2\pi i\,f(z)\,n(\gamma;z)=0,
+  \]
+  因此两段表达式在重叠处完全一致。
+  \item \textbf{处处全纯：} 在 $V$ 上，由上节柯西核求导引理立知 $H$ 全纯；在 $G$ 上，固定 $z_0\in G$ 并取闭圆盘 $\overline B(z_0,r)\subseteq G$，因 $\partial_z\Phi$ 在紧集 $\overline B(z_0,r)\times\Gamma$ 上一致连续，对 $z\in B_0(z_0,r)$ 有 $\frac{\Phi(z,w)-\Phi(z_0,w)}{z-z_0}-\partial_z\Phi(z_0,w)=\int_0^1\bigl[\partial_z\Phi(z_0+s(z-z_0),w)-\partial_z\Phi(z_0,w)\bigr]\,ds$，当 $z\to z_0$ 时关于 $w\in\Gamma$ 一致趋于 $0$，从而 $H'(z_0)=\int_\gamma\partial_z\Phi(z_0,w)\,dw$ 存在，故 $H$ 在 $G$ 上亦全纯。
+\end{enumerate}
+
+第三步，由 $H$ 在全平面 $\C=G\cup V$ 全纯知 $H$ 为整函数。由于 $\Gamma$ 有界，当 $|z|$ 充分大时 $z$ 落入无界分支从而属于 $V$，利用第二式得
+\[
+  |H(z)|\le\frac{V(\gamma)\max_\Gamma|f|}{\dist(z,\Gamma)}\longrightarrow 0\qquad(|z|\to\infty).
+\]
+因此 $H$ 是全平面有界整函数，由 Liouville 定理 $H$ 为常数；又在无穷远趋于 $0$，故 $H(z)\equiv 0$。特别地，令 $z=a\in G\setminus\Gamma$，把 $\int_\gamma\Phi(a,w)\,dw=0$ 拆开即证所求公式。
+\end{proof}
+
+\begin{supplement}[多曲线版、高阶导数公式、一般同调柯西定理与单连通等价刻画]
+将上述 Dixon 证明中所有单条曲线积分 $\int_\gamma$ 直接替换为有限和 $\sum_{j=1}^s\int_{\gamma_j}$，整个论证一字不改，立刻得到最通用的\textbf{多曲线同调版本}：设 $\gamma_1,\dots,\gamma_s$ 为开集 $G$ 内的闭可求长曲线（轨迹 $\Gamma_j$），记总绕数 $N(w)=\sum_{j=1}^s n(\gamma_j;w)$。只要满足域外总绕数为零条件 $N(w)=0\ (\forall\,w\notin G)$，则：
+\begin{enumerate}
+  \item \textbf{一般柯西积分公式与高阶导数公式：} 对一切 $a\in G\setminus\bigcup_{j=1}^s\Gamma_j$ 及 $k\in\N$（在 $a$ 的小邻域内 $N$ 为常数，逐次对 $a$ 求导并调用引理 $F_m'=mF_{m+1}$），
+  \[
+    N(a)\,f^{(k)}(a)=\frac{k!}{2\pi i}\sum_{j=1}^s\int_{\gamma_j}\frac{f(w)}{(w-a)^{k+1}}\,dw.
+  \]
+  \item \textbf{一般柯西积分定理：} 在补集 $\C\setminus\bigcup_{j=1}^s\Gamma_j$ 的无界连通分支 $V_\infty\subseteq V$ 中任取一点 $z_0$（它恒非空，无需假设 $G\setminus\bigcup\Gamma_j\ne\varnothing$），对 $G$ 上的全纯函数 $g(w)=(w-z_0)f(w)$ 构造 Dixon 整函数 $H_g$。由 $H_g\equiv 0$ 并在 $z_0\in V$ 处取值，立得
+  \[
+    0=H_g(z_0)=\sum_{j=1}^s\int_{\gamma_j}\frac{(w-z_0)f(w)}{w-z_0}\,dw=\sum_{j=1}^s\int_{\gamma_j} f(w)\,dw.
+  \]
+  \item \textbf{沟通全书：单连通区域的等价刻画。} 设 $\Omega\subseteq\C$ 为区域。若 $\Omega$ 单连通（按第\ref{ch:04}回定义为任意闭路在 $\Omega$ 内可同伦缩为一点），则由第~\ref{extra:10.1}~节补充中绕数的同伦不变性，对 $\Omega$ 内每条闭可求长曲线 $\gamma$ 及每个域外点 $w\notin\Omega$，都有 $n(\gamma;w)=0$（同调零绕数）。由此立刻贯通第\ref{ch:04}、\ref{ch:05}、\ref{ch:08}与第\ref{ch:13}回：对单连通区域 $\Omega$，以下性质自动成立（事实上对平面区域彼此等价）——（1）任意全纯函数沿任意闭可求长曲线积分为零；（2）任意全纯函数都有全局原函数；（3）任意无零点全纯函数都有全局解析对数；（4）任意实调和函数都有全局调和共轭。
+\end{enumerate}
+\end{supplement}
+
+\begin{classroomqa}[能否只用单曲线定理拼出多曲线定理？——“偷懒的组合代价”]
+若已证单曲线版，能否把多条曲线连成一条大闭曲线直接调用单曲线版？
+\begin{itemize}
+  \item 若 $G$ \textbf{连通}，固定测试点 $a\in G\setminus\bigcup\Gamma_j$，确实可以从一条曲线基点出发，沿 $G$ 内避开 $a$ 的折线接到其余各曲线，绕完后再原路折返——每段往返连接路在积分与绕数中恰好正反抵消，从而化为单曲线。
+  \item 但若多条曲线彼此相交想“一笔画”拼接，“想偷懒直接调用老定理，就要在组合拓扑上付出代价！”两条曲线的交点可能有无穷多个甚至连续统个，不能天真地枚举交点；可行的办法是把各条曲线视为图论的顶点、相交关系视为边，在每个相交连通块中选一棵\textbf{生成树}，仅在每条树边挑一个实际交点作接头即可（不交块再以去回折线相连）。
+  \item 更本质的是，若多条曲线落在 $G$ 的\textbf{不同连通分支}（如下方两个分离圆环），在 $G$ 内根本架不起连接路——此时前面直接把证明改成有限求和的办法反而最干净、无条件适用！
+\end{itemize}
+\end{classroomqa}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.86]
+  \foreach \r in {0.48, 0.93, 1.52, 1.98}{\draw[thick] (0,0) circle (\r);}
+  \foreach \r in {0.48, 1.52}{\draw[->, >=Stealth, thick, accentblue] (\r,0) arc(0:-38:\r);}
+  \foreach \r in {0.93, 1.98}{\draw[->, >=Stealth, thick, accentblue] (\r,0) arc(0:38:\r);}
+  \foreach \x/\lbl in {0/b, 0.70/u, 1.22/v, 1.75/w}{\fill (\x,0) circle (1.5pt) node[above=1pt, font=\small] {$\lbl$};}
+  \node[align=left, anchor=west, font=\small] at (2.25,0.05)
+    {两个不连通的同心圆环，\\
+     每环外圈逆时针、内圈顺时针。\\
+     从内向外各区总绕数依次为 $0,1,0,1,0$；\\
+     域外点 $b,v$ 处均有 $N=0$。};
+\end{tikzpicture}
+\end{center}
+
+\section{零点计数、局部重根分裂与开映射定理}
+
+现在把一般柯西定理对准一个全新对象——\textbf{对数导数} $f'/f$。这一步瞬间把第\ref{ch:07}回的局部零点阶数变成了一个能由边界读出的拓扑整数。
+
+\begin{courseboard}
+\begin{theorem}[零点计数与原像计数公式]
+设 $\Omega\subseteq\C$ 为区域，$f:\Omega\to\C$ 全纯且不恒为零，$\gamma$ 为 $\Omega$ 内满足域外零绕数条件（$n(\gamma;w)=0,\ \forall\,w\notin\Omega$）的闭可求长曲线（轨迹 $\Gamma$）。
+\begin{enumerate}
+  \item 若 $f$ 在 $\Gamma$ 上处处非零，记 $f$ 在 $\Omega$ 中的全体零点（按重数计；仅有有限个落于 $n(\gamma;\cdot)\ne 0$ 的区域内）对应相异点 $a_j$ 及阶数 $m_j$，则
+  \[
+    \frac{1}{2\pi i}\int_\gamma\frac{f'(z)}{f(z)}\,dz=\sum_j m_j\,n(\gamma;a_j).
+  \]
+  \item 更一般地，若 $f$ 非常数且目标值 $\beta\notin f(\Gamma)$，记像曲线 $\sigma=f\circ\gamma$，则
+  \[
+    n(\sigma;\beta)=\frac{1}{2\pi i}\int_\gamma\frac{f'(z)}{f(z)-\beta}\,dz=\sum_{f(a)=\beta} m_a\,n(\gamma;a),
+  \]
+  其中 $m_a$ 为 $f-\beta$ 在 $a$ 处的零点阶数。
+\end{enumerate}
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+先看零点有限的情形（按重数重复列出为 $a_1,\dots,a_m$）：由第\ref{ch:07}回推论逐一剥离零点，写成
+\[
+  f(z)=g(z)\prod_{j=1}^m(z-a_j),
+\]
+其中 $g$ 在整个 $\Omega$ 上全纯且处处非零（这正是第\ref{ch:07}回推论中的全域零点分解，每一步的依据都不可含糊）。两边取对数导数得
+\[
+  \frac{f'(z)}{f(z)}=\sum_{j=1}^m\frac{1}{z-a_j}+\frac{g'(z)}{g(z)}.
+\]
+沿 $\gamma$ 积分，因 $g'/g$ 在整个 $\Omega$ 全纯，由一般柯西积分定理 $\int_\gamma(g'/g)\,dz=0$，其余各项恰好给出 $2\pi i\sum_{j=1}^m n(\gamma;a_j)$。
+
+若 $f$ 在整个 $\Omega$ 上有\emph{无穷多个}零点，令紧壳 $K=\Gamma\cup\{w\notin\Gamma:n(\gamma;w)\ne 0\}$：它有界（大圆外绕数为零）、闭（补集为绕数为零的各开分支），且由域外零绕数条件知 $K\subseteq\Omega$。于是可取开集 $U$ 使 $K\subseteq U\subseteq\overline U\subseteq\Omega$ 且 $\overline U$ 紧。由零点孤立性，$\overline U$ 中只有有限个零点；在开集 $U$ 上剥离这有限个零点（注意 $U$ 外绕数全为零，仍适用一般柯西定理），即得公式（1），其余零点绕数皆为零不作贡献。
+
+对于（2），把（1）应用于 $f-\beta$ 即得第二等号；而第一等号来自曲线换元 $w=f(z)$（在分段光滑情形即 $\frac{f'(z)dz}{f(z)-\beta}=\frac{dw}{w-\beta}$；一般可求长情形，将 $\gamma$ 细分使每段落在 $f'$ 有界的圆盘内。在各盘上 $f$ 是 Lipschitz 映射，所以像段的总变差至多为原段总变差乘以该盘上的 Lipschitz 常数，因而像曲线可求长，再细分使每段像落入避开 $\beta$ 的小圆盘，借局部解析对数 $L(w)=\log(w-\beta)$ 知两段积分均等于端点差 $L(f(\gamma(t_k)))-L(f(\gamma(t_{k-1})))$，逐段相加即证！）。
+\end{proof}
+
+有了原像计数公式，我们就可以精确回答本回开头的问题：全纯函数在 $m$ 阶零点附近究竟长什么样？
+
+\begin{courseboard}
+\begin{theorem}[局部重根分裂定理]
+设 $f$ 在开圆盘 $B(a,R)$ 上全纯，$\alpha=f(a)$，且 $f-\alpha$ 在 $a$ 处有 $m\ge 1$ 阶零点。则存在 $\varepsilon_0>0$，使得对任意 $\varepsilon\in(0,\varepsilon_0)$，存在 $\delta>0$，使得对一切满足 $0<|\beta-\alpha|<\delta$ 的目标值 $\beta$，方程 $f(z)=\beta$ 在圆盘 $B(a,\varepsilon)$ 内恰有 $m$ 个\textbf{相异单根}。
+\end{theorem}
+
+记 $N_\varepsilon(\beta)$ 为 $B(a,\varepsilon)$ 中方程 $f(z)=\beta$ 的相异单根个数。结论中有四层交替的量词：
+\[
+  \exists\,\varepsilon_0>0\quad\forall\,\varepsilon\in(0,\varepsilon_0)\quad\exists\,\delta>0\quad\forall\,\beta\in B(\alpha,\delta)\setminus\{\alpha\},\qquad N_\varepsilon(\beta)=m.
+\]
+\end{courseboard}
+\begin{coursemotivation}
+这里 $\delta$ 允许依赖 $\varepsilon$，但一旦 $\varepsilon$ 固定，$\delta$ 必须对目标圆盘内所有 $\beta$ 统一有效。Terence Tao 曾指出，人类大脑处理深层交替量词（$\exists\forall\exists\forall\dots$）天生容易吃力，这也正是初学者害怕 $\varepsilon$--$\delta$ 语言的根源——破解之道是把每一层量词翻译成几何画面：\textbf{先在原像端圈出“安全圆盘”$B(a,\varepsilon)$，再在像端避开像曲线圈出目标小盘 $B(\alpha,\delta)$。}
+\end{coursemotivation}
+
+\begin{proof}
+因为 $f-\alpha$ 在 $a$ 处有 $m\ge 1$ 阶零点，写 $f(z)-\alpha=(z-a)^m u(z)$（$u(a)\ne 0$），求导得 $f'(z)=(z-a)^{m-1}\bigl[m u(z)+(z-a)u'(z)\bigr]$，中括号在 $a$ 处为 $m u(a)\ne 0$。故由零点孤立性，存在 $\varepsilon_0\in(0,R/2)$，使在去心圆盘 $0<|z-a|\le 2\varepsilon_0$ 内同时成立
+\[
+  f(z)\ne\alpha\qquad\text{且}\qquad f'(z)\ne 0.
+\]
+任取 $\varepsilon\in(0,\varepsilon_0)$，作正向圆周 $\gamma(t)=a+\varepsilon e^{2\pi it}$，记像曲线 $\sigma=f\circ\gamma$。由于 $\alpha\notin\sigma$ 且 $\sigma$ 紧，取 $\delta=\dist(\alpha,\sigma)>0$，则小圆盘 $B(\alpha,\delta)$ 完全落于 $\C\setminus\sigma$ 的同一连通分支内！由绕数在连通分支上恒定以及原像计数公式，对一切 $\beta\in B(\alpha,\delta)$ 皆有
+\[
+  m=n(\sigma;\alpha)=n(\sigma;\beta)=\sum_{\substack{z\in B(a,\varepsilon)\\ f(z)=\beta}} m_z.
+\]
+当 $\beta\ne\alpha$ 时，圆盘 $B(a,\varepsilon)$ 内满足 $f(z)=\beta$ 的每个原像 $z$ 都不等于 $a$，从而必有 $f'(z)\ne 0$，即每个原像的阶数 $m_z=1$（皆为单根）。因此相异单根的个数恰为 $m$。
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[scale=0.92]
+  \draw[thick, fill=accentblue!6] (-2.2,0) circle(1.15);
+  \fill (-2.2,0) circle(1.5pt) node[below] {$a$};
+  \foreach \x/\y in {-0.45/0.40, 0.53/0.18, -0.14/-0.57}{\fill[accentblue] (-2.2+\x,\y) circle(1.9pt);}
+  \draw[->, >=Stealth, thick] (-0.85,0)--(0.65,0) node[midway, above] {$f$};
+  \draw[thick] plot[smooth cycle] coordinates {(0.95,0.25) (1.25,0.85) (2.05,1.11) (2.92,0.67) (3.12,-0.16) (2.76,-0.8) (1.85,-0.96) (1.20,-0.60)};
+  \draw[dashed, thick, accentblue] (2,0) circle(0.52);
+  \fill (2,0) circle(1.5pt) node[below] {$\alpha$};
+  \fill[accentblue] (2.18,0.12) circle(1.8pt);
+  \node[accentblue, font=\scriptsize, inner sep=0pt] at (2.16,0.32) {$\beta$};
+  \node[anchor=north, align=center, font=\small] at (-2.2,-1.27) {$B(a,\varepsilon)$ 中的原像\\（示意 $m=3$）};
+  \node[anchor=north, align=center, font=\small] at (2,-1.27) {$B(\alpha,\delta)$ 避开像曲线 $\sigma$\\$\sigma$ 绕盘内各点 $m$ 周};
+\end{tikzpicture}
+\end{center}
+
+从局部模型还能看出转角：在充分小圆盘内 $f(z)-\alpha=(z-a)^m u(z)$，缩小半径使 $u$ 的像落入 $B(u(a),|u(a)|/2)$（存在单值对数，沿闭圆周辐角净增量为 $0$），故像曲线 $\sigma$ 绕 $\alpha$ 的总圈数完全由首项 $u(a)(z-a)^m$ 决定，恰好转 $m$ 圈！
+
+由此像多米诺骨牌一样，一连串重磅定理瞬间落地：
+
+\begin{courseboard}
+\begin{theorem}[开映射定理与单叶反函数定理]
+设 $\Omega\subseteq\C$ 为区域，$f:\Omega\to\C$ 为非常数全纯函数。则：
+\begin{enumerate}
+  \item \textbf{（开映射定理）} 对 $\Omega$ 中任意开集 $U$，像集 $f(U)$ 必为 $\C$ 中的开集。
+  \item \textbf{（单叶反函数定理）} 若 $f$ 单射（单叶），则 $f'(z)$ 在 $\Omega$ 上处处非零，$f(\Omega)$ 为开集，逆映射 $f^{-1}:f(\Omega)\to\Omega$ 全纯，且 $(f^{-1})'(f(z))=1/f'(z)$。
+\end{enumerate}
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+\textbf{（1）} 任取 $U\subseteq\Omega$ 开及 $a\in U$。因 $f$ 在连通区域 $\Omega$ 上非常数，由恒等定理 $f-f(a)$ 在 $a$ 处有有限阶数 $m\ge 1$。在 $U$ 内取满足局部重根分裂定理的小圆盘 $B(a,\varepsilon)\subseteq U$，立刻得到 $B(f(a),\delta)\subseteq f(B(a,\varepsilon))\subseteq f(U)$，故每个像点都是 $f(U)$ 的内点。
+
+\textbf{（2）} 若 $f$ 单射，则每一点的局部重数只能为 $m=1$（若 $m\ge 2$，附近目标值将有至少两个相异原像，矛盾！），故处处 $f'(z)\ne 0$。由（1）知 $f:\Omega\to f(\Omega)$ 是连续的开双射，从而逆映射 $f^{-1}$ 连续；令 $w\to f(a)$ 则 $z=f^{-1}(w)\to a$，差商倒数立得 $(f^{-1})'(f(a))=1/f'(a)$。
+
+另有一种收尾方法：既已证明处处 $f'(z)\ne 0$，由第\ref{ch:04}回局部反函数定理，每个像点附近都有全纯局部逆；因 $f$ 全局单射，各局部逆在重叠处皆与集合意义下的逆 $f^{-1}$ 一致，故粘合成全域全纯的 $f^{-1}$（见 Conway，命题 III.2.20）。
+\end{proof}
+
+\begin{remark}[延伸：从局部幂映射到分歧覆盖与 Thurston 映射]
+在局部重根分裂定理后，可以将全纯映射的局部几何模型 $z\mapsto z^m$ 抽象成拓扑动力系统的核心对象：设想把一个连续映射放在显微镜下观察，但\textbf{在定义域一侧的点 $x$ 和值域一侧的像点 $F(x)$ 处，允许各自换用两副不同的局部坐标放大镜} $\phi:U\to\D$ 与 $\psi:V\to\D$（满足 $\phi(x)=\psi(F(x))=0$ 且均保持定向）。若只保留“换用这两副局部坐标后，映射局部长得就像幂映射 $(\psi\circ F\circ\phi^{-1})(\zeta)=\zeta^{d_x}$（$d_x\in\Z_+$）”这一纯拓扑性质，完全忘掉全纯性，便得到二维球面 $S^2$ 上的保向\textbf{分歧覆盖}（branched covering）$F:S^2\to S^2$。
+
+请特别留意此处“两副不同放大镜”与动力系统中\textbf{拓扑共轭}（topological conjugacy）的本质差别：判断两个动力系统 $F,G$ 动力学上是否等价，要求定义域与值域必须用\emph{同一副}全局同胚 $\phi$ 变换，即 $\phi\circ F\circ\phi^{-1}=G$（这样反复迭代才满足 $\phi\circ F^n\circ\phi^{-1}=G^n$）；而分歧覆盖只刻画单步映射的局部拓扑骨架，故允许 $\phi$ 与 $\psi$ 互不相同。其中满足 $d_x>1$ 的点称为\textbf{临界点}（局部像 $z^2,z^3$ 一样折叠成多叶）；若全局次数 $\ge 2$ 且所有临界点的正向迭代轨道合集 $\bigcup_{n\ge 1}F^n(\{x:d_x>1\})$ 仅为有限集（称为\textbf{后临界有限}），便得到 \textbf{Thurston 映射}——它抽离了有理函数的解析细节，只保留其纯拓扑骨架。第\ref{ch:09}回末将看到：怎样借助复结构拉回判断一个 Thurston 映射究竟能否由真正的有理函数实现。
+
+对于全纯函数本身，这副“局部正规化坐标”可以直接显式构造（补充）：由 $f(z)-f(a)=(z-a)^m u(z)$（$u(a)\ne 0$），在充分小圆盘上取 $u$ 的解析 $m$ 次根 $v$，令 $\phi(z)=(z-a)v(z)$，则 $\phi'(a)=v(a)\ne 0$（故在更小邻域双全纯）且 $f(z)-f(a)=\phi(z)^m$。
+\end{remark}
+
+\section{最大模原理、最小模原理与均值不等式}
+
+开映射定理与实微积分形成鲜明对比——实解析函数 $x\mapsto x^2$ 把开区间 $(-1,1)$ 映成半闭区间 $[0,1)$，并非开映射！而在复平面上，开映射定理只需三行就能推出整个复分析中最锐利的估计工具之一。
+
+\begin{courseboard}
+\begin{theorem}[最大模原理（Maximum Modulus Principle）]
+设 $\Omega\subseteq\C$ 为区域，$f:\Omega\to\C$ 全纯。
+\begin{enumerate}
+  \item 若 $|f|$ 在某内点 $a\in\Omega$ 处达到局部最大值，则 $f$ 在 $\Omega$ 上必为常数。
+  \item 若 $\Omega$ 有界且 $f$ 在 $\overline\Omega$ 上连续，则 $\max_{z\in\overline\Omega}|f(z)|=\max_{z\in\partial\Omega}|f(z)|$；若 $f$ 非常数，最大值只能在边界 $\partial\Omega$ 上达到。
+\end{enumerate}
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+反设 $f$ 非常数而 $|f|$ 在 $a\in\Omega$ 取局部最大值。取充分小圆盘 $B(a,r)\subseteq\Omega$ 使 $|f(z)|\le|f(a)|$ 于 $B(a,r)$。由开映射定理，像集 $f(B(a,r))$ 是包含 $f(a)$ 的开集，因而必含一个以 $f(a)$ 为心的小圆盘 $B(f(a),\delta)$。在这个小圆盘中总能挑出模严格大于 $|f(a)|$ 的点（若 $f(a)\ne 0$，沿射线方向向外多走一点 $(1+\frac{\delta}{2|f(a)|})f(a)$；若 $f(a)=0$，任取盘内非零点），矛盾！对于（2），紧集 $\overline\Omega$ 保证连续函数 $|f|$ 必达最大值，由（1）知非常数时绝不可能在内点达到。
+\end{proof}
+
+到第\ref{ch:12}回，我们还将用 Rouché 定理重新证明局部重根分裂与开映射定理，届时读者可以对照“像曲线绕数法”与“边界不等式法”的异同。
+
+\paragraph{整函数的像：Weierstrass 稠密性定理与小 Picard 视野。}
+利用 Liouville 定理，立刻可以看出非常数整函数的像几乎铺满整个复平面：
+
+\begin{theorem}[Weierstrass 整函数像稠密定理]
+非常数整函数 $f:\C\to\C$ 的像集 $f(\C)$ 在 $\C$ 中稠密。
+\end{theorem}
+
+\begin{proof}
+反设存在开圆盘 $B(w_0,r)$ 与 $f(\C)$ 不相交。于是对一切 $z\in\C$ 均有 $|f(z)-w_0|\ge r>0$，故 $g(z)=\frac{1}{f(z)-w_0}$ 是全平面全纯且有界（$|g(z)|\le 1/r$）的整函数。由 Liouville 定理 $g$ 为常数，从而 $f$ 为常数，矛盾！
+\end{proof}
+
+稠密就像有理数在实轴上稠密一样，仍允许漏掉无穷多个点；而更强的\textbf{小 Picard 定理}（此处不作证明）断言——任何非常数整函数在 $\C$ 上\textbf{至多遗漏一个复数值}（且“一个”可以达到，例如 $e^z$ 恰好漏掉 $0$）。前面的有界性论证只能排除整片圆盘，却管不住孤立遗漏点；沿着“取每个值多少次”继续深挖，便通向第\ref{ch:07}回介绍的 Nevanlinna 值分布理论；而另一条同样富有生命力的路线，则是反思“为何全纯性带来如此惊人的刚性”——当学者们尝试放宽全纯假设、只保留拓扑或度量框架（如分歧覆盖、拟共形映射）再设法恢复刚性时，一度在 Fatou 与 Julia 之后沉寂数十年的复动力系统，正是在 20 世纪 80 年代借助 Sullivan 字典与拟共形几何迎来了全面复兴。
+
+\paragraph{圆周均值公式、面积均值不等式与最小模原理。}
+最后，将第\ref{ch:06}回圆周上的柯西积分公式按 $w=z_0+re^{i\theta}$ 参数化（$dw=ire^{i\theta}d\theta$），$\frac{dw}{w-z_0}=i\,d\theta$ 恰好约去 $i$ 与半径，立即得到\textbf{圆周均值公式}：若 $f$ 在 $\overline B(z_0,r)$ 的开邻域内全纯，则
+\[
+  f(z_0)=\frac{1}{2\pi}\int_0^{2\pi}f(z_0+re^{i\theta})\,d\theta,\qquad
+  |f(z_0)|\le\frac{1}{2\pi}\int_0^{2\pi}|f(z_0+re^{i\theta})|\,d\theta.
+\]
+对半径 $\rho\in(0,r)$ 应用模不等式，两边乘以 $\frac{2\rho}{r^2}$ 并对 $\rho$ 从 $0$ 积到 $r$，利用极坐标面积微元 $dA=\rho\,d\rho\,d\theta$，立得\textbf{面积均值不等式}：
+\[
+  |f(z_0)|\le\frac{1}{\pi r^2}\iint_{B(z_0,r)}|f(w)|\,dA(w).
+\]
+这一不等式把单点模值与面积积分直接挂钩，也是进入泛函分析与复动力系统两套重要工具的钥匙：
+\begin{itemize}
+  \item \textbf{Bergman 空间 $A^2(\Omega)$：} 指区域 $\Omega\subseteq\C$ 上所有满足平方可积条件 $\|f\|_{A^2}^2:=\iint_\Omega|f(w)|^2\,dA(w)<\infty$ 的全纯函数组成的线性空间。对普通 $L^2(\Omega)$ 函数而言，“取一点的值 $f(z_0)$”甚至没有良定义（改单点值不影响积分）；但对全纯函数，在面积均值不等式右端施加 Cauchy--Schwarz 不等式，立得
+  \[
+    |f(z_0)|\le\frac{1}{\pi r^2}\sqrt{\pi r^2}\left(\iint_{B(z_0,r)}|f(w)|^2\,dA(w)\right)^{1/2}
+    \le\frac{1}{\sqrt{\pi}\,r}\|f\|_{A^2}.
+  \]
+  由此立知：$A^2$-范数收敛自动蕴含在 $\Omega$ 任意紧子集上一致收敛！从而 $A^2(\Omega)$ 是 $L^2(\Omega)$ 中的\emph{闭子空间}（成为完备的 Hilbert 空间），且每一点的赋值泛函 $f\mapsto f(z_0)$ 均连续（构成典型的\textbf{再生核 Hilbert 空间}，在多复变与算子理论中极为重要）。
+  \item \textbf{正规族与 Montel 定理。} 若全纯函数族 $\mathcal F$ 在每个紧子集上一致有界，便能给族中任意函数列取出一个在所有紧子集上一致收敛到全纯函数的子列。这是 Montel 定理的一种形式。事实上，稍大圆盘上的一致界经 Cauchy 估计给出较小圆盘内的导数一致界，于是得到等度连续性。第\ref{ch:14}回的 Arzelà--Ascoli 判据解释了怎样据此抽取子列。这里把值域看作带欧氏距离的 $\C$。在第\ref{ch:01}回的有理函数迭代中，值域是带弦距离的黎曼球面，允许球面意义下的极限取 $\infty$；迭代族在某邻域按这种意义正规的点组成 Fatou 集。
+\end{itemize}
+
+\begin{supplement}[推论：调和函数的极值原理与最小模原理]\label{extra:min-mod-harm}
+\textbf{（1）调和函数的平均值与极值原理。} 设实值函数 $u$ 在区域 $\Omega$ 上调和。在任意闭圆盘 $\overline B(z_0,r)\subseteq\Omega$ 的小圆盘邻域上，取 $u$ 的调和共轭 $v$ 使 $f=u+iv$ 全纯，对圆周均值公式取实部立得\textbf{调和平均值性质}：$u(z_0)=\frac{1}{2\pi}\int_0^{2\pi}u(z_0+re^{i\theta})\,d\theta$。若 $u$ 在内点 $z_0$ 达到局部极大值，则对 $e^f$ 应用最大模原理（$|e^f|=e^u$）立知 $u$ 在 $\Omega$ 上恒为常数（对 $-u$ 同样得极小值原理）。
+
+\textbf{（2）最小模原理与代数基本定理的另一短证。} 设 $f$ 在区域 $\Omega$ 上全纯、非常数且\textbf{处处非零}，则 $|f|$ 在 $\Omega$ 内无局部极小值（对全纯函数 $1/f$ 直接应用最大模原理即证）。作为即席应用，设 $p$ 为非常数多项式：若 $p$ 处处非零，因 $|p(z)|\to\infty$（$|z|\to\infty$），$|p|$ 必在某有限点 $z_0\in\C$ 取得全局正最小值，与最小模原理矛盾！这就给出了代数基本定理的另一条三行证明。
+\end{supplement}
+
+最大模原理看似只是一条边界控制不等式，一旦施于单位圆盘上固定原点的自映射 $f(z)/z$，便立刻导出定量精准的 Schwarz 引理。下回迈入卷三，便循此线索刻画分式线性变换与 $\operatorname{Aut}(\D)$，踏入单位圆盘的双曲几何世界。
+
+\begin{furtherreading}
+绕数、一般同调 Cauchy 积分公式、零点计数、开映射定理与最大模原理对应主教材 Conway I，第 IV 章 §§4--7（印刷第 80--99 页）及第 VI 章 §1（印刷第 128--129 页），小 Picard 定理见第 XII 章 §2（印刷第 296--297 页）；中文教材可参看谭小江、伍胜健《复变函数简明教程》§3.4、§3.6（印刷第 93--108 页），以及王晓光《复变函数》第 17.1--17.3 节（绕数与 Brouwer 不动点定理）；Rudin RCA 第 10 章（印刷第 214--223 页）亦给出极其精炼的全局 Cauchy 定理与开映射证明。关于 Thurston 映射，见 A.\ Douady \& J.\ H.\ Hubbard, \textit{A proof of Thurston's topological characterization of rational functions}, Acta Math.\ 171 (1993), §1（第 263 页）。
+\end{furtherreading}
+
+\fi
+
+\BookReview{
+
+\AddReviewBookmark{1. 绕数的定义与性质}
+\begin{courserecap}[1.\enspace 绕数的定义与性质]
+对闭可求长曲线 $\gamma$ 及 $a\notin\Gamma$，$n(\gamma;a)=\frac{1}{2\pi i}\int_\gamma\frac{dz}{z-a}\in\Z$（光滑情形证 $e^{-g(t)}(\gamma(t)-a)$ 为常数；一般可求长情形分段取局部解析对数）。性质：反向变号、拼接相加、在 $\C\setminus\Gamma$ 每个连通分支上取常整数，且在唯一无界分支上恒为 $0$。
+\end{courserecap}
+\begin{enumerate}[start=2]
+  \item \AddReviewBookmark{2. 一般同调柯西公式与定理（Dixon 证明）}\textbf{一般同调柯西公式与定理（Dixon 证明）。} 设 $f$ 在开集 $G$ 全纯，闭可求长曲线族 $\gamma_1,\dots,\gamma_s\subseteq G$ 满足域外总绕数 $N(w)=\sum_j n(\gamma_j;w)=0\ (\forall\,w\notin G)$。则对 $a\in G\setminus\bigcup\Gamma_j$ 与 $k\ge 0$ 有
+  \[
+    N(a)f^{(k)}(a)=\frac{k!}{2\pi i}\sum_{j=1}^s\int_{\gamma_j}\frac{f(w)}{(w-a)^{k+1}}\,dw,\qquad \sum_{j=1}^s\int_{\gamma_j}f(w)\,dw=0.
+  \]
+  证明核心：$G$ 内积差商核 $\Phi(z,w)$、域外零绕数开集 $V$ 内积原核 $f(w)/(w-z)$，两者在 $G\cap V$ 一致拼成整函数 $H$，因 $H(\infty)=0$ 由 Liouville 迫使 $H\equiv 0$。
+  \item \AddReviewBookmark{3. 原像计数、局部重根分裂与开映射}\textbf{原像计数、局部重根分裂与开映射。} 剥离零点并对数求导得 $\frac{1}{2\pi i}\int_\gamma\frac{f'}{f-\beta}\,dz=n(f\circ\gamma;\beta)=\sum_{f(a)=\beta} m_a n(\gamma;a)$。在 $m$ 阶零点 $a$ 旁选小圆盘同时避开 $f-\alpha$ 与 $f'$ 的其他零点，再在像端取避开像曲线的小盘 $B(\alpha,\delta)$，绕数不变立得每个 $\beta\in B(\alpha,\delta)\setminus\{\alpha\}$ 恰有 $m$ 个相异单根。由此立推：\textbf{开映射定理}、\textbf{单叶必 $f'\ne 0$ 且逆全纯}、以及\textbf{最大模原理}（内点取局部最大模 $\Rightarrow$ 常数；有界区域最大值必在边界达到）。
+  \item \AddReviewBookmark{4. 整函数像稠密与均值不等式}\textbf{整函数像稠密与均值不等式。} 非常数整函数若漏掉圆盘 $B(w_0,r)$，则 $1/(f-w_0)$ 为有界整函数矛盾（Weierstrass 定理；小 Picard 进一步断言至多漏一个值）。圆周参数化给出均值公式 $f(z_0)=\frac{1}{2\pi}\int_0^{2\pi}f(z_0+re^{i\theta})\,d\theta$ 及面积均值不等式 $|f(z_0)|\le\frac{1}{\pi r^2}\iint_{B(z_0,r)}|f|\,dA$。
+\end{enumerate}
+}
+
