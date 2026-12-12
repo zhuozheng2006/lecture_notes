@@ -1,24 +1,22 @@
-\chapter{拆核式全纯皆解析\quad 锁零点恒等定乾坤}\label{ch:07}
+\chapter{巧展柯西核全纯皆解析\quad 细察零点集一隅定全局}\label{ch:07}
 
 \ifreviewonly\else
 
 \begin{coursemotivation}
-且说上回末借“挖去小圆”之巧手已得初步柯西积分公式。先看最简单的区域 $B(z_0,R)$。在积分式
+上一回用边界积分求出了内点的函数值。现在让内点移动。设 $f$ 在 $B(z_0,R)$ 上全纯，固定 $0<r<R$。当 $|z-z_0|<r$ 时，
 \[
   f(z)=\frac{1}{2\pi i}\int_{|w-z_0|=r}\frac{f(w)}{w-z}\,dw
 \]
-里，当我们让内点 $z$ 在圆心 $z_0$ 附近变动时，被积函数中的 $f(w)$ 丝毫不动，所有对 $z$ 的依赖都集中在最简单的代数分式 $\frac{1}{w-z}$ 身上！只要把这个分式展开成中学就熟悉的几何级数并逐项积分，一个仅假设“每点一次复可微”的函数，就会瞬间自动展现出\textbf{局部幂级数展开}和\textbf{无穷次复可微性}——第\ref{ch:01}回开篇提出的 Cauchy 积分视角与 Weierstrass 幂级数视角在此正式合流。紧接着，我们将顺着这套幂级数展开收获复分析第一批标志性的刚性定理：Cauchy 估计、Liouville 定理、代数基本定理，以及决定全纯函数全局唯一性的恒等定理。
+右边的积分路径和 $f(w)$ 都与 $z$ 无关。若能把柯西核 $1/(w-z)$ 展成关于 $z-z_0$ 的幂级数，就有希望把 $f$ 也展成幂级数。这样，第\ref{ch:01}回提出的两种观点便联系起来了。柯西积分公式决定展开系数，幂级数的逐项求导又告诉我们每一阶导数怎样由边界值算出。
 \end{coursemotivation}
 
 \section{展开柯西核：全纯必解析与高阶导数公式}
 
-\begin{coursemotivation}
-由特殊情形出发可以先获得一系列推论：上回的“第 0 版”柯西积分公式虽然只针对带光滑边界的有界区域，但单靠圆周这一最简单的特例，就已经足够推出圆盘上的 Taylor 展开、高阶导数公式、Liouville 定理乃至代数基本定理！
-\end{coursemotivation}
+圆盘的好处在于，整条积分路径到圆心的距离都等于 $r$。这给出一个与积分变量无关的公比上界，让逐项积分成为可能。
 
 \begin{courseboard}
 \begin{theorem}[圆盘上的 Taylor 展开定理]
-设 $f$ 在开圆盘 $B(z_0,R)$ 上全纯（$0<R\le\infty$）。则 $f$ 在 $B(z_0,R)$ 上无穷次复可微，且对任意 $z\in B(z_0,R)$ 均可展为收敛幂级数
+设 $f$ 在开圆盘 $B(z_0,R)$ 上全纯（$0<R\le\infty$，$R=\infty$ 时指整个平面）。则 $f$ 在 $B(z_0,R)$ 上无穷次复可微，且对任意 $z\in B(z_0,R)$ 均可展为收敛幂级数
 \[
   f(z)=\sum_{n=0}^\infty a_n(z-z_0)^n,
 \]
@@ -30,7 +28,7 @@
 \end{courseboard}
 
 \begin{proof}
-由于我们只假设 $f$ 在\emph{开}圆盘 $B(z_0,R)$ 内全纯（在圆周 $|w-z_0|=R$ 上可能根本没有定义），因此先任取较小的半径 $0<r<R$，并固定 $|z-z_0|<r$。此时 $f$ 在闭圆盘 $\overline B(z_0,r)$ 上全纯，对正向圆周 $|w-z_0|=r$ 应用柯西积分公式：
+只假设 $f$ 在开盘内全纯，外边界上可能没有定义。因此选 $0<r<R$，在闭盘 $\overline B(z_0,r)$ 的开邻域内，$f$ 仍全纯。固定 $|z-z_0|<r$，沿正向圆周应用柯西公式，得到
 \[
   f(z)=\frac{1}{2\pi i}\int_{|w-z_0|=r}\frac{f(w)}{w-z}\,dw.
 \]
@@ -39,14 +37,14 @@
   \frac{1}{w-z}=\frac{1}{(w-z_0)-(z-z_0)}=\frac{1}{w-z_0}\cdot\frac{1}{1-\frac{z-z_0}{w-z_0}}
   =\sum_{n=0}^\infty\frac{(z-z_0)^n}{(w-z_0)^{n+1}}.
 \]
-对固定 $z$，当 $w$ 跑遍圆周 $|w-z_0|=r$ 时，几何级数公比的模恒为常数值 $q=\frac{|z-z_0|}{r}<1$，故级数关于 $w$ 在整个圆周上一致收敛；而连续函数 $f(w)$ 在紧圆周上有界，记 $M_r=\max_{|w-z_0|=r}|f(w)|$，于是乘以 $f(w)$ 后依然关于 $w$ 一致收敛。由第\ref{ch:06}回的一致收敛积分交换定理，可逐项积分得
+对固定的 $z$，当 $w$ 跑遍圆周时，公比的模恒为 $q=|z-z_0|/r<1$。记 $M_r=\max_{|w-z_0|=r}|f(w)|$，则乘上 $f(w)$ 后的第 $n$ 项的模仍不超过 $M_r q^n/r$。这个数项级数收敛，故函数项级数关于 $w$ 一致收敛。由第\ref{ch:06}回的 $ML$ 估计，可逐项积分，得到
 \[
   f(z)=\sum_{n=0}^\infty\left(\frac{1}{2\pi i}\int_{|w-z_0|=r}\frac{f(w)}{(w-z_0)^{n+1}}\,dw\right)(z-z_0)^n
   =\sum_{n=0}^\infty a_n(z-z_0)^n.
 \]
-表面上看，$a_n$ 的积分公式依赖于所选的半径 $r\in(0,R)$。但若任取 $0<r_1<r_2<R$，函数 $w\mapsto\frac{f(w)}{(w-z_0)^{n+1}}$ 在两圆之间的闭圆环上全纯，由圆环上的柯西积分定理（外圈逆时针积分减去内圈逆时针积分为零），立即知道 $a_n$ 的值完全独立于 $r\in(0,R)$。
+这里还有一个细节。算得的 $a_n$ 会不会随着积分圆的半径变化？取 $0<r_1<r_2<R$，函数 $w\mapsto f(w)/(w-z_0)^{n+1}$ 在两圆间的闭圆环附近全纯。圆环外边界逆时针、内边界顺时针，两积分之和为零。因此若两圆都逆时针走，积分相等，$a_n$ 确与 $r$ 无关。
 
-再调用第\ref{ch:05}回的幂级数逐项求导定理：既然级数 $\sum a_n(z-z_0)^n$ 在每个 $|z-z_0|<r$ 上均收敛于 $f(z)$，令 $r\uparrow R$ 即知其收敛半径至少为 $R$、在整个开圆盘 $B(z_0,R)$ 上处处等于 $f(z)$，因而 $f$ 在 $B(z_0,R)$ 上无穷次复可微，并且 $a_n=f^{(n)}(z_0)/n!$。
+对开盘中任意一点 $z$，总能选到 $|z-z_0|<r<R$。同一幂级数因而在整个开盘内收敛于 $f$，其收敛半径至少为 $R$。由第\ref{ch:05}回的逐项求导定理，$f$ 在开盘内无穷次复可微，且 $a_n=f^{(n)}(z_0)/n!$。
 \end{proof}
 
 \begin{supplement}[逐项积分的显式余项估计]
@@ -55,12 +53,12 @@
   \left|f(w)\sum_{n=N+1}^\infty\frac{(z-z_0)^n}{(w-z_0)^{n+1}}\right|
   \le\frac{M_r}{r}\sum_{n=N+1}^\infty q^n=\frac{M_r}{r}\cdot\frac{q^{N+1}}{1-q}.
 \]
-沿半径 $r$ 的圆周积分再除以 $2\pi$，整段余项的模不超过 $M_r\frac{q^{N+1}}{1-q}\to 0$。这不仅证明了逐项积分的合法性，还同时给出闭小圆盘 $\overline B(z_0,\rho)$ 上的一致逼近界，清楚解释了为何展开点必须避开积分圆周本身。
+沿圆周积分再除以 $2\pi$，便知闭小盘上截断至 $N$ 次的误差至多为 $M_r q^{N+1}/(1-q)$。若把目标盘扩到积分圆周，公比的模就可能等于 $1$，这条估计随之失效。要逼近更大的闭盘，可先把积分圆向外推，但要让它仍留在全纯域内。
 \end{supplement}
 
-请停下来回味一下这条令人惊叹的逻辑链条：\textbf{一次复可微 $\xrightarrow{\text{Cauchy 公式}}$ 局部幂级数展开 $\xrightarrow{\text{逐项求导}}$ 无穷次复可微且导数仍全纯！} 这与实微积分形成了天壤之别——实轴上可以构造大量一次可微却二次不可微的函数，乃至无穷次光滑却绝不等于其 Taylor 级数的函数（如 $e^{-1/x^2}$）；但在复平面上，只要在开集上处处存在一次复导数，光滑性与实解析性就全都免费附赠了！
+这里的假设是\textbf{在开集上处处复可微}。只在单点有导数远远不够，例如 $|z|^2$ 在 $0$ 处复可微，却不可能在 $0$ 附近等于幂级数。反观实变量，$x|x|$ 在原点可微而不可二次微分。即使无穷次可微也未必有 Taylor 展开，例如 $x\ne0$ 时取 $e^{-1/x^2}$，原点补零，各阶导数在原点都为零，函数却不在任何原点邻域内恒为零。
 
-作为 Taylor 系数公式的直接推论，我们立刻得到复分析中最常用的定量工具——\textbf{高阶导数积分公式}与 \textbf{Cauchy 估计}：
+现在反过来，由幂级数系数的积分表达式估计导数。
 
 \begin{courseboard}
 \begin{corollary}[高阶导数公式与 Cauchy 估计]
@@ -69,7 +67,7 @@
   f^{(n)}(z_0)=\frac{n!}{2\pi i}\int_{|w-z_0|=r}\frac{f(w)}{(w-z_0)^{n+1}}\,dw,\qquad
   \bigl|f^{(n)}(z_0)\bigr|\le\frac{n!\,M_r}{r^n}.
 \]
-特别地，若 $f$ 在开圆盘 $B(z_0,R)$ 内全纯且满足 $|f(z)|\le M$，则由 $M_r\le M$ 令 $r\uparrow R$ 立得
+特别地，若 $f$ 在有限半径的开圆盘 $B(z_0,R)$ 内全纯且满足 $|f(z)|\le M$，则由 $M_r\le M$ 令 $r\uparrow R$ 可得
 \[
   \bigl|f^{(n)}(z_0)\bigr|\le\frac{n!\,M}{R^n}
 \]
@@ -77,11 +75,21 @@
 \end{corollary}
 \end{courseboard}
 
-验证估计式时只需做一次 $ML$ 估计：圆周长 $2\pi r$ 恰好消去分母的 $2\pi$ 与一重 $r$，留下 $n!M_r/r^n$。
+对第一式作 $ML$ 估计，圆周长 $2\pi r$ 消去分母的 $2\pi$ 和一重 $r$，留下 $n!M_r/r^n$。
+
+\begin{supplement}[求导的点不在圆心怎么办？]
+同一条圆周还可以计算盘内任意一点的导数。若 $|z-z_0|<r$，取 $0<s<r-|z-z_0|$。先在以 $z$ 为心的小圆上使用刚证的公式，再对两圆之间的区域应用柯西积分定理。该区域不含 $z$，故 $w\mapsto f(w)/(w-z)^{n+1}$ 在闭环带附近全纯。两条圆周都取逆时针方向，就有
+\[
+ f^{(n)}(z)
+ =\frac{n!}{2\pi i}\int_{|w-z|=s}\frac{f(w)}{(w-z)^{n+1}}\,dw
+ =\frac{n!}{2\pi i}\int_{|w-z_0|=r}\frac{f(w)}{(w-z)^{n+1}}\,dw .
+\]
+改变求值点时，最右端的积分圆可以保持不动。稍后估计函数列在整个小闭盘上的导数时，这一点很重要。
+\end{supplement}
 
 \section{Cauchy 估计、Liouville 定理与代数基本定理}
 
-把 Cauchy 估计应用到半径可以\emph{无限扩大}的整函数身上，就能一举斩获两颗数学明珠。在整个复平面 $\C$ 上全纯的函数称为\textbf{整函数}（entire function），例如多项式、$e^z$、$\sin z$、$\cos z$。
+在整个复平面 $\C$ 上全纯的函数称为\textbf{整函数}（entire function），例如多项式、$e^z$、$\sin z$ 和 $\cos z$。整函数的特殊之处在于，Cauchy 估计中的半径可以任意大。若分子中的函数界还能保持不变，导数会怎样？
 
 \begin{theorem}[Liouville 定理]
 有界整函数必为常数。
@@ -92,10 +100,10 @@
 \[
   |f'(z_0)|\le\frac{M}{R}.
 \]
-既然 $f$ 在全平面全纯，$R$ 可以任意大；令 $R\to\infty$ 即得 $f'(z_0)=0$。于是 $f'\equiv 0$ 在 $\C$ 上恒成立（沿连接原点与 $z$ 的线段调用原函数定理即知 $f(z)=f(0)$），故 $f$ 为常数。
+固定 $z_0$，令 $R\to\infty$，得到 $f'(z_0)=0$。由于 $z_0$ 任意，沿连接 $0$ 与 $z$ 的线段应用原函数定理，便有 $f(z)-f(0)=0$。
 \end{proof}
 
-把 Liouville 定理应用于非常数多项式的倒数，立刻推出代数学的基石：
+非常数多项式的模在无穷远处趋于无穷。取倒数就能利用 Liouville 定理，唯一可能妨碍取倒数的地方是多项式的零点。
 
 \begin{theorem}[代数基本定理]
 任何次数 $n\ge 1$ 的非常数复系数多项式 $p(z)=a_n z^n+a_{n-1}z^{n-1}+\dots+a_0$（$a_n\ne 0$）在 $\C$ 中至少有一个根。
@@ -106,67 +114,170 @@
 \[
   \frac{p(z)}{a_n z^n}=1+\frac{a_{n-1}}{a_n z}+\dots+\frac{a_0}{a_n z^n}\longrightarrow 1\qquad(|z|\to\infty).
 \]
-因此存在 $R>0$，当 $|z|>R$ 时 $|p(z)|\ge\frac{1}{2}|a_n|R^n>0$，故 $|f(z)|=1/|p(z)|$ 在闭圆盘 $\overline B(0,R)$ 外部有界（事实上趋于 $0$）；而在紧闭圆盘 $\overline B(0,R)$ 上连续函数 $|f(z)|$ 亦有界。于是 $f$ 是全平面有界整函数，由 Liouville 定理必为常数，与 $p$ 非常数矛盾！
+因此存在 $R>0$，当 $|z|>R$ 时有 $|p(z)|\ge |a_n||z|^n/2$。于是 $|f(z)|\le2/(|a_n||z|^n)$ 在盘外有界且趋于零。在闭盘 $\overline B(0,R)$ 上，$f$ 连续，故也有界。由 Liouville 定理，$f$ 是常数，与 $p$ 非常数矛盾。
 \end{proof}
 
-这条证明的依赖关系很简单：它只用到了 Liouville 定理，而 Liouville 定理只依赖\emph{圆周}上的 Cauchy 估计，完全不需要涉及一般弯曲 Jordan 边界的内部逼近细节。
+每找到一根 $\alpha$，就能提出一次因子 $z-\alpha$，将次数降低一。对剩余的多项式重复这一步，得到 $p(z)=a_n\prod_{j=1}^n(z-\alpha_j)$，其中允许重根。整条论证只用了圆周上的 Cauchy 估计，无须预先处理一般的 Jordan 边界。
 
-\begin{remark}[延伸：从 Liouville 定理出发的三条拓展脉络]
-Liouville 定理本质上是一条\textbf{定性}断言：若整函数的像集被限制在某个有界圆盘内（即漏掉了一整个无界外部区域），则函数必为常数。从这一原点出发，现代分析沿着三个方向把“有界 $\Rightarrow$ 常值”极大地深化与推广了：
+\begin{remark}[延伸，Liouville 定理引出的三个问题]
+对整函数来说，有界意味着像集漏掉了一个圆盘的整个外部。沿着这个观察，可以提出三个更广的问题。后面的主线不依赖这些拓展。
 \begin{enumerate}
-  \item \textbf{从定性走向定量：小 Picard 定理与 Nevanlinna 值分布理论。} 放宽“漏掉一整片外部区域”的要求，下回将提到\textbf{小 Picard 定理}：非常数整函数在 $\C$ 上至多只能漏掉\emph{一个}值（如 $e^z$ 漏掉 $0$）。进一步，如何\emph{定量}衡量一个亚纯函数 $f$ 在半径为 $r$ 的圆盘内“取到值 $a$ 的频繁程度”？20 世纪 20 年代，芬兰数学家 Rolf Nevanlinna 创立了\textbf{值分布理论}（Nevanlinna theory）：对每个目标值 $a\in\Chat$，引入度量 $f(z)=a$ 根个数的\textbf{计数函数} $N(r,a)$，以及度量圆周 $|z|=r$ 上 $f(z)$ 贴近 $a$ 程度的\textbf{接近函数} $m(r,a)$（当 $f(z)$ 靠近 $a$ 时 $\log^+\frac{1}{|f-a|}$ 变大）。Nevanlinna 第一基本定理断言：总和 $T(r):=N(r,a)+m(r,a)$（称为\textbf{特征函数}，衡量 $f$ 的整体增长速度）在相差一个 $O(1)$ 有界误差下与目标值 $a$ 无关！换言之，一个值如果在圆盘内“取到的次数偏少”（$N(r,a)$ 小），它就必须在圆周上“弥补性地长时间贴近该值”（$m(r,a)$ 大）。定义值 $a$ 的\textbf{亏量} $\delta(a)=1-\limsup_{r\to\infty}\frac{N(r,a)}{T(r)}\in[0,1]$（完全漏掉 $a$ 时 $N(r,a)\equiv 0$，故 $\delta(a)=1$），Nevanlinna 第二基本定理给出了著名的\textbf{亏量关系} $\sum_{a\in\Chat}\delta(a)\le 2$——对整函数而言 $\infty$ 本身已是完全漏值（$\delta(\infty)=1$），其余有限复数的亏量之和不超过 $1$，因此至多只能再漏掉一个有限值，从而定量地涵盖了小 Picard 定理！
-  \item \textbf{放宽全纯性到高维空间：拟正则映射。} 若把定义域从复平面 $\C$ 换成更高维欧氏空间 $\R^n$（$n\ge 3$），复可微概念不再存在，而作为全纯函数高维模拟的\textbf{拟正则映射}（quasiregular mapping，允许局部有限重分歧并保持有界畸变）同样满足高维 Picard 型定理，详见第\ref{ch:10}回关于 Rickman--Picard 定理的介绍。
-  \item \textbf{向概率论、几何群论与偏微分方程延伸：广义 Liouville 性质。} 对任意全纯函数 $f=u+iv$，实部 $u$ 是调和函数（$\Delta u=0$）；事实上，整个平面 $\R^2$ 上一切有界（乃至单侧有界）调和函数也必为常数。将“平面上的调和函数”推广到更一般的离散图、群上的\textbf{随机游走}（若函数在每一点的值等于随机游走下一步位置的数学期望，则称其为离散调和函数）以及弯曲的黎曼流形上，便诞生了\textbf{Liouville 性质}：称一个群或空间具有 Liouville 性质，是指其上不存在非常数的有界调和函数（在随机游走语言中等价于“Poisson 边界平凡”，即随机游走从无穷远处记不住任何渐近方向信息）。在微分几何中，丘成桐（Shing-Tung Yau）证明了著名的 \textbf{Yau 氏 Liouville 定理}：任何非负 Ricci 曲率的完备黎曼流形上，不存在非常数的正调和函数。这些现代定理都是复分析 Liouville 定理在不同数学分支中的直接回响。
+  \item \textbf{非常数整函数究竟能漏掉多少个值？} 下一回将提到小 Picard 定理。非常数整函数至多漏掉一个有限值，$e^z$ 漏掉 $0$，表明这个界可以达到。20 世纪 20 年代，Rolf Nevanlinna 建立了值分布理论（Nevanlinna theory），把“有没有取到”推广到“取到多频繁”。
+
+  对平面上非常数的亚纯函数 $f$（允许孤立极点，详见第\ref{ch:11}回）及 $a\in\Chat$，用 $n(r,a)$ 表示闭盘 $|z|\le r$ 内 $f(z)=a$ 的解数，按重数计算，$a=\infty$ 时数极点。常用的计数函数是它的对数加权积分
+  \[
+    N(r,a)=n(0,a)\log r+\int_0^r\frac{n(t,a)-n(0,a)}{t}\,dt .
+  \]
+  另以 $m(r,a)$ 记录圆周上接近目标值的程度。对有限的 $a$，取 $\log^+(1/|f-a|)$ 在圆周上的角度平均，对 $\infty$ 则取 $\log^+|f|$ 的平均。这里 $\log^+x=\log\max\{1,x\}$，遇到孤立的对数奇点按反常积分理解。
+
+  规定特征函数 $T(r)=N(r,\infty)+m(r,\infty)$。第一基本定理给出 $N(r,a)+m(r,a)=T(r)+O(1)$，其中有界误差可依赖于 $a$。因此对同一个 $r$，计数项比 $T(r)$ 小得越多，接近项就越大。定义\textbf{亏量}
+  \[
+    \delta(a)=1-\limsup_{r\to\infty}\frac{N(r,a)}{T(r)}\in[0,1].
+  \]
+  由第二基本定理可推出 $\sum_{a\in\Chat}\delta(a)\le2$。完全漏掉的值对应 $N(r,a)=0$，故亏量为 $1$。对整函数，$\infty$ 已占去 $1$，留给有限值的亏量之和至多为 $1$，从而得到小 Picard 定理。
+  \item \textbf{在高维欧氏空间里，什么样的映射也有漏值限制？} 在 $\R^n$（$n\ge3$）上，可用有界畸变代替一元复可微的要求，得到允许分歧的拟正则映射（quasiregular mapping）。这类映射也有 Picard 型定理，见第\ref{ch:10}回关于 Rickman--Picard 定理的介绍。
+  \item \textbf{只考虑实部，会留下什么性质？} 若 $f=u+iv$ 全纯，则 $u$ 调和，即 $\Delta u=0$。整个 $\R^2$ 上的调和函数即使只有单侧界，也必为常数。事实上，平面单连通，可以取全局调和共轭 $v$，再用下面关于实部有界的例题。
+
+  对图或群上的随机游走，也可把调和性定义为每一点的函数值等于下一步所在位置的函数值的期望。若所有有界调和函数都是常数，就说这一随机游走具有 Liouville 性质。在群上，这一性质取决于所选的步长分布，等价于相应的 Poisson 边界平凡。几何上，丘成桐（Shing-Tung Yau）的 Liouville 定理指出，完备、连通、Ricci 曲率非负的无边界黎曼流形上的正调和函数都是常数。
 \end{enumerate}
 \end{remark}
 
+\begin{furtherreading}
+补充阅读可对照 A.~Eremenko、I.~Ostrovskii 与 M.~Sodin 的
+\href{https://www.math.purdue.edu/~eremenko/dvi/official.pdf}{\textit{Anatolii Asirovich Gol’dberg}}（初稿，第 5--6 页），式 (N1)、(N2) 和 (N5) 各自说明特征函数与目标值的关系、第二基本定理和更强的亏量关系。不同归一化的特征函数在这里可相差一个有界项。
+\end{furtherreading}
+
 \begin{supplement}[多项式增长整函数的精确刻画]\label{extra:9.3}
-把 Liouville 定理中的有界条件放宽为多项式增长，同一招“令半径 $R\to\infty$”就能精准识别出所有多项式。设整函数 $f$ 满足 $|f(z)|\le C(1+|z|)^m$（$C>0,\ m\in\N$）。由原点处的 Cauchy 估计，对任意 $k\in\N$ 及任意 $R>0$ 有
+如果整函数没有统一的上界，但圆周上的最大模至多按半径的 $m$ 次方增长，高于 $m$ 阶的导数还能保留下来吗？设 $|f(z)|\le C(1+|z|)^m$（$C>0,\ m\in\N$）。对任意 $k\in\N$ 与 $R>0$，由原点处的 Cauchy 估计有
 \[
   |a_k|=\frac{|f^{(k)}(0)|}{k!}\le\frac{C(1+R)^m}{R^k}.
 \]
-对任意 $k>m$，固定 $k$ 并令 $R\to\infty$，右端趋于 $0$，故 $a_k=0$。因为整函数的 Taylor 级数在全平面收敛于 $f$，所以 $f(z)=\sum_{k=0}^m a_k z^k$ 必为次数至多 $m$ 的多项式（取 $m=0$ 即恢复 Liouville 定理）。学完第\ref{ch:10}回后，换到无穷远坐标 $w=1/z$，这个增长条件恰好等价于“$f$ 在 $\infty$ 处至多有 $m$ 阶极点”。
+对任意 $k>m$，固定 $k$ 并令 $R\to\infty$，右端趋于 $0$，故 $a_k=0$。因为整函数的 Taylor 级数在全平面收敛于 $f$，所以 $f(z)=\sum_{k=0}^m a_k z^k$ 必为次数至多 $m$ 的多项式（取 $m=0$ 即恢复 Liouville 定理）。学完第\ref{ch:10}回后，换到无穷远坐标 $w=1/z$，这个增长条件恰好等价于“$f$ 在 $\infty$ 处可去或有不超过 $m$ 阶的极点”。
 \end{supplement}
 
 \begin{supplement}[精选例题：高阶柯西公式算围道积分，与“单侧有界”的 Liouville 变式]
 \textbf{（1）计算正向圆周积分 $I_1=\displaystyle\oint_{|z|=2}\frac{e^z}{(z-1)^3}\,dz$ 与 $I_2=\displaystyle\oint_{|z|=2}\frac{e^z}{z^2(z-1)}\,dz$。}
-\textbf{方法示范：} 对 $I_1$，点 $1$ 在圆盘 $|z|<2$ 内且 $e^z$ 全纯，直接调用 $n=2$ 的高阶柯西导数公式：
+对 $I_1$，点 $1$ 虽然不是圆心，但它在积分圆内，故可在固定的外圆上计算该点的二阶导数。
 \[
   I_1=\frac{2\pi i}{2!}\left.\frac{d^2}{dz^2}(e^z)\right|_{z=1}=\pi i\,e.
 \]
-对 $I_2$，圆内同时有 $0$ 和 $1$ 两个奇点，不能直接把其中一个当成全纯分子。最巧妙的通用办法是\textbf{部分分式拆成单极点／单幂次之和}：
+对 $I_2$，圆内有 $0$ 和 $1$ 两个奇点。若只把 $(z-1)^{-1}$ 看作柯西核，余下的 $e^z/z^2$ 在圆内仍有奇点。于是先将有理因子拆成每项只有一个奇点的部分分式。
 \[
   \frac{1}{z^2(z-1)}=\frac{1}{z-1}-\frac{1}{z}-\frac{1}{z^2}.
 \]
-乘以整函数 $e^z$ 后逐项应用 $n=0$ 与 $n=1$ 的柯西公式，瞬间算出
+乘以 $e^z$ 后逐项应用零阶和一阶柯西公式，得到
 \[
   I_2=2\pi i\bigl(e^1-e^0-(e^z)'|_{z=0}\bigr)=2\pi i(e-2).
 \]
-（待第\ref{ch:11}回引入留数定理后，这恰与在 $z=0,1$ 两处求留数之和完全一致。）
+第\ref{ch:11}回将说明，$I_2/(2\pi i)$ 正是 $0$ 和 $1$ 两处的留数之和。
 
-\textbf{（2）设 $f$ 为整函数，且存在实常数 $M$ 使对一切 $z\in\C$ 满足 $\Re f(z)\le M$（仅单侧实部有界！）。证明 $f$ 必为常数。}
-\textbf{怎么想到？} 条件只控制实部 $\Re f$ 而完全不管虚部 $\Im f$，无法直接对 $f$ 用 Liouville 定理。复分析中最常用来把“实部上界”转化为“模长上界”的魔术棒，就是\textbf{取复指数}！构造整函数 $g(z)=e^{f(z)}$，则对一切 $z\in\C$ 有
+\textbf{（2）设 $f$ 为整函数，若对某个实常数 $M$ 恒有 $\Re f(z)\le M$，证明 $f$ 必为常数。}
+条件没有约束虚部，不能直接估计 $|f|$。怎样让一个整函数的模只取决于 $\Re f$？考虑 $g=e^f$，便有
 \[
   |g(z)|=e^{\Re f(z)}\le e^M.
 \]
-于是 $g$ 是全平面有界整函数，由 Liouville 定理 $g$ 为常数，进而 $f'(z)e^{f(z)}=g'(z)\equiv 0$；因 $e^{f(z)}$ 处处非零，必有 $f'\equiv 0$，故 $f$ 为常数。这一“指数化”技巧同样适用于 $\Re f\ge M$（改取 $e^{-f}$）、$\Im f\le M$（改取 $e^{-if}$）以及 $f(\C)$ 避开任意半平面的各类 Liouville 变式题。
+由 Liouville 定理，$g$ 为常数。指数函数虽然不单射，但求导得到 $0=g'=f'e^f$，而 $e^f$ 无零点，故 $f'\equiv0$。当 $\Re f\ge M$ 时改取 $e^{-f}$，$\Im f\le M$ 时改取 $e^{-if}$。更一般地，若 $f(\C)$ 避开某个开半平面，旋转像平面就能归结为实部单侧有界的情形。
 \end{supplement}
 
-\begin{supplement}[Weierstrass 紧致一致收敛定理：全纯极限与逐项求导]\label{extra:weierstrass-conv}
-实分析中，一列光滑函数一致收敛时，极限函数未必可微，导数列更不必收敛；但在复分析中，柯西积分公式与 Cauchy 估计立刻带来惊人的稳定性：\textbf{若全纯函数列 $(f_n)$ 在开集 $\Omega\subseteq\C$ 的每个紧子集上一致收敛于 $f$，则 $f$ 在 $\Omega$ 上全纯，且对每个 $k\in\Z_+$，导数列 $(f_n^{(k)})$ 在 $\Omega$ 的每个紧子集上一致收敛于 $f^{(k)}$。}
+\subsection{Weierstrass 收敛定理与两层圆盘}
+刚才我们用外圆周上的函数界控制住了盘内各阶导数。若把这一估计施于两个全纯函数之差，函数值的贴近便直接转化为导数的贴近——那么对一列全纯函数取极限时，极限是否仍全纯，又能否与求导自由交换？
 
-\textbf{证明：} 对 $\Omega$ 内任意闭圆盘 $\overline B(a,r)\subseteq\Omega$ 及内点 $z\in B(a,r)$，由 $f_n$ 在圆周 $|w-a|=r$ 上一致收敛于 $f$，对圆盘柯西公式 $f_n(z)=\frac{1}{2\pi i}\int_{|w-a|=r}\frac{f_n(w)}{w-z}\,dw$ 取极限得 $f(z)=\frac{1}{2\pi i}\int_{|w-a|=r}\frac{f(w)}{w-z}\,dw$，再如定理 7.1 展开柯西核立知 $f$ 在 $B(a,r)$ 上全纯。进而对任意紧集 $K\subseteq\Omega$，取 $0<2\rho<\dist(K,\C\setminus\Omega)$，令紧邻域 $K_\rho=\{w:\dist(w,K)\le\rho\}\subseteq\Omega$；对一切 $z\in K$ 调用 Cauchy 估计得
+\begin{supplement}[实变量的反例为什么不能照搬]
+实变量函数 $u_n(x)=\sin(nx)/n$ 一致趋于零，却有 $u_n'(0)=1$。若把自变量换成复数 $z$，情况立刻迥然不同：在 $z=i$ 处已经有 $|\sin(ni)|/n=\sinh(n)/n\to\infty$，这个反例连逐点收敛都保不住。根本原因在于全纯函数在小圆内的导数由外圆周上的函数值决定，只要在圆周上管住函数值，就能把一致收敛传给内部各阶导数。
+\end{supplement}
+
+\begin{courseboard}
+\begin{theorem}[Weierstrass 收敛定理]\label{extra:weierstrass-conv}
+设 $\Omega\subseteq\C$ 为开集，$f_n$ 在 $\Omega$ 上全纯。若 $f_n\to f$ 在 $\Omega$ 的每个紧子集上一致成立（称为\textbf{内闭一致收敛}或\textbf{局部一致收敛}），则 $f$ 全纯。对每个固定的 $k\in\Z_+$，还有 $f_n^{(k)}\to f^{(k)}$ 内闭一致。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+\textbf{先把全纯性改写成积分条件。}
+面对一致收敛，最顺手的操作是交换极限与积分，因此自然想到用积分来刻画全纯性。先看连续性：$\Omega$ 中每点附近都有含于 $\Omega$ 的闭圆盘，闭圆盘紧，故由一致收敛连续函数列的极限连续可知 $f$ 在 $\Omega$ 上连续。再任取连同内部都落在 $\Omega$ 中的闭三角形 $T$。其边界 $\partial T$ 是紧集，而每个 $f_n$ 在 $\Omega$ 上全纯，由第\ref{ch:06}回的三角形柯西定理有 $\int_{\partial T}f_n(w)\,dw=0$，于是
 \[
-  \bigl|f_n^{(k)}(z)-f^{(k)}(z)\bigr|\le\frac{k!}{\rho^k}\sup_{w\in K_\rho}|f_n(w)-f(w)|\longrightarrow 0\qquad(n\to\infty),
+ \left|\int_{\partial T} f(w)\,dw\right|
+ =\left|\int_{\partial T}(f-f_n)(w)\,dw\right|
+ \le \ell(\partial T)\max_{w\in\partial T}|f(w)-f_n(w)|\longrightarrow0.
 \]
-即证各阶导数列在 $K$ 上一致收敛。这一结果将在第\ref{ch:12}回 Hurwitz 定理中直接派上用场。
+因此 $\int_{\partial T}f(w)\,dw=0$。这一步只用到了三角形，为什么足以推出全纯性？我们把第\ref{ch:06}回构造原函数的办法用在每个小圆盘内。在这里，两条路径之差恰好可以选成一个三角形，这就是第\ref{ch:10}回 Morera 判据的核心。任取含于 $\Omega$ 的开圆盘 $B$，固定盘内一点 $b$，令 $P(z)=\int_{[b,z]}f(w)\,dw$。由于圆盘是凸的，对盘内任意 $z$ 与 $z+h$，以 $b,z,z+h$ 为顶点的闭三角形完整落在 $B\subseteq\Omega$ 内（三点共线时由线段积分可加性同样成立），故 $P(z+h)-P(z)=\int_{[z,z+h]}f(w)\,dw$。对 $h\ne0$，
+\[
+ \left|\frac{P(z+h)-P(z)}{h}-f(z)\right|
+ \le\max_{w\in[z,z+h]}|f(w)-f(z)|\longrightarrow0 \qquad (h\to 0).
+\]
+因此 $P'=f$ 在 $B$ 上成立，而本回已证全纯函数的导数仍全纯，故 $f$ 在每个这样的圆盘内全纯，从而在整个 $\Omega$ 上全纯。
+
+\textbf{再把求导也改写成积分。}
+给定非空紧集 $K\subset\Omega$（$K=\varnothing$ 时一致收敛空真成立）与固定阶数 $k\in\Z_+$。对每点 $a\in K$，因 $\Omega$ 开，可选正半径 $R_a>0$ 使闭盘 $\overline{B(a,R_a)}\subset\Omega$，再令 $r_a=R_a/2$。开盘族 $\{B(a,r_a):a\in K\}$ 覆盖紧集 $K$，抽出有限子覆盖 $B(a_1,r_1),\dots,B(a_m,r_m)$，就有 $K\subset\bigcup_{j=1}^m\overline{B(a_j,r_j)}$。因此，只要在任意满足 $\overline{B(a,r)}\subset\overline{B(a,R)}\subset\Omega$（$0<r<R$）的小闭盘 $\overline{B(a,r)}$ 上证得 $f_n^{(k)}\to f^{(k)}$ 一致收敛，对上述有限个闭盘各自求出满足误差限的起始下标再取最大值，便得到对整个 $K$ 通用的起始下标。
+
+现在固定 $\overline{B(a,r)}\subset\Omega$ 并取 $R>r$ 使 $\overline{B(a,R)}\subset\Omega$。之所以不直接沿半径 $r$ 的圆周积分，是因为求值点 $z$ 在小闭盘内活动时可以贴近甚至落在这条圆周上，分母 $w-z$ 失去正下界；把积分圆向外推到半径 $R$ 后，两层之间便留出固定的安全间隔 $R-r>0$。
+
+\begin{center}
+\begin{tikzpicture}[font=\small]
+  \fill[CourseResult!9] (0,0) circle (1.04);
+  \draw[CourseResult,thick] (0,0) circle (1.04);
+  \draw[CourseRecall,thick,midarrow=.20] (1.87,0) arc (0:360:1.87);
+  \draw[thin] (0,0) -- (135:1.04);
+  \node at (-.18,.62) {$r$};
+  \draw[thin] (0,0) -- (238:1.87);
+  \node at (-1.04,-.93) {$R$};
+  \draw[densely dashed] (0,0) -- (1.87,0);
+  \draw[CourseDefinition,very thick] (1.04,0) -- (1.87,0);
+  \draw[CourseDefinition] (1.45,-.06)--(1.85,-.62) node[right] {$R-r$};
+  \draw[CourseResult,thick] (.44,.47) -- (1.87,0);
+  \fill (0,0) circle (1.2pt) node[below right] {$a$};
+  \fill (.44,.47) circle (1.2pt) node[above] {$z$};
+  \fill (1.87,0) circle (1.2pt) node[right] {$w$};
+  \node[anchor=west,align=left,text width=7.5cm] at (3.1,0)
+    {让 $z$ 跑遍小闭盘，$w$ 走遍大圆周。\\[3pt]
+    $|w-z|\ge |w-a|-|z-a|\ge R-r$。\\[5pt]
+    两层之间留出的距离使同一个上界对小闭盘上所有的 $z$ 同时有效。};
+\end{tikzpicture}
+\end{center}
+
+记 $\Gamma=\partial B(a,R)$ 取正向，$M_n=\max_{w\in\Gamma}|f_n(w)-f(w)|$。要给积分核的模找上界，分母就要用图中的正下界 $|w-z|\ge R-r$。由于 $f_n-f$ 在包含 $\overline{B(a,R)}$ 的开集 $\Omega$ 上全纯，对任意 $z\in\overline{B(a,r)}$ 均有 $|z-a|\le r<R$，应用前文固定外圆上的高阶导数公式，立即得到
+\[
+\begin{aligned}
+ f_n^{(k)}(z)-f^{(k)}(z)
+ &=\frac{k!}{2\pi i}\int_\Gamma\frac{f_n(w)-f(w)}{(w-z)^{k+1}}\,dw,\\
+ \max_{|z-a|\le r}|f_n^{(k)}(z)-f^{(k)}(z)|
+ &\le \frac{k!}{2\pi}\cdot 2\pi R\cdot\frac{M_n}{(R-r)^{k+1}}
+ =\frac{k!\,R}{(R-r)^{k+1}}\,M_n\longrightarrow0.
+\end{aligned}
+\]
+分子中的 $R$ 来自圆周长 $2\pi R$，分母的指数 $k+1$ 来自对柯西核求 $k$ 次导数。做这类分析估计时，关键在于把原本均可变动的量逐一固定：先固定阶数 $k$ 与目标小闭盘，随后固定外圆半径 $R$，对小盘上的全部 $z$ 取出同一常数系数，最后只剩随 $n$ 变化的 $M_n$ 沿固定紧圆周 $\Gamma$ 趋于零。也正因系数 $k!\,R/(R-r)^{k+1}$ 随 $k$ 迅速增长，定理断言的是对每个\emph{固定}阶数 $k$ 的内闭一致收敛，并不要求各阶导数共享同一个收敛速度。
+\end{proof}
+
+这里有两次交换极限。第一次沿三角形的边界取极限，由局部原函数得到极限函数全纯。第二次沿固定的大圆取极限，由积分核的估计得到各阶导数收敛。用第\ref{ch:14}回的语言说，全纯函数在连续函数空间的紧开拓扑下构成闭子空间，每个固定阶数的求导算子在这个子空间上连续。
+
+若把问题换成“没有零点”或“单叶”，取极限就多了一种危险。第\ref{ch:12}回的 Hurwitz 定理将说明，在区域上，无零点的全纯函数列可能退化为恒零函数，单叶全纯函数列可能退化为常数。排除各自的退化情形后，相应性质才会保留。第\ref{ch:14}回构造黎曼映射时，正是靠基点处的导数排除常值极限。
+
+\begin{supplement}[一个例子同时检验两个例外]
+在单位圆盘内令 $f_n(z)=(1+z)/n$。每个 $f_n$ 都单叶，唯一可能的零点 $-1$ 落在边界上。由 $|f_n(z)|\le 2/n$ 可知它们在整个圆盘上一致趋于零，于是极限既失去了单叶性，也失去了无零点性。这里 $f_n'(0)=1/n\to0$。若改为要求 $|f_n'(0)|$ 有统一的正下界，由刚证的导数收敛便能断定极限非常数。
 \end{supplement}
+
+\begin{supplement}[另一种证明与紧邻域估计]
+还可以对每个内点 $z$ 直接在圆周上的柯西公式中取极限，得到
+\[
+ f(z)=\frac{1}{2\pi i}\int_{|w-a|=R}\frac{f(w)}{w-z}\,dw,\qquad |z-a|<R.
+\]
+在每个较小闭盘上一致展开右侧的柯西核便知 $f$ 全纯。再取 $\rho>0$ 使紧邻域 $K_\rho=\{w:\dist(w,K)\le\rho\}$ 落在 $\Omega$ 中。以每个 $z\in K$ 为圆心、$\rho$ 为半径对 $f_n-f$ 作 Cauchy 估计，直接得到
+\[
+ \sup_{z\in K}|f_n^{(k)}(z)-f^{(k)}(z)|
+ \le \frac{k!}{\rho^k}\sup_{w\in K_\rho}|f_n(w)-f(w)|\longrightarrow0.
+\]
+若 $\Omega=\C$，任取有限的 $\rho>0$ 即可。这个证法让小圆随 $z$ 一起移动，两层圆盘的证法则始终沿同一条固定圆周积分。
+\end{supplement}
+
+\begin{furtherreading}
+Conway, \textit{Functions of One Complex Variable I}，第 2 版，第 VII 章 \S2 定理 2.1 与式 (2.2)（印刷第 151 页）。留意由闭盘到任意紧集的有限覆盖，以及导数估计中必须固定的两个半径。
+\end{furtherreading}
 
 \section{零点的阶、孤立性与恒等定理}
 
-把 Taylor 展开用于局部性质，我们迎来复分析最具震撼力的另一条刚性定理——\textbf{恒等定理}：只要两个全纯函数在连通区域内一列有域内聚点的点上取值相等，它们在整个区域上就必然完全重合！
+圆周上的值能确定盘内的全纯函数。若只知道两个全纯函数在一列互异的点上相等，何时能断定它们处处相等？
 
-一切从刻画零点的重数开始。
+考察两函数之差，问题就化成了一个全纯函数的零点能否聚积。
 
 \begin{courseconcept}
 \begin{definition}[零点的阶]
@@ -179,10 +290,10 @@ Liouville 定理本质上是一条\textbf{定性}断言：若整函数的像集�
 \end{courseconcept}
 
 \begin{classroomqa}[零点分解的关键条件 $g(a)\ne 0$]
-写出 $f(z)=(z-a)^m g(z)$ 时，还须要求 $g(a)\ne 0$。若不要求 $g(a)\ne 0$，一个 $5$ 阶零点既可以提出 $(z-a)^5$，也可以提出 $(z-a)^4$、$(z-a)^3$，阶数 $m$ 就无法由分解式唯一确定。有了 $g(a)\ne 0$，对比 Taylor 展开立知 $m$ 正是 $f$ 在 $a$ 点首个非零 Taylor 系数的次数。
+若允许 $g(a)=0$，在一个 $5$ 阶零点处既可提出 $(z-a)^5$，也可只提出 $(z-a)^4$ 或 $(z-a)^3$。要求 $g(a)\ne0$，就把 $m$ 唯一确定为 $f$ 在 $a$ 处首个非零 Taylor 项的次数。
 \end{classroomqa}
 
-何时存在这样的有限阶数 $m$？唯一的例外是 $f$ 在 $a$ 的\emph{全部} Taylor 系数都为零（即对一切 $n\ge 0$ 有 $f^{(n)}(a)=0$）。此时 $f$ 在以 $a$ 为心的一个小圆盘内恒为零——而接下来要问：这片“零值”能不能靠区域的连通性一路传染到整个定义域？
+只要 Taylor 展开有非零项，提出最低次幂便得到上述分解。若各项全为零，$f$ 就在 $a$ 的一个邻域内恒为零。怎样把这一结论推广到整个区域？
 
 \begin{courseboard}
 \begin{theorem}[恒等定理（唯一性定理）]
@@ -196,19 +307,21 @@ Liouville 定理本质上是一条\textbf{定性}断言：若整函数的像集�
 \end{courseboard}
 
 \begin{proof}
-\textbf{（1）$\Rightarrow$（3）} 平凡（因非空开集 $\Omega$ 的每一点皆是 $\Omega$ 的聚点）。
+\textbf{（1）$\Rightarrow$（3）} 此时 $Z=\Omega$，非空开集的每一点都是该集合的聚点。
 
-\textbf{（3）$\Rightarrow$（2）：} 设 $a\in\Omega$ 是零点集 $Z$ 的聚点。由 $f$ 连续知 $f(a)=0$。反设（2）不成立，则必存在最小正整数 $m\ge 1$ 使 $f^{(m)}(a)\ne 0$。在某个含于 $\Omega$ 的小圆盘 $B(a,r)\subseteq\Omega$ 内作 Taylor 展开并提出 $(z-a)^m$：
+\textbf{（3）$\Rightarrow$（2）} 设 $a\in\Omega$ 是 $Z$ 的聚点。由连续性得 $f(a)=0$。若 $a$ 处各阶导数不全为零，取最小的 $m\ge1$ 使 $f^{(m)}(a)\ne0$。在小圆盘 $B(a,r)\subseteq\Omega$ 内作 Taylor 展开，提出 $(z-a)^m$，得到
 \[
   f(z)=(z-a)^m g(z),\qquad g(z)=\sum_{k=m}^\infty\frac{f^{(k)}(a)}{k!}(z-a)^{k-m}.
 \]
-因为 $g$ 在 $B(a,r)$ 内全纯从而连续，且 $g(a)=f^{(m)}(a)/m!\ne 0$，存在更小圆盘 $B(a,\delta)\subseteq B(a,r)$ 使 $g(z)$ 在其上处处非零。于是 $f$ 在 $B(a,\delta)$ 内唯一的零点就是中心 $a$，与 $a$ 是零点聚点矛盾！
+因为 $g$ 在 $B(a,r)$ 内全纯从而连续，且 $g(a)=f^{(m)}(a)/m!\ne 0$，存在更小圆盘 $B(a,\delta)\subseteq B(a,r)$ 使 $g(z)$ 在其上处处非零。于是 $f$ 在 $B(a,\delta)$ 内唯一的零点就是中心 $a$，与 $a$ 是零点聚点矛盾。故 $a$ 处各阶导数全为零。
 
-\textbf{（2）$\Rightarrow$（1）（开闭集传播法）：} 令
+\textbf{（2）$\Rightarrow$（1）} 零点本身可能孤立，故只考察零点集还看不出开性。改取所有阶导数同时为零的点，令
 \[
   E=\bigl\{z\in\Omega:f^{(n)}(z)=0\ \text{对一切 }n\in\N\bigr\}.
 \]
-由条件（2）知 $E$ 非空。一方面，对每个 $n\in\N$，由于 $f^{(n)}$ 拥有下一阶导数 $f^{(n+1)}$，故每个 $f^{(n)}$ 都在 $\Omega$ 上\emph{连续}，从而单点原像 $(f^{(n)})^{-1}(\{0\})$ 在 $\Omega$ 中相对闭；闭集的任意交仍闭，故 $E=\bigcap_{n=0}^\infty(f^{(n)})^{-1}(\{0\})$ 在 $\Omega$ 中相对闭。另一方面，对任意 $a\in E$，取圆盘 $B(a,r)\subseteq\Omega$，则 $f$ 在 $B(a,r)$ 内的 Taylor 级数系数全为零，故 $f\equiv 0$ 于 $B(a,r)$，进而各阶导数在 $B(a,r)$ 上亦恒为零，即 $B(a,r)\subseteq E$，说明 $E$ 在 $\Omega$ 中相对开！因为 $\Omega$ 连通且 $E$ 非空既开又闭，必有 $E=\Omega$，特别地 $f\equiv 0$ 于 $\Omega$。
+由（2）知 $E$ 非空。每个 $f^{(n)}$ 都连续，所以 $E$ 是相对闭集 $(f^{(n)})^{-1}(\{0\})$ 的交，在 $\Omega$ 内相对闭。
+
+再取任意 $a\in E$，选 $B(a,r)\subseteq\Omega$。Taylor 展开的每项都为零，故 $f$ 在该圆盘内恒为零。于是盘内每一点的各阶导数也都为零，即 $B(a,r)\subseteq E$。这说明 $E$ 在 $\Omega$ 内相对开。由连通性，$E=\Omega$。取 $n=0$ 便知 $f\equiv0$。
 \end{proof}
 
 \begin{center}
@@ -217,14 +330,16 @@ Liouville 定理本质上是一条\textbf{定性}断言：若整函数的像集�
   \draw[dashed, accentblue] (0,0) circle (0.56);
   \fill (0,0) circle (1.8pt) node[below left] {$a$};
   \foreach \x/\y in {0.78/0.22, 0.49/0.14, 0.28/0.08, 0.15/0.045}{\fill[accentblue] (\x,\y) circle (1.6pt);}
-  \node[font=\small] at (0,-1.45) {向 $a$ 聚积的零点（反证）};
+  \node[font=\small] at (0,-1.45) {零点向 $a$ 聚积（反证）};
+  \begin{scope}[xshift=1.85cm]
   \draw[fill=accentblue!8] plot[smooth cycle,tension=0.85] coordinates {(2.85,0) (3.18,0.74) (4.01,0.59) (4.58,1.04) (5.95,0.56) (6.29,-0.36) (5.64,-0.68) (4.80,-0.42) (3.83,-0.86)};
   \node at (4.62,0.05) {$E=\Omega$};
-  \node[font=\small] at (4.62,-1.45) {$E$ 非空且既开又闭};
+  \node[font=\small] at (4.62,-1.45) {$E$ 非空，在 $\Omega$ 内既开又闭};
+  \end{scope}
 \end{tikzpicture}
 \end{center}
 
-请务必看清定理中两个前提缺一不可：\textbf{第一，定义域必须连通}——若把 $\Omega$ 换成两个不相交的开圆盘，在一盘上取 $0$、在另一盘上取 $1$，则（2）（3）都成立而（1）失败；\textbf{第二，聚点必须落在区域 $\Omega$ 内部}——例如 $f(z)=\sin(\pi/z)$ 在去心平面 $\C\setminus\{0\}$ 上全纯，零点 $1/n$ 聚积于 $0\notin\Omega$，却绝不恒为零！
+对照证明就能看清两个条件各自的用处。局部的 Taylor 展开要求聚点属于定义域。例如 $f(z)=\sin(\pi/z)$ 在 $\C\setminus\{0\}$ 上全纯，零点 $1/n$（$n\ge1$）趋于域外的 $0$，却不能推出 $f\equiv0$。最后由开闭性推到整个区域才用到连通性。若取两个不相交的开圆盘，在一盘上取常数 $0$，另一盘上取常数 $1$，则（2）（3）都成立而（1）失败。
 
 恒等定理立即带来两条最常使用的推论：
 \begin{corollary}[全纯函数的唯一性与零点孤立性]
@@ -235,24 +350,35 @@ Liouville 定理本质上是一条\textbf{定性}断言：若整函数的像集�
 \end{enumerate}
 \end{corollary}
 
-零点的阶数既已化为精确的整数不变量，下回便以绕数与对数导数积分将其推向一般同调柯西公式，一举导出开映射定理与最大模原理。且看下回分解。
+\begin{supplement}[从有限阶零点到紧集上的有限性]
+若非恒零全纯函数在域内紧集 $K$ 上有无穷多个零点，从中选一列互异点，便可抽出收敛到 $K$ 中一点的子列，与恒等定理矛盾。因此 $K$ 中零点有限，各自重数也有限，可按重数求和。
+\end{supplement}
+
+能否直接从曲线上的函数值读出内部零点的总重数？下一回先研究闭曲线绕一点的圈数，再用这个整数研究全纯函数的局部映射。
 
 \begin{furtherreading}
-圆盘上的 Taylor 展开、Cauchy 估计、Liouville 定理、代数基本定理与恒等定理对应主教材 Conway I，第 IV 章 §§2--3（印刷第 68--79 页）；中文教材可参看谭小江、伍胜健《复变函数简明教程》§3.4--§3.5（印刷第 93--103 页），以及王晓光《复变函数》第 11.2 节（级数形式的 Cauchy 不等式）和第 22.1、22.3 节（多项式增长与无穷远点）。
+本回主要定理见 Conway I，第 IV 章 §§2--3（印刷第 68--79 页），谭小江、伍胜健《复变函数简明教程》§3.4--§3.5（印刷第 93--103 页）。另见王晓光《复变函数》第 11.2 节（级数形式的 Cauchy 不等式）和第 22.1、22.3 节（多项式增长与无穷远点）。
 \end{furtherreading}
 
 \fi
 
 \BookReview{
 \begin{enumerate}
-  \item \AddReviewBookmark{1. Taylor 展开与无穷次可微性}\textbf{Taylor 展开与无穷次可微性。} 对在 $B(z_0,R)$ 内全纯的 $f$，取 $0<r<R$ 并在圆周 $|w-z_0|=r$ 上将柯西核展开为一致收敛几何级数 $\frac{1}{w-z}=\sum_{n=0}^\infty\frac{(z-z_0)^n}{(w-z_0)^{n+1}}$，逐项积分即得 $f(z)=\sum_{n=0}^\infty a_n(z-z_0)^n$，其中 $a_n=\frac{1}{2\pi i}\int_{|w-z_0|=r}\frac{f(w)}{(w-z_0)^{n+1}}\,dw=\frac{f^{(n)}(z_0)}{n!}$ 与 $r$ 无关，收敛半径至少为 $R$。由此完成“全纯 $\iff$ 局部解析 $\Rightarrow C^\infty$”的闭环。
+  \item \AddReviewBookmark{1. Taylor 展开与无穷次可微性}\textbf{Taylor 展开与无穷次可微性。} 设 $f$ 在 $B(z_0,R)$ 全纯。当 $|z-z_0|<r=|w-z_0|<R$ 时，几何级数 $\frac{1}{w-z}=\sum_{n=0}^\infty\frac{(z-z_0)^n}{(w-z_0)^{n+1}}$ 关于 $w$ 一致收敛。乘 $f(w)$ 逐项积分得 $f(z)=\sum_{n=0}^\infty a_n(z-z_0)^n$，其中 $a_n=\frac{1}{2\pi i}\int_{|w-z_0|=r}\frac{f(w)}{(w-z_0)^{n+1}}\,dw$。由圆环上的积分定理知 $a_n$ 与 $r$ 无关，故收敛半径至少为 $R$。逐项求导得 $a_n=f^{(n)}(z_0)/n!$，全纯与局部可展成幂级数等价。
 \end{enumerate}
 \AddReviewBookmark{2. Cauchy 估计、Liouville 与代数基本定理}
 \begin{courserecap}[2.\enspace Cauchy 估计、Liouville 与代数基本定理]
-若 $|f|\le M_r$ 于 $|w-z_0|=r$，则 $|f^{(n)}(z_0)|\le n!M_r/r^n$（若全盘 $|f|\le M$ 则令 $r\uparrow R$ 得 $n!M/R^n$）。对有界整函数令 $R\to\infty$ 得 $f'\equiv 0$（Liouville 定理）；若非常数多项式无根，则 $1/p$ 为有界整函数导致矛盾（代数基本定理）；更一般地，$|f(z)|\le C(1+|z|)^m$ 迫使 $k>m$ 的 Taylor 系数全零，故 $f$ 为次数至多 $m$ 的多项式。
+沿用第 1 条的假设。若圆周 $|w-z_0|=r$ 上 $|f|\le M_r$，则 $|f^{(n)}(z_0)|\le n!M_r/r^n$。若 $f$ 在开盘内有界，可用统一上界 $M$ 替换 $M_r$ 再令 $r\uparrow R$。对有界整函数，令 $r\to\infty$ 得 $f'\equiv0$。若非常数多项式 $p$ 无根，整函数 $1/p$ 在无穷远处趋于零，在闭盘上有界，故为常数，矛盾。若整函数满足 $|f(z)|\le C(1+|z|)^m$，$m\in\N$，则取 $z_0=0$，对每个 $k>m$ 令 $r\to\infty$ 得 $a_k=0$，故 $f$ 为次数至多 $m$ 的多项式。
 \end{courserecap}
-\begin{enumerate}[start=3]
-  \item \AddReviewBookmark{3. 零点阶数与恒等定理}\textbf{零点阶数与恒等定理。} $a$ 为 $m$ 阶零点指 $f(z)=(z-a)^m g(z)$ 且 $g(a)\ne 0$（缺 $g(a)\ne 0$ 则阶数不唯一）。在\textbf{连通开集} $\Omega$ 上，“$f\equiv 0$”“存在一点各阶导数全零”“零点集在 $\Omega$ 内有聚点”三者等价：局部用首个非零项排斥聚点，全局证 $E=\bigcap_n(f^{(n)})^{-1}(\{0\})$ 非空既开又闭。非恒零全纯函数的零点必孤立，且两全纯函数在有域内聚点的集合上重合即处处相等。
+\AddReviewBookmark{3. Weierstrass 收敛定理}
+\noindent\textbf{3. Weierstrass 收敛定理。} 若全纯函数列 $f_n$ 在开集内各紧集上一致趋于 $f$，则 $f$ 连续。沿开集内每个闭三角形的边界取极限，知 $f$ 的边界积分为零。在任一小圆盘内固定 $b$，沿线段取 $P(z)=\int_{[b,z]}f(w)\,dw$。三角形积分为零使 $P(z+h)-P(z)$ 等于从 $z$ 到 $z+h$ 的短线段积分，因而 $P'=f$。全纯函数的导数仍全纯，故 $f$ 全纯。取开集内的闭盘 $\overline B(a,r)$，略增半径至 $R$，使大闭盘仍在开集内。由偏心圆环上的积分定理，可把各小积分圆换成同一大圆。因 $|w-z|\ge R-r$，圆周长为 $2\pi R$，对固定的 $k$ 有
+\[
+ \max_{|z-a|\le r}|f_n^{(k)}(z)-f^{(k)}(z)|
+ \le\frac{k!\,R}{(R-r)^{k+1}}\max_{|w-a|=R}|f_n(w)-f(w)|\longrightarrow0 .
+\]
+用小盘内部覆盖紧集并取有限子覆盖，即得各固定阶导数的内闭一致收敛。
+\begin{enumerate}[start=4]
+  \item \AddReviewBookmark{4. 零点阶数与恒等定理}\textbf{零点阶数与恒等定理。} $m$ 阶零点的局部分解为 $f(z)=(z-a)^m g(z)$，其中 $g$ 全纯且 $g(a)\ne0$，故 $m$ 是首个非零 Taylor 项的次数。设 $f$ 在区域 $\Omega$ 上全纯。若零点在域内聚积，聚点处不可能有首个非零项，否则该点孤立。故 $E=\bigcap_{n\ge0}(f^{(n)})^{-1}(\{0\})$ 非空。由连续性知 $E$ 相对闭，由 Taylor 展开知它相对开，故由连通性得 $E=\Omega$，即 $f\equiv0$。非恒零全纯函数在域内紧集上只有有限个零点。两全纯函数在有域内聚点的集合上相等，对差应用此定理即知二者恒等。
 \end{enumerate}
 }
 

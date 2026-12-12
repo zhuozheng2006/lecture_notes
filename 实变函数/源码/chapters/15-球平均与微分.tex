@@ -1,61 +1,85 @@
-\chapter{控球均极大显弱型\quad 复原函六问归闭环}\label{ch:15-diff}
+\chapter{三倍扩球估极大函数\quad 绝对连续复原总增量}\label{ch:15-diff}
 
 \ifreviewonly\else
 
 \begin{coursemotivation}
-却说上回借五倍球 Vitali 覆盖，已将单调函数与有界变差函数的「先求导、再积分」一路剖析透彻。本回转过船头，直指微积分基本定理的另一翼——高维空间中「先积分、再微分」的球平均极限问题：只要请出 Hardy--Littlewood 极大函数，以有限三倍球引理立下弱 $(1,1)$ 估计，便能用 $C_c(\R^n)$ 稠密逼近一次锁死全体坏点，进而收获 Lebesgue 点、密度定理与变上限积分几乎处处可导，并将全书开篇六问合拢成环。
+上回的 Cantor 函数从 $0$ 增到 $1$，先求导再积分，却得到了零。倘若先积分再求导，又会怎样？设 $F(x)=\int_a^x f(t)\,dt$。当 $h>0$ 时，
+\[
+ \frac{F(x+h)-F(x)}h=\frac1h\int_x^{x+h}f(t)\,dt .
+\]
+右边恰是 $f$ 在一段短区间上的平均值。把区间换成球，就得到了任意维数下都能提出的问题：球越缩越小时，球内的平均值能否还原球心的函数值？
+
+要从球平均回到上面的差商，还须注意两点。导数要求任意趋于零的步长都给出同一极限，因而抽出一列收敛的半径还不够。差商用的区间又只落在 $x$ 的一侧，左右两半的误差即使在对称平均时恰好抵消，也未必分别趋于零。后面会看到，先取绝对值再平均，就能兼顾两侧的误差。
 \end{coursemotivation}
 
 \section{球平均极限与 Hardy--Littlewood 极大函数}\label{sec:ball-differentiation17}
 
-前面几节走的是「先微分、再积分」的方向：给定单调函数或有界变差函数，先讨论其导数何时存在，再问导数积分能还原多少原增量。现在我们掉转船头，沿着「先积分、再微分」的方向前进。在一维情形，如果 $G(t)=\int_a^t f(s)\,ds$，那么差商 $(G(x+h)-G(x))/h$ 正是 $f$ 在短区间上的积分平均；来到高维欧氏空间 $\R^n$，虽然不再有「变上限」一说，我们依然可以取以 $x$ 为心、半径趋于零的小球 $B_r(x)=\{y\in\R^n:|y-x|<r\}$（记 $|B_r|=m(B_r(x))$），考察 $f$ 在小球上的积分平均值
+在 $\R^n$ 中，记开球 $B_r(x)=\{y\in\R^n:|y-x|<r\}$，其体积因平移不变性只依赖半径，简记为 $|B_r|=m(B_r(x))=\omega_n r^n$，其中 $\omega_n$ 为单位球体积。给定可测函数 $f$，只要它在每个闭球上都绝对可积（即下文定义的局部可积函数），便可对一切 $x\in\R^n$ 与 $r>0$ 考虑两种球平均：
 \[
- A_r f(x)=\frac{1}{|B_r|}\int_{B_r(x)} f(y)\,dy.
+ A_r f(x)=\frac{1}{|B_r|}\int_{B_r(x)} f(y)\,dy,\qquad
+ P_r f(x)=\frac{1}{|B_r|}\int_{B_r(x)} |f(y)-f(x)|\,dy .
 \]
-如果 $f$ 在 $x$ 处连续，只要半径 $r$ 足够小，球上每一点的值都紧贴在 $f(x)$ 附近，显然有 $A_r f(x)\to f(x)$。但对仅仅满足可积性、可能处处不连续的函数，小球里永远可能混入取值与 $f(x)$ 相去甚远的坏点，它们的干扰能否在「求平均」的过程中几乎处处消失？
+前者是 $f$ 在球上的普通平均值，改动零测集（乃至单点）上的取值并不影响它；后者衡量球内函数值偏离中心值 $f(x)$ 的平均距离，显式依赖 $f(x)$ 本身。因此，在讨论具体点的极限（尤其是 $P_r f$）时，我们先选定 $f$ 的一个处处取有限值的代表元（因局部可积函数至多在零测集上取无穷值，将其在该零测集上改定为 $0$ 既不改变任何球积分，也避免差式出现 $\infty-\infty$）。以下默认讨论实值函数；复值情形只需分实虚部或将有理数换为 $\Q+i\Q$ 即可并行处理。
 
 \begin{courseboard}
-\begin{theorem}[Lebesgue 微分定理的球平均形式]\label{thm:ball-differentiation17}
-设 $f\in L^1(\R^n)$，选定一个可测代表元。对几乎处处的 $x\in\R^n$，同时有
+\begin{theorem}[Lebesgue 微分定理的两种球平均形式]\label{thm:ball-differentiation17}
+若 $f\in L^1(\R^n)$，则对几乎处处的 $x\in\R^n$，下列两个极限同时成立：
 \[
- \lim_{r\downarrow0}A_r f(x)=f(x),\qquad
- \lim_{r\downarrow0}\frac{1}{|B_r|}\int_{B_r(x)}|f(y)-f(x)|\,dy=0.
+ \text{（一）}\quad \lim_{r\downarrow0} A_r f(x)=f(x),
+ \qquad
+ \text{（二）}\quad \lim_{r\downarrow0} P_r f(x)=0 .
 \]
+两式对任意局部可积函数 $f\in L^1_{\mathrm{loc}}(\R^n)$ 也同样成立。
 \end{theorem}
 \end{courseboard}
 
-满足第二式且 $f(x)$ 有限的点 $x$ 称为 $f$ 的 \textbf{Lebesgue 点}。由积分的三角不等式，
+\textbf{Lebesgue 点的两种约定。}满足（一）的点称为普通平均意义下的 Lebesgue 点；许多教材则用更强的（二）来定义 Lebesgue 点。为免口径混淆，下文将满足（二）且 $f(x)$ 有限的点称为\textbf{强 Lebesgue 点}。在同一个点 $x$ 处，由积分三角不等式恒有
 \[
  |A_r f(x)-f(x)|
- \le\frac{1}{|B_r|}\int_{B_r(x)}|f(y)-f(x)|\,dy,
+ =\left|\frac{1}{|B_r|}\int_{B_r(x)}\bigl(f(y)-f(x)\bigr)\,dy\right|
+ \le P_r f(x),
 \]
-故第二式自动推出第一式。第二式之所以更强、更有用，是因为它在积分号内部加上了绝对值，彻底杜绝了「正负误差互相抵消」的巧合——它要求函数在 $x$ 附近的取值在平均意义上真正贴近 $f(x)$。
+因此（二）直接逐点推出（一）。反向推理若只盯住单个点，却可能被正负误差的对称抵消所蒙蔽。妙的是，一旦（一）对\emph{每一个}局部可积函数都几乎处处成立，就能借它反过来证明（二）也几乎处处成立——关键在于把（一）同时施用于可数多个由有理数参数化的函数，使所有例外集之并仍为零测集。
 
-\begin{supplement}[跳跃点上的平均]
-令 $f=\ind_{(0,1)}$。在跳跃点 $x=0$ 处，只要 $0<r<1$，对称区间 $(-r,r)$ 恰有一半落入 $(0,1)$，故 $A_r f(0)=1/2$。即使刻意修改该点取值为 $f(0)=1/2$ 使第一式成立，平均绝对偏差却始终等于 $1/2$ 而绝不趋零！这一个例外点既凸显了第二式比第一式严格更强，也解释了为何定理只能在「几乎处处」的意义下恢复所选代表元的点值。
+\begin{supplement}[跳跃点上的平均与单侧差商]
+令 $f=\ind_{(0,1)}$，并在原点改定 $f(0)=1/2$。对一切 $0<r<1$，左右两半的偏差恰好抵消，给出 $A_r f(0)=1/2=f(0)$；但取绝对值后再平均，偏差不再抵消，恒有 $P_r f(0)=1/2\not\to 0$。从变上限积分看尤为直观：$G(t)=\int_0^t f(s)\,ds$ 在原点附近等于 $\max(t,0)$，它的左、右导数分别为 $0$ 与 $1$，在原点并不存在导数。若只掌握对称中心平均，就会把这个折角漏掉。
 \end{supplement}
 
+\Needspace{6\baselineskip}
 \subsection{中心与非中心极大函数}
 
-想让 $r\downarrow 0$ 时的球平均受到严格控制，需要一件能同时管住\emph{所有尺度}（一切半径 $r>0$）的分析工具：先把被积函数套上绝对值以防正负抵消，再对所有候选球上的平均取上确界。这便引出了现代调和分析中最核心的算子之一——Hardy--Littlewood 极大函数。
+\begin{coursemotivation}
+若 $g$ 在 $x$ 处连续，只要半径充分小，球内的 $|g(y)-g(x)|$ 就会一致地小。对于一般的 $f\in L^1$，我们打算先选一个紧支连续函数 $g$ 逼近它。但若直接用全空间上的误差积分估计球内的平均误差，所得上界 $\|f-g\|_1/|B_r|$ 随着 $r\downarrow0$ 反而可能越来越大。
+
+既然只需证明几乎处处收敛，不妨问一问，究竟有多少个球心 $x$，能找到某个半径使 $|f-g|$ 的球平均超过给定的阈值？为了把对半径的选择写进函数，最自然的办法是对所有半径取上确界。
+\end{coursemotivation}
+
 \begin{courseconcept}
 \begin{definition}[Hardy--Littlewood 极大函数]
-非中心极大函数与中心极大函数分别定义为
+对局部可积函数 $f$，其\textbf{非中心极大函数}与\textbf{中心极大函数}分别定义为
 \[
  Mf(x)=\sup_{B\ni x}\frac{1}{|B|}\int_B|f(y)|\,dy,
  \qquad Hf(x)=\sup_{r>0} A_r|f|(x).
 \]
-第一式遍历所有包含 $x$ 的开球，第二式只取球心为 $x$ 的开球。取值可以是 $+\infty$。
+其中第一式的上确界取遍所有包含 $x$ 的开球 $B$，第二式只取以 $x$ 为球心的开球 $B_r(x)$；两者的取值都允许为 $+\infty$。
 \end{definition}
 \end{courseconcept}
 
-尽管定义上非中心极大函数 $Mf$ 允许的球族宽得多，二者在逐点意义下其实彼此等价，仅相差一个只与空间维数有关的常数：$Hf(x)\le Mf(x)\le 4^n Hf(x)$。左半不等式直接源于球族包含关系；至于右半的维数常数，只需注意只要 $x\in B_r(c)$，对任意 $y\in B_r(c)$ 都有 $|y-x|\le|y-c|+|c-x|<2r$，即非中心球 $B_r(c)$ 必完整落入以 $x$ 为心、半径加倍的中心球 $B_{2r}(x)$ 中。积分区域扩大而球体积恰乘以 $2^n$，因此
+这两种极大函数在逐点意义下相差不过一个仅依赖维数的常数倍：
+\[
+ Hf(x)\le Mf(x)\le 2^n Hf(x) .
+\]
+左端不等号由中心球族是非中心球族的子族立即得到。至于右端，只要 $x$ 落入某个开球 $B_r(c)$，由三角不等式，对球内任意点 $y\in B_r(c)$ 都有
+\[
+ |y-x|\le |y-c|+|c-x|<r+r=2r,
+\]
+即非中心球 $B_r(c)$ 必完整落入以 $x$ 为球心、半径加倍的中心球 $B_{2r}(x)$ 之中。积分区域扩大而非负性保持积分不减，分母球体积恰乘以 $2^n$，因此
 \[
  \frac{1}{|B_r|}\int_{B_r(c)} |f|
  \le 2^n\frac{1}{|B_{2r}|}\int_{B_{2r}(x)}|f|
  \le 2^n Hf(x).
 \]
-对所有含 $x$ 的开球 $B_r(c)$ 取上确界，就得到更紧的比较式 $Mf(x)\le 2^n Hf(x)$（从而放宽为 $4^n Hf(x)$ 自然也成立）。
+对所有含 $x$ 的开球 $B_r(c)$ 取上确界，即得精确比较式 $Mf(x)\le 2^n Hf(x)$（粗略估计时有时也放宽写作 $Mf(x)\le 4^n Hf(x)$）。
 
 \begin{center}
 \begin{minipage}{\linewidth}
@@ -65,7 +89,7 @@
   \draw[thick,dashed,accentblue!85,fill=accentblue!5] (0,0) circle (2.2);
   \node[font=\small,accentblue!90!black] at (2.25,1.72) {$B_{2r}(x)$};
   % Inner uncentered ball B_r(c) containing x
-  \draw[thick,qabar,fill=qabar!14] (-0.62,-0.16) circle (1.06);
+  \draw[thick,qabar,fill=qabar!14] (-0.62,-0.16) circle (1.10);
   \node[font=\small,qabar!90!black] at (-0.78,-0.78) {$B_r(c)$};
   % Points x and c
   \fill[accentblue!90!black] (0,0) circle (1.5pt) node[below=3pt,font=\small] {$x$};
@@ -73,7 +97,7 @@
   % Radius arrows
   \draw[-{Stealth[length=2mm]},thick,accentblue] (0,0) -- (2.2,0);
   \node[above,font=\scriptsize,accentblue!90!black] at (1.35,0.04) {$2r$};
-  \draw[-{Stealth[length=1.8mm]},thick,qabar] (-0.62,-0.16) -- (-1.53,0.38);
+  \draw[-{Stealth[length=1.8mm]},thick,qabar] (-0.62,-0.16) -- (-1.566,0.401);
   \node[above right=-1pt,font=\scriptsize,qabar!90!black] at (-1.18,0.12) {$r$};
 \end{tikzpicture}
 
@@ -82,96 +106,468 @@
 \end{minipage}
 \end{center}
 
-因为球平均形式的微分定理只考察以 $x$ 为中心的球，后续证明直接采用中心极大函数 $Hf$ 便已足够。
+证明中心球平均的收敛时，仅用 $H$ 就已足够；待后文将结论放宽到含 $x$ 的偏心球与一般正则收缩系时，上图所揭示的「加倍半径归心」技巧还会再次派上用场。
 
 \subsection{局部可积性与极大函数的可测性}
 
-留心观察球平均极限 $\lim_{r\downarrow 0}A_r f(x)$：当半径 $r$ 趋向于 $0$ 时，积分完全发生在 $x$ 的一个小邻域内，与函数在无穷远处的增长或衰减毫无关系。由此可见，要求 $f$ 在整个 $\R^n$ 上全局可积实在过于苛刻，最自然的函数类是\textbf{局部可积函数}。设 $E\subseteq\R^n$ 可测，称可测函数 $f$ 在 $E$ 上局部可积，记作 $f\in L^1_{\mathrm{loc}}(E)$，若对每个紧子集 $K\subseteq E$ 都有 $\int_K |f|<\infty$。例如，每个连续函数在紧集上有界，因此都局部可积。常函数 $1$ 的全空间积分为无穷，而紧支连续函数在全空间上也可积。当 $E$ 为开集时，每个点都自带一个闭包包含在 $E$ 内的有界邻球，足以谈论小球平均。
+观察球平均极限 $\lim_{r\downarrow 0}A_r f(x)$ 便会发现：当半径 $r$ 趋于 $0$ 时，积分完全发生在 $x$ 的极小邻域内，与函数在无穷远处的增长或衰减毫无关系。由此可见，要求 $f$ 在整个 $\R^n$ 上全局可积未免过苛，谈论微分性质最自然的函数类是\textbf{局部可积函数}。设 $E\subseteq\R^n$ 可测，称可测函数 $f$ 在 $E$ 上局部可积，记作 $f\in L^1_{\mathrm{loc}}(E)$，若对每个紧子集 $K\subseteq E$ 都有 $\int_K |f|\,dm<\infty$。例如，每个连续函数在紧集上有界，因而都局部可积；常函数 $1$ 属于 $L^1_{\mathrm{loc}}(\R^n)$ 却不在 $L^1(\R^n)$ 中，而紧支连续函数则全局可积。当 $E$ 为开集时，每一点都自带一个闭包落于 $E$ 内的有界邻球，足以谈论小球上的平均。
 
-自然地，定理~\ref{thm:ball-differentiation17} 的两个球平均结论对全体 $f\in L^1_{\mathrm{loc}}(\R^n)$ 同样成立。
+在谈论 $\{Hf>\alpha\}$ 的测度之前，必须先确认 $Hf$ 与 $Mf$ 本身可测。它们由不可数个半径（或开球）取上确界而来，仅凭可数上确界保可测并不能直接过关；最干净的办法是证明它们的每个严格上水平集都是开集。
 
-\begin{supplement}[用截断证明局部形式]
-若 $f\in L^1_{\mathrm{loc}}(\R^n)$，对每个 $N\in\Z_+$ 作球内截断 $f_N=f\ind_{B_N(0)}$，因 $\overline{B_N(0)}$ 紧致故 $f_N\in L^1(\R^n)$。对每个 $N$ 调用定理~\ref{thm:ball-differentiation17}，再剔除可数个零测例外集之并。对余下任一点 $x\in\R^n$，只需选定一个 $N>|x|+1$，便有 $f_N(x)=f(x)$ 且当 $r<1$ 时两函数在 $B_r(x)$ 上完全重合，于是两个球平均极限瞬间原封不动地传递给了 $f$。
+\begin{courseboard}
+\begin{proposition}[极大函数的可测性]
+若 $f\in L^1_{\mathrm{loc}}(\R^n)$，则 $Hf$ 与 $Mf$ 均下半连续，因而都是 Borel 可测函数。
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+任取 $\alpha\in\R$，我们来证明 $\{Hf>\alpha\}$ 是开集。当 $\alpha<0$ 时，因 $Hf\ge 0$，该集合就是全空间 $\R^n$；当 $\alpha=0$ 时，可写成开集之并 $\{Hf>0\}=\bigcup_{k\ge 1}\{Hf>1/k\}$。故只需处理 $\alpha>0$ 的情形。
+
+对固定 $\alpha>0$，由上确界的定义与球体积的连续性，有两条逐步递进的等价刻画：
+\begin{align*}
+ x\in\{Hf>\alpha\}
+ &\iff \exists\,r>0,\quad \int_{B_r(x)}|f|\,dm>\alpha |B_r|\\
+ &\iff \exists\,r'>r>0,\quad \int_{B_r(x)}|f|\,dm>\alpha |B_{r'}|.
+\end{align*}
+第一重等价只要求上确界严格大于 $\alpha$，并不要求存在某个半径恰好取到上确界。第二重等价的要领在于\emph{暂时不动左端的积分球，只把右端的半径略微放大}：因为函数 $s\mapsto\omega_n s^n$ 连续，左端严格大于右端留出的正余量足以将 $r$ 增至稍大的 $r'>r$ 而不破坏严格不等号；反过来，既然 $|B_{r'}|>|B_r|$，第二式自然退回第一式。
+
+正因有了 $r'-r>0$ 这段余量，我们便可以放心移动球心：任取 $y\in B_{r'-r}(x)$（即 $|y-x|<r'-r$），则对任意 $z\in B_r(x)$，由距离的三角不等式有
+\[
+ |z-y|\le |z-x|+|x-y|<r+(r'-r)=r',
+\]
+从而 $B_r(x)\subset B_{r'}(y)$。借被积函数 $|f|\ge 0$ 的积分单调性、第二重等价式以及 Lebesgue 测度的平移不变性，立得
+\[
+ \int_{B_{r'}(y)}|f|\,dm\ \ge\ \int_{B_r(x)}|f|\,dm\
+   >\ \alpha |B_{r'}|=\alpha\,m(B_{r'}(y)).
+\]
+再对 $y$ 倒用第一重等价式，便知 $Hf(y)>\alpha$。由此 $B_{r'-r}(x)\subseteq\{Hf>\alpha\}$，故 $\{Hf>\alpha\}$ 是开集，从而 $Hf$ 下半连续且 Borel 可测。
+
+对于非中心极大函数 $Mf$，开性的验证甚至更为直接：若 $x\in\{Mf>\alpha\}$，按定义存在包含 $x$ 的开球 $B$ 满足 $\frac{1}{|B|}\int_B|f|\,dm>\alpha$；而这个开球 $B$ 内的\emph{每一点} $y$ 都同样被同一个球 $B$ 包含，故 $Mf(y)\ge\frac{1}{|B|}\int_B|f|\,dm>\alpha$，即 $B\subseteq\{Mf>\alpha\}$。因此 $\{Mf>\alpha\}$ 恰好等于所有平均超过 $\alpha$ 的开球之并，自动为开集。
+\end{proof}
+
+\begin{supplement}[另一条路是先固定半径]
+对固定的 $r>0$，若 $x_j\to x$，则除去零测球面 $\partial B_r(x)$ 之外，逐点有 $\ind_{B_r(x_j)}\to\ind_{B_r(x)}$。充分大的 $j$ 对应的球全部落在紧球 $\overline{B_{r+1}(x)}$ 内，故被积函数被局部可积函数 $|f|\ind_{\overline{B_{r+1}(x)}}\in L^1(\R^n)$ 一致控制。由控制收敛定理，球平均 $x\mapsto A_r|f|(x)$ 连续。于是
+\[
+ \{Hf>\alpha\}=\bigcup_{r>0}\{A_r|f|>\alpha\}
+\]
+是任意一族开集的并，从而仍是开集。这条路线之所以能容纳不可数多个半径，靠的是拓扑中「开集对任意并封闭」的性质。
 \end{supplement}
 
-在正式动用极大函数估计误差之前，还须先确认一件事：对 $f\in L^1_{\mathrm{loc}}(\R^n)$，虽然 $Hf(x)$ 是对不可数多个半径 $r>0$ 取上确界，它依然是可测函数，因而超水平集 $\{x:Hf(x)>t\}$ 的测度完全良定义。
+\section{Wiener 选球引理与弱 \texorpdfstring{$(1,1)$}{(1,1)} 估计}\label{subsec:maximal-proof17}
 
-\begin{supplement}[为什么所有半径的上确界仍然可测]
-先固定半径 $r>0$。若 $x_j\to x$，则在球面 $\partial B_r(x)$ 以外处处有 $\ind_{B_r(x_j)}\to\ind_{B_r(x)}$；球面零测，且当 $|x_j-x|<1$ 时所有球 $B_r(x_j)$ 均落在紧球 $\overline{B_{r+1}(x)}$ 中，被积函数受可积函数 $|f|\ind_{\overline{B_{r+1}(x)}}$ 统一控制。由控制收敛定理立得 $A_r|f|(x_j)\to A_r|f|(x)$，即固定 $r>0$ 时球平均关于 $x$ 连续。由此对任意 $t\in\R$，
-\[
- \{x:Hf(x)>t\}=\bigcup_{r>0}\{x:A_r|f|(x)>t\}
-\]
-是一族开集之并，必为开集。这说明 $Hf$ 下半连续（从而 Borel 可测），绕开了半径集不可数的障碍。
-
-对非中心极大函数 $Mf$ 更为直接：选出所有满足 $|B|^{-1}\int_B|f|>t$ 的开球，其并恰等于 $\{x:Mf(x)>t\}$，故超水平集天生为开集，甚至不必动用控制收敛定理。
-\end{supplement}
-
-\section{有限三倍球引理与弱 \texorpdfstring{$(1,1)$}{(1,1)} 估计}\label{subsec:maximal-proof17}
-
-为什么证明球平均定理非得搬出 Hardy--Littlewood 极大函数不可？试想用第\ref{ch:13}回的「三步稠密法」：对任意连续函数 $g\in C_c(\R^n)$，平均绝对偏差在每一点都显然趋于零；用 $g$ 在 $L^1$ 范数下逼近 $f$ 时，虽然 $\|f-g\|_1$ 可以做得极小，但误差 $u=f-g$ 仍可能在某些点附近、某个极小的半径上翘起尖峰。我们要一次性控制住 $r\downarrow 0$ 过程中\emph{所有半径}可能引发的大误差，而中心极大函数 $Hu$ 正好把一切「在某个尺度上平均偏差偏大」的坏点尽数装进了同一个超水平集！
-
-\begin{supplement}[中心极大函数的弱型估计]
-若 $u\in L^1(\R^n)$，则对每个 $t>0$ 都有
-\[
-   m\{x:Hu(x)>t\}\le \frac{3^n}{t}\,\|u\|_1 .
-\]
-这一估计称为\textbf{弱 $(1,1)$ 不等式}。记 $E_t=\{x:Hu(x)>t\}$（已证为开集）；当 $E_t=\varnothing$ 时左端为零，不等式自动成立，下设 $E_t\ne\varnothing$。按定义，对每个 $x\in E_t$，至少存在一个以 $x$ 为中心的开球 $B_x$ 满足 $\int_{B_x}|u|>t|B_x|$。
-
-先固定一个非空紧子集 $K\subseteq E_t$。由紧性可从开覆盖 $\{B_x\}_{x\in K}$ 中抽出有限个开球盖住 $K$。对这批\emph{有限个}球执行极大半径贪心筛选：每次挑出剩余球中半径最大者 $B_i$，并将它与所有同它相交的球一并剔除，直至候选球清空，记入选球为 $B_1,\ldots,B_N$。它们两两不相交；凡因与 $B_i$ 相交而被剔除的球 $B$ 必满足 $r(B)\le r(B_i)$，任取交点 $z\in B\cap B_i$，对 $B$ 中任意点 $y$ 由三角不等式有 $|y-c_i|\le|y-z|+|z-c_i|<2r(B)+r(B_i)\le3r(B_i)$，故 $B\subseteq 3B_i$。于是原来有限覆盖之并（从而整个 $K$）统统落入同心三倍球 $3B_i$ 之并中，立得
-\[
- m(K)\le \sum_{i=1}^N |3B_i|
-   =3^n\sum_{i=1}^N |B_i|
-   \le \frac{3^n}{t}\sum_{i=1}^N\int_{B_i}|u|
-   \le \frac{3^n}{t}\|u\|_1 .
-\]
-最后一步用的正是原球 $B_i$ 两两不交（三倍球允许重叠）。因为 $E_t$ 是开集，由紧内正则性（推论~\ref{cor:compact-inner}）对一切紧子集 $K\subseteq E_t$ 的测度取上确界，即得整个 $E_t$ 的弱 $(1,1)$ 估计。
-
-不妨对照第\ref{ch:15}回的分布函数与 Chebyshev 不等式 $m\{|u|>t\}\le\|u\|_1/t$：虽然极大算子 $H$ 一般不再把 $L^1$ 映入 $L^1$（例如在 $\R$ 上取 $u=\ind_{(0,1)}$，对一切 $x>1$，以 $x$ 为心的区间 $(0,2x)$ 给出 $Hu(x)\ge1/(2x)$，故 $\int_{\R}Hu=\infty$），但它依然精确守住了 $1/t$ 的尾分布衰减速率——这正是调和分析中弱 $(1,1)$ 型算子的经典原型。
-\end{supplement}
-
-\begin{classroomqa}[为什么证明弱 $(1,1)$ 估计要换用紧子集上的有限三倍球引理，而不直接套用 §14.1 的 Vitali 覆盖定理？]
-关键在于两类覆盖的「尺度自由度」截然不同。§14.1 的 Vitali 覆盖定理要求每个点都有\textbf{任意小直径}的合格球（精细覆盖），正是这份自由度让点得以避开前 $k$ 个闭球、把余集送进五倍球尾部，筛出几乎盖满全集的不交球列。反观此处，超水平集 $E_t=\{Hu>t\}$ 只保证每个点 $x$ 存在\textbf{至少一个}平均超过 $t$ 的球 $B_x$——半径固定，未必可任意缩小。失去精细覆盖后便改用紧集 $K\subseteq E_t$ 截出有限覆盖，借「最大半径 $\to$ 三倍球吞并」一次兜住 $m(K)$，再由开集的紧内正则性推至 $E_t$。看清这两把覆盖工具的分工，就抓住了实分析几何覆盖技术的核心脉络。
+\begin{classroomqa}[每一点已经有一个好球，为什么还不能直接用 Vitali 覆盖？]
+当 $Hf(x)>\alpha$ 时，我们只在每一点 $x$ 拿到\emph{某一个}平均超过阈值的球 $B_x$，但把半径缩小后，原本贡献积分的区域可能整个掉出球外。例如取 $f=\ind_{(0,1)}$，在 $x=2$ 处取大半径区间尚能碰到 $(0,1)$，可是一旦把半径缩到 $1$ 以下，以 $2$ 为中心的区间便与 $(0,1)$ 彻底不交，平均值跌为零。上回的 Vitali 覆盖定理要求每一点都配备\emph{任意小}的候选球，因而对有限测度目标集能选出总体积任意逼近目标测度的不交球族；如今手头每点只保证有一个合格球，条件放宽了，结论便相应减弱为「保住总体积的一个仅依赖维数的固定比例」——而这已足以推出所需的弱型估计。
 \end{classroomqa}
 
-\begin{supplement}[用连续函数逼近控制平均绝对偏差]
-先设 $f\in L^1(\R^n)$，略去 $f$ 取无穷值的零测集。对其余各点，记平均绝对偏差的上极限为
+\Needspace{10\baselineskip}
+\begin{courseboard}
+\begin{lemma}[Wiener 球覆盖引理]\label{lem:wiener18}
+设 $\mathcal B$ 是 $\R^n$ 中任意一族开球，令 $U=\bigcup_{B\in\mathcal B}B$。对任意满足 $0<c<m(U)$ 的有限实数 $c$，都存在有限个两两不相交的开球 $B_1,\ldots,B_k\in\mathcal B$，使得
 \[
- \Omega_f(x)=\limsup_{r\downarrow0}
- \frac{1}{|B_r|}\int_{B_r(x)}|f(y)-f(x)|\,dy .
+ \sum_{i=1}^k m(B_i)>\frac{c}{3^n}.
 \]
-任取紧支连续函数 $g\in C_c(\R^n)$，记误差 $u=f-g$。由三角不等式，
+这里允许 $m(U)=+\infty$，此时 $c$ 可以任意大，但须为有限正实数。
+\end{lemma}
+\end{courseboard}
+
+\begin{proof}
+由 Lebesgue 测度的紧内正则性（推论~\ref{cor:compact-inner}），可在开集 $U$ 内取紧子集 $K\subset U$ 满足 $m(K)>c$（若 $m(U)=+\infty$，只需先将 $U$ 与足够大的开球相交使其测度有限且大于 $c$，再取紧子集即可）。既然 $\mathcal B$ 是紧集 $K$ 的开覆盖，便存在有限子覆盖，按体积（等价地，按半径）从大到小排为
 \[
- |f(y)-f(x)|\le |u(y)|+|g(y)-g(x)|+|u(x)|.
+ B'_1,\ldots,B'_p,\qquad m(B'_1)\ge m(B'_2)\ge\cdots\ge m(B'_p).
 \]
-对 $y$ 在 $B_r(x)$ 上取平均，再令 $r\downarrow0$ 取上极限：第一项对一切半径都被中心极大函数 $Hu(x)$ 一举压住，第二项因 $g$ 在 $x$ 处连续而趋于 $0$，第三项与 $y$ 无关保持为 $|u(x)|$，故 $\Omega_f(x)\le Hu(x)+|u(x)|$。由此对任意阈值 $t>0$ 有包含关系
+
+\textbf{按体积贪心选球。}先取最大的球 $B_1=B'_1$；接着在 $B'_2,\ldots,B'_p$ 中剔除与 $B_1$ 相交者，若还有剩余，就从中挑出最大的一个记为 $B_2$（原序第二大的 $B'_2$ 若与 $B_1$ 相交，便会被跳过）。一般地，已知两两不交的 $B_1,\ldots,B_{m-1}$ 后，在原有限族中凡与前 $m-1$ 个球全不相交的候选中选出最大者作为 $B_m$（体积相同时取原序靠前者），直至再无合格候选球为止。因为最初只有 $p$ 个球，这一贪心过程必在有限步 $k\le p$ 内终止，且停止时每个未入选的球都至少与某个已选球相交。
+
+\textbf{取第一次相交的指标。}任取原有限覆盖中的一球 $B'_j$（无论它是否入选，它都至少与某已选球相交——若它本身入选，便与自身相交）。记 $i\in\{1,\dots,k\}$ 为使 $B'_j\cap B_i\ne\varnothing$ 成立的\textbf{最小}下标。正是最小性保证了 $B'_j$ 与前 $i-1$ 个入选球全不相交，因此在第 $i$ 步选取 $B_i$ 时，$B'_j$ 仍有资格参与竞争，从而其半径满足 $r'_j\le r_i$（若随便挑一个后来才碰到的入选球，就失去了这条半径比较）。
+
+记 $B_i=B_{r_i}(c_i)$，任取交点 $z\in B'_j\cap B_i$。对任意 $y\in B'_j$，由于两球都是开球，由三角不等式有
 \[
- \{\Omega_f>2t\}\subseteq\{Hu>t\}\cup\{|u|>t\}.
+ |y-c_i|\le |y-z|+|z-c_i|<2r'_j+r_i\le 3r_i.
 \]
-右端两项分别交由弱 $(1,1)$ 估计与 Chebyshev 不等式处理，立即得出
+于是 $B'_j\subset 3B_i:=B_{3r_i}(c_i)$。令 $j$ 跑遍 $1,\dots,p$，便以同心三倍球把紧集 $K$ 整个包住：
 \[
- m^*\{\Omega_f>2t\}\le \frac{3^n+1}{t}\|f-g\|_1 .
+ K\subseteq\bigcup_{j=1}^p B'_j\subseteq\bigcup_{i=1}^k 3B_i .
 \]
-（左端采用外测度，便无需预先讨论 $\Omega_f$ 的可测性。）固定 $t>0$，左端集合完全不依赖逼近函数 $g$；由 $C_c(\R^n)$ 在 $L^1(\R^n)$ 中的稠密性（定理~\ref{thm:cc-dense}），右端可以任意逼近于 $0$，从而 $m^*\{\Omega_f>2t\}=0$。再沿 $t=1/k$（$k\in\Z_+$）取可数并，即得 $\Omega_f(x)=0$ 几乎处处。由于被平均的量非负，上极限为零便意味着极限存在且为零；再由三角不等式立得 $A_r f(x)\to f(x)$，定理~\ref{thm:ball-differentiation17} 的两式均证毕。结合前面的截断论证，结论随即推广至全体 $L^1_{\mathrm{loc}}(\R^n)$。
+扩张后的三倍球彼此可能重叠，但由测度的单调性与有限次可加性，立得
+\[
+ c<m(K)\le m\Bigl(\bigcup_{i=1}^k 3B_i\Bigr)
+ \le\sum_{i=1}^k m(3B_i)=3^n\sum_{i=1}^k m(B_i),
+\]
+两边同除以 $3^n$ 即证毕。
+\end{proof}
+
+\begin{center}
+\begin{minipage}{.98\linewidth}
+\centering
+\begin{tikzpicture}[scale=.73]
+  \draw[densely dashed,thick,accentblue,fill=accentblue!3] (0,0) circle(3);
+  \draw[thick,CourseResult,fill=CourseResult!10] (0,0) circle(1);
+  \draw[thick,CourseDefinition,fill=CourseDefinition!13,fill opacity=.7] (-1.32,0) circle(.84);
+  \draw[thin] (-1.87,0)--(0,0);
+  \foreach \x/\t in {-1.87/y,-.75/z,0/c_i}
+    \fill (\x,0) circle(1.9pt) node[below=2pt,font=\small] {$\t$};
+  \node[CourseDefinition] at (-1.4,.39) {$B'_j$};
+  \node[CourseResult] at (0,.49) {$B_i$};
+  \node[accentblue] at (0,2.43) {$3B_i$};
+  \draw[->,accentblue,thick] (0,0)--(2.121,2.121) node[midway,sloped,above] {$3r_i$};
+  \node[anchor=west,align=left,text width=7.9cm,font=\small] at (3.75,0)
+  {从 $y$ 到交点 $z$ 至多走一个小球的直径，再从 $z$ 到 $c_i$ 至多走一个大球的半径。\\[5pt]
+  三倍球可以重叠；真正用来累加积分的，是扩张前两两不交的原球。};
+\end{tikzpicture}
+\end{minipage}
+\end{center}
+
+不妨把这里的\textbf{有限三倍球}与第十四回的\textbf{无限五倍球}并置对照：此处借助紧子集 $K$ 先从开覆盖中筛出了有限子覆盖（这正是引理要求成员为开球的原因），于是每步都能直接挑出半径\emph{真正最大}的球，得到 $r'_j\le r_i$ 与三倍半径 $2r'_j+r_i\le 3r_i$；而在第十四回的无限 Vitali 球族中，半径上确界未必能达到，只能退而选取大于上确界一半的球（$r(B)<2r_j$），于是三角不等式给出五倍半径 $2r(B)+r_j<5r_j$。若把这里的开球换为半径有上界的闭球族，无法直接调用紧集的有限开覆盖，但仍可借无限五倍球选球得到常数 $5^n$ 的同类估计。
+
+\Needspace{10\baselineskip}
+\subsection{Hardy--Littlewood 极大不等式}
+
+\begin{courseboard}
+\begin{proposition}[中心极大函数的弱型估计]\label{prop:hl18}
+对任意 $f\in L^1(\R^n)$ 与 $\alpha>0$，均有
+\[
+ m\{Hf>\alpha\}\le \frac{3^n}{\alpha}\|f\|_1
+   =\frac{3^n}{\alpha}\int_{\R^n}|f|\,dm .
+\]
+\end{proposition}
+\end{courseboard}
+
+\begin{coursemotivation}
+不等式右端的常数 $3^n$ 恰与 Wiener 引理的三倍扩球系数一脉相承。顺着目标不等式右端的 $\|f\|_1$ 往回推：若想把一批「均值超过 $\alpha$」的球上的积分累加起来，又不至于把同一块区域上的质量重复计算，最直接的办法就是先选出两两不相交的球；而每个入选球上的积分又严格超过 $\alpha$ 乘以它的体积，于是覆盖引理给出的体积下界立刻就转化成了积分下界。
+\end{coursemotivation}
+
+\begin{proof}
+记 $S_\alpha=\{Hf>\alpha\}$。由上确界定义，对每个 $x\in S_\alpha$ 都存在某个半径 $r_x>0$，使开球 $B_x=B_{r_x}(x)$ 满足
+\[
+ \int_{B_x}|f|\,dm>\alpha\,m(B_x).
+\]
+这里须分清两件事：水平集 $S_\alpha$ 的开性只保证 $x$ 的某个小邻域落在 $S_\alpha$ 内，却未必保证整个球 $B_x$ 都在 $S_\alpha$ 中；好在证明只需要这些球的并集 $U=\bigcup_{x\in S_\alpha}B_x$ 盖住 $S_\alpha$（即 $S_\alpha\subseteq U$）。
+
+若 $m(S_\alpha)=0$，结论平凡成立。否则 $m(S_\alpha)>0$，任取有限正实数 $0<c<m(S_\alpha)\le m(U)$，对开球族 $\{B_x:x\in S_\alpha\}$ 应用引理~\ref{lem:wiener18}，得到有限个两两不交的球，重新编号为 $B_1,\ldots,B_k$。借 $|f|\ge 0$ 与各球互不相交，立即有
+\[
+ \|f\|_1\ge\int_{\bigcup_{i=1}^k B_i}|f|\,dm
+   =\sum_{i=1}^k\int_{B_i}|f|\,dm
+   >\alpha\sum_{i=1}^k m(B_i)>\frac{\alpha c}{3^n}.
+\]
+于是每个满足 $0<c<m(S_\alpha)$ 的有限实数 $c$ 都被同一个有限常数 $3^n\|f\|_1/\alpha$ 压住。这先排除了 $m(S_\alpha)=+\infty$ 的可能，再对所有允许的 $c$ 取上确界，即得 $m(S_\alpha)\le 3^n\|f\|_1/\alpha$。
+\end{proof}
+
+\begin{classroomqa}[能否在选球时直接把整个并集的测度代入 $c$？]
+不能。引理~\ref{lem:wiener18} 要求 $c$ 是严格小于 $m(U)$ 的有限实数——在尚未证出 $m(S_\alpha)$ 有限之前，$m(U)$ 完全可能是 $+\infty$，而有限个有界球的体积之和绝不可能超过 $+\infty$。先固定任意有限的 $c<m(S_\alpha)$，允许所选球族随 $c$ 而变，最后在一个不再出现具体球族的估计式 $c<3^n\|f\|_1/\alpha$ 中对 $c$ 取上确界，便严密地避开了这个陷阱。
+\end{classroomqa}
+
+\begin{supplement}[弱型估计、非中心版本与可积性的差别]
+普通的 Markov 不等式给出 $m\{|f|>\alpha\}\le\|f\|_1/\alpha$；而对所有尺度取上确界之后，分布衰减的阶数仍是 $O(\alpha^{-1})$，只付出一个维数常数 $3^n$，这类估计称为\textbf{弱 $(1,1)$ 型估计}。特别地，它立刻推出 $Hf$ 几乎处处有限（因 $m\{Hf=+\infty\}\le m\{Hf>\alpha\}\to 0$ 当 $\alpha\to+\infty$），却不能推出 $Hf\in L^1(\R^n)$：仍取 $f=\ind_{(0,1)}$，对每个 $x>1$ 取以 $x$ 为中心、半径为 $x$ 的区间 $(0,2x)$，立得 $Hf(x)\ge 1/(2x)$，其在 $(1,+\infty)$ 上的积分发散（事实上，任何非几乎处处为零的 $L^1(\R^n)$ 函数，其极大函数都不在 $L^1(\R^n)$ 中）。
+
+顺带一提，上述证明并未用到「$x$ 是 $B_x$ 的球心」这一条件，只用到了 $x\in B_x$ 使并集 $U$ 盖住上水平集。因此将 $S_\alpha$ 换为 $\{Mf>\alpha\}$，对每点选含 $x$ 且均值超过 $\alpha$ 的非中心开球 $B_x$ 照搬同一证明，便直接得到具有同样常数的非中心弱 $(1,1)$ 估计 $m\{Mf>\alpha\}\le\frac{3^n}{\alpha}\|f\|_1$，连借助 $Mf\le 2^n Hf$ 所损失的因子 $2^n$ 都不必付出。
 \end{supplement}
 
-\section{Lebesgue 点、密度点定理与规律收缩集族}
+\section{从平均收敛到几乎处处收敛}
 
-证明了几乎每一点皆为 Lebesgue 点之后，将这一结论施用于示性函数与一般规律收缩集族，立刻把抽象的积分平均还原为直观的几何密度。
+\subsection{先看能用平移连续性得到什么}
 
-\begin{supplement}[可测集在一点附近占多大比例与规律收缩族]
-对任意 Lebesgue 可测集 $E\subseteq\R^n$，示性函数 $\ind_E$ 自动局部可积（无需假设 $m(E)<\infty$）。将其代入局部可积版球平均定理，便得到对几乎处处的 $x\in\R^n$，
+\begin{coursemotivation}
+如果先固定平均半径 $r$，再把误差对球心 $x$ 在全空间上积分，刚才碍事的分母 $|B_r|$ 恰好能与平移变量的体积因子约去。沿着这条路很快就能拿到球平均的 $L^1$ 收敛和某列好半径上的几乎处处收敛，也能看清从「沿子列收敛」跨向「沿任意半径收敛」究竟还差哪一步。
+\end{coursemotivation}
+
+\begin{courseboard}
+\begin{proposition}[球平均在 \texorpdfstring{$L^1$}{L¹} 中收敛]\label{prop:mean18}
+若 $f\in L^1(\R^n)$，则对每个 $r>0$ 均有 $A_r f\in L^1(\R^n)$，且
 \[
- \lim_{r\downarrow0}\frac{m(E\cap B_r(x))}{m(B_r(x))}=\ind_E(x).
+ \lim_{r\downarrow0}\int_{\R^n}|A_r f(x)-f(x)|\,dx=0 .
 \]
-这就是著名的 \textbf{Lebesgue 密度定理}：即便像胖 Cantor 集或其补集那样高度纠缠，在几乎每个 $x\in E$ 处，集合 $E$ 在小球中所占的体积比例依然趋于 $1$（称此类点为 $E$ 的\textbf{密度点}）；而在几乎每个 $x\notin E$ 处，该比例趋于 $0$。
+\end{proposition}
+\end{courseboard}
 
-顺带一提，Lebesgue 点之所以威力巨大，还在于它能毫不费力地把「圆球」推广到更一般的\textbf{规律收缩集族}：只要每个 $E_r$ 都是 $B_r(x)$ 的 Lebesgue 可测子集（可以不含 $x$），并满足体积占比下界 $m(E_r)\ge\alpha\,m(B_r(x))$（其中 $\alpha>0$ 为与 $r$ 无关的常数，例如以 $x$ 为心的立方体或紧贴 $x$ 的单侧区间），就有
+\begin{proof}
+先把点值 $f(x)$ 视为球 $B_r(x)$ 上的常值函数，写进内层积分，再由积分三角不等式将绝对值移入积分号内。为保证使用乘积空间换序定理时二元被积函数联合可测，不妨先取 $f$ 的一个 Borel 代表元（修改零测集既不改变任何球积分，也不改变 $L^1$ 范数；随后经连续映射 $(x,h)\mapsto(x+h,x)$ 复合得到的 $|f(x+h)-f(x)|$ 自动 Borel 可测）。于是
+\begin{align*}
+ \|A_r f-f\|_1
+ &=\int_{\R^n}\left|\frac{1}{|B_r|}\int_{B_r(x)}\bigl(f(y)-f(x)\bigr)\,dy\right|dx\\
+ &\le\frac{1}{|B_r|}\int_{\R^n}\int_{B_r(x)} |f(y)-f(x)|\,dy\,dx .
+\end{align*}
+内层积分域 $B_r(x)$ 随外层变量 $x$ 移动。虽然把 $\ind_{\{|y-x|<r\}}$ 写进被积函数也可以换序，要利用平移连续性，更方便的办法是对固定 $x$ 作平移换元 $y=x+h$，使条件 $y\in B_r(x)$ 化为固定的原点球 $h\in B_r(0)$。被积函数非负，由 Tonelli 定理交换积分次序，得
+\begin{align*}
+ \|A_r f-f\|_1
+ &\le\frac{1}{|B_r|}\int_{\R^n}\int_{B_r(0)}
+                |f(x+h)-f(x)|\,dh\,dx\\
+ &=\frac{1}{|B_r|}\int_{B_r(0)}\left(\int_{\R^n}
+                |f(x+h)-f(x)|\,dx\right)dh.
+\end{align*}
+注意内层积分不超过 $2\|f\|_1$，同一换序还直接给出 $\|A_r f\|_1\le\|f\|_1$（故 $A_r f\in L^1(\R^n)$）。任给 $\varepsilon>0$，由第\ref{ch:13}回的积分平均连续性——即 $L^1$ 平移连续性（定理~\ref{thm:trans-cont}）——存在 $\delta>0$，使得只要 $|h|<\delta$ 就有 $\int_{\R^n}|f(x+h)-f(x)|\,dx<\varepsilon$。取 $0<r<\delta$，则球 $B_r(0)$ 内的每个 $h$ 都满足 $|h|<\delta$，故上式至多为 $|B_r|^{-1}\int_{B_r(0)}\varepsilon\,dh=\varepsilon$。
+\end{proof}
+
+由 Markov 不等式，$L^1$ 收敛推出依测度收敛，再由第\ref{ch:08}回的 Riesz 子列定理便能抽出一列半径 $r_k\downarrow0$ 使 $A_{r_k}f(x)\to f(x)$ 几乎处处成立。（具体地，逐次选 $r_k\downarrow0$ 使 $\|A_{r_k}f-f\|_1<2^{-k}$，则 $\int_{\R^n}\sum_{k=1}^\infty|A_{r_k}f-f|<\infty$，级数几乎处处收敛，通项遂趋于零。）但固定一个点 $x$，只知道沿 $r_k$ 的极限，仍无法判断 $r_{k+1}<r<r_k$ 时球平均是否接近 $f(x)$。前面的 Hardy--Littlewood 极大不等式恰好能同时控制所有半径。下一步就用它来估计那些在任意小的尺度上仍有较大偏差的点集。
+
+\subsection{普通球平均的证明：把误差分给两个坏集}
+
+先设 $f\in L^1(\R^n)$，并固定 $f$ 的一个处处取有限值的代表元（改动零测集不影响任何球平均 $A_r f$）。留意这里平均的是 $f$ 本身（不同于极大函数中对 $|f|$ 取平均）。记误差函数与阈值坏集为
 \[
- \frac{1}{m(E_r)}\int_{E_r}|f(y)-f(x)|\,dy
- \le\frac{1}{\alpha}\cdot\frac{1}{|B_r|}\int_{B_r(x)}|f(y)-f(x)|\,dy
- \longrightarrow 0.
+ \mathcal E_r(f)_x=|A_r f(x)-f(x)|,\qquad
+ E_\alpha=\{x\in\R^n:\limsup_{r\downarrow0}\mathcal E_r(f)_x>2\alpha\}
+ \quad(\alpha>0).
 \]
-因此在每个 Lebesgue 点，不仅圆球平均趋于 $f(x)$，沿任意规律收缩集族（如中心立方体、单侧区间）取平均都自动收敛到 $f(x)$。
+在尚未知道极限是否存在之前，非负量 $\mathcal E_r(f)_x$ 趋于零等价于它的上极限为零。先固定任意 $\alpha>0$，证明 $E_\alpha$ 是零测集；阈值特意写成 $2\alpha$，正是为稍后拆出的两项误差各留出 $\alpha$ 的份额。
+
+\textbf{第一步，连续函数没有坏点。}若 $g\in C_c(\R^n)$，则在每一点 $x\in\R^n$ 处均有
+\[
+ \mathcal E_r(g)_x\le P_r g(x)
+      \le\sup_{y\in B_r(x)}|g(y)-g(x)|\longrightarrow0\qquad(r\downarrow0).
+\]
+因此对 $g$ 而言，每个坏集 $E_\alpha(g)$ 干脆是空集（比零测更强）。这一步消除偏差只需用到 $g$ 在 $x$ 处连续；要求 $g$ 具有紧支集，则是为下一步能在全空间 $\R^n$ 上作 $L^1$ 逼近。
+
+\textbf{第二步，逼近后把误差分给两个坏集。}任给 $\varepsilon>0$，由第\ref{ch:13}回 $C_c(\R^n)$ 在 $L^1(\R^n)$ 中的稠密性（定理~\ref{thm:cc-dense}），取 $g\in C_c(\R^n)$ 满足 $\|f-g\|_1<\varepsilon$，并记 $u=f-g$。先把积分内的 $f$ 和中心处的 $f(x)$ 分别替换为 $g$ 与 $g(x)$，两次替换各带来一项误差：
+\[
+ \mathcal E_r(f)_x
+ \le \frac{1}{|B_r|}\int_{B_r(x)}|u(y)|\,dy
+     +\mathcal E_r(g)_x+|u(x)|.
+\]
+对每个固定点 $x$，虽然 $|u(x)|$ 仍可能很大，但不妨先对 $r\downarrow0$ 取上极限，转而衡量误差偏大的点集总测度有多大。取上极限时，中间项由第一步化为零，首项对所有 $r>0$ 均被中心极大函数 $Hu(x)$ 控制，末项则与 $r$ 无关，于是
+\[
+ \limsup_{r\downarrow0}\mathcal E_r(f)_x\le Hu(x)+|u(x)|,\qquad
+ E_\alpha\subseteq
+   \underbrace{\{Hu>\alpha\}}_{E_\alpha^1}
+   \cup\underbrace{\{|u|>\alpha\}}_{E_\alpha^2}.
+\]
+包含关系之所以取普通并集，是因为两项非负数之和若严格超过 $2\alpha$，至少必有一项严格超过 $\alpha$（当然也允许两项同时超过）。现在对 $E_\alpha^1$ 施用极大函数的弱型估计（命题~\ref{prop:hl18}），对 $E_\alpha^2$ 施用 Markov 不等式，立得
+\[
+ m(E_\alpha^1)\le\frac{3^n}{\alpha}\|u\|_1,\qquad
+ \alpha\,m(E_\alpha^2)\le\int_{E_\alpha^2}|u|\,dm\le\|u\|_1.
+\]
+由此对外测度有 $m^*(E_\alpha)\le m(E_\alpha^1)+m(E_\alpha^2)\le(3^n+1)\varepsilon/\alpha$。这里先估计外测度，便无需预先验证不可数个半径的上极限函数是否可测。值得注意的是，对固定的逼近函数 $g$，两个辅助集 $E_\alpha^1,E_\alpha^2$ 各自都可能具有正测度；随着 $\varepsilon$ 缩小，我们不断更换 $g$，但\emph{不等式左端的集合 $E_\alpha$ 自始至终只由 $f$ 与固定的 $\alpha$ 决定}。令 $\varepsilon\downarrow0$，得 $m^*(E_\alpha)=0$；再由 Lebesgue 测度的完备性，$E_\alpha$ 可测且 $m(E_\alpha)=0$。
+
+最后，凡是上极限严格为正的点，总存在正整数 $k$ 使 $2/k$ 严格小于该上极限，从而
+\[
+ \{x\in\R^n:\limsup_{r\downarrow0}\mathcal E_r(f)_x>0\}
+    =\bigcup_{k=1}^\infty E_{1/k}
+\]
+是可数个零测集之并，依然零测。在余下的满测集上，$\limsup_{r\downarrow0}\mathcal E_r(f)_x=0$，而 $\mathcal E_r(f)_x\ge0$，故 $\lim_{r\downarrow0}A_r f(x)=f(x)$。这就证完了定理~\ref{thm:ball-differentiation17} 的（一）。
+
+\textbf{局部化。}若只假设 $f\in L^1_{\mathrm{loc}}(\R^n)$，则对每个正整数 $M\in\Z_+$，截断函数 $f_M=f\ind_{\overline{B_M(0)}}$ 属于全局可积空间 $L^1(\R^n)$。将刚证完的（一）依次施用于每个 $f_M$，得到一列零测例外集 $Z_M$，令 $Z=\bigcup_{M=1}^\infty Z_M$，则 $m(Z)=0$。对任一点 $x\notin Z$，取正整数 $M>|x|+1$；当 $0<r<1$ 时，球内任意点 $y\in B_r(x)$ 都满足 $|y|\le |x|+r<M$，即 $B_r(x)\subset B_M(0)\subset\overline{B_M(0)}$，于是 $A_r f_M(x)=A_r f(x)$ 且 $f_M(x)=f(x)$。令 $r\downarrow0$ 即得 $\lim_{r\downarrow0}A_r f(x)=f(x)$。可见对局部极限而言，只需在小半径上比较局部截断就足够了（与之相对，全局极大函数 $Hf$ 涉及任意大半径，则不能照此截断）。
+
+\Needspace{6\baselineskip}
+\begin{supplement}[若先有一列好半径，怎样补出完整极限？]
+也可以把「极限存在」与「极限等于谁」拆成两步来做。对 $f\in L^1(\R^n)$ 定义小尺度上的振荡函数
+\[
+ W_f(x)=\lim_{\delta\downarrow0}\ \sup_{0<r,s<\delta}|A_r f(x)-A_s f(x)|.
+\]
+由于上确界随 $\delta$ 减小单调不增，该极限总在 $[0,+\infty]$ 中存在。对 $g\in C_c(\R^n)$，显然处处有 $W_g=0$。令 $u=f-g$，由 $|A_r u(x)-A_s u(x)|\le 2Hu(x)$ 得 $W_f\le 2Hu$，从而 $m^*\{W_f>2\alpha\}\le m\{Hu>\alpha\}\le 3^n\|f-g\|_1/\alpha$。令逼近误差趋零并对 $\alpha=1/k$ 取可数并，立得 $W_f=0$ 几乎处处成立。由 Cauchy 收敛准则，球平均 $A_r f(x)$ 在这些点必有极限；再与命题~\ref{prop:mean18} 抽出的好半径列 $A_{r_k}f(x)\to f(x)$ 对照，便确定这个极限只能等于 $f(x)$。这条路的分工十分鲜明：极大不等式负责保证极限存在，范数收敛负责辨认极限值。
+\end{supplement}
+
+\subsection{平均绝对偏差的证明：用有理数固定被积函数}
+
+\begin{coursemotivation}
+要把（一）升级为平均绝对偏差的极限（二），最自然的念头是直接把（一）施用于函数 $y\mapsto |f(y)-f(x)|$——它在球心 $y=x$ 处恰好取值为 $0$。可是困难也正出在这里：每换一个球心 $x$，就被迫换了一个新函数；而（一）允许每个函数拥有各自的零测例外集。即便每个例外集里仅仅只有一个点，如果第 $x$ 个函数的例外点恰好就是 $x$ 自身，逐点代入便会全盘落空。
+\end{coursemotivation}
+
+\textbf{反例警示。}对每个参数 $t\in\R$，单点示性函数 $u_t=\ind_{\{t\}}$ 的球平均恒为零，仅在 $x=t$ 这一个零测点上不能恢复 $u_t(x)=1$。倘若把「对每个 $t$，几乎每个 $x$」中的 $t$ 直接代换为 $x$，就会得到处处错误的结论。
+
+破解这一量词障碍的秘诀，是用\textbf{可数稠密集 $\Q$} 把依赖于 $x$ 的中心值 $f(x)$ 替换成固定常数 $q$。仍设 $f\in L^1_{\mathrm{loc}}(\R^n)$ 并固定处处有限的代表元。对每个 $\alpha>0$，将坏集分作两层：
+\begin{align*}
+ \widetilde E_\alpha
+   &=\{x\in\R^n:\limsup_{r\downarrow0}P_r f(x)>3\alpha\},\\
+ \widetilde E_{\alpha,q}
+   &=\{x\in\R^n:|f(x)-q|<\alpha,\ 
+          \limsup_{r\downarrow0} A_r(|f-q|)(x)>2\alpha\},
+       \qquad q\in\Q .
+\end{align*}
+先看两层之间的包含关系：若 $x\in\widetilde E_\alpha$，由 $f(x)$ 有限及 $\Q$ 在 $\R$ 中的稠密性，存在有理数 $q\in\Q$ 使 $|f(x)-q|<\alpha$。在球 $B_r(x)$ 内对 $|f(y)-f(x)|\le|f(y)-q|+|q-f(x)|$ 取平均，常数项的平均仍为自身，故
+\[
+ P_r f(x)\le A_r(|f-q|)(x)+|q-f(x)|.
+\]
+对 $r\downarrow0$ 取上极限，既然左端严格大于 $3\alpha$ 而右端第二项严格小于 $\alpha$，右端第一项的上极限必严格大于 $2\alpha$，即 $x\in\widetilde E_{\alpha,q}$。于是 $\widetilde E_\alpha\subseteq\bigcup_{q\in\Q}\widetilde E_{\alpha,q}$。注意这里用 $\Q$ 逼近的是\emph{函数值}，即使定义域限制在有界区间 $[a,b]$ 上，有理数 $q$ 仍须取遍整个 $\Q$。
+
+接着固定一个有理数 $q\in\Q$。函数 $g_q=|f-q|$ 在任意紧集 $K$ 上满足 $\int_K g_q\le\int_K|f|+|q|m(K)<\infty$，因而属于 $L^1_{\mathrm{loc}}(\R^n)$。（即便 $f\in L^1(\R^n)$，非零常数 $q$ 也会使 $|f-q|$ 失去全空间可积性，例如 $f=0$ 而 $q=1$；这正是为什么必须先对（一）完成局部化，再施用于每个 $g_q$。）对固定函数 $g_q$ 应用局部版的（一），除去一个零测集 $N_q$ 外，处处成立
+\[
+ \lim_{r\downarrow0}A_r g_q(x)=g_q(x)=|f(x)-q|.
+\]
+但在 $\widetilde E_{\alpha,q}$ 中，左端的上极限严格大于 $2\alpha$，右端却严格小于 $\alpha$，两者绝不可能相等，因此必有 $\widetilde E_{\alpha,q}\subseteq N_q$。最后借 $\Q$ 的可数性，一次去掉全部可数个例外集之并，便有
+\[
+ \{x\in\R^n:\limsup_{r\downarrow0}P_r f(x)>0\}
+   =\bigcup_{k=1}^\infty\widetilde E_{1/k}
+   \subseteq\bigcup_{q\in\Q}N_q .
+\]
+右端是可数个零测集之并，外测度为零；又因 $P_r f\ge 0$，便得 $\lim_{r\downarrow0}P_r f(x)=0$ 几乎处处成立，定理~\ref{thm:ball-differentiation17} 的（二）证毕。复值函数只需把 $\Q$ 换为可数稠密集 $\Q+i\Q$ 即可。回看全程，$\Q$ 的\emph{稠密性}用来按点值挑选 $q$，而 $\Q$ 的\emph{可数性}用来预先统一剔除例外集，二者缺一不可。
+
+\begin{supplement}[直接估计强形式]
+其实也可以直接回到 $u=f-g$（$g\in C_c(\R^n)$）的分解。由逐点三角不等式
+\[
+ |f(y)-f(x)|\le |u(y)|+|g(y)-g(x)|+|u(x)|
+\]
+在球 $B_r(x)$ 上取平均再令 $r\downarrow0$ 取上极限，便直接得到 $\limsup_{r\downarrow0}P_r f(x)\le Hu(x)+|u(x)|$。照搬上一小节的两个坏集估计，左边超过 $2\alpha$ 的集合外测度至多为 $(3^n+1)\|f-g\|_1/\alpha$；再让 $\|f-g\|_1\to0$、对 $\alpha=1/k$ 取可数并并作局部化，便可一次拿下（二）与（一）。不过，上述有理数证法另有一层独立价值：它表明只要对可数族 $|f-q|$ 同时掌握了普通平均极限，就能在它们的共同好点上自动控制平均绝对偏差。
+\end{supplement}
+
+\begin{furtherreading}
+周民强《实变函数论》第 3 版附录（I）印刷第 295--297 页，引理 2 先证球平均的 $L^1$ 收敛，再用极大函数控制振荡；该书中的 $M$ 对应这里的 $H$，引理 3 用五倍球，定理 4 得到普通平均极限。对照 Folland, \textit{Real Analysis}（第 2 版）§3.4，引理 3.15、3.16 与定理 3.17、3.18、3.20，可逐步比较三倍球选取、球平均的连续性、弱型估计以及可数稠密集的用法。
+\end{furtherreading}
+
+\Needspace{15\baselineskip}
+\section{集函数的微分、正则收缩与密度点}\label{sec:regular18}
+
+\subsection{球心可以偏离所考察的点}
+
+在一维微积分里，求导所用的差商区间 $[x,x+h]$ 把考察点 $x$ 放在端点而非中心。由此自然发问：如果把球移到 $x$ 的一侧，甚至让 $x$ 落在球面上，只要球不断缩小，球平均还能恢复 $f(x)$ 吗？关键正是刚证完的平均绝对偏差（二）——由于绝对值已经移入积分号内，我们可以毫无顾忌地把非中心球扩充为以 $x$ 为心的二倍球。
+
+\begin{courseboard}[非中心球的两种极限]
+设 $f\in L^1_{\mathrm{loc}}(\R^n)$，$x$ 是它的强 Lebesgue 点。让任意包含 $x$ 的开球或闭球 $B$ 按 $m(B)\to0$ 缩小，则同时成立
+\[
+ \lim_{\substack{B\ni x\\m(B)\to0}}\frac{1}{m(B)}\int_B f\,dm=f(x),
+ \qquad
+ \lim_{\substack{B\ni x\\m(B)\to0}}\frac{1}{m(B)}\int_B |f(y)-f(x)|\,dy=0.
+\]
+这里球心允许随球任意移动；两式对几乎所有 $x\in\R^n$ 同时成立。
+\end{courseboard}
+
+\begin{supplement}[怎样从中心球过渡到非中心球]
+设 $B$ 是含 $x$ 的开球或闭球，球心为 $z$，半径为 $\rho>0$。对任意 $y\in B$，由三角不等式有 $|y-x|\le|y-z|+|z-x|\le 2\rho$，故 $B\subseteq\overline{B_{2\rho}(x)}$。由于球面零测，开球与闭球的体积和积分均无差别，且 $|B_{2\rho}|=2^n m(B)$。因而在每个强 Lebesgue 点 $x$ 处，
+\[
+ \left|\frac{1}{m(B)}\int_B f\,dm-f(x)\right|
+ \le\frac{1}{m(B)}\int_B|f(y)-f(x)|\,dy
+ \le 2^n P_{2\rho} f(x)\ \longrightarrow\ 0 .
+\]
+这里 $m(B)=\omega_n\rho^n\to0$ 与 $\rho\to0$ 完全等价，并且上界对球心 $z$ 的偏心位置一致有效。
+
+若只求第一式（普通平均），也可直接照搬上一节的两个坏集证法，把中心极大函数 $H$ 换成非中心极大函数 $M$（借助 $M\le 2^n H$ 或直接用前文的非中心弱型估计）。此时若 $B=\overline{B_\rho(z)}$ 是闭球且 $x$ 恰落于球面 $\partial B_\rho(z)$ 上，只需注意对任意 $\varepsilon>0$ 均有 $x\in B_{\rho+\varepsilon}(z)$，从而
+\[
+ \frac{1}{m(\overline{B_\rho(z)})}\int_{\overline{B_\rho(z)}}|u|
+ \le\frac{|B_{\rho+\varepsilon}|}{|B_\rho|}\cdot\frac{1}{|B_{\rho+\varepsilon}|}\int_{B_{\rho+\varepsilon}(z)}|u|
+ \le\left(1+\frac{\varepsilon}{\rho}\right)^n Mu(x),
+\]
+令 $\varepsilon\downarrow0$ 即知闭球平均同样不超过 $Mu(x)$。
+\end{supplement}
+
+\subsection{由变上限积分想到集函数}
+
+一维的变上限积分把实数 $t$ 映成实数 $\int_a^t f(s)\,ds$。如果改写成 $\int_{[a,t]}f\,dm$（$t\ge a$），便会发现随 $t$ 改变的其实是\emph{积分区域}本身。推向高维时，既然没有唯一的「上限」可言，不妨干脆把可测集合本身当作自变量：设 $f\in L^1(\R^n)$，在全体 Lebesgue 可测集上定义集函数
+\[
+ F(A)=\int_A f\,dm .
+\]
+这就是 $f$ 的\textbf{不定积分}的集函数形式（若 $f$ 仅局部可积，将 $F$ 的定义域限制在有界可测集上即可）。
+
+回到一维，令 $G(x)=F([a,x])$（$x\ge a$）。当 $h>0$ 时，单点 $\{x\}$ 为零测集，故差商恰是集合比值：
+\[
+ \frac{G(x+h)-G(x)}{h}
+ =\frac{F([x,x+h])}{m([x,x+h])}.
+\]
+这里的闭区间 $[x,x+h]$ 正是以 $x+h/2$ 为中心、半径为 $h/2$ 的一维闭球，$x$ 是它的左端点；当 $h<0$ 且 $x+h\ge a$ 时，积分换限与分母负号正好抵消，给出闭区间 $[x+h,x]$ 上同样的比值。由此看来，求导本质上是在考察比值 $F(A)/m(A)$ 随 $A$ 收缩到 $x$ 时的极限。在高维空间中，集合 $A$ 甚至不必是球——但我们必须先说清，究竟允许 $A$ 以怎样的形状趋近 $x$。
+
+\Needspace{12\baselineskip}
+\begin{courseconcept}
+\begin{definition}[正则收缩系与集函数的微分]\label{def:regular18}
+固定 $x\in\R^n$，设 $\mathcal A_x$ 是一族包含 $x$、测度为正且测度可任意小的 Lebesgue 可测集。若存在同一个常数 $c\in(0,1)$，使得对每个 $A\in\mathcal A_x$ 都能选到一个球 $B\supseteq A$，满足
+\[
+ 1\ge\frac{m(A)}{m(B)}>c,
+\]
+就称 $\mathcal A_x$ 构成 $x$ 处的\textbf{正则收缩系}（也称正则邻域系或规律收缩集族）。沿该集族，若极限存在，则定义集函数 $F$ 在 $x$ 处的导数为
+\[
+ D_x F=\lim_{\substack{A\in\mathcal A_x\\m(A)\to0}}\frac{F(A)}{m(A)} .
+\]
+记号中暂略去所选集族；下面的定理将表明，对不定积分而言，在强 Lebesgue 点处这一极限完全不依赖于所选的正则收缩系。
+\end{definition}
+\end{courseconcept}
+
+这里的「邻域」只要求 $x\in A$，允许 $x$ 位于 $A$ 的边界上。不等式左端的 $1\ge m(A)/m(B)$ 由包含关系 $A\subseteq B$ 自动成立（当 $A$ 本身就是球时可取等号，而任何 $c\in(0,1)$ 都满足严格下界），真正约束集合形状的是右端的\textbf{统一正下界} $c$。固定点 $x$ 与集族 $\mathcal A_x$ 后，外接球 $B$ 可随 $A$ 变动，但常数 $c$ 必须对族内所有成员统一（换一个点或换一族集合则允许重选 $c$）。如果只要求 $m(A)\to0$，细长条可以越拉越细而两端始终远离 $x$；即便额外要求直径也趋于零，长宽比趋于无穷的扁平矩形在其最小外接球中所占体积比仍会趋于零，从而失去正则性。
+
+\begin{center}
+\begin{minipage}{\linewidth}
+\centering
+\begin{tikzpicture}[scale=.94]
+ \foreach \u in {0,5.8}{
+   \draw[dashed,thick,accentblue] (\u,0) circle(1.52);
+   \node[accentblue,font=\small] at (\u+1.37,1.03) {$B$};
+ }
+ \filldraw[fill=CourseDefinition!18,draw=CourseDefinition,thick]
+     (-1.492,-.105) rectangle (1.492,.105);
+ \filldraw[fill=CourseResult!12,draw=CourseResult,thick,rotate around={-12:(5.8,0)}]
+     (4.7252,-1.0748) rectangle (6.8748,1.0748);
+ \fill (0,0) circle(1.6pt) node[below=4pt,font=\small] {$x$};
+ \fill (5.8,0) circle(1.6pt) node[below=2pt,font=\small] {$x$};
+ \node[CourseDefinition] at (-.83,.36) {$A$};
+ \node[CourseResult] at (5.26,.51) {$A$};
+ \node[font=\small] at (0,-1.95) {长宽比无界，占比可趋零};
+ \node[font=\small] at (5.8,-1.95) {正方形等比缩小，占比不变};
+\end{tikzpicture}
+
+{\small 边长为 $s$ 的正方形在半径 $s/\sqrt2$ 的外接圆盘中所占比例恒为 $2/\pi$，与 $s$ 无关。}
+\end{minipage}
+\end{center}
+同理，在 $\R^n$ 中，任意朝向、边长为 $s$ 的立方体都可装进半径为 $\sqrt n\,s/2$ 的外接闭球中，体积比恒为 $(2/\sqrt n)^n/\omega_n$，既与边长 $s$ 无关，也与旋转朝向无关。只要取一个严格小于此比值的正常数作为 $c$，便知含 $x$ 的任意缩小立方体族都是正则收缩系。
+
+\begin{courseboard}
+\begin{theorem}[Lebesgue 微分定理的集函数形式]\label{thm:diff-set18}
+设 $f\in L^1_{\mathrm{loc}}(\R^n)$，$F(A)=\int_A f\,dm$。则在 $f$ 的每一个强 Lebesgue 点 $x$ 处，沿任意正则收缩系 $\mathcal A_x$ 均有 $D_x F=f(x)$。特别地，该结论几乎处处成立。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+先将定义中的任意外接球换算成以 $x$ 为心的中心球。对每个 $A\in\mathcal A_x$，设外接球 $B\supseteq A$ 的半径为 $\rho$。既然 $x\in A\subseteq B$，由三角不等式对一切 $y\in A$ 均有 $|y-x|\le 2\rho$，故取 $r=2\rho$ 便有 $A\subseteq\overline{B_r(x)}$。记 $c'=c/2^n>0$，由 $|B_r|=m(\overline{B_r(x)})=2^n m(B)$ 得到双向夹逼
+\[
+ c'|B_r|=c\,m(B)<m(A)\le |B_r|.
+\]
+这两侧不等式同时表明：$m(A)\to0$ 当且仅当所配中心球半径 $r\to0$。接下来，先把 $f(x)$ 写进平均、将绝对值移入积分号内，再借分母下界 $m(A)>c'|B_r|$ 放缩分母，最后凭被积函数非负把积分区域从 $A$ 扩大到 $B_r(x)$（球面零测，开闭无异）：
+\begin{align*}
+ \left|\frac{F(A)}{m(A)}-f(x)\right|
+ &=\left|\frac{1}{m(A)}\int_A\bigl(f(y)-f(x)\bigr)\,dy\right|\\
+ &\le\frac{1}{m(A)}\int_A |f(y)-f(x)|\,dy\\
+ &\le\frac{1}{c'|B_r|}\int_A |f(y)-f(x)|\,dy\\ 
+ &\le\frac{1}{c'|B_r|}\int_{B_r(x)}|f(y)-f(x)|\,dy
+ =\frac{1}{c'}P_r f(x)\longrightarrow0.
+\end{align*}
+右端趋于零仅仅依赖「$x$ 是强 Lebesgue 点」，与所选正则收缩系无关。因此我们只需先去掉一个固定的零测例外集，余下每一点对\emph{所有}正则收缩系同时有效，完全不必担心对不可数多族的例外集求并。顺带可见，上面的第二行至末行还同时证明了沿同一正则收缩系的平均绝对偏差 $\frac{1}{m(A)}\int_A|f(y)-f(x)|\,dy\to0$。
+\end{proof}
+
+\begin{supplement}[不含中心的集合也能用]
+如果一开始就直接给出一族可测集 $E_r\subseteq B_r(x)$，且满足统一的占比下界 $m(E_r)\ge\eta|B_r|$（其中常数 $\eta>0$ 与 $r$ 无关），那么上述证明的最后几行可以直接照搬，甚至不必假定 $x\in E_r$。例如任取单位球内正测度可测集 $U\subset B_1(0)$，令 $E_r=x+rU$，则其占比恒为 $m(U)/\omega_n>0$。这一更广的表述可对照 Folland 第 2 版 §3.4 定理 3.21（书中取 Borel 集）。
+\end{supplement}
+
+\begin{supplement}[精选例题：直径趋零为何仍不够]
+在实线上取 $I_k=(2^{-k},2^{-k}+4^{-k})$，$E=\bigcup_{k=1}^\infty I_k$，$f=\ind_E$。当 $2^{-(j+1)}<r\le2^{-j}$ 时，
+\[
+ P_r f(0)=\frac{m(E\cap(-r,r))}{2r}
+       \le\frac{\sum_{k>j}4^{-k}}{2r}
+       =\frac{4^{-j}/3}{2r}<\frac{2}{3}\cdot 2^{-j}\longrightarrow0,
+\]
+故 $0$ 是 $f$ 的强 Lebesgue 点且 $f(0)=0$。然而令 $A_k=I_k\cup\{0\}$，每个 $A_k$ 都含原点且直径趋于零，其上的平均值却恒为 $1\ne f(0)$。症结在于，任何包住 $A_k$ 的区间长度至少为 $2^{-k}$，而 $m(A_k)=4^{-k}$，占比 $m(A_k)/m(B)\le 2^{-k}\to0$。一旦失去统一占比下界，收缩集合就能专门挑出那一小撮例外的函数值。
+\end{supplement}
+
+\subsection{可测集的密度与半空间的边界}
+
+将球平均微分定理应用于集合的示性函数，便得到测度论中最富有几何直观的推论之一。
+
+\begin{courseboard}
+\begin{corollary}[Lebesgue 密度定理]
+设 $E\subseteq\R^n$ 是 Lebesgue 可测集。若极限
+\[
+ \theta_E(x)=\lim_{r\downarrow0}\frac{m(E\cap B_r(x))}{|B_r|}
+\]
+存在，则称之为 $E$ 在点 $x$ 处的\textbf{密度}；密度为 $1$ 的点称为 $E$ 的\textbf{密度点}（亦称集合 $E$ 的 Lebesgue 点）。对几乎处处的 $x\in\R^n$，恒有 $\theta_E(x)=\ind_E(x)$。
+\end{corollary}
+\end{courseboard}
+
+证明只需取 $f=\ind_E$：即便 $m(E)=+\infty$，它在任意紧集上的积分都有限，故属于 $L^1_{\mathrm{loc}}(\R^n)$。由于 $m(E\cap B_r(x))/|B_r|=A_r\ind_E(x)$，定理~\ref{thm:ball-differentiation17} 立即给出几乎处处 $\theta_E(x)=\ind_E(x)$（由定理~\ref{thm:diff-set18}，把中心球换为任意正则收缩系，相对体积 $m(E\cap A)/m(A)$ 同样几乎处处趋于 $\ind_E(x)$）。这意味着几乎每个 $x\in E$ 都是密度点，几乎每个 $x\notin E$ 处密度皆为零——哪怕集合像第\ref{ch:03}回的胖 Cantor 集那样毫无内点，在它几乎每一点的极小邻域内仍占去趋近于 $100\%$ 的体积。
+
+\begin{center}
+\begin{minipage}{.96\linewidth}
+\centering
+\begin{tikzpicture}
+  \fill[CourseResult!13] (0,-1.65) rectangle (2.12,1.65);
+  \fill[CourseResult!32] (0,-1.35) arc[start angle=-90,end angle=90,radius=1.35] -- cycle;
+  \draw[CourseResult,thick] (0,-1.65)--(0,1.65);
+  \draw[accentblue,thick] (0,0) circle (1.35);
+  \fill (0,0) circle (1.65pt) node[below left=2pt] {$x$};
+  \node[accentblue] at (-1.23,1.18) {$B_r(x)$};
+  \node[CourseResult] at (1.68,1.21) {$E$};
+  \node[align=left,anchor=west,text width=8.1cm,font=\small] at (2.72,0)
+    {取右半空间 $E=\{y:y_1>0\}$，球心 $x$ 落在分界超平面上。由反射对称，每个球恰有一半落在 $E$ 中，因而 $\theta_E(x)=1/2$。\\[4pt]
+    把边界划入 $E$ 也不改变这个比值。这样的例外点充满了整个边界，而边界的 $n$ 维测度为零。};
+\end{tikzpicture}
+\end{minipage}
+\end{center}
+
+如果某点处的密度存在且严格介于 $0$ 与 $1$ 之间，那么无论怎样缩小球，$E$ 与 $E^c$ 在其中都各自保有正的体积比例。这样的点属于测度论意义下的\textbf{本性边界}，由密度定理立知它们必构成零测集。
+
+\begin{supplement}[本性边界与拓扑边界]
+广义地，把密度既不为 $0$ 也不为 $1$ 的点（包括密度根本不存在的点）统称为 $E$ 的本性边界点，则它们全部落在密度定理的零测例外集之中。与之形成鲜明对照的是，拓扑边界可以大得多：例如取 $E=\Q^n$，每个开球都同时碰到 $E$ 与 $E^c$，因此拓扑边界是整个 $\R^n$；但 $E$ 是零测集，每一点的密度都恒为零，本性边界为空。
 \end{supplement}
 
 \begin{supplement}[精选例题：不存在「均匀稀疏」的正测集，以及 Steinhaus 定理的密度视角]
@@ -181,34 +577,252 @@
 \[
  \frac{m\bigl(E\cap(x-r,x+r)\bigr)}{2r}\le c<1.
 \]
-然而由 Lebesgue 密度定理，在 $E$ 的几乎每一点 $x$ 处，左端当 $r\downarrow 0$ 时的极限必须等于 $1$。如果 $m(E)>0$，则必存在至少一个密度点 $x\in E$，令 $r\downarrow 0$ 立得 $1\le c<1$，矛盾。故 $m(E)=0$。（同理，若对一切开区间都有 $m(E\cap I)\ge c\,m(I)$，对补集 $E^c$ 用同一结果立知 $m(E^c)=0$。）
+然而由 Lebesgue 密度定理，在 $E$ 的几乎每一点 $x$ 处，左端当 $r\downarrow 0$ 时的极限必须等于 $1$。倘若 $m(E)>0$，则必存在至少一个密度点 $x\in E$，令 $r\downarrow 0$ 立得 $1\le c<1$，矛盾。故 $m(E)=0$。（同理，若对一切开区间都有 $m(E\cap I)\ge c\,m(I)$，对补集 $E^c$ 应用同一结论便知 $m(E^c)=0$。）
 
-这道短小精悍的例题揭示了一个深刻的测度直觉：任何正测度集都不可能处处均匀稀疏地散布在空间里——只要把显微镜对准它的一个密度点，放大到足够小的尺度后，它必定以趋近于 $100\%$ 的压倒性比例填满整个小球！这一直觉甚至可以直接给出第\ref{ch:05}回 Steinhaus 差集定理（$m(E)>0\Rightarrow E-E$ 含原点开邻域）的一行几何证明：取 $E\subseteq\R^n$ 的一个密度点 $x_0$，选 $r>0$ 使 $A:=E\cap B_r(x_0)$ 满足 $m(A)>\frac{3}{4}m(B_r(x_0))$；再取正数 $\delta<r\bigl((3/2)^{1/n}-1\bigr)$，则对任意 $|a|<\delta$，集合 $A$ 与 $A+a$ 均装在 $B_{r+\delta}(x_0)$ 中，而两者的测度之和满足
+「在密度点附近，集合占比可以任意逼近 $1$」这一直觉，还立刻送出第\ref{ch:05}回 Steinhaus 差集定理（$m(E)>0\Rightarrow E-E$ 含原点开邻域）的纯几何证明。取 $E\subseteq\R^n$ 的一个密度点 $x_0$，选 $r>0$ 使 $A:=E\cap B_r(x_0)$ 满足 $m(A)>\frac{3}{4}m(B_r(x_0))$；再取正数 $\delta<r\bigl((3/2)^{1/n}-1\bigr)$，则对任意 $|a|<\delta$，集合 $A$ 与平移后的 $A+a$ 均完整装在 $B_{r+\delta}(x_0)$ 中，而两者的测度之和满足
 \[
- m(A)+m(A+a)>\frac{3}{2}m(B_r(x_0))>m(B_{r+\delta}(x_0)),
+ m(A)+m(A+a)=2m(A)>\frac{3}{2}m(B_r(x_0))>m(B_{r+\delta}(x_0)),
 \]
-故 $A\cap(A+a)\ne\varnothing$，立得 $a\in A-A\subseteq E-E$。
+于是 $A\cap(A+a)\ne\varnothing$，立得 $a\in A-A\subseteq E-E$。
 \end{supplement}
 
-\section{变上限积分的微分与绝对连续性的边界反例}
+\section{微积分基本定理的两个方向与绝对连续性}\label{sec:ac18}
 
-回到一维闭区间 $[a,b]$，将单侧差商看作占比为 $1/2$ 的规律收缩区间，便能立即收回「先积分、再求导」的微积分基本定理，并借 Cantor 乘积反例看清反向恢复为何必须逐点检验。
+\subsection{从单侧平均得到变上限积分的导数}
 
-\begin{supplement}[变上限积分在 Lebesgue 点可导]
-取 $f\in L^1([a,b])$，令 $G(t)=\int_a^t f(s)\,ds$。把 $f$ 在 $[a,b]$ 外补零，若 $x\in(a,b)$ 是 $f$ 的 Lebesgue 点，对充分小的 $h\ne0$，$G$ 的差商正是 $f$ 在 $x$ 与 $x+h$ 之间的\emph{单侧}平均——按前文视角，这是装在中心区间 $(x-|h|,x+|h|)$ 中、占比恰为 $\alpha=1/2$ 的规律收缩区间。忽略端点，立即得到
+\begin{courseboard}
+\begin{theorem}[微积分基本定理的积分微分方向]\label{thm:ftc18}
+若 $f\in L^1([a,b])$，令 $G(t)=\int_a^t f(s)\,ds$（$t\in[a,b]$），则在 $(a,b)$ 内 $f$ 的每一个强 Lebesgue 点 $x$ 处都有 $G'(x)=f(x)$，从而 $G'=f$ 几乎处处成立。对于 $f\in L^1_{\mathrm{loc}}(\R)$，任取基点 $a\in\R$ 并按有向积分约定 $G(t)=\int_a^t f(s)\,ds$（当 $t<a$ 时 $\int_a^t f=-\int_t^a f$），同一结论在整个实线上成立。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+对有限闭区间的情形，先在 $[a,b]$ 外将 $f$ 零延拓到 $\R$。取内点 $x\in(a,b)$ 为 $f$ 的强 Lebesgue 点，再取非零增量 $h$ 使 $|h|<\min(x-a,b-x)$（从而 $x+h$ 仍落于 $(a,b)$ 内）。当 $h>0$ 时令 $I_h=[x,x+h]$，当 $h<0$ 时令 $I_h=[x+h,x]$；无论哪种符号，$I_h$ 都是一维闭球（中心为 $x+h/2$、半径为 $|h|/2$），而 $x$ 恰为其一端点。由有向积分的约定，
+\[
+ \frac{G(x+h)-G(x)}{h}
+   =\frac{1}{h}\int_x^{x+h}f(s)\,ds
+   =\frac{1}{|h|}\int_{I_h} f\,dm
+\]
+（当 $h<0$ 时，交换积分上下限引入的负号正好与分母的负号相消）。由于 $I_h$ 恰是中心区间 $(x-|h|,x+|h|)$ 的一半，将 $f(x)$ 放进平均并移入绝对值，立得
 \[
  \left|\frac{G(x+h)-G(x)}{h}-f(x)\right|
-   \le 2\,\frac{1}{2|h|}
-           \int_{x-|h|}^{x+|h|}|f(s)-f(x)|\,ds
-   \longrightarrow0 .
+ \le\frac{1}{|h|}\int_{x-|h|}^{x+|h|}|f(s)-f(x)|\,ds
+ =2P_{|h|}f(x)\longrightarrow0\qquad(h\to0).
 \]
-微分定理保证几乎每个内点都是 Lebesgue 点，从而 $G'=f$ 几乎处处成立。注意这里之所以必须借助带绝对值的第二式，是因为取绝对值后左右两侧单边平均才能同受对称中心区间的同一个正积分控制；单凭对称球平均趋于 $f(x)$ 还无法完成这一步放缩。这也直接回应了第\ref{ch:01}回的第二个问题：在微积分基本定理的两个方向中，「先积分、再求导」对一切 $f\in L^1([a,b])$ 无条件几乎处处成立，而反方向「先求导、再积分」则需要排除 Cantor 函数式的奇异增长与跳跃（最终由绝对连续性精确刻画）。
+这一条估计同时控制了左右两侧的差商，直接给出双侧导数 $G'(x)=f(x)$（若只掌握对称中心平均，就会在折角处漏掉左右导数不等的反例）。实线局部可积情形的证明完全相同。
+\end{proof}
+
+\subsection{从积分的绝对连续性读出函数的绝对连续性}
+
+\begin{coursemotivation}
+现在反过来追问：给定一个函数 $g:[a,b]\to\R$，怎样判断它能否写成一个常数加上某个可积函数的变上限积分？Cantor 函数连续、单调且有界变差，却能在总长任意小的区间族上保留全部增长。要辨认出这类奇异行为，最直接的办法就是先算一算：真正的变上限积分在总长很小的区间族上究竟能有多大变化。
+\end{coursemotivation}
+
+设 $f\in L^1([a,b])$，$G(t)=\int_a^t f(s)\,ds$。任给 $\varepsilon>0$，由第\ref{ch:12}回积分的绝对连续性（定理~\ref{thm:ac-integral}），存在 $\delta>0$，只要可测集 $A\subseteq[a,b]$ 满足 $m(A)<\delta$，便有 $\int_A|f|\,dm<\varepsilon$。特别地，取有限个内部两两不交的闭区间 $[x_i,y_i]\subseteq[a,b]$（$1\le i\le k$），令 $A=\bigcup_{i=1}^k[x_i,y_i]$。有限个可能重合的端点构成零测集，故 $m(A)=\sum_{i=1}^k(y_i-x_i)$。一旦总长度小于 $\delta$，逐段拆分积分并用三角不等式便得
+\begin{align*}
+ \varepsilon>\int_A |f|\,dm
+ &=\sum_{i=1}^k\int_{[x_i,y_i]}|f|\,dm\\
+ &\ge\sum_{i=1}^k\left|\int_{x_i}^{y_i}f(s)\,ds\right|
+   =\sum_{i=1}^k|G(y_i)-G(x_i)|.
+\end{align*}
+最右端已经完全脱离了积分号，只涉及 $G$ 在各区间端点的取值；而且先分别取绝对值再求和，使得不同区间上的增减无法相互抵消。这样，我们便从积分的绝对连续性直接读出了刻画函数本身所需的条件。
+
+\Needspace{11\baselineskip}
+\begin{courseconcept}
+\begin{definition}[绝对连续，absolute continuity]\label{def:ac18}
+称函数 $g:[a,b]\to\R$ 在 $[a,b]$ 上\textbf{绝对连续}，记作 $g\in\mathrm{AC}[a,b]$，若对任意 $\varepsilon>0$，存在 $\delta>0$，使得对任意正整数 $k\in\Z_+$ 及 $[a,b]$ 内任意 $k$ 个两两不交的开区间 $(x_i,y_i)$（$a\le x_i<y_i\le b$），只要总长度满足
+\[
+ \sum_{i=1}^k(y_i-x_i)<\delta,
+\]
+便有端点绝对增量之和满足
+\[
+ \sum_{i=1}^k |g(y_i)-g(x_i)|<\varepsilon .
+\]
+所有这类函数的集合记为 $\mathrm{AC}[a,b]$。
+\end{definition}
+\end{courseconcept}
+
+\textbf{同一个 $\delta$ 必须同时适用于任意有限个区间。}开区间两两不交等价于相应的闭区间内部两两不交，允许相邻区间共用端点。当 $k=1$ 时，这一条件退化为普通的一致连续性；反之，若允许 $\delta$ 随区间个数 $k$ 变动，一致连续性也足以推出上述估计（只需令每段误差小于 $\varepsilon/k$）。绝对连续性的真正强度，正在于先选定唯一的 $\delta$，再任由区间个数 $k$ 任意变化。
+
+\begin{supplement}[用 Cantor 函数与幂函数检验层级]
+在标准 Cantor 函数 $C$ 的第 $j$ 步构造中，留下的 $2^j$ 个闭区间总长度为 $(2/3)^j\to 0$，但 $C$ 在每个留存闭区间上的增量都等于 $2^{-j}$，绝对增量之和恒为 $2^j\cdot 2^{-j}=1$。可见虽有一致连续性与单调性，仍不能推出绝对连续。反之，若 $g$ 满足 $L$-Lipschitz 条件，则 $\sum_i|g(y_i)-g(x_i)|\le L\sum_i(y_i-x_i)$，取 $\delta=\varepsilon/(L+1)$ 即知 $g\in\mathrm{AC}[a,b]$。同时，绝对连续函数允许导数无界，例如 $g(x)=\sqrt{x}=\int_0^x(2\sqrt{t})^{-1}\,dt$ 在 $[0,1]$ 上绝对连续，却因原点附近斜率无界而不满足 Lipschitz 条件。
 \end{supplement}
 
-\begin{supplement}[反例：为何积分恢复公式必须逐点检验？]
-如前所述，由 $G(t)=\int_a^t f(s)\,ds$（$f\in L^1([a,b])$）可以推出 $G'=f\ \aeq$；但反过来，要刻画「可由自身导数积分复原」的绝对连续函数，不仅要求 $G'$ 几乎处处存在且 $G'\in L^1([a,b])$，还必须要求等式 $G(t)-G(a)=\int_a^t G'(s)\,ds$ 对\textbf{每一个} $t\in[a,b]$ 都成立——仅在右端点 $t=b$ 处检验，会漏掉在区间内部相互抵消的奇异增减。
+\subsection{绝对连续函数的线性组合、变差与乘积}
 
-具体反例十分简洁：令 $C:[0,1]\to[0,1]$ 为第\ref{ch:03}回构造的标准 Cantor 函数，考虑乘积函数
+要从导数找回一个函数，首先得确认它的导数在多大的集合上存在。上一回已经证明有界变差函数几乎处处可微，因此我们先从定义验证绝对连续函数一定有界变差；同时一并证明绝对连续性对线性组合与乘积封闭——前者使 $\mathrm{AC}[a,b]$ 成为与泛函分析衔接的无穷维实线性空间，后者则为稍后的分部积分公式铺路。
+
+\begin{courseboard}
+\begin{proposition}\label{prop:acalgebra19}
+在非退化闭区间 $[a,b]$ 上，$\mathrm{AC}[a,b]$ 是 $\mathrm{BV}[a,b]$ 的无限维实线性子空间。若 $f,g\in\mathrm{AC}[a,b]$，则 $fg\in\mathrm{AC}[a,b]$。
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+\textbf{线性组合。}设 $f,g\in\mathrm{AC}[a,b]$，$\lambda,\mu\in\R$。任给 $\varepsilon>0$，分别对 $f,g$ 按精度 $\varepsilon/(1+|\lambda|+|\mu|)$ 取长度上限，再取二者中较小者记为 $\delta$。对任意总长小于 $\delta$ 的有限族内部不交区间，逐段应用三角不等式后求和，便得 $\lambda f+\mu g$ 的绝对增量之和小于 $\varepsilon$。多项式在闭区间上导数有界因而绝对连续，而 $1,x,x^2,\ldots$ 线性无关，结合下面的包含关系即知 $\mathrm{AC}[a,b]$ 与 $\mathrm{BV}[a,b]$ 都是无限维实线性空间。
+
+\textbf{有界变差。}绝对连续性只控制总长度很小的区间族，怎样据此估出整个 $[a,b]$ 上的全变差？思路是先把大区间切成若干足够短的小段，逐段锁死变差再相加。取 $\varepsilon=1$ 对应的 $\delta>0$，将 $[a,b]$ 等分成 $n\in\Z_+$ 段，分点为 $a=c_0<c_1<\cdots<c_n=b$，使每段长度满足
+\[
+ c_i-c_{i-1}=\frac{b-a}{n}<\delta .
+\]
+这里务必区分两个数：$\delta$ 限制的是区间长度，$1$ 限制的则是绝对增量之和；仅满足 $(b-a)/n<1$ 并不足以调用绝对连续的定义。固定某一段 $[c_{i-1},c_i]$，对其\emph{任意}有限分割 $c_{i-1}=t_0<\cdots<t_k=c_i$，全部小区间长度之和恒为 $c_i-c_{i-1}<\delta$，与分割段数 $k$ 无关。因此
+\[
+ \sum_{j=1}^k|f(t_j)-f(t_{j-1})|<1
+ \quad\Longrightarrow\quad V_{c_{i-1}}^{c_i} f\le 1 .
+\]
+对所有分割取上确界后，严格不等号只能保留为弱不等号 $\le 1$，但这已经足够。由全变差对相邻区间的可加性，立即得到 $V_a^b f=\sum_{i=1}^n V_{c_{i-1}}^{c_i} f\le n<\infty$，这里的 $n$ 只依赖于 $f$ 与区间 $[a,b]$。
+
+\textbf{乘积。}因 $f,g$ 在闭区间 $[a,b]$ 上连续，故有界，可先固定 $M>0$ 使 $|f|,|g|\le M$。在任意子区间 $[x,y]$ 上，加减过渡项 $f(x)g(y)$ 可将乘积之差拆为两个因子的增量：
+\begin{align*}
+ |f(y)g(y)-f(x)g(x)|
+ &\le |g(y)|\,|f(y)-f(x)|+|f(x)|\,|g(y)-g(x)|\\
+ &\le M\bigl(|f(y)-f(x)|+|g(y)-g(x)|\bigr).
+\end{align*}
+任给 $\varepsilon>0$，令 $\eta=\varepsilon/(2M)$，分别对 $f,g$ 按精度 $\eta$ 取出长度上限，并记较小者为 $\delta$。对同一族内部不交、总长小于 $\delta$ 的区间，记 $\Delta_i f=f(y_i)-f(x_i)$，逐段求和即得
+\[
+ \sum_i|\Delta_i(fg)|\le M\left(\sum_i|\Delta_i f|+\sum_i|\Delta_i g|\right)
+ <2M\eta=\varepsilon .
+\]
+\end{proof}
+
+\begin{supplement}[等分时，长度究竟要多小？]
+取 $f(x)=4x$（$0\le x\le1$）。在任意一族内部不交区间上，绝对增量之和恰好是总长的四倍，因此若要求增量和小于 $1$，需取 $\delta=1/4$。若仅将 $[0,1]$ 二等分，虽然每段长度 $1/2$ 已小于 $1$，每段变差却高达 $2$；改作五等分后，每段长度 $1/5<\delta$，无论在段内再怎样细分，小区间总长仍是 $1/5$，变差和恒为 $4/5<1$。这正是「先等分到小于 $\delta$，再在各段任意细分」的用意。
+\end{supplement}
+
+\Needspace{18\baselineskip}
+
+\subsection{从几乎处处的导数恢复每一点的函数值}
+
+\begin{coursemotivation}
+有界变差已经保证了绝对连续函数的导数几乎处处存在且绝对可积。把导数再积回去，原函数与这个变上限积分之差就几乎处处导数为零。然而 Cantor 函数提醒我们，单靠「几乎处处导数为零」还不足以断定函数恒定。证明恢复公式的核心，正是看清绝对连续性在哪一步彻底封死了这类奇异增长。
+\end{coursemotivation}
+
+\begin{courseboard}
+\begin{theorem}[绝对连续的刻画与 Newton--Leibniz 公式]\label{thm:nl18}
+给定 $f:[a,b]\to\R$，以下三条等价。
+\begin{enumerate}
+ \item $f\in\mathrm{AC}[a,b]$。
+ \item 存在 $g\in L^1([a,b])$，使每个 $x\in[a,b]$ 都满足
+ \[
+   f(x)-f(a)=\int_a^x g(t)\,dt .
+ \]
+ \item $f$ 几乎处处有有限导数，$f'\in L^1([a,b])$，且
+ \[
+   f(x)-f(a)=\int_a^x f'(t)\,dt\qquad\text{对每个 }x\in[a,b].
+ \]
+\end{enumerate}
+\end{theorem}
+\end{courseboard}
+
+为什么要把第二条与第三条分开陈述？定理起初只给出一个普通实值函数 $f$，并未预设连续性或可导性。第二条表面上较弱，只问是否存在\emph{同一个}可积函数 $g$，使其变上限积分对每个 $x$ 都能表出 $f$ 的增量；第三条则要求进一步证明 $f'$ 几乎处处存在且可积，并指明被积函数恰为 $f'$ 本身。一旦第二条成立，定理~\ref{thm:ftc18} 立得 $g=f'\ \aeq$，因而被积函数在几乎处处相等意义下唯一，而积分表示却对每个 $x\in[a,b]$ 逐点成立。这里 $\int_a^x f'\,dm$ 与 $\int_a^x f'(t)\,dt$ 均指 Lebesgue 积分，导数不存在的零测集上可任意补值（例如补零）。
+
+\textbf{先证（3）$\Rightarrow$（2）$\Rightarrow$（1）。}前一步只需取 $g=f'$；后一步正是定义~\ref{def:ac18} 之前的积分估计——任意有限族内部不交区间上的绝对增量之和，至多等于 $|g|$ 在其并集上的积分，从而由积分的绝对连续性直接推出 $f\in\mathrm{AC}[a,b]$。
+
+\textbf{从（1）出发，先证可导性与导数可积。}
+由命题~\ref{prop:acalgebra19} 知 $f\in\mathrm{BV}[a,b]$，再由 Jordan 分解定理~\ref{thm:jordan17} 可写 $f=f_1-f_2$，其中 $f_1,f_2$ 单调不减。单调函数微分定理~\ref{thm:monotone-diff17} 表明每个 $f_i$ 几乎处处有有限导数，且满足
+\[
+ 0\le \int_a^b f_i'(t)\,dt\le f_i(b)-f_i(a)\qquad (i=1,2).
+\]
+在二者共同可导的满测集上，$f'=f_1'-f_2'$，而两个导数皆非负，故 $|f'|\le f_1'+f_2'$。两边积分即得
+\begin{align*}
+ \int_a^b |f'|\,dm
+ &\le \int_a^b f_1'\,dm+\int_a^b f_2'\,dm\\
+ &\le [f_1(b)-f_1(a)]+[f_2(b)-f_2(a)]<\infty ,
+\end{align*}
+最后一步用到两个单调函数在端点的取值均为有限实数。这就证明了 $f'\in L^1([a,b])$。
+
+这两个单调函数的导数积分各自只有一个上界，直接相减并不能拼出 $f$ 的精确增量。要跨过最后一道坎，不妨换个角度：既然 $f'$ 已经可积，就可以先用这个导数和初值 $f(a)$ 构造一个新函数，再从新函数中减去原函数 $f$。所得差函数既绝对连续，又几乎处处导数为零；只需证明这样的函数必定处处为常数，恢复公式就水到渠成。
+
+回顾第\ref{ch:16}回的零导数常值判据：连续函数若除至多可数个点外处处导数为零，就必为常数；而把例外放宽到一般零测集后，Cantor 函数立即成为反例。下面这项引理表明，绝对连续性恰好补足了这一缺口——它能把零导数差商覆盖不到的全部空隙一并管住。
+
+\Needspace{9\baselineskip}
+\begin{courseboard}
+\begin{lemma}[绝对连续函数的零导数判据]\label{lem:aczero19}
+若 $u\in\mathrm{AC}[a,b]$ 且 $u'=0$ 几乎处处成立，则 $u(x)=u(a)$ 对 $[a,b]$ 内的\textbf{每一点}都成立。
+\end{lemma}
+\end{courseboard}
+
+\begin{proof}
+采用反证法。若 $u$ 不是常函数，则存在 $x_0\in(a,b]$ 使 $u(x_0)\ne u(a)$；若恰有 $x_0=b$，由 $u$ 在 $b$ 点的连续性仍可在开区间内取到一点 $c\in(a,b)$ 使 $u(c)\ne u(a)$。记
+\[
+ E=\{x\in(a,c):u'(x)=0\},\qquad m((a,c)\setminus E)=0.
+\]
+因 $(a,c)\setminus E$ 包含于零测的不可导或非零导数点集，由 Lebesgue 测度的完备性知 $E$ 可测且 $m(E)=c-a$。任给 $\varepsilon>0$，先由 $u$ 的绝对连续性取长度上限 $\delta>0$，使总长小于 $\delta$ 的有限族不交开区间上的绝对增量之和小于 $\varepsilon$；再选定覆盖误差 $0<\varepsilon'<\min\{\delta,c-a\}$。
+
+\textbf{在零导数点附近构造 Vitali 覆盖。}固定 $x\in E$。按导数定义，对上述 $\varepsilon$ 存在依赖于 $x$ 的半径 $\rho_x>0$（可进一步要求 $\rho_x<\min\{x-a,c-x\}$），使得
+\[
+ 0<|h|<\rho_x\quad\Longrightarrow\quad
+ \left|\frac{u(x+h)-u(x)}h\right|<\varepsilon .
+\]
+注意此处 $h\ne 0$，且 $\rho_x$ 随点 $x$ 变化，无法换成统一的网格步长。现在对任意 $\eta>0$，只取右侧增量 $0<h<\min\{\rho_x,\eta\}$，便得到直径小于 $\eta$ 的闭区间
+\[
+ [x,x+h]\subset(a,c),\qquad |u(x+h)-u(x)|<\varepsilon h.
+\]
+由于 Vitali 覆盖允许点 $x$ 落在区间的左端点，所有这类闭区间便构成了 $E$ 的一个 Vitali 覆盖。
+
+\textbf{用有限个区间覆盖几乎全部长度。}对前述 $\varepsilon'$，由有限 Vitali 覆盖定理~\ref{thm:vitali-cover16} 选出有限个两两不交的闭区间 $I_i=[x_i,x_i+h_i]$（$1\le i\le k$），并按从左到右的次序编号。记 $y_i=x_i+h_i$，$S=\bigcup_{i=1}^k I_i$，则 $m(E\setminus S)<\varepsilon'$。由于 $\varepsilon'<c-a=m(E)$，至少能选出一段（$k\ge 1$）；又因这些闭区间两两不交且均包含于开区间 $(a,c)$ 内，端点严格递增地满足 $a<x_1<y_1<x_2<y_2<\cdots<x_k<y_k<c$。注意到
+\[
+ (a,c)\setminus S=(E\setminus S)\dcup\bigl(((a,c)\setminus E)\setminus S\bigr),
+\]
+右端第二项是零测集，因此 $m((a,c)\setminus S)=m(E\setminus S)<\varepsilon'$。整个估计只用到每个左端点 $x_i\in E$，并不要求整段 $I_i$ 都落于 $E$ 内。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+ \draw[readbar,densely dashed,line width=.95pt] (0,0)--(11.3,0);
+ \foreach \l/\r/\i in {1/3/1,3.8/5.7/2,8/10.2/k}{
+   \draw[qabar,line width=2.3pt] (\l,0)--(\r,0);
+   \draw[qabar] (\l,.11)--(\l,-.11) node[below] {$x_{\i}$};
+   \draw[qabar] (\r,.11)--(\r,-.11) node[below] {$y_{\i}$};
+   \node[above] at ({(\l+\r)/2},.03) {$I_{\i}$};
+ }
+ \node[fill=white,inner sep=3pt] at (6.85,0) {$\cdots$};
+ \foreach \t/\n in {0/a,11.3/c}{\draw (\t,.11)--(\t,-.11) node[below] {$\n$};}
+\end{tikzpicture}
+
+{\small 实线段靠差商控制，余下的空隙合起来用一次绝对连续性。}
+\end{center}
+
+\textbf{把全部空隙合起来估计。}置 $y_0=a,\ x_{k+1}=c$，则 $(a,c)\setminus S$ 恰是 $k+1$ 个两两不交的非空开区间之并：
+\[
+ (a,c)\setminus S=(a,x_1)\dcup
+  \left(\bigsqcup_{i=1}^{k-1}(y_i,x_{i+1})\right)\dcup(y_k,c)
+\]
+（当 $k=1$ 时中间一项为空）。这些空隙的总长度为
+\[
+ (x_1-a)+\sum_{i=1}^{k-1}(x_{i+1}-x_i-h_i)+(c-x_k-h_k)
+ =m((a,c)\setminus S)<\varepsilon'<\delta.
+\]
+空隙的段数 $k+1$ 要等选完区间才知道。当 $\varepsilon$ 减小时，所需段数可能越来越多。若只靠一致连续性逐段把增量压到 $\varepsilon$ 以下，总和仍可能高达 $(k+1)\varepsilon$；绝对连续性给出的 $\delta$ 则完全不依赖段数，因而一次性控制了所有空隙上的绝对增量之和：
+\[
+ |u(x_1)-u(a)|+\sum_{i=1}^{k-1}|u(x_{i+1})-u(y_i)|+|u(c)-u(y_k)|
+ =\sum_{i=0}^k |u(x_{i+1})-u(y_i)|<\varepsilon.
+\]
+沿端点链 $a,x_1,y_1,\ldots,x_k,y_k,c$ 裂项展开 $u(c)-u(a)$，取绝对值后合并两类贡献，得到
+\begin{align*}
+ |u(c)-u(a)|
+ &\le \sum_{i=1}^{k}|u(y_i)-u(x_i)|
+       +\sum_{i=0}^{k}|u(x_{i+1})-u(y_i)|\\
+ &\le \varepsilon\sum_{i=1}^k h_i+\varepsilon
+ \le (c-a+1)\varepsilon.
+\end{align*}
+最后一步仅用到了 $\sum_{i=1}^k h_i=m(S)\le c-a$。既可令 $\varepsilon\downarrow0$ 直接推出 $u(c)=u(a)$，也可直接取 $\varepsilon=|u(c)-u(a)|/[2(c-a+1)]$ 导出 $|u(c)-u(a)|\le\frac{1}{2}|u(c)-u(a)|$ 的矛盾。由此证得 $u$ 在整个闭区间 $[a,b]$ 上恒等于 $u(a)$。
+\end{proof}
+
+\begin{proof}[定理~\ref{thm:nl18} 的最后一步]
+借助已证的 $f'\in L^1([a,b])$，构造辅助函数
+\[
+ \widetilde f(x)=f(a)+\int_a^x f'(t)\,dt .
+\]
+由（2）$\Rightarrow$（1）知 $\widetilde f\in\mathrm{AC}[a,b]$，定理~\ref{thm:ftc18} 又给出 $\widetilde f'=f'$ 几乎处处成立。令 $u=\widetilde f-f$：按命题~\ref{prop:acalgebra19} 的线性封闭性，$u\in\mathrm{AC}[a,b]$；在两函数共同可导且导数相等的满测集上，$u'=0$。于是引理~\ref{lem:aczero19} 断定 $u$ 在 $[a,b]$ 上处处等于同一个常数。最后代回左端点初值 $\widetilde f(a)=f(a)$，便将这个常数锁定为零，从而证明了对每个 $x\in[a,b]$ 都有 $f(x)=f(a)+\int_a^x f'(t)\,dt$。
+\end{proof}
+
+至此，微积分基本定理的两个方向形成了清晰的对照：改变被积函数在零测集上的取值不会影响积分，所以「先积分再求导」只能保证几乎处处还原被积函数；反过来，只要函数绝对连续并给定左端点初值，其导数在满测集上的取值便足以逐点锁定原函数在区间上每一点的值。特别地，对任意 $a\le s<t\le b$，将公式用于 $t$ 与 $s$ 后相减，即得 $f(t)-f(s)=\int_s^t f'(x)\,dx$。
+
+\Needspace{9\baselineskip}
+\begin{supplement}[只验两个端点的增量够吗？]
+如果已经知道 $G$ 连续，$G'$ 几乎处处存在且可积，能否只检验 $G(b)-G(a)=\int_a^b G'$？下面的例子说明，区间内部可能有两段方向相反的变化，刚好在端点差中抵消。
+
+令 $C:[0,1]\to[0,1]$ 为第\ref{ch:03}回构造的标准 Cantor 函数，考虑乘积函数
 \[
   G(x):=C(x)\bigl(1-C(x)\bigr),\qquad x\in[0,1].
 \]
@@ -220,61 +834,639 @@
 \[
   G(1/2)-G(0)=\frac{1}{4}\neq 0=\int_0^{1/2}G'(s)\,ds.
 \]
-$G$ 在前半段借奇异增长爬升到 $1/4$、后半段又借奇异下降跌回 $0$，单看端点差值浑然不觉，只有逐点检验才能识别出非绝对连续的奇异部分。
-\end{supplement}
-
-回望卷五的两条主线：从五倍球 Vitali 选取到单调函数与有界变差函数几乎处处可微，几何覆盖解决的是如何比较互不相交区间上的函数增量；从有限三倍球弱 $(1,1)$ 估计到 Lebesgue 点，同一套覆盖思想又同时控制住了所有尺度上的平均误差，最终把积分与微分重新接回同一个闭环。连同前十四回建立的测度构造、可测函数逼近、收敛定理、$L^1$ 完备性与 Tonelli--Fubini 理论，实变函数从「量集合」到「积函数」再到「微积分」的核心骨架已经完整落成；沿着本回结尾留下的绝对连续性线索继续前行，便将自然通向有号测度、Radon--Nikodym 定理与更广阔的 $L^p$ 与泛函分析世界。
-
-\section{全书回望：第一回六个问题的最终归宿}
-
-全书十五回行至尾声，不妨合卷回望第\ref{ch:01}回开篇立下的六大悬案——当年困住 Riemann 积分的六个结构性难题，至此均已尘埃落定、各得其所：
-\begin{enumerate}
-  \item \textbf{可积范围太窄} $\longrightarrow$ 第\ref{ch:14}回的 Lebesgue 判别准则（定理~\ref{thm:riemann-lebesgue-crit}）彻底刻画了 Riemann 可积性（有界且几乎处处连续），并证明了只要 Riemann 可积便自动 Lebesgue 可积且两者相等，而 Lebesgue 积分把 Dirichlet 函数等海量可测函数全部纳入麾下。
-  \item \textbf{微积分基本定理的精确边界} $\longrightarrow$ 第\ref{ch:03}回的 Cantor 函数以「连续单调、$F'=0\ \aeq$ 却 $\int_0^1 F'\ne F(1)-F(0)$」揭示了奇异增长的存在；第\ref{ch:16}回由 Vitali 覆盖出发，证明单调函数与有界变差函数几乎处处可微，阐明零导数常值判据与逐项微分；本回（第\ref{ch:15-diff}回）更借助 Hardy--Littlewood 极大函数与球平均微分定理给出反方向结论——对任意 $f\in L^1([a,b])$，变上限积分 $\int_a^t f$ 几乎处处可导且导数等于 $f$（而「导数积回原函数」的充要刻画——绝对连续性——则作为通向有号测度与 Radon--Nikodym 定理的下一站）。
-  \item \textbf{极限与积分的交换} $\longrightarrow$ 第\ref{ch:10}--\ref{ch:12}回的 Levi 单调收敛定理、Fatou 引理、控制收敛定理（含广义版与依测度版）以及 Scheffé 引理，为逐点极限、级数逐项积分与含参积分求导建立了坚不可摧的准则。
-  \item \textbf{重积分化为累次积分} $\longrightarrow$ 第\ref{ch:15}回的 Tonelli 定理与 Fubini 定理用「几乎每个切片」一举化解了零测集上的病态截面，在非负或绝对可积条件下自由交换积分次序。
-  \item \textbf{积分距离下的空间完备性} $\longrightarrow$ 第\ref{ch:12}回定理~\ref{thm:l1-complete} 证明了 $L^1(E)$ 在范数 $\|f\|_1=\int_E|f|\,dm$ 下是完备空间（Riesz--Fischer 定理 $p=1$）。在欧氏空间，第\ref{ch:13}回又证明 $C_c(\R^n)$ 在 $L^1(\R^n)$ 中稠密；取 $E=[a,b]$，这些函数在区间上的限制已经足以逼近一切 $L^1([a,b])$ 函数。
-  \item \textbf{Fourier 级数与 $L^2$ 空间} $\longrightarrow$ 第\ref{ch:13}回的 Riemann--Lebesgue 引理说明 $L^1$ 函数的 Fourier 系数趋于零。对平方可积函数，还能利用三角系的正交性与稠密性建立 $L^2$ 与 $\ell^2$ 的等距同构。
-\end{enumerate}
-
-\begin{supplement}[平方可和系数如何还原函数]
-把圆周上的积分归一化为 $dx/(2\pi)$，于是 $e_n(x)=e^{inx}$ 有单位范数。给定 $(a_n)_{n\in\Z}\in\ell^2$，令 $S_N=\sum_{|n|\le N}a_n e_n$。由正交性，对 $M>N$ 有
-\[
-  \|S_M-S_N\|_2^2=\sum_{N<|n|\le M}|a_n|^2.
-\]
-右端随 $M,N\to\infty$ 趋零，故 $L^2$ 的完备性给出极限 $f$。固定 $k$，由 Cauchy--Schwarz 不等式可将 $L^2$ 极限移入内积：$\langle f,e_k\rangle=\lim_N\langle S_N,e_k\rangle=a_k$。这就构造出了具有指定系数的函数。
-
-反方向需要三角多项式在 $L^2$ 中稠密：连续周期函数在 $L^2$ 中稠密，而三角多项式在圆周上构成含常数、分离点且对复共轭封闭的代数，由 Stone--Weierstrass 定理可一致逼近每个连续周期函数。对任意 $f\in L^2$，取 $a_n=\langle f,e_n\rangle$，则 $S_N$ 是到 $\operatorname{span}\{e_n:|n|\le N\}$ 的正交投影，误差至多等于同阶任一三角多项式的逼近误差。稠密性遂给出 $S_N\to f$ 于 $L^2$。令 $N\to\infty$，由 $\|S_N\|_2^2=\sum_{|n|\le N}|a_n|^2$ 得 Parseval 恒等式；若两函数的系数相同，其差的范数为零，故它们几乎处处相等。三角系完备性的证明可对照 Folland, \emph{Real Analysis}（第 2 版），§8.3，定理~8.20。
+因此 $G$ 不绝对连续。单看全区间上的净增量，无法发现前半段的上升和后半段的下降。
 \end{supplement}
 
 \begin{furtherreading}
-周民强《实变函数论》（第 3 版）附录（I），印刷第 294--297 页，从 $\R^n$ 的球平均引入微分问题，第 296 页给出中心极大函数的定义，第 297 页引理 3 用五倍球给出分布估计，定理 4 证明球平均极限。Folland, \textit{Real Analysis} (2nd ed.), §3.4 的 Lemma 3.15 给出有限三倍球选取，随后 Lemma 3.16 讨论球平均的连续性，Theorem 3.17、3.18、3.20 依次给出极大不等式、球平均极限以及 Lebesgue 点集有满测度的结论（Theorem 3.21 进一步给出规律收缩集族的一般版本）。同书 §3.5 的 Theorem 3.35 给出绝对连续性与逐点积分恢复公式的等价刻画。
+周民强《实变函数论》第 3 版 §5.3 印刷第 220--221 页，定理 5.7 与推论 5.8 给出一维的微分结论和绝对偏差形式；§5.4 印刷第 224--226 页，从定义 5.4 到定理 5.14 依次讨论绝对连续、变差、零导数与恢复公式。Folland 第 2 版 §3.5 定理 3.35 从测度的绝对连续性出发说明三种表述等价，可与上面的有限区间证法对读。
 \end{furtherreading}
 
-\Needspace{18\baselineskip}
+\Needspace{10\baselineskip}
+\subsection{把恢复公式用于乘积}
 
-\Needspace{14\baselineskip}
+分部积分在分析中有多种版本，这里先给出最常用也最对称的一类充分条件——两个因子都绝对连续。要把 $\int_a^b f'g$ 中的导数移到 $g$ 上，自然从 $(fg)'$ 入手；前面已证的乘法封闭性恰好保证了 $(fg)'$ 的积分能够逐点还原 $fg$ 的端点差。
+
+\begin{courseboard}
+\begin{proposition}[分部积分公式（integration by parts）]\label{prop:parts19}
+若 $f,g\in\mathrm{AC}[a,b]$，则
+\[
+ \int_a^b f'(t)g(t)\,dt+\int_a^b f(t)g'(t)\,dt
+ =f(b)g(b)-f(a)g(a).
+\]
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+由命题~\ref{prop:acalgebra19} 的乘法封闭性可知 $fg\in\mathrm{AC}[a,b]$。在 $f$ 与 $g$ 共同可导的点上，普通乘积求导法则给出
+\[
+ (fg)'=f'g+fg'.
+\]
+两因子各自不可导点集的并仍是零测集，故这一等式几乎处处成立（即使 $fg$ 在某些点可导而某个因子不可导，也无需在那些点调用乘积求导法则）。又因 $f,g$ 在闭区间上连续有界、$f',g'$ 皆可积，右端两项分别属于 $L^1([a,b])$。两边在 $[a,b]$ 上积分，并对左端应用定理~\ref{thm:nl18}，便得所需等式。
+\end{proof}
+
+\begin{supplement}[导数在端点附近无界时怎样算]
+在 $[0,1]$ 上取 $f(t)=\sqrt t$、$g(t)=1-t$。前者可写作可积函数 $1/(2\sqrt t)$ 从 $0$ 到 $t$ 的变上限积分，故两者都在 $[0,1]$ 上绝对连续。因为 $fg$ 在区间两端都取零，分部积分立得
+\[
+ \int_0^1\frac{1-t}{2\sqrt t}\,dt
+ =-\int_0^1\sqrt t\,(-1)\,dt=\frac23.
+\]
+这样便把含有无界因子的积分直接化成了连续函数的积分。
+\end{supplement}
+
+\Needspace{10\baselineskip}
+\subsection{从端点差到全变差}
+
+若用绝对连续函数 $f(t)$ 描述质点在直线上的位置，$\int_a^b f'$ 给出的是净位移；要计算质点来回走过的总路程，就必须把每一小段的增减都取绝对值再累加。下面的命题表明，绝对连续性恰好保证了沿分割累加绝对增量所得的全变差，正等于速率 $|f'|$ 的积分。
+
+\begin{courseboard}
+\begin{proposition}[绝对连续函数的全变差]\label{prop:var19}
+设 $f\in\mathrm{AC}[a,b]$，则
+\[
+ V_a^b f=\|f'\|_{L^1([a,b])}=\int_a^b |f'(t)|\,dt .
+\]
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+以下简记 $\|\cdot\|_{L^1([a,b])}$ 为 $\|\cdot\|_1$。
+
+\textbf{先估计任意一个分割的变差和。}给定有限分割 $P=\{a=t_0<t_1<\cdots<t_n=b\}$。在每个子区间 $[t_{i-1},t_i]$ 上 $f$ 依然绝对连续，相邻段的公共端点是零测集，逐段应用 Newton--Leibniz 公式并把绝对值移入积分，便得
+\begin{align*}
+ v(f,P)
+ &=\sum_{i=1}^n |f(t_i)-f(t_{i-1})|
+   =\sum_{i=1}^n\left|\int_{t_{i-1}}^{t_i} f'(t)\,dt\right|\\
+ &\le \sum_{i=1}^n\int_{t_{i-1}}^{t_i}|f'(t)|\,dt
+   =\int_a^b |f'(t)|\,dt .
+\end{align*}
+右端与分割 $P$ 无关，对全体分割取上确界立得 $V_a^b f\le\|f'\|_1$。
+
+反向估计的损失出在哪里？在每一小段上，先积分再取绝对值会让正负速度相互抵消；如果速度在每个小段上都是常数，沿这些小段取分割就不会有任何抵消。顺着这个念头，自然想到先用阶梯函数逼近 $f'$，再把它积成一条逐段线性的折线来比较。
+
+\textbf{再计算折线的全变差。}一般的简单函数虽然只取有限个值，每个取值对应的水平集却可能是复杂的可测集，无法按有限个区间逐段算变差；要想让变上限积分成为折线，必须使用在有限个区间上取常值的阶梯函数。给定 $\varepsilon>0$，将定理~\ref{thm:cc-dense} 证明中的第二步施于 $f'\ind_{[a,b]}$，可取有限个开区间示性函数的线性组合在 $L^1(\R)$ 中逼近它；收集落在 $[a,b]$ 内的所有区间端点并与 $a,b$ 一起从小到大排列，便得到分割 $a=x_0<x_1<\cdots<x_k=b$ 与阶梯函数
+\[
+ g=\sum_{i=1}^k c_i\ind_{(x_{i-1},x_i)},\qquad
+ \|f'-g\|_1<\varepsilon
+\]
+（有限个分点构成零测集，改用左闭右开区间也不影响积分）。令
+\[
+ G(x)=f(a)+\int_a^x g(t)\,dt .
+\]
+若把 $g$ 换回 $f'$，恢复公式给出的正是 $f(x)$，因而 $|G(x)-f(x)|\le\int_a^x |g-f'|<\varepsilon$。但函数值接近还不足以直接比较全变差，下面先把折线 $G$ 的全变差精确算出来。
+
+在每段 $[x_{i-1},x_i]$ 上，$G(x)=G(x_{i-1})+c_i(x-x_{i-1})$ 是单调或常值的仿射函数，其变差恰等于两端点值之差的绝对值。由全变差的区间可加性，
+\[
+ V_a^b G
+ =\sum_{i=1}^k V_{x_{i-1}}^{x_i}G
+ =\sum_{i=1}^k |G(x_i)-G(x_{i-1})|
+ =\sum_{i=1}^k |c_i|(x_i-x_{i-1})=\|g\|_1 .
+\]
+
+\textbf{最后估计从折线换回原函数的误差。}对同一分割 $P$，将 $G=f+(G-f)$ 代入各段增量，先取绝对值再对有限项求和，得
+\[
+ v(G,P)\le v(f,P)+v(G-f,P)\le V_a^b f+V_a^b(G-f).
+\]
+最右端不依赖 $P$，对左端取上确界即有 $V_a^bG\le V_a^b f+V_a^b(G-f)$。我们需要 $V_a^b f$ 的下界，而移项后 $V_a^b(G-f)$ 前面带着负号，恰好只需要它的\emph{上界}！
+
+因为 $G$ 是可积函数的变上限积分加常数，故 $G$ 与 $G-f$ 均属于 $\mathrm{AC}[a,b]$；又在每个开小段 $(x_{i-1},x_i)$ 上 $G$ 仿射且斜率为 $c_i$，故 $G'=g$ 几乎处处成立。将第一步的上界应用于 $G-f$，得到 $V_a^b(G-f)\le\|g-f'\|_1$，从而
+\begin{align*}
+ V_a^b f
+ &\ge V_a^b G-V_a^b(G-f)\\
+ &\ge\|g\|_1-\|g-f'\|_1
+ \ge\|g\|_1-\varepsilon\\
+ &\ge\|f'\|_1-\|f'-g\|_1-\varepsilon
+ \ge\|f'\|_1-2\varepsilon .
+\end{align*}
+这里两处 $\varepsilon$ 的来源各司其职：前者来自差函数 $G-f$ 的全变差上界，后者来自 $\|g\|_1$ 与 $\|f'\|_1$ 之间的三角不等式误差。令 $\varepsilon\downarrow0$ 得 $V_a^b f\ge\|f'\|_1$，与第一步合起来即证得等式。
+\end{proof}
+
+\begin{supplement}[折线只要一致逼近原函数就够了吗？]
+考虑 $u_n(x)=\sin(2\pi n x)/n$（$0\le x\le1$）。虽然 $u_n$ 一致趋于零，它在每个周期内都从 $0$ 升至 $1/n$、降至 $-1/n$ 再回到 $0$，单周期变差为 $4/n$，$n$ 个周期合起来总变差恒为 $V_0^1 u_n=4$（将各周期的零点与极值点依次用折线相连，同样得到全变差恒为 $4$ 的一致趋零序列）。可见函数值处处接近仍可能藏着高频抖动，无法控制全变差之差；上面构造折线的真正关键，在于让斜率在 $L^1$ 中逼近 $f'$，从而一并锁住差函数的变差。
+\end{supplement}
+
+\begin{supplement}[全变差何时能由导数全部算出]
+第\ref{ch:16}回用 Jordan 分解已证每个有界变差函数都满足 $\int_a^b|f'|\le V_a^b f$，这也能直接给出上述命题的反向不等式。更进一步，在 $\mathrm{BV}[a,b]$ 中，\textbf{只要全区间上取等号，就能反推出绝对连续}。
+
+为此，对任意子区间 $[s,t]\subseteq[a,b]$ 记差额
+\[
+ D(s,t)=V_s^t f-\int_s^t |f'(x)|\,dx \ge 0.
+\]
+若 $D(a,b)=0$，则由可加性 $D(a,s)+D(s,t)+D(t,b)=D(a,b)=0$ 与各项非负立得 $D(s,t)=0$。于是对任意有限族内部不交的子区间 $[s_i,t_i]$，
+\[
+ \sum_i|f(t_i)-f(s_i)|\le \sum_i V_{s_i}^{t_i}f
+ =\int_{\bigcup_i[s_i,t_i]} |f'(x)|\,dx .
+\]
+由积分的绝对连续性，右端随区间总长趋零而趋零，故 $f\in\mathrm{AC}[a,b]$。可见全变差等式比单个端点差等式严格得多——后者可能因正负奇异变化抵消而碰巧成立，前者则把每一小段的奇异变差都压回了零。
+\end{supplement}
+
+\begin{furtherreading}
+周民强《实变函数论》第 3 版 §5.5 定理 5.15（第 232--233 页）先用两个变上限积分写出分部积分公式，再改写成绝对连续函数的形式。全变差等式的逆命题见该书习题 5 第 11 题（第 242 页）。
+\end{furtherreading}
+
+\begin{supplement}[正负变差与函数类的严格包含关系]
+把命题~\ref{prop:var19} 施于每个子区间 $[a,t]$，立得 $V_a^t f=\int_a^t|f'|$，故累计变差本身也是绝对连续函数，其导数几乎处处等于 $|f'|$。由此可知 Jordan 分解中的正、负变差
+\[
+ P(t)=\tfrac12\bigl(V_a^t f+f(t)-f(a)\bigr),\qquad
+ N(t)=\tfrac12\bigl(V_a^t f-f(t)+f(a)\bigr)
+\]
+都是绝对连续的单调不减函数。因为 $f=(f(a)+P)-N$，每个绝对连续函数都可以分解为两个绝对连续单调不减函数之差；反之，由线性封闭性知任意这样的差仍绝对连续。对照标准 Cantor 函数 $C$，虽连续且有界变差，却有 $V_0^1 C=1$ 而 $\int_0^1|C'|=0$。
+
+结合第\ref{ch:16}回的例子，闭区间上的经典正则性层级构成一条严格包含链：
+\[
+  C^1([a,b])\ \subsetneq\ \mathrm{Lip}[a,b]\ \subsetneq\ \mathrm{AC}[a,b]\ \subsetneq\ C([a,b])\cap\mathrm{BV}[a,b]\ \subsetneq\ C([a,b]).
+\]
+令 $t=(x-a)/(b-a)$，从左至右区分相邻两层的典型例子依次是 $|t-1/2|$、$\sqrt t$、标准 Cantor 函数 $C(t)$ 以及在 $t=0$ 处补零的 $t\sin(1/t)$。
+\end{supplement}
+
+\section{换元、卷积与局部平均}\label{sec:changeconv19}
+
+分部积分实现了导数在两因子之间的转移，接下来则考察积分变量的变换。我们先给出多维微分同胚与可逆线性换元、以及一维绝对连续换元的精确条件，再将反射、平移与伸缩代入卷积运算——由此，第\ref{ch:15}回引入的卷积便与本回开篇的球平均自然汇流，并通向下一回的 $L^p$ 空间。
+
+\Needspace{10\baselineskip}
+\subsection{多维换元与可逆线性变换}
+
+第\ref{ch:05}回已经证明可逆线性变换按常数因子缩放体积：$m(T(E))=|\det T|\,m(E)$。一般的连续可微变换在不同位置有不同的局部伸缩比，在 $x$ 附近以微分矩阵 $J_x\varphi$ 线性近似变换增量，便自然读出换元公式中应当出现的体积畸变因子。
+
+\begin{courseboard}
+\begin{theorem}[多维积分换元公式]\label{thm:cov19}
+设 $\Omega\subseteq\R^n$ 是开集，$\varphi:\Omega\to\R^n$ 是到其像的 $C^1$ 微分同胚，即 $\varphi$ 单射，$\varphi(\Omega)$ 是开集，且 $\varphi$ 与逆映射 $\varphi^{-1}:\varphi(\Omega)\to\Omega$ 都是 $C^1$ 的。若 $f\in L^1(\R^n)$，或 $f$ 是 $\R^n$ 上的非负可测函数，则
+\[
+ \int_{\varphi(\Omega)} f(y)\,dy
+ =\int_\Omega f(\varphi(x))\,|\det J_x\varphi|\,dx ,
+ \qquad
+ J_x\varphi=\left(\frac{\partial\varphi_i}{\partial x_j}(x)\right)_{i,j=1}^n .
+\]
+\end{theorem}
+\end{courseboard}
+
+这里「到其像」指 $\varphi:\Omega\to\varphi(\Omega)$ 为双射，像集不必铺满整个 $\R^n$；按拓扑中的区域不变性定理，同维欧氏空间中开集在连续单射下的像自动为开集，而要求逆映射也为 $C^1$ 则是额外光滑条件。公式仅用到 $f$ 在 $\varphi(\Omega)$ 上的取值，故将前提改述为 $f\in L^1(\varphi(\Omega))$ 或在 $\varphi(\Omega)$ 上非负可测，结论同样成立。
+
+矩阵 $J_x\varphi$ 即 $\varphi$ 在 $x$ 处的雅可比矩阵：无穷小立方体在其一阶线性近似下变成平行多面体，体积缩放比正是行列式的绝对值 $|\det J_x\varphi|$（即使变换反转定向，体积依然非负）。由链式法则，$J_{\varphi(x)}\varphi^{-1}$ 与 $J_x\varphi$ 互逆，故 $\det J_x\varphi$ 处处非零；当 $f$ 非负时，允许等式两端同时取 $+\infty$。
+
+\begin{supplement}[复合后的可测性]
+由于 $\varphi^{-1}:\varphi(\Omega)\to\Omega$ 为 $C^1$，它在包含于开集 $\varphi(\Omega)$ 内的每个闭球 $B_j$ 上都满足 Lipschitz 条件，按第\ref{ch:05}回定理~\ref{thm:lip-meas} 具有 Luzin $N$ 性质。用可数个这样的闭球覆盖 $\varphi(\Omega)$，便知任一零测集 $N\subseteq\varphi(\Omega)$ 的原像 $\varphi^{-1}(N)=\bigcup_j\varphi^{-1}(N\cap B_j)$ 仍是零测集。因此把 $f$ 换为 Borel 代表元只会在零测集上改变 $f\circ\varphi$，而 Borel 函数与连续映射的复合必为 Borel 可测，这就保证了 $f\circ\varphi$ 的 Lebesgue 可测性。
+\end{supplement}
+
+\begin{coursemotivation}
+要证明换元公式，先从处处具有同一微分的线性变换入手。这种情形可以直接从集合的体积算出积分。一般情形的关键则是证明，在足够小的邻域内，用同一个线性映射代替原映射，所造成的相对误差可以任意小。
+\end{coursemotivation}
+
+\begin{courseboard}
+\begin{corollary}[可逆线性换元]\label{cor:linear19}
+设 $T\in\mathrm{GL}(n,\R)$，即 $T:\R^n\to\R^n$ 是可逆线性变换。对上面的两类 $f$ 都有
+\[
+ \int_{\R^n} f(y)\,dy=\int_{\R^n} f(Tx)\,|\det T|\,dx .
+\]
+\end{corollary}
+\end{courseboard}
+
+\begin{supplement}[从集合的体积到函数的积分]
+先对可测集 $E$ 取 $f=\ind_E$：因 $T^{-1}$ 可逆线性，$T^{-1}(E)$ 可测，且
+\[
+ \int_{\R^n}\ind_E(Tx)\,|\det T|\,dx
+ =|\det T|\,m(T^{-1}(E))=m(E).
+\]
+经有限线性组合推广到非负简单函数，再由单调收敛定理推至一般非负可测函数，对可积函数分正负部相减即得全貌。结合平移不变性，还可把 $Tx$ 换成仿射变换 $Tx+z$（$z\in\R^n$ 固定）。例如反射平移 $x\mapsto z-x$ 的线性部分是 $-I$，满足 $|\det(-I)|=1$，故不改变全空间上的积分。
+\end{supplement}
+
+\begin{supplement}[怎样由线性换元推出一般的换元公式]
+先把问题化到集合上。记 $D(x)=|\det J_x\varphi|$。只要对每个可测集 $E\subseteq\Omega$ 证明
+\[
+ m(\varphi(E))=\int_E D(x)\,dx ,
+\]
+就可以取 $E=\varphi^{-1}(A)$ 得到 $f=\ind_A$ 的换元公式，再像线性情形一样推广到一般函数。由前面对复合可测性的论证，互换 $\varphi$ 与 $\varphi^{-1}$ 可知 $\varphi(E)$ 也是可测集。
+
+\textbf{先估计接近恒等映射的变换。}用最大坐标差来衡量距离，即 $|v|_\infty=\max_i|v_i|$。若映射 $S$ 在某个集合上满足 $|S(x)-S(y)|_\infty\le L|x-y|_\infty$，则任意边长 $\ell$ 的坐标立方体与该集合的交，在 $S$ 下的像每个坐标的变化都不超过 $L\ell$，可放进边长 $L\ell$ 的闭立方体中。用立方体覆盖任意子集 $A$，对覆盖体积取下确界，便有
+\[
+ m^*(S(A))\le L^n m^*(A).
+\]
+这里选最大坐标差，是为了让估计恰好给出 $L^n$，免去一个在 $L\to1$ 时也不会消失的维数因子。
+
+\textbf{再从变换中分离出线性部分。}固定 $0<\varepsilon<1$ 及 $a\in\Omega$，令 $T=J_a\varphi$，并令 $\psi(x)=T^{-1}(\varphi(x)-\varphi(a))$。由于 $J_a\psi=I$ 且 $D(a)>0$，可取以 $a$ 为中心的小开球 $U\subseteq\Omega$，使得对 $x\in U$，
+\[
+ \|J_x\psi-I\|_\infty<\varepsilon,\qquad
+ (1-\varepsilon)D(a)\le D(x)\le(1+\varepsilon)D(a).
+\]
+矩阵范数取各行元素绝对值之和的最大值。在球内连接 $x,y$ 的线段上，对映射 $\psi-\mathrm{id}$ 的各分量应用中值定理，得
+\[
+ |(\psi(x)-\psi(y))-(x-y)|_\infty\le\varepsilon|x-y|_\infty .
+\]
+所以 $\psi$ 至多把距离放大到 $1+\varepsilon$ 倍，也至少保留原距离的 $1-\varepsilon$ 倍。把立方体估计分别用于 $\psi$ 和它在 $\psi(U)$ 上的逆映射，再把线性部分 $T$ 乘回来，便得到对每个可测集 $A\subseteq U$ 都成立的估计
+\[
+ (1-\varepsilon)^n D(a)m(A)\le m(\varphi(A))
+ \le (1+\varepsilon)^n D(a)m(A).
+\]
+结合 $D(x)$ 在同一个球上的上下界，便可把中心点的 $D(a)$ 消去：
+\[
+ \frac{(1-\varepsilon)^n}{1+\varepsilon}\int_A D
+ \le m(\varphi(A))\le
+ \frac{(1+\varepsilon)^n}{1-\varepsilon}\int_A D .
+\]
+
+\textbf{最后拼合。}上式两端的系数与球心无关。由欧氏空间的可数基，从这样的小球中选出覆盖 $\Omega$ 的可数子族 $U_j$。每个点只归到第一个覆盖它的球中，便把 $E$ 分成互不相交的 $A_j=(E\cap U_j)\setminus\bigcup_{i<j}U_i$。由于 $\varphi$ 单射，各 $\varphi(A_j)$ 也互不相交。各片相加，上式便对整个 $E$ 成立。令 $\varepsilon\downarrow0$ 就得到所求等式。若 $\int_E D=+\infty$，仅凭左边的估计就已足够。
+\end{supplement}
+
+\Needspace{10\baselineskip}
+\subsection{一维换元中的绝对连续与单调性}
+
+在实直线上，情形比高维灵活得多：只要 $\varphi$ 沿同一方向从 $\varphi(a)$ 走到 $\varphi(b)$，即便中途在某个值上停顿（停留期间 $\varphi'=0$），也不会多算积分。这使我们可以在完全没有可微逆映射的情况下建立换元公式。
+
+\begin{courseboard}
+\begin{proposition}[一维绝对连续换元]\label{thm:ac-change19}
+设 $\varphi\in\mathrm{AC}[a,b]$，记 $I=\varphi([a,b])$。下列两组条件中的任一组都足够。
+\begin{enumerate}
+ \item $\varphi$ 单调不减，$f\in L^1(I)$，此时 $I=[\varphi(a),\varphi(b)]$。
+ \item $f$ 在整个 $I$ 上有界可测，$\varphi$ 可以不单调。
+\end{enumerate}
+在 $\varphi'$ 为零或不存在的点，约定整个乘积 $f(\varphi(x))\varphi'(x)$ 取零。则该乘积可积，且
+\[
+ \int_a^b f(\varphi(x))\varphi'(x)\,dx
+ =\int_{\varphi(a)}^{\varphi(b)} f(y)\,dy .
+\]
+\end{proposition}
+\end{courseboard}
+
+右端按有向积分理解：交换积分限需变号，两限相等则积分为零。左端刻意保留 $\varphi'$ 的符号而不加绝对值，如此往返经过同一路段的正负贡献才能精确抵消。允许折返时，曲线途经的值可能越出端点 $\varphi(a)$ 与 $\varphi(b)$ 之间的区间，因此（2）要求 $f$ 在整个值域 $I=\varphi([a,b])$ 上有界可测。若 $\varphi$ 单调不增且 $f\in L^1([\varphi(b),\varphi(a)])$，将（1）施于 $-\varphi$ 与 $y\mapsto f(-y)$ 立知同一公式照样成立。
+
+\begin{supplement}[沿同一路段往返，导数应不应该取绝对值？]
+取 $\varphi(x)=x^2$（$-1\le x\le1$），令 $f\equiv1$。按有向积分，$\int_{-1}^1 2x\,dx=\int_1^1 1\,dy=0$；若误将导数换成 $|2x|$，积分会变成 $2$，因为 $[0,1]$ 被来回走了两遍。这里 $\varphi$ 不是单射，不能在整段 $[-1,1]$ 上直接套用多维微分同胚换元公式。
+\end{supplement}
+
+\begin{supplement}[从区间示性函数证明这两种换元公式]
+先从第二种情形入手，暂且只考虑有界 Borel 函数 $f$，对 $\varphi$ 不加单调性假设。为了稍后能用求导控制零测集原像，我们把公式证到每个子区间 $[s,t]\subseteq[a,b]$ 上：
+\[
+ \int_s^t f(\varphi(x))\varphi'(x)\,dx
+ =\int_{\varphi(s)}^{\varphi(t)} f(y)\,dy .
+\]
+
+\textbf{第一步：取 $f(y)=\ind_{(-\infty,c]}(y)$。}将 $\varphi$ 超过 $c$ 的部分截平，令 $H(x)=\min\{\varphi(x),c\}$。截断不增大任意两点的函数值之差，故 $H\in\mathrm{AC}[a,b]$。在开集 $\{\varphi<c\}$ 与 $\{\varphi>c\}$ 上，$H$ 分别与 $\varphi$ 和常数 $c$ 局部重合。余下还需检查水平集 $\{\varphi=c\}$：在其任一聚点处，若 $\varphi$ 可导，沿水平集取差商必得 $\varphi'=0$，再由 $|H(x+h)-H(x)|\le|\varphi(x+h)-\varphi(x)|$ 得 $H'=0$；而任意实数集的孤立点至多可数，因此
+\[
+ H'(x)=\ind_{(-\infty,c]}(\varphi(x))\varphi'(x)
+ \quad\text{几乎处处成立}.
+\]
+由 Newton--Leibniz 公式，左端积分等于 $H(t)-H(s)$，恰好是从 $\varphi(s)$ 到 $\varphi(t)$ 对 $\ind_{(-\infty,c]}$ 的有向积分。
+
+\textbf{第二步：推广到有界 Borel 函数。}对 $d<c$ 相减立得 $\ind_{(d,c]}=\ind_{(-\infty,c]}-\ind_{(-\infty,d]}$ 的情形。把半开区间限制到紧区间 $I$ 后取有限不交并，构成生成 $I$ 上 Borel $\sigma$-代数的集合代数。对单调递增或递减的集合列，左端被积函数受 $|\varphi'|\in L^1([a,b])$ 控制，右端被积函数在有限闭区间 $I$ 上受可积常函数 $1$ 控制，两端均可由控制收敛定理取极限。借助单调类定理~\ref{thm:monotone-class}，公式对每个 Borel 集的示性函数成立；取有限线性组合再以 Borel 简单函数一致逼近，即得全体有界 Borel 函数的情形。
+
+\textbf{第三步：为何可用 Borel 代表元？}这里有一个容易踩空的细节：即便 $N\subseteq I$ 零测，$\varphi$ 仍可能把正测度集映进 $N$。若 $N\subseteq I$ 是 Borel 零测集，取 $f=\ind_N$，第二步说明 $\ind_N(\varphi(x))\varphi'(x)$ 在每个子区间 $[s,t]$ 上的积分皆为零，故其变上限积分恒为零。对其求导（定理~\ref{thm:ftc18}）立即推出 $\ind_N(\varphi(x))\varphi'(x)=0$ 几乎处处成立——这正是前面坚持对所有子区间证出公式的原因，单凭全区间积分为零无法作此推断。于是 $\varphi'$ 在 $\varphi^{-1}(N)$ 上几乎处处为零，即便该原像有正测度亦无妨。对任意 Lebesgue 可测函数 $f$，定理~\ref{thm:borel-rep} 给出几乎处处相等的 Borel 代表元；用测度小于 $1/j$ 的开集 $U_j$ 覆盖二者差异集，令 $N=I\cap\bigcap_{j\ge1}U_j$ 即得包含差异集的 Borel 零测集。结合命题中的零值约定，换元后的乘积几乎处处不变。若 $f$ 有界，将代表元也截在同一界内，便完成了（2）的证明。
+
+\textbf{第四步：去掉 $f$ 的有界性。}此时启用（1）中 $\varphi$ 单调不减的前提，于是 $\varphi'\ge0$ 几乎处处成立。对非负 $f$，将已证公式施于截断 $\min\{f,k\}$，两端均单调递增，由单调收敛定理令 $k\to\infty$ 即得非负情形。对一般 $f\in L^1(I)$，先对 $|f|$ 套用非负情形验证左端绝对可积，再对 $f^+$ 与 $f^-$ 分别换元相减，证明完毕。
+\end{supplement}
+
+\begin{supplement}[乘积可测能否推出复合函数可测？]
+第\ref{ch:06}回构造过严格递增同胚 $h$ 与零测集 $N$，使 $h(N)$ 不可测而 $h^{-1}$ 是 $2$-Lipschitz 的。取 $\varphi=h^{-1}$、$f=\ind_N$，则 $\varphi$ 绝对连续且单调递增，复合函数 $f\circ\varphi=\ind_{h(N)}$ 却不可测。上面的证明揭示了其中奥妙：一旦乘上 $\varphi'$，在 $\varphi^{-1}(N)=h(N)$ 上 $\varphi'$ 几乎处处为零，按零值约定所得乘积几乎处处为零，从而自动可测。
+\end{supplement}
+
+\begin{supplement}[允许反复折返时，只假设被积函数可积够不够？]
+想让每一趟往返贡献的绝对积分之和发散，同时又保持总路程有限，可以把路段越缩越短，并让 $f$ 在反复经过的原点附近趋于无穷。取 $f(y)=y^{-1/2}$（$0<y\le1$），置 $f(0)=0$，则 $f\in L^1([0,1])$。在高度 $h$ 内往返一趟，路程为 $2h$，按 $f$ 加权后的绝对积分则是 $2\int_0^h y^{-1/2}\,dy=4\sqrt h$；为此只需 $\sum h_k<\infty$ 而 $\sum\sqrt{h_k}=\infty$，取 $h_k=1/k^2$ 正好合适。
+
+令 $s_0=0$、$s_k=2\sum_{j=1}^k h_j$、$b=2\sum_{j\ge1}h_j<\infty$，在每段 $[s_{k-1},s_k]$ 上定义锯齿折线
+\[
+ \varphi(x)=\min\{x-s_{k-1},s_k-x\},\qquad \varphi(b)=0 .
+\]
+每段先以斜率 $1$ 爬升至 $h_k$，再以斜率 $-1$ 落回零。它恰是到闭集 $\{s_0,s_1,\ldots\}\cup\{b\}$ 的距离函数，因而是 $1$-Lipschitz 且绝对连续的。在第 $k$ 段的两条直线部分分别换元，算得
+\[
+ \int_{s_{k-1}}^{s_k}|f(\varphi(x))\varphi'(x)|\,dx
+ =2\int_0^{h_k}y^{-1/2}\,dy=\frac4k .
+\]
+上行与下行各贡献 $2/k$，累加后正部与负部的积分同时发散为 $+\infty$，于是 $f(\varphi)\varphi'$ 的 Lebesgue 积分没有意义。哪怕 $\varphi(0)=\varphi(b)=0$，也不能先把每一趟往返抵消掉。这表明命题~\ref{thm:ac-change19} 两组充分条件中的单调性与有界性不能同时省略。
+\end{supplement}
+
+\begin{furtherreading}
+周民强《实变函数论》第 3 版 §5.6 定理 5.24 与推论 5.25（第 240--241 页）从复合函数的绝对连续性出发讨论一维换元，附录（一）定理 7（第 300 页）给出多维换元公式。可逆线性换元与微分同胚换元的证明见 Folland, \emph{Real Analysis}（第 2 版）§2.6，定理 2.44 与 2.47。
+\end{furtherreading}
+
+\Needspace{9\baselineskip}
+\subsection{卷积求导时，怎样让导数落在核上}
+
+第\ref{ch:15}回的定理~\ref{thm:conv-l1} 已保证两个可积函数的卷积几乎处处存在。现在固定一个可能极不规则的可积函数 $f$，希望用卷积把它「磨光」并逼近原函数。为此需要厘清两件事：怎样选取权重函数 $g$（称为\textbf{卷积核}），才能让 $f*g$ 获得任意高阶的光滑性？又怎样放缩这个核，才能使 $f*g$ 逐步收紧到 $f$ 本身？下面的命题先回答第一个问题，同时把换元、平移连续性与含参积分求导串联起来。
+
+\begin{courseboard}
+\begin{proposition}[卷积的光滑性]\label{prop:conv-smooth19}
+设 $f\in L^1(\R^n)$，$k\in\N$，$g\in C^k(\R^n)$ 且有紧支集。则卷积积分在每个 $x\in\R^n$ 处都绝对收敛，$f*g\in C^k(\R^n)$。求 $f*g$ 的任意不超过 $k$ 阶的偏导数时，只需把 $g$ 换成它的相应偏导数。特别地，$k\ge 1$ 时，
+\[
+  \partial_i(f*g)=f*(\partial_i g),\qquad i=1,\dots,n .
+\]
+\end{proposition}
+\end{courseboard}
+
+\begin{classroomqa}[$C(\R^n)$ 中的函数必须在无穷远处趋于零吗？]
+不必。这里 $C(\R^n)=C^0(\R^n)$ 只要求连续，上标 $0$ 表示零阶可微，常函数 $1$ 就属于它。有些文献用下标 $0$ 写作 $C_0(\R^n)$，专指在无穷远处趋于零的连续函数，具体含义须以各书文字约定为准；若采用此约定，高斯函数 $e^{-|x|^2}$ 与常函数 $1$ 便依次区分出严格包含关系 $C_c(\R^n)\subsetneq C_0(\R^n)\subsetneq C(\R^n)$。本文统一用 $C_c^k(\R^n)$ 表示 $k$ 阶连续可微且具有紧支集的函数类。
+\end{classroomqa}
+
+\begin{proof}
+\textbf{先看 $k=0$。}给 $f$ 选定一个处处有限的 Borel 代表元；对任意固定 $x\in\R^n$，仿射变换 $t\mapsto x-t$ 保持零测集与可测性，故在零测集上修改 $f$ 不会影响任何一点的卷积积分，且 $t\mapsto f(x-t)g(t)$ 可测。紧支连续函数 $g$ 必有界，取 $M>0$ 使 $|g|\le M$。固定 $x$，按换元定理~\ref{thm:cov19}（推论~\ref{cor:linear19} 的仿射情形）令 $y=x-t$：此变换先反射再平移，雅可比行列式绝对值为 $|\det(-I)|=1$，于是
+\[
+ \int_{\R^n}|f(x-t)g(t)|\,dt
+ \le M\int_{\R^n}|f(x-t)|\,dt=M\|f\|_1<\infty ,
+\]
+卷积在每一点 $x$ 皆绝对收敛。现在比较任意两点 $x+h$ 与 $x$ 处的卷积：保留两项共有的核因子 $g(t)$，再作同一换元 $y=x-t$，得
+\[
+\begin{aligned}
+ |(f*g)(x+h)-(f*g)(x)|
+ &=\left|\int_{\R^n}\bigl[f(x+h-t)-f(x-t)\bigr]g(t)\,dt\right|\\
+ &\le \int_{\R^n}|g(t)|\,|f(x+h-t)-f(x-t)|\,dt\\
+ &\le M\int_{\R^n}|f(x+h-t)-f(x-t)|\,dt\\
+ &=M\int_{\R^n}|f(y+h)-f(y)|\,dy .
+\end{aligned}
+\]
+注意此处积分域始终是整个 $\R^n$，趋于零的只是平移向量 $h$——积分的绝对连续性只能控制小测度集上的积分，真正起作用的是第\ref{ch:13}回的\textbf{积分平均连续性}，即 $L^1$ 平移连续性（定理~\ref{thm:trans-cont}），它保证末行随 $h\to0$ 趋于零。由于右端上界与 $x$ 完全无关，可先对 $x$ 取上确界，
+\[
+ \sup_{x\in\R^n}|(f*g)(x+h)-(f*g)(x)|
+ \le M\|f(\,\cdot+h)-f\|_1\longrightarrow0\qquad(h\to0).
+\]
+由此不仅得 $f*g\in C(\R^n)$，甚至得到 $f*g$ 在全空间上\textbf{一致连续}，尽管 $f$ 本身可以处处不连续。
+
+\textbf{再看 $k=1$。}若直接在 $\int f(x-t)g(t)\,dt$ 中对 $x_i$ 求导，导数会落到可能毫无光滑性的 $f$ 身上。先作换元 $y=x-t$ 把含 $x$ 的变量全部挪给光滑核 $g$，剩下的问题便是检验下式中带问号的积分号下求导能否成立：
+\[
+ \partial_i(f*g)(x)
+ =\frac{\partial}{\partial x_i}\int_{\R^n} f(y)g(x-y)\,dy
+ \overset{?}{=}\int_{\R^n} f(y)\,\partial_i g(x-y)\,dy .
+\]
+在 $\supp g$ 之外，$g$ 在每一点的某个邻域内恒为零，故 $\partial_i g$ 亦为零，从而 $\supp(\partial_i g)\subseteq\supp g$ 作为紧集的闭子集仍是紧集，即 $\partial_i g\in C_c(\R^n)$。增大常数 $M>0$ 使 $|g|\le M$ 与 $|\partial_i g|\le M$ 同时成立，便得到对所有 $x\in\R^n$ 统一有效的可积控制：
+\[
+ |f(y)g(x-y)|\le M|f(y)|,\qquad
+ \bigl|f(y)\,\partial_i g(x-y)\bigr|\le M|f(y)| .
+\]
+为看清这一控制如何保证求导与积分交换，记 $e_i$ 为第 $i$ 个坐标单位向量。对任意非零实数 $h$，沿第 $i$ 坐标方向将核的差商写成 $\int_0^1\partial_i g(x+the_i-y)\,dt$，便有
+\[
+ \left|f(y)\frac{g(x+he_i-y)-g(x-y)}{h}\right|
+ \le M|f(y)|.
+\]
+固定 $x$ 并令 $h\to0$，被积差商逐点趋于 $f(y)\partial_i g(x-y)$，由控制收敛定理便能交换极限与积分。这也正是第\ref{ch:12}回含参积分求导定理~\ref{thm:diff-under-int} 的证明思路。于是
+\[
+ \partial_i(f*g)(x)=\int_{\R^n} f(y)\partial_i g(x-y)\,dy
+                 =\bigl(f*(\partial_i g)\bigr)(x).
+\]
+接着检验连续性：将 $k=0$ 的结论分别施于紧支连续核 $g$ 与 $\partial_i g$，立知 $f*g$ 及所有一阶偏导数 $f*(\partial_i g)$ 实际上都\textbf{一致连续}，从而 $f*g\in C^1(\R^n)$。留意这里有紧支集的是核 $g$ 及其偏导数，卷积 $f*g$ 本身未必具有紧支集。
+
+\textbf{最后对阶数 $k$ 归纳。}设 $k\ge2$ 且命题对 $k-1$ 已成立。对 $g\in C_c^k(\R^n)$ 及任意坐标 $i$，均有 $\partial_i g\in C_c^{k-1}(\R^n)$。结合 $k=1$ 的结论与归纳假设，$\partial_i(f*g)=f*(\partial_i g)\in C^{k-1}(\R^n)$，且对任意阶数至多为 $k-1$ 的多重指标 $\beta$ 都有 $\partial^\beta\partial_i(f*g)=f*(\partial^\beta\partial_i g)$ 并一致连续。由此推得 $f*g\in C^k(\R^n)$，且任意不超过 $k$ 阶的偏导数都由相应偏导数作用在核上给出。
+\end{proof}
+
+\Needspace{7\baselineskip}
+\subsection{伸缩单位球，用卷积逼近原函数}
+
+接下来回答第二个问题：要让 $(f*g)(x)$ 逼近 $f(x)$，自然要把卷积核的质量逐步收缩到原点附近，让参与平均的点越来越靠近 $x$。先试最朴素的权重——在小球内均匀取常值、球外取零。这类核的支集虽是紧闭球，核函数却在球面上跳跃间断，超出了命题~\ref{prop:conv-smooth19} 的连续性假设（不过零阶证明只用到核有界可测，故固定半径时卷积依然一致连续）。一旦令半径趋于零，卷积便径直回扣本回开篇的球平均微分定理。
+
+\begin{example}[单位球核与球平均]\label{ex:ball-conv19}
+设 $f\in L^1(\R^n)$，并固定一个处处有限的代表元。取单位球示性函数并按尺度 $r>0$ 作保积分展缩：
+\[
+ g=\ind_{B_1(0)},\qquad
+ g_r(y)=\frac{1}{r^n}g\!\left(\frac{y}{r}\right)
+       =\frac{1}{r^n}\ind_{B_r(0)}(y),\qquad r>0 .
+\]
+前置因子 $r^{-n}$ 的用意十分直观：将单位球缩为半径 $r$ 的球后体积变为 $r^n$ 倍，同步把权重高度放大 $r^{-n}$ 倍，便使总权重恒定不变，即 $\int_{\R^n}g_r(y)\,dy=r^{-n}|B_r|=|B_1|$。
+
+固定 $x\in\R^n$。随着 $y$ 遍历 $B_r(0)$，变量 $z=x-y$ 恰好遍历 $B_r(x)$，且反射平移不改变体积元，于是
+\[
+\begin{aligned}
+ (f*g_r)(x)
+ &=\int_{\R^n} g_r(y)f(x-y)\,dy
+ =\frac{1}{r^n}\int_{\R^n}\ind_{B_1(0)}(y/r)\,f(x-y)\,dy\\
+ &=\frac{1}{r^n}\int_{B_r(0)}f(x-y)\,dy
+  =\frac{1}{r^n}\int_{B_r(x)}f(z)\,dz\\
+ &=\frac{|B_1|}{|B_r|}\int_{B_r(x)}f(z)\,dz
+  =|B_1|\,A_r f(x).
+\end{aligned}
+\]
+由本回 Lebesgue 微分定理~\ref{thm:ball-differentiation17} 的（一），当 $r\downarrow0$ 时，$(f*g_r)(x)$ 对几乎每个 $x$ 收敛到 $|B_1|f(x)$——多出的常数因子恰是核的总权重。因 $g\ge0$ 且 $\int_{\R^n} g=\|g\|_1=|B_1|$，只需先用自身 $L^1$ 范数将 $g$ 归一化，再作同一展缩：
+\[
+ \widetilde g=\frac{\ind_{B_1(0)}}{|B_1|},\qquad
+ \widetilde g_r(y)=\frac{1}{r^n}\widetilde g(y/r)
+                 =\frac{\ind_{B_r(0)}(y)}{|B_r|},
+\]
+便消去了常数因子，使 $(f*\widetilde g_r)(x)$ 在每一点都恰好还原为球平均 $A_r f(x)$。
+\end{example}
+
+\begin{courseboard}
+对每个 $r>0$，归一化单位球核的卷积恰好就是球平均，从而
+\[
+ (f*\widetilde g_r)(x)=A_r f(x)
+ =\frac{1}{|B_r|}\int_{B_r(x)} f(z)\,dz
+ \longrightarrow f(x)\qquad\text{几乎处处}\quad(r\downarrow0).
+\]
+\end{courseboard}
+
+留意这里的细节：对固定的 $r>0$，卷积与球平均在每一点上都严格相等，只有最后令 $r\downarrow0$ 取极限时才需剔除一个零测集。把 $T_r f=f*\widetilde g_r$ 视作作用在函数上的算子，随 $r\downarrow0$，它所逼近的正是把每个函数映回自身的恒等算子 $If=f$——这便是分析中\textbf{恒同逼近}（approximation to the identity）的由来，也为后续在一般 $L^p$ 空间框架下研究卷积逼近做好了铺垫。
+
+谈及逼近，还必须说清收敛的含义。对于这族算子，目前已有两条彼此独立的收敛结论：
+\[
+ \begin{aligned}
+ (T_r f)(x)&\longrightarrow f(x)\quad\text{几乎处处}
+    &&\text{由 Lebesgue 微分定理},\\
+ \|T_r f-f\|_1&\longrightarrow0
+    &&\text{由平移连续性及命题~\ref{prop:mean18}}.
+ \end{aligned}
+\]
+前者刻画固定一点上的逐点极限，后者刻画全空间上绝对误差的总积分。那么，能否进一步要求误差在几乎所有点上都一致地小于同一个随 $r\downarrow0$ 趋零的数？第\ref{ch:lp19}回将用一个简洁的跳跃函数正面检验这一点。
+
+\begin{supplement}[怎样同时得到光滑性与逐点、$L^1$ 双重逼近]
+把球内均匀权重换成光滑权重即可兼得光滑性与逼近。取非负的 $\varphi\in C_c^\infty(\R^n)$，使其支集包含于单位闭球且 $\int_{\R^n}\varphi=1$。标准构造为
+\[
+ \eta(t)=
+ \begin{cases}
+ e^{-1/t},&t>0,\\
+ 0,&t\le0,
+ \end{cases}
+ \qquad
+ \varphi(y)=c\,\eta(1-|y|^2),
+\]
+其中 $c>0$ 为归一化常数。对 $t>0$，$\eta$ 的各阶导数都是 $1/t$ 的多项式乘以 $e^{-1/t}$，在 $t\downarrow0$ 时比任意正幂 $t^m$ 更快趋于零；逐阶取差商即知 $\eta\in C^\infty(\R)$ 且在原点各阶导数皆为零。于是复合函数 $\eta(1-|y|^2)\in C^\infty(\R^n)$，在单位开球 $B_1(0)$ 内严格为正而在其外恒为零，故支集为紧集 $\overline{B_1(0)}$ 且积分严格为正有限数，取 $c=\bigl(\int_{\R^n}\eta(1-|y|^2)\,dy\bigr)^{-1}$ 便得所需光滑核（常称为\textbf{磨光核}）。
+
+令 $\varphi_r(y)=r^{-n}\varphi(y/r)$。由线性换元 $y=ru$ 知 $\int_{\R^n}\varphi_r=1$，从而可将 $f(x)$ 合并进同一积分。设 $0\le\varphi\le M$，则
+\[
+\begin{aligned}
+ |(f*\varphi_r)(x)-f(x)|
+ &\le\int_{B_r(0)}\varphi_r(y)|f(x-y)-f(x)|\,dy\\
+ &\le\frac{M}{r^n}\int_{B_r(x)}|f(z)-f(x)|\,dz
+  =M|B_1|\,P_r f(x).
+\end{aligned}
+\]
+对每个固定的 $r>0$，命题~\ref{prop:conv-smooth19} 立即给出 $f*\varphi_r\in C^\infty(\R^n)$；令 $r\downarrow0$，右端在每个强 Lebesgue 点都趋于零——因为此次权重随位置变化，恰好动用了微分定理的（二）。此外，对上式第一行两边关于 $x$ 积分并用 Tonelli 换序，可得
+\[
+ \|f*\varphi_r-f\|_1\le\int_{B_r(0)}\varphi_r(y)\|f(\,\cdot-y)-f\|_1\,dy\longrightarrow 0\qquad(r\downarrow0),
+\]
+这表明 $C^\infty$ 磨光序列同时在 $L^1$ 意义下逼近 $f$（若先将 $f$ 截断在紧球内，更得 $C_c^\infty(\R^n)$ 在 $L^1(\R^n)$ 中稠密）。
+\end{supplement}
+
+\Needspace{6\baselineskip}
+\begin{furtherreading}
+周民强《实变函数论》第 3 版 §6.5，印刷第 279 页定义 6.10 和例 1 介绍核的展缩。读第 280 页定理 6.22 时要留意，证明的首个等式需要 $\int K=1$；对非负核这与 $\|K\|_1=1$ 等价，若允许负值，取 $K=-\widetilde g$ 即知仅有 $\|K\|_1=1$ 时卷积的极限可以是 $-f$。另见 Folland, \textit{Real Analysis}（第 2 版）§8.2，命题 8.10 讨论卷积求导，定理 8.14、8.15 分别讨论范数逼近与逐点逼近。
+\end{furtherreading}
+
+\Needspace{15\baselineskip}
+
+\section{回到第一回的六个问题}
+
+至此，测度、积分与微分三大支柱已经合拢，正好逐一回应第\ref{ch:01}回开篇抛出的六个结构性问题。前两问追问积分能容纳哪些函数、又能在何种条件下与求导互逆；中间两问关乎极限与重积分次序的交换；最后两问则指向函数空间的完备性与度量结构，直接开启下一卷的篇章。
+\begin{enumerate}
+  \item \textbf{可积函数的范围能扩大多少？} 第\ref{ch:14}回的 Lebesgue 判别准则（定理~\ref{thm:riemann-lebesgue-crit}）指出，有限闭区间上 Riemann 可积恰好等价于有界且几乎处处连续；这类函数全都 Lebesgue 可积，且两种积分值一致。至于开篇处处不连续的 Dirichlet 函数，它仅在有理数这个零测集上非零，因而 Lebesgue 可积且积分为零。
+  \item \textbf{微积分基本定理何时成立？} 第\ref{ch:16}回借 Vitali 覆盖证明单调函数与有界变差函数几乎处处可微。本回进一步厘清了两个方向：「先对 $f\in L^1$ 积分再求导」几乎处处恢复 $f$；反过来，「导数可积且能在每个子区间上恢复增量」恰好等价于绝对连续。处处可微且导数有界的 Volterra 例子满足 Lipschitz 条件，即便导数不 Riemann 可积，也能用 Lebesgue 积分精确还原增量；在零点补零的 $x^2\sin(x^{-2})$ 虽处处可微，却因全变差无穷而导数不绝对可积；标准 Cantor 函数的导数几乎处处为零，缺少的正是绝对连续所保证的逐点恢复公式。
+  \item \textbf{何时能交换极限与积分？} 连续函数列递减到无内点的胖 Cantor 集示性函数时，极限不再 Riemann 可积；尖峰列 $n\ind_{(0,1/n)}$ 虽处处趋零，积分却恒为 $1$。第\ref{ch:10}至\ref{ch:12}回的 Levi 单调收敛定理、Fatou 引理、控制收敛定理（含变动上界与依测度版本）及 Scheffé 引理，分别给出了取极限、逐项积分与含参求导的精确条件。
+  \item \textbf{重积分何时等于累次积分？} 开篇的竖线与 Besicovitch 型例子均含有不 Riemann 可积的截面，第\ref{ch:15}回的 $\{0\}\times A$ 更表明二维零测集可以拥有不可测截面。在乘积测度框架下，Tonelli 定理保证非负可测函数总可换序（允许取 $+\infty$），Fubini 定理则保证绝对可积函数的几乎所有切片皆可积，且两种次序的累次积分均等于重积分。
+  \item \textbf{积分距离下的极限在哪里？} 逼近胖 Cantor 集示性函数的连续函数列在积分距离下是 Cauchy 列，却没有 Riemann 可积的极限。将几乎处处相等的函数认同为同一元素后，第\ref{ch:12}回定理~\ref{thm:l1-complete} 证明了 $L^1$ 的完备性，第\ref{ch:13}回的稠密性定理又表明连续函数在 $L^1([a,b])$ 中稠密——因此 $L^1([a,b])$ 正是 Riemann 可积函数空间按积分距离的完备化。
+  \item \textbf{哪些数列可以作为 Fourier 系数？} 第\ref{ch:13}回的 Riemann--Lebesgue 引理表明 $L^1$ 函数的 Fourier 系数必趋于零，但这仅是必要条件。若将函数类收束到复值平方可积函数空间 $L^2$，则能给出完全的充要刻画：其 Fourier 系数恰好与平方可和数列空间 $\ell^2(\Z)$ 一一对应。下面的补充先勾勒这一结论所需的工具分工。
+\end{enumerate}
+
+\Needspace{20\baselineskip}
+\begin{supplement}[平方可和系数如何还原函数]
+这里预先借用 $L^2$ 的完备性与连续周期函数的稠密性；内积为何总有意义，将在第\ref{ch:lp19}回由 Hölder 不等式严格说明。本段在圆周 $[-\pi,\pi]$ 上采用归一化测度 $dx/(2\pi)$，内积与范数皆按此测度计算。取 $\langle f,g\rangle=\int_{-\pi}^{\pi}f(x)\overline{g(x)}\,dx/(2\pi)$，则指数函数族 $e_n(x)=e^{inx}$ 两两正交且范数均为 $1$。给定 $(a_n)_{n\in\Z}\in\ell^2(\Z)$，令部分和 $S_N=\sum_{|n|\le N}a_n e_n$。由正交性，对 $M>N$ 有
+\[
+  \|S_M-S_N\|_2^2=\sum_{N<|n|\le M}|a_n|^2.
+\]
+右端随 $M,N\to\infty$ 趋于零，故由 $L^2$ 完备性存在极限 $f\in L^2$。固定任意 $k\in\Z$，借 Cauchy--Schwarz 不等式把 $L^2$ 极限移入内积，得 $\langle f,e_k\rangle=\lim_{N\to\infty}\langle S_N,e_k\rangle=a_k$，由此构造出了以 $(a_n)$ 为 Fourier 系数的函数。
+
+反过来，给定 $f\in L^2$，取 $a_n=\langle f,e_n\rangle$。因为 $f-S_N$ 与每个 $e_k$（$|k|\le N$）正交，勾股展开给出
+\[
+ \sum_{|n|\le N}|a_n|^2=\|S_N\|_2^2=\|f\|_2^2-\|f-S_N\|_2^2\le \|f\|_2^2 ,
+\]
+从而系数必平方可和。要进一步推出 $\|f-S_N\|_2\to 0$，才需动用稠密性：连续周期函数在 $L^2$ 中稠密，而三角多项式在圆周上构成含常数、分离点且对复共轭封闭的代数，由 Stone--Weierstrass 定理可一致逼近任意连续周期函数；又因正交投影 $S_N$ 的 $L^2$ 误差不超过同阶任何三角多项式的逼近误差，故 $\|f-S_N\|_2\to0$。
+
+令 $N\to\infty$ 即得 Parseval 恒等式。若两函数拥有相同的全部 Fourier 系数，其差的 $L^2$ 范数为零，因而几乎处处相等。若要求 $f$ 为实值，还须满足共轭对称条件 $a_{-n}=\overline{a_n}$；该条件同样充分，因为此时每个部分和 $S_N$ 都是实值函数。三角系完备性的完整证明可对照 Folland, \emph{Real Analysis}（第 2 版）§8.3 定理~8.20。
+\end{supplement}
+
+平方可积函数的特殊之处，在于任意两个平方可积函数相乘后依然绝对可积，从而可以用积分定义内积。若把目光放宽到任意幂次可积函数，两个不同幂次的函数何时乘积可积？这便引出了下一回的主题。
+
+\Needspace{16\baselineskip}
 \CourseReviewHeading
 \fi
 
-\ReviewSection{球平均、Lebesgue 点与极大函数}
+\ReviewSection{从三倍球到极大不等式}
 
-\begin{courserecap}[从平均恢复点值]
-对 $f\in L^1_{\mathrm{loc}}(\R^n)$，对几乎处处的 $x$，当 $r\downarrow 0$ 时，
+记 $|B_r|=m(B_r(x))$。对局部可积函数（在每个紧集上绝对可积），定义
 \[
- \frac1{|B_r|}\int_{B_r(x)}|f(y)-f(x)|\,dy\longrightarrow0,
- \qquad
- \frac1{|B_r|}\int_{B_r(x)}f(y)\,dy\longrightarrow f(x).
+ A_r f(x)=\frac{1}{|B_r|}\int_{B_r(x)} f(y)\,dy,\qquad
+ Hf(x)=\sup_{r>0}A_r|f|(x),\qquad Mf(x)=\sup_{B\ni x}\frac{\int_B|f|}{m(B)} .
 \]
-前式经三角不等式推出后式。对每个满足前式且 $f(x)$ 有限的点 $x$，任意可测集族 $E_r\subseteq B_r(x)$ 只要满足 $m(E_r)\ge\alpha |B_r|$（固定 $\alpha>0$），其平均绝对偏差就至多为球上平均绝对偏差的 $1/\alpha$ 倍。
+其中 $M$ 取遍含 $x$ 的开球。由 $x\in B_r(c)\Rightarrow B_r(c)\subset B_{2r}(x)$ 立得逐点比较 $Hf\le Mf\le 2^n Hf$（粗略估计时亦常放宽为 $4^n$）。若 $Hf(x)>\alpha>0$，由球体积连续性可只放大右端半径，取 $r'>r>0$ 使 $\int_{B_r(x)}|f|>\alpha|B_{r'}|$；于是对 $|y-x|<r'-r$ 有 $B_r(x)\subset B_{r'}(y)$，结合非负性与平移不变性得 $Hf(y)>\alpha$。由此 $\{Hf>\alpha\}$ 为开集，故 $Hf$ 下半连续且 Borel 可测。至于 $\{Mf>\alpha\}$，它恰为所有均值超过 $\alpha$ 的开球之并，自动为开集。
+
+\Needspace{12\baselineskip}
+\begin{courserecap}[Wiener 选球与弱型估计]
+设开球族 $\mathcal B$ 的并为 $U$（允许 $m(U)=+\infty$）。任取有限实数 $0<c<m(U)$，由紧内正则性取测度大于 $c$ 的紧子集 $K\subset U$，再取有限子覆盖并按体积降序排列。贪心逐次选出与已选球均不交的最大球 $B_1,\ldots,B_k$。每个候选球 $B'_j$ 与\textbf{最先}相交的入选球 $B_i$ 满足 $r'_j\le r_i$，故 $B'_j\subset 3B_i$，从而 $c<m(K)\le 3^n\sum_i m(B_i)$。（与第十四回无限五倍球相比，此处靠有限子覆盖取到真极大半径，得三倍球。）
+
+设 $f\in L^1(\R^n)$，$\alpha>0$。对每个 $x\in S_\alpha=\{Hf>\alpha\}$ 选 $B_x=B_{r_x}(x)$ 使 $\int_{B_x}|f|>\alpha m(B_x)$（球未必任意小）。若 $m(S_\alpha)>0$，对任意有限实数 $0<c<m(S_\alpha)$ 选球后由不交性得 $\|f\|_1\ge\sum_i\int_{B_i}|f|>\alpha c/3^n$；对 $c$ 取上确界得弱 $(1,1)$ 估计
+\[
+ m\{Hf>\alpha\}\le\frac{3^n}{\alpha}\|f\|_1 .
+\]
+同一证明对非中心开球同样适用，故 $m\{Mf>\alpha\}\le 3^n\|f\|_1/\alpha$ 也直接成立。弱型估计推出 $Hf$ 几乎处处有限，却不保证可积（如 $f=\ind_{(0,1)}$ 在 $x>1$ 处有 $Hf(x)\ge 1/(2x)$）。
 \end{courserecap}
 
-$Mf(x)$ 对所有包含 $x$ 的球取 $|f|$ 的平均值的上确界，$Hf(x)$ 只取球心为 $x$ 的球。由 $x\in B_r(c)\Rightarrow B_r(c)\subseteq B_{2r}(x)$ 得 $Hf\le Mf\le2^nHf$（从而也有 $4^n$ 上界）。固定半径的球平均关于球心连续，所以 $\{Hf>t\}$ 是开集，$Hf$ 可测（$\{Mf>t\}$ 直接为满足平均 $>t$ 的开球之并）。
+\ReviewSection{球平均的三种收敛结论}
 
-\begin{supplement}[复述球平均定理的证明]
-若 $u\in L^1(\R^n)$ 且 $t>0$，每个 $Hu(x)>t$ 的点仅保证存在\emph{至少一个}球使 $\int_B|u|>t|B|$（未必任意小，故不能直套 Vitali 覆盖）。改为在紧集 $K\subseteq\{Hu>t\}$ 上取有限子覆盖，依半径从大到小选不交球，同心三倍球盖回原覆盖；对一切紧子集取上确界得弱 $(1,1)$ 估计 $m\{Hu>t\}\le 3^n\|u\|_1/t$。
+\textbf{范数收敛。}对 $f\in L^1(\R^n)$（取 Borel 代表元），令 $y=x+h$ 后由 Tonelli 换序得
+\[
+ \|A_r f-f\|_1\le\frac{1}{|B_r|}\int_{B_r(0)}\|f(\cdot+h)-f\|_1\,dh\longrightarrow 0\qquad(r\downarrow 0),
+\]
+其中最后一步由 $L^1$ 平移连续性使球内各项一致变小。由此经 Markov 不等式与子列定理可抽出一列 $r_k\downarrow0$ 使 $A_{r_k}f\to f$ 几乎处处，但要控制全体半径还需极大不等式。
 
-先设 $f\in L^1(\R^n)$，取 $g\in C_c(\R^n)$，令 $u=f-g$。由三角不等式，$|f(y)-f(x)|$ 至多为 $|u(y)|$、$|g(y)-g(x)|$ 与 $|u(x)|$ 之和，平均绝对偏差的上极限至多为 $Hu(x)+|u(x)|$，故其超过 $2t$ 的坏集外测度至多为 $(3^n+1)\|f-g\|_1/t$。固定 $t$ 作 $L^1$ 稠密逼近，再沿 $t=1/k$ 取可数并即得上极限几乎处处为零；局部可积情形由递增球截断推出。取 $n=1$，单侧差商误差至多是对称区间平均绝对偏差的两倍，故 $G(t)=\int_a^t f$ 满足 $G'=f$ 几乎处处。反向恢复要求 $G'$ 几乎处处存在且可积，并且等式 $G(t)-G(a)=\int_a^t G'$ 对每个 $t\in[a,b]$ 成立；这三个条件合起来等价于 $G$ 绝对连续。
+\textbf{普通平均。}先设 $f\in L^1(\R^n)$ 并固定处处有限的代表元。取 $g\in C_c(\R^n)$，$u=f-g$。因 $A_r g\to g$ 处处成立，有 $\limsup_{r\downarrow0}|A_r f(x)-f(x)|\le Hu(x)+|u(x)|$。上极限大于 $2\alpha$ 的坏集包含于 $\{Hu>\alpha\}\cup\{|u|>\alpha\}$，外测度至多 $(3^n+1)\|u\|_1/\alpha$。固定 $\alpha>0$，由 $C_c$ 稠密性令 $\|u\|_1\to0$ 并借完备性得坏集零测，再沿 $\alpha=1/k$ 取可数并。对局部可积函数 $f\in L^1_{\mathrm{loc}}(\R^n)$，逐个施用于截断 $f\ind_{\overline{B_M(0)}}\in L^1(\R^n)$（$M\in\Z_+$），去掉可数个零测例外集即可。
+
+\begin{courserecap}[普通平均与强 Lebesgue 点]
+对实值 $f\in L^1_{\mathrm{loc}}(\R^n)$ 固定一个处处有限的代表元。当 $r\downarrow0$ 时，几乎处处同时有
+\[
+   A_r f(x)\to f(x),\qquad
+   P_r f(x):=\frac{1}{|B_r|}\int_{B_r(x)}|f(y)-f(x)|\,dy\to 0 .
+\]
+\end{courserecap}
+
+满足前式的点称为普通平均意义下的 Lebesgue 点，满足后式的点称为强 Lebesgue 点。后式逐点推出前式；反向则不然，如取 $f=\ind_{(0,1)}$ 并令 $f(0)=1/2$，在原点普通平均恒为 $1/2$，平均绝对偏差却恒为 $1/2$（$0<r<1$）。
+
+\textbf{可数稠密集的用法。}为证强式，对每个 $q\in\Q$ 将局部版的普通平均用于 $|f-q|\in L^1_{\mathrm{loc}}(\R^n)$（一般不再全局可积，故必须先局部化），预先去掉可数个零测例外集之并 $N=\bigcup_{q\in\Q}N_q$。在 $N^c$ 上，任给 $\alpha>0$，借 $\Q$ 的稠密性选 $q$ 使 $|f(x)-q|<\alpha$；若 $\limsup P_r f(x)>3\alpha$，则由 $P_r f(x)\le A_r(|f-q|)(x)+|q-f(x)|$ 得 $\limsup A_r(|f-q|)(x)>2\alpha$，与其极限 $|f(x)-q|<\alpha$ 矛盾。稠密性用来选 $q$，可数性用来先消去例外集。
+
+\ReviewSection{正则收缩、密度与单侧差商}
+
+设 $f\in L^1_{\mathrm{loc}}(\R^n)$，在有界可测集上定义集函数 $F(A)=\int_A f\,dm$。若含 $x$ 的正测度可测集族 $\mathcal A_x$ 中测度可任意小，且存在统一常数 $c\in(0,1)$ 使每个 $A\in\mathcal A_x$ 都有外接球 $B\supseteq A$ 满足 $1\ge m(A)/m(B)>c$，就称 $\mathcal A_x$ 为 $x$ 处的正则收缩系。将 $B$ 换为以 $x$ 为心、半径加倍的闭球 $\overline{B_r(x)}$，令 $c'=c/2^n$，则 $c'|B_r|<m(A)\le |B_r|$，故 $m(A)\to0\iff r\to0$。在每个强 Lebesgue 点上，
+\begin{gather*}
+ \left|\frac{F(A)}{m(A)}-f(x)\right|
+ \le\frac{1}{m(A)}\int_A|f(y)-f(x)|\,dy
+ \le\frac{2^n}{c} P_r f(x)\longrightarrow 0,\\
+ D_x F:=\lim_{\substack{A\in\mathcal A_x\\m(A)\to0}}\frac{F(A)}{m(A)}=f(x).
+\end{gather*}
+同一个强 Lebesgue 点同时适用于所有正则收缩系，包括含 $x$ 的非中心开球、闭球和任意朝向的立方体；且沿同一集族平均绝对偏差亦趋于零。若 $E_r\subseteq B_r(x)$ 满足统一占比 $m(E_r)\ge\eta|B_r|$，即使不含 $x$ 也能用 $P_r f(x)/\eta$ 控制误差。
+
+对可测集 $E$ 取 $f=\ind_E$ 得 Lebesgue 密度定理：$m(E\cap B_r(x))/|B_r|\to\ind_E(x)$ 几乎处处成立（对任意正则收缩系亦然），密度为 $1$ 的点称为 $E$ 的密度点。半空间分界超平面上每点的密度均为 $1/2$；密度既非 $0$ 亦非 $1$（含不存在）的本性边界点必成零测集。正测集不可能在一切区间上占比都不超过同一个 $c<1$；又在密度点附近取占比大于 $3/4$ 的小球，其截集与充分小平移必相交，从而立得 $E-E$ 含原点邻域（Steinhaus 定理的密度视角）。
+
+\Needspace{11\baselineskip}
+
+\begingroup
+\ifreviewonly\else\small\fi
+\ReviewSection{绝对连续与微积分基本定理}
+
+\begin{courserecap}[先积分得到几乎处处的导数，先求导恢复每一点的增量]
+若 $g\in L^1([a,b])$，$G(x)=\int_a^x g$，则 $G'=g$ 几乎处处成立（左右差商都是单侧区间平均，误差至多 $2P_{|h|}g(x)$）；又因任意有限族内部不交区间上的绝对增量和不超过 $|g|$ 在其并集上的积分，故 $G\in\mathrm{AC}[a,b]$。
+
+对 $f:[a,b]\to\R$，以下三条等价：
+\begin{enumerate}
+\item $f\in\mathrm{AC}[a,b]$；
+\item 存在 $g\in L^1([a,b])$ 使 $f(x)-f(a)=\int_a^x g$ 对每个 $x\in[a,b]$ 成立；
+\item $f'$ 几乎处处存在且可积，$f(x)-f(a)=\int_a^x f'$ 对每个 $x\in[a,b]$ 成立。
+\end{enumerate}
+第二条中的 $g$ 必与 $f'$ 几乎处处相等。只检验右端点会漏掉内部相互抵消的奇异变化，例如 Cantor 函数 $C$ 对应的 $C(1-C)$ 两端皆为零、导数几乎处处为零，在 $1/2$ 处却等于 $1/4$。
+\end{courserecap}
+
+\textbf{定义与封闭性。}任给 $\varepsilon>0$，存在与区间个数无关的 $\delta>0$，使任意有限族内部不交区间 $[x_i,y_i]\subseteq[a,b]$ 只要 $\sum_i(y_i-x_i)<\delta$ 就有 $\sum_i|f(y_i)-f(x_i)|<\varepsilon$。取 $\varepsilon=1$ 并将 $[a,b]$ 等分成 $n$ 段使每段长小于 $\delta$，各段任意分割的变差和皆小于 $1$，故 $V_a^b f\le n$（即 $\mathrm{AC}[a,b]\subset\mathrm{BV}[a,b]$）。绝对连续函数对实线性组合封闭；若 $f,g\in\mathrm{AC}[a,b]$ 且 $|f|,|g|\le M$，由 $|\Delta(fg)|\le M(|\Delta f|+|\Delta g|)$ 知 $fg\in\mathrm{AC}[a,b]$。
+
+\textbf{恢复公式的关键。}由 Jordan 分解与单调函数微分定理先得 $f'$ 几乎处处存在且可积。令 $u(x)=f(a)+\int_a^x f'(t)\,dt-f(x)$，则 $u\in\mathrm{AC}[a,b]$ 且 $u'=0$ 几乎处处成立。固定 $c\in(a,b)$，先由绝对连续性为 $u$ 与 $\varepsilon$ 取 $\delta$，再选 $0<\varepsilon'<\min\{\delta,c-a\}$。对 $(a,c)$ 内每个零导数点 $x\in E$，存在依赖 $x$ 的 $\rho_x>0$ 使 $0<|h|<\rho_x$ 时 $|u(x+h)-u(x)|<\varepsilon|h|$；只取 $0<h<\min\{\rho_x,c-x\}$，闭区间 $[x,x+h]$ 即构成 $E$ 的 Vitali 覆盖。选出有限个两两不交闭区间，其并 $S\subset(a,c)$ 满足
+\[
+ m((a,c)\setminus S)=m(E\setminus S)<\varepsilon'<\delta .
+\]
+入选区间上用差商估计，全部空隙合用一次绝对连续性，沿端点裂项即得 $|u(c)-u(a)|\le\varepsilon(c-a)+\varepsilon$；令 $\varepsilon\downarrow0$ 便有 $u(c)=u(a)=0$。
+
+在 $[0,1]$ 上有严格包含链 $C^1\subsetneq\mathrm{Lip}\subsetneq\mathrm{AC}\subsetneq C\cap\mathrm{BV}\subsetneq C$，区分各层的典型例子依次为 $|x-1/2|$、$\sqrt{x}$、Cantor 函数与在零点补零的 $x\sin(1/x)$。
+
+\Needspace{7\baselineskip}
+\textbf{分部积分。}若 $f,g\in\mathrm{AC}[a,b]$，则 $fg\in\mathrm{AC}[a,b]$，$f,g$ 连续有界且 $f',g'\in L^1$。在两因子共同可导的满测集上应用乘积求导法则，对几乎处处成立的 $(fg)'=f'g+fg'$ 积分即得
+\[
+ \int_a^b f'g+\int_a^b fg'=f(b)g(b)-f(a)g(a).
+\]
+
+\textbf{全变差。}对 $f\in\mathrm{AC}[a,b]$ 逐段套用恢复公式后取上确界得 $V_a^b f\le\|f'\|_1$。反向取阶梯函数 $g=\sum_i c_i\ind_{(x_{i-1},x_i)}$ 使 $\|g-f'\|_1<\varepsilon$，令 $G(x)=f(a)+\int_a^x g$，则每段折线斜率为 $c_i$，故 $V_a^b G=\sum_i|c_i|(x_i-x_{i-1})=\|g\|_1$。对同一分割 $P$ 由三角不等式得 $v(G,P)\le v(f,P)+v(G-f,P)$，取上确界后再对 $G-f\in\mathrm{AC}[a,b]$ 套用刚证的上界：
+\[
+ V_a^b f\ge V_a^b G-V_a^b(G-f)
+ \ge\|g\|_1-\|g-f'\|_1\ge\|f'\|_1-2\varepsilon .
+\]
+两处 $\varepsilon$ 分别来自 $V_a^b(G-f)$ 与 $\bigl|\|g\|_1-\|f'\|_1\bigr|$；令 $\varepsilon\downarrow0$ 即得 $V_a^b f=\int_a^b|f'|$。
+
+\Needspace{4\baselineskip}
+\begin{supplement}[全变差等式的逆命题]
+若 $f\in\mathrm{BV}[a,b]$，则差额 $V_s^t f-\int_s^t|f'|$ 非负可加；全区间上为零则每子段皆为零，于是内部不交各段的绝对增量之和至多为 $|f'|$ 在并集上的积分，从而 $f\in\mathrm{AC}[a,b]$。
 \end{supplement}
 
-\textbf{密度定理与应用。}取 $f=\ind_E$，球平均即 $m(E\cap B_r(x))/m(B_r(x))\to\ind_E(x)\ \aeq$。由此立得：不存在在一切开区间上均满足 $m(E\cap I)\le c\,m(I)$（$c<1$）的正测集；且在正测集 $E$ 的密度点附近取占球体积 $>3/4$ 的小球，可直接由体积超满推出 $E-E$ 含原点开邻域（Steinhaus 差集定理的局部直觉）。
+\Needspace{8\baselineskip}
+\ReviewSection{换元、卷积与局部平均}
+\textbf{多维换元。}若 $\Omega\subseteq\R^n$ 开，$\varphi$ 是从 $\Omega$ 到其像的 $C^1$ 微分同胚，$f\in L^1(\R^n)$ 或 $f$ 非负可测，则
+\[
+ \int_{\varphi(\Omega)} f(y)\,dy
+ =\int_\Omega f(\varphi(x))\,|\det J_x\varphi|\,dx ,
+\]
+其中 $J_x\varphi$ 为雅可比矩阵。取可逆线性变换 $T$ 得 $\int_{\R^n}f(y)\,dy=|\det T|\int_{\R^n}f(Tx)\,dx$；特别地，反射、平移与正交变换均不改变全空间积分。
+
+\begin{supplement}[从线性到非线性]
+取 $T=J_a\varphi$，以最大坐标差作距离。由于 $T^{-1}\circ\varphi$ 在 $a$ 处的微分为恒等映射，在小球内可将距离比限制在 $1\pm\varepsilon$ 之间。用立方体分别覆盖集合及其像，就把体积比限制在 $(1\pm\varepsilon)^n$ 之间。乘回 $|\det T|$，分片相加并令 $\varepsilon\downarrow0$，得 $m(\varphi(E))=\int_E|\det J_x\varphi|\,dx$。再用简单函数逼近即得换元公式。
+\end{supplement}
+
+\textbf{一维换元。}设 $\varphi\in\mathrm{AC}[a,b]$，$I=\varphi([a,b])$。若 $\varphi$ 单调不减且 $f\in L^1(I)$，或 $f$ 在整个值域 $I$ 上有界可测（此时 $\varphi$ 可不单调），且在 $\varphi'=0$ 或导数不存在处约定乘积为零，则
+\[
+ \int_a^b f(\varphi(x))\varphi'(x)\,dx
+ =\int_{\varphi(a)}^{\varphi(b)} f(y)\,dy .
+\]
+右端按有向积分理解，左端保留 $\varphi'$ 符号以便往返贡献相互抵消；允许折返时 $I$ 可能大于端点之间的区间。
+
+\begin{supplement}[一维公式的证明要点]
+先对 $\min\{\varphi,c\}$ 用恢复公式得 $f=\ind_{(-\infty,c]}$ 的情形（水平集非孤立点上可导必导数为零），再由单调类定理与简单函数逼近推至有界 Borel 函数。对 Borel 零测集 $N$，$\ind_N(\varphi)\varphi'$ 在每个子区间上积分皆为零，求导即知几乎处处为零，故可用 $f$ 的 Borel 代表元。当 $\varphi$ 单调不减时 $\varphi'\ge0\ \aeq$，对 $f^\pm$ 截断并用单调收敛定理即可去掉有界性。
+\end{supplement}
+
+\textbf{卷积求导。}设 $f\in L^1(\R^n)$，$g\in C_c^k(\R^n)$（紧支集、$k$ 阶连续可微）。取 $|g|\le M$，卷积处处绝对收敛；换元 $y=x-t$ 后由 $L^1$ 平移连续性得
+\[
+ \sup_{x\in\R^n}|(f*g)(x+h)-(f*g)(x)|
+ \le M\int_{\R^n}|f(y+h)-f(y)|\,dy\longrightarrow0\qquad(h\to0),
+\]
+即 $f*g$ 一致连续。当 $k\ge1$ 时改写 $(f*g)(x)=\int_{\R^n}f(y)g(x-y)\,dy$，因 $\partial_i g\in C_c(\R^n)$ 可取公共界 $M$ 使 $|f(y)\partial_i g(x-y)|\le M|f(y)|$，由含参积分求导得 $\partial_i(f*g)=f*(\partial_i g)$，再回用 $k=0$ 即知各偏导亦一致连续；逐阶归纳得 $f*g\in C^k(\R^n)$。
+
+\begin{courserecap}[球平均就是归一化核的卷积]
+取 $g=\ind_{B_1(0)}$ 并展缩 $g_r(y)=r^{-n}g(y/r)$。换元 $z=x-y$ 将 $B_r(0)$ 映为 $B_r(x)$，故
+\[
+ (f*g_r)(x)=\frac{1}{r^n}\int_{B_r(x)} f(z)\,dz=|B_1|\,A_r f(x).
+\]
+令 $\widetilde g=g/|B_1|$，则 $f*\widetilde g_r=A_r f$ 给出恒同逼近：当 $r\downarrow0$ 时，微分定理给出几乎处处收敛，平移连续性给出 $L^1$ 收敛。若改用非负、积分为 $1$ 的光滑紧支核，还能兼得光滑性。
+\end{courserecap}
+\par\endgroup

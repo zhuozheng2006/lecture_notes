@@ -1,0 +1,739 @@
+\chapter{两球相交估函数增量\quad 两度平均辨局部振荡}
+\ifreviewonly\else
+
+\begin{coursemotivation}
+上一回用伸缩算出，当 $p>n$ 时，两点之间的距离应以 $1-n/p$ 次幂出现在估计中。要把这个猜测变成定理，最直接的想法是沿连接两点的线段积分。可是，沿途累积的导数能有多大？在一维，线段本身就是一段区间，Hölder 不等式立即就能给出答案。可到了高维，已知的是整个空间上的体积分，而连接两点的线段在 $\R^n$ 里的体积为零。为了把四面八方的梯度信息都调动起来，可以固定一个端点，让另一个端点遍历整个球：每条射线上依然只用一维微积分基本定理，多出来的那次球内平均则把各条射线上的信息汇成了体积分。
+\end{coursemotivation}
+
+\section{从一条线段到一个球}
+
+\begin{courseboard}
+\begin{theorem}[Morrey 不等式]\label{thm:morrey18}
+设 $n<p<\infty$，$\gamma=1-n/p$。每个 $u\in W^{1,p}(\R^n)$ 都有唯一的连续代表，仍记为 $u$，且满足
+\[
+ [u]_\gamma:=\sup_{x\ne y}\frac{|u(x)-u(y)|}{|x-y|^\gamma}
+ \le C_{n,p}\|\nabla u\|_p,\qquad
+ \|u\|_\infty+[u]_\gamma\le C_{n,p}\|u\|_{W^{1,p}} .
+\]
+因此 $W^{1,p}(\R^n)\hookrightarrow C^{0,\gamma}(\R^n)$。第一个估计控制两点之差的连续模，第二个则同时控制函数本身的上确界。若 $p=\infty$，形式上 $\gamma=1$，对应全局 Lipschitz 连续性；这一结论同样成立，但因稠密性失效而须单独处理逼近过程。
+\end{theorem}
+\end{courseboard}
+
+\subsection{一维中半范数估计的常数可以取一}
+
+为使沿线积分有意义，先取光滑紧支函数 $u\in C_c^\infty(\R^n)$，把核心估计建立起来，随后再借稠密性回到弱导数。在实轴上任取 $x<y$，沿线段参数化有
+\[
+ u(y)-u(x)=\int_0^1 u'\bigl(x+t(y-x)\bigr)(y-x)\,dt .
+\]
+作简单换元 $z=x+t(y-x)$，则 $dz=(y-x)\,dt$，积分区间恰好还原为 $[x,y]$。记 $p'=p/(p-1)$，将 $|u'|$ 与常函数 $1$ 配对应用 Hölder 不等式，立得
+\[
+ |u(y)-u(x)|\le\int_x^y|u'(z)|\,dz
+ \le\|u'\|_{L^p(x,y)}\|1\|_{L^{p'}(x,y)}
+ \le\|u'\|_p\,|y-x|^{1-1/p}.
+\]
+交换 $x,y$ 即去掉次序限制，从而直接得到半范数估计 $[u]_{1-1/p}\le\|u'\|_p$，这里的常数可以取成 $1$。若要顺便控制上确界 $|u(x)|$，只需在长度为 $1$ 的区间 $[x,x+1]$ 上对 $|u(x)|\le |u(z)|+|u(x)-u(z)|$ 取平均：前一项由 Hölder 不等式不超过 $\|u\|_p$，后一项不超过 $\|u'\|_p$，合并便得 $|u(x)|\le\|u\|_p+\|u'\|_p$。
+
+这里能直接用全局范数控制右端，靠的是线段上的积分本来就是一维 Lebesgue 积分，扩大积分区间便可估计。一旦进入高维 $n\ge2$，两点之间有无穷多条路径，最简明的仍是直线段：
+\[
+ u(y)-u(x)=\int_0^1\nabla u\bigl(x+t(y-x)\bigr)\cdot(y-x)\,dt .
+\]
+然而，若直接对 $t$ 用 Hölder 不等式，右端会留下一条线段上的梯度积分。线段的 $n$ 维体积为零，不能再靠扩大积分域将它放进 $\|\nabla u\|_p$。这里的困难很具体，即使两端点的函数值很接近，沿途的梯度绝对值也可能积得很大。
+
+\begin{supplement}[为什么不能把线段上的梯度积分直接换成体积分]
+设 $n\ge2$，写 $x=(s,z)\in\R\times\R^{n-1}$。取光滑紧支函数 $\eta,\psi$，使 $\eta$ 在 $[0,1]$ 上恒为 $1$，$\psi$ 在原点附近恒为 $1$。对正整数 $N$ 令
+\[
+ u_N(s,z)=N^{-1}\eta(s)\sin(2\pi Ns)\,\psi(Nz).
+\]
+沿 $z=0$ 的单位线段，两端点的函数值都为零，但
+$\int_0^1|\partial_su_N(s,0)|\,ds=4$。另一方面，求一次导数至多带来一个因子 $N$，恰被振幅 $N^{-1}$ 抵消。由于支撑的体积为 $O(N^{1-n})$，任意有限 $p\ge1$ 都有 $\|\nabla u_N\|_p\to0$。这说明若先在一条固定的线段上取绝对值，便丢掉了振荡产生的抵消，所得上界可能过大。
+\end{supplement}
+
+为此，先只固定观察点 $x$，让另一端 $y$ 遍历球 $B_r(x)$。把每条射线上的估计对 $y$ 取平均，便有机会引入空间体积元。接下来用极坐标把线段参数积掉，看看每个点的梯度在平均中占多大权重。另一种直接换元的做法留到 §13.3.2 讨论。
+
+\subsection{径向积分为什么出现奇异核}
+
+对任意正有限测度可测集 $E$ 与 $f\in L^1(E)$，沿用平均积分记号
+\[
+ f_E=\fint_E f(y)\,dy:=\frac1{|E|}\int_E f(y)\,dy .
+\]
+下面对 $u(x)-u(y)$ \textbf{先取绝对值再取平均}，估计 $\fint_{B_r(x)}|u(x)-u(y)|\,dy$。这样做一举两得：它比 $|u(x)-u_{B_r(x)}|$ 更强（由三角不等式直接控制后者），而且被积函数处处非负，既方便使用 Tonelli 定理交换积分次序，又允许我们在后续步骤中放心放大积分区域。
+
+\begin{courseboard}
+\begin{lemma}[以观察点为球心的平均估计]\label{lem:ray18}
+对 $u\in C^1(\R^n)$、任意 $x\in\R^n$ 与 $r>0$，均有
+\[
+ \fint_{B_r(x)}|u(x)-u(y)|\,dy
+ \le \frac{1}{n\alpha_n}\int_{B_r(x)}
+             \frac{|\nabla u(z)|}{|x-z|^{n-1}}\,dz ,
+\]
+其中 $\alpha_n=|B_1(0)|$。注意这一步尚未使用 Hölder 不等式，也尚未涉及指数 $p$。
+\end{lemma}
+\end{courseboard}
+
+\begin{proof}
+固定单位方向向量 $\omega\in\Sph^{n-1}$，沿射线从球心 $x$ 走向球内任意一点 $y=x+s\omega$（$0<s<r$），用 $\lambda\in[0,s]$ 标记沿途经过的距离。对一元函数 $\lambda\mapsto u(x+\lambda\omega)$ 使用微积分基本定理，并利用 $|\omega|=1$，得到
+\[
+ |u(x+s\omega)-u(x)|
+ =\left|\int_0^s\nabla u(x+\lambda\omega)\cdot\omega\,d\lambda\right|
+ \le\int_0^s|\nabla u(x+\lambda\omega)|\,d\lambda .
+\]
+
+\textbf{多积一次并交换次序。} 将终点 $y=x+s\omega$ 在球 $B_r(x)$ 上平均，以 $x$ 为极心的球坐标体积元为 $dy=s^{n-1}\,ds\,dS_\omega$。暂记 $h_\omega(\lambda):=|\nabla u(x+\lambda\omega)|$。先沿每条射线积分，再由非负函数的 Tonelli 定理交换 $\lambda$ 与 $s$ 的积分次序，得到
+\[
+\begin{aligned}
+ \fint_{B_r(x)}|u(x)-u(y)|\,dy
+ &\le \frac{1}{|B_r|}\int_{\Sph^{n-1}}\int_0^r s^{n-1}
+          \int_0^s h_\omega(\lambda)\,d\lambda\,ds\,dS_\omega\\
+ &=\frac1{|B_r|}\int_{\Sph^{n-1}}\int_0^r h_\omega(\lambda)
+              \left(\int_\lambda^r s^{n-1}\,ds\right)d\lambda\,dS_\omega .
+\end{aligned}
+\]
+为什么内层 $s$ 的下限是 $\lambda$？几何上看，固定沿途一点 $z=x+\lambda\omega$，只有终点比它更远（即 $s\ge\lambda$）的线段才会经过它；在下方的参数三角域中，竖着切是 $0\le\lambda\le s$，横着切便恰好是 $\lambda\le s\le r$。直接算出内层径向积分并用 $|B_r|=\alpha_n r^n$，得到一个与半径无关的上界：
+\[
+ 0\le\frac1{|B_r|}\int_\lambda^r s^{n-1}\,ds
+ =\frac{r^n-\lambda^n}{n\alpha_n r^n}\le\frac1{n\alpha_n}.
+\]
+
+\textbf{还原为体积分。} 令 $z=x+\lambda\omega$。剩余的外层积分微元只是 $d\lambda\,dS_\omega$，而 $n$ 维球坐标体积元应为 $dz=\lambda^{n-1}\,d\lambda\,dS_\omega$。同乘同除 $\lambda^{n-1}=|z-x|^{n-1}$，立即还原出实心球上的体积分：
+\[
+ \int_{\Sph^{n-1}}\int_0^r h_\omega(\lambda)\,d\lambda\,dS_\omega
+ =\int_{\Sph^{n-1}}\int_0^r \frac{h_\omega(\lambda)}{\lambda^{n-1}}\,\lambda^{n-1}\,d\lambda\,dS_\omega
+ =\int_{B_r(x)}\frac{|\nabla u(z)|}{|x-z|^{n-1}}\,dz .
+\]
+乘以常数 $\frac1{n\alpha_n}$ 即得所证。从几何直觉上看，从 $x$ 发出的射线束向外散开，在半径 $\lambda$ 的球面上按面积 $\propto\lambda^{n-1}$ 稀释；因此越靠近 $x$ 的点 $z$ 被射线穿过的密度越高，在积分中自然带着越大的奇异权 $|x-z|^{1-n}$。
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\small]
+ \coordinate (X) at (0,0);
+ \coordinate (Z) at (0.88,0.66);
+ \coordinate (Y) at (1.28,.96);
+ \fill[CourseResult!5] (X) circle (2.1);
+ \draw[CourseResult,thick] (X) circle (2.1);
+ \draw[CourseResult!45] (X) circle (1.6);
+ \draw[dashed,CourseRecall!75] (X) circle (1.1);
+ \node[CourseResult] at (-1.32,1.28) {$r$};
+ \draw[->,thick,CourseDefinition] (X)--(2.12,1.59) node[right] {$\omega$};
+ \fill (X) circle (1.6pt) node[below left] {$x$};
+ \fill (Z) circle (1.6pt) node[above left] {$z$};
+ \fill (Y) circle (1.6pt) node[above left] {$y$};
+ \draw[densely dotted] (0,0)--(0,-.85) (1.1,0)--(1.1,-.25) (1.6,0)--(1.6,-.85);
+ \draw[<->,CourseRecall] (0,-.23)--(1.1,-.23) node[midway,below] {$\lambda$};
+ \draw[<->,CourseResult] (0,-.85)--(1.6,-.85) node[midway,below,fill=white,inner sep=1pt] {$s_0$};
+ \begin{scope}[xshift=6.2cm,yshift=-1.55cm]
+   \fill[CourseRecall!11] (0,0)--(3.1,0)--(3.1,3.1)--cycle;
+   \draw[->] (-.18,0)--(3.68,0) node[right] {$s$};
+   \draw[->] (0,-.18)--(0,3.65) node[above] {$\lambda$};
+   \draw[thick,CourseRecall] (0,0)--(3.1,3.1) node[midway,sloped,above] {$\lambda=s$}--(3.1,0);
+   \draw[very thick,CourseDefinition] (2.35,0)--(2.35,2.35);
+   \draw[very thick,CourseResult,densely dashed] (1.625,1.625)--(3.1,1.625);
+   \node[CourseResult,anchor=east] at (.05,1.625) {$\lambda_0$};
+   \draw[densely dotted,CourseResult] (0,1.625)--(1.625,1.625);
+   \node at (2.35,-.28) {$s_0$};
+   \node at (3.1,-.28) {$r$};
+   \node[anchor=west,CourseResult] at (3.32,1.95) {$\lambda_0\le s\le r$};
+   \node[anchor=west,CourseDefinition] at (3.32,.83) {$0\le\lambda\le s_0$};
+ \end{scope}
+\end{tikzpicture}
+
+{\small 竖线固定终点距离 $s_0$，横虚线固定途中一点的距离 $\lambda_0$。}
+\end{center}
+
+\begin{coursemotivation}
+\textbf{也可以不换序，直接放大内层球。}
+对每个固定的终点半径 $s\in(0,r)$，外层已经挂着权重 $s^{n-1}$，切忌把它当成内层所需的 $\lambda^{n-1}$。同时要看清球心：$\omega$ 落在以原点为心的单位球面 $\partial B_1(0)$ 上，而 $z=x+\lambda\omega$ 落在以 $x$ 为心、半径为 $\lambda$ 的球面 $\partial B_\lambda(x)$ 上，面积元关系是 $dS_z=\lambda^{n-1}\,dS_\omega$，故
+\[
+ \int_{\partial B_1(0)} h_\omega(\lambda)\,dS_\omega
+ =\lambda^{1-n}\int_{\partial B_\lambda(x)}|\nabla u(z)|\,dS_z .
+\]
+把这些球壳从 $\lambda=0$ 积到 $\lambda=s$（等价于在内层同乘同除 $\lambda^{n-1}$），便直接还原为小球 $B_s(x)$ 上的体积分：
+\[
+ \int_{\Sph^{n-1}}\int_0^s
+ \frac{h_\omega(\lambda)}{\lambda^{n-1}}\,\lambda^{n-1}\,d\lambda\,dS_\omega
+ =\int_{B_s(x)}\frac{|\nabla u(z)|}{|x-z|^{n-1}}\,dz .
+\]
+将非负积分域 $B_s(x)$ 放宽至 $B_r(x)$ 后，右端便与 $s$ 无关；再乘以外层剩余的 $\int_0^r s^{n-1}\,ds=r^n/n$ 并除以球体积 $|B_r|=\alpha_n r^n$，同样得到系数 $\frac1{n\alpha_n}$。两种写法的细微差别仅在于：交换次序保留了精确因子 $r^n-\lambda^n$，而提前放大内球则一步以 $r^n$ 控制它。
+\end{coursemotivation}
+
+\section{Morrey 估计的两部分}
+
+引理 \ref{lem:ray18} 把“点值与球内各点之差的平均”转化为了 $|\nabla u|$ 乘以奇异核 $|x-z|^{1-n}$ 的体积分。为了单独估计梯度的贡献，我们希望对这个乘积用 Hölder 不等式，因而要先检查核的可积性。选取固定半径可以估计上确界 $\|u\|_\infty$，让半径随两点距离变化则能进一步得到 Hölder 半范数 $[u]_\gamma$ 的估计。
+
+\subsection{单位球控制上确界}
+
+现设 $n\ge2$ 且 $n<p<\infty$（$n=1$ 已在 §13.1.1 直接证完），仍先设 $u\in C_c^\infty(\R^n)$。对任意 $x\in\R^n$，因为常数 $u(x)$ 在单位球 $B:=B_1(x)$ 上的平均仍是它自身，插入 $u(y)$ 并用三角不等式，立得
+\[
+ |u(x)|\le
+ \underbrace{\fint_B |u(x)-u(y)|\,dy}_{I}
+ +\underbrace{\fint_B |u(y)|\,dy}_{II}.
+\]
+对第二项用 Hölder 不等式（配常函数 $1$），有 $II\le |B|^{-1}|B|^{1/p'}\|u\|_{L^p(B)}=|B|^{-1/p}\|u\|_{L^p(B)}\le\alpha_n^{-1/p}\|u\|_p$。对第一项先套用引理 \ref{lem:ray18}，随后才用 Hölder 不等式把梯度分离出来：
+\[
+ I\le \frac{1}{n\alpha_n}\|\nabla u\|_{L^p(B)}
+  \left(\int_{B_1(x)}|x-z|^{-(n-1)p'}\,dz\right)^{1/p'} .
+\]
+将球心平移回原点并换入球坐标，括号里的奇异核积分正是
+\[
+ \int_{B_1(0)}|w|^{-(n-1)p'}\,dw
+ =\sigma_{n-1}\int_0^1\rho^{-(n-1)p'}\rho^{n-1}\,d\rho
+ =\sigma_{n-1}\int_0^1\rho^{n-1-(n-1)p'}\,d\rho .
+\]
+被积函数唯一的奇点在原点 $\rho=0$，其可积充要条件为指数严格大于 $-1$，即
+\[
+ n-(n-1)p'>0
+ \quad\Longleftrightarrow\quad
+ \frac1{p'}>\frac{n-1}{n}
+ \quad\Longleftrightarrow\quad
+ 1-\frac1p>1-\frac1n
+ \quad\Longleftrightarrow\quad p>n .
+\]
+由于平移消去了球心 $x$，右端常数仅依赖 $n$ 与 $p$，对一切 $x\in\R^n$ 统一成立，从而 $\|u\|_\infty\le C_{n,p}(\|\nabla u\|_p+\|u\|_p)$。这里选单位半径 $r=1$ 仅仅为了方便，任何固定的正半径都行。若把 $p$ 降到临界值 $p=n$，上述径向积分恰化为对数发散的 $\int_0^1 d\rho/\rho$；不过此时我们只知道这条证明路走不通，要真正否定 $W^{1,n}$ 的有界性，还须等到 §13.3 给出显式反例。
+
+\subsection{两个点为什么要共用一块平均区域}
+
+接下来估计任意不同两点 $x,y\in\R^n$ 的差 $|u(x)-u(y)|$，令 $r:=|x-y|>0$。自然会想到用引理 \ref{lem:ray18} 分别控制 $u(x)$ 偏离 $u_{B_r(x)}$ 的程度以及 $u(y)$ 偏离 $u_{B_r(y)}$ 的程度；可是如果各自在自己的球上取平均，三角不等式之后仍会多出一项 $|u_{B_r(x)}-u_{B_r(y)}|$，而引理并未直接估计这两个均值之差。
+
+要消去这一项，可以让两点共用一个参照值 $u(z)$。将 $u(x)-u(y)$ 拆成 $(u(x)-u(z))+(u(z)-u(y))$，然后让 $z$ 在两球的公共交集 $E:=B_r(x)\cap B_r(y)$ 上取平均。这时只出现了以 $x$ 和 $y$ 为端点的两类差。由于 $E$ 同时包含于 $B_r(x)$ 与 $B_r(y)$，把两项的积分域分别扩大到各自的整球后，观察点恰好都在球心，便可调用引理 \ref{lem:ray18}。
+
+\begin{center}
+\begin{tikzpicture}[font=\small,>=Stealth,scale=1.03]
+ \begin{scope}
+  \clip (-1,0) circle(2);
+  \fill[CourseResult!19] (1,0) circle(2);
+ \end{scope}
+ \draw[thick,CourseResult] (-1,0) circle(2) (1,0) circle(2);
+ \draw[dashed,CourseDefinition,thick] (0,0) circle(1);
+ \draw[CourseRecall] (-1,0)--(0.15,.58)--(1,0);
+ \draw[black!60] (-1,0)--(1,0);
+ \fill (-1,0) circle(1.6pt) node[below left] {$x$}
+       (1,0) circle(1.6pt) node[below right] {$y$}
+       (0,0) circle(1.3pt) node[below] {$m$}
+       (0.15,.58) circle(1.6pt) node[above=1pt] {$z$};
+ \node at (-2.12,.8) {$B_r(x)$};
+ \node at (2.12,.8) {$B_r(y)$};
+ \node[CourseResult] at (0,-1.29) {$E$};
+ \draw[densely dotted] (-1,0)--(-1,-2.18) (1,0)--(1,-2.18);
+ \draw[<->] (-1,-2.15)--(1,-2.15) node[midway,fill=white] {$r$};
+ \node[anchor=west,align=left,text width=5.35cm] at (3.45,0)
+ {取中点 $m=(x+y)/2$。若 $|z-m|<r/2$，由三角不等式便有 $|z-x|<r$ 与 $|z-y|<r$。因此阴影交集 $E$ 至少完整装得下虚线球 $B_{r/2}(m)$。};
+\end{tikzpicture}
+\end{center}
+
+放大非负积分域时必须计入分母的体积比。由图中包含关系 $B_{r/2}(m)\subset E$，立得 $|E|\ge |B_{r/2}(m)|=2^{-n}|B_r(x)|$，即 $|B_r(a)|/|E|\le 2^n$（$a\in\{x,y\}$），这一比值只依赖维数而与 $x,y,r$ 无关。因此
+\[
+ \begin{aligned}
+ |u(x)-u(y)|
+ &\le\fint_E |u(x)-u(z)|\,dz+\fint_E |u(y)-u(z)|\,dz\\
+ &\le 2^n\sum_{a\in\{x,y\}}\fint_{B_r(a)}|u(a)-u(z)|\,dz .
+ \end{aligned}
+\]
+现在对 $a=x,y$ 两项分别重复上一小节的核估计，只是这一次要显式保留半径 $r$ 的幂次：
+\[
+ \begin{aligned}
+ \left(\int_{B_r(a)}|a-z|^{-(n-1)p'}\,dz\right)^{1/p'}
+ &=\left(\sigma_{n-1}\int_0^r \rho^{n-1-(n-1)p'}\,d\rho\right)^{1/p'}\\
+ &=\left(\frac{\sigma_{n-1}}{n-(n-1)p'}\right)^{1/p'} r^{\,n/p'-(n-1)}\\
+ &=C_{n,p}\,r^{\,n(1-1/p)-(n-1)}
+  =C_{n,p}\,r^{1-n/p}.
+ \end{aligned}
+\]
+由此可见，核的 $L^{p'}$ 范数随半径变化的指数正是 $\gamma=1-n/p$。把这一估计分别代入两项，得到
+\[
+ |u(x)-u(y)|\le C_{n,p}\|\nabla u\|_p\,|x-y|^{1-n/p}.
+\]
+回望这两小节：同一个奇异核 $|x-z|^{1-n}$，在固定半径的单位球上给出上确界控制，当两个球的半径都取为 $r=|x-y|$ 时，则给出精确的 Hölder 连续模。
+
+\Needspace{6\baselineskip}
+\begin{classroomqa}[弱导数只在几乎处处有意义，怎样得到对每一对点的结论？]
+任给 $u\in W^{1,p}(\R^n)$（$n<p<\infty$），由 §12.3.1 的稠密性取 $u_j\in C_c^\infty(\R^n)$ 在 $W^{1,p}(\R^n)$ 中强收敛到 $u$。将刚刚对光滑紧支函数证得的上确界估计用于差 $u_i-u_j$，便知 $(u_j)$ 在 $\R^n$ 上一致 Cauchy，因而一致收敛到某个有界连续函数 $\widetilde u$。在每个有界球 $B$ 上，$u_j$ 同时按一致范数趋于 $\widetilde u$、按 $L^p(B)$ 范数趋于 $u$，故 $\widetilde u=u$ 在每个球上几乎处处成立。取可数个球 $B_k(0)$（$k\in\Z_+$）覆盖全空间，例外集之并仍为零测集。随后固定任意 $x,y\in\R^n$，在 $|u_j(x)-u_j(y)|\le C_{n,p}\|\nabla u_j\|_p|x-y|^\gamma$ 与 $\|u_j\|_\infty\le C_{n,p}\|u_j\|_{W^{1,p}}$ 中令 $j\to\infty$，便对\emph{每一对点}都恢复了相同的估计。至于唯一性，若有两个连续代表在某一点取值不同，由连续性它们必在该点的一个开球（正测度集）上处处不同，与几乎处处相等矛盾。
+\end{classroomqa}
+
+\Needspace{9\baselineskip}
+\subsection{无穷指数与 Lipschitz 代表}
+
+\begin{supplement}[在 Lebesgue 点上取极限]
+设 $u\in W^{1,\infty}(\R^n)$，记 $M:=\|\,|\nabla u|\,\|_\infty$（先取梯度的欧氏长度，再取本质上确界）。我们来证明 $u$ 存在唯一的有界连续代表 $\widetilde u$，满足下列全局 Lipschitz 估计与上确界估计：
+\[
+ |\widetilde u(x)-\widetilde u(y)|\le M|x-y|,\qquad
+ \|\widetilde u\|_\infty\le\|u\|_\infty .
+\]
+第十二回已经看到，光滑函数在 $W^{1,\infty}$ 中通常不稠密，因此无法像有限 $p$ 那样对逼近列之差套用范数收敛。
+
+换一条不依赖导数强收敛的路：取非负、紧支于单位球 $B_1(0)$ 且积分为一的光滑磨光核 $\rho$，令 $u_\varepsilon:=\rho_\varepsilon*u$。对固定的 $x$，将 $\varphi(y)=\rho_\varepsilon(x-y)\in C_c^\infty(\R^n)$ 代入弱导数定义，可知 $\nabla u_\varepsilon=\rho_\varepsilon*\nabla u$；再由 $\rho_\varepsilon\ge0$ 与 $\int\rho_\varepsilon=1$，对任意单位向量 $e$ 估计 $\nabla u_\varepsilon\cdot e$ 并取上确界，即得对一切 $\varepsilon>0$ 一致的界：
+\[
+ |u_\varepsilon(x)|\le\|u\|_\infty,\qquad
+ |\nabla u_\varepsilon(x)|\le(\rho_\varepsilon*|\nabla u|)(x)\le M .
+\]
+沿连接 $x,y$ 的线段积分，立刻有 $|u_\varepsilon(x)-u_\varepsilon(y)|\le M|x-y|$。关键之处在于，这条 Lipschitz 常数 $M$ 完全不依赖 $\varepsilon$。
+
+记 $E$ 为 $u$ 的 Lebesgue 点集，即满足 $\lim_{r\downarrow0}\fint_{B_r(x)}|u(z)-u(x)|\,dz=0$ 的全体点 $x\in\R^n$。因为 $\int\rho_\varepsilon=1$ 且 $\supp\rho\subset B_1(0)$，对每个 $x\in E$ 都有
+\[
+ |u_\varepsilon(x)-u(x)|
+ \le\int_{B_\varepsilon(x)}\rho_\varepsilon(x-z)|u(z)-u(x)|\,dz
+ \le \alpha_n\|\rho\|_\infty\fint_{B_\varepsilon(x)} |u(z)-u(x)|\,dz\longrightarrow0 .
+\]
+由 Lebesgue 微分定理，$E$ 在 $\R^n$ 中占满测度，因而稠密于 $\R^n$。对 $E$ 中任意两点 $x,y$，令 $\varepsilon\downarrow0$ 即得 $|u(x)-u(y)|\le M|x-y|$ 及 $|u(x)|\le\|u\|_\infty$。于是对任意 $x\in\R^n$，任取 $E$ 中点列 $x_j\to x$，上式说明 $(u(x_j))$ 必为 Cauchy 列且极限与点列选取无关；以此极限定义 $\widetilde u(x)$，它与 $u$ 在满测集 $E$ 上重合，且上确界与 Lipschitz 估计全部延拓到全空间，连续代表随之唯一确定。
+
+如果不愿借用 Lebesgue 微分定理，也可以在每个闭球 $\overline{B_k(0)}$ 上对一致有界且等度连续的序列 $(u_{1/j})$ 应用 Arzelà--Ascoli 定理，经对角线法抽出在全空间局部一致收敛的子列；结合磨光在局部 $L^1$ 中的收敛性，同样认出极限函数是 $u$ 的唯一 Lipschitz 代表。两条路径的共同基石，都是非负磨光核完整保住了梯度的统一上界。
+\end{supplement}
+
+\section{临界指数与有界平均振荡}
+
+\subsection{两次平均各做什么}
+
+现在考虑临界指数 $p=n$，并设 $n\ge2$。固定观察点 $x$ 后，核 $|x-z|^{1-n}$ 的共轭 $n/(n-1)$ 次幂在 $z=x$ 附近不可积。上一节估计点值的办法到这里行不通了。
+
+不过，核本身仍然局部可积。若让观察点 $x$ 也在同一个球 $B$ 上取平均，先对 $x$ 积掉奇异核，再估计梯度，就可以避开那个发散的幂次。这样得到的量描述函数在球内偏离均值的程度。为了比较不同大小、不同位置的球，我们希望这一偏差有统一的上界。
+
+\begin{courseconcept}
+\begin{definition}[有界平均振荡]
+对于局部可积函数 $f\in L^1_{\mathrm{loc}}(\R^n)$，令
+\[
+ [f]_{\mathrm{BMO}}
+ :=\sup_{a\in\R^n,\,r>0}
+   \fint_{B_r(a)}|f(x)-f_{B_r(a)}|\,dx .
+\]
+当此量有限时，称 $f$ 具有\textbf{有界平均振荡}（bounded mean oscillation），记作 $f\in\mathrm{BMO}(\R^n)$。
+\end{definition}
+\end{courseconcept}
+
+这两次平均的作用不同。第一次给每个球选出参照值 $f_B$，第二次衡量球内各点偏离它的平均幅度。若漏掉绝对值，正负偏差会完全抵消，$\fint_B(f-f_B)=0$ 对一切局部可积函数都成立。若改用偏差的本质上确界，则即使只有球心附近的一小块区域出现无界尖峰，估计也会失效。取平均后再对所有球取上确界，既可以容许某些无界奇点，又要求从每个位置、每个尺度看去，平均偏差都受同一个常数控制。
+
+由于球均值关于 $f$ 线性，绝对齐次性与三角不等式都直接从积分传到上确界。但给 $f$ 加上任意常数都不改变 $[f]_{\mathrm{BMO}}$，因此它只是一个\textbf{半范数}（文献中虽偶见双竖线记号，实际意义仍是半范数）。反过来，若 $[f]_{\mathrm{BMO}}=0$，则对每个整数 $j\ge1$，$f$ 在球 $B_j(0)$ 上几乎处处等于常数 $f_{B_j(0)}$；因为这族球相互嵌套，相邻球的常数必彼此相等，故 $f$ 在全空间几乎处处为常数。只有在模去常函数之后，$[f]_{\mathrm{BMO}}$ 才成为真正的范数。
+
+\begin{courseboard}
+\begin{theorem}[一阶临界嵌入]\label{thm:bmo18}
+若 $f\in W^{1,n}(\R^n)$，则
+\[
+ [f]_{\mathrm{BMO}}\le C_n\|\nabla f\|_{L^n(\R^n)}
+              \le C_n\|f\|_{W^{1,n}(\R^n)}.
+\]
+特别地，在二维平面上我们有临界嵌入 $H^1(\R^2)=W^{1,2}(\R^2)\hookrightarrow\mathrm{BMO}(\R^2)$。
+\end{theorem}
+\end{courseboard}
+
+\Needspace{12\baselineskip}
+\subsection{球上的 Poincaré 不等式}
+
+\begin{coursemotivation}
+在第十二回求解 Dirichlet 问题时，我们靠零边界条件排除了非零常函数，才用 $\|\nabla u\|_2$ 控制了 $\|u\|_2$。现在任取一个球 $B$，函数在球面上并无任何边值约束；要想用球内梯度控制函数，自然先要减去一个常数。选取球均值 $f_B$ 的妙处在于，$f(x)-f_B$ 可以立刻改写为 $f(x)-f(y)$ 关于 $y\in B$ 的平均，从而直接接上 §13.1 的射线技巧。
+\end{coursemotivation}
+
+\begin{courseboard}
+\begin{lemma}[球上减均值的 Poincaré 不等式]\label{lem:poinball18}
+设 $B=B_r(a)$，$1\le q\le\infty$，$f\in W^{1,q}(B)$。则存在仅依赖维数 $n$ 的常数 $C_n$，使
+\[
+ \|f-f_B\|_{L^q(B)}\le C_n r\,\|\nabla f\|_{L^q(B)} .
+\]
+同一个常数 $C_n$ 对所有球 $B_r(a)$ 与所有指数 $q\in[1,\infty]$ 统一成立；而要证明临界嵌入定理 \ref{thm:bmo18}，只需 $q=1$ 的情形便已足够。
+\end{lemma}
+\end{courseboard}
+
+我们先证最简洁也最核心的 $q=1$ 情形，并先在单位球 $B=B_1(0)$ 上取光滑函数 $f\in C^\infty(\overline B)$。把 $f(x)$ 写成它在 $B$ 上的常数平均，对每个 $x\in B$ 都有
+\[
+ |f(x)-f_B|=\left|\fint_B\bigl(f(x)-f(y)\bigr)\,dy\right|\le\fint_B|f(x)-f(y)|\,dy .
+\]
+右端看上去与引理 \ref{lem:ray18} 的左端极为相似，但有一处关键差异不能大意：这里的积分球固定为 $B=B_1(0)$，观察点 $x$ 却在球内任意游走，未必位于球心！倘若草率地把 $B$ 放进以 $x$ 为心的外接球 $B_2(x)$ 再套用引理 \ref{lem:ray18}，右端就会牵扯到球 $B$ 外部的梯度，而我们手头只有球内的导数信息。
+
+\textbf{从偏离球心的点向外看。}
+其实只需稍作调整就能完全留在球内：对任意 $x\in B$ 与单位方向 $\omega\in\Sph^{n-1}$，记从 $x$ 沿 $\omega$ 方向走到球面 $\partial B$ 的射线长度为 $\ell_x(\omega)$。由于球是凸集，射线在到达边界之前始终停留在 $B$ 内部，且球的直径限制直接给出 $\ell_x(\omega)\le2$。把引理 \ref{lem:ray18} 证明中的固定上限 $r$ 替换成 $\ell_x(\omega)$，交换积分次序便得
+\[
+\begin{aligned}
+ \fint_B|f(x)-f(y)|\,dy
+ &\le\frac1{|B|}\int_{\Sph^{n-1}}\!\int_0^{\ell_x(\omega)}
+       |\nabla f(x+t\omega)|\left(\int_t^{\ell_x(\omega)} s^{n-1}\,ds\right)dt\,dS_\omega\\
+ &\le\frac{2^n}{n|B|}\int_B\frac{|\nabla f(z)|}{|x-z|^{n-1}}\,dz .
+\end{aligned}
+\]
+这里用到的只有 $\ell_x(\omega)\le2$，并不要求射线长度有统一的正下界。因此，即使 $x$ 任意靠近球面 $\partial B$，同一个估计仍然适用。
+
+除了上面的极坐标写法，也可以回到 §13.1.1 提到的高维线段参数式，直接对终点变量作空间换元，同样能推导出这条非球心的核估计。
+
+\Needspace{12\baselineskip}
+\begin{classroomqa}[沿线段直接换元，究竟要换掉哪个变量？]
+保留线段参数 $t$，固定 $x$，对每个 $0<t\le1$ 换掉 $n$ 维空间变量 $y$。从有符号的线段公式
+\[
+ f(y)-f(x)=\int_0^1\nabla f\bigl(x+t(y-x)\bigr)\cdot(y-x)\,dt
+\]
+可以看出，最自然的代换是令 $z=x+t(y-x)$，把梯度的自变量整体换成 $z$。解出原变量，立得
+\[
+ y=x+\frac{z-x}{t},\qquad dy=t^{-n}\,dz,\qquad |y-x|=\frac{|z-x|}{t}.
+\]
+除了雅可比行列式贡献的 $t^{-n}$，位移长度 $|y-x|$ 还额外贡献了一个 $t^{-1}$，合起来出现 $t^{-n-1}$。能否顺利把这组负幂积掉，完全取决于换元后 $z$ 的实际积分区域；倘若只去换一维参数 $t$，新变量仍被困在一条线段上，根本得不到空间体积元。
+\end{classroomqa}
+
+\begin{center}
+\begin{tikzpicture}[font=\small,>=Stealth]
+ \coordinate (O) at (0,0);
+ \coordinate (X) at (-1.3,-.5);
+ \coordinate (Y) at (1.1734,.9608);
+ \coordinate (Z) at (-.0633,.2304);
+ \coordinate (D) at (1.68,1.26);
+ \draw[CourseResult,thick,fill=CourseResult!3] (O) circle(2.1);
+ \draw[CourseRecall,thick,fill=CourseRecall!12] (-.65,-.25) circle(1.05);
+ \draw[CourseDefinition,thick,->] (X)--(D);
+ \draw[dashed,black!60] (X)--(O);
+ \fill (X) circle(1.4pt) node[above=2pt] {$x$}
+       (O) circle(1.2pt) node[below right] {$a$}
+       (Y) circle(1.4pt) node[above left] {$y$}
+       (Z) circle(1.4pt) node[above left] {$z$};
+ \node[CourseRecall] at (-.55,-.85) {$E_{1/2}$};
+ \node[CourseResult] at (0,1.6) {$B$};
+ \node[text width=7.85cm,align=left,anchor=west] at (2.65,0)
+ {大球为 $B=B_r(a)$。以 $x$ 为位似中心把 $B$ 缩至一半，得到阴影小球 $E_{1/2}=x+\tfrac12(B-x)$。\\[4pt]
+ 图中 $z$ 是 $x,y$ 的中点。若固定 $z$ 而让 $t$ 减小，所需终点 $y=x+(z-x)/t$ 便会沿箭头方向外移，最终离开大球。这正是 $t$ 的积分下限不能取到零的几何原因。};
+\end{tikzpicture}
+\end{center}
+
+\begin{supplement}[观察点偏离球心时的核估计]
+上述换元可以直接在任意球 $B=B_r(a)$ 上一步完成。固定 $x\in B$，对 $0<t\le1$ 记位似像 $E_t:=x+t(B-x)$（缩放比例为 $t$，故 $E_t$ 是半径为 $tr$ 的小球）。由球的凸性可知 $E_t\subset B$；更重要的是，只要 $z\in E_t$，就有对应的 $y\in B$ 使 $|z-x|=t|y-x|\le 2rt$。因此对固定的 $z\in B\setminus\{x\}$，所有满足 $z\in E_t$ 的参数 $t$ 必落在区间 $[|z-x|/(2r),\,1]$ 之内。先取绝对值，再对 $y$ 换元并以 Tonelli 定理交换次序，得到
+\[
+ \begin{aligned}
+ \fint_B|f(x)-f(y)|\,dy
+ &\le\frac1{|B|}\int_0^1\int_{E_t}
+     |\nabla f(z)|\,|z-x|\,t^{-n-1}\,dz\,dt\\
+ &\le\frac1{|B|}\int_B|\nabla f(z)|\,|z-x|
+       \left(\int_{|z-x|/(2r)}^1 t^{-n-1}\,dt\right)dz\\
+ &\le\frac{2^n}{n\alpha_n}\int_B
+             \frac{|\nabla f(z)|}{|z-x|^{n-1}}\,dz .
+ \end{aligned}
+\]
+最后一步利用了 $\int_b^1 t^{-n-1}\,dt=(b^{-n}-1)/n\le b^{-n}/n$，半径的 $r^n$ 与 $|B|=\alpha_n r^n$ 中的 $r^n$ 正好抵消，零测单点 $z=x$ 则不影响积分。反过来看，如果过早把 $E_t$ 粗略放大到整个 $B$，就会丢失正下限 $|z-x|/(2r)$，留下发散积分 $\int_0^1 t^{-n-1}\,dt$。
+\end{supplement}
+
+\textbf{在单位球上换序。}
+拿到逐点核估计之后，现在让观察点 $x$ 也在单位球 $B=B_1(0)$ 上积分，由 Tonelli 定理交换 $x$ 与 $z$ 的次序：
+\[
+ \int_B|f(x)-f_B|\,dx
+ \le \frac{2^n}{n\alpha_n}\int_B|\nabla f(z)|
+           \left(\int_B |x-z|^{1-n}\,dx\right)dz .
+\]
+这一次终于可以放心放大积分域，因为内层只剩显式的奇异核，不再涉及任何球外导数！固定 $z\in B$，单位球内任意两点距离不超过 $2$，故 $B\subset B_2(z)$，于是
+\[
+ \int_B |x-z|^{1-n}\,dx
+ \le \int_{B_2(z)} |x-z|^{1-n}\,dx
+ =\sigma_{n-1}\int_0^2 \rho^{1-n}\rho^{n-1}\,d\rho=2\sigma_{n-1}.
+\]
+这个上界与 $z$ 无关，径向权 $\rho^{n-1}$ 与奇异核 $\rho^{1-n}$ 恰好完全抵消。对照 Morrey 估计就能看清两者的分野：这里只对核本身作一次幂积分，没有把它升到临界的 $n/(n-1)$ 次幂，所以可以直接得到 $\|f-f_B\|_{L^1(B)}\le 2^{n+1}\|\nabla f\|_{L^1(B)}$。
+
+\textbf{从单位球回到一般球与弱导数。}
+对于一般球 $B=B_r(a)$，在单位球 $B_1=B_1(0)$ 上引入缩放函数 $g(z):=f(a+rz)$。作变量代换 $y=a+rz$（体积元 $dy=r^n\,dz$），均值保持不变，而求导多出一个半径因子 $\nabla g(z)=r\,\nabla f(a+rz)$，于是
+\[
+ g_{B_1}=f_B,\qquad
+ \|g-g_{B_1}\|_{L^1(B_1)}=r^{-n}\|f-f_B\|_{L^1(B)},\qquad
+ \|\nabla g\|_{L^1(B_1)}=r^{1-n}\|\nabla f\|_{L^1(B)} .
+\]
+代回单位球估计，两端的体积缩放因子 $r^{-n}$ 同步约去，只留下一个 $r$，这就得到任意球上的光滑 $L^1$ 估计。对一般的弱可微函数 $f\in W^{1,1}(B)$，可先向球心略作收缩 $f_\delta(x)=f(a+(1-\delta)(x-a))$ 留出边界余量再作磨光，从而得到在 $W^{1,1}(B)$ 中强收敛的光滑逼近列 $(f_j)$（具体细节见下方补充）；因为 $|(f_j)_B-f_B|\le |B|^{-1}\|f_j-f\|_{L^1(B)}\to0$，均值与梯度同步收敛，引理 \ref{lem:poinball18} 的 $q=1$ 情形便推广到了全部弱导数函数。
+
+\begin{supplement}[把一个可积核用于所有指数]
+\textbf{第一步，常数不随指数变化。} 仍先在单位球 $B=B_1(0)$ 上取 $f\in C^\infty(\overline B)$。定义截断核与球内梯度延拓：
+\[
+ K(z):=|z|^{1-n}\ind_{\{|z|<2\}},\qquad
+ g(z):=|\nabla f(z)|\ind_B(z),\qquad A_n:=\frac{2^n}{n\alpha_n}.
+\]
+注意这里只是把梯度的欧氏长度（作为 $L^q$ 函数）在球外补零，绝不对补零后的函数再求导。当 $x,z\in B$ 时必有 $|x-z|<2$，故前文的非球心核估计化作简洁的卷积上界 $|f(x)-f_B|\le A_n(K*g)(x)$。由于 $\|K\|_{L^1(\R^n)}=2\sigma_{n-1}$，Young 卷积不等式立即给出对一切 $1\le q\le\infty$ 统一的界：
+\[
+ \|f-f_B\|_{L^q(B)}
+ \le A_n\|K*g\|_{L^q(\R^n)}
+ \le A_n\|K\|_1\|g\|_{L^q(\R^n)}
+ =A_n\|K\|_1\|\nabla f\|_{L^q(B)} .
+\]
+即使不调用 Young 不等式，也能直接看出常数为何独立于 $q$：对 $1<q<\infty$，将 $K(x-z)\,dz$ 视作测度权重，由 Hölder 不等式得
+\[
+ |(K*g)(x)|^q\le\|K\|_1^{q-1}\int_{\R^n}K(x-z)|g(z)|^q\,dz ;
+\]
+再对 $x$ 积分并交换次序，又冒出一个 $\|K\|_1$，两边开 $q$ 次方后恰好仍是 $\|K\|_1$。
+
+\textbf{第二步，球内的径向收缩逼近。} 固定 $1\le q<\infty$ 与 $f\in W^{1,q}(B)$。对 $0<\delta<1$ 令 $f_\delta(x):=f((1-\delta)x)$，其定义域扩大为半径 $(1-\delta)^{-1}>1$ 的同心大球，恰好在 $\partial B$ 外侧留出了磨光余量。换元检验弱导数定义立得 $\nabla f_\delta(x)=(1-\delta)(\nabla f)((1-\delta)x)$。将 $f$ 与各弱偏导数分别作为 $L^q$ 函数零延拓到 $\R^n$；对任一 $h\in L^q(\R^n)$，伸缩算子 $h\mapsto h((1-\delta)\,\cdot)$ 的范数为 $(1-\delta)^{-n/q}$（对 $\delta\le1/2$ 一致有界），在稠密子集 $C_c(\R^n)$ 上由一致连续性易知收敛，故 $h((1-\delta)\,\cdot)\to h$ 于 $L^q(\R^n)$，限制回 $B$ 即得 $f_\delta\to f$ 于 $W^{1,q}(B)$。对固定的 $\delta$ 选取半径小于 $(1-\delta)^{-1}-1$ 的磨光核，令核半径趋零即可逼近 $f_\delta$，从而取得在 $W^{1,q}(B)$ 中趋于 $f$ 的 $C^\infty(\overline B)$ 序列 $(f_j)$。均值同步收敛，因为 $|(f_j)_B-f_B|\le |B|^{-1/q}\|f_j-f\|_{L^q(B)}\to0$。再次强调，这里从未声称 $f$ 的零延拓属于 $W^{1,q}(\R^n)$（否则边界跳跃会产生分布项）。
+
+\textbf{第三步，取无穷指数并还原任意球。} 若 $f\in W^{1,\infty}(B)$，因球 $B$ 测度有限，每个有限 $q\ge1$ 的估计都适用。对任意非零有界函数 $h\in L^\infty(B)$ 与任意 $0<t<\|h\|_\infty$，有夹逼
+\[
+ t\,\bigl|\{|h|>t\}\bigr|^{1/q}\le\|h\|_{L^q(B)}\le |B|^{1/q}\|h\|_{L^\infty(B)},
+\]
+先令 $q\uparrow\infty$ 再令 $t\uparrow\|h\|_\infty$，便得 $\|h\|_{L^q(B)}\to\|h\|_{L^\infty(B)}$（$h\equiv0$ 平凡）。由于常数始终保持为 $A_n\|K\|_1$ 与 $q$ 无关，在两端同时令 $q\uparrow\infty$ 即得 $q=\infty$ 的估计。最后对一般球 $B=B_r(a)$ 置 $g(z)=f(a+rz)$，两端共有体积缩放因子 $r^{-n/q}$（约定 $1/\infty=0$），约去后仍只多出求导产生的 $r$。
+\end{supplement}
+
+\subsection{临界时半径恰好消掉}
+
+要由球上的 Poincaré 不等式推出定理 \ref{thm:bmo18}，关键是检查除以球体积后，估计是否还依赖所选的半径。
+
+\begin{supplement}[从球上估计完成临界嵌入的证明]
+给定 $f\in W^{1,n}(\R^n)$，因为任何有限半径的球 $B=B_r(a)$ 测度有限，由 Hölder 不等式立即知 $f\in W^{1,1}(B)$。先对 $B$ 应用引理 \ref{lem:poinball18} 的 $q=1$ 情形，除以 $|B|$ 后再对 $\fint_B|\nabla f|$ 用一次 Hölder 不等式（配常函数 $1$）：
+\[
+ \begin{aligned}
+ \fint_B |f-f_B|
+ &\le C_n r\fint_B|\nabla f|
+ \le C_n r\,|B|^{-1/n}\|\nabla f\|_{L^n(B)}\\
+ &= C_n\alpha_n^{-1/n}\|\nabla f\|_{L^n(B)}
+ \le C'_n\|\nabla f\|_{L^n(\R^n)} .
+ \end{aligned}
+\]
+注意 $|B|^{-1/n}=\alpha_n^{-1/n}r^{-1}$，恰好与前面的 $r$ 精确相消！对所有球心 $a\in\R^n$ 与半径 $r>0$ 取上确界，即得定理 \ref{thm:bmo18}。反观一般指数 $p$，同一计算会在右端留下因子 $r^{1-n/p}$；唯有恰在临界指数 $p=n$ 处，放大或缩小观察尺度都不改变这一上界。
+\end{supplement}
+
+\Needspace{7\baselineskip}
+\begin{supplement}[精选例题：每个球上振荡有界，函数仍可无界]
+设 $n\ge2$，取光滑截断函数 $\chi\in C_c^\infty(B_1(0))$ 使它在 $B_{1/2}(0)$ 上恒等于 $1$。令
+\[
+ f(x):=\chi(x)\log\log\frac e{|x|}\quad(0<|x|<1),
+\]
+在球外及原点处赋值零。截断使 $f$ 在单位球边界附近恒为零，唯一需要考察的奇点是原点。在 $0<|x|<1/2$ 内，截断因子恒为 $1$，双对数随 $|x|\downarrow0$ 趋于无穷。因此任给 $M>0$，集合 $\{f>M\}$ 都包含某个正测度的去心小球，故 $f\notin L^\infty(\R^n)$。
+
+下面核实 $f\in W^{1,n}(\R^n)$。令 $t=\log(e/\rho)$，原点附近 $|f|^n$ 的径向积分化为常数倍的 $\int_{\log(2e)}^\infty(\log t)^n e^{-nt}\,dt<\infty$，故 $f\in L^n(\R^n)$。当 $0<|x|<1/2$ 时直接求导得 $|\nabla f(x)|=\bigl(|x|\log(e/|x|)\bigr)^{-1}$，从而
+\[
+ \int_{B_{1/2}}|\nabla f|^n\,dx
+ =\sigma_{n-1}\int_0^{1/2}\frac{\rho^{n-1}\,d\rho}{\rho^n\,\log^n(e/\rho)}
+ =\sigma_{n-1}\int_{\log(2e)}^\infty\frac{dt}{t^n}<\infty \qquad (n\ge2).
+\]
+在环域 $1/2\le|x|<1$ 上 $f$ 光滑有界。为确认这是弱梯度，在挖去 $B_\varepsilon(0)$ 的区域上对任意测试函数 $\varphi\in C_c^\infty(\R^n)$ 分部积分，内球面边界项至多为 $C\varepsilon^{n-1}\log\log(e/\varepsilon)\to0$（因 $n-1\ge1$），故确有 $f\in W^{1,n}(\R^n)\subset\mathrm{BMO}(\R^n)$。这个例子也与第九回遥相呼应：二维 $H^1(\R^2)$ 虽然控不住点值，却能一致控住所有球上的平均振荡。
+\end{supplement}
+
+\begin{supplement}[一维临界点为何例外]
+若 $n=p=1$，对 $u\in W^{1,1}(\R)$ 取紧支光滑逼近列 $u_j\in C_c^\infty(\R)$。由第十二回已得的 $\|u_i-u_j\|_\infty\le\|u_i'-u_j'\|_1\to0$，该列在 $\R$ 上一致收敛到唯一的连续代表（仍记为 $u$）。固定任意 $x<y$，在 $u_j(y)-u_j(x)=\int_x^y u_j'(z)\,dz$ 中令 $j\to\infty$，得
+\[
+ u(y)-u(x)=\int_x^y u'(z)\,dz,\qquad |u(y)-u(x)|\le\int_x^y|u'(z)|\,dz.
+\]
+因为 $u'\in L^1(\R)$，对有限个互不相交的小区间把右端相加，只要区间总长度充分小，所得积分和便任意小，这正是绝对连续性。再令 $x\to-\infty$，利用紧支函数的一致极限在无穷远处趋零，立即恢复全局上确界估计 $\|u\|_\infty\le\|u'\|_1$。
+\end{supplement}
+
+\Needspace{16\baselineskip}
+\begin{supplement}[从局部可积性到全空间的有限指数]
+设 $n\ge2$，$u\in W^{1,n}(\R^n)$。虽然 $u$ 未必有界，它是否属于一切有限阶 $L^q(\R^n)$（$n\le q<\infty$）？若只在固定球上考察，乘一个在球上为 $1$ 的紧支光滑函数把问题化为有限测度支撑，再任取 $1\le a<n$ 充分靠近 $n$，经 Hölder 与定理 \ref{thm:gns18} 就能得到任意高的局部可积性 $L^{na/(n-a)}$，只是所得常数依赖截断函数。怎样一步到位，去掉截断并得到全空间估计？
+
+可以沿用第十二回提高可积指数的想法，对幂函数 $|u|^j$ 直接套用定理 \ref{thm:gns18}。希望输出的目标指数是 $n$，解 $\frac1a-\frac1n=\frac1n$ 得输入指数 $a=n/2$；由于 $n\ge2$，恰好有 $1\le n/2<n$，定理 \ref{thm:gns18} 完全适用。先设 $u\in C_c^\infty(\R^n)$。对每个整数 $j\ge2$，先用输入指数 $n/2$ 的一阶嵌入，再用 Cauchy--Schwarz 不等式把 $L^{n/2}$ 范数拆成两个 $L^n$ 范数：
+\[
+ \|u\|_{jn}^{\,j}=\bigl\|\,|u|^j\bigr\|_n
+ \le C_n j\,\bigl\|\,|u|^{j-1}|\nabla u|\,\bigr\|_{n/2}
+ \le C_n j\,\|u\|_{(j-1)n}^{j-1}\,\|\nabla u\|_n .
+\]
+右端关于 $(u,\nabla u)$ 恰为 $j$ 次齐次，从已知的 $\|u\|_n\le\|u\|_{W^{1,n}}$ 出发按 $j=2,3,\ldots$ 归纳并开 $j$ 次方，便依次得到所有整数倍指数的估计 $\|u\|_{jn}\le C_{n,j}\|u\|_{W^{1,n}}$。对任意 $n\le q<\infty$，取 $j=\max(2,\lceil q/n\rceil)$ 并写 $\frac1q=\frac{1-\theta}{n}+\frac{\theta}{jn}$，由 Hölder 插值即得
+\[
+ \|u\|_q\le\|u\|_n^{1-\theta}\|u\|_{jn}^\theta\le C_{n,q}\|u\|_{W^{1,n}(\R^n)} .
+\]
+再将此估计用于光滑逼近列之差，借局部 $L^1$ 极限唯一性即推广到全体 $W^{1,n}(\R^n)$。这里常数 $C_{n,q}$ 会随 $q\to\infty$ 增长，前面的双对数反例正说明它不可能像球上 Poincaré 不等式那样保持一致有界。
+\end{supplement}
+
+\begin{supplement}[平均偏差有界时，均值能否不断增大]
+为了看清 BMO 条件对不同尺度的均值有何约束，先取同心球 $B=B_r(a)$ 与减半的 $B'=B_{r/2}(a)$。若 $[f]_{\mathrm{BMO}}\le M$，则
+\[
+ |f_{B'}-f_B|\le\fint_{B'}|f-f_B|
+        \le \frac{|B|}{|B'|}\fint_B|f-f_B|\le 2^n M .
+\]
+连续减半 $j$ 次后，三角不等式给出
+$|f_{B_{2^{-j}r}(a)}-f_{B_r(a)}|\le 2^n j M$。这个上界与两球半径之比的对数成正比。这样的增长真的会发生吗？
+
+取 $f(x)=\log(1/|x|)$，原点处任意赋值。换元 $x=rz$ 得
+$f_{B_r(0)}=\log(1/r)+f_{B_1(0)}$，于是半径每减半一次，球均值恰好增加 $\log 2$。还须证明 $f$ 在所有球上的平均振荡有界。若 $|a|\ge 2r$，则 $B_r(a)$ 内各点到原点的距离之比至多为 $3$，振荡不超过 $\log 3$。若 $|a|<2r$，则 $B=B_r(a)\subset B_{3r}(0)$。选取参照常数 $c=\log(1/r)$，由 $|f_B-c|\le\fint_B |f-c|$ 得
+\[
+ \fint_B|f-f_B|
+ \le 2\fint_B|f-c|
+ \le \frac{2}{\alpha_n}\int_{B_3(0)}|\log|z||\,dz<\infty .
+\]
+最后的积分有限，是因为 $\rho^{n-1}|\log\rho|$ 在零点附近可积。由此确认 $f\in\mathrm{BMO}(\R^n)$。相较之下，若 $f$ 还满足 $\gamma$ 阶 Hölder 估计，半径第 $i$ 次减半时均值增量至多为 $C(2^{-i}r)^\gamma$，这时增量的绝对值之和就收敛了。
+\end{supplement}
+
+\begin{supplement}[Morrey 估计中的指数还能提高吗]
+设 $n<p<\infty$，$\gamma=1-n/p$。若试图把连续指数 $\gamma$ 换成严格更大的 $\beta\in(\gamma,1]$，哪怕允许右端使用整个非齐次范数 $\|u\|_{W^{1,p}}$，估计也必然失效。验证方法依然是量纲伸缩：任取非常数的 $\varphi\in C_c^\infty(\R^n)$，把图像向原点收缩的同时按比例压低高度，使梯度范数保持不变，即令 $u_\lambda(x):=\lambda^{-\gamma}\varphi(\lambda x)$（$\lambda\ge1$）。直接换元给出
+\[
+ \|u_\lambda\|_p=\lambda^{-1}\|\varphi\|_p,\qquad
+ \|\nabla u_\lambda\|_p=\|\nabla\varphi\|_p,\qquad
+ [u_\lambda]_\beta=\lambda^{\beta-\gamma}[\varphi]_\beta .
+\]
+当 $\lambda\uparrow\infty$ 时，右端的 $\|u_\lambda\|_{W^{1,p}}$ 一致有界，左端的 $[u_\lambda]_\beta$ 却因 $\beta-\gamma>0$ 趋于无穷。第十二回用伸缩猜出了最优可积指数，这里同一个伸缩又检验了 Morrey 连续指数的锐度。
+\end{supplement}
+
+\Needspace{25\baselineskip}
+\section{从一阶到高阶的 Sobolev 嵌入}
+
+\begin{coursemotivation}
+第九回固定平方可积（$p=2$），变动导数阶数 $s$；第十二、十三回至今固定一阶导数（$k=1$），变动可积指数 $p$。现在把这两个参数一起放开，看看 $W^{k,p}(\R^n)$ 蕴含怎样的正则性。依然先请伸缩探路：令 $u_\lambda(x):=u(\lambda x)$，则
+\[
+ \|D^k u_\lambda\|_p=\lambda^{k-n/p}\|D^k u\|_p,\qquad
+ [D^m u_\lambda]_\gamma=\lambda^{m+\gamma}[D^m u]_\gamma
+\]
+（同阶导数的范数或半范数均取各分量之和）。左式中每求一次导数带来一个 $\lambda$，体积缩放则带来 $\lambda^{-n/p}$，净伸缩次数恰好是\textbf{临界正则指标} $s:=k-n/p$。比较两式可知，若希望只用最高阶导数估计连续模，就必须有 $m+\gamma=s$。当 $s$ 恰好是非负整数时，伸缩无法区分几种同阶的估计，这时尤其需要辨认端点。
+\end{coursemotivation}
+
+\subsection{先算差值，再看是否落在整数上}
+
+记 $C_b^m(\R^n)$ 为从零阶到 $m$ 阶经典偏导数皆有界且连续的函数空间；若 $m$ 阶导数还满足全局 $\gamma$ 阶 Hölder 条件，则记作 $C^{m,\gamma}(\R^n)$，其中 $\gamma=1$ 表示全局 Lipschitz 连续。下面定理在全空间上均采用非齐次范数 $\|u\|_{W^{k,p}(\R^n)}$，常数可依赖于所固定的维数与指标。
+
+\begin{courseboard}
+\begin{theorem}[整数阶 Sobolev 嵌入]\label{thm:integerall}
+设 $k\in\Z_+$，$1\le p<\infty$，记 $s:=k-n/p$。下列各项的目标范数或 BMO 半范数均受 $C\|u\|_{W^{k,p}(\R^n)}$ 控制：
+\begin{enumerate}[leftmargin=1.65em,itemsep=.35em]
+\item 当 $s<0$ 时，令 $\frac1{q_*}=\frac1p-\frac kn$，则对一切 $p\le q\le q_*$ 有 $W^{k,p}(\R^n)\hookrightarrow L^q(\R^n)$。
+\item 当 $s=0$ 且 $p>1$ 时，$W^{k,p}(\R^n)$ 嵌入每个有限阶 $L^q(\R^n)$（$p\le q<\infty$）以及 $\mathrm{BMO}(\R^n)$，一般不能嵌入 $L^\infty(\R^n)$；若 $p=1$，则 $W^{n,1}(\R^n)\hookrightarrow C_b^0(\R^n)$，从而也自动给出 BMO 估计。
+\item 当 $s>0$ 且非整数时，令 $m=\lfloor s\rfloor$，$\gamma=s-m\in(0,1)$，则 $W^{k,p}(\R^n)\hookrightarrow C^{m,\gamma}(\R^n)$，恰可取到这个 $\gamma$。
+\item 当 $s=m\in\Z_+$ 为正整数且 $p>1$ 时，$W^{k,p}(\R^n)\hookrightarrow C^{m-1,\gamma}(\R^n)$ 对每个 $0<\gamma<1$ 成立，一般不能取到 Lipschitz 端点 $\gamma=1$；若 $p=1$，则 $W^{n+m,1}(\R^n)\hookrightarrow C_b^m(\R^n)$（进而自动落入 $C^{m-1,1}(\R^n)$）。
+\end{enumerate}
+此外，在无穷指数处恒有 $W^{k,\infty}(\R^n)\hookrightarrow C^{k-1,1}(\R^n)$。
+\end{theorem}
+\end{courseboard}
+
+\textbf{固定二阶，横向对比三种典型情形。} 设 $k=2$，$p=2$。在三维空间中，$s=2-3/2=1/2$，落在非整数正区间，因此 $H^2(\R^3)$ 中的函数必有 $C^{0,1/2}$ 代表；降到二维平面，则 $s=2-2/2=1$ 恰为正整数，函数拥有一切严格小于 $1$ 的 Hölder 指数，但其梯度仅处在 $W^{1,2}(\R^2)$ 的临界线上，单凭此条件还不足以保证全局 Lipschitz 连续。如果仍在二维保持 $k=2$，而将可积指数改为端点 $p=1$，虽然此时 $s=0$，但混合偏导数 $\partial_1\partial_2 u$ 的绝对可积性却反倒能直接给出有界连续代表 $C_b^0(\R^2)$。
+
+\subsection{怎样从一阶结论推出高阶嵌入}
+
+从第十二回的 $p<n$ 到本回的 $p\ge n$，一阶嵌入已经涵盖了所有积分指数。高阶情形的关键在于，每应用一次一阶嵌入，剩余的导数还够不够下一步使用，又该在哪一步由提高可积性转入估计连续模。
+
+\begin{supplement}[每降低一阶，可积指数的倒数减少多少]
+只要当前可积指数 $a$ 满足 $1\le a<n$，便可对 $v\in W^{l,a}(\R^n)$ 的每个低阶导数 $D^\beta v$（$|\beta|\le l-1$）应用第十二回的定理 \ref{thm:gns18}：
+\[
+ \|D^\beta v\|_{a^*}\le C\|\nabla D^\beta v\|_a,\qquad
+ \frac1{a^*}=\frac1a-\frac1n .
+\]
+于是每牺牲一阶导数，可积指数的倒数就减少 $1/n$，即 $W^{l,a}(\R^n)\hookrightarrow W^{l-1,a^*}(\R^n)$。从 $a_0=p$ 起步，只要右端仍严格为正，便可以连做 $j$ 步：
+\[
+ W^{k,p}(\R^n)\hookrightarrow W^{k-j,a_j}(\R^n),\qquad
+ \frac1{a_j}=\frac1p-\frac jn .
+\]
+因为每一步都同步估计了全部不超过 $k-j$ 阶的导数，下一轮所需的低阶项也一并得到控制。
+
+\textbf{当 $s=k-n/p<0$ 时，} 每步均有 $1/a_i>1/n$（$0\le i\le k-1$），因此可以做满 $k$ 步直达 $L^{q_*}$。由于全空间体积无穷，不能直接由 $L^{q_*}\subset L^q$ 覆盖中间指数，而是把 $L^{q_*}$ 与原有的 $L^p$ 作 Hölder 插值，补齐整个闭区间 $p\le q\le q_*$。
+
+\textbf{当 $s=0$ 且 $p>1$ 时，} $k=n/p<n$（故 $n\ge2$）。做满 $k-1$ 步恰落在 $W^{1,n}(\R^n)$（当 $k=1$ 时不用迭代）。上一节立刻给出 BMO 估计以及全部 $q\ge n$ 的有限指数估计；若 $p<n$，再把 $L^p$ 与 $L^n$ 作 Hölder 插值即可补齐 $p\le q<n$。
+\end{supplement}
+
+\begin{supplement}[怎样读出连续导数的阶数]
+\textbf{若 $s=m+\gamma$（$m\in\N$，$0<\gamma<1$），} 因为 $k-m=\gamma+n/p>\gamma>0$，故整数 $j:=k-m-1\ge0$。当 $j\ge1$ 时，前 $j$ 步中总有 $1/a_i=(j+1-i-\gamma)/n>1/n$，做满 $j$ 步便落到 $W^{m+1,a_j}$（若 $j=0$ 则初始已有 $k=m+1$ 与 $a_0=p$）：
+\[
+ \frac1{a_j}=\frac{1-\gamma}{n}<\frac1n,\qquad
+ W^{k,p}(\R^n)\hookrightarrow W^{m+1,a_j}(\R^n),\qquad a_j>n .
+\]
+对每个不超过 $m$ 阶的导数 $D^\beta u$ 应用 Morrey 定理 \ref{thm:morrey18}，得到的连续指数恰好是 $1-n/a_j=\gamma$。
+
+\textbf{若 $s=m\in\Z_+$ 为正整数且 $p>1$，} 则 $k-m=n/p$ 为小于 $n$ 的正整数（同样有 $n\ge2$ 且 $j:=k-m-1\ge0$）。迭代 $j$ 步后恰好停在临界空间 $W^{m+1,n}(\R^n)$，说明所有 $|\beta|\le m$ 的导数 $D^\beta u$ 都属于 $W^{1,n}(\R^n)$。借上一节的全空间有限指数嵌入，它们全部落入任意固定的 $L^q(\R^n)$（$n<q<\infty$），也就是说 $u\in W^{m,q}(\R^n)$。再对所有 $|\beta|\le m-1$ 的导数应用 Morrey 估计，即得 $C^{m-1,1-n/q}(\R^n)$。任给目标指数 $\gamma\in(0,1)$，只须选取 $q=n/(1-\gamma)$ 即可。
+
+上述两类情形均先对紧支光滑函数证出范数估计，再对逼近列之差取极限：由于从零阶到最高阶的所有导数都一致收敛，沿每条坐标线的微积分基本定理可以逐阶传到极限，从而这些连续代表确实构成同一个函数的经典各阶导数。
+\end{supplement}
+
+\begin{supplement}[两个不能靠改变有限指数得到的端点]
+\textbf{端点 $p=1$。} 对紧支光滑函数 $\varphi\in C_c^\infty(\R^n)$，依次沿 $n$ 条坐标轴从 $-\infty$ 积分到各分量，立得
+\[
+ \varphi(x)=\int_{-\infty}^{x_1}\!\cdots\!\int_{-\infty}^{x_n}
+   \partial_1\cdots\partial_n\varphi(t_1,\ldots,t_n)\,dt_n\cdots dt_1 ,
+\]
+从而 $\|\varphi\|_\infty\le\|\partial_1\cdots\partial_n\varphi\|_{L^1(\R^n)}\le\|\varphi\|_{W^{n,1}(\R^n)}$。对所有 $|\beta|\le m$ 的导数 $D^\beta\varphi$ 重复此步，再取 $W^{n+m,1}(\R^n)$ 中的光滑紧支逼近列，便得到零阶至 $m$ 阶导数在全空间的一致收敛，从而给出 $C_b^m(\R^n)$ 代表（同时覆盖 $m=0$ 的临界情形与 $m\ge1$ 的正整数情形；$m\ge1$ 时有界连续的 $m$ 阶导数自动保证 $C^{m-1,1}$）。这一论证恰恰依赖混合偏导数 $\partial_1\cdots\partial_n$ 把全部 $n$ 个坐标方向同时积完。
+
+\textbf{端点 $p=\infty$。} 若 $u\in W^{k,\infty}(\R^n)$，则对每个 $|\beta|\le k-1$ 均有 $D^\beta u\in W^{1,\infty}(\R^n)$，由 §13.2.3 知它拥有唯一的有界 Lipschitz 代表 $v_\beta$。令 $u_\varepsilon=\rho_\varepsilon*u$，则 $D^\beta u_\varepsilon=\rho_\varepsilon*v_\beta$；因为 $v_\beta$ 全局 Lipschitz 连续，卷积满足 $|(\rho_\varepsilon*v_\beta)(x)-v_\beta(x)|\le M_\beta\varepsilon\to0$，在全空间上一致收敛到 $v_\beta$。沿坐标线传递微积分基本定理，立得 $v_\beta=D^\beta v_0$，故 $v_0\in C^{k-1,1}(\R^n)$。
+\end{supplement}
+
+\subsection{整数端点的反例与区域上的结论}
+
+\begin{supplement}[同一个双对数例子怎样检验所有整数端点]
+设 $s=m\in\N$ 且 $p>1$，于是 $k-m=n/p$ 是严格小于 $n$ 的正整数（尤其 $n\ge2$）。沿用 §13.3.3 的截断函数 $\chi\in C_c^\infty(B_1(0))$（在 $B_{1/2}(0)$ 上为 $1$），记 $\rho=|x|$，在单位球内定义
+\[
+ u(x):=\chi(x)\,x_1^m L(\rho),\qquad L(\rho):=\log\log\frac e\rho ,
+\]
+在球外补零，原点的值另行赋零。当 $m=0$ 时函数在原点的任意邻域内都无界，直接否定 $W^{k,p}\hookrightarrow L^\infty$。当 $m\ge1$ 时，倘若 $u$ 有 $C^{m-1,1}$ 代表 $\widetilde u$，它在去心邻域必与上式处处重合。沿正半轴写 $g(t):=u(te_1)=t^m L(t)$（$0<t<1/2$），从零阶到 $m-1$ 阶导数在 $t\downarrow0$ 时都趋于零，故 $\partial_1^j\widetilde u(0)=0$（$0\le j\le m-1$）。若 $\partial_1^{m-1}\widetilde u$ 满足 Lipschitz 条件，则 $|g^{(m-1)}(t)|\le Ct$，逐次从 $0$ 积到 $t$ 便得 $|u(te_1)|\le C't^m$，与 $L(t)\to\infty$ 矛盾！
+
+还须严格核实 $u\in W^{k,p}(\R^n)$。对 $L(|x|)$ 反复求导时，每求一次至多引入因子 $\rho^{-1}$，且首次求导已留下对数分母：归纳可知 $j\ge1$ 阶导数均为 $\rho^{-j}\log^{-\ell}(e/\rho)$（$1\le\ell\le j$）乘以球面光滑函数的有限和。由 Leibniz 乘积法则，在 $0<\rho<1/2$ 内有
+\[
+ |D^j u(x)|\le C_j
+ \begin{cases}
+ \rho^{m-j}\bigl(1+L(\rho)\bigr), &0\le j\le m,\\
+ \rho^{m-j}/\log(e/\rho),&m< j\le k ,
+ \end{cases}
+\]
+其中第二行用到了多项式 $x_1^m$ 超过 $m$ 阶的偏导数恒为零，故每项至少有一阶导数落在 $L(\rho)$ 上。最强的奇性出现在最高阶 $j=k$，因 $(k-m)p=n$，对应的径向积分为
+\[
+ \int_0^{1/2}\frac{\rho^{n-1-(k-m)p}}{\log^p(e/\rho)}\,d\rho
+ =\int_{\log(2e)}^\infty t^{-p}\,dt<\infty \qquad (p>1).
+\]
+至于弱导数检验，在挖去小球 $B_\varepsilon(0)$ 的区域上逐次分部积分，第 $r$ 次（$1\le r\le j\le k$）的球面边界项涉及 $D^{r-1}u$ 与面积元 $\varepsilon^{n-1}$，其模至多为 $C\varepsilon^{n+m-r}(1+L(\varepsilon))$。因 $n+m-r\ge n+m-k=n-n/p>0$，所有边界项皆趋于零，上述逐点导数确为全空间上的弱导数。
+\end{supplement}
+
+\begin{supplement}[回到光滑有界域]
+若 $\Omega\subset\R^n$ 是光滑有界域，借 §12.1 与 §12.3 的有界延拓算子 $E:W^{k,p}(\Omega)\to W^{k,p}(\R^n)$，先对 $Eu$ 应用定理 \ref{thm:integerall}，再将所得估计限制回 $\Omega$，即得有界光滑域上的全套整数阶嵌入（此时常数亦依赖于区域 $\Omega$）。对于临界情形的 BMO 估计，这特别控制了所有包含于 $\Omega$ 内部的球 $B\subset\Omega$ 上的平均振荡。再次留心，若右端只保留最高阶导数而去掉低阶项，非零常函数就会令控制函数大小的不等式立刻失效，因此全范数中的低阶项在有界域上不可或缺。
+\end{supplement}
+
+\begin{furtherreading}
+L.\ C.\ Evans，\textit{Partial Differential Equations}（第 2 版，2010），§§5.6.2--5.6.3 讨论 Morrey 不等式与一般整数阶 Sobolev 嵌入。整数阶的四类情形与完整端点分析亦可对照刘保平《偏微分方程讲义》§7.10（引理 7.62、命题 7.64、引理 7.66、例 7.68 与定理 7.70）。把这一套实空间路线与第九回的频域分解放在一起看，便能清楚感受到两种截然不同的技术如何读出同一个临界指标 $k-n/p$。
+\end{furtherreading}
+
+\begin{supplement}[回到第一回的非线性输运项]
+第一回的 Burgers 方程有一项 $u\,u_x$，在高维不可压 Euler 方程中，相应的对流项为 $(v\cdot\nabla)v$。假设在三维只知道速度 $v\in H^1(\R^3)$。若把两个因子都看成平方可积函数，直接相乘只能保证结果在 $L^1$ 中。现在由 $1/6=1/2-1/3$ 知 $v\in L^6$，故 Hölder 不等式给出
+\[
+ \|(v\cdot\nabla)v\|_{3/2}
+ \le \|v\|_6\|\nabla v\|_2
+ \le C\|\nabla v\|_2^2 .
+\]
+若进一步知道 $v\in H^2(\R^3)$，则 $2-3/2=1/2$，速度有界且具有半阶 Hölder 连续代表。此时可将第一个因子直接放入 $L^\infty$，从而得到 $\|(v\cdot\nabla)v\|_2\le C\|v\|_{H^2}\|\nabla v\|_2$。这两次估计说明，同一个方程里，能控制几阶导数直接决定了可以在哪个空间中处理非线性项。
+\end{supplement}
+
+\clearpage
+\fi
+
+\BookReview{
+\ReviewSection{从线段积分恢复体积分}
+记 $B_r(a)$ 为以 $a$ 为心、半径为 $r$ 的球，$f_B=\fint_B f=|B|^{-1}\int_B f$。先取 $u\in C_c^\infty(\R^n)$。一维时，沿区间积分并用 Hölder 不等式即可得到 $|u(y)-u(x)|\le\|u'\|_p|y-x|^{1-1/p}$，再在单位区间上平均便得 $|u(x)|\le\|u\|_p+\|u'\|_p$。
+
+在高维，单条线段的体积为零，不能直接用 $\|\nabla u\|_p$ 估计沿线的梯度积分。为此固定 $x$，把 $|u(x+s\omega)-u(x)|\le\int_0^s|\nabla u(x+\lambda\omega)|\,d\lambda$ 对球内终点 $x+s\omega$ 取平均。在 $0\le\lambda\le s\le r$ 上先积 $s$，得到 $(r^n-\lambda^n)/n\le r^n/n$。除以 $|B_r|=\alpha_n r^n$，再令 $z=x+\lambda\omega$。由于 $dz=\lambda^{n-1}d\lambda\,dS_\omega$，还原体积分时要补上因子 $\lambda^{1-n}$，即
+\[
+ \fint_{B_r(x)}|u(x)-u(y)|\,dy\le\frac{1}{n\alpha_n}\int_{B_r(x)}\frac{|\nabla u(z)|}{|x-z|^{n-1}}\,dz .
+\]
+
+\ReviewSection{用两球交集估计连续模}
+设 $n<p<\infty$，$p'=p/(p-1)$。奇异核 $|a-z|^{1-n}$ 的 $p'$ 次幂在 $a$ 附近可积当且仅当 $n-(n-1)p'>0$（等价于 $p>n$），其 $L^{p'}(B_r(a))$ 范数为 $C_{n,p}r^{n/p'-(n-1)}=C_{n,p}r^{1-n/p}$。在单位球 $B_1(x)$ 内对 $u(x)$ 加减 $u(y)$ 取平均，得 $\|u\|_\infty\le C_{n,p}(\|\nabla u\|_p+\|u\|_p)$。对任意 $x\ne y$，令 $r=|x-y|$，在两球交集 $E=B_r(x)\cap B_r(y)$ 上插入同一个 $u(z)$ 平均：因 $m=(x+y)/2$ 满足 $B_{r/2}(m)\subset E$，放大到各自整球平均至多损失 $2^n$，两次套用核估计即得
+\[
+ |u(x)-u(y)|\le C_{n,p}\|\nabla u\|_p\,|x-y|^{1-n/p}.
+\]
+对光滑逼近列之差用上确界估计，得一致收敛的唯一连续代表。端点 $p=\infty$ 时用非负磨光核保住统一梯度界 $|\nabla u_\varepsilon|\le\|\,|\nabla u|\,\|_\infty$，在满测 Lebesgue 点集取极限再延拓（或借 Arzelà--Ascoli）得唯一 Lipschitz 代表。
+
+\clearpage
+\ReviewSection{球上减均值与临界嵌入}
+在固定球 $B=B_r(a)$ 中，观察点 $x$ 未必在球心。若对 $f\in C^\infty(\overline B)$ 沿各方向积分，只需将射线长度估计为 $\ell_x(\omega)\le2r$，就能得到
+\[
+ |f(x)-f_B|\le\frac{2^n}{n\alpha_n}\int_B|x-z|^{1-n}|\nabla f(z)|\,dz .
+\]
+也可换元 $z=x+t(y-x)$，此时 $dy=t^{-n}dz$、$|y-x|=|z-x|/t$。由 $|y-x|\le2r$ 得 $t\ge|z-x|/(2r)$，先对 $t^{-n-1}$ 积分就会得到同一个核。
+
+再对 $x\in B$ 积分并换序，用 $B\subset B_{2r}(z)$ 得核的积分至多为 $2\sigma_{n-1}r$，这就证明了 $L^1$ Poincaré 不等式。把 $|\nabla f|$ 在球外补零，对截断到 $B_{2r}(0)$ 的核用 Young 卷积不等式，得到 $\|f-f_B\|_{L^q(B)}\le C_n r\|\nabla f\|_{L^q(B)}$。当 $1\le q<\infty$ 时，对 $f\in W^{1,q}(B)$ 先将自变量向球心收缩为 $a+(1-\delta)(x-a)$ 再磨光，就能用光滑函数逼近。常数与 $q$ 无关，令 $q\uparrow\infty$ 即得端点。
+
+\begin{courserecap}[临界时控制的是平均振荡]
+对 $f\in L^1_{\mathrm{loc}}(\R^n)$，$[f]_{\mathrm{BMO}}=\sup_B\fint_B|f-f_B|$（遍及所有球），是对常数不敏感的半范数。对 $f\in W^{1,n}(\R^n)$，由 $L^1$ Poincaré 与 Hölder 得
+\[
+ \fint_B|f-f_B|\le C_n r\fint_B|\nabla f|
+ \le C_n r\,|B|^{-1/n}\|\nabla f\|_{L^n(B)}
+ \le C'_n\|\nabla f\|_n .
+\]
+由于 $|B|=\alpha_n r^n$，半径 $r$ 恰好消去。当 $n\ge2$ 时，函数仍可无界。例如在原点附近保留 $\log\log(e/|x|)$，在远处光滑截断，其梯度的 $n$ 次幂积分便归结为 $\int_{\log(2e)}^\infty t^{-n}\,dt<\infty$。在一维，$W^{1,1}(\R)$ 中的函数反而都有绝对连续的有界代表，因为可沿实轴直接积分。
+\end{courserecap}
+
+\clearpage
+\ReviewSection{整数阶嵌入的判别与端点}
+设 $k\in\Z_+$，$1\le p<\infty$，令 $s=k-n/p$。下表在 $\R^n$ 上采用非齐次 $W^{k,p}$ 全范数：$C_b^m$ 要求零至 $m$ 阶导数有界连续，$C^{m,\gamma}$ 再要求 $m$ 阶导数全局 $\gamma$ 阶 Hölder 连续。
+
+\begin{center}
+\small\renewcommand{\arraystretch}{1.32}
+\begin{tabular}{@{}p{4.1cm}p{9.25cm}@{}}
+\toprule
+比较 $k$ 与 $n/p$ & 能控制的量\\
+\midrule
+$s<0$ & $L^q$，$p\le q\le q_*$，$1/q_*=1/p-k/n$。\\
+$s=0$，$p>1$ & 每个有限 $L^q$（$p\le q<\infty$）及 BMO 半范数；一般不能取 $q=\infty$。\\
+$s=m+\gamma$，$0<\gamma<1$，$m\in\N$ & $C^{m,\gamma}$，恰可取到该指数。\\
+$s=m\in\Z_+$，$p>1$ & 所有 $C^{m-1,\gamma}$（$0<\gamma<1$）；一般不能取 Lipschitz 端点。\\
+$s=m\in\N$，$p=1$ & $W^{n+m,1}\hookrightarrow C_b^m$，同时涵盖 $m=0$。\\
+$p=\infty$（另列） & $W^{k,\infty}\hookrightarrow C^{k-1,1}$。\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{怎样重建证明。} 对所有低阶导数同步应用一阶 GNS 嵌入，每降一阶就把可积指数的倒数减去 $1/n$，只在结果仍为正时迭代。非整数 $s=m+\gamma>0$ 时经 $j=k-m-1$ 步降到 $W^{m+1,n/(1-\gamma)}$，再对 $m$ 阶导数用 Morrey。整数 $s=m\ge0$ 且 $p>1$ 时降到 $W^{m+1,n}$，须接入临界估计。
+
+对 $v\in W^{1,n}$（$n\ge2$），先取光滑紧支函数，对 $|v|^j$ 施输入指数 $n/2$ 的一阶嵌入并配 Cauchy--Schwarz，得
+\[
+ \|v\|_{jn}^j\le C_n j\,\|v\|_{(j-1)n}^{j-1}\,\|\nabla v\|_n\qquad(j\ge2).
+\]
+归纳、插值再取逼近极限得 $v\in L^q$（$n\le q<\infty$）。若 $m=0$，用 $L^p$ 与 $L^n$ 插值补齐 $p\le q<n$；若 $m\ge1$，取 $q=n/(1-\gamma)$ 得 $u\in W^{m,q}$，再对 $m-1$ 阶导数用 Morrey 即得 $C^{m-1,\gamma}$。
+
+\begin{courserecap}[用两个检验区分整数端点]
+当 $p=1$ 时，沿 $n$ 条坐标轴依次积分得 $\|\varphi\|_\infty\le\|\partial_1\cdots\partial_n\varphi\|_1$，对所有 $|\beta|\le m$ 的 $D^\beta\varphi$ 重复并作紧支光滑逼近，即得 $W^{n+m,1}\hookrightarrow C_b^m$。
+
+当 $p>1$ 且 $s=m\in\N$ 时，将 $x_1^m\log\log(e/|x|)$ 在单位球内光滑截断，最高阶导数的 $p$ 次积分归结为 $\int_{\log(2e)}^\infty t^{-p}\,dt<\infty$。$m=0$ 时函数无界；$m\ge1$ 时沿正 $x_1$ 轴各低于 $m$ 阶的导数在原点皆为零，若第 $m-1$ 阶导数 Lipschitz，逐次积分必得 $u(te_1)=O(t^m)$，与双对数无界矛盾。
+\end{courserecap}
+
+在光滑有界域上，可先作有界延拓，再将相应的全空间估计限制到域内。BMO 估计适用于所有包含在域内的球。若要控制函数本身的大小，右端须保留低阶项，否则非零常函数便是反例。
+}

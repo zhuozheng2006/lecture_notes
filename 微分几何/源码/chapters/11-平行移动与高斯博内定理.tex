@@ -1,0 +1,764 @@
+\chapter{展切锥巧算和乐角\quad 拼曲面细论总曲率}
+\label{ch:transport}
+\ifreviewonly\else
+\begin{coursemotivation}
+沿球面大圆走，让手中的箭头始终指向前方，箭头就沿路平行。若改沿北半球的一条纬圈向东走，仍让它指向前方，绕一圈当然也会恢复原方向。可是这一次，纬圈本身在向左转，箭头也跟着转了。若要求箭头在切平面内始终不转，它回到起点时会指向哪里？
+
+要回答这个问题，先要能比较不同点的切向量。我们将用切锥算出纬圈上的偏转，再把这支平行箭头和边界切向放在一起比较。两支箭头的相对转角会把沿边界测得的量同区域内部的曲率联系起来。将这样的区域拼成整张闭曲面，边上的贡献彼此抵消，最后留下的便是总曲率与 Euler 示性数之间的关系。
+\end{coursemotivation}
+
+\section{异点的切向量怎样比较}
+\label{sec:dg-connection}
+设 $X$ 是曲面 $\Sigma$ 上的光滑切向量场。要像微积分里那样对它求导，先得说明差商的分子有什么意义。若 $p\ne q$，则
+\[
+ X(p)\in T_p\Sigma,\qquad X(q)\in T_q\Sigma.
+\]
+若曲面已经放在 $\R^3$ 中，两支箭头当然能在 $\R^3$ 里相减。困难在于，这样做偷偷借用了空间中的平移。把 $X(q)$ 原样平移到 $p$，它往往已经翘出 $T_p\Sigma$。若只知道曲面上怎样量长度和夹角，连这一步也无从做起。广义相对论中的弯曲时空也提出了相同的问题：怎样只用空间内部的数据，比较不同点处的向量？
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\small]
+ \draw[fill=accentblue!4,draw=gray] (0,0) .. controls (1.7,-.78) and (3.5,.65) .. (5,.35)
+ -- (5.8,1.85) .. controls (3.7,2.3) and (2.4,.98) .. (.8,1.5)--cycle;
+ \draw[accentblue,thick,midarrow] (1.05,.47) .. controls (2.4,.15) and (2.85,1.2) .. (4.48,1.1);
+ \node[below] at (2.65,.68) {$\gamma$};
+ \fill (1.05,.47) circle(1.45pt) node[below] {$p$};
+ \fill (4.48,1.1) circle(1.45pt) node[below] {$q$};
+ \draw[very thick,->] (1.05,.47)--++(.68,.75) node[right] {$X(p)$};
+ \draw[very thick,->] (4.48,1.1)--++(-.46,.77) node[above] {$X(q)$};
+ \draw[->,gray] (6.18,.95)--node[above,black] {沿 $\gamma$ 运回}(8.7,.95);
+ \draw[fill=accentblue!4,draw=gray] (8.87,.05)--(12.60,.05)--(13.45,2.08)--(9.72,2.08)--cycle;
+ \node at (12.18,.38) {$T_p\Sigma$};
+ \fill (10.82,.50) circle(1.45pt) node[below] {$p$};
+ \draw[->,very thick] (10.82,.50)--++(.70,.72) node[right] {$X(p)$};
+ \draw[->,very thick,accentblue] (10.82,.50)--++(-.20,.92) node[above=1pt] {$P_{q\to p}X(q)$};
+\end{tikzpicture}
+\end{center}
+
+1915 年，Levi-Civita 与 Einstein 就广义相对论的张量表述通信。1917 年，Levi-Civita 发表了关于平行移动的论文。要看懂这个想法，不妨先指定一条从 $p$ 到 $q$ 的曲线 $\gamma$，问一问三维空间中看得见的曲面能提供什么线索。倘能找到一张可展曲面，沿整条 $\gamma$ 与 $\Sigma$ 相切，就可以把这张面沿途局部摊平，在平面里平移箭头，再把它卷回去。何必要求两张曲面在曲线外也重合呢？我们只想沿这一条线走。
+
+这条路有两道难关。第一，抽象的黎曼流形只给出了随点光滑变化的内积。即便在每个小邻域能实现等距浸入，也还要另问能否在同一个欧氏空间里把整个流形等距嵌入，而且不能预设只多一个维度就够。Nash 等距嵌入定理处理的是正定的黎曼度量，不能原样套到不定的时空度量上。第二，即使已有一张曲面放在 $\R^3$ 中，还得另找沿曲线相切的正则可展面。
+
+从联络的内蕴观点看，可以把次序倒过来：先定义一个只用度量就能算的导数，再用导数为零来定义平行。这个次序也便于理解 Cartan 用活动标架研究联络的做法。稍后算球面上的转角时，我们还会回到切锥的几何构造。
+
+\subsection*{系数会变，基也会变}
+取参数片 $r(x^1,x^2)$，记 $r_i=\partial_i r$。下文把参数域的坐标向量 $\partial/\partial x^i$ 与它在曲面上的像 $r_i$ 认同，重复的上下标从 $1$ 到 $2$ 求和。写 $X=X^j r_j$，系数 $X^j$ 是普通函数，困难全在 $r_j$ 的导数。第七回的 Gauss 公式已经将它分成两项
+\[
+ \partial_i r_j=\Gamma^k_{ij}r_k+b_{ij}n,\qquad
+ b_{ij}=\langle r_{ij},n\rangle .
+\]
+沿着切方向对 $X$ 求普通导数，再正交投影到切平面，就只剩前一项对基的贡献。
+
+\begin{courseconcept}
+\begin{definition}[协变导数与 Levi-Civita 联络]
+记 $W^\top=W-\langle W,n\rangle n$（改变局部单位法向的符号不改变 $\langle W,n\rangle n$，故切投影无需曲面整体定向）。给定 $Y\in T_p\Sigma$，任选 $\gamma(0)=p$、$\dot\gamma(0)=Y$ 的光滑曲线，定义
+\[
+ D_YX=\nabla_YX
+ :=\left.\left(\frac{d}{dt}X(\gamma(t))\right)^\top\right|_{t=0}.
+\]
+特别地，$\nabla_{\partial_i}r_j=\Gamma^k_{ij}r_k$。这里 $D$ 与 $\nabla$ 是同一个联络的两种记号。
+\end{definition}
+\end{courseconcept}
+
+为什么可以任选曲线？写 $\gamma(t)=r(x^1(t),x^2(t))$，则 $Y=Y^i r_i(p)$，其中 $Y^i=\dot x^i(0)$。链式法则给出 $Y^1\partial_1X+Y^2\partial_2X$。先对这个和逐项作切投影，再展开 $X=X^j r_j$，就得到
+\begin{equation}\label{eq:dg21nabla}
+ \nabla_Y X=Y^i(\partial_iX)^\top
+ =Y^i\bigl(\partial_i X^k+\Gamma^k_{ij}X^j\bigr)r_k .
+\end{equation}
+因此 $\nabla_YX(p)=Y^1(p)\nabla_{\partial_1}X(p)+Y^2(p)\nabla_{\partial_2}X(p)$。两条曲线只要在 $p$ 有相同的速度，给出的导数就相同。再把 $g_{ij}=\langle r_i,r_j\rangle$ 的逆矩阵记成 $(g^{ij})$，利用
+\[
+ \Gamma^k_{ij}
+  =\tfrac12g^{k\ell}(\partial_i g_{j\ell}+\partial_j g_{i\ell}-\partial_\ell g_{ij})
+\]
+就能完全从第一基本形式算出式 \eqref{eq:dg21nabla}。切投影的几何定义表明 $\nabla_YX$ 不依赖局部坐标的选取，而由 $\Gamma^k_{ij}$ 给出的坐标表达式又表明它只依赖第一基本形式。两张局部等距的曲面取相应参数后有同一组 $g_{ij}$，因而在对应点、对应方向上作协变微分，所得向量也由等距映射的微分对应。环境空间帮助找到了定义，最后的运算却是完全坐标无关且纯内蕴的。
+
+\begin{courseboard}[联络的两个位置怎样对待函数]
+设 $f,g$ 是光滑函数，$X,Y,Z$ 是切向量场。由链式法则和投影的线性有
+\[
+ \begin{aligned}
+ \nabla_{fY+gZ}X&=f\nabla_YX+g\nabla_ZX,\\
+ \nabla_Y(X+Z)&=\nabla_YX+\nabla_YZ,\\
+ \nabla_Y(fX)&=Y(f)X+f\nabla_YX.
+ \end{aligned}
+\]
+\end{courseboard}
+在第一个位置，把 $Y$ 换成 $fY$，只会把初速度乘以 $f(p)$，说明 $\nabla_Y X(p)$ 只依赖 $Y$ 在点 $p$ 的取值（对方向槽 $C^\infty$-线性）。在第二个位置，沿途的 $f$ 自己也在变，满足求导的乘法法则，依赖 $X$ 沿 $Y$ 方向的一阶变化。例如 $f(p)=0$ 而 $Y(f)(p)=1$，则 $fX$ 在 $p$ 点为零，沿 $Y$ 的导数却正好等于 $X(p)$。
+
+\begin{supplement}[联络有乘积项，为什么曲率却是张量？]
+第七回交换两个坐标方向的协变导数，得到了曲率。若把坐标方向换成任意向量场 $X,Y$，先要扣除它们作用在普通函数上就会有的差。把这个差记成向量场 $[X,Y]$，即 $[X,Y]f=X(Yf)-Y(Xf)$。沿用第七回的符号，令
+\[
+ R(X,Y)Z=\nabla_X\nabla_YZ-\nabla_Y\nabla_XZ-\nabla_{[X,Y]}Z.
+\]
+坐标向量场彼此交换，末项便消失。为什么减这一项恰到好处？把 $Z$ 换成 $fZ$，按乘法法则展开第一项，
+\[
+ \nabla_X\nabla_Y(fZ)=X(Yf)Z+(Yf)\nabla_XZ
+             +(Xf)\nabla_YZ+f\nabla_X\nabla_YZ .
+\]
+交换 $X,Y$ 再相减，中间两项完全抵消。还多出 $[X,Y](f)Z$，恰被 $\nabla_{[X,Y]}(fZ)$ 中的同一项消去。于是 $R(X,Y)(fZ)=fR(X,Y)Z$。
+
+第一个位置也要查。由 $[fX,Y]=f[X,Y]-(Yf)X$，来自 $-\nabla_Y(f\nabla_XZ)$ 的 $-(Yf)\nabla_XZ$ 与括号项的贡献抵消，故 $R(fX,Y)Z=fR(X,Y)Z$。第二个位置由反对称性得到。在一组局部基下展开三个向量场，所有系数都能移到外面，故 $R(X,Y)Z$ 在一点的值只取决于三个向量在该点的值。这正是张量性。
+\end{supplement}
+
+\section{从平行方程到切平面间的等距}
+\label{sec:dg-parallel}
+上一节的协变导数要求向量场 $X$ 定义在整片曲面邻域上。若只打算沿一条路线搬运箭头，手头往往只有沿曲线 $\gamma$ 给出的切向量场 $X(t)\in T_{\gamma(t)}\Sigma$。箭头必须与曲面相切，却可以与行进方向成任意角度。把 $X(t)=X^j(t)r_j(x(t))$ 直接对 $t$ 求导，得
+\[
+ \frac{dX}{dt}=\dot X^k r_k+X^j\dot x^i
+      (\Gamma^k_{ij}r_k+b_{ij}n).
+\]
+\begin{courseconcept}
+\begin{definition}[沿曲线的导数与平行场]
+沿 $\gamma$ 的协变导数为
+\begin{equation}\label{eq:dg21along}
+ \frac{DX}{dt}=\nabla_{\dot\gamma}X
+ =\left(\frac{dX}{dt}\right)^\top
+ =\left(\dot X^k+\Gamma^k_{ij}(x(t))\dot x^i X^j\right)r_k .
+\end{equation}
+若沿途 $DX/dt=0$，称 $X$ 沿 $\gamma$ \textbf{平行}。等价地，箭头在空间中的导数可以有法向分量，切向分量却处处为零。
+\end{definition}
+\end{courseconcept}
+
+\begin{classroomqa}[求偏导会离开曲线，为什么只知道曲线上的向量就够了？]
+在正则弧上把 $X$ 局部光滑延拓为 $\widetilde X$。沿弧有 $\dot x^i\partial_i\widetilde X^k=\frac{d}{dt}\widetilde X^k(x(t))=\dot X^k(t)$。单独两个偏导可以随延拓改变，这个组合却不变。若曲线自交，同一点两次经过时携带的箭头甚至可以不同，未必有一个邻域场同时延拓两支。式 \eqref{eq:dg21along} 用的是参数函数的全导数，仍逐支成立。
+\end{classroomqa}
+
+例如，在平面上沿 $x$ 轴行走，取 $X(x)=(x,1)$。两个延拓 $(x,1)$ 与 $(x+y,1)$ 的 $y$ 偏导不同。对 $\gamma(t)=(t,0)$，恰有 $\dot y=0$，两者沿线求导都得到 $(1,0)$。一般曲线只是把“沿 $x$ 轴”换成此刻的速度方向。
+
+\subsection*{让速度本身平行}
+先把 $X$ 取成速度本身。写 $\dot\gamma=\dot x^j r_j$，按联络的两个运算法则依次展开。为使偏导有意义，暂把沿正则小弧的 $\dot x^j$ 延拓成函数 $V^j$。在这条弧上，
+\[
+\begin{aligned}
+ \frac{D\dot\gamma}{dt}
+ &=\dot x^i\nabla_{\partial_i}(V^j r_j)\\
+ &=\underbrace{\dot x^i\partial_i V^j}_{dV^j(x(t))/dt}\,r_j
+      +\dot x^i\dot x^j\Gamma^k_{ij}r_k\\
+ &=\ddot x^j r_j+\dot x^i\dot x^j\Gamma^k_{ij}r_k
+  =\bigl(\ddot x^k+\Gamma^k_{ij}\dot x^i\dot x^j\bigr)r_k .
+\end{aligned}
+\]
+第一项中的 $i$ 对两个坐标方向求和，$j$ 另对速度的两个分量求和，两者彼此独立。到最后一步，第一项已经对 $i$ 求完和，才把其中的哑指标 $j$ 改名为 $k$，与第二项合并。直接用式 \eqref{eq:dg21along} 也能得到同一结果，还省去了延拓。
+由于 $r_1,r_2$ 线性无关，上式为零等价于括号内 $k=1,2$ 的两个系数同时消失，这恰是第八回的测地线方程。于是\textbf{仿射参数测地线正是速度沿自身平行的曲线}。弧长参数是其中特别方便的一种。若把弧长 $s$ 换成 $s(t)$，则
+\[
+ \frac{D}{dt}\frac{d\gamma}{dt}
+  =\dot s^{\,2}\frac{D}{ds}\frac{d\gamma}{ds}
+      +\ddot s\,\frac{d\gamma}{ds}.
+\]
+相同的测地轨迹若忽快忽慢，第二项就把速度的变化记录了下来。
+
+\subsection*{固定路径，搬运任意初值}
+求测地线时，只给出起点和初速度，要找出整条路径。现在预先给定路径 $\gamma:[0,L]\to\Sigma$，却允许搬运任意初向量。对一般的场重复刚才的计算，$\dot x^i\nabla_{\partial_i}(X^j r_j)$ 中的第一项变为 $\dot X^j r_j$，第二项变为 $\dot x^i X^j\Gamma^k_{ij}r_k$。若 $X(0)=A=A^kr_k(x(0))$，要解的是
+\begin{equation}\label{eq:dg21ivp}
+ \begin{cases}
+ \dot X^k+\Gamma^k_{ij}(x(t))\,\dot x^i(t)\,X^j=0,\quad k=1,2,\\
+ X^k(0)=A^k .
+ \end{cases}
+\end{equation}
+此时位置 $x^i(t)$、速度 $\dot x^i(t)$ 和沿途的 $\Gamma^k_{ij}$ 全部已知，只有 $X^1,X^2$ 待求。平行移动推广了速度沿自身平行这个要求，方程却从二阶非线性方程变成了一阶齐次线性系统。
+
+\begin{courseboard}
+\begin{theorem}[平行移动的存在唯一性与保内积性]
+给定分段光滑曲线 $\gamma:[0,L]\to\Sigma$ 与起点处任意切向量 $A\in T_{\gamma(0)}\Sigma$，沿曲线存在唯一连续、逐段平行的向量场 $X$ 以 $A$ 为初值。映射
+\[
+ P_\gamma:T_{\gamma(0)}\Sigma\longrightarrow T_{\gamma(L)}\Sigma,
+ \qquad A\longmapsto X(L)
+\]
+称为沿 $\gamma$ 的\textbf{平行移动}，它是线性等距同构，不依赖曲线的保向光滑重参数化；在定向曲面上，它还保持切平面的定向。
+\end{theorem}
+\end{courseboard}
+\begin{proof}
+将紧参数区间 $[0,L]$ 细分成有限个闭子区间，使每段光滑弧都完整落在一张坐标片内。在每段内，式 \eqref{eq:dg21ivp} 是系数光滑的一阶齐次\textbf{线性}常微分方程组，因而由线性常微分方程的整体存在唯一性定理，解在整个闭子区间上存在且唯一，不会像非线性测地线方程那样在有限时间内爆破。在段末把同一个几何向量改写成下一张图的分量，接下去作初值即可。坐标重叠处两种写法都满足切投影为零，由唯一性可知结果一致。在折点也直接承接前段末向量。
+
+方程的线性与初值唯一性立即给出 $P_\gamma$ 的线性。若对曲线作保向光滑换参 $t=\phi(\tau)$（$\phi'>0$），链式法则给出 $\frac{D}{d\tau}X(\phi(\tau))=\phi'(\tau)\frac{DX}{dt}(\phi(\tau))$，故平行条件不变，$P_\gamma$ 只依赖有向路径；沿原路倒走则得到它的逆 $P_\gamma^{-1}$。
+
+对沿途的任意两个切向量场 $X,Y$，普通导数的法向分量与另一个切向量正交，故
+\[
+ \frac{d}{dt}\langle X,Y\rangle
+ =\langle X',Y\rangle+\langle X,Y'\rangle
+ =\left\langle\frac{DX}{dt},Y\right\rangle
+  +\left\langle X,\frac{DY}{dt}\right\rangle .
+\]
+这就是度量相容性。若两者平行，右端恒为零。分段常数由连续性接成同一常数。取 $Y=X$ 得长度保持，再除以两个非零向量的长度便知夹角也保持。若曲面定向且取单位法向 $n$，将一组正向标准正交基 $(E_1(0),E_2(0))$ 沿 $\gamma$ 平行移动，则 $(E_1(t),E_2(t))$ 始终为标准正交基且连续变化，于是 $\langle E_1(t)\times E_2(t),n(\gamma(t))\rangle$ 连续且仅取 $\pm1$，初值为 $+1$，故全程恒为 $+1$，即 $P_\gamma$ 保定向。
+\end{proof}
+
+\begin{supplement}[度量怎样确定平行移动的规则]
+仅要求平行移动保持内积，还不足以选定联络。这里另有一个条件藏在曲面参数的混合偏导中。由 $r_{ij}=r_{ji}$，将两边投影到切平面，就有 $\nabla_{\partial_i}r_j=\nabla_{\partial_j}r_i$。这称为坐标基下的\textbf{无挠性}。对任意切向量场展开乘法法则，便得到同一条件的坐标无关写法
+\[
+ \nabla_XY-\nabla_YX=[X,Y].
+\]
+这里的“挠”说的是两个方向的协变求导能否按上式交换，与空间曲线的挠率是两个概念。
+
+反过来，设一个联络与度量相容且无挠，记 $C_{ijk}=\langle\nabla_{\partial_i}r_j,r_k\rangle$。无挠性给出 $C_{ijk}=C_{jik}$，而度量相容性给出 $\partial_i g_{jk}=C_{ijk}+C_{ikj}$。把指标轮换两次，将前两个等式相加再减去第三个，恰好只剩
+\[
+ 2C_{ijk}=\partial_i g_{jk}+\partial_j g_{ik}-\partial_k g_{ij}.
+\]
+由于 $g$ 正定，知道一个切向量与所有基向量的内积，就唯一确定了这个切向量。于是上式确定了 $\nabla_{\partial_i}r_j$，乘法法则又确定了任意 $\nabla_XY$。这说明第七回算出的 Christoffel 符号也可以直接从这两个几何要求推得，抽象黎曼曲面上便由此定义唯一的 Levi-Civita 联络。
+\end{supplement}
+
+\begin{supplement}[把箭头运回来，再作差商]
+平行移动也能反过来定义导数。沿曲线平行搬运一组标准正交基 $E_1,E_2$，写 $X(t)=c^i(t)E_i(t)$。记 $P_{t+h\to t}$ 为沿原曲线从 $t+h$ 回到 $t$ 的平行移动。基向量被送回原位，于是
+\[
+ \lim_{h\to0}\frac{P_{t+h\to t}X(t+h)-X(t)}h
+   =\dot c^i(t)E_i(t)=\frac{DX}{dt}.
+\]
+这一次分子里的两个向量确实都属于 $T_{\gamma(t)}\Sigma$。
+\end{supplement}
+
+\begin{supplement}[用平行标架分清共轭点与焦点]
+第十回有两组形似的 Jacobi 方程。沿单位速测地线取一支与速度垂直的平行单位场 $E$，把横向变分场写成 $J=jE$。由于 $D_sE=0$，求两次协变导数只剩 $j''E$，法向于测地线的 Jacobi 方程化成 $j''+Kj=0$。
+
+在半径 $R$ 的球面上，从同一点改变出发角，$j(0)=0,\ j'(0)=1$，故 $j=R\sin(s/R)$。这支非恒零的 Jacobi 场在出发点和对跖点都消失，后者是沿此测地线的第一个\textbf{共轭点}。若从赤道上相邻各点垂直出发，$j(0)=1,\ j'(0)=0$，故 $j=\cos(s/R)$，走到北极便首次消失。北极是相对于赤道的\textbf{焦点}。同样是经线会合，出发数据的不同使首次会合的距离从 $\pi R$ 变成 $\pi R/2$。
+\end{supplement}
+
+\begin{furtherreading}
+陈维桓《微分几何》（第 2 版，2017）§6.5，第 261--263 页，比较曲面上的协变微分和沿曲线的协变导数。do Carmo，\emph{Differential Geometry of Curves and Surfaces}（第 2 版，2016），§4-4 第 245--247 页，从平行场的初值问题转到沿同一条曲线相切的两张曲面。
+\end{furtherreading}
+
+\section{纬圈上的一周与切锥的展开}
+\label{sec:dg-latitude}
+保内积说的是\emph{同沿一条路径搬运的两支箭头}始终保持夹角。如果把其中一支留在原地，另一支绕行一周再与它比较，两支箭头都回到了同一个切平面，这时夹角还会保持吗？
+
+\begin{example}[绕纬圈一周的夹角]
+在半径为 $R$、取外法向的球面上，固定北半球的余纬 $\varphi\in(0,\pi/2)$，沿经度 $\theta$ 增大的方向绕纬圈 $\gamma$ 一周。将非零向量 $X_0\in T_P S^2_R$ 沿 $\gamma$ 平行移动，问回到 $P$ 时的向量与 $X_0$ 成多大的角。
+\end{example}
+
+过纬圈上各点作与子午线相切的直线。由旋转对称性，这些直线交于球轴上同一个点 $A$，形成圆锥。每一点的纬圈切线与母线是两个独立的公共切方向，所以这张锥面沿整条纬圈与球面相切。
+
+\begin{classroomqa}[锥面可展，球面有正曲率，为什么可以换一张面来算？]
+球面和锥面不可能在纬圈的开邻域上等距。但对同一个沿线向量场 $X(t)$，两边先在 $\R^3$ 中计算的 $X'(t)$ 完全相同，再投影所用的切平面也逐点相同。因此沿这条线的 $DX/dt$ 一样。仅仅两面含有同一条曲线还不够，若切平面不同，投影这一步可能改变答案。
+\end{classroomqa}
+
+\begin{supplement}[怎样找到沿曲线相切的可展面]
+设 $\gamma$ 按弧长参数化，$n$ 为沿途单位法向。在法曲率 $k_n=\langle\gamma'',n\rangle\ne0$ 的小弧上，令 $\ell=n\times n'$。要使母线上的法向不变，既要 $\ell\perp n$，也要 $\ell'\perp n$。把第一个条件微分，便看出还须 $\ell\perp n'$，这就解释了叉积的选择。令 $Y(s,v)=\gamma(s)+v\ell(s)$，则
+\[
+ \gamma'\times\ell=\langle\gamma',n'\rangle n=-k_n n,\qquad
+ \langle n,Y_s\rangle=\langle n,Y_v\rangle=0 .
+\]
+所以在 $v=0$ 附近，$Y$ 正则且沿每条母线有同一切平面。第四回的判据给出可展性。若 $k_n=0$，这个构造在基线上退化，平行方程却仍然有意义。
+\end{supplement}
+
+先说明为何可以挑一个方便的初向量。由上节定理，沿定向球面绕闭路 $\gamma$ 回到 $P$ 时，$P_\gamma$ 是切平面 $T_P S^2_R$ 上的保向线性等距，即一次平面旋转。它转过的有向角与最初选哪一支非零箭头无关。
+
+沿过 $P$ 的母线剪开锥面，把含纬圈的一条窄带展开。此时 $P$ 出现两次，分别记作 $P_0,P_1$。要算两支箭头的夹角，最容易看清的选择是让 $X_0$ 沿母线指向锥顶。展开图中，$P_1$ 处向着锥顶的箭头是\emph{原箭头在另一岸的副本}，真正运来的箭头却始终与 $P_0$ 处的箭头平行。
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\small,scale=.92]
+ \begin{scope}[shift={(0,-.85)}]
+ \coordinate (O) at (0,0); \coordinate (A) at (0,3.45);
+ \coordinate (P) at (1.08423,.38333);
+ \draw[gray,dashed] (0,-1.35)--(A);
+ \draw[thick] (O) circle (1.15);
+ \draw[thick] (-1.08423,.38333)--(A)--(P);
+ \draw[accentblue,dashed] (P) arc (0:180:1.08423 and .19);
+ \draw[accentblue,thick,midarrow] (-1.08423,.38333) arc (180:360:1.08423 and .19);
+ \draw (O)--(P);
+ \draw (0,.48) arc (90:19.47:.48);
+ \node[fill=white,inner sep=.6pt] at (60:.86) {$\varphi$};
+ \draw[->,very thick,accentblue] (P)--(.77,1.272) node[right] {$X_0$};
+ \fill (P) circle (1.35pt) node[right] {$P$};
+ \fill (A) circle (1.35pt) node[above] {$A$};
+ \fill (O) circle (1.35pt) node[below] {$O$};
+ \node[below] at (0,-1.4) {沿纬圈相切};
+ \end{scope}
+ \draw[->,gray,thick] (2,.1)--node[above,black]{展开}(3.75,.1);
+ \begin{scope}[shift={(4.5,.1)}]
+ \coordinate (U) at (-60:2.55); \coordinate (W) at (60:2.55);
+ \fill[accentblue!6] (0,0)--(U) arc(-60:60:2.55)--cycle;
+ \draw[thick] (U)--(0,0) node[left] {$A$}--(W);
+ \draw[accentblue,thick,midarrow] (U) arc (-60:60:2.55);
+ \draw[->] (-60:.62) arc(-60:60:.62);
+ \node at (.92,0) {$\beta$};
+ \draw[accentblue,very thick,->] (U)--++(120:1.03) node[left] {$X_0$};
+ \draw[accentblue,very thick,->] (W)--++(120:1.03) node[left] {运来的 $X(L)$};
+ \draw[very thick,suppbar,dashed,->] (W)--++(240:1.03) node[left] {副本};
+ \draw[->,gray] (W) ++(240:.46) arc (240:120:.46);
+ \node[gray!80!black,font=\scriptsize] at ($(W)+(180:.76)$) {$-\beta$};
+ \fill (U) circle(1.35pt) node[right] {$P_0$};
+ \fill (W) circle(1.35pt) node[right] {$P_1$};
+ \node[right] at (2.55,0) {$\gamma$};
+ \node[below] at (1.2,-2.35) {切口两侧对应同一点};
+ \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{supplement}[从扇形角算到有向偏转角]
+截面三角形 $OPA$ 在 $P$ 处为直角，$OP=R$ 且 $\angle POA=\varphi$。扇形半径是母线长 $AP=R\tan\varphi$，它的弧长正是纬圈周长。故展开的圆心角为
+\[
+ \beta=\frac{2\pi R\sin\varphi}{R\tan\varphi}=2\pi\cos\varphi .
+\]
+注意这是摊平后的角，与空间中圆锥的顶角不同。沿正向走，母线在展开图上转过 $+\beta$，平移的箭头却没有转。把终边粘回初边须转 $-\beta$。不论初始箭头与母线有多大的夹角，粘回时总要作同一个旋转。因此一周的\textbf{和乐角}（holonomy angle）为
+\begin{equation}\label{eq:dg21cap}
+ \delta\equiv -2\pi\cos\varphi
+       \equiv 2\pi(1-\cos\varphi)\pmod{2\pi}.
+\end{equation}
+若只问 $[0,\pi]$ 中的通常夹角，答案是 $\arccos(\cos\beta)$。例如余纬 $60^\circ$ 时，扇形恰为半圆，运回来的向量与初向量反向。
+\end{supplement}
+
+\begin{classroomqa}[转角超过半圈，甚至超过一整圈，怎样理解？]
+这条北半球纬圈绕一次，$0<\beta<2\pi$。若 $\pi<\beta<2\pi$，通常夹角就取 $2\pi-\beta$，不能把展开角直接当成两向量的夹角。若连续走 $m$ 圈，在经纬标架下可以累计到 $-m\beta$。只比较起终向量就看不出多走了几圈。尤其当 $\varphi\downarrow0$ 时，$-\beta$ 接近 $-2\pi$，实际方向却几乎未变。赤道处切锥退化成圆柱，剪开后是一条直带，绕一圈方向恰好不变。
+\end{classroomqa}
+
+\begin{supplement}[不用切锥的验算]
+球坐标取 $u=\varphi,v=\theta$，则 $E=R^2,\ G=R^2\sin^2\varphi$。在正向单位标架 $a_1=r_\varphi/R$、$a_2=r_\theta/(R\sin\varphi)$ 中写单位箭头为 $X=\cos\psi\,a_1+\sin\psi\,a_2$。沿纬圈有
+\[
+ \langle\partial_\theta a_1,a_2\rangle=\cos\varphi,\qquad
+ \frac{DX}{d\theta}
+ =\left(\frac{d\psi}{d\theta}+\cos\varphi\right)
+       (-\sin\psi\,a_1+\cos\psi\,a_2).
+\]
+故 $\psi(2\pi)-\psi(0)=-2\pi\cos\varphi$。这也适用于南半球，且自动给出相反的偏转方向。若取北极到该纬圈的球冠，面积乘以 $K=1/R^2$ 得 $2\pi(1-\cos\varphi)$。两个算式恰差一整圈，因为经纬标架绕北极转了一周，虽沿纬圈处处可用，却不能光滑延伸到北极。
+\end{supplement}
+
+\begin{coursemotivation}[傅科摆与地球自转]
+巴黎先贤祠的长摆把相似的现象直接展现在地面上。摆动平面相对于地面缓慢转动，使人能在室内观察地球自转的效应。把悬点随地球走过的路径看作一条纬圈，摆动方向与当地经线的相对转角，正是刚才那幅展开图所提示的量。几何给出转角的候选值，还需解释真实的摆为何近似遵循平行移动。
+\end{coursemotivation}
+
+\begin{supplement}[傅科摆的慢进动]
+在球形地球的理想模型中，设地理纬度为 $\lambda=\pi/2-\varphi$，自转角速度大小为 $\Omega$。取东、北为水平坐标 $x,y$ 的正向。小振幅近似下把离心效应并入有效重力，忽略阻尼，舍去竖直速度等关于摆幅的高阶项。科里奥利加速度 $-2\boldsymbol\Omega\times\dot{\boldsymbol r}$ 的水平分量只用到自转角速度的竖直分量 $\nu=\Omega\sin\lambda$。设摆的固有角频率 $\omega_0\gg\Omega$，则
+\[
+ \ddot x+\omega_0^2 x=2\nu\dot y,\qquad
+ \ddot y+\omega_0^2 y=-2\nu\dot x.
+\]
+令 $z=x+iy=e^{-i\nu t}w$，得到 $\ddot w+(\omega_0^2+\nu^2)w=0$。这里的 $\nu^2$ 来自简化方程的精确换元，不能据此断言实际摆的二阶频移。在随 $e^{-i\nu t}$ 转动的坐标中，振动椭圆的主轴保持不变。因而近于直线的摆动方向在地面看来以 $-\nu$ 慢慢转动。一恒星日累计 $-2\pi\sin\lambda$，恰为 $-2\pi\cos\varphi$。在北半球从上往下看是顺时针，在赤道没有这一阶进动。若只看无向的摆动直线，方向还要按 $\pi$ 识别。
+\end{supplement}
+
+\section{从 Liouville 公式到盘域的总转角}
+\label{sec:dg-turning}
+上一节看到，一支平行箭头沿球面纬圈走一圈，方向可以发生偏转；而光滑闭曲线自己的单位切向量 $T$ 绕行一周后却必定首尾相接。两个结论如何相容？第八回的 Liouville 公式里恰好同时出现了两种转动：一种是切向量相对坐标标架的转动，另一种是标架自身的转动。把后者沿区域边界积分，再用 Green 公式化成面积分，便一步跨进了局部 Gauss--Bonnet 定理的大门。
+
+\subsection*{先定方向，再积分}
+设紧致盘域 $D$ 连同光滑边界都落在一张正向正交参数片中，$\I=E\,du^2+G\,dv^2$。先按弧长走过正向边界，使 $D$ 在左手边。取 $a_1=r_u/\sqrt E$、$a_2=r_v/\sqrt G$，$n=a_1\times a_2$。由于参数片保定向，曲面上的正向边界拉回参数平面 $(u,v)$ 后仍保持逆时针正向（使 $r^{-1}(D)$ 居左）。从这里起，$\theta$ 恢复第八回的含义，指从 $a_1$ 转到 $T$ 的有向角。上一节表示经度的记号只在球坐标计算中使用。于是
+\[
+ T=\cos\theta\,a_1+\sin\theta\,a_2,\qquad
+ \cos\theta=\sqrt E\,u',\qquad \sin\theta=\sqrt G\,v'.
+\]
+\begin{courseboard}[边界方向与测地曲率的符号]
+面内朝左的单位向量为 $e_2=n\times T$，朝外的单位余法向为 $\nu_{\rm out}=T\times n$。本书取
+\[
+ k_g=\left\langle \frac{DT}{ds},n\times T\right\rangle
+       =-\left\langle\frac{DT}{ds},\nu_{\rm out}\right\rangle .
+\]
+在单位法向朝上的水平面上，逆时针绕半径 $r$ 的圆时，加速度指向圆心，故 $k_g=1/r$，一圈积分为 $+2\pi$。
+\end{courseboard}
+
+记 $u$-坐标线与 $v$-坐标线各自的有符号测地曲率为
+\[
+ k_{g1}=-\frac{\partial_v\log\sqrt E}{\sqrt G}=-\frac{E_v}{2E\sqrt G},\qquad
+ k_{g2}=\frac{\partial_u\log\sqrt G}{\sqrt E}=\frac{G_u}{2G\sqrt E},
+\]
+于是第八回的 Liouville 公式 \eqref{eq:liouville} 写作
+\[
+ k_g=\theta'+k_{g1}\cos\theta+k_{g2}\sin\theta
+    =\theta'
+ -\frac{\partial_v\log\sqrt E}{\sqrt G}\cos\theta
+ +\frac{\partial_u\log\sqrt G}{\sqrt E}\sin\theta .
+\]
+这里对 $E$ 取横向的 $v$ 导数，对 $G$ 取 $u$ 导数；写成 $\log E,\log G$ 时，两项都要再乘 $\tfrac12$（在平面极坐标 $E=1,G=r^2$ 下可速检 $k_{g1}=0$、$k_{g2}=1/r$，符号完全相符）。代入 $\cos\theta\,ds=\sqrt E\,du$、$\sin\theta\,ds=\sqrt G\,dv$，得到
+\begin{equation}\label{eq:dg21oneform}
+ k_g\,ds=d\theta+\omega,\qquad
+ \omega=-\frac{E_v}{2\sqrt{EG}}\,du+\frac{G_u}{2\sqrt{EG}}\,dv .
+\end{equation}
+暂且留下第一项。第二项已是第二型曲线积分。因 $r^{-1}(\partial D)$ 为正向边界，在参数平面用 Green 公式，恰好凑出第七回的正交坐标曲率公式 \eqref{eq:orth-K}：
+\begin{align*}
+ \oint_{\partial D}\omega
+ &=\iint_{r^{-1}(D)}
+ \left[\partial_u\left(\frac{G_u}{2\sqrt{EG}}\right)
+      +\partial_v\left(\frac{E_v}{2\sqrt{EG}}\right)\right]du\,dv\\
+ &=-\iint_{r^{-1}(D)}K\sqrt{EG}\,du\,dv=-\iint_D K\,dA .
+\end{align*}
+因此
+\begin{equation}\label{eq:dg21int}
+ \oint_{\partial D}k_g\,ds+\iint_D K\,dA
+   =\int_0^L\theta'(s)\,ds=\theta(L)-\theta(0)=2k\pi,\quad k\in\Z .
+\end{equation}
+角度在 $[0,L]$ 上连续选取。终点与起点的标架相同，切向也相同，故右端是整周的倍数。若把 $\theta$ 当作圆周上单值的实函数，右边就会被误算成零。
+
+\begin{classroomqa}[为什么恰好是一周？]
+沿边界走，参数平面中看到的速度为 $(u',v')$，单位正交标架下的分量却是 $(\sqrt E\,u',\sqrt G\,v')$。两支箭头的辐角一般不同。要把曲面连续变到平面，只需连续改变计算角度的尺子，保持参数曲线原封不动。这样完全避开了在空间中把曲面压扁时会不会失去正则性的问题。
+\end{classroomqa}
+具体取 $0\le t\le1$，沿边界考虑
+\[
+ E_t=1+t(E-1),\qquad G_t=1+t(G-1),\qquad
+ W_t=(\sqrt{E_t}\,u',\sqrt{G_t}\,v').
+\]
+由于 $E,G$ 在紧域 $r^{-1}(D)$ 上有正常数下界，对一切 $t\in[0,1]$ 均有 $E_t,G_t>0$，正对角伸缩不会把非零速度变成零向量。于是 $W_t/|W_t|$ 给出圆周到圆周的连续同伦，也可以直接把这个整数写出来。设 $W_t=(a,b)$（边界 $C^2$ 正则保证了 $a,b$ 关于 $s$ 连续可微），则
+\[
+ k(t)=\frac1{2\pi}\int_0^L\frac{a\,\partial_s b-b\,\partial_s a}{a^2+b^2}\,ds .
+\]
+被积函数就是沿途辐角的导数。分母在紧矩形 $[0,L]\times[0,1]$ 上有正下界，所以 $k(t)$ 关于 $t$ 连续。对每个 $t$，方向首尾相同又使 $k(t)$ 只能取整数，故它恒定。$t=0$ 时，参数平面中正向简单闭曲线由第二回旋转指标定理 \ref{thm:turning-tangents} 知转数为 $+1$。故 $t=1$ 时也有 $k=1$。单位圆说明这个整数应取什么值，旋转指标定理则保证凹进凸出的简单闭曲线仍取同一个值。
+
+\subsection*{两支箭头的对照}
+取一支沿边界平行的单位箭头 $X$，若它与 $a_1$ 成角 $\psi$，像第八回对 $T$ 求导那样展开可得
+\[
+ \frac{DX}{ds}=(\psi'+\omega(T))\,n\times X .
+\]
+于是 $d\psi=-\omega$，代入式 \eqref{eq:dg21oneform} 即得 $k_g\,ds=d(\theta-\psi)$。所谓测地曲率，就是曲线的切向相对于一支沿途平行的箭头转得多快。在覆盖整个盘域的同一标架下，
+\[
+ \underbrace{\Delta\theta}_{\text{边界切向}}=2\pi,\qquad
+ \underbrace{\Delta\psi}_{\text{平行箭头}}
+     =-\oint_{\partial D}\omega=\iint_D K\,dA .
+\]
+前者表示光滑正向简单边界的切向转过整整一周，后者给出了平行移动的和乐角的一个实数代表。这里用的是沿一次绕行的参数区间 $[0,L]$ 定义的平行场。虽然 $\gamma(0)=\gamma(L)$，却没有要求 $X(0)=X(L)$。把两个转角相减，就得到了边界测地曲率的积分。
+
+\section{曲边多边形的外角与公共边的拼合}
+\label{sec:dg-glue}
+若整个 $D$ 放不进一张图，最自然的办法是切成小片。可是第一刀切下去，小片边界就多了角。必须先在单张图里允许分段光滑边界，才有资格讨论如何拼。
+
+\subsection*{在角点处究竟转了多少}
+先看一块正向曲边四边形，沿边界依次走 $C_1,C_2,C_3,C_4$。角点处单位切向可能不连续，测地曲率只在光滑边上积分。Green 公式仍然可用，从而
+\[
+ \sum_{i=1}^4\int_{C_i} k_g\,ds+\iint_D K\,dA
+     =\sum_{i=1}^4\int_{C_i}\frac{d\theta_i}{ds}\,ds .
+\]
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\small]
+ \begin{scope}
+ \draw[thick,fill=accentblue!5] (0,1.02) ellipse (1.87 and 1.02);
+ \node at (-.87,1.02) {$D$};
+ \draw[accentblue,->,very thick] (0,0)--(1.94,0) node[right] {$T$};
+ \draw[->,thick] (0,0)--(0,1.33) node[right] {$n\times T$};
+ \draw[->,thick] (0,0)--(0,-.91) node[right] {$\nu_{\rm out}$};
+ \fill (0,0) circle (1.4pt);
+ \end{scope}
+ \begin{scope}[shift={(3.67,-.36)}]
+ \draw[->] (0,0)--(2.54,0) node[right] {$a_1$};
+ \draw[->] (0,0)--(0,2.15) node[above] {$a_2$};
+ \draw[accentblue,->,very thick] (0,0)--(38:2.62) node[above right] {$T$};
+ \draw[->] (.78,0) arc(0:38:.78);
+ \node at (19:1.11) {$\theta$};
+ \end{scope}
+ \begin{scope}[shift={(8.24,-.36)}]
+ \draw[thick,midarrow] (0,0) .. controls (.85,0) and (1.82,-.30) .. (2.7,0) node[below left=3pt,pos=.57] {$C_1$};
+ \draw[thick,midarrow] (2.7,0) to[bend right=10] node[right=2pt] {$C_2$} (2.42,1.94);
+ \draw[thick,midarrow] (2.42,1.94) to[bend right=12] node[above=2pt] {$C_3$}(0,1.53);
+ \draw[thick,midarrow] (0,1.53) to[bend right=13] node[left=2pt] {$C_4$} (0,0);
+ \node at (1.24,.84) {$D$};
+ \foreach \x/\y in {0/0,2.7/0,2.42/1.94,0/1.53}{\fill (\x,\y) circle (1.4pt);}
+ \end{scope}
+\end{tikzpicture}
+\end{center}
+左图用正向边界确定内外，中图在切平面内量角。右图沿边界依次编号，每走完一条边，还得在顶点转向。上式右端记下了四条边各自终点与起点的角度差，却跳过了从 $C_i$ 进入 $C_{i+1}$ 的一刻，包括最后从 $C_4$ 回到 $C_1$ 的那一刻。
+
+\begin{courseconcept}
+\begin{definition}[有向外角]
+令 $T_-$ 是沿前一条边到达顶点的单位切向，$T_+$ 是沿后一条边离开的单位切向，均按行进方向取。排除两者恰好反向的尖点（若 $T_+=-T_-$，单凭切向无法分辨向外凸出的零内角尖峰 $\alpha=+\pi$ 与向内切入的 $2\pi$ 裂缝 $\alpha=-\pi$）。从 $T_-$ 向 $T_+$ 转过的有向短角 $\alpha\in(-\pi,\pi)$ 唯一满足
+\[
+ \cos\alpha=\langle T_-,T_+\rangle,\qquad
+ \sin\alpha=\langle n,T_-\times T_+\rangle .
+\]
+若内角是 $\beta\in(0,2\pi)$，则 $\alpha=\pi-\beta$。左转为正，右转为负，光滑接续时为零。
+\end{definition}
+\end{courseconcept}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\small]
+\foreach \x/\a/\sgn/\lab in {0/72/1/左转,6.85/-72/-1/右转}{
+ \begin{scope}[shift={(\x,0)}]
+  \draw[thick,midarrow] (-2.4,-.33) .. controls (-1.6,-.33) and (-1.1,0) .. (0,0);
+  \ifnum\sgn=1
+   \draw[->,thick,accentblue] (0,0)--(\a:1.42) node[above right] {$T_+$};
+  \else
+   \draw[->,thick,accentblue] (0,0)--(\a:1.42) node[right=2pt] {$T_+$};
+  \fi
+  \draw[->,thick,accentblue] (0,0)--(2.0,0) node[right] {$T_-$};
+  \draw[->] (.68,0) arc (0:\a:.68);
+  \node at ({\a/2}:1.08) {$\alpha$};
+  \fill (0,0) circle(1.35pt);
+  \node[below] at (0,-1.72) {\lab\quad $\ifnum\sgn=1 \alpha>0\else \alpha<0\fi$};
+ \end{scope}}
+\end{tikzpicture}
+\end{center}
+读图时，先沿入边的切线把箭头向前延长，再转向出边。若误把 $T_-$ 画成从角点指回上一点的箭头，所量的就是另一个角。例如逆时针走正方形时，四次都左转 $\pi/2$。走过一个内角为 $3\pi/2$ 的凹角，则须右转 $\pi/2$。
+
+为什么补上这些角就够了？先分清\emph{参数平面的外角}与\emph{曲面的外角}。即使坐标网正交，若 $E\ne G$，两个方向的伸缩通常不同，角度也会变。
+
+在参数平面用同向内接折线逼近边界，保留原来的每一个顶点。正则小弧可写成图像，角点处两支可以在分开的窄扇区内逼近，相隔开的闭弧又有正距离，故足够细时折线仍是简单的。沿每条光滑边选连续辐角，让短弦的方向角取邻近该辐角的分支。相邻弦的转角相加后，中间的方向角逐项消去，只留下末弦与首弦的方向角之差。网格趋于零时，这个差趋于该边切向的总转角。原顶点处的转角趋于\emph{平面}外角 $\widehat\alpha_i$。平面正向简单多边形的外角和为 $2\pi$，取极限就得到平面分段光滑边界的结论。
+
+再沿上一节的正对角伸缩 $A_t=\diag(\sqrt{E_t},\sqrt{G_t})$ 改变度量。因为 $\det A_t=\sqrt{E_tG_t}>0$，每个角点的入、出切向同时经过同一个保定向可逆线性变换，原本不反向的两支向量在 $t\in[0,1]$ 全程都不会变成反向。因而连接它们的有向短角 $\alpha_i(t)\in(-\pi,\pi)$ 从 $\widehat\alpha_i$ 连续变到 $\alpha_i$。把这些短角与沿边的角度变化合在一起，总转角关于 $t$ 连续，且始终是 $2\pi$ 的整数倍，只能保持为 $2\pi$。代回沿边积分，就得到单张参数图里的公式。
+
+\begin{courseboard}
+\begin{theorem}[盘域的 Gauss--Bonnet 公式]\label{thm:dg21disk}
+设 $D$ 是定向光滑曲面上同胚于闭圆盘的紧致区域，正向边界由有限条分段 $C^2$ 正则弧组成，角点满足上述约定。设有 $m$ 个角，光滑边界允许 $m=0$，则
+\begin{equation}\label{eq:dg21disk}
+ \iint_D K\,dA+\int_{\partial D}k_g\,ds+\sum_{j=1}^m\alpha_j=2\pi .
+\end{equation}
+\end{theorem}
+\end{courseboard}
+上面的论证适用于一张正交图内的任意有限条边。平面多边形有 $K=0$，每条直边上 $k_g=0$，于是内角和随边数变为 $(m-2)\pi$，有向外角和却始终是 $2\pi$。下面把单图的限制去掉。
+
+\subsection*{两片拼成一片，少掉的一周在哪里}
+每一点都能选取正向正交坐标。把区域剖分成有限个小盘，使每条内边恰由两个小盘共有，每条外边只属于一个小盘，原来的角点都作为顶点，每片连同边界至少落在一张正交图内。同一片若落在好几张图内，任选一张即可。这里用到曲面区域可作与边界相容的细三角剖分这一事实。紧性给坐标开覆盖一个正的 Lebesgue 数，把网格直径取到比它小便满足要求。若想全用四边形，先在每条边上固定一个分点，使相邻两片取同一个点，再在每个参考三角形中从重心连到三边上的相应分点。
+
+\begin{center}
+\begin{tikzpicture}[scale=1.05,>=Stealth,font=\small]
+ \coordinate (U) at (0,1.67); \coordinate (V) at (0,-1.67);
+ \coordinate (A) at (-3.18,1.02); \coordinate (B) at (-3.18,-1.02);
+ \coordinate (C) at (3.18,-1.02); \coordinate (D) at (3.18,1.02);
+ \fill[accentblue!6] (U)--(A)--(B)--(V)--cycle;
+ \fill[suppbar!10] (U)--(V)--(C)--(D)--cycle;
+ \draw[thick,midarrow] (U)--node[above=2pt]{$C_1$}(A);
+ \draw[thick,midarrow] (A)--node[left=2pt]{$C_2$}(B);
+ \draw[thick,midarrow] (B)--node[below=2pt]{$C_3$}(V);
+ \draw[thick,midarrow] (V)--node[below=2pt]{$C_7$}(C);
+ \draw[thick,midarrow] (C)--node[right=2pt]{$C_8$}(D);
+ \draw[thick,midarrow] (D)--node[above=2pt]{$C_5$}(U);
+ \draw[gray] (V)--(U);
+ \draw[accentblue,very thick,->] (-.10,-.92)--node[left]{$C_4$}(-.10,.92);
+ \draw[suppbar,very thick,->] (.10,.92)--node[right]{$C_6$}(.10,-.92);
+ \node at (-1.8,0) {$D_1$}; \node at (1.8,0) {$D_2$};
+ \foreach \pt/\lab/\pos in {A/1/above left,B/2/below left,C/7/below right,D/8/above right}
+   {\fill (\pt) circle(1.45pt) node[\pos]{$A_{\lab}$};}
+ \fill (U) circle(1.45pt) node[above]{$A_4=A_5$};
+ \fill (V) circle(1.45pt) node[below]{$A_3=A_6$};
+ \draw[accentblue] (V) ++(90:.49) arc(90:168.45:.49);
+ \draw[suppbar] (V) ++(11.55:.49) arc(11.55:90:.49);
+\end{tikzpicture}
+\end{center}
+
+图中为两个小盘的边重新编号。沿各自的边界正向走一遍，图中的两支竖箭头表示同一条边的两种走法，$C_4=-C_6$。记反向参数化为 $\widetilde\gamma(\sigma)=\gamma(L-\sigma)$，则 $\widetilde T(\sigma)=-T(L-\sigma)$，再对 $\sigma$ 求协变导数得到 $D_\sigma\widetilde T=+D_s T$（两次负号相消），而面内左法向 $n\times\widetilde T=-n\times T$ 反向，故 $\widetilde k_g(\sigma)=-k_g(L-\sigma)$。这里容易和两类曲线积分混淆。若 $f$ 只依赖位置，第一型积分 $\int_C f\,ds$ 反走时不变。第二型积分 $\int_C P\,du+Q\,dv$ 反走时变号。$\int_C k_g\,ds$ 虽写着正的弧长元，$k_g$ 本身却依赖行进方向，所以这两份积分相消。也不能仅凭反走变号，便把 $k_g\,ds$ 当成曲面上一条固定的微分形式，它还记录切向怎样变化。
+
+还有一项要逐点算。下端原是 $C_3$ 接 $C_4$ 和 $C_6$ 接 $C_7$，去掉内边后变成 $C_3$ 直接接 $C_7$。相加的是两块的\textbf{内角}，故新的外角为
+\[
+ \widetilde\alpha_3
+ =\pi-\bigl[(\pi-\alpha_3)+(\pi-\alpha_6)\bigr]
+ =\alpha_3+\alpha_6-\pi .
+\]
+在上端 $A_4=A_5$，$C_5$ 直接接 $C_1$，故 $\widetilde\alpha_4=\alpha_4+\alpha_5-\pi$。其余四角原样保留。于是沿 $C_1,C_2,C_3,C_7,C_8,C_5$ 得到
+\[
+ \iint_{D_1\cup D_2}K\,dA+\int_{\partial(D_1\cup D_2)}k_g\,ds+
+ \alpha_1+\alpha_2+\widetilde\alpha_3+\alpha_7+\alpha_8+\widetilde\alpha_4
+ =4\pi-2\pi=2\pi .
+\]
+每合并一对角就少 $\pi$，两个端点合起来正好少掉一周。
+
+把这一计算放回全图。若分成 $m$ 个四边形，第 $i$ 片的四个外角为 $\alpha_{i,k}$。逐片相加并消去内边，便得到
+\[
+ \iint_D K\,dA+\int_{\partial D}k_g\,ds
+     +\sum_{i=1}^m\sum_{k=1}^4\alpha_{i,k}=2\pi m .
+\]
+现在只须证明，双重求和比原边界外角和恰好多出 $2\pi(m-1)$。若每次都能沿唯一一条公共边拼上新片，前面的图就已经回答了问题。一般剖分还要数清内部的顶点。
+
+\begin{supplement}[任意盘剖分的补证]
+若许多片围着内顶点相接，合并时可能同时接触多条边，不能一律照着两片共一边的图减角。设有 $f$ 片，内外边分别有 $e_i,e_b$ 条，内外顶点分别有 $v_i,v_b$ 个。把各片外角都写成 $\pi$ 减内角。所有面共有 $2e_i+e_b$ 个角，内顶点周围的内角和为 $2\pi$，边界顶点处则为 $\pi-\alpha_p$，新增的光滑边界点取 $\alpha_p=0$。故
+\[
+ \sum_{\text{各片}}\sum_{\text{各角}}\alpha
+   =\pi(2e_i+e_b)-2\pi v_i-\pi v_b+\sum_{p\in\partial D}\alpha_p .
+\]
+这里边界求和只遍历剖分顶点。闭合的边界上 $e_b=v_b$。将此式代入各片公式之和，消去内边，再将除边界外角以外的项移到右边，得到
+\[
+ 2\pi(f-e_i+v_i)=2\pi\big[(v_i+v_b)-(e_i+e_b)+f\big]=2\pi .
+\]
+末步用盘的平面图 Euler 公式，添上外面便是球面剖分。这样式 \eqref{eq:dg21disk} 对跨越多张图的盘也得证。
+\end{supplement}
+
+\begin{classroomqa}[只说单连通够不够？]
+这里的单连通说的是有非空边界的紧致盘状区域。若去掉区域和边界的条件，整个球面也有 $\pi_1(S^2)=0$，曲率积分却是 $4\pi$。若把平面圆盘挖去一个同心小圆盘，内边界必须顺时针走以保持环域居左，两条边界的测地曲率积分分别为 $2\pi$ 和 $-2\pi$，合起来为零。事实上，上面按内外顶点计数的补证对任意带分段光滑边界的紧致定向曲面 $M$ 同样成立（每条边界支仍是闭环，仍有 $e_b=v_b$），右端统一写成 $2\pi\chi(M)=2\pi(v-e+f)$：盘域有 $\chi=1$，圆环有 $\chi=0$，而无边闭曲面正是下一节的主题。
+\end{classroomqa}
+
+\begin{supplement}[回到纬圈，直接用球冠算转角]
+取从北极到余纬 $\varphi$ 的球冠，边界向东走，球冠在左。纬圈是空间中半径 $R\sin\varphi$ 的圆。它的曲率向量水平指向旋转轴，在朝北的单位切方向 $n\times T$ 上的投影为
+\[
+ k_g=\frac{\cos\varphi}{R\sin\varphi},\qquad
+ \oint k_g\,ds=2\pi\cos\varphi .
+\]
+也可从另一端算起。球冠面积为 $2\pi R^2(1-\cos\varphi)$，代入盘域公式，立刻得到同一边界积分。沿边界，切向相对平行箭头转过 $\oint k_g\,ds$，而切向首尾相同，故平行箭头的转角为
+\[
+ \delta\equiv-\oint k_g\,ds
+  \equiv 2\pi(1-\cos\varphi)\pmod{2\pi}.
+\]
+这就从盘域公式直接得到式 \eqref{eq:dg21cap}。球坐标在北极失效，跨图的证明保证我们仍可对整个球冠用公式。
+\end{supplement}
+
+\section{闭曲面的总曲率与 Euler 示性数}
+\label{sec:dg-closed}
+把球面或救生圈形状的环面剖成小盘，会发现闭曲面的计算在一处反而更简单。现在每一条边都是公共边，边界积分一项不剩。问题只剩下怎样数角。
+
+\begin{courseboard}
+\begin{theorem}[整体 Gauss--Bonnet 定理]
+设 $\Sigma$ 是紧致、无边界的定向光滑曲面。取有限的曲边多边形剖分，各面满足盘域定理的边界条件，顶点、边、面数分别为 $v,e,f$，则
+\[
+ \boxed{\displaystyle\iint_\Sigma K\,dA=2\pi(v-e+f)=2\pi\chi(\Sigma).}
+\]
+其中 $\chi(\Sigma)$ 称为 \textbf{Euler 示性数}。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+把第 $r$ 片的边数记为 $m_r$，各外角记为 $\alpha_{r,k}$。对每一片使用式 \eqref{eq:dg21disk}，按相反方向消去所有内边积分，得到
+\[
+ \iint_\Sigma K\,dA+\sum_{r=1}^f\sum_{k=1}^{m_r}\alpha_{r,k}=2\pi f .
+\]
+不必要求每片有同样多的边（因此不能在一般多边形剖分里套用仅对三角剖分成立的 $3f=2e$）。把按面写下的和重新按顶点排列。在顶点 $p_i$ 处有 $d_i$ 条边相会，也就有 $d_i$ 个扇区，它们在同一切平面中恰好拼满一周。
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\small]
+ \foreach \a in {20,131,251} {\draw[thick] (0,0)--(\a:1.65);}
+ \draw[accentblue,thick] (20:.63) arc (20:131:.63);
+ \draw[accentblue,thick] (131:.63) arc (131:251:.63);
+ \draw[accentblue,thick] (251:.63) arc (251:380:.63);
+ \node at (74:1.08) {$\theta_{i1}$};
+ \node at (191:1.09) {$\theta_{i2}$};
+ \node at (313:1.12) {$\theta_{i3}$};
+ \fill (0,0) circle(1.6pt); \node[font=\scriptsize] at (77:.32) {$p_i$};
+ \node[align=left,anchor=west] at (2.25,0)
+   {$d_i=3$ 时，三个内角拼成 $2\pi$，\\[4pt]
+    三个外角的和便是 $3\pi-2\pi=\pi$。};
+\end{tikzpicture}
+\end{center}
+一般地，记这些内角为 $\theta_{ij}$。利用 $\sum_j\theta_{ij}=2\pi$，便有
+\[
+ \sum_{r,k}\alpha_{r,k}
+ =\sum_{i=1}^v\sum_{j=1}^{d_i}(\pi-\theta_{ij})
+ =\sum_{i=1}^v(d_i-2)\pi=2\pi(e-v).
+\]
+最后一步是握手公式 $\sum_i d_i=2e$，每条边的两个端点各数一次。于是
+\[
+ \iint_\Sigma K\,dA
+ =2\pi\left(f-\sum_{i=1}^v\left(\frac{d_i}{2}-1\right)\right)
+ =2\pi(f-e+v).
+\]
+这里按顶点归并的是\emph{光滑曲面}同一切平面里的扇区，它们拼满一周。导言中凸多面体顶点周围的面角却可以有角亏，两次计数的几何含义要分清。
+\end{proof}
+
+面是二维的，边是一维的，顶点是零维的。几何计算把三个维数上的计数以 $f-e+v$ 的交错符号组合了起来。左边不涉及怎样剖分，右边不涉及怎样量长度。于是同一曲面换一种剖分，交错和不变，换一个光滑黎曼度量，总曲率也不变。在代数拓扑中，固定系数域 $\mathbb F$，这一数还可以写作 $\sum_{j=0}^2(-1)^j\dim_{\mathbb F}H_j(\Sigma;\mathbb F)$。
+
+\begin{supplement}[从面数到同调维数，消掉了哪些项？]
+在一份三角剖分上，以各维单形作基得到链空间 $C_j$，边界映射记为 $\partial_j$。写 $Z_j=\ker\partial_j$、$B_j=\operatorname{im}\partial_{j+1}$，则 $H_j=Z_j/B_j$。约定 $B_{-1}=B_2=0$。分别对 $\partial_j$ 和商映射 $Z_j\to H_j$ 用秩与零度公式，
+\[
+ \dim C_j=\dim H_j+\dim B_j+\dim B_{j-1}.
+\]
+取交错和时每个边界空间的维数相邻出现两次，正负恰消。剩下 $\dim C_0-\dim C_1+\dim C_2=v-e+f$ 与同调维数的交错和相等。
+\end{supplement}
+
+\begin{example}[球面与环面]
+把球面用赤道与两条互相垂直的经线大圆剖成八片。六个顶点、十二条边、八个面给出 $\chi=6-12+8=2$，于是总曲率是 $4\pi$，也等于 $(1/R^2)\cdot4\pi R^2$。环面把一张矩形的两组对边分别按平移识别。取 $m\times n$ 的周期网格，$m,n\ge3$，则 $v=mn,e=2mn,f=mn$，总曲率为零。旋转环面的外侧有正曲率，内侧有负曲率，积分后正好相消。
+\end{example}
+
+球面和环面的总曲率相差 $4\pi$。这个差恰好对应于多添了一条环柄。
+
+\begin{supplement}[添一条环柄，为什么总曲率减少 $4\pi$]
+从连通定向闭曲面上挖去两个互不相交的开圆盘，再用圆筒把两条边界接起来，就添了一条环柄。先把两个圆盘都取作剖分中的面。挖去它们的内部只少了两个面，边和顶点都保留，故 $v-e+f$ 减少 $2$。再把两圈边界都细分成 $m$ 条边。每加一个分点，顶点和边各增加一个，交错和不变。接上圆筒时，把两圈对应的顶点用 $m$ 条纵边连接，恰好添了 $m$ 条边和 $m$ 个四边形面，交错和仍不变。
+
+因此，从球面出发添 $g$ 条环柄所得的亏格 $g$ 曲面满足
+\[
+  \chi(\Sigma_g)=2-2g,\qquad \iint_{\Sigma_g}K\,dA=4\pi(1-g).
+\]
+这里的计数只用到环柄的接法。要断言每张连通定向闭曲面都可由球面这样得到，还用到了闭曲面分类定理。
+\end{supplement}
+
+由积分的符号就能看出拓扑给曲率施加的限制。拓扑球面上的任意光滑度量必在某处有 $K>0$，而亏格 $g\ge2$ 的连通定向闭曲面则必在某处有 $K<0$。环面的总曲率为零，除非处处平坦，否则正负曲率必然并存，积分恰好抵消。
+
+\begin{supplement}[曲率的大小与曲面的尺度]
+设 $\Sigma$ 是连通定向闭曲面，且处处 $K\ge k>0$。将曲率下界积分，得
+\[
+ k\,\Area(\Sigma)\le \iint_\Sigma K\,dA=2\pi\chi(\Sigma).
+\]
+于是 $\chi(\Sigma)>0$，由分类定理知 $\Sigma$ 与球面同胚，故 $\chi(\Sigma)=2$，代回就得到面积上界 $\Area(\Sigma)\le 4\pi/k$。半径 $1/\sqrt{k}$ 的圆球恰好达到上界。这里连通性不可省，若有多个连通分支，上界应逐支使用。同理，环面上不可能处处 $K\ge0$ 而又有一点严格为正，否则由连续性，该点小邻域上的正贡献会使总曲率严格为正。
+
+为什么面积上界里恰好是 $1/k$？将度量 $g$ 换为 $c^2g$，$c>0$，长度乘 $c$，面积元乘 $c^2$，Gauss 曲率除以 $c^2$，总曲率因而不变。类似地，若要用正曲率下界估计两段边界间的内蕴距离，即一条带的宽度，应先看“宽度乘曲率下界的平方根”这样的无量纲量。尺度只能提示估计的形式，不能给出最优常数。推广到高维时还需说明选用哪一种曲率。在一组标准正交基中，标量曲率是所有不同基向量组成的\emph{有序对}所张成的截面曲率之和。二维只有一个切平面，按两个次序各计一次，故 $\mathrm{Sc}=2K$。
+
+例如，给 $n$ 维立方体 $[0,1]^n$ 配以光滑黎曼度量（$n\ge2$），设标量曲率 $\mathrm{Sc}\ge\sigma>0$，第 $i$ 对相对面的内蕴距离为 $\ell_i$。Gromov 的立方体不等式给出
+\[
+ \sigma\le\frac{4\pi^2(n-1)}{n}\sum_{i=1}^n\frac1{\ell_i^2}.
+\]
+因而对面间的距离不能同时很大。若换成环面带 $\mathbb T^{n-1}\times[-1,1]$，仍设 $\mathrm{Sc}\ge\sigma>0$，两端边界的距离 $w$ 满足 $w\le 2\pi\sqrt{(n-1)/(n\sigma)}$。二者都在整体几何条件下把曲率与距离联系起来。量纲核对容易，证明常数最优则需要额外的方法。
+\end{supplement}
+
+\begin{supplement}[同一个三角形，三种读数]
+设三条测地弧围成一个盘，内角为 $A,B,C$。每边 $k_g=0$，外角依次为 $\pi-A,\pi-B,\pi-C$，代入盘域公式 \eqref{eq:dg21disk} 立得
+\[
+ A+B+C-\pi=\iint_D K\,dA .
+\]
+若 $K=-1/a^2$，第十回的双曲三角形面积便是 $a^2(\pi-A-B-C)$。若 $K=1/R^2$，球面三角形面积是 $R^2(A+B+C-\pi)$。
+
+若三角形横跨多张坐标图，怎样直接从平行移动读出角盈？沿正向盘边界的光滑边选一个起点，把一次绕行参数化为 $\gamma:[0,L]\to\partial D$。从起点出发，沿途平行移动一支单位箭头 $X$。同它正交并保持正向的 $n\times X$ 也平行，因为平行移动保持内积与定向。这样得到了一组沿路的标架，无需先在整片区域上选坐标。
+
+在每条光滑弧 $C_r$ 上，记从 $X$ 转到单位切向 $T$ 的连续有向角为 $\phi_r(s)$。写出 $T$ 在平行标架中的分量再求导，便有
+\[
+ T=\cos\phi_r\,X+\sin\phi_r\,(n\times X),\qquad
+ \frac{DT}{ds}=\phi_r'(s)(n\times T).
+\]
+所以 $\phi_r'=k_g$。走过角点时 $X$ 原样承接，$T$ 却跳过了外角 $\alpha_j$，因此相对转角还须加上这一次跳跃。回到起点，$T$ 与原切向重合，而 $X$ 相对初向量转过和乐角 $\delta$，故从 $X$ 到 $T$ 的角净变化同余于 $-\delta$。结合式 \eqref{eq:dg21disk} 得
+\[
+ \delta\equiv-\left(\int_{\partial D}k_g\,ds+\sum_j\alpha_j\right)
+      \equiv\iint_D K\,dA\pmod{2\pi}.
+\]
+曲率积分记录一个实数，和乐角只记录它模 $2\pi$ 的余类。回到导言的球面三角形 $N\to A\to B\to N$，三个直角的角盈为 $\pi/2$，八分之一球面的曲率积分也为 $\pi/2$。这就解释了为什么箭头从 $e_x$ 出发，绕行后恰好指向 $e_y$。
+\end{supplement}
+
+\begin{furtherreading}
+陈维桓《微分几何》（第 2 版，2017）§6.9，第 294--301 页。第 296 页用度量形变判定转数，第 297 页图 6.7 与第 298 页式 (9.10) 可逐角核对公共边两端的修正。do Carmo，\emph{Differential Geometry of Curves and Surfaces}（第 2 版，2016），§4-5 第 272--273 页改用等温参数，第 276 页命题 2 给出适配坐标覆盖的剖分，第 278--279 页区分内外顶点作整体计数。立方体估计见 J. Wang、Z. Xie、G. Yu 关于 Gromov 立方体不等式的论文（arXiv:2105.12054，定理 1.1），环面带估计见 M. Gromov 的 \emph{Metric Inequalities with Scalar Curvature} 中的环面带宽度定理。
+\end{furtherreading}
+\fi
+
+\ifreviewonly\else\clearpage\fi
+\BookReview{
+\ReviewSection{协变导数、平行移动与纬圈和乐}
+\begin{courserecap}[Levi-Civita 联络与平行移动]
+不同点的切向量分属不同的切平面。在 $\R^3$ 中求导后作切投影，得到 $\nabla_YX=(dX(Y))^\top$。改变法向的符号不影响投影。又因为 $\nabla_{\partial_i}r_j=\Gamma^k_{ij}r_k$，这个导数可由度量算出。它对求导方向 $Y$ 是 $C^\infty$-线性的，对 $X$ 则满足乘法法则 $\nabla_Y(fX)=Y(f)X+f\nabla_YX$。度量相容性和无挠性共同确定这一联络。
+
+若只给出沿 $\gamma(t)=r(x(t))$ 的场 $X=X^j(t)r_j$，直接对系数和基分别求导，再投影，得到
+\[
+ \frac{DX}{dt}=(X')^\top=\bigl(\dot X^k+\Gamma^k_{ij}(x(t))\dot x^i X^j\bigr)r_k .
+\]
+路径给定时，令 $DX/dt=0$ 就得到一阶齐次线性系统。将紧参数区间分成有限段，每段在一张坐标图中解到段末，换图和折点处承接同一向量。由此得到唯一的平行场，且保向光滑换参不改变搬运结果。若反过来要求速度 $X=\dot\gamma$ 平行，未知的是路径，方程就变成测地线的二阶非线性方程。
+
+对内积求导时，普通导数的法向分量与另一个切向量正交，所以
+\[
+ \frac{d}{dt}\langle X,Y\rangle
+  =\langle DX/dt,Y\rangle+\langle X,DY/dt\rangle .
+\]
+两个平行场的内积因而恒定。结合线性与反向路径给出的逆映射，便知 $P_\gamma$ 是切平面间的线性等距同构。在定向曲面上，连续搬运的正向标准正交基不可能突然变成负向基，故闭路上的 $P_\gamma$ 是一次旋转。
+\end{courserecap}
+
+\textbf{联络与曲率的区别。} 定义 $[X,Y]f=X(Yf)-Y(Xf)$。在
+\[
+ R(X,Y)Z=\nabla_X\nabla_YZ-\nabla_Y\nabla_XZ-\nabla_{[X,Y]}Z
+\]
+中把 $Z$ 换成 $fZ$，前两项相减后多出的 $[X,Y](f)Z$ 恰被最后一项消去。再利用 $[fX,Y]=f[X,Y]-(Yf)X$ 及反对称性，可知曲率对三个变量都是 $C^\infty$-线性的，因此在一点只依赖三个向量在该点的值。
+
+\newpage
+\textbf{球面纬圈的切锥展开与和乐角。} 半径为 $R$、取外法向的球面上，沿北半球余纬 $\varphi\in(0,\pi/2)$ 的纬圈按经度 $\theta$ 增大方向绕行一周。因为相切圆锥与球面沿纬圈逐点共享同一切平面，同一沿线向量场的导数切投影相同，故可改在可展锥面上计算（无须邻域等距）。剪开展平成半径 $AP=R\tan\varphi$、弧长 $2\pi R\sin\varphi$ 的扇形，展开圆心角 $\beta=2\pi\cos\varphi$（异于空间锥顶角）。由于 $P_\gamma$ 为 $T_PS^2_R$ 上的平面旋转，转角与初向量无关；取初向量指向锥顶，平面平移后粘回须转 $-\beta$，故和乐角为
+\[
+ \delta\equiv -2\pi\cos\varphi\equiv 2\pi(1-\cos\varphi)\pmod{2\pi},
+\]
+通常的无向夹角为 $\arccos(\cos\beta)$。沿赤道绕行时，切锥退化为圆柱，展开为直带，转角为零。若直接用经纬标架计算，平行箭头相对标架的转角为 $-2\pi\cos\varphi$。它与北极球冠的曲率积分恰差一周，因为经纬标架绕北极转了一周，无法光滑延拓到北极。
+
+\textbf{用平行场读出两种会合。} 沿单位速测地线，在切平面内取垂直于速度的平行单位场 $E$，则横向 Jacobi 场 $jE$ 满足 $j''+Kj=0$。在半径 $R$ 的球面上，从一点改变出发角，初值为 $(0,1)$，得 $j=R\sin(s/R)$，首次正零点 $\pi R$ 对应共轭点。从赤道改变出发点而始终垂直出发，初值改为 $(1,0)$，得 $j=\cos(s/R)$，首次正零点 $\pi R/2$ 对应赤道的焦点。
+
+\ReviewSection{Liouville 公式与盘域 Gauss--Bonnet 定理}
+正向边界使区域 $D$ 居左，$k_g=\langle D_sT,n\times T\rangle=-\langle D_sT,\nu_{\rm out}\rangle$（向上平面逆时针单位圆 $k_g=+1$）。若紧致盘域 $D$ 落在一张正向正交参数片 $\I=E\,du^2+G\,dv^2$ 中，记 $a_1=r_u/\sqrt E,a_2=r_v/\sqrt G$，从 $a_1$ 到 $T$ 及到平行单位场 $X$ 的有向角分别为 $\theta,\psi$，坐标线测地曲率为 $k_{g1}=-\frac{\partial_v\log\sqrt E}{\sqrt G}$、$k_{g2}=\frac{\partial_u\log\sqrt G}{\sqrt E}$，则 Liouville 公式写作
+\[
+ k_g=\theta'+k_{g1}\cos\theta+k_{g2}\sin\theta,\qquad
+ k_g\,ds=d\theta+\omega,\qquad
+ \omega=\frac{-E_v\,du+G_u\,dv}{2\sqrt{EG}}.
+\]
+由正交坐标曲率式有 $d\omega=-K\,dA$，且平行场满足 $d\psi=-\omega$。因参数片保定向，$r^{-1}(\partial D)$ 仍逆时针正向，Green 公式给出 $\oint_{\partial D}k_g\,ds+\iint_D K\,dA=\Delta\theta$。借正对角度量形变 $E_t=1+t(E-1),\,G_t=1+t(G-1)$（$A_t=\diag(\sqrt{E_t},\sqrt{G_t})$ 保定向可逆），将速度 $(u',v')$ 连续变到 $(\sqrt E\,u',\sqrt G\,v')$，由旋转指标定理知光滑正向简单边界的转数为 $1$（$\Delta\theta=2\pi$，同时 $\Delta\psi=-\oint\omega=\iint_D K\,dA$）。
+
+对于分段 $C^2$ 的正则边界，排除 $T_+=-T_-$ 的尖点。从入切向 $T_-$ 转到出切向 $T_+$ 时要补入有向外角 $\alpha_j=\pi-\beta_j\in(-\pi,\pi)$，其中 $\beta_j$ 是内角。左转为正，凹角时为负。形变中 $A_t$ 始终可逆，故原本不反向的两支切向量仍不反向，补上的短角也就连续变化。
+
+跨图时将区域细分成坐标盘。沿公共边反走，$T$ 变号而 $D_sT$ 不变，故 $k_g$ 变号，内边积分相消。两片只共一边时，每个端点的新内角都是两片内角之和，新外角因而是 $\alpha+\alpha'-\pi$。两个端点合计减去 $2\pi$。一般剖分还须在每个内顶点合计一整周的内角，最终右端为 $2\pi(v-e+f)$。盘域的交错和为 $1$，圆环为 $0$，整球面为 $2$。整球面虽单连通，却没有边界，故不能用盘域的常数。
+\newpage
+\ReviewSection{整体 Gauss--Bonnet 定理、Euler 示性数与几何推论}
+\begin{courserecap}[局部与整体 Gauss--Bonnet 公式]
+对定向光滑曲面上带分段 $C^2$ 正则边界的紧致盘域 $D$（$m$ 个非尖角点，有向外角 $\alpha_j\in(-\pi,\pi)$），以及对紧致无边界定向光滑曲面 $\Sigma$（有限曲边多边形剖分有 $v$ 个顶点、$e$ 条边、$f$ 个面），分别有
+\[
+ \iint_D K\,dA+\int_{\partial D}k_g\,ds+\sum_{j=1}^m\alpha_j=2\pi,
+ \qquad
+ \iint_\Sigma K\,dA=2\pi(v-e+f)=2\pi\chi(\Sigma).
+\]
+\end{courserecap}
+
+\textbf{闭曲面的按顶点计数。} 逐片相加后所有内边积分完全相消，右端为 $2\pi f$。一般多边形剖分允许各面边数 $m_r$ 不同（勿套用 $3f=2e$），改按顶点 $p_i$（度数 $d_i$）重排：光滑曲面同一切平面内 $d_i$ 个扇区的内角之和为 $2\pi$（有别于导言凸多面体顶点的角亏），故外角之和为 $(d_i-2)\pi$。利用握手公式 $\sum_{i=1}^v d_i=2e$，得各片外角总和为 $2\pi(e-v)$，移项立得 $\iint_\Sigma K\,dA=2\pi(v-e+f)$（带边紧致曲面 $M$ 处，边界顶点有 $d_i-1$ 个内扇区，外角和为 $(d_i-2)\pi+\alpha_i$，统一得右端 $2\pi\chi(M)$）。
+
+\textbf{从示性数读出曲率限制。} Euler 示性数与剖分无关。将链空间的维数分解成同调空间和相邻两个边界空间的维数，取交错和时边界项两两抵消，得到
+\[
+ \chi(\Sigma)=\sum_{j=0}^2(-1)^j\dim_{\mathbb F}H_j(\Sigma;\mathbb F).
+\]
+在连通定向闭曲面上添一条环柄时，挖去两个开圆盘使 $\chi$ 减少 $2$，再补上圆筒并不改变 $\chi$。所以亏格 $g$ 的曲面有 $\chi=2-2g$，总曲率为 $4\pi(1-g)$。当 $g\ge2$ 时必有负曲率点，环面则要么平坦，要么正负曲率并存。若处处 $K\ge k>0$，则 $\chi>0$，曲面与球面同胚，并且 $k\,\Area(\Sigma)\le4\pi$。
+
+\textbf{回到测地三角形。} 若三条测地弧围成盘域 $D$，则每边上 $k_g=0$。将外角改写为 $\pi$ 减内角，得到 $A+B+C-\pi=\iint_D K\,dA$。对常曲率曲面，这就给出了球面与双曲三角形的面积公式。对任意正向盘边界，沿一次绕行搬运平行标架 $(X,n\times X)$，切向相对它的转角由沿边积分和角点跳跃组成。因为切向回到原位，平行箭头的和乐角便满足
+\[
+ \delta\equiv-\left(\int_{\partial D} k_g\,ds+\sum_j\alpha_j\right)
+    \equiv\iint_D K\,dA\pmod{2\pi}.
+\]
+导言中球面三角形 $N\to A\to B\to N$ 的角盈与曲率积分均为 $\pi/2$，箭头也从 $e_x$ 转到了 $e_y$。
+}

@@ -1,16 +1,16 @@
-\chapter{锁紧支雷氏抽强列\quad 取边迹半轴接反射}
+\chapter{紧嵌入选出收敛子列\quad 超平面取迹损失半阶}
 \label{chap:rellich-trace}
 \ifreviewonly\else
 \begin{coursemotivation}
-话说第八、九两回已用频率权 $\langle\xi\rangle^s$ 在全空间搭起 $H^s(\R^n)$ 大厦，并借嵌入定理把积分范数译成逐点取值与连续模。然而，一旦真正用这套工具去构造非线性方程的解或求解有界区域上的边值问题，立刻会撞上三个绕不开的根本问题：第一，先验估计往往只告诉我们一列近似解在 $H^s$ 中一致有界，怎样才能从中抽出一个强收敛的子列来取极限？第二，Sobolev 函数只确定到几乎处处相等，而区域的边界在原空间中测度为零，边值条件 $u|_{\partial\Omega}=g$ 究竟在什么意义下成立？第三，反过来，如果函数只定义在带边界的区域 $\Omega$ 内，怎样把它跨过边界延拓到全空间，而不让接缝处的跳跃或尖角破坏导数范数？本回围绕\textbf{紧嵌入}、\textbf{迹}与\textbf{延拓}三个主题，继续用频域权与分部积分逐一回答这些问题。
+给定一列近似解，能量估计常能保证它们的 $H^s$ 范数一致有界。若要把非线性项也传到极限，通常还要找出在适当空间中强收敛的子列。这是紧嵌入所解决的问题。遇到边值条件，还需弄清两个方向相反的操作。怎样把只确定到几乎处处相等的函数限制在光滑边界上？又怎样把定义在区域内部的函数延拓到边界以外，同时保留其正则性？先研究平坦边界，有助于把取迹与延拓各自的困难看清楚。
 \end{coursemotivation}
 
-回顾整个函数空间的版图，从实变函数进入偏微分方程，一个核心跃升在于衡量对象的方式发生了改变：在 $L^p$ 中衡量函数，看到的只是它的整体大小；把导数也计入范数，才看得到同样大小的函数在空间中振荡得有多剧烈。面对不同方程，先验估计给出的控制方式也会引导我们选定不同的函数空间：
+一个 $L^p$ 范数只衡量函数整体的大小。把导数计入范数，才能区分同样大小的函数在空间中振荡得有多剧烈。不同方程的先验估计会引导我们选用不同的函数空间。
 \begin{itemize}
  \item 在全空间 $\R^n$ 上处理热方程、波动方程等演化问题时，空间傅里叶变换与 $L^2$ 内积天然契合，以频率权定义的实数阶空间 $H^s(\R^n)$ 尤其顺手；
  \item 走进带边界的椭圆边值问题后，往往要从区域 $\Omega$ 内的弱导数及其积分估计出发。沿着这条脉络有两条可以分开推进的推广方向：一是把全空间 $H^s(\R^n)$ 过渡到区域上的 $H^s(\Omega)$，二是把衡量导数所用的 $L^2$ 范数推广为一般 $L^p$ 范数，得到经典整数阶空间 $W^{k,p}(\Omega)$。
 \end{itemize}
-本回先在 $H^s(\R^n)$ 的框架下把紧性、超平面迹与半轴延拓的机制彻底看清，正是从全空间走向区域 Sobolev 理论的桥梁。
+下面先在 $H^s(\R^n)$ 中研究紧性和超平面上的迹，最后用半轴上的例子说明跨越边界时各阶导数需要满足什么条件。
 
 \begin{furtherreading}
 H.\ Triebel，\textit{Theory of Function Spaces II}（1992），第 1 章（印刷页 1--86）系统比较衡量光滑性的各类方法，第 5 章（印刷页 237--253）专门讨论区域上的函数空间；可与全空间实数阶 $H^s(\R^n)$ 的频率权视角对照阅读。
@@ -20,7 +20,7 @@ H.\ Triebel，\textit{Theory of Function Spaces II}（1992），第 1 章（印�
 
 在实数轴上，Bolzano--Weierstrass 定理保证任何有界数列都含有收敛子列；但踏入无穷维函数空间后，单位球不再紧致。面对一列函数 $(f_j)$，必须同时问清两个问题：它在哪一种范数下有界？又希望在哪一种范数下取得强收敛子列？
 
-由 $\langle\xi\rangle^t\le\langle\xi\rangle^s$（$t<s$），$H^s(\R^n)$ 中的有界列在更低阶空间 $H^t(\R^n)$ 中自然仍然有界。在构造偏微分方程的解时，能量估计常常只给出近似解在 $H^s$ 中一致有界；若要从中提取一条按范数收敛（即强收敛）的子列，好让非线性项与方程本身顺利通过极限，就必须排除两类破坏紧性的“逃逸”：支撑在空间中跑向无穷远，以及能量在频率上逃向高频无穷远。只要把所有函数同时装进同一个紧集，再容许损失任意一点点导数阶数（$t<s$），这两条逃逸通道便会被彻底封死。
+已知 $t<s$ 时 $\langle\xi\rangle^t\le\langle\xi\rangle^s$，因而 $H^s$ 中的有界列在 $H^t$ 中仍有界。要得到强收敛性，还要防止两种现象。一种是把同一个函数不断平移到远处，另一种是在固定区域内振荡得越来越快。限制所有函数的支撑可以排除前者，把收敛要求从 $H^s$ 降到 $H^t$ 则可以减轻高频振荡的影响。
 
 \begin{courseboard}
 \begin{theorem}[Rellich 紧嵌入的共同紧支撑形式]\label{thm:rellich-compact}
@@ -28,7 +28,7 @@ H.\ Triebel，\textit{Theory of Function Spaces II}（1992），第 1 章（印�
 \[
   \sup_j\|f_j\|_{H^s}<\infty,\qquad \supp f_j\subset K\quad(j\ge 1),
 \]
-则存在子列 $(f_{j_m})$ 在 $H^t(\R^n)$ 中按范数强收敛。
+则存在同一条子列，对每个 $t<s$ 都在 $H^t(\R^n)$ 中强收敛。
 \end{theorem}
 \end{courseboard}
 
@@ -42,12 +42,16 @@ H.\ Triebel，\textit{Theory of Function Spaces II}（1992），第 1 章（印�
  \]
  令 $O$ 为右端的开集之并。对任一 $\varphi\in C_c^\infty(O)$，紧集 $\supp\varphi$ 被有限个上述开集 $U_1,\dots,U_r$ 覆盖；借助从属于 $\{U_i\}$ 的有限光滑单位分解，可将 $\varphi$ 拆成有限个 $\varphi_i\in C_c^\infty(U_i)$ 之和，从而 $\langle f,\varphi\rangle=\sum_i\langle f,\varphi_i\rangle=0$。对局部可积函数，配对就是 $\int f\varphi$，两种定义完全一致。
 \end{itemize}
-特别地，若光滑截断函数 $\chi\in C_c^\infty(\R^n)$ 在 $K$ 的一个\emph{开邻域} $V$ 上恒等于 $1$，那么对任意 $\varphi\in C_c^\infty(\R^n)$，函数 $(1-\chi)\varphi$ 在 $V$ 上恒为零，故其支撑紧含于 $V^c\subset K^c\subset O$，立得 $\langle f_j,(1-\chi)\varphi\rangle=0$。为何此处必须强调“在 $K$ 的开邻域恒为 $1$”，而不能只要求“在 $K$ 上每一点等于 $1$”？因为当 $s<0$ 时分布可以携带导数奇性：例如取 $K=\{0\}$、$f=\delta_0'\in H^{-2}(\R)$，若 $\chi(0)=1$、$\chi'(0)\ne 0$，取 $\varphi(0)=1$ 的测试函数，则 $\langle\delta_0',(1-\chi)\varphi\rangle=-((1-\chi)\varphi)'(0)=\chi'(0)\varphi(0)\ne 0$。要求 $\chi\equiv 1$ 于 $K$ 的开邻域，便让 $1-\chi$ 及其全部导数在 $K$ 上统统归零，一步消除了所有高阶奇性的隐患。
+因此，若 $\chi\in C_c^\infty$ 在 $K$ 的一个开邻域 $V$ 上恒为 $1$，则对任意 $\varphi\in C_c^\infty$，$(1-\chi)\varphi$ 的支撑都紧含于 $K^c$，故 $\langle f_j,(1-\chi)\varphi\rangle=0$。只要求 $\chi$ 在 $K$ 上取值为 $1$ 却未必足够。例如在一维取 $K=\{0\}$、$f=\delta_0'\in H^{-2}(\R)$。若 $\chi(0)=1$ 而 $\chi'(0)\ne0$，则
+\[
+ \langle\delta_0',(1-\chi)\varphi\rangle=-((1-\chi)\varphi)'(0)=\chi'(0)\varphi(0).
+\]
+取 $\varphi(0)=1$ 就可看出问题。要求 $\chi$ 在开邻域内恒为 $1$，就能同时消去 $1-\chi$ 及其各阶导数的贡献。
 
 \begin{proof}[定理 \ref{thm:rellich-compact} 的证明]
 证明分四步推进：先把可能很粗糙的分布 $(f_j)$ 化为具有共同紧支撑的光滑函数列 $(h_j)$；再把频域空间按半径 $R$ 切分为球外高频尾与球内低频核心；利用阶数差 $t<s$ 统一压小球外尾部，利用共同紧支撑换取球内一致有界与等度连续；最后用 Arzelà--Ascoli 定理与对角线法合并内外估计。
 
-\paragraph{第一步：同时逼近函数与锁住支撑。}
+\paragraph{第一步，光滑逼近时保持共同紧支撑。}
 记紧邻域 $K_1:=\{x\in\R^n:\dist(x,K)\le 1\}$。可显式构造光滑截断 $\chi\in C_c^\infty(\R^n)$：令 $U_{1/2}:=\{x:\dist(x,K)<1/2\}$，将指示函数 $\ind_{U_{1/2}}$ 与半径 $1/4$ 的标准径向磨光核 $\rho_{1/4}$ 卷积得 $\chi:=\ind_{U_{1/2}}*\rho_{1/4}$。于是在开邻域 $\{x:\dist(x,K)<1/4\}$ 上 $\chi\equiv 1$，而在 $\dist(x,K)>3/4$ 上 $\chi\equiv 0$，从而 $\supp\chi\subset K_1$。
 
 \begin{center}
@@ -96,10 +100,10 @@ H.\ Triebel，\textit{Theory of Function Spaces II}（1992），第 1 章（印�
   \le (1+R^2)^{t-s}\|h_j-h_k\|_{H^s}^2
   \le 4M^2(1+R^2)^{t-s}.
 \]
-这一步的关键在于\textbf{量词次序}：因为 $t-s<0$，只要事先把半径 $R$ 选得足够大，就能\emph{同时}把所有指标对 $(j,k)$ 的球外高频尾压到任意小，根本不必顾忌后面会抽哪一条子列。然而，球内 $|\xi|\le R$ 虽然只剩有限体积，单凭 $L^2$ 有界仍不足以抽取强收敛子列（高频振荡函数在有界球内依然可以不紧）。
+因为 $t-s<0$，可先选定 $R$，使球外积分对所有指标对 $(j,k)$ 都足够小。接下来只需处理球内部分。不过，即使球的体积有限，单凭 $L^2$ 有界也无法排除函数在球内剧烈振荡。这时才要用到空间中的支撑条件。
 
 \paragraph{第三步：借助第二层截断把共同支撑转化为低频等度连续。}
-既然所有 $h_j$ 都满足 $\supp h_j\subset K_1$，不妨再取一层光滑截断 $\psi\in C_c^\infty(\R^n)$，使它在 $K_1$ 的一个开邻域上恒为 $1$，于是 $h_j=\psi h_j$ 对一切 $j$ 成立。（注意不能直接复用前面的 $\chi$：在灰色过渡带 $K_1\setminus K$ 上 $\chi$ 介于 $0$ 与 $1$ 之间，故 $\chi h_j=\chi^2 g_j\ne h_j$，必须在外围再套一层恒为 $1$ 的 $\psi$。）转到频域，这一等式化为与同一个固定速降核的卷积：
+再取一个 $\psi\in C_c^\infty(\R^n)$ 在 $K_1$ 的开邻域上恒为 $1$，这样 $h_j=\psi h_j$。为什么不用前面的 $\chi$？因为 $h_j=\chi g_j$ 在 $0<\chi<1$ 的过渡带内仍可能非零，再乘一次 $\chi$ 可能改变它。对 $h_j=\psi h_j$ 取傅里叶变换，得到与固定速降核的卷积
 \[
   \widehat{h}_j(\xi) = (2\pi)^{-n/2}\int_{\R^n}\widehat{\psi}(\xi-\eta)\widehat{h}_j(\eta)\,d\eta.
 \]
@@ -118,10 +122,10 @@ H.\ Triebel，\textit{Theory of Function Spaces II}（1992），第 1 章（印�
   \le |t|\,\langle\xi\rangle^{t-1}
   \le |t|\,\langle\xi\rangle^t,
 \]
-故乘积求导与 $Q=\partial_{\xi_\ell}\widehat{\psi}$ 的估计合起来给出 $\sup_{j,\xi}|\nabla F_j(\xi)|<\infty$。由中值定理，存在与 $j$ 无关的常数 $C$ 使 $|F_j(\xi)-F_j(\zeta)|\le C|\xi-\zeta|$。空间中的共同紧支撑，就这样干净利落地翻译成了频域中的一致有界与一致 Lipschitz 等度连续性！
+在乘积求导的另一项中取 $Q=\partial_{\xi_\ell}\widehat\psi$，合起来得到 $\sup_{j,\xi}|\nabla F_j(\xi)|<\infty$。沿连接 $\xi,\zeta$ 的线段积分便有 $|F_j(\xi)-F_j(\zeta)|\le C|\xi-\zeta|$，其中 $C$ 与 $j$ 无关。现在可以在每个闭球上使用等度连续性了。
 
 \paragraph{第四步：用对角线法合并球内一致收敛与球外尾估计。}
-在每个闭频率球 $\overline{B}(0,m)$（$m\in\Z_+$）上，$(F_j)$ 都一致有界且等度连续。切记不能对每个给定的精度 $\varepsilon$ 临时选半径 $R(\varepsilon)$ 并单独抽取一条子列——否则随着 $\varepsilon$ 变小，所抽的子列可能彼此毫无交集，无法拼成同一条 Cauchy 列。正确的做法是套用\textbf{对角线法}：
+在每个闭频率球 $\overline B(0,m)$ 上，$(F_j)$ 都一致有界且等度连续。如果各个球上的子列是独立抽取的，它们可能没有公共项。要使一条子列在每个固定球上都收敛，可以让选取的子列逐次嵌套。
 \begin{itemize}
  \item 由 Arzelà--Ascoli 定理，先从原列中抽出在 $\overline{B}(0,1)$ 上一致收敛的子列 $(F_{j^{(1)}_k})_{k\ge 1}$；
  \item 再从 $(F_{j^{(1)}_k})$ 中抽出在 $\overline{B}(0,2)$ 上一致收敛的子列 $(F_{j^{(2)}_k})_{k\ge 1}$；依次嵌套进行，使第 $m$ 行子列 $(F_{j^{(m)}_k})_{k\ge 1}$ 在 $\overline{B}(0,m)$ 上一致收敛且含于前一行之中；
@@ -137,7 +141,22 @@ H.\ Triebel，\textit{Theory of Function Spaces II}（1992），第 1 章（印�
 球内与球外相加得 $\|h_{j_p}-h_{j_q}\|_{H^t}^2<\varepsilon^2$。由 $H^t(\R^n)$ 的完备性，$(h_{j_m})$ 强收敛到某个 $h\in H^t(\R^n)$；结合第一步 $\|f_{j_m}-h_{j_m}\|_{H^t}\le C_{s,\chi}2^{-j_m}\to 0$，原序列的子列 $(f_{j_m})$ 也强收敛到同一极限 $h$。
 \end{proof}
 
-回看证明的最后一步，还会顺手收获一个更强的结论：在任一固定闭球 $\overline{B}(0,R)$ 上，频率权 $\langle\xi\rangle^t$ 具有正的上下界，因而 $(F_{j_m})$ 的一致收敛等价于频谱 $(\widehat{h}_{j_m})$ 本身在每个闭球上一致收敛。由此对\emph{任意} $t'<s$ 重新套用球外估计 $4M^2(1+R^2)^{t'-s}$，立知同一条对角子列 $(f_{j_m})$ 可以\textbf{同时}对所有严格低于 $s$ 的阶数 $t'<s$ 在 $H^{t'}(\R^n)$ 中强收敛！
+注意对角子列在每个固定频率球上的收敛性。球上 $\langle\xi\rangle^t$ 有正的上下界，故 $(F_{j_m})$ 一致收敛等价于 $(\widehat h_{j_m})$ 一致收敛。对任意 $t'<s$，只需重算球外上界 $4M^2(1+R^2)^{t'-s}$，就知道同一条子列 $(f_{j_m})$ 在 $H^{t'}$ 中也强收敛。各极限作为分布相同，因为任意两个阶数中较高阶的收敛必然推出较低阶的收敛。
+
+\begin{supplement}[另一种证明，直接用对偶估计频谱]
+共同紧支撑还有一个用途。仍取 $\chi$ 在 $K$ 的邻域恒为 $1$。即使 $f_j$ 是负阶分布，也能把局部化的指数函数当作测试函数。依照第八回的双线性配对，令
+\[
+ G_j(\xi)=(2\pi)^{-n/2}\langle f_j,\chi(x)e^{-ix\cdot\xi}\rangle .
+\]
+这是 $\widehat f_j$ 的一个光滑代表。确实，对频率变量的测试函数 $\varphi\in C_c^\infty$ 积分，将积分移入配对得 $\int G_j\varphi=\langle f_j,\chi\widehat\varphi\rangle=\langle f_j,\widehat\varphi\rangle$，其中用到 $\chi f_j=f_j$。移入积分及逐次求导均可由测试函数及其各阶导数在固定紧支撑上一致收敛来验证。
+
+对 $\xi_\ell$ 求一次导数，只是在测试函数中多乘 $-ix_\ell$。当 $|\xi|\le R$ 时，$\chi e^{-ix\cdot\xi}$ 与 $x_\ell\chi e^{-ix\cdot\xi}$ 的频谱都是固定速降函数的有界平移，故 $H^{-s}$ 范数有公共上界。由对偶估计，
+\[
+ \sup_{|\xi|\le R}\bigl(|G_j(\xi)|+|\nabla G_j(\xi)|\bigr)
+ \le C_{R,s,\chi}\|f_j\|_{H^s}.
+\]
+这样就可以直接对 $(G_j)$ 逐球抽取子列，再按前面的做法控制高频尾。两种证法都用到固定截断，后一种把截断放在了测试函数上。
+\end{supplement}
 
 \begin{example}[平移使能量逃向无穷远]
 为什么仅仅降低导数阶数（$t<s$），还换不来全空间上的紧嵌入 $H^s(\R^n)\hookrightarrow H^t(\R^n)$？在一维空间 $\R$ 上取非零函数 $\phi\in C_c^\infty((-1/2,1/2))$，构造平移列
@@ -148,23 +167,27 @@ H.\ Triebel，\textit{Theory of Function Spaces II}（1992），第 1 章（印�
 \[
   \|f_j-f_k\|_2^2 = \|f_j\|_2^2 + \|f_k\|_2^2 = 2\|\phi\|_2^2 > 0.
 \]
-因此 $(f_j)$ 连 $L^2$ 收敛子列都不存在（特别取 $s=1, t=0$ 即否定全空间 $H^1(\R)\hookrightarrow L^2(\R)$ 的紧性）。值得留意的是，每一项 $f_j$ 单独看都具有紧支撑；Rellich 紧嵌入真正依赖的是\textbf{同一个}紧集 $K$ 能同时兜住整个序列的支撑，彻底堵死能量向空间无穷远逃逸的通道。
+因此取 $s=1,t=0$ 即可否定全空间 $H^1(\R)\hookrightarrow L^2(\R)$ 的紧性。对一般 $t$，相同的平移列也没有 $H^t$ 强收敛子列。事实上，对每个紧支测试函数，平移后的支撑最终与它不交，故分布极限为零。但 $\|f_j\|_{H^t}=\|\phi\|_{H^t}>0$，这与强收敛到零矛盾。每一项单独紧支仍不足以排除这一现象。
 \end{example}
 
-\begin{supplement}[紧嵌入的两道门槛：空间逃逸、高频振荡与有界域上的 $H_0^s(\Omega)$]
-上面刚看到，去掉共同紧支撑会因\textbf{空间平移逃逸}而失去紧性。反过来，若保留共同紧支撑，但试图取同阶 $t=s$（不肯损失导数阶数），紧性同样会因\textbf{高频振荡逃逸}而崩溃：固定非零 $\phi\in C_c^\infty((-1,1))$ 与任意 $s\in\R$，定义调制列
+\begin{supplement}[同阶紧性的障碍与有界开集上的零延拓闭包]
+现在保留共同紧支撑，考察能否取 $t=s$。固定非零的 $\phi\in C_c^\infty((-1,1))$ 与任意 $s\in\R$，定义调制列
 \[
   f_j(x) := \langle j\rangle^{-s} e^{ijx}\phi(x) \qquad (j\in\Z_+).
 \]
-所有 $f_j$ 的支撑统统锁在同一个紧集 $[-1,1]$ 内，且 $\widehat{f}_j(\xi)=\langle j\rangle^{-s}\widehat{\phi}(\xi-j)$。作换元 $\eta=\xi-j$，由 Peetre 不等式 $\langle\eta+j\rangle^s/\langle j\rangle^s\le 2^{|s|/2}\langle\eta\rangle^{|s|}$ 与控制收敛定理，直接算得 $\lim_{j\to\infty}\|f_j\|_{H^s}^2=\|\phi\|_2^2>0$，故 $(f_j)$ 在 $H^s(\R)$ 中一致有界。然而对任意固定 $k$，再利用 Peetre 不等式分解 $\langle\xi\rangle^{2s}$ 可得
+所有 $f_j$ 的支撑都包含在同一个紧集 $[-1,1]$ 内，且 $\widehat{f}_j(\xi)=\langle j\rangle^{-s}\widehat{\phi}(\xi-j)$。作换元 $\eta=\xi-j$，由 Peetre 不等式 $\langle\eta+j\rangle^s/\langle j\rangle^s\le 2^{|s|/2}\langle\eta\rangle^{|s|}$ 与控制收敛定理，直接算得 $\lim_{j\to\infty}\|f_j\|_{H^s}^2=\|\phi\|_2^2>0$，故 $(f_j)$ 在 $H^s(\R)$ 中一致有界。然而对任意固定 $k$，再利用 Peetre 不等式分解 $\langle\xi\rangle^{2s}$ 可得
 \[
   \bigl|(f_j,f_k)_{H^s}\bigr|
   \le 2^{|s|}\int_{\R}\Phi(\xi-j)\Phi(\xi-k)\,d\xi
   \longrightarrow 0 \qquad (j\to\infty),
 \]
-其中 $\Phi(\zeta):=\langle\zeta\rangle^{|s|}|\widehat{\phi}(\zeta)|$ 速降，故属于 $L^2(\R)$。上式的极限可由截断看出：以 $\Phi_M=\Phi\ind_{[-M,M]}$ 替代两个因子，误差由 $2\|\Phi\|_2\|\Phi-\Phi_M\|_2$ 一致控制；取定 $M$ 后，只要 $|j-k|>2M$，两个截断平移的支撑便不交。因此对任意子列 $(f_{j_m})$，固定 $p$ 令 $q\to\infty$ 均有 $\|f_{j_p}-f_{j_q}\|_{H^s}^2\to\|f_{j_p}\|_{H^s}^2+\|\phi\|_2^2\ge\|\phi\|_2^2>0$，绝无 $H^s$ 收敛子列！（但一旦降到任意 $t<s$，系数 $\langle j\rangle^{t-s}\to 0$ 立使 $f_j\to 0$ 于 $H^t$。）
+其中 $\Phi(\zeta):=\langle\zeta\rangle^{|s|}|\widehat{\phi}(\zeta)|$ 速降，故属于 $L^2(\R)$。上式的极限可由截断看出：以 $\Phi_M=\Phi\ind_{[-M,M]}$ 替代两个因子，误差由 $2\|\Phi\|_2\|\Phi-\Phi_M\|_2$ 一致控制；取定 $M$ 后，只要 $|j-k|>2M$，两个截断平移的支撑便不交。因此对任意子列 $(f_{j_m})$，固定 $p$ 令 $q\to\infty$ 均有 $\|f_{j_p}-f_{j_q}\|_{H^s}^2\to\|f_{j_p}\|_{H^s}^2+\|\phi\|_2^2\ge\|\phi\|_2^2>0$，故没有 $H^s$ 收敛子列。若降到任意 $t<s$，系数 $\langle j\rangle^{t-s}\to 0$ 便给出 $f_j\to 0$ 于 $H^t$。
 
-\textbf{立即推向有界开域}：设 $\Omega\subset\R^n$ 是任意有界开集，此处约定 $H_0^s(\Omega)$ 指把 $C_c^\infty(\Omega)$ 中的测试函数零延拓后，在全空间 $H^s(\R^n)$ 中取的闭包。收敛于此范数蕴含分布收敛，故闭包中的元素都支撑在 $K=\overline{\Omega}$ 内。由 $H^s\hookrightarrow H^t$，这一闭包包含于按 $H^t$ 取的相应闭包；后者在 $H^t(\R^n)$ 中闭。由定理 \ref{thm:rellich-compact} 立得有界域上的紧嵌入 $H_0^s(\Omega)\hookrightarrow\hookrightarrow H_0^t(\Omega)$（$t<s$）；特别取 $s=1,t=0$，即得椭圆边值理论中最常用的紧嵌入 $H_0^1(\Omega)\hookrightarrow\hookrightarrow L^2(\Omega)$。
+\textbf{有界开集上的应用。}设 $\Omega\subset\R^n$ 为有界开集。把 $C_c^\infty(\Omega)$ 中的函数零延拓后，在全空间 $H^s(\R^n)$ 中取闭包，记为 $\widetilde H^s(\Omega)$。闭包中的元素都支撑在 $\overline\Omega$ 内，因为 $H^s$ 收敛蕴含分布收敛。若 $t<s$，则由单调嵌入，$\widetilde H^s(\Omega)\subset\widetilde H^t(\Omega)$。后者在 $H^t(\R^n)$ 中闭，故定理 \ref{thm:rellich-compact} 给出紧嵌入
+\[
+ \widetilde H^s(\Omega)\hookrightarrow\hookrightarrow\widetilde H^t(\Omega).
+\]
+要区分这里的全空间闭包和按区域内范数取的闭包 $H_0^s(\Omega)$。对整数阶 $s=1$，紧支光滑函数零延拓前后，函数与一阶导数的平方积分都不变。通过完备化，零延拓将 $H_0^1(\Omega)$ 等距映到 $\widetilde H^1(\Omega)$，这里区域内用弱导数的平方和范数。同样，$\widetilde H^0(\Omega)$ 可等同于 $L^2(\Omega)$。因此 $H_0^1(\Omega)\hookrightarrow\hookrightarrow L^2(\Omega)$。在临界半整数阶，两种闭包却可能不同，第十一回将用区间上的常函数说明这一点。
 \end{supplement}
 
 \begin{supplement}[精选例题：用 Rellich 紧嵌入反证有界域上的 Poincaré 不等式]
@@ -174,7 +197,7 @@ H.\ Triebel，\textit{Theory of Function Spaces II}（1992），第 1 章（印�
 \]
 （换言之，在有界域的零边值空间 $H_0^1(\Omega)$ 上，梯度范数 $\|\nabla u\|_2$ 已经等价于完整的 $H^1$ 范数，是检验 Dirichlet 能量强制性的基石。）
 
-\medskip\noindent\textbf{证}\quad 用反证法展示紧嵌入如何把“有界性”瞬间化为“极限矛盾”。假设这样的常数不存在，则对每个 $j\in\Z_+$ 都存在 $u_j\in H_0^1(\Omega)$ 满足 $\|u_j\|_{L^2(\Omega)}>j\|\nabla u_j\|_{L^2(\Omega)}$。作线性归一化（用 $u_j/\|u_j\|_2$ 替代原函数），不妨直接设
+\medskip\noindent\textbf{证}\quad 若不等式不成立，便能找到一列函数，其大小保持不变而梯度越来越小。具体地，对每个 $j\in\Z_+$ 选取 $u_j\in H_0^1(\Omega)$ 满足 $\|u_j\|_2>j\|\nabla u_j\|_2$，再除以自身的 $L^2$ 范数，可设
 \[
   \|u_j\|_{L^2(\Omega)} = 1, \qquad \|\nabla u_j\|_{L^2(\Omega)} < \frac{1}{j}.
 \]
@@ -198,7 +221,7 @@ G.\ B.\ Folland，\textit{Real Analysis: Modern Techniques and Their Application
 
 离开全空间、求解有界域上的边值问题时，我们立刻要面对“边值 $u|_{\partial\Omega}$ 究竟是什么”的追问。先从最平整的边界模型——欧氏空间中的超平面——出发：设 $n\ge 2$，将变量拆为切向与法向分量 $x=(x',x_n)\in\R^{n-1}\times\R$。对光滑速降函数 $f\in\Schw(\R^n)$，直接令 $x_n=0$ 即得超平面上的限制函数 $(\tau f)(x'):=f(x',0)\in\Schw(\R^{n-1})$，称为 $f$ 在超平面 $\{x_n=0\}$ 上的\textbf{迹（trace）}。
 
-然而，若只知道 $f\in L^2(\R^n)$，整张超平面 $\{x_n=0\}$ 的 $n$ 维勒贝格测度都是零，我们可以随意篡改函数在这张超平面上的取值而不改变它在 $L^2(\R^n)$ 中的身份。要使边界取值真正由区域内部的信息唯一锁定，函数至少要具备多高阶的 Sobolev 正则性？答案出人意料地宽松——远不必等到保证处处连续的门槛 $s>n/2$，只需跨过与维数 $n$ 无关的\textbf{半阶门槛 $s>1/2$}，付出半阶导数的代价即可把函数稳稳地限制到超平面上！
+对一般的 $L^2$ 函数，在超平面上任意改变取值都不会改变它的 $L^2$ 等价类，因为该超平面的 $n$ 维测度为零。若 $s>n/2$，我们已有连续代表，自然可以取边界值。但要在超平面上定义一个几乎处处确定的函数，是否真需要每一点都有意义？下面的计算表明，沿法向只需对一个频率变量积分，因此 $s>1/2$ 就够了。
 
 \begin{courseboard}
 \begin{theorem}[超平面迹定理]\label{thm:trace}
@@ -246,7 +269,7 @@ G.\ B.\ Folland，\textit{Real Analysis: Modern Techniques and Their Application
 \[
   \int_{\R^{n-1}} e^{ix'\cdot(\eta'-\xi')}\,dx' = (2\pi)^{n-1}\delta_0(\eta'-\xi').
 \]
-右边的点质量把切向频率死死钉在 $\eta'=\xi'$ 上，只留下法向频率 $\eta_n$ 待积，立刻给出系数 $(2\pi)^{-1/2}$。当然，由于 $|e^{ix'\cdot(\eta'-\xi')}|=1$ 并不绝对可积，直接交换积分次序缺乏依据。下面用测试函数配对把这一步变成严丝合缝的证明，并完成定理 \ref{thm:trace} 的估计与延拓。
+点质量将切向频率限制在 $\eta'=\xi'$，只留下法向频率 $\eta_n$ 待积，同时给出系数 $(2\pi)^{-1/2}$。这有助于记忆公式，但若按普通积分计算，由于 $|e^{ix'\cdot(\eta'-\xi')}|=1$，不能直接使用 Fubini 定理。下面引入测试函数，使换序所需的绝对可积性明确可见。
 
 \begin{proof}[定理 \ref{thm:trace} 的证明]
 \textbf{第一步：严格验证频域切片公式 \eqref{eq:trace-fourier}。}对任意测试函数 $\varphi\in C_c^\infty(\R^{n-1})$，利用不带共轭的傅里叶配对恒等式（把变换从 $g$ 移到 $\varphi$ 上），再将 $f(x',0)$ 展开为 $n$ 维逆变换：
@@ -273,7 +296,7 @@ G.\ B.\ Folland，\textit{Real Analysis: Modern Techniques and Their Application
   \qquad
   J_s := \int_{\R}(1+r^2)^{-s}\,dr.
 \]
-当 $s>1/2$ 时，$(1+r^2)^{-s}\sim |r|^{-2s}$ 在无穷远可积，故 $J_s<\infty$；而在 $s=1/2$ 时该积分已对数发散。这里一眼就看清了\textbf{“损失半阶导数”的几何根源}：法向只有一维，伸缩换元的 Jacobian 恰好吐出一个因子 $A^1$，从 $A^{-2s}$ 中吃掉了一幂，使得移项之后只剩 $A^{2s-1}=\langle\xi'\rangle^{2(s-1/2)}$。两边同乘 $A^{2s-1}$ 并对 $\xi'\in\R^{n-1}$ 积分，由 Tonelli 定理立得
+当 $s>1/2$ 时，$(1+r^2)^{-s}\sim|r|^{-2s}$ 在无穷远可积，故 $J_s<\infty$。当 $s=1/2$ 时积分对数发散。再看 $A^{1-2s}$ 中的 $1$，它来自一维法向换元的体积因子 $A$，所以最后保留的平方权为 $A^{2s-1}=\langle\xi'\rangle^{2(s-1/2)}$。这就解释了为什么取迹损失半阶。两边同乘 $A^{2s-1}$，再对 $\xi'$ 积分，得到
 \begin{equation}\label{eq:trace-est}
   \|\tau f\|_{H^{s-1/2}(\R^{n-1})}^2
   \le \frac{J_s}{2\pi}\,\|f\|_{H^s(\R^n)}^2.
@@ -292,14 +315,14 @@ G.\ B.\ Folland，\textit{Real Analysis: Modern Techniques and Their Application
   \int_{\R^k}(A^2+|\xi''|^2)^{-s}\,d\xi''
   = A^{k-2s}\int_{\R^k}(1+|z|^2)^{-s}\,dz.
 \]
-转用 $k$ 维球坐标，无穷远处的径向被积幂次为 $k-1-2s$，积分有限当且仅当 $s>k/2$。同样的加权估计立得：当 $s>k/2$ 时，限制算子连续地把 $H^s(\R^n)$ 映入 $H^{s-k/2}(\R^{n-k})$——\textbf{每增加一维余维，正好再多损失半阶正则性}！取极限情形 $k=n$（限制到一个孤立点），阈值恰为 $s>n/2$，与第九回的 Sobolev 逐点嵌入定理严丝合缝。若 $\partial\Omega$ 是紧致光滑超曲面，可用有限单位分解把边界切成若干局部片，在每一片上用光滑微分同胚把曲面局部拉平为超平面 $\{y_n=0\}$，便可直接套用超平面迹定理。可对读 Folland，\textit{Real Analysis}（第 2 版），§9.3 习题 35。
+转用 $k$ 维球坐标，无穷远处的径向被积幂次为 $k-1-2s$，积分有限当且仅当 $s>k/2$。同样的加权估计立得：当 $s>k/2$ 时，限制算子连续地把 $H^s(\R^n)$ 映入 $H^{s-k/2}(\R^{n-k})$——\textbf{每增加一维余维，正好再多损失半阶正则性}。另取情形 $k=n$（限制到一个孤立点），阈值恰为 $s>n/2$，与第九回的 Sobolev 逐点嵌入定理一致。若 $\partial\Omega$ 是紧致光滑超曲面，可用有限单位分解把边界切成若干局部片，在每一片上用光滑微分同胚把曲面局部拉平为超平面 $\{y_n=0\}$，便可直接套用超平面迹定理。可对读 Folland，\textit{Real Analysis}（第 2 版），§9.3 习题 35。
 \end{supplement}
 
 \subsection{反过来构造具有指定迹的函数：满射性与有界右逆}
 
 既然迹算子把 $H^s(\R^n)$ 连续映入 $H^{s-1/2}(\R^{n-1})$，反过来问：这个目标空间是不是写“大”了？也就是说，任给超平面上的一个边界数据 $v\in H^{s-1/2}(\R^{n-1})$，是否总能在全空间找到一个 $u\in H^s(\R^n)$，使其边界迹恰好等于 $v$，且能量受 $\|v\|_{H^{s-1/2}}$ 线性控制？
 
-答案是肯定的，而且构造的钥匙就藏在刚才的 Cauchy--Schwarz 估计里！要由 $\widehat{v}(\xi')$ 还原全空间频谱 $\widehat{u}(\xi',\xi_n)$，只需把每个 $\widehat{v}(\xi')$ 沿对应的法向频率直线铺开，使沿 $\xi_n$ 的积分还原出 $\widehat{v}(\xi')$，同时让加权平方能量尽可能省。让前一步 Cauchy--Schwarz 不等式恰好取等号的法向剖面，正是 $(A^2+\xi_n^2)^{-s}$。按它的总积分 $J_s A^{1-2s}$ 归一化，便自然得到下面的构造。
+关键在于同时满足两个要求。每个 $\xi'$ 对应的法向积分必须还原 $\widehat v(\xi')$，构造出的全空间函数也必须属于 $H^s$，才能使用延拓后的迹公式。让前一步 Cauchy--Schwarz 不等式取等号的法向剖面是 $(A^2+\xi_n^2)^{-s}$，它在同一迹的所有延拓中使加权平方范数最小。按总积分 $J_s A^{1-2s}$ 归一化，就得到下面的公式。
 
 \begin{courseboard}
 \begin{proposition}[超平面迹算子的满射性与有界右逆]\label{prop:trace-surjective}
@@ -326,14 +349,14 @@ G.\ B.\ Folland，\textit{Real Analysis: Modern Techniques and Their Application
   &= \frac{2\pi}{J_s}\int_{\R^{n-1}}|\widehat{v}(\xi')|^2 A^{2s-1}\,d\xi'
    = \frac{2\pi}{J_s}\,\|v\|_{H^{s-1/2}(\R^{n-1})}^2 < \infty.
 \end{align*}
-由第八回 $H^s(\R^n)$ 与加权空间 $L^2(\R^n,\langle\xi\rangle^{2s}\,d\xi)$ 的等距同构，上式唯一确定了一个元素 $u=Ev\in H^s(\R^n)$，且 $E$ 是线性等距放缩算子。再代入定理 \ref{thm:trace} 末尾已证的几乎处处切片公式，对几乎每个 $\xi'\in\R^{n-1}$ 均有
+由第八回 $H^s(\R^n)$ 与加权空间 $L^2(\R^n,\langle\xi\rangle^{2s}\,d\xi)$ 的等距同构，上式唯一确定了一个元素 $u=Ev\in H^s(\R^n)$，且 $E$ 是有界线性算子。再代入定理 \ref{thm:trace} 末尾已证的几乎处处切片公式，对几乎每个 $\xi'\in\R^{n-1}$ 均有
 \[
   \widehat{\tau u}(\xi')
   = \frac{1}{\sqrt{2\pi}}\int_{\R}\widehat{u}(\xi',\xi_n)\,d\xi_n
   = \frac{1}{J_s}\,\widehat{v}(\xi')\,A^{2s-1}\cdot J_s A^{1-2s}
   = \widehat{v}(\xi'),
 \]
-从而 $\tau(Ev)=v$。顺带一提，对照式 \eqref{eq:trace-est}，该右逆正好把迹估计的常数打满成等号，可见 $\sqrt{J_s/(2\pi)}$ 就是迹算子 $\tau$ 的精确算子范数！
+从而 $\tau(Ev)=v$。对 $v\ne0$，将 $Ev$ 代入式 \eqref{eq:trace-est} 恰好取等号，所以 $\sqrt{J_s/(2\pi)}$ 是迹算子的精确范数。反过来，任取 $\tau u=v$，该式给出 $\|u\|_{H^s}\ge\sqrt{2\pi/J_s}\,\|v\|_{H^{s-1/2}}=\|Ev\|_{H^s}$。这也验证了构造时的最小范数要求。
 \end{proof}
 
 \begin{supplement}[特例 $s=1$：右逆恰好回到半空间的阻尼泊松延拓]
@@ -345,7 +368,7 @@ G.\ B.\ Folland，\textit{Real Analysis: Modern Techniques and Their Application
 \[
   \Four_{x'}(Ev)(\xi',x_n) = \widehat{v}(\xi')\,e^{-\langle\xi'\rangle|x_n|}.
 \]
-在 $x_n>0$ 上，它恰好满足修正 Helmholtz 方程 $(1-\Delta)(Ev)=0$ 且边值为 $v$——这正是第三回半空间泊松延拓 $e^{-|\xi'|x_n}$ 的“低频阻尼版”：把 $|\xi'|$ 换成 $\langle\xi'\rangle=(1+|\xi'|^2)^{1/2}$，既保留了高频迅速衰减的平滑效应，又让零频附近也指数衰减，从而保证整个延拓稳稳落在 $H^1(\R^n)$ 中！
+在 $x_n>0$ 上，直接求导可知 $(1-\Delta)(Ev)=0$，其边界迹是 $v$。与第三回的半空间泊松延拓 $e^{-|\xi'|x_n}$ 相比，这里把 $|\xi'|$ 换成 $\langle\xi'\rangle$，所以连零频附近也会指数衰减。方程只在界面两侧分别成立，跨越界面时法向导数通常有跳跃。
 \end{supplement}
 
 \begin{furtherreading}
@@ -370,49 +393,54 @@ M.\ E.\ Taylor，\textit{Partial Differential Equations I: Basic Theory}，第 4
   \le \|\psi\|_{H^{1/2}(\R^{n-1})}^2\|v_R\|_{H^{1/2}(\R)}^2
   \le \sqrt{2}\,\|\psi\|_{H^{1/2}(\R^{n-1})}^2
 \]
-关于 $R>2$ 一致有界。然而在超平面 $x_n=0$ 上，原点值 $v_R(0)=(2\pi)^{-1/2}\int_1^R (\log R)^{-1/2}\xi_n^{-1}\,d\xi_n=(2\pi)^{-1/2}\sqrt{\log R}$，于是
+对所有 $R>2$ 一致有界。另一方面，限制在 $x_n=0$ 上只会读出 $v_R$ 在原点的值，
+\[
+ v_R(0)=(2\pi)^{-1/2}\int_1^R(\log R)^{-1/2}\xi_n^{-1}\,d\xi_n
+       =(2\pi)^{-1/2}\sqrt{\log R}.
+\]
+于是
 \[
   \|f_R(\cdot,0)\|_{L^2(\R^{n-1})}
   = (2\pi)^{-1/2}\sqrt{\log R}\,\|\psi\|_{L^2(\R^{n-1})}
   \longrightarrow +\infty \qquad (R\to\infty).
 \]
-若希望测试例严格落在 $\Schw(\R^n)$ 中，只需对每个固定的 $R$ 用光滑紧支函数在频域同时按加权 $L^2$ 范数与 $L^1$ 范数逼近 $\widehat{v}_R$（前者锁住 $H^{1/2}$ 范数，后者锁住 $v_R(0)$），即得同样的无界爆破。
+还要把反例放回迹算子的原始定义域 $\Schw$。对每个固定的 $R$，在 $(0,R+1)$ 内用紧支光滑函数逼近 $\widehat v_R$。由于该区间有界且权有界，可取普通 $L^2$ 误差充分小，使加权 $L^2$ 误差和 $L^1$ 误差均小于 $1$。前者保证逼近后的 $H^{1/2}$ 范数仍一致有界，后者保证 $v_R(0)$ 只改变一个有界量。逆变换后便得到所需的 Schwartz 函数列。
 \end{supplement}
 
 \begin{remark}[另一个限制问题：把傅里叶变换限制到弯曲曲面]
-听到“把函数限制到低维子流形”，调和分析中还有一类极其深刻、貌似相近却机制迥异的问题——\textbf{傅里叶限制问题（Fourier restriction problem）}。设 $S\subset\R^n$ 是单位球面，配以表面积测度 $d\sigma$。若 $f\in L^1(\R^n)$，则 $\widehat{f}$ 处处连续，自然可以在球面 $S$ 上逐点取值；若只知 $f\in L^2(\R^n)$，Plancherel 定理给出的 $\widehat{f}$ 只是 $L^2$ 等价类，球面 $S$ 测度为零，其上的值同样可以任意改写。那么，在 $L^1$ 与 $L^2$ 之间，究竟哪些指数 $(p,q)$ 能使先验估计
+另一类限制算子取值于\textbf{频率空间}中的曲面。设 $S=\Sph^{n-1}$ 配以表面积测度 $d\sigma$。若 $f\in L^1(\R^n)$，则 $\widehat f$ 连续且 $\|\widehat f\|_\infty\le(2\pi)^{-n/2}\|f\|_1$，所以可以限制到球面。若只知 $f\in L^2$，则 $\widehat f$ 只确定到几乎处处相等，在球面上的值可以任意改写。介于这两种情形之间，哪些指数 $(p,q)$ 能给出如下估计
 \[
   \|\widehat{f}|_S\|_{L^q(S,d\sigma)} \le C\|f\|_{L^p(\R^n)}
 \]
 对所有 $f\in\Schw(\R^n)$ 一致成立（从而可由稠密性定义一般 $L^p$ 函数的频谱限制）？
 
-出人意料的是，这个问题的成败高度依赖曲面的\textbf{曲率}：通常要求紧超曲面（或其紧面片）的高斯曲率处处非零；若换成平直超平面的一块面片，只要 $p>1$ 上述估计便全军覆没（见下方缩放检验）。对球面 $S=\Sph^{n-1}$，经典的 Stein 限制猜想给出的指数范围是
+曲率会影响这一问题的答案。常用的模型是高斯曲率处处非零的紧超曲面或其紧面片。若换成平面片，下面的缩放例子将说明 $p>1$ 时估计失效。对单位球面，经典的 Stein 限制猜想给出的指数范围为
 \[
   1 \le p < \frac{2n}{n+1},
   \qquad
   1 \le q \le \frac{n-1}{n+1}\,p'
   \qquad \Bigl(\frac{1}{p}+\frac{1}{p'}=1\Bigr).
 \]
-这一猜想不仅与色散和波动方程紧密相连——例如 OpenAI 的预印本 \textit{Local smoothing for the Euclidean wave equation}（2026）推论 9.3 从波动方程的局部平滑估计推出了球面在猜想指数范围内部的限制估计——还隐藏着深刻的几何推论：在 $\R^n$ 中包含每个方向上单位线段的集合称为 \textbf{Kakeya 集}。王虹与 Joshua Zahl 已证明三维 Kakeya 集的 Hausdorff 维数必为 $3$，而三维傅里叶限制猜想可以逻辑推导出这一满维结论，可见限制估计在逻辑上更为强势。
+波动方程的局部平滑估计与限制问题密切相关。例如 OpenAI 的预印本 \textit{Local smoothing for the Euclidean wave equation}（2026）给出了猜想范围内部的球面限制估计。这里须区分内部与上式允许取等号的边界。限制估计还有几何推论。在 $\R^n$ 中包含每个方向上单位线段的集合称为 \textbf{Kakeya 集}。三维限制猜想蕴含三维 Kakeya 集的 Hausdorff 维数为 $3$。王虹与 Joshua Zahl 也已直接证明这一满维结论。
 
 对照两类“限制”：超平面迹定理用 $f$ 的 Sobolev 导数正则性控制 $f$ 本身的边界值，不依赖曲面曲率；傅里叶限制问题则只用 $f$ 的空间 $L^p$ 可积性去控制\emph{频谱 $\widehat{f}$} 在曲面上的取值，可取的指数受到曲面几何的制约。此外，傅里叶限制算子的对偶正是\textbf{傅里叶延拓算子（extension operator）}，它把曲面上给定的密度叠加成全空间中的振荡波。
 \end{remark}
 
 \begin{supplement}[平面频率限制在 $p>1$ 时失效的缩放检验]
-取平直超平面 $\{\xi_n=0\}$ 上一块面积为正的有限面片 $S$。任选 $g\in\Schw(\R^{n-1})$ 与 $h\in\Schw(\R)$，使 $\widehat{g}$ 在 $S$ 上不恒为零且 $\widehat{h}(0)\ne 0$。对 $R>0$ 构造沿法向拉伸的测试函数 $f_R(x',x_n):=g(x')R^{-1}h(x_n/R)$。直接计算傅里叶变换与 $L^p$ 范数：
+取平直超平面 $\{\xi_n=0\}$ 上一块面积为正的有限面片 $S$。取高斯函数 $g(x^\prime)=e^{-|x^\prime|^2}$ 与 $h(t)=e^{-t^2}$。二者都是速降函数，且 $\widehat{g}$ 在 $S$ 上处处为正，$\widehat{h}(0)>0$。对 $R>0$ 构造沿法向拉伸的测试函数 $f_R(x',x_n):=g(x')R^{-1}h(x_n/R)$。直接计算傅里叶变换与 $L^p$ 范数：
 \[
   \widehat{f}_R(\xi',0) = \widehat{g}(\xi')\widehat{h}(0),
   \qquad
   \|f_R\|_{L^p(\R^n)} = R^{1/p-1}\|g\|_{L^p(\R^{n-1})}\|h\|_{L^p(\R)}.
 \]
-当 $p>1$ 且 $R\to\infty$ 时，右端 $R^{1/p-1}\to 0$，而左端 $\|\widehat{f}_R|_S\|_{L^q(S)}=|\widehat{h}(0)|\,\|\widehat{g}\|_{L^q(S)}>0$ 纹丝不动，因而不存在任何 $p>1$ 的平面频率限制估计。
+当 $p>1$ 且 $R\to\infty$ 时，右端 $R^{1/p-1}\to 0$，而左端 $\|\widehat{f}_R|_S\|_{L^q(S)}=|\widehat{h}(0)|\,\|\widehat{g}\|_{L^q(S)}>0$ 保持不变，因而不存在任何 $p>1$ 的平面频率限制估计。
 \end{supplement}
 
 \section{半轴延拓：零延拓跳跃、偶反射与高阶多尺度反射}
 
 上一节的右逆 $E$ 是从低一维的超平面边界数据出发，往全空间“长”出一个函数。而在研究有界域或半空间上的偏微分方程时，更常遇到另一类\textbf{区域延拓问题}：已知函数 $f$ 定义在开集 $\Omega\subset\R^n$ 内，能否构造全空间函数 $\widetilde{f}$，使其在 $\Omega$ 上与 $f$ 几乎处处相等，并且范数受原区域上的范数线性控制？有界延拓使全空间的 Sobolev 范数估计可以限制回 $\Omega$。要搬用上面的 Rellich 定理，还须控制支撑：若 $\Omega$ 有界，可将延拓乘以在 $\overline\Omega$ 邻域为一的固定光滑紧支截断，再应用共同紧支撑的结论。
 
-延拓的自由度究竟有多大、新函数怎样跨过边界才算合法，完全取决于所用的范数能察觉哪一类“接缝缺陷”。我们从最简单的一维半轴 $\Omega=(0,\infty)$ 看起。
+为看清不同范数如何限制边界两侧的接法，先考虑半轴 $(0,\infty)$。以下整数阶空间 $H^m(0,\infty)$ 取弱导数定义，范数平方是从零到 $m$ 阶各导数 $L^2$ 范数的平方和。
 
 \paragraph{只控制 $L^2$ 范数：接缝处怎么接都行。}
 设 $f\in L^2(0,\infty)$。对任意常数 $k\in\R$，都可以定义加权反射延拓
@@ -427,7 +455,7 @@ M.\ E.\ Taylor，\textit{Partial Differential Equations I: Basic Theory}，第 4
 取 $k=0$ 即零延拓，取 $k=1$ 即偶反射。可见延拓远不唯一；给定一个 $f$，可在负半轴填入任一 $L^2$ 函数；若要求对所有 $f$ 使用同一个有界延拓算子，填入部分的范数还须由 $C\|f\|_2$ 一致控制。原点单个代表值可以任取。
 
 \paragraph{要求延拓落入 $H^1(\R)$：跳跃留下的 $\delta_0$ 与偶反射的边界抵消。}
-现在提高要求，在半轴 $(0,\infty)$ 上取具体函数 $f(x)=e^{-x}$。它自身与导数 $-e^{-x}$ 均属 $L^2(0,\infty)$，故 $f\in H^1(0,\infty)$。我们先试最偷懒的\textbf{零延拓} $F_0(x):=e^{-x}\ind_{(0,\infty)}(x)$：它在原点处出现高度为 $1$ 的跳跃，经典导数在 $x=0$ 处不存在。计算其分布导数：对任意 $\varphi\in C_c^\infty(\R)$，在 $(0,\infty)$ 上分部积分，
+现在提高要求，在半轴 $(0,\infty)$ 上取具体函数 $f(x)=e^{-x}$。它自身与导数 $-e^{-x}$ 均属 $L^2(0,\infty)$，故 $f\in H^1(0,\infty)$。先考察\textbf{零延拓} $F_0(x):=e^{-x}\ind_{(0,\infty)}(x)$：它在原点处出现高度为 $1$ 的跳跃，经典导数在 $x=0$ 处不存在。计算其分布导数：对任意 $\varphi\in C_c^\infty(\R)$，在 $(0,\infty)$ 上分部积分，
 \[
   \langle D F_0,\varphi\rangle
   = -\int_0^\infty e^{-x}\varphi'(x)\,dx
@@ -438,7 +466,7 @@ M.\ E.\ Taylor，\textit{Partial Differential Equations I: Basic Theory}，第 4
 \[
   D F_0 = \delta_0 - e^{-x}\ind_{(0,\infty)}.
 \]
-第二项虽属 $L^2(\R)$，第一项的 Dirac 点质量 $\delta_0$ 却绝不能由任何 $L^2(\R)$ 函数表示！事实上，任取 $\psi\in C_c^\infty(\R)$ 满足 $\psi(0)=1$，考虑缩放列 $\psi_m(x):=\psi(mx)$：一方面 $\|\psi_m\|_2=m^{-1/2}\|\psi\|_2\to 0$（$m\to\infty$），另一方面 $\langle\delta_0,\psi_m\rangle=\psi(0)=1$ 恒不变；若存在 $w\in L^2(\R)$ 表示 $\delta_0$，则由 Cauchy--Schwarz 不等式 $1=|\int w\psi_m|\le\|w\|_2\|\psi_m\|_2\to 0$，矛盾。故零延拓 $F_0\notin H^1(\R)$。一般地，$f\in H^1(0,\infty)$ 在每个有界区间上有连续至端点的绝对连续代表。对该代表分部积分得 $D(E_0 f)=E_0(f')+f(0+)\delta_0$，其中 $E_0$ 表示零延拓。因此 $E_0f\in H^1(\R)$ 当且仅当端点迹 $f(0+)=0$。
+第二项虽属 $L^2(\R)$，第一项的 Dirac 点质量 $\delta_0$ 不能由 $L^2(\R)$ 函数表示。事实上，任取 $\psi\in C_c^\infty(\R)$ 满足 $\psi(0)=1$，考虑缩放列 $\psi_m(x):=\psi(mx)$：一方面 $\|\psi_m\|_2=m^{-1/2}\|\psi\|_2\to 0$（$m\to\infty$），另一方面 $\langle\delta_0,\psi_m\rangle=\psi(0)=1$ 恒不变；若存在 $w\in L^2(\R)$ 表示 $\delta_0$，则由 Cauchy--Schwarz 不等式 $1=|\int w\psi_m|\le\|w\|_2\|\psi_m\|_2\to 0$，矛盾。故零延拓 $F_0\notin H^1(\R)$。一般地，$f\in H^1(0,\infty)$ 在每个有界区间上有连续至端点的绝对连续代表。对该代表分部积分得 $D(E_0 f)=E_0(f')+f(0+)\delta_0$，其中 $E_0$ 表示零延拓。因此 $E_0f\in H^1(\R)$ 当且仅当端点迹 $f(0+)=0$。
 
 既然零延拓败在原点的跳跃，自然的修补办法是把左右两侧的函数值接起来——改用\textbf{偶延拓} $g(x):=e^{-|x|}$。它在原点处虽然依旧没有经典导数（左导数为 $+1$，右导数为 $-1$，是一个明显的尖角），但函数本身已经连续。把 $\R$ 拆成 $(-\infty,0)$ 与 $(0,\infty)$ 两段分别分部积分（测试函数 $\varphi\in C_c^\infty(\R)$ 的支撑含于某有限区间 $(-N,N)$）：
 \begin{align*}
@@ -447,7 +475,7 @@ M.\ E.\ Taylor，\textit{Partial Differential Equations I: Basic Theory}，第 4
   &= \bigl(-\varphi(0) + \int_{-\infty}^0 e^x\varphi(x)\,dx\bigr)
      + \bigl(\varphi(0) - \int_0^\infty e^{-x}\varphi(x)\,dx\bigr).
 \end{align*}
-请留意接缝处冒出的两个边界项：$-\varphi(0)$ 与 $+\varphi(0)$ 恰好精确抵消！于是尖角并不会生出任何集中在原点的奇异分布，偶延拓的弱一阶导数就是由两侧普通导数拼成的 $L^2$ 函数：
+两个边界项 $-\varphi(0)$ 与 $+\varphi(0)$ 恰好抵消。因此尖角处没有额外的点质量，弱一阶导数由两侧的普通导数拼成，
 \[
   Dg(x) = \begin{cases}
     e^x, & x<0, \\
@@ -460,16 +488,16 @@ M.\ E.\ Taylor，\textit{Partial Differential Equations I: Basic Theory}，第 4
 \]
 同样地，偶反射 $Ef(x):=f(|x|)$ 对\emph{任意} $f\in H^1(0,\infty)$ 都成立：左右两侧在 $x=0$ 处的迹相等，使分部积分边界项成对抵消，从而 $E:H^1(0,\infty)\to H^1(\R)$ 是有界线性延拓算子且精确保持 $\|Ef\|_{H^1(\R)}=\sqrt{2}\,\|f\|_{H^1(0,\infty)}$。当然，$H^1$ 延拓同样不唯一——例如给偶延拓加上任意支撑紧含于 $(-\infty,0)$ 的光滑函数，它在正半轴上依旧与原函数一致。
 
-由此立刻引出一个发人深省的问题：偶延拓虽然躲过了 $H^1$ 的跳跃检查，却在原点留下了一个一阶导数的尖角；如果要求延拓落入更高阶的 $H^m(\R)$（$m\in\Z_+$），接缝处究竟需要匹配到哪几阶导数，又该怎样把函数平稳地“反射”过去？
+偶延拓使函数值连续，但在原点处一阶导数仍有跳跃。若要求延拓属于更高阶的 $H^m(\R)$，应当匹配到几阶导数？一次反射是否还有足够的自由度？
 
 \begin{supplement}[再求一次导数与高阶多尺度反射：从 $H^2$ 到 $H^m$]
 \textbf{（1）为什么单次偶反射止步于 $H^1$？}把上面的偶延拓 $g(x)=e^{-|x|}$ 再求一次分布导数。它的弱一阶导数 $Dg(x)=-\operatorname{sgn}(x)e^{-|x|}$ 在原点左侧极限为 $+1$、右侧极限为 $-1$，存在高度为 $-2$ 的跳跃。仿照零延拓的分部积分，在 $(-\infty,0)$ 与 $(0,\infty)$ 上分别积分并合并边界项，立即得到
 \[
   D^2(e^{-|x|}) = e^{-|x|} - 2\delta_0 \notin L^2(\R).
 \]
-因此偶反射虽成功构造了 $H^1$ 延拓，到了 $H^2$ 便因一阶导数不连续而在接缝处再次撞出 $\delta_0$。
+因此这个偶延拓属于 $H^1$，却不属于 $H^2$。一般地，若 $f\in H^2(0,\infty)$，偶反射两侧的一阶导数之差为 $2f'(0+)$，故偶延拓属于 $H^2$ 当且仅当 $f'(0+)=0$。
 
-\textbf{（2）Hestenes 多尺度反射：用两层反射接住 $H^2$。}单次反射 $c f(-x)$ 只有一个自由系数 $c$，要求函数值相接给出 $c=1$，要求一阶导数相接却给出 $-c=1$，两者不可兼得。破局的巧思非常简洁：在负半轴叠加\textbf{两个不同尺度的反射}，
+\textbf{（2）用两个尺度的反射构造 $H^2$ 延拓。}若要对所有 $f$ 适用，单次反射 $cf(-x)$ 满足函数值相接就要求 $c=1$，满足一阶导数相接却要求 $-c=1$。Hestenes 的办法是在负半轴叠加两个不同尺度的反射，
 \[
   Ef(x) := c_1 f(-x) + c_2 f(-2x) \qquad (x<0).
 \]
@@ -482,21 +510,23 @@ M.\ E.\ Taylor，\textit{Partial Differential Equations I: Basic Theory}，第 4
   \;\Longrightarrow\;
   c_1 = 3,\quad c_2 = -2.
 \]
-立刻拿前面半轴上的 $f(x)=e^{-x}$ 验算：在 $x<0$ 上取 $Ef(x)=3e^x-2e^{2x}$，在原点左侧 $Ef(0^-)=3-2=1=f(0^+)$，一阶导数 $(Ef)'(0^-)=3-4=-1=f'(0^+)$，两项接缝边界项均归零，而二阶导数 $(Ef)''(x)=3e^x-8e^{2x}$ 稳稳落在 $L^2(-\infty,0)$ 中，从而 $Ef\in H^2(\R)$。
+用前面的 $f(x)=e^{-x}$ 验算：在 $x<0$ 上取 $Ef(x)=3e^x-2e^{2x}$，在原点左侧 $Ef(0^-)=3-2=1=f(0^+)$，一阶导数 $(Ef)'(0^-)=3-4=-1=f'(0^+)$，两项接缝边界项均归零，而二阶导数 $(Ef)''(x)=3e^x-8e^{2x}$ 属于 $L^2(-\infty,0)$ 中，从而 $Ef\in H^2(\R)$。
 
 \textbf{（3）推广至任意正整数阶 $H^m(0,\infty)$。}一般地，取 $m$ 个不同尺度的反射叠加 $Ef(x):=\sum_{j=1}^m c_j f(-jx)$（$x<0$）。为使直到 $m-1$ 阶的所有导数在 $x=0$ 处无缝衔接（从而做 $m$ 次分部积分时不产生任何 $\delta_0$ 及其导数项），只需解出线性方程组
 \[
   \sum_{j=1}^m (-j)^k c_j = 1 \qquad (k = 0, 1, \dots, m-1).
 \]
-其系数矩阵是以两两相异节点 $-1,-2,\dots,-m$ 构成的 $m\times m$ Vandermonde 矩阵，必有唯一解 $(c_1,\dots,c_m)$。先对在 $[0,\infty)$ 上光滑紧支的函数验证，各阶导数在 $(-\infty,0)$ 上的 $L^2$ 范数满足 $\|(Ef)^{(k)}\|_{L^2(-\infty,0)}\le\sum_{j=1}^m |c_j|j^{k-1/2}\|f^{(k)}\|_{L^2(0,\infty)}$，再凭稠密性延拓，即得有界线性延拓算子 $E:H^m(0,\infty)\to H^m(\R)$。把这一公式原样施于法向变量 $x_n$，便可从半空间 $\R^n_+$ 延拓至全空间 $\R^n$。
+系数矩阵是节点 $-1,-2,\dots,-m$ 对应的 Vandermonde 矩阵，因节点互异，方程组有唯一解。对 $0\le k\le m-1$，$f^{(k)}\in H^1(0,\infty)$ 有端点迹，上述方程组正好让两侧的迹相等。逐次分部积分时边界项便逐阶抵消。换元 $y=-jx$ 给出
+\[
+ \|(Ef)^{(k)}\|_{L^2(-\infty,0)}\le \sum_{j=1}^m |c_j|j^{k-1/2}\|f^{(k)}\|_{L^2(0,\infty)},\qquad 0\le k\le m.
+\]
+这就直接得到有界线性延拓 $E:H^m(0,\infty)\to H^m(\R)$。也可先对在 $[0,\infty)$ 上光滑紧支的函数验证，再用稠密性延拓。后一种做法更容易推广到半空间。
 \end{supplement}
 
-至此，紧嵌入、边界迹算子与高阶反射延拓三块拼图都在全空间与半空间模型中打磨成型。第十二回将借单位分解把这套工具搬到一般有界光滑区域 $U$ 上，用 Riesz--Thorin 插值与 Slobodeckij 范数打通分数阶空间 $H^s(U)$，并迈出 $L^2$ 之外，以 Loomis--Whitney 不等式建立一般 $W^{1,p}$ 的 Gagliardo--Nirenberg--Sobolev 嵌入定理。
-
-全空间的紧嵌入、超平面迹与半轴多尺度反射三大利器至此悉数备齐。下回我们将正式步入半空间，打通三种正阶等价描述，并借三线引理与复插值导出物理空间 Slobodeckij 差商半范数。且看下回分解。
+半轴的接缝到了高维就成为半空间的边界。第十一回先在这个模型上比较正阶空间的三种描述，说明三线引理给出的插值估计怎样联系到 Slobodeckij 差商。第十二回再用单位分解和边界拉直处理一般光滑有界域。
 
 \begin{furtherreading}
-L.\ C.\ Evans, \textit{Partial Differential Equations}（第二版，2010），第 5 章 §5.4（在有界 $C^1$ 区域上构造 $W^{1,p}$ 的有界延拓）、§5.5（有界域上的迹定理）及 §5.7（Rellich--Kondrachov 紧嵌入定理）。将本章的全空间频域与半轴模型同 Evans 第 5 章的区域化步骤拼合，便构成处理一般有界域偏微分方程的标准工具链。
+L.\ C.\ Evans, \textit{Partial Differential Equations}（第二版，2010），第 5 章 §5.4（在有界 $C^1$ 区域上构造 $W^{1,p}$ 的有界延拓）、§5.5（有界域上的迹定理）及 §5.7（Rellich--Kondrachov 紧嵌入定理）。对照本回的平坦边界，注意哪些步骤只依赖法向上的一维估计。
 \end{furtherreading}
 
 \fi
@@ -507,18 +537,19 @@ L.\ C.\ Evans, \textit{Partial Differential Equations}（第二版，2010），�
 设 $K\subset\R^n$ 为紧集，$s\in\R$。若 $(f_j)\subset H^s(\R^n)$ 满足 $\sup_j\|f_j\|_{H^s}<\infty$ 且 $\supp f_j\subset K$，则存在同一条子列 $(f_{j_m})$，对\emph{每个} $t'<s$ 均在 $H^{t'}(\R^n)$ 中强收敛。
 \end{courserecap}
 \begin{itemize}
- \item \textbf{证明主线}：$\chi$ 在 $K$ 邻域为 $1$，故 $\chi f_j=f_j$。用 $h_j=\chi g_j$ 逼近 $f_j$，其中 $g_j$ 光滑，$\|g_j-f_j\|_{H^s}\le2^{-j}$。再取光滑紧支 $\psi$ 在 $\supp\chi$ 邻域为 $1$。由 $h_j=\psi h_j$ 的频域卷积，$\widehat h_j$ 在每个闭球一致有界、等度连续。对角线法抽出在各球上一致收敛的同一子列。球外 $H^t$ 差的平方由 $4(\sup_j\|h_j\|_{H^s})^2(1+R^2)^{t-s}$ 控制。
- \item \textbf{反例与应用}：平移 $\phi(x-j)$ 使质量逃逸，调制 $\langle j\rangle^{-s}e^{ijx}\phi(x)$ 排除同阶紧性。有界域上零延拓给出 $H_0^1(\Omega)\hookrightarrow\hookrightarrow L^2(\Omega)$，反证得 $\|u\|_2\le C_\Omega\|\nabla u\|_2$。
+ \item \textbf{证明主线}：$\chi$ 在 $K$ 邻域为 $1$，故 $\chi f_j=f_j$。Peetre 权不等式与 Young 不等式保证乘以光滑紧支的 $\chi$ 在 $H^s$ 上有界。取 $h_j=\chi g_j$ 逼近 $f_j$，其中 $g_j$ 是满足下列估计的速降函数，$\|g_j-f_j\|_{H^s}\le2^{-j}$。再取光滑紧支 $\psi$ 在 $\supp\chi$ 邻域为 $1$。由 $h_j=\psi h_j$ 的频域卷积，$\widehat h_j$ 在每个闭球一致有界、等度连续。对角线法抽出在各球上一致收敛的同一子列。对任何 $t<s$，球外部分对 $H^t$ 距离平方的贡献由 $4(\sup_j\|h_j\|_{H^s})^2(1+R^2)^{t-s}$ 控制。
+ \item \textbf{反例与应用}：取非零 $\phi\in C_c^\infty(\R)$，平移 $\phi(x-j)$ 使质量逃逸，调制 $\langle j\rangle^{-s}e^{ijx}\phi(x)$ 排除同阶紧性。有界域上零延拓给出 $H_0^1(\Omega)\hookrightarrow\hookrightarrow L^2(\Omega)$，反证得 $\|u\|_2\le C_\Omega\|\nabla u\|_2$。
 \end{itemize}
 
+\ifreviewonly\else\Needspace{26\baselineskip}\fi
 \ReviewSection{超平面上的迹、有界右逆与频率限制对照}
 \begin{courserecap}[超平面迹定理与满射性]
 设 $n\ge 2$，$s>1/2$。限制算子 $(\tau f)(x')=f(x',0)$ 唯一连续延拓为满射 $\tau:H^s(\R^n)\to H^{s-1/2}(\R^{n-1})$，且存在有界线性右逆 $E:H^{s-1/2}(\R^{n-1})\to H^s(\R^n)$ 使 $\tau E=\mathrm{Id}$。
 \end{courserecap}
 \begin{itemize}
- \item \textbf{切片公式与半阶损失}：写 $\xi=(\xi',\xi_n)$、$A=\langle\xi'\rangle$。测试函数配对与 Fubini 给出 $\widehat{\tau f}(\xi')=(2\pi)^{-1/2}\int_{\R}\widehat{f}(\xi',\xi_n)\,d\xi_n$。法向加权 Cauchy--Schwarz 配合伸缩 $\xi_n=Ar$ 得 $\int_{\R}(A^2+\xi_n^2)^{-s}\,d\xi_n=J_s A^{1-2s}$（$s>1/2$ 时 $J_s<\infty$），故 $\|\tau f\|_{H^{s-1/2}}^2\le\frac{J_s}{2\pi}\|f\|_{H^s}^2$；余维 $k$ 平面同理需 $s>k/2$ 并损失 $k/2$ 阶。
+ \item \textbf{切片公式与半阶损失}：写 $\xi=(\xi',\xi_n)$、$A=\langle\xi'\rangle$。沿法向积分得到切片公式 $\widehat{\tau f}(\xi')=(2\pi)^{-1/2}\int_{\R}\widehat{f}(\xi',\xi_n)\,d\xi_n$。法向加权 Cauchy--Schwarz 配合伸缩 $\xi_n=Ar$ 得 $\int_{\R}(A^2+\xi_n^2)^{-s}\,d\xi_n=J_s A^{1-2s}$（$s>1/2$ 时 $J_s<\infty$），故 $\|\tau f\|_{H^{s-1/2}}^2\le\frac{J_s}{2\pi}\|f\|_{H^s}^2$；余维 $k$ 平面同理需 $s>k/2$ 并损失 $k/2$ 阶。
  \item \textbf{右逆与临界反例}：取 $\widehat{Ev}(\xi',\xi_n)=\frac{\sqrt{2\pi}}{J_s}\widehat{v}(\xi')A^{2s-1}(A^2+\xi_n^2)^{-s}$，满足 $\tau E=\mathrm{Id}$ 且 $\|Ev\|_{H^s}^2=\frac{2\pi}{J_s}\|v\|_{H^{s-1/2}}^2$（$s=1$ 时为阻尼泊松延拓 $e^{-\langle\xi'\rangle|x_n|}$）。临界时取 $f_R(x)=\psi(x')v_R(x_n)$，$0\ne\psi\in C_c^\infty$，$\widehat v_R(r)=\ind_{[1,R]}(r)/(r\sqrt{\log R})$。其 $H^{1/2}$ 范数有界，迹的 $L^2$ 范数却随 $\sqrt{\log R}$ 发散。
- \item \textbf{Fourier 限制对照}：$\|\widehat{f}|_S\|_{L^q}\le C\|f\|_{L^p}$ 受曲面几何制约（平面片在 $p>1$ 时由 $R^{-1}h(x_n/R)$ 缩放否定）；球面猜想范围 $1\le p<2n/(n+1)$、$q\le(n-1)p'/(n+1)$ 蕴含三维 Kakeya 满维结论。
+ \item \textbf{Fourier 限制对照}：$\|\widehat{f}|_S\|_{L^q}\le C\|f\|_{L^p}$ 受曲面几何制约（平面片在 $p>1$ 时由 $R^{-1}h(x_n/R)$ 缩放否定）；球面猜想范围 $1\le p<2n/(n+1)$、$1\le q\le(n-1)p'/(n+1)$ 蕴含三维 Kakeya 满维结论。
 \end{itemize}
 
 \ReviewSection{半轴延拓：接缝处的跳跃、尖角与高阶反射}

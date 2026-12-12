@@ -1,8 +1,8 @@
-\chapter{循轨道计数明群构\quad 借共轭西罗定素阶}
+\chapter{循群作用巧数共轭类\quad 借不动点寻西罗子群}
 \ifreviewonly\else
 
 \begin{coursemotivation}
-却说上回已由对称变换立起群公理、陪集计数与四条同构定理。然面对一个抽象有限群，仅凭乘法表尚难洞悉其内部子群之分布与素数幂阶骨架。本回先请“群作用”登场：让群作用于自身、陪集与子群之上，以轨道--稳定子公式一气推导类方程、Burnside 计数与 Sylow 三大定理，为后文拆解群与重建群备齐锐利探针。
+上回用陪集把群分成等大的块，证明了子群的阶一定整除群阶。反过来，给定群阶的一个因子，能找到这个阶的子群吗？对任意因子，答案可能是否定的；但对素数幂，Sylow 定理给出了肯定的回答。本回的办法是让群去置换一些合适的对象。群作用在自身、陪集或子群上，轨道大小都能用同一个指数公式算出。
 \end{coursemotivation}
 
 \section{群作用、轨道--稳定子定理与 Cayley 嵌入}
@@ -10,14 +10,18 @@
 \coursetopic{群作用与 Cayley 定理}
 
 \begin{coursemotivation}
-群论有一条贯穿全书的哲学：群的概念本就脱胎于具体对象上的变换作用（对称作用于多边形，置换作用于有限集，矩阵作用于线性空间）。当集合本身还携带额外结构时，保持该结构的群作用便自然把群映入更精致的自同构群——作用在群上映入 $\Aut(N)$ 将在下回引出半直积，作用在向量空间上映入 $\GL(V)$ 则通向第四回的线性表示。
+正多边形的对称置换顶点，矩阵变换向量。这两种情形有一条共同的规律：先后做两次变换，等于让相应的群元素按相同次序复合后再作用。若每次变换还保持集合上的额外结构，作用就有更丰富的含义。例如，保持群 $N$ 的乘法会给出到自同构群 $\Aut(N)$ 的同态，通向下回的半直积；保持向量空间 $V$ 的线性结构会给出到 $\GL(V)$ 的同态，通向第四回的线性表示。
 \end{coursemotivation}
 
 \begin{courseconcept}[左作用、右作用与作用同态]
-群 $G$ 在集合 $X$ 上的\textbf{左作用}是映射 $G\times X\to X,\ (g,x)\mapsto g\cdot x$，满足 $e\cdot x=x$ 与 $g\cdot(h\cdot x)=(gh)\cdot x$。此处 $G\times X$ 只把一个群元素和一个集合元素排成有序对；$X$ 本身无需定义乘法。这个作用与群同态 $\phi:G\to\Sym(X)$（$\phi_g(x)=g\cdot x$；因 $\phi_g\circ\phi_{g^{-1}}=\phi_e=\id_X$，每个 $\phi_g$ 确为双射且 $\phi_g^{-1}=\phi_{g^{-1}}$，又由 $\phi_g(\phi_h(x))=g\cdot(h\cdot x)=(gh)\cdot x=\phi_{gh}(x)$ 验得保乘法）完全等价。\textbf{右作用} $X\times G\to X$ 则满足 $x\cdot e=x$ 与 $(x\cdot g)\cdot h=x\cdot(gh)$。
+群 $G$ 在集合 $X$ 上的\textbf{左作用}是映射 $G\times X\to X,\ (g,x)\mapsto g\cdot x$，满足 $e\cdot x=x$ 与 $g\cdot(h\cdot x)=(gh)\cdot x$。带有左作用的集合称为 $G$-集。$G\times X$ 只把一个群元素和一个集合元素排成有序对，$X$ 本身无需定义乘法。
+
+记 $\phi_g(x)=g\cdot x$。两条公理写成映射的形式就是 $\phi_e=\id_X$ 和 $\phi_g\circ\phi_h=\phi_{gh}$。取 $h=g^{-1}$ 并交换两者次序，便知 $\phi_g$ 是双射，逆为 $\phi_{g^{-1}}$。所以 $g\mapsto\phi_g$ 给出同态 $\phi:G\to\Sym(X)$；反过来，每个这样的同态都定义一个左作用。
+
+\textbf{右作用} $X\times G\to X$ 满足 $x\cdot e=x$ 与 $(x\cdot g)\cdot h=x\cdot(gh)$。若已给出左作用，令 $x\cdot g=\phi_{g^{-1}}(x)$ 即得右作用，因 $\phi_{h^{-1}}\circ\phi_{g^{-1}}=\phi_{(gh)^{-1}}$。这就解释了下表中逆元的位置。
 \end{courseconcept}
 
-同一集合 $G$ 本身就可承载三种截然不同的作用（因此说“$G$ 作用于自身”时必须指明哪一种）：
+下面列出 $G$ 在自身上的三种常用作用。
 \begin{center}
 \small\renewcommand{\arraystretch}{1.12}
 \begin{tabular}{@{}lll@{}}
@@ -30,13 +34,17 @@
 \bottomrule
 \end{tabular}
 \end{center}
-其中右共轭满足 $(x\cdot g)\cdot h = h^{-1}(g^{-1}xg)h = (gh)^{-1}x(gh) = x\cdot(gh)$（记号 $\Ad$ 源于李群在李代数上的伴随作用）。共轭不仅置换集合，更满足 $g(xy)g^{-1}=(gxg^{-1})(gyg^{-1})$，故每个 $\Ad_g$ 属于\textbf{自同构群} $\Aut(G)\le\Sym(G)$。若 $\ker\phi=1$（唯有单位元固定所有点，直观上意味着可从集合上的操作反推出唯一的群元素），称作用\textbf{忠实}（faithful）；若 $\phi$ 恒为恒等映射，称\textbf{平凡作用}。
+其中右共轭满足 $(x\cdot g)\cdot h = h^{-1}(g^{-1}xg)h = (gh)^{-1}x(gh) = x\cdot(gh)$（记号 $\Ad$ 源于李群在李代数上的伴随作用）。共轭不仅置换集合，更满足 $g(xy)g^{-1}=(gxg^{-1})(gyg^{-1})$，故每个 $\Ad_g$ 属于\textbf{自同构群} $\Aut(G)\le\Sym(G)$。若 $\ker\phi=1$（唯有单位元固定所有点，直观上意味着可从集合上的操作反推出唯一的群元素），称作用\textbf{忠实}（faithful）；若每个 $\phi_g$ 都是 $\id_X$，称\textbf{平凡作用}。
 
-左平移作用 $L:G\to\Sym(G)$ 天然忠实（甚至非单位元连一点都不固定：$gx=x\Rightarrow g=e$），由第一同构定理立得 \textbf{Cayley 定理（1854）}：任意群 $G$ 都同构于 $\Sym(G)$ 的子群，特别地 $|G|=n$ 时总能忠实嵌入 $S_n$。这条定理的证明只有短短几行，历史分量却重如千钧：Galois 时代的人们只把“群”看作置换子群，而 Cayley 于 1854 年首次提出抽象群公理，正是借着这条定理向数学界担保——抽象公理并未凭空造出怪胎，每个有限抽象群归根结底仍是某个置换群！（不过 $2n$ 个点往往过于冗余，例如 $D_{2n}$ 早就忠实嵌入了小得多的 $S_n$。）
+左平移作用 $L:G\to\Sym(G)$ 满足 $L_g(e)=g$，从单位元的像就能读出 $g$，故这个作用忠实。事实上，$gx=x$ 已经蕴含 $g=e$。由此得到 \textbf{Cayley 定理}：任意群 $G$ 都同构于 $\Sym(G)$ 的子群，特别地 $|G|=n$ 时有 $G\hookrightarrow S_n$。
 
-进一步地，将左乘作用施于左陪集集合 $G/H$（$g\cdot aH=(ga)H$），或将已有作用限制到任一子群，同样构成 $G$-集；若每个操作还保持群乘法，便给出下回半直积所需的同态 $H\to\Aut(N)$。
+从 Galois 研究方程根的置换群到 Cayley 在 1854 年讨论抽象群，这个结论说明了两种观点的联系。即使群只由抽象公理给出，仍能找到一个集合，把群乘法具体实现为置换复合。这个集合有时还能缩小。例如 $D_{2n}$（$n\ge 3$）有 $2n$ 个元素，而它对 $n$ 个顶点的作用已经忠实。
 
-\begin{coursemotivation}线性空间之间研究线性映射，群之间研究群同态。一旦在集合上附着了群作用的结构，就自然要问哪些映射保持这种结构——接下来我们要把任意一条轨道认作某个左陪集集合 $G/G_x$，单有集合双射不够，还必须确认它与群作用完全相容，这正是 $G$-等变映射的由来。\end{coursemotivation}
+若 $H\le G$，左乘 $g\cdot(aH)=(ga)H$ 使左陪集集合 $G/H$ 成为 $G$-集。另一个常用操作是限制作用群。给定 $G$-集 $X$，只让 $H$ 中的元素作用，就得到一个 $H$-集。这个操作不改变集合，却可能改变它的轨道分解。
+
+\begin{coursemotivation}
+线性映射保持线性运算，群同态保持群乘法。对两个 $G$-集，相应的问题是，先作用再映射与先映射再作用，能否得到同一点？这个条件使我们可以用陪集集合来描述轨道，同时保留群元素在轨道上的全部动作。
+\end{coursemotivation}
 
 \begin{courseconcept}[$G$-等变映射]
 设 $X,Y$ 均为 $G$-集。映射 $f:X\to Y$ 若满足
@@ -51,13 +59,13 @@
 \[
   G_x = \{g\in G : gx=x\},\qquad Gx = \{gx : g\in G\}.
 \]
-显然 $1\in G_x$；若 $g,h\in G_x$，则 $h^{-1}x=h^{-1}(hx)=x$，从而 $(gh^{-1})x=x$，故 $G_x\le G$。作用同态的核满足 $\ker\rho=\bigcap_{x\in X}G_x$，说明即使整体作用忠实，也完全允许非单位元固定某些个别点，只要不存在一个非单位元同时固定所有点即可。
+显然 $1\in G_x$；若 $g,h\in G_x$，则 $h^{-1}x=h^{-1}(hx)=x$，从而 $(gh^{-1})x=x$，故 $G_x\le G$。作用同态的核满足 $\ker\phi=\bigcap_{x\in X}G_x$，说明即使整体作用忠实，也完全允许非单位元固定某些个别点，只要不存在一个非单位元同时固定所有点即可。
 
 轨道关系 $x\sim y\iff \exists\,g\in G,\ y=gx$ 是 $X$ 上的等价关系：自反由 $1\cdot x=x$，对称由 $y=gx\implies x=g^{-1}y$，传递由 $y=gx,z=hy\implies z=(hg)x$。因此全体轨道构成 $X$ 的一个不交划分。当把基点沿轨道移动为 $hx$ 时，稳定子按共轭变化：
 \[
   u\in G_{hx} \iff uhx=hx \iff (h^{-1}uh)x=x \iff h^{-1}uh\in G_x,
 \]
-即 $G_{hx}=hG_xh^{-1}$。若 $X$ 只有一条轨道（即任意两点都可由群作用相连），称作用\textbf{传递}（transitive）。每条轨道本身都是传递 $G$-集；把传递作用限制到子群时，原轨道往往会裂成若干条更小的轨道。
+即 $G_{hx}=hG_xh^{-1}$。若 $X$ 只有一条轨道（即 $X$ 非空且任意两点都可由群作用相连），称作用\textbf{传递}（transitive）。每条轨道本身都是传递 $G$-集；把传递作用限制到子群时，原轨道往往会裂成若干条更小的轨道。
 
 \begin{courseboard}[轨道--稳定子定理]
 对 $G$-集 $X$ 中的任一点 $x$，赋予左陪集集合 $G/G_x$ 以左乘作用，则映射
@@ -72,7 +80,11 @@
 \[
   hx = kx \iff k^{-1}hx = x \iff k^{-1}h\in G_x \iff hG_x = kG_x.
 \]
-因此每一点的纤维恰为一个左陪集，把纤维捏成一点便自然下降为映射 $\Phi:G/G_x\to Gx$；上面一串等价从右向左读说明 $\Phi$ 良定义，从左向右读说明 $\Phi$ 单射，且满射性由原映射满射立得。最后，对任意 $g,h\in G$ 有 $\Phi(g\cdot hG_x)=\Phi((gh)G_x)=(gh)x=g(hx)=g\Phi(hG_x)$，故 $\Phi$ 是 $G$-等变映射。
+每个纤维恰是一个左陪集。于是可以定义
+\[
+       \Phi:G/G_x\longrightarrow Gx,\qquad hG_x\longmapsto hx .
+\]
+把上面的等价关系从右往左读，得到良定义性。从左往右读，得到单射性。又因轨道中的点都形如 $hx$，$\Phi$ 也是满射。最后，对任意 $g,h\in G$ 有 $\Phi(g\cdot hG_x)=\Phi((gh)G_x)=(gh)x=g(hx)=g\Phi(hG_x)$，故 $\Phi$ 是 $G$-等变映射。
 \end{proof}
 
 从每条轨道中各任选一个代表 $x_i$，逐条拼接便得到整个 $G$-集的标准分解：
@@ -95,16 +107,16 @@
   \draw[rounded corners=6pt,fill=CourseResult!4,draw=CourseResult!65,thick] (6.1,-0.2) rectangle (10.8,3.0);
   \node[above,font=\bfseries\small,color=CourseResult] at (8.45,3.05) {集合 $X$ 的轨道分解};
   % Orbit Gx
-  \draw[rounded corners=4pt,fill=CourseResult!11,draw=CourseResult,thick] (6.4,0.6) rectangle (9.0,2.65);
-  \node[font=\footnotesize\bfseries,color=CourseResult] at (7.7,2.42) {轨道 $Gx$};
+  \draw[rounded corners=4pt,fill=CourseResult!11,draw=CourseResult,thick] (6.4,0.6) rectangle (8.8,2.65);
+  \node[font=\footnotesize\bfseries,color=CourseResult] at (7.6,2.42) {轨道 $Gx$};
   \fill[CourseResult] (7.05,1.95) circle (1.7pt) node[right=2pt] {$x$};
   \fill[CourseResult] (7.05,1.40) circle (1.7pt) node[right=2pt] {$hx$};
   \fill[CourseResult] (7.05,0.88) circle (1.7pt) node[right=2pt] {$kx$};
   % Other orbits
-  \draw[rounded corners=3pt,fill=black!4,draw=black!35] (9.3,1.55) rectangle (10.55,2.65);
-  \node[font=\footnotesize,color=black!65] at (9.92,2.1) {轨道 $Gy$};
-  \draw[rounded corners=3pt,fill=black!4,draw=black!35] (9.3,0.6) rectangle (10.55,1.35);
-  \node[font=\footnotesize,color=black!65] at (9.92,0.98) {轨道 $Gz$};
+  \draw[rounded corners=3pt,fill=black!4,draw=black!35] (9.0,1.55) rectangle (10.55,2.65);
+  \node[font=\footnotesize,color=black!65] at (9.775,2.1) {轨道 $Gy$};
+  \draw[rounded corners=3pt,fill=black!4,draw=black!35] (9.0,0.6) rectangle (10.55,1.35);
+  \node[font=\footnotesize,color=black!65] at (9.775,0.98) {轨道 $Gz$};
   \node[font=\footnotesize,color=black!55] at (8.45,0.2) {$X = \coprod_i Gx_i \cong \coprod_i G/G_{x_i}$};
 
   % Bijection arrows
@@ -139,12 +151,12 @@
 \]
 中心化子要求逐点固定 $H$，正规化子只要求整体保持 $H$，故总有 $C_G(H)\le N_G(H)$。对中间子群 $H\le K\le G$，$H\trianglelefteq K\iff K\le N_G(H)$，所以 $N_G(H)$ 是使 $H$ 成为正规子群的最大中间子群。
 
-对有限群 $G$ 而言，当手头没有任何现成的外部集合可供作用时，最自然的想法便是让 $G$ 通过共轭作用在自身上；各非单点共轭类的大小直接衡量了群偏离交换性的程度。对共轭作用作轨道计数——本质上是对群元素按共轭类做一次双重计数——便得到\textbf{类方程}（class equation）。把大小为 $1$ 的共轭类（即满足 $C_G(x)=G$ 的中心元）合并在一起，其余非单点共轭类各取代表 $x_j$，就有
+对有限群 $G$，按共轭类给元素分组。一个元素 $x$ 自成一类，当且仅当 $C_G(x)=G$，也就是 $x\in Z(G)$。把这些单点类合并计数，再从其余每个共轭类中各取一个代表 $x_j$，由轨道--稳定子定理得到\textbf{类方程}（class equation）
 \[
   |G| = \sum_{\text{全部共轭类}} |\operatorname{Cl}_G(x)|
       = |Z(G)| + \sum_{x_j\,\text{代表非单点类}} [G:C_G(x_j)].
 \]
-作为立竿见影的推论，考虑\textbf{有限 $p$-群}，即阶为 $p^a$（$p$ 为素数，$a\ge 0$）的有限群（注意 $a=0$ 时平凡群对每个素数都满足定义）。当 $a\ge 1$ 时，每个非单点共轭类的大小 $[G:C_G(x_j)]$ 都是大于 $1$ 的 $p$ 幂，因而是 $p$ 的倍数。将类方程模 $p$ 即得 $|Z(G)|\equiv |G|\equiv 0\pmod p$。由于 $1\in Z(G)$，中心绝不平凡，至少有 $p$ 个元素。
+考虑\textbf{有限 $p$-群}，即阶为 $p^a$（$p$ 为素数，$a\ge 0$）的有限群（注意 $a=0$ 时平凡群对每个素数都满足定义）。当 $a\ge 1$ 时，每个非单点共轭类的大小 $[G:C_G(x_j)]$ 都是大于 $1$ 的 $p$ 幂，因而是 $p$ 的倍数。将类方程模 $p$ 即得 $|Z(G)|\equiv |G|\equiv 0\pmod p$。由于 $1\in Z(G)$，中心绝不平凡，至少有 $p$ 个元素。
 
 \paragraph{从循环型读出 $S_5$ 的类方程。} $5$ 共有 $7$ 种整数分拆，对应 $S_5$ 的 $7$ 个共轭类。以换位 $(12)$ 为例：若 $\sigma$ 与 $(12)$ 交换，则 $\sigma$ 必须将 $\{1,2\}$ 映回自身，同时在其余三个字母 $\{3,4,5\}$ 上任意置换，故 $C_{S_5}((12))\cong C_2\times S_3$，阶为 $12$，共轭类大小为 $120/12=10$。
 
@@ -166,7 +178,7 @@
 \end{supplement}
 
 \coursetopic{内自同构、外自同构与 \texorpdfstring{$S_6$}{S6} 的奇异自同构}
-共轭同态 $\Ad:G\to\Aut(G)$ 的像称为\textbf{内自同构群} $\Inn(G)$，由第一同构定理得 $\Inn(G)\cong G/Z(G)$。它们是群内部直接“看得见、摸得着”的自同构。要验证两个复合算子相等，只需在任意测试元素 $x\in G$ 上求值比较：对任意 $\alpha\in\Aut(G)$ 与 $g,x\in G$，
+共轭同态 $\Ad:G\to\Aut(G)$ 的像称为\textbf{内自同构群} $\Inn(G)$，由第一同构定理得 $\Inn(G)\cong G/Z(G)$。要比较任意自同构与这些共轭变换，先算它们怎样复合。对任意 $\alpha\in\Aut(G)$ 与 $g,x\in G$，
 \[
   (\alpha c_g\alpha^{-1})(x) = \alpha\bigl(g\alpha^{-1}(x)g^{-1}\bigr)
   = \alpha(g)x\alpha(g)^{-1} = c_{\alpha(g)}(x),
@@ -181,7 +193,7 @@
 在 $G=\GL_n(\Q)$（$n\ge2$）中，令 $\tau(A)=(A^{-1})^{\mathsf T}$。取逆和转置各颠倒一次乘法次序，所以 $\tau(AB)=\tau(A)\tau(B)$。又因 $\tau^2=\id$，它是自同构。怎样判断它能否由某个矩阵的共轭给出？每个内自同构都逐点固定中心，而 $\tau(2I_n)=\tfrac12 I_n\ne 2I_n$。只检验这一个中心元，就能断定 $\tau$ 是外自同构。
 \end{supplement}
 
-一个令人惊叹的事实是：对所有 $n\ge 3$ 且 $n\ne 6$，$\Aut(S_n)=\Inn(S_n)\cong S_n$；唯独在 $n=6$ 这一个数字上，对称群居然藏着真正的外自同构！要亲手构造这个著名的例外，只需在 $S_6$ 中找到一个指数为 $6$、却在原本 $6$ 个字母上\emph{传递}的子群（对比常规的点稳定子 $S_5$，后者固定一个字母而不传递）。
+对 $n\ge 3$ 且 $n\ne 6$，有 $\Aut(S_n)=\Inn(S_n)\cong S_n$。为什么 $S_6$ 会有外自同构？在通常的六点作用中，点稳定子都同构于 $S_5$，每个都固定一个字母。若找到一个指数也为 $6$、在原来六点上却\emph{传递}的子群 $H$，它在六个陪集上的新作用中就会固定一点。只要这个新作用忠实，就得到了一个改变子群传递性的自同构，而共轭重命名做不到这一点。
 
 为此取射影直线 $X=\mathbb P^1(\F_5)=\F_5\cup\{\infty\}$（即 $\F_5^2$ 中全体一维子空间的集合），共有 $(5^2-1)/(5-1)=6$ 个点。在齐次坐标下把 $x\in\F_5$ 记作 $[x:1]$，$\infty$ 记作 $[1:0]$。一般线性群 $\GL_2(\F_5)$ 经左乘作用在 $X$ 上，写成仿射坐标即分式线性变换
 \[
@@ -191,9 +203,11 @@
 \[
   |H| = \frac{(5^2-1)(5^2-5)}{5-1} = 120,\qquad [S_6:H] = \frac{720}{120} = 6
 \]
-（从射影几何看，$\PGL_2(\F_5)$ 在 $X$ 上严格 $3$-传递——将任意有序三异点映到给定有序三异点的变换唯一——恰好也解释了为何 $|H|=6\cdot 5\cdot 4=120$）。
+这里分子依次计算第一列非零、第二列不在第一列张成的直线上的选法，分母是非零数量阵的个数。若一个变换固定三条相异直线，从前两条各取一个非零向量作基，矩阵成为对角阵。第三条直线的方向向量在这组基下两个分量都非零，迫使两个对角元相等。故 $H$ 中每个非单位元至多固定两个点。有序三异点的稳定子因此平凡，轨道大小为 $120=6\cdot5\cdot4$，恰好穷尽所有有序三异点。这称为严格 $3$-传递，即从一个有序三异点到另一个的变换存在且唯一。
 
-在检验左乘作用之前，先记录一条关于对称群的简明事实：对一切 $n\ge 3$ 皆有 $Z(S_n)=1$（设 $\sigma\in Z(S_n)$，对任意相异三字母 $a,b,c$，由 $\sigma(ab)\sigma^{-1}=(\sigma(a)\,\sigma(b))=(ab)$ 得 $\sigma(\{a,b\})=\{a,b\}$；同理 $\sigma(\{a,c\})=\{a,c\}$，取交即 $\sigma(a)=a$，这也顺带证得 $\Ad:S_n\hookrightarrow\Aut(S_n)$ 单射）。由此立得：当 $n\ge 5$ 时，$S_n$ 的全部正规子群仅有 $1,A_n,S_n$——对任意 $N\trianglelefteq S_n$，若 $N\cap A_n\ne 1$，由 $A_n$ 单性得 $A_n\le N$，因 $[S_n:A_n]=2$ 只能 $N=A_n$ 或 $S_n$；若 $N\cap A_n=1$，则符号同态限制在 $N$ 上单射，得 $|N|\le 2$，而 $2$ 阶正规子群必落入中心 $Z(S_n)=1$，故 $N=1$。
+在检验左乘作用之前，先记录一条关于对称群的简明事实：对一切 $n\ge 3$ 皆有 $Z(S_n)=1$（设 $\sigma\in Z(S_n)$，对任意相异三字母 $a,b,c$，由 $\sigma(ab)\sigma^{-1}=(\sigma(a)\,\sigma(b))=(ab)$ 得 $\sigma(\{a,b\})=\{a,b\}$；同理 $\sigma(\{a,c\})=\{a,c\}$，取交即 $\sigma(a)=a$，这也顺带证得 $\Ad:S_n\hookrightarrow\Aut(S_n)$ 单射）。
+
+再记一条会在第三回 §3.1 完成证明的结论。记 $A_n$ 为偶置换组成的交错群，即符号同态 $\sgn:S_n\to\{\pm1\}$ 的核，该同态把每个换位送到 $-1$。结合 $A_n$ 在 $n\ge5$ 时的单性可知，当 $n\ge 5$ 时，$S_n$ 的全部正规子群仅有 $1,A_n,S_n$——对任意 $N\trianglelefteq S_n$，若 $N\cap A_n\ne 1$，由 $A_n$ 单性得 $A_n\le N$，因 $[S_n:A_n]=2$ 只能 $N=A_n$ 或 $S_n$；若 $N\cap A_n=1$，则符号同态限制在 $N$ 上单射，得 $|N|\le 2$，而 $2$ 阶正规子群必落入中心 $Z(S_n)=1$，故 $N=1$。
 
 现在令 $Y=S_6/H$ 为 $6$ 元陪集集合。选定双射 $Y\to X$ 后，才把左乘作用写成从 $\Sym(X)$ 到自身的同态 $\psi:S_6\to S_6$。改换这个双射只会把 $\psi$ 的每个输出同时作一次共轭，故其在 $\Out(S_6)$ 中的类与编号无关。记 $K=\ker\psi$。
 \begin{enumerate}
@@ -204,25 +218,40 @@
   \]
   内自同构保持循环型，所以 $\psi\notin\Inn(S_6)$ 一目了然。
 \end{enumerate}
-由于 $\psi$ 把 $H$ 同构地映到一点的稳定子，这也直接给出 $\PGL_2(\F_5)\cong S_5$。另外有 $\PSL_2(\F_5)\cong A_5$。
+由于 $\psi$ 把 $H$ 同构地映到一点的稳定子，这也直接给出 $\PGL_2(\F_5)\cong S_5$。
+\begin{supplement}[怎样在这个同构下找到交错群？]
+把矩阵乘以非零标量 $\lambda$，行列式乘上 $\lambda^2$。因此行列式模去平方给出满同态
+\[
+ \PGL_2(\F_5)\longrightarrow\F_5^\times/(\F_5^\times)^2,\qquad [A]\longmapsto[\det A].
+\]
+满射性由对角矩阵得到。行列式为平方时恰可用标量把它调成 $1$，核正是 $\PSL_2(\F_5)$。右边有两个元素，所以核对应 $S_5$ 的指数二子群。由于换位共轭且生成 $S_5$，到 $C_2$ 的满同态必将每个换位送到非单位元，只能是符号同态。故 $\PSL_2(\F_5)\cong A_5$。
+\end{supplement}
+
+\begin{supplement}[不借交错群单性检验作用的核]
+这里还能直接证明 $K=1$。若 $1\ne k\in K$，因 $Z(S_6)=1$ 且换位生成 $S_6$，可取一个与 $k$ 不交换的换位 $t$。由 $K\trianglelefteq S_6$，
+\[
+  ktk^{-1}t^{-1}=k(tk^{-1}t^{-1})\in K.
+\]
+这是两个不同换位的乘积。若共用一个字母，便得到一个 $3$-循环；若互不相交，可重命名为 $(12)(34)$。由正规性，$K$ 还含 $(12)(35)$，二者相乘仍得到一个 $3$-循环。可是 $3$-循环在六点中固定三点，而 $K\le H$ 的非单位元至多固定两点，矛盾。
+\end{supplement}
 
 \begin{supplement}[为何外自同构恰有一个非平凡陪集？]
 在 $S_6$ 中，二阶元分解为 $k$ 个两两不交的换位，$k=1,2,3$；由中心化子公式，这三个共轭类的大小分别为 $15,45,15$。自同构保持元素的阶和共轭类大小，因此只能固定或交换两个大小为 $15$ 的类。上面构造的 $\psi$ 恰好交换它们。
 
 若自同构 $\alpha$ 保持换位类，将 $(ij)$ 看成完全图中连接 $i,j$ 的边。两个不同的换位不交换恰好表示两条边有公共端点。任意五条两两相交的边必有公共端点：若其中两条为 $ij,ik$，避开 $i$ 且与两者相交的边只能是 $jk$，而第四条边已无法和三角形的三边都相交。因此 $\alpha$ 置换六个集合 $T_i=\{(ij):j\ne i\}$，设 $\alpha(T_i)=T_{\sigma(i)}$。由 $T_i\cap T_j=\{(ij)\}$ 得 $\alpha((ij))=(\sigma(i)\,\sigma(j))$。换位生成 $S_6$，故 $\alpha=c_\sigma$。这就证明 $\Out(S_6)\cong C_2$。
 
-再取 $u=(12345)$。所有 $5$ 阶元均为五循环且互相共轭，故将 $\psi$ 与适当内自同构复合，可得固定 $u$ 的外自同构 $\beta$。由 $\Out(S_6)\cong C_2$ 知 $\beta^2=c_h$，而 $c_h(u)=u$ 迫使 $h\in C_{S_6}(u)=\langle u\rangle$。于是 $\beta^{10}=c_{h^5}=1$。奇次幂 $\beta^5$ 仍在非平凡外陪集中，且平方为 $1$，因此给出了所需的截面，得到 $\Aut(S_6)\cong\Inn(S_6)\rtimes C_2$。
+再取 $u=(12345)$。所有 $5$ 阶元均为五循环且互相共轭，故将 $\psi$ 与适当内自同构复合，可得固定 $u$ 的外自同构 $\beta$。由 $\Out(S_6)\cong C_2$ 知 $\beta^2=c_h$，而 $c_h(u)=u$ 迫使 $h\in C_{S_6}(u)=\langle u\rangle$。于是 $\beta^{10}=c_{h^5}=1$。奇次幂 $\beta^5$ 仍在非平凡外陪集中，且平方为 $1$，因此把 $C_2$ 的生成元映为 $\beta^5$ 就给出商映射的同态右逆（截面）。用第三回 §3.3 的半直积记号，这说明 $\Aut(S_6)\cong\Inn(S_6)\rtimes C_2$。
 \end{supplement}
 
 \coursetopic{特征子群与正规子群的传递性差异}
 回顾第一回，正规子群无非是在\emph{内自同构} $\Inn(G)$ 下保持不变的子群；如果把不变性收紧到\emph{全体自同构} $\Aut(G)$，就得到更强也更稳固的子群概念。称子群 $K\le G$ \textbf{特征于}（characteristic in）$G$，记作 $K\operatorname{char} G$，是指对\emph{所有}自同构 $\alpha\in\Aut(G)$ 均有 $\alpha(K)=K$。显然特征蕴含正规（取 $\alpha\in\Inn(G)$）。若 $K$ 是 $G$ 中唯一的某阶子群，则必特征于 $G$（因自同构保持子群的阶）；例如在循环群 $C_n$ 中，对任意 $d\mid n$，唯一的 $n/d$ 阶子群特征于 $C_n$。
 
-特征性的关键价值在于弥补正规性不传递的缺陷：
+例如在 $D_8$ 中，$\langle s\rangle\trianglelefteq\langle r^2,s\rangle\trianglelefteq D_8$，但 $rsr^{-1}=r^2s\notin\langle s\rangle$。正规性不能逐层传递。若把第一步加强为特征性，就能得到下列两条结论。
 \begin{itemize}
   \item 若 $K\operatorname{char} H$ 且 $H\operatorname{char} G$，则 $K\operatorname{char} G$（任意 $\alpha\in\Aut(G)$ 限制到 $H$ 上都是 $H$ 的自同构，故保持 $K$）。
   \item 若 $K\operatorname{char} H$ 且 $H\trianglelefteq G$，则 $K\trianglelefteq G$（对每个 $g\in G$，共轭 $c_g|_H\in\Aut(H)$，故 $gKg^{-1}=K$）。
 \end{itemize}
-反之，正规子群未必特征：在 $D_8=\langle r,s:r^4=s^2=1,\ srs=r^{-1}\rangle$ 中，指数为 $2$ 的子群 $\langle r^2,s\rangle$ 正规于 $D_8$，但自同构 $r\mapsto r,\ s\mapsto rs$ 将它映到 $\langle r^2,rs\rangle$。还要注意一个反向陷阱：若 $K\trianglelefteq G$ 且 $K\le H\le G$，自然有 $K\trianglelefteq H$；但若 $K\operatorname{char} G$ 且 $K\le H\le G$，却\emph{未必}有 $K\operatorname{char} H$。例如取 $K=Z(D_8)=\langle r^2\rangle$、$H=\langle r^2,s\rangle\cong C_2\times C_2$：$K$ 特征于 $D_8$，而 $H$ 自身有交换 $r^2$ 与 $s$ 的自同构，不保持 $K$——症结在于 $H$ 的这个自同构无法延拓成 $D_8$ 的自同构。
+正规子群未必特征。在 $D_8=\langle r,s:r^4=s^2=1,\ srs=r^{-1}\rangle$ 中，指数为 $2$ 的子群 $\langle r^2,s\rangle$ 正规于 $D_8$，但自同构 $r\mapsto r,\ s\mapsto rs$ 将它映到 $\langle r^2,rs\rangle$。特征性也未必能从大群限制到中间子群。若 $K\trianglelefteq G$ 且 $K\le H\le G$，自然有 $K\trianglelefteq H$；但若 $K\operatorname{char} G$ 且 $K\le H\le G$，却\emph{未必}有 $K\operatorname{char} H$。例如取 $K=Z(D_8)=\langle r^2\rangle$、$H=\langle r^2,s\rangle\cong C_2\times C_2$：$K$ 特征于 $D_8$，而 $H$ 自身有交换 $r^2$ 与 $s$ 的自同构，不保持 $K$——症结在于 $H$ 的这个自同构无法延拓成 $D_8$ 的自同构。
 
 \begin{supplement}[精选例题：Burnside 轨道计数引理与正方体染色]
 （1）设有限群 $G$ 作用在有限集 $X$ 上，记 $X^g=\{x\in X:gx=x\}$ 为单个元素 $g$ 的不动点集，$X/G$ 为全部轨道组成的集合。证明著名的 \textbf{Burnside 引理}（亦称 Cauchy--Frobenius 公式）：
@@ -242,9 +271,9 @@
     = \sum_{\mathcal O\in X/G}|G| = |G|\cdot|X/G|.
   \]
 \end{itemize}
-两式相等，同除以 $|G|$ 一步证毕！
+两式相等，再除以 $|G|$ 就得到轨道数。
 
-（2）正方体的空间旋转群 $G$ 有 $24$ 个元素（固定底面有 $6$ 种选法，再绕垂轴旋转有 $4$ 种位置，事实上它置换四条体对角线而同构于 $S_4$），作用在全部 $m^6$ 种染色方案组成的集合 $X$ 上。一个染色被旋转 $g$ 固定，当且仅当 $g$ 在六个面上的每个循环内部涂同一颜色，故 $|X^g|=m^{c(g)}$（$c(g)$ 为 $g$ 作用在六个面上的不交循环个数）。逐类清点 $24$ 个旋转：
+（2）正方体的空间旋转群 $G$ 有 $24$ 个元素（先选哪一面朝下有 $6$ 种选法，再选前面有 $4$ 种选法，事实上它置换四条体对角线而同构于 $S_4$），作用在全部 $m^6$ 种染色方案组成的集合 $X$ 上。一个染色被旋转 $g$ 固定，当且仅当 $g$ 在六个面上的每个循环内部涂同一颜色，故 $|X^g|=m^{c(g)}$（$c(g)$ 为 $g$ 作用在六个面上的不交循环个数）。逐类清点 $24$ 个旋转：
 \begin{itemize}
   \item 恒等变换（$1$ 个）：$6$ 个 $1$-循环，贡献 $m^6$；
   \item 过相对面中心的 $\pm 90^\circ$ 旋转（$3$ 条轴 $\times 2=6$ 个）：上下两面不动，侧面成一 $4$-循环，共 $3$ 个循环，贡献 $6m^3$；
@@ -267,10 +296,12 @@
 
 设 $G$ 为有限群，$p$ 为素数，写 $|G|=p^a m$，其中 $a\ge 0$ 且 $p\nmid m$。
 
-\begin{coursemotivation}在有限阿贝尔群的分解里，每个素数的最高次幂各有自己的直因子。到了非交换有限群，别说直积，连半直积都未必能拆（例如非阿贝尔单群 $A_5$）。于是我们自然退而求其次，问一个更弱却直指核心的问题：能不能至少在 $G$ 中找一个子群，把素数幂因子 $p^a$ 整个装进去？若有许多个，它们之间有什么联系、一共又有多少个？回答这三个问题的 Sylow 定理，是有限群论最锋利的手术刀，它的证明本身更堪称群作用计数的艺术品！\end{coursemotivation}
+\begin{coursemotivation}
+按 Lagrange 定理，$G$ 中 $p$-子群的阶至多为 $p^a$。这个上界一定能达到吗？第三回将说明，在有限阿贝尔群中，每个素数对应的最高次幂都给出一个直因子。非交换群未必有这样的分解，例如非阿贝尔单群 $A_5$ 就没有非平凡的直积或半直积分解。Sylow 定理仍能保证 $p^a$ 阶子群存在，还说明这些子群如何彼此联系、个数受到什么限制。
+\end{coursemotivation}
 
 \begin{courseboard}[Sylow 三定理]
-设 $|G|=p^a m$（$p$ 素数，$p\nmid m$）。称 $G$ 的 $p^a$ 阶子群为 \textbf{Sylow $p$-子群}，全体 Sylow $p$-子群记作 $\Syl_p(G)$，其个数记为 $n_p=|\Syl_p(G)|$。则：
+设 $|G|=p^a m$（$p$ 素数，$p\nmid m$）。称 $G$ 的 $p^a$ 阶子群为 \textbf{Sylow $p$-子群}（西罗 $p$-子群），全体 Sylow $p$-子群记作 $\Syl_p(G)$，其个数记为 $n_p=|\Syl_p(G)|$。则：
 \begin{enumerate}
   \item \textbf{存在性：} $\Syl_p(G)\ne\varnothing$。
   \item \textbf{包含与共轭性：} 固定 $P\in\Syl_p(G)$，则对任意 $p$-子群 $Q\le G$，存在 $g\in G$ 使 $Q\le gPg^{-1}$；特别地，所有 Sylow $p$-子群两两共轭。
@@ -278,13 +309,13 @@
 \end{enumerate}
 \end{courseboard}
 
-由此可知，Sylow $p$-子群不仅是阶最大的 $p$-子群，也是按包含关系极大的 $p$-子群——后一说法实质上依赖第二定理，单靠定义并不能排除某个阶小于 $p^a$ 的 $p$-子群碰巧不被更大的 $p$-子群包含。
+由 Lagrange 定理，阶为 $p^a$ 的子群一定是按包含关系极大的 $p$-子群。反方向才需要第二定理。若 $Q$ 是按包含关系极大的 $p$-子群，由 $Q\le gPg^{-1}$ 可知 $Q=gPg^{-1}$，故 $|Q|=p^a$。当 $a=0$ 时，唯一的 Sylow $p$-子群就是平凡群。
 
 \coursetopic{存在性：由中心商或真中心化子做归纳}
 \begin{proof}[第一定理证明]
 对 $|G|$ 作强归纳。当 $a=0$ 时取平凡子群 $\{1\}$ 即可。设 $a\ge 1$。一种降阶方法是商去非平凡正规 $p$-子群，此时商群中的 $p$-子群取原像仍是 $p$-群；另一种是找一个阶仍被 $p^a$ 整除的真子群。中心 $Z(G)$ 的子群都正规，而且类方程恰好将中心与非中心元分开。于是按 $p$ 是否整除 $|Z(G)|$ 分两条路走：
 
-\textbf{情形一：$p\mid |Z(G)|$。} 取一个中心内的 $p$ 阶元，便足以让商群的阶降下来。写 $A=Z(G)$。在 $A^p$ 中，乘积为 $1$ 的元组一共有 $|A|^{p-1}$ 个，前 $p-1$ 项任取即确定末项。循环移位把它们分成长度为 $1$ 或 $p$ 的轨道。固定元组恰为 $(x,\ldots,x)$ 且 $x^p=1$。故这类 $x$ 的个数与 $|A|^{p-1}$ 模 $p$ 同余，是 $p$ 的倍数。既然 $x=1$ 是一个解，就还有非单位解，它的阶恰为 $p$。令 $C=\langle x\rangle$。由于 $C\le Z(G)$，有 $C\trianglelefteq G$；商群 $G/C$ 的阶为 $p^{a-1}m$，按归纳假设含 $p^{a-1}$ 阶子群 $\bar P$。在商映射下取原像 $P$，即有 $|P|=|C||\bar P|=p^a$。从有限阿贝尔群的素数幂分解出发，还可以一次商去 $A$ 的整个 $p$-准素部分：若 $|A|=p^k t$ 且 $p\nmid t$，这部分是 $p^k$ 阶的中心子群，在商中寻找 $p^{a-k}$ 阶子群再取原像即可。
+\textbf{情形一：$p\mid |Z(G)|$。} 取一个中心内的 $p$ 阶元，便足以让商群的阶降下来。写 $A=Z(G)$。在 $A^p$ 中，乘积为 $1$ 的元组一共有 $|A|^{p-1}$ 个，前 $p-1$ 项任取即确定末项。循环移位把它们分成长度为 $1$ 或 $p$ 的轨道。固定元组恰为 $(x,\ldots,x)$ 且 $x^p=1$。故这类 $x$ 的个数与 $|A|^{p-1}$ 模 $p$ 同余，是 $p$ 的倍数。既然 $x=1$ 是一个解，就还有非单位解，它的阶恰为 $p$。令 $C=\langle x\rangle$。由于 $C\le Z(G)$，有 $C\trianglelefteq G$；商群 $G/C$ 的阶为 $p^{a-1}m$，按归纳假设含 $p^{a-1}$ 阶子群 $\bar P$。在商映射下取原像 $P$，即有 $|P|=|C||\bar P|=p^a$。若预先使用第三回 §3.3 的有限阿贝尔群分解，还可以一次商去 $A$ 的整个 $p$-准素部分：若 $|A|=p^k t$ 且 $p\nmid t$，这部分是 $p^k$ 阶的中心子群，在商中寻找 $p^{a-k}$ 阶子群再取原像即可。
 
 \textbf{情形二：$p\nmid |Z(G)|$。} 此时无法靠中心取商消去 $p$ 因子，转而写出类方程寻找一个恰当的真中心化子：
 \[
@@ -297,12 +328,16 @@
 对一切 $0\le i\le a$，$G$ 均存在 $p^i$ 阶子群。事实上只需在某个 Sylow $p$-子群 $P$ 内寻找：当 $i=0$ 取 $\{1\}$；当 $i\ge 1$ 时因 $Z(P)\ne 1$ 且 $Z(P)$ 为有限阿贝尔 $p$-群，可取 $p$ 阶子群 $D\le Z(P)$，则 $D\trianglelefteq P$ 且 $|P/D|=p^{a-1}$，由归纳假设 $P/D$ 有 $p^{i-1}$ 阶子群，其在 $P$ 中的原像恰为 $p^i$ 阶子群。
 \end{supplement}
 
-\coursetopic{包含与共轭：让 \texorpdfstring{$p$}{p}-群作用于与 \texorpdfstring{$p$}{p} 互素的集合}
+\coursetopic{包含与共轭：让 \texorpdfstring{$p$}{p}-群作用在陪集上}
 先记录一条通用的不动点同余式：设有限 $p$-群 $Q$ 作用在有限集 $X$ 上，记不动点集为 $X^Q=\{x\in X:\forall\, q\in Q,\ qx=x\}$。每条非单点轨道的大小均为大于 $1$ 的 $p$ 幂，故按轨道拆分后模 $p$ 即得
 \[
   |X| \equiv |X^Q| \pmod p.
 \]
-特别地，只要 $p\nmid |X|$，必有 $|X^Q|\ge 1$，即存在被\emph{整个} $Q$ 同时固定的点（注意：仅知每个单独元素都有不动点远不足以推出共同不动点）。
+特别地，只要 $p\nmid |X|$，必有 $|X^Q|\ge 1$，即存在被\emph{整个} $Q$ 同时固定的点。
+
+\begin{supplement}[各自有不动点，未必有共同不动点]
+取 $Q=C_2\times C_2$，让它左乘作用在三个二阶子群 $H_i$ 对应的陪集集合的不交并 $X=\coprod_{i=1}^3 Q/H_i$ 上。每个非单位元都属于某个 $H_i$，所以固定点 $H_i$。但每个点的稳定子都只有两个元素，没有点能被整个 $Q$ 固定。这里 $|X|=6$，恰好被 $2$ 整除。
+\end{supplement}
 
 \begin{proof}[第二定理证明]
 固定 $P\in\Syl_p(G)$ 与任意 $p$-子群 $Q\le G$。从目标结论倒推，把共轭包含改写为陪集不动点：
@@ -323,7 +358,7 @@
 \]
 
 \coursetopic{计数约束：在同一集合上切换作用群}
-\begin{coursemotivation}让大群 $G$ 共轭作用在 $X=\Syl_p(G)$ 上，由第二定理整个 $X$ 是一条单一的轨道，这给出 $n_p=[G:N_G(P)]$ 及整除性；接着保持集合 $X$ 不变，改把作用限制到子群 $P$ 上，原本完整的一条大轨道会碎裂成若干小轨道——非单点轨道长度全是 $p$ 的倍数，于是 $n_p\bmod p$ 只取决于 $P$ 的不动点数。\end{coursemotivation}
+\begin{coursemotivation}让大群 $G$ 共轭作用在 $X=\Syl_p(G)$ 上，由第二定理知整个 $X$ 只有一条轨道，这给出 $n_p=[G:N_G(P)]$ 及整除性；接着保持集合 $X$ 不变，改把作用限制到子群 $P$ 上，原来的轨道可能分成若干条较小的轨道——非单点轨道长度全是 $p$ 的倍数，于是 $n_p\bmod p$ 只取决于 $P$ 的不动点数。\end{coursemotivation}
 
 \begin{proof}[第三定理证明]
 首先，$G$ 共轭作用于 $X=\Syl_p(G)$ 是传递的，点 $P$ 的稳定子为 $N_G(P)$，故 $n_p=[G:N_G(P)]$。因 $P\le N_G(P)\le G$，有 $m=[G:P]=[G:N_G(P)][N_G(P):P]=n_p[N_G(P):P]$，从而 $n_p\mid m$。
@@ -333,9 +368,9 @@
 
 \coursetopic{Sylow 定理的四类典型应用}
 
-\paragraph{一、$pq$ 阶群的完全分类。} 设 $p<q$ 为素数，$|G|=pq$。由 $n_q\mid p$ 且 $n_q\equiv 1\pmod q$ 迫使 $n_q=1$。取 Sylow 子群 $Q=\langle x\rangle\cong C_q$ 与 $P=\langle y\rangle\cong C_p$，则 $Q\trianglelefteq G$、$Q\cap P=1$ 且 $QP=G$，故 $G\cong Q\rtimes_\phi P$，其中 $\phi:P\to\Aut(Q)\cong(\Z/q\Z)^\times$（此处用到 $(\Z/q\Z)^\times\cong C_{q-1}$ 为循环群，将于第六回 §6.2 补充中给出初等自洽证明）。写 $\phi(y)(x)=x^u$，其中 $u\in(\Z/q\Z)^\times$ 满足 $u^p=1$，则乘法为
+\paragraph{一、$pq$ 阶群的完全分类。} 设 $p<q$ 为素数，$|G|=pq$。由 $n_q\mid p$ 且 $n_q\equiv 1\pmod q$ 迫使 $n_q=1$。取 Sylow 子群 $Q=\langle x\rangle\cong C_q$ 与 $P=\langle y\rangle\cong C_p$，则 $Q\trianglelefteq G$、$Q\cap P=1$ 且 $|QP|=pq$。所以每个元素都唯一写成 $x^iy^j$，其中 $i$ 模 $q$、$j$ 模 $p$。因 $Q$ 正规，$P$ 对 $Q$ 的共轭给出同态 $\phi:P\to\Aut(Q)$。一个自同构由生成元 $x$ 的像 $x^u$ 唯一确定，复合对应指数相乘，故 $\Aut(Q)\cong(\Z/q\Z)^\times$。下文需要用到 $(\Z/q\Z)^\times\cong C_{q-1}$，其初等证明见第六回 §6.2。反过来，给定 $\phi$ 后，下面的乘法在 $Q\times P$ 上给出一个群，称为半直积 $Q\rtimes_\phi P$（群公理的验证见第三回 §3.3）。写 $\phi(y)(x)=x^u$，其中 $u\in(\Z/q\Z)^\times$ 满足 $u^p=1$。由 $y^jx^ky^{-j}=x^{u^jk}$ 得乘法
 \[
-  (x^i y^j)(x^k y^\ell) = x^{i+u^j k}y^{j+\ell}.
+(x^i y^j)(x^k y^\ell) = x^{i+u^j k}y^{j+\ell}.
 \]
 \begin{itemize}
   \item 若 $p\nmid (q-1)$，则只能 $\phi$ 平凡，故 $G\cong C_q\times C_p\cong C_{pq}$。
@@ -350,10 +385,10 @@
 \end{itemize}
 特别取 $p=2,q=3$，立得 $6$ 阶群恰有 $C_6$ 与 $D_6\cong S_3$ 两类；取 $p=3,q=5$，因 $3\nmid 4$，立得任意 $15$ 阶群必循环。
 
-\paragraph{二、132 阶群不存在单群。} 设 $|G|=132=2^2\cdot 3\cdot 11$。反设 $G$ 为单群，则各 $n_p>1$。由 $n_{11}\mid 12$ 且 $n_{11}\equiv 1\pmod{11}$ 得 $n_{11}=12$；素数阶子群两两交平凡，贡献 $12\times 10=120$ 个 $11$ 阶元。由 $n_3\mid 44$ 且 $n_3\equiv 1\pmod 3$ 得 $n_3\in\{4,22\}$，至少贡献 $4\times 2=8$ 个 $3$ 阶元。至于 Sylow $2$-子群，因 $n_2>1$ 至少存在两个不同的 $4$ 阶子群 $P_1,P_2$；它们的交至多为 $2$ 阶，故 $|P_1\cup P_2|=|P_1|+|P_2|-|P_1\cap P_2|\ge 4+4-2=6$。这些元素的阶仅取 $1,2,4$，与前两批不交，合计至少 $120+8+6=134>132$ 个元素，矛盾。注意：高阶 Sylow 子群不能直接假设交平凡，必须把交的大小纳入下界估计。
+\paragraph{二、132 阶群必有非平凡真正规子群。} 非平凡群若没有非平凡真正规子群，就称为单群。设 $|G|=132=2^2\cdot 3\cdot 11$。反设 $G$ 为单群，则各 $n_p>1$。由 $n_{11}\mid 12$ 且 $n_{11}\equiv 1\pmod{11}$ 得 $n_{11}=12$；素数阶子群两两交平凡，贡献 $12\times 10=120$ 个 $11$ 阶元。由 $n_3\mid 44$ 且 $n_3\equiv 1\pmod 3$ 得 $n_3\in\{4,22\}$，至少贡献 $4\times 2=8$ 个 $3$ 阶元。至于 Sylow $2$-子群，因 $n_2>1$ 至少存在两个不同的 $4$ 阶子群 $P_1,P_2$；它们的交至多为 $2$ 阶，故 $|P_1\cup P_2|=|P_1|+|P_2|-|P_1\cap P_2|\ge 4+4-2=6$。这些元素的阶仅取 $1,2,4$，与前两批不交，合计至少 $120+8+6=134>132$ 个元素，矛盾。注意：高阶 Sylow 子群不能直接假设交平凡，必须把交的大小纳入下界估计。
 
 \begin{supplement}[132 阶群非单的置换作用解法]
-若 $n_3=22$，仅 $3$ 阶元与 $11$ 阶元就有 $44+120=164>132$ 个，立即矛盾。若 $n_3=4$，让 $G$ 共轭作用在 $4$ 个 Sylow $3$-子群上，得到非平凡同态 $G\to S_4$；因 $|G|=132>24=|S_4|$，其核是非平凡真正规子群。
+仍反设 $G$ 是单群。由 Sylow 定理，$n_{11}=12$，$n_3\in\{4,22\}$。若 $n_3=22$，仅 $3$ 阶元与 $11$ 阶元就有 $44+120=164>132$ 个，立即矛盾。若 $n_3=4$，让 $G$ 共轭作用在 $4$ 个 Sylow $3$-子群上，得到非平凡同态 $G\to S_4$；因 $|G|=132>24=|S_4|$，其核是非平凡真正规子群。
 \end{supplement}
 
 \paragraph{三、正规子群与商群中的 Sylow 子群。} 设 $|G|=p^a m$（$p\nmid m$），$N\trianglelefteq G$，$\pi:G\to G/N$，且 $P\in\Syl_p(G)$，则
@@ -362,13 +397,19 @@
 \]
 证明只需两边夹逼：写 $|N|=p^b t$（$p\nmid t$）与 $|P\cap N|=p^c$。一方面 $P\cap N\le N$ 迫使 $c\le b$；另一方面 $\pi(P)\cong P/(P\cap N)$ 的阶为 $p^{a-c}$，整除 $|G/N|=p^{a-b}(m/t)$，故 $a-c\le a-b$，即 $c\ge b$。由此 $c=b$，两项同时成立。
 
-\paragraph{四、含正规 $3$ 阶子群的 $105$ 阶群必循环。} 设 $|G|=105=3\cdot 5\cdot 7$ 且 $P_3\trianglelefteq G$。仅靠 Sylow 数筛出 $n_5\in\{1,21\}$、$n_7\in\{1,15\}$ 尚不足以直接封死。利用正规性考察共轭同态 $G\to\Aut(P_3)\cong(\Z/3\Z)^\times\cong C_2$：像的阶同时整除 $105$ 与 $2$，故为平凡同态，即 $P_3\le Z(G)$。因此 $P_3$ 逐点与 $P_5$、$P_7$ 交换，从而 $P_3P_5\le N_G(P_5)$ 且 $|P_3P_5|=15$。由此 $n_5=[G:N_G(P_5)]\mid 7$，结合 $n_5\equiv 1\pmod 5$ 得 $n_5=1$；同理 $P_3P_7\le N_G(P_7)$ 推出 $n_7\mid 5$，得 $n_7=1$。三个 Sylow 子群均正规且阶两两互素，因此两两交平凡、不同因子的元素互换，且 $|P_3P_5|=15$ 与 $|P_7|=7$ 互素保证 $(P_3P_5)\cap P_7=1$，于是
+\paragraph{四、含正规 $3$ 阶子群的 $105$ 阶群必循环。} 设 $|G|=105=3\cdot5\cdot7$，分别取 $P_i\in\Syl_i(G)$（$i=3,5,7$），并设 $P_3\trianglelefteq G$。单看 Sylow 数的整除与同余条件，只能得到 $n_5\in\{1,21\}$、$n_7\in\{1,15\}$。利用正规性考察共轭同态 $G\to\Aut(P_3)\cong(\Z/3\Z)^\times\cong C_2$：像的阶同时整除 $105$ 与 $2$，故为平凡同态，即 $P_3\le Z(G)$。因此 $P_3$ 逐点与 $P_5$、$P_7$ 交换，从而 $P_3P_5\le N_G(P_5)$ 且 $|P_3P_5|=15$。由此 $n_5=[G:N_G(P_5)]\mid 7$，结合 $n_5\equiv 1\pmod 5$ 得 $n_5=1$；同理 $P_3P_7\le N_G(P_7)$ 推出 $n_7\mid 5$，得 $n_7=1$。三个 Sylow 子群均正规且阶两两互素，因此两两交平凡。若 $x,y$ 来自两个不同的因子，$xyx^{-1}y^{-1}$ 由正规性同时落入这两个因子，故 $xy=yx$。又 $|P_3P_5|=15$ 与 $|P_7|=7$ 互素保证 $(P_3P_5)\cap P_7=1$，于是
 \[
   G \cong P_3\times P_5\times P_7 \cong C_3\times C_5\times C_7 \cong C_{105}.
 \]
 
-\begin{supplement}[由中心商直接复核 105 阶群]
+\begin{supplement}[在 $105$ 阶群中，$3$ 阶子群的正规性起什么作用？]
 由上已知 $P_3\le Z(G)$，而 $|G/P_3|=35=5\cdot 7$，因 $5\nmid (7-1)$，按 $pq$ 阶群分类 $G/P_3$ 循环，进而商群 $G/Z(G)$ 也循环。若 $G/Z(G)=\langle aZ(G)\rangle$，则任意两元 $a^iz_1,a^jz_2$ 彼此交换，故 $G$ 为平方自由阶的阿贝尔群，必同构于 $C_{105}$。
+
+如果去掉正规性，结论便不成立。在 $\Z/7\Z$ 上考察所有形如 $x\mapsto ax+b$ 的置换，其中 $a\in\{1,2,4\}$，$b$ 任取。因为 $2^3\equiv1\pmod7$，三个系数对乘法和取逆封闭。这些置换在复合下构成一个 $21$ 阶群 $H$。令 $s(x)=2x$、$t(x)=x+1$，则
+\[
+  tst^{-1}(x)=2x-1.
+\]
+$\langle s\rangle$ 中的置换都固定 $0$，而这个共轭元不固定 $0$，所以 $\langle s\rangle$ 是一个不正规的 $3$ 阶子群。再给每个置换配上一个独立的模 $5$ 剩余类，在两个坐标上分别做复合与加法，就得到了 $105$ 阶群 $H\times C_5$。它仍有不正规的子群 $\langle s\rangle\times\{0\}$，自然不可能循环。
 \end{supplement}
 
 \begin{supplement}[精选例题：一切 $p^2q$ 阶群均有正规 Sylow 子群]
@@ -380,22 +421,22 @@
   \item \textbf{情形二（$p<q$）：} 此时 $n_q\mid p^2$ 且 $n_q\equiv 1\pmod q$。因为 $p<q$，不可能有 $n_q=p$，故 $n_q\in\{1,p^2\}$。若 $n_q=1$ 则已得证；下设 $n_q=p^2$，则 $q\mid (p^2-1)=(p-1)(p+1)$。由 $q>p$ 迫使 $q\mid (p+1)$，但 $p+1\le q$，故只能 $q=p+1$——两相邻整数同为素数，唯一可能即 $p=2,\ q=3,\ |G|=12$。
   \item \textbf{临界情形 $|G|=12$：} 若 $n_3=4$，四个 $3$ 阶子群贡献 $4\times(3-1)=8$ 个 $3$ 阶元，群中其余元素仅剩 $12-8=4$ 个。由于 Sylow $2$-子群恰有 $4$ 个元素，且其元素阶为 $1,2,4$，故这剩下的 $4$ 个元素必然恰好构成唯一的 Sylow $2$-子群，从而 $n_2=1$，Sylow $2$-子群正规（$A_4$ 正是实现此边界的例子：$n_3=4, n_2=1$）。
 \end{enumerate}
-处理 $p^2q$ 阶群时，优先压制大素数的 Sylow 数；当大素数恰好处于整除临界 $q\mid (p+1)$ 时，立刻收束为唯一的 $12$ 阶特例，再由剩余元素计数锁定另一素数的 Sylow 子群。
+这样先考察较大素数的 Sylow 数，只有 $12$ 阶时还需要数一数剩余的元素。
 \end{supplement}
 
 \begin{supplement}[用 Sylow 子群证明十二阶群分类没有遗漏]
-下回将借半直积显式构造五个互不同构的 $12$ 阶群（阿贝尔群 $C_{12},\,C_2\times C_6$ 与非阿贝尔群 $D_{12},\,A_4,\,\Dic_{12}$）；这里先借 Sylow 定理证明：任何 $12$ 阶群的结构都逃不出这五类！
+下回将借半直积显式构造五个互不同构的 $12$ 阶群（阿贝尔群 $C_{12},\,C_2\times C_6$ 与非阿贝尔群 $D_{12},\,A_4,\,\Dic_{12}$）；这里先用 Sylow 定理说明为什么只需考察这几种构造。
 
-任取 $12$ 阶群 $G$，取 $P\in\Syl_2(G)$ 与 $Q\in\Syl_3(G)$。因 $|P|=4$、$|Q|=3$ 互素，故 $P\cap Q=1$ 且 $|PQ|=4\cdot 3=12$，立得 $PQ=G$。由上一题，$P,Q$ 至少有一个正规：
+任取 $12$ 阶群 $G$，取 $P\in\Syl_2(G)$ 与 $Q\in\Syl_3(G)$。因 $|P|=4$、$|Q|=3$ 互素，故 $P\cap Q=1$ 且 $|PQ|=4\cdot 3=12$，立得 $PQ=G$。由上一题，$P,Q$ 至少有一个正规。若 $P$ 没有 $4$ 阶元，则每个非单位元都与自己的逆相等，$ab=(ab)^{-1}=ba$。任取两个不同的非单位元就生成 $P\cong C_2\times C_2$，记这个群为 $V_4$。所以 $P$ 只有 $C_4,V_4$ 两种可能。
 \begin{itemize}
-  \item \textbf{若 $Q\trianglelefteq G$：} 此时 $G\cong C_3\rtimes P$。若 $P\cong C_4$，平凡作用与反号作用分别给出 $C_{12}$ 与 $\Dic_{12}$；若 $P\cong V_4$，平凡作用给出 $C_2\times C_6$，而非平凡同态 $P\to\Aut(C_3)\cong C_2$ 的核恰是 $V_4$ 的一个 $2$ 阶直因子（与 $C_3$ 交换），另一因子对 $C_3$ 取逆，于是 $G\cong C_2\times(C_3\rtimes C_2)\cong C_2\times S_3\cong D_{12}$。（在 $D_{12}$ 内一眼可验最后一个同构：中心元 $r^3$ 生成 $C_2$，$r^2,s$ 生成 $D_6\cong S_3$，二者交平凡且乘积生成全群。）
+  \item \textbf{若 $Q\trianglelefteq G$：} 此时 $G\cong C_3\rtimes P$。若 $P\cong C_4$，平凡作用与反号作用分别给出 $C_{12}$ 与 $\Dic_{12}$；若 $P\cong V_4$，平凡作用给出 $C_2\times C_6$，而非平凡同态 $P\to\Aut(C_3)\cong C_2$ 的核恰是 $V_4$ 的一个 $2$ 阶直因子（与 $C_3$ 交换），另一因子对 $C_3$ 取逆，于是 $G\cong C_2\times(C_3\rtimes C_2)\cong C_2\times S_3\cong D_{12}$。（最后一个同构可在 $D_{12}$ 内直接验证。中心元 $r^3$ 生成 $C_2$，$r^2,s$ 生成 $D_6\cong S_3$，二者交平凡且乘积生成全群。）
   \item \textbf{若 $Q\not\trianglelefteq G$：} 则必有 $P\trianglelefteq G$，故 $G\cong P\rtimes C_3$，且该作用必须非平凡（否则 $G=P\times Q$ 使 $Q$ 也正规）。$P\cong C_4$ 时 $|\Aut(C_4)|=2$ 排除了非平凡 $3$ 阶作用；于是只能 $P\cong V_4$，其非平凡作用轮换三个非单位元，恰得 $A_4$。
 \end{itemize}
-至此，全部 $12$ 阶群的分类彻底尘埃落定。
+这就列全了可能的作用。第三回 §3.3 将用二阶元的个数区分其中的三个非阿贝尔群。
 \end{supplement}
 
 \begin{supplement}[注记：Frattini 论证——由 Sylow 共轭性导出整体分解]
-Sylow 第二定理的共轭性还有一个极其简短、却在有限群论中屡建奇功的推论，称为 \textbf{Frattini 论证}：设 $G$ 为有限群，$N\trianglelefteq G$，$P\in\Syl_p(N)$，则必有
+在正规子群内部使用 Sylow 共轭性，可以得到如下分解，称为 \textbf{Frattini 论证}：设 $G$ 为有限群，$N\trianglelefteq G$，$P\in\Syl_p(N)$，则必有
 \[
   G = N\cdot N_G(P).
 \]
@@ -408,26 +449,64 @@ Sylow 第二定理的共轭性还有一个极其简短、却在有限群论中�
 Sylow 定理的上述证明与四个应用可对照肖梁《Honors Abstract Algebra at Peking University》（2023），§7（印刷页 47--53），以及 Dummit--Foote《Abstract Algebra》（第 3 版），§4.5（印刷页 139--148）。
 \end{furtherreading}
 
-既凭群作用与 Sylow 计数探明了有限群内部的素数幂阶骨架，下一步便追问更根本的结构难题：一个群究竟能沿正规子群拆成哪些不可再分的“单群原子”，离交换群有多远，又该如何用直积与半直积将其重新拼合？且看下回分解。
+在 $12$ 阶群的例子里，Sylow 计数找到了一个正规子群，但要认出整个群，还得知道另一个子群怎样作用在它上面。下一回就从这里继续，先看沿正规子群逐层取商能留下哪些信息，再看重建群还需要什么条件。
 \fi
 
 \BookReview{%
-\ReviewSection{群作用、轨道计数与类方程}
-左作用等价于群同态 $\phi:G\to\Sym(X)$；左平移忠实，立得 Cayley 定理 $G\hookrightarrow\Sym(G)$。把待计数的对象构造为 $G$-集，轨道大小由稳定子指数给出：$X\cong\coprod_i G/G_{x_i}$。共轭作用在元素上给出中心化子 $C_G(x)$、中心 $Z(G)$ 与类方程 $|G|=|Z(G)|+\sum[G:C_G(x_j)]$；作用在子群上给出正规化子 $N_G(H)$。有限群作用在有限集上时，按 $g$ 或 $x$ 计数满足 $gx=x$ 的数对，得到 Burnside 公式
+\ReviewSection{轨道、稳定子与两种计数}
+群 $G$ 在集合 $X$ 上的左作用满足 $ex=x$、$(gh)x=g(hx)$。对每个 $g$，映射 $x\mapsto gx$ 的逆为 $x\mapsto g^{-1}x$。因此给定一个左作用，等价于给定一个从 $G$ 到 $X$ 的置换群 $\Sym(X)$ 的同态 $\phi$。$\ker\phi$ 是固定所有点的元素组成的子群，核平凡称为忠实。左平移 $L_g(x)=gx$ 满足 $L_g(e)=g$，故忠实，这就证明了 Cayley 定理 $G\hookrightarrow\Sym(G)$。
+
+点 $x$ 的轨道是 $Gx=\{gx:g\in G\}$，稳定子是 $G_x=\{g:gx=x\}$。由 $hx=kx\iff k^{-1}h\in G_x$，映射 $hG_x\mapsto hx$ 是保持作用的双射。因此
 \[
- |X/G|=\frac1{|G|}\sum_{g\in G}|X^g|,\qquad X^g=\{x\in X:gx=x\}.
+  |Gx|=[G:G_x],\qquad G_{hx}=hG_xh^{-1},\qquad
+  X\cong\coprod_i G/G_{x_i},
 \]
-每条轨道在按 $x$ 求和时恰贡献 $|G|$。
+其中 $x_i$ 从每条轨道各取一点。左乘作用在 $G/H$ 上不要求 $H$ 正规，稳定子为 $G_{aH}=aHa^{-1}$，作用的核是这些共轭子群的交。
 
-\paragraph{仅用中心排除非阿贝尔 $p^2$ 阶群。} 若 $|P|=p^2$，类方程知 $|Z(P)|$ 为 $p$ 或 $p^2$。若为 $p$，则 $P/Z(P)\cong C_p$ 循环；取生成元提升 $a$，任意两元形如 $a^iz_1,a^jz_2$，相乘为 $a^{i+j}z_1z_2$ 而彼此交换，反推出 $P=Z(P)$，矛盾。故 $p^2$ 阶群必阿贝尔，从而同构于 $C_{p^2}$ 或 $C_p\times C_p$。
-
-\ReviewSection{Sylow 三大定理与计数速查}
-Sylow 存在性靠“中心有 $p$ 因子就取商，否则由类方程进真中心化子”做归纳。在 $p\mid |Z(G)|$ 的情形，中心的 $p$ 元组中乘积为 $1$ 的共有 $|Z(G)|^{p-1}$ 个，由循环移位的不动点数模 $p$ 得到中心的 $p$ 阶元。包含性靠 $p$-群作用于 $G/P$ 找共同不动点；同余性靠 $P$ 共轭作用于 $\Syl_p(G)$ 仅留单点不动点 $P$。
-\begin{courserecap}[高频速查：Sylow 计数与类方程]
 \begin{itemize}
-  \item 若 $|G|=p^a m$（$p\nmid m$），立即写下：$|P|=p^a$，$n_p=[G:N_G(P)]$，$n_p\mid m$，$n_p\equiv 1\pmod p$，$n_p=1\iff P\trianglelefteq G$。
-  \item 素数阶子群两两交平凡，数元素时单位元只计一次；不同的高阶 Sylow 子群需先控制交的大小，再估计并的下界（例如两个不同的 $4$ 阶子群，其交集至多有 $2$ 个元素，故并集至少有 $6$ 个），或改用共轭作用 $G\to S_{n_p}$ 找核。
-  \item 非平凡有限 $p$-群的类方程 $|P|=|Z(P)|+\sum[P:C_P(x_j)]$ 模 $p$ 即得 $|Z(P)|\ge p$；同样论证用于 $1\ne N\trianglelefteq P$ 得 $N\cap Z(P)\ne 1$。
+  \item \textbf{按轨道加总元素数。} 有限群 $G$ 共轭作用在自身上，$x$ 的稳定子是中心化子 $C_G(x)=\{g:gx=xg\}$。单点轨道组成中心 $Z(G)$，从其余每个共轭类取一个代表 $x_j$，得类方程
+  \[
+    |G|=|Z(G)|+\sum_j [G:C_G(x_j)].
+  \]
+  对称群中的共轭只改变字母的名字，共轭类由循环型决定。若改用共轭作用在子群上，$H$ 的稳定子变为正规化子 $N_G(H)$，只要求整体保持 $H$。
+  \item \textbf{按不动点计算轨道数。} 若 $G,X$ 都有限，记 $X/G$ 为轨道集，$X^g=\{x:gx=x\}$。按 $g$ 或 $x$ 计数满足 $gx=x$ 的数对，得到 Burnside 公式
+  \[
+    \sum_{g\in G}|X^g|=\sum_{x\in X}|G_x|=|G|\,|X/G|.
+  \]
+  最后一步用到每条轨道 $\mathcal O$ 上有 $|\mathcal O|$ 个点，每点的稳定子有 $|G|/|\mathcal O|$ 个元素。
 \end{itemize}
+
+\paragraph{共轭与自同构。} 群 $G$ 的自同构组成 $\Aut(G)$。共轭 $c_g(x)=gxg^{-1}$ 给出同态 $G\to\Aut(G)$，核为 $Z(G)$，像为内自同构群 $\Inn(G)$。由 $\alpha c_g\alpha^{-1}=c_{\alpha(g)}$ 知像正规，商群记为 $\Out(G)$。内自同构只会重命名置换中的字母，因而保持循环类型。若 $K$ 在 $H$ 的每个自同构下不变，称 $K$ 特征于 $H$。此时 $H\trianglelefteq G$ 蕴含 $K\trianglelefteq G$，因为 $G$ 的共轭限制在 $H$ 上给出自同构。
+
+在 $\F_5^2$ 中，每条过原点的直线含四个非零向量，故直线共有 $(25-1)/4=6$ 条。若可逆矩阵固定其中三条，先取前两条上的非零向量作基，矩阵便是对角阵。第三条上的非零向量两个坐标都非零，要使它仍是特征向量，两项对角元必须相同。因此 $\GL_2(\F_5)$ 置换六条直线，核恰为非零标量矩阵群，像 $H=\PGL_2(\F_5)$ 的阶为 $24\cdot20/4=120$。
+
+让 $S_6$ 左乘 $H$ 的六个陪集，得同态 $S_6\to S_6$。核 $K\le H$ 满足 $K\cap A_6\trianglelefteq A_6$，而 $|K|\le120<360$。由第三回的 $A_6$ 单性知交平凡，故符号同态在 $K$ 上单射。若 $|K|=2$，唯一非单位元必被共轭固定，与 $Z(S_6)=1$ 矛盾。故 $K=1$，所得同态是自同构。
+
+换位固定四个字母，$H$ 的非单位元至多固定两条直线，故换位不在任何 $H$ 的共轭子群里，在陪集上没有不动点。其像是三个两两不相交的换位之积，改变了循环型，故所得自同构是外自同构。
+
+\ReviewSection{从共同不动点到 Sylow 三定理}
+设 $p$ 为素数。有限 $p$-群 $Q$ 的阶为 $p$ 的非负整数次幂。它作用在有限集 $X$ 上时，非单点轨道大小均被 $p$ 整除，所以
+\[
+  |X|\equiv |X^Q|\pmod p,\qquad X^Q=\{x:qx=x\ \text{对所有 }q\in Q\}.
+\]
+若 $1\ne N\trianglelefteq Q$，让 $Q$ 共轭作用于 $N$，得到 $|N\cap Z(Q)|\equiv |N|\equiv0\pmod p$。单位元是共同不动点，所以 $|N\cap Z(Q)|\ge p$。取 $N=Q$ 就知非平凡有限 $p$-群的中心非平凡。
+
+\paragraph{为什么 $p^2$ 阶群必阿贝尔？} 若 $|Q|=p^2$，则中心阶为 $p$ 或 $p^2$。若为 $p$，则 $Q/Z(Q)$ 循环。取生成元的一个原像 $a$，任意两元形如 $a^iz_1,a^jz_2$，其中 $z_1,z_2$ 属于中心，故彼此交换，反而有 $Q=Z(Q)$。所以 $Q$ 阿贝尔。有 $p^2$ 阶元就得到 $C_{p^2}$，否则取两个不同的 $p$ 阶子群，交平凡且乘积为全群，得到 $C_p\times C_p$。
+
+设 $|G|=p^a m$，$p\nmid m$。称 $p^a$ 阶子群为 Sylow $p$-子群，记它们组成的集合为 $\Syl_p(G)$，个数为 $n_p$。
+\begin{enumerate}
+  \item \textbf{存在。} 对 $|G|$ 归纳，$a=0$ 时取平凡群。若 $a>0$ 且 $p\mid |Z(G)|$，在中心内看乘积为 $1$ 的 $p$ 元组。共有 $|Z(G)|^{p-1}$ 个，循环移位的不动点为 $(x,\ldots,x)$，其中 $x^p=1$。不动点个数被 $p$ 整除，除全为 $1$ 的元组外必还有解。商去所得中心 $p$ 阶子群，在商中找 $p^{a-1}$ 阶子群再取原像。若 $p\nmid |Z(G)|$，类方程迫使某个非中心元的中心化子指数与 $p$ 互素，便可在这个真子群内归纳。
+  \item \textbf{包含与共轭。} 固定 $P\in\Syl_p(G)$，让任意 $p$-子群 $Q$ 左乘作用于 $G/P$。因 $p\nmid m$，必有共同不动点 $gP$，即 $Q\le gPg^{-1}$。若 $|Q|=|P|$ 则取等，所以 Sylow $p$-子群两两共轭。
+  \item \textbf{计数。} $G$ 共轭作用于 $\Syl_p(G)$ 只有一条轨道，故 $n_p=[G:N_G(P)]\mid m$。改让 $P$ 作用，若 $Q$ 被固定，则 $P\le N_G(Q)$。在此正规化子内 $Q$ 正规，由共轭性它是唯一的 Sylow $p$-子群，故 $P=Q$。只有一个共同不动点，因而 $n_p\equiv1\pmod p$。
+\end{enumerate}
+
+\par\Needspace{10\baselineskip}
+\begin{courserecap}[如何使用 Sylow 数]
+$n_p=1\iff P\trianglelefteq G$。例如 $|G|=pq$，$p<q$ 为素数，则 $n_q\mid p$ 与 $n_q\equiv1\pmod q$ 迫使 $n_q=1$。设 $Q$ 为这个正规子群，$P$ 为 $p$ 阶子群，则 $G=QP$。共轭给出 $P\to\Aut(Q)$，像的阶同时整除 $p$ 与 $q-1$。若 $p\nmid(q-1)$，两子群逐元交换，生成元的乘积有阶 $pq$，故 $G$ 循环。
+
+若整除和同余条件仍留下多种可能，可数元素或考察共轭作用 $G\to S_{n_p}$ 的核。不同的素数阶子群交平凡，单位元只计一次。更高阶的子群要先估计交，例如两个不同的 $4$ 阶子群交至多有 $2$ 个元素，故并至少有 $6$ 个。
 \end{courserecap}
+
+\paragraph{补充自检。}
+$30$ 阶群一定有 $15$ 阶子群吗？取 $3$ 阶子群 $P$ 和 $5$ 阶子群 $Q$。若二者都不正规，Sylow 计数迫使 $n_3=10$、$n_5=6$，群中就有 $10\cdot2+6\cdot4=44$ 个阶为 $3$ 或 $5$ 的元素，矛盾。故至少一个正规，$PQ$ 便是 $15$ 阶子群。因 $3\nmid(5-1)$，它还必定循环。
 }

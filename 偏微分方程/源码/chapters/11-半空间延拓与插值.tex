@@ -1,20 +1,20 @@
-\chapter{延半空三法归同域\quad 借三线插值通差商}
+\chapter{半空间反射接齐导数\quad 三线引理导出插值法}
 \label{chap:domain-sobolev}
 \ifreviewonly\else
 
 \begin{coursemotivation}
-却说上回已立全空间之紧嵌入、超平面迹与半轴多尺度反射；本回正式由全空间跨入平坦半空间 $\R^n_+$，先以三步逼近与 Stein 型多尺度反射铸出有界延拓，再将限制商、复插值与 Slobodeckij 差商三种正阶描述统归同域。然而，真实偏微分方程的边值问题大多生活在带有弯曲边界的区域 $\Omega\subset\R^n$ 之中——区域外部的函数值从一开始就没有给出，全空间傅里叶变换无从直接下手。怎样只凭借区域内部的数据刻画同样的光滑阶数？上回末尾的一维半轴多尺度反射已经指明了第一道突破口。本回沿着四步展开：先在平坦半空间 $\R^n_+$ 建立光滑逼近与高阶有界延拓；再对比光滑有界域上刻画 $H^s(\Omega)$ 的三条路线（全空间限制、弱导数与复插值、物理空间两点差商），并辨清零边界空间与负阶对偶的临界约定；继而借复插值（三线引理与 Riesz--Thorin 定理）与单位分解把全空间的嵌入、紧性与迹系统搬到有界光滑区域；最后跳出 $L^2$ 框框，走向一般可积指数空间 $W^{k,p}(\Omega)$，并以 Loomis--Whitney 缺坐标乘积不等式叩开物理空间 Sobolev 嵌入的大门。
+在全空间里，傅里叶变换把求导化成乘法。可是一旦只知道区域内的数据，连区域外的函数值都未给出，怎样用频率衡量光滑性？从第十回的半轴模型出发，我们曾用反射接齐若干阶导数。现在把这一方法用于法向变量，便能把半空间上的函数延拓到全空间。由此再问，若只在区域内部测量弱导数或两点之差，能否得到相同的空间？这个问题将把限制、插值与差商三种描述联系起来。下一回再处理弯曲边界。
 \end{coursemotivation}
 
 \section{半空间光滑逼近与 Stein 型高阶有界延拓}
 
-先从最简单的带边模型——上半空间 $U:=\R^n_+=\{(x',x_n)\in\R^{n-1}\times\R : x_n>0\}$——起步。对非负整数 $k\in\N$，暂以区域内部的弱导数规定 $H^k(U)$ 及其范数：
+取上半空间 $U:=\R^n_+=\{(x',x_n)\in\R^{n-1}\times\R:x_n>0\}$。对整数 $k\ge0$，先在区域内部用弱导数定义
 \[
   H^k(U):=\bigl\{f\in L^2(U) : D^\alpha f\in L^2(U)\text{ 对一切 }|\alpha|\le k\bigr\},
   \qquad
   \|f\|_{H^k(U)}^2=\sum_{|\alpha|\le k}\|D^\alpha f\|_{L^2(U)}^2.
 \]
-记 $C_c^\infty(\overline U):=\{\varphi|_U : \varphi\in C_c^\infty(\R^n)\}$，即全空间光滑紧支函数在 $U$ 上的限制。请务必区分它与 $C_c^\infty(U)$ 的差别：$C_c^\infty(\overline U)$ 中的函数允许在边界 $\{x_n=0\}$ 上取非零值（只需在远处截断为零），而 $C_c^\infty(U)$ 的支撑必须与边界保持严格正距离。
+记 $C_c^\infty(\overline U):=\{\varphi|_U:\varphi\in C_c^\infty(\R^n)\}$。这些函数在边界 $\{x_n=0\}$ 上可以取非零值，边界值由连续性唯一确定。相比之下，$C_c^\infty(U)$ 中函数的支撑与边界有正距离。下文要逼近的函数没有预设的零边值，因此需要前一类。
 
 \begin{courseboard}
 \begin{theorem}[半空间的高阶有界延拓]\label{thm:halfspace-ext}
@@ -29,11 +29,11 @@
 \end{courseboard}
 
 \begin{coursemotivation}
-既然 $C_c^\infty(\overline U)$ 中的函数本来就是某个全空间函数 $F\in C_c^\infty(\R^n)$ 的限制，为什么不能直接拿这个现成的 $F$ 当作延拓？关键在于\textbf{范数控制}：在下半空间 $\{x_n<0\}$ 随意叠加一个高度任意大的光滑隆起，丝毫不改变 $F$ 在 $U$ 上的限制，却能让 $\|F\|_{H^k(\R^n)}$ 任意膨胀。我们寻找的延拓算子必须完全由区域 $U$ 内部的数据构造出来，从而给出一致的线性范数上界。
+若 $f\in C_c^\infty(\overline U)$，按定义就有全空间代表 $F\in C_c^\infty(\R^n)$，为什么还要构造延拓？在下半空间给 $F$ 加上一个任意高的光滑隆起，$F|_U$ 不变，全空间范数却可以任意大。关键是从 $U$ 内部的数据出发，按同一线性规则选取代表，并用域内范数控制它。
 \end{coursemotivation}
 
-\paragraph{第一步：在平坦边界上写出多尺度反射公式。}
-先假设 $f\in C_c^\infty(\overline U)$。跨过边界超平面 $\{x_n=0\}$ 时，保持切向坐标 $x'$ 原封不动，只把法向坐标 $x_n<0$ 反射并按不同倍数伸展回上半空间：
+\paragraph{第一步，在平坦边界上拼接。}
+先取 $f\in C_c^\infty(\overline U)$。固定切向坐标 $x'$。当 $x_n<0$ 时，向另一侧反射，再把到边界的距离分别放大为原来的 $1,\ldots,k+1$ 倍，令
 \[
  E_k f(x',x_n):=
  \begin{cases}
@@ -41,35 +41,37 @@
    \displaystyle\sum_{j=1}^{k+1} c_j\, f(x',-j x_n), & x_n<0 .
  \end{cases}
 \]
-为使拼出的函数连同所有不超过 $k$ 阶的偏导数跨过 $\{x_n=0\}$ 都连续（从而直接落在 $C_c^k(\R^n)$ 中），考察任意多重指标 $\alpha=(\alpha',\alpha_n)$（$|\alpha|\le k$）。切向求导 $D_{x'}^{\alpha'}$ 不产生额外因子，而对 $x_n$ 求 $\alpha_n$ 阶导数时，链式法则在每一项前吐出因子 $(-j)^{\alpha_n}$。当 $x_n\uparrow 0$ 时，左极限等于
+为了让拼接结果属于 $C_c^k(\R^n)$，需要检查两侧直至 $k$ 阶的各个偏导数能否接上。取 $\alpha=(\alpha',\alpha_n)$，$|\alpha|\le k$。切向求导不产生额外因子，每一次法向求导却会在第 $j$ 项上乘以 $-j$。于是
 \[
   \lim_{x_n\uparrow 0} D^\alpha(E_k f)(x',x_n)
   =\left(\sum_{j=1}^{k+1}(-j)^{\alpha_n}c_j\right)(D^\alpha f)(x',0).
 \]
-令它在每个法向导数阶数 $r=\alpha_n\in\{0,1,\dots,k\}$ 上都与右极限 $(D^\alpha f)(x',0)$ 精确吻合，便得到 $(k+1)$ 阶线性方程组
+要求上式等于从上方取得的极限 $(D^\alpha f)(x',0)$，只需按法向求导的次数 $r=\alpha_n$ 列出条件
 \[
   \sum_{j=1}^{k+1}(-j)^r c_j=1,
   \qquad r=0,1,\dots,k .
 \]
-系数矩阵是以两两相异节点 $-1,-2,\dots,-(k+1)$ 构成的 Vandermonde 矩阵，行列式非零，故存在唯一一组仅依赖于 $k$ 的实系数 $(c_1,\dots,c_{k+1})$。于是 $E_k f\in C_c^k(\R^n)$，其直到 $k$ 阶的经典偏导数自动就是分布意义的弱导数，跨界处绝不会冒出任何 Dirac 边界质量。
+节点 $-1,-2,\dots,-(k+1)$ 两两不同，相应的 Vandermonde 矩阵可逆，故系数 $c_1,\dots,c_{k+1}$ 唯一且只依赖于 $k$。所得 $E_k f\in C_c^k(\R^n)$ 的各阶经典导数（阶数不超过 $k$）就是弱导数，跨越边界时不会另生 Dirac 质量。
 
-下面逐阶估计 $E_k f$ 的 $L^2(\R^n)$ 导数范数。对任意 $|\alpha|\le k$，在下半空间对单个反射项作法向换元 $y_n=-j x_n$（$dx_n=j^{-1}dy_n$）：
+在下半空间对单个反射项作法向换元 $y_n=-jx_n$。积分上下限交换后，体积因子为 $j^{-1}$，故
 \begin{align*}
   \int_{\R^{n-1}}\!\!\int_{-\infty}^0 \bigl|(-j)^{\alpha_n}(D^\alpha f)(x',-jx_n)\bigr|^2\,dx_n\,dx'
   &= j^{2\alpha_n-1}\int_{\R^{n-1}}\!\!\int_0^\infty |D^\alpha f(x',y_n)|^2\,dy_n\,dx' \\
   &= j^{2\alpha_n-1}\|D^\alpha f\|_{L^2(U)}^2.
 \end{align*}
-开方后每个反射项的 $L^2(\R^n_-)$ 范数恰为 $j^{\alpha_n-1/2}\|D^\alpha f\|_{L^2(U)}$，由三角不等式立得
+开方后，每一项的 $L^2(\R^n_-)$ 范数恰为 $j^{\alpha_n-1/2}\|D^\alpha f\|_{L^2(U)}$。由三角不等式，
 \[
   \|D^\alpha(E_k f)\|_{L^2(\R^n)}
   \le \left(1+\sum_{j=1}^{k+1}|c_j|\,j^{\alpha_n-1/2}\right)\|D^\alpha f\|_{L^2(U)}.
 \]
-对 $|\alpha|\le m$（任意 $0\le m\le k$）平方求和，立刻得出 $\|E_k f\|_{H^m(\R^n)}\le C_{k}\|f\|_{H^m(U)}$——注意每一阶导数只由原函数同阶导数控制，因此\textbf{同一个}算子 $E_k$ 同时在 $L^2,H^1,\dots,H^k$ 上一致有界！对照上回末尾的一维高阶反射：那里只用 $k$ 个尺度、匹配至 $k-1$ 阶，虽已足以在分部积分时消去第 $k$ 阶弱导数的边界项（例如 $H^1$ 只用单次偶反射），这里多匹配一阶则使光滑数据的拼接直接达到 $C_c^k(\R^n)$，也从侧面说明有界延拓算子远非唯一。
+对 $|\alpha|\le m$ 平方求和，得到 $\|E_k f\|_{H^m(\R^n)}\le C_{n,k}\|f\|_{H^m(U)}$。这里用到全空间中频率范数与弱导数范数的等价性。由于每项只涉及原函数的同阶导数，\textbf{同一个} $E_k$ 对所有整数 $0\le m\le k$ 同时有界。这正是后面做插值所需的条件。
 
-\paragraph{第二步：先证 $C_c^\infty(\overline U)$ 在 $H^k(U)$ 中稠密，再把算子延拓到一般函数。}
-只要证明 $C_c^\infty(\overline U)$ 在 $H^k(U)$ 中稠密，对任给 $f\in H^k(U)$ 选取逼近列 $f_\ell\in C_c^\infty(\overline U)$ 使 $\|f_\ell-f\|_{H^k(U)}\to 0$，由有界性知 $(E_k f_\ell)$ 是完备空间 $H^k(\R^n)$ 中的 Cauchy 列，其极限 $E_k f$ 与逼近列无关且继承全部范数估计；再由 $H^k(\R^n)$ 收敛蕴含 $L^2(U)$ 收敛，$(E_k f_\ell)|_U=f_\ell\to f$ 立刻给出 $(E_k f)|_U=f$。
+当 $k\ge1$ 时，第十回的构造只用 $k$ 个尺度，匹配至 $k-1$ 阶，就足以消去计算第 $k$ 阶弱导数时的边界项。例如延拓到 $H^1$ 只需偶反射，而要让一阶经典导数也接上，就可改用 $3f(x',-x_n)-2f(x',-2x_n)$。满足范数估计的延拓有多种选择。
 
-为了不陷入循环论证，必须在半空间 $U$ 自身内部证明稠密性。任给 $f\in H^k(U)$ 与目标误差 $\varepsilon>0$，下面按\textbf{严格先后顺序}执行三步逼近，每一步把误差压到 $\varepsilon/3$：
+\paragraph{第二步，从光滑函数传到一般函数。}
+若 $f_\ell\in C_c^\infty(\overline U)$ 在 $H^k(U)$ 中趋于 $f$，刚才的估计应用于 $f_\ell-f_i$，就表明 $(E_kf_\ell)$ 在 $H^k(\R^n)$ 中是 Cauchy 列。将其极限记作 $E_kf$。对两列逼近之差使用同一估计，便知极限与选择无关，且范数估计仍成立。限制到 $U$ 后有 $L^2$ 收敛，因而 $(E_kf)|_U=f$。对每个低阶 $m$ 也可以这样延拓。各阶构造在公共定义域上一致，因为它们有同一个 $L^2$ 极限。
+
+现在要证的是 $C_c^\infty(\overline U)$ 在 $H^k(U)$ 中稠密。此时若先把 $f$ 有界延拓到全空间再磨光，论证就会循环。因此我们直接在半空间内逼近，依次选取截断半径、平移距离和磨光半径，使每一步的误差都小于 $\varepsilon/3$。
 \begin{enumerate}[topsep=0.25em,itemsep=0.2em]
   \item \textbf{远处截断（先定半径 $R$）。} 取 $\chi\in C_c^\infty(\R^n)$ 满足在单位球 $B_1(0)$ 上恒为 $1$，令 $f_R(x):=\chi(x/R)f(x)$。对任意 $|\alpha|\le k$，由 Leibniz 公式
   \[
@@ -85,14 +87,14 @@
       0, & x_n\le -\delta.
     \end{cases}
   \]
-  于是 $g_\delta$ 具有有界支撑，且在扩大的开半空间 $U_\delta:=\{x_n>-\delta\}$ 上，通过变量替换 $y=x+\delta e_n$ 检验测试函数配对立知其弱导数为 $D^\alpha g_\delta(x)=(D^\alpha f_R)(x+\delta e_n)$（$|\alpha|\le k$）。将每个 $D^\alpha f_R\in L^2(U)$ 在 $x_n\le 0$ 处零延拓为 $w_\alpha\in L^2(\R^n)$，则
+  于是 $g_\delta$ 的支撑有界。在扩大的开半空间 $U_\delta:=\{x_n>-\delta\}$ 上，通过变量替换 $y=x+\delta e_n$ 检验测试函数配对立知其弱导数为 $D^\alpha g_\delta(x)=(D^\alpha f_R)(x+\delta e_n)$（$|\alpha|\le k$）。将每个 $D^\alpha f_R\in L^2(U)$ 在 $x_n\le 0$ 处零延拓为 $w_\alpha\in L^2(\R^n)$，则
   \[
     \|D^\alpha g_\delta-D^\alpha f_R\|_{L^2(U)}
     \le \|w_\alpha(\cdot+\delta e_n)-w_\alpha\|_{L^2(\R^n)}\longrightarrow 0
     \qquad (\delta\downarrow 0).
   \]
-  这里只用到了 $L^2(\R^n)$ 中平移算子的强连续性！选定充分小的 $\delta>0$，使 $\|g_\delta-f_R\|_{H^k(U)}<\varepsilon/3$。
-  \item \textbf{以严格小于 $\delta$ 的半径磨光（最后定 $0<h<\delta$）。} 取非负光滑磨光核 $\eta\in C_c^\infty(B_1(0))$ 满足 $\int\eta=1$，令 $\eta_h(x):=h^{-n}\eta(x/h)$ 并置 $v:=\eta_h*g_\delta$。因 $g_\delta\in L^2(\R^n)$ 有界支撑，必有 $v\in C_c^\infty(\R^n)$。最巧妙之处在于半径限制 $0<h<\delta$：对\emph{任意} $x\in U$（即 $x_n>0$），卷积球 $B(x,h)$ 完全落在开半空间 $U_\delta=\{y_n>-\delta\}$ 内部，故函数 $y\mapsto\eta_h(x-y)$ 属于 $C_c^\infty(U_\delta)$。由此可直接调用 $U_\delta$ 上的弱导数定义，把导数从核移到 $g_\delta$ 上：
+  这里仅用 $L^2$ 中平移的强连续性。特别要注意，$w_\alpha$ 是先求导再补零的结果，不能把它当成零延拓后在全空间求出的弱导数。选定充分小的 $\delta>0$，使 $\|g_\delta-f_R\|_{H^k(U)}<\varepsilon/3$。
+  \item \textbf{在缓冲带的宽度内磨光。} 取非负 $\eta\in C_c^\infty(B_1(0))$，$\int\eta=1$。令 $\eta_h(x)=h^{-n}\eta(x/h)$，$v=\eta_h*g_\delta$。由于 $g_\delta\in L^2(\R^n)$ 支撑有界，$v\in C_c^\infty(\R^n)$。只要 $0<h<\delta$，对每个 $x\in U$，球 $B(x,h)$ 就完全包含在 $U_\delta$ 内。这样 $y\mapsto\eta_h(x-y)$ 是 $U_\delta$ 上的测试函数，可以利用弱导数定义把导数从核移到 $g_\delta$ 上，
   \begin{align*}
     D^\alpha v(x)
     &=\int_{U_\delta}\bigl(D^\alpha_x\eta_h\bigr)(x-y)g_\delta(y)\,dy \\
@@ -102,7 +104,7 @@
   \end{align*}
   其中 $\widetilde w_\alpha\in L^2(\R^n)$ 是 $D^\alpha g_\delta$ 从 $U_\delta$ 零延拓到全空间的函数。借助近似单位在 $L^2(\R^n)$ 中的收敛性，取充分小的 $h\in(0,\delta)$ 使 $\|v-g_\delta\|_{H^k(U)}<\varepsilon/3$。
 \end{enumerate}
-三步相加即得 $\|v-f\|_{H^k(U)}<\varepsilon$，且 $v|_U\in C_c^\infty(\overline U)$，稠密性与定理 \ref{thm:halfspace-ext} 一并证毕！
+将三项误差相加，得 $\|v-f\|_{H^k(U)}<\varepsilon$，且 $v|_U\in C_c^\infty(\overline U)$。这就完成了稠密性的证明，也证明了定理 \ref{thm:halfspace-ext}。
 
 \begin{center}
 \begin{tikzpicture}[scale=0.95,>=Stealth,font=\small]
@@ -114,14 +116,14 @@
 \fill (2.20,.42) circle (1.6pt) node[above left] {$x$};
 \draw[->] (2.20,.42) -- node[below=1pt,pos=.56] {$h$} (2.86,.56);
 \node[align=left,anchor=west] at (3.85,1.02) {原上半空间 $U$};
-\node[align=left,anchor=west] at (3.85,-.54) {内移腾出的缓冲带 $U_\delta\setminus U$};
+\node[align=left,anchor=west] at (3.85,-.54) {平移后的缓冲带 $U_\delta\setminus U$};
 \end{tikzpicture}
 \end{center}
-上图清楚展示了缓冲带为何不可或缺：对 $U$ 内靠近边界的点 $x$，半径为 $h<\delta$ 的卷积球 $B(x,h)$ 虽然越过了原边界 $x_n=0$，却始终碰不到填零产生的新接缝 $x_n=-\delta$。如果省去平移而直接作零延拓再卷积，磨光核就会把边界跳跃卷入区域内部，连一阶导数都无法逼近。
+如图，卷积球可以越过原边界 $x_n=0$，却碰不到填零产生的新接缝 $x_n=-\delta$。如果省去平移，非零边界值与零之间的跳跃也会被磨光。以半轴上在原点附近恒为 $1$ 的光滑紧支函数为例，零延拓后的分布导数含 $\delta_0$，卷积便产生一项 $\eta_h$。若磨光核取偶函数，这一项在正半轴上的 $L^2$ 范数与 $h^{-1/2}$ 成正比，因而连一阶导数都不能保证逼近。
 
-\section{同一正阶空间 \texorpdfstring{$H^s(\R^n_+)$}{Hs(Rn+)} 的三种描述与临界半阶}
+\section{区域上正阶 Sobolev 空间的三种描述与临界半阶}
 
-走出平坦半空间、来到带弯曲边界的区域 $\Omega\subset\R^n$ 之前，先精确界定什么样的边界允许我们“局部拉平”。
+半空间的反射利用了固定的法向。若法向随位置改变，可以先在每个边界点附近选用不同的坐标。
 
 \paragraph{区域在边界附近长什么样？}
 称开集 $\Omega\subset\R^n$ 为\textbf{$C^k$ 区域}（$k\ge 1$），如果对边界 $\partial\Omega$ 上的每一点 $x_0$，都存在一个开邻域 $V$，使得经过一次欧氏平移与旋转变换后，$\Omega\cap V$ 位于某个 $C^k$ 图像函数的上方：
@@ -130,9 +132,9 @@
   \qquad
   \partial\Omega\cap V=\bigl\{(x',x_n)\in V : x_n=h(x')\bigr\}.
 \]
-引入局部坐标变换 $\Psi(x',x_n):=(x',x_n-h(x'))$，它立刻把弯曲边界 $x_n=h(x')$ 压平为超平面 $\{y_n=0\}$，把域内片送入上半空间 $\{y_n>0\}$，而且其 Jacobi 行列式恒等于 $1$（天然保体积！若局部区域形如 $0<x_n<h(x')$，在上边界附近改取 $y_n=h(x')-x_n$ 即可让域内仍对应 $y_n>0$）。若对每个边点都可选取 $C^\infty$ 图像函数 $h$，则称 $\Omega$ 为\textbf{光滑区域}。
+在这组坐标中令 $\Psi(x',x_n)=(x',x_n-h(x'))$，就把边界变成 $\{y_n=0\}$，域内变成 $\{y_n>0\}$。导数矩阵为三角矩阵，对角元全是 $1$，因而换元保持体积。若区域局部写成 $0<x_n<h(x')$，在上边界附近改取 $y_n=h(x')-x_n$，雅可比行列式为 $-1$，绝对值仍为 $1$。若每个边点都能选取 $C^\infty$ 图像函数 $h$，称 $\Omega$ 为\textbf{光滑区域}。
 
-当 $\Omega$ 还是\textbf{有界}光滑区域时，边界 $\partial\Omega$ 紧致，只需\emph{有限}个这样的边界坐标球外加一个紧含于 $\Omega$ 内部的开集，就能把整块 $\overline\Omega$ 盖住（若是无界区域，则必须额外核查无穷多个坐标片上导数与覆盖重数的一致界）。下文以有界光滑区域为例（有限阶结论实际上只需相应阶数的边界正则性；至于 Lipschitz 区域上延拓定理能走到哪一阶，则需专门的 Stein 延拓构造），先横向比较刻画区域正阶空间 $H^s(\Omega)$ 的三条主流路线，再于 §\ref{sec:domain-transfer} 详写单位分解的拼接证明。
+对有界光滑区域，$\partial\Omega$ 紧致。取有限个边界坐标邻域覆盖它，剩下的部分是 $\Omega$ 内部的紧集，可再用一个紧含于 $\Omega$ 的开集覆盖。无界区域则要另查各坐标片中导数和覆盖重数是否一致有界。下面比较半空间与有界光滑区域上 $H^s$ 的三种描述。半空间已具备延拓算子，有界光滑区域的拼接证明将在 §\ref{sec:domain-transfer} 给出。有限阶估计往往只需有限阶边界正则性。若只假定 Lipschitz 边界，高阶延拓可另用 Stein 的构造。
 
 \paragraph{第一种描述：全空间限制与商范数。}
 对任意实数 $s\in\R$，记 $R_\Omega:H^s(\R^n)\to\mathcal D'(\Omega)$ 为把分布限制到 $\Omega$ 上的算子（即只用 $\varphi\in C_c^\infty(\Omega)$ 检验配对）。将全空间中在 $\Omega$ 上限制完全一致的元素归为同一等价类，便定义出限制空间与商范数：
@@ -140,16 +142,16 @@
  H^s_{\mathrm{res}}(\Omega):=H^s(\R^n)/\ker R_\Omega,\qquad
  \|f\|_{\mathrm{res}}:=\inf\bigl\{\|F\|_{H^s(\R^n)} : F\in H^s(\R^n),\;F|_\Omega=f\bigr\}.
 \]
-这里核空间 $\ker R_\Omega$ 恰由一切支撑包含于闭集 $\R^n\setminus\Omega$ 的 $H^s(\R^n)$ 分布构成。因为 $H^s$ 范数收敛蕴含分布收敛，$\ker R_\Omega$ 是 $H^s(\R^n)$ 中的闭子空间。在区域外部任意改动函数值不会改变等价类，对所有全空间代表取下确界则彻底消除了挑选代表时的任意性；更有甚者，由于 $H^s(\R^n)$ 是 Hilbert 空间，商空间 $H^s_{\mathrm{res}}(\Omega)$ 与正交补 $(\ker R_\Omega)^\perp$ 等距同构，本身也是 Hilbert 空间（下确界由正交投影唯一达到，只是这种最小范数代表依赖阶数 $s$ 且非局部，不如多尺度反射那样显式通用）。这一定义的最大优势是全空间定理几乎立即可借用，代价则是范数的下确界不够直观。
+核 $\ker R_\Omega$ 由支撑在 $\R^n\setminus\Omega$ 内的 $H^s(\R^n)$ 分布组成。由于 $H^s$ 收敛蕴含分布收敛，核是闭子空间。给定任一代表 $F$，从它减去在核上的正交投影，就得到同一等价类中唯一的最小范数代表。因此商空间与 $(\ker R_\Omega)^\perp$ 等距同构，仍是 Hilbert 空间。这个代表一般随 $s$ 改变。若希望在多个阶数上使用同一个显式公式，前面的反射就更方便。
 
 \paragraph{第二种描述：区域弱导数与复插值。}
-当 $k\in\N$ 为非负整数时，最直观的做法是直接要求 $f$ 及一切 $|\alpha|\le k$ 的弱导数 $D^\alpha f$（仅用 $C_c^\infty(\Omega)$ 检验）均属 $L^2(\Omega)$，配以范数 $\|f\|_{H^k(\Omega)}^2=\sum_{|\alpha|\le k}\|D^\alpha f\|_{L^2(\Omega)}^2$。一方面，对任意全空间代表 $F|_\Omega=f$，缩小积分域立得 $\|f\|_{H^k(\Omega)}\le\|F\|_{H^k(\R^n)}$，取下确界得 $\|f\|_{H^k(\Omega)}\le\|f\|_{\mathrm{res}}$；另一方面，§\ref{sec:domain-transfer} 构造的有界延拓算子 $E_k:H^k(\Omega)\to H^k(\R^n)$ 给出反向估计 $\|f\|_{\mathrm{res}}\le\|E_k f\|_{H^k(\R^n)}\le C\|f\|_{H^k(\Omega)}$，故两种整数阶定义完全等价。
+对非负整数 $k$，沿用 §11.1 的弱导数范数。若 $F\in H^k(\R^n)$ 且 $F|_\Omega=f$，弱导数也随之限制，缩小积分域即得 $\|f\|_{H^k(\Omega)}\le C\|F\|_{H^k(\R^n)}$。对所有 $F$ 取下确界得到一个方向。反过来，只要有弱导数空间上的有界延拓算子 $E_k$，就有 $\|f\|_{\mathrm{res}}\le\|E_k f\|_{H^k(\R^n)}\le C'\|f\|_{H^k(\Omega)}$。这解释了整数阶两种定义等价的原因。
 
 至于非整数正阶 $0<s<k$，可以借下一节的复插值方法由两个端点生成中间空间：
 \[
   H^s(\Omega):=[L^2(\Omega),H^k(\Omega)]_{s/k}.
 \]
-因为同一个延拓算子 $E_k$ 同时在 $L^2$ 与 $H^k$ 两端有界，且限制算子 $R_\Omega$ 亦在两端有界并满足 $R_\Omega E_k=\mathrm{Id}$，将这两个算子一并插值到参数 $\theta=s/k$，便把 $H^s(\Omega)$ 与全空间插值 $[L^2(\R^n),H^k(\R^n)]_{s/k}=H^s(\R^n)$（频域加权 $L^2$ 空间的插值直接给出中间权 $\langle\xi\rangle^{2s}$）的限制空间严丝合缝地认同起来。
+这里 $k$ 可取任意大于 $s$ 的整数，所得范数彼此等价。事实上，同一对算子 $E_k$ 与 $R_\Omega$ 在零阶和 $k$ 阶均有界，且 $R_\Omega E_k=\mathrm{Id}$。在参数 $\theta=s/k$ 处插值，全空间一侧得到 $H^s(\R^n)$。在区域一侧，限制算子把每个全空间代表送入插值空间，延拓算子又为其中的每个元素选出一个全空间代表。重做上面的双边估计，就得到与商范数的等价性。
 
 \paragraph{第三种描述：物理空间中的两点差商（Slobodeckij 范数）。}
 有没有一种完全不必离开区域 $\Omega$、也无须调用抽象插值的显式公式来定义分数阶正则性？当 $0<\sigma<1$ 时，直接度量区域内所有点对的加权平方差：
@@ -158,22 +160,35 @@
    :=\iint_{\Omega\times\Omega}
      \frac{|f(x)-f(y)|^2}{|x-y|^{n+2\sigma}}\,dx\,dy .
 \]
-由于任何常函数的差商半范数都恒为零，必须加上 $\|f\|_{L^2(\Omega)}^2$ 后开方，才得到真正的范数 $\bigl(\|f\|_{L^2(\Omega)}^2+[f]_{\sigma,\Omega}^2\bigr)^{1/2}$。对一般正阶 $s=k+\sigma$（$k\in\N,\,0<\sigma<1$），只需在 $\|f\|_{H^k(\Omega)}^2$ 上叠加每个最高阶导数 $D^\alpha f$（$|\alpha|=k$）的差商半范数平方 $[D^\alpha f]_{\sigma,\Omega}^2$。在有界光滑区域上，这同样给出与前两种定义完全相同的正阶空间及等价范数——§\ref{sec:frac-diff} 将先在全空间算出它的精确傅里叶乘子，再说明怎样借偶反射传回区域。
+在有界域上常函数的差商恒为零，因此还要加上 $\|f\|_{L^2(\Omega)}^2$ 再开方。一般地，若 $s=k+\sigma$，其中 $k\in\N$、$0<\sigma<1$，取
+\[
+ \left(\|f\|_{H^k(\Omega)}^2+
+ \sum_{|\alpha|=k}[D^\alpha f]_{\sigma,\Omega}^2\right)^{1/2}.
+\]
+这给出与前两种描述等价的范数。§\ref{sec:frac-diff} 先在全空间和半空间证明这一点。§\ref{sec:domain-transfer} 再说明怎样处理弯曲边界。
 
-然而，一旦把目光转向\textbf{负阶空间} $H^{-t}(\Omega)$（$t>0$），就必须格外警惕边界条件的介入！在全空间 $\R^n$ 里，没有边界，$C_c^\infty(\R^n)$ 在整个 $H^t(\R^n)$ 中稠密，因此 $(H^t(\R^n))^*\cong H^{-t}(\R^n)$ 毫无歧义。在带边界的区域 $\Omega$ 上，却必须先说清楚：我们究竟在对哪一个正阶空间取对偶？
+对 $t>0$，在全空间，$C_c^\infty(\R^n)$ 在 $H^t(\R^n)$ 中稠密，$(H^t(\R^n))^*\cong H^{-t}(\R^n)$。一旦出现边界，定义负阶空间前就得先回答一个问题。我们究竟要对哪个正阶空间取对偶？
 
 \begin{courseconcept}[零边界空间与负阶对偶约定]
-对于 $t>0$，记 $H_0^t(\Omega)$ 为 $C_c^\infty(\Omega)$ 在\textbf{区域内范数} $\|\cdot\|_{H^t(\Omega)}$ 下的闭包（直观上代表在边界消失至相应阶数的函数）。在椭圆边值问题中，通常约定以零边界空间的对偶来定义负阶空间：
+对于 $t>0$，记 $H_0^t(\Omega)$ 为 $C_c^\infty(\Omega)$ 在\textbf{区域内范数} $\|\cdot\|_{H^t(\Omega)}$ 下的闭包。能否把闭包条件改写成某种边值为零的条件，还取决于迹是否存在。在椭圆边值问题中，通常约定
 \[
   H^{-t}(\Omega):=\bigl(H_0^t(\Omega)\bigr)^*,
 \]
 其中对偶配对从 $L^2(\Omega)$ 内积连续延拓。在这一体系里，测试函数类的选取与取闭包所用的范数，本身就是定义不可分割的一部分。
 \end{courseconcept}
 
+\begin{supplement}[整数阶的零延拓与对偶]
+在 $(0,1)$ 上，$1\notin H_0^1(0,1)$，因为端点取值对 $H^1$ 范数连续，紧支逼近列的端点值却全为零。反过来，$u(x)=x(1-x)$ 的支撑一直伸到两端，仍有 $u\in H_0^1(0,1)$。事实上，在距端点 $\varepsilon$ 内将它截为零，距端点 $2\varepsilon$ 外保持原值，用导数为 $O(\varepsilon^{-1})$ 的光滑函数过渡。过渡层内 $u=O(\varepsilon)$，求导新增的一项至多为 $O(1)$，而层的总长为 $O(\varepsilon)$，故导数误差的 $L^2$ 范数趋于零。
+
+一般地，设 $k\in\N$。若 $\varphi\in C_c^\infty(\Omega)$，零延拓 $J\varphi$ 满足 $D^\alpha J\varphi=J D^\alpha\varphi$。采用同一弱导数平方和范数时，$J$ 等距。连续延拓后，$JH_0^k(\Omega)$ 是 $H^k(\R^n)$ 的闭子空间。若 $k\ge1$，并设 $\Omega$ 为光滑有界域，则对 $|\alpha|\le k-1$，紧支逼近列的 $\alpha$ 阶导数在 $H^{k-|\alpha|}$ 中收敛。由下一回的边界迹定理，这些导数的极限也具有零迹。
+
+给定 $H_0^k(\Omega)$ 上的连续线性泛函，先把它移到这个闭子空间，再用 Hahn--Banach 定理延拓到 $H^k(\R^n)$。这就得到一个 $H^{-k}(\R^n)$ 中的代表。两代表的差恰在 $JH_0^k(\Omega)$ 上为零，由稠密性，这等价于差在 $\Omega$ 内作分布限制后为零。因此整数阶时 $H^{-k}(\Omega)$ 与限制商 $H^{-k}_{\mathrm{res}}(\Omega)$ 等价。
+\end{supplement}
+
 \begin{supplement}[限制定义的负阶对偶与临界半阶 $t=1/2$ 的精细差别]
 如果坚持用第一种路线（全空间限制与商范数）定义负阶空间 $H^{-t}_{\mathrm{res}}(\Omega)=H^{-t}(\R^n)/\ker R_\Omega$，它的对偶空间是什么？因为 $F\in H^{-t}(\R^n)$ 落在 $\ker R_\Omega$ 中恰等价于它与每个 $\varphi\in C_c^\infty(\Omega)$ 的配对为零，商去这一零化子之后，对偶恰好对应把 $C_c^\infty(\Omega)$ 零延拓到全空间、再按\textbf{全空间范数} $\|\cdot\|_{H^t(\R^n)}$ 取闭包所得的空间，常记作 $\widetilde H^t(\Omega)$（即 $\bigl(\widetilde H^t(\Omega)\bigr)^*\cong H^{-t}_{\mathrm{res}}(\Omega)$）。
 
-对非半整数指标（例如 $t=1$ 或 $0<t<1/2$），在有界光滑区域上 $\widetilde H^t(\Omega)$ 与 $H_0^t(\Omega)$ 范数等价；但在\textbf{临界半整数阶}（最典型的就是 $t=1/2$），两者却出现本质分裂！取一维区间 $\Omega=(0,1)$ 与常函数 $f\equiv 1$：
+对非半整数阶 $t>0$，在有界光滑区域上把 $\widetilde H^t(\Omega)$ 的元素限制到域内可与 $H_0^t(\Omega)$ 等价认同。例如 $t=1$ 时，紧支测试函数零延拓前后的弱导数范数完全相同。对 $0<t<1/2$ 这一结论也成立。到了 $t=1/2$，两种闭包就可能不同。看一维区间 $\Omega=(0,1)$ 上的常函数 $1$。
 \begin{itemize}[topsep=0.2em,itemsep=0.1em]
   \item 在域内范数下，常函数 $1$ 的半阶差商恒为零，$[1]_{1/2,(0,1)}=0$，要证明 $1\in H_0^{1/2}(0,1)$，仍须将它近似为紧支函数。取 $0<\varepsilon<1/4$，在二维平面绕原点取径向截断 $w_\varepsilon(r)$：在 $r\le\varepsilon^2$ 上等于 $1$，在 $r\ge\varepsilon$ 上等于 $0$，中间取 $\log(\varepsilon/r)/\log(1/\varepsilon)$。由极坐标计算，$\|w_\varepsilon\|_2^2\le\pi\varepsilon^2$、$\|\nabla w_\varepsilon\|_2^2=2\pi/\log(1/\varepsilon)$。第十回的迹估计给出 $v_\varepsilon(x):=w_\varepsilon(|x|)\to0$ 于 $H^{1/2}(\R)$。于是 $1-v_\varepsilon(x)-v_\varepsilon(1-x)$ 在两端邻域恒为零，且在域内半阶范数下趋于 $1$。逐个在支撑与端点的间距内磨光，即得所需的 $C_c^\infty((0,1))$ 逼近；
   \item 若把常函数 $1$ 零延拓到全直线得指示函数 $\ind_{(0,1)}$，其全空间半阶差商积分却因跨过两端点而对数发散：
@@ -183,16 +198,20 @@
     &=2\int_0^1\!\left(\frac{1}{x}+\frac{1}{1-x}\right)dx
      =\infty .
   \end{align*}
-  （这与第八、九回中“$\ind_{(0,1)}\in H^s(\R)$ 当且仅当 $s<1/2$”的结论遥相呼应！）
+  这与前面用傅里叶变换得到的 $\ind_{(0,1)}\in H^s(\R)\iff s<1/2$ 一致。
 \end{itemize}
-由此可见，全空间零延拓范数在 $t=1/2$ 处额外携带了一项域内差商无法察觉的边界奇异权 $\int_\Omega\frac{|f(x)|^2}{\dist(x,\partial\Omega)}\,dx$（即所谓 Lions--Magenes 空间 $H_{00}^{1/2}(\Omega)$），从而 $\widetilde H^{1/2}(\Omega)\subsetneq H_0^{1/2}(\Omega)$。切不可仅凭正阶空间的等价性，就在临界半阶将两种负阶约定混为一谈。
+将同一计算用于区间上的一般函数 $f$，全空间差商除域内项外还多出
+\[
+ 2\int_0^1 |f(x)|^2\!\left(\frac1x+\frac1{1-x}\right)dx .
+\]
+这个量与 $\int_0^1 |f|^2/\dist(x,\partial\Omega)\,dx$ 等价。对光滑有界域，带这一边界可积条件的临界空间通常记为 $H_{00}^{1/2}(\Omega)$（Lions--Magenes 空间）。区间例子已经说明 $\widetilde H^{1/2}(0,1)\subsetneq H_0^{1/2}(0,1)$，因而负阶的两种约定也要区分。
 \end{supplement}
 
 \section{Hadamard 三线引理与 Riesz--Thorin 复插值}
 
-上面我们看到，整数阶半空间延拓公式 $E_k$ 可以直接用普通导数验证，但在非整数阶却无从逐阶求导——而复插值就像一座桥梁，只要同一个线性算子在两个端点空间上都有界，它就会自动在整条连续阶数区间上都有界！
+整数阶可以直接对反射公式求导。若想控制介于 $0$ 与 $k$ 之间的正则性，一种思路是把 $L^2$ 和 $H^k$ 上的估计联系起来。首先要明白，为什么必须在两个端点上用同一个延拓算子。
 
-设 $(X_0,X_1)$ 与 $(Y_0,Y_1)$ 分别是两对相容的复 Banach 空间（即 $X_0,X_1$ 连续嵌入同一个 Hausdorff 拓扑向量空间，从而可以谈论交 $X_0\cap X_1$ 与和 $X_0+X_1$）。如果\textbf{同一个}线性算子 $T:X_0+X_1\to Y_0+Y_1$ 同时在两端有界：
+设 $(X_0,X_1)$ 与 $(Y_0,Y_1)$ 分别为相容的复 Banach 空间对。这里相容指一对中的两个空间连续嵌入同一个 Hausdorff 拓扑向量空间，因而能谈交与和。若 $T:X_0+X_1\to Y_0+Y_1$ 线性，两个端点上的作用就自动在交集上一致。设
 \[
   \|T\|_{X_0\to Y_0}\le M_0,
   \qquad
@@ -202,9 +221,9 @@
 \[
   \|T\|_{[X_0,X_1]_\theta\to [Y_0,Y_1]_\theta}\le M_0^{1-\theta} M_1^\theta .
 \]
-回到上一节的情形：对任意 $0<s<k$ 取 $\theta=s/k$，由 Plancherel 定理，全空间对 $(L^2(\R^n),H^k(\R^n))$ 对应加权 $L^2$ 空间对 $(L^2(1),L^2(\langle\xi\rangle^{2k}))$，其复插值空间精确识别为 $H^{\theta k}(\R^n)=H^s(\R^n)$；因此同一个延拓算子 $E_k$ 一步便获得了所有中间阶 $0<s<k$ 的有界估计！
+例如，傅里叶变换把 $(L^2(\R^n),H^k(\R^n))$ 送到同一频率空间上的两个 $L^2$ 空间，权分别是 $1$ 和 $\langle\xi\rangle^{2k}$。在 $\theta=s/k$ 处，中间权为 $\langle\xi\rangle^{2s}$。因此全空间的插值结果恰为 $H^s(\R^n)$，而限制和延拓给出 §11.2 的区域结论。
 
-这个神奇的几何平均指数 $M_0^{1-\theta}M_1^\theta$ 究竟从何而来？它的数学心脏其实是一条极为优美的复分析定理。
+为了理解这里的几何平均，先研究一个标量问题。如果全纯函数的模在两条平行直线上各有上界，在中间的平行线上能给出怎样的估计？
 
 \begin{courseboard}
 \begin{lemma}[Hadamard 三线引理]\label{lem:three-lines}
@@ -222,7 +241,7 @@
 \end{lemma}
 \end{courseboard}
 
-两边取对数看得更加透彻：$\log\sup_y|F(\theta+iy)|\le(1-\theta)\log A+\theta\log B$，也就是说竖直线上模的对数上确界是一个凸函数，被两端边界值的线性插值压在下方！这与复变函数中的\textbf{Hadamard 三圆定理}完全同构——指数映射 $z\mapsto e^{cz}$ 恰把竖直带状区域里的平行直线 $\Re z=\theta$ 映成圆环中的同心圆。若改用自右边界起算的参数 $1-\theta$，两端权重随之互换。
+若 $F$ 不恒为零，记 $M(\theta)=\sup_y|F(\theta+iy)|$。把结论用于任意两条竖线之间的子带再取对数，便知 $\log M(\theta)$ 是凸函数。它的图像在连接两端点的弦下方。把圆环上的全纯函数与 $z\mapsto r_0(r_1/r_0)^z$ 复合（$0<r_0<r_1$），竖线对应同心圆，便得到 Hadamard 三圆定理中关于对数半径的凸性。若从右边界起算参数，则两端权重互换。
 
 \begin{center}
 \begin{tikzpicture}[x=6.8cm,y=.65cm,>=Stealth,font=\small]
@@ -238,7 +257,7 @@
 \end{center}
 
 \begin{supplement}[Hadamard 三线引理的复分析证明]
-如果带状区域是有界矩形，只需对 $A^{z-1}B^{-z}F(z)$ 直接套用最大模原理即可；唯一的障碍是带状区域沿虚轴方向无限延伸。为此引入经典的 Phragmén--Lindelöf 衰减因子：对任意 $\varepsilon>0$，定义辅助全纯函数
+先看 $A^{z-1}B^{-z}F(z)$。它在两条竖直边上的模至多为 $1$。把无限带截成矩形后，还有上下两条水平边要控制。为此，对 $\varepsilon>0$ 引入 Phragmén--Lindelöf 衰减因子，令
 \[
   G_\varepsilon(z):=A^{z-1}B^{-z}\,e^{\varepsilon(z^2-1)}F(z).
 \]
@@ -248,7 +267,7 @@
   =e^{\varepsilon(x^2-y^2-1)}
   \le e^{-\varepsilon y^2}.
 \]
-由此可见：其一，在两条竖直边界 $x=0$ 与 $x=1$ 上恒有 $|G_\varepsilon(iy)|\le 1$ 及 $|G_\varepsilon(1+iy)|\le 1$；其二，由于 $F$ 在闭带上有界（设 $|F|\le M$），当 $|y|\to\infty$ 时，因子 $e^{-\varepsilon y^2}$ 强力压制一切常数，使 $|G_\varepsilon(x+iy)|\le M\max(A^{-1},B^{-1})e^{-\varepsilon y^2}\to 0$ 关于 $x\in[0,1]$ 一致成立。
+因此在两条竖直边上仍有 $|G_\varepsilon|\le1$。又因 $F$ 在闭带上有界，设 $|F|\le M$，便有 $|G_\varepsilon(x+iy)|\le M\max(A^{-1},B^{-1})e^{-\varepsilon y^2}$。这个上界随 $|y|\to\infty$ 一致趋于零。
 
 任取带内一点 $z_0=\theta+iy_0$。选足够大的高度 $Y>|y_0|$，使在矩形 $[0,1]\times[-Y,Y]$ 的上下两条水平边 $y=\pm Y$ 上也有 $|G_\varepsilon|\le 1$。由有界矩形上的最大模原理，立得 $|G_\varepsilon(z_0)|\le 1$，即
 \[
@@ -257,7 +276,34 @@
 令 $\varepsilon\downarrow 0$ 即证 $|F(\theta+iy_0)|\le A^{1-\theta}B^\theta$。
 \end{supplement}
 
-将三线引理施于一对 $L^p$ 空间上的复参数测试函数族，便得到分析中最常用的 \textbf{Riesz--Thorin 插值定理}：设 $1\le p_0,p_1,q_0,q_1\le\infty$，若线性算子 $T$ 同时满足
+\begin{supplement}[复插值空间中的元素从哪里来]
+给 $X_0+X_1$ 配上范数 $\inf_{a=a_0+a_1}(\|a_0\|_{X_0}+\|a_1\|_{X_1})$。考虑在闭带上有界连续、在开带内全纯的 $X_0+X_1$ 值函数 $F$。要求 $t\mapsto F(j+it)$ 在 $X_j$ 中连续，且当 $|t|\to\infty$ 时趋于零，$j=0,1$。记这些函数组成的空间为 $\mathcal A$，令
+\[
+ \|F\|_{\mathcal A}=\max_{j=0,1}\sup_{t\in\R}\|F(j+it)\|_{X_j},
+ \qquad [X_0,X_1]_\theta=\{F(\theta):F\in\mathcal A\}.
+\]
+元素 $a$ 的插值范数为所有满足 $F(\theta)=a$ 的 $\|F\|_{\mathcal A}$ 的下确界。对和空间的单位对偶泛函 $\ell$，将三线引理用于 $\ell(F(z))$ 再取上确界，得 $\sup_z\|F(z)\|_{X_0+X_1}\le\|F\|_{\mathcal A}$。于是 $\mathcal A$ 中的 Cauchy 列在闭带上一致收敛，边界上还分别在 $X_j$ 中一致收敛。极限仍属 $\mathcal A$。取值映射连续，所以中间空间是 Banach 空间对闭核的商。
+
+给定 $a=F(\theta)$，比较 $G(z)=e^{b(z-\theta)}TF(z)$ 在两条边上的范数。$T$ 在和空间之间也有界，故保持连续性与全纯性。两端上界分别是
+\[
+ e^{-b\theta}M_0\|F\|_{\mathcal A},\qquad
+ e^{b(1-\theta)}M_1\|F\|_{\mathcal A}.
+\]
+令 $e^b=M_0/M_1$，两界相等。由于 $G(\theta)=Ta$，再对所有 $F$ 取下确界即得几何平均估计。某个 $M_j=0$ 时，先用 $M_j+\varepsilon$ 再取极限。
+\end{supplement}
+
+\begin{supplement}[直接核对频率权的插值]
+设 $s_0<s_1$，$s=(1-\theta)s_0+\theta s_1$。经 $u\mapsto\langle\xi\rangle^{s_0}\widehat u$，只需处理 $X_0=L^2$ 与 $X_1=L^2(w^2d\xi)$，其中 $w=\langle\xi\rangle^{s_1-s_0}\ge1$。若 $w^\theta v\in L^2$，取
+\[
+ F(z)=w^{\theta-z}v .
+\]
+这使两边的范数都等于 $\|w^\theta v\|_2$。在 $w\le N$ 上全纯性直接可验，舍去的尾部在和空间及相应的边界范数下均不超过 $\|\ind_{\{w>N\}}w^\theta v\|_2\to0$。再乘 $e^{\varepsilon(z-\theta)^2}$ 使两边在无穷远衰减，中心值 $v$ 不变。令 $\varepsilon\downarrow0$ 就有 $\|v\|_{[X_0,X_1]_\theta}\le\|w^\theta v\|_2$。
+
+反过来，若 $v=F(\theta)$，对任意 $L^2$ 单位向量 $g$，将三线引理用于
+$\int_{\{w\le N\}} w^z F(z)\overline g\,d\xi$。两边的模都不超过 $\|F\|_{\mathcal A}$，故对 $g$ 取上确界可得 $\|\ind_{\{w\le N\}}w^\theta v\|_2\le\|F\|_{\mathcal A}$。令 $N\to\infty$，对 $F$ 取下确界即得反向估计。由 $w^\theta\langle\xi\rangle^{s_0}=\langle\xi\rangle^s$，便证得 $[H^{s_0}(\R^n),H^{s_1}(\R^n)]_\theta=H^s(\R^n)$，用傅里叶范数时还是等距的。
+\end{supplement}
+
+换成 $L^p$ 估计，变化的是可积指数。下面叙述 \textbf{Riesz--Thorin 插值定理}。设输入和输出空间均取欧氏空间上的 Lebesgue 测度，$1\le p_0,p_1,q_0,q_1\le\infty$。若同一复线性算子 $T$ 满足
 \[
   \|Tf\|_{L^{q_0}}\le M_0\|f\|_{L^{p_0}},
   \qquad
@@ -270,36 +316,45 @@
  \frac{1}{q_\theta}=\frac{1-\theta}{q_0}+\frac{\theta}{q_1}.
 \]
 
-\begin{example}[只攻克两个端点，立刻收获 Young 卷积不等式]
+\begin{supplement}[为什么线性变化的是指数的倒数]
+记 $p=p_\theta$，$q=q_\theta$。先设 $p<\infty$ 且 $q>1$，取有界支集的简单函数 $f,g$，使 $\|f\|_p=\|g\|_{q'}=1$。令
+\[
+ f_z=\frac f{|f|}|f|^{p((1-z)/p_0+z/p_1)},\qquad
+ g_z=\frac g{|g|}|g|^{q'((1-z)/q_0'+z/q_1')}.
+\]
+在各自的零集上取零。复幂只取有限个非零底数，所以 $H(z)=\int (Tf_z)g_z$ 是有限个指数函数的线性组合，在闭带有界，因为 $z$ 的虚部只改变各项的相位。这里采用双线性配对，若对 $g_z$ 取共轭就会破坏全纯性。边界上 $\|f_{j+it}\|_{p_j}=\|g_{j+it}\|_{q_j'}=1$，指数为无穷时在非零集上模恰为 $1$。故 $|H(j+it)|\le M_j$。三线引理给出 $|\int (Tf)g|\le M_0^{1-\theta}M_1^\theta$。先对 $g$ 取上确界，再按稠密性延拓到所有 $f\in L^p$。这里 $L^p$ 连续嵌入 $L^{p_0}+L^{p_1}$（以函数大小分割即可），所以延拓与原算子一致。若 $p=\infty$，两输入端同为 $L^\infty$，直接取 $f_z=f$。若 $q=1$，两输出端同为 $L^1$，取 $g_z=g$。有界支集的简单函数足以检验 $L^1$ 范数。
+\end{supplement}
+
+\begin{example}[从两个端点推出 Young 卷积不等式]
 固定核函数 $f\in C_c^\infty(\R^n)$，把与 $f$ 的卷积视作线性算子 $T_f g:=f*g$。只需直接算清最容易的两个端点：
 \begin{itemize}[topsep=0.2em,itemsep=0.1em]
-  \item 在 $L^1\to L^1$ 端，套用 Tonelli 换序立得
+  \item 在 $L^1\to L^1$ 端，由 Tonelli 定理，
   \[
     \|f*g\|_1\le\iint |f(x-y)|\,|g(y)|\,dx\,dy=\|f\|_1\|g\|_1;
   \]
-  \item 在 $L^\infty\to L^\infty$ 端，直接提上确界 $|g(x-y)|\le\|g\|_\infty$ 立得 $\|f*g\|_\infty\le\|f\|_1\|g\|_\infty$。
+  \item 在 $L^\infty\to L^\infty$ 端，对积分中的 $g$ 取本性上确界，得 $\|f*g\|_\infty\le\|f\|_1\|g\|_\infty$。
 \end{itemize}
-两端具有完全相同的算子界 $M_0=M_1=\|f\|_1$。对任意 $1<p<\infty$，取插值参数 $\theta=1-1/p\in(0,1)$，则 $\frac{1}{p_\theta}=\frac{1-\theta}{1}+\frac{\theta}{\infty}=\frac{1}{p}=\frac{1}{q_\theta}$，Riesz--Thorin 定理立刻输出
+两个端点都可以选取 $\|f\|_1$ 作为算子范数的上界。对 $1<p<\infty$，取 $\theta=1-1/p$，输入与输出的指数都满足 $1/p=1-\theta$。于是
 \[
   \|f*g\|_p\le\|f\|_1^{1-\theta}\|f\|_1^\theta\,\|g\|_p=\|f\|_1\|g\|_p
   \qquad (1\le p\le\infty),
 \]
 再由 $C_c^\infty$ 在 $L^1$ 中的稠密性推广到任意 $f\in L^1(\R^n)$。
 
-更进一步，同样的两步法只需再算一次 Hölder，就能直接推出\textbf{一般 Young 卷积不等式}：固定 $f\in L^p(\R^n)$（$1\le p\le\infty$），先在两端分别建立
+对于\textbf{一般 Young 卷积不等式}，固定 $f\in L^p(\R^n)$（$1\le p\le\infty$）。交换前一结论中两因子的角色，得到下式的第一个端点。逐点用 Hölder 得到第二个端点，
 \[
   \|f*g\|_p\le\|f\|_p\|g\|_1\quad (L^1\to L^p),
   \qquad
   \|f*g\|_\infty\le\|f\|_p\|g\|_{p'}\quad (L^{p'}\to L^\infty,\;\tfrac1p+\tfrac1{p'}=1).
 \]
-在 $(p_0,q_0)=(1,p)$ 与 $(p_1,q_1)=(p',\infty)$ 之间任取 $\theta\in[0,1]$，记 $q=p_\theta$、$r=q_\theta$，消去 $\theta$ 恰得 $1+\frac1r=\frac1p+\frac1q$（$p,q,r\in[1,\infty]$），于是立得
+在 $(p_0,q_0)=(1,p)$ 与 $(p_1,q_1)=(p',\infty)$ 之间插值。记 $q=p_\theta$、$r=q_\theta$，消去 $\theta$ 得 $1+1/r=1/p+1/q$，范围为 $1\le q\le p'$。当 $p=\infty$ 时只余 $q=1$。综上，
 \[
   \|f*g\|_r\le\|f\|_p\|g\|_q .
 \]
 \end{example}
 
-\begin{supplement}[精选例题：用 Riesz--Thorin 插值六行证出 Hausdorff--Young 不等式]
-在第四、八至十回中，我们反复用到傅里叶变换的两个极端估计：对 $f\in L^1(\R^n)$ 有 $\|\widehat f\|_{L^\infty(\R^n)}\le(2\pi)^{-n/2}\|f\|_{L^1(\R^n)}$，而 Plancherel 定理给出 $L^2(\R^n)$ 上的等距 $\|\widehat f\|_{L^2(\R^n)}=\|f\|_{L^2(\R^n)}$。请利用 Riesz--Thorin 插值定理，立即推出对任意中间指数 $1\le p\le 2$ 的 \textbf{Hausdorff--Young 不等式}：
+\begin{supplement}[精选例题：傅里叶变换的 Hausdorff--Young 不等式]
+第四回给出 $\|\widehat f\|_\infty\le(2\pi)^{-n/2}\|f\|_1$，Plancherel 定理给出 $\|\widehat f\|_2=\|f\|_2$。与卷积例子相比，输入指数从 $1$ 增大到 $2$ 时，输出指数反而从无穷降到 $2$。试推出 $1\le p\le2$ 时的估计
 \[
   \|\widehat f\|_{L^{p'}(\R^n)}
   \le (2\pi)^{n\left(\frac{1}{2}-\frac{1}{p}\right)}\|f\|_{L^p(\R^n)},
@@ -318,14 +373,22 @@
                     =1-\frac{1}{p}=\frac{1}{p'}
   \;\Longrightarrow\; q_\theta=p' .
 \]
-于是 Riesz--Thorin 定理直接给出 $\|\Four\|_{L^p\to L^{p'}}\le M_0^{1-\theta}M_1^\theta=(2\pi)^{-\frac{n}{2}(\frac{2}{p}-1)}=(2\pi)^{n(\frac{1}{2}-\frac{1}{p})}$，按稠密性连续延拓至全体 $L^p(\R^n)$ 即证。（顺带一提，当 $p>2$ 时，由伸缩变换唯一允许的共轭指数满足 $p'<2$，但一般 $L^p(\R^n)$ 函数的傅里叶变换只是缓增分布而未必属于 $L^{p'}(\R^n)$，故该不等式仅在 $1\le p\le 2$ 成立。）
+故 $\|\Four\|_{L^p\to L^{p'}}\le M_0^{1-\theta}M_1^\theta=(2\pi)^{n(1/2-1/p)}$。在 $p=1$ 处代回去，恰好恢复对称归一化因子。在 $p=2$ 处，常数回到 $1$。
+
+伸缩迫使目标指数为 $p'$，却不能保证 $p>2$ 时仍有界。为看清障碍，取 $0\ne\varphi\in C_c^\infty(\R^n)$，令 $a$ 足够大使 $\varphi(x-jae_1)$ 的支撑两两不交。取独立等概率符号 $\varepsilon_j=\pm1$，令 $f=\sum_{j=1}^N\varepsilon_j\varphi(x-jae_1)$，则 $\|f\|_p=N^{1/p}\|\varphi\|_p$。另一方面，$\widehat f=\widehat\varphi S$，其中 $S=\sum_{j=1}^N\varepsilon_j e^{-ija\xi_1}$。展开可得 $\mathbb E|S|^2=N$，$\mathbb E|S|^4\le3N^2$，因为只有下标成对的项可能留下。由 Hölder，
+\[
+ N\le(\mathbb E|S|)^{2/3}(\mathbb E|S|^4)^{1/3},
+ \qquad \mathbb E|S|\ge\sqrt{N/3}.
+\]
+对符号取平均并用积分三角不等式，$\mathbb E\|\widehat f\|_{p'}\ge\|\mathbb E|\widehat f|\|_{p'}\ge\sqrt{N/3}\,\|\widehat\varphi\|_{p'}$，故至少有一组符号达到此下界。若 $p>2$，它比 $N^{1/p}$ 增长得快，统一估计不可能成立。若所有 $L^p$ 函数的分布傅里叶变换都属于 $L^{p'}$，由两端到缓增分布空间的连续嵌入，算子有闭图，由闭图定理又应有界，矛盾。
 \end{supplement}
 
 \section{Slobodeckij 差商半范数与半空间跨界延拓}
 \label{sec:frac-diff}
 
-回到 §11.2 的第三种描述：傅里叶变换用 $\langle\xi\rangle^s$ 干净利落地定义了所有实数阶的微分尺度，但回到物理空间时，对于 $0<s<1$，怎样不借频率就能直接“摸出”一个函数拥有 $s$ 阶导数？一阶导数比较的是相距极近的两点之差与距离之比；分数阶导数则把所有方向、所有距离的平方差统一加权积分起来。第九回检验临界反例时曾用过的一维半阶积分，正是下面定理在 $n=1,s=1/2$ 时的特例。
+回到 §11.2 的第三种描述。一阶导数比较相近两点的差与距离之比。小于一阶时，可以把不同方向、不同距离的平方差加权积分起来。关键是选什么权，才会在频域中恰好得到 $|\xi|^{2s}$。第九回检验临界反例时用过的一维半阶积分，就是 $n=1,s=1/2$ 的特例。
 
+\Needspace{15\baselineskip}
 \begin{courseboard}
 \begin{theorem}[分数阶 Sobolev 空间的差分刻画]\label{thm:slobodeckij}
 设 $0<s<1$，$f\in L^2(\R^n)$，记物理空间差商半范数（Slobodeckij 半范数）为
@@ -351,19 +414,19 @@
  \int_{\R^n}|f(x+h)-f(x)|^2\,dx
  =4\int_{\R^n}\sin^2\!\left(\frac{h\cdot\xi}{2}\right)|\widehat f(\xi)|^2\,d\xi .
 \]
-因为所有被积函数均非负，乘以 $|h|^{-n-2s}$ 后可以直接调用 Tonelli 定理交换 $h$ 与 $\xi$ 的积分次序（无须预先假设积分有限），立刻将每个频率 $\xi$ 对应的权重剥离出来：
+上述等式对每个 $h$ 都成立。乘以 $|h|^{-n-2s}$ 后，由非负性可直接用 Tonelli 定理交换 $h$ 与 $\xi$ 的积分次序，无须预先假设积分有限。这样就能读出各频率的权重，
 \[
  [f]_{s,\R^n}^2=\int_{\R^n}K(\xi)|\widehat f(\xi)|^2\,d\xi,
  \qquad
  K(\xi):=4\int_{\R^n}\frac{\sin^2(h\cdot\xi/2)}{|h|^{n+2s}}\,dh .
 \]
 
-奇妙的是，我们根本不必硬算出 $K(\xi)$ 的具体数值，只需凭借\textbf{伸缩不变性}与\textbf{旋转不变性}就能把它的结构一网打尽！对任意 $\xi\ne 0$，记单位方向向量 $\omega:=\xi/|\xi|$，作尺度变换 $z=|\xi|h$（$dh=|\xi|^{-n}\,dz$）：
+只用伸缩和旋转就能确定 $K$ 对频率的依赖。由定义 $K(0)=0$。对 $\xi\ne0$，令 $\omega=\xi/|\xi|$，作尺度变换 $z=|\xi|h$，此时 $dh=|\xi|^{-n}\,dz$，于是
 \[
   K(\xi)=4\int_{\R^n}\frac{\sin^2(z\cdot\omega/2)}{(|z|/|\xi|)^{n+2s}}|\xi|^{-n}\,dz
         =|\xi|^{2s}K(\omega).
 \]
-再任取将 $\omega$ 映到第一标准基向量 $e_1$ 的正交旋转矩阵，由于正交变换保持体积元 $dz$ 与欧氏范数 $|z|$，立知 $K(\omega)$ 与方向 $\omega$ 无关，恒等于常数
+再作把 $\omega$ 送到 $e_1$ 的正交变换。它保持体积元与欧氏范数，故 $K(\omega)$ 与方向无关，都等于
 \[
  c_{n,s}:=K(e_1)=4\int_{\R^n}\frac{\sin^2(z_1/2)}{|z|^{n+2s}}\,dz .
 \]
@@ -375,20 +438,31 @@
 又因被积函数在开集上严格为正，故 $0<c_{n,s}<\infty$。最后把等式两端加上 $\|f\|_2^2=\|\widehat f\|_2^2$，借助初等双边不等式 $1+|\xi|^{2s}\asymp(1+|\xi|^2)^s=\langle\xi\rangle^{2s}$，即得非齐次范数等价 $\|f\|_2^2+[f]_{s,\R^n}^2\asymp\|f\|_{H^s(\R^n)}^2$。
 \end{proof}
 
-这一证明同时清清楚楚地回答了为何差商公式只适用于 $0<s<1$：若试图直接令 $s=1$，对任何非常数光滑函数 $f$，当 $h\to 0$ 时 $|f(x+h)-f(x)|^2/|h|^{n+2}\approx|\nabla f(x)\cdot\frac{h}{|h|}|^2|h|^{-n}$，其近零径向积分 $\int_0^1 r^{-1}\,dr$ 必然发散！因此超过一阶时（$s=k+\sigma$），必须先求满 $k$ 阶导数，再把差商半范数施于剩余的分数部分 $\sigma\in(0,1)$。
+若直接令 $s=1$，在原点附近的锥形区域 $|z_1|\ge |z|/2$ 内，$\sin^2(z_1/2)\ge c|z|^2$。径向积分出现 $\int_0^1 r^{-1}\,dr$，故 $K(\xi)=\infty$ 对每个 $\xi\ne0$ 成立，非零 $L^2$ 函数的这一差商积分必发散。对一般非常数光滑函数也能从局部看出这一点。选取方向导数非零的一点，在足够小的邻域和一簇相近方向上，差的模有下界 $c|h|$。因此在 $s=k+\sigma$、$0<\sigma<1$ 时，我们先求 $k$ 阶导数，再对它们取差商。
 
-更重要的是，差商积分 $[f]_{s,\Omega}$ 只读取区域内部两点的函数值，在光滑有界域 $\Omega$ 上直接给出了 $H^s(\Omega)$ 的内在等价范数。验证等价性时，从全空间到区域的方向不费吹灰之力：对任一全空间代表 $F|_\Omega=f$，积分区域缩小立得 $[f]_{s,\Omega}\le[F]_{s,\R^n}$。反方向则需要把域内函数有界地延拓到全空间——在平坦半空间 $U=\R^n_+$ 上，连最朴素的\textbf{偶延拓} $Ef(x',x_n):=f(x',|x_n|)$ 就能一口气搞定全部 $0<s<1$。把 $\R^n\times\R^n$ 拆成四个象限：同在上半空间或同在下半空间的积分各等于 $[f]_{s,U}^2$；对跨界点对 $x=(x',x_n)\in U$ 与 $y=(y',y_n)\in\R^n_-$，记 $y$ 的镜像为 $y^*=(y',-y_n)\in U$，由于 $x_n>0$ 且 $y_n<0$，
+限制到区域 $\Omega$ 只会缩小积分域，故对任一全空间代表 $F|_\Omega=f$，都有 $[f]_{s,\Omega}\le[F]_{s,\R^n}$。反向估计需要延拓。先看 $0<s<1$ 和 $U=\R^n_+$。偶延拓 $Ef(x',x_n)=f(x',|x_n|)$ 保证 $\|Ef\|_2^2=2\|f\|_{L^2(U)}^2$。把点对按所在半空间分成四类。同侧的两项各等于 $[f]_{s,U}^2$。对跨界的 $x\in U$、$y\in\R^n_-$，记 $y^*=(y',-y_n)$，则
 \[
   |x-y|^2-|x-y^*|^2=(x_n-y_n)^2-(x_n+y_n)^2=-4x_n y_n>0
   \;\Longrightarrow\;
   |x-y|>|x-y^*|.
 \]
-因 $Ef(y)=f(y^*)$，两块跨界积分各自都不超过 $[f]_{s,U}^2$，四块相加立得 $[Ef]_{s,\R^n}^2\le 4[f]_{s,U}^2$（即 $[Ef]_{s,\R^n}\le 2[f]_{s,U}$）。对照 §11.2 的临界半阶反例：偶反射把跨界跳跃彻底抹平，因此对全部 $0<s<1$（包括零延拓失效的 $1/2\le s<1$）都给出有界的分数阶延拓。
+由于 $Ef(y)=f(y^*)$，两块跨界积分各不超过 $[f]_{s,U}^2$，所以 $[Ef]_{s,\R^n}\le2[f]_{s,U}$。这说明即使零延拓可能产生跳跃，偶反射对 $0<s<1$ 仍然有界。
 
-平坦半空间上的光滑逼近、多尺度反射、复插值与差商等价既已全部贯通，下回作为全书压轴，便以单位分解拉直弯曲边界，把全空间全部利器搬入一般有界光滑域解出椭圆 Dirichlet 弱解，再将 $L^2$ 推向一般 $W^{k,p}$ 空间与 Gagliardo--Nirenberg--Sobolev 嵌入。且看下回分解。
+\begin{supplement}[高阶差商如何跨过边界]
+令 $s=k+\sigma$，$k\ge1$，$0<\sigma<1$。在全空间把差商恒等式用于每个 $k$ 阶导数。由 $\sum_{|\alpha|=k}|\xi^\alpha|^2\asymp|\xi|^{2k}$，加上低阶范数即得到 $H^s$ 的等价范数。
+
+在半空间应用 §11.1 的 $E_k$。若 $v=D^\alpha f$，$|\alpha|=k$，$b_j=c_j(-j)^{\alpha_n}$，则 $\sum_j b_j=1$。由整数阶逼近，反射后的导数在下半空间几乎处处等于 $\sum_j b_jv(y',-jy_n)$。因而对 $t,r>0$，
+\[
+ D^\alpha E_k f(x',t)-D^\alpha E_k f(y',-r)
+   =\sum_j b_j\bigl(v(x',t)-v(y',jr)\bigr)
+\]
+几乎处处成立。右边点对的距离至多为原距离的 $j$ 倍。有限和取模平方后逐项估计，再以 $jr$ 换去 $r$，每项都由 $C_{n,k,\sigma}[v]_{\sigma,U}^2$ 控制。若两点都在下半空间，就把两个法向距离同时放大 $j$ 倍，仍有相同类型的估计。这里正好用到第 $k$ 阶也匹配。少一个条件，跨界差就未必能写成域内差的线性组合。
+\end{supplement}
+
+平坦边界上的逼近、反射与插值已有了着落。下回将把弯曲边界分片拉直，用这些局部构造求解光滑有界域上的 Dirichlet 问题，再从 $L^2$ 走到一般 $L^p$，考察一阶导数能给函数本身带来多少可积性。
 
 \begin{furtherreading}
-L.\ C.\ Evans，\textit{Partial Differential Equations}（第 2 版，2010），第 5 章 §§5.3--5.4 讨论光滑逼近与延拓算子；E.\ M.\ Stein，\textit{Singular Integrals and Differentiability Properties of Functions}（1970），第 VI 章建立半空间与 Lipschitz 域上的通用延拓算子；复插值与 Riesz--Thorin 定理亦见 Stein--Shakarchi，\textit{Functional Analysis}，第 2 章。
+L.\ C.\ Evans，\textit{Partial Differential Equations}（第 2 版，2010），§§5.3--5.4 讨论光滑逼近与延拓。E.\ M.\ Stein，\textit{Singular Integrals and Differentiability Properties of Functions}（1970），第 VI 章给出半空间与 Lipschitz 域上的通用延拓构造。关于插值，可对读刘保平《偏微分方程讲义》附录 A.1--A.2，特别是用频率权验证中间阶的推论 A.13 及限制回区域的例 A.15。
 \end{furtherreading}
 
 \fi
@@ -396,19 +470,19 @@ L.\ C.\ Evans，\textit{Partial Differential Equations}（第 2 版，2010），
 \BookReview{
 \ReviewSection{半空间光滑逼近、多尺度反射与三种正阶描述}
 \begin{courserecap}[半空间多尺度反射与三步光滑逼近]
-在 $U=\R^n_+$ 上，对光滑数据 $f\in C_c^\infty(\overline U)$ 令 $E_k f(x',x_n)=\sum_{j=1}^{k+1}c_j f(x',-jx_n)$（$x_n<0$），解 Vandermonde 方程组 $\sum_{j=1}^{k+1}(-j)^r c_j=1$（$0\le r\le k$）使 $E_k f\in C_c^k(\R^n)$；法向换元给出系数 $j^{\alpha_n-1/2}$，故同一算子 $E_k$ 同时在 $H^m(U)\to H^m(\R^n)$（$0\le m\le k$）上有界。一般 $f\in H^k(U)$ 的逼近按严格次序三步完成：\textbf{（1）远处截断 $f_R=\chi(x/R)f$}；\textbf{（2）向下平移 $g_\delta(x)=f_R(x+\delta e_n)$（$x_n>-\delta$，下方填零）腾出缓冲带}；\textbf{（3）取半径 $0<h<\delta$ 磨光 $v=\eta_h*g_\delta$}，使卷积球碰不到接缝 $x_n=-\delta$，三步各压至 $\varepsilon/3$。
+在 $U=\R^n_+$ 上保留 $f$，在 $x_n<0$ 令 $E_k f(x',x_n)=\sum_{j=1}^{k+1}c_j f(x',-jx_n)$。解 $\sum_{j=1}^{k+1}(-j)^r c_j=1$（$0\le r\le k$）接齐各阶法向导数。换元后出现因子 $j^{\alpha_n-1/2}$，故同一 $E_k$ 在 $H^m(U)\to H^m(\R^n)$ 上有界（$0\le m\le k$ 为整数）。先对全空间光滑紧支函数的限制证明，再用稠密性。对一般 $f$ 先截断 $f_R=\chi(x/R)f$，再置 $g_\delta(x)=f_R(x+\delta e_n)$（$x_n>-\delta$，下方填零），最后以半径 $h<\delta$ 磨光，使卷积球碰不到接缝。三步误差依次控制在 $\varepsilon/3$ 内。
 \end{courserecap}
 
 由此，半空间及有界光滑区域上的正阶空间 $H^s(\Omega)$ 有三条等价描述：
 \begin{itemize}[topsep=0.15em,itemsep=0.1em]
   \item \textbf{限制与商范数：} $H^s_{\mathrm{res}}(\Omega)=H^s(\R^n)/\ker R_\Omega$，$\|f\|_{\mathrm{res}}=\inf_{F|_\Omega=f}\|F\|_{H^s(\R^n)}$；
-  \item \textbf{弱导数与复插值：} 整数阶采用各弱导数的 $L^2$ 范数，中间阶取 $[L^2(\Omega),H^k(\Omega)]_{s/k}$；
-  \item \textbf{物理空间差商（Slobodeckij 范数）：} 对 $s=k+\sigma$（$0<\sigma<1$）在 $\|f\|_{H^k(\Omega)}^2$ 上叠加各 $k$ 阶导数的 $[v]_{\sigma,\Omega}^2=\iint_{\Omega\times\Omega}\frac{|v(x)-v(y)|^2}{|x-y|^{n+2\sigma}}\,dx\,dy$。全空间上由 $y=x+h$、Plancherel、Tonelli 与伸缩旋转不变性得 $[v]_{\sigma,\R^n}^2=c_{n,\sigma}\int|\xi|^{2\sigma}|\widehat v|^2\,d\xi$（近零需 $\sigma<1$、远处需 $\sigma>0$）；半空间偶反射由 $|x-y|>|x-y^*|$ 给出 $[Ev]_{\sigma,\R^n}\le 2[v]_{\sigma,U}$。
+  \item \textbf{弱导数与复插值：} 整数阶采用各弱导数的 $L^2$ 范数，中间阶取 $[L^2(\Omega),H^k(\Omega)]_{s/k}$（整数 $k>s$）。同一延拓和限制在两端有界且先延拓再限制为恒等，插值后仍然如此；
+  \item \textbf{差商刻画：} 对 $s=k+\sigma$（$0<\sigma<1$）在 $\|f\|_{H^k(\Omega)}^2$ 上加各 $k$ 阶导数的 $[v]_{\sigma,\Omega}^2=\iint_{\Omega\times\Omega}\frac{|v(x)-v(y)|^2}{|x-y|^{n+2\sigma}}\,dx\,dy$。令 $y=x+h$，由 Plancherel、Tonelli、伸缩与旋转得 $[v]_{\sigma,\R^n}^2=c_{n,\sigma}\int|\xi|^{2\sigma}|\widehat v|^2\,d\xi$。偶反射使跨界点对距离缩小，故 $[Ev]_{\sigma,\R^n}\le2[v]_{\sigma,U}$。高阶用 $E_k$，反射后的导数系数之和为一，跨界差仍化成域内差。
 \end{itemize}
 \textbf{零边界与负阶辨析：} $H_0^t(\Omega)$ 为 $C_c^\infty(\Omega)$ 按\emph{域内} $H^t(\Omega)$ 范数的闭包，常约定 $H^{-t}(\Omega)=(H_0^t(\Omega))^*$；限制商 $H^{-t}_{\mathrm{res}}(\Omega)$ 的对偶则是按\emph{全空间}范数闭包得到的 $\widetilde H^t(\Omega)$。在临界半阶 $t=1/2$，区间 $(0,1)$ 上的常函数 $1\in H_0^{1/2}(0,1)$ 但 $\ind_{(0,1)}\notin H^{1/2}(\R)$（边界权积分发散），两者不能混同。
 
 \ReviewSection{Hadamard 三线引理与 Riesz--Thorin 复插值}
 \begin{itemize}[topsep=0.15em,itemsep=0.1em]
-  \item \textbf{三线引理与 Riesz--Thorin：} 在闭带 $0\le\Re z\le 1$ 上有界全纯且两边满足 $|F(iy)|\le A$、$|F(1+iy)|\le B$，用 Phragmén--Lindelöf 因子 $A^{z-1}B^{-z}e^{\varepsilon(z^2-1)}F(z)$ 结合最大模原理即证 $|F(\theta+iy)|\le A^{1-\theta}B^\theta$。由此 Riesz--Thorin 定理将端点界 $M_0,M_1$ 变为 $M_0^{1-\theta}M_1^\theta$（$L^p$ 指数按倒数线性插值）：在卷积两端插值得 Young 不等式 $\|f*g\|_r\le\|f\|_p\|g\|_q$（$1+1/r=1/p+1/q$），在傅里叶变换 $L^1\to L^\infty$ 与 $L^2\to L^2$ 间插值得 Hausdorff--Young 不等式 $\|\widehat f\|_{p'}\le(2\pi)^{n(\frac12-\frac1p)}\|f\|_p$（$1\le p\le 2$）。
+  \item 取开带内全纯、闭带上连续有界的 $F$。若 $|F(iy)|\le A$、$|F(1+iy)|\le B$，用最大模原理估计 $A^{z-1}B^{-z}e^{\varepsilon(z^2-1)}F(z)$，再令 $\varepsilon\downarrow0$，得 $|F(\theta+iy)|\le A^{1-\theta}B^\theta$。Riesz--Thorin 定理将同一线性算子的端点界变为 $M_0^{1-\theta}M_1^\theta$，输入、输出指数的倒数分别线性插值。固定卷积核得到 Young 不等式 $\|f*g\|_r\le\|f\|_p\|g\|_q$（$1+1/r=1/p+1/q$）。对傅里叶变换在 $L^1\to L^\infty$ 与 $L^2\to L^2$ 间插值，得 $\|\widehat f\|_{p'}\le(2\pi)^{n(1/2-1/p)}\|f\|_p$（$1\le p\le2$）。
 \end{itemize}
 }

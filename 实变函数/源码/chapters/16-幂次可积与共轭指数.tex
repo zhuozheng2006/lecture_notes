@@ -1,0 +1,383 @@
+\chapter{本性上确界细辨峰高\quad 共轭指数估乘积积分}\label{ch:lp19}
+
+\ifreviewonly\else
+
+\begin{coursemotivation}
+上回已经知道，对于 $f\in L^1(\R^n)$，球平均 $A_r f$ 既几乎处处趋于 $f$，又满足 $\|A_r f-f\|_1\to0$。但若误差集中在越来越窄的一段区间内，误差积分虽小，峰顶却可能始终一样高。怎样才能让高处的误差在计算中占更大的比重？
+
+一个办法是先把绝对误差平方再积分，也可以取更高次幂，甚至直接看删去零测集后还剩下多高的峰。本回先用同一个跳跃函数比较这些做法，再讨论一个相关的问题：已知两个函数各自的幂次积分，能否估计它们乘积的积分？
+\end{coursemotivation}
+
+\section{幂次积分与本性上确界}\label{sec:lpdef19}
+
+\subsection{从积分大小到本性有界}
+
+要用一个数描述函数的大小，首先得约定怎样对待零测集上的取值。任意正幂的积分都看不见这些点，逐点上确界却可能因改动一个点而改变。为了使两种量都只依赖于函数的等价类，下面在取上确界时也允许删去零测集。
+
+\begin{courseconcept}
+\begin{definition}[幂次可积与本性上确界]\label{def:lp19}
+设 $E\subseteq\R^n$ 是正测度的 Lebesgue 可测集，$f:E\to\RR$ 可测。对 $0<p<\infty$，记
+\[
+ \|f\|_p=\left(\int_E |f|^p\,dm\right)^{1/p}.
+\]
+对 $p=\infty$，取 $|f|$ 的\textbf{本性上确界}（essential supremum），也称为无穷范数，
+\begin{align*}
+ \|f\|_\infty
+ &=\inf\{M>0:|f(x)|\le M\ \text{对几乎处处的 }x\in E\text{ 成立}\}\\
+ &=\inf_{\substack{A\subseteq E\\m(A)=0}}\ \sup_{x\in E\setminus A}|f(x)|
+ =\operatorname*{ess\,sup}_{x\in E}|f(x)|.
+\end{align*}
+若没有这样的有限上界，约定下确界为 $+\infty$。对 $0<p\le\infty$ 统一记
+\[
+ L^p(E)=\{f:E\to\RR\ \text{可测}:\ \|f\|_p<\infty\}.
+\]
+\end{definition}
+\end{courseconcept}
+
+这里集合 $E$ 的测度允许为 $+\infty$，指标范围覆盖全部 $0<p\le\infty$（包括 $0<p<1$，而 $p\le 0$ 另有约定，暂不讨论）。取 $p=1$ 即回到熟悉的可积函数空间，简记为 $L(E)$ 时指的正是 $L^1(E)$；$p=\infty$ 则刻画「删去某个零测集后有界」的函数。记号 $\operatorname{ess\,sup}$ 是英文 essential supremum 的缩写。这里取的是 $|f|$ 的本性上确界，因而很大的负值与同样大小的正值对 $\|f\|_\infty$ 的影响相同。
+
+下文沿用 $L^1$ 的约定，将几乎处处相等的函数视为同一元素。因 $L^p(E)$ 中的每个函数都几乎处处有限，进行加法与数乘时可先在取无穷值的零测集上改赋为零，所得等价类与这种修改无关。
+
+还需注意一个记号分工：第\ref{ch:16}回讨论有界变差函数时，$\|f\|_\infty$ 表示逐点上确界，因为改动哪怕一个点的值也会改变全变差；这里的 $L^\infty$ 空间忽略零测集，取的是本性上确界。不过在非退化闭区间上的连续函数中，两者恰好重合——对任意 $\varepsilon>0$，$|f|$ 在最大值点附近总有一段正长度的区间满足取值大于最大值减去 $\varepsilon$，绝不可能靠删去零测集把上界压低。
+
+\textbf{本性上确界的两种写法为何等价？}若 $M>0$ 是一个几乎处处的上界，删去零测集 $A=\{|f|>M\}$ 后，剩余各点上的逐点上确界至多为 $M$；反过来，删去任意零测集 $A$ 后得到的有限上确界 $S$ 本身就是几乎处处的上界，故每个 $S+\varepsilon$（$\varepsilon>0$）都属于第一式的候选集。两方向分别取下确界，即知两式相等。
+
+\begin{classroomqa}[下确界本身能不能拿来控制函数？]
+可以，且无需额外留出 $\varepsilon$ 余量。设 $M=\|f\|_\infty<\infty$。对每个正整数 $j\in\Z_+$，按定义总存在几乎处处的上界小于 $M+1/j$，从而集合 $A_j=\{|f|>M+1/j\}$ 零测。若某点满足 $|f(x)|>M$，取充分大的 $j$ 便有 $x\in A_j$，因此
+\[
+ \{|f|>M\}=\bigcup_{j\ge1} A_j .
+\]
+由可数次可加性，右端的并仍是零测集。换言之，如果左端有正测度，必有某个 $A_j$ 的测度为正，与上界的选法矛盾。因此 $m\{|f|>M\}=0$，即 $|f(x)|\le\|f\|_\infty$ 对几乎处处的 $x\in E$ 成立。特别地，$\|f\|_\infty=0$ 当且仅当 $f=0$ 几乎处处成立，这与有限 $p$ 时由非负积分得到的零范数判据完全一致。
+\end{classroomqa}
+
+\begin{supplement}[同一族函数，看清三个临界情形]
+在 $(0,1)$ 上考察幂函数 $f_\alpha(x)=x^{-\alpha}$（$\alpha\ge0$）。对 $0<p<\infty$，直接积分得
+\[
+ \int_0^1 |f_\alpha(x)|^p\,dx=
+ \begin{cases}
+ (1-\alpha p)^{-1},&\alpha p<1,\\
+ +\infty,&\alpha p\ge1 ,
+ \end{cases}
+\]
+其中临界点 $\alpha p=1$ 呈现对数发散。至于 $p=\infty$：一旦 $\alpha>0$，对任意 $M>1$，超水平集 $\{f_\alpha>M\}=(0,M^{-1/\alpha})$ 都有正测度，无法借删去零测集得到有界函数，故 $f_\alpha\notin L^\infty(0,1)$；而当 $\alpha=0$ 时，即便把全部有理点上的取值改成 $+\infty$，本性上确界依然为 $1$，逐点上确界却已变为 $+\infty$。
+\end{supplement}
+
+\subsection{线性与三角不等式的区别}
+
+\begin{courseboard}
+\begin{proposition}\label{prop:lplinear19}
+对每个 $0<p\le\infty$，$L^p(E)$ 是实线性空间，且 $\|cf\|_p=|c|\,\|f\|_p$ 对所有 $c\in\R$ 成立。
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+先看数乘与齐次性——这也正好解释了定义中最后为何要取 $1/p$ 次方。当 $c=0$ 时，按有限值代表元约定，等式两端皆为零。当 $c\ne 0$ 且 $0<p<\infty$ 时，把 $f$ 换成 $cf$ 会使积分乘上 $|c|^p$；开 $p$ 次方恰好让度量值与函数按相同比例伸缩：
+\[
+ \|cf\|_p=\left(|c|^p\int_E|f|^p\,dm\right)^{1/p}=|c|\,\|f\|_p .
+\]
+当 $p=\infty$ 且 $c\ne 0$ 时，对任意零测集 $A$ 有 $\sup_{E\setminus A}|cf|=|c|\sup_{E\setminus A}|f|$，取下确界同样得一次齐次性。因而 $L^p(E)$ 对数乘封闭，余下只需验证加法封闭。
+
+设 $f_1,f_2\in L^p(E)$，取有限值代表元。当 $0<p<\infty$ 时，$\max\{|f_1|,|f_2|\}$ 仍可测。先用实数的三角不等式，再以两项中较大者控制它们的和：
+\[
+ |f_1+f_2|\le|f_1|+|f_2|\le2\max\{|f_1|,|f_2|\}.
+\]
+哪怕 $0<p<1$，在非负实轴上取 $p$ 次幂依然保序，且 $\max\{|f_1|^p,|f_2|^p\}\le|f_1|^p+|f_2|^p$。积分后开 $p$ 次方，系数 $2^p$ 恰好还原为 $2$：
+\begin{align*}
+ \|f_1+f_2\|_p
+ &\le 2\left(\int_E\max\{|f_1|^p,|f_2|^p\}\,dm\right)^{1/p}\\
+ &\le 2\left(\int_E (|f_1|^p+|f_2|^p)\,dm\right)^{1/p}
+ =2\bigl(\|f_1\|_p^p+\|f_2\|_p^p\bigr)^{1/p}<\infty .
+\end{align*}
+验证加法封闭只需确认右端有限，整个推导并未预先动用 $L^p$ 三角不等式。
+
+当 $p=\infty$ 时，借助前面问答已证的「本性上确界本身即为几乎处处上界」，有
+\[
+ |f_1(x)+f_2(x)|\le |f_1(x)|+|f_2(x)|
+ \overset{\aeq}{\le} \|f_1\|_\infty+\|f_2\|_\infty .
+\]
+这里第一步对每点成立，第二步只需剔除两函数各自零测例外集的并，便使余下各点共用同一个有限上界。按定义取下确界立得 $\|f_1+f_2\|_\infty\le\|f_1\|_\infty+\|f_2\|_\infty<\infty$。
+\end{proof}
+
+\begin{supplement}[线性并不保证三角不等式]
+取 $E=(0,2)$，$f_1=\ind_{(0,1)}$，$f_2=\ind_{(1,2)}$。两者各自的 $\|\cdot\|_p$ 都等于 $1$，但当 $0<p<1$ 时，
+\[
+ \|f_1+f_2\|_p=2^{1/p}>2=\|f_1\|_p+\|f_2\|_p .
+\]
+可见对 $0<p<1$，虽然仍沿用记号 $\|\cdot\|_p$，它却不满足三角不等式，因而不能称作范数（只能视为拟范数）。
+\end{supplement}
+
+\Needspace{17\baselineskip}
+\begin{supplement}[跳跃函数的球平均：误差的宽度与高度]
+取 $f=\ind_{(0,1)}$ 视作 $\R$ 上的函数，并固定 $0<r<1/2$。一维球平均就是长为 $2r$ 的滑动窗口落在 $(0,1)$ 内的比例：
+\[
+ A_r f(x)=\frac{m\bigl((x-r,x+r)\cap(0,1)\bigr)}{2r}.
+\]
+窗口完全落在区间内时平均值为 $1$；当窗口从左向右滑过原点时，交集长度从 $0$ 线性增至 $2r$，故在 $[-r,r]$ 上有 $A_r f(x)=(x+r)/(2r)$，右端则关于 $x=1/2$ 对称。
+\begin{center}
+\begin{tikzpicture}[x=7.4cm,y=1.95cm,font=\small]
+ \fill[CourseResult!20] (-.20,0)--(0,0)--(0,.5)--cycle
+  (0,.5)--(0,1)--(.20,1)--cycle
+  (.80,1)--(1,1)--(1,.5)--cycle
+  (1,.5)--(1,0)--(1.20,0)--cycle;
+ \draw[->,CourseAside!85] (-.32,0)--(1.33,0) node[right] {$x$};
+ \draw[->,CourseAside!85] (0,-.04)--(0,1.32);
+ \draw[CourseAside!65,densely dotted] (1,0)--(1,1);
+ \draw[CourseAside!65,densely dotted] (0,.5)--(1,.5);
+ \draw[CourseResult,very thick] (-.30,0)--(-.20,0)--(.20,1)--(.80,1)--(1.20,0)--(1.28,0);
+ \draw[CourseDefinition,thick,dashed] (-.30,0)--(0,0) (0,1)--(1,1) (1,0)--(1.28,0);
+ \foreach \xx in {0,1}{
+  \fill[CourseDefinition] (\xx,0) circle (1.55pt);
+  \draw[draw=CourseDefinition,fill=white,line width=.68pt] (\xx,1) circle (2.35pt);
+  \fill[CourseResult] (\xx,.5) circle (1.55pt);
+ }
+ \foreach \xx/\tt in {-.20/-r,0/0,.20/r,.80/1-r,1/1,1.20/1+r}
+   \draw[CourseAside] (\xx,0)--(\xx,-.048) node[below,black] {$\tt$};
+ \node[left] at (-.018,.55) {$\frac12$};
+ \node[left] at (0,1) {$1$};
+ \draw[CourseResult,very thick] (.23,1.30)--(.32,1.30) node[right] {$A_r f$};
+ \draw[CourseDefinition,thick,dashed] (.61,1.30)--(.70,1.30) node[right] {$f$};
+\end{tikzpicture}
+\end{center}
+图中四块阴影三角形的竖直高度即误差 $|A_r f-f|$。除 $0,1$ 两跳跃点外，对每个固定 $x$，只要 $r$ 足够小误差便严格为零。对任意 $0<p<\infty$，四块对称三角形的积分相等，算得
+\[
+ \|A_r f-f\|_p^p
+ =4\int_0^r\left(\frac{r-x}{2r}\right)^p dx
+ =\frac{2^{2-p}}{p+1}\,r\longrightarrow0\qquad(r\downarrow0),
+\]
+特别地，$p=1$ 时总误差恰等于 $r$。不仅如此，若固定 $r\in(0,1/2)$ 而令 $p\to\infty$，便有
+\[
+ \|A_r f-f\|_p=\frac{1}{2}\left(\frac{4r}{p+1}\right)^{1/p}\longrightarrow\frac{1}{2}=\|A_r f-f\|_\infty ,
+\]
+直观印证了为何本性上确界记作 $p=\infty$。但若固定 $p=\infty$ 而令 $r\downarrow0$，情况截然不同：即使删去两个跳跃点，任给 $0<\eta<1/2$，在正测度区间 $(0,2r\eta)$ 上误差始终大于 $1/2-\eta$，故 $\|A_r f-f\|_\infty=1/2$ 恒定不降。半径缩小时，误差区间的宽度趋于零，误差峰的最大高度却纹丝不动。
+\end{supplement}
+
+\section{共轭指数与 Hölder 不等式}\label{sec:holder19}
+
+\subsection{乘积的两个因子怎样配对}
+
+回到加法问题：设 $1<p<\infty$，$h=f_1+f_2$。要想把前面的粗估计精炼为三角不等式，自然想到将 $|h|^p$ 拆成 $|h|$ 与 $|h|^{p-1}$ 的乘积，得到
+\[
+ \int_E|h|^p\,dm
+ \le \int_E |f_1|\,|h|^{p-1}\,dm+\int_E |f_2|\,|h|^{p-1}\,dm .
+\]
+已知 $f_i$ 的 $p$ 次积分有限，那么把第二个因子 $|h|^{p-1}$ 提到多少次幂，才能恰好得到 $|h|^p$？只要 $(p-1)q=p$，即 $q=p/(p-1)$，就能让 $(|h|^{p-1})^q=|h|^p$。这顺势引出一个更一般的核心问题：两个函数分别属于哪一对 $L^p$、$L^q$ 空间，才能用各自的大小直接控制它们乘积的积分？
+
+\begin{courseconcept}
+\begin{definition}[Hölder 共轭指标]
+若 $1\le p,q\le\infty$ 且满足
+\[
+ \frac1p+\frac1q=1,\qquad \frac1\infty:=0,
+\]
+就称 $p,q$ 互为 Hölder 共轭指标。特别地，$1$ 与 $\infty$ 互为共轭，$2$ 与自身共轭。
+\end{definition}
+\end{courseconcept}
+
+若 $0<p<1$，形式上解出的 $q=p/(p-1)<0$ 已越出这里的范围；在另加正性条件后可导出反向不等式，留待本节末的补充说明。
+
+\begin{courseboard}
+\begin{theorem}[Hölder 不等式]\label{thm:holder19}
+设 $p,q$ 互为共轭指标，$f\in L^p(E)$，$g\in L^q(E)$。则 $fg\in L^1(E)$，且
+\[
+ \|fg\|_1=\int_E |f(x)g(x)|\,dm(x)\le\|f\|_p\,\|g\|_q .
+\]
+\end{theorem}
+\end{courseboard}
+
+\subsection{端点、零范数与归一化}
+
+\begin{proof}
+\textbf{端点情形。}若 $p=\infty,\ q=1$，由于两范数均有限且 $|f|\le\|f\|_\infty\ \aeq$，直接提出常数上界即得
+\[
+ \int_E |fg|\,dm\le\|f\|_\infty\int_E|g|\,dm=\|f\|_\infty\|g\|_1 .
+\]
+当 $p=1,\ q=\infty$ 时交换两因子角色即可。
+
+\textbf{零范数情形。}以下设 $1<p,q<\infty$。若 $\|f\|_p=0$ 或 $\|g\|_q=0$，则相应函数几乎处处为零，从而 $fg=0\ \aeq$，不等式两端皆为零。
+
+\textbf{归一化。}现在 $A=\|f\|_p$ 与 $B=\|g\|_q$ 都是正数，可以用它们作分母。要说明这样做的理由，先看数值 Young 不等式：
+\[
+ ab\le\frac{a^p}{p}+\frac{b^q}{q},\qquad a,b\ge0 .
+\]
+若不经处理直接代入 $|f|,|g|$ 再积分，所得上界是加法形式的 $A^p/p+B^q/q$，还达不到乘积形式的目标 $AB$。把两个函数各自除以自身范数，正好让两项积分各自化为 $1$，相加恰成 $1/p+1/q=1$。
+
+对几乎每个固定的 $x\in E$ 取 $a=|f(x)|/A$、$b=|g(x)|/B$，逐点应用 Young 不等式后积分：
+\begin{align*}
+ \frac{\|fg\|_1}{AB}
+ &=\int_E \frac{|f|}{A}\frac{|g|}{B}\,dm\\
+ &\le \int_E\left[\frac1p\left(\frac{|f|}{A}\right)^p
+                   +\frac1q\left(\frac{|g|}{B}\right)^q\right]dm\\
+ &=\frac1p\,\frac{\int_E|f|^p\,dm}{A^p}
+   +\frac1q\,\frac{\int_E|g|^q\,dm}{B^q}\\
+ &=\frac1p\left(\frac{\|f\|_p}{A}\right)^p
+   +\frac1q\left(\frac{\|g\|_q}{B}\right)^q
+ =\frac1p+\frac1q=1 .
+\end{align*}
+起初左端按非负可测函数的广义积分理解（允许取 $+\infty$）；右端等于 $1$，因此乘回 $AB$ 后就同时证明了 $fg\in L^1(E)$ 与估计 $\|fg\|_1\le\|f\|_p\|g\|_q$。
+\end{proof}
+
+\begin{supplement}[数值 Young 不等式与 Hölder 的等号]
+当 $a=0$ 或 $b=0$ 时，数值 Young 不等式 $ab\le a^p/p+b^q/q$ 自动成立，且取等当且仅当 $a=b=0$（仍等价于 $a^p=b^q$）。当 $a,b>0$ 时，由对数函数 $\ln$ 的严格凹性，以 $1/p,1/q$ 为权即得
+\[
+ \ln(ab)=\frac1p\ln(a^p)+\frac1q\ln(b^q)\le\ln\!\left(\frac{a^p}{p}+\frac{b^q}{q}\right),
+\]
+取指数便得 Young 不等式，且由严格凹性知等号成立当且仅当 $a^p=b^q$。
+
+回看归一化后的推导，整串公式里\emph{唯一}作了放缩的一步就是逐点套用 Young 不等式。因此当 $1<p,q<\infty$ 且 $AB>0$ 时，Hölder 不等式取等当且仅当 Young 不等式右端减左端这一非负函数的积分为零，也即它几乎处处为零；写回原函数便是
+\[
+ \frac{|f|^p}{\|f\|_p^p}=\frac{|g|^q}{\|g\|_q^q}\quad\aeq
+\]
+例如任意非零 $f\in L^p$ 皆可配对 $g=|f|^{p-1}\in L^q$ 达到等号，说明不等式中的常数 $1$ 不可改进。端点情形 $p=\infty,\ q=1$ 则考察非负积分 $\int_E(\|f\|_\infty-|f|)|g|\,dm$，取等条件是在 $\{g\ne0\}$ 上几乎处处有 $|f|=\|f\|_\infty$。
+\end{supplement}
+
+\begin{supplement}[平方可积为何自然给出内积]
+取 $p=q=2$ 时，Hölder 不等式化为 Cauchy--Schwarz 不等式。对实值函数，
+\[
+ \left|\int_E fg\,dm\right|\le\int_E|fg|\,dm\le\|f\|_2\|g\|_2 .
+\]
+留意两步放缩的取等条件并不相同：第二步只关心绝对值，第一步取等还额外要求 $fg$ 几乎处处不变号。例如在 $(0,1)$ 上取 $f\equiv1$，令 $g$ 在前半段取 $1$、后半段取 $-1$，便有 $\int|fg|=\|f\|_2\|g\|_2=1$，而 $\int fg=0$。
+
+上述估计保证了 $\langle f,g\rangle=\int_E fg\,dm$ 对一切 $f,g\in L^2(E)$ 均有意义：它对称且双线性，满足 $\langle f,f\rangle=\|f\|_2^2\ge 0$，且 $\langle f,f\rangle=0$ 恰好刻画零等价类。欧氏空间的点积就这样自然推广到了抽象内积空间 $L^2(E)$（复值情形将第二个因子换作 $\overline g$；在圆周上配归一化测度 $dx/(2\pi)$，便正好回到上一回 Fourier 级数所用的内积）。
+\end{supplement}
+
+\Needspace{7\baselineskip}
+\begin{supplement}[有限测度这个条件用在哪里]
+当 $m(E)<\infty$ 时，常函数 $1$ 属于 $L^q(E)$ 且 $\|1\|_q=m(E)^{1/q}$，对 $g\equiv 1$ 应用 Hölder 不等式立得
+\[
+ \|f\|_1\le m(E)^{1/q}\|f\|_p .
+\]
+同样可以比较任意两个正的有限指标 $s<p$。把 $|f|^s$ 和 $1$ 配成一对，指数取 $p/s$ 与 $p/(p-s)$。前者恰使 $(|f|^s)^{p/s}=|f|^p$，因此
+\[
+ \int_E|f|^s\,dm\le \|f\|_p^s\,m(E)^{1-s/p},
+ \qquad \|f\|_s\le m(E)^{1/s-1/p}\|f\|_p .
+\]
+若 $p=\infty$，从 $|f|\le\|f\|_\infty$ 几乎处处成立出发，仍得后一式。特别地，在概率空间上 $m(E)=1$，随幂次增大，$\|f\|_p$ 单调不减。
+
+一旦 $m(E)=\infty$ 且 $p>1$，则共轭指标 $q<\infty$，常函数 $1$ 已不再属于 $L^q(E)$。例如在 $(1,\infty)$ 上，$x^{-1}$ 平方可积却不可积；反过来在 $(0,1)$ 上，$x^{-1/2}$ 可积却不平方可积——前者败在无穷远处的衰减不够快，后者败在原点附近的奇点过强。
+\end{supplement}
+
+\Needspace{12\baselineskip}
+\begin{supplement}[指标小于一时，怎样得到反向估计？]
+设 $0<p<1$，记 $q=p/(p-1)<0$。设可测函数 $f\ge0$、$0<g<\infty$ 几乎处处成立，且 $\int_E f^p\,dm$ 与 $\int_E g^q\,dm$ 均为有限正数，则有反向 Hölder 不等式：
+\[
+ \int_E fg\,dm\ge
+ \left(\int_E f^p\,dm\right)^{1/p}
+ \left(\int_E g^q\,dm\right)^{1/q}.
+\]
+这里的负指数只参与数值计算，不可将后一项视作范数。若左端为 $+\infty$，不等式自动成立；否则 $fg\in L^1(E)$，即 $(fg)^p\in L^{1/p}(E)$，且由 $-p/(1-p)=q$ 知 $g^{-p}\in L^{1/(1-p)}(E)$。将 $f^p$ 写作 $(fg)^p g^{-p}$，对真正的共轭指标 $1/p>1$ 与 $1/(1-p)>1$ 应用通常的 Hölder 不等式，得
+\[
+ \int_E f^p\,dm\le
+ \left(\int_E fg\,dm\right)^p
+ \left(\int_E g^{-p/(1-p)}\,dm\right)^{1-p}.
+\]
+第二项的指数正是 $q$。两边取 $1/p$ 次方，再把正有限数 $(\int_E g^q\,dm)^{(1-p)/p}$ 移至左端，并利用 $-(1-p)/p=1/q$，即得所求估计。
+\end{supplement}
+
+回到本节开头。我们为了证明三角不等式，才把 $|f_1+f_2|^p$ 拆成两个因子。现在 Hölder 不等式已经给出了估计乘积的办法，正好可以完成这段推导，再用所得的三角不等式回答球平均的逼近问题。
+
+\begin{supplement}[从 Hölder 不等式到 Minkowski 不等式]
+设 $1<p<\infty$，$f_1,f_2\in L^p(E)$，记 $h=f_1+f_2$。前面证明加法封闭时只用了粗估计，却保证了 $\|h\|_p$ 有限。取 $q=p/(p-1)$，由 $(p-1)q=p$ 可知 $|h|^{p-1}\in L^q(E)$，且
+\[
+ \bigl\||h|^{p-1}\bigr\|_q
+ =\left(\int_E|h|^p\,dm\right)^{1/q}
+ =\|h\|_p^{p-1}.
+\]
+将 Hölder 不等式分别用于两个乘积，便有
+\[
+ \|h\|_p^p
+ \le\sum_{i=1}^2\int_E |f_i|\,|h|^{p-1}\,dm
+ \le\bigl(\|f_1\|_p+\|f_2\|_p\bigr)\|h\|_p^{p-1}.
+\]
+若 $\|h\|_p=0$，所求不等式自然成立。否则可以约去有限正数 $\|h\|_p^{p-1}$，得到
+\[
+ \|f_1+f_2\|_p\le\|f_1\|_p+\|f_2\|_p .
+\]
+这就是 Minkowski 不等式。加上已经分别证明的 $p=1$ 和 $p=\infty$ 两个端点，再与前面不交区间的例子对照，就看清了为什么只有 $p\ge1$ 时才把 $\|\cdot\|_p$ 称为范数。
+\end{supplement}
+
+\begin{supplement}[球平均对哪些幂次仍能逼近原函数？]
+固定 $1\le p<\infty$，设 $f\in L^p(\R^n)$。每个球的测度都有限，前面的幂次比较保证 $f$ 在球上可积，因而 $A_r f$ 有定义。上回的证明依靠平移连续性。现在只需弄清两件事：怎样控制平均值的 $p$ 次幂，以及怎样把 $L^1$ 的平移连续性推广到 $L^p$。
+
+对球 $B$ 上的函数 $u$，将 Hölder 不等式用于 $|u|$ 和 $1$，两端除以 $m(B)$ 再取 $p$ 次幂，就有
+\[
+ \left|\frac{1}{m(B)}\int_B u\right|^p
+ \le \frac{1}{m(B)}\int_B |u|^p .
+\]
+在 $B_r(0)$ 上取 $u(y)=f(x+y)-f(x)$，对 $x$ 积分并用 Tonelli 定理换序（先选定 $f$ 的有限值 Borel 代表元），得到
+\[
+ \|A_r f-f\|_p^p
+ \le\frac{1}{|B_r|}\int_{B_r(0)}
+       \|f(\cdot+y)-f\|_p^p\,dy .
+\]
+
+为什么右端会趋于零？先把 $f$ 截成 $g=f\ind_{\{|x|\le R,\ |f|\le R\}}$。当 $R\to\infty$ 时，控制收敛定理给出 $\|f-g\|_p\to0$。固定 $R>0$ 后，$g$ 有界且支集有界，因而属于 $L^1$。由 $|g(x+y)-g(x)|\le2R$ 和 $L^1$ 平移连续性，
+\[
+ \|g(\cdot+y)-g\|_p^p\le(2R)^{p-1}\|g(\cdot+y)-g\|_1\longrightarrow0
+ \qquad(y\to0).
+\]
+最后用刚证的三角不等式和平移不变性把估计传回 $f$：
+\[
+ \|f(\cdot+y)-f\|_p\le 2\|f-g\|_p+\|g(\cdot+y)-g\|_p .
+\]
+先选定足够大的 $R$，再让 $|y|$ 足够小，右端就可任意小。因此只要 $r$ 足够小，前面球内的每一个平移误差都小，从而 $\|A_r f-f\|_p\to0$。
+
+两个范围之外的障碍并不相同。对 $p=\infty$，开头的跳跃函数已有球平均，只是误差的本性上确界不趋于零。对 $0<p<1$，甚至局部可积性都可能失效。例如在实线上取 $f(x)=1/x$（$0<x<1$），其余处取零。它属于 $L^p$，但任何包含原点的开区间上的积分都是 $+\infty$。
+\end{supplement}
+
+\begin{furtherreading}
+周民强《实变函数论》第 3 版 §6.1 印刷第 248--251 页讨论幂次可积、本性上确界和 Hölder 不等式。Folland 第 2 版 §6.1 的引理 6.1 与定理 6.2 将数值 Young 不等式、归一化及取等条件连在一起，可与第\ref{ch:15}回的卷积估计对照，分清同名不等式各自的适用对象。
+\end{furtherreading}
+
+\clearpage
+\CourseReviewHeading
+\fi
+
+\ReviewSection{幂次积分、本性上确界与线性}
+
+在正测度可测集 $E\subseteq\R^n$ 上，将几乎处处相等的可测函数认同为同一元素。对 $0<p\le\infty$，$L^p(E)$ 由 $\|f\|_p<\infty$ 的元素构成，其中
+\begin{align*}
+ \|f\|_p&=\left(\int_E|f|^p\,dm\right)^{1/p}\qquad(0<p<\infty),\\
+ \|f\|_\infty&=\inf\{M>0:|f|\le M\ \aeq\}
+ =\inf_{m(A)=0}\sup_{x\in E\setminus A}|f(x)|=\operatorname*{ess\,sup}_{x\in E}|f(x)|.
+\end{align*}
+若 $M=\|f\|_\infty<\infty$，则 $\{|f|>M\}=\bigcup_{j\ge1}\{|f|>M+1/j\}$ 零测，故本性上确界本身即为几乎处处的上界（与有界变差章节中取逐点上确界的 $\|\cdot\|_\infty$ 区分）。
+
+简记 $L(E)$ 即 $L^1(E)$。有限 $p$ 末步取 $1/p$ 次方保证了绝对一次齐次性，从而 $\|cf\|_p=|c|\,\|f\|_p$ 对全部 $0<p\le\infty$ 成立。加法封闭的验证分两路：有限 $p$ 时由 $|f+g|\le2\max\{|f|,|g|\}$ 得 $\|f+g\|_p\le2(\|f\|_p^p+\|g\|_p^p)^{1/p}<\infty$；$p=\infty$ 时剔除两例外集之并即得 $\|f+g\|_\infty\le\|f\|_\infty+\|g\|_\infty$。当 $0<p<1$ 时，取两互不相交的单位区间，其示性函数之和给出 $2^{1/p}>2$，故此时 $\|\cdot\|_p$ 不满足三角不等式。
+
+\begin{supplement}[球平均的误差]
+取 $f=\ind_{(0,1)}$，$0<r<1/2$。在 $[-r,r]$ 上 $A_r f(x)=(x+r)/(2r)$，右端对称，误差仅集中在两跳跃点附近。由两端四块对称三角形的误差可得
+\[
+ \|A_r f-f\|_p^p=\frac{2^{2-p}r}{p+1},\qquad
+ \|A_r f-f\|_p=\frac12\left(\frac{4r}{p+1}\right)^{1/p}.
+\]
+固定 $0<p<\infty$ 令 $r\downarrow0$，两式都趋于零。固定 $r$ 令 $p\to\infty$，第一式仍趋于零，开 $p$ 次方后的第二式却趋于 $1/2$。这正是 $\|A_r f-f\|_\infty$ 的值，因为误差在正测度区间上仍可任意接近 $1/2$。
+\end{supplement}
+
+\ReviewSection{Hölder 不等式与归一化}
+
+\begin{courserecap}[先查共轭，再分端点与零范数]
+设 $1\le p,q\le\infty$，$1/p+1/q=1$（约定 $1/\infty=0$）。若 $f\in L^p(E)$、$g\in L^q(E)$，则 $fg\in L^1(E)$ 且 $\|fg\|_1\le\|f\|_p\|g\|_q$。
+
+$1$ 与 $\infty$ 配对时直接提出本性上界；有限共轭指标下若一范数为零，乘积几乎处处为零。其余情形置 $A=\|f\|_p>0$、$B=\|g\|_q>0$，逐点应用数值 Young 不等式（由 $\ln$ 严格凹性得）后积分：
+\[
+ \frac{\|fg\|_1}{AB}
+ \le \frac1p\int_E\frac{|f|^p}{A^p}\,dm+
+     \frac1q\int_E\frac{|g|^q}{B^q}\,dm
+ =\frac1p+\frac1q=1.
+\]
+在有限共轭指标、两个范数都非零的情形，只有逐点应用 Young 不等式时可能出现严格不等号，故取等当且仅当 $|f|^p/A^p=|g|^q/B^q$ 几乎处处成立。若 $p=\infty$、$q=1$，等号则要求 $|f|=\|f\|_\infty$ 在 $\{g\ne0\}$ 上几乎处处成立。
+\end{courserecap}
+
+\Needspace{6\baselineskip}
+当 $0<p<1$ 时，形式解 $q=p/(p-1)<0$ 超出此处范围，另加正性条件才可讨论反向 Hölder 不等式。取 $p=q=2$ 则得到 Cauchy--Schwarz 不等式，保证实值函数的内积 $\langle f,g\rangle=\int_E fg$ 在 $L^2$ 上有意义。复值情形取 $\langle f,g\rangle=\int_E f\overline g$。
+
+若 $0<m(E)<\infty$，取 $g\equiv1$ 得 $\|f\|_1\le m(E)^{1/q}\|f\|_p$。更一般地，对 $0<s<p<\infty$，将共轭指标 $p/s$ 与 $p/(p-s)$ 用于 $|f|^s\cdot1$，再取 $1/s$ 次方，得 $\|f\|_s\le m(E)^{1/s-1/p}\|f\|_p$。无限测度下未必有这种包含关系，例如 $1/x\in L^2(1,\infty)\setminus L^1(1,\infty)$。
+
+\begin{supplement}[两个应用]
+设 $1<p<\infty$，$q=p/(p-1)$。令 $h=f+g$，先由线性知 $\|h\|_p<\infty$，再将 Hölder 不等式用于 $(|f|+|g|)|h|^{p-1}$ 中的两项，得 $\|h\|_p^p\le(\|f\|_p+\|g\|_p)\|h\|_p^{p-1}$。若 $\|h\|_p>0$ 就约去末项，否则结论直接成立。这给出了 Minkowski 三角不等式。
+
+对 $f\in L^p(\R^n)$，$1\le p<\infty$，由 Hölder 不等式与 Tonelli 定理，
+\[
+ \|A_r f-f\|_p^p\le\frac1{|B_r|}\int_{B_r(0)}\|f(\cdot+y)-f\|_p^p\,dy .
+\]
+把 $f$ 截成有界且有界支集的 $g$。取 $M>0$ 使 $|g|\le M$。由 $|g(\cdot+y)-g|^p\le (2M)^{p-1}|g(\cdot+y)-g|$，可从 $L^1$ 平移连续性推出 $g$ 的 $L^p$ 平移连续性。由三角不等式，换回 $f$ 所增加的平移误差至多为 $2\|f-g\|_p$。先令截断误差足够小，再令 $r\downarrow0$，就得到 $A_r f\to f$ 在 $L^p$ 中成立。
+\end{supplement}
