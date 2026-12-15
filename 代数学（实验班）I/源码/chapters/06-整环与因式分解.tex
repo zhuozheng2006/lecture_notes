@@ -1,39 +1,43 @@
 \chapter{借高斯整数论两平方和\quad 凭高斯引理证唯一分解}
 \ifreviewonly\else
 
-上一回用商环判别素理想和极大理想。现在把这个判别用到整除上。整数环 $\Z$ 和域上一元多项式环 $F[x]$ 都能作带余除法，每个理想都由一个元素生成，每个非零非单位元都有唯一的不可约分解。这三件事之间有什么联系？在 $F[x,y]$ 中，唯一分解仍成立，理想 $(x,y)$ 却不能由一个元素生成。在 $\Z[\sqrt{-5}]$ 中，连 $6$ 都有两种不同的不可约分解。
+上一回用商环区分了素理想与极大理想。现在把目光转向整除。整数环 $\Z$ 与域上一元多项式环 $F[x]$ 都可以作带余除法，每个理想都由单个元素生成，每个非零非单位元也都有唯一的不可约分解。这三条性质之间，哪些可以互相推出？在 $F[x,y]$ 中唯一分解依然成立，理想 $(x,y)$ 却不再是主理想。在 $\Z[\sqrt{-5}]$ 里，连 $6$ 都有两种不同的不可约分解。
 
-我们先逐一辨明这些性质所需的条件，再看两个应用。在高斯整数环 $\Z[i]$ 中分解素数，便能判断它能否写成两个整数的平方和。把系数环的唯一分解性推广到多项式环，则要弄清转入分式域后，哪些因子会变成单位。
+要找出差别，先把“$a$ 整除 $b$”改写成两个主理想之间的包含关系，再看带余除法怎样使一个理想只需一个生成元。这条思路将带我们从欧几里得整环走到唯一分解整环。随后我们用高斯整数的唯一分解证明费马两平方和定理，再借 Gauss 引理比较一个多项式在整环及其分式域上的分解，得到多元多项式环的唯一分解性和几种不可约判别法。
 
 \section{欧几里得整环、主理想整环与唯一分解整环的严格层级}
 
-本回讨论整除时，$R$ 均为交换含幺整环。取商后是否仍为整环，须另行判断。
+本回讨论整除性质时，$R$ 一律默认是交换含幺整环（取商环之后是否仍为整环，须依商去理想的素性另行判断）。
 
 \coursetopic{把整除翻译成理想包含与 PID}
-在整环 $R$ 中，$a\mid b$ 指存在 $c\in R$ 使 $b=ac$。翻译成主理想包含关系，方向恰好反转：
+
+在整环 $R$ 中，$a\mid b$ 意味着存在 $c\in R$ 使 $b=ac$；用主理想的语言改写，包含方向恰好倒转：
 \[
   a\mid b \iff b\in(a) \iff (b)\subseteq(a).
 \]
-若非零元 $a,b$ 互相整除（即 $(a)=(b)$），则 $a=bs,\ b=at$，消去 $a$ 得 $st=1$，称 $a,b$ \textbf{相伴}（associates），记作 $a\sim b$。相伴类与非零主理想一一对应。
+若两个非零元 $a,b$ 互相整除（即 $(a)=(b)$），写 $a=bs,\,b=at$ 并消去 $a$ 得 $st=1$，即二者相差一个单位因子，称为\textbf{相伴}（associates），记作 $a\sim b$。相伴类于是与非零主理想一一对应。
 
 \begin{courseconcept}[主理想整环（PID）]
-若整环 $R$ 的每个理想都可由单个元素生成（principal 即“单生成”），即对任意 $I\trianglelefteq R$ 存在 $b\in R$ 使 $I=(b)=bR$，称 $R$ 为\textbf{主理想整环}（principal ideal domain，简称 PID）。
+若整环 $R$ 中的每一个理想都可由单个元素生成（principal 即“单生成”），即对任意 $I\trianglelefteq R$ 均存在 $b\in R$ 使 $I=(b)=bR$，则称 $R$ 为\textbf{主理想整环}（principal ideal domain，本回简称 PID）。
 \end{courseconcept}
 
+上一回我们见过 $\Z[x]$ 中素理想 $(p)$ 严格含于极大理想 $(p,x)$；但在 PID 中，非零素理想上面已经插不进任何真理想：
+
 \begin{courseboard}[PID 中每个非零素理想都是极大理想]
-设 $R$ 为 PID，若 $\mathfrak p=(\pi)$ 是非零素理想，则 $\mathfrak p$ 是极大理想。
+设 $R$ 为 PID，若 $\mathfrak p=(\pi)$ 是非零素理想，则 $\mathfrak p$ 必为极大理想。
 \end{courseboard}
 
 \begin{proof}
-设 $(\pi)\subseteq I=(m)\subseteq R$。由 $\pi\in(m)$ 写 $\pi=mn$。因 $(\pi)$ 为素理想，必有 $m\in(\pi)$ 或 $n\in(\pi)$。若 $m\in(\pi)$ 则 $(m)=(\pi)$；若 $n\in(\pi)$，写 $n=\pi k$ 代入得 $\pi=m\pi k$，因 $\pi\ne 0$ 消去 $\pi$ 得 $mk=1$，故 $(m)=R$。
+设 $(\pi)\subseteq I=(m)\subseteq R$。由 $\pi\in(m)$ 写 $\pi=mn$。因 $(\pi)$ 是素理想，必有 $m\in(\pi)$ 或 $n\in(\pi)$：若 $m\in(\pi)$ 则 $(m)=(\pi)$；若 $n\in(\pi)$，写 $n=\pi k$ 代入得 $\pi=m\pi k$，由 $\pi\ne 0$ 消去 $\pi$ 得 $mk=1$，故 $(m)=R$。
 \end{proof}
 
-注意“非零”不可删去：$\Z$ 中的 $(0)$ 是素理想，却严格包含于 $(2)$ 而不极大。
+注意“非零”前提不可省略：在 PID $\Z$ 中，零理想 $(0)$ 同样是素理想，却严格含于 $(2)$ 而不极大。
 
 \coursetopic{二次整数环与范数判别单位}
-若能给每个元素配一个整数，使乘法对应整数乘法，就能用熟悉的整数算术研究环内的整除。二次域中的范数正有这个性质。先确定哪些元素属于它的整数环，这也解释了为什么要在 $\Z[\sqrt{-3}]$ 之外再添一个元素。
 
-设 $D\ne 0,1$ 为无平方因子整数，考察二次域 $K=\Q(\sqrt D)=\{x+y\sqrt D:x,y\in\Q\}$。其中满足某个首一整系数多项式方程的元素构成 $K$ 的完整\textbf{代数整数环} $\mathcal O_K$：
+要比较几类整环，需要能实际判断整除和分解的例子。我们先考察\textbf{二次整数环}。二次域的\textbf{范数}保持乘法，又把代数整数映成有理整数，因此可以用整数的因子来限制环中的分解。首先要确定二次域中哪些元素是代数整数。这一步也能解释，为何在 $\Q(\sqrt{-3})$ 中只取 $\Z[\sqrt{-3}]$ 会漏掉一些元素。
+
+设 $D\ne 0,1$ 是无平方因子整数，考察二次域 $K=\Q(\sqrt D)=\{x+y\sqrt D:x,y\in\Q\}$。其中全体满足某个首一整系数多项式方程的元素，构成 $K$ 的完整\textbf{代数整数环} $\mathcal O_K$：
 \[
   \mathcal O_K =
   \begin{cases}
@@ -41,71 +45,69 @@
     \Z[\omega],\ \ \omega=\dfrac{1+\sqrt D}{2}, & D\equiv 1\pmod 4.
   \end{cases}
 \]
-先说明怎样检验整性。有理数若满足首一整系数方程，把最简分数代入并清分母，就会发现分母整除分子的某个幂，只能为 $1$。对 $\alpha=x+y\sqrt D$，若 $y\ne0$，则 $\alpha\notin\Q$，且
+推导这一公式的关键在于把整性条件落到二次极小多项式上。对于有理数，满足首一整系数方程即必为整数（最简分数代入清分母即可看出分母整除分子某次幂，只能为 $1$）。对非有理元 $\alpha=x+y\sqrt D$（$y\ne 0$），记共轭 $\bar\alpha=x-y\sqrt D$，二次多项式
 \[
- m(T)=(T-\alpha)(T-\bar\alpha)=T^2-2xT+x^2-Dy^2,\qquad \bar\alpha=x-y\sqrt D.
+  m(T)=(T-\alpha)(T-\bar\alpha)=T^2-2xT+(x^2-Dy^2)\in\Q[T]
 \]
-任一以 $\alpha$ 为根的有理系数多项式除以 $m$ 后，余式至多一次，且仍以 $\alpha$ 为根，只能是零。故 $m$ 是 $\alpha$ 的首一极小多项式。这里先用 §6.3 中 Gauss 引理的推论，首一整系数多项式在 $\Q[T]$ 中的首一因子仍有整数系数。于是 $\alpha$ 是代数整数，当且仅当 $m$ 的两个非首项系数都是整数。
+以 $\alpha$ 为根，且任意以 $\alpha$ 为根的有理多项式除以 $m$ 后余式至多一次而仍以 $\alpha$ 为根，只能为零，故 $m$ 是 $\alpha$ 的首一极小多项式。借用 §6.3 Gauss 引理的推论（首一整系数多项式在 $\Q[T]$ 中的首一因子仍具整数系数），可知 $\alpha\in\mathcal O_K$ 当且仅当 $m$ 的两个非首项系数 $2x$ 与 $x^2-Dy^2$ 皆为整数。
 
-令 $u=2x,\ v=2y$。上述条件等价于 $u\in\Z$ 且 $u^2-Dv^2\in4\Z$。先证 $v$ 也必为整数。将 $v=c/d$ 约成最简分数（$d>0$），由 $Dv^2\in\Z$ 得 $d^2\mid Dc^2$，故 $d^2\mid D$。因 $D$ 无平方因子，必有 $d=1$。
-
-再看 $u^2\equiv Dv^2\pmod4$。若 $v$ 偶，则 $u$ 也偶。若 $v$ 奇，则 $u^2\equiv D\pmod4$，而 $4\nmid D$，只能有 $D\equiv1\pmod4$ 且 $u$ 奇。故 $D\equiv2,3\pmod4$ 时，恰有 $x,y\in\Z$。当 $D\equiv1\pmod4$ 时，恰好要求 $u,v$ 同奇偶，此时
+令 $u=2x,\,v=2y$，条件化作 $u\in\Z$ 且 $u^2-Dv^2\in 4\Z$。先看 $v$：写最简分数 $v=c/d$（$d>0$），由 $Dv^2\in\Z$ 得 $d^2\mid Dc^2$，进而 $d^2\mid D$，而 $D$ 无平方因子迫使 $d=1$，即 $v\in\Z$。再看同余式 $u^2\equiv Dv^2\pmod 4$：若 $v$ 为偶则 $u$ 亦偶；若 $v$ 为奇则 $u^2\equiv D\pmod 4$，因 $4\nmid D$ 只能有 $D\equiv 1\pmod 4$ 且 $u$ 为奇。于是 $D\equiv 2,3\pmod 4$ 时恰要求 $x,y\in\Z$；而 $D\equiv 1\pmod 4$ 时恰要求 $u,v$ 同奇偶，写成
 \[
- \alpha=\frac{u-v}2+v\omega,\qquad \omega^2-\omega+\frac{1-D}{4}=0.
+  \alpha=\frac{u-v}{2}+v\omega,\qquad \omega^2-\omega+\frac{1-D}{4}=0
 \]
-反过来，$m+n\omega$（$m,n\in\Z$）对应 $u=2m+n,\ v=n$，满足同一条件。这就证明了整数环的公式。利用各自的首一二次关系，还可写成商环（第二式限于 $D\equiv1\pmod4$）：
+便恰好扫遍 $\Z[\omega]$（反之 $m+n\omega$ 对应同奇偶的 $u=2m+n,\,v=n$）。借各自的首一二次关系，它们也可统一写成多项式商环（第二式限于 $D\equiv 1\pmod 4$）：
 \[
   \Z[\sqrt D] \cong \Z[x]/(x^2-D),\qquad
-  \Z[\omega] \cong \Z[x]/\bigl(x^2-x+(1-D)/4\bigr).
+  \Z[\omega] \cong \Z[x]/\bigl(x^2-x+(1-D)/4\bigr)
 \]
+（因关系首一，商中元素皆可带余约化为 $a+bx$，而 $1,\sqrt D$ 或 $1,\omega$ 在 $\Q$ 上线性无关，故核恰为主理想）。特别地，当 $D=-3$ 时，三次单位根 $\zeta=(-1+\sqrt{-3})/2$ 满足 $\omega=1+\zeta$ 与 $\zeta^2+\zeta+1=0$，因此完整整数环是 Eisenstein 整数环 $\Z[\zeta]$，严格大于 $\Z[\sqrt{-3}]$。
 
-验证核恰由该二次式生成：将 $x$ 分别映为 $\sqrt D$ 或 $\omega$ 得满同态；因关系式首一，商中任意多项式均可带余约化为次数至多为一的 $a+bx$，而 $1,\sqrt D$（或 $1,\omega$）在 $\Q$ 上线性无关，故次数至多为一的代表元若映为零必满足 $a=b=0$。特别地，当 $D=-3$ 时，取三次单位根 $\zeta=(-1+\sqrt{-3})/2$ 满足 $\omega=1+\zeta$ 与 $\zeta^2+\zeta+1=0$，故完整整数环为 Eisenstein 整数环 $\Z[\zeta]$，它严格包含 $\Z[\sqrt{-3}]$，因为 $\zeta$ 的两个坐标都不是整数。
-
-域共轭 $z=x+y\sqrt D\mapsto \bar z=x-y\sqrt D$ 是环自同构，由此定义乘性\textbf{范数}（norm）：
+域共轭 $z=x+y\sqrt D\mapsto\bar z=x-y\sqrt D$ 是环自同构，由此定义乘性\textbf{范数}（norm）：
 \[
   N(z) = z\bar z = x^2 - Dy^2,\qquad N(zw) = N(z)N(w).
 \]
-当 $D<0$ 时 $N(z)=|z|^2\ge 0$ 正定；当 $D>0$ 时 $N(z)$ 可取负值（如 $N(\sqrt D)=-D$）。对任意 $z\in\mathcal O_K$，总有 $N(z)\in\Z$（当 $D\equiv 1\pmod 4$ 且 $z=m+n\omega$ 时，$N(z)=m^2+mn+\frac{1-D}{4}n^2\in\Z$）。由此得单位的算术判据：
+当 $D<0$ 时 $N(z)=|z|^2\ge 0$ 正定；当 $D>0$ 时 $N(z)$ 可取负值（如 $N(\sqrt D)=-D$）。对任意 $z\in\mathcal O_K$ 恒有 $N(z)\in\Z$（$D\equiv 1\pmod 4$ 时 $N(m+n\omega)=m^2+mn+\frac{1-D}{4}n^2\in\Z$），且共轭保持 $\mathcal O_K$（将 $\sqrt D\mapsto -\sqrt D$、$\omega\mapsto 1-\omega$）。由此得到极为好用的单位算术判据：
 \[
-  z\in\mathcal O_K^\times \iff N(z) = \pm 1.
+  z\in\mathcal O_K^\times \iff N(z) = \pm 1
 \]
-若 $zw=1$，则整数 $N(z),N(w)$ 之积为 $1$。反过来，若 $N(z)=\pm1$，则 $z^{-1}=\pm\bar z$ 仍在整数环中，因为共轭把 $\sqrt D$ 送到 $-\sqrt D$，把 $\omega$ 送到 $1-\omega$。在 $\Z[\sqrt D]$ 中这就翻译为整数方程 $x^2-Dy^2=\pm 1$：当 $D>0$ 时，正号给出经典的 \textbf{Pell 方程}，负号给出\textbf{负 Pell 方程}；在 $\Z[i]$ 中 $x^2+y^2=1$ 仅给出四个单位 $\pm 1,\pm i$。
+（$zw=1\implies N(z)N(w)=1$，反之 $N(z)=\pm 1$ 直接给出逆元 $z^{-1}=\pm\bar z\in\mathcal O_K$）。在 $\Z[\sqrt D]$ 中，这一判据化为不定方程 $x^2-Dy^2=\pm 1$：在 $\Z[i]$ 中 $x^2+y^2=1$ 仅有四个单位 $\pm 1,\pm i$；而在 $D>0$ 的实二次环中，它通向拥有无穷多解的经典 \textbf{Pell 方程}。
 
 \begin{supplement}[用范数为一的单位解 Pell 方程]
-以 $x^2-2y^2=1$ 为例。解 $(x,y)$ 对应范数为 $1$ 的 $u=x+y\sqrt2\in\Z[\sqrt2]$，乘法封闭，逆元是共轭 $x-y\sqrt2$。若在通常的实嵌入下 $u>1$，则
+以 $x^2-2y^2=1$ 为例：整数解 $(x,y)$ 一一对应于 $\Z[\sqrt 2]$ 中范数为 $1$ 的单位 $u=x+y\sqrt 2$（乘法封闭，逆元为共轭 $x-y\sqrt 2$）。在通常实嵌入下，若 $u>1$，则
 \[
-  x=\frac{u+u^{-1}}2>0,\qquad y=\frac{u-u^{-1}}{2\sqrt2}>0.
+  x=\frac{u+u^{-1}}{2}>0,\qquad y=\frac{u-u^{-1}}{2\sqrt 2}>0,
 \]
-后一式随 $u>1$ 严格增加。$y=1$ 要求 $x^2=3$，而 $y=2$ 时 $x=3$，所以 $\varepsilon=3+2\sqrt2$ 是大于 $1$ 的最小范数一单位。给任意正的范数一单位 $u$，选 $n\in\Z$ 使 $\varepsilon^n\le u<\varepsilon^{n+1}$。单位 $u\varepsilon^{-n}$ 落在 $[1,\varepsilon)$ 中，只能等于 $1$。因此全部整数解恰由
+其中 $y$ 随 $u>1$ 严格递增。依次检验：$y=1$ 要求 $x^2=3$ 无解，$y=2$ 给出 $x=3$，故 $\varepsilon=3+2\sqrt 2$ 是大于 $1$ 的最小范数一单位。对任意正的范数一单位 $u$，选整数 $n$ 使 $\varepsilon^n\le u<\varepsilon^{n+1}$，则单位 $u\varepsilon^{-n}\in[1,\varepsilon)$ 只能等于 $1$。因此方程的全部整数解唯一表为
 \[
-   x+y\sqrt2=\pm(3+2\sqrt2)^n,\qquad n\in\Z,
+  x+y\sqrt 2 = \pm(3+2\sqrt 2)^n,\qquad n\in\Z,
 \]
-唯一给出。这里得到的解群正是 $C_2\times\Z$，两个因子分别记录整体符号与幂次。
+解群结构恰为 $C_2\times\Z$（两因子分别记录整体符号与幂次）。
 \end{supplement}
 
 \coursetopic{欧几里得整环：几何舍入产生带余除法}
+
+在整数环中，取非零理想里最小的正整数 $b$，带余除法便说明 $b$ 生成这个理想。一般整环未必有合适的大小顺序。仔细看证明，实际上只需有一种给非零元素规定大小的办法，让每次非零余数都比除数小。
+
 \begin{courseconcept}[欧几里得整环（ED）]
-称整环 $R$ 为\textbf{欧几里得整环}（Euclidean domain，本回简称 ED），若存在函数 $\delta:R\setminus\{0\}\to\Z_{\ge 0}$，使得对任意 $a,b\in R$（$b\ne 0$），存在 $q,r\in R$ 满足
+称整环 $R$ 为\textbf{欧几里得整环}（Euclidean domain，简称 ED），若存在函数 $\delta:R\setminus\{0\}\to\Z_{\ge 0}$，使得对任意 $a,b\in R$（$b\ne 0$），均存在 $q,r\in R$ 满足
 \[
   a = bq + r,\qquad r=0\ \text{或}\ \delta(r)<\delta(b).
 \]
-名称中的“欧几里得”源于能施行求最大公因子的辗转相除（Euclidean algorithm）。注意定义只要求存在一组满足条件的商 $q$ 与余数 $r$，并不要求唯一；欧几里得函数 $\delta$ 本身也不唯一（例如在 $\Z$ 上既可取 $\delta(a)=|a|$，也可取 $\delta(a)=a^2$）。
+“欧几里得”之名源自能施行辗转相除算法（Euclidean algorithm）。留意定义只要求商 $q$ 与余数 $r$ 存在而不要求唯一，欧几里得函数 $\delta$ 自身也不唯一（如 $\Z$ 上既可取 $|a|$ 也可取 $a^2$）。
 \end{courseconcept}
 
-域（$\delta\equiv 0$）、整数环 $\Z$（$\delta(a)=|a|$）与域上多项式环 $F[x]$（$\delta(f)=\deg f$，依赖除式首项系数在 $F$ 中可逆）皆为 ED。
-
-对高斯整数 $\Z[i]$ 与 Eisenstein 整数 $\Z[\zeta]$，以范数 $\delta(\alpha)=N(\alpha)=|\alpha|^2$ 作欧几里得函数：对任意 $\alpha,\beta$（$\beta\ne 0$），在复平面中把商 $\alpha/\beta$ 写成基的实系数线性组合，并将两实坐标分别四舍五入至最近整数（落于方格边界时任选一侧即可），记所得格点为 $q$、余数为 $r=\alpha-q\beta$。
+域（取 $\delta\equiv 0$）、整数环 $\Z$（$\delta(a)=|a|$）与域上多项式环 $F[x]$（$\delta(f)=\deg f$，依赖除式首项系数在 $F$ 中可逆）自然都是 ED。对高斯整数环 $\Z[i]$ 与 Eisenstein 整数环 $\Z[\zeta]$，可以从格点几何理解带余除法。以范数 $\delta(\alpha)=N(\alpha)=|\alpha|^2$ 为度量，任给 $\alpha,\beta$（$\beta\ne 0$），在复平面中把商 $\alpha/\beta$ 写成格基的实系数线性组合，再把两个实坐标各自四舍五入到最近整数（落在边界时任取一侧），记所得格点为 $q$、余数为 $r=\alpha-q\beta$。由范数乘性有 $N(r)=N(\beta)|\alpha/\beta-q|^2$，因此只须证明舍入误差的模平方严格小于 $1$。
 \begin{itemize}
-  \item 在 $\Z[i]$ 中，写 $\alpha/\beta=u+vi$，舍入误差 $|u-m|\le\frac12,\ |v-n|\le\frac12$，故
+  \item 在 $\Z[i]$ 中，写 $\alpha/\beta=u+vi$，误差 $|u-m|\le\frac12,\,|v-n|\le\frac12$，得
   \[
     \frac{N(r)}{N(\beta)} = (u-m)^2 + (v-n)^2 \le \frac14+\frac14 = \frac12 < 1.
   \]
-  \item 在 $\Z[\zeta]$ 中，写 $\alpha/\beta=u+v\zeta$，舍入误差 $s=u-m,t=v-n$ 满足 $|s|,|t|\le\frac12$。利用 $\zeta+\bar\zeta=-1$ 与 $-st\le |s||t|\le\frac14$，得
+  \item 在 $\Z[\zeta]$ 中，写 $\alpha/\beta=u+v\zeta$，误差 $s=u-m,\,t=v-n$ 满足 $|s|,|t|\le\frac12$，利用 $\zeta+\bar\zeta=-1$ 与 $-st\le|s||t|\le\frac14$，得
   \[
     \frac{N(r)}{N(\beta)} = |s+t\zeta|^2 = s^2 - st + t^2 \le \frac14+\frac14+\frac14 = \frac34 < 1.
   \]
 \end{itemize}
-在这两个环里，乘法性给出 $N(r)=N(\beta)|\alpha/\beta-q|^2$。要使非零余数的范数变小，关键是让商到所选格点的距离严格小于 $1$。下图阴影表示舍入到 $q$ 的坐标范围，箭头表示舍入误差。在右图的斜坐标系中，按坐标舍入未必给出最近格点，但上界 $3/4$ 已经够用。故这两个环都是 ED。
+下图阴影标出了舍入到格点 $q$ 的坐标区域（右图斜坐标系中按坐标舍入虽未必挑到最近格点，但上界 $3/4<1$ 已绰绰有余），由此立证 $\Z[i]$ 与 $\Z[\zeta]$ 皆为 ED。
 
 \begin{center}
 \begin{tikzpicture}[>=Stealth,font=\small]
@@ -157,144 +159,88 @@
 \end{tikzpicture}
 \end{center}
 
-\textbf{任何 ED 皆为 PID：} 对非零理想 $I\trianglelefteq R$，由非负整数集 $\Z_{\ge 0}$ 的\textbf{良序性}，在非空集合 $\{\delta(x):0\ne x\in I\}$ 中取最小者对应的 $b\in I\setminus\{0\}$。对任意 $a\in I$ 作带余除法 $a=bq+r$，则 $r=a-bq\in I$；若 $r\ne 0$ 则 $\delta(r)<\delta(b)$ 与最小性矛盾，故 $r=0$，即 $I=(b)$。此外，反复带余除法实现辗转相除算法：等式 $a=bq+r$ 保证理想相等 $(a,b)=(b,r)$，余数的 $\delta$ 值严格递降终至 $(d,0)=(d)$，因 $a,b\in(d)$ 而任何公因子都整除 $(a,b)$ 中的每个元素，$d$ 就是最大公因子。回代即得 Bézout 等式 $d=ua+vb$。对任意 PID，直接取 $(a,b)=(d)$ 的生成元也能证明这样的 $u,v$ 存在；要用上述算法算出它们，还需给出带余除法。
+有了带余除法，立刻走通第一条蕴含链——\textbf{任何 ED 皆为 PID}：对任意非零理想 $I\trianglelefteq R$，由非负整数集的良序性，在集合 $\{\delta(x):0\ne x\in I\}$ 中选取达到最小值的非零元 $b\in I$；对任意 $a\in I$ 作带余除法 $a=bq+r$，余数 $r=a-bq$ 仍落入 $I$，若 $r\ne 0$ 则 $\delta(r)<\delta(b)$ 与最小性冲突，迫使 $r=0$，故 $I=(b)$。同时，反复带余除法实现辗转相除算法：等式 $a=bq+r$ 保证 $(a,b)=(b,r)$，余数的 $\delta$ 值严格递降终至 $(d,0)=(d)$，于是 $d$ 正是最大公因子，逐层回代更显式算出 Bézout 等式 $d=ua+vb$（在一般 PID 中直接取 $(a,b)=(d)$ 虽也能保证 $u,v$ 存在，却不再自动配备计算它们的算法）。
 
 \coursetopic{素元、不可约元与 PID 中的唯一分解}
-在整环 $R$ 中，设 $p$ 为非零非单位元：
+
+接下来从理想结构走向元素的因式分解。在整环 $R$ 中，设 $p$ 为非零非单位元：
 \begin{itemize}
-  \item 称 $p$ 为\textbf{素元}（prime），若 $p\mid ab\implies p\mid a$ 或 $p\mid b$（等价于 $(p)$ 为素理想）。
+  \item 称 $p$ 为\textbf{素元}（prime），若 $p\mid ab\implies p\mid a$ 或 $p\mid b$（等价于主理想 $(p)$ 为素理想）；
   \item 称 $p$ 为\textbf{不可约元}（irreducible），若 $p=ab\implies a\in R^\times$ 或 $b\in R^\times$。
 \end{itemize}
-\textbf{在任意整环中，素元必不可约}（若 $p=ab$ 且 $p\mid a$，写 $a=pc$ 得 $p=pcb$，消去 $p$ 即 $cb=1$）。反向一般不成立，但在 PID 中成立：设 $p$ 不可约，若有 $(p)\subseteq(d)\subseteq R$，则 $p=de$，由不可约性 $d$ 或 $e$ 为单位，分别得 $(d)=R$ 或 $(d)=(p)$，故 $(p)$ 极大，进而素，即 $p$ 为素元。这里用到每个中间理想都是主理想，尚未用到唯一分解。
+\textbf{在任意整环中，素元必然不可约}：若 $p=ab$ 且 $p\mid a$，写 $a=pc$ 代入得 $p=pcb$，消去 $p$ 即得 $cb=1$。反方向在一般整环里未必成立，在 PID 中却可用理想对应证明。设 $p$ 不可约，对任意夹在中间的理想 $(p)\subseteq(d)\subseteq R$，写 $p=de$，不可约性迫使 $d$ 或 $e$ 为单位，分别给出 $(d)=R$ 或 $(d)=(p)$，故 $(p)$ 极大从而为素理想，即 $p$ 为素元（此步只依赖中间理想皆为主理想，尚未动用唯一分解）。
 
 \begin{courseconcept}[唯一分解整环（UFD）]
-称整环 $R$ 为\textbf{唯一分解整环}（unique factorization domain，简称 UFD），若满足两条：
+称整环 $R$ 为\textbf{唯一分解整环}（unique factorization domain，简称 UFD），若满足：
 \begin{enumerate}
   \item \textbf{存在性：} 每个非零非单位元都可写成有限个不可约元之积；
-  \item \textbf{唯一性：} 若 $p_1\cdots p_m = q_1\cdots q_n$ 为两套不可约分解，则 $m=n$，且经适当重排后每对 $p_j\sim q_j$。
+  \item \textbf{唯一性：} 若 $p_1\cdots p_m = q_1\cdots q_n$ 是两套不可约分解，则 $m=n$，且重排后每对 $p_j\sim q_j$。
 \end{enumerate}
 \end{courseconcept}
 
-例如在整数中，$6=2\cdot 3=(-3)(-2)$ 同时体现了重排与相伴，仍算同一种分解；要否定唯一性，只须证明某个相伴类的不可约因子在两边出现的次数不同。在任意 UFD 中，不可约元自动皆为素元（若不可约元 $p\mid ab$，若 $ab=0$ 结论成立，否则把 $ab=pc$ 两边分解，略去单位，唯一性迫使某个与 $p$ 相伴的因子落在 $a$ 或 $b$ 的分解中）。
+如整数中 $6=2\cdot 3=(-3)(-2)$ 只差重排与相伴，仍算同一分解；要否定唯一性，需证某个相伴类的不可约因子在两边重数不同。在任意 UFD 中，不可约元同样自动皆为素元（若不可约元 $p\mid ab$，非零时将 $ab=pc$ 两边分解，唯一性迫使某个与 $p$ 相伴的因子落在 $a$ 或 $b$ 的分解里）。现在打通第二条核心蕴含：
 
 \begin{courseboard}[PID 必为 UFD]
 每个主理想整环都是唯一分解整环。
 \end{courseboard}
 
 \begin{proof}
-\textbf{第一步：分解存在性（主理想升链稳定，ACC）。} 反设存在非零非单位元 $r$ 不能写成有限个不可约元之积。则 $r$ 必可约，拆为 $r=a_1 b_1$（均非单位），至少一个因子仍无法分解，不妨设为 $b_1$；反复拆分（此处用到弱形式的选择公理）得无穷列 $b_0=r,b_1,b_2,\ldots$，满足 $b_{j-1}=a_j b_j$（$a_j$ 非单位），于是形成严格递增的主理想链
+\textbf{第一步：分解存在性（主理想升链条件，ACC）。} 反设存在非零非单位元 $r$ 不能写成有限个不可约元之积。它必可约，拆成两个非单位之积 $r=a_1b_1$，其中至少一因子（不妨设 $b_1$）仍不能分解；如此反复拆分（用到弱形式选择公理）得到序列 $b_0=r,b_1,b_2,\ldots$，满足 $b_{j-1}=a_jb_j$（$a_j$ 非单位），由此生出严格递增的主理想链
 \[
-  (r) \subsetneq (b_1) \subsetneq (b_2) \subsetneq \cdots.
+  (r) \subsetneq (b_1) \subsetneq (b_2) \subsetneq \cdots
 \]
-（若 $(a_j b_j)=(b_j)$ 则 $b_j=a_j b_j c\implies a_j c=1$，矛盾。）令 $I=\bigcup_{j\ge 0}(b_j)$，则 $I$ 为理想，因为其中任意两元同属链中某一项，作差或乘环中元素后仍在该项中。因 $R$ 是 PID，$I=(b)$；而 $b\in I$ 必落入某项 $(b_N)$，迫使 $I=(b_N)$，与 $(b_N)\subsetneq(b_{N+1})\subseteq I$ 矛盾。
+（若 $(a_jb_j)=(b_j)$ 则 $b_j=a_jb_jc\implies a_jc=1$，矛盾）。令 $I=\bigcup_{j\ge 0}(b_j)$：链中任意两元同属较后一项，作差或吸收乘子仍留在该项中，故 $I$ 是理想。因 $R$ 是 PID，写 $I=(b)$；单个生成元 $b\in I$ 必落在某一项 $(b_N)$ 内，迫使 $I=(b_N)$，与 $(b_N)\subsetneq(b_{N+1})\subseteq I$ 矛盾。
 
-\textbf{第二步：分解唯一性。} 对 $m$ 归纳。设 $p_1\cdots p_m=q_1\cdots q_n$。前已证 PID 中不可约元 $p_1$ 必为素元，故 $p_1$ 整除某个 $q_j$；由 $q_j$ 不可约得 $q_j=u p_1$（$u\in R^\times$）。重排并消去 $p_1$，将单位 $u$ 并入余项，归纳即得 $m=n$ 且逐对相伴（若一侧先耗尽，另一侧剩至少一个不可约元，不可能等于单位）。
+\textbf{第二步：分解唯一性。} 对因子个数 $m$ 归纳。设 $p_1\cdots p_m=q_1\cdots q_n$。前已证 PID 中不可约元 $p_1$ 必为素元，故 $p_1$ 整除某个 $q_j$；由 $q_j$ 不可约得 $q_j=up_1$（$u\in R^\times$）。重排并消去 $p_1$、将单位 $u$ 并入余项，归纳即得 $m=n$ 且逐对相伴（若一侧先耗尽，另一侧残留至少一个不可约元，绝不可能等于单位）。
 \end{proof}
 
 \coursetopic{在 \texorpdfstring{$\Z[\sqrt{-5}]$}{Z[sqrt(-5)]} 中比较三种性质}
-令 $A=\Z[\sqrt{-5}]$（因 $-5\equiv 3\pmod 4$，这已是 $\Q(\sqrt{-5})$ 的完整整数环）。范数 $N(a+b\sqrt{-5})=a^2+5b^2$ 仅在 $\pm 1$ 处取 $1$，且永远取不到 $2$ 或 $3$（$b\ne 0$ 时至少为 $5$，$b=0$ 时为平方数）。现在对照同一元素的两种分解：
+
+在继续把整环阶梯往下延伸之前，先用最经典的反例环 $A=\Z[\sqrt{-5}]$（因 $-5\equiv 3\pmod 4$，这已是 $\Q(\sqrt{-5})$ 的完整整数环）亲眼看看当 PID 与 UFD 失灵时会发生什么。这里范数 $N(a+b\sqrt{-5})=a^2+5b^2$ 仅在 $\pm 1$ 处取 $1$，且永远取不到 $2$ 或 $3$（$b\ne 0$ 时至少为 $5$，$b=0$ 时为完全平方数）。对比 $6$ 的两种分解：
 \[
   6 = 2\cdot 3 = (1+\sqrt{-5})(1-\sqrt{-5}).
 \]
-四因子的范数依次为 $4,9,6,6$。若其中任一可拆为两非单位之积，必存在范数为 $2$ 或 $3$ 的元素，不可能。因此 $2,3,1\pm\sqrt{-5}$ 全部不可约；又前后两组范数不同，绝不相伴。这就一次性呈现出三个经典反例：
+四个因子的范数依次为 $4,9,6,6$：若其中任一能拆为两非单位之积，必出现范数为 $2$ 或 $3$ 的元素，不可能。故 $2,3,1\pm\sqrt{-5}$ 全不可约，且范数各异绝不相伴。一个等式便一口气交出三条经典反例：
 \begin{enumerate}
-  \item \textbf{分解不唯一：} $6$ 有两套本质不同的不可约分解，故 $A$ 不是 UFD；
-  \item \textbf{不可约不等于素：} $3\mid(1+\sqrt{-5})(1-\sqrt{-5})$，但 $3\nmid(1\pm\sqrt{-5})$（整除要求基 $1,\sqrt{-5}$ 下的两个整数系数皆被 $3$ 整除）；
-  \item \textbf{理想不主：} 考虑理想 $I=(2,1+\sqrt{-5})$。映射 $a+b\sqrt{-5}\mapsto\overline{a+b}\in\F_2$ 因 $1^2\equiv -5\pmod 2$ 是满环同态；若 $a+b$ 为偶则 $a-b$ 亦偶，写 $a+b\sqrt{-5}=(a-b)+b(1+\sqrt{-5})\in I$，知核恰为 $I$，故 $I\subsetneq A$。假若 $I=(d)$，则 $N(d)$ 同时整除 $4$ 和 $6$，只能为 $1$（使 $I=A$）或 $2$（不存在），皆矛盾。
+  \item \textbf{分解不唯一：} $6$ 有两套本质不同的不可约分解，故 $A$ 非 UFD；
+  \item \textbf{不可约未必素：} $3\mid(1+\sqrt{-5})(1-\sqrt{-5})$，但 $3\nmid(1\pm\sqrt{-5})$（整除需基 $1,\sqrt{-5}$ 下两整数系数同被 $3$ 整除）；
+  \item \textbf{存在非主理想：} 考察 $I=(2,1+\sqrt{-5})$。映射 $a+b\sqrt{-5}\mapsto\overline{a+b}\in\F_2$ 因 $1^2\equiv -5\pmod 2$ 是满环同态；当 $a+b$ 偶时 $a-b$ 亦偶，写 $a+b\sqrt{-5}=(a-b)+b(1+\sqrt{-5})\in I$ 即知其核恰为 $I$，故 $I\subsetneq A$。若 $I=(d)$，则 $N(d)$ 同整除 $4$ 与 $6$，只能为 $1$（使 $I=A$）或 $2$（不存在），皆矛盾。
 \end{enumerate}
 
-\begin{supplement}[元素分解与素理想分解]
-在 $A=\Z[\sqrt{-5}]$ 中把 $6=2\cdot3=(1+\sqrt{-5})(1-\sqrt{-5})$ 两边的因子换成它们生成的主理想，再把主理想继续分解。记
+\begin{supplement}[从元素分解的失效走向素理想唯一分解]
+在 $A=\Z[\sqrt{-5}]$ 中，$6$ 的两种元素分解不能逐项配对。若把每个因子换成它生成的主理想，再允许分解出非主理想，两条分解就能继续细分。为此引入三个理想
 \[
   \mathfrak p_2=(2,\,1+\sqrt{-5}),\qquad
   \mathfrak p_3=(3,\,1+\sqrt{-5}),\qquad
   \mathfrak p'_3=(3,\,1-\sqrt{-5}).
 \]
-上文已证 $A/\mathfrak p_2\cong\F_2$，同理代入 $\sqrt{-5}\mapsto\mp 1\pmod 3$ 知 $A/\mathfrak p_3\cong A/\mathfrak p'_3\cong\F_3$，故三者皆为极大（从而素）理想。若 $\mathfrak p_3,\mathfrak p_3^\prime$ 中任一个是主理想，其生成元的范数就同时整除 $9,6$，只能为 $1$ 或 $3$，两者都已排除。于是这三个素理想都不是主理想。
-
-记 $w=1+\sqrt{-5}$。展开生成元之积得
-\[
- \mathfrak p_2^2=(4,2w,w^2)=(2)(2,w,w-3)=(2),
-\]
-因为 $2-w+(w-3)=-1$。又 $\mathfrak p_3\mathfrak p'_3=(9,3w,3\bar w,6)$，每个生成元都被 $3$ 整除，且 $9-6=3$。类似地，$\mathfrak p_2\mathfrak p_3=(6,2w,3w,w^2)$ 的生成元都被 $w$ 整除，且 $3w-2w=w$。对最后一式取共轭，注意 $\bar w=2-w$，故共轭保持 $\mathfrak p_2$。合起来得到
-\[
-  (2)=\mathfrak p_2^2,\qquad (3)=\mathfrak p_3\mathfrak p'_3,\qquad
-  (1+\sqrt{-5})=\mathfrak p_2\mathfrak p_3,\qquad (1-\sqrt{-5})=\mathfrak p_2\mathfrak p'_3.
-\]
-于是两种元素分解在理想中都给出
+已知 $A/\mathfrak p_2\cong\F_2$，同理代换 $\sqrt{-5}\mapsto\mp 1\pmod 3$ 得 $A/\mathfrak p_3\cong A/\mathfrak p'_3\cong\F_3$，故三者皆极大（从而素），且都不是主理想。$\mathfrak p_2$ 已在上面处理过。后两个理想若为主理想，生成元的范数须同时整除 $9$ 和 $6$，又不能是 $1$，只能是 $3$。但 $a^2+5b^2=3$ 无整数解。记 $w=1+\sqrt{-5}$，直接展开理想积：$\mathfrak p_2^2=(4,2w,w^2)=(2)(2,w,w-3)=(2)$（因 $2-w+(w-3)=-1$）；$\mathfrak p_3\mathfrak p'_3=(9,3w,3\bar w,6)=(3)$（因 $9-6=3$）；$\mathfrak p_2\mathfrak p_3=(6,2w,3w,w^2)=(w)$（因 $3w-2w=w$），取共轭（因 $\bar w=2-w$ 保持 $\mathfrak p_2$）得 $\mathfrak p_2\mathfrak p'_3=(\bar w)$。于是两种元素分解在理想层面不过是同一素理想分解
 \[
   (6) = \mathfrak p_2^2\,\mathfrak p_3\,\mathfrak p'_3
 \]
-的不同配对。19 世纪 Kummer 为研究代数整数的分解引入了“理想数”（ideal numbers），Dedekind 随后发展了理想（ideal）的概念。一般的唯一性来自代数数论的一个定理，这里只陈述结论。若 $K$ 是数域（$\Q$ 的有限扩张），则其整数环 $\mathcal O_K$ 是 \textbf{Dedekind 整环}。在 $\mathcal O_K$ 中，每个非零真理想都能写成非零素理想之积，除排列顺序外，分解唯一。
+的两种不同配对。19 世纪 Kummer 为挽救唯一分解创立了“理想数”，Dedekind 顺势提炼出“理想”概念；现代代数数论证明，任意数域 $K$ 的整数环 $\mathcal O_K$ 都是 \textbf{Dedekind 整环}，其中每个非零真理想都能唯一地分解为非零素理想之积。
 \end{supplement}
 
 \coursetopic{整环的完整层级：GCD 整环与整闭性}
-一般整环上没有预先指定的大小顺序，所谓“最大”公因子由相伴类上的整除偏序刻画：在整环 $R$ 中，非零元 $a,b$ 的\textbf{最大公因子} $d=\gcd(a,b)$ 是指满足 $d\mid a,\,d\mid b$ 且任意公因子 $c$ 皆满足 $c\mid d$ 的元素。需要区分存在性与唯一性：在\emph{任意}整环中，一旦 $a,b$ 的最大公因子存在，它必在相伴意义下唯一（若 $d_1,d_2$ 皆满足条件，则 $d_1\mid d_2$ 且 $d_2\mid d_1$）；真正用来定义 \textbf{GCD 整环}的是\emph{存在性}——即要求任意两非零元都存在最大公因子。另约定 $\gcd(a,0)\sim a$（$a\ne0$）。\textbf{最小公倍数} $\lcm(a,b)$ 是能整除任何公倍数的公倍数。在 UFD 中，统一列出分解涉及的互不相伴素元 $p_i$（未出现者指数取 $0$），设 $a=u\prod p_i^{e_i},\ b=v\prod p_i^{f_i}$，则
+
+若要讨论两个元素的最大公因子，是否真的需要先把它们分别拆成素元之积？把这个问题与分式约分联系起来，就能分清唯一分解、存在最大公因子和整闭性这三个条件。
+
+一般整环没有预设的大小顺序，故用整除偏序刻画“最大”公因子：在整环 $R$ 中，非零元 $a,b$ 的\textbf{最大公因子} $d=\gcd(a,b)$ 是指满足 $d\mid a,\,d\mid b$ 且任意公因子 $c$ 皆满足 $c\mid d$ 的元素（另约定 $a\ne 0$ 时 $\gcd(a,0)\sim a$）。一旦存在，它在\emph{任意}整环中必在相伴意义下唯一；真正界定 \textbf{GCD 整环}的是\emph{存在性}——即任意两非零元皆存在最大公因子。对偶地，\textbf{最小公倍数} $\lcm(a,b)$ 是整除一切公倍数的公倍数。在 UFD 中，把 $a,b$ 写成同一批互不相伴素元的幂积 $a=u\prod p_i^{e_i},\,b=v\prod p_i^{f_i}$，因整除等价于各指数逐项不超过，得到
 \[
   \gcd(a,b) \sim \prod_i p_i^{\min(e_i,f_i)},\qquad
   \lcm(a,b) \sim \prod_i p_i^{\max(e_i,f_i)},
 \]
-故 UFD 必为 GCD 整环。这是因为整除等价于每个素元的指数分别不超过被除数中的指数。注意 $\gcd(a,b)=1$ 远弱于 Bézout 等式 $sa+tb=1$：在 $F[x,y]$ 中 $\gcd(x,y)=1$，却不存在 $s,t\in F[x,y]$ 使 $sx+ty=1$——若存在，则 $1\in(x,y)$，与求值 $(x,y)\mapsto(0,0)$ 说明 $(x,y)\subsetneq F[x,y]$ 矛盾；由此也推出 $(x,y)$ 非主理想（若 $(x,y)=(d)$ 则 $d\mid x,y$ 迫使 $d$ 为单位，矛盾）；同理 $\Z[x]$ 中 $(2,x)$（令 $x=0$ 再模 $2$ 为真理想）亦不主。
+故 \textbf{UFD 必为 GCD 整环}。但切忌将 $\gcd(a,b)=1$ 与 Bézout 等式 $sa+tb=1$ 混为一谈：在 UFD $F[x,y]$ 中 $\gcd(x,y)=1$，却不存在 $s,t$ 使 $sx+ty=1$（否则 $1\in(x,y)$，与在原点求值矛盾），这同时也证得 $(x,y)$ 非主理想（同理 $\Z[x]$ 中 $(2,x)$ 非主理想），即 $\text{PID}\subsetneq\text{UFD}$。
 
-称整环 $R$ \textbf{整闭}（integrally closed），是指分式域 $\Frac(R)$ 中每个满足 $R$ 系数首一多项式方程的元素都落在 $R$ 内。例如 $\Z[\sqrt{-3}]$ 不整闭，因为 $(1+\sqrt{-3})/2\in\Q(\sqrt{-3})\setminus\Z[\sqrt{-3}]$ 满足 $x^2-x+1=0$；而 $\Z[\sqrt{-5}]$ 作为 $\Q(\sqrt{-5})$ 的完整整数环是整闭的，却非 UFD。
+再往下一级，称整环 $R$ \textbf{整闭}（integrally closed），是指分式域 $\Frac(R)$ 中每个满足 $R$ 系数首一多项式方程的元素都已落在 $R$ 内。例如 $\Z[\sqrt{-3}]$ 不整闭，因为 $(1+\sqrt{-3})/2\in\Q(\sqrt{-3})\setminus\Z[\sqrt{-3}]$ 满足 $x^2-x+1=0$；相反，任意二次域的完整整数环 $\mathcal O_K$ 皆整闭——若 $z\in K$ 满足首一方程 $P(z)=0$（$P\in\mathcal O_K[T]$），将 $P$ 与逐系数共轭所得 $\bar P$ 相乘，乘积 $P\bar P$ 仍首一且系数落在 $\Q\cap\mathcal O_K=\Z$ 中，故 $(P\bar P)(z)=0$ 直接推出 $z\in\mathcal O_K$。特别地，$\Z[\sqrt{-5}]$ 整闭却非 UFD。
 
-\begin{supplement}[二次域的整数环为什么整闭]
-设 $z\in K$ 满足首一方程 $P(z)=0$，其中 $P\in\mathcal O_K[T]$。对 $P$ 的各系数取共轭得 $\bar P$。乘积 $P\bar P$ 仍首一，且各系数都在 $\mathcal O_K$ 中并被共轭固定，故落在 $\Q\cap\mathcal O_K=\Z$ 中。于是 $z$ 满足首一整系数方程 $(P\bar P)(z)=0$，按定义 $z\in\mathcal O_K$。这个论证也适用于 $D>0$。
-\end{supplement}
-
-\textbf{任何 UFD 必整闭：} 设 $a/b\in\Frac(R)$（已约去所有公共不可约因子）满足首一方程，清分母得
+\textbf{任何 UFD 必整闭}（进而下文补充证明更弱的 GCD 整环亦整闭）：设既约分数 $a/b\in\Frac(R)$ 满足首一方程，清分母得
 \[
-  a^n + c_{n-1}a^{n-1}b + \cdots + c_1 a b^{n-1} + c_0 b^n = 0.
+  a^n + c_{n-1}a^{n-1}b + \cdots + c_1 a b^{n-1} + c_0 b^n = 0,
 \]
-移项见 $b\mid a^n$。若 $b$ 不是单位，取其一个不可约（因而素）因子 $p$，由 $p\mid a^n$ 得 $p\mid a$，与约分矛盾；故 $b\in R^\times$，即 $a/b\in R$。
+移项见 $b\mid a^n$；若 $b$ 非单位，取其一个不可约（因而素）因子 $p$，由 $p\mid a^n$ 得 $p\mid a$，与既约矛盾，故 $b\in R^\times$，即 $a/b\in R$。
 
-\begin{coursemotivation}把 UFD 进一步减弱为 GCD 整环时，仍足以推出“不可约元皆为素元”与“环整闭”，但不再保证不可约分解的存在性。须辨明两句话的量词差异：“所有不可约元都是素元”只对已存在的不可约元作约束，并不要求环中真的存在不可约元；某些 GCD 整环甚至连一个不可约元都没有。\end{coursemotivation}
-
-\begin{supplement}[从最大公因子到整闭性及逆命题的反例]
-\textbf{一、GCD 整环中不可约元必素，且环必整闭。} 在 PID 中，两个元素互素就能用 Bézout 等式把 $1$ 写成它们的线性组合。换到 GCD 整环，这一步未必能做。例如 $k[x,y]$ 中 $x,y$ 互素，而任何 $ux+vy$ 在原点都取零。我们需要的是互素消去律，绕道最小公倍数就能证明它。
-
-设 $a,b$ 均非零，取 $g=\gcd(a,b)$。因 $g\mid a,b$，元素 $ab/g$ 是 $a,b$ 的公倍数。要证明它整除任一非零公倍数 $m$，先取 $h=\gcd(ab,m)$。由于 $a,b$ 分别是 $ab,m$ 的公因子，二者都整除 $h$。写 $ab=hc$，由 $a\mid h$ 得 $c\mid b$，由 $b\mid h$ 得 $c\mid a$。于是 $c\mid g$，写 $g=ct$，便有
-\[
-   (ab/g)t=ab/c=h\mid m.
-\]
-所以 $ab/g$ 确是最小公倍数。特别地，若 $\gcd(a,b)=1$ 且 $b\mid ac$，则 $ac$ 是公倍数，故 $ab\mid ac$。消去 $a$ 就得 $b\mid c$。
-
-现在两项结论都随之而来。若不可约元 $p$ 不整除 $a$，则 $\gcd(p,a)=1$，所以 $p\mid ac$ 必推出 $p\mid c$，这证明了素性。再设非零分数 $a/b$ 满足上面的首一方程。将分子、分母同除以 $g$ 后，它们一定互素，因为新的公因子 $c$ 满足 $gc\mid g$，只能是单位。仍记约简后的分数为 $a/b$。从 $b\mid a^n$ 反复用互素消去律便得 $b\mid1$，所以 $a/b\in R$，整闭性也得证。
-
-\textbf{二、ED $\subsetneq$ PID：虚二次域的九个 PID。} 以下分类是数论中的类数一问题的结论，这里只用其中的例子。虚二次域 $\Q(\sqrt D)$（$D<0$ 无平方因子）中，完整整数环 $\mathcal O_K$ 为 PID 的仅有九个：$|D|\in\{1,2,3,7,11,19,43,67,163\}$。前五个是 ED，后四个是 PID 却非 ED；其中判别式绝对值最小的非欧几里得例子是 $\Z[(1+\sqrt{-19})/2]$（因 $-19\equiv 1\pmod 4$ 须取完整整数环）。换作实二次域，是否存在无穷多个整数环为 PID 至今仍是著名的未决问题——一个整环性质即便容易陈述，数出满足它的数域仍可能极难。
-
-\textbf{三、UFD $\subsetneq$ GCD：没有不可约元的 GCD 整环。} 取并环 $R=\bigcup_{n\ge 0}\C[t^{1/2^n}]$。任意两元落在同一层 $\C[t^{1/2^N}]$，该层为 ED，可算出 Bézout 组合 $d=ua+vb$，故 $d$ 在整个 $R$ 中仍是 $\gcd(a,b)$。各层非常数多项式到更高层仍非常数，不可能在更高层获得逆元；但任一非常数元在某层拆为一次因子 $z-a$ 后，到下一层写 $z=w^2$ 又总可拆为 $(w-\sqrt a)(w+\sqrt a)$，故 $R$ 连一个不可约元都没有。
-\end{supplement}
-
-\begin{supplement}[{精选例题：为什么 $\Z[(1+\sqrt{-19})/2]$ 是 PID 却不是 ED？}]
-记 $\omega=(1+\sqrt{-19})/2$，$R=\Z[\omega]$。先把用范数作带余除法的条件放宽。若对任意 $z\in\Frac(R)\setminus R$ 都能找到 $c,q\in R$，使
-\[
-                    0<|cz-q|<1,
-\]
-则每个非零理想 $I$ 都由其中范数最小的非零元 $b$ 生成。事实上，若 $a\in I$ 而 $z=a/b\notin R$，则 $ca-qb$ 是 $I$ 中范数更小的非零元，矛盾。允许先把 $a$ 乘以 $c$，是因为这样做仍留在理想内。
-
-写 $z=u+v\omega$，先减去一个格点使 $|v|\le1/2$，这只会改变待选的 $q$。若 $|v|\le3/8$，取 $c=1$，选最靠近 $\Re z$ 的整数 $q$，则
-\[
- 0<|z-q|^2\le \tfrac14+\tfrac{19}{4}\left(\tfrac38\right)^2<1.
-\]
-若 $3/8<|v|\le1/2$，则 $2v$ 距离某个整数 $n$ 至多 $1/4$。对 $2z-n\omega$ 的实部取最近整数 $m$，取 $c=2,\ q=m+n\omega$，同样得到 $|2z-q|^2\le1/4+19/64<1$。
-
-后一种取法还须单独处理 $2z=q$。此时 $q\notin2R$，而 $R/(2)\cong\F_2[x]/(x^2+x+1)$ 是域。取 $c$ 使 $cq=1+2b'$，其中 $b'\in R$，就有 $cz-b'=1/2$。这证明了所需条件，故 $R$ 是 PID。
-
-最后排除\emph{任何}欧几里得函数 $\delta$。若它存在，在非零非单位中选 $\delta$ 最小的 $d$。模 $d$ 的每个类都可用零或单位表示。由 $N(a+b\omega)=(a+b/2)^2+19b^2/4$ 可知单位只有 $\pm1$，故非零商环 $R/(d)$ 只能有 $2$ 或 $3$ 个元素。它的加法群阶为素数，所以非零的 $\bar 1$ 生成整个加法群，从而该环同构于 $\F_2$ 或 $\F_3$。但 $\omega$ 满足 $x^2-x+5=0$，此式在这两个域中都无根，矛盾。
-\end{supplement}
-
-\begin{supplement}[整闭整环中可以没有最大公因子]
-$\Z[\sqrt{-5}]$ 中还有一对没有最大公因子的元素。记 $A=\Z[\sqrt{-5}]$、$w=1+\sqrt{-5}$，考察两个元素 $a=6=w\bar w$ 与 $b=2w$。$2$ 和 $w$ 都是 $a,b$ 的公因子。假若存在最大公因子 $d=\gcd(a,b)$，则必须同时满足 $2\mid d,\,w\mid d$ 且 $d\mid a,\,d\mid b$；取范数得到两组限制。一方面 $4=N(2)$ 与 $6=N(w)$ 皆整除 $N(d)$（故 $12\mid N(d)$），另一方面 $N(d)$ 同时整除 $36=N(a)$ 与 $24=N(b)$（故 $N(d)\mid 12$），于是只可能 $N(d)=12$。可是方程 $x^2+5y^2=12$ 没有整数解（$|y|\ge 2$ 时左端至少 $20$，$y=0$ 或 $|y|=1$ 则要求 $x^2=12$ 或 $7$）。因此 $6$ 与 $2(1+\sqrt{-5})$ 没有最大公因子，这就说明了下图中的严格包含 $\text{GCD 整环}\subsetneq\text{整闭整环}$。
-\end{supplement}
-
-\begin{supplement}[诺特条件在整环层级中的位置]
-如果交换环的每个理想都有限生成，就称它为\textbf{诺特环}（Noetherian ring）。这等价于所有理想升链必然在有限步后稳定（升链之并的有限组生成元必同时落入链中某一项；反过来，若某理想不能有限生成，就能不断从理想中挑出不在已生成部分里的新元素，造出永不终止的严格升链）。PID 自然是诺特环；更一般地，只要一个 GCD 整环满足主理想升链条件，就能直接沿用“PID $\Rightarrow$ UFD”的升链论证确保分解存在，再用互素消去律确保分解唯一。
-
-诺特条件与唯一分解性互不蕴含。一方面，$\Z[\sqrt{-5}]$ 的每个理想都是自由阿贝尔群 $\Z^2$ 的子群，由第七回的子模自由定理知它作为加法群已由至多两个元素生成（当然也作为理想有限生成），故 $\Z[\sqrt{-5}]$ 是诺特环，却不是 UFD；另一方面，取任意域 $k$，在无限变量多项式环 $k[x_1,x_2,\ldots]$ 中，每个多项式只牵涉有限个变量，放在对应有限变量环中即可唯一分解（见 §6.3），添入更多变量也不会生出新因子（新变量的次数总等于两因子次数之和），故它是 UFD，但升链 $(x_1)\subsetneq(x_1,x_2)\subsetneq\cdots$ 永不终止，所以它不是诺特环。
-\end{supplement}
-
-下图中每个严格包含号下的例子属于右边一级，却不具备左边一级的性质。
+综合全节，整环家族排成如下七级严格包含的阶梯——每个真包含号下方都标出了落于右侧而不属于左侧的见证环：
 
 \begin{center}
 \begin{tikzpicture}[>=Stealth,font=\footnotesize]
@@ -322,34 +268,70 @@ $\Z[\sqrt{-5}]$ 中还有一对没有最大公因子的元素。记 $A=\Z[\sqrt{
 \end{tikzpicture}
 \end{center}
 
+图中有两处需要特别留心。即便存在最大公因子，分解过程也可能永远无法结束。即使每个理想都只需一个生成元，也未必找得到能做带余除法的函数。下面逐项验证这些区别，再看诺特条件管住的是哪一种过程。
+
+\begin{supplement}[GCD 整环的互素消去、整闭性与反例验证]
+\textbf{一、GCD 整环中不可约元必素，且环必整闭。} 没有 Bézout 等式时，绕道最小公倍数即可证得互素消去律：对非零 $a,b$ 取 $g=\gcd(a,b)$，显然 $ab/g$ 是公倍数；任取非零公倍数 $m$ 并记 $h=\gcd(ab,m)$，因 $a,b$ 皆为 $ab,m$ 的公因子，有 $a,b\mid h$。写 $ab=hc$，由 $a\mid h$ 得 $c\mid b$、由 $b\mid h$ 得 $c\mid a$，故 $c\mid g$；写 $g=ct$ 即得 $(ab/g)t=ab/c=h\mid m$，可见 $ab/g\sim\lcm(a,b)$。特别地，当 $\gcd(a,b)=1$ 且 $b\mid ac$ 时，$ac$ 是公倍数从而 $ab\mid ac$，消去 $a$ 即得 $b\mid c$。
+
+互素消去律有两个直接推论。对不可约元 $p$，若 $p\nmid a$ 则 $\gcd(p,a)=1$，故 $p\mid ac\implies p\mid c$，所以 $p$ 是素元。这个结论只约束已经存在的不可约元，无法保证它们存在。另一方面，对满足首一方程的分数 $a/b$，同除 $\gcd(a,b)$ 使其互素后，由 $b\mid a^n$ 反复消去 $a$，得 $b\mid 1$。于是 $b$ 是单位，原分数就在环中，这证明了整闭性。
+
+\textbf{二、$\text{UFD}\subsetneq\text{GCD}$：连一个不可约元都没有的 GCD 整环。} 取并环 $R=\bigcup_{n\ge 0}\C[t^{1/2^n}]$。任意两元落入同一层 $\C[t^{1/2^N}]$（ED），由 Bézout 组合 $d=ua+vb$ 可知 $d$ 在全环 $R$ 中仍是 $\gcd(a,b)$；但任一非常数元在某层拆出一次因子 $z-a$ 后，到下一层写 $z=w^2$ 又拆成 $(w-\sqrt a)(w+\sqrt a)$。两因子在更高层仍是非常数多项式，因而始终不是单位。这样每个非常数元都能继续分解，$R$ 没有不可约元。
+
+\textbf{三、$\text{GCD}\subsetneq\text{整闭}$：$\Z[\sqrt{-5}]$ 中没有最大公因子的元素对。} 记 $w=1+\sqrt{-5}$，考察 $a=6=w\bar w$ 与 $b=2w$。显然 $2$ 与 $w$ 皆为公因子；倘若存在 $d=\gcd(a,b)$，则一方面 $4=N(2)$ 与 $6=N(w)$ 皆整除 $N(d)$（故 $12\mid N(d)$），另一方面 $N(d)$ 同整除 $36=N(a)$ 与 $24=N(b)$（故 $N(d)\mid 12$），迫使 $N(d)=12$；但 $x^2+5y^2=12$ 无整数解，故 $\gcd(6,2w)$ 不存在。
+\end{supplement}
+
+再看图中另一端的严格包含。为了说明 PID 未必是 ED，仅仅发现某个范数无法给出带余除法还不够，必须排除所有可能的欧几里得函数。
+
+\begin{supplement}[{精选例题：为什么 $\Z[(1+\sqrt{-19})/2]$ 是 PID 却不是 ED？}]
+数论的类数一问题揭示，虚二次域 $\Q(\sqrt D)$（$D<0$ 无平方因子）中完整整数环为 PID 的仅有九个：$|D|\in\{1,2,3,7,11,19,43,67,163\}$，前五个是 ED，后四个是 PID 却非 ED（实二次域是否存在无穷多个 PID 至今仍未解决）。其中判别式绝对值最小的非欧几里得 PID 正是 $R=\Z[\omega]$（$\omega=(1+\sqrt{-19})/2$）。
+
+\textbf{证明 $R$ 是 PID：} 先把带余除法适度放宽——只要对任意 $z\in\Frac(R)\setminus R$ 皆存在 $c,q\in R$ 满足 $0<|cz-q|<1$，则每个非零理想 $I$ 必由其中范数最小的非零元 $b$ 生成（否则取 $a\in I\setminus(b)$ 并令 $z=a/b\notin R$，便得 $ca-qb\in I$ 是范数严格更小的非零元，矛盾）。写 $z=u+v\omega$，减去适当格点使 $|v|\le 1/2$（只改变待选 $q$）：
+\begin{itemize}
+  \item 若 $|v|\le 3/8$，取 $c=1$ 与最靠近 $\Re z$ 的整数 $q$，即得 $0<|z-q|^2\le\frac14+\frac{19}{4}(\frac38)^2<1$；
+  \item 若 $3/8<|v|\le 1/2$，则 $2v$ 距某整数 $n$ 至多 $1/4$，对 $2z-n\omega$ 的实部取最近整数 $m$ 并令 $c=2,\ q=m+n\omega$，有 $|2z-q|^2\le\frac14+\frac{19}{64}<1$；若恰好 $2z=q$，则 $q\notin 2R$，而 $R/(2)\cong\F_2[x]/(x^2+x+1)$ 是域，故存在 $c,b'\in R$ 使 $cq=1+2b'$，从而 $cz-b'=1/2$ 同样满足条件。
+\end{itemize}
+
+\textbf{排除\emph{任何}欧几里得函数 $\delta$：} 反设存在 $\delta$，在非零非单位中选 $\delta$ 最小者 $d$，则模 $d$ 的每个剩余类都可用 $0$ 或单位代表。由 $N(a+b\omega)=(a+b/2)^2+19b^2/4$ 知单位只有 $\pm 1$，故非零商环 $R/(d)$ 只能有 $2$ 或 $3$ 个元素，即同构于 $\F_2$ 或 $\F_3$；然而 $\omega$ 满足 $x^2-x+5=0$，该方程在 $\F_2$ 与 $\F_3$ 中皆无根，矛盾。
+\end{supplement}
+
+刚才证明理想是主理想时，用范数最小的元素阻止了继续下降。若只关心理想是否有限生成，还有一种不必给元素规定大小的说法。
+
+\begin{supplement}[诺特条件在整环层级中的位置]
+交换环若每个理想都有限生成，称为\textbf{诺特环}（Noetherian ring），等价于所有理想升链必在有限步后稳定（升链之并的有限组生成元必落入某一项；反之若某理想非有限生成，逐次挑出新元素即造出严格无穷升链）。PID 自然是诺特环；更一般地，只要 GCD 整环满足主理想升链条件，就能沿用“PID $\Rightarrow$ UFD”的升链论证与互素消去律推出它是 UFD。然而诺特条件与唯一分解性彼此独立：$\Z[\sqrt{-5}]$ 的每个理想作为自由阿贝尔群 $\Z^2$ 的子群皆由至多两元生成（第七回），故是诺特环却非 UFD；相反，域上无限变量多项式环 $k[x_1,x_2,\ldots]$ 虽由每个多项式仅涉有限变量而为 UFD（§6.3），其理想升链 $(x_1)\subsetneq(x_1,x_2)\subsetneq\cdots$ 却永不终止，并非诺特环。
+\end{supplement}
+
 \section{高斯整数环 \texorpdfstring{$\Z[i]$}{Z[i]} 与费马两平方和定理}
 
-素数 $p$ 在 $\Z$ 中没有非平凡分解，到了 $\Z[i]$ 却未必如此。例如 $5=(2+i)(2-i)$，取范数便认出 $5=2^2+1^2$。反过来，若 $p$ 在 $\Z[i]$ 中能分解成两个非单位的乘积，两个因子的范数之积为 $p^2$，所以各自的范数只能是 $p$。两平方和问题便转化为判断 $p$ 在高斯整数环中是否仍不可约。
+为什么判断一个素数能否写成两个平方之和，会用到高斯整数的唯一分解？先看一个例子，
+\[
+    5=(2+i)(2-i)=N(2+i)=2^2+1^2.
+\]
+这里取的是因子 $2+i$ 的范数，$5$ 本身的范数是 $25$。一般地，若有理素数 $p=a^2+b^2$，则 $p=(a+bi)(a-bi)$，两因子范数均为 $p$，都不是单位。反过来，若 $p$ 在 $\Z[i]$ 中分解成两个非单位的积，则两因子范数均大于 $1$，乘积为 $p^2$，所以各自都等于 $p$。这样，两平方和问题就归结为判断 $p$ 在 $\Z[i]$ 中是否可约。前面已证明 $\Z[i]$ 是欧几里得整环，因而是 PID 和 UFD，所以还可以把不可约性转为素性来检验。
 
 \begin{courseboard}[费马两平方和定理与高斯素元分类]
 奇素数 $p$ 可表为两整数平方和 $p=x^2+y^2$，当且仅当 $p\equiv 1\pmod 4$；且在不计交换 $x,y$ 及各自变号的意义下，表示唯一。（另 $2=1^2+1^2$。）
 \end{courseboard}
 
 \begin{coursemotivation}
-从 Fermat 提出问题以来，Euler、Lagrange、Dedekind 等人先后从不同角度研究过这一结论。用高斯整数的好处是，表示的唯一性也有了明确的含义。把等式写成 $p=(x+iy)(x-iy)$，交换两个因子相当于取共轭，而给一个因子乘以单位 $\pm1,\pm i$ 相当于把它旋转四分之一圈的整数倍。这两种操作恰好给出坐标的换序与变号。
+Fermat 提出这一断言后，Euler、Lagrange、Dedekind 等人给出了不同的证明。用高斯整数证明有一个好处，存在性和唯一性可以一起研究。在分解 $p=(x+iy)(x-iy)$ 中，交换两个因子相当于取共轭，乘以单位 $\pm 1,\pm i$ 相当于旋转四分之一圈的整数倍。组合这些操作，正好得到坐标的换序与变号。因此表示的\emph{唯一性}可以从分解的唯一性读出。
 \end{coursemotivation}
 
 \begin{proof}
-因 $\Z[i]$ 是 ED，故为 PID 与 UFD，“不可约”与“素”同义。
+已证 $\Z[i]$ 是 ED，故同时为 PID 与 UFD，“不可约”与“素”完全等价。
 
-\textbf{第一步：每个高斯素元都整除某个有理素数。} 若高斯整数 $\pi$ 满足 $N(\pi)=p$（普通正素数），则 $\pi=\alpha\beta\implies N(\alpha)N(\beta)=p$，必有一因子范数为 $1$，故 $\pi$ 必为高斯素元（充分条件）。反之，对任意高斯素元 $\pi$，由第五回知嵌入 $\Z\hookrightarrow\Z[i]$ 下素理想 $(\pi)$ 的逆像 $(\pi)\cap\Z$ 是 $\Z$ 的素理想，且因含正整数 $N(\pi)=\pi\bar\pi>1$ 而非零，故必形如 $(p)$（$p$ 为普通正素数）。写 $p=\pi\alpha$ 取范数得 $p^2=N(\pi)N(\alpha)$，故 $N(\pi)=p$ 或 $p^2$（后者 $\alpha\in\Z[i]^\times$，即 $\pi\sim p$）。因此穷尽所有普通素数 $p$ 在 $\Z[i]$ 中的分解，就穷尽了全部高斯素元。
+\textbf{第一步：每个高斯素元都整除某个有理素数。} 若高斯整数 $\pi$ 的范数 $N(\pi)=p$ 为普通素数，则 $\pi=\alpha\beta\implies N(\alpha)N(\beta)=p$ 必有一因子范数为 $1$，故 $\pi$ 必为高斯素元。反之，对任意高斯素元 $\pi$，嵌入 $\Z\hookrightarrow\Z[i]$ 拉回素理想 $(\pi)$ 得 $(\pi)\cap\Z$，它因含正整数 $N(\pi)=\pi\bar\pi>1$ 而非零，故必形如 $(p)$（$p$ 为普通正素数）。写 $p=\pi\alpha$ 取范数得 $p^2=N(\pi)N(\alpha)$，于是 $N(\pi)=p$ 或 $p^2$（后者 $\alpha\in\Z[i]^\times$，即 $\pi\sim p$）。因此只要看清全部普通素数 $p$ 在 $\Z[i]$ 中的分解，就穷尽了所有高斯素元。
 
 \textbf{第二步：按 $p$ 模 $4$ 分类。}
 \begin{itemize}
-  \item \textbf{$p=2$：} $2=(1+i)(1-i)=-i(1+i)^2$，因 $N(1+i)=2$，$1+i$ 是高斯素元。
-  \item \textbf{$p\equiv 3\pmod 4$：} 若 $p=\alpha\beta$ 非平凡分解，则 $N(\alpha)=p$ 给出 $x^2+y^2=p\equiv 3\pmod 4$，但平方数模 $4$ 仅取 $0,1$，矛盾。故 $p$ 本身仍是高斯素元，范数为 $p^2$（这同时说明“范数为素数”并非高斯素元的必要条件）。
-  \item \textbf{$p\equiv 1\pmod 4$：} 有限域乘法群 $\F_p^\times$ 是 $p-1$ 阶循环群（初等证明见下文补充），取生成元 $g$，令 $t$ 为 $g^{(p-1)/4}$ 的整数代表。由于 $g^{(p-1)/2}$ 为 $2$ 阶元而 $x^2-1=0$ 在 $\F_p$ 中仅有 $\pm 1$ 两根，故 $t^2\equiv g^{(p-1)/2}\equiv -1\pmod p$，即 $p\mid(t^2+1)=(t+i)(t-i)$。然而 $t\pm i$ 的虚部为 $\pm 1$，不能被 $p$ 整除，故 $p$ 在 $\Z[i]$ 中不是素元。由于 $p$ 是非零非单位元，在 UFD 中它必可约。写 $p=\alpha\beta$（均非单位），范数迫使 $N(\alpha)=N(\beta)=p$；令 $\alpha=a+bi$，由 $\alpha\bar\alpha=p=\alpha\beta$ 消去 $\alpha$ 得 $\beta=\bar\alpha=a-bi$，即得 $p=a^2+b^2$。
+  \item \textbf{$p=2$：} $2=(1+i)(1-i)=-i(1+i)^2$，由 $N(1+i)=2$ 知 $1+i$ 是高斯素元。
+  \item \textbf{$p\equiv 3\pmod 4$：} 若 $p=\alpha\beta$ 非平凡分解，则 $N(\alpha)=p$ 给出 $x^2+y^2=p\equiv 3\pmod 4$，但完全平方数模 $4$ 仅取 $0,1$，矛盾。故 $p$ 本身仍是范数为 $p^2$ 的高斯素元（顺带说明“范数为素数”并非高斯素元的必要条件）。
+  \item \textbf{$p\equiv 1\pmod 4$：} 有限域乘法群 $\F_p^\times$ 是 $p-1$ 阶循环群（初等证明见下文补充）。取生成元 $g$，令整数 $t$ 代表 $g^{(p-1)/4}$：因 $g^{(p-1)/2}$ 是 $2$ 阶元且 $x^2-1=0$ 在域 $\F_p$ 中唯有 $\pm 1$ 两根，故 $t^2\equiv -1\pmod p$，即 $p\mid(t^2+1)=(t+i)(t-i)$。然而 $t\pm i$ 的虚部为 $\pm 1$，绝不被 $p$ 整除，因此 $p$ 在 $\Z[i]$ 中不是素元；在 UFD 中它必可约，写 $p=\alpha\beta$（均非单位），取范数迫使 $N(\alpha)=N(\beta)=p$。记 $\alpha=a+bi$，由 $\alpha\bar\alpha=p=\alpha\beta$ 消去 $\alpha$ 得 $\beta=\bar\alpha=a-bi$，即 $p=a^2+b^2$。
 \end{itemize}
 
-\textbf{第三步：唯一性。} 对奇素数 $p=a^2+b^2$，因 $p$ 不是平方数，故 $a,b\ne0$。又 $p$ 为奇数，故 $|a|\ne|b|$。若 $a+bi=u(a-bi)$，则 $u=\pm1$ 会迫使 $a,b$ 中有一个为零，$u=\pm i$ 会迫使 $|a|=|b|$。所以两因子不相伴。若另有 $p=c^2+d^2=(c+di)(c-di)$，由唯一分解性 $c+di$ 必与 $a+bi$ 或 $a-bi$ 相伴；乘四个单位实现四分之一圈旋转，取共轭实现反射，恰好给出且仅给出坐标换序与符号变化。
+\textbf{第三步：唯一性。} 对奇素数 $p=a^2+b^2$，因 $p$ 非平方数故 $a,b\ne 0$，又 $p$ 为奇故 $|a|\ne|b|$，从而 $a+bi$ 与 $a-bi$ 绝不相伴（乘 $\pm 1$ 会迫使一坐标为零，乘 $\pm i$ 会迫使 $|a|=|b|$）。若另有 $p=c^2+d^2=(c+di)(c-di)$，唯一分解性迫使 $c+di$ 与 $a+bi$ 或 $a-bi$ 相伴，乘四个单位与取共轭恰好只产生坐标换序与变号。
 \end{proof}
 
-至此，有理素数 $p$ 在高斯整数环 $\Z[i]$ 中的分解呈现出代数数论中典型的三分格局，并同时完整列出全部高斯素元（相伴意义下）：
+至此，有理素数在 $\Z[i]$ 中的分解呈现出代数数论中典型的三分格局，同时也列尽了相伴意义下的全部高斯素元：
 \begin{center}
 \small\renewcommand{\arraystretch}{1.12}
 \begin{tabular}{@{}lll@{}}
@@ -362,20 +344,17 @@ $p\equiv 3\pmod 4$ & \textbf{惰性：} $p$ 在 $\Z[i]$ 中保持不可约 & $p$
 \bottomrule
 \end{tabular}
 \end{center}
-须留心：上面的反证法确立了存在性，唯一分解确立了唯一性，却并未直接给出从 $p$ 算出具体坐标 $(a,b)$ 的算法；显式构造坐标可借助下面补充中的欧几里得算法。
 
-\begin{supplement}[有限域乘法群循环性的初等证明、平方和算法与 Zagier 对合证明]
-\textbf{一、域乘法群的有限子群必循环。} 设 $F$ 为域，$G\le F^\times$ 有限，阶为 $N$。对每个正因子 $d\mid N$，记 $\psi(d)$ 为 $G$ 中阶恰为 $d$ 的元素个数。若 $\psi(d)>0$，任取一个 $d$ 阶元 $a\in G$，则循环子群 $\langle a\rangle$ 的全部 $d$ 个元素皆为多项式 $x^d-1\in F[x]$ 的根。因为域上 $d$ 次多项式至多有 $d$ 个根，$G$ 中所有满足 $x^d=1$ 的元素必全部落在 $\langle a\rangle$ 内，从而恰有 $\psi(d)=\varphi(d)$ 个 $d$ 阶元。于是对一切 $d\mid N$ 皆有 $\psi(d)\le\varphi(d)$；又两边求和得
-\[
-  \sum_{d\mid N} \psi(d) = N = \sum_{d\mid N} \varphi(d)
-\]
-（右侧来自将 $1,\dots,N$ 按 $\gcd(k,N)=N/d$ 分类计数），迫使每个 $d\mid N$ 均取等号。特别地 $\psi(N)=\varphi(N)\ge 1$，故 $G$ 存在 $N$ 阶生成元，必循环。取 $G=\F_p^\times$ 即得 $\F_p^\times\cong C_{p-1}$。
+刚才的反证法说明了表示存在，却没有算出坐标 $(a,b)$，还用到了 $\F_p^\times$ 是循环群。先补上循环性的证明，再从模 $p$ 的平方根算出一组坐标。最后对照 Zagier 的对合证明，看看仅靠奇偶性怎样得到存在性。
 
-\textbf{二、由辗转相除显式算出 $p=a^2+b^2$。} 对素数 $p\equiv1\pmod4$，找到 $t^2\equiv -1\pmod p$ 后，$\gcd_{\Z[i]}(p,t+i)$ 不能与 $p$ 相伴（因 $p\nmid t+i$），也不能为单位（否则由 Bézout 等式与 $p\mid(t+i)(t-i)$ 得 $p\mid t-i$），故其范数必为 $p$。例如 $p=13$ 取 $t=5$（$5^2+1=26$），在 $\Z[i]$ 中辗转相除：
+\begin{supplement}[有限域乘法群循环性、平方和算法与 Zagier 对合证明]
+\textbf{一、域乘法群的有限子群必循环。} 设 $F$ 为域，$G\le F^\times$ 为 $N$ 阶有限子群。对每个正因子 $d\mid N$，记 $\psi(d)$ 为 $G$ 中阶恰为 $d$ 的元素个数。只要 $\psi(d)>0$，任取 $d$ 阶元 $a\in G$，循环子群 $\langle a\rangle$ 的 $d$ 个元素便耗尽多项式 $x^d-1\in F[x]$ 在域 $F$ 中的全部根，故 $G$ 中所有满足 $x^d=1$ 的元素皆落在 $\langle a\rangle$ 内，从而恰有 $\psi(d)=\varphi(d)$。由此对一切 $d\mid N$ 皆有 $\psi(d)\le\varphi(d)$；而两端求和得 $\sum_{d\mid N}\psi(d)=N=\sum_{d\mid N}\varphi(d)$（右侧来自按 $\gcd(k,N)=N/d$ 分类 $1,\dots,N$），迫使每项取等。特别地 $\psi(N)=\varphi(N)\ge 1$，故 $G$ 必循环。取 $G=\F_p^\times$ 即得 $\F_p^\times\cong C_{p-1}$。
+
+\textbf{二、由辗转相除显式算出 $p=a^2+b^2$。} 找到 $t^2\equiv -1\pmod p$ 后，$\alpha=\gcd_{\Z[i]}(p,t+i)$ 既不与 $p$ 相伴（$p\nmid t+i$），也不是单位（否则由 Bézout 等式与 $p\mid(t+i)(t-i)$ 得 $p\mid t-i$），故其范数必为 $p$。如 $p=13$ 取 $t=5$（$5^2+1=26$），在 $\Z[i]$ 中辗转相除：
 \[
   13 = 2(5+i) + (3-2i),\qquad 5+i = (1+i)(3-2i),
 \]
-得 $\gcd(13,5+i)=3-2i$，立刻读出 $13=3^2+2^2$。
+得 $\gcd(13,5+i)=3-2i$，立读 $13=3^2+2^2$。
 
 \textbf{三、Zagier 的“一句话证明”（1990）。} 对素数 $p=4k+1$，在有限集 $S=\{(x,y,z)\in\Z_{>0}^3:x^2+4yz=p\}$ 上定义对合
 \[
@@ -386,43 +365,36 @@ $p\equiv 3\pmod 4$ & \textbf{惰性：} $p$ 在 $\Z[i]$ 中保持不可约 & $p$
     (x-2y,\ x-y+z,\ y), & x>2y.
   \end{cases}
 \]
-边界 $x=y-z$ 给出 $p=(y+z)^2$，边界 $x=2y$ 给出 $4\mid p$，均被 $p$ 为奇素数排除。以第一支为例，$y-x-z>0$，且
+边界 $x=y-z$ 给出 $p=(y+z)^2$，边界 $x=2y$ 给出 $4\mid p$，均被奇素数排除。还需检查变换后的点落在哪一支。第一支的第三个坐标为 $y-x-z>0$，且 $x+2z>2z$，所以落到第三支。第三支的像满足 $x-2y<(x-y+z)-y$，回到第一支。两式代回便得到原三元组。中支把 $x$ 换成 $2y-x$，把 $z$ 换成 $x-y+z$，二者都为正。新坐标满足
 \[
- (x+2z)^2+4z(y-x-z)=x^2+4yz.
+  y-(x-y+z)<2y-x<2y,
 \]
-新坐标满足 $x'=x+2z>2z=2y'$，再用第三支就回到原三元组。反过来在第三支中 $y'-z'=x-2y+z>x'$，故两支互逆。中支也保持 $x^2+4yz$，因为 $(2y-x)^2+4y(x-y+z)=x^2+4yz$。此时 $x'>0,\ z'>0$，且 $x'-(y'-z')=z>0,\ 2y'-x'=x>0$，所以仍在中支，再作用一次便回到原三元组。不动点必在中支且满足 $x=y$，代入得 $p=x(x+4z)$ 迫使 $x=y=1,z=k$。其余点两两配对，所以 $|S|$ 为奇数，从而第二个对合 $(x,y,z)\mapsto(x,z,y)$ 必有不动点 $y=z$，立得 $p=x^2+(2y)^2$。此法以极简组合给出存在性，而高斯整数分解则同时阐明了唯一性。
+故仍在中支，再作一次变换就会还原。三支展开后都保持 $x^2+4yz$。
+
+因此不动点只能落在中支，必有 $x=y$。代入得 $p=x(x+4z)$，故 $x=y=1,\ z=k$，反过来这确是一个不动点。其余点两两配对，所以 $|S|$ 为奇数。现在换用另一个对合 $(x,y,z)\mapsto(x,z,y)$。它必有不动点，故存在 $y=z$ 的解，给出 $p=x^2+(2y)^2$。这个证明给出存在性，高斯整数分解还说明了唯一性。
 \end{supplement}
+
+循环性的证明里，“次数限制根数”这一步依赖整环条件。若把模数从 $p$ 改成 $p^a$，同一证明就不能照搬了。不过可以先把单位约化到 $\F_p^\times$，再单独研究消失在约化中的那部分。
 
 \begin{supplement}[从域的乘法群到模素数幂的单位群]
-域 $\F_p$ 上的根数估计证明了 $\F_p^\times$ 是循环群。换成 $\Z/p^a\Z$ 后，$a\ge2$ 时环里有零因子。此时先模 $p$，再看哪些单位约化后等于 $1$。记 $U_m=(\Z/m\Z)^\times$。中国剩余定理给出
-\[
- U_n\cong\prod_{p^a\parallel n}U_{p^a},
-\]
-其中 $p^a\parallel n$ 表示 $p^a\mid n$ 且 $p^{a+1}\nmid n$。只需研究素数幂。
-
-当 $p$ 为奇素数时，满射 $U_{p^a}\to\F_p^\times$ 的核由模 $p$ 余 $1$ 的类组成，共有 $p^{a-1}$ 个。为什么 $1+p$ 就能生成这个核？设 $v_p(m)$ 表示整数 $m\ne0$ 中素因子 $p$ 的指数。若 $u=1+cp^b$，$b\ge1$ 且 $p\nmid c$，展开 $u^p-1$，首项为 $cp^{b+1}$，中间各项含因子 $p^{2b+1}$，末项含因子 $p^{pb}$。因 $p\ge3$，两指数都不小于 $b+2$。因此 $v_p((1+p)^{p^j}-1)=j+1$。核是 $p$-群，所以 $1+p$ 模 $p^a$ 的阶恰为 $p^{a-1}$（$a=1$ 时核平凡）。再将 $\F_p^\times$ 的一个生成元任意提升为 $g\in U_{p^a}$。因 $p^{a-1}$ 与 $p-1$ 互素，元素 $g^{p^{a-1}}$ 模 $p$ 仍是生成元。又 $g^{p-1}$ 属于上述核，所以 $(g^{p^{a-1}})^{p-1}=1$，故其阶恰为 $p-1$。这两个元素可交换且阶互素，乘积的阶等于 $|U_{p^a}|$，所以 $U_{p^a}$ 循环。
-
-当 $p=2$ 时，$U_2$ 平凡，$U_4=\{1,-1\}$。对 $a\ge3$，模 $4$ 余 $1$ 的类由 $5$ 生成：$v_2(5-1)=2$，每次平方时因 $5^{2^j}+1\equiv2\pmod4$，有 $v_2(5^{2^j}-1)=j+2$，所以 $5$ 的阶为 $2^{a-2}$。每个奇数恰有一个符号选择使它模 $4$ 余 $1$，从而
-\[
- U_{2^a}=\langle-1\rangle\times\langle5\rangle\cong C_2\times C_{2^{a-2}}.
-\]
-最小的分叉发生在模 $8$：四个单位是 $1,3,5,7$，后三个的平方都等于 $1$。
+域 $\F_p$ 上的根数估计给出了 $\F_p^\times\cong C_{p-1}$；换成有零因子的 $\Z/p^a\Z$（$a\ge 2$）时，只需先模 $p$ 再解剖约化为 $1$ 的核。记 $U_m=(\Z/m\Z)^\times$，中国剩余定理给出 $U_n\cong\prod_{p^a\parallel n}U_{p^a}$（$p^a\parallel n$ 表示 $p^a\mid n$ 且 $p^{a+1}\nmid n$），故归结到素数幂：
+\begin{itemize}
+  \item \textbf{奇素数 $p$：} 满同态 $U_{p^a}\twoheadrightarrow\F_p^\times$ 的核由模 $p$ 余 $1$ 的 $p^{a-1}$ 个类组成。记 $v_p(m)$ 为素因子 $p$ 在非零整数 $m$ 中的指数。对 $u=1+cp^b$（$b\ge 1,\,p\nmid c$），二项展开 $u^p-1$ 的首项为 $cp^{b+1}$，其余各项的 $p$-指数均不小于 $\min(2b+1,pb)\ge b+2$（因 $p\ge 3$），由此归纳得 $v_p((1+p)^{p^j}-1)=j+1$，故 $1+p$ 模 $p^a$ 的阶恰为 $p^{a-1}$。再将 $\F_p^\times$ 的生成元任意提升为 $g\in U_{p^a}$，因 $\gcd(p^{a-1},p-1)=1$ 且 $g^{p-1}$ 落入核中，元素 $g^{p^{a-1}}$ 的阶恰为 $p-1$。两元交换且阶互素，乘积生成全群，故 $U_{p^a}\cong C_{p^{a-1}(p-1)}$ 循环。
+  \item \textbf{偶素数 $p=2$：} $U_2=1$、$U_4=\{\pm 1\}$；当 $a\ge 3$ 时，由 $v_2(5-1)=2$ 及每次平方因 $5^{2^j}+1\equiv 2\pmod 4$ 使 $v_2(5^{2^j}-1)=j+2$，知 $5$ 的阶为 $2^{a-2}$，生成全部模 $4$ 余 $1$ 的类；配以符号 $\pm 1$ 即得 $U_{2^a}=\langle -1\rangle\times\langle 5\rangle\cong C_2\times C_{2^{a-2}}$（最小分叉发生在模 $8$：$1,3,5,7$ 后三者平方皆为 $1$）。
+\end{itemize}
 \end{supplement}
 
-\begin{supplement}[{精选例题：用 Eisenstein 整数 $\Z[\zeta]$ 刻画素数 $p=x^2+xy+y^2$}]
-仿照高斯整数解决费马两平方和的整套思路，在 §6.1 已证为欧几里得整环（从而 PID/UFD）的 Eisenstein 整数环 $\Z[\zeta]$（$\zeta=\frac{-1+\sqrt{-3}}{2}$，满足 $\zeta^2+\zeta+1=0$）中，证明：奇素数 $p\ne 3$ 可表为二次型 $p=x^2+xy+y^2$（$x,y\in\Z$），当且仅当 $p\equiv 1\pmod 3$。（另 $3=1^2+1\cdot 1+1^2$，且 $2$ 不能表出。）
+回到二次型的表示问题。高斯整数范数对应正方格上的平方和。若把格子换成由三次单位根生成的三角格，模素数找根、再到整数环中取公因子的办法还能用吗？
 
-\medskip\noindent\textbf{解}\quad 先算范数与单位：对 $\alpha=a+b\zeta\in\Z[\zeta]$，由 $\bar\zeta=\zeta^2=-1-\zeta$ 得
-\[
-  N(a+b\zeta) = (a+b\zeta)(a+b\zeta^2) = a^2 - ab + b^2.
-\]
-令 $x=a,\,y=-b$，可见 $\Z[\zeta]$ 的范数值域恰好就是二次型 $\{x^2+xy+y^2:x,y\in\Z\}$。单位条件 $a^2-ab+b^2=1$ 改写为 $(2a-b)^2+3b^2=4$，故 $b=0,\pm1$，分别代入得到 $6$ 个单位 $\pm 1,\,\pm\zeta,\,\pm\zeta^2$（正六边形的六个顶点）。现在完全平行地按 $p$ 模 $3$ 分类：
+\begin{supplement}[{精选例题：用 Eisenstein 整数 $\Z[\zeta]$ 刻画素数 $p=x^2+xy+y^2$}]
+在已证为 ED（从而 PID/UFD）的 Eisenstein 整数环 $\Z[\zeta]$（$\zeta=(-1+\sqrt{-3})/2$，$\zeta^2+\zeta+1=0$）中，证明奇素数 $p\ne 3$ 可表为 $p=x^2+xy+y^2$（$x,y\in\Z$），当且仅当 $p\equiv 1\pmod 3$（另 $3=1^2+1\cdot 1+1^2$，且 $2$ 不可表）。
+
+\medskip\noindent\textbf{解}\quad 对 $\alpha=a+b\zeta\in\Z[\zeta]$，由 $\bar\zeta=\zeta^2=-1-\zeta$ 算得范数 $N(a+b\zeta)=a^2-ab+b^2$；令 $x=a,\,y=-b$ 即见其值域恰为 $\{x^2+xy+y^2\}$。单位方程 $(2a-b)^2+3b^2=4$ 给出六个单位 $\pm 1,\pm\zeta,\pm\zeta^2$（正六边形顶点）。平行地按 $p$ 模 $3$ 分类：
 \begin{itemize}
-  \item \textbf{$p=3$（分歧）：} $(1-\zeta)(1-\zeta^2)=1-(\zeta+\zeta^2)+1=3$，又因 $-\zeta^2(1-\zeta)=-\zeta^2+\zeta^3=1-\zeta^2$，得 $3=-\zeta^2(1-\zeta)^2$，其中 $N(1-\zeta)=3$，故 $1-\zeta$ 是 Eisenstein 素元。
-  \item \textbf{$p\equiv 2\pmod 3$（惰性，含 $p=2$）：} 配方得 $4(x^2+xy+y^2)=(2x+y)^2+3y^2\equiv(2x+y)^2\in\{0,1\}\pmod 3$。而 $4\equiv 1\pmod 3$，故 $x^2+xy+y^2$ 永远不可能模 $3$ 余 $2$。因此不存在范数为 $p$ 的元素，$p$ 自己就是 Eisenstein 素元。
-  \item \textbf{$p\equiv 1\pmod 3$（分裂）：} 由于 $\F_p^\times\cong C_{p-1}$ 且 $3\mid (p-1)$，存在 $3$ 阶元 $\bar t\in\F_p^\times$，即 $t^3\equiv 1\pmod p$ 但 $t\not\equiv 1\pmod p$。由 $t^3-1=(t-1)(t^2+t+1)$ 消去 $t-1$ 得 $p\mid(t^2+t+1)=(t-\zeta)(t-\zeta^2)$。把 $t-\zeta^2$ 写成基表示 $(t+1)+\zeta$，可见两因子的 $\zeta$-系数分别为 $-1$ 与 $+1$，均不被 $p$ 整除。于是 $p$ 在 UFD $\Z[\zeta]$ 中不是素元，必可约：$p=\alpha\beta$，取范数迫使 $N(\alpha)=N(\beta)=p$，写成 $\alpha=x-y\zeta$ 立得 $p=N(\alpha)=x^2+xy+y^2$（如 $7=2^2+2\cdot 1+1^2$，$13=3^2+3\cdot 1+1^2$）。
+  \item \textbf{$p=3$（分歧）：} $3=(1-\zeta)(1-\zeta^2)=-\zeta^2(1-\zeta)^2$，由 $N(1-\zeta)=3$ 知 $1-\zeta$ 为 Eisenstein 素元。
+  \item \textbf{$p\equiv 2\pmod 3$（惰性，含 $p=2$）：} 由 $4(x^2+xy+y^2)=(2x+y)^2+3y^2\equiv(2x+y)^2\in\{0,1\}\pmod 3$ 及 $4\equiv 1\pmod 3$，知不存在范数为 $p$ 的元素，故 $p$ 保持不可约。
+  \item \textbf{$p\equiv 1\pmod 3$（分裂）：} 由 $\F_p^\times\cong C_{p-1}$ 与 $3\mid(p-1)$，取 $3$ 阶元 $\bar t\in\F_p^\times$（$t\not\equiv 1\pmod p$），消去 $t-1$ 得 $p\mid(t^2+t+1)=(t-\zeta)(t-\zeta^2)$。因 $t-\zeta^2=(t+1)+\zeta$，两因子的 $\zeta$-系数分别为 $-1,+1$ 均不被 $p$ 整除，故 $p$ 非素元而可约；写 $p=\alpha\beta$ 得 $N(\alpha)=N(\beta)=p$，令 $\alpha=x-y\zeta$ 即得 $p=x^2+xy+y^2$（如 $7=2^2+2\cdot 1+1^2$，$13=3^2+3\cdot 1+1^2$）。且两共轭素因子 $\alpha,\bar\alpha$ 必不相伴：否则 $\alpha$ 同整除 $t-\zeta$ 与 $t-\zeta^2$ 进而整除其差 $\zeta-\zeta^2$，取范数得 $p\mid 3$，矛盾。
 \end{itemize}
-为什么最后一种情形确实得到两个\emph{不相伴}的素因子？由 $N(\alpha)=p$ 有 $p=\alpha\bar\alpha$。若 $\alpha\sim\bar\alpha$，利用 $\alpha$ 为素元及 $\alpha\mid(t-\zeta)(t-\zeta^2)$，可知它整除其中一项；取共轭便知它也整除另一项。这样 $\alpha$ 整除两项之差 $\zeta-\zeta^2$，取范数得到 $p\mid 3$，与 $p\equiv 1\pmod 3$ 矛盾。这里也看出 $3$ 的特殊性：共轭根之差的范数恰是 $3$。
 \end{supplement}
 
 \begin{furtherreading}
@@ -431,211 +403,230 @@ $p\equiv 3\pmod 4$ & \textbf{惰性：} $p$ 在 $\Z[i]$ 中保持不可约 & $p$
 
 \section{Gauss 引理、多项式环的唯一分解与 Eisenstein 不可约判别}
 
-\coursetopic{Gauss 引理与 \texorpdfstring{$R[x]$}{R[x]} 的唯一分解定理}
-设 $R$ 为整环，$K=\Frac(R)$。在多项式环 $R[x]$ 中，$R[x]^\times=R^\times$，非零常数的因子必为常数，且两常数在 $R[x]$ 中相伴当且仅当在 $R$ 中相伴，故若 $R[x]$ 是 UFD，限制到常数立得 $R$ 是 UFD。反方向如何从 $R$ 是 UFD 推出 $R[x]$ 是 UFD？先在 $K[x]$ 中分解，那里有带余除法，已知唯一分解成立。麻烦在于，分解出来的因子可能带有分母，原来不能忽略的常数因子也成了单位。Gauss 引理恰好能同时处理这两个问题。
+前面已经看出 $\Z[x]$ 与 $F[x,y]$ 都不是 PID。现在要证明它们仍有唯一分解。关键在于只添一个变元时，系数环 $R$ 的唯一分解性为什么能传给 $R[x]$。
 
-以下设 $R$ 是 UFD。对非零多项式 $f\in R[x]$，定义其\textbf{内容}（content）$c(f)\in R$ 为各项系数的最大公因子（相伴意义下唯一）。若 $c(f)\in R^\times$，称 $f$ \textbf{本原}（primitive）。任何非零 $f\in R[x]$ 可写成 $f=c(f)f_0$，其中 $f_0$ 本原。
+\coursetopic{Gauss 引理与 \texorpdfstring{$R[x]$}{R[x]} 的唯一分解定理}
+
+设 $R$ 为整环，$K=\Frac(R)$。两个非零多项式相乘，次数相加。因此 $R[x]^\times=R^\times$，非零常数的因子只能是常数，常数的相伴关系也不变。若 $R[x]$ 是 UFD，限制到常数就知 $R$ 是 UFD。
+
+反过来，若 $R$ 是 UFD，最自然的想法是先在 $K[x]$ 中分解，那里有带余除法。要把分解带回 $R[x]$，必须同时处理两件事。因子里可能出现分母，而原来在 $R$ 中不是单位的非零常数，进入 $K$ 后全变成了单位。两件事都只涉及常数倍。因此先把系数共有的因子提出，看看剩下的部分在相乘时会不会产生新的公因子。
+
+以下设 $R$ 是 UFD。对非零多项式 $f\in R[x]$，定义其\textbf{内容}（content）$c(f)\in R$ 为各项系数的最大公因子（相伴意义下唯一）；若 $c(f)\in R^\times$，称 $f$ \textbf{本原}（primitive）。任意非零 $f\in R[x]$ 都可拆成 $f=c(f)f_0$，其中 $f_0$ 本原。
+
+为什么会担心乘积出现新的公因子？乘积的一个系数是若干项的和，这些项可能抵消，逐项追查很困难。假如某个素元 $p$ 整除乘积的每个系数，模 $p$ 后消失的就是\emph{整个多项式}。只要两个因子模 $p$ 后都非零，整环中就不可能出现这种现象。这是 Gauss 引理的出发点。
 
 \begin{courseboard}[Gauss 引理]
 设 $R$ 为 UFD，$K=\Frac(R)$。
 \begin{enumerate}
   \item \textbf{本原与内容乘法性：} 两个本原多项式的乘积仍本原；从而对任意非零 $g,h\in R[x]$ 有 $c(gh)\sim c(g)c(h)$。
-  \item \textbf{清分母下降：} 若 $f\in R[x]$ 在 $K[x]$ 中分解为两个正次数多项式之积 $f=GH$，则存在 $\lambda\in K^\times$ 使 $\lambda G,\lambda^{-1}H\in R[x]$，从而 $f$ 在 $R[x]$ 中有同次数的分解。
+  \item \textbf{清分母下降：} 若 $f\in R[x]$ 在 $K[x]$ 中分解为两个正次数多项式之积 $f=GH$，则存在 $\lambda\in K^\times$ 使 $\lambda G,\lambda^{-1}H\in R[x]$，从而 $f$ 在 $R[x]$ 中拥有同次数的分解。
 \end{enumerate}
 \end{courseboard}
 
 \begin{proof}
-（1）反设本原多项式 $g,h\in R[x]$ 的乘积不本原，取 $c(gh)$ 的一个不可约（因而素）因子 $p\in R$。则 $R/(p)$ 为整环，故 $(R/(p))[x]$ 也无零因子。逐系数模 $p$ 是环同态，核为 $pR[x]$，诱导 $R[x]/pR[x]\cong(R/(p))[x]$。由本原性知 $\bar g\ne 0,\ \bar h\ne 0$，但 $\bar g\bar h=\overline{gh}=0$，矛盾。再把一般多项式写为 $g=c(g)g_0,\ h=c(h)h_0$，因 $g_0h_0$ 本原即得 $c(gh)\sim c(g)c(h)$。
+（1）反设本原多项式 $g,h\in R[x]$ 的积不本原，取 $c(gh)$ 的一个不可约（因而素）因子 $p\in R$。则商环 $R/(p)$ 为整环，故多项式环 $(R/(p))[x]$ 亦无零因子。逐系数模 $p$ 诱导同构 $R[x]/pR[x]\cong(R/(p))[x]$；由本原性知 $\bar g\ne 0$ 且 $\bar h\ne 0$，但 $\bar g\bar h=\overline{gh}=0$，矛盾。对一般多项式写 $g=c(g)g_0,\,h=c(h)h_0$，因 $g_0h_0$ 本原即得 $c(gh)\sim c(g)c(h)$。
 
-（2）选 $d_1,d_2\in R\setminus\{0\}$ 清去 $G,H$ 系数中的分母，记 $A=d_1G,\ B=d_2H\in R[x]$ 及 $d=d_1d_2$，得 $df=AB$。下面逐个消去 $d$ 中的素因子。对 $d$ 的每个不可约（素）因子 $p$，在无零因子商环 $R[x]/pR[x]\cong(R/(p))[x]$ 中有 $\bar A\bar B=\overline{df}=0$，故必有 $\bar A=0$ 或 $\bar B=0$，即 $p$ 整除 $A$ 或 $B$ 的每一项系数；提去 $p$ 后 $d$ 的素因子个数减一，反复直至 $d$ 化为单位再并入一侧。此时所得分解形如 $f=(c_1 G)(c_2 H)$（其中 $c_1,c_2\in K^\times$ 且 $c_1 G,c_2 H\in R[x]$）；与原式 $f=GH\ne 0$ 比较立得 $c_1c_2=1$，取 $\lambda=c_1$ 即得 $\lambda G,\lambda^{-1}H\in R[x]$，全程只对因子乘除常数故次数不变。（也可用（1）一步写明：写 $A=c(A)A_0,B=c(B)B_0$，取内容得 $d c(f)\sim c(A)c(B)$，从而 $d\mid c(A)c(B)$；令 $\lambda=d_1 c(B)/d=c(B)/d_2\in K^\times$，即得 $\lambda^{-1}H=B_0\in R[x]$ 与 $\lambda G=\frac{c(A)c(B)}{d}A_0\in R[x]$。）
+（2）选非零 $d_1,d_2\in R$ 清去 $G,H$ 系数的分母，令 $A=d_1G,\,B=d_2H\in R[x]$ 与 $d=d_1d_2$，得 $df=AB$。逐个消去 $d$ 的素因子：对 $d$ 的任一不可约（素）因子 $p$，在整环 $(R/(p))[x]$ 中有 $\bar A\bar B=\overline{df}=0$，故必有 $\bar A=0$ 或 $\bar B=0$，即 $p$ 整除 $A$ 或 $B$ 的全部系数；提去 $p$ 后 $d$ 的素因子数减一，反复操作直至 $d$ 化为单位并入一侧。此时得 $f=(c_1G)(c_2H)$（$c_1G,c_2H\in R[x]$），与 $f=GH\ne 0$ 比较得 $c_1c_2=1$，取 $\lambda=c_1$ 即证，全程仅数乘因子故次数不变。
+
+另一种做法是直接比较内容。写 $A=c(A)A_0,\,B=c(B)B_0$，取内容得 $dc(f)\sim c(A)c(B)$ 从而 $d\mid c(A)c(B)$，取 $\lambda=c(B)/d_2\in K^\times$ 即得 $\lambda^{-1}H=B_0\in R[x]$ 与 $\lambda G=\frac{c(A)c(B)}{d}A_0\in R[x]$。
 \end{proof}
-这里有两个容易混淆的推论。第一，若 $f$ 首一且 $G,H$ 都首一，下降后两因子的首项系数分别为 $\lambda$ 和 $\lambda^{-1}$，都在 $R$ 中。因此 $\lambda\in R^\times$，原来的 $G,H$ 就已经属于 $R[x]$。§6.1 判定二次域中的代数整数时，用的正是 $R=\Z$ 的这个结论。
 
-第二，清分母的运算也适用于非零常数因子。定理写明“正次数”，是因为这时两个因子在 $K[x]$ 中也都是非单位。例如 $2x+2=2(x+1)$ 在 $\Z[x]$ 中可约，在 $\Q[x]$ 中却是不可约的一次式，因为 $2$ 已成为单位。要直接比较两个环中的不可约性，必须考虑多项式的内容。
+若 $f,G,H$ 皆首一，下降后两因子的首项系数 $\lambda$ 与 $\lambda^{-1}$ 都在 $R$ 中，故 $\lambda\in R^\times$。于是原来的 $G,H$ 就在 $R[x]$ 中。这是 §6.1 确定二次整数环 $\mathcal O_K$ 时预先引用的事实。
+
+还要分清“拆成两个正次数因子”和“可约”。例如 $2x+2=2(x+1)$ 在 $\Z[x]$ 中可约，在 $\Q[x]$ 中却因 $2$ 成为单位而不可约。若多项式本原，这种由非单位常数造成的分解就不可能发生。
+
+\begin{supplement}[把两个带分母的因子同时调回整系数]
+考虑
+\[
+  6x^2+5x+1=\underbrace{\left(x+\tfrac12\right)}_{G}
+                  \underbrace{(6x+2)}_{H}.
+\]
+若只给 $G$ 乘 $2$，等式右边就扩大一倍。为什么可以同时给 $H$ 除以 $2$？从 $2f=(2x+1)H$ 看，模 $2$ 后左边是零多项式，$2x+1$ 却变成了 $1$，所以 $\bar H=0$。这正说明 $H$ 的每个系数都能被 $2$ 整除。取 $\lambda=2$，原等式就变成
+\[
+  6x^2+5x+1=(2x+1)(3x+1).
+\]
+一般证明里即使两个因子都有分母，清分母后也是这样逐个分配素因子。需要保持不变的是两个因子的乘积，各因子的首项系数可以改变。
+\end{supplement}
+
+现在已经能在两个系数环之间来回比较正次数分解。再把常数部分放回来，就能证明下面的结论。
 
 \par\Needspace{7\baselineskip}
 \begin{courseboard}[多项式环的唯一分解定理]
-整环 $R$ 是 UFD，当且仅当多项式环 $R[x]$ 是 UFD。对变量个数归纳立得：对任意 $n\ge 1$，$R$ 是 UFD 当且仅当多元多项式环 $R[x_1,\ldots,x_n]$ 是 UFD；特别地，$\Z[x_1,\ldots,x_n]$ 与域上 $F[x_1,\ldots,x_n]$ 皆为 UFD（即使 $n\ge 2$ 时已非 PID）。
+整环 $R$ 是 UFD，当且仅当多项式环 $R[x]$ 是 UFD。对变量个数归纳即得：对任意 $n\ge 1$，$R$ 是 UFD 当且仅当多元多项式环 $R[x_1,\ldots,x_n]$ 是 UFD；特别地，$\Z[x_1,\ldots,x_n]$ 与域上 $F[x_1,\ldots,x_n]$ 皆为 UFD（即便 $n\ge 2$ 时已非 PID）。
 \end{courseboard}
 
 \begin{proof}
-从 $R[x]$ 回到 $R$ 只须考察非零常数的分解，已在本节开头说明。现设 $R$ 是 UFD，分三步证 $R[x]$ 是 UFD。
+必要性已由常数分解给出。现设 $R$ 是 UFD，分三步证 $R[x]$ 为 UFD：
 
-\textbf{第一步：刻画 $R[x]$ 的全部不可约元。} 恰有两类：（a）$R$ 中的不可约常数；（b）正次数、本原且在 $K[x]$ 中不可约的多项式。确实，正次数非本原多项式可提出非单位内容；在 $K[x]$ 中可约者由 Gauss 引理在 $R[x]$ 中亦可拆为两正次数因子。反之，若正次数 $f$ 本原且在 $K[x]$ 中不可约，则 $R[x]$ 中任意分解 $f=gh$ 必有一因子为常数，该常数整除 $f$ 的全部系数，由本原性只能是单位。（两条件缺一不可，如 $2x+2$ 在 $\Q[x]$ 中不可约，在 $\Z[x]$ 中却可提出因子 $2$。）
+\textbf{第一步：刻画 $R[x]$ 的全部不可约元。} 恰分两类：（a）$R$ 中的不可约常数；（b）正次数、本原且在 $K[x]$ 中不可约的多项式。确实，非本原正次数多项式可提出非单位内容，而在 $K[x]$ 中可约者由 Gauss 引理在 $R[x]$ 中亦可拆为两正次数因子；反之若正次数 $f$ 本原且在 $K[x]$ 中不可约，任意分解 $f=gh\in R[x]$ 必有一因子为常数，该常数整除 $f$ 的全部系数，本原性迫使其为单位。
 
-\textbf{第二步：分解存在性。} 对非零非单位 $f\in R[x]$，写 $f=c(f)f_0$（$f_0$ 本原）。除去一个单位后，$c(f)$ 在 $R$ 中分解为不可约常数之积（允许空积）。若 $f_0$ 为常数，它已是单位。对本原正次数 $f_0$，对 $\deg f_0$ 归纳：若 $f_0$ 在 $K[x]$ 中不可约，它已是 $R[x]$ 的不可约元；若可约，由 Gauss 引理 $f_0=AB\in R[x]$ 且 $0<\deg A,\deg B<\deg f_0$，又由 $1\sim c(f_0)\sim c(A)c(B)$ 知 $A,B$ 仍本原，归纳即得有限不可约分解。
+\textbf{第二步：分解存在性。} 对非零非单位 $f\in R[x]$，拆成 $f=c(f)f_0$（$f_0$ 本原）。$c(f)$ 在 $R$ 中分解为不可约常数之积；对本原正次数 $f_0$ 按 $\deg f_0$ 归纳：若在 $K[x]$ 中不可约则已毕，若可约则由 Gauss 引理在 $R[x]$ 中拆成同次数的 $f_0=AB$，又由 $1\sim c(f_0)\sim c(A)c(B)$ 知 $A,B$ 皆本原，归纳即得有限不可约分解。
 
-\textbf{第三步：分解唯一性。} 设非零非单位 $f\in R[x]$ 有两套不可约分解，把常数不可约因子与正次数本原不可约因子分开写：
+\textbf{第三步：分解唯一性。} 设两套不可约分解把常数与正次数本原因子分开写为
 \[
   c_1\cdots c_r\cdot P_1\cdots P_s = d_1\cdots d_t\cdot Q_1\cdots Q_u.
 \]
-先到 $K[x]$ 中配对正次数因子（常数在 $K[x]$ 中会全化为单位，分解信息看不见）：各 $P_i,Q_j$ 在 $K[x]$ 中仍不可约，由 $K[x]$ 的唯一分解性必有 $s=u$，且重排后每对 $P_i,Q_i$ 在 $K[x]$ 中相伴，即 $P_i=(a/b)Q_i$（$a,b\in R$ 互素）。写 $bP_i=aQ_i$ 并两边取内容，由本原性得 $b\sim a$，从而 $a/b\in R^\times$，即每对 $P_i\sim Q_i$ 在 $R[x]$ 中已相伴。在 $R[x]$ 中逐对消去 $P_i,Q_i$（吸收相差单位），剩下纯常数等式 $c_1\cdots c_r\sim d_1\cdots d_t$，再由 $R$ 的唯一分解性即得 $r=t$ 且逐对相伴。
+先到 $K[x]$ 中配对正次数因子：各 $P_i,Q_j$ 在 $K[x]$ 中仍不可约，由 $K[x]$ 的唯一分解得 $s=u$，重排后每对在 $K[x]$ 中相伴，即 $P_i=(a/b)Q_i$（$a,b\in R$ 互素）；两边对 $bP_i=aQ_i$ 取内容，由本原性得 $b\sim a$，从而 $a/b\in R^\times$，可见它们在 $R[x]$ 中本就相伴。在 $R[x]$ 中逐对消去 $P_i,Q_i$（吸收单位）后只剩纯常数等式 $c_1\cdots c_r\sim d_1\cdots d_t$，最后由 $R$ 的唯一分解性即得 $r=t$ 且逐对相伴。
 \end{proof}
 
-在 $F[x]$ 中再添一个变量后，$F[x,y]$ 中的 $(x,y)$ 已不是主理想，但唯一分解性仍然成立。若把系数环的假设减弱到 GCD 整环，添变量也能保持最大公因子的存在性。此时环中甚至可能没有素元，不能直接沿用模素元的证明。
+若把系数环条件进一步放宽到 GCD 整环（甚至可能没有素元），多项式环依然保留 GCD 性质：
 
 \begin{supplement}[{GCD 整环上的多项式为什么仍有最大公因子}]
-设 $R$ 为 GCD 整环，$K=\Frac(R)$。先注意，若 $b_0,\ldots,b_m$ 的最大公因子为 $1$，且 $d\ne0$ 整除所有 $a b_i$，则 $d\mid a$。事实上，除去 $a,d$ 的最大公因子后，用互素消去律可知约简后的 $d$ 整除每个 $b_i$，因而是单位。$a=0$ 时结论直接成立。
+设 $R$ 为 GCD 整环，$K=\Frac(R)$。先备一引理：若 $b_0,\ldots,b_m$ 最大公因子为 $1$ 且非零 $d$ 整除一切 $ab_i$，则 $d\mid a$（同除 $\gcd(a,d)$ 后用互素消去律得约简后的 $d$ 整除每个 $b_i$，只能为单位）。
 
-现证本原多项式 $f,g$ 的积仍本原。若非单位 $d\ne0$ 整除 $fg$ 的全部系数，在 $S=R/(d)$ 中就有 $\bar f\bar g=0$，而两因子均非零。从满足 $\bar f h=0$ 的非零 $h\in S[x]$ 中选次数最低者。写 $\bar f=\sum b_i' x^i$，设最高次为 $m$。比较最高次项得 $b_m'$ 乘 $h$ 的首项系数为零，因而 $b_m'h$ 若非零，便是次数更低且仍被 $\bar f$ 消去的多项式，矛盾。故 $b_m'h=0$。依次去掉已知与 $h$ 乘积为零的项，得到每个 $b_i'h=0$。取 $h$ 的一个非零系数，提升为 $a\in R$。这时 $d\nmid a$，却有 $d$ 整除 $a$ 与 $f$ 的每个系数的乘积，同上一段矛盾。
+现证本原多项式 $f,g\in R[x]$ 之积仍本原：反设非单位 $d\ne 0$ 整除 $fg$ 全系数，则在 $S=R/(d)$ 上 $\bar f\bar g=0$ 且两因子非零。在满足 $\bar fh=0$ 的非零 $h\in S[x]$ 中取次数最低者，写 $\bar f=\sum_{i=0}^m b'_i x^i$。比较首项知 $b'_m$ 乘 $h$ 首项为零，故 $b'_m h$ 次数严格低于 $h$ 却仍被 $\bar f$ 消去，迫使 $b'_m h=0$；依次剥去各项得所有 $b'_i h=0$。取 $h$ 的一个非零系数提升为 $a\in R$，则 $d\nmid a$ 却整除 $a$ 与 $f$ 各系数之积，与引理矛盾。
 
-给定非零 $A,B\in R[x]$，取 $K[x]$ 中的最大公因子，清分母、除内容后得到本原多项式 $H$。若本原多项式 $P$ 在 $K[x]$ 中整除 $A$，可将商写作 $(a/d)Q$，其中 $Q$ 本原，$a,d$ 互素。由于 $PQ$ 本原且 $A=(a/d)PQ$，第一段给出 $d\mid a$。所以 $P$ 也在 $R[x]$ 中整除 $A$，且商的内容与 $A$ 的内容相伴。这最后一点由 $A=(a/d)PQ$ 及本原性得到，具体说，任一系数公因子都整除 $a/d$。
-
-因此 $D=\gcd(c(A),c(B))H$ 整除 $A,B$。反过来，任何公因子写成 $cP$，其中 $P$ 本原，则 $c$ 整除两个内容，而 $P$ 在 $K[x]$ 中整除 $H$，故在 $R[x]$ 中也整除 $H$。于是 $cP\mid D$，这就证得了 $D$ 的最大性。
+对非零 $A,B\in R[x]$，取其在 $K[x]$ 中的最大公因子，清分母除内容化为本原多项式 $H$。任意本原多项式 $P$ 若在 $K[x]$ 中整除 $A$，写商为 $(a/d)Q$（$Q$ 本原，$a,d$ 互素），因 $PQ$ 本原，引理立迫 $d\mid a$，故 $P$ 在 $R[x]$ 中亦整除 $A$（且商的内容与 $c(A)$ 相伴）。因此 $D=\gcd(c(A),c(B))H$ 整除 $A,B$；反之任意公因子 $cP$（$P$ 本原）皆满足 $c\mid c(A),c(B)$ 且 $P\mid H$，即 $cP\mid D$，确证最大性。
 \end{supplement}
 
 \coursetopic{不可约性检验工具箱}
-低次时可先检验根；次数升高后，平移变量和逐系数取模往往能排除一整类分解。
 
-\paragraph{一、低次无根判别与有理根判别法。} 域 $F$ 上的二次或三次多项式不可约，当且仅当它在 $F$ 中无根（因正次数拆分必含一次因子；四次时就允许 $2+2$，如 $(x^2+1)^2$ 在 $\Q$ 中无根却可约）。在 UFD（甚至 GCD 整环）$R$ 上，若 $r/s\in K$（$\gcd(r,s)=1,\ s\ne 0$）是 $f=a_nx^n+\cdots+a_0\in R[x]$ 的非零根，清分母得 $a_nr^n+a_{n-1}r^{n-1}s+\cdots+a_0s^n=0$，用互素消去律立得 $r\mid a_0$ 且 $s\mid a_n$（零根只需验 $a_0=0$）。特别地，首一整系数多项式的有理根必为整数（正体现整闭性）。例如对 $f(x)=x^3-x-2$，候选有理根为 $1,-1,2,-2$，代入分别得 $-2,-2,4,-8$，均非零，故它在 $\Q[x]$ 与 $\Z[x]$ 中皆不可约。
+理论上知道了多项式可唯一分解，实战中如何判定一个具体多项式不可约？低次时可直查根；次数升高后，素理想版 Eisenstein 判别法、变量平移与模素数约化便组成最得力的三板斧。
 
-\paragraph{二、素理想形式的 Eisenstein 判别法。} 若逐系数模一个素理想后只剩最高次项，原多项式的常数项会对分解施加什么限制？
+\paragraph{一、低次无根判别与有理根判别法。} 域 $F$ 上的二、三次多项式不可约当且仅当它在 $F$ 中无根（拆成正次数因子必含一次式；四次起则允许 $2+2$，如 $(x^2+1)^2$ 在 $\Q$ 中无根却可约）。在 UFD（甚至 GCD 整环）$R$ 上，若既约分式 $r/s\in K$（$\gcd(r,s)=1,\,s\ne 0$）是 $f=a_nx^n+\cdots+a_0\in R[x]$ 的非零根，清分母得 $a_nr^n+a_{n-1}r^{n-1}s+\cdots+a_0s^n=0$，互素消去律即得 $r\mid a_0$ 且 $s\mid a_n$（零根只验 $a_0=0$）；特别地，首一整系数多项式的有理根必为整数（正体现整闭性）。例如 $f(x)=x^3-x-2$ 的候选有理根 $\pm 1,\pm 2$ 代入依次得 $-2,-2,4,-8$ 皆非零，故它在 $\Q[x]$ 与 $\Z[x]$ 中均不可约。
+
+\paragraph{二、素理想形式的 Eisenstein 判别法。} 逐系数模一个素理想后，若只剩单项式 $x^n$，两个正次数因子的常数项就都必须落在这个素理想中。这解释了为什么判别条件要检查理想的平方。
 
 \begin{courseboard}[素理想形式的 Eisenstein 判别法]
 设 $R$ 为整环，$f=x^n+a_{n-1}x^{n-1}+\cdots+a_0\in R[x]$（$n\ge 1$）。若存在素理想 $\mathfrak p\trianglelefteq R$ 使 $a_0,\ldots,a_{n-1}\in\mathfrak p$ 且 $a_0\notin\mathfrak p^2$，则 $f$ 在 $R[x]$ 中不可约。
 
-特别地，若 $R$ 为 UFD（$K=\Frac(R)$），对正次数的 $f=a_nx^n+\cdots+a_0\in R[x]$，若存在素元 $p$ 使 $p\nmid a_n$、$p\mid a_j$（$0\le j<n$）且 $p^2\nmid a_0$，则 $f$ 在 $K[x]$ 中不可约（若还本原，则在 $R[x]$ 中亦不可约）。
+特别地，若 $R$ 为 UFD（$K=\Frac(R)$），对正次数 $f=a_nx^n+\cdots+a_0\in R[x]$，若存在素元 $p$ 使 $p\nmid a_n$、$p\mid a_j$（$0\le j<n$）且 $p^2\nmid a_0$，则 $f$ 在 $K[x]$ 中不可约（若另本原，则在 $R[x]$ 中亦不可约）。
 \end{courseboard}
 
 \begin{proof}
-$n=1$ 时 $f=x+a_0$ 首一一次，任何分解必有一个常数因子，而它须整除首项系数 $1$，故不可约。设 $n\ge 2$，反设 $f=gh$ 为两个正次数因子之积（因 $f$ 首一，若一因子为零次则其首项系数为单位，整项即为单位）。记 $\deg g=m\ge 1,\ \deg h=\ell\ge 1$（$m+\ell=n$）；两因子首项系数之积为 $1$，故均为单位，不会落入真理想 $\mathfrak p$，从而模 $\mathfrak p$ 后的像 $\bar g,\bar h\in(R/\mathfrak p)[x]$ 次数均保持不变，且满足 $\bar g\bar h = x^n$。
+$n=1$ 时首一一次式显然不可约。设 $n\ge 2$，反设 $f=gh$ 为两正次数因子之积（因 $f$ 首一，零次因子必为单位），记 $\deg g=m\ge 1,\,\deg h=\ell\ge 1$。两因子首项系数之积为 $1$，皆为单位而不落入真理想 $\mathfrak p$，故模 $\mathfrak p$ 后的 $\bar g,\bar h\in(R/\mathfrak p)[x]$ 次数不变且满足 $\bar g\bar h=x^n$。
 
-因为 $R/\mathfrak p$ 是整环，将两因子展开为 $\bar g=\sum_{i=0}^m c_i x^i$ 与 $\bar h=\sum_{j=0}^\ell d_j x^j$。若 $c_0\ne 0$，则常数项 $c_0d_0=0\implies d_0=0$，归纳对每个 $k\le\ell<n$ 比较 $x^k$ 系数（由归纳假设 $d_0=\cdots=d_{k-1}=0$，其余交叉项 $c_i d_{k-i}$ 全为零）得 $c_0d_k=0\implies d_k=0$，直到 $d_\ell=0$，与 $\deg\bar h=\ell$ 矛盾。故 $c_0=0$；对称地 $d_0=0$。回到原环即 $g(0),h(0)\in\mathfrak p$，于是 $a_0=g(0)h(0)\in\mathfrak p^2$（这里的 $\mathfrak p^2$ 是理想之积，无需预设 $\mathfrak p$ 为主理想），矛盾。
+在整环 $R/\mathfrak p$ 上展开 $\bar g=\sum_{i=0}^m c_i x^i$、$\bar h=\sum_{j=0}^\ell d_j x^j$。倘若 $c_0\ne 0$，由常数项 $c_0d_0=0$ 得 $d_0=0$，再对 $k=1,\ldots,\ell$ 逐项比较 $x^k$ 系数（其余交叉项归零）依次迫使 $d_k=0$，与 $\deg\bar h=\ell$ 矛盾。故 $c_0=0$，对称地 $d_0=0$。回到原环即 $g(0),h(0)\in\mathfrak p$，于是 $a_0=g(0)h(0)\in\mathfrak p^2$（理想乘积，无需 $\mathfrak p$ 为主理想），矛盾。
 
-在 UFD 情形下，若 $f$ 在 $K[x]$ 中有正次数分解，由 Gauss 引理存在 $R[x]$ 中同次数的分解 $f=gh$；因 $p\nmid a_n$，两因子首项系数均不被 $p$ 整除，模 $p$ 后得 $\bar g\bar h=\bar a_n x^n$（$\bar a_n\ne 0$），上述逐项论证照常给出 $p\mid g(0)$ 且 $p\mid h(0)$，与 $p^2\nmid a_0$ 矛盾。（注意非本原情形如 $2x^2+6$ 对 $p=3$ 在 $\Q[x]$ 中不可约，但在 $\Z[x]$ 中仍可提出常数 $2$。）
+UFD 情形下，若 $f$ 在 $K[x]$ 中有正次数分解，由 Gauss 引理降为 $R[x]$ 中同次数分解 $f=gh$；由 $p\nmid a_n$ 知两首项系数不被 $p$ 整除，模 $p$ 得 $\bar g\bar h=\bar a_n x^n$（$\bar a_n\ne 0$），同一论证即得 $p\mid g(0),\,p\mid h(0)$，与 $p^2\nmid a_0$ 矛盾。（非本原情形如 $2x^2+6$ 对 $p=3$ 在 $\Q[x]$ 不可约，但在 $\Z[x]$ 中可提出 $2$。）
 \end{proof}
 
-\begin{supplement}[素理想判别得到的不可约性在哪个环中成立？]
-取 $R=\Q[t^2,t^3]\subset\Q[t]$，$\mathfrak m=(t^2,t^3)$。在 $t=0$ 处求值给出 $R/\mathfrak m\cong\Q$，故 $\mathfrak m$ 是素理想。取 $f(X)=X^2-t^2\in R[X]$。常数项 $-t^2\in\mathfrak m$，而 $\mathfrak m^2$ 中每个元素在 $\Q[t]$ 中都被 $t^4$ 整除，所以 $-t^2\notin\mathfrak m^2$。由刚证的首一情形，$f$ 在 $R[X]$ 中不可约。
+留心一般整环与 UFD 情形的一处微妙边界：当 $R$ 非 UFD 时，素理想判别法保证的是 $R[x]$ 中的不可约性，进入分式域 $K[x]$ 后却未必保持。例如取 $R=\Q[t^2,t^3]\subset\Q[t]$ 与素理想 $\mathfrak m=(t^2,t^3)$（商为 $\Q$），多项式 $X^2-t^2\in R[X]$ 满足 $-t^2\in\mathfrak m\setminus\mathfrak m^2$（因 $\mathfrak m^2$ 中每项皆被 $t^4$ 整除），故在 $R[X]$ 中不可约；然而在分式域 $\Frac(R)=\Q(t)$（含 $t=t^3/t^2$）中它却立刻分裂成 $(X-t)(X+t)$。
 
-然而 $t=t^3/t^2\in\Frac(R)=\Q(t)$，于是 $f=(X-t)(X+t)$ 在分式域上可约。两个一次因子的系数 $t,-t$ 都不属于 $R$。
-\end{supplement}
-
-\paragraph{三、变量平移与模素数约化。} 很多多项式表面不满足 Eisenstein 条件，作环自同构平移 $x\mapsto x+c$ 即可显露素因子。例如对素数 $p$ 的分圆多项式 $\Phi_p(x)=\frac{x^p-1}{x-1}=1+x+\cdots+x^{p-1}$，代入 $x+1$ 得
+\paragraph{三、变量平移与模素数约化。} 想让模 $p$ 的结果只剩 $x^n$，可以先找一个 $c$，使原式模 $p$ 后是 $(x-c)^n$。平移 $x\mapsto x+c$ 是环自同构，正好把这个根移到零。最经典的例子是素数 $p$ 的分圆多项式 $\Phi_p(x)=(x^p-1)/(x-1)=1+x+\cdots+x^{p-1}$，平移后得
 \[
   \Phi_p(x+1) = \frac{(x+1)^p-1}{x} = \sum_{j=1}^p \binom{p}{j} x^{j-1}.
 \]
-对 $1\le j\le p-1$，由 $j\binom{p}{j}=p\binom{p-1}{j-1}$ 与 $p\nmid j$ 知 $p\mid\binom{p}{j}$，首项系数为 $1$，常数项恰为 $p\notin(p^2)$，由 Eisenstein 判别法得 $\Phi_p(x+1)$ 从而 $\Phi_p(x)$ 在 $\Z[x]$ 与 $\Q[x]$ 中不可约。
+对 $1\le j\le p-1$，由 $j\binom{p}{j}=p\binom{p-1}{j-1}$ 与 $p\nmid j$ 知 $p\mid\binom{p}{j}$，首项系数为 $1$ 而常数项恰为 $p\notin(p^2)$，故由 Eisenstein 判别法可知$\Phi_p(x)$ 在 $\Z[x]$ 与 $\Q[x]$ 中不可约。
 
-另一条常用路线是\textbf{模素数约化}：对本原多项式 $f\in\Z[x]$，若存在素数 $p$ 不整除 $f$ 的首项系数，且模 $p$ 后的 $\bar f\in\F_p[x]$ 不可约，则 $f$ 在 $\Z[x]$ 与 $\Q[x]$ 中必不可约——因为若 $f=gh$ 为正次数分解，首项系数模 $p$ 非零保证 $\bar f=\bar g\bar h$ 亦为 $\F_p[x]$ 中的正次数分解，矛盾。
+另一种思路是\textbf{模素数约化}：对本原多项式 $f\in\Z[x]$，若存在素数 $p$ 不整除 $f$ 的首项系数且模 $p$ 所得 $\bar f\in\F_p[x]$ 不可约，则 $f$ 在 $\Z[x]$ 与 $\Q[x]$ 中必不可约（因为首项不被 $p$ 整除保证了任何正次数分解模 $p$ 后仍保持正次数）。
 
 \coursetopic{用不可约分解读出商环 \texorpdfstring{$F[x]/(f)$}{F[x]/(f)}}
-对域 $F$ 上的非常数多项式 $f\in F[x]$，不可约性与商环为域之间的四步等价分别依托不同工具：
+
+现在把本回的唯一分解与第五回的商环、中国剩余定理汇合到一处。对域 $F$ 上非常数多项式 $f\in F[x]$，四条等价环环相扣：
 \[
 \begin{aligned}
   f\text{ 不可约}
   &\iff f\text{ 为素元} && (F[x]\text{ 是 UFD})\\
-  &\iff (f)\text{ 为非零素理想} && (\text{素元的定义})\\
+  &\iff (f)\text{ 为非零素理想} && (\text{素元定义})\\
   &\iff (f)\text{ 为极大理想} && (F[x]\text{ 是 PID})\\
   &\iff F[x]/(f)\text{ 为域} && (\text{极大理想判别}).
 \end{aligned}
 \]
-当 $f$ 不可约时，对任意非零剩余类 $[h]$ 有 $f\nmid h$ 即 $\gcd(f,h)=1$，辗转相除给出 $Af+Bh=1$，从而显式算得逆元 $[h]^{-1}=[B]$。这解释了第五回中商环求逆的方法。以后还要用这样的域给 $F$ 添入 $f$ 的一个根，即 $x$ 的剩余类。
+当 $f$ 不可约时，任意非零剩余类 $[h]$ 满足 $\gcd(f,h)=1$，辗转相除解出 $Af+Bh=1$ 立刻给出显式逆元 $[h]^{-1}=[B]$；到卷三（第八回），这正是我们向基域 $F$ 添入方程 $f(x)=0$ 之根（即 $\bar x$）的标准机器。
 
-对一般非常数多项式 $f=u\prod_{j=1}^r p_j^{e_j}$（$p_j$ 两两不相伴不可约，$u\in F^\times$），由 $\gcd(p_i^{e_i},p_j^{e_j})=1$ 及 Bézout 等式知各理想 $(p_j^{e_j})$ 两两共极大，中国剩余定理给出商环分解：
+对一般非常数多项式 $f=u\prod_{j=1}^r p_j^{e_j}$（$p_j$ 两两不相伴不可约，$u\in F^\times$），各理想 $(p_j^{e_j})$ 互素共极大，中国剩余定理给出商环分解：
 \[
   F[x]/(f) \xrightarrow{\ \sim\ } \prod_{j=1}^r F[x]/(p_j^{e_j}).
 \]
-当重数 $e_j>1$ 时，分量 $F[x]/(p_j^{e_j})$ 含非零幂零元 $[p_j]$（满足 $[p_j]^{e_j}=0$），而域的直积中每个幂零元的所有坐标都为零，所以该分量不能再拆成 $e_j$ 个域的直积。例如对 $f=x^2(x-1)$，商环拆为 $F[x]/(x^2)\times F[x]/(x-1)\cong F[x]/(x^2)\times F$；由 $x^2+(1-x^2)=1$，两分量 $(a+bx,\ c)$ 的原像为 $(a+bx)(1-x^2)+cx^2\bmod f$，第一分量中的 $\bar x$ 保留了重根带来的幂零信息。
+当重数 $e_j>1$ 时，分量 $F[x]/(p_j^{e_j})$ 含非零幂零元 $[p_j]$（$[p_j]^{e_j}=0$），因而绝不能继续拆成 $e_j$ 个域的直积。例如对 $f=x^2(x-1)$，商环拆成 $F[x]/(x^2)\times F$，由 $x^2+(1-x^2)=1$ 知两分量 $(a+bx,\,c)$ 的原像为 $(a+bx)(1-x^2)+cx^2\bmod f$，第一分量中的 $\bar x$ 忠实保留了重根留下的幂零痕迹。
+
+以下两道精选例题分别演示素理想版 Eisenstein 判别法在多元多项式环中的妙用，以及四次整系数多项式不可约性检验的三类典型走势。
 
 \begin{supplement}[{精选例题：多元多项式环中的素理想 Eisenstein 判别}]
 证明 $x^2+y^2-1$ 与 $y^3-x^2y-x$ 在 $\C[x,y]$ 中皆为不可约多项式。
 
-\medskip\noindent\textbf{解}\quad 将 $\C[x,y]$ 视为整环 $R=\C[x]$ 上的一元多项式环 $R[y]$，就可以用素理想版 Eisenstein 判别法。
+\medskip\noindent\textbf{解}\quad 将 $\C[x,y]$ 视为整环 $R=\C[x]$ 上的一元多项式环 $R[y]$，使待判多项式成为首一多项式，再从常数项中挑出单重素因子作素理想：
 \begin{enumerate}
-  \item \textbf{$f=y^2+(x^2-1)\in\C[x][y]$：} 它是 $y$ 的首一二次多项式。在 $R=\C[x]$ 中，常数项 $a_0=x^2-1=(x-1)(x+1)$。取素理想 $\mathfrak p=(x-1)\trianglelefteq\C[x]$，则一次项系数 $0\in\mathfrak p$，常数项 $x^2-1\in\mathfrak p$；又因 $x+1$ 在 $x=1$ 处取 $2\ne 0$，故 $(x-1)^2\nmid(x^2-1)$，即 $a_0\notin\mathfrak p^2$。由素理想 Eisenstein 判别法，$f$ 在 $\C[x][y]=\C[x,y]$ 中不可约（几何上说明复单位圆曲线不可约）。
-  \item \textbf{$g=y^3-x^2y-x\in\C[x][y]$：} 首一三次，非首项系数 $0,-x^2,-x$ 皆落在素理想 $\mathfrak p=(x)\trianglelefteq\C[x]$ 中，而常数项 $-x\notin(x^2)=\mathfrak p^2$，由 Eisenstein 判别法得 $g$ 在 $\C[x,y]$ 中不可约。
+  \item \textbf{$f=y^2+(x^2-1)\in\C[x][y]$：} 常数项 $a_0=(x-1)(x+1)$。取素理想 $\mathfrak p=(x-1)\trianglelefteq\C[x]$，则一次项系数 $0\in\mathfrak p$、$a_0\in\mathfrak p$，又 $x+1$ 在 $x=1$ 处取 $2\ne 0$ 故 $a_0\notin\mathfrak p^2$。由素理想 Eisenstein 判别法，$f$ 在 $\C[x,y]$ 中不可约（几何上表明复单位圆曲线不可约）。
+  \item \textbf{$g=y^3-x^2y-x\in\C[x][y]$：} 非首项系数 $0,-x^2,-x$ 全落入素理想 $\mathfrak p=(x)\trianglelefteq\C[x]$，且常数项 $-x\notin(x^2)=\mathfrak p^2$，即得 $g$ 在 $\C[x,y]$ 中不可约。
 \end{enumerate}
-两题都把 $y$ 选作主变量，这样得到的是首一多项式。找素理想时，先从常数项中挑出一个只出现一次的素因子，再检验它能否整除其余各个非首项系数。
 \end{supplement}
+
+上面可以灵活选择把哪个字母当作变元。只剩一个变元时，仍可变换坐标、选择合适的素数，或者先从缺失的项猜测分解的形状。
 
 \begin{supplement}[精选例题：四次整系数多项式不可约性三连辨析]
-分别判定下列三个四次多项式在 $\Q[x]$ 中是否不可约：
-\[
-  f_1(x)=x^4+1,\qquad f_2(x)=x^4+4,\qquad f_3(x)=x^4+x+1.
-\]
+分别判定 $f_1(x)=x^4+1$、$f_2(x)=x^4+4$ 与 $f_3(x)=x^4+x+1$ 在 $\Q[x]$ 中是否不可约。
 
-\medskip\noindent\textbf{解}\quad 先排一次因子：由有理根判别法，首一整系数多项式的有理根必整除常数项。$f_1,f_2$ 在 $\R$ 上显然恒正无根；对 $f_3$，候选有理根仅为 $\pm 1$，而 $f_3(1)=3,\ f_3(-1)=1$ 均非零，故三者在 $\Q$ 中均无一次因子。然而四次多项式允许 $2+2$ 拆分，仍须逐一辨别。
+\medskip\noindent\textbf{解}\quad 先排一次因子：$f_1,f_2$ 在 $\R$ 上恒正无根；对 $f_3$，候选有理根仅 $\pm 1$，代入得 $3,1$ 均非零。三者皆无有理根，但四次式须进一步辨别 $2+2$ 拆分：
 \begin{enumerate}
-  \item \textbf{$f_1(x)=x^4+1$（平移加 Eisenstein）：} 代入 $x+1$ 得
-  \[
-    f_1(x+1) = (x+1)^4+1 = x^4+4x^3+6x^2+4x+2.
-  \]
-  对素数 $p=2$ 满足 Eisenstein 条件（$2\mid 4,6,4,2$ 且 $4\nmid 2$），故在 $\Q[x]$ 中不可约（$f_1=\Phi_8$ 的根是本原八次单位根，多项式次数为 $\varphi(8)=4$）。
-  \item \textbf{$f_2(x)=x^4+4$（配平方差——无有理根却可约）：} 补入中间项 $4x^2$，得 Sophie~Germain 恒等式：
-  \[
-    x^4+4 = (x^2+2)^2 - (2x)^2 = (x^2+2x+2)(x^2-2x+2).
-  \]
-  它在 $\Q$ 中无根，却在 $\Z[x]$ 中已然可约。
-  \item \textbf{$f_3(x)=x^4+x+1$（模 $2$ 约化判别）：} 模 $2$ 映到 $\F_2[x]$，次数不变。检验 $\bar f_3$ 在 $\F_2$ 中无根（$0,1$ 均取值 $1$），故无一次因子；$\F_2[x]$ 中唯一的二次不可约多项式是 $x^2+x+1$（其余三个二次式 $x^2,x^2+1,x^2+x$ 均有根）。但 $(x^2+x+1)^2=x^4+x^2+1\ne x^4+x+1$。因此 $\bar f_3$ 在 $\F_2[x]$ 中不可约，从而 $f_3$ 在 $\Z[x]$ 与 $\Q[x]$ 中必不可约。
+  \item \textbf{$f_1(x)=x^4+1$（平移加 Eisenstein）：} $f_1(x+1)=x^4+4x^3+6x^2+4x+2$ 对 $p=2$ 满足 Eisenstein 条件，故不可约（$f_1=\Phi_8$ 是本原八次单位根的极小多项式）。
+  \item \textbf{$f_2(x)=x^4+4$（配方拆平方差——无有理根却可约）：} 由 Sophie~Germain 恒等式得 $x^4+4=(x^2+2)^2-(2x)^2=(x^2+2x+2)(x^2-2x+2)$，在 $\Z[x]$ 中已然可约。
+  \item \textbf{$f_3(x)=x^4+x+1$（模 $2$ 约化）：} 模 $2$ 映入 $\F_2[x]$ 次数不变，且 $\bar f_3(0)=\bar f_3(1)=1$ 无一次因子；而 $\F_2[x]$ 中唯一的二次不可约多项式是 $x^2+x+1$，其平方为 $x^4+x^2+1\ne\bar f_3$，故 $\bar f_3$ 不可约，从而 $f_3$ 在 $\Z[x]$ 与 $\Q[x]$ 中不可约。
 \end{enumerate}
-三题都无有理根。第一题借平移排除所有正次数分解，第二题配方得到两个二次因子，第三题则利用 $\F_2$ 上不可约二次式只有一个这一点。若遇到一般的偶四次式 $x^4+ax^2+b$，还可设它等于 $(x^2+cx+d)(x^2-cx+e)$，其中两个一次项系数互为相反数，正是因为原式没有三次项。
+试分解一般的偶四次式 $x^4+ax^2+b$ 时，三次项缺失说明两个首一二次因子的一次项系数互为相反数。于是设因子为 $x^2+cx+d$ 和 $x^2-cx+e$，一次项系数又给出 $c(e-d)=0$。只需分别考察 $c=0$ 和 $d=e$，这就是第二题配方的来历。
 \end{supplement}
 
-刚才把 $F[x]/(f)$ 拆成了若干个只涉及一种不可约因子的商环。若把各个商环都看成可以被 $F[x]$ 中的多项式乘的加法群，分解仍然成立。下一回将从这种标量作用出发，解释为什么有限生成阿贝尔群分类和矩阵标准形都能归结为主理想整环上的同一个分解定理。
+\par\Needspace{11\baselineskip}
+\paragraph{补充（为什么试遍素数也未必能证明不可约？）}
+第一题的 $x^4+1$ 在 $\Q[x]$ 中不可约，却对\emph{每个}素数 $p$ 都在 $\F_p[x]$ 中可约。模 $2$ 时它等于 $(x+1)^4$。对奇素数 $p$，只需看 $-1,2,-2$ 三个数。$\F_p^\times$ 是循环群，其平方子群的指数为 $2$。若 $-1$ 和 $2$ 都不是平方，它们的乘积 $-2$ 就是平方。根据哪个数有平方根 $u$，在 $\F_p[x]$ 中分别得到
+\[
+\begin{aligned}
+ u^2=-1&\quad\Longrightarrow\quad x^4+1=(x^2-u)(x^2+u),\\
+ u^2=2 &\quad\Longrightarrow\quad x^4+1=(x^2+ux+1)(x^2-ux+1),\\
+ u^2=-2&\quad\Longrightarrow\quad x^4+1=(x^2+ux-1)(x^2-ux-1).
+\end{aligned}
+\]
+同一个有理系数分解可以约化到许多素数，但各个有限域里的分解可能采用不同的配方，未必来自同一个有理系数分解。
+
+回顾 $F[x]/(f)$ 的分解。即使暂时忘掉剩余类之间的乘法，仍然可以用任意 $g(x)\in F[x]$ 去乘一个剩余类，原来的分解也依然成立。下一回研究的正是这种环在阿贝尔群上的标量作用。把 $F[x]$ 换成 $\Z$，同一条模结构定理就能同时说明矩阵的标准形与有限生成阿贝尔群的分类。
 
 \begin{furtherreading}
-关于清分母、不可约性判别与商环，见肖梁《Honors Abstract Algebra at Peking University》（2023），§12.1--12.3，特别是素理想形式的命题 12.2.3。Dummit--Foote《Abstract Algebra》（第 3 版）第 8 章及 §§9.1--9.4（印刷页 270--312）分别讨论整环的算术性质和多项式判别。
+关于清分母、不可约性判别与商环，见肖梁《Honors Abstract Algebra at Peking University》（2023），§§12.1--12.3，特别是素理想形式的命题 12.2.3。Dummit--Foote《Abstract Algebra》（第 3 版）第 8 章及 §§9.1--9.4（印刷页 270--312）分别讨论整环的算术性质与多项式判别。
 \end{furtherreading}
 \fi
 
 \ifreviewonly\else\clearpage\fi
 \BookReview{%
 \ReviewSection{整除、理想与唯一分解}
-在交换含幺整环 $R$ 中，$a\mid b\iff(b)\subseteq(a)$。非零元互相整除称为相伴，记为 $a\sim b$，等价于两者相差单位因子。设 $p$ 是非零非单位元。若 $p=ab$ 必有一个因子为单位，则 $p$ 不可约。若 $p\mid ab$ 必有 $p\mid a$ 或 $p\mid b$，则 $p$ 是素元，等价于 $(p)$ 是素理想。素元必不可约，用 $p\mid a$ 代入 $p=ab$ 并消去 $p$ 即知。
+在交换含幺整环 $R$ 中，$a\mid b\iff(b)\subseteq(a)$；非零元互相整除称为相伴（$a\sim b$），等价于相差一个单位因子。对非零非单位元 $p$：若 $p=ab$ 迫使一因子为单位，称 $p$ 不可约；若 $p\mid ab\implies p\mid a$ 或 $p\mid b$，称 $p$ 为素元（等价于 $(p)$ 为素理想）。在任意整环中素元必不可约（将 $p\mid a$ 代入 $p=ab$ 消去 $p$ 即得）。整环家族形成七级严格包含链：
 \[
   \text{域}\subsetneq\text{ED}\subsetneq\text{PID}\subsetneq\text{UFD}\subsetneq\text{GCD 整环}\subsetneq\text{整闭整环}\subsetneq\text{整环}.
 \]
 \begin{enumerate}
-\item \textbf{欧几里得整环（ED）与主理想整环（PID）。} 若有非零元上的非负整数值函数 $\delta$，使任意 $a$ 除以 $b\ne0$ 均可写成 $a=bq+r$，其中 $r=0$ 或 $\delta(r)<\delta(b)$，则称 $R$ 为 ED。在非零理想中取 $\delta(b)$ 最小的非零元 $b$，余数仍在理想中，只能为零。故每个理想都主，即 $R$ 为 PID。此时 $(a,b)=(d)$ 同时给出最大公因子 $d$ 和 Bézout 等式 $d=ua+vb$。有带余除法时，可用 $(a,b)=(b,r)$ 反复计算并回代。
-\item \textbf{唯一分解整环（UFD）。} 每个非零非单位元都有有限不可约分解，除重排、相伴外唯一。在 PID 中，分解若不能完成，反复选一个不能分解的因子便得到严格递增的主理想链。链的并是理想，单个生成元已在某一项中，故链必须稳定，矛盾。不可约元生成极大理想，因为中间理想 $(d)\supseteq(p)$ 对应分解 $p=de$。所以不可约元都是素元，可逐个匹配并消去，保证唯一性。一般的诺特条件要求所有理想升链稳定。
-\item \textbf{GCD 整环与整闭整环。} 每对非零元都有最大公因子即为 GCD 整环。UFD 中逐个素元取指数的最小值即可。GCD 整环中 $\lcm(a,b)\sim ab/\gcd(a,b)$，故 $a,b$ 互素且 $b\mid ac$ 时 $b\mid c$。这说明不可约元必素，但不能保证分解存在。若分式域中既约的 $a/b$ 满足 $R$ 上的首一方程，清分母得 $b\mid a^n$，反复消去 $a$ 得 $b\mid1$，故 $a/b\in R$。这正是整闭性。
+  \item \textbf{ED $\Rightarrow$ PID：} 存在非负整数值函数 $\delta$ 使任意 $a$ 除以 $b\ne 0$ 可写为 $a=bq+r$（$r=0$ 或 $\delta(r)<\delta(b)$）的整环为 ED。在非零理想中取 $\delta(b)$ 最小者 $b$，带余除法的余数落入理想只能为零，故每个理想皆主（PID）。在 PID 中 $(a,b)=(d)$ 同时给出最大公因子与 Bézout 等式 $d=ua+vb$；在 ED 中可用 $(a,b)=(b,r)$ 辗转相除显式算出。
+  \item \textbf{PID $\Rightarrow$ UFD：} 每个非零非单位元都有除重排与相伴外唯一的不可约分解者为 UFD。在 PID 中，若某非零非单位元没有有限不可约分解，它必可约，且至少一个非单位因子仍无有限不可约分解。反复选这样的因子便得严格递增的主理想链，但链之并的单个生成元必落于某一项，矛盾（升链稳定确保存在性）；又不可约元生成极大理想，故必为素元，逐项匹配消去即得唯一性。（一般诺特条件要求所有理想升链稳定。）
+  \item \textbf{UFD $\Rightarrow$ GCD $\Rightarrow$ 整闭：} 任意两非零元皆有最大公因子者为 GCD 整环（UFD 中各素元取最小指数即得）。在 GCD 整环中 $\lcm(a,b)\sim ab/\gcd(a,b)$，由此得互素消去律（$\gcd(a,b)=1$ 且 $b\mid ac\implies b\mid c$），进而推出不可约元必素，且对满足首一方程的既约分数 $a/b$ 由 $b\mid a^n$ 反复消去 $a$ 得 $b\mid 1$，证得整闭性。
 \end{enumerate}
 
-\textbf{区分逆命题。} $\Z$ 是 ED 却不是域。$\Z[(1+\sqrt{-19})/2]$ 是 PID 却不是 ED。$F[x,y]$ 是 UFD，但 $\gcd(x,y)=1$ 而 $(x,y)$ 不含 $1$，故该理想不主。$\bigcup_{n\ge0}\C[t^{1/2^n}]$ 中，任意两元可在同一层用 Bézout 等式求出最大公因子，但一次因子到下一层仍能继续分解。$\Z[\sqrt{-5}]$ 整闭，然而 $6$ 与 $2(1+\sqrt{-5})$ 的最大公因子若存在，范数须为 $12$，这不可能。事实上，公因子 $2$ 与 $1+\sqrt{-5}$ 迫使最大公因子的范数是 $4,6$ 的公倍数，又须整除 $36,24$。但 $a^2+5b^2=12$ 无整数解。$\Z[\sqrt{-3}]$ 则连整闭性也没有，分式 $(1+\sqrt{-3})/2$ 满足 $x^2-x+1=0$。
+\textbf{区分各级逆命题的反例。} $\Z$ 是 ED 非域；$\Z[(1+\sqrt{-19})/2]$ 是 PID 非 ED；$F[x,y]$ 与 $\Z[x]$ 是 UFD 非 PID（如 $(x,y)$ 满足 $\gcd(x,y)=1$ 却不含 $1$）；$\bigcup_{n\ge 0}\C[t^{1/2^n}]$ 是 GCD 整环却无不可约元（每层 Bézout 给公因子，升一层又总可开方继续拆）；$\Z[\sqrt{-5}]$ 整闭却非 GCD 整环（$6$ 与 $2(1+\sqrt{-5})$ 的最大公因子若存在，其范数必为 $12$，但 $a^2+5b^2=12$ 无整数解）；$\Z[\sqrt{-3}]$ 连整闭性亦不成立（$(1+\sqrt{-3})/2$ 满足 $x^2-x+1=0$）。
 
 \clearpage
 \ReviewSection{用范数判断分解与两平方和}
-在二次域中取共轭 $\overline{x+y\sqrt D}=x-y\sqrt D$。范数 $N(z)=z\bar z$ 满足 $N(zw)=N(z)N(w)$。在二次整数环中，单位恰好满足 $N(z)=\pm1$，因为此时 $z^{-1}=\pm\bar z$。
+在二次域中定义共轭 $\overline{x+y\sqrt D}=x-y\sqrt D$ 与乘性范数 $N(z)=z\bar z$；在二次整数环 $\mathcal O_K$ 中，单位恰好刻画为 $N(z)=\pm 1$（此时 $z^{-1}=\pm\bar z\in\mathcal O_K$）。
 
-在 $\Z[\sqrt{-5}]$ 中，$N(a+b\sqrt{-5})=a^2+5b^2$ 取不到 $2,3$。因此
+在 $\Z[\sqrt{-5}]$ 中，$N(a+b\sqrt{-5})=a^2+5b^2$ 永不取 $2,3$，故
 \[
- 6=2\cdot3=(1+\sqrt{-5})(1-\sqrt{-5})
+  6 = 2\cdot 3 = (1+\sqrt{-5})(1-\sqrt{-5})
 \]
-的四个因子（范数依次为 $4,9,6,6$）都不可约，但 $3$ 整除右边的积却不整除任一因子。理想 $(2,1+\sqrt{-5})$ 在代入 $\sqrt{-5}\mapsto1\pmod2$ 时映为零，故为真理想。若它有单个生成元，其范数须同时整除 $4,6$，只能为 $1$，矛盾。
+中四个因子（范数 $4,9,6,6$）全不可约却不相伴，且 $3$ 整除右积而不整除任一因子；理想 $(2,1+\sqrt{-5})$ 为 $\sqrt{-5}\mapsto 1\pmod 2$ 的核因而是真理想，若为主理想其生成元范数须同整除 $4,6$ 而为 $1$，矛盾。
 
-为处理 $p\equiv1\pmod4$ 的素数，我们要在 $\F_p$ 中找一个平方等于 $-1$ 的数。先证域的乘法群中每个有限子群 $G$ 都循环。令 $N=|G|$。若 $G$ 中有 $d$ 阶元，它生成的子群已经用尽 $x^d-1$ 的全部根，所以恰有 $\varphi(d)$ 个 $d$ 阶元。每个 $d\mid N$ 对应的个数至多是 $\varphi(d)$，而 $\sum_{d\mid N}\varphi(d)=N$（按阶清点 $C_N$），故每一项都取等号。特别地，存在 $N$ 阶元。
+处理两平方和前先证\textbf{域乘法群的有限子群 $G$ 必循环}：设 $|G|=N$，若存在 $d$ 阶元，其生成子群已耗尽 $x^d-1$ 全部根，故 $d$ 阶元恰有 $\varphi(d)$ 个；于是一切 $d\mid N$ 皆有 $\psi(d)\le\varphi(d)$，由 $\sum_{d\mid N}\psi(d)=N=\sum_{d\mid N}\varphi(d)$ 迫使逐项取等，特别有 $N$ 阶元。
 
-在 $\Z[i]$ 中，对商的实部、虚部分别取最近整数，所得余数满足 $N(r)\le N(b)/2$，所以可作带余除法。正素数 $p$ 在 $\Z[i]$ 中可约恰好等价于 $p=x^2+y^2$，因为非平凡分解中两因子的范数都只能是 $p$。
+在 $\Z[i]$ 中，对商的实、虚部分别取最近整数得 $N(r)\le N(b)/2$，故为 ED（从而 PID/UFD）。正素数 $p$ 在 $\Z[i]$ 中可约等价于 $p=x^2+y^2$（非平凡因子范数必为 $p$）：
 \begin{itemize}
-\item $2=-i(1+i)^2$。若 $p\equiv3\pmod4$，平方模 $4$ 只能为 $0,1$，故 $p$ 仍是高斯素元。
-\item 若 $p\equiv1\pmod4$，取循环群 $\F_p^\times$ 的生成元 $g$，以 $t$ 代表 $g^{(p-1)/4}$，则 $t^2\equiv-1\pmod p$。于是 $p\mid(t+i)(t-i)$，却不整除任何一个因子，故 $p$ 在这个 UFD 中可约。具体可取 $\alpha=\gcd(p,t+i)$，它既不与 $p$ 相伴，也不是单位（否则由 Bézout 等式得 $p\mid t-i$）。于是 $p=N(\alpha)$。唯一分解迫使另一表示的因子与 $\alpha$ 或 $\bar\alpha$ 相伴，故只差变号与换序。
+  \item $2=-i(1+i)^2$；$p\equiv 3\pmod 4$ 时平方模 $4$ 仅取 $0,1$，故 $p$ 保持为高斯素元。
+  \item $p\equiv 1\pmod 4$ 时，取循环群 $\F_p^\times$ 生成元 $g$，以 $t$ 代表 $g^{(p-1)/4}$ 得 $t^2\equiv -1\pmod p$，于是 $p\mid(t+i)(t-i)$ 却不整除任一因子，在 UFD 中必可约；显式取 $\alpha=\gcd_{\Z[i]}(p,t+i)$ 即有 $N(\alpha)=p$（非相伴于 $p$ 也非单位），唯一分解更保证表示在换序与变号意义下唯一。
 \end{itemize}
 
-\textbf{补充自检。} 对 $p=13$，可取 $t=5$，因为 $5^2+1=2\cdot13$。在 $\Z[i]$ 中作带余除法，
-\[
-       13=2(5+i)+(3-2i),\qquad 5+i=(1+i)(3-2i).
-\]
-故 $\gcd(13,5+i)\sim3-2i$。对等式 $13=(3-2i)(3+2i)$ 取其中一个因子的范数，就读出 $13=3^2+2^2$。
+\textbf{补充自检。} 对 $p=13$，取 $t=5$（$5^2+1=26$），在 $\Z[i]$ 中作带余除法 $13=2(5+i)+(3-2i)$、$5+i=(1+i)(3-2i)$，得 $\gcd(13,5+i)\sim 3-2i$，取范数立读 $13=3^2+2^2$。
 
 \clearpage
 \ReviewSection{Gauss 引理、不可约判别与商环}
-设 $R$ 为 UFD，$K=\Frac(R)$。非零多项式 $f$ 的内容 $c(f)$ 是系数的最大公因子，内容为单位时称本原。两个本原多项式模任一素元后仍非零，且在整环上乘积非零，故积也本原。这就是 Gauss 引理的关键，推出 $c(gh)\sim c(g)c(h)$。
+设 $R$ 为 UFD，$K=\Frac(R)$。非零多项式 $f$ 的内容 $c(f)$ 是系数的最大公因子，内容为单位者称本原。两本原多项式模任一素元皆非零，在整环上乘积仍非零，故积仍本原（\textbf{Gauss 引理}），导出 $c(gh)\sim c(g)c(h)$。若 $f=GH$ 在 $K[x]$ 中有正次数分解，清分母得 $df=AB$。取素元 $p\mid d$，模 $p$ 后 $\bar A\bar B=0$，故 $A,B$ 至少一方的全部系数可除以 $p$。每次从该因子和 $d$ 中各消去一个 $p$，直至 $d$ 成为单位，便把分解降回 $R[x]$。
 
-若 $f=GH$ 在 $K[x]$ 中有正次数分解，清分母得 $df=AB$。逐个模 $d$ 的素因子 $p$，必有一个因子的所有系数都被 $p$ 整除，消去后继续，便把分解降到 $R[x]$。因此 $R[x]$ 的不可约元有两类，分别是 $R$ 中的不可约常数，以及本原且在 $K[x]$ 中不可约的正次数多项式。存在性靠分解内容后对次数归纳。唯一性先在 $K[x]$ 中匹配本原因子，再由 $bP=aQ$ 两边取内容得 $a\sim b$，最后回到 $R$ 匹配常数。因此 $R[x]$ 是 UFD，逆向看非零常数即可。
+由此 $R[x]$ 的不可约元恰有两类：$R$ 中的不可约常数，以及本原且在 $K[x]$ 中不可约的正次数多项式。存在性由分解内容后对次数归纳得证；唯一性先在 $K[x]$ 配对本原因子，对 $bP=aQ$ 取内容得 $a\sim b$（即在 $R[x]$ 中已相伴），消去后回到 $R$ 配对常数。故 $R[x]$ 为 UFD 当且仅当 $R$ 为 UFD。
 
-\begin{courserecap}[判别不可约性时应检查的条件]
+\begin{courserecap}[判别不可约性时应核对的关键条件]
 \begin{itemize}
-\item 域上的二、三次式无根即不可约，四次式还须排除两个二次因子。整系数多项式的非零既约有理根 $r/s$ 满足 $r\mid a_0,\ s\mid a_n$。本原整系数多项式若模某素数后次数不降且不可约，则在 $\Q[x]$ 和 $\Z[x]$ 中都不可约。
-\item 对任意整环 $R$ 上的首一正次数多项式，若素理想 $\mathfrak p$ 包含全部非首项系数，而 $a_0\notin\mathfrak p^2$，则它在 $R[x]$ 中不可约。否则模 $\mathfrak p$ 得 $\bar g\bar h=x^n$，两因子保留正次数且只能是单项式，所以 $g(0),h(0)\in\mathfrak p$，矛盾。
-\item 设 $R$ 为 UFD，$f\in R[x]$ 次数为正。若素元 $p$ 不整除首项系数、整除其余系数，且 $p^2\nmid a_0$，同一证明配合 Gauss 引理给出 $K[x]$ 中的不可约性。要回到 $R[x]$ 还须本原。对素数 $p$，$\Phi_p(x+1)=((x+1)^p-1)/x$ 的常数项恰为 $p$，其余非首项系数都是 $p$ 的倍数，故可用此判别。
+  \item 域上二、三次多项式无根即不可约，四次须另排二次因子；UFD 上既约有理根 $r/s$ 满足 $r\mid a_0,\ s\mid a_n$；本原整系数多项式模素数 $p$ 后若首项不消失且不可约，则在 $\Q[x]$ 与 $\Z[x]$ 中皆不可约。
+  \item 对整环 $R$ 上首一正次数多项式，若素理想 $\mathfrak p$ 含全部非首项系数且 $a_0\notin\mathfrak p^2$，则在 $R[x]$ 中不可约（否则模 $\mathfrak p$ 得 $\bar g\bar h=x^n$，迫使 $g(0),h(0)\in\mathfrak p$ 矛盾）。
+  \item 对 UFD 上正次数多项式 $f$，若素元 $p\nmid a_n$、$p\mid a_j$（$j<n$）且 $p^2\nmid a_0$，配合 Gauss 引理得 $K[x]$ 中不可约（另须本原才回 $R[x]$）。例如素数 $p$ 的分圆多项式经平移得 $\Phi_p(x+1)=((x+1)^p-1)/x$，对素数 $p$ 满足判别条件。
 \end{itemize}
 \end{courserecap}
 
-在域 $F$ 上，非常数 $f$ 不可约当且仅当 $F[x]/(f)$ 是域，因为 $F[x]$ 中非零素理想极大。若 $f=u\prod_j p_j^{e_j}$，其中 $u\in F^\times$，$p_j$ 为两两不相伴的不可约多项式，则中国剩余定理给出 $F[x]/(f)\cong\prod_j F[x]/(p_j^{e_j})$。当 $e_j>1$ 时，相应分量有非零幂零元 $[p_j]$。
+在域 $F$ 上，非常数 $f$ 不可约当且仅当 $F[x]/(f)$ 为域；一般分解 $f=u\prod_j p_j^{e_j}$（$p_j$ 两两不相伴不可约）由中国剩余定理给出 $F[x]/(f)\cong\prod_j F[x]/(p_j^{e_j})$，其中 $e_j>1$ 的分量含非零幂零元 $[p_j]$。
 
-\paragraph{补充自检：模素数后少了一次。}
-$2x^2+3x+1$ 本原，模 $2$ 后得到不可约的一次式 $x+1$。能据此断言原式在 $\Q[x]$ 中不可约吗？
-
-\textit{核对思路。} 不能。它等于 $(2x+1)(x+1)$，第一因子模 $2$ 后变成了单位。模素数判别要求首项系数不被该素数整除，正是为了保证两个正次数因子在约化后仍有正次数。
+\paragraph{补充自检：模素数后降次为何失灵？}
+$2x^2+3x+1$ 本原且模 $2$ 得不可约一次式 $x+1$，但它在 $\Q[x]$ 中可约——事实上 $2x^2+3x+1=(2x+1)(x+1)$，第一因子模 $2$ 后退化成了单位。模素数约化判别必须核对首项系数不被该素数整除，以免正次数因子变成常数。反向也不能推断可约性。$x^4+1$ 平移后可用 Eisenstein 判别，模任意奇素数时却因 $-1,2,-2$ 至少一个为平方而能拆成两个二次因子，模 $2$ 时等于 $(x+1)^4$。
 }
