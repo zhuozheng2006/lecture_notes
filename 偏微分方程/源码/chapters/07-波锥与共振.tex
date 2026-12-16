@@ -3,12 +3,14 @@
 \ifreviewonly\else
 
 \begin{coursemotivation}
-上一回的一维行波、二维圆盘积分和三维球面平均各有不同的形式。它们都表明，给定时间内能影响观测点的初值只来自一个有限的区域。怎样直接从方程证明这个共同结论？关键是把能量积分限制在一个以波速收缩的球内。再回到显式公式，就能分清“信号何时能到”与“信号经过后是否仍有余波”。最后再考察固定端弦的共振和三维球面聚焦，看看哪些估计能控制振幅。
+假设有两根无限长的弦，在一段区间内初始形状和速度都相同，区间外可以完全不同。两根弦都不再受外力。经过 $T$ 秒，区间中点的位移还一定相同吗？
+
+上回的行波公式告诉我们，只要这段区间从中点向两边各延伸至少 $aT$，答案就是肯定的。若把弦换成膜，把区间换成圆盘，能不能不求出完整的解，也证明这一点？
 \end{coursemotivation}
 
 \section{后向波锥、能量球与有限传播速度}
 
-从观测点 $(T,x_0)$ 向过去回溯，所有能以不超过波速 $a$ 的速度抵达 $(T,x_0)$ 的时空点组成\textbf{后向波锥}：
+固定要观察的时刻 $T$ 和位置 $x_0$。在较早的时刻 $s$，离观测还差 $T-s$，以速度 $a$ 最多能走 $a(T-s)$。把每个时刻得到的球叠起来，就得到\textbf{后向波锥}
 \[
  C(T,x_0) := \bigl\{(s,y) : 0\le s\le T,\ |y-x_0|\le a(T-s)\bigr\}.
 \]
@@ -77,13 +79,15 @@
 \[
  -a\bigl[(u_t-a\partial_\nu u)^2+a^2|\nabla_{\mathrm{tan}}u|^2\bigr]\le0.
 \]
+还可反过来确定收缩速度。若先把半径取成 $c(T-s)$，上面边界项中的 $-ae$ 便成为 $-ce$，方程给出的通量项却不变。取切向导数为零且 $u_t=a\partial_\nu u\ne0$，边界被积函数就等于 $(a-c)e$。因此要靠这个逐点估计统一控制边界项，至少须有 $c\ge a$。其中 $c=a$ 所用的初始球最小。
+
 对体积分用 $2u_t f\le u_t^2+f^2$，得到
 \[
  A'(s) \le A(s) + B_f(s).
 \]
 即使忘了 Grönwall 估计的结论，仍能由积分因子重新推导。乘以积分因子 $e^{-s}$ 得 $\frac{d}{ds}(e^{-s}A(s))\le e^{-s}B_f(s)$，从 $0$ 积到 $s$ 得
 \[
- A(s) \le e^s A(0) + \int_0^s e^{s-\tau} B_f(\tau)\,d\tau
+ A(s) \le e^s A(0) + \int_0^s e^{s-\tau} B_f(\tau)\,d\tau.
 \]
 源项只需在波锥从底面到截面 $B_s$ 的部分积分。再用 $e^s,e^{s-\tau}\le e^T$，便得到各维通用的局部能量估计。
 \begin{courseboard}
@@ -129,7 +133,7 @@ L.\ C.\ Evans, \textit{Partial Differential Equations}（第二版，2010），�
 
 \section{强 Huygens 原理与奇偶维后效之别}
 
-现在结合上回的高维显式公式，考察紧支扰动的“到来”与“离去”。设无外力问题的初始数据 $(g,h)$ 支在非空紧集 $\overline{K}$ 内，观察点 $x_0\notin\overline{K}$，记它到 $\overline{K}$ 的最近与最远距离为
+刚才已经知道信号最早什么时候能到。信号传到以后，再过多久才会完全消失？这个问题要回到上回的显式公式中去看。设无外力问题的初始数据 $(g,h)$ 支在非空紧集 $\overline{K}$ 内，观察点 $x_0\notin\overline{K}$，记它到 $\overline{K}$ 的最近与最远距离为
 \[
  d_{\min} = \min_{y\in\overline{K}}|y-x_0|,
  \qquad
@@ -160,7 +164,12 @@ L.\ C.\ Evans, \textit{Partial Differential Equations}（第二版，2010），�
 \end{supplement}
 
 \begin{supplement}[四维的尾波与二维同号吗？]
-仍取 $g=0$、$0\le h\in C_c^\infty(\R^4)$ 且 $h$ 非零。设 $K=\supp h$，$at>\max_{y\in K}|y-x_0|$。由上回的偶数维公式，$S_4(t)h=\tfrac13(t^{-1}\partial_t)(t^3 P_{4,at}h)$。此时支集始终严格位于球内，球的移动边界上 $h$ 消失，可在固定的 $K$ 上求导。代入 $P_{4,at}$ 并记 $\sigma_4=|\Sph^4|$，得到
+仍取 $g=0$、$0\le h\in C_c^\infty(\R^4)$ 且 $h$ 非零。设 $K=\supp h$，$at>\max_{y\in K}|y-x_0|$。由上回的偶数维公式，$S_4(t)h=\tfrac13(t^{-1}\partial_t)(t^3 P_{4,at}h)$。此时支集始终严格位于球内，球的移动边界上 $h$ 消失，可在固定的 $K$ 上求导。在所考察时刻附近，紧集 $K$ 到球面的距离有正下界，故对时间求导时分母也一致远离零。把单位球内的积分变量换成 $y=x_0+at z$，体积元给出 $(at)^{-4}$，根式的倒数又带出一个 $at$。记 $\sigma_4=|\Sph^4|$，于是
+\[
+ t^3 P_{4,at}h(x_0)
+ =\frac{2}{\sigma_4 a^3}\int_K\frac{h(y)}{\sqrt{a^2t^2-|y-x_0|^2}}\,dy .
+\]
+此时前面的 $t$ 已全部约去，只须对根式求导，得到
 \[
  u(t,x_0)=-\frac{2}{3\sigma_4 a}\int_K
        \frac{h(y)}{(a^2t^2-|y-x_0|^2)^{3/2}}\,dy < 0 .
@@ -170,7 +179,7 @@ L.\ C.\ Evans, \textit{Partial Differential Equations}（第二版，2010），�
 
 \section{两端固定弦的本征展开与周期外力共振}
 
-现在把一维弦的两端固定在 $x=0$ 与 $x=\ell$，求解初边值问题：
+把弦的两端固定后，传到端点的波会反射回来。若还按一定的节奏反复施力，振幅会一直增大吗？设两端为 $x=0$ 与 $x=\ell$，考虑
 \[
  u_{tt} - a^2 u_{xx} = f \quad (t>0,\ 0<x<\ell),
 \]
@@ -228,7 +237,13 @@ L.\ C.\ Evans, \textit{Partial Differential Equations}（第二版，2010），�
 \]
 第二个余弦中的差频决定了积分是否出现线性增长项。
 \begin{itemize}
- \item \textbf{非共振情形（$\omega\ne\omega_n$）}：两个余弦均可直接积分，整理得
+ \item \textbf{非共振情形（$\omega\ne\omega_n$）}：两个余弦均可直接积分。第一个余弦的相位从 $\omega_n t$ 变到 $-\omega t$，第二个则变到 $\omega t$。因此
+ \[
+  2 I_n(t)=
+  \frac{\sin(\omega_n t)+\sin(\omega t)}{\omega_n+\omega}
+  -\frac{\sin(\omega_n t)-\sin(\omega t)}{\omega_n-\omega}.
+ \]
+ 通分并乘回 $A_n/\omega_n$，整理得
  \[
   q_n(t) = \frac{A_n}{\omega_n^2-\omega^2}
            \left(\sin(\omega t) - \frac{\omega}{\omega_n}\sin(\omega_n t)\right).
@@ -249,7 +264,7 @@ L.\ C.\ Evans, \textit{Partial Differential Equations}（第二版，2010），�
 
 \section{固定端弦的二阶角点相容条件}
 
-模态公式处理了每个频率的响应，能否把它求导到初始角点，还取决于数据是否相容。
+端点始终不动，意味着端点的速度和加速度也都为零。那么任意给出的初速度和外力都能与这个要求相容吗？
 
 回到长为 $\ell$ 的固定端弦振动问题：
 \[
@@ -284,7 +299,7 @@ L.\ C.\ Evans, \textit{Partial Differential Equations}（第二版，2010），�
 \section{波动方程中两类 \texorpdfstring{$L^\infty$}{L-infinity} 最大值估计的失效与球面聚焦}
 
 \begin{classroomqa}[波动方程满足最大值原理吗？]
-调和方程和热方程都有最大值原理，波动方程也有类似结论吗？下面的两个反例分别否定波动方程的边界最大值原理和三维的纯初位移 $L^\infty$ 估计。
+一根弦在某个时刻完全平直，过一段时间又恢复平直。若两端始终固定在零点，中间这段时间弦也必须静止吗？先看一个能直接代入方程检验的例子。
 \end{classroomqa}
 
 \subsection{反例一：整条时空边界为零，内部仍可拱起正峰}
@@ -293,7 +308,7 @@ L.\ C.\ Evans, \textit{Partial Differential Equations}（第二版，2010），�
 \[
  u(t,x) = \sin t \sin x.
 \]
-它精确满足 $u_{tt}-u_{xx}=0$，并且在矩形的四条边（$t=0,\pi$ 与 $x=0,\pi$）上处处为零；可是在内部点 $(\pi/2,\pi/2)$ 处，$u(\pi/2,\pi/2)=1>0$，且内部处处严格为正。这彻底排除了用时空边界位移最大值锁住内部位移的可能性。（在这个例子里，初速度 $u_t(0,x)=\sin x$ 并不为零，把能量送进了内部。）
+因为 $u_{tt}=u_{xx}=-u$，它确实满足波动方程。矩形四条边上都至少有一个正弦因子为零，内部两个因子却都为正，且在 $(\pi/2,\pi/2)$ 处乘积为 $1$。所以连整个时空边界上的位移都给定了，也不能据此控制内部位移的最大值。弦为什么能动起来？在 $t=0$ 时，弦虽然平直，初速度 $u_t(0,x)=\sin x$ 却不为零。
 
 \subsection{反例二：哪怕初速度为零，三维球面聚焦可以放大有界初位移}
 
@@ -334,7 +349,7 @@ L.\ C.\ Evans, \textit{Partial Differential Equations}（第二版，2010），�
  \langle\xi\rangle\left|\frac{\sin(at|\xi|)}{a|\xi|}\right|
  \le\sqrt2\max(T,1/a).
 \]
-在 $|\xi|=1$ 处分成两段即可验证。对外力项先将 $L^2$ 范数移进时间积分号作上界，得到
+在 $|\xi|\le1$ 上，正弦商至多为 $t$，而 $\langle\xi\rangle\le\sqrt2$。在 $|\xi|>1$ 上，正弦商至多为 $1/(a|\xi|)$，刚好抵消 $\langle\xi\rangle$ 的增长。因此把 $\langle\xi\rangle^s$ 写成 $\langle\xi\rangle^{s-1}\langle\xi\rangle$，就能让初速度的变换只带第一份权。对外力项先将 $L^2$ 范数移进时间积分号作上界，得到
 \[
  \sup_{0\le t\le T}\|u(t)\|_{H^s}
  \le C_{a,T}\left(\|g\|_{H^s}+\|h\|_{H^{s-1}}
@@ -359,7 +374,9 @@ $\|u(t)\|_\infty\le(2\pi)^{-n/2}\|\langle\xi\rangle^{-s}\|_2\|u(t)\|_{H^s}$，�
 这里撇号表示共轭指数，$\|g\|_{\dot H^s}=\||\xi|^s\widehat g\|_2$。左边是先对空间取 $L^q$ 范数，再对时间取 $L^p$ 范数。以三维为例，四个指数都取 $4$，便有 $s=1/2$，左边就是时空 $L^4$ 范数。此类估计还利用了波的色散性质，此处不作证明。
 \end{supplement}
 
-在热方程中，高频的快速衰减给出了磨光效应。在波动方程中，初位移的高频未必衰减，能控制多少阶导数便直接影响能否估计点值。下一回将从这个问题出发，系统引入 Sobolev 空间。
+回到那两根弦。把两个解相减，在不断缩小的区间里计算差的能量。起初能量为零，以后又不会增加，两根弦在中点就会保持一致，直到外面的影响可能传到为止。波动方程中乘 $u_t$ 的用意正在这里，它把加速度和张力的作用写成动能与势能的变化。
+
+有限传播只限制影响能从多远处传来。波前经过后有没有余波，还要看维数。能否控制振幅，还要看数据变化得多快。热方程能迅速压低高频，波动方程却可能保留它们。怎样在衡量初始数据时把这种变化也算进去？
 
 \begin{furtherreading}
 周蜀林《偏微分方程》（第一版，2005）§4.2.2（印刷第 187 页起）从弦的驻波讨论振动元、频率与共振。可把书中的振动元同上式的空间投影逐一对应。
@@ -371,6 +388,7 @@ $\|u(t)\|_\infty\le(2\pi)^{-n/2}\|\langle\xi\rangle^{-s}\|_2\|u(t)\|_{H^s}$，�
 
 \BookReview{
 \ReviewSection{依赖域、后向波锥与强 Huygens 原理}
+比较两个解，先让它们作差。到观测时刻还剩 $T-s$ 时，只检查半径 $a(T-s)$ 内的差。
 \begin{courserecap}[依赖域与影响域]
 若两组数据在后向波锥 $C(T,x_0)=\{(s,y):0\le s\le T,\,|y-x_0|\le a(T-s)\}$ 的底面上有相同的初位移和初速度，在锥内又有相同的外力，则两解在顶点 $(T,x_0)$ 取值相同。反过来看，若只扰动紧集 $K$ 上的初值，外力不变，时刻 $t$ 可能受影响的点都在 $\bigcup_{y\in K}\overline{B}(y,at)$ 中。
 \end{courserecap}
@@ -383,14 +401,15 @@ $\|u(t)\|_\infty\le(2\pi)^{-n/2}\|\langle\xi\rangle^{-s}\|_2\|u(t)\|_{H^s}$，�
  \item \textbf{固定端有限弦与共振}：特征模态 $e_n=\sin(n\pi x/\ell)$，固有频率 $\omega_n=an\pi/\ell$（与热方程相同空间基，但时间变为谐振而非衰减）；齐次无外力亦可由奇延拓加 $2\ell$-周期延拓接回 d'Alembert 公式。对频率 $\omega>0$，周期外力 $A(x)\sin(\omega t)$ 产生线性增长共振 $\propto t\cos(\omega_k t)$ 当且仅当\textbf{同时满足} $\omega=\omega_k$ 且空间投影 $A_k=\frac2\ell\int_0^\ell A(x)e_k(x)\,dx\ne 0$。
 \end{itemize}
 
+\ifreviewonly\clearpage\fi
 \ReviewSection{固定端弦的二阶角点相容条件}
 \begin{courserecap}[固定端弦的角点相容条件]
-对固定端弦 $u_{tt}-a^2u_{xx}=F$、$u(t,0)=u(t,\ell)=0$、$(u,u_t)|_{t=0}=(g,h)$，若解在闭区域 $C^2$ 光滑，在端点 $b\in\{0,\ell\}$ 必须依次满足 $g(b)=0$、$h(b)=0$ 以及 $a^2 g''(b)+F(0,b)=0$（特别在齐次情形下 $g''(0)=g''(\ell)=0$ 不可遗漏）。
+对固定端弦 $u_{tt}-a^2u_{xx}=F$、$u(t,0)=u(t,\ell)=0$、$(u,u_t)|_{t=0}=(g,h)$，若解在闭区域上属于 $C^2$，两次对恒为零的边值求时间导数，再用方程替换 $u_{tt}$，在端点 $b\in\{0,\ell\}$ 必须依次满足 $g(b)=0$、$h(b)=0$ 以及 $a^2 g''(b)+F(0,b)=0$（特别在齐次情形下 $g''(0)=g''(\ell)=0$ 不可遗漏）。
 \end{courserecap}
 \ReviewSection{两类最大值估计在波动方程中的失效}
 \begin{itemize}
  \item \textbf{边界最大值原理失效}：$\sin t\sin x$ 满足 $u_{tt}-u_{xx}=0$，在矩形 $(0,\pi)\times(0,\pi)$ 整条时空边界上为零，但在内部恒正且取到 $1$。
  \item \textbf{三维 $L^\infty$ 初位移估计失效}：波速为 $1$ 的三维径向零初速度波在球心满足 $u(t,0)=G(t)+tG'(t)$。取 $G(r)=(1-r)_+^\alpha$（$0<\alpha<1$）给出粗糙初值的聚焦；取光滑紧支轮廓 $G_\varepsilon(r)=\psi((r-1)/\varepsilon)$（$\psi(0)=0,\psi'(0)=1$）则 $\|g_\varepsilon\|_\infty\le\|\psi\|_\infty$ 而 $u_\varepsilon(1,0)=1/\varepsilon$ 任意大。
- \item \textbf{替代估计}  低频以 $t$、高频以 $1/(a|\xi|)$ 控制初速度乘子。令 $\|v\|_{H^s}=\|(1+|\xi|^2)^{s/2}\widehat v\|_2$，则有限时间内 $u$ 的 $H^s$ 范数由 $g$ 的 $H^s$ 范数、$h$ 的 $H^{s-1}$ 范数和 $f$ 的 $L^1_tH^{s-1}_x$ 范数控制。$s>n/2$ 时还能控制点值。
+ \item \textbf{替代估计}：低频以 $t$、高频以 $1/(a|\xi|)$ 控制初速度乘子。令 $\|v\|_{H^s}=\|(1+|\xi|^2)^{s/2}\widehat v\|_2$，则有限时间内 $u$ 的 $H^s$ 范数由 $g$ 的 $H^s$ 范数、$h$ 的 $H^{s-1}$ 范数和 $f$ 的 $L^1_tH^{s-1}_x$ 范数控制。$s>n/2$ 时还能控制点值。
 \end{itemize}
 }

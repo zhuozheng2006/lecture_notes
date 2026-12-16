@@ -3,14 +3,16 @@
 \ifreviewonly\else
 
 \begin{coursemotivation}
-上回讨论一般可测映射时，首先要指定目标空间。研究实函数的极限时，这个选择值得多想一步。例如令 $f_k(0)=k$，在 $x\ne0$ 时令 $f_k(x)=\min\{k,|x|^{-1/2}\}$。当 $k$ 增大时，$f_k$ 在原点以外递增到 $|x|^{-1/2}$，在原点却趋于 $+\infty$。若允许极限取无穷值，就可以始终在同一个定义域上讨论收敛，需要时再说明极限几乎处处有限。
+上回判断一个映射是否可测，要看可测集的原像。现在只看实值函数 $f$。比如取实轴上的区间 $(2,+\infty)$，它的原像就是所有满足 $f(x)>2$ 的点。若把 $2$ 换成任意实数 $t$，只检查这些集合 $\{x:f(x)>t\}$，够不够判断 $f$ 可测？
 
-怎样从集合的可测性看出函数的可测性？先选定一个高度，考察函数值超过这一高度的点。再选取一系列高度，把函数的值域分层，就能构造第\ref{ch:10}回定义积分所需的简单函数。这个构造还将帮助我们为 Lebesgue 可测函数选取 Borel 代表元。回末再看一个问题，若加性函数可测，它的图像为什么一定是直线？
+还要为取极限留出余地。设 $f_k(0)=k$，在 $x\ne0$ 时令 $f_k(x)=\min\{k,|x|^{-1/2}\}$。在原点以外，极限是 $|x|^{-1/2}$。在原点，函数值却一直增大，趋于 $+\infty$。允许把无穷大也记作函数值，就不用先从定义域中删去原点了。
 \end{coursemotivation}
 
 \section{用水平集识别广义实值可测函数}
 
-记扩充实直线为 $\RR=\R\cup\{-\infty,+\infty\}$，其中 $-\infty<x<+\infty$ 对每个 $x\in\R$ 成立。在序拓扑下，映射 $x\mapsto x/(1+|x|)$ 于两端分别取值 $-1,1$，便给出 $\RR$ 到 $[-1,1]$ 的同胚。这是实直线的两点紧化。若将两个端点认作同一点，就得到实直线的一点紧化，形如圆周 $S^1$。为了在取极限后仍能比较大小、区分上界与下界，我们保留两个端点。
+在刚才的例子里，极限函数在原点取 $+\infty$。若改看 $-f_k$，在原点的极限就是 $-\infty$。为了一并讨论这两种情形，在实直线两端各添一个点，得到 $\RR=\R\cup\{-\infty,+\infty\}$。对每个实数 $x$，规定 $-\infty<x<+\infty$。取值在 $\RR$ 中的函数称为广义实值函数。
+
+可以把这条扩充实直线画成闭区间。映射 $x\mapsto x/(1+|x|)$ 把 $\R$ 映到 $(-1,1)$，再把 $-\infty,+\infty$ 分别映到 $-1,1$。在这条数轴上，靠近 $+\infty$ 就是超过任意给定的实数，所以 $(t,+\infty]$ 是 $+\infty$ 的邻域。类似地，$[-\infty,t)$ 是 $-\infty$ 的邻域。用这些邻域和普通开区间给 $\RR$ 定出序拓扑，上述严格递增的双射就把两边的开区间和端点邻域一一对应起来，因而是同胚。这称为实直线的两点紧化。若把两个端点合在一起，就得到形如圆周 $S^1$ 的一点紧化。这里要区分向上和向下发散，还要比较函数值的大小，所以保留两个不同的端点。
 
 对 $a\in\R$，约定 $a\pm\infty=\pm\infty$。当 $a>0$ 时，$a\cdot(\pm\infty)=\pm\infty$，当 $a<0$ 时，$a\cdot(\pm\infty)=\mp\infty$。$(+\infty)+(-\infty)$ 与同号无穷相减都没有定义。在测度与积分中还约定 $0\cdot(\pm\infty)=0$，这样 $\ind_A f$ 在 $A$ 外恒为零，即使 $f$ 在那里取无穷值也一样。这一约定不能用于判断两个函数乘积的极限。
 
@@ -18,9 +20,7 @@
 \[
   \{f>t\}:=\sets{x\in E: f(x)>t}.
 \]
-\begin{coursemotivation}
-直观上，这是在值域中固定一条高度为 $t$ 的水平线，收集定义域中图像高出这条线的所有点。
-\end{coursemotivation}
+例如取 $f(x)=x^2$，定义在 $\R$ 上。要找 $\{f>1\}$，先看抛物线上哪些点高于直线 $y=1$，再取这些点的横坐标，得到 $(-\infty,-1)\cup(1,+\infty)$。可见 $\{f>t\}$ 是定义域中的集合，它正是半直线 $(t,+\infty]$ 在 $f$ 下的原像。
 
 \begin{courseconcept}
 \begin{definition}[广义实值 Lebesgue 可测函数]
@@ -32,7 +32,9 @@
 \[
   \mathcal{B}(\RR):=\sigma\bigl(\mathcal{B}(\R)\cup\sets{\{-\infty\},\{+\infty\}}\bigr),
 \]
-即每个集合都可写成 $B\cup D$，其中 $B\in\mathcal B(\R)$，$D\subseteq\{-\infty,+\infty\}$。由命题~\ref{prop:pullback-pushforward}，原像可测的目标集全体构成 $\sigma$-代数 $\mathcal{B}_f$。因此只要半直线 $(t,+\infty]$ 生成 $\mathcal{B}(\RR)$，检验它们的原像 $\{f>t\}$ 就足够了。
+即每个集合都可写成 $B\cup D$，其中 $B\in\mathcal B(\R)$，$D\subseteq\{-\infty,+\infty\}$。这样的集合对取补和可数并封闭，因为可以把实数部分与两个端点分别处理。反过来，每个 $B\cup D$ 都是生成族中至多三个集合的并。
+
+由命题~\ref{prop:pullback-pushforward}，原像可测的目标集全体构成 $\sigma$-代数 $\mathcal{B}_f$。因此只要半直线 $(t,+\infty]$ 生成 $\mathcal{B}(\RR)$，检验它们的原像 $\{f>t\}$ 就足够了。
 
 \begin{supplement}[{为什么半直线 $(t,+\infty]$ 生成 $\mathcal{B}(\RR)$}]
 记 $\mathcal{S}=\sigma(\sets{(t,+\infty]: t\in\R})$。首先，每个闭半直线 $[b,+\infty]=\bigcap_{j=1}^{\infty}(b-1/j,+\infty]$ 属于 $\mathcal{S}$，进而对任意 $a<b$，开区间 $(a,b)=(a,+\infty]\setminus[b,+\infty]$ 属于 $\mathcal{S}$。又 $\R=\bigcup_{j\ge1}(-j,j)\in\mathcal S$，故 $\mathcal S$ 中包含于 $\R$ 的集合构成 $\R$ 上的 $\sigma$-代数。因为开区间生成 $\mathcal{B}(\R)$，故 $\mathcal{B}(\R)\subseteq\mathcal{S}$。其次，两个无穷端点都在 $\mathcal{S}$ 中：
@@ -47,12 +49,12 @@
 \end{supplement}
 
 \paragraph{四种水平集完全等价。}
-在四族集合 $\{f>t\}$、$\{f\ge t\}$、$\{f<t\}$、$\{f\le t\}$ 中任选一族，要求这一族对所有实数 $t$ 都可测，即可判定 $f$ 可测。严格与非严格不等式通过下列等式
+定义里用了严格不等式。改用 $\{f\ge t\}$、$\{f<t\}$ 或 $\{f\le t\}$ 也可以，只要对每个实数 $t$ 检查同一种不等式。先看下面两个等式。
 \[
   \{f\ge t\}=\bigcap_{k=1}^{\infty}\{f>t-1/k\},\qquad
   \{f>t\}=\bigcup_{k=1}^{\infty}\{f\ge t+1/k\}
 \]
-相互转化。反向不等式只需在 $E$ 内取补，例如 $\{f\le t\}=E\setminus\{f>t\}$。即使 $f$ 可以取无穷值，也只需检验实数阈值，因为
+第一个等式中，$f(x)=t$ 也能通过每一次检验。若 $f(x)<t$，只要 $1/k$ 足够小，便有 $f(x)\le t-1/k$。第二个等式中，$f(x)$ 只要比 $t$ 大一点，就能找到某个 $k$ 使 $f(x)\ge t+1/k$。要换成反向不等式，只须在 $E$ 内取补，例如 $\{f\le t\}=E\setminus\{f>t\}$。即使函数能取无穷值，也只需检验实数 $t$，因为
 \[
   \{f=+\infty\}=\bigcap_{k=1}^{\infty}\{f>k\},\qquad
   \{f=-\infty\}=\bigcap_{k=1}^{\infty}\{f<-k\}.
@@ -60,11 +62,11 @@
 检验的阈值还可以缩减到有理数。由稠密性，$\{f>t\}=\bigcup_{q\in\Q,\,q>t}\{f>q\}$，而右端是可数并。
 
 \paragraph{把无穷值点与有限值点分开。}
-由此我们得到一个实用的分块判据：记有限值区域为 $D=\sets{x\in E: |f(x)|<\infty}$，则\textbf{$f:E\to\RR$ 可测当且仅当 $\{f=+\infty\}$、$\{f=-\infty\}$ 都可测且限制 $f|_D:D\to\R$ 是实值可测函数}。正向由上面两式立即得到（且对任意 $t\in\R$，$\{x\in D: f(x)>t\}=\{f>t\}\setminus\{f=+\infty\}$ 可测）；反向则只需注意对任意实数 $t$，
+记 $P=\{f=+\infty\}$、$M=\{f=-\infty\}$、$D=E\setminus(P\cup M)$。则 $f$ 可测当且仅当 $P,M$ 都可测且 $f|_D:D\to\R$ 可测。事实上，若 $f$ 可测，前面的两个交式给出 $P,M$ 可测，而 $\{x\in D:f(x)>t\}=\{f>t\}\setminus P$ 也可测。反过来，只要把正无穷值点添回去，就得到
 \[
   \{f>t\}=\sets{x\in D: f(x)>t}\sqcup\{f=+\infty\}.
 \]
-特别地，定义在可测集 $E$ 上的任何相对连续实值函数 $f:E\to\R$ 都是可测函数：对任意 $t\in\R$，$\{f>t\}$ 是 $E$ 中的相对开集，可写成 $E\cap U$（$U\subseteq\R^n$ 为开集），当然是可测集。
+特别地，定义在可测集 $E$ 上的相对连续实值函数都可测，因为 $\{f>t\}$ 是 $E$ 与某个欧氏开集的交。以下关于水平集、运算和逐点极限的论证只用到 $\sigma$-代数对补集和可数并封闭。把「Lebesgue 可测集」换成「$\mathcal A$ 中的集合」，这些论证便适用于任意可测空间 $(E,\mathcal A)$。
 
 \section{四则运算与点态极限下的封闭性}
 
@@ -83,13 +85,13 @@
     \{f^2>t\}=\{f>\sqrt{t}\}\cup\{f<-\sqrt{t}\},
   \]
   故 $f^2$ 可测。
-  \item \textbf{差与和。}不等式 $f(x)>g(x)+t$ 的右端随 $x$ 变化，无法直接套用水平集的定义。只要在两端之间插入一个有理数 $r$，就得到两个阈值固定的不等式 $f(x)>r$ 与 $g(x)<r-t$。于是
+  \item \textbf{差与和：}不等式 $f(x)>g(x)+t$ 的右端随 $x$ 变化，无法直接套用水平集的定义。只要在两端之间插入一个有理数 $r$，就得到两个阈值固定的不等式 $f(x)>r$ 与 $g(x)<r-t$。于是
   \[
     \{f-g>t\}=\bigcup_{r\in\Q}\bigl(\{f>r\}\cap\{g<r-t\}\bigr).
   \]
   有理数的稠密性保证等式成立，可数性保证右端仍是可测集。用 $-g$ 替换 $g$ 即知 $f+g$ 可测。
-  \item \textbf{乘积 $fg$：}利用极化恒等式 $fg=\frac{1}{4}\bigl[(f+g)^2-(f-g)^2\bigr]$，由前三条立即推出 $fg$ 可测。
-  \item \textbf{商 $f/g$（$g\neq 0$）：}只需证 $1/g$ 可测。对 $t>0$ 有 $\{1/g>t\}=\{0<g<1/t\}$；对 $t=0$ 有 $\{1/g>0\}=\{g>0\}$；对 $t<0$ 有 $\{1/g>t\}=\{g>0\}\cup\{g<1/t\}$，右端均为可测集。
+  \item \textbf{乘积 $fg$。}比较 $(f+g)^2$ 和 $(f-g)^2$。展开后，$f^2$ 与 $g^2$ 在两式中相同，交叉项却分别是 $2fg$ 和 $-2fg$。相减就只剩 $4fg$。所以由前三条和极化恒等式 $fg=\frac14\bigl[(f+g)^2-(f-g)^2\bigr]$，可知 $fg$ 可测。
+  \item \textbf{商 $f/g$（$g$ 处处非零）。}有了乘积的结论，只需证 $1/g$ 可测。对 $t>0$，要使 $1/g>t$，必有 $0<g<1/t$，反过来也成立。对 $t=0$，只要求 $g>0$。若 $t<0$，所有 $g>0$ 的点都符合要求。对 $g<0$ 的点，把 $1/g>t$ 两边乘以 $g$ 得 $1<tg$，再除以 $t$ 得 $g<1/t$。所以此时 $\{1/g>t\}=\{g>0\}\cup\{g<1/t\}$，仍是可测集。
   \item \textbf{正部、负部与绝对值：}定义 $f_+=\max(f,0)$，$f_-=\max(-f,0)$，它们满足
   \[
     f=f_+-f_-,\qquad |f|=f_++f_-.
@@ -105,7 +107,7 @@
 \]
 可测。这个表示无需做减法，即使 $f,g$ 同时取 $+\infty$ 也成立。交换 $f,g$ 后再取并、取补，就得到 $\{f\ne g\}$ 和 $\{f=g\}$ 可测。
 
-对加、减、乘，先按 $f,g$ 分别有限或取正、负无穷将 $E$ 分成可测的几块。在两者都有限的部分用实值函数的结论。在其余部分再按有限因子的正、负、零分开，乘积只会取 $\pm\infty$ 或 $0$。和与差在有定义的部分也可测。若要把它们延拓到整个 $E$，可以在出现未定义运算的可测集上另指定一个常数。
+对加、减、乘，先按 $f,g$ 分别有限或取正、负无穷将 $E$ 分成可测的几块。在两者都有限的部分用实值函数的结论。在其余部分再按有限因子的正、负、零分开，乘积只会取 $\pm\infty$ 或 $0$。和与差在有定义的部分也可测。若要把它们延拓到整个 $E$，可以在出现未定义运算的可测集上另指定一个常数。拼回各块后仍然可测，因为对每个 $t$，整个函数的上水平集就是各块上相应水平集的并。
 \end{supplement}
 
 在正式进入极限之前，先看两类在微积分与集合论中最基本的可测函数。
@@ -129,12 +131,12 @@
 \[
   \left\{\sup_{k\ge 1}f_k > t\right\}=\bigcup_{k=1}^{\infty}\{f_k>t\}.
 \]
-右端是可数个可测集的并，故 $\sup_{k\ge 1}f_k$ 可测。由此立刻得 $\inf_{k\ge 1}f_k=-\sup_{k\ge 1}(-f_k)$ 可测。至于上下极限，它们不过是尾部确界的再一次确界：
+右端是可数个可测集的并，故 $\sup_{k\ge 1}f_k$ 可测。这里不能把两边的 $>$ 同时改成 $\ge$。例如 $f_k\equiv1-1/k$ 的上确界等于 $1$，却没有一项达到 $1$。由 $\inf_k f_k=-\sup_k(-f_k)$ 知下确界也可测。依次对每条尾列取确界，再对所得函数列取确界，就有
 \[
   \limsup_{k\to\infty}f_k=\inf_{j\ge 1}\left(\sup_{k\ge j}f_k\right),\qquad
   \liminf_{k\to\infty}f_k=\sup_{j\ge 1}\left(\inf_{k\ge j}f_k\right),
 \]
-反复应用前两条即证二者可测。当逐点极限 $f$ 处处存在时，$f=\limsup_{k\to\infty}f_k$，故 $f$ 可测。
+例如对上极限，固定 $j$，先把第 $j$ 项开始的尾列看作一列可测函数，得到 $u_j=\sup_{k\ge j}f_k$ 可测。删掉尾列的第一项，上确界不会增大，所以 $u_j$ 的极限就是 $\inf_j u_j$，这又是可测函数。下极限用尾列的下确界作同样的推理。当逐点极限 $f$ 处处存在时，$f=\limsup_k f_k$，故 $f$ 可测。
 \end{proof}
 
 \begin{remark}[为什么要强调「可数」？]
@@ -145,9 +147,11 @@
 却是不可测函数。
 \end{remark}
 
+这也回答了本节开头的问题。每个有理数 $q_j$ 从第 $j$ 项起就在有限集 $\{q_1,\ldots,q_k\}$ 中，而无理数从未出现。所以这列示性函数的逐点极限是 Dirichlet 函数，它虽然不 Riemann 可积，却由刚才的定理保证可测。
+
 \section{用简单函数从下方逼近非负可测函数}
 
-第\ref{ch:01}回比较过两种分割方式。Riemann 积分把定义域分成小区间，Lebesgue 积分则按函数值的大小分层。若在每层上用一个常数代替原来的函数值，就得到只取有限多个值的函数。
+上节已经知道，可测函数的逐点极限仍然可测。反过来，给定一个可测函数，能否把它写成一列更容易计算的函数的极限？回想第\ref{ch:01}回的分层办法。Riemann 积分把定义域分成小区间，这里改为把函数值分成若干层。把同一层里的函数值都换成这层的下端点，就得到一个不超过原函数的近似。若总共只分有限层，近似函数就只取有限多个值。
 
 \begin{courseconcept}
 \begin{definition}[简单函数]
@@ -160,7 +164,22 @@
 
 简单函数 $s$ 可测当且仅当每个等值集 $E_j$ 都可测。正向看 $E_j=s^{-1}(\{a_j\})$，反向则对任意 Borel 集 $B\subseteq\R$ 写出 $s^{-1}(B)=\bigcup_{j:\,a_j\in B}E_j$。单凭值域有限不能断定可测，例如不可测集的示性函数也只取 $0,1$ 两个值。
 
+\begin{supplement}[等值集都可测，函数就可测吗]
+若值域可数，则 $\{f>t\}$ 是可数个等值集的并，因而可测。值域不可数时结论可能失效。取不可测集 $V\subseteq[0,1]$，在 $[0,1]$ 上令
+\[
+ f(x)=
+ \begin{cases}
+ x+2,&x\in V,\\
+ x,&x\notin V.
+ \end{cases}
+\]
+两部分的值域互不相交，各部分又都是单射，所以每个等值集至多含一个点。但 $\{f>1\}=V$ 不可测。可见检验所有单点的原像，仍可能漏掉一个开区间的原像。
+\end{supplement}
 计算时常用 $\sum_{i=1}^{p}c_i\ind_{A_i}$，其中 $A_i$ 可测，允许重叠，系数也可以重复。如何还原标准表示？对每个 $i$ 从 $A_i$ 与 $E\setminus A_i$ 中选一个，再将选出的 $p$ 个集合相交。所得非空交集将 $E$ 分成互不相交的若干块，各示性函数在每块上都是常数。算出各块上的总和，再合并总和相同的块即可。若总和为零的块非空，也应保留这个等值集。
+
+\begin{supplement}[相同取值的两块怎样合并]
+$s=\ind_A+\ind_B$ 在 $A\cap B$ 上取 $2$，在对称差 $A\symd B$ 上取 $1$，在 $E\setminus(A\cup B)$ 上取 $0$。这里两块 $A\setminus B$ 和 $B\setminus A$ 正是因为取值相同才合在一起。
+\end{supplement}
 
 对于一般非负可测函数，把每层的值向下取整，可以保证近似值不超过原值。如何选择各层的高度，才能使下一步的近似值也不低于这一步？
 
@@ -176,14 +195,16 @@
 \end{courseboard}
 
 \begin{proof}
-构造的关键在于同时完成两件事：在有限高度以下把值域越切越细，同时让截断上限稳步抬高以追上任意大的函数值（乃至 $+\infty$）。对每个正整数 $k$，把区间 $[0,2^k)$ 等分成 $4^k$ 个长为 $2^{-k}$ 的左闭右开小段 $[j/2^k,(j+1)/2^k)$（$0\le j\le 4^k-1$），并在每一层内向下取左端点；高于或等于 $2^k$ 的部分统一截断为 $2^k$：
+先想想只精确到小数点后几位有什么不足。若 $f$ 无界，即使只保留整数部分，也可能得到无穷多个不同的值。要使近似函数只取有限多个值，我们还要定一个上限，超过上限的都按上限算。
+
+若每一步都重新划分，新的下端点有可能比旧的还低。把每一层从中间分成两半，旧的分点都保留下来，新取的下端点就只可能升高或不变。再把上限加倍，原先超过上限的值也能逐步得到逼近。具体地，在第 $k$ 步把 $[0,2^k)$ 分成 $4^k$ 个长为 $2^{-k}$ 的左闭右开小段，每段取左端点。达到或超过 $2^k$ 的部分统一取 $2^k$。这样得到
 \[
   \varphi_k(x):=\sum_{j=0}^{4^k-1}\frac{j}{2^k}\,\ind_{\{j/2^k\le f<(j+1)/2^k\}}(x)
   +2^k\ind_{\{f\ge 2^k\}}(x).
 \]
-每个分层集合都是 Borel 区间在 $f$ 下的原像，因而属于 $\mathcal A$。这里既未用到 $E$ 的拓扑，也未用到测度。特别地，若 $f$ 是概率空间上的非负随机变量，这一构造就给出逐点递增到 $f$ 的简单随机变量。求和只有有限项，所以 $\varphi_k$ 是非负简单可测函数，且显然 $0\le\varphi_k\le f$。
+固定 $x$，上式中恰好有一个示性函数在 $x$ 处取 $1$。若 $f(x)<2^k$，对应的指标就是 $j=\lfloor 2^k f(x)\rfloor$，若 $f(x)\ge 2^k$，取 $1$ 的就是末项的示性函数。每一层都是 Borel 区间在 $f$ 下的原像，因而属于 $\mathcal A$。求和只有有限项，故 $\varphi_k$ 是非负简单可测函数，且 $0\le\varphi_k\le f$。这里既未用到 $E$ 的拓扑，也未用到测度。若 $f$ 是概率空间上的非负随机变量，得到的就是一列简单随机变量。
 
-检验单调性 $\varphi_k\le\varphi_{k+1}$：从第 $k$ 步到第 $k+1$ 步，旧网格的每个分点 $j/2^k=2j/2^{k+1}$ 依然是新网格的分点，每段被一分为二，截断高度也从 $2^k$ 升至 $2^{k+1}$。若 $f(x)$ 落在旧区间 $[j/2^k,(j+1)/2^k)$ 中，则新估值要么仍是 $2j/2^{k+1}=j/2^k$，要么升至 $(2j+1)/2^{k+1}$，绝不会下降；若 $f(x)\ge 2^k$，则旧估值为 $2^k$，而新估值无论落在 $[2^k,2^{k+1})$ 的哪一层或落在截断区，都至少为 $2^k$。因此处处有 $\varphi_k(x)\le\varphi_{k+1}(x)$。
+由于 $j/2^k=2j/2^{k+1}$，下一步把每个旧层分成两半。若 $f(x)<2^k$，则新取值与旧取值相等或多出 $2^{-(k+1)}$。若 $f(x)\ge2^k$，则旧取值为 $2^k$，新取值至少为 $2^k$。因此 $\varphi_k\le\varphi_{k+1}$。
 
 检验逐点收敛：若 $f(x)<+\infty$，当 $k$ 大到使 $2^k>f(x)$ 时，$f(x)$ 落在某一普通网格层内，从而
 \[
@@ -202,7 +223,9 @@
 
 \section{从有限并到可数并的单调类定理}
 
-刚才从简单函数出发，取递增极限便得到所有非负可测函数。集合也有类似的问题。例如要证明两个测度相等，在方盒的有限并上往往容易直接计算，遇到相互重叠的可数并却不能把测度逐项相加。若已知某个性质对一个集合代数成立，又能证明它在递增并、递减交下保持，能否据此将它推广到整个生成的 $\sigma$-代数？
+刚才用简单函数的递增极限表示非负可测函数。对集合也可以先作有限次运算，再取递增并。例如要比较两个测度，先在方盒的有限并上直接计算。若遇到可数多个相互重叠的方盒，不能把它们的测度逐项相加，却可以先取前 $k$ 个方盒的并，再让 $k$ 趋于无穷。
+
+这样能处理一列方盒的并。若继续取补、作交、作并，能否一直保证两个测度相等？下面的定理告诉我们，在一个集合代数上验证某种性质后，只要再证明递增并和递减交都保持这个性质，就能推广到它生成的整个 $\sigma$-代数。
 
 \begin{definition}[集合代数与单调类]
 设 $X\neq\varnothing$。
@@ -217,7 +240,13 @@
 \end{enumerate}
 \end{definition}
 
-每个 $\sigma$-代数都是单调类，单调类却未必对补集或有限并封闭。下面的结论关键在于「最小」二字。
+每个 $\sigma$-代数都是单调类。反过来，知道一个集合族是单调类，还不能把其中任意两个集合相并。
+
+\begin{supplement}[单调类未必对有限并封闭]
+在 $X=\{1,2,3\}$ 上取 $\mathcal D=\{\{1\},\{2\}\}$。这两个集合谁也不包含谁，因此 $\mathcal D$ 中的每个单调列都只能是常值列，$\mathcal D$ 就是单调类。但 $\{1,2\}$ 不在 $\mathcal D$ 中，$\{1\}$ 的补集也不在。
+\end{supplement}
+
+下面从一个已经对有限并和补集封闭的代数出发，考察包含它的\emph{最小}单调类。
 
 \begin{theorem}[单调类定理]\label{thm:monotone-class}
 设 $\mathcal{A}$ 是 $X$ 上的集合代数，$\mathcal{C}(\mathcal{A})$ 是包含 $\mathcal{A}$ 的最小单调类（即所有包含 $\mathcal{A}$ 的单调类之交），则
@@ -227,7 +256,9 @@
 \end{theorem}
 
 \begin{proof}
-简记 $\mathcal{C}=\mathcal{C}(\mathcal{A})$。由于 $\sigma(\mathcal A)$ 是包含 $\mathcal A$ 的单调类，已有 $\mathcal C\subseteq\sigma(\mathcal A)$。为证反向包含，只需验证 $\mathcal C$ 是 $\sigma$-代数。前两步都用到同一个思路，常称为「好集原则」。从 $\mathcal C$ 中挑出使所求运算成立的集合，只要它们仍构成包含 $\mathcal A$ 的单调类，就由最小性知道它们已占满 $\mathcal C$。
+简记 $\mathcal C=\mathcal C(\mathcal A)$。若 $E_j\in\mathcal C$ 且 $E_j\uparrow E$，则每个包含 $\mathcal A$ 的单调类都含各 $E_j$，因而也含 $E$，所以 $E\in\mathcal C$。递减交同理。这说明 $\mathcal C$ 确实是单调类。由于 $\sigma(\mathcal A)$ 本身是包含 $\mathcal A$ 的单调类，所以 $\mathcal C\subseteq\sigma(\mathcal A)$。
+
+反过来，若能证明 $\mathcal C$ 对补集和有限并封闭，可数并就好办了。只须把可数并写成有限部分并的递增极限。为证明前两种封闭性，从 $\mathcal C$ 中挑出使所求运算成立的集合。只要它们仍构成包含 $\mathcal A$ 的单调类，就由最小性知道它们已占满 $\mathcal C$。这个思路常称为「好集原则」。
 
 \textbf{第一步：对补封闭。}令 $\mathcal{M}=\sets{E\in\mathcal{C}: E^c\in\mathcal{C}}$。因 $\mathcal{A}$ 对补封闭，有 $\mathcal{A}\subseteq\mathcal{M}$。若 $E_j\in\mathcal{M}$ 且 $E_j\uparrow E$，则 $E_j^c\in\mathcal{C}$ 且 $E_j^c\downarrow E^c$，由 $\mathcal{C}$ 是单调类知 $E\in\mathcal{C}$ 且 $E^c\in\mathcal{C}$，故 $E\in\mathcal{M}$；递减列同理。于是 $\mathcal{M}$ 是包含 $\mathcal{A}$ 的单调类，必有 $\mathcal{M}=\mathcal{C}$。
 
@@ -235,19 +266,23 @@
 \[
   \mathcal{M}_E=\sets{F\in\mathcal{C}: F\cup E\in\mathcal{C}}.
 \]
-由于与固定集合 $E$ 取并和递增并、递减交都可交换：
+与固定的 $E$ 取并时，有
 \[
   \left(\bigcup_{j=1}^{\infty}F_j\right)\cup E=\bigcup_{j=1}^{\infty}(F_j\cup E),\qquad
   \left(\bigcap_{j=1}^{\infty}F_j\right)\cup E=\bigcap_{j=1}^{\infty}(F_j\cup E),
 \]
-故对每个 $E\in\mathcal{C}$，$\mathcal{M}_E$ 都是单调类。
+例如 $F_j$ 递减到 $F$ 时，$F_j\cup E$ 也递减到 $F\cup E$。若各 $F_j\in\mathcal M_E$，这两列都在 $\mathcal C$ 中，故 $F$ 和 $F\cup E$ 也都在 $\mathcal C$ 中，即 $F\in\mathcal M_E$。递增情形用第一个等式。可见对每个 $E\in\mathcal C$，$\mathcal M_E$ 都是单调类。
+
+此时还不能直接用最小性。要证 $\mathcal A\subseteq\mathcal M_E$，得先知道每个 $F\in\mathcal A$ 与这个 $E$ 的并都属于 $\mathcal C$。一开始我们只知道两个集合都在 $\mathcal A$ 中时这一点成立。
 \begin{itemize}
-  \item 先取 $E\in\mathcal{A}$。因 $\mathcal{A}$ 对有限并封闭，对一切 $F\in\mathcal{A}$ 有 $F\cup E\in\mathcal{A}\subseteq\mathcal{C}$，即 $\mathcal{A}\subseteq\mathcal{M}_E$，由最小性得 $\mathcal{M}_E=\mathcal{C}$。也就是说，只要一边在 $\mathcal{A}$、另一边在 $\mathcal{C}$，并集就在 $\mathcal{C}$ 中。
+  \item 先取 $E\in\mathcal{A}$。因 $\mathcal{A}$ 对有限并封闭，对一切 $F\in\mathcal{A}$ 有 $F\cup E\in\mathcal{A}\subseteq\mathcal{C}$，即 $\mathcal{A}\subseteq\mathcal{M}_E$，由最小性得 $\mathcal{M}_E=\mathcal{C}$。即只要一边在 $\mathcal{A}$、另一边在 $\mathcal{C}$，并集就在 $\mathcal{C}$ 中。
   \item 再取任意 $E\in\mathcal{C}$。对每个 $F\in\mathcal{A}$，交换位置后由上一步已知 $F\cup E=E\cup F\in\mathcal{C}$，于是依然有 $\mathcal{A}\subseteq\mathcal{M}_E$，再次由最小性得 $\mathcal{M}_E=\mathcal{C}$。由此任意 $E,F\in\mathcal{C}$ 都有 $F\cup E\in\mathcal{C}$，归纳即得有限并封闭。
 \end{itemize}
 
 \textbf{第三步：对可数并封闭。}对任意列 $\{E_j\}_{j=1}^{\infty}\subseteq\mathcal{C}$，记部分并 $S_k=\bigcup_{j=1}^{k}E_j$。由第二步知 $S_k\in\mathcal{C}$，且 $S_k\uparrow\bigcup_{j=1}^{\infty}E_j$，由 $\mathcal{C}$ 是单调类即得 $\bigcup_{j=1}^{\infty}E_j\in\mathcal{C}$。又 $\varnothing\in\mathcal{A}\subseteq\mathcal{C}$，故 $\mathcal{C}$ 是包含 $\mathcal{A}$ 的 $\sigma$-代数，从而 $\sigma(\mathcal{A})\subseteq\mathcal{C}$。
 \end{proof}
+
+回到比较两个测度的问题。直接从 $\mu(E)=\nu(E)$ 和 $\mu(F)=\nu(F)$ 无法断定它们对 $E\cup F$ 取值相同，因为还不知道它们在 $E\cap F$ 上的值是否相同。单调类定理避开了这个困难。只要两测度在起初的代数上相同，接下来只需考察递增和递减的集合列。
 
 \begin{corollary}[有限测度在生成代数上的唯一性]\label{cor:meas-unique}
 设 $\mathcal{A}$ 是 $X$ 上的集合代数，$\mu,\nu$ 是 $\sigma(\mathcal{A})$ 上的两个\textbf{有限}测度。若对一切 $A\in\mathcal{A}$ 均有 $\mu(A)=\nu(A)$，则 $\mu$ 与 $\nu$ 在整个 $\sigma(\mathcal{A})$ 上完全相等。
@@ -267,7 +302,7 @@
 为什么强调 $A_j$ 来自生成代数？取 $X=[0,1)$，令 $\mathcal A$ 为左闭右开子区间的有限并所成的代数，它生成 $X$ 的 Borel $\sigma$-代数。取 $D_1=X\cap\Q$、$D_2=X\cap(\sqrt{2}+\Q)$，定义 $\mu_i(B)=\#(B\cap D_i)$。每个测度都是 $\sigma$-有限的，因为 $D_i$ 可数且其补集为零测集。两个点集都稠密，所以两个测度在每个非空的代数成员上都取无穷大。然而 $\mu_1(\{0\})=1$，$\mu_2(\{0\})=0$。可见单凭两个测度各自 $\sigma$-有限，不能直接推广推论。
 \end{supplement}
 
-第\ref{ch:15}回证明乘积空间的 Tonelli 定理时，还会从矩形的有限并出发，用单调类定理把截面测度的积分公式推广到乘积 $\sigma$-代数。
+第\ref{ch:13}回证明乘积空间的 Tonelli 定理时，还会从矩形的有限并出发，用单调类定理把截面测度的积分公式推广到乘积 $\sigma$-代数。
 
 \section{几乎处处相等与 Borel 代表元}
 
@@ -287,6 +322,8 @@
 右端是零测集，由 Lebesgue 测度的完备性知左端对称差可测。又 $\{g>t\}=\{f>t\}\symd\bigl(\{g>t\}\symd\{f>t\}\bigr)$，两个可测集的对称差仍可测，故 $\{g>t\}$ 可测。
 \end{proof}
 
+现在设可测函数列 $f_k$ 在零测集 $N$ 之外收敛。先在整个 $E$ 上取 $h=\limsup_k f_k$，由定理~\ref{thm:countable-sup-lim}，$h$ 可测。在 $E\setminus N$ 上，$h$ 就是所求的极限。若在 $N$ 上任意指定极限函数的值，得到的函数与 $h$ 几乎处处相等，所以上面的命题正好保证它仍可测。
+
 这个论证用到了完备性。对 Borel 可测性，任意改值可能破坏结论。例如取三分 Cantor 集中的一个非 Borel 子集 $N$，把零函数在 $N$ 上改成 $1$，所得 $\ind_N$ 就不是 Borel 函数。反过来，若从 Lebesgue 可测函数出发，能否恰当地选择零测集上的值，使新函数 Borel 可测？
 
 \begin{courseboard}
@@ -298,9 +335,9 @@
 \begin{proof}
 若逐一把水平集 $\{f>t\}$ 换成与之几乎处处相同的 Borel 集，还要保证这些集合随 $t$ 增大而缩小。用简单函数逼近可以避开这个困难。每一步只需处理有限个示性函数，整个构造只会产生可数多个例外集。
 
-\textbf{第一步：示性函数。}设 $f=\ind_A$，其中 $A\subseteq E$ 可测。由第\ref{ch:04}回正则性定理，存在 $F_\sigma$ 集 $B\subseteq A$ 使 $m(A\setminus B)=0$（也可取 $G_\delta$ 集 $G\supseteq A$ 使 $m(G\setminus A)=0$，再令 $B=G\cap E$，后一种取法用到 $E$ 本身是 Borel 集以保证 $B$ 为 Borel 集）。令 $\widetilde{f}=\ind_B$，则 $\widetilde{f}$ Borel 可测，且 $\{\widetilde{f}\neq f\}=A\symd B$ 为零测集。
+\textbf{第一步：示性函数。}设 $f=\ind_A$，其中 $A\subseteq E$ 可测。由第\ref{ch:04}回正则性定理，存在 $F_\sigma$ 集 $B\subseteq A$ 使 $m(A\setminus B)=0$；也可取 $G_\delta$ 集 $G\supseteq A$ 使 $m(G\setminus A)=0$，再令 $B=G\cap E$，后一种取法用到 $E$ 本身是 Borel 集以保证 $B$ 为 Borel 集。令 $\widetilde{f}=\ind_B$，则 $\widetilde{f}$ Borel 可测，且 $\{\widetilde{f}\neq f\}=A\symd B$ 为零测集。
 
-\textbf{第二步：简单函数。}设 $f=\sum_{i=1}^{q}c_i\ind_{A_i}$。对每个 $A_i\subseteq E$ 按第一步取 Borel 集 $B_i\subseteq E$ 使 $m(A_i\symd B_i)=0$，令 $\widetilde{f}=\sum_{i=1}^{q}c_i\ind_{B_i}$。则 $\widetilde{f}$ Borel 可测，且无论各 $B_i$ 是否重叠，只要 $x$ 不落入任何一个误差集 $A_i\symd B_i$，每项 $\ind_{B_i}(x)=\ind_{A_i}(x)$，故
+\textbf{第二步：简单函数。}把 $f$ 写成标准表示 $f=\sum_{i=1}^{q}c_i\ind_{A_i}$。由于 $f$ 可测，各等值集 $A_i$ 都可测。对每个 $A_i\subseteq E$ 按第一步取 Borel 集 $B_i\subseteq E$ 使 $m(A_i\symd B_i)=0$，令 $\widetilde{f}=\sum_{i=1}^{q}c_i\ind_{B_i}$。则 $\widetilde{f}$ Borel 可测，且无论各 $B_i$ 是否重叠，只要 $x$ 不落入任何一个误差集 $A_i\symd B_i$，每项 $\ind_{B_i}(x)=\ind_{A_i}(x)$，故
 \[
   \{\widetilde{f}\neq f\}\subseteq\bigcup_{i=1}^{q}(A_i\symd B_i),
 \]
@@ -329,21 +366,23 @@
 
 \begin{supplement}[用上极限直接选取代表元]
 若只要求得到某个 Borel 代表元，也可令 $\widetilde f=\limsup_k\psi_k$。这个广义实值函数处处有定义，且由定理~\ref{thm:countable-sup-lim} 知它 Borel 可测。由于 $\psi_k$ 在 $E\setminus D$ 上收敛到 $f$，已有 $\widetilde f=f\ \aeq$。若 $f$ 几乎处处有限，则 $\{|\widetilde f|=\infty\}$ 为 Borel 零测集，在其上统一改成零便得到实值的 Borel 代表元。两种构造都不能推出原来的 $f$ 本身 Borel 可测。
+
+若 $E$ 只知是 Lebesgue 可测集，先在 $\R^n\setminus E$ 上补零。对于阈值 $t\ge0$，上水平集保持不变。对于 $t<0$，上水平集添上了 $\R^n\setminus E$，因而仍可测。在 $\R^n$ 上选取 Borel 代表元再限制到 $E$，就得到关于相对 Borel 集族 $\mathcal B(E)$ 可测的代表元。
 \end{supplement}
 
 \section{Cauchy 加法方程的可测解为何是线性的}
 
-现在把水平集与第\ref{ch:05}回的 Steinhaus 定理联系起来。设 $f:\R\to\R$ 满足 \textbf{Cauchy 加法方程}
+直线 $f(x)=cx$ 满足 $f(x+y)=f(x)+f(y)$。反过来，满足这个等式的函数一定是直线吗？设 $f:\R\to\R$ 满足 \textbf{Cauchy 加法方程}
 \[
   f(x+y)=f(x)+f(y)\qquad(\forall x,y\in\R).
 \]
-只靠方程本身，很容易推出 $f(0)=0$、$f(-x)=-f(x)$，对整数 $k$ 有 $f(kx)=kf(x)$，进而对任意有理数 $r=p/q\in\Q$ 有
+先在方程中令 $x=y=0$，得到 $f(0)=2f(0)$，所以 $f(0)=0$。再取 $y=-x$，得到 $f(-x)=-f(x)$。把 $x$ 连加 $k$ 次，得到 $f(kx)=kf(x)$，由奇性知这对负整数也成立。于是对有理数 $r=p/q$（$p\in\Z$，$q\in\Z_+$）有
 \[
   q\,f\!\left(\frac{p}{q}x\right)=f(px)=p\,f(x) \implies f(rx)=r\,f(x),
 \]
 特别地 $f(r)=r\,f(1)$。这相当于说，加性函数自动是 $\Q$-线性的。
 
-有理数上的取值能否决定整个函数？第\ref{ch:05}回介绍的 Hamel 基给出了反例。在 $\R$ 作为 $\Q$ 上的向量空间的一组基 $H$ 上任意指定 $f(h)$，就能唯一地按 $\Q$-线性延拓到 $\R$。只要比值 $f(h)/h$ 不全相同，便得到一个不能写作 $cx$ 的加性函数。
+有理数上的取值能否决定整个函数？第\ref{ch:05}回介绍的 Hamel 基给出了反例。在 $\R$ 作为 $\Q$ 上的向量空间的一组基 $H$ 上任意指定 $f(h)$，就能唯一地按 $\Q$-线性延拓到 $\R$。具体地，把 $x$ 写成互异基向量 $h_i\in H$ 的有理线性组合 $x=\sum_{i=1}^s q_i h_i$，再令 $f(x)=\sum_{i=1}^s q_i f(h_i)$。基展开的唯一性保证定义没有歧义。两数相加时，每个基向量的系数分别相加，所以这样定义的 $f$ 满足加法方程。只要比值 $f(h)/h$ 不全相同，便得到一个不能写作 $cx$ 的加性函数。
 
 \begin{supplement}[非线性加性函数的图像为何在平面中稠密]
 选取斜率不同的两个图像向量 $u=(h_1,f(h_1))$、$v=(h_2,f(h_2))$。它们是 $\R^2$ 的一组实基，而 $\Q$-线性保证 $ru+sv$ 在 $r,s\in\Q$ 时仍是图像上的点。对平面中任意一点 $\alpha u+\beta v$，以有理数分别逼近 $\alpha,\beta$，便得到一列趋于该点的图像点。
@@ -360,24 +399,24 @@
 \begin{proof}
 对加性函数，增量 $f(x+t)-f(x)$ 等于 $f(t)$。因此只需证明 $t\to0$ 时 $f(t)\to0$。我们先在原点附近给 $|f|$ 找一个界，再利用加性把这个界缩小。
 
-\textbf{第一步，在正测度集上找到一致界。}因为 $f$ 处处有限，下列递增的可测集覆盖 $[0,1]$。
+\textbf{第一步：在正测度集上找到一致界。}因为 $f$ 处处有限，下列递增的可测集覆盖 $[0,1]$：
 \[
   A_j=\sets{x\in[0,1]: |f(x)|\le j},\qquad [0,1]=\bigcup_{j=1}^{\infty}A_j.
 \]
 由 $1\le\sum_jm(A_j)$ 可知，存在 $j_0$ 使得 $A=A_{j_0}$ 的测度为正，且 $|f|\le j_0$ 在 $A$ 上成立。这是唯一直接用到可测性的一步。若只知道 $f$ 限制在某个正测度可测集上可测，用该集替代 $[0,1]$，论证仍成立。
 
-\textbf{第二步，在原点附近得到一致界。}正测集 $A$ 未必包含任何区间，但由第\ref{ch:05}回的推论~\ref{cor:steinhaus}，差集 $A-A$ 必包含原点的一个开邻域 $(-\delta,\delta)$（$\delta>0$）。对任意 $|t|<\delta$，可写成 $t=y-z$（$y,z\in A$），再利用加性得
+\textbf{第二步：在原点附近得到一致界。}正测集 $A$ 未必包含任何区间，但由第\ref{ch:05}回的推论~\ref{cor:steinhaus}，差集 $A-A$ 必包含原点的一个开邻域 $(-\delta,\delta)$（$\delta>0$）。对任意 $|t|<\delta$，可写成 $t=y-z$（$y,z\in A$），再利用加性得
 \[
   |f(t)|=|f(y)-f(z)|\le |f(y)|+|f(z)|\le 2j_0=:M.
 \]
 
-\textbf{第三步，由局部有界推出处处连续。}固定任意 $x\in\R$。对任意正整数 $k$ 与满足 $|t|<\delta/k$ 的增量 $t$，有 $|kt|<\delta$，于是
+\textbf{第三步：由局部有界推出处处连续。}怎样把固定的上界 $M$ 变成任意小的上界？由加性，$f(kt)=kf(t)$。只要 $kt$ 仍在刚找到的邻域内，就能用 $M$ 控制 $k$ 倍的函数值。固定任意 $x\in\R$。对任意正整数 $k$ 与满足 $|t|<\delta/k$ 的增量 $t$，有 $|kt|<\delta$，于是
 \[
   |f(x+t)-f(x)|=|f(t)|=\frac{|f(kt)|}{k}\le\frac{M}{k}.
 \]
 任给 $\varepsilon>0$，先选 $k$ 使 $M/k<\varepsilon$，则当 $|t|<\delta/k$ 时恒有 $|f(x+t)-f(x)|<\varepsilon$。因此 $f$ 在每一点 $x$ 连续。
 
-\textbf{第四步，由有理数推广到实数。}对任意 $x\in\R$，取有理数列 $r_k\to x$。已知 $f(r_k)=r_k f(1)$，令 $k\to\infty$ 并由连续性即得 $f(x)=xf(1)$。
+\textbf{第四步：由有理数推广到实数。}对任意 $x\in\R$，取有理数列 $r_k\to x$。已知 $f(r_k)=r_k f(1)$，令 $k\to\infty$ 并由连续性即得 $f(x)=xf(1)$。
 \end{proof}
 
 由第二至第四步可见，只要加性函数在某个正测度可测集上有界，就必为线性函数。若在该集上只有上界，还能得到同样的结论吗？
@@ -390,10 +429,14 @@
 这就回到了第三步。若仅有下界，对 $-f$ 使用同一论证即可。因此非线性加性函数在每个正测度可测集上都既无上界又无下界，且限制在该集上也不可测。
 \end{supplement}
 
-简单函数逼近已经给出了处处收敛，有界时还给出一致收敛。下回将考察一般可测函数列，看看允许删去一个小测度集合后，这两种收敛之间还相隔多远。
+\textbf{为什么反复考察水平集？} 开头问过，只知道各个 $\{f>t\}$ 可测够不够。答案是肯定的，甚至只需检查有理数 $t$。例如开头的极限函数在原点取 $+\infty$，其余地方取 $|x|^{-1/2}$。若 $t>0$，它的上水平集就是 $(-1/t^2,1/t^2)$，若 $t\le0$，上水平集就是 $\R$。这些集合都可测，所以原点的无穷值不妨碍我们判断可测性。
+
+用两个水平集作差，就能找出函数值落在某一层的点，从而用简单函数逼近 $f$。在加法方程里，把满足 $|f|\le j$ 的点收集起来，找到一个正测度集，再取差集，就能把函数值的界从这个集合传到原点附近。
+
+用简单函数逼近时，固定一个有限值点 $x$，等到截断高度超过 $|f(x)|$，就能控制这个点上的误差。若 $f$ 有界，同一个截断高度就够了。对一般逐点收敛的函数列，每个点要等多久才能达到指定精度，可能相差很大。删去一个测度很小的集合后，能否让剩下的点从同一项起都达到要求？
 
 \begin{furtherreading}
-广义实值可测函数的运算与简单函数逼近见周民强《实变函数论》（第 3 版）第三章 §3.1（p.102–111）以及 Folland, \textit{Real Analysis} (2nd ed.), §2.1（Thm.~2.10）；周民强 §3.3 例 1（p.122）还给出了用 Lusin 定理处理 Cauchy 加法方程的思路。单调类定理可参见 Folland §2.5（Lemma~2.35）或 Lieb \& Loss, \textit{Analysis} (2nd ed.), §1.3（p.9）。
+广义实值可测函数的运算与简单函数逼近见周民强《实变函数论》（第 3 版）第三章 §3.1（印刷第 102--111 页）以及 Folland, \textit{Real Analysis} (2nd ed.), §2.1（Thm.~2.10）；周民强 §3.3 例 1（印刷第 122 页）还给出了用 Lusin 定理处理 Cauchy 加法方程的思路。单调类定理可参见 Folland §2.5（Lemma~2.35）或 Lieb \& Loss, \textit{Analysis} (2nd ed.), §1.3（印刷第 9 页）。
 \end{furtherreading}
 
 \CourseReviewHeading
@@ -402,13 +445,13 @@
 
 \ReviewSection{广义实值可测函数与封闭性}
 
-扩充实直线 $\RR=\R\cup\{-\infty,+\infty\}$ 保留两个端点。对可测集 $E$ 上的 $f:E\to\RR$，检验 $\{f>q\}$ 对一切 $q\in\Q$ 可测即足够。由 $\{f>t\}=\bigcup_{q\in\Q,\,q>t}\{f>q\}$ 得任意实数阈值的情形。再用 $\{f\ge t\}=\bigcap_k\{f>t-1/k\}$、$\{f>t\}=\bigcup_k\{f\ge t+1/k\}$ 及在 $E$ 内取补，即可互换四种不等式。
+判断 $f$ 是否可测，要把每个 Borel 集的原像都找出来吗？对定义在可测集 $E$ 上、取值在 $\RR=\R\cup\{-\infty,+\infty\}$ 中的函数 $f$，只需检查每个有理数 $q$ 对应的上水平集 $\{f>q\}$。为什么？若 $f(x)>t$，就在 $t$ 和 $f(x)$ 之间选一个有理数 $q$。因此 $\{f>t\}=\bigcup_{q\in\Q,\,q>t}\{f>q\}$，右边是可数并。再用 $\{f\ge t\}=\bigcap_k\{f>t-1/k\}$、$\{f>t\}=\bigcup_k\{f\ge t+1/k\}$ 及在 $E$ 内取补，即可互换四种不等式。
 
 半直线 $(t,+\infty]$ 生成 $\mathcal B(\RR)$，其在 $\RR$ 中的补集为 $[-\infty,t]$。特别地，$\{f=+\infty\}=\bigcap_{k\ge1}\{f>k\}$，$\{f=-\infty\}=\bigcap_{k\ge1}\{f<-k\}$。
 
 \textbf{运算与极限封闭性：}
 \begin{itemize}
-  \item 实值可测函数的数乘、平方、和、差、积、分母非零时的商、正负部与绝对值均可测。对 $t\ge0$，$\{f^2>t\}=\{f>\sqrt t\}\cup\{f<-\sqrt t\}$。乘积可用 $4fg=(f+g)^2-(f-g)^2$。
+  \item 对实值可测函数，数乘、平方、和、差、积、分母非零时的商、正负部 $f_\pm=\max(\pm f,0)$ 与绝对值均可测。对 $t\ge0$，$\{f^2>t\}=\{f>\sqrt t\}\cup\{f<-\sqrt t\}$。乘积可用 $4fg=(f+g)^2-(f-g)^2$。
   \item 差的可测性用到 $\Q$ 的稠密性和可数性，$\{f-g>t\}=\bigcup_{r\in\Q}(\{f>r\}\cap\{g<r-t\})$。对广义实值函数可直接比较，避免未定义的减法。
   \item $\ind_A$ 可测 $\iff$ $A$ 可测；单调函数必 Borel 可测。
   \item 可数点态确界与极限保持可测性：$\{\sup_k f_k>t\}=\bigcup_k\{f_k>t\}$，$\inf_k f_k=-\sup_k(-f_k)$，$\limsup_k f_k=\inf_j\sup_{k\ge j}f_k$，$\liminf_k f_k=\sup_j\inf_{k\ge j}f_k$。不可数上确界未必可测（取不可测集 $V$，则 $\sup_{a\in V}\ind_{\{a\}}=\ind_V$）。
@@ -421,17 +464,18 @@
 \[
   \varphi_k=\sum_{j=0}^{4^k-1}\frac{j}{2^k}\,\ind_{\{j/2^k\le f<(j+1)/2^k\}}+2^k\ind_{\{f\ge 2^k\}},
 \]
-则 $\varphi_k$ 非负、简单、可测，且处处 $0\le\varphi_k\uparrow f$。若 $f\le M<\infty$，在 $2^k>M$ 时误差处处不超过 $2^{-k}$，故一致收敛。对一般可测函数 $f:E\to\RR$，将上述构造分别用于 $f_+,f_-$，令 $\varphi_k=\varphi_k^+-\varphi_k^-$。因两项均有限且每点至多一项非零，故 $\varphi_k\to f$ 且 $|\varphi_k|\uparrow|f|$。
+每次细分保留旧分点且提高截断上限，故近似值不减。每个有限值最终都落在宽 $2^{-k}$ 的层内，无穷值点上的近似值为 $2^k$，故处处 $0\le\varphi_k\uparrow f$。若 $f\le M<\infty$，在 $2^k>M$ 时误差处处不超过 $2^{-k}$，故一致收敛。对一般可测函数 $f:E\to\RR$，将上述构造分别用于 $f_+,f_-$，令 $\varphi_k=\varphi_k^+-\varphi_k^-$。因两项均有限且每点至多一项非零，故 $\varphi_k\to f$ 且 $|\varphi_k|\uparrow|f|$。
 \end{courserecap}
 
 \textbf{单调类定理。}集合代数含空集，且对补集和有限并封闭。单调类对可数递增并和可数递减交封闭。若 $\mathcal A$ 是集合代数，则包含它的最小单调类 $\mathcal C$ 等于 $\sigma(\mathcal A)$。由最小性已有 $\mathcal C\subseteq\sigma(\mathcal A)$，反向包含分三步证明。
 \begin{enumerate}
   \item \textbf{补集：}$\mathcal{M}=\{E\in\mathcal{C}:E^c\in\mathcal{C}\}$ 是含 $\mathcal{A}$ 的单调类 $\implies \mathcal{M}=\mathcal{C}$。
-  \item \textbf{有限并：}固定 $E$，令 $\mathcal{M}_E=\{F\in\mathcal{C}:F\cup E\in\mathcal{C}\}$ 为单调类。先对 $E\in\mathcal{A}$ 证 $\mathcal{M}_E=\mathcal{C}$，再由对称性对任意 $E\in\mathcal{C}$ 证 $\mathcal{M}_E=\mathcal{C}$。
+  \item \textbf{有限并。}固定 $E\in\mathcal C$，令 $\mathcal{M}_E=\{F\in\mathcal{C}:F\cup E\in\mathcal{C}\}$。它是单调类。先取 $E\in\mathcal A$，由集合代数对有限并封闭知 $\mathcal A\subseteq\mathcal M_E$，故 $\mathcal M_E=\mathcal C$。这说明只要两集合中有一个属于 $\mathcal A$，它们的并就在 $\mathcal C$ 中。所以即使固定任意 $E\in\mathcal C$，仍有 $\mathcal A\subseteq\mathcal M_E$，再用一次最小性即可。
   \item \textbf{可数并：}有限部分并 $S_k=\bigcup_{j=1}^{k}E_j\in\mathcal{C}$ 且递增至 $\bigcup_{j=1}^{\infty}E_j\in\mathcal{C}$。
 \end{enumerate}
 
-\textbf{有限测度的唯一性。}若两个有限测度在生成代数上相等，则由从下、从上连续性，它们取值相等的集合构成单调类。因此两个测度在整个生成的 $\sigma$-代数上相等。有限性用在递减交这一步。
+\Needspace{5\baselineskip}
+\textbf{有限测度的唯一性。}若有限测度 $\mu,\nu$ 在生成代数上相等，则由从下、从上连续性，它们取值相等的集合构成单调类。因此两个测度在整个生成的 $\sigma$-代数上相等。有限性用在递减交这一步。若总测度无穷，但有生成代数中的 $A_j\uparrow X$ 且 $\mu(A_j)=\nu(A_j)<\infty$，先比较 $B\mapsto\mu(B\cap A_j)$ 与 $B\mapsto\nu(B\cap A_j)$，再令 $j\to\infty$ 即可。
 
 \ReviewSection{几乎处处相等、Borel 代表元与 Cauchy 方程}
 
@@ -441,7 +485,7 @@
 \begin{enumerate}
   \item 示性函数 $\ind_A$：取 $F_\sigma$ 集 $B\subseteq A$（或 $G_\delta$ 集与 $E$ 交）使 $m(A\symd B)=0$，取 $\ind_B$。
   \item 简单函数：逐项替换，误差落在有限并 $\bigcup(A_i\symd B_i)$ 内。
-  \item 一般函数：取简单列 $\varphi_k\to f$ 处处成立，逐项取 Borel 简单函数 $\psi_k=\varphi_k\ \aeq$，用零测的 $G_\delta$ 集 $N\supseteq\bigcup_k\{\psi_k\neq\varphi_k\}$ 包含所有例外集，令 $v_k=\psi_k\ind_{E\setminus N}$。因 $v_k$ 均 Borel 可测且在 $E$ 上处处收敛，其处处极限 $\widetilde{f}=\lim_k v_k$ 必 Borel 可测且 $\widetilde{f}=f\ \aeq$。
+  \item 一般函数用简单函数逐点逼近，记作 $\varphi_k\to f$。每项换成几乎处处相等的 Borel 简单函数 $\psi_k$。取一个零测的 $G_\delta$ 集 $N$，使它包含所有 $\{\psi_k\neq\varphi_k\}$。令 $v_k=\psi_k\ind_{E\setminus N}$。在 $N$ 外，$v_k$ 与 $\varphi_k$ 逐项相等。在 $E\cap N$ 上，$v_k$ 恒为零。因此处处极限 $\widetilde f=\lim_k v_k$ 存在，且 Borel 可测，与 $f$ 几乎处处相等。
 \end{enumerate}
 
 \Needspace{10\baselineskip}

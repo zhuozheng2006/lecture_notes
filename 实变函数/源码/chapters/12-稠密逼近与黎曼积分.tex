@@ -1,20 +1,24 @@
-\chapter{借连续逼近证平移连续\quad 察局部振幅判黎曼可积}\label{ch:13}\label{ch:14}
+\chapter{借连续逼近证平移连续\quad 察局部振幅判黎曼可积}\label{ch:12}
 
 \ifreviewonly\else
 
 \begin{coursemotivation}
-上回用完备性说明，若一列可积函数在 $L^1$ 中彼此越来越近，便有一个可积函数作它们的极限。现在把问题倒过来。给定一个可积函数，能否找出一列容易计算、又在 $L^1$ 中趋近它的函数？
-\end{coursemotivation}
+上回用 $\int|f-g|$ 衡量两个函数相差多少。现在给定 $f$，想找一个容易处理的连续函数 $g$，让这个积分尽量小。先试试有跳跃的 $f=\ind_{(0,1)}$。
 
-第\ref{ch:09}回的 Lusin 定理告诉我们，去掉一个任意小测度的例外集后，函数在余下的集合上连续。这里的连续性只比较余下各点之间的取值，原函数仍可能处处不连续。但若函数在这个小集上取值很大，积分误差仍可能很大。为此，我们先限制函数的取值，再简化取值所在的集合，最后才要求逼近函数连续。这样得到的稠密性，将用来研究平移、变分法中的测试函数以及高频振荡积分。回到一维，把阶梯函数放在原函数的上下两侧，还可以看清 Darboux 上下积分究竟相差多少。
+在 $0$ 和 $1$ 附近各取一小段，把图像跳起来或落下去的地方改用斜线连起来，别处保持不动。新函数连续了。虽然跳跃附近的误差仍然很大，但误差不超过 $1$，所以误差的积分至多是这两小段的总长。
+
+一般可积函数可能处处不连续，也可能没有上界。这时只把出错的地方限制在一个小集合里还不够。我们先处理函数值过大的部分，再把函数分成有限层，最后对每一层做类似的连续逼近。
+\end{coursemotivation}
 
 \section{在 \texorpdfstring{$L^1$}{L¹} 中依次用简单函数、阶梯函数与紧支连续函数逼近}
 
-对连续函数 $g:\R^n\to\R$，定义其\textbf{支集（support）}为非零点集的闭包：
+开头用斜线连接跳跃处得到的函数还有一个好处。离原点足够远时，它恒为零，所以只要在一个有界区域内研究它。为了说清这个区域，给定函数 $g:\R^n\to\R$，把它的非零点集的闭包称为它的\textbf{支集（support）}，记作
 \[
   \supp g:=\overline{\sets{x\in\R^n: g(x)\neq 0}}.
 \]
-把支集为紧集（在 $\R^n$ 中即有界闭集）的全体连续函数记作 $C_c(\R^n)$。每个 $g\in C_c(\R^n)$ 都有界、一致连续，且在某个大球外恒为零。后面估计平移误差时，这三条性质将分别发挥作用。
+支集是闭集，所以在 $\R^n$ 中，只要它有界，就是紧集。支集为紧集的连续函数叫作\textbf{紧支连续函数}，全体这样的函数记作 $C_c(\R^n)$。每个 $g\in C_c(\R^n)$ 都在某个大球外恒为零。把球的半径再增大 $1$，在这个较大的闭球上，$g$ 有界且一致连续。相距不足 $1$ 的两点若有一点在大闭球外，两点处的函数值就都是零，所以 $g$ 在整个空间上也有界且一致连续。
+
+这里说一类函数在 $L^1(E)$ 中\textbf{稠密}，意思是给定 $f\in L^1(E)$，无论要求的误差多小，都能从这一类中选出一个函数，在 $L^1$ 距离下逼近 $f$。如果选的是定义在整个空间上的函数，只在 $E$ 上计算误差。
 
 \begin{courseboard}
 \begin{theorem}[\texorpdfstring{$L^1(E)$ 中的三级稠密逼近}{L¹(E) 中的三级稠密逼近}]\label{thm:cc-dense}
@@ -28,23 +32,22 @@
 \end{courseboard}
 
 \begin{proof}
-把总误差 $\varepsilon$ 分成三份。第一步只需控制函数值，第二步只需控制集合的对称差，第三步把测度误差换成积分误差。
+先把 $f$ 的取值减少到有限个。这样做了以后，取同一个值的那些点仍可能散布在形状很复杂的集合上。第二步用有限个方体来近似这些集合，第三步再把所得的阶梯函数改成连续函数。每次改动都使 $L^1$ 误差小于 $\varepsilon/3$，最后的误差就小于 $\varepsilon$。
 
 \textbf{第一级：简单函数逼近。}
-由第\ref{ch:07}回定理~\ref{thm:simple-approx} 后的注记，取简单可测函数列 $\{\varphi_k\}$ 使 $\varphi_k\to f$ 几乎处处成立且 $|\varphi_k|\le|f|$。于是每个 $\varphi_k\in L^1(E)$，且 $|\varphi_k-f|\le 2|f|\in L^1(E)$。由控制收敛定理（定理~\ref{thm:dct}），$\|\varphi_k-f\|_{L^1(E)}\to 0$，取充分大的 $k$ 即可得到满足 $\|f-\varphi\|_1<\varepsilon/3$ 的可积简单函数 $\varphi$。
+按第\ref{ch:07}回定理~\ref{thm:simple-approx} 后的做法，分别从下方用非负简单函数 $\varphi_k^+,\varphi_k^-$ 逼近 $f_+,f_-$，再令 $\varphi_k=\varphi_k^+-\varphi_k^-$。每个点的正部和负部至多有一个非零，所以 $\varphi_k$ 的值总在 $0$ 和 $f$ 之间，且 $|\varphi_k|\le|f|$。这样每个 $\varphi_k$ 都可积。由于 $|\varphi_k-f|\to0$ 几乎处处成立且 $|\varphi_k-f|\le|f|$，控制收敛定理（定理~\ref{thm:dct}）给出 $\|\varphi_k-f\|_{L^1(E)}\to 0$。取其中一项 $\varphi$ 使 $\|f-\varphi\|_1<\varepsilon/3$。
 
-\begingroup\raggedright
 \textbf{第二级：方体阶梯函数逼近。}
-将第一级选出的可积简单函数写成标准表示 $\varphi=\sum_{j=1}^{s}c_j\ind_{A_j}$，其中 $A_j\subseteq E$ 两两不交可测，并\textbf{删去 $c_j=0$ 的项}。若所有系数均为零，就取 $\psi=g=0$。否则，对每个保留下来的非零系数 $c_j\neq 0$，由可积性立刻保证底集测度有限：
-\par\endgroup
+把 $\varphi$ 写成标准形式 $\varphi=\sum_{j=1}^{s}c_j\ind_{A_j}$，其中 $A_j\subseteq E$ 可测且两两不交。先\textbf{删去 $c_j=0$ 的项}，因为零值层可能有无穷测度。若删去后没有剩下的项，取 $\psi=g=0$ 即可。对每个保留下来的 $c_j$，有
 \[
-  m(A_j)\le\frac{1}{|c_j|}\int_{A_j}|c_j|\,dm\le\frac{\|\varphi\|_1}{|c_j|}<\infty.
+ |c_j|\,m(A_j)=\int_{A_j}|\varphi|\,dm\le\|\varphi\|_1<\infty,
+ \qquad\text{故}\quad m(A_j)<\infty.
 \]
-于是可以对每个 $A_j$ 调用第\ref{ch:04}回的有限方体逼近定理（Littlewood 第一原则，定理~\ref{thm:finite-boxes}）：取有限个有界方体之并 $B_j\subseteq\R^n$，使
+把 $A_j$ 换成 $B_j$ 时，只有恰好属于其中一个集合的点会受影响。在这些点上，第 $j$ 项改变量的绝对值是 $|c_j|$，所以这一步的误差取决于对称差 $A_j\symd B_j$ 的测度。现在 $m(A_j)<\infty$，可用第\ref{ch:04}回的有限方体逼近定理（Littlewood 第一原则，定理~\ref{thm:finite-boxes}），取有限个有界方体之并 $B_j\subseteq\R^n$，使
 \[
   m(A_j\symd B_j)<\frac{\varepsilon}{3\sum_{i=1}^{s}|c_i|}.
 \]
-令 $B'_j:=B_j\cap E$，定义 $\psi:=\sum_{j=1}^{s}c_j\ind_{B'_j}$（它正是全空间方体阶梯函数在 $E$ 上的限制；若需要写成互不相交小块的和，沿各个面把所有方体细分成矩体，边界零测，可另行归属）。注意到 $|\ind_{A_j}-\ind_{B'_j}|=\ind_{A_j\symd B'_j}$ 且 $A_j\symd B'_j=E\cap(A_j\symd B_j)\subseteq A_j\symd B_j$，因此
+令 $B'_j=B_j\cap E$，取 $\psi=\sum_{j=1}^{s}c_j\ind_{B'_j}$。这是全空间上方体阶梯函数在 $E$ 上的限制。各 $B_j$ 可以重叠。若要写成不交小块上的和，沿各方体的面细分成矩体即可，零测的边界可另行归属。估计误差时甚至无须细分，因为 $A_j\subseteq E$ 保证 $A_j\symd B'_j=E\cap(A_j\symd B_j)$，所以
 \[
   \|\psi-\varphi\|_{L^1(E)}
   \le\sum_{j=1}^{s}|c_j|\int_E|\ind_{A_j}-\ind_{B'_j}|\,dm
@@ -55,13 +58,13 @@
 \textbf{第三级：紧支连续函数逼近。}
 将 $\psi$ 延到全空间，令 $\psi=\sum_{j=1}^s c_j\ind_{B_j}$。它有界，并在某个大球外为零。记 $M=\sup_{\R^n}|\psi|$。若 $M=0$ 就取 $g=0$。若 $M>0$，只要能让 $g$ 也以 $M$ 为界，并且只在小测度集上与 $\psi$ 不同，积分误差就不超过这个集合的测度乘 $2M$。这解释了为什么到这一步才用 Lusin 定理。
 
-取一个足够大的开球 $B\subseteq\R^n$ 包含 $\psi$ 的支集（即在 $B^c$ 上 $\psi\equiv 0$）。在 $B$ 上对 $\psi$ 应用 Lusin 定理（定理~\ref{thm:lusin}）与紧内逼近，选出紧集 $K\subseteq B$ 使得
+取一个足够大的开球 $B$ 包含 $\psi$ 的支集，于是 $\psi$ 在 $B^c$ 上恒为零。希望误差积分小于 $\varepsilon/3$，而每个点最多相差 $2M$，所以只需把改动限制在测度小于 $\varepsilon/(6M)$ 的集合内。在 $B$ 上应用 Lusin 定理（定理~\ref{thm:lusin}），得到闭集 $K\subseteq B$。因 $B$ 有界，$K$ 还是紧集，并且
 \[
   m(B\setminus K)<\frac{\varepsilon}{6M}\qquad\text{且}\qquad\psi|_K\text{ 连续}.
 \]
-现在构造闭集 $F:=K\cup B^c$。因为紧集 $K$ 与闭集 $B^c$ 互不相交，二者之间有正距离，故在 $F$ 上分段定义函数 $\widetilde{\psi}$：在 $K$ 上等于 $\psi$，在 $B^c$ 上等于 $0$，则 $\widetilde{\psi}$ 在闭集 $F$ 上连续，且 $|\widetilde{\psi}|\le M$。应用第\ref{ch:03}回\textbf{保界版 Tietze 延拓定理}（定理~\ref{thm:tietze}），将 $\widetilde{\psi}$ 延拓为整个 $\R^n$ 上的连续函数 $g:\R^n\to[-M,M]$。
+如果只把 $\psi|_K$ 延拓到全空间，球外的函数值就没有限制，无法保证支集有界。为此在延拓前先规定球外的值。令 $F=K\cup B^c$，在 $K$ 上保留 $\psi$ 的值，在 $B^c$ 上取 $0$。这两部分都是闭集且互不相交，拼成的函数 $\widetilde\psi$ 在 $F$ 上连续，并且 $|\widetilde\psi|\le M$。用第\ref{ch:03}回的 Tietze 延拓定理（定理~\ref{thm:tietze}），把它延拓成整个 $\R^n$ 上的连续函数 $g$，并保持 $|g|\le M$。
 
-检验 $g$ 的全部性质：首先，$g$ 在 $B^c$ 上恒为 $0$，故 $\supp g\subseteq\overline{B}$ 是紧集，即 $g\in C_c(\R^n)$；其次，在 $K\cup B^c$ 上 $g=\psi$，故 $\{x\in\R^n: g(x)\neq\psi(x)\}\subseteq B\setminus K$，且处处有 $|g-\psi|\le|g|+|\psi|\le 2M$。于是
+这样，$g$ 在球外恒为零，故 $\supp g\subseteq\overline B$，即 $g\in C_c(\R^n)$。它只可能在 $B\setminus K$ 上与 $\psi$ 不同，且处处有 $|g-\psi|\le 2M$，所以
 \[
   \|g|_E-\psi\|_{L^1(E)}\le\int_{\R^n}|g-\psi|\,dm
   =\int_{\{g\neq\psi\}}|g-\psi|\,dm
@@ -74,7 +77,9 @@
 \section{可积函数的平移连续性与变分法基本引理}
 
 \begin{coursemotivation}
-示性函数 $\ind_{\Q^n}$ 处处不连续，却与每一个平移后的函数几乎处处相等。可见逐点连续性与积分意义的平移连续性有很大区别。对一般 $f$，我们希望控制平移前后两幅图像的总误差。第十五回将用这条结论解释小球平均为何在 $L^1$ 中趋于原函数。
+把 $f$ 的图像平移一小段，平移前后的总误差会不会也很小？即使 $f$ 处处不连续，仍有这种可能。例如 $\ind_{\Q^n}$ 只有在可数个点上非零，平移后也是如此，所以无论平移多少，误差积分都是零。
+
+对一般可积函数 $f$，可以先把它换成刚才构造的紧支连续函数 $g$。对 $g$ 来说，平移距离小能保证每一点的误差都小，还能把计算积分的范围限制在同一个大球内。
 \end{coursemotivation}
 
 \begin{courseboard}
@@ -101,7 +106,9 @@
 \]
 
 \textbf{第二步：对一般 $f\in L^1(\R^n)$ 传递。}
-任给 $\varepsilon>0$。先由定理~\ref{thm:cc-dense} 选定一个紧支连续函数 $g\in C_c(\R^n)$ 使 $\|f-g\|_1<\varepsilon/3$。这里先选 $g$，才能固定它的支集及其闭 $1$-邻域 $K_1$。利用 Lebesgue 测度的平移不变性，$\int_{\R^n}|f(x+h)-g(x+h)|\,dx=\|f-g\|_1$，因此由三角不等式：
+任给 $\varepsilon>0$。先由定理~\ref{thm:cc-dense} 选定一个 $g\in C_c(\R^n)$ 使 $\|f-g\|_1<\varepsilon/3$。接下来既要把 $f(x)$ 换成 $g(x)$，也要把 $f(x+h)$ 换成 $g(x+h)$。两次替换的误差积分为什么相同？
+
+若 $u=\ind_A$，则 $u(x+h)=\ind_{A-h}(x)$。由平移不变性，$m(A-h)=m(A)$。逐层相加就知平移不改变非负简单函数的积分。对一般的非负可测函数 $u$，把简单函数逼近列也一起平移，再用单调收敛定理，便得到 $\int u(x+h)\,dx=\int u(x)\,dx$。取 $u=|f-g|$，由三角不等式得
 \begin{align*}
   \int_{\R^n}|f(x+h)-f(x)|\,dx
   &\le\int_{\R^n}|f(x+h)-g(x+h)|\,dx
@@ -114,31 +121,41 @@
 
 \subsection{乘积积分的传递与变分法基本引理}
 
-两个几乎处处相等的函数在同一点可以有不同的值，然而对任意 $g\in C_c(\R^n)$，积分 $\int_E fg\,dm$ 与 $f\in L^1(E)$ 的代表元无关。反过来，知道所有这类积分，能把 $f$ 确定到几乎处处相等吗？若想借稠密性把测试函数换成别的函数，先得弄清楚在乘上 $f$ 之后还能不能把极限移入积分。
+固定 $g\in C_c(\R^n)$，只在零测集上改变 $f\in L^1(E)$ 的取值，$\int_E fg\,dm$ 不会改变。反过来，如果允许我们任意选择这样的 $g$，知道每次算出的积分，能把 $f$ 确定到几乎处处相等吗？这里用来检验 $f$ 的函数 $g$ 称为测试函数。
+
+我们想用一列测试函数 $g_k$ 去逼近一个便于计算的函数 $g$。这样做能否奏效，取决于 $\int_E fg_k$ 能否趋于 $\int_E fg$。即使 $\int_E|g_k-g|$ 很小，乘上一个无界的 $f$ 也可能把误差放大。先看哪些条件能保证误差仍然很小。
 
 \begin{proposition}[固定因子下的乘积积分传递]\label{prop:prod-int}
 设 $(E,\mathcal{A},m)$ 为任意测度空间，$f,g_k,g\in L^1(E)$。在以下三种情形之一成立时，从某一项起乘积可积，且 $\displaystyle\lim_{k\to\infty}\int_E f g_k\,dm=\int_E f g\,dm$：
 \begin{enumerate}
   \item \textbf{$f$ 有界，且 $g_k\xrightarrow{L^1}g$：}若 $|f|\le M$，则乘积均可积且 $\bigl|\int_E f g_k-\int_E f g\bigr|\le M\|g_k-g\|_1\to 0$。
-  \item \textbf{$g_k\rightrightarrows g$（一致收敛），且 $fg\in L^1(E)$（例如 $g$ 有界时自动满足）：}因 $\int_E|f(g_k-g)|\le\|g_k-g\|_\infty\|f\|_1\to 0$，充分大的 $k$ 有 $f g_k=fg+f(g_k-g)\in L^1(E)$，立得极限。
+  \item \textbf{$g_k\rightrightarrows g$（一致收敛），且 $fg\in L^1(E)$。}例如 $g$ 有界时，后一个条件自动满足。记 $a_k=\sup_{x\in E}|g_k(x)-g(x)|$。当 $k$ 足够大时，$a_k$ 有限，且 $\int_E|f(g_k-g)|\le a_k\|f\|_1\to0$。故从某一项起 $fg_k=fg+f(g_k-g)$ 可积，积分趋于 $\int_E fg$。
   \item \textbf{$\{g_k\}$ 一致有界（$|g_k|\le M$），且 $g_k\xrightarrow{L^1}g$（允许 $f$ 无界）：}乘积均可积且积分收敛。
 \end{enumerate}
 \end{proposition}
 
 \begin{proof}
-前两项直接由上述估计得到。第二项中不能略去 $fg\in L^1(E)$：反例是在 $(0,1)$ 上取 $f=g_k=g=x^{-1/2}$，三者各自可积且一致相等，但 $fg=x^{-1}$ 不可积，无法拆成两个有限积分之差。
+前两项已由所列估计得到。第二项中不能略去 $fg\in L^1(E)$。例如在 $(0,1)$ 上取 $f=g_k=g=x^{-1/2}$，则 $g_k$ 恒等于 $g$，当然一致收敛，但 $fg=x^{-1}$ 不可积。
 
-重点证明情形 3：由 $g_k\xrightarrow{L^1}g$ 及引理~\ref{lem:l1-to-meas}、Riesz 子列定理，存在子列 $g_{k_i}\to g\ \aeq$，从而 $|g|\le M\ \aeq$，故 $fg,fg_k\in L^1(E)$。现在 $f$ 可能无界，但任给 $\varepsilon>0$，考察 $f$ 的高度截断 $f_N:=f\ind_{\{|f|\le N\}}$（$N\in\Z_+$）：显然 $|f_N|\le N$、$|f-f_N|\le|f|\in L^1(E)$ 且 $f_N\to f$ 几乎处处成立，由控制收敛定理知 $\|f-f_N\|_{L^1(E)}\to 0$。故可取定足够大的 $N$（记 $f_\varepsilon:=f_N$，其上界为 $\widetilde{M}:=N$）使 $\|f-f_\varepsilon\|_{L^1(E)}<\varepsilon/(1+2M)$（此截断法无需欧氏拓扑，对任意抽象测度空间普遍成立）。加减中间项 $f_\varepsilon$：
-\begin{align*}
-  \left|\int_E f g_k\,dm-\int_E f g\,dm\right|
-  &\le\int_E|f-f_\varepsilon|\,|g_k|\,dm
-    +\int_E|f_\varepsilon|\,|g_k-g|\,dm
-    +\int_E|f_\varepsilon-f|\,|g|\,dm\\
-  &\le 2M\|f-f_\varepsilon\|_{L^1(E)}+\widetilde{M}\|g_k-g\|_{L^1(E)}
-  <\varepsilon+\widetilde{M}\|g_k-g\|_{L^1(E)}.
-\end{align*}
-固定 $\varepsilon$ 后，截断高度 $\widetilde M$ 已经确定。令 $k\to\infty$，得 $\limsup_{k\to\infty}\bigl|\int_E f g_k-\int_E f g\bigr|\le \varepsilon$；再令 $\varepsilon\downarrow 0$ 即证。
+第三项中，由 $g_k\xrightarrow{L^1}g$ 及 Riesz 子列定理，存在子列 $g_{k_i}\to g\ \aeq$，故 $|g|\le M\ \aeq$。这就保证了 $fg,fg_k$ 都可积。要估计 $f(g_k-g)$，在 $|f|$ 不大处用 $g_k\to g$ 的 $L^1$ 收敛，在 $|f|$ 大处则用 $|g_k-g|\le 2M$。令 $f_N=f\ind_{\{|f|\le N\}}$，有
+\[
+ \begin{aligned}
+ \left|\int_E f(g_k-g)\,dm\right|
+ &\le\int_E |f_N|\,|g_k-g|\,dm
+       +\int_E|f-f_N|\,|g_k-g|\,dm\\
+ &\le N\|g_k-g\|_1+2M\|f-f_N\|_1.
+ \end{aligned}
+\]
+两项的要求正好相反。$N$ 越大，第二项越小，第一项的系数却越大。先给定 $\varepsilon>0$。由 $|f-f_N|=|f|\ind_{\{|f|>N\}}\to0$ 几乎处处成立，且由 $|f|$ 控制，可取 $N$ 使第二项小于 $\varepsilon/2$。固定这个 $N$ 后，再让 $k$ 足够大，使第一项小于 $\varepsilon/2$。这里只按函数值截断，论证适用于任意测度空间。
 \end{proof}
+
+\begin{supplement}[乘积都可积，为什么还要控制 $g_k$ 的高度？]
+仍在 $(0,1)$ 上取 $f(x)=x^{-1/2}$，这次令 $g_k=\sqrt{k}\,\ind_{(0,1/k)}$。虽然 $\|g_k\|_1=1/\sqrt{k}\to0$，而且每一个 $fg_k$ 都可积，却有
+\[
+ \int_0^1 f g_k\,dx=\sqrt{k}\int_0^{1/k}x^{-1/2}\,dx=2.
+\]
+$g_k$ 的峰越来越高，恰好落在 $f$ 无界的原点附近。仅有各项分别有界，截断误差就未必能对所有 $k$ 一起控制。
+\end{supplement}
 
 现在可以回答前面关于唯一性的问题。命题~\ref{prop:prod-int} 的第三项允许我们用一致有界的测试函数去逼近一个同号的截断。
 
@@ -151,7 +168,7 @@
 \end{corollary}
 
 \begin{proof}
-先考虑实值函数。若能取 $g=f$，就有 $\int_E f^2=0$。困难在于 $f$ 未必连续或有紧支集，$f^2$ 也未必可积。要从积分为零推出 $f=0$，其实只需乘积非负，且恰在 $f=0$ 时才为零。于是把 $f$ 截到 $[-1,1]$，保留它的符号，令
+先考虑实值函数。若能取 $g=f$，就有 $\int_E f^2=0$。困难在于 $f$ 未必连续或有紧支集，$f^2$ 也未必可积。我们只需找一个有界可积函数，使乘积非负且恰在 $f=0$ 时才为零。直接用 $\operatorname{sgn}f$ 虽能得到 $|f|$，但当 $\{f\ne0\}$ 的测度无穷时，符号函数自身不可积，无法直接套用上面的稠密性。于是只把超出 $[-1,1]$ 的值截回端点，令
 \[
   f_1(x):=
   \begin{cases}
@@ -163,7 +180,7 @@
 \[
   g_k(x):=\max\bigl(-1,\min(\widetilde{g}_k(x),1)\bigr).
 \]
-截断映射 $\tau(t)=\max(-1,\min(t,1))$ 连续、满足 $\tau(0)=0$（故 $\operatorname{supp}g_k\subseteq\operatorname{supp}\widetilde{g}_k$ 仍紧，从而 $g_k\in C_c(\R^n)$ 且 $|g_k|\le 1$），并且对任意 $u,v\in\R$ 有 $|\tau(u)-\tau(v)|\le|u-v|$。因 $|f_1(x)|\le 1$ 蕴含 $\tau(f_1(x))=f_1(x)$，立得 $|g_k-f_1|=|\tau(\widetilde{g}_k)-\tau(f_1)|\le|\widetilde{g}_k-f_1|$，故依然有 $g_k\xrightarrow{L^1(E)}f_1$。应用命题~\ref{prop:prod-int} 的第 3 条：
+截断映射 $\tau(t)=\max(-1,\min(t,1))$ 连续且满足 $\tau(0)=0$，故 $g_k$ 连续，其支集包含在 $\widetilde{g}_k$ 的紧支集内，且 $|g_k|\le1$。截断也不会增大逼近误差。固定 $x$，目标值 $f_1(x)$ 已在 $[-1,1]$ 内。若 $\widetilde{g}_k(x)>1$，就把它移到离目标更近的 $1$，小于 $-1$ 时同理。区间内的值则保持不动。这正是 $|\tau(u)-\tau(v)|\le|u-v|$ 在 $v=f_1(x)$ 时的情形。于是 $|g_k-f_1|\le|\widetilde{g}_k-f_1|$，仍有 $g_k\xrightarrow{L^1(E)}f_1$。每个 $g_k$ 都是题设允许的测试函数。再用命题~\ref{prop:prod-int} 第 3 条传递积分，得到
 \[
   0=\lim_{k\to\infty}\int_E f g_k\,dx
   =\int_E f f_1\,dx
@@ -173,12 +190,14 @@
 \end{proof}
 
 \begin{remark}
-局部可积时仍有唯一性。设 $f$ 在每个闭球上可积，且对所有 $g\in C_c(\R^n)$ 均有 $\int fg=0$。对每个正整数 $R$，令 $\eta_R(x)=\max(0,\min(1,R+1-|x|))$。则 $f\eta_R\in L^1$，而 $\eta_Rg$ 仍是紧支连续函数，所以 $\int(f\eta_R)g=0$。由推论，$f\eta_R=0$ 几乎处处。在 $\overline{B_R(0)}$ 上 $\eta_R=1$，对 $R$ 取可数并即得 $f=0$ 几乎处处。把这个结论用于两函数之差，就说明所有测试积分相等的两个局部可积函数几乎处处相等。
+设 $f$ 在 $E$ 与每个闭球的交集上都可积，且对一切 $g\in C_c(\R^n)$ 均有 $\int_E fg=0$。对每个正整数 $R$，令 $\eta_R(x)=\max(0,\min(1,R+1-|x|))$。则 $f\eta_R\in L^1(E)$，而 $\eta_Rg$ 仍是紧支连续函数，所以 $\int_E(f\eta_R)g=0$。由推论，$f\eta_R=0$ 几乎处处。因 $\eta_R$ 在 $\overline{B(0,R)}$ 上恒为 $1$，只要把各个 $R$ 对应的例外集取可数并，就得到 $f=0$ 几乎处处。用于两函数之差，可知所有测试积分相同的两个局部可积函数几乎处处相等。
 \end{remark}
 
 \section{Riemann--Lebesgue 型定理与 Fejér 周期平均公式}
 
-第\ref{ch:01}回的第六问涉及 Fourier 系数。以 $\int f(x)\sin(kx)\,dx$ 为例，$\sin(kx)$ 本身一般没有逐点极限，直接套用控制收敛定理行不通。但若 $f$ 在某个区间上是常数，正负半周期的积分就会抵消，只剩两端不完整的周期。若把正弦换成平均值为 $M$ 的周期函数，抵消后留下的正是常数项 $M$ 的贡献。下面先抽出这个推理真正用到的区间条件，再用稠密性处理变化的权重。
+第\ref{ch:01}回问到 Fourier 系数。以 $\int f(x)\sin(kx)\,dx$ 为例，$k$ 越大，正弦函数振荡得越快。虽然 $\sin(kx)$ 一般没有逐点极限，无法直接用控制收敛定理，但在一个固定区间上，每个完整周期的积分都是零。两端剩下的部分各不到一个周期，长度随 $k$ 增大而趋于零。
+
+因此，若 $f$ 在每个小区间上都是常数，我们只需分别算出这些区间上正弦函数的积分，再乘上相应的常数。对于一般的 $f$，就先用阶梯函数逼近它。若把正弦换成平均值为 $M$ 的周期函数，减去 $M$ 后的部分仍在每个完整周期上积分为零。下面把这几种情形共同用到的条件写出来。
 
 \begin{courseboard}
 \begin{theorem}[Riemann--Lebesgue 型定理]\label{thm:riemann-lebesgue}
@@ -194,14 +213,14 @@
 \end{courseboard}
 
 \begin{proof}
-遵循「区间 $\to$ 阶梯函数 $\to$ 一般 $L^1$ 函数」的三步传递法：
+假设只告诉我们从 $a$ 开始的区间上积分的极限。先把左端点换成任意一点，再证明 $f$ 为阶梯函数时的结论。最后估计用阶梯函数代替一般 $f$ 所产生的误差。
 \begin{enumerate}
   \item \textbf{单个内区间：}对任意 $a<\alpha<\beta<b$，取 $f=\ind_{(\alpha,\beta)}$，两式相减即得
   \[
     \int_\alpha^\beta g_k(x)\,dx=\int_a^\beta g_k(x)\,dx-\int_a^\alpha g_k(x)\,dx
     \longrightarrow M(\beta-a)-M(\alpha-a)=M(\beta-\alpha).
   \]
-  （若端点触及 $a$ 或 $b$，只要把区间略微内缩 $\delta$，两端短尾的误差分别不超过 $(C+|M|)\delta$，同样成立）
+  若有端点落在 $a$ 或 $b$，就把这样的端点各向内移动 $\delta$，取 $\delta$ 小于原区间长度的一半。略去的部分总长至多 $2\delta$，其上 $\int(g_k-M)$ 的绝对值至多为 $2(C+|M|)\delta$。这个估计与 $k$ 无关，先令 $k\to\infty$，再令 $\delta\downarrow0$ 即可。
   \item \textbf{阶梯函数：}若 $\psi=\sum_{j=1}^{s}c_j\ind_{(\alpha_j,\beta_j)}$ 是有限线性组合，由有限项极限与积分线性性立得
   \[
     \lim_{k\to\infty}\int_a^b \psi(x)g_k(x)\,dx=M\int_a^b \psi(x)\,dx.
@@ -217,7 +236,7 @@
 \end{enumerate}
 \end{proof}
 
-将判据应用于周期函数，得到 \textbf{Fejér 周期平均公式}（周民强《实变函数论》第 3 版，第四章注记，p.195）。
+将判据应用于周期函数，得到 \textbf{Fejér 周期平均公式}（周民强《实变函数论》第 3 版，第四章注记，印刷第 195 页）。
 
 \begin{corollary}[Fejér 周期平均公式与经典 Riemann--Lebesgue 引理]\label{cor:fejer-average}
 设 $g:\R\to\R$ 是有界可测的 $T$-周期函数（$T>0$），记其周期平均值为
@@ -236,17 +255,19 @@
 \end{corollary}
 
 \begin{proof}
-记 $C:=\sup_{\R}|g|<\infty$。先验证对任意有界区间 $[\alpha,\beta]$，函数列 $g_k(x):=g(kx+\lambda_k)$ 满足定理~\ref{thm:riemann-lebesgue} 的区间平均条件：定义原函数
+记 $C:=\sup_{\R}|g|<\infty$。要用定理~\ref{thm:riemann-lebesgue}，就得估计 $g_k(x)=g(kx+\lambda_k)$ 在固定区间 $[\alpha,\beta]$ 上的积分与 $M(\beta-\alpha)$ 的差。换元后，积分区间的起点和终点都随 $k$ 改变。为避免每次重算完整周期的个数，先减去平均值，令
 \[
   H(t):=\int_0^t\bigl(g(u)-M\bigr)\,du.
 \]
-因为 $g-M$ 以 $T$ 为周期且在一个完整周期上的积分为 $0$，所以 $H(t+T)=H(t)$ 也是 $T$-周期连续函数，从而在整条实轴上有界（$\|H\|_\infty<\infty$）。作线性换元 $u=kx+\lambda_k$，立刻得到
+任一完整周期上 $g-M$ 的积分都为零。事实上，先平移整数个周期，使起点落在 $[0,T)$ 内，记为 $r$。再把 $[r,r+T]$ 在 $T$ 处分开，将后一段向左平移 $T$，两段恰好拼回 $[0,T]$。因此 $H(t+T)-H(t)=0$。又有 $|H(t)-H(s)|\le(C+|M|)|t-s|$，所以 $H$ 连续，在一个周期上有界，因而在整条实轴上有界。
+
+作换元 $u=kx+\lambda_k$ 时，$u$ 轴上的可测集拉回 $x$ 轴，先平移 $-\lambda_k$，再缩小到原来的 $1/k$，测度也乘以 $1/k$。和证明平移连续性时一样，从示性函数到简单函数，再由单调收敛分别处理正、负部，就能把这一换元用于有界可测的 $g-M$ 在有限区间上的积分。于是
 \[
   \left|\int_\alpha^\beta\bigl(g(kx+\lambda_k)-M\bigr)\,dx\right|
   =\frac{\bigl|H(k\beta+\lambda_k)-H(k\alpha+\lambda_k)\bigr|}{k}
   \le\frac{2\|H\|_\infty}{k}\longrightarrow 0.
 \]
-因此对每个有界区间 $[-R,R]$，定理~\ref{thm:riemann-lebesgue} 给出 $\int_{-R}^{R}f(x)g(kx+\lambda_k)\,dx\to M\int_{-R}^{R}f(x)\,dx$。最后处理全实轴：由尾部控制（命题~\ref{prop:tail-control}），任给 $\varepsilon>0$ 取 $R>0$ 使 $\int_{|x|>R}|f|\,dx<\varepsilon$，则两条尾巴对差值的总贡献至多为 $(C+|M|)\varepsilon$，先令 $k\to\infty$ 再令 $\varepsilon\downarrow 0$ 即证。
+这个上界与相位 $\lambda_k$ 无关。若将整数 $k$ 换成趋于正无穷的实频率，估计仍然成立。于是对每个有界区间 $[-R,R]$，定理~\ref{thm:riemann-lebesgue} 给出 $\int_{-R}^{R}f(x)g(kx+\lambda_k)\,dx\to M\int_{-R}^{R}f(x)\,dx$。最后处理全实轴：由尾部控制（命题~\ref{prop:tail-control}），任给 $\varepsilon>0$ 取 $R>0$ 使 $\int_{|x|>R}|f|\,dx<\varepsilon$，则两条尾巴对差值的总贡献至多为 $(C+|M|)\varepsilon$，先令 $k\to\infty$ 再令 $\varepsilon\downarrow 0$ 即证。
 \end{proof}
 
 \begin{supplement}[精选例题：用 $L^1$ 阶梯逼近与周期平均算高频振荡极限]
@@ -319,7 +340,7 @@
 \end{lemma}
 
 \begin{proof}
-只证上积分（下积分同理）。由上积分定义显然有 $\overline{\int_a^b}f\le U(P_k,f)$，故 $\overline{\int_a^b}f\le\lim_{k\to\infty}U(P_k,f)$。
+先证上积分。对 $-f$ 使用同一结论，再用 $U(P,-f)=-L(P,f)$ 就得到下积分的公式。每个 $U(P_k,f)$ 都不小于所有上和的下确界，故 $\overline{\int_a^b}f\le\lim_{k\to\infty}U(P_k,f)$。
 
 为证反向不等式，任取 $[a,b]$ 的另一个分割 $Q$，设 $Q$ 共有 $r$ 个内分点。把 $Q$ 的分点并入 $P_k$ 得到共同加细分割 $P_k\cup Q$。比较 $U(P_k,f)$ 与 $U(P_k\cup Q,f)$：
 \begin{itemize}
@@ -338,11 +359,11 @@
   \int_{[a,b]}u_k\,dm=U(P_k,f),\qquad
   \int_{[a,b]}\ell_k\,dm=L(P_k,f).
 \]
-记全体分割点的可数并集为 $A:=\bigcup_{k=1}^{\infty}P_k$（包含端点 $a,b$），则 $A$ 可数，故 $m(A)=0$。在任意非分点 $x\in(a,b)\setminus A$ 上，由于 $P_k$ 逐次加细，包含 $x$ 的闭子区间 $I_k(x)$ 逐次缩小，因此阶梯函数列逐点单调：
+记所有分点的集合为 $A=\bigcup_{k\ge1}P_k$，它至多可数，故 $m(A)=0$。对 $x\notin A$，包含 $x$ 的闭子区间 $I_k(x)$ 随分割加细而缩小，上确界只减不增，下确界只增不减。对 $x\in A$，在它首次成为分点之前仍用这一论证，从成为分点起两列都恒等于 $f(x)$。所以在整个 $[a,b]$ 上都有
 \[
   -M\le \ell_1(x)\le\ell_2(x)\le\cdots\le f(x)\le\cdots\le u_2(x)\le u_1(x)\le M.
 \]
-（在分点 $x\in A$ 上规定 $u_k(x)=\ell_k(x)=f(x)$ 时，单调性甚至在 $[a,b]$ 上处处成立）于是逐点极限函数
+于是逐点极限函数
 \[
   u(x):=\lim_{k\to\infty}u_k(x),\qquad \ell(x):=\lim_{k\to\infty}\ell_k(x)
 \]
@@ -372,7 +393,7 @@
   \quad\Longleftrightarrow\quad
   \omega_f(x)=0.
 \]
-（若 $f$ 在 $x$ 连续，对任意 $\varepsilon>0$ 取 $\delta$ 使邻域内 $|f(t)-f(x)|<\varepsilon$，故 $S_\delta(x)-s_\delta(x)\le 2\varepsilon$，得 $\omega_f(x)=0$；反之若 $\omega_f(x)=0$，则 $f^*(x)=f_*(x)=f(x)$，对任意 $\varepsilon>0$ 当 $\delta$ 充分小时邻域内所有值均落在 $[s_\delta(x),S_\delta(x)]\subseteq(f(x)-\varepsilon,f(x)+\varepsilon)$ 中，正是连续）
+验证十分直接：若 $f$ 在 $x$ 连续，对任意 $\varepsilon>0$ 取 $\delta>0$ 使邻域内 $|f(t)-f(x)|<\varepsilon$，则 $S_\delta(x)-s_\delta(x)\le 2\varepsilon$，从而 $\omega_f(x)=0$；反之，若 $\omega_f(x)=0$，则 $f^*(x)=f_*(x)=f(x)$，于是对任意 $\varepsilon>0$，当 $\delta$ 充分小时邻域内所有值均落在 $[s_\delta(x),S_\delta(x)]\subseteq(f(x)-\varepsilon,f(x)+\varepsilon)$ 中，即 $f$ 在 $x$ 连续。
 
 \begin{lemma}[阶梯极限与邻域包络几乎处处相等]\label{lem:envelope-eq}
 对一切非分点 $x\in(a,b)\setminus A$，恒有
@@ -396,12 +417,14 @@
   \]
   左右两端已不再含 $\delta$，令 $k\to\infty$ 即得 $u(x)\ge f^*(x)$。
 \end{itemize}
-合并两式得 $u(x)=f^*(x)$。把 $f$ 换成 $-f$ 同理即得 $\ell(x)=f_*(x)$。最后，因为 $u,\ell$ 是阶梯函数列的逐点极限（故可测），而 $f^*,f_*$ 与 $u,\ell$ 仅在零测集 $A$ 上可能不同，由 Lebesgue 测度的完备性立刻知 $f^*,f_*,\omega_f$ 均可测。
+合并两式得 $u(x)=f^*(x)$。把 $f$ 换成 $-f$，上阶梯函数变成 $-\ell_k$，上包络变成 $-f_*$，所以也有 $\ell(x)=f_*(x)$。为检验 $f^*$ 的可测性，任取实数 $c$。集合 $\{f^*>c\}$ 与可测集 $\{u>c\}$ 的对称差包含在 $A$ 中。由于 $A$ 零测，Lebesgue 测度的完备性保证这个对称差可测，故 $\{f^*>c\}$ 可测。同样可知 $f_*$ 可测，两者之差 $\omega_f$ 也可测。
 \end{proof}
+
+为什么要排除分点？在 $[0,1]$ 上取 $f=\ind_{\{1/2\}}$，用二等分、四等分等逐次加细的分割。点 $1/2$ 每次都是分点，按约定有 $\ell_k(1/2)=1$。可是每个邻域内都有函数值为零的点，所以 $f_*(1/2)=0$。这个差别会影响逐点等式，却不会影响积分。
 
 \section{Riemann 可积性的 Lebesgue 判别准则与复合函数陷阱}
 
-Darboux 上下和已经写成阶梯函数的积分，两列阶梯函数的极限又几乎处处等于邻域包络。把这两步合起来，上下积分之差就等于振幅的积分。
+每次分割都给出两个阶梯函数，它们在每一小段上的高度差，就是这一段上函数值的最大波动幅度。把高度差积起来，就得到 Darboux 上下和之差。当分割越来越细时，这个高度差在几乎每一点趋于该点的振幅。下面把极限移入积分，看看哪些点会使上下积分不相等。
 
 \begin{courseboard}
 \begin{theorem}[Riemann 可积性的 Lebesgue 判别准则]\label{thm:riemann-lebesgue-crit}
@@ -434,7 +457,7 @@ Darboux 上下和已经写成阶梯函数的积分，两列阶梯函数的极限
   =\int_{[a,b]}(u-\ell)\,dm
   =\int_{[a,b]}\omega_f\,dm.
 \]
-因为 $\omega_f\ge 0$ 可测，由第\ref{ch:10}回的零积分判据（命题~\ref{prop:zero-integral}）：
+因为 $\omega_f\ge 0$ 可测，由第\ref{ch:09}回的零积分判据（命题~\ref{prop:zero-integral}）：
 \begin{align*}
   f\text{ Riemann 可积}
   &\iff \overline{\int_a^b}f-\underline{\int_a^b}f=0
@@ -446,14 +469,13 @@ Darboux 上下和已经写成阶梯函数的积分，两列阶梯函数的极限
 \[
   \int_{[a,b]}f\,dm=\int_{[a,b]}u\,dm=\overline{\int_a^b}f=\int_a^b f(x)\,dx.
 \]
-证毕。
 \end{proof}
 
 \Needspace{7\baselineskip}
 现在可以直接比较开头的两个例子。
 \begin{itemize}
   \item \textbf{Dirichlet 函数 $u=\ind_{\Q\cap[0,1]}$：}它几乎处处等于 $0$，所以 Lebesgue 积分为 $0$；但它的\emph{不连续点集}是整个 $[0,1]$（每一点处 $\omega_u(x)=1$），测度为 $1>0$，故非 Riemann 可积。
-  \item \textbf{Thomae（黎曼）函数 $v(x)$（既约分数 $p/q$ 处取 $1/q$，无理点取 $0$）：}任取无理点 $x$ 与 $\varepsilon>0$，分母 $\le 1/\varepsilon$ 的有理数在 $[0,1]$ 中只有有限多个，选足够小的邻域避开它们后即有 $0\le v<\varepsilon$，故 $v$ 在\textbf{所有无理点连续}，仅在可数集 $\Q\cap[0,1]$ 上不连续。因此 $m(D_v)=0$，由定理~\ref{thm:riemann-lebesgue-crit} 立知 $v$ Riemann 可积，且积分等于其 Lebesgue 积分 $0$。
+  \item \textbf{Thomae 函数 $v(x)$（即第\ref{ch:03}回的 Riemann 函数）：}任取无理点 $x$ 与 $\varepsilon>0$，分母 $\le 1/\varepsilon$ 的有理数在 $[0,1]$ 中只有有限多个，选足够小的邻域避开它们后即有 $0\le v<\varepsilon$，故 $v$ 在\textbf{所有无理点连续}，仅在可数集 $\Q\cap[0,1]$ 上不连续。因此 $m(D_v)=0$，由定理~\ref{thm:riemann-lebesgue-crit} 立知 $v$ Riemann 可积，且积分等于其 Lebesgue 积分 $0$。
 \end{itemize}
 两函数几乎处处相等，因而 Lebesgue 积分相同。Riemann 可积性还取决于\textbf{邻域振幅 $\omega_f$}：在每一点附近同时取到 $0$ 和 $1$，与只在少数有理点留下较高的尖峰，所得振幅大不相同。
 
@@ -470,60 +492,91 @@ Darboux 上下和已经写成阶梯函数的积分，两列阶梯函数的极限
     \end{cases}
   \]
   它在整个 $[0,1]$ 上就是 Dirichlet 函数，因而在 $[0,1]$ 上处处不连续（$m(D_{g\circ v})=1>0$），从而不是 Riemann 可积函数。
-  \item \textbf{原因与正面判据：}外层函数 $g$ 的单个不连续点 $t=0$，经 $v$ 拉回后的原像 $v^{-1}(\{0\})$ 包含了全体无理点，在每个无理点附近都有正值趋近于零，经过 $g$ 后却全变为 $1$。相反，若\emph{外层函数} $g$ 在有界区间 $[c,d]\supseteq f([a,b])$ 上处处连续，而内层函数 $f:[a,b]\to[c,d]$ Riemann 可积，则 $f$ 连续之处 $g\circ f$ 必连续，即 $D_{g\circ f}\subseteq D_f$；故 $m(D_{g\circ f})\le m(D_f)=0$，由 Lebesgue 判别准则立知 $g\circ f$ 必然 Riemann 可积（例如 $|f|$、$f^2$、$e^f$ 等）。
+  \item \textbf{怎样判断复合函数？}一般地，设 $f:[a,b]\to[c,d]$ 和 $g:[c,d]\to\R$ 都 Riemann 可积。若 $f$ 在 $x$ 处连续且 $g$ 在 $f(x)$ 处连续，复合函数就在 $x$ 处连续。故
+  \[
+    D_{g\circ f}\subseteq D_f\cup f^{-1}(D_g).
+  \]
+  上例中外层函数的间断点只有 $0$，但 $v^{-1}(\{0\})$ 是全体无理点。在每个无理点附近，都有趋近于零的正函数值，经过 $g$ 后却全变成了 $1$。反过来，若 $f^{-1}(D_g)$ 为零测集，则右端零测，且 $g\circ f$ 有界，故它 Riemann 可积。特别地，若 $g$ 连续，则 $D_g=\varnothing$，这就解释了为什么 $|f|$、$f^2$、$e^f$ 都 Riemann 可积。
 \end{enumerate}
 \end{supplement}
 
-判别准则说明了在有限闭区间上，通常的 Riemann 积分如何纳入 Lebesgue 积分。下一回再看一个熟悉的操作。对非负函数 $f$，把它的下方图像竖着切，截得长度 $f(x)$；横着切，截得水平集 $\{f>t\}$。两种切法何时给出同一个体积？这正是累次积分换序的问题。
+\textbf{两种逼近有什么不同？}开头把 $\ind_{(0,1)}$ 的两处跳跃改成斜线，只要求改动造成的总误差小。这样的 $L^1$ 逼近对任何可积函数都能做到。Lusin 定理本身只保证去掉一小块后，函数在剩下的集合上连续。先把原函数换成一个有界的阶梯函数，再用 Lusin 定理和保界延拓，就可以把阶梯函数改成连续函数。这一步只在很小的集合上改动，改动的幅度又不超过阶梯函数绝对值上界的两倍。平移时也可以先对这样的连续函数作估计。第\ref{ch:15}回还会用平移连续性来研究小球平均。
+
+Riemann 积分要求上下两列阶梯函数处处夹住原函数。两个孤立的跳跃只影响分割中的少数小段，这些小段的总长度可以任意小。换成 $[0,1]$ 上的 $\ind_{\Q}$，它与零函数的 $L^1$ 距离已是零，但每个小区间上的上下确界仍相差 $1$。这就是两种逼近的差别。
+
+把一段段长方形的面积加起来，是沿竖直方向计算图形的面积。如果改成沿水平方向切，结果还一样吗？下一回就来说明什么时候可以换一个方向积分。
 
 \begin{furtherreading}
-$L^1$ 中简单函数、阶梯函数与 $C_c$ 函数的稠密性以及变分法基本引理，见周民强《实变函数论》（第 3 版）第四章 §4.3（p.163–169，定理~4.18–4.20），其中 Fejér 周期平均公式载于第四章注记小字部分（p.195）。亦可对照 Folland, \textit{Real Analysis} (2nd ed.), §2.3 定理~2.26 及 §2.6 定理~2.41–2.42（逼近与平移不变性）。$L^p$ 平移连续性的直接陈述见该书 §8.1 命题~8.5（$1\le p<\infty$）。紧支连续函数的逼近另见 Lieb \& Loss, \textit{Analysis} (2nd ed.), §1.18–1.19（p.34–36）与 §2.16（p.64），以及 Rudin, \textit{Real and Complex Analysis} (3rd ed.), Thm.~3.14（p.69）。
+$L^1$ 中简单函数、阶梯函数与 $C_c$ 函数的稠密性以及变分法基本引理，见周民强《实变函数论》（第 3 版）第四章 §4.3（印刷第 163--169 页，定理~4.18–4.20），其中 Fejér 周期平均公式载于第四章注记小字部分（印刷第 195 页）。亦可对照 Folland, \textit{Real Analysis} (2nd ed.), §2.3 定理~2.26 及 §2.6 定理~2.41–2.42（逼近与平移不变性）。$L^p$ 平移连续性的直接陈述见该书 §8.1 命题~8.5（$1\le p<\infty$）。紧支连续函数的逼近另见 Lieb \& Loss, \textit{Analysis} (2nd ed.), §1.18–1.19（印刷第 34--36 页）与 §2.16（印刷第 64 页），以及 Rudin, \textit{Real and Complex Analysis} (3rd ed.), Thm.~3.14（印刷第 69 页）。
 
-Riemann 可积性的测度判别准则见周民强《实变函数论》（第 3 版）第四章 §4.4（p.170–176）以及 Folland, \textit{Real Analysis} (2nd ed.), §2.3（Thm.~2.28）。另见第\ref{ch:03}回定理~\ref{thm:cont-gdelta}：任意函数的连续点集都是 $G_\delta$ 集，故不连续点集 $D_f$ 自动是 $F_\sigma$ 集（从而 Borel 可测），无需假定 $f$ 本身可测就能谈论 $m(D_f)$。
+Riemann 可积性的测度判别准则见周民强《实变函数论》（第 3 版）第四章 §4.4（印刷第 170--176 页）以及 Folland, \textit{Real Analysis} (2nd ed.), §2.3（Thm.~2.28）。另见第\ref{ch:03}回定理~\ref{thm:cont-gdelta}：任意函数的连续点集都是 $G_\delta$ 集，故不连续点集 $D_f$ 自动是 $F_\sigma$ 集（从而 Borel 可测），无需假定 $f$ 本身可测就能谈论 $m(D_f)$。
 \end{furtherreading}
 
 \CourseReviewHeading
 
 \fi
 
-\ReviewSection{\texorpdfstring{$L^1$}{L¹} 三级稠密逼近与平移连续性}
+\ReviewSection{用三类函数逼近可积函数与平移连续性}
 
-对任意可测集 $E\subseteq\R^n$ 上的 $f\in L^1(E)$ 与 $\varepsilon>0$，可依次用下面三类函数逼近。每一步的误差取小于 $\varepsilon/3$。
+设 $E\subseteq\R^n$ 可测，给定实值函数 $f\in L^1(E)$。要找一个连续函数 $g$，使它在大球外为零，且 $\int_E|f-g|<\varepsilon$。把这个问题分成三步，每步只允许误差小于 $\varepsilon/3$。复值情形分别逼近实部和虚部。
 \begin{enumerate}
   \item \textbf{可积简单函数 $\varphi$：}取 $\varphi_k\to f$、$|\varphi_k|\le|f|$，由 DCT 得 $\|\varphi_k-f\|_1\to 0$。
-  \item \textbf{方体阶梯函数 $\psi$：}用不交分层写 $\varphi=\sum c_j\ind_{A_j}$ 并\textbf{去掉 $c_j=0$ 的项}，由可积性得 $m(A_j)\le\|\varphi\|_1/|c_j|<\infty$；对每个 $A_j$ 用有限方体并 $B_j$ 逼近，利用 $|\ind_{A_j}-\ind_{B_j\cap E}|=\ind_{E\cap(A_j\symd B_j)}$ 控制误差 $\sum|c_j|m(A_j\symd B_j)$。
-  \item \textbf{紧支连续函数 $g\in C_c(\R^n)$：}取含 $\supp\psi$ 的开球 $B$，若 $M=\sup|\psi|=0$ 就取 $g=0$。否则对 $\psi$用 Lusin 与内正则性取紧集 $K\subseteq B$ 使 $m(B\setminus K)<\varepsilon/(6M)$ 且 $\psi|_K$ 连续；在闭集 $K\cup B^c$ 上保界 Tietze 延拓得 $g\in C_c(\R^n)$（$|g|\le M$），于是 $\|g-\psi\|_1\le 2M m(B\setminus K)<\varepsilon/3$。
+  \item \textbf{方体阶梯函数 $\psi$。}按不同取值写 $\varphi=\sum c_j\ind_{A_j}$，去掉 $c_j=0$ 的项，剩下的集合都满足 $m(A_j)\le\|\varphi\|_1/|c_j|<\infty$。用有限个方体之并 $B_j$ 近似 $A_j$。因 $\ind_{A_j}$ 和 $\ind_{B_j}$ 只在对称差上不同，取 $\psi=\sum c_j\ind_{B_j}$，就能让 $\|\varphi-\psi\|_{L^1(E)}\le\sum|c_j|m(A_j\symd B_j)<\varepsilon/3$。
+  \item \textbf{紧支连续函数 $g$。}取开球 $B$ 包含 $\psi$ 的支集。若 $M=\sup|\psi|=0$，取 $g=0$。否则由 Lusin 定理和内正则性取紧集 $K\subseteq B$，使 $\psi|_K$ 连续且 $m(B\setminus K)<\varepsilon/(6M)$。在 $K$ 上取 $\psi$，在 $B^c$ 上取零。用 Tietze 定理延拓得 $|g|\le M$。这样 $g\in C_c(\R^n)$，只在 $B\setminus K$ 上可能有误差，故 $\|g-\psi\|_1\le 2M m(B\setminus K)<\varepsilon/3$。
 \end{enumerate}
 
 \begin{courserecap}[$L^1$ 范数下的平移]
 \textbf{平移连续性：}对 $f\in L^1(\R^n)$，有 $\lim_{h\to 0}\|f(\cdot+h)-f\|_1=0$。
 \end{courserecap}
-\textbf{证明顺序：}先为 $\varepsilon$ 选定 $g\in C_c(\R^n)$ 使 $\|f-g\|_1<\varepsilon/3$；由平移不变性 $\|f(\cdot+h)-f\|_1\le 2\|f-g\|_1+\|g(\cdot+h)-g\|_1$；再对固定 $g$（支集 $K$、闭 $1$-邻域 $K_1$）限制 $|h|<1$，由一致连续性选 $\delta\in(0,1)$ 使 $\sup|g(\cdot+h)-g|<\varepsilon/(3(1+m(K_1)))$。
+先选 $g\in C_c(\R^n)$ 使 $\|f-g\|_1<\varepsilon/3$。同时平移 $f,g$ 不改变它们的距离，所以 $\|f(\cdot+h)-f\|_1\le 2\|f-g\|_1+\|g(\cdot+h)-g\|_1$。设 $K_1$ 是 $g$ 的支集的闭 $1$-邻域。若 $|h|<1$，则 $K_1$ 外两项函数值都为零。再由一致连续性取 $\delta\in(0,1)$，当 $|h|<\delta$ 时，处处有 $|g(x+h)-g(x)|<\varepsilon/(3(1+m(K_1)))$。在 $K_1$ 上积分就得到最后一项小于 $\varepsilon/3$。
 
+\ifreviewonly\else\Needspace{15\baselineskip}\fi
 \ReviewSection{乘积积分传递与变分法基本引理}
 
-设 $f,g_k,g\in L^1(E)$，三种情形均得 $\int_E f g_k\to\int_E f g$：
+设 $f,g_k,g\in L^1(E)$，下列任一情形均保证从某项起乘积可积，且 $\int_E f g_k\to\int_E f g$：
 \begin{enumerate}
   \item $|f|\le M$ 且 $g_k\xrightarrow{L^1}g$：直接估 $M\|g_k-g\|_1$；
   \item $g_k\rightrightarrows g$ 且 $fg\in L^1(E)$（须核实可积性，反例 $f=g_k=g=x^{-1/2}$ 于 $(0,1)$）；
   \item $|g_k|\le M$ 一致有界且 $g_k\xrightarrow{L^1}g$（允许 $f$ 无界）：用 Riesz 子列得 $|g|\le M\ \aeq$，取有界截断 $f_N=f\ind_{\{|f|\le N\}}$ 使 $\|f-f_N\|_1<\varepsilon$，得误差 $\le 2M\varepsilon+N\|g_k-g\|_1$，先 $k\to\infty$ 再 $\varepsilon\downarrow 0$（对任意测度空间成立）。
 \end{enumerate}
 
-\textbf{变分法基本引理：}设 $E\subseteq\R^n$ 可测。若实值 $f\in L^1(E)$ 对一切 $g\in C_c(\R^n)$ 满足 $\int_E fg=0$，则 $f=0\ \aeq$。\textbf{证法：}造保号有界可积截断 $f_1=\max(-1,\min(f,1))$，取 $g_k\in C_c(\R^n)$ 满足 $|g_k|\le 1$ 且 $g_k\xrightarrow{L^1}f_1$（截断到 $[-1,1]$ 只缩小误差），由第 3 条得 $0=\int_E f f_1=\int_{\{|f|\le 1\}}f^2+\int_{\{|f|>1\}}|f|$，故 $f=0\ \aeq$。
+\textbf{变分法基本引理。}设 $E\subseteq\R^n$ 可测。若实值 $f\in L^1(E)$ 对一切 $g\in C_c(\R^n)$ 满足 $\int_E fg=0$，则 $f=0\ \aeq$。为了避免正负抵消，希望 $g$ 与 $f$ 同号。先将 $f$ 截断到 $[-1,1]$ 得 $f_1=\max(-1,\min(f,1))$。用紧支连续函数 $g_k$ 在 $L^1$ 中逼近 $f_1$，再把 $g_k$ 也截断到 $[-1,1]$，误差不会增大。由第 3 条得 $0=\int_E f f_1=\int_{\{|f|\le 1\}}f^2+\int_{\{|f|>1\}}|f|$，所以 $f=0\ \aeq$。
 
 若只知 $f$ 在 $E$ 与任一闭球的交集上可积，对每个 $R>0$ 取连续截断函数 $\eta_R$，在 $B_R$ 上为 $1$、在 $B_{R+1}$ 外为 $0$，中间沿半径线性过渡。把测试函数换成 $\eta_Rg$，对可积的 $\eta_R f$ 用上面结论，再令 $R$ 取遍正整数。
 \ifreviewonly\else \Needspace{14\baselineskip}\fi
 \ReviewSection{Riemann--Lebesgue 型定理与 Fejér 周期平均}
 
-\textbf{Riemann--Lebesgue 型定理：}在 $(a,b)$ 上若 $|g_k|\le C$ 一致有界且 $\forall c\in(a,b),\ \int_a^c g_k\to M(c-a)$，则 $\forall f\in L^1(a,b),\ \int_a^b f g_k\to M\int_a^b f$。\textbf{三步证明：}（1） 内区间相减 $\int_\alpha^\beta g_k\to M(\beta-\alpha)$；（2） 线性组合得阶梯函数 $\psi$；（3） 取 $\|f-\psi\|_1<\varepsilon$，误差至多 $(C+|M|)\varepsilon+|\int\psi g_k-M\int\psi|$。
+怎样计算 $\int_a^b f(x)g_k(x)\,dx$ 的极限？有时 $g_k$ 振荡得越来越快，根本没有逐点极限。可以先看一个区间上正负两部分抵消后还剩多少。
 
-\textbf{Fejér 平均公式：}设 $g$ 是有界可测的 $T$ 周期函数，平均 $M=\frac{1}{T}\int_0^T g$，则对任意相位 $\lambda_k$ 与 $f\in L^1(\R)$，有 $\int_{\R}f(x)g(kx+\lambda_k)\,dx\to M\int_{\R}f(x)\,dx$。令 $H(t)=\int_0^t(g-M)$（有界周期），换元得区间误差 $\le 2\|H\|_\infty/k\to 0$，用阶梯函数逼近，再控制球外尾积分，即得全实线上的结论。取 $g=\sin,\cos$ 得经典 Riemann--Lebesgue 引理。
+\textbf{Riemann--Lebesgue 型定理。}设 $(a,b)$ 是有限区间，$g_k$ 可测，$|g_k|\le C$。若每个 $a<c<b$ 都满足 $\int_a^c g_k\to M(c-a)$，则对每个 $f\in L^1(a,b)$ 都有 $\int_a^b f g_k\to M\int_a^b f$。
 
-\ifreviewonly\else\Needspace{30\baselineskip}\fi
-\ReviewSection{Riemann 可积性的 Lebesgue 判别链}
+先把上限分别取为 $\beta$ 和 $\alpha$ 的两个积分相减，得到 $\int_\alpha^\beta g_k\to M(\beta-\alpha)$。这样就证明了 $f$ 为内区间的示性函数时的结论。作有限次线性组合，结论对由这些示性函数组成的阶梯函数 $\psi$ 也成立。最后取 $\|f-\psi\|_1<\varepsilon$，得到
+\[
+ \left|\int_a^b f g_k-M\int_a^b f\right|
+ \le (C+|M|)\varepsilon+
+     \left|\int_a^b\psi g_k-M\int_a^b\psi\right|.
+\]
+固定 $\psi$ 让 $k$ 趋于无穷，最后一项消失。再让 $\varepsilon$ 趋于零即可。
+
+\ifreviewonly\else\Needspace{13\baselineskip}\fi
+\textbf{Fejér 平均公式。}设 $g$ 是有界可测的 $T$ 周期函数，一个周期内的平均值为 $M=\frac1T\int_0^Tg$。给定任意相位 $\lambda_k$，对 $f\in L^1(\R)$ 有
+\[
+ \int_{\R}f(x)g(kx+\lambda_k)\,dx\longrightarrow M\int_{\R}f(x)\,dx.
+\]
+为什么相位不影响结果？令 $H(t)=\int_0^t(g-M)$。因为 $g-M$ 在每个周期上的积分为零，$H$ 也是周期函数，又因连续而有界。换元后，区间上的误差就是
+\[
+ \int_\alpha^\beta \bigl(g(kx+\lambda_k)-M\bigr)\,dx
+ =\frac{H(k\beta+\lambda_k)-H(k\alpha+\lambda_k)}k .
+\]
+不论 $\lambda_k$ 怎么选，绝对值至多为 $2\|H\|_\infty/k$。于是先在有限区间上用刚才的结论，再利用 $f$ 可积，把区间外的误差控制住。取 $g=\sin$ 或 $g=\cos$，这时 $M=0$，就得到经典的 Riemann--Lebesgue 引理。
+
+\ifreviewonly\Needspace{26\baselineskip}\else\Needspace{10\baselineskip}\fi
+\ReviewSection{怎样用间断点集判断 Riemann 可积性}
+
+分割越来越细，为什么有些函数的上和、下和会趋于同一个数，有些却不会？在每个小区间里，上和与下和的差就来自函数值的波动。先把这种波动落实到每一个点。
 
 \begin{courserecap}[Riemann 可积性的三种判据]
-设 $f:[a,b]\to\R$ 有界（$|f|\le M$，\textbf{无需预设可测}），记不连续点集 $D_f$，邻域上下包络 $f^*,f_*$（邻域含 $x$ 本身）及振幅 $\omega_f=f^*-f_*$。以下三条等价：
+设 $f:[a,b]\to\R$ 满足 $|f|\le M$，无需预设可测。记间断点集为 $D_f$。把含 $x$ 的邻域缩向 $x$，邻域内函数值的上确界和下确界分别趋于 $f^*(x)$ 和 $f_*(x)$。两者的差 $\omega_f(x)$ 叫作振幅。以下三条等价。
 \begin{enumerate}
   \item $f$ 在 $[a,b]$ 上 Riemann 可积（$\overline{\int_a^b}f=\underline{\int_a^b}f$）；
   \item $\omega_f(x)=0\ \aeq$ 于 $[a,b]$；
@@ -532,16 +585,21 @@ Riemann 可积性的测度判别准则见周民强《实变函数论》（第 3 
 成立时 $f$ 自动 Lebesgue 可积，且 $\int_a^b f(x)\,dx=\int_{[a,b]}f\,dm$。
 \end{courserecap}
 
-\textbf{证明核心四步：}
+\ifreviewonly\else\Needspace{18\baselineskip}\fi
+\textbf{怎样把上下和之差写成振幅的积分？}
 \begin{enumerate}
-  \item \textbf{化为单列分割：}取加细分割列 $P_1\subseteq P_2\subseteq\cdots$ 且 $|P_k|\to 0$。对任意分割 $Q$（$r$ 个内分点），插入 $Q$ 至多切开 $P_k$ 的 $r$ 个子区间，故 $U(P_k,f)\le U(P_k\cup Q,f)+2Mr|P_k|\le U(Q,f)+2Mr|P_k|$，推出 $\lim U(P_k,f)=\overline{\int_a^b}f$，下和同理。
-  \item \textbf{构造上下阶梯列：}在分点处两者都取 $f$ 的值，在开小段内分别取对应闭段的上、下确界，得到 $u_k\downarrow u$、$\ell_k\uparrow\ell$（满足 $\int u_k=U(P_k,f)$、$\int\ell_k=L(P_k,f)$ 与 $\ell\le f\le u$）。
-  \item \textbf{阶梯极限 = 邻域包络：}避开可数分点集 $A=\bigcup_k P_k$，对每个 $x\in(a,b)\setminus A$ 双向夹逼：由 $|P_k|\to 0$ 得 $u(x)\le f^*(x)$，由 $x\in\operatorname{int}I_k(x)$ 得 $u(x)\ge f^*(x)$，故 $u=f^*$、$\ell=f_*$ 于 $(a,b)\setminus A$（同时由完备性证得 $f^*,f_*,\omega_f$ 均 Lebesgue 可测）。
-  \item \textbf{平移 MCT 与零积分判据：}对非负递增列 $M-u_k\uparrow M-u$ 与 $M+\ell_k\uparrow M+\ell$ 用 MCT，消去 $M(b-a)$ 后相减得
+  \item \textbf{先固定一列分割。}逐次加细 $P_1\subseteq P_2\subseteq\cdots$，使最长小段的长度 $|P_k|$ 趋于零。另取任意分割 $Q$，设它有 $r$ 个内分点。把它们插入 $P_k$，至多切开 $r$ 段，每段上和至多减少 $2M|P_k|$。于是
+  \[
+    U(P_k,f)\le U(P_k\cup Q,f)+2Mr|P_k|\le U(Q,f)+2Mr|P_k|.
+  \]
+  先令 $k\to\infty$，再对所有 $Q$ 取下确界，便知上和趋于上积分。下和同理。
+  \item \textbf{写出两个阶梯函数。}在每个小段内部，让 $u_k,\ell_k$ 分别取对应闭段上 $f$ 的上确界、下确界。在分点处都取 $f$ 的值。它们的积分恰是上和与下和。分割越细，$u_k$ 越小，$\ell_k$ 越大。记 $u_k\downarrow u$、$\ell_k\uparrow\ell$，则 $\ell\le f\le u$。
+  \item \textbf{辨认极限。}避开可数的分点集 $A=\bigcup_kP_k$。每个 $x\notin A$ 都在某个小段的内部，因此这段上的上确界至少为 $f^*(x)$。反过来，无论把 $x$ 的邻域取得多小，分割足够细时，含 $x$ 的小段都会落在里面。故 $u(x)=f^*(x)$，同理 $\ell(x)=f_*(x)$。两组函数只可能在零测集 $A$ 上不同，由完备性知 $f^*,f_*,\omega_f$ 都可测。
+  \item \textbf{最后取积分。}对非负递增列 $M-u_k$ 与 $M+\ell_k$ 用单调收敛定理。消去两边的 $M(b-a)$，再把上积分和下积分相减，得到
   \[
     \overline{\int_a^b}f-\underline{\int_a^b}f=\int_{[a,b]}(u-\ell)\,dm=\int_{[a,b]}\omega_f\,dm.
   \]
   右端为零 $\iff\omega_f=0\ \aeq\iff m(D_f)=0$。此时 $u=\ell\ \aeq$ 夹住 $f$，由完备性得 $f$ Lebesgue 可积且两种积分相等。
 \end{enumerate}
 
-\textbf{对比。}在 $[0,1]$ 上，$u=\ind_{\Q}$ 与 Thomae 函数 $v$（既约分数 $p/q$ 取 $1/q$，无理点取零）都几乎处处为零，但 $m(D_u)=1$、$m(D_v)=0$。取 $g=\ind_{(0,1]}$，则 $g,v$ 都 Riemann 可积，$g\circ v=u$ 却不 Riemann 可积。
+\textbf{对比。}在 $[0,1]$ 上，$u=\ind_{\Q}$ 与 Thomae 函数 $v$（既约分数 $p/q$ 取 $1/q$，无理点取零）都几乎处处为零，但 $m(D_u)=1$、$m(D_v)=0$。取 $g=\ind_{(0,1]}$，则 $g,v$ 都 Riemann 可积，$g\circ v=u$ 却不 Riemann 可积。一般有 $D_{g\circ v}\subseteq D_v\cup v^{-1}(D_g)$，本例中 $v^{-1}(\{0\})$ 是全体无理点。

@@ -3,14 +3,14 @@
 \ifreviewonly\else
 
 \begin{coursemotivation}
-上一回用留数研究孤立奇点。现在先问一个更基本的问题：一个公式到了某处失效，那里就一定有奇点吗？几何级数 $\sum_{n=0}^\infty z^n$ 在 $|z|\ge1$ 时发散，可它在单位圆盘内的和等于 $1/(1-z)$。写成后一种形式，就能越过圆周上除 $1$ 以外的每一点。同样，Riemann $\zeta$ 函数的 Dirichlet 级数 $\sum_{n=1}^\infty n^{-s}$ 仅在 $\Re s>1$ 时收敛，而 $\zeta$ 函数可以亚纯开拓到整个复平面，唯一的极点是 $s=1$ 处的简单极点。
+再看前言里的几何级数 $\sum_{n=0}^\infty z^n$。取 $z=1$，部分和越来越大。取 $z=-1$，部分和在 $1$ 与 $0$ 之间来回跳动。两处的级数都发散，可它们有什么不同？
 
-开拓时要保留多少原有信息？若要求保留整个原域上的值，就要研究\textbf{整体解析开拓}及其障碍。若只给定一个小圆盘上的函数，还可以沿路径逐盘开拓，再问沿不同路径到达同一点会不会得到相同的结果。最后，在边界具有对称性时，Schwarz 反射原理将直接给出开拓公式。
+在 $|z|<1$ 时，级数的和是 $1/(1-z)$。这个分式在 $1$ 处有极点，在 $-1$ 附近却全纯，还给出了 $-1$ 处的值 $1/2$。看来，要判断函数能否越过圆周上的某一点，只看原级数在那一点收不收敛还不够。
 \end{coursemotivation}
 
 \section{整体解析开拓、自然边界与割平面对数反例}
 
-先看几何级数。给出 $1/(1-z)$ 时，我们既指定了一个更大的区域 $\C\setminus\{1\}$，也核对了它在原来整个单位圆盘上的取值。这正是整体开拓的两个要求。
+分式 $1/(1-z)$ 把原来只在单位圆盘内给出的函数延伸到了 $\C\setminus\{1\}$。其中有两个要求。新函数得在更大的区域上全纯，而且在原来的整个圆盘里，它和原函数的值必须逐点相同。
 
 \begin{definition}[整体解析开拓与自然边界]
 设 $D\subseteq\C$ 为区域，$f\in\mathcal O(D)$。若区域 $\Omega\supsetneq D$ 上有全纯函数 $F$ 满足 $F|_D=f$，则称 $F$ 为 $f$ 到 $\Omega$ 的一个\textbf{整体解析开拓}。由恒等定理，给定 $\Omega$ 后，这样的开拓至多有一个。
@@ -18,43 +18,7 @@
 若不存在这样的 $\Omega$ 和 $F$，称 $D$ 为 $f$ 的\textbf{自然定义域}，$f$ 为 $D$ 上的\textbf{完全解析函数}，$\partial D$ 为 $f$ 的\textbf{自然边界}。这里采用保持原域全部取值的约定。另一个常见约定强调局部障碍，即从域内一侧出发也不能穿过任何边界点。两种说法在圆盘上相合，在一般区域上须加区分。
 \end{definition}
 
-\begin{remark}[动力学 $\zeta$ 函数、Hausdorff 维数与相位相消]
-先看一个开拓问题怎样从计数中产生。在 Riemann $\zeta$ 函数的 Euler 乘积中，每个素数出现一个因子。若要数动力系统的闭轨道，可用\textbf{本原周期轨道}代替素数。沿同一轨道多绕几圈不另立因子，重复绕行的信息已在单个因子的几何级数展开中。给每条本原轨道 $\tau$ 赋予正长度 $\ell(\tau)$，在各自绝对收敛的半平面内比较
-\[
-  \zeta(s)=\prod_{p\text{ 素数}}(1-e^{-s\log p})^{-1}
-  \qquad\longleftrightarrow\qquad
-  \zeta_{\mathrm{dyn}}(s)=\prod_{\tau}(1-e^{-s\ell(\tau)})^{-1}.
-\]
-在双曲曲面的闭测地线计数中，$\ell(\tau)$ 可直接取几何长度。上式对应 Ruelle 型乘积；曲面的 Selberg $\zeta$ 函数还会对每条测地线引入一族附加因子。随着动力系统或长度定义的变化，乘积绝对收敛的临界横坐标也会随之改变。
-
-\textbf{补充（双曲有理映射的具体模型）。} 设 $P$ 为次数 $m\ge2$ 的双曲有理映射，即每个临界点的轨道都趋向吸引周期轨道。若本原周期轨道 $\tau$ 在 Julia 集 $J(P)$ 中，最小周期为 $n$，取 $x\in\tau$，令 $\lambda_\tau=(P^n)'(x)$ 为周期轨道乘子。这里 $P^n$ 表示迭代 $n$ 次，在无穷远点用局部坐标求导。链式法则表明换一个起点只使因子循环换位。这样的周期轨道排斥附近的点，故 $\ell(\tau)=\log|\lambda_\tau|>0$。
-
-此时乘积的绝对收敛半平面为 $\Re s>d$，其中 $d=\dim_H J(P)$ 是 Julia 集的 \textbf{Hausdorff 维数}。对直径至多为 $\delta$ 的可数覆盖 $(U_j)$，取 $\sum_j(\diam U_j)^\alpha$ 的下确界，再令 $\delta\downarrow0$。使所得极限为零的 $\alpha>0$ 的下确界就是维数。例如非退化光滑曲线的维数为 $1$，非空平面开集的维数为 $2$。
-
-乘积不再绝对收敛时，还能向左开拓多远？若 $P$ 不与 $z\mapsto z^m$ 或 $z\mapsto z^{-m}$ 作 Möbius 共轭，Oh 与 Winter 证明存在 $\varepsilon>0$，使 $\zeta_{\mathrm{dyn}}$ 在 $\Re s\ge d-\varepsilon$ 上除 $s=d$ 处的单极点外全纯且无零点。图中虚线标出开拓后抵达的位置。理解这一进展的线索在于相位。写 $s=\sigma+it$，则
-\[
- e^{-s\ell(\tau)}=e^{-\sigma\ell(\tau)}e^{-it\ell(\tau)}.
-\]
-若逐项取模，第二个因子提供的相消就消失了。证明中用到的 Dolgopyat 型估计正是要利用这种相消。
-\end{remark}
-
-\begin{center}
-\begin{tikzpicture}[x=1.0cm,y=0.84cm]
-  \draw[->, >=Stealth] (-0.5,0)--(5.6,0) node[right] {$\Re s$};
-  \draw[->, >=Stealth] (0,-0.95)--(0,1.35) node[above] {$\Im s$};
-  \draw[thick] (3.05,-0.92)--(3.05,1.18);
-  \draw[dashed, accentblue] (2.0,-0.92)--(2.0,1.18);
-  \fill[accentblue] (3.05,0) circle (1.9pt) node[below right] {$d\,(\mathrm{Hdim})$};
-  \node[above, font=\small] at (4.36,0.40) {原收敛半平面};
-  \draw[<->, >=Stealth, accentblue] (2.0,-0.75)--(3.05,-0.75) node[midway, below, font=\small] {$\varepsilon$};
-\end{tikzpicture}
-\end{center}
-
-\begin{furtherreading}
-Hee Oh 与 Dale Winter，\textit{Prime number theorems and holonomies for hyperbolic rational maps}（2016 年预印本，\href{https://arxiv.org/abs/1603.00107}{arXiv:1603.00107}），第 2 页公式 (1.2) 与第 3 页定理 1.2(1) 给出上述轨道长度、乘积与开拓条带的准确假设，可对照文中定义核查每条本原轨道在乘积中的计数方式。
-\end{furtherreading}
-
-回到一般的全纯函数。若一时找不到更大的开拓域，能否从原域内的 Taylor 级数看出障碍？设 $D\subsetneq\C$ 为真子域，$f\in\mathcal O(D)$，记它在 $a\in D$ 处的 Taylor 收敛半径为 $R_a$。以 $a$ 为心，先把圆盘扩大到碰到边界为止。对任意 $0<b<\dist(a,\partial D)$，闭盘 $\overline{B(a,b)}\subset D$，可在圆周 $|\zeta-a|=b$ 上展开柯西核，逐项积分得到盘内的 Taylor 展开（第\ref{ch:07}回）。令 $b\uparrow\dist(a,\partial D)$，便得
+若一时找不到更大的开拓域，能否从原域内的 Taylor 级数看出障碍？设 $D\subsetneq\C$ 为真子域，$f\in\mathcal O(D)$，记它在 $a\in D$ 处的 Taylor 收敛半径为 $R_a$。以 $a$ 为心，先把圆盘扩大到碰到边界为止。对任意 $0<b<\dist(a,\partial D)$，闭盘 $\overline{B(a,b)}\subset D$，可在圆周 $|\zeta-a|=b$ 上展开柯西核，逐项积分得到盘内的 Taylor 展开（第\ref{ch:07}回）。令 $b\uparrow\dist(a,\partial D)$，便得
 \[
   R_a\ge\dist(a,\partial D)\qquad(\forall\,a\in D).
 \]
@@ -65,7 +29,7 @@ Hee Oh 与 Dale Winter，\textit{Prime number theorems and holonomies for hyperb
 \end{proposition}
 
 \begin{proof}
-反设存在开拓 $F\in\mathcal O(\Omega)$，其中 $\Omega\supsetneq D$。在 $\Omega$ 中取一条从 $D$ 内连到 $\Omega\setminus D$ 的路径，它首次离开 $D$ 时经过某点 $b\in\partial D\cap\Omega$。取 $r>0$ 使 $B(b,r)\subseteq\Omega$，再取 $a\in D\cap B(b,r/4)$。由于 $B(a,r/2)\subset B(b,r)$，且 $F$ 与 $f$ 在 $a$ 处有相同的 Taylor 系数，
+反设存在开拓 $F\in\mathcal O(\Omega)$，其中 $\Omega\supsetneq D$。在 $\Omega$ 中取一条从 $D$ 内连到 $\Omega\setminus D$ 的路径 $\gamma:[0,1]\to\Omega$。由于 $D$ 开，$\{t:\gamma(t)\notin D\}$ 是非空闭集，有最小元 $t_0>0$。从左边趋近 $t_0$ 时路径仍在 $D$ 中，故 $b=\gamma(t_0)\in\overline D\setminus D=\partial D$，同时 $b\in\Omega$。取 $r>0$ 使 $B(b,r)\subseteq\Omega$，再取 $a\in D\cap B(b,r/4)$。由于 $B(a,r/2)\subset B(b,r)$，且 $F$ 与 $f$ 在 $a$ 处有相同的 Taylor 系数，
 \[
   R_a\ge r/2>r/4>|a-b|\ge\dist(a,\partial D).
 \]
@@ -83,11 +47,15 @@ Hee Oh 与 Dale Winter，\textit{Prime number theorems and holonomies for hyperb
 \]
 两个极限相差 $2\pi i$。任何严格包含 $D$ 的开集都含有某个 $x>0$，因为即使只想加入原点，也必须把它的一个邻域加进来。因此不存在保持整个 $D$ 上旧值的连续开拓，更谈不上全纯开拓。按整体约定，$[0,+\infty)$ 是 $L$ 的自然边界。若只从割线一侧出发，则每个 $x>0$ 附近都存在局部对数。
 
-\textbf{补充（计算越界后的两个值）。} 取 $a=1+i$，它到割线的距离是 $1$。把 $L'(z)=1/z$ 在 $a$ 处展成几何级数并逐项积分，记所得 Taylor 级数之和为
+\textbf{补充（计算越界后的两个值）。} 取 $a=1+i$，它到割线的距离是 $1$。为求 $L$ 的局部展开，先在 $|z-a|<1$ 内把导数写成
+\[
+ L'(z)=\frac1z=\frac1a\sum_{j=0}^\infty(-1)^j\left(\frac{z-a}{a}\right)^j .
+\]
+逐项积分时，幂次由 $j$ 升到 $n=j+1$，同时除以 $n$。在 $a$ 处比较函数值确定积分常数，记所得 Taylor 级数之和为
 \[
   S(z)=L(a)+\sum_{n=1}^\infty\frac{(-1)^{n-1}}{n}\left(\frac{z-a}{a}\right)^n,
 \]
-其收敛半径为 $R_a=|a|=\sqrt 2>1$。记 $B=B(a,\sqrt 2)$。它与实轴的交集恰是 $(0,2)$，故 $B\cap D$ 分为上、下两块。上半块含 $a$，由恒等定理 $S=L$。在下半块，$S'=L'=1/z$，故 $S-L$ 为常数。在 $1$ 处比较边值，$S(1)=\log 1=0$，而下侧的 $L$ 趋于 $2\pi i$。所以整个下半块上 $S=L-2\pi i$。
+系数模的 $n$ 次根是 $n^{-1/n}/|a|$，故其收敛半径为 $R_a=|a|=\sqrt 2>1$。记 $B=B(a,\sqrt 2)$。它与实轴的交集恰是 $(0,2)$，故 $B\cap D$ 分为上、下两块。上半块含 $a$，由恒等定理 $S=L$。在下半块，$S'=L'=1/z$，故 $S-L$ 为常数。在 $1$ 处比较边值，$S(1)=\log 1=0$，而下侧的 $L$ 趋于 $2\pi i$。所以整个下半块上 $S=L-2\pi i$。
 
 要把 $S$ 和 $L$ 拼起来，它们须在\emph{整个交集}上相等，仅在上半块相等还不够。
 \end{classroomqa}
@@ -121,7 +89,9 @@ Hee Oh 与 Dale Winter，\textit{Prime number theorems and holonomies for hyperb
 
 \section{收敛圆周上的奇异点与缺项级数}
 
-若原域就是圆盘 $D=B(0,R)$，它与另一个开圆盘的非空交集总是凸的，因而连通。这时，只要在边界点附近从盘内一侧得到开拓，就能把它和 $f$ 拼起来。反过来，任何整体开拓都经过某个边界点，限制在该点附近便是局部开拓。这就解释了圆盘上两种自然边界定义为何相合。
+上节的割平面对数在割线两侧有不同的极限。若把原域换成一个圆盘，还会遇到两侧无法兼顾的困难吗？
+
+设原域为 $D=B(0,R)$。它与另一个开圆盘的非空交集总是凸的，因而连通。只要边界点附近的开拓在交集的一小片上与 $f$ 相同，恒等定理就保证它在整个交集上与 $f$ 相同。于是可以把两个函数拼起来。反过来，任何整体开拓都会经过某个边界点，限制在该点附近便是局部开拓。圆盘上两种自然边界的定义因此相合。
 
 \begin{definition}[圆盘边界上的正则点与奇异点]
 设 $f$ 在圆盘 $D=B(0,R)$ 内全纯，$w\in\partial D$。若存在半径 $r>0$ 及全纯函数 $g:B(w,r)\to\C$ 使 $g=f$ 于 $B(w,r)\cap D$，称 $w$ 为 $f$ 的\textbf{正则点}（regular point），称 $g$ 为 $f$ 在 $w$ 处的直接开拓；否则称 $w$ 为 $f$ 的\textbf{奇异点}（singular point）。
@@ -134,7 +104,12 @@ Hee Oh 与 Dale Winter，\textit{Prime number theorems and holonomies for hyperb
 \begin{proof}
 记 $D=B(0,R)$。若圆周上每一点 $w$ 都是正则点，就能各取一个直接开拓圆盘 $B(w,r_w)$。不同点给出的 $r_w$ 未必有正的共同下界。先由圆周紧性选出有限个圆盘 $B_j=B(w_j,r_j)$（$1\le j\le N$）覆盖 $\partial D$，记对应函数为 $g_j$。我们需要解决两件事：各盘上得到的函数能否拼合，拼合后的定义域又能否包含更大的同心圆盘？
 
-\textbf{先检验相交圆盘上的一致性。} 若 $B_j\cap B_k\ne\varnothing$，我们要在交集中找到一块仍在 $D$ 内的开集，以便用 $f$ 比较 $g_j$ 与 $g_k$。两盘同心时，这样的开集可在圆心朝原点的一侧取得。若 $w_j\ne w_k$，记 $d=|w_j-w_k|$。两盘相交给出 $d<r_j+r_k$，故可选 $t\in(0,d)$，使 $t<r_j$ 且 $d-t<r_k$。弦 $[w_j,w_k]$ 上距 $w_j$ 为 $t$ 的点 $P$ 就落在两盘中。弦的内部又在 $D$ 中，所以 $B_j\cap B_k\cap D$ 是非空开集。其上 $g_j=f=g_k$，而 $B_j\cap B_k$ 连通，恒等定理便给出整个交集上的相等。若一盘包含另一盘，上述选点仍然有效，也可以直接从覆盖中去掉小盘。
+\textbf{先检验相交圆盘上的一致性。} 若 $B_j\cap B_k\ne\varnothing$，我们要在交集中找到一块仍在 $D$ 内的开集，以便用 $f$ 比较 $g_j$ 与 $g_k$。两盘同心时，这样的开集可在圆心朝原点的一侧取得。若 $w_j\ne w_k$，记 $d=|w_j-w_k|$。两盘相交给出 $d<r_j+r_k$，故可选 $t\in(0,d)$，使 $t<r_j$ 且 $d-t<r_k$。弦 $[w_j,w_k]$ 上距 $w_j$ 为 $t$ 的点 $P$ 就落在两盘中。令 $\lambda=t/d$，则 $P=(1-\lambda)w_j+\lambda w_k$。因为两圆心同在 $|z|=R$ 上，
+\[
+ |P|^2=(1-\lambda)|w_j|^2+\lambda|w_k|^2-\lambda(1-\lambda)d^2
+ =R^2-\lambda(1-\lambda)d^2<R^2 .
+\]
+这就验证了弦的内部确实在 $D$ 中，所以 $B_j\cap B_k\cap D$ 是非空开集。其上 $g_j=f=g_k$，而 $B_j\cap B_k$ 连通，恒等定理便给出整个交集上的相等。若一盘包含另一盘，上述选点仍然有效，也可以直接从覆盖中去掉小盘。
 
 \begin{center}
 \begin{tikzpicture}[scale=1.05]
@@ -181,7 +156,7 @@ Hee Oh 与 Dale Winter，\textit{Prime number theorems and holonomies for hyperb
 
 \section{解析元素、沿路径解析开拓与单值性定理}
 
-割平面对数的例子还可以换一种问法。在割线上方取一个小圆盘，只保留 $L$ 在盘内的取值。从这里出发越过正实轴，若不预先规定下半平面的取值，刚才的 Taylor 级数就给出了开拓。接下来可以换中心再展开，一盘接一盘地沿曲线前进。要描述这个过程，先说明在换盘时需要保留什么。
+在割线上方取个小圆盘，只保留 $L$ 在盘内的值。若不预先规定下方的值，就能用刚才的 Taylor 级数越过正实轴。沿曲线逐次换中心再展开，怎样保证前后两步相容？
 
 \begin{courseconcept}
 \begin{definition}[解析元素、函数芽、直接开拓与沿路径解析开拓]
@@ -189,10 +164,12 @@ Hee Oh 与 Dale Winter，\textit{Prime number theorems and holonomies for hyperb
 \begin{itemize}
   \item 一个\textbf{解析元素}（function element）是二元组 $(f,G)$，其中 $G\subseteq\C$ 为区域，$f\in\mathcal O(G)$。给定 $a\in D_0\cap D_1$，若 $(f,D_0)$ 与 $(g,D_1)$ 在 $a$ 的某个邻域上相等（等价地，$f$ 与 $g$ 在 $a$ 处的全部 Taylor 系数相同），就说它们在 $a$ 处确定同一个\textbf{函数芽}（germ）。
   \item 若两元素 $(f,D_0)$ 与 $(g,D_1)$ 满足 $D_0\cap D_1\ne\varnothing$ 且 $f\equiv g$ 于 $D_0\cap D_1$，称它们互为\textbf{直接解析开拓}，记作 $(f,D_0)\sim(g,D_1)$。这一关系对称，无须谁包含谁。
-  \item 给定连续曲线 $\gamma:[0,1]\to\C$ 及以起点 $\gamma(0)$ 为心的初始元素 $(f_0,D_0)$。若存在分点 $0=s_0<s_1<\dots<s_n=1$ 及一串圆盘元素 $(f_0,D_0),(f_1,D_1),\dots,(f_n,D_n)$（末圆盘 $D_n$ 以终点 $\gamma(1)$ 为心），满足 $\gamma([s_j,s_{j+1}])\subseteq D_j$（$0\le j<n$）且相邻元素互为直接开拓 $(f_j,D_j)\sim(f_{j+1},D_{j+1})$，则称 $(f_n,D_n)$ 是 $(f_0,D_0)$ 沿路径 $\gamma$ 的\textbf{解析开拓}。
+  \item 给定连续曲线 $\gamma:[0,1]\to\C$。取分点 $0=s_0<s_1<\dots<s_n=1$ 及一串圆盘元素 $(f_0,D_0),(f_1,D_1),\dots,(f_n,D_n)$，首末两盘分别以 $\gamma(0),\gamma(1)$ 为心。若 $\gamma([s_j,s_{j+1}])\subseteq D_j$（$0\le j<n$）且 $(f_j,D_j)\sim(f_{j+1},D_{j+1})$，则称 $(f_n,D_n)$ 是 $(f_0,D_0)$ 沿路径 $\gamma$ 的\textbf{解析开拓}。
 \end{itemize}
 \end{definition}
 \end{courseconcept}
+
+这里 $s_j$ 同时是前一段的右端点与后一段的左端点，所以交接点 $\gamma(s_j)$ 同时属于 $D_{j-1}$ 与 $D_j$。最后一次交接时 $\gamma(1)$ 就是末盘的圆心。这样每次换盘都能在交接点附近比较两个函数。
 
 沿路开拓只要求\emph{相邻}两盘上的函数相容。若路径绕回旧处，即使眼下的圆盘与很早以前的一盘重叠，定义也没有要求二者给出相同的值。
 
@@ -223,7 +200,7 @@ Hee Oh 与 Dale Winter，\textit{Prime number theorems and holonomies for hyperb
 第一对圆盘上的函数代表同一个起点芽，故在起点的某个邻域上一致。两盘的交集凸，因而连通，用恒等定理就得到第一步。设第 $k$ 步成立。在 $\gamma(t_k)$ 处，两条链的新旧圆盘共四个，都含这个点，故有一个公共小圆盘。两旧函数在小盘上相等，而各链的新旧函数也在小盘上相等。于是两新函数在这个小盘上相等，再由恒等定理便知它们在两新盘的整个交集上相等。到达终点后，同样比较两条链各自的最后一段和末盘，即得两个末函数在较小的末盘上相等。
 \end{supplement}
 
-现在换一条路会怎样？在 $1$ 的小圆盘 $D_0$ 上取 $L(1)=0$ 的全纯对数 $L$。这里选的是 $1$ 附近的局部分支，与前面割去正实轴时的定义域不同。沿常值路径开拓，仍得到 $L$。沿单位圆 $\gamma(t)=e^{2\pi it}$ 正向走一圈，却得到 $L+2\pi i$。这是因为途中各盘的导数均为 $1/z$，沿路积分给出的总改变量为
+现在换一条路会怎样？在 $1$ 的小圆盘 $D_0$ 上取 $L(1)=0$ 的全纯对数 $L$。这里选的是 $1$ 附近的局部分支，与前面割去正实轴时的定义域不同。沿常值路径开拓，仍得到 $L$。沿单位圆 $\gamma(t)=e^{2\pi it}$ 正向走一圈，却得到 $L+2\pi i$。具体地，将单位圆分成有限段，使每段都落在避开零点的小圆盘里。每盘上都能取对数。交接时，新旧对数在交接点相差 $2\pi i$ 的整数倍，调整新对数的常数使两者在该点相同。两者的导数均为 $1/z$，交集又连通，所以在整个交集上相同。这样逐段接好后，沿路积分给出的总改变量为
 \[
  \int_\gamma\frac{dz}{z}=\int_0^1 2\pi i\,dt=2\pi i.
 \]
@@ -261,7 +238,7 @@ Hee Oh 与 Dale Winter，\textit{Prime number theorems and holonomies for hyperb
 \[
  d=\min_{0\le j<n}\dist(E_j,\C\setminus D_j)>0.
 \]
-由 $H$ 在紧正方形 $[0,1]^2$ 上的一致连续性，只要 $u$ 充分接近 $t$，就对所有 $s\in[0,1]$ 同时有 $|\gamma_u(s)-\gamma_t(s)|<d$。于是 $\gamma_u$ 的每一段仍在原来对应的圆盘中，起终点也未变，沿 $\gamma_t$ 的开拓链可原样用于 $\gamma_u$。由固定路径的唯一性，终点芽在参数 $t$ 的某个邻域内不变。区间 $[0,1]$ 连通，所以终点芽处处相同。
+由 $H$ 在紧正方形 $[0,1]^2$ 上的一致连续性，只要 $u$ 充分接近 $t$，就对所有 $s\in[0,1]$ 同时有 $|\gamma_u(s)-\gamma_t(s)|<d$。于是 $\gamma_u$ 的每一段仍在原来对应的圆盘中，起终点也未变，沿 $\gamma_t$ 的开拓链可原样用于 $\gamma_u$。由固定路径的唯一性，终点芽在参数 $t$ 的某个邻域内不变。把终点芽等于 $\gamma_0$ 终点芽的参数组成集合 $E$。刚才的局部不变性说明 $E$ 和它的补集都相对开。又 $0\in E$，由区间的连通性即得 $E=[0,1]$。这里只在每个固定的 $t$ 附近沿用一条圆盘链，无须找到一条适合全部路径的链。
 
 为何还须每条中间路径都允许开拓？以 $1$ 为基点的单位圆与常值路径在 $\C$ 中可以定端同伦，但变形时必有一条路径经过 $0$。否则绕 $0$ 的圈数沿同伦不变，无法从 $1$ 变成 $0$。对数芽却不能沿经过 $0$ 的路径开拓到底。若能做到，等式 $e^{g(z)}=z$ 就会由恒等定理沿重叠圆盘一直传到 $0$，而指数函数没有零点。
 
@@ -273,13 +250,13 @@ Hee Oh 与 Dale Winter，\textit{Prime number theorems and holonomies for hyperb
 \begin{proof}[由收敛圆周的奇异点和黎曼映射定理再证]
 这条路线先用半径走到假想的奇异点，再用坐标变换处理不能沿直线走遍的区域。
 
-\textbf{情形一，单位圆盘 $\D$，起点 $a=0$。} 设 $f$ 在原点的 Taylor 级数之和为 $S$，收敛半径为 $R\ge r$。若 $R<1$，则 $|z|=R$ 上有一个奇异点 $z_*$。这个点仍在 $\D$ 中，因此可以沿半径 $\gamma(t)=tz_*$（$0\le t\le1$）一直开拓到它。记终点芽的代表为 $g\in\mathcal O(B(z_*,\delta))$。
+\textbf{情形一：单位圆盘 $\D$，起点 $a=0$。} 设 $f$ 在原点的 Taylor 级数之和为 $S$，收敛半径为 $R\ge r$。若 $R<1$，则 $|z|=R$ 上有一个奇异点 $z_*$。这个点仍在 $\D$ 中，因此可以沿半径 $\gamma(t)=tz_*$（$0\le t\le1$）一直开拓到它。记终点芽的代表为 $g\in\mathcal O(B(z_*,\delta))$。
 
 要与奇异性矛盾，还得说明 $g$ 确实延续了 $S$。取 $t<1$ 充分接近 $1$，使 $tz_*$ 同时落在终点盘和最后一段所用的圆盘内。这两盘上的函数在交集上相同，所以截短到 $tz_*$ 的路径得到的芽由 $g$ 表示。另一方面，截短后的整条闭线段都落在 $B(0,R)$ 内，用 $S$ 就能沿它开拓。固定路径的唯一性给出 $g=S$ 于 $tz_*$ 的某邻域。两盘 $B(z_*,\delta)$ 与 $B(0,R)$ 的交集连通，由恒等定理，$g$ 就是 $S$ 在 $z_*$ 处的直接开拓。这与 $z_*$ 是奇异点矛盾。故 $R\ge1$，$S$ 在整个 $\D$ 上给出所求开拓。
 
-\textbf{情形二，全平面 $\C$。} 平移使 $a=0$。若 Taylor 收敛半径 $R$ 有限，仍可在 $|z|=R$ 上取奇异点并沿半径开拓到它，得到同样的矛盾。故 $R=\infty$，级数之和就是所求整函数。
+\textbf{情形二：全平面 $\C$。} 平移使 $a=0$。若 Taylor 收敛半径 $R$ 有限，仍可在 $|z|=R$ 上取奇异点并沿半径开拓到它，得到同样的矛盾。故 $R=\infty$，级数之和就是所求整函数。
 
-\textbf{情形三，一般单连通真子域 $D\subsetneq\C$。} 这样的区域可以弯曲、狭长，甚至无界，连接两点的直线段未必全在域内。若能把它双全纯地映到单位圆盘，就可以在新坐标中沿半径走。第\ref{ch:14}回的\textbf{黎曼映射定理}恰好保证存在这样的映射 $g:D\to\D$，还可利用圆盘自同构的传递性使 $g(a)=0$。这是本证法用到的独立结论，下回用全纯开方和极值法构造 $g$。此处把全平面单独处理，也是因为 Liouville 定理排除了从 $\C$ 到 $\D$ 的全纯双射。
+\textbf{情形三：一般单连通真子域 $D\subsetneq\C$。} 这样的区域可以弯曲、狭长，甚至无界，连接两点的直线段未必全在域内。若能把它双全纯地映到单位圆盘，就可以在新坐标中沿半径走。第\ref{ch:14}回的\textbf{黎曼映射定理}恰好保证存在这样的映射 $g:D\to\D$，还可利用圆盘自同构的传递性使 $g(a)=0$。这是本证法用到的独立结论，下回用全纯开方和极值法构造 $g$。此处把全平面单独处理，也是因为 Liouville 定理排除了从 $\C$ 到 $\D$ 的全纯双射。
 
 由第\ref{ch:08}回的反函数定理，$g^{-1}$ 全纯。令 $h=f\circ g^{-1}$，则 $h$ 在像集 $g(\Delta)$ 上全纯。须留意 $g(\Delta)$ 未必仍是圆盘；但由开映射定理，它是包含原点的开集，因此可在其中取一个以 $0$ 为心的小圆盘 $\Delta_0\subseteq g(\Delta)$ 作为初始盘（此后每次换盘亦可作同样的局部限制）。
 
@@ -290,7 +267,7 @@ Hee Oh 与 Dale Winter，\textit{Prime number theorems and holonomies for hyperb
 
 \section{Schwarz 反射原理：跨实轴的解析开拓}
 
-沿固定路径的解析开拓一旦存在，恒等定理便能逐段确定它的函数芽。要跨过一个边界点，还须另行证明开拓存在；收敛圆周上的奇异点已经说明这一步可能失败。现在假设边界含有一段实轴，函数在这段上连续且取实值。此时几何对称性直接给出另一侧的候选公式，剩下要证的是它在接缝上也全纯。
+给定上半平面里的函数，怎样猜出它在下半平面里的值？先试 $f(z)=z^2$。把下面的点 $z$ 翻到上面，算出 $f(\bar z)=\bar z^2$，再把结果翻回来，就得到 $z^2$。沿实轴两侧的值恰好接上，因为 $f$ 在实轴上取实值。对一般全纯函数，这样反射以后，怎样证明它在实轴上也全纯？
 
 \begin{courseboard}
 \begin{theorem}[Schwarz 反射原理]
@@ -371,7 +348,12 @@ Hee Oh 与 Dale Winter，\textit{Prime number theorems and holonomies for hyperb
 \end{proof}
 
 \begin{supplement}[沿实轴直接分割的简证]\label{extra:17.5}
-也可以直接沿实轴将 $T$ 劈成上下两个闭多边形 $T_1,T_2$。由于 $T_1,T_2$ 紧且含于开集 $\Omega$，将它们分别向上、向下作极小平移 $T_1+i\delta\subset\Omega_+$ 与 $T_2-i\delta\subset\Omega_-$，平移后各自落在全纯区域内，边界积分均为零。令 $\delta\downarrow 0$，由 $F$ 在 $T$ 的紧邻域上的一致连续性立得 $\int_{\partial T_1}F\,dz=\int_{\partial T_2}F\,dz=0$；再将两式相加，实轴上的公共边方向相反正好抵消，便同样得到 $\int_{\partial T}F\,dz=0$。
+也可以直接沿实轴将 $T$ 劈成上下两个闭多边形 $T_1,T_2$。由于 $T_1,T_2$ 紧且含于开集 $\Omega$，将它们分别向上、向下作极小平移 $T_1+i\delta\subset\Omega_+$ 与 $T_2-i\delta\subset\Omega_-$，平移后各自落在全纯区域内，边界积分均为零。令 $\delta\downarrow 0$，例如上半部的平移不改变 $dz$，故有
+\[
+ \left|\int_{\partial(T_1+i\delta)}F\,dz-\int_{\partial T_1}F\,dz\right|
+ \le\ell(\partial T_1)\max_{z\in\partial T_1}|F(z+i\delta)-F(z)|.
+\]
+由 $F$ 在 $T$ 的紧邻域上的一致连续性，右端趋于零。下半部同样估计，得到 $\int_{\partial T_1}F\,dz=\int_{\partial T_2}F\,dz=0$；再将两式相加，实轴上的公共边方向相反正好抵消，便同样得到 $\int_{\partial T}F\,dz=0$。
 \end{supplement}
 
 \begin{supplement}[精选例题：跨一般直线的反射，以及半平面全纯函数的刚性]
@@ -410,7 +392,7 @@ Hee Oh 与 Dale Winter，\textit{Prime number theorems and holonomies for hyperb
 
 \section{两圆之间的 Schwarz 反射、亚纯开拓与有限 Blaschke 乘积}
 
-实轴反射的两次共轭，第一次作用于自变量，第二次作用于函数值。相应地，在两个圆周之间作反射时，必须分别指定源圆与像圆。圆反射把圆心送到无穷远，因而即使已知一侧的函数处处全纯，另一侧也可能出现极点。
+现在把实轴弯成圆周。刚才的公式把点翻一次，把函数值再翻一次。相应地，在两个圆周之间作反射时，必须分别指定源圆与像圆。圆反射把圆心送到无穷远，因而即使已知一侧的函数处处全纯，另一侧也可能出现极点。
 
 设源圆盘 $D=B(a,r)$ 与像圆盘 $D'=B(b,R)$（$r,R>0$），分别记关于 $\partial D$ 与 $\partial D'$ 的圆周反射为 $J_D$ 与 $J_{D'}$。回忆第\ref{ch:09}回的圆反射几何：当 $z\ne a$ 时，点 $z$ 与其反射点 $J_D(z)$ 位于自圆心 $a$ 出发的同一条射线上，且满足距离之积等于半径平方，即
 \[
@@ -473,7 +455,7 @@ Hee Oh 与 Dale Winter，\textit{Prime number theorems and holonomies for hyperb
 \]
 因此 $P$ 将 $D$ 映为上半平面，将 $\partial D$ 映为扩充实轴。$P$ 的极点是 $a+r\alpha$，选取 $\alpha$ 时已经避开 $p$。同样，$Q$ 将 $\partial D'$ 映为扩充实轴，极点避开了 $f(p)$。由连续性，缩小 $p$ 的邻域可使 $P$ 与 $Q\circ f$ 在所用范围内都取有限值。
 
-在 $P(p)\in\R$ 周围取足够小的圆盘，复合函数 $h=Q\circ f\circ P^{-1}$ 在上半盘全纯，连续到实轴段且在那里只取实值。这里只用到 $f(I)\subseteq\partial D'$，无须 $f(U)\subseteq D'$。按实轴反射原理，$h$ 在下半盘开拓为 $\overline{h(\bar u)}$。由于 $Q^{-1}$ 的唯一极点是 $Q(\infty)=-i$，而 $Q(f(p))\in\R$，再缩小圆盘即可使开拓后的像避开 $-i$。
+在 $P(p)\in\R$ 周围取足够小的圆盘，复合函数 $h=Q\circ f\circ P^{-1}$ 在上半盘全纯，连续到实轴段且在该段上只取实值。这里只用到 $f(I)\subseteq\partial D'$，无须 $f(U)\subseteq D'$。按实轴反射原理，$h$ 在下半盘开拓为 $\overline{h(\bar u)}$。由于 $Q^{-1}$ 的唯一极点是 $Q(\infty)=-i$，而 $Q(f(p))\in\R$，再缩小圆盘即可使开拓后的像避开 $-i$。
 
 在上面的 $u$ 坐标中，$J_D$ 将 $u$ 换成 $1/\bar u$，从而 $P(J_D(z))=\overline{P(z)}$。同理 $Q(J_{D'}(w))=\overline{Q(w)}$。变回原坐标，在弧外一侧得到
 \[
@@ -525,7 +507,7 @@ Hee Oh 与 Dale Winter，\textit{Prime number theorems and holonomies for hyperb
   B_a(z)=\frac{z-a}{1-\bar a z},\qquad
   |z-a|=|1-\bar a z|\quad(|z|=1).
 \]
-令 $B=\prod_{j=1}^N B_{a_j}$（无零点时取空积 $B=1$）。商函数 $h=f/B$ 在各 $a_j$ 处皆为可去奇点，补值后在闭盘 $\overline\D$ 上连续且处处非零，并在整个圆周 $\partial\D$ 上仍满足 $|h|=1$。将最大模原理分别用于 $h$ 与 $1/h$，在盘内得到 $|h|\le1$ 与 $|h|\ge1$。因此 $|h|\equiv1$，再用最大模原理知 $h$ 是常数 $\lambda$。所以 $f$ 只剩一个转角的自由度，它具有\textbf{有限 Blaschke 乘积}的形式
+令 $B=\prod_{j=1}^N B_{a_j}$（无零点时取空积 $B=1$）。若 $a$ 是 $m$ 重零点，乘积中有 $m$ 个分子是 $z-a$，而各因子的分母在闭盘上都不为零。因此在 $a$ 附近可写成 $f=(z-a)^m u$、$B=(z-a)^m v$，其中 $u(a)v(a)\ne0$。约分后在 $a$ 处应填入 $u(a)/v(a)$，这个值也不为零。于是商函数 $h=f/B$ 在各 $a_j$ 处皆为可去奇点，补值后在闭盘 $\overline\D$ 上连续且处处非零，并在整个圆周 $\partial\D$ 上仍满足 $|h|=1$。将最大模原理分别用于 $h$ 与 $1/h$，在盘内得到 $|h|\le1$ 与 $|h|\ge1$。因此 $|h|\equiv1$，再用最大模原理知 $h$ 是常数 $\lambda$。所以 $f$ 只剩一个转角的自由度，它具有\textbf{有限 Blaschke 乘积}的形式
 \[
   f(z)=\lambda\prod_{j=1}^N\frac{z-a_j}{1-\overline{a_j}z},
   \qquad |\lambda|=1.
@@ -539,28 +521,64 @@ Hee Oh 与 Dale Winter，\textit{Prime number theorems and holonomies for hyperb
 在 $\D$ 内全纯且处处非零。在 $|z|=1,\ z\ne 1$ 处，指数 $-(1+z)/(1-z)$ 为纯虚数，故 $|f(z)|=1$。沿实轴半径 $r\uparrow 1$ 却有 $f(r)\to 0$，这与圆周上任意接近 $1$ 的点处模恒为一不相容。所以 $f$ 在每段避开 $1$ 的圆弧上都能反射，仍不能连续延拓到整个闭盘。它无零点又非常数，因而也不可能是有限 Blaschke 乘积。
 \end{supplement}
 
-\begin{furtherreading}
-解析开拓、收敛圆周奇异点、沿路径开拓与单值性定理对应主教材 Conway I，第 IX 章 §§1--3（印刷第 210--220 页），以及 Walter Rudin, \textit{Real and Complex Analysis}（3rd ed.），第 16 章 §§16.1--16.16（印刷第 319--328 页，其中 16.9--16.11 在印刷第 323--325 页处理固定路径，16.13--16.15 在第 325--327 页处理定端同伦，第 334 页习题 15 提示利用 Riemann 映射的另一证法）；中文教材可参看谭小江、伍胜健《复变函数简明教程》§7.1、§7.3（印刷第 172--177、183--185 页），以及王晓光《复变函数》第 34 章。实轴反射与两圆反射可分别对读谭、伍 §7.3 定理 1（印刷第 183--184 页）、定理 2（第 185 页）。Conway I 第 IX 章 §1 定理 1.1（第 211--212 页）给出实轴拼接的另一种积分估计，第 213 页习题 2(d)、3 分别讨论圆周与亚纯函数。关于 Cayley 变换搬运圆弧，亦可并读 Stein \& Shakarchi 第 2 章 §5.4 定理 5.6 与第 8 章 §1.1。
-\end{furtherreading}
+\begin{remark}[动力学 $\zeta$ 函数、Hausdorff 维数与相位相消]
+几何级数在 $|z|\ge1$ 时就不再收敛了，和函数却能越过除 $1$ 外的每个圆周点。Riemann $\zeta$ 函数也有类似的现象。Dirichlet 级数 $\sum_{n=1}^\infty n^{-s}$ 只在 $\Re s>1$ 时收敛，$\zeta$ 函数却可以亚纯开拓到整个复平面，唯一的极点是 $s=1$ 处的简单极点。
 
-\begin{coursemotivation}
+在 Riemann $\zeta$ 函数的 Euler 乘积中，每个素数出现一个因子。若要数动力系统的闭轨道，可用\textbf{本原周期轨道}代替素数。沿同一轨道多绕几圈不另立因子，重复绕行的信息已在单个因子的几何级数展开中。给每条本原轨道 $\tau$ 赋予正长度 $\ell(\tau)$，在各自绝对收敛的半平面内比较
+\[
+  \zeta(s)=\prod_{p\text{ 素数}}(1-e^{-s\log p})^{-1}
+  \qquad\longleftrightarrow\qquad
+  \zeta_{\mathrm{dyn}}(s)=\prod_{\tau}(1-e^{-s\ell(\tau)})^{-1}.
+\]
+在双曲曲面的闭测地线计数中，$\ell(\tau)$ 可直接取几何长度。上式对应 Ruelle 型乘积；曲面的 Selberg $\zeta$ 函数还会对每条测地线引入一族附加因子。随着动力系统或长度定义的变化，乘积绝对收敛的临界横坐标也会随之改变。
+
+\textbf{补充（双曲有理映射的具体模型）。} 设 $P$ 为次数 $m\ge2$ 的双曲有理映射，即每个临界点的轨道都趋向吸引周期轨道。若本原周期轨道 $\tau$ 在 Julia 集 $J(P)$ 中，最小周期为 $n$，取 $x\in\tau$，令 $\lambda_\tau=(P^n)'(x)$ 为周期轨道乘子。这里 $P^n$ 表示迭代 $n$ 次，在无穷远点用局部坐标求导。链式法则表明换一个起点只使因子循环换位。这样的周期轨道排斥附近的点，故 $\ell(\tau)=\log|\lambda_\tau|>0$。
+
+此时乘积的绝对收敛半平面为 $\Re s>d$，其中 $d=\dim_H J(P)$ 是 Julia 集的 \textbf{Hausdorff 维数}。对直径至多为 $\delta$ 的可数覆盖 $(U_j)$，取 $\sum_j(\diam U_j)^\alpha$ 的下确界，再令 $\delta\downarrow0$。使所得极限为零的 $\alpha>0$ 的下确界就是维数。例如非退化光滑曲线的维数为 $1$，非空平面开集的维数为 $2$。
+
+乘积不再绝对收敛时，还能向左开拓多远？若 $P$ 不与 $z\mapsto z^m$ 或 $z\mapsto z^{-m}$ 作 Möbius 共轭，Oh 与 Winter 证明存在 $\varepsilon>0$，使 $\zeta_{\mathrm{dyn}}$ 在 $\Re s\ge d-\varepsilon$ 上除 $s=d$ 处的单极点外全纯且无零点。图中虚线标出开拓后抵达的位置。理解这一进展的线索在于相位。写 $s=\sigma+it$，则
+\[
+ e^{-s\ell(\tau)}=e^{-\sigma\ell(\tau)}e^{-it\ell(\tau)}.
+\]
+若逐项取模，第二个因子提供的相消就消失了。证明中用到的 Dolgopyat 型估计正是要利用这种相消。
+\end{remark}
+
+\begin{center}
+\begin{tikzpicture}[x=1.0cm,y=0.84cm]
+  \draw[->, >=Stealth] (-0.5,0)--(5.6,0) node[right] {$\Re s$};
+  \draw[->, >=Stealth] (0,-0.95)--(0,1.35) node[above] {$\Im s$};
+  \draw[thick] (3.05,-0.92)--(3.05,1.18);
+  \draw[dashed, accentblue] (2.0,-0.92)--(2.0,1.18);
+  \fill[accentblue] (3.05,0) circle (1.9pt) node[below right] {$d\,(\mathrm{Hdim})$};
+  \node[above, font=\small] at (4.36,0.40) {原收敛半平面};
+  \draw[<->, >=Stealth, accentblue] (2.0,-0.75)--(3.05,-0.75) node[midway, below, font=\small] {$\varepsilon$};
+\end{tikzpicture}
+\end{center}
+
+开头的 $1$ 和 $-1$ 都在几何级数的收敛圆周上，却只有 $1$ 是和函数的奇点。缺项级数 $\sum_{k\ge1}z^{k!}$ 则在每个单位根处都遇到障碍，连一小段圆弧也无法越过。还有第三种情况。割平面对数可以从一侧跨过去，但若还要保留另一侧原来的值，两边就接不上。
+
 沿路径逐盘开拓，靠的是相邻两盘在重叠处取值相同。越过圆弧作反射，则是借边界上的对称条件写出另一侧的公式。单位圆盘对两种方法都很方便，既可以从圆心沿半径走到任何内点，又有显式的圆周反射。单值性定理的第二种证明正是借用了这样的圆盘坐标。
 
 现在还欠一步。面对形状任意的单连通平面真子域，怎样找到一个把它双全纯地映到单位圆盘的坐标变换？下一回将从一族映射中挑出所需的那一个，进而考察这个对应能否一直延伸到边界。
-\end{coursemotivation}
+
+\begin{furtherreading}
+解析开拓、收敛圆周奇异点、沿路径开拓与单值性定理对应主教材 Conway I，第 IX 章 §§1--3（印刷第 210--220 页），以及 Walter Rudin, \textit{Real and Complex Analysis}（3rd ed.），第 16 章 §§16.1--16.16（印刷第 319--328 页，其中 16.9--16.11 在印刷第 323--325 页处理固定路径，16.13--16.15 在第 325--327 页处理定端同伦，第 334 页习题 15 提示利用 Riemann 映射的另一证法）；中文教材可参看谭小江、伍胜健《复变函数简明教程》§7.1、§7.3（印刷第 172--177、183--185 页），以及王晓光《复变函数》第 34 章。实轴反射与两圆反射可分别对读谭、伍 §7.3 定理 1（印刷第 183--184 页）、定理 2（第 185 页）。Conway I 第 IX 章 §1 定理 1.1（第 211--212 页）给出实轴拼接的另一种积分估计，第 213 页习题 2(d)、3 分别讨论圆周与亚纯函数。关于 Cayley 变换搬运圆弧，亦可并读 Stein \& Shakarchi 第 2 章 §5.4 定理 5.6 与第 8 章 §1.1。
+
+关于双曲有理映射的动力 zeta 函数与本原轨道开拓条带，见 Hee Oh 与 Dale Winter，\textit{Prime number theorems and holonomies for hyperbolic rational maps}（2016 年预印本，\href{https://arxiv.org/abs/1603.00107}{arXiv:1603.00107}），第 2 页公式 (1.2) 与第 3 页定理 1.2(1) 给出上述轨道长度、乘积与开拓条带的准确假设，可对照文中定义核查每条本原轨道在乘积中的计数方式。
+\end{furtherreading}
 
 \fi
 
 \ifreviewonly\else\clearpage\fi
 \BookReview{
 \begin{enumerate}
-  \item \AddReviewBookmark{1. 整体开拓与自然边界}\textbf{整体开拓与自然边界。} 设 $f$ 在真子域 $D\subsetneq\C$ 全纯，$R_a$ 为 $f$ 在 $a\in D$ 处的 Taylor 收敛半径。恒有 $R_a\ge\dist(a,\partial D)$。若能保持旧值开拓到更大区域 $\Omega$，在 $\partial D\cap\Omega$ 中一点附近取内点 $a$，就得到严格不等式。所以若处处取等号，就不可能在保留原域全部函数值的前提下作整体开拓。本回称这样的边界为自然边界，须与“从任一侧都不能局部跨越”的约定区分。逆命题在本回约定下不成立，例如割平面 $\C\setminus[0,\infty)$ 上的对数分支两岸极限相差 $2\pi i$，但 $a=1+i$ 处 $R_a=\sqrt{2}>1$，越界后 Taylor 和只在上侧与原函数一致。
+  \item \AddReviewBookmark{1. 整体开拓与自然边界}\textbf{整体开拓与自然边界。} 设 $f$ 在真子域 $D\subsetneq\C$ 全纯，$R_a$ 为 $f$ 在 $a\in D$ 处的 Taylor 收敛半径。恒有 $R_a\ge\dist(a,\partial D)$。若能保持旧值开拓到更大区域 $\Omega$，取 $b\in\partial D\cap\Omega$ 及 $B(b,r)\subset\Omega$。选 $a\in D$ 使 $|a-b|<r/4$，则 $B(a,r/2)\subset\Omega$，所以 $R_a\ge r/2>|a-b|\ge\dist(a,\partial D)$。所以若处处取等号，就不可能在保留原域全部函数值的前提下作整体开拓。本回称这样的边界为自然边界，须与“从任一侧都不能局部跨越”的约定区分。逆命题在本回约定下不成立，例如割平面 $\C\setminus[0,\infty)$ 上的对数分支两岸极限相差 $2\pi i$，但 $a=1+i$ 处 $R_a=\sqrt{2}>1$，越界后 Taylor 和只在上侧与原函数一致。
   \item \AddReviewBookmark{2. 收敛圆周奇异点与缺项级数}\textbf{收敛圆周奇异点与缺项级数。} 幂级数的收敛半径若为 $0<R<\infty$，在 $|z|=R$ 上必有一点不能直接开拓。否则用有限个开拓圆盘覆盖圆周，相交两盘在 $|z|<R$ 内有公共点（不同心时在连心弦上取），由恒等定理知两开拓相合。拼成的开集含整个闭盘，故含更大的同心圆盘，矛盾。对于 $\sum_{k\ge1} z^{k!}$，在单位根 $\xi=e^{2\pi ip/q}$ 处沿 $z=r\xi$ 令 $r\uparrow1$，$k\ge q$ 的各项均为正，任取 $M$ 项之和趋于 $M$。故每个单位根都是奇异点，由稠密性知整个圆周处处奇异。
 \end{enumerate}
 \AddReviewBookmark{3. 沿路径开拓与单值性定理}
 
 \begin{courserecap}[3.\enspace 沿路径开拓与单值性定理]
-同一点附近相等的全纯函数代表同一个芽。沿路径取覆盖链，相邻圆盘上的函数在交集上相同。合并两条链的分点，借交集连通和恒等定理逐段传递等式，故沿固定路径的终点芽唯一。对数沿正向绕原点一周增加 $2\pi i$。
+同一点附近相等的全纯函数代表同一个芽。沿路径取覆盖链，相邻圆盘上的函数在交集上相同。合并两条链的分点，借交集连通和恒等定理逐段传递等式，故沿固定路径的终点芽唯一。若改变路径，结论却可能改变。例如对数沿正向绕原点一周，回到原处时值增加了 $2\pi i$。
 
 \textbf{单值性定理。} 在单连通域 $D$ 中，若初始芽能沿自起点出发的\emph{每条}路径开拓，就存在唯一的全域全纯开拓。任意两条同端点路径可作定端同伦。有限链仍适用于充分接近的路径，故终点芽沿同伦局部恒定，从而处处相同。把每个终点的芽拼起来即得全域函数。另一条思路是先把基点放在 $0$。在 $\D$ 或 $\C$ 上，若 Taylor 收敛圆周落在域内，就可以沿半径走到圆周上的奇异点。沿途得到的开拓与 Taylor 和在半径内部一致，故终点芽也给出了越过该点的开拓，与奇异性矛盾。一般单连通平面真子域可用黎曼映射化到 $\D$。
 \end{courserecap}

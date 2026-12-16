@@ -1,0 +1,778 @@
+\chapter{由子群寻中间域\quad 借共轭辨正规性}
+\ifreviewonly\else
+
+\begin{coursemotivation}
+第十回用自同构的不动元找到了有限域的子域。若 $d\mid n$，$\F_{p^n}$ 中满足 $x^{p^d}=x$ 的元素恰好组成 $\F_{p^d}$。这个办法对别的扩张也有用吗？
+
+先看 $K=\Q(\sqrt2,\sqrt3)$。两个平方根分别生成 $\Q(\sqrt2)$ 和 $\Q(\sqrt3)$，它们的乘积又生成 $\Q(\sqrt6)$。除此之外，还有没有别的域严格夹在 $\Q$ 和 $K$ 之间？
+
+逐个试 $\sqrt2+\sqrt3$、$2\sqrt2-\sqrt3$ 等元素，很难知道何时可以停下来。我们先找出 $K$ 的全部 $\Q$-自同构，再看它们各自固定哪些元素。例如，两个平方根同时变号，乘积 $\sqrt6$ 就保持不变。若要同时满足几个不动条件，解集又是哪个子域？
+\end{coursemotivation}
+
+\section{Galois 扩张与不动域}
+
+\coursetopic{嵌入什么时候可以彼此复合}
+设 $K/F$ 是有限扩张，$L/F$ 是包含 $K$ 的正规扩张。下图中，从 $F$ 到 $L$ 的两条路径给出同一个映射，这正是说 $\varphi$ 固定 $F$。第十回给出了这类嵌入的个数与扩张次数之间的关系。
+\begin{center}
+\begin{tikzpicture}[inner sep=2pt,>=Stealth]
+\node (k) at (0,1.4) {$K$};
+\node (f) at (0,0) {$F$};
+\node (l) at (2.4,1.4) {$L$};
+\draw[->,CourseDefinition,semithick] (k)--node[above] {$\varphi$}(l);
+\draw[->] (f)--(k);
+\draw[->] (f)--(l);
+\node[align=center] at (8,.78) {$|\Hom_F(K,L)|\le [K:F]$\\[4pt]
+  取等当且仅当 $K/F$ 可分。};
+\end{tikzpicture}
+\end{center}
+能否用映射的复合把这些嵌入组成一个群？对 $\sigma,\tau:K\hookrightarrow L$，$\tau(\sigma(x))$ 未必有意义。例如当 $K=\Q(\sqrt[3]{2})$ 时，$\sigma$ 可能把实立方根送到一个非实的根，而 $\tau$ 只在 $K$ 上有定义。
+
+若 $K/F$ 正规，每个 $F$-嵌入 $K\hookrightarrow L$ 的像都落在 $K$ 内，因而可以取 $L=K$。此时嵌入可以彼此复合。又因 $K$ 是有限维 $F$-向量空间，从 $K$ 到自身的 $F$-线性单射必为满射，故每个嵌入都是自同构。若 $K/F$ 还可分，这样的自同构就恰有 $[K:F]$ 个。
+\begin{courseconcept}[Galois 扩张与 Galois 群]
+代数扩张 $K/F$ 若既可分又正规，就称为 \textbf{Galois 扩张}（伽罗瓦扩张）。记
+\[
+ \Gal(K/F)=\Aut_F(K)
+ =\{\sigma:K\xrightarrow{\sim}K\mid \sigma(a)=a\ \text{对一切 }a\in F\}.
+\]
+群运算是映射的复合，$\sigma\tau$ 表示先作 $\tau$ 再作 $\sigma$，单位元记作 $1$ 或 $\id$。若 $K/F$ 是有限 Galois 扩张，就有
+\[
+                    |\Gal(K/F)|=[K:F].
+\]
+\end{courseconcept}
+
+\par\Needspace{3\baselineskip}
+Galois 用根的置换研究方程，把群、环、多项式和域联系起来。这是群论的历史源头之一，也是近世代数的重要起点。上面的定义也适用于无限代数扩张，本回只讨论有限情形。记号 $\Gal(K/F)$ 中的 $F$ 指明了哪些元素必须逐点固定。即使 $K$ 不变，扩大基域也可能使群变小。
+
+\coursetopic{两个平方根同时变号时，哪些元素不动}
+回到 $K=\Q(\sqrt2,\sqrt3)$。它是 $(X^2-2)(X^2-3)$ 在 $\Q$ 上的分裂域，又因特征为零而可分。若 $\sqrt3=a+b\sqrt2$（$a,b\in\Q$），平方后比较系数便有 $2ab=0$，这要求 $3$ 或 $3/2$ 是有理数的平方，矛盾。于是 $[K:\Q]=4$，每个元素唯一写作
+\[
+              x=a+b\sqrt2+c\sqrt3+d\sqrt6,\qquad a,b,c,d\in\Q.
+\]
+一个自同构由两个生成元的像决定。两者分别只能取 $\pm\sqrt2$ 和 $\pm\sqrt3$，至多有四种组合。群阶恰为 $4$，所以四种组合全部实现。令 $\sigma$ 只改变 $\sqrt2$ 的符号，$\tau$ 只改变 $\sqrt3$ 的符号。二者交换且阶均为 $2$，故
+\[
+ G=\Gal(K/\Q)=\{1,\sigma,\tau,\sigma\tau\}\cong C_2\times C_2.
+\]
+
+以 $\sigma$ 为例，等式 $\sigma(x)=x$ 化为 $2b\sqrt2+2d\sqrt6=0$。由基的线性无关性得 $b=d=0$，余下的 $a+c\sqrt3$ 恰好组成 $\Q(\sqrt3)$。同样，检查另外两个自同构使哪些基向量变号，就得到下表。
+
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+映射 & $(\sqrt2,\sqrt3)$ 的像 & $x$ 不动的条件 & 全部不动元 \\
+\midrule
+$\sigma$ & $(-\sqrt2,\sqrt3)$ & $b=d=0$ & $\Q(\sqrt3)$\\
+$\tau$ & $(\sqrt2,-\sqrt3)$ & $c=d=0$ & $\Q(\sqrt2)$\\
+$\sigma\tau$ & $(-\sqrt2,-\sqrt3)$ & $b=c=0$ & $\Q(\sqrt6)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+注意，$\sigma$ 和 $\tau$ 都把 $\sqrt6$ 送到 $-\sqrt6$，它们的复合却固定 $\sqrt6$。所以只要求 $\sigma\tau(x)=x$ 时，解集是 $\Q(\sqrt6)$。若要求 $\sigma(x)=\tau(x)=x$，就要同时满足前两行的条件，即 $b=c=d=0$，解集缩小为 $\Q$。
+
+\begin{courseconcept}[不动域（fixed field）]
+若群 $H$ 通过域自同构作用在域 $K$ 上，记
+\[
+ K^H=\{x\in K\mid h(x)=x\ \text{对每个 }h\in H\}.
+\]
+每个 $h$ 都保持 $0,1$ 和四则运算。若 $x,y$ 都不动，则 $x-y,xy$ 也都不动，$y\ne0$ 时 $y^{-1}$ 也不动，因此 $K^H$ 是子域。固定同一元素的变换经复合与取逆后仍固定它，所以只需检验 $H$ 的一组生成元。
+\end{courseconcept}
+
+用 $K^H$ 就能把一组不动条件写在一起。例如，$K^{\sigma=\id}=\{x\in K\mid \sigma(x)=x\}$ 就是 $K^{\langle\sigma\rangle}$。上面的计算给出
+\[
+  K^{\langle\sigma\rangle}=\Q(\sqrt3),\quad
+  K^{\langle\sigma\tau\rangle}=\Q(\sqrt6),\quad
+  K^{\langle\sigma,\tau\rangle}=\Q .
+\]
+\par\Needspace{10\baselineskip}
+\begin{center}
+\begin{tikzpicture}[font=\small,inner sep=2pt,edge/.style={draw=black!64,semithick}]
+\node (k) at (0,1.3) {$K$};
+\node (q) at (0,-1.3) {$\Q$};
+\node (u) at (7.6,1.3) {$\{1\}$};
+\node (g) at (7.6,-1.3) {$G$};
+\foreach \i/\x/\a/\b in {1/-2.42/3/\sigma,2/0/2/\tau,3/2.42/6/\sigma\tau}{
+ \node[text=CourseDefinition] (e\i) at (\x,0) {$\Q(\sqrt{\a})$};
+ \node[text=CourseResult] (h\i) at ({7.6+\x},0) {$\langle\b\rangle$};
+ \draw[edge] (k)--(e\i)--(q);
+ \draw[edge] (u)--(h\i)--(g);
+}
+\draw[<->,>=Stealth,black!60] (3.37,0)--(4.22,0);
+\end{tikzpicture}
+
+{\small 左图向上是更大的域，右图向上是更小的群。两图中相同位置的对象相互对应。}
+\end{center}
+
+右图的子群已经列全。除两端外，每个子群都只有两个元素，选定非单位元就确定了子群。怎样断定左图也没有遗漏？这就要从任意一个中间域出发，找到相应的子群，再证明它的不动域恰好是原来的域。
+
+\section{有限 Galois 基本定理与反序对应}
+
+在本节和接下来的两节中，设 $K/F$ 是有限 Galois 扩张，$G=\Gal(K/F)$。给定中间域 $F\subseteq E\subseteq K$，逐点固定 $E$ 当然也逐点固定 $F$，所以
+\[
+    \Gal(K/E)=\{g\in G\mid g|_E=\id_E\}\le G .
+\]
+把基域从 $F$ 扩大到 $E$ 后，为什么 $K/E$ 仍是 Galois 扩张？对每个 $\alpha\in K$，极小多项式 $m_{\alpha,E}$ 都整除 $m_{\alpha,F}$。后者在 $K$ 中分裂且无重根，前者也一样。因此上层 $K/E$ 既正规又可分，下层 $E/F$ 却未必正规。
+
+\begin{courseboard}[基本定理（一）一一对应]
+下列两个操作互为逆映射，两端都包括在内。
+\[
+\begin{array}{ccc}
+ \{H\mid H\le G\} & \longleftrightarrow &
+ \{E\mid F\subseteq E\subseteq K,\ E\text{ 是域}\}\\[2pt]
+ H & \longmapsto & K^H\\
+ \Gal(K/E) & \longleftarrow & E
+\end{array}
+\]
+等价地，对每个子群 $H$ 和每个中间域 $E$，都有
+\[
+     \Gal(K/K^H)=H,\qquad K^{\Gal(K/E)}=E .
+\]
+特别地，$K^{\{1\}}=K$，$K^G=F$。
+\end{courseboard}
+
+从定义直接读出的只有 $H\subseteq \Gal(K/K^H)$ 与 $E\subseteq K^{\Gal(K/E)}$。例如 $H$ 的元素当然固定 $K^H$，但怎么知道没有更多的自同构也固定它？要把包含改成等号，需要控制扩张次数。
+
+\par\Needspace{10\baselineskip}
+\begin{supplement}[用本原元证明两个操作互逆]
+固定 $H\le G$，记 $D=K^H$。由本原元定理取 $K=F(\theta)$，则 $K=D(\theta)$。要证 $[K:D]\le|H|$，只需找一个以 $\theta$ 为根、次数不超过 $|H|$ 的非零多项式。为使系数落在 $D$ 中，取
+\[
+                  P_H(X)=\prod_{h\in H}(X-h(\theta)).
+\]
+任取 $u\in H$，对系数施行 $u$，因子就改为 $X-uh(\theta)$。左乘 $u$ 只重新排列 $H$，所以每个系数都被 $H$ 固定。按 $D$ 的定义，$P_H\in D[X]$。又有 $P_H(\theta)=0$，故
+\[
+ |H|\ \le\ |\Gal(K/D)|\ =\ [K:D]
+     =\deg m_{\theta,D}\ \le\ \deg P_H=|H|.
+\]
+第一步用了 $H\subseteq\Gal(K/D)$。由于 $K/D$ 是有限 Galois 扩张，群阶等于 $[K:D]$。又由 $K=D(\theta)$，这个次数就是 $\deg m_{\theta,D}$。首尾相等，故 $H$ 与 $\Gal(K/D)$ 同阶，从而 $H=\Gal(K/D)$。
+
+再从 $E$ 出发，取 $H=\Gal(K/E)$，仍记 $D=K^H$。由定义有 $E\subseteq D$。刚才已证 $[K:D]=|H|$，而 $K/E$ 是有限 Galois 扩张，故 $|H|=[K:E]$。由塔律得 $[D:E]=1$，即 $D=E$。取 $E=F$ 才得到 $K^G=F$，前面判定 $P_H$ 的系数属于 $D$ 时只用了不动域的定义。
+\end{supplement}
+
+\par\Needspace{4\baselineskip}
+有了这个双射，开头的问题就有了答案。$C_2\times C_2$ 恰有三个非平凡真子群，图中的三个二次域便是全部真中间域。
+
+那么，试取 $\alpha=\sqrt2+\sqrt3$ 为什么没有得到第四个真中间域？没有非恒等自同构固定 $\alpha$，所以 $\Q(\alpha)$ 对应平凡子群，即 $\Q(\alpha)=K$。也可直接算出 $\alpha^{-1}=\sqrt3-\sqrt2$，由 $\alpha$ 与 $\alpha^{-1}$ 的和、差就能还原两个平方根。
+
+\coursetopic{包含方向与两段次数}
+
+\textbf{（二）对应反转包含关系。} 对 $H_i\leftrightarrow E_i$，有
+\[
+               H_1\subseteq H_2\quad\Longleftrightarrow\quad E_1\supseteq E_2 .
+\]
+若 $H_1\subseteq H_2$，被 $H_2$ 全部元素固定的数也被 $H_1$ 固定。反过来，若 $E_1\supseteq E_2$，逐点固定 $E_1$ 就逐点固定 $E_2$，故 $H_1=\Gal(K/E_1)\subseteq\Gal(K/E_2)=H_2$。由（一），两边的子群相等当且仅当对应的域相等，所以严格包含也反向对应。
+
+\par\Needspace{11\baselineskip}
+\textbf{（三）群阶与指数。} 设 $H\leftrightarrow E=K^H$。在域塔中，$H$ 的阶给出上层次数，$H$ 的指数给出下层次数。
+\begin{center}
+\begin{tikzpicture}[inner sep=2pt]
+\node (k) at (0,1.3) {$K$};
+\node (e) at (0,0) {$E$};
+\node (f) at (0,-1.3) {$F$};
+\draw[CourseDefinition,semithick] (k)--node[left=3pt] {$|H|$}(e);
+\draw[CourseResult,semithick] (e)--node[left=3pt] {$[G:H]$}(f);
+\node[anchor=west] at (.8,.65) {$[K:E]=|H|$};
+\node[anchor=west] at (.8,-.65) {$[E:F]=[G:H]$};
+\node[anchor=west,font=\small] at (5,.65) {上层总是 Galois 扩张。};
+\node[anchor=west,font=\small] at (5,-.65) {下层未必正规。};
+\end{tikzpicture}
+\end{center}
+事实上，由（一）知 $H=\Gal(K/E)$，所以 $|H|=[K:E]$。再把 Lagrange 定理与塔律合起来，得到
+\[
+       |H|\,[G:H]=|G|=[K:F]=[K:E]\,[E:F].
+\]
+消去 $|H|=[K:E]$，即得 $[G:H]=[E:F]$。取 $H=\{1\}$ 检验，此时 $E=K$，等于 $1$ 的确实是上层次数。
+
+这个等式只比较了两个数。左边数的是左陪集，只有当 $H$ 正规时，陪集的乘法才给出商群 $G/H$。右边是扩张次数。由于 $E/F$ 已经可分，只有当它正规时，这个次数才等于 $|\Aut_F(E)|$。
+
+这两个正规性条件是否等价？当它们都成立时，能否把 $G/H$ 与 $\Gal(E/F)$ 中的元素一一对应起来，并且保持群运算？
+
+\begin{furtherreading}
+肖梁《Honors Abstract Algebra at Peking University》（2023），§17.1 例 17.1.3 至定理 17.1.5，印刷第 113--114 页。对照双二次扩张的两张图，看子群从 $\langle\sigma\rangle$ 扩大到 $G$ 时，不动域怎样从 $\Q(\sqrt3)$ 缩小到 $\Q$。
+\end{furtherreading}
+
+
+\section{共轭子群、正规扩张与商群}
+
+要判断 $H$ 是否正规，就要比较 $H$ 和 $gHg^{-1}$。设 $H$ 逐点固定的域为 $E$。对 $x=g(y)\in g(E)$，先用 $g^{-1}$ 回到 $y\in E$，再作 $h\in H$，最后用 $g$ 送回来，结果仍是 $x$。因此 $gHg^{-1}$ 逐点固定 $g(E)$。下面验证它的不动域恰好就是 $g(E)$。
+
+\textbf{（四）共轭。} 若 $H\leftrightarrow E$，则 $gHg^{-1}\leftrightarrow g(E)$。事实上，
+\[
+\begin{aligned}
+ x\in K^{gHg^{-1}}
+   &\iff ghg^{-1}(x)=x\quad(\forall h\in H)\\
+   &\iff h(g^{-1}(x))=g^{-1}(x)\quad(\forall h\in H)\\
+   &\iff g^{-1}(x)\in K^H=E\\
+   &\iff x\in g(E).
+\end{aligned}
+\]
+所以 $H$ 正规恰好意味着每个 $g\in G$ 都把 $E$ 作为一个集合保持不变。要把这句话同扩张的正规性联系起来，还得回到不可约多项式的根。
+
+\begin{courseboard}[基本定理（五）正规性与商群]
+在有限 Galois 扩张 $K/F$ 中，设 $H\leftrightarrow E$。则
+\[
+     H\trianglelefteq G\quad\Longleftrightarrow\quad E/F\text{ 正规}.
+\]
+此时 $E/F$ 也是 Galois 扩张，限制映射诱导同构
+\[
+       G/H\xrightarrow{\ \sim\ }\Gal(E/F),\qquad
+       \sigma H\longmapsto \sigma|_E .
+\]
+\end{courseboard}
+
+\textbf{从域到群。} 若 $E/F$ 正规，则由 §9.3，$E$ 是某个 $F$ 上多项式的分裂域。根据 §9.2 的分裂域不变性，每个 $g\in G$ 都满足 $g(E)=E$。
+
+也可直接验证这一点。对任意 $\alpha\in E$，$g(\alpha)$ 是 $m_{\alpha,F}$ 的根，由正规性知 $g(\alpha)\in E$。于是 $g(E)\subseteq E$。对 $g^{-1}$ 同理，便有反向包含。这样，由（四）得 $K^{gHg^{-1}}=K^H$，再由（一）的单射性得 $gHg^{-1}=H$。
+
+注意 $g(E)=E$ 与 $g|_E=\id_E$ 的区别。在双二次扩张中取 $E=\Q(\sqrt2)$，$\sigma$ 使 $\sqrt2$ 变号，所以 $\sigma(E)=E$，却有 $\sigma\notin\Gal(K/E)$。要求整个 $G$ 都逐点固定 $E$，就只剩下 $E=F$ 这一种可能了。
+
+\coursetopic{从一个根怎样得到其余的根}
+反过来，设 $H$ 正规，$f\in F[X]$ 不可约且有根 $\alpha\in E$。$K/F$ 正规只保证 $f$ 在 $K$ 中分裂。已知 $\sigma(\alpha)\in\sigma(E)=E$ 对每个 $\sigma\in G$ 都成立，这样能找全 $f$ 的根吗？
+
+\par\Needspace{7\baselineskip}
+\begin{lemma}[不可约多项式的根构成一条轨道]
+设 $K/F$ 是有限 Galois 扩张，$f\in F[X]$ 不可约，$\alpha\in K$ 且 $f(\alpha)=0$。则 $f$ 的全部根恰为
+\[
+                    \{\sigma(\alpha)\mid \sigma\in G\}.
+\]
+\end{lemma}
+
+\begin{proof}
+因为 $\sigma$ 固定 $f$ 的系数，$f(\sigma(\alpha))=\sigma(f(\alpha))=0$。这只证明了轨道上的元素都是根。要证明没有遗漏，仿照 §11.2 补证中的做法，让整个群 $G$ 作用在 $\alpha$ 上，构造多项式
+\[
+                  P(X)=\prod_{\sigma\in G}(X-\sigma(\alpha)).
+\]
+不同的 $\sigma$ 可能给出同一个根，乘积中允许重复。每个因子都在 $K[X]$ 中，怎样看出整个乘积却落在 $F[X]$ 中？对系数施行 $\tau\in G$，$X$ 保持不动，就有
+\[
+             \tau P(X)=\prod_{\sigma\in G}(X-\tau\sigma(\alpha))=P(X).
+\]
+所以 $P$ 的每个系数都在 $K^G=F$ 中。
+
+取 $\sigma=\id$，可见 $f$ 与 $P$ 在 $K[X]$ 中有公因子 $X-\alpha$。若 $\alpha\notin F$，这个因子不属于 $F[X]$。怎样才能用上 $f$ 在 $F[X]$ 中的不可约性？关键在于 $f,P$ 的系数都在 $F$ 中，因此有
+\[
+    f,P\text{ 在 }K[X]\text{ 中不互素}
+         \ \Longrightarrow\ f,P\text{ 在 }F[X]\text{ 中不互素}.
+\]
+事实上，若它们在 $F[X]$ 中互素，就有 Bézout 等式 $Af+BP=1$，其中 $A,B\in F[X]$。这个等式在 $K[X]$ 中仍成立，代入 $\alpha$ 会得到 $0=1$。所以 $f$ 与 $P$ 在 $F[X]$ 中有非常数公因子。又因 $f$ 在这里不可约，必有 $f\mid P$。于是 $f$ 的每一个根都出现在乘积里。
+\end{proof}
+
+\begin{classroomqa}[系数被所有自同构固定，就一定在基域里吗？]
+这里用到了前面的一一对应。左乘 $\tau$ 只会重排因子，由此可知系数都被固定。要从被固定推出属于 $F$，用的是基本定理（一）中最大的群 $G$ 对应最小的域 $F$。若把有限 Galois 扩张换成 $\Q(\sqrt[3]{2})/\Q$，自同构群只有恒等元，连 $\sqrt[3]{2}$ 都被全群固定，结论便失效了。
+\end{classroomqa}
+
+\textbf{从群到域。} 现在回到 $H\trianglelefteq G$。由引理，$f$ 的每个根都形如 $\sigma(\alpha)$，而
+\[
+          \sigma(\alpha)\in \sigma(E)=K^{\sigma H\sigma^{-1}}=K^H=E .
+\]
+故 $f$ 在 $E$ 中完全分裂，这就证明了 $E/F$ 正规。$E$ 的元素都在 $K$ 中，对 $F$ 可分，所以 $E/F$ 也是 Galois 扩张。
+
+再看引理本身。$G$ 在根集上的作用是传递的，即任给两个根，总有自同构把一个送到另一个。知道了自同构对所有根的作用，能否唯一确定这个自同构？
+
+设 $D$ 是 $f$ 的全部根在 $F$ 上生成的域。固定每个根就逐点固定了 $D$，所以这个作用的核是 $\Gal(K/D)$，阶为 $[K:D]$。因此作用忠实当且仅当 $D=K$。例如在 $\Q(\sqrt2,\sqrt3)$ 中，只看 $X^2-2$ 的两个根就分不清 $\tau$ 和恒等映射，因为 $\tau$ 只改变 $\sqrt3$ 的符号。
+
+\coursetopic{限制到小域以后，哪些映射变得相同}
+现在已知 $H$ 正规与 $E/F$ 正规等价。要用第一同构定理得到 $G/H\cong\Gal(E/F)$，我们来找满同态 $G\to\Gal(E/F)$，使它的核恰为 $H$。为什么选这个方向？$E$ 的自同构向 $K$ 延拓时可能有多种选择，$K$ 的每个自同构在 $E$ 上的限制却是唯一的。
+
+当 $H$ 正规时，每个 $\sigma\in G$ 都满足 $\sigma(E)=E$，所以 $\sigma|_E$ 是 $E$ 的 $F$-自同构。限制与复合相容，因而得到群同态
+\[
+       \pi:G\longrightarrow\Gal(E/F),\qquad \sigma\longmapsto\sigma|_E .
+\]
+它的核为 $\{\sigma\in G\mid \sigma|_E=\id_E\}=\Gal(K/E)=H$。因此 $\sigma,\tau$ 的限制相同恰好当 $\tau^{-1}\sigma\in H$，也就是 $\sigma H=\tau H$。由第一同构定理，先得到单射
+\[
+                     G/H\hookrightarrow \Gal(E/F).
+\]
+要证满射，只需再比较两群的阶。由（三）和 $E/F$ 的 Galois 性可得
+\[
+                  |G/H|=[G:H]=[E:F]=|\Gal(E/F)|.
+\]
+两边有限且等势，单射必为满射。这也说明 $E$ 的每个 $F$-自同构恰有 $|H|$ 个延拓，它们组成 $H$ 的一个左陪集。例如在双二次扩张中，$E=\Q(\sqrt2)$ 对应 $H=\{1,\tau\}$。把 $\sqrt2$ 送到 $-\sqrt2$ 的自同构有两个延拓 $\sigma,\sigma\tau$，恰好组成 $\sigma H$。
+
+\begin{supplement}[不用数阶，直接延拓]
+给定 $u\in\Gal(E/F)$，把它看成嵌入 $E\hookrightarrow K$，再逐个添入 $K/E$ 的生成元。设已经得到 $v:D\hookrightarrow K$，下一步要为 $\beta\in K$ 选像。因 $m_{\beta,D}\mid m_{\beta,F}$ 且 $v$ 固定 $F$，对系数施行 $v$ 后仍有 $v_*m_{\beta,D}\mid m_{\beta,F}$。
+
+由 $K/F$ 正规，$m_{\beta,F}$ 在 $K$ 中分裂。取 $v_*m_{\beta,D}$ 在 $K$ 中的任一根作为 $\beta$ 的像，就能把 $v$ 延拓到 $D(\beta)$。最后得到 $F$-嵌入 $K\to K$，它由有限维性必为满射，因而是 $u$ 的一个自同构延拓。
+\end{supplement}
+
+\section{中间域的交与合成}
+
+刚才把自同构限制到一个中间域上。若要它在两个中间域 $E_1,E_2$ 上都等于恒等映射，它还会固定哪些元素？设 $E_i$ 对应 $H_i$，同时满足这两个条件的自同构恰好组成 $H_1\cap H_2$。
+
+先用反序性预测答案。$H_1\cap H_2$ 是同时含在两个子群中的最大子群，因而对应包含 $E_1,E_2$ 的最小子域，即合成域 $E_1E_2$。同理，包含两个子群的最小子群应当对应同时含在两个域中的最大子域，即 $E_1\cap E_2$。
+
+\begin{courseboard}[基本定理（六）交与生成]
+仍设 $K/F$ 有限 Galois，$H_i\leftrightarrow E_i$。则
+\[
+ \begin{aligned}
+          H_1\cap H_2 &\longleftrightarrow E_1E_2,\\
+      \langle H_1,H_2\rangle &\longleftrightarrow E_1\cap E_2.
+ \end{aligned}
+\]
+这里 $\langle H_1,H_2\rangle$ 是包含两个子群的最小子群。
+\end{courseboard}
+
+直接从 $x\in K^{H_1\cap H_2}$ 出发，很难看出怎样把 $x$ 写成两个域中元素的有理式。可以从另一边问，哪些变换能固定这样的有理式？逐点固定 $E_1E_2$ 必然逐点固定 $E_1,E_2$。反过来，只要两个域的元素都不动，由它们作四则运算得到的元素就都不动，故
+\[
+\begin{aligned}
+ \Gal(K/E_1E_2)
+  &=\{g\in G\mid g|_{E_1}=\id_{E_1},\ g|_{E_2}=\id_{E_2}\}\\
+  &=H_1\cap H_2.
+\end{aligned}
+\]
+再用（一）取不动域，就得到了第一式。
+
+第二式从群出发更方便。若 $x$ 被 $H_1$ 和 $H_2$ 的每个元素固定，它也被这些元素及其逆的任意有限乘积固定。反过来，只需注意 $H_1,H_2$ 都包含在它们生成的子群中。因此
+\[
+          K^{\langle H_1,H_2\rangle}=K^{H_1}\cap K^{H_2}=E_1\cap E_2 .
+\]
+这里取生成的子群很重要。集合 $H_1H_2$ 只允许各取一个因子相乘，一般未必是子群。
+
+\par\Needspace{10\baselineskip}
+\begin{center}
+\begin{tikzpicture}[font=\small,inner sep=3pt]
+\node (a) at (0,1.32) {$E_1E_2$};
+\node (b) at (-1.8,0) {$E_1$};
+\node (c) at (1.8,0) {$E_2$};
+\node (d) at (0,-1.32) {$E_1\cap E_2$};
+\node (h) at (7.4,1.32) {$H_1\cap H_2$};
+\node (i) at (5.6,0) {$H_1$};
+\node (j) at (9.2,0) {$H_2$};
+\node (k) at (7.4,-1.32) {$\langle H_1,H_2\rangle$};
+\draw[semithick,CourseDefinition] (a)--(b)--(d)--(c)--(a);
+\draw[semithick,CourseResult] (h)--(i)--(k)--(j)--(h);
+\node[align=center,font=\footnotesize] at (3.7,0) {域向上增大\\群向上缩小};
+\end{tikzpicture}
+
+{\small 两域互不包含时，左图顶点是包含二者的最小域，右图顶点是同时含在两子群中的最大子群。}
+\end{center}
+
+第一式从域的生成元入手，第二式从群的生成元入手。实际计算时也可以双向使用这个对应。知道群的全部子群，就能逐一求出中间域。反过来，已知 $E/F$ 的次数就知道了 $H$ 的指数，已知 $E/F$ 是否正规就知道了 $H$ 是否正规。
+
+这两条信息有时只能缩小范围。例如 $\Q(\sqrt2),\Q(\sqrt3),\Q(\sqrt6)$ 在 $\Q$ 上都是正规二次扩张，却对应三个不同的二阶子群。要区分它们，还得看哪些自同构固定给定的平方根。
+
+\begin{furtherreading}
+肖梁《Honors Abstract Algebra at Peking University》（2023），定理 17.1.5 第（4）至（6）项及注 17.1.6，印刷第 114--116 页。可对读限制映射满射的两种证明，比较哪一步要用下层的正规性。
+\end{furtherreading}
+
+
+\section{正规闭包与三次、四次方程的中间域}
+
+回到 §11.1 中不能直接复合的嵌入。$\Q(\sqrt[3]{2})$ 有三个到 $\C$ 的 $\Q$-嵌入，却只有一个 $\Q$-自同构。怎样把另外两个嵌入也纳入 Galois 对应？
+
+设 $K/F$ 是有限可分扩张。把一组有限生成元在 $F$ 上的极小多项式的根添齐，就得到第九回构造的正规闭包 $L$。新添的根也都可分，故由可分生成元判据，$L/F$ 是有限 Galois 扩张。此时也称 $L$ 为 $K/F$ 的\textbf{Galois 闭包}。
+
+这里不能丢掉可分性。若 $\alpha\in K$ 对 $F$ 不可分，无论再添多少个根，它在 $F$ 上的极小多项式仍有重根，因而 $K$ 不可能包含在任何 $F$ 上的 Galois 扩张里。
+
+现在域塔的顶层是 $L$，原来的 $K$ 成了中间域。记 $G=\Gal(L/F)$，$H=\Gal(L/K)$，则 $[K:F]=[G:H]$，共轭域 $g(K)$ 对应 $gHg^{-1}$。即使 $H$ 不正规，仍可用 $G/H$ 表示左陪集的集合。每个陪集恰好记录一个嵌入。
+
+\begin{supplement}[陪集怎样记录嵌入]
+考虑
+\[
+     G/H\longrightarrow\Hom_F(K,L),\qquad gH\longmapsto g|_K .
+\]
+因为 $g_1|_K=g_2|_K$ 当且仅当 $g_2^{-1}g_1\in H$，也就是 $g_1H=g_2H$，所以上式给出良定义的单射。又因 $K/F$ 可分而 $L/F$ 正规，右边恰有 $[K:F]=[G:H]$ 个元素，故它是双射。
+
+嵌入 $g|_K$ 的像是 $g(K)$。只保留满足 $g(K)=K$ 的陪集，就得到 $K$ 的全部 $F$-自同构。利用共轭公式，可将这个群写成正规化子的商群。
+\[
+    \Aut_F(K)\cong N_G(H)/H,\qquad
+    N_G(H)=\{g\in G\mid gHg^{-1}=H\}.
+\]
+事实上，$g(K)=K$ 等价于 $gHg^{-1}=H$。由刚才的双射，每个 $F$-自同构都能写成 $g|_K$，且这样的 $g$ 必属于 $N_G(H)$。所以限制同态 $N_G(H)\to\Aut_F(K)$ 满射，核恰为 $H$。
+\end{supplement}
+
+\coursetopic{三次方程的四个真中间域}
+对 $\Q(\sqrt[3]{2})$，先找一个包含三个共轭根的域，再看哪些置换能把原来的三次域映回自身。
+取 $a=\sqrt[3]{2}$，$\zeta=e^{2\pi i/3}$，令 $L=\Q(\zeta,a)$。$X^3-2$ 由 Eisenstein 判别不可约，$\Q(a)$ 是实域，添入满足 $X^2+X+1=0$ 的非实数 $\zeta$ 又使次数加倍。因此 $L$ 是六次分裂域。将三个根依次记为
+\[
+                   a_1=a,\qquad a_2=\zeta a,\qquad a_3=\zeta^2a .
+\]
+这三个根生成 $L$，所以根的置换唯一确定自同构。于是 $G=\Gal(L/\Q)$ 嵌入 $S_3$，而 $|G|=[L:\Q]=6$，故 $G=S_3$。
+
+先找 $\Q(\zeta)$ 对应的子群。这个域是 $X^2+X+1$ 在 $\Q$ 上的分裂域，在 $\Q$ 上正规且次数为 $2$。这里仅凭次数就能确定子群，因为 $S_3$ 中指数为 $2$ 的子群只有 $A_3=\langle(123)\rangle$。
+
+直接算也能看出为什么。三循环 $(123)$ 把 $\zeta=a_2/a_1$ 送到 $a_3/a_2=\zeta$，而换位 $(23)$ 把它送到 $a_3/a_1=\zeta^2$。整个 $S_3$ 都保持子域 $\Q(\zeta)$，逐点固定它的元素恰好组成 $A_3$。再看 $\Q(a_1)$，固定第一个根的置换可以交换另外两根，所以对应 $\langle(23)\rangle$。其余两个三次域同理。
+
+\par\Needspace{11\baselineskip}
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,inner sep=2pt]
+\node (l) at (0,1.42) {$L$};
+\node (q) at (0,-1.42) {$\Q$};
+\node (one) at (8.2,1.42) {$\{1\}$};
+\node (all) at (8.2,-1.42) {$S_3$};
+\foreach \i/\x/\z/\p in {0/-2.85/\zeta/(123),1/-.95/a_1/(23),2/.95/a_2/(13),3/2.85/a_3/(12)}{
+ \node (e\i) at (\x,0) {$\Q(\z)$};
+ \node (h\i) at ({8.2+\x},0) {$\langle\p\rangle$};
+ \draw[black!57] (l)--(e\i)--(q);
+ \draw[black!57] (one)--(h\i)--(all);
+}
+\draw[very thick,CourseResult] (l)--(e0)--(q);
+\draw[very thick,CourseResult] (one)--(h0)--(all);
+\end{tikzpicture}
+
+{\small 两边从左到右逐列配对。加粗的两条路径经过唯一的二次域和唯一的三阶子群。}
+\end{center}
+
+$S_3$ 的非平凡真子群只能有二阶或三阶。三个换位各生成一个二阶子群，两个三循环生成同一个三阶子群，所以四个真中间域已经列全。$A_3$ 的指数为 $2$，故正规。把 $L$ 的自同构限制到 $\Q(\zeta)$，得到
+\[
+            \Gal(\Q(\zeta)/\Q)\cong S_3/A_3\cong C_2.
+\]
+另外三个子群彼此共轭，均不正规，所以三个三次域也彼此共轭，在 $\Q$ 上都不正规。以 $\Q(a)$ 为例，三个左陪集对应三个嵌入，分别把 $a$ 送到 $a_1,a_2,a_3$。只有 $a_1$ 是实数，故只有第一个嵌入把 $\Q(a)$ 映回自身。
+
+从图中任取两个不同的三次域。对应的两个换位生成整个 $S_3$，而各自生成的二阶子群交为平凡群。由（六），两域的交是 $\Q$，合成是 $L$。尽管交只有基域，合成的次数却是 $6$，严格小于 $3\cdot3$。
+
+\coursetopic{四次方程的旋转与反射}
+由塔律，次数为素数 $3$ 的扩张 $\Q(a)/\Q$ 不能分成两段非平凡扩张。换成四次扩张，就有可能分成两段二次扩张。两段都正规，能保证总扩张也正规吗？
+
+取 $t=\sqrt[4]{2}>0$。由 Eisenstein 判别，$X^4-2$ 在 $\Q$ 上不可约，故 $[\Q(t):\Q]=4$。由于 $t^2=\sqrt2$，域塔 $\Q\subset\Q(\sqrt2)\subset\Q(t)$ 的两段都是二次扩张，因而都正规。可是 $\Q(t)\subset\R$ 不含共轭根 $it$，所以 $\Q(t)/\Q$ 不正规。
+
+四个根 $t,it,-t,-it$ 在复平面上构成正方形的四个顶点。把它们添齐只需在 $\Q(t)$ 中再添入 $i$，故正规闭包为 $L=\Q(i,t)$，且 $[L:\Q]=4\cdot2=8$。
+\par\Needspace{7\baselineskip}
+第九回中的旋转 $\rho$ 和复共轭 $\tau$ 在这里分别记作 $r,s$。它们对生成元的作用如下。
+\[
+ \begin{array}{c|cc}
+      &i&t\\ \hline
+    s&-i&t\\
+    r&i&it
+ \end{array}
+\]
+$r$ 的存在由 $[L:\Q(i)]=4$ 保证，因为 $t$ 在 $\Q(i)$ 上的极小多项式仍是 $X^4-2$。在生成元上从右到左计算 $rsrs$，得到
+\[
+\begin{aligned}
+ i&\xmapsto{s}-i\xmapsto{r}-i\xmapsto{s}i\xmapsto{r}i,\\
+ t&\xmapsto{s} t\xmapsto{r}it\xmapsto{s}-it\xmapsto{r}t .
+\end{aligned}
+\]
+最后一步用了 $r(-it)=(-i)(it)=t$。所以 $rsrs=1$，即 $srs=r^{-1}$。又 $r$ 的阶为 $4$，$s$ 的阶为 $2$，四个 $r^j$ 固定 $i$，四个 $sr^j$ 把 $i$ 送到 $-i$。这八个映射互异，已是整个 Galois 群，得到
+\[
+             \Gal(L/\Q)=\langle r,s\rangle\cong D_8 .
+\]
+
+\begin{exercise}[由正方形的对称写出全部中间域]
+画出 $D_8$ 的全部子群及包含关系，再给每个子群配一个不动域。四个反射各固定一个四次域，怎样为这四个域选生成元？
+\end{exercise}
+
+\begin{supplement}[练习解答]
+二阶子群由 $r^2$ 或四个反射之一生成。四阶子群若含四阶元，就只能是 $\langle r\rangle$。否则它至少含有两个不同的反射 $sr^j,sr^k$。二者之积 $r^{k-j}$ 是非平凡旋转，又不能有四阶，只能是 $r^2$。因此下标相差 $2$（模 $4$），得到 $\langle s,r^2\rangle$ 和 $\langle sr,r^2\rangle$ 两种选择。
+
+先看反射。$s$ 固定 $t$，$sr^2$ 固定 $it$。若 $h$ 是另外两个反射之一，$h^2=1$ 提示我们把 $t$ 和它的像相加，得到
+\[
+       t+sr(t)=(1-i)t,\qquad t+sr^3(t)=(1+i)t .
+\]
+怎样知道已生成整个不动域？设 $u=(1\pm i)t$，则 $u^4=-8$，且 $\Q(i,u)=L$。因此
+\[
+  8=[L:\Q]\le 2[\Q(u):\Q]\le 8.
+\]
+故 $\Q(u)$ 已有四次，恰为相应的不动域。相同的次数比较也适用于 $it$。中心元 $r^2$ 固定 $i,t^2$，这两者生成四次域 $\Q(i,\sqrt2)$。
+
+再看三个四阶子群。$r$ 固定 $i$，$s,r^2$ 都固定 $t^2=\sqrt2$，而 $sr$ 同时改变 $i$ 和 $\sqrt2$ 的符号，因而固定乘积 $i\sqrt2$。这三个元素各生成二次域，由指数得
+\[
+  L^{\langle r\rangle}=\Q(i),\quad
+  L^{\langle s,r^2\rangle}=\Q(\sqrt2),\quad
+  L^{\langle sr,r^2\rangle}=\Q(\sqrt{-2}).
+\]
+\end{supplement}
+
+\par\Needspace{15\baselineskip}
+\begin{center}
+\begin{tikzpicture}[font=\footnotesize,inner sep=2pt,align=center,
+  link/.style={draw=black!55,semithick}]
+\node (L) at (0,2) {$L$\\$\{1\}$};
+\node (a) at (-5.85,0) {$\Q(t)$\\$\langle s\rangle$};
+\node (b) at (-3.12,0) {$\Q(it)$\\$\langle sr^2\rangle$};
+\node (c) at (0,0) {$\Q(i,\sqrt2)$\\$\langle r^2\rangle$};
+\node (d) at (3.15,0) {$\Q((1-i)t)$\\$\langle sr\rangle$};
+\node (e) at (6.02,0) {$\Q((1+i)t)$\\$\langle sr^3\rangle$};
+\node (f) at (-4.35,-2.05) {$\Q(\sqrt2)$\\$\langle s,r^2\rangle$};
+\node (g) at (0,-2.05) {$\Q(i)$\\$\langle r\rangle$};
+\node (h) at (4.35,-2.05) {$\Q(\sqrt{-2})$\\$\langle sr,r^2\rangle$};
+\node (q) at (0,-4.05) {$\Q$\\$D_8$};
+\foreach \j in {a,b,c,d,e}{\draw[link] (L.south)--(\j.north);}
+\foreach \j in {a,b,c}{\draw[link] (\j.south)--(f.north);}
+\foreach \j in {c,d,e}{\draw[link] (\j.south)--(h.north);}
+\draw[link] (c.south)--(g.north);
+\foreach \j in {f,g,h}{\draw[link] (\j.south)--(q.north);}
+\end{tikzpicture}
+
+{\small 补充图。每个节点上行为域，下行为相应子群。沿一条边向上，域的次数乘 $2$，子群的阶除以 $2$。}
+\end{center}
+
+再用共轭检查图中的四个反射子群。由 $srs=r^{-1}$ 得
+\[
+       r(sr^j)r^{-1}=sr^{j-2},\qquad s(sr^j)s^{-1}=sr^{-j}.
+\]
+下标按模 $4$ 计算。用 $r$ 共轭，$s$ 与 $sr^2$ 互换，$sr$ 与 $sr^3$ 互换。两个生成元 $r,s$ 的共轭作用都保持下标的奇偶性，两对反射之间不可能再有共轭关系。因此四个反射子群恰分成两个共轭类，都不正规。例如 $r$ 把 $\Q(t)$ 送到 $\Q(it)$。
+
+五个二阶子群中只有中心 $\langle r^2\rangle$ 正规，所以五个四次域中也只有 $\Q(i,\sqrt2)$ 在 $\Q$ 上正规。它包含三个二次域，另外四个四次域各只含一个二次域。
+
+\begin{furtherreading}
+肖梁《Honors Abstract Algebra at Peking University》（2023），§17.2 例 17.2.2、17.2.4，印刷第 117--118 页。核对换位前要先约定根的编号。四次例中 $r,s$ 作用在整个分裂域上，$(1\pm i)t$ 的四次幂是 $-8$，故极小多项式应为 $X^4+8$。
+\end{furtherreading}
+
+
+\par\Needspace{8\baselineskip}
+\section{有限域上的 Frobenius 与分圆域}
+
+在 $D_8$ 中，五个二阶子群的指数都是 $4$。换成有限循环群，同一指数只对应一个子群。能否由此解释第十回见过的现象，即有限域的中间域由次数唯一确定？
+
+设 $q=p^r$，$p$ 为素数，$r\ge1$。把基域从 $\F_p$ 换成 $\F_q$，原来的 $p$ 次幂映射就未必固定基域了。使 $x\mapsto x^{p^j}$ 逐点固定 $\F_q$ 的最小正整数 $j$ 是多少？
+
+\coursetopic{先找固定域，再算映射的阶}
+任取 $\F_q$ 的有限扩张 $K$，记 $n=[K:\F_q]$。按一组基的坐标计数，$|K|=q^n$。由 §10.7，$K$ 在同构意义下就是 $\F_{q^n}$，其中唯一的 $q$ 元子域正是所给的 $\F_q$。反过来，$\F_{q^n}$ 在这个子域上的次数也只能是 $n$。
+
+$K$ 是 $X^{q^n}-X$ 在 $\F_q$ 上的分裂域，故 $K/\F_q$ 正规。有限域完全，扩张可分，所以 $K/\F_q$ 是有限 Galois 扩张。
+
+定义 \textbf{$q$ 次 Frobenius 自同构}
+\[
+               \sigma_q:K\longrightarrow K,\qquad b\longmapsto b^q.
+\]
+它是 $p$ 次 Frobenius 的 $r$ 次迭代，保持加法和乘法，在有限集上单射，因而是自同构。若只迭代 $j$ 次（$0<j<r$），由于 $X^{p^j}-X$ 的次数小于 $q$，所得映射无法逐点固定 $\F_q$。
+\begin{enumerate}
+\item $\sigma_q(b)=b\iff b^q=b\iff b\in\F_q$。这说明它确实属于 $\Gal(K/\F_q)$，还算出了它的全部不动元。
+\item $\sigma_q^n(b)=b^{q^n}=b$ 对所有 $b\in K$ 成立。这只说明 $\sigma_q$ 的阶整除 $n$。若 $0<j<n$ 且 $\sigma_q^j=\id$，则 $X^{q^j}-X$ 有 $q^n$ 个根，超过其次数 $q^j$，不可能。
+\end{enumerate}
+因此 $q$ 是取幂时的指数，$\sigma_q$ 作为群元素的阶则恰为 $n$。它的幂已经给出 $n$ 个不同的自同构，而整个群也只有 $n$ 个元素，故
+\[
+       \Gal(\F_{q^n}/\F_q)=\langle\sigma_q\rangle\cong\Z/n\Z .
+\]
+对 $d\mid n$，$\langle\sigma_q^d\rangle$ 是唯一的指数为 $d$ 的子群，阶为 $n/d$，对应唯一的 $d$ 次中间域 $\F_{q^d}$。循环群的每个子群都正规，故每个中间域在 $\F_q$ 上都正规。
+
+\begin{supplement}[在十二次扩张中求交与合成]
+在 $\F_{q^{12}}$ 里取 $A=\F_{q^4}$、$B=\F_{q^6}$，写 $\sigma=\sigma_q$。若 $\sigma^j$ 同时是 $\sigma^4$ 和 $\sigma^6$ 的幂，则 $j$ 必须同时是 $4,6$ 的倍数，所以
+\[
+     \langle\sigma^4\rangle\cap\langle\sigma^6\rangle
+         =\langle\sigma^{12}\rangle=\{1\}.
+\]
+而 $\sigma^6(\sigma^4)^{-1}=\sigma^2$，两者生成 $\langle\sigma^2\rangle$。由（六）得
+\[
+                   AB=\F_{q^{12}},\qquad A\cap B=\F_{q^2}.
+\]
+一般地，若 $a,b\mid n$，合成对应 $\lcm(a,b)$，交对应 $\gcd(a,b)$。前一个数由公倍数得出，后一个数由 Bézout 等式得出。
+\end{supplement}
+
+\coursetopic{单位根生成的群与域的自同构群}
+刚才，一个 Frobenius 自同构就生成了整个 Galois 群。回到特征零，先看另一个熟悉的循环群。给定正整数 $n$，记
+\[
+ \mu_n=\{z\in\C\mid z^n=1\}
+      =\langle\zeta_n\rangle\cong\Z/n\Z,\qquad
+ \zeta_n=e^{2\pi i/n}.
+\]
+添入 $\zeta_n$ 就添齐了 $X^n-1$ 的全部根。特征为零，故 $\Q(\mu_n)=\Q(\zeta_n)$ 在 $\Q$ 上是有限 Galois 扩张。
+\par\Needspace{9\baselineskip}
+\begin{center}
+\begin{tikzpicture}[inner sep=2pt,font=\small]
+\node (k) at (0,1.3) {$\F_{q^n}$};
+\node (f) at (0,0) {$\F_q$};
+\node (p) at (0,-1.3) {$\F_p$};
+\draw[CourseDefinition,semithick] (k)--node[left] {$n$}(f)--node[left] {$r$}(p);
+\node[anchor=west] at (1,.65) {$X^{q^n}-X$ 的分裂域};
+\node (c) at (6.7,1.3) {$\C$};
+\node (e) at (6.7,0) {$\Q(\zeta_n)$};
+\node (q) at (6.7,-1.3) {$\Q$};
+\draw[black!55] (c)--(e);
+\draw[CourseResult,semithick] (e)--node[left] {$\varphi(n)$}(q);
+\node[anchor=west] at (7.85,-.65) {$X^n-1$ 的分裂域};
+\end{tikzpicture}
+\end{center}
+左图中，$x\mapsto x^q$ 生成 $\Gal(\F_{q^n}/\F_q)$。右图中，$\zeta_n$ 生成的是乘法群 $\mu_n$。那么 $\Gal(\Q(\zeta_n)/\Q)$ 是什么群？哪些自同构能生成它？什么时候只用一个就够了？
+
+先看 $\zeta_n$ 能被送到哪里。它的每个共轭根都有乘法阶 $n$，只能是 $\zeta_n^a$，其中 $\gcd(a,n)=1$。这样的根有 $\varphi(n)$ 个，这给出次数的上界。§9.1 的补证用模素数约化说明所有本原 $n$ 次单位根彼此共轭，故 $[\Q(\zeta_n):\Q]=\varphi(n)$。
+
+\begin{supplement}[分圆域的 Galois 群及其生成元]
+设 $n\ge 2$。每个自同构 $\sigma$ 都由 $\sigma(\zeta_n)=\zeta_n^a$ 唯一确定。复合两个自同构，指数就按模 $n$ 相乘。因此
+\[
+  \Gal(\Q(\zeta_n)/\Q)\hookrightarrow(\Z/n\Z)^\times,\qquad
+                        \sigma\longmapsto\bar a
+\]
+是单同态。两边的阶都等于 $\varphi(n)$，所以这是同构。$n=1$ 时分圆域就是 $\Q$，群平凡。
+
+当 $n\ge 2$ 且 $\gcd(a,n)=1$ 时，以 $\sigma_a$ 表示把 $\zeta_n$ 送到 $\zeta_n^a$ 的自同构。$\sigma_{a_1},\ldots,\sigma_{a_k}$ 生成全群，当且仅当 $\bar a_1,\ldots,\bar a_k$ 生成 $(\Z/n\Z)^\times$。特别地，$\sigma_a$ 单独生成全群当且仅当 $\bar a$ 的乘法阶是 $\varphi(n)$。
+
+例如模 $8$ 的可逆剩余类 $1,3,5,7$ 的平方全为 $1$，没有阶为 $4$ 的元素。由 $3\cdot5\equiv7\pmod8$ 知 $\sigma_3,\sigma_5$ 生成全群。虽然 $\mu_8$ 循环，$\Gal(\Q(\zeta_8)/\Q)$ 却同构于 $C_2\times C_2$。域由一个元素生成，并不保证它的自同构群循环。
+\end{supplement}
+
+\begin{furtherreading}
+肖梁《Honors Abstract Algebra at Peking University》（2023），§17.3 引理 17.3.2 与例 17.3.3，印刷第 119--120 页。先按指数写出十二次扩张的中间域，再和该例对照。§17.4 定义 17.4.1 与推论 17.4.5 分别说明本原单位根与分圆域的自同构群。
+\end{furtherreading}
+
+\section{从给定的群反求域扩张}
+
+前一节从域扩张求出了群。反过来，给定有限群 $U$，能否找到有限 Galois 扩张 $L/F$，使 $\Gal(L/F)\cong U$？先要分清，基域 $F$ 是事先指定的，还是可以随 $U$ 改变？
+
+\coursetopic{同一个中间域，上下两段给出什么群}
+要实现 $C_3$，先看 §11.5 的分裂域 $L=\Q(\sqrt[3]{2},\zeta_3)$。取 $S_3$ 中子群 $A_3$ 的不动域 $E=L^{A_3}=\Q(\zeta_3)$。在域塔 $\Q\subset E\subset L$ 中，
+\[
+\begin{aligned}
+ \text{上层}\quad &\Gal(L/E)=A_3\cong C_3,\\
+ \text{下层}\quad &\Gal(E/\Q)\cong S_3/A_3\cong C_2.
+\end{aligned}
+\]
+上层实现了 $C_3$，基域却换成了 $E$。若要在 $L$ 中找到以 $\Q$ 为基域的三阶循环扩张，就得找 $S_3$ 中指数为 $3$ 的正规子群。可是三个二阶子群都不正规。
+
+\begin{supplement}[在 $\Q$ 上实现 $C_3$]
+换一个分裂域试试。取 $M=\Q(\zeta_7)$。六阶阿贝尔群 $\Gal(M/\Q)\cong(\Z/7\Z)^\times$ 中，恒等映射和复共轭对应 $\{1,-1\}$，组成二阶正规子群 $N$。故
+\[
+     \Gal(M^N/\Q)\cong(\Z/7\Z)^\times/\{1,-1\}\cong C_3 .
+\]
+还能具体写出 $M^N$。令 $u=\zeta_7+\zeta_7^{-1}$，则 $u$ 被复共轭固定，而 $\zeta_7$ 满足 $X^2-uX+1=0$。由于 $\Q(u)\subset\R$ 且 $\zeta_7$ 非实，$[M:\Q(u)]=2$，故 $\Q(u)=M^N$。
+\end{supplement}
+
+\par\Needspace{13\baselineskip}
+\coursetopic{允许基域随群而变}
+对任意有限群 $U$，能否也找一个让它作用的域，再取不动域？由 Cayley 定理，$U$ 可嵌入某个 $S_n$（$n\ge2$）。先找一个 Galois 群为 $S_n$ 的扩张。
+
+取 $X^n-X-1$ 在 $\Q$ 上的分裂域 $L_n$。Selmer 证明了该多项式不可约。Nart 与 Vila 进一步证明了它的 Galois 群是整个 $S_n$，Osada 也独立得到这一结论。不可约性只保证作用传递。例如 $X^4-2$ 也不可约，四根的 $24$ 个置换中却只有 $8$ 个能由域自同构实现。
+
+把 $U$ 与它在 $S_n$ 中的像等同，令 $E_U=L_n^U$。由基本定理，
+\[
+    \Gal(L_n/E_U)=U,\qquad [E_U:\Q]=[S_n:U].
+\]
+这就证明了每个有限群都能在某个数域上实现。所选的数域 $E_U$ 一般依赖于 $U$。
+
+\begin{supplement}[用独立变元构造扩张]
+若不要求基域是数域，就可以直接用 §9.1 的构造。给每个 $u\in U$ 配一个独立变元 $T_u$，令
+\[
+ M=\Q(T_u\mid u\in U),\qquad P(X)=\prod_{u\in U}(X-T_u).
+\]
+设 $D$ 为 $P$ 的所有系数在 $\Q$ 上生成的域。$M$ 是 $P$ 在 $D$ 上的分裂域，各根互异，故 $M/D$ 有限 Galois。每个 $g\in U$ 都给出自同构 $T_u\mapsto T_{gu}$。它只重排 $P$ 的因子，因而固定 $D$。由 $T_1$ 的像就能确定 $g$，故 $U$ 嵌入 $\Gal(M/D)$。再取不动域，便有 $\Gal(M/M^U)\cong U$。
+\end{supplement}
+
+\coursetopic{若事先指定基域}
+回到第一个构造。取 $L_n^U$ 作基域，用的是域塔的上层。若只在 $L_n$ 内寻找中间域 $E$，使 $E/\Q$ 是 Galois 扩张且群同构于 $U$，就要看下层。
+
+由（五），这等价于找 $N\trianglelefteq S_n$ 使 $S_n/N\cong U$，再取 $E=L_n^N$。Cayley 定理给出嵌入 $U\hookrightarrow S_n$，却不能保证有满同态 $S_n\twoheadrightarrow U$。前面的 $C_3$ 与 $S_3$ 就是一例。
+
+如果不限定在这些 $L_n$ 中寻找，每个有限群都能在 $\Q$ 上实现吗？这就是有理数域上的\textbf{逆 Galois 问题}，一般情形仍未解决。
+
+若指定的基域是 $\C$，它代数闭，没有非平凡的有限扩张。添入一个超越元 $T$ 后，由 Riemann 存在定理，每个有限群都能在同一个有理函数域 $\C(T)$ 上实现。
+
+\par\Needspace{23\baselineskip}
+\begin{supplement}[四次和五次方程的根式解]
+已知 $X^n-X-1$ 的群为 $S_n$，便可用 §3.2 的判据讨论根式解。由 §3.1 的合成列，$S_4$ 的合成因子都是素数阶循环群，$S_5$ 却有非阿贝尔单群 $A_5$ 作为合成因子。故 $X^4-X-1=0$ 可用根式求解，$X^5-X-1=0$ 则不能。
+
+为什么\textbf{一般五次方程}的群也是 $S_5$？这里的“一般”指首一五次式除首项外的五个系数在 $\Q$ 上代数独立。仿照 §9.1，取代数独立的变元 $T_1,\ldots,T_5$，令
+\[
+ f(X)=\prod_{i=1}^5(X-T_i)=X^5+c_1X^4+c_2X^3+c_3X^2+c_4X+c_5 .
+\]
+先验证 $c_1,\ldots,c_5$ 代数独立。若有理系数多项式 $P$ 满足 $P(c_1,\ldots,c_5)=0$，这就是关于 $T_i$ 的多项式恒等式。任取 $b_1,\ldots,b_5\in\Q$，把 $T_i$ 换成 $X^5+b_1X^4+\cdots+b_5$ 在分裂域中的五个根，按重数计。比较系数便得 $P(b_1,\ldots,b_5)=0$。由于 $\Q$ 无限，逐个变量应用一元非零多项式只有有限个根的事实，便知 $P=0$。
+
+令 $F=\Q(c_1,\ldots,c_5)$，$K=\Q(T_1,\ldots,T_5)$。$K$ 是 $f$ 在 $F$ 上的分裂域，故每个 $F$-自同构都由它在五根上的作用决定。为什么这一次五根可以任意置换？因为 $T_i$ 代数独立，重排变元就给出了 $K$ 的自同构，其逆由逆置换给出。这样的自同构只重排 $f$ 的因子，因而固定每个 $c_i$。所以 $\Gal(K/F)\cong S_5$，与 §9.1 的次数公式 $[K:F]=5!$ 相符。
+
+若能从系数出发，用四则运算和开方写出全部根，$f$ 就在 $F$ 上根式可解，这与 $S_5$ 不可解矛盾。因此一般五次方程没有通用的根式公式。
+
+个别五次方程仍可用根式求解。例如 $X^5-2=0$ 的五个根是 $\sqrt[5]{2}\,\zeta_5^j$（$0\le j<5$），其中 $\zeta_5$ 的根式写法见 §3.2。
+\end{supplement}
+
+\begin{furtherreading}
+K.~Conrad，\href{https://kconrad.math.uconn.edu/blurbs/gradnumthy/galoisselmerpoly.pdf}{\emph{The Galois Group of $X^n-X-1$ over $\Q$}}，引言及定理 2.1，区分不可约性与全对称群结论。M.~E.~Zieve，\href{https://dept.math.lsa.umich.edu/~zieve/seminar.pdf}{\emph{Mathematics Surrounding Applications of Riemann's Existence Theorem}}（2011），第 1 页说明 $\C(T)$ 的情形。J.~S.~Milne，\href{https://www.jmilne.org/math/Books/FT0.pdf}{\emph{Fields and Galois Theory}}（2022），旁注 5.41，比较允许扩大数域和固定 $\Q$ 两个问题。
+\end{furtherreading}
+
+回看本回的例子，$\sqrt2$ 与 $\sqrt3$ 可以独立变号，$X^4-2$ 的根只能按正方形的对称互换，而 $X^4-X-1$ 的根可以任意置换。重排根总能保持系数，但域自同构还须保持根之间的全部代数关系。例如把 $t=\sqrt[4]{2}$ 送到 $it$，就必须把 $-t$ 送到 $-it$。
+
+若只问一个元素有多少种像，Galois 对应就把问题化成了求扩张次数。设 $K/F$ 有限 Galois，$G=\Gal(K/F)$，$\alpha\in K$。逐点固定 $F(\alpha)$ 只需固定 $\alpha$，故 $\operatorname{Stab}_G(\alpha)=\Gal(K/F(\alpha))$。由第二回的轨道与稳定子公式和本回的次数公式，
+\[
+   \underbrace{|\operatorname{Orb}_G(\alpha)|}_{\text{不同共轭根的个数}}
+   =[G:\operatorname{Stab}_G(\alpha)]
+   =\underbrace{[F(\alpha):F]}_{\text{生成的中间域的次数}} .
+\]
+回到开头，$\alpha=\sqrt2+\sqrt3$ 的四个像 $\pm\sqrt2\pm\sqrt3$ 互不相同，所以 $[\Q(\alpha):\Q]=4$，它生成了整个 $\Q(\sqrt2,\sqrt3)$。
+\fi
+
+
+\ifreviewonly\else\clearpage\fi
+\BookReview{%
+\ReviewSection{从不动元到子群对应}
+在 $\Q(\sqrt2,\sqrt3)$ 中，两根同时变号就固定了 $\sqrt6$。这样能找全中间域吗？
+
+正规且可分的代数扩张称为 \textbf{Galois 扩张}。设 $K/F$ 有限 Galois，$G=\Gal(K/F)=\Aut_F(K)$。由正规性和可分性，恰有 $[K:F]$ 个 $F$-嵌入 $K\to K$。它们都是有限维 $F$-向量空间 $K$ 到自身的线性单射，因而满射，故 $|G|=[K:F]$。
+
+\textbf{（一）双射。} $H\le G$ 的不动域 $K^H=\{x\in K\mid h(x)=x\ (\forall h\in H)\}$ 对四则运算封闭。反过来，给定中间域 $E$，可取逐点固定 $E$ 的子群。这两个操作互逆。
+\[
+         H\longmapsto K^H,\qquad E\longmapsto\Gal(K/E).
+\]
+$K/E$ 仍是 Galois 扩张，因为元素在 $E$ 上的极小多项式整除在 $F$ 上的极小多项式。下层 $E/F$ 未必正规。
+
+\textbf{补充证明。} 取本原元 $K=F(\theta)$，设 $D=K^H$。乘积 $\prod_{h\in H}(X-h(\theta))$ 的因子被 $H$ 重新排列，所以系数在 $D$ 中。它以 $\theta$ 为根，且 $K=D(\theta)$，故
+\[
+       |H|\le|\Gal(K/D)|=[K:D]\le |H|.
+\]
+于是 $\Gal(K/D)=H$。反过来，若 $H=\Gal(K/E)$，则 $E\subseteq D$ 且 $[K:D]=|H|=[K:E]$，故 $E=D$。特别地 $K^G=F$。
+
+\textbf{（二）反序。} 对 $H_i\leftrightarrow E_i$，有 $H_1\subseteq H_2\iff E_1\supseteq E_2$。被大子群固定的元素也被小子群固定。由双射，若 $H_1\subsetneq H_2$，则 $E_2\subsetneq E_1$。
+
+\textbf{（三）次数。} 对 $H\leftrightarrow E$，由 $K/E$ 的 Galois 性得 $[K:E]=|H|$。再由塔律和 Lagrange 定理得 $[E:F]=[G:H]$。数左陪集无需正规，取商群才要求 $H$ 正规。
+
+双二次域 $K=\Q(\sqrt2,\sqrt3)$ 的群为 $C_2\times C_2$。只变 $\sqrt2$、只变 $\sqrt3$、两根都变，分别生成三个二阶子群。不动域依次为 $\Q(\sqrt3),\Q(\sqrt2),\Q(\sqrt6)$，由双射知已列全。三者都是正规二次扩张，所以仅凭次数和正规性未必能确定子群。
+
+例如 $\alpha=\sqrt2+\sqrt3$ 生成哪个中间域？三个非恒等自同构都改变 $\alpha$，所以逐点固定 $\Q(\alpha)$ 的子群只有恒等元。由（一）得 $\Q(\alpha)=K$。
+
+\textbf{从次数到商群。} 对应中的两个数 $[G:H]$ 和 $[E:F]$ 总是相等。要把等式提升为 $G/H\cong\Gal(E/F)$，还要说明 $H$ 正规与 $E/F$ 正规等价，并给出一个核为 $H$ 的满同态。
+
+\clearpage
+\ReviewSection{共轭子群与中间域的运算}
+\textbf{（四）共轭。} 对 $g\in G$，
+\[
+ x\in K^{gHg^{-1}}\iff g^{-1}(x)\in K^H\iff x\in g(E).
+\]
+由双射，$H$ 正规当且仅当每个 $g\in G$ 都使 $g(E)=E$。这只要求集合不变。例如把 $\sqrt2$ 送到 $-\sqrt2$ 的自同构保持 $\Q(\sqrt2)$，却没有逐点固定它。
+
+\par\Needspace{7\baselineskip}
+\textbf{（五）正规性。} 若 $E/F$ 正规，则 $g$ 将 $E$ 中的元素送到仍在 $E$ 内的共轭根，对 $g^{-1}$ 同样做便有 $g(E)=E$，故 $H$ 正规。
+
+反之，设 $H$ 正规，$f\in F[X]$ 不可约，有根 $\alpha\in E$。由 $K/F$ 正规，$f$ 在 $K$ 中分裂。要使它在 $E$ 中分裂，须证明根都是 $\sigma(\alpha)$ 的形式。令
+\[
+              P(X)=\prod_{\sigma\in G}(X-\sigma(\alpha)).
+\]
+$G$ 重排因子，故系数在 $K^G=F$。$P$ 与 $f$ 有公共根，若它们在 $F[X]$ 中互素，在 Bézout 等式中代入 $\alpha$ 即得矛盾。由 $f$ 不可约得 $f\mid P$，于是每个根都形如 $\sigma(\alpha)\in\sigma(E)=E$。故 $E/F$ 正规，可分性由 $K/F$ 继承。
+
+\textbf{限制与商群。} 当 $H$ 正规时，$g(E)=E$ 保证限制 $g\mapsto g|_E$ 给出同态 $G\to\Gal(E/F)$。其核为 $H$，由第一同构定理得单射 $G/H\hookrightarrow\Gal(E/F)$。由 $[G:H]=[E:F]=|\Gal(E/F)|$ 知它也是满射，故 $\Gal(E/F)\cong G/H$。
+
+\textbf{根集上的作用。} 若不可约多项式 $f\in F[X]$ 在 $K$ 中有根，上述乘积论证说明全部根构成一条轨道。设 $D$ 是这些根在 $F$ 上生成的域。作用的核是 $\Gal(K/D)$，阶为 $[K:D]$，所以作用忠实当且仅当 $D=K$。
+
+\textbf{（六）交与合成。} 逐点固定两域就固定合成域，被两子群固定就被生成的群固定。
+\[
+ H_1\cap H_2\longleftrightarrow E_1E_2,\qquad
+ \langle H_1,H_2\rangle\longleftrightarrow E_1\cap E_2.
+\]
+
+\textbf{正规闭包。} 若 $K/F$ 有限可分，添齐共轭根所得的正规闭包 $L/F$ 仍可分，故为 Galois 扩张。此时 $K$ 是中间域。记 $G=\Gal(L/F)$，$H=\Gal(L/K)$。由于
+\[
+     g_1|_K=g_2|_K\iff g_2^{-1}g_1\in H\iff g_1H=g_2H,
+\]
+每个左陪集给出一个不同的 $F$-嵌入 $K\hookrightarrow L$。由 $[G:H]=[K:F]$ 知没有遗漏。只有 $g(K)=K$ 时才得到 $K$ 的自同构。由（四），满足此条件的 $g$ 组成正规化子 $N_G(H)=\{g\in G\mid gHg^{-1}=H\}$。限制同态的核仍是 $H$，所以 $\Aut_F(K)\cong N_G(H)/H$。
+
+\textbf{三次例。} 记 $\zeta_n=e^{2\pi i/n}$。$X^3-2$ 的分裂域 $L=\Q(\sqrt[3]{2},\zeta_3)$ 在 $\Q$ 上次数为 $6$，群忠实地置换三根，故为 $S_3$。三个换位各固定一根，对应三个不正规的三次域。$\Q(\sqrt[3]{2})$ 有三个到 $L$ 的嵌入，只有实根留在原域中，故自同构只有恒等元。唯一的二次域 $E=\Q(\zeta_3)$ 对应 $A_3$，于是
+\[
+     \Gal(L/E)=A_3\cong C_3,\qquad \Gal(E/\Q)\cong S_3/A_3\cong C_2 .
+\]
+
+\clearpage
+\ReviewSection{由根的去向计算群与中间域}
+\textbf{四次例。} 取 $t=\sqrt[4]{2}$。$\Q\subset\Q(\sqrt2)\subset\Q(t)$ 两段都正规，但 $\Q(t)$ 不含 $it$，故总扩张不正规。$X^4-2$ 的分裂域 $\Q(i,t)$ 次数为 $8$。固定 $i$ 而送 $t\mapsto it$ 得旋转 $r$，复共轭记作 $s$。由 $r$ 的阶为 $4$、$s^2=1$、$srs=r^{-1}$ 得群为 $D_8$。用 $r,s$ 共轭分别把反射 $sr^j$ 的下标变为 $j-2,-j$，所以四个反射子群按下标的奇偶性分成两个共轭类。只有 $\langle r^2\rangle$ 是正规二阶子群，它固定 $i,t^2$，故对应四次域 $\Q(i,\sqrt2)$。
+
+\textbf{有限域。} 设 $q=p^r$，$p$ 素，$r,n\ge1$。$\F_{q^n}$ 是 $X^{q^n}-X$ 在 $\F_q$ 上的分裂域，可分且正规。$\sigma_q(x)=x^q$ 是 $p$ 次 Frobenius 的 $r$ 次迭代，不动域为 $\F_q$。因 $\sigma_q^n=\id$ 且 $0<j<n$ 时 $X^{q^j}-X$ 的根不够多，$\sigma_q$ 的阶为 $n$，已等于扩张次数。因此
+\[
+ \Gal(\F_{q^n}/\F_q)=\langle\sigma_q\rangle\cong C_n,\qquad
+ \langle\sigma_q^d\rangle\longleftrightarrow\F_{q^d}\quad(d\mid n).
+\]
+
+\textbf{分圆域。} $\zeta_n$ 生成单位根群 $\mu_n$，故 $\Q(\zeta_n)$ 是 $X^n-1$ 在 $\Q$ 上的分裂域。哪些自同构生成它的 Galois 群？设 $n\ge2$。自同构 $\sigma_a$ 由 $\zeta_n$ 的像 $\zeta_n^a$ 唯一确定。因乘法阶不变，$\gcd(a,n)=1$。复合对应指数相乘，故 $\sigma_a\mapsto\bar a$ 是单同态。由第九回的次数公式，两群同为 $\varphi(n)$ 阶，故 $\Gal(\Q(\zeta_n)/\Q)\cong(\Z/n\Z)^\times$。若 $\bar a_1,\ldots,\bar a_k$ 生成右边的群，则 $\sigma_{a_1},\ldots,\sigma_{a_k}$ 生成左边的群。模 $8$ 时 $3,5$ 生成全群，各元的平方均为 $1$，故一个生成元不够。
+
+\textbf{逆 Galois 问题。} 由 Cayley 定理把有限群 $U$ 嵌入 $S_n$，$n\ge2$。已知 $X^n-X-1$ 在 $\Q$ 上的分裂域 $L_n$ 的群为 $S_n$。取不动域 $L_n^U$，则 $\Gal(L_n/L_n^U)=U$，基域随 $U$ 而变。若只在 $L_n$ 内寻找群为 $U$ 的 Galois 扩张 $E/\Q$，则须有 $N\trianglelefteq S_n$ 使 $S_n/N\cong U$。嵌入不能保证有这样的商群。例如 $S_3$ 没有三阶商群，换用 $\Q(\zeta_7)$ 却能得到 $(\Z/7\Z)^\times/\{1,-1\}\cong C_3$。
+
+每个有限群都能在 $\Q$ 上实现吗？一般情形仍未解决。若固定基域为 $\C(T)$，其中 $T$ 为超越元，则答案是肯定的。
+
+\textbf{根式解。} 特征零时，方程根式可解当且仅当它的 Galois 群可解。$S_4$ 可解，$S_5$ 有非阿贝尔单群 $A_5$ 作为合成因子，不可解。故 $X^4-X-1=0$ 可用根式求解，$X^5-X-1=0$ 则不能。
+
+取五个代数独立的变元 $T_1,\ldots,T_5$，写 $\prod_i(X-T_i)=X^5+c_1X^4+\cdots+c_5$。若有理系数多项式 $P$ 满足 $P(c_1,\ldots,c_5)=0$，把 $T_i$ 换成任一首一有理五次式的五个根（按重数计），便知 $P$ 在 $\Q^5$ 上恒为零。因 $\Q$ 无限，$P=0$，故 $c_1,\ldots,c_5$ 代数独立。
+
+令 $F=\Q(c_1,\ldots,c_5)$。因 $T_i$ 代数独立，任意重排变元都给出分裂域 $\Q(T_1,\ldots,T_5)$ 的自同构。它固定各 $c_i$，因而固定 $F$。反过来，每个 $F$-自同构都由五根的像确定，故群为 $S_5$。所以一般五次方程没有通用根式公式，个别方程如 $X^5-2=0$ 仍可用根式求解。
+
+\paragraph{补充自检。}
+在四次例中，$\Q(t)$ 与 $\Q(it)$ 对应哪两个子群？求这两个域的交与合成。
+
+\textit{核对思路。}
+$s$ 固定 $t$，$sr^2$ 固定 $it$，两个域都是四次域，故对应 $\langle s\rangle,\langle sr^2\rangle$。两子群的交平凡，它们生成固定 $\sqrt2$ 的四阶子群 $\langle s,r^2\rangle$。所以两域合成是整个分裂域，交恰为 $\Q(\sqrt2)$。
+}
+
+\ifreviewonly\else
+\clearpage
+\par\smallskip
+\input{反例表.tex}
+\fi

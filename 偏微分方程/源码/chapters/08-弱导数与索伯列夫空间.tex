@@ -3,12 +3,14 @@
 \ifreviewonly\else
 
 \begin{coursemotivation}
-一阶输运可以原样保留初值的尖角，波动方程的能量却要用到解的一阶导数。若只接受处处存在的经典导数，许多自然的初值便无法讨论。另一方面，第七回的三维球面波表明，只控制初位移的上确界也不足以控制后来的振幅。能否用一种范数，既容许尖角，又能区分振荡的强弱？
+把一根弦从中间提起，两边拉成直线。松手前，弦的初始形状在最高点有一个尖角。上回的能量里有一项要积分斜率的平方。尖角处连斜率都不存在，这个能量还能算吗？
 
-分部积分让我们能在弱意义下求导。把这些导数的 $L^2$ 范数写到频域，导数阶数便成了权函数的指数。这个指数也可取分数或负数。本回先弄清这些空间的元素是什么，怎样逼近和配对。下一回再问，控制多少阶导数能保证点值和连续性？
+在 $(-1,1)$ 上比较 $|x|$ 和阶跃函数 $\ind_{[0,1)}$。它们都只在原点不可导。若略过这一点，前者的导数在两侧分别为 $-1,1$，后者的导数两侧都是零。这样算会不会漏掉什么？
 \end{coursemotivation}
 
 \section{分部积分、弱导数与频率权 \texorpdfstring{$\langle\xi\rangle^s$}{<xi> 的 s 次权}}
+
+第一回检验输运方程时，曾把导数移到测试函数上。对刚才两个函数也可以这样做。它们都能和紧支光滑函数相乘后积分，因而即使还不知道导数是什么，也可以先算 $\int f\phi'$。
 
 设 $U\subset\R^n$ 为开集，$L_{\mathrm{loc}}^1(U)$ 表示在 $U$ 的每个紧子集上都绝对可积的函数类。例如常数 $1$ 在 $\R^n$ 上局部可积，却不可积。对多重指标 $\beta=(\beta_1,\ldots,\beta_n)\in\N^n$，记 $|\beta|=\sum_{j=1}^n\beta_j$，$D^\beta=\partial_1^{\beta_1}\cdots\partial_n^{\beta_n}$。约定 $D^0f=f$。
 
@@ -29,6 +31,23 @@
 
 \begin{supplement}[尖角和跳跃在弱导数中留下什么？]
 在 $U=(-1,1)$ 上取 $f(x)=|x|$。在 $0$ 两侧分别分部积分，端点 $0$ 处因 $f(0)=0$ 没有边界项，于是 $f'=\operatorname{sgn}x$ 几乎处处，$f\in W^{1,\infty}(U)$。若换成 $H(x)=\ind_{[0,1)}(x)$，同一计算却给 $-\int_0^1\phi'(x)\,dx=\phi(0)$。这个分布导数不能由 $L^1_{\rm loc}$ 函数 $v$ 表示：取 $|\phi_\varepsilon|\le1$、$\phi_\varepsilon(0)=1$、支集缩在 $(-\varepsilon,\varepsilon)$ 的光滑函数，便有 $|\int v\phi_\varepsilon|\le\int_{-\varepsilon}^\varepsilon |v|\to0$，而点值始终为 $1$。两种函数都有分布导数，只有前者具有上述定义中作为函数的弱导数。
+\end{supplement}
+
+\begin{supplement}[把尖角磨圆，弦的能量怎样变化]
+在 $(-1,1)$ 上把 $|x|$ 换成 $u_\varepsilon(x)=\sqrt{x^2+\varepsilon^2}$。两者的差至多为 $\varepsilon$，而
+\[
+ u_\varepsilon'(x)=\frac{x}{\sqrt{x^2+\varepsilon^2}},\qquad
+ u_\varepsilon''(x)=\frac{\varepsilon^2}{(x^2+\varepsilon^2)^{3/2}} .
+\]
+一阶导数的模不超过 $1$，除原点外处处趋于 $\operatorname{sgn}x$。由控制收敛，$u_\varepsilon'\to\operatorname{sgn}x$ 于 $L^2$，所以 $\frac12\int_{-1}^1|u_\varepsilon'|^2\to1$。磨圆后的能量正趋于由弱导数算出的能量。
+
+再求一次导数，情形就变了。二阶导数处处非负，总积分为 $u_\varepsilon'(1)-u_\varepsilon'(-1)\to2$，但在每个远离零的闭区间上一致趋零。对固定的测试函数 $\phi$，
+\[
+ \int_{-1}^1u_\varepsilon''\phi
+ =-\int_{-1}^1u_\varepsilon'\phi'
+ \longrightarrow-\int_{-1}^1\operatorname{sgn}(x)\phi'(x)\,dx=2\phi(0).
+\]
+因此 $|x|$ 的二阶分布导数是 $2\delta_0$，不能用局部可积函数表示。只看原点以外的逐点极限，又会漏掉全部跳跃量。
 \end{supplement}
 
 要用 $W^{k,p}(U)$ 描述解，先要作三个选择。区域 $U$ 是否有边界，会影响逼近和紧性。指数 $p$ 决定怎样衡量大小，通常用 $\sum_{|\beta|\le k}\|D^\beta f\|_{L^p(U)}$ 作范数。当 $p=2$ 时，改用各项平方和的平方根，就得到由内积诱导的等价范数，此时也记 $W^{k,2}(U)=H^k(U)$。最后是阶数 $k$。弱导数可以逐阶定义，若要讨论半阶或负阶，还需换个角度。先在 $\R^n$ 上取 $p=2$，这时傅里叶变换恰好保持内积。
@@ -66,7 +85,10 @@
  P_k(\xi)=\sum_{|\beta|\le k}|\xi^\beta|^2\asymp (1+|\xi|^2)^k.
 \]
 这里 $\asymp$ 表示比值有与 $\xi$ 无关的正下界和有限上界。展开右端多项式，各单项式与 $P_k$ 相同，但系数为 $k!/(\beta!(k-|\beta|)!)$，其中 $\beta!=\prod_j\beta_j!$。因此一般只能说范数等价。改用径向权后，指数就可以取任意实数。
+
 \section{全空间实数阶 Sobolev 空间 \texorpdfstring{$H^s(\R^n)$}{Hs(Rn)} 的完备化与等距刻画}
+
+例如 $k=1$ 时，范数平方中的权是 $1+|\xi|^2$。如果改成 $(1+|\xi|^2)^{1/2}$，高频的权重就介于零阶和一阶之间。这给了我们定义半阶范数的办法。
 
 引入日本括号（Japanese bracket）记号 $\langle\xi\rangle := (1+|\xi|^2)^{1/2}$ 以及 Bessel 势算子 $\Lambda_s f := (\langle\xi\rangle^s\widehat{f})^\vee$。对任意实数 $s\in\R$，在 $\Schw(\R^n)$ 上定义内积与范数：
 \[
@@ -92,12 +114,12 @@
  \langle f,\phi\rangle =\int F(\xi)\widehat\phi(-\xi)\,d\xi,\qquad
  |\langle f,\phi\rangle|\le\|F\|_{L^2(d\mu_s)}\|\phi\|_{H^{-s}}
 \]
-把 $f$ 理解为缓增分布，即作用在 $\Schw$ 上的连续线性泛函。这里 $\|\phi\|_{H^{-s}}$ 由 $\sup_\xi\langle\xi\rangle^N|\widehat\phi(\xi)|$ 的常数倍控制，取 $N>|s|+n/2$ 即可。稍后将看到，阶数足够低时，点质量也属于这样的空间。
+把 $f$ 理解为缓增分布，即作用在 $\Schw$ 上的连续线性泛函。这里 $\|\phi\|_{H^{-s}}$ 由 $\sup_\xi\langle\xi\rangle^N|\widehat\phi(\xi)|$ 的常数倍控制，取 $N>|s|+n/2$ 即可。还要核对这个分布没有丢掉完备化中的信息。若它对所有 $\phi$ 都给出零，任取 $\psi\in C_c^\infty$，由反演可选 $\phi\in\Schw$ 使 $\widehat\phi(-\xi)=\psi(\xi)$。于是 $\int F\psi=0$。在任一有界球上，$F$ 平方可积，因而局部可积。用本回前面的磨光论证便知 $F=0$ 几乎处处。稍后将看到，阶数足够低时，点质量也属于这样的空间。
 
 有了这个描述，其余性质只需比较频率权。
 \begin{enumerate}
  \item $H^0(\R^n)=L^2(\R^n)$（等距）；
- \item \textbf{单调嵌套}。当 $a\ge b$ 时，$\langle\xi\rangle^b\le\langle\xi\rangle^a$，故 $H^a\hookrightarrow H^b$ 且 $\|f\|_{H^b}\le\|f\|_{H^a}$。两个空间中的元素由同一个频谱表示，因此是同一分布。像中含有 $\Schw$，所以在 $H^b$ 中稠密。
+ \item \textbf{单调嵌套}：当 $a\ge b$ 时，$\langle\xi\rangle^b\le\langle\xi\rangle^a$，故 $H^a\hookrightarrow H^b$ 且 $\|f\|_{H^b}\le\|f\|_{H^a}$。两个空间中的元素由同一个频谱表示，因此是同一分布。像中含有 $\Schw$，所以在 $H^b$ 中稠密。
  \item \textbf{阶数升降等距}：$\Lambda_b : H^a(\R^n)\to H^{a-b}(\R^n)$ 是等距同构，逆为 $\Lambda_{-b}$；
  \item \textbf{微分算子的有界性}：由 $|\xi^\beta|\le\langle\xi\rangle^{|\beta|}$，对任意多重指标 $\beta$，$D^\beta : H^a(\R^n)\to H^{a-|\beta|}(\R^n)$ 连续有界，且 $\|D^\beta f\|_{H^{a-|\beta|}}\le\|f\|_{H^a}$。
 \end{enumerate}
@@ -116,7 +138,7 @@
 \[
  |T_f(g)| \le \|f\|_{H^{-s}}\|g\|_{H^s}.
 \]
-对一般 $f\in H^{-s}(\R^n)$，右端的频域积分便给出了配对 $T_f(g)$ 的严格定义（此时物理空间的乘积 $fg$ 未必可积）。为了确认泛函范数恰好等于 $\|f\|_{H^{-s}}$，取测试元素 $\widehat{g}_0(\xi)=\langle\xi\rangle^{-2s}\overline{\widehat{f}(-\xi)}$：直接算得 $\|g_0\|_{H^s}=\|f\|_{H^{-s}}$ 且 $T_f(g_0)=\|f\|_{H^{-s}}^2$，从而 $\|T_f\|_{(H^s)^*}=\|f\|_{H^{-s}}$。
+对一般 $f\in H^{-s}(\R^n)$，右端的频域积分便给出了配对 $T_f(g)$ 的严格定义（此时物理空间的乘积 $fg$ 未必可积）。要判断这个上界是否可达，可倒过来看 Cauchy--Schwarz 的等号条件。希望第二个方括号恰为第一个的复共轭，就必须先抵消 $g$ 自带的权，再补上 $f$ 的负次权。因此取测试元素 $\widehat{g}_0(\xi)=\langle\xi\rangle^{-2s}\overline{\widehat{f}(-\xi)}$：直接算得 $\|g_0\|_{H^s}=\|f\|_{H^{-s}}$ 且 $T_f(g_0)=\|f\|_{H^{-s}}^2$，从而 $\|T_f\|_{(H^s)^*}=\|f\|_{H^{-s}}$。
 
 反过来，任给连续线性泛函 $T\in (H^s)^*$，经傅里叶等距拉回得到加权空间上的连续线性泛函 $\widetilde{T}:=T\circ\Four^{-1} : L^2(\R^n,d\mu_s)\to\C$。由 Hilbert 空间的 Riesz 表示定理，存在唯一 $q\in L^2(\R^n,d\mu_s)$ 使
 \[
@@ -144,19 +166,25 @@
 
 \section{整数阶回归弱导数与 \texorpdfstring{$C_c^\infty(\R^n)$}{Cc-infty(Rn)} 稠密逼近}
 
-现在把频域定义的整数阶空间 $H^k(\R^n)$（$k\ge 1$ 为整数）与开头定义的弱导数空间 $W^{k,2}(\R^n)$ 接通。先考察一个看似要求更少的空间 $Y$：$f\in L^2(\R^n)$ 且只需所有\textbf{最高阶}（$|\beta|=k$）弱导数属于 $L^2(\R^n)$，赋范数 $\|f\|_Y^2 := \|f\|_2^2 + \sum_{|\beta|=k}\|D^\beta f\|_2^2$。为什么连中间阶导数都不用单独检查？看频域权即可：存在仅依赖 $n,k$ 的正常数 $c,C$ 使
+若 $k\ge1$ 是整数，怎样知道频域里定义的 $H^k(\R^n)$ 与用弱导数定义的 $W^{k,2}(\R^n)$ 包含同样的函数？先考察一个看似要求更少的空间 $Y$：$f\in L^2(\R^n)$ 且只需所有\textbf{最高阶}（$|\beta|=k$）弱导数属于 $L^2(\R^n)$，赋范数 $\|f\|_Y^2 := \|f\|_2^2 + \sum_{|\beta|=k}\|D^\beta f\|_2^2$。为什么连中间阶导数都不用单独检查？看频域权即可：存在仅依赖 $n,k$ 的正常数 $c,C$ 使
 \[
  c\left(1+\sum_{|\beta|=k}|\xi^\beta|^2\right)
  \le (1+|\xi|^2)^k
  \le C\left(1+\sum_{|\beta|=k}|\xi^\beta|^2\right).
 \]
-左边来自 $|\xi^\beta|\le|\xi|^k$；右边有两种简洁验证法：既可在 $|\xi|\le 1$ 与 $|\xi|>1$ 上分类展开 $(\xi_1^2+\cdots+\xi_n^2)^k$（中间各阶幂均被 $1+|\xi|^{2k}$ 吸收），也可以用此处的\textbf{单位球面紧性论证}——将两权相除，在有界球上正连续比值有上下界，在球外写 $\xi=r\theta$，分子分母最高次同为 $r^{2k}$，剩下的方向因子 $\sum_{|\beta|=k}|\theta^\beta|^2$ 在紧球面 $\Sph^{n-1}$ 上连续且处处严格为正（至少有一个坐标分量非零），从而有统一正下界与有限上界。
+左边来自 $|\xi^\beta|\le|\xi|^k$；右边有两种简洁验证法。既可在 $|\xi|\le 1$ 与 $|\xi|>1$ 上分类展开 $(\xi_1^2+\cdots+\xi_n^2)^k$（中间各阶幂均被 $1+|\xi|^{2k}$ 吸收），也可用此处的\textbf{单位球面紧性论证}：将两权相除，在有界球上正连续比值有上下界；在球外写 $\xi=r\theta$，分子分母最高次同为 $r^{2k}$，剩下的方向因子 $\sum_{|\beta|=k}|\theta^\beta|^2$ 在紧球面 $\Sph^{n-1}$ 上连续且处处严格为正（至少有一个坐标分量非零），从而有统一正下界与有限上界。
 
 设 $f\in Y$，$v=D^\beta f\in L^2$，$|\beta|=k$。要把弱导数的等式变到频域，先将测试函数从 $C_c^\infty$ 扩大到 $\Schw$。给定 $\psi\in\Schw$，取 $\chi\in C_c^\infty$ 且 $\chi(0)=1$，令 $\phi_\varepsilon(x)=\chi(\varepsilon x)\psi(x)$。Leibniz 展开中每个落在截断上的导数都产生一个 $\varepsilon$ 因子，余下的项由控制收敛处理。因此 $\phi_\varepsilon\to\psi$ 且 $D^\beta\phi_\varepsilon\to D^\beta\psi$ 于 $L^2$。在弱导数等式中取极限，得到 $\int f D^\beta\psi=(-1)^k\int v\psi$。由不带共轭的配对公式，消去两边的 $(-1)^k$ 得
 \[
  \int \bigl((i\xi)^\beta\widehat f(\xi)-\widehat v(\xi)\bigr)\widehat\psi(-\xi)\,d\xi=0.
 \]
-由于 $\widehat\psi(-\cdot)$ 可取遍 $C_c^\infty$，括号内的局部可积函数几乎处处为零。上面的权比较便给出 $\langle\xi\rangle^k\widehat f\in L^2$，即 $f\in H^k$。反过来，若 $f\in H^k$，则对所有 $|\gamma|\le k$，$(i\xi)^\gamma\widehat f\in L^2$。将其逆变换与测试函数配对，倒推上面的等式，即得到弱导数 $D^\gamma f$。这证明
+由于 $\widehat\psi(-\cdot)$ 可取遍 $C_c^\infty$，括号内的局部可积函数几乎处处为零。上面的权比较便给出 $\langle\xi\rangle^k\widehat f\in L^2$，即 $f\in H^k$。反过来，若 $f\in H^k$，则对所有 $|\gamma|\le k$，$(i\xi)^\gamma\widehat f\in L^2$。记其 $L^2$ 逆变换为 $w_\gamma$。对 $\phi\in C_c^\infty$，有
+\[
+ \int w_\gamma\phi
+ =\int (i\xi)^\gamma\widehat f(\xi)\widehat\phi(-\xi)\,d\xi
+ =(-1)^{|\gamma|}\int fD^\gamma\phi .
+\]
+末步用的是 $\widehat{D^\gamma\phi}(-\xi)=(-i\xi)^\gamma\widehat\phi(-\xi)$，所以 $w_\gamma$ 的确是弱导数。这证明
 \[
  Y = H^k(\R^n) = W^{k,2}(\R^n),
 \]
@@ -255,7 +283,7 @@ $k$ 阶微分将 $L^2$ 映入 $H^{-k}$。反过来，能否用若干个 $L^2$ �
  \qquad
  \widehat{h}_0(\xi) := \frac{\widehat{f}(\xi)}{B(\xi)}.
 \]
-小频率区 $B(\xi)$ 与 $\langle\xi\rangle^k$ 均有正上下界；大频率区至少有一个分量满足 $|\xi_j|\ge |\xi|/\sqrt{n}$，故 $B(\xi)$ 与 $\langle\xi\rangle^k$ 上下可比。由于 $f\in H^{-k}$，立得 $\widehat{h}_0\in L^2(\R^n)$，从而 $h_0\in L^2(\R^n)$。再对 $j=1,\dots,n$ 定义
+小频率区 $B(\xi)$ 与 $\langle\xi\rangle^k$ 均有正上下界；大频率区至少有一个分量满足 $|\xi_j|\ge |\xi|/\sqrt{n}$，故 $B(\xi)$ 与 $\langle\xi\rangle^k$ 上下可比。由于 $f\in H^{-k}$，立得 $\widehat{h}_0\in L^2(\R^n)$，从而 $h_0\in L^2(\R^n)$。现在还差 $\widehat f-\widehat h_0=\sum_j|\xi_j|^k\widehat h_0$。要把第 $j$ 项写成纯偏导数的变换，就得把实数因子 $|\xi_j|^k$ 改成 $(i\xi_j)^k$，再把两者之比放进待求函数。因此对 $j=1,\dots,n$ 定义
 \[
  \widehat{h}_j(\xi) := \begin{cases}
   \dfrac{|\xi_j|^k}{(i\xi_j)^k}\widehat{h}_0(\xi), & \xi_j\ne 0, \\[8pt]
@@ -274,9 +302,15 @@ $k$ 阶微分将 $L^2$ 映入 $H^{-k}$。反过来，能否用若干个 $L^2$ �
 \begin{supplement}[把负阶数据带回一个椭圆方程]
 在全空间解 $(1-\Delta)u=F$。傅里叶变换把方程写成 $\langle\xi\rangle^2\widehat u=\widehat F$，所以每个 $F\in H^{-1}(\R^n)$ 都有唯一的 $H^1$ 解，且 $\|u\|_{H^1}=\|F\|_{H^{-1}}$。对于测试函数 $\phi\in C_c^\infty$，这正是 $\int(u\phi+\nabla u\cdot\nabla\phi)=T_F(\phi)$；导数已经分到两个因子上。由稠密性等式延拓到 $\phi\in H^1$。
 
-一维时 $\delta_0\in H^{-1}(\R)$，对应解为 $u(x)=\tfrac12e^{-|x|}$。原点以外 $u''=u$，而 $u'(0+)-u'(0-)=-1$，分部积分给 $u-u''=\delta_0$。升高到二维时，点源恰落到 $H^{-1}$ 的对数发散端点，同一 $H^1$ 解结论已不适用。
+一维时 $\delta_0\in H^{-1}(\R)$。怎样找出对应的解？在原点以外有 $u''=u$，通解为两个指数函数的线性组合。平方可积性排除了各自向无穷远增长的那一项，故在 $x<0$ 上只能取 $A e^x$，在 $x>0$ 上只能取 $B e^{-x}$。若两边的函数值接不上，一阶导数就含点质量，违反 $u\in H^1$，故 $A=B$。在两个半轴分别分部积分，得到
+\[
+ \int_{\R}(u\phi+u'\phi')\,dx
+ =\bigl[u'(0-)-u'(0+)\bigr]\phi(0)=2A\phi(0).
+\]
+要与点源给出的 $\phi(0)$ 一致，必须有 $A=1/2$。因此 $u(x)=\tfrac12e^{-|x|}$，它的导数跳跃 $u'(0+)-u'(0-)=-1$，正好给出 $u-u''=\delta_0$。升高到二维时，点源恰落到 $H^{-1}$ 的对数发散端点，同一 $H^1$ 解结论已不适用。
 \end{supplement}
 
+\Needspace{17\baselineskip}
 \begin{supplement}[精选例题：两个跳点恰好损失多少阶正则性？]
 一维区间示性函数 $f(x)=\ind_{(0,1)}(x)$ 的平方积分为 $1$，因而属于 $L^2(\R)$，但它在 $x=0$ 与 $x=1$ 处有两个有限跳跃（分布导数恰为 $\delta_0-\delta_1$）。试精确求出使 $f\in H^s(\R)$ 成立的全部实数 $s$。
 
@@ -299,8 +333,11 @@ $k$ 阶微分将 $L^2$ 映入 $H^{-k}$。反过来，能否用若干个 $L^2$ �
 \]
 一维点质量属于 $H^\sigma$ 的条件是 $\sigma<-1/2$。这里求导得到两个点质量的差，频谱虽有抵消，仍有固定比例的频带保留原来的大小。这正是上面选择 $I_j$ 的原因。
 
-区间示性函数在每个 $s<1/2$ 时都有有限的 $H^s$ 范数，却依然有跳跃。要从积分估计推出连续性，究竟还缺多少正则性？
 \end{supplement}
+
+回到弦的尖角。在尖角两侧分别分部积分，由于两边高度相同，交界处的两项抵消。斜率的平方仍能积分。跳跃的情形不同，交界处的两项相减后还留下一个点质量，不能用平方可积的函数表示。
+
+把这两种情况写到频域里，给高频加的权越重，能容许的突变就越少。一维区间示性函数在 $s<1/2$ 时仍属于 $H^s$，到了 $s=1/2$ 就被排除。那是不是每个 $H^{1/2}(\R)$ 函数都有连续代表呢？
 
 \fi
 
@@ -308,7 +345,8 @@ $k$ 阶微分将 $L^2$ 映入 $H^{-k}$。反过来，能否用若干个 $L^2$ �
 \BookReview{
 \ReviewSection{弱导数、实数阶空间 \texorpdfstring{$H^s$}{Hs} 与对偶}
 \begin{itemize}
- \item \textbf{弱导数与 $H^s(\R^n)$ 定义}：称 $v=D^\beta f\in L^1_{\mathrm{loc}}(U)$ 为弱导数，若对一切 $\phi\in C_c^\infty(U)$ 有 $\int_U f D^\beta\phi=(-1)^{|\beta|}\int_U v\phi$；记 $\langle\xi\rangle=(1+|\xi|^2)^{1/2}$，将 $\Schw(\R^n)$ 在范数 $\|f\|_{H^s}=\|\langle\xi\rangle^s\widehat{f}\|_2$ 下完备化得 Hilbert 空间 $H^s(\R^n)\cong L^2(\langle\xi\rangle^{2s}\,d\xi)$。
+ \item \textbf{尖角与弱导数}。在 $(-1,1)$ 上分别对 $|x|$ 的两段分部积分，原点处的边界项消失，得到弱导数 $\operatorname{sgn}x$。一般地，对 $f,v\in L^1_{\mathrm{loc}}(U)$，若对一切 $\phi\in C_c^\infty(U)$ 都有 $\int_U f D^\beta\phi=(-1)^{|\beta|}\int_U v\phi$，就记 $v=D^\beta f$。
+ \item \textbf{实数阶范数}。求一次导数对应乘以 $i\xi_j$。把函数和所有一阶导数的平方范数相加，频域中的权便是 $1+|\xi|^2=\langle\xi\rangle^2$。把幂次推广到实数 $s$，将 $\Schw(\R^n)$ 按 $\|f\|_{H^s}=\|\langle\xi\rangle^s\widehat f\|_2$ 完备化，得到 Hilbert 空间 $H^s(\R^n)\cong L^2(\langle\xi\rangle^{2s}\,d\xi)$。
 \end{itemize}
 \begin{courserecap}[基本性质与对偶]
 $H^0=L^2$，$a\ge b$ 时 $H^a$ 连续、稠密地嵌入 $H^b$。令 $\widehat{\Lambda_r f}=\langle\xi\rangle^r\widehat f$，则 $\Lambda_r$ 等距地把 $H^a$ 映满 $H^{a-r}$，$D^\beta:H^a\to H^{a-|\beta|}$ 有界。双线性配对在频域为 $\int\widehat f(-\xi)\widehat g(\xi)\,d\xi$，将权拆成 $\langle\xi\rangle^{-s}$ 与 $\langle\xi\rangle^s$，用 Cauchy--Schwarz 和 Riesz 表示得 $(H^s)^*\cong H^{-s}$。由于点质量的频谱是常数，$\delta_0\in H^s(\R^n)\iff s<-n/2$，故仅一维点源属于 $H^{-1}$。一维 $\ind_{(0,1)}\in H^s(\R)\iff s<1/2$，必要性可在 $\sin^2(\xi/2)\ge1/2$ 的频带上验证。

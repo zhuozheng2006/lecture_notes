@@ -3,144 +3,12 @@
 \ifreviewonly\else
 
 \begin{coursemotivation}
-把向量 $(x,y)$ 逆时针转过直角，得到 $(-y,x)$。连续做两次，便得到 $(-x,-y)$。如果能把这次旋转写成乘以一个数 $i$，就应该有 $i^2=-1$。本回要做的第一件事，是在平面上定义一种乘法，使这个设想成立，同时保留实数的运算法则。随后再看乘以任意非零复数会怎样改变长度和方向，以及这种几何解释怎样帮助我们证明不等式。
+把向量 $(x,y)$ 逆时针转过直角，得到 $(-y,x)$。再转一次，得到 $(-x,-y)$，效果和乘以 $-1$ 一样。能不能把第一次旋转也写成乘以一个数？若把这个数叫作 $i$，它就应当满足 $i^2=-1$。实数中找不到这样的数。我们试着把平面上的点当作数，看看该怎样定义乘法。
 \end{coursemotivation}
-
-\section{复分析的三条途径与应用}
-
-设 $z=x+iy$，$f(z)=u(x,y)+iv(x,y)$。把实部和虚部分开，单复变函数就给出了平面之间的映射
-\[
-  (x,y)\longmapsto \bigl(u(x,y),\,v(x,y)\bigr).
-\]
-先预览复可微的含义。设 $f$ 在 $z_0$ 的一个邻域内有定义。若存在固定复数 $a+ib$，使
-\[
- f(z_0+h)-f(z_0)=(a+ib)h+o(|h|)\qquad(h\to0),
-\]
-就称 $f$ 在 $z_0$ 复可微。这里 $o(|h|)$ 表示误差除以 $|h|$ 后趋于零。取 $h=t$ 与 $h=it$，分别将增量除以\emph{实参数} $t$ 再取极限，得到两个方向导数 $a+ib$ 和 $i(a+ib)=-b+ia$。若计算的是复差商，第二次还要把分母由 $t$ 改成 $it$，所得极限便同样是 $a+ib$。原来，知道沿实轴方向的变化率，沿虚轴方向的变化率也就确定了。比较实部和虚部，得到 \textbf{Cauchy--Riemann 方程}
-\[
-  u_x=v_y,\qquad u_y=-v_x.
-\]
-反过来，若 $(u,v)$ 在该点实可微，这两式就保证它的一阶近似恰好是复数乘法。这里实可微的假设很重要，单有四个偏导数并满足这两式还不够。用 Charles Pugh 的比喻，若把各种微分方程看成芦苇荡中的一株株芦苇，复分析便可以从这一株说起。
-
-这就给出了从\textbf{微分方程}理解复分析的途径。Weierstrass 的观点从\textbf{幂级数}出发，问函数能否在每一点附近展开为收敛的复幂级数。Cauchy 的观点则从\textbf{曲线积分}出发。三条途径逐渐汇入今天通行的理论体系，数学史上也把这种整理过程称作经典化（canonicalization）。
-
-\begin{coursemotivation}
-在开集上处处复可微的函数称为全纯函数。为什么只要求一次复可微，就能在每一点附近展开成幂级数？关键是 Cauchy 积分公式。只要把闭圆盘取在全纯区域内，就能把盘内的函数值写成沿圆周的积分。实变量情形没有这样的结论，例如 $x|x|$ 在实轴上处处可微，却在原点没有二阶导数。下图列举了这种分析方法与几何问题的联系。初读时可以先看二次多项式的例子，接着读下一节的复数构造，其余应用留待学过相应工具后再读。
-\end{coursemotivation}
-
-\begin{center}
-\begin{tikzpicture}[
-  scale=0.90, every node/.style={transform shape},
-  hub/.style={draw=accentblue, thick, rounded corners=4pt, fill=accentblue!10, align=center, font=\small\bfseries, inner sep=6pt},
-  fld/.style={draw=black!60, rounded corners=3pt, fill=white, align=center, font=\footnotesize, inner sep=4.5pt},
-  edge/.style={thick, black!65},
-  bridge/.style={thick, accentblue, <->, >=Stealth}
-]
-  \node[hub] (CA) at (0, 0.55) {复分析\\(Complex Analysis)};
-
-  \node[fld] (NT)  at (-4.85, 2.50) {解析数论\\(Riemann $\zeta$ 函数)};
-  \node[fld] (SCV) at (0.15, 2.65) {多复变函数论\\(SCV)};
-  \node[fld] (AG)  at (5.05, 2.65) {代数几何与\\算术动力系统};
-  \node[fld] (CP)  at (5.15, 0.90) {共形概率与随机几何\\(SLE,\ LQG)};
-  \node[fld] (TE)  at (5.15, -0.80) {Teichmüller 理论};
-  \node[fld] (CD)  at (3.55, -2.75) {复动力系统\\$P(z)/Q(z):\Chat\to\Chat$\\$z^2+c\longrightarrow\text{MLC}$};
-  \node[fld] (GG)  at (-1.65, -2.75) {几何群论\\(Kleinian 群)};
-  \node[fld] (HG)  at (-5.15, -2.20) {双曲几何\\(Poincaré 圆盘)};
-  \node[fld] (CG)  at (-5.15, 0.25) {粗几何与\\拟共形几何};
-
-  \draw[edge] (CA) -- (NT);
-  \draw[edge] (CA) -- (SCV);
-  \draw[edge] (CA) -- (CP);
-  \draw[edge] (CA) -- (TE);
-  \draw[edge] (CA) -- (CD);
-  \draw[edge] (CA) -- (GG);
-  \draw[edge] (CA) -- (HG);
-  \draw[edge] (CA) -- (CG);
-
-  \draw[edge] (SCV) -- (AG);
-  \draw[edge] (HG) -- (GG);
-  \draw[bridge] (GG.east) -- node[below=2pt, align=center, font=\scriptsize, accentblue]{Sullivan 字典} (CD.west);
-  \draw[dashed, accentblue!80] (TE.south) -- (CD.north east);
-  \draw[dashed, accentblue!80] (TE.south west) to[out=205, in=18] (GG.north east);
-\end{tikzpicture}
-
-{\small 实线表示从复分析出发的研究方向，双向箭头与虚线表示不同方向之间的联系。}
-\end{center}
-
-先从一个可以直接计算的例子看起。给定初值，反复把上一步的输出作为下一步的输入，结果会怎样？
-
-\paragraph{1.\enspace 复动力系统与有理函数迭代。}
-给定有理函数 $f=P/Q$，令 $z_{n+1}=f(z_n)$，便得到一个离散时间的\textbf{动力系统}。以 $f(z)=1/z$ 为例，要让初值 $0$ 也能参与迭代，可以添入一点 $\infty$，规定 $f(0)=\infty$、$f(\infty)=0$。第\ref{ch:03}回将把 $\Chat=\C\cup\{\infty\}$ 看作球面。第\ref{ch:11}回将说明，球面上的非常数全纯自映射恰好是非常数有理函数。
-
-微积分里的速度与加速度描述连续时间的运动。化学反应中，若把各物种的浓度排成状态向量，随时间演化的状态就描出相空间中的轨迹。整个状态作非恒定的周期运动时，轨迹称为\textbf{周期轨道}。若它有一个邻域，其中没有其他周期轨道，就称为\textbf{极限环}（limit cycle）。即使测到某一种物质的浓度周期振荡，仍须根据反应速率方程检查整个状态的周期性与轨道的孤立性。
-
-回到离散迭代。一次多项式的迭代可以用等比数列求和写出，最简单的非线性情形是二次多项式。只须研究 $P_c(z)=z^2+c$ 这一族，就能看到多种不同的轨道行为。取 $c=0$ 试算，$P_0^n(z)=z^{2^n}$，当 $|z|<1$ 时轨道趋于 $0$，当 $|z|>1$ 时模趋于无穷，单位圆周上的点则始终留在圆周上。这里上标 $n$ 表示复合 $n$ 次，$P_c^0$ 表示恒等映射。
-
-还可以用这个例子检验 Cauchy--Riemann 方程。写 $c=\alpha+i\beta$，则 $u=x^2-y^2+\alpha$，$v=2xy+\beta$，所以 $u_x=2x=v_y$，$u_y=-2y=-v_x$。
-
-\begin{supplement}[一般二次多项式的仿射标准化与 Fatou / Julia / Mandelbrot 集]
-给定任意二次多项式 $p(z)=az^2+bz+d$（$a\ne 0$），作可逆仿射变换 $w=L(z)=az+b/2$。直接展开两边可得
-\[
-  L\bigl(p(z)\bigr)=a(az^2+bz+d)+\frac{b}{2}=\left(az+\frac{b}{2}\right)^2+\left(ad+\frac{b}{2}-\frac{b^2}{4}\right)=\bigl(L(z)\bigr)^2+c,
-\]
-其中 $c=ad+b/2-b^2/4$。因此 $L\circ p=P_c\circ L$，逐次复合即得 $L\circ p^n=P_c^n\circ L$（$n\ge 1$），从而任意二次多项式的动力性质与某个 $P_c$ 完全共轭。
-
-先固定次数至少为 $2$ 的有理函数 $f$。若迭代族 $\{f^n\}$ 在某点的一个邻域内构成正规族，即每一列迭代都能抽出按球面弦距离在紧子集上一致收敛的子列，就把该点归入 \textbf{Fatou 集}。球面上其余各点组成 \textbf{Julia 集}，名称来自 Gaston Julia。第\ref{ch:14}回将介绍正规族的思想，使用时须留意所取的距离与允许的极限。
-
-对于 $P_c$，可以在两张复平面图上分别记录哪些轨道有界。
-\begin{itemize}
-  \item 在初值平面上固定 $c$，填充 Julia 集为 $K_c=\{z\in\C:(P_c^n(z))_{n\ge 0}\text{ 有界}\}$，其边界 $J_c=\partial K_c$ 就是 Julia 集。由前面的计算，$K_0$ 是闭单位圆盘，$J_0$ 是单位圆周。
-  \item 在参数平面上固定初值为临界点 $0$，让 $c$ 变动，得到 \textbf{Mandelbrot 集} $M=\{c\in\C:(P_c^n(0))_{n\ge 0}\text{ 有界}\}$。
-\end{itemize}
-放大某些图形的局部，常能看到近似重复的结构，细节却会变化。关于参数集的 \textbf{MLC 猜想}（Mandelbrot set is Locally Connected）问的是 $M$ 是否局部连通，即对 $M$ 中任一点，能否在它的每个相对邻域内找到该点的连通邻域。这一问题关系到能否用组合模型描述 $M$ 的拓扑结构。
-\end{supplement}
-
-\paragraph{2.\enspace 双曲几何、几何群论与 Sullivan 字典。}
-在曲率恒负的\textbf{双曲平面}中，测地三角形的内角和小于 $\pi$，过直线外一点有无穷多条与该直线不相交的测地线。第\ref{ch:09}回将在单位圆盘 $\D$ 上用 Poincaré 度量给出这一几何的标准模型。
-
-迭代满足 $f^{m+n}=f^m\circ f^n$，因而定义了加法半群 $\N$ 的作用。若 $f$ 可逆，还能用逆映射把作用扩展到整数群 $\Z$。研究一族对称变换组成的群怎样作用在几何空间上，是\textbf{几何群论}的一个出发点。例如，分式线性变换群的离散子群称为 \textbf{Kleinian 群}，它既作用在黎曼球面上，也作用在三维双曲空间上。继 Poincaré 与 Fatou 的早期观察之后，Denis Sullivan 系统地比较了这类群作用和有理函数迭代。下面两例说明这部 \textbf{Sullivan 字典}怎样启发证明和提问。
-\begin{itemize}
-  \item \textbf{无游荡域定理。} 对次数至少为 $2$ 的有理函数，Fatou 集的每个连通分支经过有限次迭代后都进入周期循环。Sullivan 的证明用到了研究 Kleinian 群时发展出的拟共形形变方法。
-  \item \textbf{长度谱与周期轨道乘子。} 闭双曲曲面上闭测地线的长度组成长度谱。若还记录每条闭测地线所代表的非平凡自由同伦类，就得到标记长度谱。在动力系统中，若 $z_0$ 的最小正周期是 $p$，则乘子 $(f^p)'(z_0)$ 描述绕行一周回来时的一阶变化，在 $\infty$ 处用局部坐标计算。这两种数据引出相似的问题，例如 Curt McMullen 研究了乘子数据在多大程度上决定有理映射。曲面一侧的相关问题可参看 Maryam Mirzakhani 关于闭测地线和模空间的工作。
-\end{itemize}
-
-\paragraph{3.\enspace 放宽等号：拟共形几何、Teichmüller 理论与粗几何。}
-要比较两个图形，可以要求映射精确保角或保距，也可以把等式写成双向不等式，再适当放宽两侧的界。下面两种放宽分别关心局部形状和大尺度距离。
-\begin{itemize}
-  \item \textbf{拟共形几何与 Teichmüller 理论。} 全纯映射在导数非零处保角（见第\ref{ch:04}回），它的微分把圆映成圆。理解\textbf{拟共形映射}（quasiconformal mapping）时，可先考虑保定向的光滑微分同胚，允许微分把圆拉成椭圆，但要求长短轴之比有统一上界 $K\ge1$。一般定义还要规定映射的正则性。
-
-  在固定的拓扑曲面（例如环面）上可以赋予不同的复结构。比较两张带标记的黎曼曲面时，只考虑与给定标记相容的同伦类中的拟共形映射，取 $\tfrac12\log K$ 的下确界作为距离。这就引出 \textbf{Teichmüller 空间}。第\ref{ch:05}回将介绍黎曼曲面，第\ref{ch:09}回末将提到这套方法与有理映射实现问题的联系。
-  \item \textbf{粗几何（coarse geometry）：} 拟共形放宽的是\emph{小尺度}上的精确形状；若把目光拉远，在\emph{大尺度}上把严格保距离的等距条件 $d'(f(x),f(y))=d(x,y)$ 放宽为带乘性常数 $L\ge 1$ 与加性常数 $C\ge 0$ 的双边控制
-  \[
-    \frac{1}{L}\,d(x,y)-C\le d'\bigl(f(x),f(y)\bigr)\le L\,d(x,y)+C
-  \]
-  便得到\textbf{拟等距嵌入}。若还存在 $R<\infty$，使目标空间的每一点到像集的距离都不超过 $R$，则称 $f$ 为\textbf{拟等距}。例如格点嵌入 $\Z^2\hookrightarrow\R^2$ 保持欧氏距离，而平面上每一点到最近格点的距离至多 $\sqrt{2}/2$。研究这种映射保留的大尺度几何性质，便进入了\textbf{粗几何}。
-\end{itemize}
-
-\paragraph{4.\enspace 数论、多复变、代数几何与共形随机几何。}
-复分析中的级数、全纯函数与共形映射还可以分别用来研究以下问题。
-\begin{itemize}
-  \item \textbf{解析数论。} 当 $\Re s>1$ 时，Riemann $\zeta$ 函数有两种表示
-  \[
-    \zeta(s)=\sum_{n=1}^\infty n^{-s}=\prod_{p\text{ 素数}}(1-p^{-s})^{-1}.
-  \]
-  将每个因子展开为等比级数，整数的素因数分解保证每个正整数恰好出现一次。这个联系使人们能用解析开拓和零点计数研究素数的分布（关于零点分布、计数与开拓，分别见第\ref{ch:10}、\ref{ch:12}、\ref{ch:13}回）。
-  \item \textbf{多复变函数论（SCV）、代数几何与算术动力系统。} 把 $z\in\C$ 换成 $(z_1,\dots,z_n)\in\C^n$，便进入多复变函数论（several complex variables）。维数会影响延拓问题，例如在 $n\ge 2$ 时，球内去掉一点后仍处处全纯的函数总能全纯地补上这一点，这是 Hartogs 现象的一个特例。研究复多项式方程组的零点集会遇到代数几何。若改在 $\Q$、一般数域或 $p$ 进域上研究多项式迭代和点的算术性质，就进入算术动力系统。
-  \item \textbf{共形概率与随机几何。} 在渗流和 Ising 模型中，人们关心临界态的随机界面在网格越来越细时会趋近怎样的曲线。由布朗运动驱动的 Loewner 方程给出一族共形不变的随机曲线，即 \textbf{Schramm--Loewner 演化（SLE）}，可用来描述某些模型的极限。若把研究对象换成随机曲面，就会遇到 \textbf{Liouville 量子引力（LQG）}。它的随机度量常形式地写成 $e^{\gamma h}|dz|^2$，其中高斯自由场 $h$ 是随机广义函数，不能直接逐点取指数。
-\end{itemize}
-
-\paragraph{5.\enspace 从分形图像引出存在性、构造、可计算性与形式化验证。}
-画出 Julia 集的一张图，需要先决定怎样衡量误差。证明一个对象存在、给出构造它的办法、给出达到任意指定精度的算法，是三个不同的问题。最后一个问题尤其需要说清输入、输出和误差界。
-
-例如，在\textbf{可计算分析}（computable analysis）中，实数 $x$ 可计算，是指有一个固定算法，对任意 $n\in\Z_+$ 都停机并输出有理数 $q_n$，使 $|q_n-x|\le 2^{-n}$。复数则分别逼近实部和虚部。无论一张图有多少像素，它只给了一次近似。可计算性要求同一个程序能响应任意精度的要求。
-
-这一概念与 Turing 对可计算实数的研究有关。Hilbert 与 Ackermann 的判定问题问，能否用一个算法判定任意一阶逻辑公式在所有模型中是否成立。Church 和 Turing 分别证明这样的算法不存在。Gödel 不完备定理讨论的是给定理论内部的可证性，一个一致、可有效公理化且足以表达基本算术的理论总有它既不能证明也不能否定的算术句子。用 Lean 等系统形式化验证时，计算机核查给定证明是否符合推理规则。即使借助人工智能寻找证明，核查证明与计算数学对象仍是两项不同的工作。
-
-第\ref{ch:02}回还会回到二次多项式的例子。即使参数 $c$ 可计算，Julia 集 $J_c$ 仍可能无法按 Hausdorff 距离计算到任意精度，而相应的最大熵测度却可计算。比较两种误差的定义，就能理解为什么这两个结论可以同时成立。
 
 \section{由有序实数对构造复数域}
 
-现在回到开头的旋转问题。先用有序实数对定义运算，再从定义推导 $i^2=-1$，这样整个构造只需要实数的运算法则。
+把 $(1,0)$ 看作 $1$，把 $(0,1)$ 看作 $i$。希望乘以 $i$ 时，$(c,d)$ 变成 $(-d,c)$。那么乘以 $a+ib$ 会怎样？按分配律，先把 $(c,d)$ 的 $a$ 倍与 $(-d,c)$ 的 $b$ 倍相加，就得到 $(ac-bd,ad+bc)$。这给出了下面乘法的来由。
 
 \begin{courseconcept}
 \begin{definition}[复数域 \texorpdfstring{$\C$}{C}]
@@ -169,7 +37,7 @@
 \[
   (a,b)=(a,0)+(b,0)(0,1)=a+ib.
 \]
-现在也能反过来解释乘法公式。按通常的交换律、结合律和分配律展开 $(a+ib)(c+id)$，其中一项 $i^2bd$ 等于 $-bd$，这就解释了第一坐标里的负号。再算一次 $i(a+ib)=-b+ia$，便验证了开头所说的直角旋转。
+现在也能反过来解释乘法公式。暂且按希望成立的交换律、结合律和分配律展开 $(a+ib)(c+id)$，其中一项 $i^2bd$ 等于 $-bd$，这就解释了第一坐标里的负号。再算一次 $i(a+ib)=-b+ia$，便验证了开头所说的直角旋转。这个展开说明了乘法公式为什么合理。要证明这些运算律确实成立，还得回到有序对的定义，直接用实数的运算律来核对。
 
 对 $z=a+ib$（$a,b\in\R$），称 $a$ 为 $z$ 的\textbf{实部}，记作 $\Re z=a$，称 $b$ 为 $z$ 的\textbf{虚部}，记作 $\Im z=b$。例如 $\Im(3-2i)=-2$，对应的虚轴分量为 $-2i$。虚轴上的点满足 $\Re z=0$，这里统称纯虚数（purely imaginary number），若要排除原点则写明非零。原点同时满足 $\Re z=0$ 和 $\Im z=0$。
 
@@ -241,7 +109,7 @@
 \[
   m\le a\oplus_T b\le m+T\log 2.
 \]
-固定有限实数 $a,b$，令 $T\downarrow0$，误差上界 $T\log2$ 趋于零，形变加法的极限就是 $\max(a,b)$。至于原来的加法零元 $x=0$，对每个固定的 $T>0$ 都有 $\lim_{x\downarrow0}T\log x=-\infty$，因此约定它对应 $-\infty$。这里用到的两个极限所固定的量不同。
+固定有限实数 $a,b$，令 $T\downarrow0$，误差上界 $T\log2$ 趋于零，形变加法的极限就是 $\max(a,b)$。至于原来的加法零元 $x=0$，对每个固定的 $T>0$ 都有 $\lim_{x\downarrow0}T\log x=-\infty$，因此约定它对应 $-\infty$。作第一个极限时，原来的两个正数 $x=e^{a/T},y=e^{b/T}$ 随 $T$ 一起变。若反过来固定 $x,y>0$，则 $T\log(x+y)$ 只会趋于零，也就看不出两个坐标中谁更大。
 
 \end{supplement}
 
@@ -275,8 +143,8 @@
 \]
 由于逆时针旋转整圈 $2\pi$ 会回到同一点，辐角天然带有周期多值性。以下统一约定：用大写 $\Arg z=\theta+2\pi\Z$ 表示 $z$ 的\textbf{全体辐角所成的集合}，用小写 $\arg z$ 表示该集合中落在半开区间 $[0,2\pi)$ 内的\textbf{唯一主值}（不同教材对大小写或区间 $(-\pi,\pi]$ 的约定可能不同，阅读文献时需先核对约定）。原点 $z=0$ 没有确定的辐角。
 
-\begin{remark}[记号传统与数学命名]
-这里大写字母表示集合，小写字母表示其中选定的一个数。换用其他教材时可先查 $\arg 1$ 的含义，看看它是单个数还是一族数。数学术语有时还借自其他学科。例如，遍历论中的\textbf{热力学形式主义}（thermodynamic formalism）借用统计力学的配分函数和自由能等概念，与 Kolmogorov--Sinai 熵及变分原理有关，在动力系统、双曲几何和解析数论中都有应用。
+\begin{remark}[记号传统：大小写约定]
+这里大写字母表示集合，小写字母表示其中选定的一个数。换用其他教材时可先查 $\arg 1$ 的含义，看看它是单个数还是一族数。
 \end{remark}
 
 按这一主值约定，必须留意有向角与实轴的边界：若 $z$ 位于第一象限且主辐角为 $\theta\in(0,\pi/2)$，其共轭 $\bar z$ 虽然可以记为负角 $-\theta$，但按 $[0,2\pi)$ 的主值规定应写作 $\arg\bar z=2\pi-\theta$（例如 $\arg(1+i)=\pi/4$，而 $\arg(1-i)=7\pi/4$）；在正实轴上，主辐角取 $0$ 而排除 $2\pi$。
@@ -328,10 +196,14 @@
 两边开非负平方根便得三角不等式。再把 $z=(z-w)+w$ 代入，得到 $|z|-|w|\le|z-w|$。交换 $z,w$ 得到另一侧的界，合起来即为反三角不等式。
 \end{proof}
 
-几何图形虽能一眼看出“绕道 $z_3$ 不会比直连 $z_1,z_2$ 更短”，代数证明却一并覆盖了三点共线或两点重合等退化情形，并能精确锁定等号条件。什么时候绕道 $z_3$ 与直达一样长？上面唯一用到的不等式取等，当且仅当 $u\bar v$ 是非负实数。若 $v\ne0$，这等价于 $u/v=u\bar v/|v|^2\ge0$，即 $u$ 为 $v$ 的非负实数倍；若 $v=0$，则 $z_3=z_2$，等号亦成立。因此等号成立当且仅当 $z_3$ 落在线段 $[z_1,z_2]$ 上（包括两个端点）。
+几何图形虽能一眼看出“绕道 $z_3$ 不会比直连 $z_1,z_2$ 更短”，代数证明却一并覆盖了三点共线或两点重合等退化情形，并能精确锁定等号条件。什么时候绕道 $z_3$ 与直达一样长？上面唯一用到的不等式取等，当且仅当 $u\bar v$ 是非负实数。若 $v\ne0$，这等价于 $u/v=u\bar v/|v|^2\ge0$，即 $u$ 为 $v$ 的非负实数倍；若 $v=0$，则 $z_3=z_2$，等号亦成立。具体地，写 $u=tv$，$t\ge0$，解 $z_1-z_3=t(z_3-z_2)$ 得
+\[
+ z_3=\frac{1}{1+t}z_1+\frac{t}{1+t}z_2.
+\]
+当 $t$ 从零增大时，第二个系数取遍 $[0,1)$，遗漏的端点 $z_2$ 正是 $v=0$ 的情形。因此等号成立当且仅当 $z_3$ 落在线段 $[z_1,z_2]$ 上（包括两个端点）。
 
 \paragraph{复数方程与广义圆。}
-最后，以下两道练习说明如何用 $z$ 和 $\bar z$ 统一书写平面上的直线与圆。
+平面上的直线和圆，能否用同一种复数方程表示？先把直角坐标换成 $z$ 和 $\bar z$。
 \begin{itemize}
   \item \textbf{直线：} 平面直线 $ax+by+c=0$（$a,b,c\in\R$，$(a,b)\ne(0,0)$）中，令 $B=(a+ib)/2\ne 0$，则 $\bar B z+B\bar z=2\Re(\bar B z)=ax+by$，直线方程化为
   \[
@@ -355,7 +227,12 @@
 因而这段弧与虚轴上相应点的距离一致趋于零。另一支 $x=R+\sqrt{R^2-y^2}$ 则移出任何固定的有界区域。第\ref{ch:09}回研究分式线性变换时，将把直线与圆周统称为\textbf{广义圆}。
 
 \begin{supplement}[倒数变换与 Ptolemy 不等式]\label{extra:2.1}
-用复数倒数把一个顶点“送到无穷远”，能把四边形的经典几何定理化归为最基本的三角不等式。设 $a,b,c,d\in\C$ 为四个互异复数。先平移把 $d$ 移到原点，再取倒数，令
+用复数倒数把一个顶点“送到无穷远”，能把四边形的经典几何定理化归为最基本的三角不等式。设 $a,b,c,d\in\C$ 为四个互异复数。看所求不等式左边的乘积 $|a-c|\,|b-d|$。若把两边同除以 $|a-d|\,|b-d|\,|c-d|$，这一项就变成
+\[
+ \frac{|a-c|}{|a-d|\,|c-d|}
+   =\left|\frac{1}{a-d}-\frac{1}{c-d}\right|.
+\]
+另外两项也都是这种形式，三个乘积就都成了点间的距离。这提示我们先平移把 $d$ 移到原点，再取倒数，令
 \[
   A=\frac{1}{a-d},\qquad B=\frac{1}{b-d},\qquad C=\frac{1}{c-d}.
 \]
@@ -365,6 +242,149 @@
 \]
 等号成立当且仅当 $B$ 落在连接 $A,C$ 的线段上。特别地，若 $a,b,c,d$ 依次落在同一圆周上，平移后过原点的圆可写成 $|z-q|=|q|$（$q\ne0$）。展开并除以 $|z|^2$，代入 $w=1/z$ 得到直线方程 $2\Re(qw)=1$。从 $a$ 经 $b$ 到 $c$ 而不经过 $d$ 的圆弧连续且单射地映入这条直线。沿直线取实坐标后得到区间上的连续单射，必严格单调，故 $B$ 在 $A,C$ 之间。这就证明了圆内接四边形的 Ptolemy 等式。
 \end{supplement}
+
+\section{复分析的三条途径与应用}
+
+乘以一个非零复数，平面上所有向量都转过同一个角，长度也按同一个比例变化。现在换成 $f(z)=z^2$。在点 $z_0$ 附近，
+\[
+ f(z_0+h)-f(z_0)=2z_0h+h^2.
+\]
+当 $h$ 很小时，$|h^2|/|h|=|h|$ 也很小。略去这一项，剩下的恰好是把 $h$ 乘以 $2z_0$。哪些函数在一点附近也有这样的近似？
+
+设 $z=x+iy$，$f(z)=u(x,y)+iv(x,y)$。把实部和虚部分开，单复变函数就给出了平面之间的映射
+\[
+  (x,y)\longmapsto \bigl(u(x,y),\,v(x,y)\bigr).
+\]
+先预览复可微的含义。设 $f$ 在 $z_0$ 的一个邻域内有定义。若存在固定复数 $a+ib$，使
+\[
+ f(z_0+h)-f(z_0)=(a+ib)h+o(|h|)\qquad(h\to0),
+\]
+就称 $f$ 在 $z_0$ 复可微。这里 $o(|h|)$ 表示误差除以 $|h|$ 后趋于零。取 $h=t$ 与 $h=it$，分别将增量除以\emph{实参数} $t$ 再取极限，得到两个方向导数 $a+ib$ 和 $i(a+ib)=-b+ia$。若计算的是复差商，第二次还要把分母由 $t$ 改成 $it$，所得极限便同样是 $a+ib$。原来，知道沿实轴方向的变化率，沿虚轴方向的变化率也就确定了。比较实部和虚部，得到 \textbf{Cauchy--Riemann 方程}
+\[
+  u_x=v_y,\qquad u_y=-v_x.
+\]
+反过来，若 $(u,v)$ 在该点实可微，取 $h=s+it$，实微分给出的一阶项为
+\[
+ (u_x+iv_x)s+(u_y+iv_y)t
+  =(u_x+iv_x)s+i(u_x+iv_x)t=(u_x+iv_x)h.
+\]
+第一步用了这两条方程。实可微还保证余项是 $o(\sqrt{s^2+t^2})=o(|h|)$，恰好符合复可微的要求。这里实可微的假设很重要，单有四个偏导数并满足这两式还不够。用 Charles Pugh 的比喻，若把各种偏微分方程看成芦苇荡中的一株株芦苇，复分析便可以从 Cauchy--Riemann 方程这一株说起。
+
+这就给出了从\textbf{微分方程}理解复分析的途径。Weierstrass 的观点从\textbf{幂级数}出发，问函数能否在每一点附近展开为收敛的复幂级数。Cauchy 的观点则从\textbf{曲线积分}出发。三条途径逐渐汇入今天通行的理论体系，数学史上也把这种整理过程称作经典化（canonicalization）。
+
+\begin{coursemotivation}
+把要求从一点推广到一片区域。在开集上处处复可微的函数称为全纯函数。实函数 $x|x|$ 处处可微，却在原点没有二阶导数。全纯函数为什么在每一点附近都能展开成幂级数？第五、六回的 Cauchy 积分公式会把盘内的值写成沿圆周的积分，展开其中的分母就能找到级数的各项。下面先看能用复数乘法直接计算的二次多项式，再看它引出的几类问题。
+\end{coursemotivation}
+
+\begin{center}
+\begin{tikzpicture}[
+  scale=0.90, every node/.style={transform shape},
+  hub/.style={draw=accentblue, thick, rounded corners=4pt, fill=accentblue!10, align=center, font=\small\bfseries, inner sep=6pt},
+  fld/.style={draw=black!60, rounded corners=3pt, fill=white, align=center, font=\footnotesize, inner sep=4.5pt},
+  edge/.style={thick, black!65},
+  bridge/.style={thick, accentblue, <->, >=Stealth}
+]
+  \node[hub] (CA) at (0, 0.55) {复分析\\(Complex Analysis)};
+
+  \node[fld] (NT)  at (-4.85, 2.50) {解析数论\\(Riemann $\zeta$ 函数)};
+  \node[fld] (SCV) at (0.15, 2.65) {多复变函数论\\(SCV)};
+  \node[fld] (AG)  at (5.05, 2.65) {代数几何与\\算术动力系统};
+  \node[fld] (CP)  at (5.15, 0.90) {共形概率与随机几何\\(SLE,\ LQG)};
+  \node[fld] (TE)  at (5.15, -0.80) {Teichmüller 理论};
+  \node[fld] (CD)  at (3.55, -2.75) {复动力系统\\$P(z)/Q(z):\Chat\to\Chat$\\$z^2+c\longrightarrow\text{MLC}$};
+  \node[fld] (GG)  at (-1.65, -2.75) {几何群论\\(Kleinian 群)};
+  \node[fld] (HG)  at (-5.15, -2.20) {双曲几何\\(Poincaré 圆盘)};
+  \node[fld] (CG)  at (-5.15, 0.25) {粗几何与\\拟共形几何};
+
+  \draw[edge] (CA) -- (NT);
+  \draw[edge] (CA) -- (SCV);
+  \draw[edge] (CA) -- (CP);
+  \draw[edge] (CA) -- (TE);
+  \draw[edge] (CA) -- (CD);
+  \draw[edge] (CA) -- (GG);
+  \draw[edge] (CA) -- (HG);
+  \draw[edge] (CA) -- (CG);
+
+  \draw[edge] (SCV) -- (AG);
+  \draw[edge] (HG) -- (GG);
+  \draw[bridge] (GG.east) -- node[below=2pt, align=center, font=\scriptsize, accentblue]{Sullivan 字典} (CD.west);
+  \draw[dashed, accentblue!80] (TE.south) -- (CD.north east);
+  \draw[dashed, accentblue!80] (TE.south west) to[out=205, in=18] (GG.north east);
+\end{tikzpicture}
+
+{\small 实线表示从复分析出发的研究方向，双向箭头与虚线表示不同方向之间的联系。}
+\end{center}
+
+对一个点反复作同一种变换，结果会怎样？先沿用刚才的平方函数。每次平方都使模变成原来的平方，辐角变成原来的两倍。
+
+\paragraph{1.\enspace 复动力系统与有理函数迭代。}
+给定有理函数 $f=P/Q$，令 $z_{n+1}=f(z_n)$，便得到一个离散时间的\textbf{动力系统}。以 $f(z)=1/z$ 为例，要让初值 $0$ 也能参与迭代，可以添入一点 $\infty$，规定 $f(0)=\infty$、$f(\infty)=0$。第\ref{ch:03}回将把 $\Chat=\C\cup\{\infty\}$ 看作球面。第\ref{ch:11}回将说明，球面上的非常数全纯自映射恰好是非常数有理函数。
+
+一次多项式的迭代可以用等比数列求和写出，最简单的非线性情形是二次多项式。只须研究 $P_c(z)=z^2+c$ 这一族，就能看到多种不同的轨道行为。取 $c=0$ 试算，$P_0^n(z)=z^{2^n}$，当 $|z|<1$ 时轨道趋于 $0$，当 $|z|>1$ 时模趋于无穷，单位圆周上的点则始终留在圆周上。这里上标 $n$ 表示复合 $n$ 次，$P_c^0$ 表示恒等映射。
+
+还可以用这个例子检验 Cauchy--Riemann 方程。写 $c=\alpha+i\beta$，则 $u=x^2-y^2+\alpha$，$v=2xy+\beta$，所以 $u_x=2x=v_y$，$u_y=-2y=-v_x$。
+
+\begin{supplement}[一般二次多项式的仿射标准化与 Fatou / Julia / Mandelbrot 集]
+给定任意二次多项式 $p(z)=az^2+bz+d$（$a\ne 0$），希望换坐标后每一步迭代都变成“平方再加常数”。若 $L(z)=uz+v$，$u\ne0$，就要使 $L(p(z))$ 与 $L(z)^2$ 只相差一个常数。比较二次项、一次项，依次得到 $ua=u^2$、$ub=2uv$，所以 $u=a$、$v=b/2$。由此选定可逆仿射变换 $w=L(z)=az+b/2$。直接展开两边可得
+\[
+  L\bigl(p(z)\bigr)=a(az^2+bz+d)+\frac{b}{2}=\left(az+\frac{b}{2}\right)^2+\left(ad+\frac{b}{2}-\frac{b^2}{4}\right)=\bigl(L(z)\bigr)^2+c,
+\]
+其中 $c=ad+b/2-b^2/4$。因此 $L\circ p=P_c\circ L$，逐次复合即得 $L\circ p^n=P_c^n\circ L$（$n\ge 1$），从而任意二次多项式的动力性质与某个 $P_c$ 完全共轭。
+
+先固定次数至少为 $2$ 的有理函数 $f$。若迭代族 $\{f^n\}$ 在某点的一个邻域内构成正规族，即每一列迭代都能抽出按球面弦距离在紧子集上一致收敛的子列，就把该点归入 \textbf{Fatou 集}。球面上其余各点组成 \textbf{Julia 集}，名称来自 Gaston Julia。第\ref{ch:14}回将介绍正规族的思想，使用时须留意所取的距离与允许的极限。
+
+对于 $P_c$，可以在两张复平面图上分别记录哪些轨道有界。
+\begin{itemize}
+  \item 在初值平面上固定 $c$，填充 Julia 集为 $K_c=\{z\in\C:(P_c^n(z))_{n\ge 0}\text{ 有界}\}$，其边界 $J_c=\partial K_c$ 就是 Julia 集。由前面的计算，$K_0$ 是闭单位圆盘，$J_0$ 是单位圆周。
+  \item 在参数平面上固定初值为临界点 $0$，让 $c$ 变动，得到 \textbf{Mandelbrot 集} $M=\{c\in\C:(P_c^n(0))_{n\ge 0}\text{ 有界}\}$。
+\end{itemize}
+放大某些图形的局部，常能看到近似重复的结构，细节却会变化。关于参数集的 \textbf{MLC 猜想}（Mandelbrot set is Locally Connected）问的是 $M$ 是否局部连通，即对 $M$ 中任一点，能否在它的每个相对邻域内找到该点的连通邻域。这一问题关系到能否用组合模型描述 $M$ 的拓扑结构。
+\end{supplement}
+
+\paragraph{2.\enspace 双曲几何、几何群论与 Sullivan 字典。}
+在曲率恒负的\textbf{双曲平面}中，测地三角形的内角和小于 $\pi$，过直线外一点有无穷多条与该直线不相交的测地线。第\ref{ch:09}回将在单位圆盘 $\D$ 上用 Poincaré 度量给出这一几何的标准模型。
+
+迭代满足 $f^{m+n}=f^m\circ f^n$，因而定义了加法半群 $\N$ 的作用。若 $f$ 可逆，还能用逆映射把作用扩展到整数群 $\Z$。研究一族对称变换组成的群怎样作用在几何空间上，是\textbf{几何群论}的一个出发点。例如，分式线性变换群的离散子群称为 \textbf{Kleinian 群}，它既作用在黎曼球面上，也作用在三维双曲空间上。继 Poincaré 与 Fatou 的早期观察之后，Denis Sullivan 系统地比较了这类群作用和有理函数迭代。下面两例说明这部 \textbf{Sullivan 字典}怎样启发证明和提问。
+\begin{itemize}
+  \item \textbf{无游荡域定理。} 对次数至少为 $2$ 的有理函数，Fatou 集的每个连通分支经过有限次迭代后都进入周期循环。Sullivan 的证明用到了研究 Kleinian 群时发展出的拟共形形变方法。
+  \item \textbf{长度谱与周期轨道乘子。} 闭双曲曲面上闭测地线的长度组成长度谱。若还记录每条闭测地线所代表的非平凡自由同伦类，就得到标记长度谱。在动力系统中，若 $z_0$ 的最小正周期是 $p$，则乘子 $(f^p)'(z_0)$ 描述绕行一周回来时的一阶变化，在 $\infty$ 处用局部坐标计算。这两种数据引出相似的问题，例如 Curt McMullen 研究了乘子数据在多大程度上决定有理映射。曲面一侧的相关问题可参看 Maryam Mirzakhani 关于闭测地线和模空间的工作。
+\end{itemize}
+
+\paragraph{3.\enspace 放宽等号：拟共形几何、Teichmüller 理论与粗几何。}
+要比较两个图形，可以要求映射精确保角或保距，也可以把等式写成双向不等式，再适当放宽两侧的界。下面两种放宽分别关心局部形状和大尺度距离。
+\begin{itemize}
+  \item \textbf{拟共形几何与 Teichmüller 理论。} 全纯映射在导数非零处保角（见第\ref{ch:04}回），它的微分把圆映成圆。理解\textbf{拟共形映射}（quasiconformal mapping）时，可先考虑保定向的光滑微分同胚，允许微分把圆拉成椭圆，但要求长短轴之比有统一上界 $K\ge1$。一般定义还要规定映射的正则性。
+
+  在固定的拓扑曲面（例如环面）上可以赋予不同的复结构。比较两张带标记的黎曼曲面时，只考虑与给定标记相容的同伦类中的拟共形映射，取 $\tfrac12\log K$ 的下确界作为距离。这就引出 \textbf{Teichmüller 空间}。第\ref{ch:05}回将介绍黎曼曲面，第\ref{ch:09}回末将提到这套方法与有理映射实现问题的联系。
+  \item \textbf{粗几何（coarse geometry）。} 拟共形放宽的是\emph{小尺度}上的精确形状；若把目光拉远，在\emph{大尺度}上把严格保距离的等距条件 $d'(f(x),f(y))=d(x,y)$ 放宽为带乘性常数 $L\ge 1$ 与加性常数 $C\ge 0$ 的双边控制
+  \[
+    \frac{1}{L}\,d(x,y)-C\le d'\bigl(f(x),f(y)\bigr)\le L\,d(x,y)+C
+  \]
+  便得到\textbf{拟等距嵌入}。若还存在 $R<\infty$，使目标空间的每一点到像集的距离都不超过 $R$，则称 $f$ 为\textbf{拟等距}。例如格点嵌入 $\Z^2\hookrightarrow\R^2$ 保持欧氏距离，而平面上每一点到最近格点的距离至多 $\sqrt{2}/2$。研究这种映射保留的大尺度几何性质，便进入了\textbf{粗几何}。
+\end{itemize}
+
+\paragraph{4.\enspace 数论、多复变、代数几何与共形随机几何。}
+复分析中的级数、全纯函数与共形映射还可以分别用来研究以下问题。
+\begin{itemize}
+  \item \textbf{解析数论。} 当 $\Re s>1$ 时，Riemann $\zeta$ 函数有两种表示
+  \[
+    \zeta(s)=\sum_{n=1}^\infty n^{-s}=\prod_{p\text{ 素数}}(1-p^{-s})^{-1}.
+  \]
+  先只乘 $p\le N$ 的因子。记 $\sigma=\Re s$，则 $|p^{-s}|=p^{-\sigma}<1$。将每个因子展开为绝对收敛的等比级数，唯一分解保证所得的和恰好包括所有素因数都不超过 $N$ 的正整数，常数项对应 $1$。遗漏的整数必大于 $N$，故误差的模至多为 $\sum_{n>N}n^{-\sigma}$。正是 $\sigma>1$ 保证这个上界趋于零。这个联系使人们能用解析开拓和零点计数研究素数的分布（关于零点计数与解析开拓，分别见第\ref{ch:12}、\ref{ch:13}回）。
+  \item \textbf{多复变函数论（SCV）、代数几何与算术动力系统。} 把 $z\in\C$ 换成 $(z_1,\dots,z_n)\in\C^n$，便进入多复变函数论（several complex variables）。维数会影响延拓问题，例如在 $n\ge 2$ 时，球内去掉一点后仍处处全纯的函数总能全纯地补上这一点，这是 Hartogs 现象的一个特例。研究复多项式方程组的零点集会遇到代数几何。若改在 $\Q$、一般数域或 $p$ 进域上研究多项式迭代和点的算术性质，就进入算术动力系统。
+  \item \textbf{共形概率与随机几何。} 在渗流和 Ising 模型中，人们关心临界态的随机界面在网格越来越细时会趋近怎样的曲线。由布朗运动驱动的 Loewner 方程给出一族共形不变的随机曲线，即 \textbf{Schramm--Loewner 演化（SLE）}，可用来描述某些模型的极限。若把研究对象换成随机曲面，就会遇到 \textbf{Liouville 量子引力（LQG）}。它的随机度量常形式地写成 $e^{\gamma h}|dz|^2$，其中高斯自由场 $h$ 是随机广义函数，不能直接逐点取指数。
+\end{itemize}
+
+\paragraph{5.\enspace 从分形图像引出存在性、构造、可计算性与形式化验证。}
+画出 Julia 集的一张图，需要先决定怎样衡量误差。证明一个对象存在、给出构造它的办法、给出达到任意指定精度的算法，是三个不同的问题。最后一个问题尤其需要说清输入、输出和误差界。
+
+例如，在\textbf{可计算分析}（computable analysis）中，实数 $x$ 可计算，是指有一个固定算法，对任意 $n\in\Z_+$ 都停机并输出有理数 $q_n$，使 $|q_n-x|\le 2^{-n}$。复数则分别逼近实部和虚部。无论一张图有多少像素，它只给了一次近似。可计算性要求同一个程序能响应任意精度的要求。
+
+这一概念与 Turing 对可计算实数的研究有关。Hilbert 与 Ackermann 的判定问题问，能否用一个算法判定任意一阶逻辑公式在所有模型中是否成立。Church 和 Turing 分别证明这样的算法不存在。Gödel 不完备定理讨论的是给定理论内部的可证性，一个一致、可有效公理化且足以表达基本算术的理论总有它既不能证明也不能否定的算术句子。用 Lean 等系统形式化验证时，计算机核查给定证明是否符合推理规则。即使借助人工智能寻找证明，核查证明与计算数学对象仍是两项不同的工作。
+
+第\ref{ch:02}回还会回到二次多项式的例子。即使参数 $c$ 可计算，Julia 集 $J_c$ 仍可能无法按 Hausdorff 距离计算到任意精度，而相应的最大熵测度却可计算。比较两种误差的定义，就能理解为什么这两个结论可以同时成立。
+
+再看开头的直角旋转。用坐标算，乘以 $i$ 就是把 $(x,y)$ 换成 $(-y,x)$。用极坐标看，$i$ 的模为 $1$，辐角为 $\pi/2$，所以长度不变，方向转过直角。两种写法描述同一件事。以后用差商研究曲线怎样变形时，还会用到这两种写法。
 
 \begin{furtherreading}
 复数域构造、极坐标与复平面几何对应主教材 Conway I，第 I 章 §§1--5（印刷第 1--7 页）；中文教材可并读谭小江、伍胜健《复变函数简明教程》§1.1（印刷第 1--6 页），以及王晓光《复变函数》第 2.3 节（用复数证明 Ptolemy--Euler 定理）与第 13.2--13.3 节（广义圆与交比）。关于 Sullivan 无游荡域定理与拓展读物，可参阅 D.\ Sullivan, \textit{Quasiconformal homeomorphisms and dynamics I}, Ann.\ of Math.\ 122 (1985), 401--418，以及 M.\ Bonk 与 D.\ Meyer, \textit{Expanding Thurston Maps} (AMS, 2017)。
@@ -376,14 +396,16 @@
 
 \BookReview{
 \begin{enumerate}
-  \item \AddReviewBookmark{1. 复数域的构造与域公理对照}\textbf{复数域的构造与域公理对照。} 实轴经单射 $a\mapsto(a,0)$ 嵌入 $\C=\R\times\R$；由 $i=(0,1)$ 满足 $i^2=-1$ 与分配律唯一确定 $(a+ib)(c+id)=(ac-bd)+i(ad+bc)$，而非零元素因 $(a+ib)(a-ib)=a^2+b^2>0$ 恒可逆。对照热带代数 $(\R\cup\{-\infty\},\max,+)$：新零元为 $-\infty$、新乘法单位元为 $0$，分配律成立，有限实数 $a$ 的乘法逆元为 $-a$，唯独有限实数没有加法逆元；固定 $a,b$，通过零温极限 $T\log(e^{a/T}+e^{b/T})\to\max(a,b)$（$T\downarrow 0$）可看清普通加法为何退化为取最大值。
+  \item \AddReviewBookmark{1. 复数域的构造与域公理对照}\textbf{复数域的构造与域公理对照。} 希望乘以 $i$ 把 $(x,y)$ 变成 $(-y,x)$，连续乘两次就得到 $i^2=-1$。把实数 $a$ 对应到 $(a,0)$，取 $i=(0,1)$。展开乘积并用 $i^2=-1$，得到 $(a+ib)(c+id)=(ac-bd)+i(ad+bc)$。若 $a+ib\ne0$，由 $(a+ib)(a-ib)=a^2+b^2>0$ 可知逆元是 $(a-ib)/(a^2+b^2)$。
+
+  对照热带代数 $(\R\cup\{-\infty\},\max,+)$：新零元为 $-\infty$、新乘法单位元为 $0$，分配律成立，有限实数 $a$ 的乘法逆元为 $-a$，但 $\max(a,b)\ge a$，故有限的 $a$ 不可能有加法逆元。固定 $a,b$，通过零温极限 $T\log(e^{a/T}+e^{b/T})\to\max(a,b)$（$T\downarrow 0$）可看清普通加法为何退化为取最大值。
 \end{enumerate}
 \AddReviewBookmark{2. 共轭、模与极坐标乘法}
 \begin{courserecap}[2.\enspace 共轭、模与极坐标乘法]
 写 $z=a+ib$（$a,b\in\R$）。共轭 $\bar z=a-ib$ 是关于实轴的镜像反射，满足 $|z|^2=z\bar z$、$\Re z=(z+\bar z)/2$、$\Im z=(z-\bar z)/(2i)$。对 $z\ne 0$，全体辐角为集合 $\Arg z=\theta+2\pi\Z$，主辐角 $\arg z\in[0,2\pi)$ 唯一确定。极坐标下，乘以 $r(\cos\theta+i\sin\theta)$ 等价于缩放 $r$ 倍并逆时针旋转 $\theta$；求乘积、商或共轭的主辐角时须按 $2\pi$ 折回 $[0,2\pi)$。
 \end{courserecap}
 \begin{enumerate}[start=3]
-  \item \AddReviewBookmark{3. 几何对象的复数方程}\textbf{几何对象的复数方程。} 三角不等式 $|z_1-z_2|\le|z_1-z_3|+|z_3-z_2|$ 由 $|u+v|^2=|u|^2+|v|^2+2\Re(u\bar v)$ 与 $\Re(u\bar v)\le |u||v|$ 得到，等号恰在 $z_3\in[z_1,z_2]$ 时成立。写 $z=(z-w)+w$ 再交换 $z,w$，得到 $\bigl||z|-|w|\bigr|\le|z-w|$。直线与圆统一归入广义圆方程 $A|z|^2+\bar Bz+B\bar z+C=0$（$A,C\in\R$）：$A=0,B\ne 0$ 为直线，$A\ne 0$ 且 $|B|^2-AC>0$ 为圆周。对互异四点 $a,b,c,d$，作变换 $T(z)=1/(z-d)$。由于 $|T(a)-T(b)|=|a-b|/(|a-d|\,|b-d|)$，将三角不等式 $|T(a)-T(c)|\le|T(a)-T(b)|+|T(b)-T(c)|$ 通分，就得到 Ptolemy 不等式
+  \item \AddReviewBookmark{3. 几何对象的复数方程}\textbf{几何对象的复数方程。} 三角不等式 $|z_1-z_2|\le|z_1-z_3|+|z_3-z_2|$ 由 $|u+v|^2=|u|^2+|v|^2+2\Re(u\bar v)$ 与 $\Re(u\bar v)\le |u||v|$ 得到，等号恰在 $z_3\in[z_1,z_2]$ 时成立。写 $z=(z-w)+w$ 再交换 $z,w$，得到 $\bigl||z|-|w|\bigr|\le|z-w|$。直线与圆统一归入广义圆方程 $A|z|^2+\bar Bz+B\bar z+C=0$（$A,C\in\R$）：$A=0,B\ne 0$ 为直线，$A\ne 0$ 且 $|B|^2-AC>0$ 为圆周。对互异四点 $a,b,c,d$，作变换 $T(z)=1/(z-d)$。由于 $|T(a)-T(b)|=|a-b|/(|a-d|\,|b-d|)$，代入三角不等式 $|T(a)-T(c)|\le|T(a)-T(b)|+|T(b)-T(c)|$ 后两边同乘 $|a-d|\,|b-d|\,|c-d|$，就得到 Ptolemy 不等式
   \[
       |a-c|\,|b-d|\le |a-b|\,|c-d|+|b-c|\,|a-d|.
   \]
