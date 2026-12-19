@@ -1,0 +1,553 @@
+\chapter{夹极值妙证刚性圆球\quad 移平面巧辨常中曲率}
+\label{ch:dg-rigidity}
+\ifreviewonly\else
+\begin{coursemotivation}
+从单位球面剪下一小块，单看这块的长度和角度，能否判断它在空间中原来怎样放着？把它平移、旋转，测量结果当然不变。还有没有别的摆法，连弯曲的形状都能改变？再把问题换成完整的球面。假如它处处都能弯，却处处都不能伸缩，能把它捏成椭球的样子吗？
+\end{coursemotivation}
+
+\section{从局部等距到整个球面}
+第十回从一条测地线出发，沿垂直方向量距离，构造了常曲率曲面间的局部等距。负、零、正三种常曲率的局部模型依次为适当缩放的双曲平面、欧氏平面和球面。若 $K=1$，在每点附近都能得到一张通向单位球面的小地图。可是把北边的一张地图转过一个角度，南边的保持原样，它们各自仍然保长。两张图在重叠处还一定接得起来吗？
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\small]
+\foreach \x/\name in {0/\Sigma,7.2/S^2}{
+ \begin{scope}[xshift=\x cm]
+ \draw[thick] (0,0) circle (1.6);
+ \draw[gray,dashed] (-1.6,0) arc(180:0:1.6 and .37);
+ \draw[gray] (-1.6,0) arc(180:360:1.6 and .37);
+ \node at (0,1.97) {$\name$};
+ \end{scope}}
+\foreach \y/\a/\b/\i in {.56/.65/-.10/1,-.56/.65/-.10/2}{
+ \draw[fill=accentblue!9,fill opacity=.56,draw=accentblue] (\a,\y) ellipse (.68 and .72);
+ \draw[fill=accentblue!9,fill opacity=.56,draw=accentblue] (6.64,\y) ellipse (.70 and .72);
+ \draw[->,thick,accentblue] (1.46,\y) to[bend left=\y*30] node[fill=white,inner sep=1pt] {$F_{\i}$} (5.81,\y);
+}
+\fill (.64,0) circle (1.5pt) node[above left=3pt,fill=white,inner sep=1pt] {$x$};
+\fill (6.37,.25) circle (1.4pt) node[right,fill=white,inner sep=1.4pt] {$F_1(x)$};
+\fill (6.66,-.30) circle (1.4pt) node[right,fill=white,inner sep=1.4pt] {$F_2(x)$};
+\end{tikzpicture}
+\end{center}
+左图的 $x$ 同时落在两块区域里。要把指定的两个局部等距拼起来，必须让它们在交集上逐点相同。可以先把一点的像和该点一副标架的像约定好，试着沿路延拓。接下来还须回答，绕一圈回来会不会改变原来的对应。甚至当两块区域没有交集时，仍要问这两张指定的地图能否同时来自同一个整体等距。
+
+\begin{supplement}[两张不相交的地图也能互相矛盾]
+在单位球面上，北极附近取恒等映射，南极附近绕极轴旋转一个非整周的角度。假设有一个整体等距同时延拓两者。球面距离满足 $d(p,q)=\arccos\langle p,q\rangle$，所以全部内积都被保持。在北极附近选出三个线性无关的点向量，它们都不动。任意点与这三个向量的内积已经唯一确定该点，它也就不能动。这与南极附近指定的旋转矛盾。
+\end{supplement}
+
+若只问是否存在某个整体等距，可以重新选择局部映射。下面直接利用曲面在 $\R^3$ 中的位置，证明更强的结论，即曲面本身就是一张圆球面。
+
+\begin{courseboard}
+\begin{theorem}[Liebmann 定理]\label{thm:dg23lieb}
+设 $\Sigma\subset\R^3$ 是连通、紧致、无边界的光滑正则曲面。若 Gauss 曲率恒等于正常数 $c$，则 $\Sigma$ 是半径 $1/\sqrt c$ 的圆球面。特别地，当 $c=1$ 时，平移球心到原点就得到与单位球面之间的整体等距。
+\end{theorem}
+\end{courseboard}
+
+将空间按比例 $a>0$ 缩放，单位法向不变，走过的弧长却变为原来的 $a$ 倍，所以主曲率除以 $a$，Gauss 曲率除以 $a^2$。取 $a=\sqrt c$ 就能把问题化为 $K=1$。为看清半径怎样出现，以下保留 $c$。
+
+\subsection*{哪两个量会在同一点取到极值？}
+上一回知道，若两主曲率处处相等，就只剩下平面与球面两种可能。现在只知道它们的积固定。两个数的积是 $1$，完全可能一个是 $2$，另一个是 $1/2$。不妨先找到两者分得最开的地方，看看曲面在那里能否弯成这样。
+
+沿用第五回记号，以 $dn$ 的特征值为主曲率。在\emph{每一点}都把较大的记为 $k_1$，较小的记为 $k_2$，允许相等。因为 $K>0$，两根同号，局部取法向使它们都为正。这个选择是唯一的，重叠处自动相合，因而给出全局光滑法向。于是
+\[
+ k_1\ge k_2>0,\qquad k_1k_2=c,\qquad k_2=c/k_1 .
+\]
+只要 $k_1$ 能取到最大值，在同一点 $k_2$ 就取到最小值。与紧性配合还需要连续性。取局部正交标架，记 $h_{ij}=\langle dn(e_i),e_j\rangle$，由二阶对称矩阵的特征方程，
+\begin{equation}\label{eq:dg23roots}
+ k_1,\ k_2=\frac{h_{11}+h_{22}}2
+ \ \pm\ \frac{\sqrt{(h_{11}-h_{22})^2+4h_{12}^2}}2 .
+\end{equation}
+加号给 $k_1$，减号给 $k_2$。根号是光滑向量 $(h_{11}-h_{22},2h_{12})$ 的长度。用 $||v|-|w||\le |v-w|$ 就知道两根局部 Lipschitz，当然连续。即使主方向在脐点失去唯一性，较大与较小两个数仍然有意义。此时还不能保证它们可微。
+
+\begin{supplement}[不解特征方程也能比较两个极值吗？]
+设 $A,B$ 是两个 $n$ 阶实对称矩阵。把单位向量 $v$ 在 $A$ 的单位正交特征基下展开，则 $\langle Av,v\rangle$ 是特征值的加权平均，权重为各坐标的平方。取最大特征值对应的单位特征向量就达到上界。因而
+\[
+ \lambda_{\max}(A)=\max_{|v|=1}\langle Av,v\rangle,\qquad
+ \langle Av,v\rangle\le\lambda_{\max}(B)+\|A-B\|_{\rm op}
+ \quad (|v|=1).
+\]
+右边的范数是 $\max_{|v|=1}|(A-B)v|$。左边取最大值，再交换 $A,B$，就得到
+$|\lambda_{\max}(A)-\lambda_{\max}(B)|\le\|A-B\|_{\rm op}$。
+对 $-A,-B$ 也这样做就控制了最小特征值。中间各根也能按重数从大到小编号。若序号为 $j$，则
+\[
+ \lambda_j(A)=\max_{\dim L=j}\ \min_{\substack{v\in L\\|v|=1}}\langle Av,v\rangle .
+\]
+取前 $j$ 个特征向量张成的空间就能取到右边的值 $\lambda_j(A)$。任何 $j$ 维空间都与后 $n-j+1$ 个特征向量张成的空间有非零交，故其最小值不能更大。由于每个单位向量的二次型改变量都不超过同一个界，先取最小再取最大也保持这个界。困难在于重根附近的光滑性。例如光滑矩阵 $\operatorname{diag}(t,-t)$ 的大根却是 $|t|$。这正是为什么找极值时只用连续性，求导前要先排除重根。
+\end{supplement}
+
+\begin{courseboard}
+\begin{lemma}[Hilbert 引理]\label{lem:dg23hil}
+设 $x_0$ 是光滑曲面的一内点，$K(x_0)>0$。在邻域中取光滑单位法向，按 $k_1\ge k_2$ 排列两主曲率。若 $k_1$ 在 $x_0$ 取局部极大值，$k_2$ 在同一点取局部极小值，则 $k_1(x_0)=k_2(x_0)$，即 $x_0$ 是脐点。
+\end{lemma}
+\end{courseboard}
+引理允许非严格极值，也不要求 $K$ 为常数。先看极值的范围会怎样影响结论，再在本回第二、三节证明引理。
+
+\begin{proof}[由引理证明定理 \ref{thm:dg23lieb}]
+\textbf{思路：}取使两主曲率为正的法向，利用紧致性和 $k_1k_2=c$ 把 $k_1$ 的全局最大值与 $k_2$ 的全局最小值锁定在同一点 $x_0$，用 Hilbert 引理把两端夹成相等，从而推出曲面处处是脐点；再借连通性确定固定球心，并用开闭性说明像占满整个球面。
+
+由紧性和连续性，取 $x_0$ 使 $k_1$ 达到最大值。因为 $s\mapsto c/s$ 在正半轴递减，$k_2$ 在同一点 $x_0$ 达到最小值。由 Hilbert 引理两端相等，于是对任意 $x\in\Sigma$，
+\[
+ k_1(x_0)\ \ge\ k_1(x)\ \ge\ k_2(x)\ \ge\ k_2(x_0)=k_1(x_0).
+\]
+所以处处都有 $k_1=k_2=\sqrt c$。这一步用到的是\emph{全局}极值。仅知道有一个脐点，不能这样夹住别处的主曲率。
+
+若只有引理中的两个局部极值，这串不等式在两个极值邻域的交集里仍然成立。因而引理一经证明，就能推出这一小片全脐。要把相同的推理用于整张曲面，需要两个极值在全曲面上都成立。常正曲率在这里的作用，正是保证能在同一点同时找到它们。
+
+由自伴性，$dn=\sqrt c\,dr$，故 $d(r-n/\sqrt c)=0$。连通性使 $o=r-n/\sqrt c$ 为同一个定点，每一点到 $o$ 的距离都是 $1/\sqrt c$。这也就是上一回的全脐点分类中排除平面以后的情形。
+
+还须排除只得到球面一部分的可能。将 $\Sigma$ 包含到这个球面中，每点的切平面相同，包含映射的微分可逆。由逆函数定理，像在球面中是开集。它又紧，因而是闭集。球面连通，像非空，故像就是整个球面。
+\end{proof}
+
+\begin{classroomqa}[圆柱面或甜甜圈外侧会不会违反引理？]
+半径 $r$ 的圆柱面取外法向，$k_1=1/r,\ k_2=0$ 都是常数。沿母线弯曲为零，趋于无穷的是曲率半径。两种极值可在每一点同时实现，却没有脐点，正好说明 $K(x_0)>0$ 不能删去。
+
+第五回的大半径 $a$、小半径 $r$ 的旋转环面（$a>r>0$）有
+\[
+ k_1=1/r,\qquad k_2=\frac{\cos u}{a+r\cos u}.
+\]
+因为 $t/(a+rt)$ 的导数是 $a/(a+rt)^2>0$，外赤道 $u=0$ 处的 $k_2$ 恰取极大值。走到内赤道 $u=\pi$ 它才取极小值，那里 $K<0$。只看一点的两条法截线，还看不出主曲率在附近怎样变。
+\end{classroomqa}
+
+\begin{supplement}[精选例题：局部保长，空间形状却可以不同]
+在球面赤道附近，弧长坐标 $s$ 从赤道起算。把绕轴旋转的半径由 $\cos s$ 改为 $\rho(s)=a\cos s$，$a>1$，取
+\[
+ z(s)=\int_0^s\sqrt{1-a^2\sin^2 t}\,dt,\quad
+ r(s,\theta)=(\rho\cos\theta,\rho\sin\theta,z),\qquad |s|<\arcsin(1/a).
+\]
+因为 $\rho'^2+z'^2=1$，度量为 $ds^2+a^2\cos^2 s\,d\theta^2$。在小片上令球面的经度为 $a\theta$ 就得到局部等距，且 $K=-\rho''/\rho=1$。取径向分量为正的单位法向 $(z'\cos\theta,z'\sin\theta,-\rho')$，沿纬圈的主曲率为 $z'/\rho$，另一根由乘积为 $1$ 得到。特别地，
+\[
+ k_2^2=\frac{1-a^2\sin^2s}{a^2\cos^2s}
+       =1-\frac{a^2-1}{a^2\cos^2s},\qquad k_1=1/k_2.
+\]
+在 $s=0$，两根是 $a,1/a$，所以这块曲面与单位球面片形状不同。此处大根取极小，小根取极大，刚好把引理的两个极值方向倒了过来。带状曲面没有取到两端，也不能用紧性取得大根的最大值。
+\end{supplement}
+
+\section{沿主方向展开 Gauss 与 Codazzi 方程}
+平面几何题中，知道该连哪两点后，验证几步角相等往往并不难。要发现这里的“辅助线”，不妨倒着想。为了让 $k_1=k_2$ 处处成立，最有用的是把大根的上界压到小根的下界。乘积恒定恰好把这两个界送到同一点。这解释了为什么会去猜 Hilbert 引理。证明引理时则只留下这个点附近的信息，不能再假设乘积恒定。怎样把它们用进曲率公式？极值告诉我们一阶导数为零，二阶导数有符号。若想从中得到 $K$ 的符号，就要把 $K$ 写到能看出主曲率导数的地步。
+
+\subsection*{为什么可以对排好序的两根求导？}
+反设 $k_1(x_0)>k_2(x_0)$。由连续性，缩小邻域后
+$\delta=k_1-k_2>0$。式 \eqref{eq:dg23roots} 的根号内严格为正，两根在这片邻域内光滑。主方向也可光滑选取。事实上，在切平面上
+\[
+ P_1=\frac{dn-k_2\Id}{k_1-k_2}
+\]
+在第一主方向上是恒等，在第二主方向上是零。选一个光滑切向量场，使它在 $x_0$ 的投影非零，缩小邻域后将其投影单位化得到 $e_1$，再取 $e_2=n\times e_1$。
+
+也可用曲率线坐标 $u^1,u^2$。两族光滑正交方向按第三回的积分因子法可作坐标线方向。取坐标的正向与标架一致，就有
+\[
+ \I=E(du^1)^2+G(du^2)^2,\qquad
+ \omega^1=\sqrt E\,du^1,\qquad \omega^2=\sqrt G\,du^2.
+\]
+此时 $e_i$ 是单位化后的坐标向量。仅仅正交还不够，沿主方向才使 $h_{12}=0$。注意上一回采用 $b=-h$，所以
+\[
+ \omega_1{}^3=-k_1\omega^1,\qquad
+ \omega_2{}^3=-k_2\omega^2 .
+\]
+若把 $-dn$ 的两个特征值记为 $\mu_i$，同一方向上就是 $\mu_i=-k_i$，上两式也可写成 $\omega_i{}^3=\mu_i\omega^i$（不求和）。若把 $-dn$ 的根也从大到小重排，得到的次序则是 $-k_2,-k_1$。按方向编号和按大小编号须分开。以下始终让 $k_i$ 表示 $dn$ 的特征值。
+
+\subsection*{先看怎样才能得到非正曲率}
+把面内联络形式沿两支余标架展开，记
+\[
+ \omega=\omega_1{}^2=p\,\omega^1+q\,\omega^2,\qquad
+ dp=p_1\omega^1+p_2\omega^2,\quad dq=q_1\omega^1+q_2\omega^2.
+\]
+这里 $p_i=e_i(p), q_i=e_i(q)$。由第一组结构方程，
+\[
+ d\omega^1=\omega\wedge\omega^2=p\,dA,\qquad
+ d\omega^2=\omega^1\wedge\omega=q\,dA,\qquad dA=\omega^1\wedge\omega^2.
+\]
+再用上一回的 $d\omega=-K\,dA$，逐项求导，
+\[
+ \begin{aligned}
+ -K\,dA
+ &=dp\wedge\omega^1+p\,d\omega^1+dq\wedge\omega^2+q\,d\omega^2\\
+ &=(-p_2+p^2+q_1+q^2)\,dA .
+ \end{aligned}
+\]
+因此
+\begin{equation}\label{eq:dg23gauss}
+ K=p_2-q_1-p^2-q^2.
+\end{equation}
+要与 $K(x_0)>0$ 矛盾，只需在 $x_0$ 证出 $p_2\le 0$ 和 $q_1\ge 0$。现在还没用过主曲率的极值。什么方程把 $p,q$ 和主曲率联系起来？
+
+\subsection*{Codazzi 方程怎样给出两个横向导数？}
+第二组结构方程给出
+\[
+ d\omega_1{}^3=\omega\wedge\omega_2{}^3,\qquad
+ d\omega_2{}^3=-\omega\wedge\omega_1{}^3.
+\]
+代入主方向上的两个法向分量，同时消去两边的负号，
+\[
+ \begin{aligned}
+ dk_1\wedge\omega^1+k_1p\,dA&=k_2p\,dA,\\
+ dk_2\wedge\omega^2+k_2q\,dA&=k_1q\,dA.
+ \end{aligned}
+\]
+令 $k_{ij}=e_j(k_i)$。第一个指标指明对哪个函数求导，第二个才是求导方向，故一般没有 $k_{12}=k_{21}$。等价地，$(dk_1-\delta p\,\omega^2)\wedge\omega^1=0$ 且 $(dk_2-\delta q\,\omega^1)\wedge\omega^2=0$。原式左边两项外积分别为 $-k_{12}\,dA$ 与 $k_{21}\,dA$，于是
+\begin{equation}\label{eq:dg23cod}
+ e_2(k_1)=\delta p,\qquad e_1(k_2)=\delta q,\qquad \delta=k_1-k_2>0.
+\end{equation}
+在 $x_0$，两个极值给出 $dk_1=dk_2=0$，因而 $p(x_0)=q(x_0)=0$，整支联络形式 $\omega(x_0)$ 为零。式 \eqref{eq:dg23gauss} 却还剩 $p_2-q_1$。一个函数在一点等于零，不能据此把它的导数也删去。还要对邻域里成立的式 \eqref{eq:dg23cod} 再求一次导数。
+
+在这个点上，对张量分量作协变微分时，含联络系数的修正项都为零，计算跟固定直角坐标中一样简单。但曲率还要看联络在邻点怎样变。仅仅在一点消去联络系数，并不能推出曲面平坦。
+
+\section{极值处的 Hessian 与 Hilbert 引理}
+\subsection*{第二次求导要留下什么信息？}
+取 $C^2$ 函数 $f$，写 $df=f_j\omega^j$，其中 $f_j=e_j(f)$。若再作外微分，$d(df)=0$，极值点与其他点得出同一个答案。要保留同一方向上的二阶导数，应对这个余向量作协变微分。
+
+\begin{courseconcept}
+\begin{definition}[曲面上函数的 Hessian]
+记 $\operatorname{Hess} f=Ddf$。它是二阶协变张量，对切向量场 $X,Y$ 有
+\[
+ (Ddf)(X,Y)=X(Yf)-(D_XY)f.
+\]
+第二项扣除了求导方向 $Y$ 自身的变化。
+\end{definition}
+\end{courseconcept}
+交换 $X,Y$ 再取差，得到 $[X,Y]f-(D_XY-D_YX)f=0$，因为曲面的联络无挠。故 $\operatorname{Hess} f$ 对称。若用正交标架写出它，上一回的对偶求导公式给出
+\[
+ \begin{aligned}
+ Ddf &=df_j\otimes\omega^j+f_iD\omega^i\\
+     &=(df_j-f_i\omega_j{}^i)\otimes\omega^j
+       =\sum_{k,j}F_{kj}\,\omega^k\otimes\omega^j,\\
+ F_{kj}&=e_k(f_j)-\sum_i f_i\omega_j{}^i(e_k)=F_{jk}.
+ \end{aligned}
+\]
+此处 $F_{kj}$ 两个指标都是输入方向。若 $f=k_1$，则 $f_2=k_{12}$，而 $F_{22}$ 也常写成 $k_{12,2}$。第一个 $1$ 始终只是函数的编号。
+
+把 $f_j$ 沿 $e_k$ 的协变导数分量记作 $f_{j;k}$，它就是这里的 $F_{kj}$。先看分号后面的求导方向，再利用对称性。以 $k_1$ 为例，把 $k_{1j;k}$ 简记为 $k_{1j,k}$，则
+\[
+ Ddk_1=k_{11,1}(\omega^1)^2
+  +(k_{11,2}+k_{12,1})\,\omega^1\omega^2
+  +k_{12,2}(\omega^2)^2 .
+\]
+按上一回的约定，$\omega^1\omega^2$ 是两个次序的张量积的半和。两个混合分量相等，所以合写时系数要相加。代入 $(e_2,e_2)$，只剩下 $k_{12,2}$。
+
+为什么极大点处这个张量半负定？给定 $V\in T_{x_0}\Sigma$，用以 $V$ 为初速度的测地线 $\gamma$ 来检验。链式法则给出
+\[
+ (f\circ\gamma)''=(Ddf)(\dot\gamma,\dot\gamma)
+                       +df(D_{\dot\gamma}\dot\gamma).
+\]
+第二项因测地线方程为零，第一项在 $t=0$ 就等于一元函数极大点的二阶导数，因而不大于零。极小点则反过来。特别地，把 $V=a e_1+b e_2$ 代入两次，极大点的条件为
+\[
+ a^2 F_{11}+ab(F_{12}+F_{21})+b^2 F_{22}\le0\qquad(a,b\in\R).
+\]
+取 $a=0,b=1$ 就只留下 $F_{22}$。这里只用半负定推出对角分量非正，反过来只看两个对角分量还不够。例如 $2ab$ 的两个平方项系数都是零，却能取正值。这里可取等号，即使严格极大也不必负定，例如 $-t^4$ 在零点的二阶导数为零。
+
+\subsection*{两条对应的方向}
+\begin{proof}[Hilbert 引理的证明（续）]
+\textbf{思路：}上一节已经把 Gauss 曲率写成 $K=p_2-q_1-p^2-q^2$，并在非脐点邻域里通过 Codazzi 方程得到 $e_2(k_1)=\delta p$ 和 $e_1(k_2)=\delta q$。现在在极值点 $x_0$ 处计算 $\operatorname{Hess}k_1(e_2,e_2)\le 0$ 与 $\operatorname{Hess}k_2(e_1,e_1)\ge 0$，利用临界点处一阶导数和 $p,q$ 同时为零来消去其余项，直接读出 $p_2\le 0\le q_1$，从而与 $K(x_0)>0$ 矛盾。
+
+为了估计 $p_2$，从 $e_2(k_1)=\delta p$ 可以看出应当沿 $e_2$ 对 $k_1$ 再求一次导数；类似地，为了估计 $q_1$，就沿 $e_1$ 对 $k_2$ 再求一次导数，两次都是沿着另一条主方向前进。
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\small]
+ \foreach \x/\s/\y/\c/\l/\d in {0/-1/1.25/1/2/{\le},7.1/1/.28/2/1/{\ge}}{
+  \begin{scope}[xshift=\x cm]
+   \draw[->,gray] (-2.35,0)--(2.4,0) node[below] {$t$};
+   \draw[->,gray] (0,-.13)--(0,1.87);
+   \draw[accentblue,thick,domain=-1.9:1.9,samples=41] plot (\x,{\y+\s*.24*\x*\x});
+   \draw[dashed] (-1.48,\y)--(1.48,\y);
+   \fill (0,\y) circle (1.6pt);
+   \node[above right] at (.1,1.36) {$k_{\c}\circ\gamma_{\l}$};
+   \node at (0,-.57) {$\dot\gamma_{\l}(0)=e_{\l},\quad\delta\,\ifnum\c=1 p_2\else q_1\fi \d 0$};
+  \end{scope}}
+\end{tikzpicture}
+\end{center}
+两条测地线都从 $x_0$ 出发，图中的虚线是水平切线。左图示意大根沿第二方向取极大，右图示意小根沿第一方向取极小。只指定初速度，不要求测地线沿途仍是曲率线。
+
+先在邻域中用乘法法则，再在 $x_0$ 代值。由于 $\omega_2{}^2=0$，
+\[
+ \begin{aligned}
+ \operatorname{Hess} k_1(e_2,e_2)
+ &=e_2(k_{12})-k_{11}\omega_2{}^1(e_2)\\
+ &=(e_2\delta)p+\delta p_2-k_{11}\omega_2{}^1(e_2).
+ \end{aligned}
+\]
+在 $x_0$，$p=0$ 且 $k_{11}=0$，所以 $0\ge\delta p_2$。另一式中 $\omega_1{}^1=0$，
+\[
+ \begin{aligned}
+ \operatorname{Hess} k_2(e_1,e_1)
+ &=e_1(k_{21})-k_{22}\omega_1{}^2(e_1)\\
+ &=(e_1\delta)q+\delta q_1-k_{22}\omega_1{}^2(e_1).
+ \end{aligned}
+\]
+在 $x_0$，$q=0$ 且 $k_{22}=0$，所以 $0\le\delta q_1$。反设保证 $\delta(x_0)>0$，故此点有
+\[
+ p_2\le0\le q_1,\qquad K=p_2-q_1-p^2-q^2\le0 .
+\]
+这与 $K(x_0)>0$ 矛盾。因此 $k_1(x_0)=k_2(x_0)$。整个计算都在反设给出的非脐点邻域内进行，无须在脐点对主方向求导。
+\end{proof}
+
+\begin{furtherreading}
+do Carmo，\emph{Differential Geometry of Curves and Surfaces}（第 2 版，2016），§5-2 第 323--327 页。引理 1 用曲率线坐标中的 $E_v,G_u$ 来做这里 $p,q$ 的工作。把上一回的 $\omega=(-E_v\,du+G_u\,dv)/(2\sqrt{EG})$ 除以对应方向的长度因子，就能逐式对照。例 1 是第一节所算的旋转曲面。定理 1 连常数为正也不必先假设，证明多用了一步引理 2 的外切球比较。
+\end{furtherreading}
+
+\begin{supplement}[为什么紧致无边界曲面一定有正曲率点？]
+固定空间一点 $o$，在曲面上取使 $|r-o|$ 最大的点 $x$，记最大值为 $R>0$。半径为 $R$ 的球把曲面包在里面。在 $x$，$r-o$ 垂直切平面，取 $n=(r-o)/R$。对任意过 $x$ 的单位速曲面曲线 $\gamma$，在该点有
+\[
+ 0\ge \tfrac12(|\gamma-o|^2)''=1+R\langle \gamma'',n\rangle
+       =1-R\,h(\dot\gamma,\dot\gamma).
+\]
+末式由 $\langle\dot\gamma,n\rangle=0$ 求导得来。取两条主方向，便得 $k_1,k_2\ge 1/R$，所以 $K(x)>0$。若 $K$ 恒定，这一点便确定全曲面上的符号。
+\end{supplement}
+
+从另一方面看，如果已知 $K=c>0$，可在连通无边界的前提下把紧致换成完备。第十回提到的 Bonnet--Myers 定理此时适用，因为二维的 Ricci 曲率就是 $c$ 倍度量，完备性与这个一致正下界一起推出紧致。这一步依赖整体定理，局部球面片本身给不出完备性。
+
+\section{固定体积时怎样改变面积？}
+若把球面问题中的积换成和，结论还成立吗？例如半径 $R$ 的球面取外法向，$H=k_1+k_2=2/R$。这种条件在等周问题中自然出现。第二回固定平面曲线围成的面积，让周长尽量短。现在固定区域 $\Omega\subset\R^3$ 的体积 $V$，希望边界 $\Sigma=\partial\Omega$ 的面积 $A$ 尽量小。
+
+先假设已经有一个光滑的有界极值区域。极值能否达到、边界是否光滑是另外的问题。即使换到黎曼流形中，在光滑边界上仍然可以作下面的局部变分。在光滑无边界环境中，等周区域的正则性理论还说明，环境维数小于 $8$ 时，按通常的正则代表选取的内部边界没有奇点。这里不靠这一理论来证明极小者存在。
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\small]
+ \draw[fill=accentblue!4,thick] (0,0) ellipse (2.2 and 1.12);
+ \draw[accentblue,thick,domain=10:170,samples=60] plot ({2.2*cos(\x)+.44*sin(\x)*cos(\x)},{1.12*sin(\x)+.47*sin(\x)^2});
+ \foreach \a in {35,62,90,118,145}
+  \draw[->,accentblue] ({2.2*cos(\a)},{1.12*sin(\a)})--({2.2*cos(\a)+.44*sin(\a)*cos(\a)},{1.12*sin(\a)+.47*sin(\a)^2});
+ \node at (0,-.1) {$\Omega$};
+ \node at (2.8,-.54) {$\partial\Omega$};
+ \node at (0,1.95) {$\partial\Omega_t$};
+ \draw[->,gray] (3.1,1.44)--(1.68,.92);
+ \node[right] at (3.05,1.44) {法向薄层};
+\end{tikzpicture}
+\end{center}
+取外法向 $n$，将 $x\in\Sigma$ 移到 $x+tf(x)n(x)$。图中画出 $f>0$ 的一段，向内的移动在体积里算负数。薄层的底面积为 $dA$，有向厚度为 $tf$。更精确地，沿法向平移距离 $s$ 后，两个主方向上的长度因子分别是 $1+sk_1,1+sk_2$。用短法线坐标积分，
+\[
+ V(t)-V(0)=\int_\Sigma\int_0^{tf(x)}(1+sk_1)(1+sk_2)\,ds\,dA.
+\]
+因此 $V'(0)=\int_\Sigma f\,dA$。第五回的面积第一变分则为 $A'(0)=\int_\Sigma Hf\,dA$。把 $f=1$ 代到球面上，分别得到 $4\pi R^2$ 和 $8\pi R$，恰是体积和面积对半径的导数。
+
+\subsection*{为何加了乘子就能任取变分方向？}
+将面积与体积组成 $\mathcal E=A+\lambda V$。若能选定一个与 $f$ 无关的数 $\lambda$，使 $\mathcal E'(0)=0$ 对所有法向速度都成立，就能让 $f$ 在曲面各处独立变化。难点在于原来的问题只允许体积不变的变形。
+
+\begin{supplement}[怎样把任意变形改成保体积的变形]
+若 $\int_\Sigma f\,dA=0$，只说明体积一阶不变。像第五回那样再沿法向统一推移 $s$，记面积、体积为 $A(t,s),V(t,s)$。在 $(0,0)$ 有 $V_s=A>0$，隐函数定理给出 $s(t)$ 使体积严格不变。对体积约束与面积驻值分别求导，
+\[
+ s'(0)=-\frac{V_t}{V_s},\qquad
+ 0=A_t+A_s s'(0)=A_t-\frac{A_s}{V_s}V_t .
+\]
+这里 $f$ 可以任取。统一推移给出 $A_s=\int_\Sigma H\,dA$，故 $\lambda=-A_s/V_s$ 与 $f$ 无关。上式恰好是 $A_t+\lambda V_t=0$。
+\end{supplement}
+
+回到只有 $t$ 的变形，把两个第一变分公式代入，得到
+\[
+ 0=\mathcal E'(0)=\int_\Sigma (H+\lambda)f\,dA
+     \qquad\text{对一切 } f\in C^1(\Sigma).
+\]
+面积有限，积分对 $f$ 的一致范数连续，故由光滑函数的一致稠密性也可取连续的 $f$。特别取 $f=H+\lambda$，平方积分为零，连续性给出 $H\equiv-\lambda$。所以固定体积时，面积驻定的必要条件是中曲率恒定。要推出形状是球面，还需几何上的论证。
+
+\section{常中曲率在什么条件下决定球面？}
+\subsection*{把乘积换成和}
+若闭连通曲面还满足 $K>0$，令 $H$ 为常数，则 $k_2=H-k_1$。大根达到最大处，小根就达到最小。Hilbert 引理与同一串夹逼仍然适用，所以曲面是圆球。这里用到了严格正的 Gauss 曲率。若已知的只是曲面围成的物体凸，支撑平面给出 $K\ge0$，个别点上仍可能等于零，不能直接略掉正性检验。
+
+半径 $r$ 的圆柱面取外法向有 $H=1/r$，整张柱面却不紧致。又如 $H=0$ 就是极小曲面。紧致无边界曲面由第三节的外切球比较，至少有一点满足 $K>0$，因而不可能处处 $H=0$。对非零常数，翻转法向可改符号，缩放可调大小。
+
+\subsection*{星形、拓扑球面与嵌入}
+第五回已见过几种常中曲率球面定理。除了星形或凸性，还有两条不同的路线。Hopf 限定定义域为拓扑球面，允许浸入。Alexandrov 不预设曲面的拓扑类型，却要求全局嵌入。两种假设分别怎样帮助证明？
+\begin{itemize}
+ \item \textbf{星形与凸性。}若从某个内点出发，每条射线都恰好交边界一次，就称边界关于该点星形。凸体有这个性质，带有浅凹陷的形状也可能有。Jellett（1853）的星形情形和 Liebmann（1900）的凸曲面情形都得到常中曲率闭曲面为圆球的结论；有了前面的 Hilbert 引理后，正曲率常中曲率情形几乎成了直接推论。
+ \item \textbf{Hopf 定理。}若定义域是拓扑球面，即使只要求光滑浸入，常中曲率也迫使像为圆球。证明引入复结构，把第二基本形式的无迹部分写成复的二次微分，称为 \textbf{Hopf 二次微分}。Codazzi 方程和 $H$ 恒定给出全纯性，而亏格零的紧 Riemann 曲面上全纯二次微分只能为零，于是处处都是脐点。放宽到任意拓扑类型的浸入就有第五回的 Wente 环面反例。
+ \item \textbf{Alexandrov 定理。}若曲面光滑、紧致、连通、无边界并嵌入 $\R^3$，则无需预先知道它的拓扑类型。常中曲率仍然迫使它是圆球。这里能用嵌入保证曲面围成一个区域，进而比较反射后的一片是否仍在里面。
+\end{itemize}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\small]
+\begin{scope}[x=1.58cm,y=1.16cm]
+ \filldraw[fill=accentblue!6,draw=accentblue,thick] (0,0) ellipse (1.24 and 1);
+ \draw[readbar,densely dashed,thick] (.92,-.67)--(.92,.67);
+ \foreach \y in {-.67,.67} {
+  \draw[->] (0,0)--(.92,\y);
+  \fill (.92,\y) circle (1.5pt);}
+ \fill (0,0) circle (1.4pt) node[left] {$o$};
+ \node at (0,-1.67) {凸，弦在闭区域内};
+\end{scope}
+\begin{scope}[xshift=6.9cm,x=1.52cm,y=1.12cm]
+ \filldraw[fill=accentblue!6,draw=accentblue,thick]
+  plot[domain=0:360,samples=181,smooth,variable=\t]
+  ({(1-.33*cos(3*\t))*cos(\t)},{(1-.33*cos(3*\t))*sin(\t)})--cycle;
+ \pgfmathsetmacro{\rx}{(1-.33*cos(126))*cos(42)}
+ \pgfmathsetmacro{\ry}{(1-.33*cos(126))*sin(42)}
+ \draw[readbar,densely dashed,thick] (\rx,-\ry)--(\rx,\ry);
+ \foreach \j in {-1,1}{
+  \draw[->] (0,0)--(\rx,{\j*\ry});
+  \fill (\rx,{\j*\ry}) circle (1.5pt);}
+ \fill (0,0) circle (1.4pt) node[left] {$o$};
+ \node at (0,-1.73) {星形，弦可以穿出区域};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+两幅图都是平面截面。右图的边界在每个方向上只有一个半径，从 $o$ 出发的线段仍在闭区域内。两个边界点之间的虚线却有一段落在外面。星形只管从指定中心出发的线段，凸性则要检查任意两点。
+
+\begin{supplement}[星形情形的一种积分证明]
+记 $u=\langle r-o,n\rangle$，$o$ 为星形中心，$n$ 为外法向。射线上从内向外走，故 $u\ge0$。先设 $u>0$。闭曲面放大 $1+t$ 倍时，面积导数为 $2A$，速度的法向分量是 $u$。切向分量只产生散度，积分为零，于是
+\[
+ \int_\Sigma Hu\,dA=2A.
+\]
+再对沿外法向平移小距离 $s$ 的曲面用同一公式。其支撑函数为 $u+s$，面积因子为 $(1+sk_1)(1+sk_2)$，主曲率变成 $k_i/(1+sk_i)$，因为法向不变而相应长度多乘了 $1+sk_i$。所以
+\[
+ \int_\Sigma(H+2sK)(u+s)\,dA
+   =2\int_\Sigma(1+sH+s^2K)\,dA .
+\]
+比较一次项得 $2\int_\Sigma Ku\,dA=\int_\Sigma H\,dA$。若 $H$ 为常数，两式给出
+\[
+ \int_\Sigma(k_1-k_2)^2u\,dA
+ =H\int_\Sigma Hu\,dA-4\int_\Sigma Ku\,dA=0.
+\]
+故两根处处相等。即使只知 $u\ge0$，$u$ 也不能在一块开片上恒为零，否则 $r-o$ 在这片上处处相切，它的短积分曲线 $o+e^t(r-o)$ 就在同一条射线上给出多个交点。由连续性，结论仍成立。
+\end{supplement}
+
+\subsection*{移动一张平面为什么能找出对称性？}
+选定方向，令垂直于它的平面从远处移向曲面。把已经扫过的帽状部分向另一侧反射，起初反射片落在区域内。逐渐加深，考察仍能保持这一包含关系的临界位置。下面是沿一个方向的截面示意。
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\small]
+ \foreach \x/\h/\name in {0/.72/移入,6.8/0/对称位置}{
+ \begin{scope}[xshift=\x cm]
+ \draw[thick] (0,0) ellipse (1.72 and 1.47);
+ \draw[thin,gray] (-2.22,\h)--(2.22,\h) node[right] {$P$};
+ \begin{scope}
+ \clip (-2,\h) rectangle (2,1.6);
+ \draw[accentblue,very thick] (0,0) ellipse (1.72 and 1.47);
+ \end{scope}
+ \begin{scope}
+ \clip (-2,-1.6) rectangle (2,\h);
+ \draw[accentblue,thick,dashed] (0,{2*\h}) ellipse (1.72 and 1.47);
+ \end{scope}
+ \draw[->] (0,1.31)--(0,{2*\h-1.31});
+ \node[below] at (0,-1.61) {\name};
+ \end{scope}}
+\end{tikzpicture}
+\end{center}
+实蓝线是切下的帽，虚蓝线是它关于 $P$ 的像。左图虚线仍在内部。到右图，原来的一侧和反射片贴合。
+
+为什么有希望从一点的接触推出整片重合？若先在平面外的内点相切，取共同切平面作底，把两片写成图 $v,w$，选相同朝向的法向。两图满足同一常中曲率方程，且在接触前始终有一侧关系。若取向上的法向，第六回的公式给出
+\[
+ \divg\!\left(\frac{\nabla v}{\sqrt{1+|\nabla v|^2}}\right)
+ =
+ \divg\!\left(\frac{\nabla w}{\sqrt{1+|\nabla w|^2}}\right).
+\]
+两式相减，沿两梯度之间的线段对 $F(\xi)=\xi/\sqrt{1+|\xi|^2}$ 积分，就得
+\[
+ \divg(B\nabla(v-w))=0,\qquad
+ B=\int_0^1 DF\bigl(\nabla w+t(\nabla v-\nabla w)\bigr)\,dt.
+\]
+矩阵 $DF$ 在 $\xi=0$ 时为单位阵，在 $\xi\ne0$ 时沿 $\xi$ 和垂直于 $\xi$ 的特征值分别是 $(1+|\xi|^2)^{-3/2}$ 与 $(1+|\xi|^2)^{-1/2}$。缩小图面后梯度有界，方程一致椭圆。令 $v-w\ge0$，在内点取零，强极值原理迫使它在邻域内恒为零。接触点是差函数取极小值的内点，这正是反射片留在同一侧的用途。不能直接从两片在一点相切就诉诸唯一延拓。
+
+\begin{supplement}[仅有相切还差什么？]
+取两根半径都是 $R$、轴线互相垂直的圆柱。在最高点附近，上半部的图分别为
+\[
+ v(x,y)=\sqrt{R^2-x^2},\qquad w(x,y)=\sqrt{R^2-y^2}.
+\]
+两片取向上的法向，中曲率都是 $1/R$。在 $(0,0,R)$ 处它们相切，但沿 $x$ 轴有 $v<w$，沿 $y$ 轴有 $v>w$（均避开原点）。差函数在这里变号，强极值原理便给不出重合的结论。
+\end{supplement}
+
+完整证明还要处理曲面在移动平面上与它正交的边界接触，那里用 Hopf 边界点引理。再把局部重合沿接触片延续，才能得到整个曲面的对称性。这里给出的是反射法的思路。这种先移动、再比较两解之差的办法，也可用来研究椭圆方程解的对称性。
+
+对每个方向找到对称平面后，每个平面必经过所围区域的重心，因为反射保持该区域和它的重心。所有过重心的平面反射生成绕它的旋转，任一点的旋转轨道便是一整张球面。这样的轨道在曲面中既开又闭，连通性给出唯一的球面。
+
+\begin{furtherreading}
+do Carmo，\emph{Differential Geometry of Curves and Surfaces}（第 2 版，2016），§5-2 第 328 页注 2 比较常中曲率球面定理。第 329 页习题 4 起，在等温坐标里组合第二基本形式的分量，给出用全纯二次微分证明 Hopf 定理的途径。
+\end{furtherreading}
+
+回到开头的问题。小片的长度与角度可以和球面相同，两个主曲率却不同。完整球面若处处保长，Gauss 曲率不变，紧性使两主曲率在同一点达到相反方向的极值，Liebmann 定理便排除了椭球式的变形。固定体积求最小面积则由变分固定两根的和。两条路都能认出球面，前一条靠正曲率处的极值，后一条还可借嵌入给出的一侧性找到全部对称面。
+
+\subsection*{从空间中的一条闭曲线能张出怎样的圆盘？}
+\begin{classroomqa}[把一条简单闭曲线上的点连向同一个点，得到的一定是圆盘吗？]
+设简单闭曲线 $C$ 在单位三维球面 $S^3\subset\R^4$ 上，且与圆周同胚。先向四维球的球心连线，再把顶点移到球面上一个不在 $C$ 的点。若改用去掉一点的球面到 $\R^3$ 的同胚，先把曲线送入三维空间，再作锥，答案还一样吗？
+\end{classroomqa}
+\begin{supplement}[作锥、嵌入与光滑性]
+\textbf{在四维空间中连直线段。}取同胚 $\gamma\colon S^1\to C$，记锥顶为 $q$。在闭单位圆盘上定义
+\[
+ F(sv)=(1-s)q+s\gamma(v),\qquad 0\le s\le1,\quad v\in S^1 .
+\]
+在圆心 $s=0$，各个方向给出同一个 $q$，且 $|F(sv)-q|\le 2s$，所以映射连续。若 $q=0$，每条射线与球面只交一次。若 $q\in S^3\setminus C$，从 $q$ 发出的射线除起点外至多再与球面交一次，因为将直线代进球面方程得到一元二次方程。两种情形下，锥面上异于 $q$ 的点都唯一确定射线、端点和比例 $s$。这给出从紧圆盘到其像的连续双射，像在欧氏空间中，故为同胚。这里的线段大部分在四维球内，并未要求它们沿 $S^3$ 走。
+
+\textbf{圆盘的锥顶未必光滑。}以球心为顶点时，每条母线的方向都是 $\gamma(v)$。若锥顶有二维切平面，它就要容纳全部这些方向。除非曲线在某个过球心的二维平面内，否则这不可能。得到拓扑圆盘并没有解决光滑圆盘的存在问题。
+
+\end{supplement}\Needspace{24\baselineskip}\begin{supplement}[先去一点再作锥]去掉 $C$ 外一点后，球面与 $\R^3$ 同胚，但同胚不保证把直线段送到直线段。在 $\R^3$ 中可取
+\[
+ \gamma(\theta)=(2+\cos\theta)(\sin\theta,\sin 2\theta,1),\qquad
+ q=0,\qquad 0\le\theta<2\pi .
+\]
+第三个坐标确定 $\cos\theta$，第一个坐标除以第三个确定 $\sin\theta$，所以曲线简单闭合。可是 $\theta=0,\pi$ 给出的两点都在正 $z$ 轴上。每个高度 $0<z<1$ 的水平截面都是
+$(x,y)=z(\sin\theta,\sin2\theta)$，呈横交的“8”字。两片锥面沿同一条线穿过彼此。
+
+\begin{center}
+\begin{tikzpicture}[font=\small,>=Stealth]
+ \begin{scope}[x=1.4cm,y=1cm]
+ \draw[thick,accentblue] (0,1.92) ellipse (1 and .31);
+ \foreach \a in {0,45,90,135,180,225,270,315}{
+   \draw[readbar,thin] (0,0)--({cos(\a)},{1.92+.31*sin(\a)});}
+ \draw[accentblue,thick] (-.60,1.15) arc(180:360:.60 and .186);
+ \draw[accentblue,dashed] (.60,1.15) arc(0:180:.60 and .186);
+ \fill (0,0) circle (1.4pt) node[left] {$q$};
+ \node at (0,-.41) {不同母线只在顶点相遇};
+ \end{scope}
+ \begin{scope}[xshift=6.55cm,x=1.68cm,y=.91cm]
+ \draw[accentblue,thick,domain=0:360,samples=201,smooth,variable=\t]
+    plot ({sin(\t)},{1.25+sin(2*\t)});
+ \fill (0,1.25) circle (1.7pt);
+ \fill (-.62,1.25) circle (1.3pt) node[above] {$P$};
+ \fill (.62,1.25) circle (1.3pt) node[above] {$Q$};
+ \node at (0,-.45) {水平截面放大 $1/z$ 倍};
+ \end{scope}
+\end{tikzpicture}
+\end{center}
+
+怎样确认相交后的集合也不再是圆盘？删去锥顶后，可将每一点送到 $(x/z,y/z)$。在锥顶任意小的邻域里，取一个足够低的“8”字，分别绕两瓣各走一圈。投影后相对于两瓣内部的 $P,Q$，这两条闭路的绕数对分别可取 $(1,0)$ 和 $(0,1)$。绕数在连续变形中不变，拼接时相加。若这个集合真与圆盘同胚，可在圆盘里选取锥顶的对应点及它的小邻域，再映回锥面。若对应点在边界上，在局部坐标中取以它为直径中点的小半圆盘，删去它以后闭路都能收缩。若是内点，取以它为中心的小圆盘，删去它以后闭路都能沿径向压到同一个小圆上，绕数对只能是某个固定数对的整数倍。矛盾。可见在三维空间任选顶点，答案未必是圆盘。
+\end{supplement}
+\fi
+\ifreviewonly\else\clearpage\fi
+\BookReview{
+\ReviewSection{有序主曲率与球面刚性}
+单位球面的小片可以保长地弯成不同形状。完整的光滑闭连通曲面 $\Sigma\subset\R^3$ 若 $K=c>0$ 为常数，Liebmann 定理断言它就是半径 $1/\sqrt c$ 的圆球面。闭指紧致无边界。
+
+取法向使 $dn$ 的两根为正，按 $k_1\ge k_2$ 排列。两根同号使此选法唯一，局部选择在交集上一致。正交标架下 $h_{ij}=\langle dn(e_i),e_j\rangle$，两根为
+\[
+ \tfrac12\left(h_{11}+h_{22}\pm\sqrt{(h_{11}-h_{22})^2+4h_{12}^2}\right).
+\]
+故全局连续，在非脐点附近光滑。也可由 $\lambda_{\max}(A)=\max_{|v|=1}\langle Av,v\rangle$ 看出实对称矩阵的最大特征值改变量不超过扰动的算子范数，最小特征值同理。\textbf{Hilbert 引理}说，若内点 $x_0$ 有 $K(x_0)>0$，且大根在此局部极大、小根在此局部极小，则两根在此相等。这里无需 $K$ 恒定。两根在局部极值条件成立的邻域里逐点按大小排列，故两极值相等还能推出该邻域全脐。圆柱面两根 $1/r,0$ 恒定，说明正性不能省。
+
+由紧性，$k_1$ 有最大点 $x_0$。因 $k_2=c/k_1$，小根在同一点最小，引理使下列两端相等，
+\[
+ k_1(x_0)\ge k_1(x)\ge k_2(x)\ge k_2(x_0).
+\]
+故两根恒为 $\sqrt c$，$d(r-n/\sqrt c)=0$。连通性给出固定球心。像在球面中因紧致而闭，又因包含映射的微分可逆而开，故占满整球。
+
+\ReviewSection{Hilbert 引理的证明}
+反设 $\delta=k_1-k_2$ 在 $x_0$ 为正，则在小邻域仍为正。用 $(dn-k_2\Id)/\delta$ 投影得到光滑的第一主方向，单位化为 $e_1$，令 $e_2=n\times e_1$。对偶标架记为 $\omega^1,\omega^2$。令 $\omega=\omega_1{}^2=p\omega^1+q\omega^2$，下标 $j$ 表示沿 $e_j$ 求导。由 $d\omega^1=p\,dA,\ d\omega^2=q\,dA$ 及 $dA=\omega^1\wedge\omega^2$，
+\[
+ -K\,dA=d\omega=(-p_2+p^2+q_1+q^2)\,dA.
+\]
+因 $b=-h$，有 $\omega_i{}^3=-k_i\omega^i$（不求和）。代入 $d\omega_1{}^3=\omega\wedge\omega_2{}^3$ 与 $d\omega_2{}^3=-\omega\wedge\omega_1{}^3$，比较 $dA$ 系数得
+\[
+ e_2(k_1)=\delta p,\qquad e_1(k_2)=\delta q .
+\]
+在 $x_0$，$dk_1=dk_2=0$，故 $p=q=0$。不能先代入点值再求导。
+\newpage
+\ReviewSection{怎样由两个极值控制曲率的符号？}
+$\operatorname{Hess} f=Ddf$ 是对称二阶协变张量，区别于 $d(df)=0$。若 $f_j=e_jf$，有
+\[
+ \operatorname{Hess} f(e_k,e_j)=e_k(f_j)-\sum_i f_i\omega_j{}^i(e_k).
+\]
+沿初速度为 $V$ 的测地线取二阶导数就得到 $\operatorname{Hess} f(V,V)$，故极大点半负定，极小点半正定。临界点处上式的修正项为零。对邻域内的 Codazzi 等式再求导，在 $x_0$ 利用 $p=q=0$，
+\[
+ \begin{aligned}
+ 0&\ge\operatorname{Hess}k_1(e_2,e_2)=e_2(\delta p)=\delta p_2,\\
+ 0&\le\operatorname{Hess}k_2(e_1,e_1)=e_1(\delta q)=\delta q_1 .
+ \end{aligned}
+\]
+由 $\delta>0$ 得 $p_2\le0\le q_1$，与 $K=p_2-q_1-p^2-q^2>0$ 矛盾。反设不成立，故 $x_0$ 是脐点。若闭连通曲面满足 $K>0$ 且 $H=k_1+k_2$ 恒定，也可由 $k_2=H-k_1$ 在同一点实现相反极值，进而夹出全脐性。
+
+\ReviewSection{等周变分与常中曲率球面}
+设有界光滑区域的边界 $\Sigma$ 取外法向 $n$，沿 $fn$ 变分，有
+\[
+ V'(0)=\int_\Sigma f\,dA,\qquad A'(0)=\int_\Sigma Hf\,dA,\qquad H=\tr(dn).
+\]
+体积公式来自面元扫过的薄层。若固定体积时面积驻定，另加统一法向位移 $s$，用 $V_s=A>0$ 解出严格保体积的 $s(t)$。由 $A_t-A_s V_t/V_s=0$ 得
+\[
+ \int_\Sigma(H+\lambda)f\,dA=0,\qquad
+ \lambda=-A_s/V_s=-\frac1A\int_\Sigma H\,dA .
+\]
+现在 $f$ 任取，令 $f=H+\lambda$ 得 $H$ 为常数。驻值条件本身没有证明极小者存在。
+
+光滑闭连通的常中曲率曲面若嵌入 $\R^3$，Alexandrov 定理便断言它是圆球，无须预设拓扑类型。沿任意方向移动平面，反射扫过的帽。首次接触时同向的两图满足同一椭圆方程，且一片始终在另一片的一侧。内点用强极值原理，边界接触另需 Hopf 引理。同半径而轴线垂直的两个圆柱能在最高点相切又互相穿过，所以一侧性不可省。由此所得的对称平面全过重心，各向对称迫使曲面为圆球。Hopf 定理允许浸入，但限定定义域为拓扑球面。此时像仍为圆球，因为无迹部分给出全纯二次微分，在球面上只能为零。任意拓扑类型的浸入则有 Wente 环面反例。
+}

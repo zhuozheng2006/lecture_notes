@@ -188,7 +188,7 @@
 \[
   \|u\|_{L^2(\Omega)} \le C_\Omega \|\nabla u\|_{L^2(\Omega)}.
 \]
-（即在有界域的零边值空间 $H_0^1(\Omega)$ 上，梯度范数 $\|\nabla u\|_2$ 已经等价于完整的 $H^1$ 范数，是检验 Dirichlet 能量强制性的基石。）
+（即在有界域的零边值空间 $H_0^1(\Omega)$ 上，梯度范数 $\|\nabla u\|_2$ 已经等价于完整的 $H^1$ 范数，也是检验 Dirichlet 能量强制性的基本工具。）
 
 \medskip\noindent\textbf{证}\quad 若不等式不成立，便能找到一列函数，其大小保持不变而梯度越来越小。具体地，对每个 $j\in\Z_+$ 选取 $u_j\in H_0^1(\Omega)$ 满足 $\|u_j\|_2>j\|\nabla u_j\|_2$，再除以自身的 $L^2$ 范数，可设
 \[
@@ -229,7 +229,7 @@ G.\ B.\ Folland，\textit{Real Analysis: Modern Techniques and Their Application
 
 \subsection{沿法向频率积分与迹估计}
 
-相应地，把频率变量也拆作切向与法向分量 $\xi=(\xi',\xi_n)\in\R^{n-1}\times\R$。先对光滑速降函数 $f\in\Schw(\R^n)$ 记 $g(x'):=f(x',0)\in\Schw(\R^{n-1})$。把 $x_n=0$ 代入 $n$ 维傅里叶逆变换，法向振荡因子 $e^{ix_n\xi_n}$ 顿时化为 $1$，这预示着在频率空间中，\textbf{物理空间的“固定 $x_n=0$ 取切片”对应于频域的“沿整条法向直线 $\xi_n\in\R$ 累加”}：按全书的对称归一化，精确恒等式应当是
+相应地，把频率变量也拆作切向与法向分量 $\xi=(\xi',\xi_n)\in\R^{n-1}\times\R$。先对光滑速降函数 $f\in\Schw(\R^n)$ 记 $g(x'):=f(x',0)\in\Schw(\R^{n-1})$。把 $x_n=0$ 代入 $n$ 维傅里叶逆变换，法向振荡因子 $e^{ix_n\xi_n}$ 立刻变成 $1$。这说明在频率空间中，\textbf{物理空间的“固定 $x_n=0$ 取切片”对应于频域的“沿整条法向直线 $\xi_n\in\R$ 累加”}：按全书的对称归一化，精确恒等式应当是
 \begin{equation}\label{eq:trace-fourier}
   \widehat{g}(\xi') = \frac{1}{\sqrt{2\pi}}\int_{\R}\widehat{f}(\xi',\xi_n)\,d\xi_n.
 \end{equation}
@@ -265,6 +265,8 @@ G.\ B.\ Folland，\textit{Real Analysis: Modern Techniques and Their Application
 点质量将切向频率限制在 $\eta'=\xi'$，只留下法向频率 $\eta_n$ 待积，同时给出系数 $(2\pi)^{-1/2}$。这有助于记忆公式，但若按普通积分计算，由于 $|e^{ix'\cdot(\eta'-\xi')}|=1$，不能直接使用 Fubini 定理。下面引入测试函数，使换序所需的绝对可积性明确可见。
 
 \begin{proof}[定理 \ref{thm:trace} 的证明]
+\textbf{思路：}先借测试函数与傅里叶配对恒等式严格证明频域切片公式，避开直接换序缺乏绝对可积性的问题；再对切片积分施用加权 Cauchy--Schwarz 不等式，算出精确法向积分常数，最后借 $\Schw(\R^n)$ 稠密性把迹算子唯一延拓到整个 $H^s(\R^n)$。
+
 \textbf{第一步：严格验证频域切片公式 \eqref{eq:trace-fourier}。}对任意测试函数 $\varphi\in C_c^\infty(\R^{n-1})$，利用不带共轭的傅里叶配对恒等式（把变换从 $g$ 移到 $\varphi$ 上），再将 $f(x',0)$ 展开为 $n$ 维逆变换：
 \begin{align*}
   \int_{\R^{n-1}}\widehat{g}(\xi')\varphi(\xi')\,d\xi'
@@ -275,7 +277,7 @@ G.\ B.\ Folland，\textit{Real Analysis: Modern Techniques and Their Application
 \end{align*}
 这一次，因为 $\widehat{f}\in\Schw(\R^n)\subset L^1(\R^n)$ 且 $\widehat{\varphi}\in\Schw(\R^{n-1})\subset L^1(\R^{n-1})$，二重积分绝对收敛，Fubini 换序毫无障碍；而内层括号里的 $(n-1)$ 维逆变换恰等于 $(2\pi)^{(n-1)/2}\varphi(\eta')$，与 $(2\pi)^{-n/2}$ 相乘正好留下 $(2\pi)^{-1/2}$。式 \eqref{eq:trace-fourier} 的两端均是关于 $\xi'$ 的连续函数，又与一切测试函数 $\varphi\in C_c^\infty(\R^{n-1})$ 配对相等，故处处相等。（也可直接把 $f(x',0)=(2\pi)^{-(n-1)/2}\int_{\R^{n-1}}[(2\pi)^{-1/2}\int_{\R}\widehat{f}(\xi',\xi_n)\,d\xi_n]e^{ix'\cdot\xi'}\,d\xi'$ 看作 $(n-1)$ 维逆变换，由逆变换唯一性同样得到 \eqref{eq:trace-fourier}。）
 
-\textbf{第二步：加权 Cauchy--Schwarz 与伸缩揭示半阶损失。}固定切向频率 $\xi'\in\R^{n-1}$，记 $A:=\langle\xi'\rangle=(1+|\xi'|^2)^{1/2}$，于是全空间频率权满足 $\langle\xi',\xi_n\rangle=(A^2+\xi_n^2)^{1/2}$。为了把被积式改造成 $H^s(\R^n)$ 范数，在式 \eqref{eq:trace-fourier} 的积分中人为乘上 $\langle\xi',\xi_n\rangle^s$ 再乘回其倒数，应用 Cauchy--Schwarz 不等式得
+\textbf{第二步：用加权 Cauchy--Schwarz 与伸缩算出半阶损失。}固定切向频率 $\xi'\in\R^{n-1}$，记 $A:=\langle\xi'\rangle=(1+|\xi'|^2)^{1/2}$，于是全空间频率权满足 $\langle\xi',\xi_n\rangle=(A^2+\xi_n^2)^{1/2}$。为了把被积式改造成 $H^s(\R^n)$ 范数，在式 \eqref{eq:trace-fourier} 的积分中人为乘上 $\langle\xi',\xi_n\rangle^s$ 再乘回其倒数，应用 Cauchy--Schwarz 不等式得
 \[
   |\widehat{g}(\xi')|^2
   \le \frac{1}{2\pi}
@@ -334,6 +336,8 @@ G.\ B.\ Folland，\textit{Real Analysis: Modern Techniques and Their Application
 \end{courseboard}
 
 \begin{proof}
+\textbf{思路：}直接按前一步 Cauchy--Schwarz 取等条件在频域显式写出右逆 $Ev$ 的傅里叶变换，先验证它属于 $H^s$ 且满足 $\tau(Ev)=v$ 与精确范数等式，再利用差函数落在迹核中与 $Ev$ 的 $H^s$ 正交性，说明它是所有延拓中范数最小的一个。
+
 对任给 $v\in H^{s-1/2}(\R^{n-1})$，仍记 $A=\langle\xi'\rangle$，在频域中直接定义 $u:=Ev$ 为
 \begin{equation}\label{eq:trace-right-inv}
   \widehat{u}(\xi',\xi_n)

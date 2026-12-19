@@ -1,0 +1,397 @@
+\chapter{沿法线积分求边界迹\quad 借磨光逼近证紧嵌入}
+\ifreviewonly\else
+
+\begin{coursemotivation}
+在一块薄板上画一条直线。把线上的温度全部改成零，温度函数的面积分和弱导数都不变，因为这条线的面积为零。既然如此，知道温度和它的一阶弱导数，怎么还能确定这条线上的温度？
+
+先让温度函数光滑，沿着垂直于直线的方向走到线上。若每条线段上的温度变化都能用导数积分表示，把这些积分并在一起，就能用整块板上的数据估计线上的温度。
+\end{coursemotivation}
+
+\section{沿法向积分取超平面迹}
+写 $x=(x',x_n)\in\R^{n-1}\times\R$，设 $n\ge2$。对 $f\in C_c^\infty(\R^n)$，定义
+\[
+ (Tf)(x')=f(x',0).
+\]
+固定任意一个坐标为零都一样，只需交换坐标次序。第十回借助傅里叶变换，从 $H^s$ 得到了 $H^{s-1/2}$ 的迹。现在把 $L^2$ 换成 $L^p$，若只要求边界函数也有 $p$ 次可积性，能否直接用微积分基本定理？
+
+\begin{courseboard}
+\begin{theorem}[一阶 Sobolev 函数的超平面迹]\label{thm:ptrace}
+设 $1\le p<\infty$。上述限制算子唯一地延拓为有界线性算子
+\[
+ T:W^{1,p}(\R^n)\longrightarrow L^p(\R^{n-1}).
+\]
+当 $1<p<\infty$ 时，有乘积估计
+\[
+ \|Tf\|_{L^p(\R^{n-1})}^p
+ \le p\,\|f\|_{L^p(\R^n)}^{p-1}\|\partial_n f\|_{L^p(\R^n)}.
+\]
+当 $p=1$ 时，$\|Tf\|_{L^1(\R^{n-1})}\le\|\partial_n f\|_{L^1(\R^n)}$。
+\end{theorem}
+\end{courseboard}
+
+\subsection{直接估计法向积分会多出什么}
+先取紧支光滑函数。固定 $x'$，在负半轴上积分，起点处的值为零，故
+\[
+ f(x',0)=\int_{-\infty}^0\partial_n f(x',s)\,ds.
+\]
+取绝对值，再对所有 $x'$ 积分，立刻就得到 $p=1$ 的估计。若 $p>1$，想对右端用 Hölder，配给导数的另一个因子是 $1$，它在负半轴上的 $L^{p'}$ 范数无穷大。这里 $1/p+1/p'=1$。
+
+紧支撑能否解决这个问题？若支撑落在 $\{|x_n|\le R\}$，确实可以只从 $-R$ 积到 $0$。但是这样得到
+\[
+ |f(x',0)|^p\le R^{p-1}\int_{-R}^0|\partial_n f(x',s)|^p\,ds .
+\]
+若换一列紧支光滑函数来逼近同一个 $W^{1,p}$ 函数，所需的 $R$ 可能越来越大。我们需要一个与支撑大小无关的估计。
+\begin{supplement}[为何单靠法向导数还不够]
+取非零 $\psi\in C_c^\infty(\R^{n-1})$，$\eta\in C_c^\infty(\R)$ 且 $\eta(0)=1$。令 $f_R(x',s)=\psi(x')\eta(s/R)$。每个 $Tf_R$ 都等于 $\psi$，但
+\[
+ \|\partial_n f_R\|_p=R^{1/p-1}\|\psi\|_p\|\eta'\|_p
+ \longrightarrow0\qquad(p>1).
+\]
+把同一个高度差分摊到越来越长的一段上，可以让斜率的 $p$ 次积分任意小。这时 $\|f_R\|_p$ 按 $R^{1/p}$ 增长，正好提示我们保留函数本身。
+\end{supplement}
+
+\subsection{对目标中的幂次用微积分基本定理}
+最后要积的是 $|f(x',0)|^p$，可以直接沿法向把它积出来。对实值函数和 $p>1$，$z\mapsto |z|^p$ 在零点的导数也是零，故
+\[
+ \begin{aligned}
+ |f(x',0)|^p
+ &=p\int_{-\infty}^0
+   |f(x',s)|^{p-1}\operatorname{sgn}(f(x',s))\,\partial_n f(x',s)\,ds\\
+ &\le p\int_{-\infty}^0 |f(x',s)|^{p-1}|\partial_n f(x',s)|\,ds .
+ \end{aligned}
+\]
+对复值函数，在 $f\ne0$ 处有 $\partial_n(|f|^p)=p|f|^{p-2}\Re(\overline f\,\partial_n f)$（零点处导数为零），其绝对值仍不超过 $p|f|^{p-1}|\partial_n f|$，故同一估计照常成立。
+现在与导数配对的因子变成了 $|f|^{p-1}$。把 $x'$ 也积掉，放大到全空间，再用 Hölder：
+\[
+ \|Tf\|_{L^p(\R^{n-1})}^p
+ \le p\int_{\R^n}|f|^{p-1}|\partial_n f|\,dx
+ \le p\bigl\||f|^{p-1}\bigr\|_{p'}\|\partial_n f\|_p .
+\]
+因为 $(p-1)p'=p$，右端恰为 $p\|f\|_p^{p-1}\|\partial_n f\|_p$。开 $p$ 次方得 $\|Tf\|_p\le p^{1/p}\|f\|_{W^{1,p}}$。
+
+若 $f_j\to f$ 于 $W^{1,p}$，其中 $f_j\in C_c^\infty$，对 $f_j-f_k$ 使用估计，便知 $Tf_j$ 在边界的 $L^p$ 中为 Cauchy 列。用其极限定义 $Tf$。将两组逼近列交错排列，所得仍是一组逼近列，故定义唯一。由极限的线性及范数的连续性，线性和乘积估计都保留下来，定理得证。
+
+\textbf{回到板上的直线。} 只修改一个代表在线上的值，光滑逼近所依据的 $W^{1,p}$ 元素未变，因而迹也未变。若原函数连续，则取在给定紧集邻域内恒为一的截断，再用半径趋于零的卷积核磨光。截断半径可趋于无穷，磨光半径可逐次选小，使所得函数也在 $W^{1,p}$ 中逼近原函数。它们在每个固定紧集上一致逼近，故迹与连续代表的限制几乎处处相同。
+
+\begin{supplement}[这里为何看不到半阶损失]
+若 $p=2$，第十回给的是 $H^1(\R^n)\to H^{1/2}(\R^{n-1})$，还控制了沿超平面方向的变化。本节只估计 $L^2$ 大小，两者相容。更一般地，取正整数 $k$ 和 $1<p<\infty$。若只用体内 $k$ 阶导数控制边界的齐次 $\sigma$ 阶半范数，伸缩 $f(\lambda x)$ 后必须配平两边的幂次：
+\[
+ k-\frac np=\sigma-\frac{n-1}p,\qquad \sigma=k-\frac1p .
+\]
+这就是迹损失 $1/p$ 阶的来源。取 $k=1$ 得 $1-1/p$，取 $p=2$ 则与 $H^s\to H^{s-1/2}$（$s>1/2$）相符。一般的分数阶迹定理还需定义相应的边界空间，不能只靠伸缩证明。
+\end{supplement}
+
+\section{共同紧支撑下的 Rellich 定理}
+一阶导数控制了低一维的限制。在原来的空间中，若一列函数和它们的一阶导数都有共同的 $L^p$ 上界，可以选出怎样的收敛子列？第十二回在有界域上简述了磨光法。下面从全空间出发，特别弄清为什么在临界指数前必须停下来。
+
+\begin{courseboard}
+\begin{theorem}[共同紧支撑下的次临界紧性]\label{thm:rellich19}
+设 $1\le p<n$，$1/p^*=1/p-1/n$。若
+\[
+ \sup_j\|f_j\|_{W^{1,p}(\R^n)}\le M,\qquad
+ \supp f_j\subset K\quad\text{对所有 }j,
+\]
+其中 $K\subset\R^n$ 为固定紧集，则存在同一条子列，对每个 $1\le q<p^*$ 都在 $L^q(\R^n)$ 中强收敛。
+\end{theorem}
+\end{courseboard}
+
+这里的支撑用本质支撑，即删去一切函数几乎处处为零的开集。若只有各项分别紧支撑，把同一个光滑隆起平移到一列互不相交的球中，任意两项的 $L^q$ 距离就恒为 $2^{1/q}\|f_1\|_q>0$。共同的 $K$ 排除了这种现象。取包含 $K$ 的固定大球 $B$，由一阶嵌入和 Hölder，
+\[
+ \|f_j\|_q\le |B|^{1/q-1/p^*}\|f_j\|_{p^*}\le C_{B,n,p,q}M
+ \qquad(1\le q\le p^*).
+\]
+要从有界走到收敛，第十回在频率球上用了 Arzelà--Ascoli 定理。在这里，原函数甚至未必连续。先把每一项按相同尺度磨光，看看变得连续后付出了多少误差。
+
+\subsection{先固定尺度，用等度连续性取子列}
+取非负 $\rho\in C_c^\infty(B_1(0))$，$\int \rho=1$。令
+\[
+ \rho_\varepsilon(x)=\varepsilon^{-n}\rho(x/\varepsilon),\qquad
+ f_{j,\varepsilon}=\rho_\varepsilon*f_j,\qquad 0<\varepsilon\le1 .
+\]
+磨光后的支撑只会扩到 $K_\varepsilon=\{x:\dist(x,K)\le\varepsilon\}$。事实上，若 $x$ 与 $K$ 的距离大于 $\varepsilon$，则卷积积分中所有取到的 $f_j$ 几乎处处为零。
+
+\begin{center}
+\begin{tikzpicture}[scale=.93,>=Stealth,font=\small]
+ \filldraw[fill=accentblue!6,draw=accentblue,dashed] (0,0) circle (1.56);
+ \filldraw[fill=accentblue!18,draw=accentblue] (0,0) circle (.95);
+ \node at (-.25,0) {$K$};
+ \draw[<->] (-.95,0)--(-1.56,0) node[midway,above] {$\varepsilon$};
+ \node at (0,1.25) {$K_\varepsilon$};
+ \draw[thick,draw=suppbar] (1.29,-.18) circle (.61);
+ \fill (1.29,-.18) circle (1.6pt) node[below] {$x$};
+ \draw[thick,draw=suppbar] (3.1,.18) circle (.61);
+ \fill (3.1,.18) circle (1.6pt) node[below] {$y$};
+ \node[anchor=west,align=left] at (4.1,0) {$B_\varepsilon(x)$ 与 $K$ 相交，\\磨光后在 $x$ 处可能非零。\\[3pt]$B_\varepsilon(y)$ 与 $K$ 不交，\\磨光后在 $y$ 处必为零。};
+\end{tikzpicture}
+\end{center}
+
+将大球 $B$ 取得足够大，使 $K_1\subset B$。对每个 $x$，将 $\rho_\varepsilon(x-\cdot)$ 和 $f_j$ 用 Hölder 配对。若 $p>1$，换元 $y=\varepsilon z$ 得 $\|\rho_\varepsilon\|_{p'}^{p'}=\varepsilon^{n-np'}\|\rho\|_{p'}^{p'}$，取 $p'$ 次方根后指数为 $n/p'-n=-n/p$。把导数移到 $f_j$ 上，两次可用同一个核：
+\[
+ \begin{aligned}
+ \|f_{j,\varepsilon}\|_\infty
+ &\le \|\rho_\varepsilon\|_{p'}\|f_j\|_p
+ \le C_\rho M\varepsilon^{-n/p},\\
+ \|\nabla f_{j,\varepsilon}\|_\infty
+ &\le \|\rho_\varepsilon\|_{p'}\|\nabla f_j\|_p
+ \le C_\rho M\varepsilon^{-n/p}.
+ \end{aligned}
+\]
+当 $p=1$ 时取 $p'=\infty$，结论仍成立。若改对核求导，$\|\nabla\rho_\varepsilon\|_{p'}=\varepsilon^{-n/p-1}\|\nabla\rho\|_{p'}$，也能给出固定 $\varepsilon$ 下的统一 Lipschitz 常数。由一致有界和等度连续，可在 $\overline B$ 上抽出一致收敛子列。球外各项为零，故这条子列在每个有限 $L^q$ 中都收敛。
+
+\subsection{误差要对整列同时趋零}
+刚才的 Lipschitz 常数在 $\varepsilon\downarrow0$ 时会发散。所幸我们只需要在固定尺度上取子列，变尺度时要控制的是另一件事，即
+\[
+ \lim_{\varepsilon\downarrow0}\sup_j
+      \|f_{j,\varepsilon}-f_j\|_q=0.
+\]
+只知道对每个 $j$ 分别收敛还不够。若要达到同一个误差，越往后所需的半径越小，就无法先固定尺度再挑选子列。
+
+要估计从 $1$ 开始的一整段指数，先在 $L^1$ 中找一个小量就够了。因为有共同的紧支撑，$f_j$ 及其弱导数都在 $K$ 外几乎处处为零，用 Hölder 可得
+\[
+ \|\nabla f_j\|_1\le |B|^{1-1/p}\|\nabla f_j\|_p\le |B|^{1-1/p} M .
+\]
+弱导数的支撑结论可由定义看出，对任意支撑在 $K$ 外的测试函数作分部积分，右端恒为零。
+
+先对光滑紧支函数 $f$ 换元，利用 $\int\rho=1$ 并沿线段积分，
+\[
+ \begin{aligned}
+ (\rho_\varepsilon*f)(x)-f(x)
+ &=\int_{\R^n}\rho(z)\bigl(f(x-\varepsilon z)-f(x)\bigr)\,dz\\
+ &=-\varepsilon\int_{\R^n}\!\int_0^1
+       \rho(z)z\cdot\nabla f(x-\theta\varepsilon z)\,d\theta\,dz .
+ \end{aligned}
+\]
+取绝对值，对 $x$ 积分并换序。固定 $z,\theta$ 时，平移不改变梯度的全空间积分，故
+\[
+ \|\rho_\varepsilon*f-f\|_1
+ \le\varepsilon\int_{\R^n}|z|\rho(z)\,dz\,\|\nabla f\|_1
+ \le\varepsilon\|\nabla f\|_1.
+\]
+也可只在 $K_1$ 上积 $x$。因 $|z|\le1$ 且 $\varepsilon\le1$，平移后的点都在 $K_2$ 中，把积分域放大到 $K_2$ 即可。线段积分之所以可用，是因为此处对所有起点 $x$ 取体积分，与第十三回固定两个端点估计温差不同。
+
+用 $W^{1,1}$ 中的紧支光滑逼近和 $\|\rho_\varepsilon*g\|_1\le\|g\|_1$ 传到极限，便可令 $f=f_j$。记 $e_{j,\varepsilon}=f_{j,\varepsilon}-f_j$，则 $\|e_{j,\varepsilon}\|_1\le C_B\varepsilon M$。另一方面，利用一阶嵌入和卷积的 $L^p$ 估计，
+\[
+ \|e_{j,\varepsilon}\|_{p^*}
+ \le C_{n,p}\|\nabla e_{j,\varepsilon}\|_p\le 2C_{n,p}M .
+\]
+尽管这一界没有趋零，它和 $L^1$ 中的小量插值仍可得
+\[
+ \|e_{j,\varepsilon}\|_q
+ \le\|e_{j,\varepsilon}\|_1^\theta
+      \|e_{j,\varepsilon}\|_{p^*}^{1-\theta}
+ \le C M\varepsilon^\theta,\qquad
+ \frac1q=\theta+\frac{1-\theta}{p^*}.
+\]
+当 $1\le q<p^*$ 时 $\theta>0$。恰在 $q=p^*$ 时 $\theta$ 降为零，整个估计失去了小量。
+
+\begin{supplement}[直接在原指数上估计]
+若在上面的线段积分式中使用积分形式的 Minkowski 不等式，就能把 $L^p$ 范数直接移进 $z,\theta$ 的积分。由 $\|\nabla f(\cdot-\theta\varepsilon z)\|_p=\|\nabla f\|_p$，再作 $W^{1,p}$ 逼近，得到 $\|e_{j,\varepsilon}\|_p\le\varepsilon M$。这就是第十二回采用的办法。再对 $1\le q<p$ 用有限体积，对 $p<q<p^*$ 用 $L^p$ 与 $L^{p^*}$ 插值，后者给出更高的收敛幂次 $n(1/q-1/p^*)$（$p>1$）。
+\end{supplement}
+
+\subsection{对角线只取一次}
+按 $\varepsilon_m=1/m$ 依次取子列。第一步使半径为 $1$ 的磨光列一致收敛，第二步在已选子列中再取子列，使半径为 $1/2$ 的磨光列也一致收敛。一直做下去，把第 $m$ 条子列的第 $m$ 项取出来，得到 $(f_{j_m})$。固定 $r$ 后，对角线从第 $r$ 项起就在第 $r$ 条子列中，因此
+$(f_{j_m,\varepsilon_r})_{m\ge r}$ 一致收敛。
+
+任意固定 $q<p^*$ 且 $q\ge1$。比较对角线上两项，
+\[
+ \begin{aligned}
+ \|f_{j_m}-f_{j_\ell}\|_q
+ &\le 2\sup_j\|e_{j,\varepsilon_r}\|_q\\
+ &\quad+|B|^{1/q}\|f_{j_m,\varepsilon_r}-f_{j_\ell,\varepsilon_r}\|_\infty .
+ \end{aligned}
+\]
+给定 $\delta>0$，先把 $r$ 取得足够大，使首项小于 $\delta/2$。固定这个 $r$，再让 $m,\ell$ 足够大，使末项小于 $\delta/2$。由 $L^q$ 的完备性即得强收敛。不同的 $q$ 可以要求不同的 $r$，却无须重选对角线。各极限限制在 $B$ 上都是同一个 $L^1$ 极限，球外为零，故几乎处处相同。
+
+\section{临界指数上为何没有收敛子列}
+插值给不出小量，是否还有别的办法？$W^{1,p}$ 有界列在 $L^{p^*}$ 中仍有界。即使加上共同紧支撑，能否保证有强收敛子列？
+
+\subsection{平移受限，还可以改变尺度}
+支撑留在单位球内，便不能一直向远处平移。对 $f(x/h)$，让 $h\downarrow0$ 才能缩小支撑，$h\to\infty$ 反而会扩大支撑。故令 $\lambda=1/h\to\infty$，再调振幅以抵消求导和换元的影响。取 $0\ne f\in C_c^\infty(B_1(0))$，设
+\[
+ f_\lambda(x)=\lambda^\beta f(\lambda x),\quad \lambda\ge1,\qquad
+ \|\nabla f_\lambda\|_p=\lambda^{\beta+1-n/p}\|\nabla f\|_p .
+\]
+故取 $\beta=n/p-1=n/p^*$，正好同时得到
+\[
+ \supp f_\lambda\subset B_{1/\lambda}(0),\quad
+ \|f_\lambda\|_p=\lambda^{-1}\|f\|_p,\quad
+ \|f_\lambda\|_{p^*}=\|f\|_{p^*}.
+\]
+
+为什么偏偏在临界指数 $p^*$ 处，连共同紧支撑都挡不住非紧性？根源正来自第十二回 §12.4.2 的量纲伸缩：齐次 Sobolev 估计 $\|u\|_{p^*}\le C\|\nabla u\|_p$ 在伸缩变换 $f_\lambda(x)=\lambda^{n/p-1}f(\lambda x)$ 下严格保持不变，这就在函数空间上留下了一个\textbf{非紧的伸缩对称群}。共同紧支撑（或有界区域）只封死了空间平移对称性，却封不死向内收缩的尺度变换 $\lambda\to\infty$；相反，对任意次临界指数 $1\le q<p^*$，换元给出 $\|f_\lambda\|_q=\lambda^{n/p^*-n/q}\|f\|_q\to0$，伸缩对称性被打破，集中列无法保住 $L^q$ 范数，紧性才得以恢复。
+
+第十二回用这些等式和几乎处处极限排除了强收敛。现在要看得更具体些，能否把不同项之间的距离全部隔开？
+
+\subsection{把临界指数选成二，直接估计交叉项}
+只需一组指标就能否定普遍的紧性结论。为把距离平方展开成内积，令 $1/p-1/n=1/2$，即 $p=2n/(n+2)$。取 $n=3$，得 $1/p=5/6$，即 $p=6/5$。
+
+此时 $f_\lambda(x)=\lambda^{3/2}f(\lambda x)$。对实值 $f$ 和 $\lambda>\mu\ge1$，有
+\[
+ \|f_\lambda-f_\mu\|_2^2=2\|f\|_2^2-2\int_{\R^3}f_\lambda(x)f_\mu(x)\,dx .
+\]
+若只对末项用全空间 Cauchy--Schwarz，得到的下界正好为零。关键在于两个函数相乘时，只有较小的支撑参与积分。令 $y=\mu x$，则
+\[
+ \begin{aligned}
+ |\langle f_\lambda,f_\mu\rangle|
+ &=\left|\int_{|y|\le\mu/\lambda}
+   (\lambda/\mu)^{3/2} f((\lambda/\mu)y)f(y)\,dy\right|\\
+ &\le\|f\|_2\;\|f\|_{L^2(B_{\mu/\lambda}(0))}.
+ \end{aligned}
+\]
+第一因子的全空间范数不变，第二因子只用了原函数在中心小球里的质量。
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\small]
+ \begin{scope}[xshift=-3.1cm]
+  \filldraw[draw=accentblue,fill=accentblue!5] (0,0) circle (1.35);
+  \filldraw[draw=suppbar,fill=suppbar!35] (0,0) circle (.58);
+  \draw[->] (0,0)--(.58,0) node[pos=.20,above,inner sep=1pt,font=\scriptsize] {$1/\lambda$};
+  \draw[->] (0,0)--(-.95,-.95) node[midway,left] {$\frac1\mu$};
+  \node at (0,-1.75) {$x$ 空间};
+ \end{scope}
+ \draw[->,thick] (-1.15,0)--(1.15,0) node[midway,above] {$y=\mu x$};
+ \begin{scope}[xshift=3.2cm]
+  \filldraw[draw=accentblue,fill=accentblue!5] (0,0) circle (1.85);
+  \filldraw[draw=suppbar,fill=suppbar!35] (0,0) circle (.795);
+  \draw[->] (0,0)--(.795,0) node[pos=.27,above,inner sep=1pt,font=\scriptsize] {$\mu/\lambda$};
+  \draw[->] (0,0)--(-1.31,-1.31) node[midway,left] {$1$};
+  \node at (0,-2.19) {$y$ 空间};
+ \end{scope}
+\end{tikzpicture}
+\end{center}
+
+图中的圆表示支撑所在的球。换元把较大的球变成单位球，交叉项仍然只在深色部分积分。若固定 $\mu$ 而令 $\lambda\to\infty$，由 $|f|^2$ 积分的绝对连续性，内积就趋于零。
+
+要让\emph{每一对}不同的项都有统一的距离下界，可以反过来先选实值 $f$ 使
+\[
+ 0<\|f\|_2,\qquad \|f\|_{L^2(B_{1/2})}\le\tfrac12\|f\|_2 .
+\]
+例如把非零光滑隆起放在 $1/2<|y|<1$ 内。取 $\lambda_j=2^j$，任意 $j>k$ 都有 $\lambda_k/\lambda_j\le1/2$。代回即得
+\[
+ \|f_{\lambda_j}-f_{\lambda_k}\|_2^2
+ \ge 2\|f\|_2^2-2\|f\|_2\cdot\tfrac12\|f\|_2
+ =\|f\|_2^2 .
+\]
+这列函数在 $W^{1,6/5}(\R^3)$ 中有界，却没有一条子列在 $L^2$ 中是 Cauchy 列。对预先给定的非零 $f$，也可先选 $\delta\in(0,1)$ 使 $\|f\|_{L^2(B_\delta)}\le\|f\|_2/2$，再取相邻尺度之比至少为 $\delta^{-1}$。
+
+\textbf{能否让支撑两两不交？} 可以。支撑不交时，交叉项恰为零。上面的算法允许两项在小球上重叠，只需其中一项在重叠处的质量足够小。两种选法都能让不同项的距离远离零。
+
+\begin{supplement}[用环带处理任意临界指数]
+取 $e_1=(1,0,\ldots,0)$。由三角不等式，$B_{1/4}(3e_1/4)$ 落在上述环带内。把非零光滑函数的支撑放进这个小球，就不必展开平方。各 $f_{2^j}$ 的支撑分别在 $2^{-j-1}<|x|<2^{-j}$ 内，两两不交。因此对任意 $1\le p<n$，以 $n/p-1$ 为振幅指数，都有
+\[
+ \|f_{2^j}-f_{2^k}\|_{p^*}^{p^*}=2\|f\|_{p^*}^{p^*}\qquad(j\ne k).
+\]
+\end{supplement}
+
+\textbf{从反例继续问下去。} 平移把质量带向远处，伸缩使质量向一点集中。还原尺度与中心，就能认出原来的形状，例如 $\lambda^{-\beta}f_\lambda(y/\lambda)=f(y)$。顺着 P.-L.\ Lions 的集中紧性方法，可以进一步研究\textbf{轮廓分解}（profile decomposition）。在全空间上，$\dot W^{1,p}(\R^n)$（$1<p<n$，范数为 $\|\nabla u\|_p$）的临界目标指数是 $q=np/(n-p)$，$\dot H^s(\R^n)$（$0<s<n/2$）的则是 $q=2n/(n-2s)$。对这两种情形中的有界列，抽取子列后可逐一分离出至多可数个平移、伸缩轮廓，各轮廓的中心或尺度渐近分离。减去前 $K$ 个轮廓后的余项 $r_j^K$ 满足
+\[
+  \lim_{K\to\infty}\limsup_{j\to\infty}\|r_j^K\|_{L^q}=0
+\]
+这里先对序列指标 $j$ 取上极限，再让轮廓数 $K$ 趋于无穷。余项在相应的临界 $L^q$ 范数下消失，原齐次空间范数一般没有这样的结论。上述分解不涉及 $p=1$ 的端点。
+
+\section{从半空间的反射到有界域的四条结论}
+若函数只给在开集 $\Omega$ 内，$W^{1,p}(\Omega)$ 要求函数和在域内用测试函数定义的各一阶弱导数属于 $L^p(\Omega)$。怎样在不改变域内函数的前提下用上全空间估计？
+
+\subsection{从边界内侧逼近，再反射出去}
+先取 $U=\R^n_+=\{(x',s):s>0\}$，$1\le p<\infty$。要把函数延拓过边界，先在
+\[
+ C_c^\infty(\overline U)=\{\varphi|_U:\varphi\in C_c^\infty(\R^n)\}
+\]
+上构造。这一类允许非零边值。若改用 $C_c^\infty(U)$，所有函数在边界附近都为零，按法向积分的迹估计，它们的极限也只能有零迹。
+
+第十一回的稠密性证明只需把平方积分改为 $p$ 次积分。具体说，先乘远处截断，令 $f$ 有界支撑。取 $\delta>0$，在 $s>-\delta$ 上定义 $g_\delta(x',s)=f(x',s+\delta)$。对函数及每个弱导数\emph{分别}补零，利用平移在 $L^p$ 中强连续，得 $g_\delta|_U\to f$ 于 $W^{1,p}(U)$。再将 $g_\delta$ 补零并用半径小于 $\delta$ 的核磨光。计算 $U$ 内各点的导数时卷积球都碰不到补零的接缝，因而能按 $W^{1,p}(U)$ 范数逼近。两步顺序保证不需事先知道延拓定理。
+
+对上述光滑函数，把第十一回的反射写成
+\[
+ Ef(x',s)=
+ \begin{cases}
+ f(x',s),&s\ge0,\\
+ \displaystyle\sum_{j=1}^{J}c_j f(x',-js),&s<0 .
+ \end{cases}
+\]
+为使两侧函数值一致，只要 $\sum c_j=1$。分部积分时界面上的两项就相互抵消，分片的一阶导数正是弱导数。一阶空间取 $J=1,c_1=1$ 即可。若还想让经典一阶法向导数接上，要求 $\sum(-j)c_j=1$，可取 $c_1=3,c_2=-2$。
+
+下半空间作变量代换 $y_n=-js$，函数及切向导数的范数多出因子 $j^{-1/p}$，法向导数多出 $j^{1-1/p}$。对有限项求和，便有
+\[
+ \|Ef\|_{W^{1,p}(\R^n)}\le C\|f\|_{W^{1,p}(U)},\qquad (Ef)|_U=f .
+\]
+由稠密性，两式延续到 $W^{1,p}(U)$。若 $f$ 支撑在 $\overline B_R(0)\cap\overline U$ 中，则 $Ef$ 支撑在 $\overline B_R(0)$ 中，因为 $s<0$ 时 $|(x',-js)|\ge |(x',s)|$。这使我们能够应用紧性定理。
+
+\subsection{先延拓，再应用全空间结论}
+设 $\Omega$ 为光滑有界域，$1\le p<\infty$。如第十二回，用有限个坐标片拉平边界，反射、截断后拼回。坐标变换及其逆的一阶导数、体积和曲面面积的换元因子都有界。
+
+\begin{enumerate}
+\item \textbf{延拓。} 可取有界线性算子 $E:W^{1,p}(\Omega)\to W^{1,p}(\R^n)$，使 $(Ef)|_\Omega=f$。再乘一个在 $\overline\Omega$ 附近恒为一的固定光滑截断，所有延拓就支撑在同一个紧集内。
+\item \textbf{嵌入。} 对 $Ef$ 用全空间估计再限制回来。比如 $p<n$ 时，$\|f\|_{L^{p^*}(\Omega)}\le C\|f\|_{W^{1,p}(\Omega)}$。$p=n$ 时得到域内球的平均振荡估计，$p>n$ 时得到连续代表的 Hölder 估计。
+\item \textbf{迹。} 对每个边界片，取截断后的局部函数，沿拉平后的法向从 $+\infty$ 积到 $0$，取绝对值后与负半轴的证明一样。乘上曲面面积因子并对有限片求和，可得
+\[
+ \|Tf\|_{L^p(\partial\Omega)}\le C_{\Omega,p}\|f\|_{W^{1,p}(\Omega)} .
+\]
+先对光滑函数做此计算，再由延拓、磨光并限制回域内得到稠密性。光滑函数在重叠片上的值一致，故极限与坐标片的选择无关。
+\item \textbf{紧嵌入。} 若 $1\le p<n$，对任意 $W^{1,p}(\Omega)$ 有界列用第一步的同一个 $E$，就满足定理 \ref{thm:rellich19} 的全部条件。把收敛子列限制回域内，便有
+\[
+ W^{1,p}(\Omega)\hookrightarrow\hookrightarrow L^q(\Omega)
+ \qquad(1\le q<p^*).
+\]
+双箭头表示紧嵌入。把集中列的中心移到域内一点，再把初始支撑放进一个内球，就能在该域上排除临界指数的紧性。顺带补充另两档：当 $p=n$ 时，因 $\Omega$ 有界，对任意 $1\le r<n$ 都有 $W^{1,n}(\Omega)\hookrightarrow W^{1,r}(\Omega)$，取 $r$ 充分接近 $n$ 可使 $r^*$ 任意大，从而 $W^{1,n}(\Omega)\hookrightarrow\hookrightarrow L^q(\Omega)$ 对一切 $1\le q<\infty$ 成立；当 $p>n$ 时，由 Morrey 估计，有界列在 $C^{0,1-n/p}(\overline\Omega)$ 中一致有界且等度连续，由 Arzelà--Ascoli 定理直接得紧嵌入 $W^{1,p}(\Omega)\hookrightarrow\hookrightarrow C(\overline\Omega)$（从而对一切 $1\le q\le\infty$ 紧嵌入 $L^q(\Omega)$）。
+\end{enumerate}
+
+\begin{furtherreading}
+L.\ C.\ Evans，\textit{Partial Differential Equations}（第 2 版，2010），§5.4 定理 1、§5.5 定理 1 和 §5.7 定理 1。注意延拓定理可预先指定一个较大的有界开集来容纳支撑，迹定理中的截断求导怎样带来低阶项，以及紧性证明中磨光误差为何必须对整列一致。
+\end{furtherreading}
+
+\textbf{回到法线上的积分。} 求迹时，法向积分把线上的取值问题化为体内积分。延拓时，两侧的值接上，界面项就抵消。两步都只需一阶导数。域有界可以阻止质量跑到远处，却挡不住质量向一点集中。因此临界嵌入仍然连续，紧性只到次临界为止。
+
+\textbf{从两个方向衡量正则性。} 第八回用频率权 $\langle\xi\rangle^s$ 定义 $H^s$，允许分数阶乃至负阶。这里固定正整数阶，把平方积分换成 $p$ 次积分。取迹沿法线积分，估计磨光误差沿位移方向积分，再用 Hölder 不等式。取 $p=2$，两种方法研究的是同一个空间。
+
+\textbf{读证明时怎样找到关键一步？} 读 Evans 时，先找分部积分把导数移给了谁，又留下哪些边界项。例如反射后，边界项能否抵消，恰由拼接处的函数值决定。
+
+论文中从有界列抽取强收敛子列时，先找能用 Arzelà--Ascoli 定理的函数族。第十回看固定频率球内的傅里叶变换，本回看固定尺度下的磨光列。再找对整列一致的误差估计，看怎样去掉高频截断或磨光，把收敛性带回原列。
+
+\clearpage
+\fi
+
+\BookReview{
+\ReviewSection{法向积分与边界迹}
+设 $n\ge2$，$1\le p<\infty$，$W^{1,p}$ 要求函数及一阶弱导数均在 $L^p$。令 $Tf(x')=f(x',0)$，先取 $f\in C_c^\infty(\R^n)$。从 $-\infty$ 沿法向积分得到 $f(x',0)=\int_{-\infty}^0\partial_n f(x',s)\,ds$。若 $p=1$，直接得 $\|Tf\|_1\le\|\partial_n f\|_1$。若 $p>1$，直接用 Hölder 会引入支撑长度。改对 $|f|^p$ 积分，再用 $(p-1)p'=p$，便有
+\[
+ \|Tf\|_{L^p(\R^{n-1})}^p\le p\int_{\R^n}|f|^{p-1}|\partial_n f|
+ \le p\|f\|_p^{p-1}\|\partial_n f\|_p .
+\]
+把估计用于逼近列之差，取边界 $L^p$ 极限定义迹。改变一个代表在超平面上的值不改变迹。若比较齐次正则性，配平 $k-n/p=\sigma-(n-1)/p$ 得候选迹阶数 $\sigma=k-1/p$（$1<p<\infty$），$p=2$ 时恰损失半阶。
+
+\ReviewSection{磨光误差与共同收敛子列}
+令 $1\le p<n$，$1/p^*=1/p-1/n$。若 $(f_j)$ 在 $W^{1,p}(\R^n)$ 有界，支撑在固定紧集 $K$ 内，则可取同一条子列使之对所有 $1\le q<p^*$ 在 $L^q$ 中强收敛。
+
+取非负单位积分光滑核 $\rho$ 支撑在单位球内，$\rho_\varepsilon(x)=\varepsilon^{-n}\rho(x/\varepsilon)$，$f_{j,\varepsilon}=\rho_\varepsilon*f_j$。固定 $0<\varepsilon\le1$，支撑只扩到 $K$ 的半径为 $1$ 的闭邻域，且
+\[
+ \|f_{j,\varepsilon}\|_\infty+\|\nabla f_{j,\varepsilon}\|_\infty
+ \le C\varepsilon^{-n/p}\|f_j\|_{W^{1,p}} .
+\]
+由一致有界和等度连续，用 Arzelà--Ascoli 可抽出一致收敛子列。另一方面，将 $f_j(x-\varepsilon z)-f_j(x)$ 写成沿线段的导数积分，先对 $x$ 积分再用平移不变性，由光滑逼近得
+\[
+ \|f_{j,\varepsilon}-f_j\|_1
+ \le\varepsilon\|\nabla f_j\|_1\int|z|\rho(z)\,dz\le C_K\varepsilon .
+\]
+一阶嵌入使误差的 $L^{p^*}$ 范数一致有界，故 $L^q$ 误差至多为 $C\varepsilon^\theta$，其中 $1/q=\theta+(1-\theta)/p^*$，$\theta>0$。
+
+在 $\varepsilon=1,1/2,\ldots$ 上逐层抽子列再取对角线。对任意 $q<p^*$ 且 $q\ge1$，先选一个尺度使首尾两次磨光误差都小，再利用此尺度的一致收敛控制中间的距离。所取子列于是为 $L^q$ 中的 Cauchy 列。选尺度可依赖 $q$，取对角线与 $q$ 无关。
+
+\clearpage
+\ReviewSection{临界集中与区域上的结论}
+若无共同紧支撑，可将非零光滑隆起平移到互不相交的球中。即使把支撑限制在同一个闭球内，仍可取 $f_\lambda(x)=\lambda^{n/p-1}f(\lambda x)$，其中 $0\ne f\in C_c^\infty(B_1)$，$\lambda\to\infty$。梯度的 $L^p$ 范数和函数的 $L^{p^*}$ 范数不变，函数的 $L^p$ 范数按 $\lambda^{-1}$ 衰减。强 $L^{p^*}$ 极限只能是零，与范数不变矛盾。这正是齐次嵌入的伸缩不变性在起作用：共同紧支撑挡住了平移，却挡不住向内收缩的尺度对称群；对次临界 $1\le r<p^*$，伸缩对称性被打破（$\|f_\lambda\|_r=\lambda^{n/p^*-n/r}\|f\|_r\to0$），紧性由前述磨光与插值证明。轮廓分解中，先对序列取上极限，再让轮廓数趋于无穷，余项的临界 $L^q$ 范数趋零。对 $\dot W^{1,p}$（$1<p<n$）取 $q=np/(n-p)$，对 $\dot H^s$（$0<s<n/2$）取 $q=2n/(n-2s)$。
+
+\begin{courserecap}[如何把每两项的距离隔开]
+取 $n=3,p=6/5$，则 $p^*=2$。对 $\lambda>\mu$，换元 $y=\mu x$，交叉项只在 $|y|\le\mu/\lambda$ 上积分，故
+\[
+ |\langle f_\lambda,f_\mu\rangle|\le\|f\|_2\|f\|_{L^2(B_{\mu/\lambda})}.
+\]
+选 $\|f\|_{L^2(B_{1/2})}\le\|f\|_2/2$，再取 $\lambda_j=2^j$。任意两项的距离平方至少为 $2\|f\|_2^2-\|f\|_2^2=\|f\|_2^2$，因此没有 Cauchy 子列。
+\end{courserecap}
+
+把 $f$ 的支撑放在 $1/2<|x|<1$，例如以第一坐标单位向量 $e_1$ 取小球 $B_{1/4}(3e_1/4)$，则各 $f_{2^j}$ 的支撑两两不交，交叉项恰为零。此时任意 $1\le p<n$ 都有 $\|f_{2^j}-f_{2^k}\|_{p^*}^{p^*}=2\|f\|_{p^*}^{p^*}$（$j\ne k$）。上面的内积估计还允许支撑有重叠。
+
+在半空间 $U=\{s>0\}$ 上，先截断、向内取平移值 $f(x',s+\delta)$，再用半径小于 $\delta$ 的核磨光，得允许非零边界值的光滑逼近。对一阶导数，只需偶反射 $Ef(x',s)=f(x',|s|)$。两边函数值相接，分部积分的边界项抵消。若还要接齐一阶经典导数，取下半空间的 $3f(x',-s)-2f(x',-2s)$。反射不扩大以原点为心的支撑球。
+
+光滑有界域 $\Omega$ 上，拉平边界、局部反射、截断拼合，就有 $W^{1,p}(\Omega)$ 到全空间的有界延拓，支撑可放进固定紧集。对延拓用全空间嵌入再限制，用局部法向积分得 $T:W^{1,p}(\Omega)\to L^p(\partial\Omega)$。当 $1\le p<n$ 时，延拓有界列、取共同收敛子列再限制，得 $W^{1,p}(\Omega)$ 紧嵌入 $L^q(\Omega)$（$1\le q<p^*$）；集中列可放在任一内球中，表明端点只有连续嵌入。当 $p=n$ 时，借有界域包含 $W^{1,n}(\Omega)\hookrightarrow W^{1,r}(\Omega)$（$1\le r<n$）得对一切 $1\le q<\infty$ 的紧嵌入；当 $p>n$ 时，由 Morrey 估计与 Arzelà--Ascoli 定理得紧嵌入 $W^{1,p}(\Omega)\hookrightarrow\hookrightarrow C(\overline\Omega)$。
+}

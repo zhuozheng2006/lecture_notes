@@ -1,0 +1,248 @@
+\chapter{凭群积妙算扩张次\quad 循交域稳定自同构}
+\ifreviewonly\else
+
+\begin{coursemotivation}
+先在 $\Q$ 上添入 $\sqrt[3]{2}$，得到三次扩张。再添入 $X^3-2$ 的另一个根，次数只乘了 $2$。但若单独添入第二个根，也得到三次扩张。两次添根之间有什么牵连？能否事先看出第二个根会让次数乘多少？
+\end{coursemotivation}
+
+\section{合成域的次数与子群的乘积}
+
+\coursetopic{两个三次域的交为什么没有解释全部差别}
+设 $a=\sqrt[3]{2}$，$\zeta=e^{2\pi i/3}$。取 $K=\Q(a)$、$E=\Q(\zeta a)$。它们都是三次域，前者只含实数，后者含非实数，所以不同。交域的次数整除 $3$，若为 $3$，两个域就要相等。可见 $K\cap E=\Q$。看起来两边除有理数以外没有共用的元素，为什么还会少乘一个因子？
+
+在 $K$ 中已经可以分解
+\[
+          X^3-2=(X-a)(X^2+aX+a^2).
+\]
+第二个根满足右边的二次式，又不在 $K$ 中，所以只需作二次扩张。我们可以从两个根的比值得回 $\zeta$，故合成域 $KE=\Q(a,\zeta)$ 正是 $X^3-2$ 的分裂域。
+\par\Needspace{10\baselineskip}
+\begin{center}
+\begin{tikzpicture}[inner sep=2pt,font=\small]
+\node (t) at (0,1.5) {$\Q(a,\zeta)$};
+\node (k) at (-2.05,0) {$\Q(a)$};
+\node (e) at (2.05,0) {$\Q(\zeta a)$};
+\node (d) at (0,-1.5) {$\Q$};
+\draw[CourseResult,semithick] (t)--node[above left] {$2$}(k)--node[below left] {$3$}(d);
+\draw[CourseResult,semithick] (t)--node[above right] {$2$}(e)--node[below right] {$3$}(d);
+\node (tt) at (7,1.5) {$\{1\}$};
+\node (kk) at (5,0) {$\langle(23)\rangle$};
+\node (ee) at (9,0) {$\langle(13)\rangle$};
+\node (dd) at (7,-1.5) {$S_3$};
+\draw[CourseDefinition,semithick] (tt)--(kk)--(dd)--(ee)--(tt);
+\end{tikzpicture}
+\end{center}
+按 $a,\zeta a,\zeta^2a$ 的顺序给三个根编号。右图与左图一一对应，上方是较小的子群。两个换位生成 $S_3$，但从两个二阶子群各取一个元素依次相乘，只得到 $1,(23),(13),(23)(13)$ 四个元素，连逆元 $(13)(23)$ 也不在其中。下面看这个差别如何解释 $6<3\cdot3$。
+
+\coursetopic{乘积集合何时等于生成的子群}
+一般地，在同一大域 $\Omega$ 内取 $F$ 的两个扩域 $K,E$，记
+\[
+                D=K\cap E,\qquad L=KE .
+\]
+先设 $K/F,E/F$ 都有限。第八回把基域换成 $D$ 后，给出
+\[
+                    [L:D]\le [K:D][E:D].
+\]
+要把这个不等式翻译成子群的关系，暂且像三次例那样，再假设 $L/D$ 为 Galois 扩张。这里并未假设 $K/D$ 或 $E/D$ 正规。记
+\[
+ G=\Gal(L/D),\qquad H_1=\Gal(L/K),\qquad H_2=\Gal(L/E).
+\]
+由 §11.4，域的交对应生成子群，域的合成对应子群的交，故
+\[
+ \begin{aligned}
+    D&=L^{H_1}\cap L^{H_2}=L^{\langle H_1,H_2\rangle}
+       &&\Longrightarrow\quad \langle H_1,H_2\rangle=G,\\
+    L&=L^{H_1}L^{H_2}=L^{H_1\cap H_2}
+       &&\Longrightarrow\quad H_1\cap H_2=\{1\}.
+ \end{aligned}
+\]
+由交平凡，乘积 $h_1h_2$ 唯一确定两个因子。事实上，若 $h_1h_2=h'_1h'_2$，则 $(h'_1)^{-1}h_1=h'_2h_2^{-1}$ 属于交，只能等于 $1$。于是
+\[
+       |G|\ge |H_1H_2|=|H_1||H_2|,\qquad
+       [L:D]\ge [L:K][L:E].
+\]
+这里的不等号看起来朝向相反。把右侧两个次数分别换成 $[L:D]/[K:D]$ 和 $[L:D]/[E:D]$，约去 $[L:D]$，正好得到原来的 $[L:D]\le [K:D][E:D]$。取等的条件是 $H_1H_2=G$。在三次例中，群阶为 $6$，乘积集合只有 $4$ 个元素，因此出现严格不等号。
+
+若 $K/D$ 正规，则 $H_1\trianglelefteq G$，于是 $H_1H_2$ 本身就是子群，等于 $\langle H_1,H_2\rangle=G$。$E/D$ 正规时也一样。只要一边正规，就有希望取等。可是刚才用了 $L/D$ 为 Galois 扩张，若另一边连代数扩张都未必是，该怎样证明？
+
+\begin{furtherreading}
+肖梁《Honors Abstract Algebra at Peking University》（2023），§18.2，印刷第 126--127 页。对读 Caveat 18.2.2 的三次例与第 127 页的计数。第 126 页末的不等号应取 $\le$，可用 $6<9$ 检验方向。
+\end{furtherreading}
+
+\section{扩大基域后的限制同构}
+
+\begin{courseboard}[一边为有限 Galois 扩张]
+设 $F\subseteq K,E\subseteq\Omega$，$K/F$ 有限 Galois，$E/F$ 为任意域扩张（不必有限，甚至不必代数）。记 $D=K\cap E$，$L=KE$。则 $L/E$ 有限 Galois，且限制给出群同构
+\[
+  \Psi:\Gal(L/E)\xrightarrow{\ \sim\ }\Gal(K/D),
+                 \qquad \sigma\longmapsto\sigma|_K .
+\]
+特别地，$[L:E]=[K:D]$。若 $E/F$ 也有限，则
+\[
+                   [L:D]=[K:D][E:D] .
+\]
+\end{courseboard}
+
+\begin{center}
+\begin{tikzpicture}[font=\small,inner sep=2pt]
+\node (o) at (0,2.45) {$\Omega$};
+\node (t) at (0,1.45) {$L=KE$};
+\node (k) at (-2.2,0) {$K$};
+\node (e) at (2.2,0) {$E$};
+\node (d) at (0,-1.45) {$D=K\cap E$};
+\node (f) at (0,-2.45) {$F$};
+\draw[black!55] (o)--(t)--(k) (e)--(d)--(f);
+\draw[CourseResult,thick] (t)--node[above right] {$[L:E]$}(e) (k)--node[below left] {$[K:D]$}(d);
+\node[anchor=west,text width=6cm,align=left] at (4,0) {沿两条深色边，基域从 $D$ 换成 $E$，顶域从 $K$ 换成 $L$。限制同构说明每个固定 $D$ 的 $K$ 的自同构，都能唯一延拓为固定 $E$ 的 $L$ 的自同构。};
+\end{tikzpicture}
+\end{center}
+
+\textbf{先证明 $L/E$ 为有限 Galois 扩张。} 由 $K/F$ 有限 Galois，可取无重根的多项式 $f\in F[X]$，使 $K$ 是其分裂域。例如取一个本原元的极小多项式。记 $f$ 的根集为 $S$，则
+\[
+                  K=F(S),\qquad L=E(S).
+\]
+从 $F$ 换到 $E$，相当于对这个多项式 $f$ 作\textbf{换系数}（换基）：系数本身不动，只是允许在更大的域 $E$ 上做运算。它原来没有重根，换系数后仍没有重根。因而 $L$ 是 $f$ 在 $E$ 上的分裂域，且 $L/E$ 有限可分。
+
+\textbf{限制为什么良定义且单射？} 任意 $\sigma\in\Gal(L/E)$ 固定 $F$，而 $K/F$ 正规，所以 $\sigma(K)=K$。这是说 $K$ 作为集合不变。$\sigma$ 可以置换 $S$ 中的根，未必逐点固定 $K$。又因 $D\subseteq E$，限制后逐点固定 $D$。限制保持复合，故 $\Psi$ 是群同态。若 $\sigma|_K=\id_K$，它还逐点固定 $E$，于是固定由两者生成的 $L$。这说明核平凡。
+
+\coursetopic{把满射问题换成不动域问题}
+要说明每个 $K$ 的 $D$-自同构都能延拓，若直接规定它在 $E$ 上为恒等，还得检验混合运算中的全部关系。怎样避开这一步？先把已能延拓的自同构收集起来，记
+\[
+                   H=\im\Psi\le\Gal(K/D).
+\]
+$K/D$ 是有限 Galois 扩张。由 Galois 对应，$H$ 是整个群当且仅当 $K^H=D$。我们已知 $D\subseteq K^H\subseteq K$。既然 $D$ 是交，要证反向包含，只需证明 $K^H\subseteq E$。
+
+\par\Needspace{10\baselineskip}
+\begin{center}
+\begin{tikzpicture}[inner sep=2pt,font=\small]
+\node (t) at (0,1.65) {$L$};
+\node (k) at (-2.4,0) {$K$};
+\node (h) at (-1.2,-.95) {$K^H$};
+\node (e) at (2.4,0) {$E$};
+\node (d) at (0,-1.9) {$D$};
+\draw[black!65] (t)--(k)--(h)--(d)--(e)--(t);
+\draw[dashed,CourseResult,thick,->,>=Stealth] (h)--node[above,sloped] {待证包含} (e);
+\node[anchor=west,align=left,text width=7cm] at (3.4,0) {在 $K/D$ 中，像越小，不动域越大。\\先用 $L/E$ 的全部自同构检验 $K^HE$，再回到 $K/D$ 判定像有多大。};
+\end{tikzpicture}
+\end{center}
+
+对任一 $\sigma\in\Gal(L/E)$，它在 $K$ 上的限制属于 $H$，因而逐点固定 $K^H$。它又逐点固定 $E$，故也逐点固定合成域 $K^HE$。令 $\sigma$ 遍取整个群，利用已经证过的 $L/E$ 的 Galois 性，
+\[
+               E\subseteq K^HE\subseteq L^{\Gal(L/E)}=E .
+\]
+所以 $K^H\subseteq E$，从而 $K^H=D$。再对 $K/D$ 应用一次基本定理，就得到 $H=\Gal(K/D)$，限制同构得证。
+
+同构两端的阶分别是 $[L:E]$ 和 $[K:D]$。当 $E/F$ 有限时，再沿 $D\subseteq E\subseteq L$ 用塔律即得次数公式。这里从未要求 $L/F$ 正规。
+
+需要留意，前面讨论正规扩张、可分扩张与 Galois 扩张时都以代数扩张为前提，而本命题对 $E/F$ 不设任何限制，允许 $E/F$ 包含超越元。例如在 $\C$ 中取 $F=\Q$、$K=\Q(\sqrt[3]{2},\zeta_3)$（$\zeta_3=e^{2\pi i/3}$）、$E=\R$，虽然 $\R/\Q$ 远非代数扩张，但 $L=K\R=\C$ 且 $D=K\cap\R=\Q(\sqrt[3]{2})$，限制同构给出 $\Gal(\C/\R)\xrightarrow{\sim}\Gal(K/\Q(\sqrt[3]{2}))\cong C_2$，故 $[\C:\R]=2=[K:D]$。又若在单变元有理函数域 $K(T)$ 中取 $E=F(T)$，因 $K/F$ 代数而 $F(T)\setminus F$ 中元素均对 $F$ 超越，必有 $K\cap F(T)=F$ 且 $K\cdot F(T)=K(T)$，于是 $\Gal(K(T)/F(T))\cong\Gal(K/F)$。
+
+\begin{supplement}[与第二同构定理对读]
+第一回的 $B/(A\cap B)\cong AB/A$ 要求 $A$ 在 $AB$ 中正规。若回到 §12.1 的 $L/D$ 有限 Galois 的场景，取 $A=H_1$、$B=H_2$，且 $K/D$ 正规，就有 $AB=G$、$A\cap B=\{1\}$。左侧成为 $\Gal(L/E)$，右侧 $G/H_1$ 同构于 $\Gal(K/D)$。刚才的证明把这个现象推广到了不能直接使用大群 $G$ 的情形。
+\end{supplement}
+
+\section{两个自同构何时能同时延拓}
+
+这次还要求 $E/F$ 也有限 Galois。指定 $\sigma_1\in\Gal(K/F)$ 与 $\sigma_2\in\Gal(E/F)$，若它们来自同一个 $L$ 的自同构，对每个 $x\in K\cap E$，从哪边算 $x$ 的像都应相同。只有这一个限制吗？
+
+\begin{courseboard}[交域、合成域与相容的自同构对]
+若 $K/F,E/F$ 均为有限 Galois 扩张，则 $D=K\cap E$、$L=KE$ 也都是 $F$ 的有限 Galois 扩张。分别限制到 $K,E$ 给出同构
+\[
+ \begin{aligned}
+ \Gal(L/F)&\xrightarrow{\ \sim\ }G_1,\\
+ \sigma&\longmapsto(\sigma|_K,\sigma|_E),
+ \end{aligned}
+\]
+其中
+\[
+ G_1=\{(\sigma_1,\sigma_2)\in\Gal(K/F)\times\Gal(E/F)
+                 \mid \sigma_1|_D=\sigma_2|_D\}.
+\]
+特别地，若 $D=F$，则 $G_1$ 就是整个直积。
+\end{courseboard}
+
+\textbf{先检验两个新域。} $D$ 是 $K$ 的子域，故 $D/F$ 有限可分。正规性一般不会自动传给中间域。现在若 $F$ 上的不可约多项式在 $D$ 中有一根，它就在 $K,E$ 中各有一根。由两边的正规性，其全部根都在 $K$ 中，也都在 $E$ 中，所以全在 $D$ 中。
+
+对合成域，取无重根的多项式 $f,g\in F[X]$，使 $K,E$ 分别为它们的分裂域。把两组根全部添上，得到 $fg$ 的分裂域 $L$，故 $L/F$ 有限正规。另一方面，$K,E$ 中的元素都对 $F$ 可分。由第十回，可分元素对四则运算封闭，所以 $L/F$ 也可分。由此可见，固定大域 $\Omega$ 内 $F$ 的有限 Galois 扩张对取交与取合成均封闭，与一般中间域可能丧失正规性形成对比。
+
+\begin{classroomqa}[为何不直接断言乘积可分？]
+$f,g$ 可能有共同的根，$fg$ 就会有重根。取 $f=g=X^2-2$，在 $\Q$ 上两个因子都可分，乘积的每个根却都出现两次。是否正规看根能否添齐，是否可分可以逐个检查生成元。也可以把 $fg$ 中相同的首一不可约因子只保留一份，所得多项式在分裂域中无重根，分裂域不变。
+\end{classroomqa}
+
+\textbf{再看限制的像。} 由于 $K,E$ 分别正规，每个 $\sigma\in\Gal(L/F)$ 都把这两个域各自映回自身。故
+\[
+ \Phi:\Gal(L/F)\to\Gal(K/F)\times\Gal(E/F),\qquad
+             \sigma\longmapsto(\sigma|_K,\sigma|_E)
+\]
+是良定义的同态。若两边限制都为恒等，则 $\sigma$ 固定 $L$，故 $\Phi$ 单射。把两边再限制到 $D$，都得到 $\sigma|_D$，这只能说明 $\im\Phi\subseteq G_1$。要得等号，还须数清相容的对有多少。
+
+\coursetopic{先选公共限制，再分别数延拓}
+按 §12.2 和塔律，
+\[
+ \begin{aligned}
+  |\Gal(L/F)|&=[L:E][E:F]\\
+             &=[K:D][E:D][D:F]\\
+             &=|\Gal(K/D)|\,|\Gal(E/D)|\,|\Gal(D/F)|.
+ \end{aligned}
+\]
+为什么恰好是三个因子？先选 $\tau\in\Gal(D/F)$，共有 $[D:F]$ 种选择。由于 $D/F$ 正规，§11.3 的限制同态
+\[
+       \Gal(K/F)\longrightarrow\Gal(D/F),\qquad
+       \Gal(E/F)\longrightarrow\Gal(D/F)
+\]
+都是满射。先把 $\tau$ 延拓到 $K$，记一个延拓为 $u$。对 $\sigma_1\in\Gal(K/F)$，
+\[
+  \sigma_1|_D=\tau\iff (u^{-1}\sigma_1)|_D=\id_D
+             \iff \sigma_1\in u\Gal(K/D).
+\]
+所以 $\tau$ 在第一边恰有 $[K:D]$ 个延拓，第二边同理有 $[E:D]$ 个。在两个原像中各选一个就得到一对，且每对唯一确定公共限制 $\tau$。于是
+\[
+                |G_1|=[D:F][K:D][E:D]=|\Gal(L/F)|.
+\]
+结合单射与包含关系，得 $\im\Phi=G_1$。所以交域上一致就够了，而且延拓唯一。若 $D=F$，两边都逐点固定基域，相容条件自动满足。
+
+\begin{supplement}[精选例题：有一个平方根是两边共有的]
+取 $K=\Q(\sqrt2,\sqrt3)$ 与 $E=\Q(\sqrt2,\sqrt5)$。它们的交至少包含 $\Q(\sqrt2)$。若严格大于它，由 $[K:\Q(\sqrt2)]=2$ 知 $D=K$，再由两域都是四次域知 $K=E$。但 §11.1 列出的 $K$ 的二次子域中没有 $\Q(\sqrt5)$。这可用平方类判别，因为 $5/2,5/3,5/6$ 都不是有理数的平方。故 $D=\Q(\sqrt2)$。
+
+两边分别有四种变号方式，总共 $16$ 对。先定 $\sqrt2$ 的符号，两边还各能独立选一个符号，故恰有 $2\cdot2\cdot2=8$ 对相容。于是 $[KE:\Q]=8$，三个根可独立变号，群同构于 $C_2^3$。例如一边固定 $\sqrt2$、另一边改变其符号，就不可能来自同一个自同构。
+\end{supplement}
+
+\begin{furtherreading}
+肖梁《Honors Abstract Algebra at Peking University》（2023），命题 18.2.1 与 18.2.3，印刷第 126--129 页。比较第一次限制所用的不动域和第二次限制所用的计数。
+\end{furtherreading}
+
+回到开头，两个三次域虽然交为 $\Q$，却都不正规，所以不能由交为基域推出次数相乘。若有一边是有限 Galois 扩张，限制同构就给出准确的次数。若两边都是，对合成域上的变换，还能像最初从正方形的两个顶点判断对称那样，先问两个选择是否相容。对顶点，要保持相邻关系。对两个域上的自同构，要让共有的元素得到同一个像。
+\fi
+
+\ifreviewonly\else\clearpage\fi
+\BookReview{%
+\ReviewSection{从乘积集合到限制同构}
+在同一大域中取 $K,E$ 包含 $F$，记 $D=K\cap E$，$L=KE$ 为包含二者的最小子域。两扩张均有限时，$[L:D]\le[K:D][E:D]$。
+
+取 $a=\sqrt[3]{2}$，$\zeta=e^{2\pi i/3}$。$K=\Q(a)$ 与 $E=\Q(\zeta a)$ 是两个不同的三次域，交为 $\Q$，合成域由两根的比值含有 $\zeta$，故是六次分裂域。严格不等式 $6<9$ 说明交为基域未必能让次数相乘。
+
+\textbf{用子群看差额。} 暂设 $L/D$ 有限 Galois，记 $G=\Gal(L/D)$，$H_1=\Gal(L/K)$，$H_2=\Gal(L/E)$。由交与合成的对应，$\langle H_1,H_2\rangle=G$ 且 $H_1\cap H_2=\{1\}$。于是
+\[
+      [L:D]=|G|\ge |H_1H_2|=|H_1||H_2|=[L:K][L:E].
+\]
+用塔律换掉右边两个因子便得 $[L:D]\le[K:D][E:D]$。三次例中两个换位生成 $S_3$，两个二阶子群的乘积集合却只有四个元素。若 $K/D$ 正规，则 $H_1$ 正规，乘积是子群，因而等于 $G$，此时取等。
+
+\textbf{一边为有限 Galois 扩张。} 现在只要求 $K/F$ 有限 Galois，允许 $E/F$ 任意，甚至不代数。$K$ 是某个无重根多项式在 $F$ 上的分裂域，$L$ 是同一多项式在 $E$ 上的分裂域，故 $L/E$ 有限 Galois。限制给出同构
+\[
+      \Psi:\Gal(L/E)\longrightarrow\Gal(K/D),\qquad\sigma\longmapsto\sigma|_K .
+\]
+由 $K/F$ 正规知 $\sigma(K)=K$，又 $D\subseteq E$，故良定义。同时固定 $K,E$ 就固定 $L$，故单射。
+
+令 $H=\im\Psi$。已有 $D\subseteq K^H$。每个 $\sigma\in\Gal(L/E)$ 在 $K$ 上的限制都在 $H$ 中，故逐点固定 $K^H$，也固定 $E$。于是 $K^HE\subseteq L^{\Gal(L/E)}=E$，故 $K^H\subseteq K\cap E=D$。由 $K/D$ 的 Galois 对应知 $H=\Gal(K/D)$。因此 $[L:E]=[K:D]$，当 $E/F$ 有限时再乘 $[E:D]$，就得 $[L:D]=[K:D][E:D]$。
+
+\ifreviewonly\else\clearpage\fi
+\ReviewSection{两个有限 Galois 扩张的交与合成}
+若 $K/F,E/F$ 都有限 Galois，则 $D/F,L/F$ 都有限 Galois。在 $D$ 内有根的 $F$ 上不可约式在两边都分裂，故全部根都在交里。$L$ 是两个分裂多项式之积的分裂域。交域的可分性由子域继承，合成域的可分性由生成元可分得到，两个多项式若有公根，乘积本身会有重根。
+
+分别限制到 $K,E$，得到单射 $\Phi:\Gal(L/F)\to\Gal(K/F)\times\Gal(E/F)$。正规性保证两域各自稳定，同时逐点固定两域就固定 $L$。像中每一对 $(\sigma_1,\sigma_2)$ 都有 $\sigma_1|_D=\sigma_2|_D$。反之，先选 $\tau\in\Gal(D/F)$。由 $D/F$ 正规，两边到 $\Gal(D/F)$ 的限制均满。若 $u$ 是 $\tau$ 在 $K$ 上的一个延拓，全部选择正是陪集 $u\Gal(K/D)$。另一边同理，故相容对共有
+\[
+        [D:F][K:D][E:D]=[L:E][E:F]=|\Gal(L/F)|
+\]
+个，恰好全在像中。交域为 $F$ 时可任意配对，故 $\Gal(L/F)\cong\Gal(K/F)\times\Gal(E/F)$。
+
+\paragraph{补充自检。}
+取 $K=\Q(\sqrt2,\sqrt3)$、$E=\Q(\sqrt2,\sqrt5)$。两边的自同构共有 $16$ 对，多少对可以同时延拓？两域不同，交含 $\Q(\sqrt2)$，且 $K$ 在它上面只有二次，故交恰是 $\Q(\sqrt2)$。两边给 $\sqrt2$ 选同一个符号即可，其余两个符号自由，所以有 $8$ 对，每对的延拓唯一。
+}

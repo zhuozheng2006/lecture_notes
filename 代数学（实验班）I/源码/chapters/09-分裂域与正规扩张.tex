@@ -76,7 +76,7 @@
 当 $n=p$ 为素数时，由 $X^p-1=(X-1)\Phi_p(X)$（$\Phi_p(X)=1+X+\cdots+X^{p-1}$）及第六回的平移 Eisenstein 判别，$\Phi_p$ 在 $\Q[X]$ 中不可约，而 $\zeta_p\ne 1$ 是其根，即得 $\Q[X]/(\Phi_p)\xrightarrow{\sim}\Q(\zeta_p)$ 与 $[\Q(\zeta_p):\Q]=p-1$。
 \end{example}
 
-下面再讨论两个问题。一般合数 $n$ 的分圆域次数为何仍恰等于 $\varphi(n)$？以及分裂域的阶乘上界 $n!$ 对每个 $n$ 是否真的都能取到？
+下面再讨论两个问题。§11.6 将用分圆多项式和形式导数证明次数公式。现在只用第六回的工具，一般合数 $n$ 的分圆域次数为何仍恰等于 $\varphi(n)$？以及分裂域的阶乘上界 $n!$ 对每个 $n$ 是否真的都能取到？
 
 \begin{supplement}[一般分圆域的次数为何是 $\varphi(n)$？]
 令 $m=m_{\zeta_n,\Q}$。由 $m\mid X^n-1$ 知其复根两两不同；若其中某根 $\xi$ 乘法阶为 $d$，则 $m\mid X^d-1$ 迫使 $\zeta_n^d=1$ 从而 $d=n$，故 $\deg m\le\varphi(n)$。欲证取等，只需证每个本原 $n$ 次单位根皆为 $m$ 的根；将与 $n$ 互素的整数拆成素数乘积，问题归结为单步断言：若 $m(\xi)=0$ 且素数 $\ell\nmid n$，则 $m(\xi^\ell)=0$。
@@ -111,7 +111,7 @@ Dummit--Foote《Abstract Algebra》（第 3 版），§13.6（印刷页 554--555
 更一般地，设基域之间已经给定同构 $\phi:F\xrightarrow{\sim}\widetilde F$。把 $f\in F[X]$ 的每个系数换成它在 $\phi$ 下的像，得到 $\widetilde f\in\widetilde F[X]$。能否在两个分裂域之间找到一个同构，使它在 $F$ 上恰好等于 $\phi$？选好第一个根的像以后，还有哪些选择？
 \end{coursemotivation}
 
-先走好单步：把系数同构延拓到添入单个不可约多项式之根的单扩张上。
+先处理单步情形：把系数域之间的同构，延拓到添入一个不可约多项式的根所得的单扩张上。
 
 \Needspace{8\baselineskip}
 \begin{courseboard}[把系数同构延拓到添根所得的域]
@@ -136,7 +136,7 @@ Dummit--Foote《Abstract Algebra》（第 3 版），§13.6（印刷页 554--555
 
 若进一步在两个给定的大域中分别选定 $p$ 的根 $\alpha$ 与 $\widetilde p$ 的根 $\beta$，通过求值同构即得唯一延拓 $\phi$ 并把 $\alpha$ 送到 $\beta$ 的域同构 $F(\alpha)\xrightarrow{\sim}\widetilde F(\beta),\ h(\alpha)\mapsto\widetilde h(\beta)$（特别取 $\widetilde F=F,\,\phi=\id_F$ 时，同一不可约多项式 $p$ 的任意两根 $\alpha,\beta$ 之间总存在固定 $F$ 的换根同构 $F(\alpha)\xrightarrow{\sim}F(\beta)$，因为 $h_1(\alpha)=h_2(\alpha)\iff p\mid(h_1-h_2)\iff h_1(\beta)=h_2(\beta)$）。若 $\widetilde p$ 有多个不同根，可选的 $\beta$ 与对应同构也就有多个。
 
-\begin{example}[改变基域中的根号，所添之根随之联动]
+\begin{example}[改变基域中的根号，所添的根也跟着改变]
 令 $F=\Q(\sqrt 2)$，取自同构 $\phi(a+b\sqrt 2)=a-b\sqrt 2$，并设 $u=\sqrt{5+\sqrt 2},\ v=\sqrt{5-\sqrt 2}$。由 $\sqrt 2=u^2-5=5-v^2$ 知 $\Q(u)=F(u)$ 且 $\Q(v)=F(v)$；又 $X^2-(5\pm\sqrt 2)$ 在 $F$ 上不可约（若 $(a+b\sqrt 2)^2=5+\sqrt 2$，取共轭相乘得 $(a^2-2b^2)^2=23$，无有理数解）。$\phi$ 将 $X^2-5-\sqrt 2$ 映为 $X^2-5+\sqrt 2$，因而给出同构
 \[
   \Q(u)\cong F[X]/(X^2-5-\sqrt 2)
@@ -152,6 +152,8 @@ Dummit--Foote《Abstract Algebra》（第 3 版），§13.6（印刷页 554--555
 \end{courseboard}
 
 \begin{proof}
+\textbf{思路：}固定逐根构造的分裂域 $K$，对次数归纳，把基域同构延拓为从 $K$ 到任一使对应多项式分裂的域的嵌入。目标恰为分裂域时，像含全部根，故为同构。分别延拓 $\phi$ 与 $\id_F$ 得 $v:K\to\widetilde E$ 与 $u:K\to E$，再取 $v\circ u^{-1}$。
+
 任意给定的 $E$ 未必按 §9.1 的步骤造出，因此先固定一个按 §9.1 逐根构造的标准分裂域 $K/F$，分别把它同构地映到 $E$ 与 $\widetilde E$。为让归纳畅通，证明一个稍强的命题：只要 $\widetilde f$ 在扩域 $M/\widetilde F$ 中完全分裂，就存在延拓 $\phi$ 的嵌入 $\sigma:K\hookrightarrow M$（放宽目标域使整个归纳能共用同一个 $M$）。
 
 对 $n=\deg f$ 归纳。$n=1$ 时 $K=F$，直接取 $F\xrightarrow{\phi}\widetilde F\hookrightarrow M$。设 $n>1$：构造 $K$ 的第一步对不可约因子 $p\mid f$ 取了 $L=F[X]/(p)=F(\alpha)$。因 $\widetilde p\mid\widetilde f$ 且 $\widetilde f$ 在 $M$ 中完全分裂，在 $M$ 中任选 $\widetilde p$ 的一个根 $\beta$，上条引理给出延拓 $\phi$ 且送 $\alpha\mapsto\beta$ 的同构 $\phi_1:L\xrightarrow{\sim}\widetilde F(\beta)\subseteq M$：
@@ -337,6 +339,8 @@ Dummit--Foote《Abstract Algebra》（第 3 版），§13.6（印刷页 554--555
 \end{courseboard}
 
 \begin{proof}
+\textbf{思路：}取 $K/F$ 的有限组生成元，把它们在 $F$ 上的极小多项式乘成一个多项式 $f$，并在 $K$ 上取 $f$ 的分裂域 $L$，说明 $L$ 同时也是 $f$ 在 $F$ 上的分裂域从而正规；唯一性则直接由分裂域同构延拓定理与极小性推出。
+
 取有限个生成元，使 $K=F(\alpha_1,\ldots,\alpha_r)$，其中 $r\ge1$。记 $m_i=m_{\alpha_i,F}$。任何包含 $K$ 而在 $F$ 上正规的域都含有 $\alpha_i$，所以必须包含 $m_i$ 的所有根。由此想到取
 $f=\prod_{i=1}^r m_i$，一次添齐这些多项式的根。
 
@@ -440,6 +444,8 @@ $f=\prod_{i=1}^r m_i$，一次添齐这些多项式的根。
 \end{courseboard}
 
 \begin{proof}
+\textbf{思路：}特征零情形平凡，重点在特征 $p>0$：先对有限扩张 $E/F$，借 Frobenius 同构把一组基的 $p$ 次幂对应到 $E^p/F^p$ 的基，证明 $[E^p:F^p]=[E:F]$，再沿菱形域塔比较两条路径的次数得到 $[E:E^p]=[F:F^p]$；最后对一般代数扩张逐元素归结到有限单扩张。
+
 特征零时由定义即得结论。以下设 $\charac F=p>0$，先看有限扩张 $E/F$，记 $n=[E:F]$。Frobenius 将 $E$ 同构地映到 $E^p$，并将 $F$ 映到 $F^p$。要比较两边的次数，取 $E$ 在 $F$ 上的一组基 $b_1,\ldots,b_n$。每个 $E^p$ 中的元素都可以写成
 \[
  \left(\sum_i c_i b_i\right)^p=\sum_i c_i^p b_i^p,\qquad c_i\in F.
@@ -468,7 +474,7 @@ $f=\prod_{i=1}^r m_i$，一次添齐这些多项式的根。
 
 这一等式也解释了为何从 $\F_p(t)$ 造完全闭包必须无限添根：一旦停在有限步，有限扩张的双向判据就保证上层仍不完全。而在无限扩张 $P/\F_p(t)$ 中，因 $[P_j:F]=p^j$ 无界故 $[P:F]=\aleph_0$，同时 $[F:F^p]=p$（$X^p-t^p$ 在 $\F_p(t^p)$ 上由 Eisenstein 判别不可约），两座域塔给出 $1\cdot\aleph_0=p\cdot\aleph_0$，公因子 $\aleph_0$ 无法约去，于是上层完全而下层不完全才成为可能。
 
-最后，用一道特征 $p$ 下的鲜明对照题收尾：同样是 $p$ 次不可约多项式，既有重根叠满的 $X^p-t$，也有 $p$ 个根泾渭分明的 $X^p-X-1$。
+最后看一道特征 $p$ 下的对照例题：同样是 $p$ 次不可约多项式，$X^p-t$ 的 $p$ 个根全部重合，而 $X^p-X-1$ 的 $p$ 个根两两不同。
 
 \begin{supplement}[精选例题：比较 $X^p-X-1$ 与 $X^p-t$ 的根]
 在特征 $p$ 下考察 $\F_p$ 上的 $g(X)=X^p-X-1$，设 $K$ 为其分裂域、$\alpha\in K$ 为一根（故 $\alpha^p=\alpha+1$）。因为 Frobenius 保加法且每个 $j\in\F_p$ 皆满足 $j^p=j$（Fermat 小定理），代入 $\alpha+j$ 即得

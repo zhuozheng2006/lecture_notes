@@ -1,0 +1,304 @@
+\chapter{添黏性抚平陡峭激波\quad 取对数巧化线性热流}
+\ifreviewonly\else
+\begin{coursemotivation}
+上一回的斜坡在一个单位时间内缩成了一点。高处追上低处，波形越来越陡。第四回里，高处的热量向低处扩散，温度曲线逐渐变平。如果这两个过程同时发生，原来会变成跳跃的那一段波形，现在是什么样子？
+\end{coursemotivation}
+
+\section{把输运与扩散写在一起}
+在直线上考察实值函数 $u(t,x)$，其中 $t>0$。一维\textbf{黏性 Burgers 方程}为
+\[
+ u_t+\partial_x\!\left(\frac{u^2}{2}\right)=\nu u_{xx},\qquad \nu>0 .
+\]
+这里 $\nu$ 是常数，称为黏性系数。对于光滑解，通量的空间导数为 $uu_x$。去掉这项，就回到热方程，第四回的扩散系数 $a^2$ 在这里写作 $\nu$。令 $\nu=0$，则回到无黏 Burgers 方程。第十三回 §13.4 末的对流项 $(v\cdot\nabla)v$ 在一维标量的情形就写成 $uu_x$。Euler 方程与 Navier--Stokes 方程中都有对流，后者还有黏性扩散。这里暂时略去压强等因素，单独考察对流和扩散。这样可以用一个可解的模型研究\textbf{消黏性极限}。若把不可压缩条件也直接搬到一维，就会有 $u_x=0$，上回那些波形便都没有了。
+
+有两个不同的问题。把方程中的 $\nu$ 直接置零，会得到怎样的方程？先对每个 $\nu>0$ 解出 $u^\nu$，再让 $\nu\downarrow0$，这些光滑解又会趋近什么？若 $u^\nu_{xx}$ 很大，单凭系数小，不能断定 $\nu u^\nu_{xx}$ 逐点很小。先把 $\nu$ 固定为正，寻找求解办法。
+
+\subsection{为什么不能直接叠加}
+沿 $X'=u(t,X)$ 再算一遍，得到
+\[
+ \frac{d}{dt}u(t,X(t))=\nu u_{xx}(t,X(t)).
+\]
+右端需要相邻位置的信息。只知道这条线上的位置和波高，还不能确定二阶导数。所以这两个沿线的未知量无法像第十五回那样单独求解。
+
+这也解释了为什么先看无黏方程。两条直线是在靠近还是在分开，一张特征图就看得出来。正黏性时，下面的变换虽然能把解写成热核积分，却要再分析这个积分才能认出压缩和膨胀。反过来，变换中会出现 $1/(2\nu)$，不能在其中直接代入 $\nu=0$。
+
+若 $u,v$ 都是光滑解，把 $u+v$ 代回，时间导数与扩散项可以分开，通量却多出 $\partial_x(uv)$。第五回在区间上把热方程的解拆成一个个正弦模态，各自随时间衰减。这里两个不同模态相乘，即使起初只有两个频率，也会产生和频与差频。
+
+分离变量法在区间、矩形等边界条件适合分离的区域上很有效。一般区域未必能把边界条件分成若干个一维条件。即使能证明解存在，也未必能显式写出所需的特征函数。例如第十二回用能量估计与 Riesz 表示定理求齐次边界条件下的椭圆弱解，无须先解出各个模态。
+
+即便区域简单，非线性项也常使各个模态互相影响。能把整个方程化为线性方程的换元很少见。这里恰能先叠加热解，最后再换回来。
+
+\section{Cole--Hopf 变换}
+\begin{courseboard}
+\begin{lemma}[正热解的对数导数]\label{lem:colehopf19}
+设 $\nu>0$，$\phi$ 是热方程 $\phi_t=\nu\phi_{xx}$ 的光滑正解，则
+\[
+ u=-2\nu\,\partial_x\log\phi=-2\nu\,\frac{\phi_x}{\phi}
+\]
+满足 $u_t+uu_x=\nu u_{xx}$。
+\end{lemma}
+\end{courseboard}
+
+这里要求 $\phi>0$，使实对数有定义，也使分母不会消失。
+
+\begin{proof}
+\textbf{思路：}把 $u=-2\nu\,\partial_x\log\phi$ 代入 $u_t-\nu u_{xx}$ 时，始终保留最外层的空间导数 $\partial_x$，把热方程中能抵消的 $\phi_t-\nu\phi_{xx}$ 凑进同一个括号里；消去这一项后，商法则多出来的 $(\phi_x/\phi)^2$ 连同系数恰好给出通量导数的相反数 $-\partial_x(u^2/2)$。
+
+交换混合导数并用商的求导法则，得到
+\[
+ u_t=-2\nu\,\partial_x\!\left(\frac{\phi_t}{\phi}\right),
+ \qquad
+ u_{xx}=-2\nu\,\partial_x
+       \left(\frac{\phi_{xx}\phi-\phi_x^2}{\phi^2}\right).
+\]
+计算 $u_t-\nu u_{xx}$ 时，扩散系数要同时乘到商法则给出的两项上。于是
+\[
+ \begin{aligned}
+ u_t-\nu u_{xx}
+ &=-2\nu\,\partial_x
+ \left(\frac{(\phi_t-\nu\phi_{xx})\phi+\nu\phi_x^2}{\phi^2}\right)\\
+ &=-2\nu^2\,\partial_x\!\left(\frac{\phi_x}{\phi}\right)^2
+ =-\partial_x\!\left(\frac{u^2}{2}\right).
+ \end{aligned}
+\]
+最后一个系数也可从通量一侧独立算出，$\tfrac12(-2\nu)^2=2\nu^2$。如果只剩一个 $\nu$，应回去检查扩散项的系数。
+\end{proof}
+
+给定了变换，验证只需要求导。如果事先不知道公式，怎样想到同时取对数和导数？先把非线性项写成一个平方的导数。若能找到一个函数，使它所满足的方程中已经有一阶导数的平方，再求一次空间导数，就会出现我们需要的乘积。
+
+\begin{supplement}[从热方程推出系数]
+令 $w=\log\phi$，即 $\phi=e^w$。连求两次空间导数，得到
+\[
+ \phi_t=e^w w_t,\qquad \phi_{xx}=e^w(w_{xx}+w_x^2).
+\]
+除去 $e^w$，恰好多出一项 $\nu w_x^2$。若令 $u=cw_x$，其中 $c\ne0$ 是待定常数，则
+\[
+ u_t-\nu u_{xx}
+ =c\,\partial_x(w_t-\nu w_{xx})
+ =c\nu\,\partial_x(w_x^2)
+ =\frac{\nu}{c}\,\partial_x(u^2).
+\]
+要使右端为 $-\tfrac12\partial_x(u^2)$，只能取 $c=-2\nu$。这就说明了负号与因子 $2$ 的来由。
+\end{supplement}
+
+\subsection{反过来怎样找热解}
+若已经知道 $u$，那么 $(\log\phi)_x=-u/(2\nu)$。沿 $x$ 积分再取指数，得到
+\[
+ \phi(t,x)=A(t)\exp\!\left(-\frac{1}{2\nu}\int_0^x u(t,y)\,dy\right).
+\]
+空间导数无法确定只依赖时间的正因子 $A(t)$。这个自由度正好用来让 $\phi$ 满足热方程。
+
+\begin{supplement}[积分常数为何不能随手丢掉]
+设 $u$ 是光滑的黏性 Burgers 解，记 $U(t,x)=\int_0^x u(t,y)\,dy$。由于 $U_x=u$，
+\[
+ \partial_x\!\left(U_t+\tfrac12 U_x^2-\nu U_{xx}\right)=0 .
+\]
+故括号中的量仅依赖 $t$。在 $x=0$ 处求值，得到
+\[
+ b(t)=\tfrac12 u(t,0)^2-\nu u_x(t,0).
+\]
+任取时间区间内的 $t_0$，令 $V(t,x)=U(t,x)-\int_{t_0}^t b(s)\,ds$。于是 $V_x=u$ 且 $V_t+\tfrac12 V_x^2=\nu V_{xx}$。直接求导可得
+\[
+ \left(\partial_t-\nu\partial_x^2\right)e^{-V/(2\nu)}
+ =-\frac{e^{-V/(2\nu)}}{2\nu}
+   \left(V_t-\nu V_{xx}+\tfrac12 V_x^2\right)=0.
+\]
+这给出所需的 $A(t)=\exp((2\nu)^{-1}\int_{t_0}^t b(s)\,ds)$。再乘任意正常数不影响热方程，也不改变 $u$。例如 $u\equiv c\ne0$ 时，单独的 $e^{-cx/(2\nu)}$ 不解热方程，补上 $e^{c^2(t-t_0)/(4\nu)}$ 才解。
+\end{supplement}
+
+这种变换把原方程中的平方通量和指数函数二阶求导产生的平方项恰好配在一起。若将通量换成 $u^3$，刚才的求导仍只产生 $w_x^2$，调节一个常数已经无法匹配。即使对非线性常微分方程，能这样化成线性方程的例子也很特别。想把 Cole--Hopf 变换推广到别的方程，可以先检查换元后多出的低阶项能否与原来的非线性抵消。
+
+\subsection{把初值送进热核}
+解初值问题时，只需在 $t=0$ 反求一次热方程的初值，其后的时间因子由热方程自行确定。取有界连续初值 $u(0,x)=g(x)$。积分常数可使 $\phi_0(0)=1$，其他正的归一化只会给整个热解乘以同一常数。记
+\[
+ G(x)=\int_0^x g(y)\,dy,\qquad
+ \phi_0(x)=e^{-G(x)/(2\nu)},\qquad
+ K_\nu(t,z)=\frac{1}{\sqrt{4\pi\nu t}}e^{-z^2/(4\nu t)}.
+\]
+先解热方程，再取对数导数，得到
+\[
+ \phi(t,x)=\int_\R K_\nu(t,x-z)\phi_0(z)\,dz,\qquad
+ u(t,x)=-2\nu\,\partial_x\log\phi(t,x).
+\]
+热核里有两处容易混淆的常数。取 $g=0$，则 $\phi_0=1$，热传导应当保持这个常值。令 $z=\sqrt{4\nu t}\,y$ 检验，
+\[
+ \int_{\R}K_\nu(t,z)\,dz=\frac1{\sqrt{\pi}}\int_{\R}e^{-y^2}\,dy=1 .
+\]
+若把指数的分母误写成 $4\pi\nu t$，却保留原来的前因子，积分就会变成 $\sqrt{\pi}$。即使重新调整前面的常数，扩散系数也已变成 $\pi\nu$。
+
+\begin{supplement}[卷积的收敛与初值的恢复]
+若 $|g|\le M$，则 $|G(y)|\le M|y|$，从而 $\phi_0(y)\le e^{M|y|/(2\nu)}$。即使初始热函数无界，核的高斯衰减仍足以保证绝对收敛。在正时间的紧时空区域上，任一阶核导数乘上 $\phi_0$ 仍可用一个多项式乘以 $e^{-c y^2+C|y|}$ 控制，其中 $c>0$。所以 $\phi$ 光滑并满足热方程，且积分中处处为正，故 $\phi>0$。
+
+利用 $\partial_x K_\nu(t,x-y)=-\partial_y K_\nu(t,x-y)$ 作分部积分。高斯衰减使两端边界项为零，且 $\phi_0'=-g\phi_0/(2\nu)$，故
+\[
+ u(t,x)=-2\nu\frac{\phi_x(t,x)}{\phi(t,x)}
+ =\frac{\int_\R K_\nu(t,x-y)g(y)\phi_0(y)\,dy}
+        {\int_\R K_\nu(t,x-y)\phi_0(y)\,dy}.
+\]
+这是初速度的加权平均，立即得到 $\inf g\le u(t,x)\le\sup g$。由于权重本身含有 $g$ 的原函数，所得解对初值仍是非线性的。
+
+在两个积分中令 $y=x+\sqrt{4\nu t}\,z$。固定 $\nu>0$ 与 $x$，当 $0<t\le1$ 时，被积函数均可由 $C_x e^{-z^2+C|z|}$ 控制。由连续性与控制收敛，分子趋于 $g(x)\phi_0(x)$，分母趋于 $\phi_0(x)>0$，所以 $u(t,x)\to g(x)$。若改为直接对热核求导，可将分子中的 $g(y)$ 换成 $(x-y)/t$，两式相等。
+\end{supplement}
+
+\begin{furtherreading}
+L.\ C.\ Evans，\textit{Partial Differential Equations}（第 2 版，2010），§4.4.1 b，印刷第 196--197 页，式 (5)--(10)。对照从 $-\infty$ 起算的原函数与这里从 $0$ 起算的原函数，并比较两种分子。取有限基点时，无须假定初速度在负半轴上可积。
+\end{furtherreading}
+
+\section{一条光滑波形怎样逼近跳跃}
+\subsection{先指定两侧的远场}
+有黏性时也可研究稀疏波，这里先看激波。第十五回给出 $u_L>u_R$ 时的波速 $s=(u_L+u_R)/2$。能否用两个常速度对应的热解拼出一条平滑过渡的波？
+
+取 $d=(u_L-u_R)/2>0$。考虑沿直线 $x=st+x_0$ 平移的波形
+\[
+ u^\nu(t,x)=s-d\tanh\!\left(\frac{d(x-st-x_0)}{2\nu}\right).
+\]
+固定 $t$，让 $x$ 从负无穷走向正无穷，双曲正切由 $-1$ 增至 $1$，前面的负号使波高从 $u_L$ 降到 $u_R$。常数 $x_0$ 决定初始中心位置。哪一步计算能同时给出这个波形和传播速度？
+
+\begin{supplement}[精选例题：将两支正热解相加]
+先令 $x_0=0$。刚才验证过，常速度 $c$ 对应热解
+\[
+ \phi_c(t,x)=\exp\!\left(-\frac{cx}{2\nu}+\frac{c^2t}{4\nu}\right).
+\]
+先在线性方程中相加，取 $\phi=\phi_{u_L}+\phi_{u_R}$。两项都为正，故变换后
+\[
+ u^\nu=\frac{u_L\phi_{u_L}+u_R\phi_{u_R}}{\phi_{u_L}+\phi_{u_R}},
+ \qquad
+ \frac{\phi_{u_L}}{\phi_{u_R}}=\exp\!\left(-\frac{d(x-st)}{\nu}\right).
+\]
+两支权重相等的点恰为 $x=st$。把比值代入并用 $\tanh z=(e^{2z}-1)/(e^{2z}+1)$，得到上式在 $x_0=0$ 时的波形。再把 $x$ 平移为 $x-x_0$，方程不变，就得到一般情形。
+\end{supplement}
+
+\begin{center}
+\begin{tikzpicture}[x=1.17cm,y=1.48cm,>=Stealth]
+ \draw[->,black!65] (-4,0)--(4.2,0) node[right] {$x-st$};
+ \draw[->,black!65] (0,-1.33)--(0,1.45) node[above] {$u^\nu-s$};
+ \draw[dashed] (-3.9,1)--(0,1) node[right] {$d$};
+ \draw[dashed] (3.9,-1)--(0,-1) node[left] {$-d$};
+ \draw[thick,readbar,domain=-3.8:3.8,samples=96,smooth,variable=\t]
+    plot ({\t},{(1-exp(1.0*\t))/(1+exp(1.0*\t))});
+ \draw[very thick,accentblue,domain=-3.8:3.8,samples=124,smooth,variable=\t]
+    plot ({\t},{-sign(\t)*(1-exp(-4.0*abs(\t)))/(1+exp(-4.0*abs(\t)))});
+ \draw[->,readbar] (-3,.36) node[below] {$\nu=1$} --(-1.7,.68);
+ \draw[->,accentblue] (2.45,-1.38) node[below] {$\nu=1/4$} --(.87,-.94);
+\end{tikzpicture}
+\end{center}
+图中 $d=1$，$x_0=0$。当黏性减小时，中心坡度 $u^\nu_x(t,st)=-d^2/(2\nu)$ 的绝对值增大，而过渡层宽度与 $\nu/d$ 同阶。对固定的 $x<st$，极限为 $s+d=u_L$；对 $x>st$，极限为 $s-d=u_R$。中心的取值始终为 $s$。因波形一致有界，固定时刻在每个有界区间上也有任意有限 $L^q$（$1\le q<\infty$）收敛，却不可能在跨过跳跃的区间上一致收敛。
+
+这族行波中，输运造成的陡化与扩散保持平衡。中心仍以激波速度前进，间断线却被有宽度的过渡层替代。若直接令 $t=0$，得到的仍是平滑曲线。规定两端在无穷远处的值，并没有规定两端之间的初始波形。
+
+\subsection{固定初始阶梯时的热核解}
+\begin{supplement}[同样的左右状态，两种不同的初值]
+若从一开始就给定阶梯 $g(x)=u_L$（$x<0$）、$g(x)=u_R$（$x>0$），其中 $u_L>u_R$，则热初值为
+\[
+ \phi_0(y)=\begin{cases}e^{-u_L y/(2\nu)},&y<0,\\
+                         e^{-u_R y/(2\nu)},&y\ge0.\end{cases}
+\]
+每个半轴上只有一支指数。把这两支都延伸到整条实线再相加，就改动了初值。为保留原来的分界，记
+\[
+ A=\int_{-\infty}^{0}K_\nu(t,x-y)e^{-u_Ly/(2\nu)}\,dy,\qquad
+ B=\int_{0}^{\infty}K_\nu(t,x-y)e^{-u_Ry/(2\nu)}\,dy .
+\]
+于是 $\phi=A+B$。在两条半轴上分别分部积分，$y=0$ 处的边界项一正一负，因 $\phi_0(0-)=\phi_0(0+)=1$ 而抵消。故
+\[
+             u^\nu(t,x)=\frac{u_L A+u_R B}{A+B}.
+\]
+每个固定 $x\ne0$ 都是 $g$ 的连续点，§16.2 的换元与控制收敛仍适用，故 $t\downarrow0$ 时恢复阶梯。又因解在两侧状态之间，初值也在局部 $L^1$ 中达到。
+\end{supplement}
+
+\begin{supplement}[截断的高斯积分如何选出激波]
+要看清黏性趋零时两项谁占优势，把指数配方为
+\[
+ -\frac{(x-y)^2}{4\nu t}-\frac{cy}{2\nu}
+ =-\frac{(y-x+ct)^2}{4\nu t}-\frac{cx}{2\nu}+\frac{c^2t}{4\nu}.
+\]
+记 $\Phi(z)=(2\pi)^{-1/2}\int_{-\infty}^z e^{-r^2/2}\,dr$，沿用上面的整线热解 $\phi_c$。分别以 $r=(y-x+ct)/\sqrt{2\nu t}$ 换元，得
+\[
+ A=\phi_{u_L}\Phi\!\left(\frac{u_Lt-x}{\sqrt{2\nu t}}\right),\qquad
+ B=\phi_{u_R}\Phi\!\left(\frac{x-u_Rt}{\sqrt{2\nu t}}\right).
+\]
+这两个截断因子恰是半轴积分与整线积分的差别。固定 $t>0$。若 $x<st$，则 $u_Lt-x>0$，$A$ 中的 $\Phi$ 趋于 $1$，且
+\[
+ 0\le\frac BA\le
+ \frac{\exp(d(x-st)/\nu)}{\Phi((u_Lt-x)/\sqrt{2\nu t})}\longrightarrow0 .
+\]
+若 $x>st$，则 $x-u_Rt>0$，用相同估计得 $A/B\to0$。在 $x=st$，两支指数相等，两个截断因子也相等，故 $u^\nu(t,st)=s$。因此这份固定的初值在消黏性极限下也给出左 $u_L$、右 $u_R$ 的激波。对每个固定正时刻，由有界性还有局部 $L^1$ 收敛。
+\end{supplement}
+
+\begin{classroomqa}[波形会不会逐渐平息]
+飞机飞过产生激波后，空气最终会慢慢恢复平静，这在偏微分方程里对应着激波研究的几个核心问题：给定方程是否存在这样的波、初值受到扰动后波形是否稳定（有时还要先调整波的位置），以及时间趋于无穷时解的大时间渐近行为是什么。需要注意的是，固定地点看到的衰减和随波前进坐标下看到的形状并不相同；例如上面的黏性行波在随波移动的坐标下完全不变，两端状态的差也不会自行消失。
+\end{classroomqa}
+
+这两回的一维标量模型已经解释了非线性方程中特征线的汇聚与分离，而在真实的流体力学模型里——比如可压 Euler 方程中的激波形成，或是多维 Navier--Stokes 方程中涡旋的演化——还要在此基础上把压强、密度或不可压缩约束加进来一起分析。
+
+\begin{supplement}[为什么正黏性与熵条件方向相合]
+设 $\eta$ 光滑且凸，$q'(v)=v\eta'(v)$。对光滑黏性解用链式法则，
+\[
+ \partial_t\eta(u^\nu)+\partial_x q(u^\nu)
+ =\nu\,\partial_{xx}\eta(u^\nu)
+   -\nu\eta''(u^\nu)|u^\nu_x|^2
+ \le\nu\,\partial_{xx}\eta(u^\nu).
+\]
+取非负测试函数，支撑紧含于正时间，把右端的两个导数都移到测试函数上。若解一致有界，所得积分为 $O(\nu)$。上面的阶梯初值例还给出几乎处处收敛，故左端按分布收敛到极限解的熵产生项，得到第十五回的不等式。这里用到了解的收敛性，单靠这个不等式没有证明任意初值下极限都存在。
+\end{supplement}
+
+一处的解由哪里的数据决定？匀速输运沿特征读初值，热方程对初温取加权平均，波动方程用到波锥内或锥面上的数据，稳态问题要看源项与边界值。估计误差时要区分点值、两点之差和区域积分。同一梯度估计在不同维数能控制的量也不同。
+
+黏性 Burgers 方程用热核平均变换后的初值，再取对数导数恢复速度。阶梯和行波的远场相同，前者分半轴积分，后者用整条实线。
+
+\PDECompareModels
+\clearpage
+\fi
+\BookReview{
+\ReviewSection{正热解与黏性 Burgers 方程}
+取 $\nu>0$，沿特征 $X'=u(t,X)$ 仍有 $\frac{d}{dt}u(t,X(t))=\nu u_{xx}(t,X(t))$。只凭沿线的波高无法算出右端。原方程为
+\[
+ u_t+\partial_x(u^2/2)=\nu u_{xx}.
+\]
+去掉扩散项得到无黏输运，去掉非线性通量得到热方程。先令 $\nu=0$ 可直接画特征，下文的逆变换却要除以 $\nu$，须先对正黏性求解才能研究极限。分离变量要看区域和边界条件，证明存在性也未必能写出各个模态。直接相加两个解会多出 $\partial_x(uv)$，故先对热解叠加，再做 Cole--Hopf 变换。
+
+若 $\phi_t=\nu\phi_{xx}$ 且 $\phi>0$ 光滑，则 $w=\log\phi$ 满足 $w_t-\nu w_{xx}=\nu w_x^2$。令 $u=cw_x$，得到 $u_t-\nu u_{xx}=(\nu/c)\partial_x(u^2)$，所以 $c=-2\nu$。直接验证时，保留最外层的 $\partial_x$，括号内用 $\phi_t=\nu\phi_{xx}$ 消去二阶导数，剩下
+\[
+ u_t-\nu u_{xx}
+ =-2\nu\,\partial_x\left(\frac{\phi_t-\nu\phi_{xx}}{\phi}
+                      +\nu\frac{\phi_x^2}{\phi^2}\right)
+ =-\partial_x(u^2/2).
+\]
+反过来，令 $U(t,x)=\int_0^x u(t,y)\,dy$，则 $U_t+\tfrac12 U_x^2-\nu U_{xx}=b(t)$ 与 $x$ 无关。减去 $\int_{t_0}^t b(s)\,ds$ 得 $V$，$\phi=e^{-V/(2\nu)}$ 才满足热方程。仅给 $\phi$ 乘正常数不改变 $u$。
+
+\begin{courserecap}[给定有界连续初值时]
+记 $g=u(0,\cdot)$，$\phi_0(x)=\exp[-(2\nu)^{-1}\int_0^x g(y)\,dy]$，$K_\nu(t,x)=(4\pi\nu t)^{-1/2}e^{-x^2/(4\nu t)}$。卷积均对空间变量进行。
+\[
+ \phi=K_\nu*\phi_0>0,\qquad
+ u=-2\nu\,\phi_x/\phi=\frac{K_\nu*(g\phi_0)}{K_\nu*\phi_0}.
+\]
+保持常数要求 $\int_\R K_\nu(t,z)\,dz=1$，$\pi$ 只在根号内。高斯衰减压过 $\phi_0$ 的至多指数增长，导数可移给初值，$\phi_0'=-g\phi_0/(2\nu)$。由加权平均得 $\inf g\le u\le\sup g$，令 $t\downarrow0$，分子分母分别趋于 $g\phi_0$ 与 $\phi_0$。
+\end{courserecap}
+
+\ReviewSection{小黏性下的行波}
+取 $u_L>u_R$，$s=(u_L+u_R)/2$，$d=(u_L-u_R)/2$。两支热解 $\phi_c=e^{-cx/(2\nu)+c^2t/(4\nu)}$ 分别取 $c=u_L,u_R$，相加后变换。两支的比值为 $e^{-d(x-st)/\nu}$，故
+\[
+ u^\nu(t,x)=s-d\tanh\!\left(\frac{d(x-st)}{2\nu}\right).
+\]
+相等权重决定中心速度 $s$，中心斜率为 $-d^2/(2\nu)$。当 $\nu\downarrow0$，在 $x<st$ 和 $x>st$ 分别趋于 $u_L$ 和 $u_R$。平移 $x\mapsto x-x_0$ 得一般波形，中心在 $st+x_0$。初值始终是平滑曲线，且随 $\nu$ 改变。
+\clearpage
+\ReviewSection{固定阶梯初值与消黏性极限}
+仍设 $u_L>u_R$，$s=(u_L+u_R)/2$，$d=(u_L-u_R)/2$。若要求 $t=0$ 时以原点为界，左边恒为 $u_L$、右边恒为 $u_R$，热初值在左右半轴分别为 $e^{-u_L y/(2\nu)}$、$e^{-u_R y/(2\nu)}$。令 $A,B$ 为这两段分别与热核卷积的结果。在半轴上分部积分，原点处热初值连续，边界项相消，故
+\[
+ \phi=A+B,\qquad u^\nu=\frac{u_L A+u_R B}{A+B}.
+\]
+将 $-(x-y)^2/(4\nu t)-cy/(2\nu)$ 配方得到 $-(y-x+ct)^2/(4\nu t)+\log\phi_c$，其中 $\phi_c=\exp(-cx/(2\nu)+c^2t/(4\nu))$。记 $\Phi$ 为标准正态分布函数，半轴积分给出
+\[
+ A=\phi_{u_L}\Phi\!\left(\frac{u_Lt-x}{\sqrt{2\nu t}}\right),\qquad
+ B=\phi_{u_R}\Phi\!\left(\frac{x-u_Rt}{\sqrt{2\nu t}}\right).
+\]
+固定 $\nu$，当 $t\downarrow0$，在 $x\ne0$ 恢复阶梯。固定 $t>0$，当 $\nu\downarrow0$，若 $x<st$ 则 $A$ 的截断因子趋于 $1$，$\phi_{u_R}/\phi_{u_L}=e^{d(x-st)/\nu}\to0$，故 $u^\nu\to u_L$。若 $x>st$ 则 $u^\nu\to u_R$，在 $x=st$ 两支始终等权。两种初值给出同一激波极限，正黏性时的解不同。
+
+\begin{courserecap}[熵不等式的方向]
+光滑凸函数 $\eta$ 与 $q'(v)=v\eta'(v)$ 给出
+\[
+ \partial_t\eta(u^\nu)+\partial_x q(u^\nu)
+ =\nu\partial_{xx}\eta(u^\nu)-\nu\eta''(u^\nu)|u^\nu_x|^2 .
+\]
+第二项非正。第一项与紧支光滑测试函数配对，把两次求导都移给测试函数，在解一致有界时得到 $O(\nu)$。在阶梯例中又有几乎处处收敛，故极限满足分布意义的熵不等式。
+\end{courserecap}
+}

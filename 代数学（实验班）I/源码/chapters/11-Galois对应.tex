@@ -1,4 +1,4 @@
-\chapter{由子群寻中间域\quad 借共轭辨正规性}
+\chapter{映子群对偶中间域\quad 借共轭细辨正规塔}
 \ifreviewonly\else
 
 \begin{coursemotivation}
@@ -110,7 +110,7 @@ $\sigma\tau$ & $(-\sqrt2,-\sqrt3)$ & $b=c=0$ & $\Q(\sqrt6)$\\
 \[
     \Gal(K/E)=\{g\in G\mid g|_E=\id_E\}\le G .
 \]
-把基域从 $F$ 扩大到 $E$ 后，为什么 $K/E$ 仍是 Galois 扩张？对每个 $\alpha\in K$，极小多项式 $m_{\alpha,E}$ 都整除 $m_{\alpha,F}$。后者在 $K$ 中分裂且无重根，前者也一样。因此上层 $K/E$ 既正规又可分，下层 $E/F$ 却未必正规。
+把基域从 $F$ 扩大到 $E$ 后，为什么 $K/E$ 仍是 Galois 扩张？对每个 $\alpha\in K$，极小多项式 $m_{\alpha,E}$ 都整除 $m_{\alpha,F}$。后者在 $K$ 中分裂且无重根，前者也一样。所以上层 $K/E$ 既正规又可分，下层 $E/F$ 却未必正规。正因如此，与 $E$ 配对的是逐点固定 $E$ 的上层子群 $H=\Gal(K/E)$。下层自同构群 $\Aut_F(E)$ 始终存在，即使它只有恒等映射。由后文的限制映射可知，一般有 $\Aut_F(E)\cong N_G(H)/H$，当 $H$ 正规时才可写成 $G/H$。
 
 \begin{courseboard}[基本定理（一）一一对应]
 下列两个操作互为逆映射，两端都包括在内。
@@ -132,20 +132,24 @@ $\sigma\tau$ & $(-\sqrt2,-\sqrt3)$ & $b=c=0$ & $\Q(\sqrt6)$\\
 从定义直接读出的只有 $H\subseteq \Gal(K/K^H)$ 与 $E\subseteq K^{\Gal(K/E)}$。例如 $H$ 的元素当然固定 $K^H$，但怎么知道没有更多的自同构也固定它？要把包含改成等号，需要控制扩张次数。
 
 \par\Needspace{10\baselineskip}
-\begin{supplement}[用本原元证明两个操作互逆]
-固定 $H\le G$，记 $D=K^H$。由本原元定理取 $K=F(\theta)$，则 $K=D(\theta)$。要证 $[K:D]\le|H|$，只需找一个以 $\theta$ 为根、次数不超过 $|H|$ 的非零多项式。为使系数落在 $D$ 中，取
+\coursetopic{用一个本原元控制整个子群}
+固定 $H\le G$，记 $D=K^H$。$K/D$ 仍为有限 Galois 扩张，因而 $|\Gal(K/D)|=[K:D]$。已知 $H$ 包含在这个群里，现在只差反向的大小估计。由本原元定理取 $K=D(\theta)$。要证 $[K:D]\le|H|$，只需找一个以 $\theta$ 为根、次数不超过 $|H|$ 的非零多项式。为使系数落在 $D$ 中，取
 \[
                   P_H(X)=\prod_{h\in H}(X-h(\theta)).
 \]
-任取 $u\in H$，对系数施行 $u$，因子就改为 $X-uh(\theta)$。左乘 $u$ 只重新排列 $H$，所以每个系数都被 $H$ 固定。按 $D$ 的定义，$P_H\in D[X]$。又有 $P_H(\theta)=0$，故
+任取 $u\in H$，对系数施行 $u$，因子就改为 $X-uh(\theta)$。左乘 $u$ 只重新排列 $H$，所以每个系数都被 $H$ 固定。按 $D$ 的定义，$P_H\in D[X]$。因为 $\id\in H$，乘积中有因子 $X-\theta$，从而 $m_{\theta,D}\mid P_H$。把两端的估计接在一起，便有
 \[
  |H|\ \le\ |\Gal(K/D)|\ =\ [K:D]
      =\deg m_{\theta,D}\ \le\ \deg P_H=|H|.
 \]
-第一步用了 $H\subseteq\Gal(K/D)$。由于 $K/D$ 是有限 Galois 扩张，群阶等于 $[K:D]$。又由 $K=D(\theta)$，这个次数就是 $\deg m_{\theta,D}$。首尾相等，故 $H$ 与 $\Gal(K/D)$ 同阶，从而 $H=\Gal(K/D)$。
+第一步用了 $H\subseteq\Gal(K/D)$，前两个等号分别用了 $K/D$ 有限 Galois 和 $K=D(\theta)$。首尾相等，故 $H$ 与 $\Gal(K/D)$ 同阶。这里要证的是两个子群相等，只有抽象同构还不够。利用最初的包含关系，才得 $H=\Gal(K/D)$。
 
-再从 $E$ 出发，取 $H=\Gal(K/E)$，仍记 $D=K^H$。由定义有 $E\subseteq D$。刚才已证 $[K:D]=|H|$，而 $K/E$ 是有限 Galois 扩张，故 $|H|=[K:E]$。由塔律得 $[D:E]=1$，即 $D=E$。取 $E=F$ 才得到 $K^G=F$，前面判定 $P_H$ 的系数属于 $D$ 时只用了不动域的定义。
-\end{supplement}
+再从 $E$ 出发。由定义，$E\subseteq K^{\Gal(K/E)}$。怎样证明右边没有多出的元素？把 $H=\Gal(K/E)$ 代入刚证出的 $|H|=[K:K^H]$，就有
+\[
+  \underbrace{[K:E]=|\Gal(K/E)|}_{K/E\ \text{有限 Galois}}
+          =[K:K^{\Gal(K/E)}].
+\]
+结合已有的包含关系，由塔律得 $[K^{\Gal(K/E)}:E]=1$，故 $K^{\Gal(K/E)}=E$。取 $E=F$ 才得到 $K^G=F$，前面判定 $P_H$ 的系数属于 $D$ 时只用了不动域的定义。
 
 \par\Needspace{4\baselineskip}
 有了这个双射，开头的问题就有了答案。$C_2\times C_2$ 恰有三个非平凡真子群，图中的三个二次域便是全部真中间域。
@@ -236,7 +240,9 @@ $\sigma\tau$ & $(-\sqrt2,-\sqrt3)$ & $b=c=0$ & $\Q(\sqrt6)$\\
 \end{lemma}
 
 \begin{proof}
-因为 $\sigma$ 固定 $f$ 的系数，$f(\sigma(\alpha))=\sigma(f(\alpha))=0$。这只证明了轨道上的元素都是根。要证明没有遗漏，仿照 §11.2 补证中的做法，让整个群 $G$ 作用在 $\alpha$ 上，构造多项式
+\textbf{思路：}由群作用保持系数立知轨道中的元素都是 $f$ 的根；为证没有遗漏，用整条轨道构造首一多项式 $P(X)$，验证其系数在 $G$ 下不变而落入 $F[X]$，再由 $f$ 与 $P$ 共享根 $\alpha$ 推出两者在 $F[X]$ 中不互素，结合 $f$ 不可约即得 $f\mid P$。
+
+因为 $\sigma$ 固定 $f$ 的系数，$f(\sigma(\alpha))=\sigma(f(\alpha))=0$。这只证明了轨道上的元素都是根。要证明没有遗漏，仿照 §11.2 中对本原元的做法，让整个群 $G$ 作用在 $\alpha$ 上，构造多项式
 \[
                   P(X)=\prod_{\sigma\in G}(X-\sigma(\alpha)).
 \]
@@ -267,6 +273,12 @@ $\sigma\tau$ & $(-\sqrt2,-\sqrt3)$ & $b=c=0$ & $\Q(\sqrt6)$\\
 再看引理本身。$G$ 在根集上的作用是传递的，即任给两个根，总有自同构把一个送到另一个。知道了自同构对所有根的作用，能否唯一确定这个自同构？
 
 设 $D$ 是 $f$ 的全部根在 $F$ 上生成的域。固定每个根就逐点固定了 $D$，所以这个作用的核是 $\Gal(K/D)$，阶为 $[K:D]$。因此作用忠实当且仅当 $D=K$。例如在 $\Q(\sqrt2,\sqrt3)$ 中，只看 $X^2-2$ 的两个根就分不清 $\tau$ 和恒等映射，因为 $\tau$ 只改变 $\sqrt3$ 的符号。
+
+特别地，若 $K$ 是 $n$ 次可分（即无重根）多项式 $f\in F[X]$ 在 $F$ 上的分裂域，则 $D=K$；给 $f$ 的 $n$ 个互异根编号后，该忠实作用就诱导出单群同态
+\[
+ \Gal(K/F)\hookrightarrow S_n .
+\]
+由此可见，Galois 群自然可视作根集置换群 $S_n$ 的子群（这也是通常沿用置换记号 $\sigma,\tau$ 表示 Galois 群元素的由来），并立刻给出整除限制 $[K:F]=|\Gal(K/F)|\mid n!$，较第九回的阶乘上界 $[K:F]\le n!$ 更为精细。进一步，$f$ 在 $F$ 上不可约当且仅当 $\Gal(K/F)$ 在这 $n$ 个根上的作用传递：正向即上述轨道引理；反之，若 $f$ 在 $F[X]$ 中可分解为两个非常数因子之积，因 $f$ 无重根，两个因子的根集互不相交且各自在 $G$-作用下封闭，故根集至少裂成两条轨道，作用不再传递。
 
 \coursetopic{限制到小域以后，哪些映射变得相同}
 现在已知 $H$ 正规与 $E/F$ 正规等价。要用第一同构定理得到 $G/H\cong\Gal(E/F)$，我们来找满同态 $G\to\Gal(E/F)$，使它的核恰为 $H$。为什么选这个方向？$E$ 的自同构向 $K$ 延拓时可能有多种选择，$K$ 的每个自同构在 $E$ 上的限制却是唯一的。
@@ -572,9 +584,56 @@ $K$ 是 $X^{q^n}-X$ 在 $\F_q$ 上的分裂域，故 $K/\F_q$ 正规。有限域
 \end{center}
 左图中，$x\mapsto x^q$ 生成 $\Gal(\F_{q^n}/\F_q)$。右图中，$\zeta_n$ 生成的是乘法群 $\mu_n$。那么 $\Gal(\Q(\zeta_n)/\Q)$ 是什么群？哪些自同构能生成它？什么时候只用一个就够了？
 
-先看 $\zeta_n$ 能被送到哪里。它的每个共轭根都有乘法阶 $n$，只能是 $\zeta_n^a$，其中 $\gcd(a,n)=1$。这样的根有 $\varphi(n)$ 个，这给出次数的上界。§9.1 的补证用模素数约化说明所有本原 $n$ 次单位根彼此共轭，故 $[\Q(\zeta_n):\Q]=\varphi(n)$。
+先看 $\zeta_n$ 能被送到哪里。自同构保持乘法阶，所以它的像只能是 $\mu_n$ 的生成元，也就是本原 $n$ 次单位根。$\zeta_n^a$ 的阶为 $n/\gcd(a,n)$，于是可选的指数恰是模 $n$ 的可逆类。要证明每个选择都给出自同构，须说明这些本原根满足同一个极小多项式。§9.1 已由另一条途径证明了次数公式。现在把多项式本身写出来，再看模素数的办法为什么奏效。
 
-\begin{supplement}[分圆域的 Galois 群及其生成元]
+\coursetopic{按乘法阶分解单位根}
+对 $n\ge2$ 定义第 $n$ 个\textbf{分圆多项式}
+\[
+ \Phi_n(X)=\prod_{a\in(\Z/n\Z)^\times}(X-\zeta_n^a),\qquad
+ \deg\Phi_n=\varphi(n).
+\]
+另记 $\Phi_1(X)=X-1$。定义中出现了复数，为什么展开后连分母都不会有？
+
+将 $X^n-1$ 的根 $\zeta_n^b$ 按 $d=\gcd(b,n)$ 分组。写 $b=di$，则 $i$ 遍取模 $n/d$ 的可逆类，$\zeta_n^{di}=\zeta_{n/d}^i$ 恰好遍取阶为 $n/d$ 的根。$b=0$ 单独给出根 $1$。所以
+\[
+ X^n-1=\prod_{b=0}^{n-1}(X-\zeta_n^b)
+      =\prod_{d\mid n}\Phi_{n/d}(X)=\prod_{d\mid n}\Phi_d(X).
+\]
+由此对 $n$ 归纳。若真因数对应的 $\Phi_d$ 已是整系数首一式，则
+\[
+ \Phi_n(X)=\frac{X^n-1}{\prod_{d\mid n,\,d<n}\Phi_d(X)} .
+\]
+用首一式作除数，在 $\Z[X]$ 中即可求商和余式。到 $\C[X]$ 中看，余式为零，商为 $\Phi_n$，由唯一性知 $\Phi_n\in\Z[X]$。这也是首一情形下 Gauss 引理所保证的整除性。
+
+\begin{courseboard}[分圆多项式的不可约性]
+$\Phi_n$ 在 $\Q[X]$ 中不可约，因其首一，也在 $\Z[X]$ 中不可约。任一本原 $n$ 次单位根 $\xi$ 都满足 $m_{\xi,\Q}=\Phi_n$，因而 $[\Q(\xi):\Q]=\varphi(n)$。
+\end{courseboard}
+
+\textbf{为什么只考虑素数次幂？} 取任一本原根 $\xi$，记 $f=m_{\xi,\Q}$。已有 $f\mid\Phi_n$。要让 $f$ 具有另一个根 $\xi^a$，可把与 $n$ 互素的正整数 $a$ 分解成素数的乘积。每一步取 $p$ 次幂时，$p\nmid n$，所得仍是本原根。若能证明这一步不改变极小多项式，就能换用刚得到的根重复这一步，直至遍历所有本原根。关键在于论证必须适用于任意起点 $\xi$。
+
+\textbf{从两个不同的因子推出模 $p$ 后的重因子。} 令 $g=m_{\xi^p,\Q}$。反设 $f\ne g$。它们是 $\Phi_n$ 的两个不同的首一不可约因子，因而互素。另一方面，$g(\xi^p)=0$，故 $\xi$ 是 $g(X^p)$ 的根。这样得到两条整除关系
+\[
+       fg\mid\Phi_n,\qquad f(X)\mid g(X^p).
+\]
+\begin{classroomqa}[在 $\Q$ 上取的极小多项式，能直接模 $p$ 吗？]
+约分后的分母须与 $p$ 互素。对 $X+1/p$ 清分母，$pX+1$ 模 $p$ 后只剩常数 $1$。若多乘一个 $p$，整个式子就化成了零。
+
+这里 $f,g$ 都是 $X^n-1$ 的首一有理因子。由 Gauss 引理，将它分解为本原整系数不可约因子的乘积。各因子首项系数取正，乘积为 $1$，故都首一。由唯一分解知 $f,g\in\Z[X]$，约化后次数不变，无须仍不可约。
+\end{classroomqa}
+用首一式作除法，两条整除的商也在 $\Z[X]$ 中。写 $g(X^p)=f(X)h(X)$。
+
+记上横线为系数模 $p$。在特征 $p$ 的环 $\F_p[X]$ 中，二项式展开的交叉项系数均被 $p$ 整除，故和的 $p$ 次幂等于 $p$ 次幂之和；又由 Fermat 小定理，每个系数 $c\in\F_p$ 都满足 $c^p=c$，因此先代入 $X^p$ 与把整个多项式取 $p$ 次幂的结果相同。于是
+\[
+ \bar f(X)\bar h(X)=\bar g(X^p)=\bar g(X)^p,\qquad
+ \bar f\bar g\mid\overline{\Phi_n}\mid X^n-1 .
+\]
+由第一式，取 $\bar f$ 的任一不可约因子 $q$，就有 $q\mid\bar g$。再看第二式，$q^2\mid X^n-1$。但 $p\nmid n$，故
+\[
+ \gcd(X^n-1,nX^{n-1})=\gcd(X^n-1,X^{n-1})=1.
+\]
+若有因子 $q^2$，形式求导后仍有因子 $q$，与此矛盾。因此 $g=f$。反复取幂就得到 $f=\Phi_n$。若 $p\mid n$，则在特征 $p$ 下 $X^n-1=(X^{n/p}-1)^p$，最后一步恰好失效。
+
+\coursetopic{分圆域的 Galois 群}
 设 $n\ge 2$。每个自同构 $\sigma$ 都由 $\sigma(\zeta_n)=\zeta_n^a$ 唯一确定。复合两个自同构，指数就按模 $n$ 相乘。因此
 \[
   \Gal(\Q(\zeta_n)/\Q)\hookrightarrow(\Z/n\Z)^\times,\qquad
@@ -582,13 +641,16 @@ $K$ 是 $X^{q^n}-X$ 在 $\F_q$ 上的分裂域，故 $K/\F_q$ 正规。有限域
 \]
 是单同态。两边的阶都等于 $\varphi(n)$，所以这是同构。$n=1$ 时分圆域就是 $\Q$，群平凡。
 
+也可直接构造逆映射。把 $\Q[X]/(\Phi_n)$ 中的 $\bar X$ 分别送到 $\zeta_n$ 和 $\zeta_n^a$，两次得到的像都是 $\Q(\zeta_n)$，因为 $a$ 模 $n$ 可逆。从第一个同构的逆再接第二个同构，便把 $\zeta_n$ 送到 $\zeta_n^a$。
+
+\begin{supplement}[生成元的判别]
 当 $n\ge 2$ 且 $\gcd(a,n)=1$ 时，以 $\sigma_a$ 表示把 $\zeta_n$ 送到 $\zeta_n^a$ 的自同构。$\sigma_{a_1},\ldots,\sigma_{a_k}$ 生成全群，当且仅当 $\bar a_1,\ldots,\bar a_k$ 生成 $(\Z/n\Z)^\times$。特别地，$\sigma_a$ 单独生成全群当且仅当 $\bar a$ 的乘法阶是 $\varphi(n)$。
 
 例如模 $8$ 的可逆剩余类 $1,3,5,7$ 的平方全为 $1$，没有阶为 $4$ 的元素。由 $3\cdot5\equiv7\pmod8$ 知 $\sigma_3,\sigma_5$ 生成全群。虽然 $\mu_8$ 循环，$\Gal(\Q(\zeta_8)/\Q)$ 却同构于 $C_2\times C_2$。域由一个元素生成，并不保证它的自同构群循环。
 \end{supplement}
 
 \begin{furtherreading}
-肖梁《Honors Abstract Algebra at Peking University》（2023），§17.3 引理 17.3.2 与例 17.3.3，印刷第 119--120 页。先按指数写出十二次扩张的中间域，再和该例对照。§17.4 定义 17.4.1 与推论 17.4.5 分别说明本原单位根与分圆域的自同构群。
+肖梁《Honors Abstract Algebra at Peking University》（2023），§17.3 引理 17.3.2 与例 17.3.3，印刷第 119--120 页。先按指数写出十二次扩张的中间域，再和该例对照。§17.4 引理 17.4.3、定理 17.4.4 与推论 17.4.5（印刷第 120--121 页）从按阶分组推到分圆域的自同构群。
 \end{furtherreading}
 
 \section{从给定的群反求域扩张}
@@ -605,17 +667,84 @@ $K$ 是 $X^{q^n}-X$ 在 $\F_q$ 上的分裂域，故 $K/\F_q$ 正规。有限域
 \]
 上层实现了 $C_3$，基域却换成了 $E$。若要在 $L$ 中找到以 $\Q$ 为基域的三阶循环扩张，就得找 $S_3$ 中指数为 $3$ 的正规子群。可是三个二阶子群都不正规。
 
-\begin{supplement}[在 $\Q$ 上实现 $C_3$]
-换一个分裂域试试。取 $M=\Q(\zeta_7)$。六阶阿贝尔群 $\Gal(M/\Q)\cong(\Z/7\Z)^\times$ 中，恒等映射和复共轭对应 $\{1,-1\}$，组成二阶正规子群 $N$。故
+\coursetopic{把加法群写成乘法群的商}
+换一个大域。若能找到素数 $p$ 使 $3\mid p-1$，则 $(\Z/p\Z)^\times$ 是阶为 $p-1$ 的循环群，有商群 $C_3$。因此可以从 $\Q(\zeta_p)$ 中取一个中间域。这个办法能同时处理任意多个循环因子。
+
+\begin{courseboard}[有理数域上的有限阿贝尔群]
+给定任意有限阿贝尔群 $G$，存在一个有限 Galois 扩张 $K/\Q$ 满足 $\Gal(K/\Q)\cong G$。
+\end{courseboard}
+
+平凡群取 $K=\Q$。其余由有限阿贝尔群结构定理写成 $G\cong\prod_i C_{n_i}$，各 $n_i>1$，可为合数，也可重复。模 $n_i$ 的单位群只有 $\varphi(n_i)<n_i$ 个元素，无法满射到 $C_{n_i}$。
+
+对每个 $n_i$，依次试 $1+n_i,1+2n_i,\ldots$，找一个未用过的素数 $p_i$。因 $n_i\ge2$，任何满足 $p_i\equiv1\pmod{n_i}$ 的素数都至少为 $3$，自动是奇素数。由 Dirichlet 算术级数素数定理，$1\bmod n_i$ 中有无穷多个素数，故总能避开已选素数，使所得各 $p_i$ 两两不同。这里必须要求素数\emph{两两不同}，因为下一步用中国剩余定理把 $(\Z/N\Z)^\times$ 拆成直积要求各模数两两互素；当若干个 $n_i$ 相等时，单靠“存在一个素数”并不够。例如实现 $C_3\times C_3$ 时，若重复取 $p_1=p_2=7$（$N=49$），则 $(\Z/49\Z)^\times\cong C_{42}$ 仍是循环群，无法满射到非循环群 $C_3\times C_3$；改取不同素数 $p_1=7,p_2=13$（$N=91$），便有 $(\Z/91\Z)^\times\cong C_6\times C_{12}\twoheadrightarrow C_3\times C_3$。
+
+令 $N=\prod_i p_i$，$M=\Q(\zeta_N)$。因各 $p_i$ 两两不同，由中国剩余定理和有限域乘法群的循环性，
 \[
-     \Gal(M^N/\Q)\cong(\Z/7\Z)^\times/\{1,-1\}\cong C_3 .
+ \Gal(M/\Q)\cong(\Z/N\Z)^\times
+ \cong\prod_i(\Z/p_i\Z)^\times
+ \cong\prod_i C_{p_i-1}\ \twoheadrightarrow\ \prod_i C_{n_i}\cong G .
 \]
-还能具体写出 $M^N$。令 $u=\zeta_7+\zeta_7^{-1}$，则 $u$ 被复共轭固定，而 $\zeta_7$ 满足 $X^2-uX+1=0$。由于 $\Q(u)\subset\R$ 且 $\zeta_7$ 非实，$[M:\Q(u)]=2$，故 $\Q(u)=M^N$。
+最后一个满射怎样写？先分清三个数。模 $p_i$ 取非零剩余类，得到阶为 $p_i-1$ 的乘法群。选生成元 $b_i$，把 $b_i^{a_i}$ 送到 $a_i\bmod n_i$，得到阶为 $n_i$ 的商群。因 $n_i\mid p_i-1$，指数模 $p_i-1$ 确定就足够了。
+
+取满射的核 $H$，令 $K=M^H$。$H$ 正规，故下段 $K/\Q$ 是群为 $G$ 的 Galois 扩张。
+\begin{center}
+\begin{tikzpicture}[inner sep=2pt]
+\node (m) at (0,1.35) {$M=\Q(\zeta_N)$};
+\node (k) at (0,0) {$K=M^H$};
+\node (q) at (0,-1.35) {$\Q$};
+\draw[CourseResult,semithick] (m)--node[right=6pt] {$H$} (k)--node[right=6pt] {$\Gal(M/\Q)/H\cong G$} (q);
+\draw[black!55] (m.west) to[bend right=45] node[left=4pt] {$\prod_i(\Z/p_i\Z)^\times$} (q.west);
+\end{tikzpicture}
+\end{center}
+
+\coursetopic{从七次单位根写出一个循环三次方程}
+上面的证明给出了算法。找到各个 $p_i$ 后，列出模 $p_i$ 的幂就能选出生成元 $b_i$。核 $H=\prod_i\langle b_i^{n_i}\rangle$。怎样算出它的不动域？
+
+\begin{supplement}[用线性方程求不动域]
+取基 $\zeta_N^j$（$0\le j<\varphi(N)$）。写 $h(\zeta_N)=\zeta_N^a$（$1\le a<N$）。把 $X^{aj}$ 除以 $\Phi_N$，将余式的系数按升幂排成一列，就得到 $h$ 的矩阵 $A_h$ 的第 $j+1$ 列。联立 $(A_h-I)v=0$（$h\in H$），解空间的一组基就给出 $M^H$ 的一组有理基。只列生成元的方程也够，因为它们固定的元素被整个群固定。
 \end{supplement}
+
+以 $G=C_3$ 为例。取 $p=7$，记 $\zeta=\zeta_7$，$M=\Q(\zeta)$。从加法群 $C_6$ 到 $C_3$ 的自然满射的核是 $\{0,3\}$。换回乘法记号，$3$ 对应生成元的三次幂，即唯一的二阶元 $-1$。所以核在 $(\Z/7\Z)^\times$ 中是 $\{1,-1\}$，对应恒等映射和复共轭。
+
+要把 $K=M^{\{1,-1\}}$ 写成单扩张，先找一个在复共轭下不变的数。把 $\zeta$ 和它的共轭相加，得到 $\alpha=\zeta+\zeta^{-1}$。由 $\zeta^2-\alpha\zeta+1=0$ 知 $[M:\Q(\alpha)]\le2$。而 $\Q(\alpha)\subset\R$，$\zeta$ 非实，故次数恰为 $2$。于是 $\Q(\alpha)\subseteq K$ 且 $[M:\Q(\alpha)]=[M:K]$，故 $K=\Q(\alpha)$。
+
+从 $1+\zeta+\cdots+\zeta^6=0$ 出发，把相反的指数配成对。为凑出第三对，先算
+\[
+ \alpha^2=\zeta^2+\zeta^{-2}+2,\qquad
+ \alpha^3=\zeta^3+\zeta^{-3}+3\alpha .
+\]
+于是 $1+\alpha+(\alpha^2-2)+(\alpha^3-3\alpha)=0$。已知 $[\Q(\alpha):\Q]=3$，故
+\[
+                    m_{\alpha,\Q}(X)=X^3+X^2-2X-1 .
+\]
+任取不可约三次式添入一根，只能保证得到三次扩张。这里先选正规子群再取不动域，所以添入一根就已经得到分裂域。另两根是 $\zeta^2+\zeta^{-2}=\alpha^2-2$ 和 $\zeta^3+\zeta^{-3}=\alpha^3-3\alpha$。
+
+\coursetopic{给定一个阿贝尔扩张，能否在分圆域里找到它}
+若 $K/F$ 为 Galois 扩张且 $\Gal(K/F)$ 为阿贝尔群，就称它为\textbf{阿贝尔扩张}。刚才对每个有限阿贝尔群造出了一个例子。即使群相同，扩张却可能不同。比如 $\Q(\sqrt2)$ 和 $\Q(\sqrt5)$ 的群都是 $C_2$。上面的构造并没有说明预先给定的那个域也能嵌入分圆域。
+
+\begin{courseboard}[Kronecker--Weber 定理]
+每个有限阿贝尔扩张 $K/\Q$ 都能嵌入某个 $\Q(\zeta_n)$。
+\end{courseboard}
+
+证明留待代数数论。把定理用在一个代数数 $\alpha$ 的极小多项式的分裂域上，若这个分裂域在 $\Q$ 上是阿贝尔扩张，就能把 $\alpha$ 写成若干单位根的\textbf{有理}线性组合。事实上，在 $\C$ 内该分裂域正规，嵌入后仍是原来的域，而 $\Q(\zeta_n)=\Q[\zeta_n]$。反之，有限多个单位根的阶有公倍数 $n$，它们的有理线性组合落在 $\Q(\zeta_n)$ 内。分圆域正规，包含该数的全部共轭根，其分裂域对应阿贝尔群的商群，故仍为阿贝尔扩张。
+
+例如取 $z=e^{2\pi i/5}$，则
+\[
+ \sqrt5=z-z^2-z^3+z^4 .
+\]
+\begin{supplement}[怎样检验正负号]
+令 $u=z+z^{-1}=2\cos(2\pi/5)>0$。上式右端为 $u-(z^2+z^{-2})=2u+1$。把 $1+z+z^{-1}+z^2+z^{-2}=0$ 化为 $u^2+u-1=0$，可见 $(2u+1)^2=5$。正号由 $u>0$ 确定。
+\end{supplement}
+
+Kronecker--Weber 定理的第一个正确证明由 Hilbert 于 1896 年给出。这里的单位根都是函数 $t\mapsto e^{2\pi it}$ 在有理点的值。若把 $\Q$ 换成一般数域，能否也用适当函数的特殊值显式生成它的阿贝尔扩张？这是 Hilbert 第十二问题的出发点，一般情形仍待解决。
+
+\begin{furtherreading}
+肖梁《Honors Abstract Algebra at Peking University》（2023），推论 17.4.6、例 17.4.7 与定理 17.4.8，印刷第 121--122 页。比较“实现给定群”和“容纳给定域”两个命题的量词。K.~Conrad，\href{https://math.stanford.edu/~conrad/248APage/handouts/cfthistory.pdf}{\emph{History of Class Field Theory}}，第 1 页定理 2.1 后说明证明的沿革。
+\end{furtherreading}
 
 \par\Needspace{13\baselineskip}
 \coursetopic{允许基域随群而变}
-对任意有限群 $U$，能否也找一个让它作用的域，再取不动域？由 Cayley 定理，$U$ 可嵌入某个 $S_n$（$n\ge2$）。先找一个 Galois 群为 $S_n$ 的扩张。
+若去掉阿贝尔性，分圆域的群的商群仍是阿贝尔群，无法实现非阿贝尔群。对任意有限群 $U$，能否另找一个让它作用的域，再取不动域？由 Cayley 定理，$U$ 可嵌入某个 $S_n$（$n\ge2$）。先找一个 Galois 群为 $S_n$ 的扩张。
 
 取 $X^n-X-1$ 在 $\Q$ 上的分裂域 $L_n$。Selmer 证明了该多项式不可约。Nart 与 Vila 进一步证明了它的 Galois 群是整个 $S_n$，Osada 也独立得到这一结论。不可约性只保证作用传递。例如 $X^4-2$ 也不可约，四根的 $24$ 个置换中却只有 $8$ 个能由域自同构实现。
 
@@ -633,19 +762,30 @@ $K$ 是 $X^{q^n}-X$ 在 $\F_q$ 上的分裂域，故 $K/\F_q$ 正规。有限域
 设 $D$ 为 $P$ 的所有系数在 $\Q$ 上生成的域。$M$ 是 $P$ 在 $D$ 上的分裂域，各根互异，故 $M/D$ 有限 Galois。每个 $g\in U$ 都给出自同构 $T_u\mapsto T_{gu}$。它只重排 $P$ 的因子，因而固定 $D$。由 $T_1$ 的像就能确定 $g$，故 $U$ 嵌入 $\Gal(M/D)$。再取不动域，便有 $\Gal(M/M^U)\cong U$。
 \end{supplement}
 
+\par\Needspace{13\baselineskip}
 \coursetopic{若事先指定基域}
 回到第一个构造。取 $L_n^U$ 作基域，用的是域塔的上层。若只在 $L_n$ 内寻找中间域 $E$，使 $E/\Q$ 是 Galois 扩张且群同构于 $U$，就要看下层。
 
 由（五），这等价于找 $N\trianglelefteq S_n$ 使 $S_n/N\cong U$，再取 $E=L_n^N$。Cayley 定理给出嵌入 $U\hookrightarrow S_n$，却不能保证有满同态 $S_n\twoheadrightarrow U$。前面的 $C_3$ 与 $S_3$ 就是一例。
 
-如果不限定在这些 $L_n$ 中寻找，每个有限群都能在 $\Q$ 上实现吗？这就是有理数域上的\textbf{逆 Galois 问题}，一般情形仍未解决。
+如果不限定在这些 $L_n$ 中寻找，每个有限群都能在 $\Q$ 上实现吗？这就是有理数域上的\textbf{逆 Galois 问题}，一般情形仍未解决。它固定 $\Q$，问哪些群能实现。Hilbert 第十二问题则保留阿贝尔性，换了数域，问怎样显式生成扩张。
+
+先只问有限单群，问题也还没有全部解决。26 个散在单群中，已有 25 个在 20 世纪 80 年代得到实现。最后的 Mathieu 群 $M_{23}$ 也在 2026 年得到实现。对于 Lie 型有限单群，恽之玮证明了当素数 $\ell$ 充分大时，$E_8(\F_\ell)$ 能在 $\Q$ 上实现。即使能逐个实现所有单群，第三回还提醒我们，知道合成因子仍未指定怎样把它们扩张成给定的群。
+
+\begin{furtherreading}
+X.~Huang 等，\href{https://arxiv.org/abs/2608.08538}{\emph{The Mathieu group $M_{23}$ is a Galois group over $\Q$}}（2026），定理 1.1 与推论 1.5 给出最后一个散在单群及全体散在单群的结论。Z.~Yun，\href{https://math.mit.edu/~zyun/Motives_published.pdf}{\emph{Motives with exceptional Galois groups and the inverse Galois problem}}，摘要说明对素数 $\ell$ 的限制。
+\end{furtherreading}
 
 若指定的基域是 $\C$，它代数闭，没有非平凡的有限扩张。添入一个超越元 $T$ 后，由 Riemann 存在定理，每个有限群都能在同一个有理函数域 $\C(T)$ 上实现。
 
-\par\Needspace{23\baselineskip}
+\par\Needspace{6\baselineskip}
 \begin{supplement}[四次和五次方程的根式解]
 已知 $X^n-X-1$ 的群为 $S_n$，便可用 §3.2 的判据讨论根式解。由 §3.1 的合成列，$S_4$ 的合成因子都是素数阶循环群，$S_5$ 却有非阿贝尔单群 $A_5$ 作为合成因子。故 $X^4-X-1=0$ 可用根式求解，$X^5-X-1=0$ 则不能。
 
+\end{supplement}
+
+\par\Needspace{22\baselineskip}
+\begin{supplement}[一般五次方程没有通用根式公式]
 为什么\textbf{一般五次方程}的群也是 $S_5$？这里的“一般”指首一五次式除首项外的五个系数在 $\Q$ 上代数独立。仿照 §9.1，取代数独立的变元 $T_1,\ldots,T_5$，令
 \[
  f(X)=\prod_{i=1}^5(X-T_i)=X^5+c_1X^4+c_2X^3+c_3X^2+c_4X+c_5 .
@@ -659,6 +799,7 @@ $K$ 是 $X^{q^n}-X$ 在 $\F_q$ 上的分裂域，故 $K/\F_q$ 正规。有限域
 个别五次方程仍可用根式求解。例如 $X^5-2=0$ 的五个根是 $\sqrt[5]{2}\,\zeta_5^j$（$0\le j<5$），其中 $\zeta_5$ 的根式写法见 §3.2。
 \end{supplement}
 
+\par\Needspace{13\baselineskip}
 \begin{furtherreading}
 K.~Conrad，\href{https://kconrad.math.uconn.edu/blurbs/gradnumthy/galoisselmerpoly.pdf}{\emph{The Galois Group of $X^n-X-1$ over $\Q$}}，引言及定理 2.1，区分不可约性与全对称群结论。M.~E.~Zieve，\href{https://dept.math.lsa.umich.edu/~zieve/seminar.pdf}{\emph{Mathematics Surrounding Applications of Riemann's Existence Theorem}}（2011），第 1 页说明 $\C(T)$ 的情形。J.~S.~Milne，\href{https://www.jmilne.org/math/Books/FT0.pdf}{\emph{Fields and Galois Theory}}（2022），旁注 5.41，比较允许扩大数域和固定 $\Q$ 两个问题。
 \end{furtherreading}
@@ -686,13 +827,17 @@ K.~Conrad，\href{https://kconrad.math.uconn.edu/blurbs/gradnumthy/galoisselmerp
 \[
          H\longmapsto K^H,\qquad E\longmapsto\Gal(K/E).
 \]
-$K/E$ 仍是 Galois 扩张，因为元素在 $E$ 上的极小多项式整除在 $F$ 上的极小多项式。下层 $E/F$ 未必正规。
+$K/E$ 仍是 Galois 扩张，因为元素在 $E$ 上的极小多项式整除在 $F$ 上的极小多项式。与 $E$ 配对的是 $H=\Gal(K/E)$。即使 $E/F$ 不正规，$\Aut_F(E)$ 也存在。一般有 $\Aut_F(E)\cong N_G(H)/H$，当 $H$ 正规时才得到 $G/H$。
 
-\textbf{补充证明。} 取本原元 $K=F(\theta)$，设 $D=K^H$。乘积 $\prod_{h\in H}(X-h(\theta))$ 的因子被 $H$ 重新排列，所以系数在 $D$ 中。它以 $\theta$ 为根，且 $K=D(\theta)$，故
+\textbf{证明。} 设 $D=K^H$。由 $K/D$ 有限可分，取本原元 $K=D(\theta)$。乘积 $\prod_{h\in H}(X-h(\theta))$ 的因子被 $H$ 重新排列，所以系数在 $D$ 中。它以 $\theta$ 为根，且 $K=D(\theta)$，故
 \[
        |H|\le|\Gal(K/D)|=[K:D]\le |H|.
 \]
-于是 $\Gal(K/D)=H$。反过来，若 $H=\Gal(K/E)$，则 $E\subseteq D$ 且 $[K:D]=|H|=[K:E]$，故 $E=D$。特别地 $K^G=F$。
+由 $H\subseteq\Gal(K/D)$ 及同阶得两群相等。反过来，取 $H=\Gal(K/E)$，则 $E\subseteq D=K^H$。由 $K/E$ 有限 Galois 及刚证的等式，
+\[
+          [K:E]=|\Gal(K/E)|=[K:K^{\Gal(K/E)}].
+\]
+由塔律得 $E=K^{\Gal(K/E)}$。特别地 $K^G=F$。
 
 \textbf{（二）反序。} 对 $H_i\leftrightarrow E_i$，有 $H_1\subseteq H_2\iff E_1\supseteq E_2$。被大子群固定的元素也被小子群固定。由双射，若 $H_1\subsetneq H_2$，则 $E_2\subsetneq E_1$。
 
@@ -723,7 +868,7 @@ $G$ 重排因子，故系数在 $K^G=F$。$P$ 与 $f$ 有公共根，若它们�
 
 \textbf{限制与商群。} 当 $H$ 正规时，$g(E)=E$ 保证限制 $g\mapsto g|_E$ 给出同态 $G\to\Gal(E/F)$。其核为 $H$，由第一同构定理得单射 $G/H\hookrightarrow\Gal(E/F)$。由 $[G:H]=[E:F]=|\Gal(E/F)|$ 知它也是满射，故 $\Gal(E/F)\cong G/H$。
 
-\textbf{根集上的作用。} 若不可约多项式 $f\in F[X]$ 在 $K$ 中有根，上述乘积论证说明全部根构成一条轨道。设 $D$ 是这些根在 $F$ 上生成的域。作用的核是 $\Gal(K/D)$，阶为 $[K:D]$，所以作用忠实当且仅当 $D=K$。
+\textbf{根集上的作用。} 若不可约多项式 $f\in F[X]$ 在 $K$ 中有根，上述乘积论证说明全部根构成一条轨道。设 $D$ 是这些根在 $F$ 上生成的域。作用的核是 $\Gal(K/D)$，阶为 $[K:D]$，所以作用忠实当且仅当 $D=K$。特别地，若 $K$ 是 $n$ 次无重根多项式 $f\in F[X]$ 的分裂域，则 $\Gal(K/F)$ 忠实嵌入 $S_n$（故 $[K:F]\mid n!$），且 $f$ 在 $F$ 上不可约当且仅当作用传递。
 
 \textbf{（六）交与合成。} 逐点固定两域就固定合成域，被两子群固定就被生成的群固定。
 \[
@@ -752,9 +897,34 @@ $G$ 重排因子，故系数在 $K^G=F$。$P$ 与 $f$ 有公共根，若它们�
  \langle\sigma_q^d\rangle\longleftrightarrow\F_{q^d}\quad(d\mid n).
 \]
 
-\textbf{分圆域。} $\zeta_n$ 生成单位根群 $\mu_n$，故 $\Q(\zeta_n)$ 是 $X^n-1$ 在 $\Q$ 上的分裂域。哪些自同构生成它的 Galois 群？设 $n\ge2$。自同构 $\sigma_a$ 由 $\zeta_n$ 的像 $\zeta_n^a$ 唯一确定。因乘法阶不变，$\gcd(a,n)=1$。复合对应指数相乘，故 $\sigma_a\mapsto\bar a$ 是单同态。由第九回的次数公式，两群同为 $\varphi(n)$ 阶，故 $\Gal(\Q(\zeta_n)/\Q)\cong(\Z/n\Z)^\times$。若 $\bar a_1,\ldots,\bar a_k$ 生成右边的群，则 $\sigma_{a_1},\ldots,\sigma_{a_k}$ 生成左边的群。模 $8$ 时 $3,5$ 生成全群，各元的平方均为 $1$，故一个生成元不够。
+\ReviewSection{分圆多项式与阿贝尔扩张}
+记 $\zeta_n=e^{2\pi i/n}$。本原 $n$ 次单位根是单位根群 $\mu_n$ 的生成元。其乘法阶为 $n$，恰为 $\zeta_n^a$（$1\le a\le n$，$\gcd(a,n)=1$）。将它们对应的首一一次式相乘得 $\Phi_n$，次数为 $\varphi(n)$。按根的阶分组得 $X^n-1=\prod_{d\mid n}\Phi_d(X)$。从 $\Phi_1=X-1$ 开始，用真因数对应的首一式的乘积作除数，归纳得 $\Phi_n\in\Z[X]$。
 
-\textbf{逆 Galois 问题。} 由 Cayley 定理把有限群 $U$ 嵌入 $S_n$，$n\ge2$。已知 $X^n-X-1$ 在 $\Q$ 上的分裂域 $L_n$ 的群为 $S_n$。取不动域 $L_n^U$，则 $\Gal(L_n/L_n^U)=U$，基域随 $U$ 而变。若只在 $L_n$ 内寻找群为 $U$ 的 Galois 扩张 $E/\Q$，则须有 $N\trianglelefteq S_n$ 使 $S_n/N\cong U$。嵌入不能保证有这样的商群。例如 $S_3$ 没有三阶商群，换用 $\Q(\zeta_7)$ 却能得到 $(\Z/7\Z)^\times/\{1,-1\}\cong C_3$。
+\textbf{不可约性。} 任取本原根 $\xi$ 与素数 $p\nmid n$，记 $f=m_{\xi,\Q}$，$g=m_{\xi^p,\Q}$。若 $f\ne g$，则它们互素，且
+\[
+   fg\mid\Phi_n,\qquad f(X)\mid g(X^p).
+\]
+第二式用 $g(\xi^p)=0$。清分母可能使约化降次，如 $pX+1$ 模 $p$ 后只剩 $1$。但 $f,g$ 是 $X^n-1$ 的首一有理因子，由 Gauss 引理知系数为整数。两式用首一除法所得的商也整，故可约化模 $p$，且 $\bar f,\bar g$ 不降次。在特征 $p$ 下二项式交叉项消失，再结合 Fermat 小定理 $c^p=c$ 得 $\bar g(X^p)=\bar g(X)^p$，于是 $\bar f\mid\bar g^p$，故 $\bar f$ 的某个不可约因子也整除 $\bar g$。其平方整除 $X^n-1$，与 $\gcd(X^n-1,nX^{n-1})=1$ 矛盾。故 $f=g$。将与 $n$ 互素的正整数分解成素数，反复取幂就能得到全部本原根，故 $f=\Phi_n$，从而 $\Phi_n$ 在 $\Q[X]$ 中不可约，且 $[\Q(\zeta_n):\Q]=\deg\Phi_n=\varphi(n)$。
+
+\textbf{分圆域。} $\zeta_n$ 生成单位根群 $\mu_n$，故 $\Q(\zeta_n)$ 是 $X^n-1$ 在 $\Q$ 上的分裂域。哪些自同构生成它的 Galois 群？设 $n\ge2$。自同构 $\sigma_a$ 由 $\zeta_n$ 的像 $\zeta_n^a$ 唯一确定。因乘法阶不变，$\gcd(a,n)=1$。复合对应指数相乘，故 $\sigma_a\mapsto\bar a$ 是单同态。由上述次数公式，两群同为 $\varphi(n)$ 阶，故 $\Gal(\Q(\zeta_n)/\Q)\cong(\Z/n\Z)^\times$。若 $\bar a_1,\ldots,\bar a_k$ 生成右边的群，则 $\sigma_{a_1},\ldots,\sigma_{a_k}$ 生成左边的群。模 $8$ 时 $3,5$ 生成全群，各元的平方均为 $1$，故一个生成元不够。
+
+\clearpage
+\textbf{实现有限阿贝尔群。} 设 $G=\prod_i C_{n_i}$（各 $n_i>1$）。逐一试 $1+kn_i$（$k\ge1$），由 Dirichlet 定理（首项与正公差互素的正整数等差数列含无穷多个素数）能找到两两不同的奇素数 $p_i$；两两互素保证可用中国剩余定理拆成直积（若如 $C_3\times C_3$ 重复取 $p_1=p_2=7$，则 $(\Z/49\Z)^\times\cong C_{42}$ 仍循环，无法满射到 $C_3\times C_3$）。令 $N=\prod_i p_i$，$M=\Q(\zeta_N)$。于是
+\[
+ \Gal(M/\Q)\cong\prod_i(\Z/p_i\Z)^\times
+ \cong\prod_i C_{p_i-1}\twoheadrightarrow G .
+\]
+选乘法生成元 $b_i$，把指数模 $n_i$。核为 $H=\prod_i\langle b_i^{n_i}\rangle$。解 $h(x)=x$（$h\in H$）所得不动域 $M^H$ 在 $\Q$ 上的群就是 $G$。
+
+取 $n_1=3$，$p_1=7$。$C_6\to C_3$ 的核 $\{0,3\}$ 在乘法群中对应 $\{1,-1\}$。令 $\zeta=\zeta_7$，$\alpha=\zeta+\zeta^{-1}$。因 $\zeta$ 非实且满足 $X^2-\alpha X+1=0$，$\Q(\alpha)$ 正是复共轭的不动域，次数为 $3$。配对相反指数得
+\[
+  0=1+\alpha+(\alpha^2-2)+(\alpha^3-3\alpha).
+\]
+故 $X^3+X^2-2X-1$ 是极小多项式，添入一根就得到循环三次分裂域。
+
+\textbf{Kronecker--Weber 定理。} 自同构群交换的 Galois 扩张称为阿贝尔扩张。给定任意有限阿贝尔扩张 $K/\Q$，它都嵌入某个分圆域。若一个代数数的极小多项式的分裂域为阿贝尔扩张，这个数就能写成单位根的有理线性组合。例如 $z=e^{2\pi i/5}$ 时 $\sqrt5=z-z^2-z^3+z^4$。能否为一般数域也找到显式生成阿贝尔扩张的特殊函数值？这是 Hilbert 第十二问题的出发点。
+
+\textbf{逆 Galois 问题。} 由 Cayley 定理把有限群 $U$ 嵌入 $S_n$，$n\ge2$。已知 $X^n-X-1$ 在 $\Q$ 上的分裂域 $L_n$ 的群为 $S_n$。取不动域 $L_n^U$，则 $\Gal(L_n/L_n^U)=U$，基域随 $U$ 而变。若只在 $L_n$ 内寻找群为 $U$ 的 Galois 扩张 $E/\Q$，则须有 $N\trianglelefteq S_n$ 使 $S_n/N\cong U$。嵌入不能保证有这样的商群。例如 $S_3$ 没有三阶商群。
 
 每个有限群都能在 $\Q$ 上实现吗？一般情形仍未解决。若固定基域为 $\C(T)$，其中 $T$ 为超越元，则答案是肯定的。
 
@@ -771,8 +941,3 @@ $G$ 重排因子，故系数在 $K^G=F$。$P$ 与 $f$ 有公共根，若它们�
 $s$ 固定 $t$，$sr^2$ 固定 $it$，两个域都是四次域，故对应 $\langle s\rangle,\langle sr^2\rangle$。两子群的交平凡，它们生成固定 $\sqrt2$ 的四阶子群 $\langle s,r^2\rangle$。所以两域合成是整个分裂域，交恰为 $\Q(\sqrt2)$。
 }
 
-\ifreviewonly\else
-\clearpage
-\par\smallskip
-\input{反例表.tex}
-\fi

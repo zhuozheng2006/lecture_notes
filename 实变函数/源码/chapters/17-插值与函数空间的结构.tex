@@ -1,0 +1,769 @@
+\chapter{两端夹逼得中间可积\quad 有理阶梯证空间可分}\label{ch:17}
+
+\ifreviewonly\else
+
+\begin{coursemotivation}
+已知直线上的函数 $f$ 可积，想估计它的平方积分。原点附近若有一个很高的尖峰，平方后积分就可能发散。若又知道 $|f|^4$ 可积呢？
+
+在 $|f|>1$ 的地方，四次幂比平方大。在 $|f|\le1$ 的地方，一次幂就能控制平方。于是
+\[
+ \int_\R |f|^2\le\int_\R|f|+\int_\R|f|^4<\infty .
+\]
+若把 $f$ 放大一倍，左端变为四倍，右端两项却分别变成两倍和十六倍。要用一阶和四阶的量估计二阶的量，能否让两边始终按相同的比例变化？
+\end{coursemotivation}
+
+\section{固定函数，改变幂次}\label{sec:interp20}
+
+\subsection{中间幂次的共同上界}
+
+上回在有限测度集上把 $|f|^p$ 和常函数 $1$ 配对。这里的定义域可以是整条直线，常函数未必可积。我们先看看开头的比较法在一般情形下能给出什么。
+
+以下 $E\subseteq\R^n$ 为正测度的 Lebesgue 可测集，允许 $m(E)=\infty$。本回讨论实值函数，按几乎处处相等认同，计算时选有限值代表元。为便于同时讨论 $p<1$ 和 $p\ge1$，暂记
+\[
+ I(p)=\int_E|f|^p\,dm,\qquad N(p)=\|f\|_p=I(p)^{1/p}
+ \qquad(0<p<\infty).
+\]
+下标 $p$ 只是幂次。当 $p<1$ 时，$N(p)$ 仍有意义，但不能直接用范数的三角不等式。
+
+\begin{courseboard}
+\begin{proposition}[幂次变化时的连续性]\label{prop:expcont20}
+设 $0<r<s<\infty$，$f\in L^r(E)\cap L^s(E)$。则对每个 $p\in[r,s]$ 都有 $f\in L^p(E)$，而且 $p\mapsto \|f\|_p$ 在 $[r,s]$ 上连续。
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+\textbf{思路：}分 $|f|\le 1$ 与 $|f|>1$ 两类把任意中间幂 $|f|^p$ 一致控制在可积函数 $|f|^r+|f|^s$ 之下，立刻得出 $f\in L^p$；再用这个公共控制函数对任意收敛指标列 $p_j\to p$ 调用控制收敛定理，推出积分 $I(p)$ 连续，从而 $\|f\|_p=I(p)^{1/p}$ 连续。
+
+固定 $x$，令 $u=|f(x)|$。在 $u\le1$ 时，幂次越大，$u$ 的幂越小。在 $u>1$ 时刚好相反。于是
+\[
+ u^p\le
+ \begin{cases}
+ u^r,&0\le u\le1,\\
+ u^s,&u>1
+ \end{cases}
+ \quad\Longrightarrow\quad
+ |f|^p\le |f|^r+|f|^s .
+\]
+右端可积，且换了 $p$ 也不用换这个上界。
+
+给定 $p_j\in[r,s]$ 且 $p_j\to p$。在 $f(x)\ne0$ 处，$|f(x)|^{p_j}\to |f(x)|^p$ 来自指数函数的连续性，在 $f(x)=0$ 处各项都是零。由控制收敛定理，
+\[
+ I(p_j)\longrightarrow I(p).
+\]
+\Needspace{7\baselineskip}
+还有一步不能略掉，外面的根次也在变。若 $f=0$ 几乎处处成立，则 $N$ 恒为零。否则各个 $I(p)$ 都严格为正，因而
+\[
+ N(p_j)=\exp\left(\frac{\log I(p_j)}{p_j}\right)
+ \longrightarrow \exp\left(\frac{\log I(p)}p\right)=N(p).
+\]
+整个论证只要求 $p_j$ 留在 $[r,s]$ 内，两个端点的单侧连续性也包括在内。
+\end{proof}
+
+\subsection{插值不等式：为什么看幂次的倒数？}
+
+开头的估计把两个积分相加，放大函数时两项变化的比例不同。若改用 $\|f\|_r^\lambda\|f\|_s^{1-\lambda}$ 估计 $\|f\|_p$，放大函数时两边都会乘上同一个因子。权重 $\lambda$ 应该怎样选？
+
+先让 $E$ 取整条实线，试 $f=\ind_{(0,a)}$，其中 $a>0$。希望不论 $a$ 多大都有
+\[
+ a^{1/p}\le a^{\lambda/r+(1-\lambda)/s}.
+\]
+当 $a>1$ 时要求左边的指数不超过右边，当 $a<1$ 时要求相反。要让同一个估计对所有这类集合都成立，两个指数只好相等。
+
+\begin{courseboard}
+\begin{theorem}[插值不等式]\label{thm:interp20}
+设 $0<r<p<s<\infty$，$f\in L^r(E)\cap L^s(E)$。由
+\[
+ \frac1p=\frac{\lambda}{r}+\frac{1-\lambda}{s}
+ \qquad\text{确定}\qquad
+ \lambda=\frac{1/p-1/s}{1/r-1/s}\in(0,1).
+\]
+则 $\|f\|_p\le\|f\|_r^\lambda\|f\|_s^{1-\lambda}$。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+把目标不等式取 $p$ 次幂。右边两个积分应当分别带指数 $p\lambda/r$ 和 $p(1-\lambda)/s$，由选取 $\lambda$ 的等式可知它们都是正数，且和为 $1$。这正是应用 Hölder 不等式所需的两个共轭指数的倒数。
+
+为使取幂后分别出现 $|f|^r$ 和 $|f|^s$，把 $|f|^p$ 拆成 $|f|^{p\lambda}$ 与 $|f|^{p(1-\lambda)}$ 的乘积，依次配上指数 $r/(p\lambda)$ 与 $s/[p(1-\lambda)]$。两者都大于 $1$，所以
+\begin{align*}
+ \int_E|f|^p\,dm
+ &=\int_E |f|^{p\lambda}|f|^{p(1-\lambda)}\,dm\\
+ &\le\left(\int_E |f|^r\,dm\right)^{p\lambda/r}
+     \left(\int_E |f|^s\,dm\right)^{p(1-\lambda)/s}\\
+ &=\|f\|_r^{p\lambda}\|f\|_s^{p(1-\lambda)} .
+\end{align*}
+两边取 $1/p$ 次方即得结论。即使 $r,p,s$ 中有小于 $1$ 的数，上面这对共轭指数仍符合要求。
+\end{proof}
+
+现在可以回答开头的问题。取 $r=1,p=2,s=4$，由 $1/2=\lambda+(1-\lambda)/4$ 得 $\lambda=1/3$。因此
+\[
+ \|f\|_2\le \|f\|_1^{1/3}\|f\|_4^{2/3},\qquad
+ \int_\R |f|^2\le
+ \left(\int_\R|f|\right)^{2/3}\left(\int_\R|f|^4\right)^{1/3}.
+\]
+将 $f$ 换成 $2f$，后一式两边都恰好变为四倍。
+
+\Needspace{7\baselineskip}
+\begin{supplement}[精选例题：一个范数趋于零，另一个只知道有界]
+若 $\|f_j\|_1\to0$ 且 $\|f_j\|_4\le C$，刚才的估计就给出 $\|f_j\|_2\to0$。对任意 $1<p<4$，只需把 $1/2$ 换成 $1/p$，只要 $\lambda>0$，就还能从 $\|f_j\|_1^\lambda$ 得到趋于零的因子。
+
+为什么不能把结论一直推到 $4$？在 $(0,1)$ 上取 $f_j=j\ind_{(0,j^{-4})}$，则 $\|f_j\|_p=j^{1-4/p}$。当 $p<4$ 时指数为负，而 $\|f_j\|_4=1$。这个例子中逐点都趋于零，仍不能补上端点。
+\end{supplement}
+
+\subsection{取对数以后，割线斜率能控制到哪里？}
+
+若 $f$ 不几乎处处为零，可将插值不等式两边取对数。记 $\sigma=1/p$，令
+\[
+ \Phi(\sigma)=\log\|f\|_{1/\sigma}
+ \qquad(1/s\le\sigma\le1/r).
+\]
+插值不等式变成
+\[
+ \Phi\left(\lambda\frac1r+(1-\lambda)\frac1s\right)
+ \le \lambda\Phi(1/r)+(1-\lambda)\Phi(1/s).
+\]
+在任意两个中间幂次上也能应用同一不等式。因此 $\Phi$ 是凸函数，图像在各条弦的下方。这里横轴是 $1/p$，纵轴是 $\log\|f\|_p$。
+
+\begin{center}
+\begin{tikzpicture}[x=1.65cm,y=.91cm,font=\small]
+ \draw[->,CourseAside] (-.28,0)--(6.55,0) node[right] {$\sigma$};
+ \draw[->,CourseAside] (0,-.12)--(0,3.65) node[above] {$\Phi$};
+ \draw[CourseResult,thick,domain=.5:6,samples=64] plot (\x,{.23*(\x-3.5)^2+.72});
+ \draw[CourseDefinition,thick] (.5,2.79)--(6,2.1575);
+ \draw[CourseAside,dashed] (.5,0)--(.5,2.79) (6,0)--(6,2.1575)
+    (2.7,0)--(2.7,2.537);
+ \foreach \x/\lab in {.5/{1/s},2.7/{1/p},6/{1/r}}
+  \node[below] at (\x,0) {$\lab$};
+ \fill[CourseDefinition] (.5,2.79) circle(1.65pt) (6,2.1575) circle(1.65pt)
+   (2.7,2.537) circle(1.65pt) node[above=4pt] {加权平均};
+ \fill[CourseResult] (2.7,.8672) circle(1.65pt)
+   node[above right=2pt] {$\log\|f\|_p$};
+\end{tikzpicture}
+\end{center}
+图中 $1/p$ 到左端的距离占整段的比例为 $\lambda$。沿这条竖线向上，先遇到曲线，再到达弦。两处高度的比较就是插值不等式取对数后的形式。
+
+第二回已用过凸函数的割线斜率。记 $a=1/s,b=1/r$，在 $a<u<v<b$ 内取 $u\le x<y\le v$，则
+\[
+ \frac{\Phi(u)-\Phi(a)}{u-a}
+ \le\frac{\Phi(y)-\Phi(x)}{y-x}
+ \le\frac{\Phi(b)-\Phi(v)}{b-v}.
+\]
+左右两个界固定，故 $\Phi$ 在 $[u,v]$ 上 Lipschitz 连续。由于 $p\mapsto1/p$ 在正的闭区间 $[r,s]$ 上导数有界，而指数函数在 $\Phi$ 的有界值域上也有界导数，复合后得到
+\[
+ p\longmapsto \|f\|_p\quad
+ \text{在 }(r,s)\text{ 内任意闭子区间上 Lipschitz 连续。}
+\]
+这称为在开区间 $(r,s)$ 上\textbf{内闭 Lipschitz 连续}。在开区间上，它等价于\textbf{局部 Lipschitz 连续}：每一点都有一个小邻域，在其上存在 Lipschitz 常数，但不同位置对应的常数可能不同，未必构成整体的 Lipschitz 连续（在紧闭子区间上可由有限覆盖合为统一常数）。
+
+特别地，若 $f\in\bigcap_{0<p<\infty}L^p(E)$，给定任意 $0<r<s<\infty$ 后，都可以在两边各多取一个幂次（例如 $r/2$ 与 $2s$），使 $[r,s]$ 落在较大区间的内部，整个 $[r,s]$ 上便有同一个 Lipschitz 常数；因此 $p\mapsto\|f\|_p$ 在 $\R_+=(0,\infty)$ 上内闭 Lipschitz 连续。
+
+既然 $N(p)=\|f\|_p$ 在 $(r,s)$ 的每个闭子区间上 Lipschitz 连续，它就在每个这样的闭子区间上绝对连续，从而关于幂次 $p$ 几乎处处可导，并满足 Newton--Leibniz 恢复公式：对任意 $r<x<y<s$，有 $N(y)-N(x)=\int_x^y N'(p)\,dp$。这把命题~\ref{prop:expcont20} 的连续性进一步加强到了绝对连续与几乎处处可导的层面。
+
+\begin{classroomqa}[只知道两端可积，能否把斜率估计一直用到端点？]
+若让 $u$ 退到 $a$，左边的割线就没有了。若让 $v$ 进到 $b$，右边的割线也没有了。连续性只能保证函数值接近，不能保证差商一致有界。下一节用一个可积的函数给出端点斜率无界的例子。
+\end{classroomqa}
+
+\begin{supplement}[整个闭区间上仍然绝对连续]
+$\Phi$ 在 $[a,b]$ 上连续且凸，故存在最小值点 $c$。由弦的性质，它在 $[a,c]$ 上单调不增，在 $[c,b]$ 上单调不减。如果 $c$ 恰在端点，就只有一段。
+
+任给 $\varepsilon>0$，利用端点连续性，在两端各留一小段，使这两小段各自单调且函数值变化小于 $\varepsilon/3$。中间的闭区间上有 Lipschitz 常数 $L$。取任意有限族互不重叠的子区间，总长小于 $\varepsilon/[3(1+L)]$。遇到两处分界点就切开，原来的增量绝对值之和不会超过切开后的和。每个端点小段内，所有增量绝对值相加至多是该段的总变化。中间各段则由 $L$ 乘总长度控制。三部分相加小于 $\varepsilon$，这就证得 $\Phi$ 绝对连续。
+
+换回 $p$ 时，映射 $p\mapsto1/p$ 保持区间内部不交，总长至多放大为原来的 $1/r^2$ 倍。最后取指数只把增量绝对值放大至多一个固定倍数。因此 $N(p)=\exp(\Phi(1/p))$ 在 $[r,s]$ 上绝对连续。根据上一卷的恢复公式，它几乎处处可导，且
+\[
+ N(y)-N(x)=\int_x^y N'(p)\,dp\qquad(r\le x<y\le s).
+\]
+若 $f=0$ 几乎处处成立，直接取 $N\equiv0$ 即可，无须取对数。
+\end{supplement}
+
+\section{不同幂次空间的交与和}\label{sec:sum20}
+
+\subsection{把同一个函数按大小分开}
+
+只知道 $f\in L^p$，怎样得到两端的信息？在 $|f|>1$ 处可以降低幂次，在 $|f|\le1$ 处可以提高幂次。这就提示我们把 $f$ 拆成两部分。
+
+\begin{courseboard}
+\begin{proposition}[交空间与和空间]
+设 $0<r\le p\le s<\infty$。则
+\[
+ L^r(E)\cap L^s(E)\subseteq L^p(E)\subseteq L^r(E)+L^s(E).
+\]
+有限值可测函数按几乎处处相等取商后，$L^r$ 和 $L^s$ 同为其子空间。右端的和由所有 $f_1+f_2$ 组成，其中 $f_1\in L^r$，$f_2\in L^s$。
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+左边的包含关系来自 $|f|^p\le |f|^r+|f|^s$。证明右边，给定 $f\in L^p(E)$，取
+\[
+ f_1=f\ind_{\{|f|>1\}},\qquad f_2=f\ind_{\{|f|\le1\}}.
+\]
+于是 $f=f_1+f_2$，且
+\[
+ |f_1|^r\le |f_1|^p\le |f|^p,\qquad
+ |f_2|^s\le |f_2|^p\le |f|^p .
+\]
+积分得 $f_1\in L^r$，$f_2\in L^s$。在 $|f|=1$ 处，分给哪一边都可以。
+\end{proof}
+
+\subsection{一个函数能不能只在一次幂时可积？}
+
+上面的证明只保证大值部分属于 $L^r$，小值部分属于 $L^s$。若在大值部分将 $p$ 稍稍提高，或在小值部分稍稍降低幂次，都可能使积分发散。要让这两件事同时发生，先分别在原点和无穷远处寻找刚好可积的例子。
+
+\begin{example}[两端都处在临界幂次]\label{ex:log20}
+取 $E_1=(0,e^{-1})$，$E_2=(e,\infty)$，$E=E_1\cup E_2$，令
+\[
+ g(x)=\frac1{x(\log x)^2},\qquad g_i=g|_{E_i}\quad(i=1,2).
+\]
+在 $E_1$ 上令 $x=e^{-t}$，在 $E_2$ 上令 $x=e^t$。对 $0<p<\infty$，
+\[
+ \int_{E_1}g_1^p=\int_1^\infty\frac{e^{(p-1)t}}{t^{2p}}\,dt,\qquad
+ \int_{E_2}g_2^p=\int_1^\infty\frac{e^{(1-p)t}}{t^{2p}}\,dt .
+\]
+两个积分在 $p=1$ 时都等于 $1$。若 $p>1$，第一个积分中指数增长压过了分母的幂次，被积函数甚至趋于无穷大；而在有限测度区间 $E_1$ 上，由上回的包含链与 $g_1\in L^1(E_1)$ 立即知道 $g_1$ 对一切 $0<p\le1$ 均可积，又因 $g_1(e^{-t})=e^t/t^2\to\infty$ 在原点附近突破任意有限上界，$g_1\notin L^\infty(E_1)$。于是单独来看，
+\[
+ g_1\in L^p(E_1)\iff 0<p\le1 .
+\]
+同理，若 $0<p<1$，第二个积分中的指数因子趋于无穷大而使积分发散；又 $g_2(e^t)=e^{-t}/t^2\le e^{-1}$ 在 $E_2$ 上有界且属于 $L^1(E_2)$，对一切 $1\le p<\infty$ 有 $g_2^p\le e^{-(p-1)}g_2$，故 $g_2$ 对一切 $1\le p\le\infty$ 均可积。单独来看，
+\[
+ g_2\in L^p(E_2)\iff 1\le p\le\infty .
+\]
+将两段合在同一定义域 $E=E_1\cup E_2$ 上，便得
+\[
+ g\in L^1(E),\qquad
+ g\notin L^p(E)\quad\bigl(0<p\le\infty,\ p\ne1\bigr).
+\]
+\end{example}
+
+这里有两种不同的障碍。原点附近，$g_1$ 太高，幂次稍增，积分就发散。无穷远处，$g_2$ 的值虽小，却衰减得不够快，幂次稍减也会使积分发散。中间幂次可积并不保证函数本身属于任何一个邻近的幂次空间。
+
+给定 $0<p_0<\infty$，要把这个孤立的幂次从 $1$ 换成 $p_0$，只需取 $h=g^{1/p_0}$。因为 $\int_E|h|^p=\int_E g^{p/p_0}$，积分有限恰好要求 $p/p_0=1$。$h$ 和 $g$ 一样本性无界。
+
+\begin{supplement}[精选例题：端点连续而没有统一的 Lipschitz 常数]
+只保留刚才的 $g_1$。它属于 $L^{1/2}(E_1)\cap L^1(E_1)$，所以 $N(p)=\|g_1\|_p$ 在 $[1/2,1]$ 上连续。若想知道 $p=1$ 附近它变化得有多快，先看 $I(p)=\int_{E_1}g_1^p$ 的左差商。
+
+由 $t-2\log t$ 在 $[1,\infty)$ 上的最小值为 $2-2\log 2>0$，可知 $g_1(e^{-t})>1$。因此对 $0<h<1/2$，函数 $(g_1-g_1^{1-h})/h$ 非负，且逐点趋于 $g_1\log g_1$。沿任意 $h_j\downarrow0$ 应用 Fatou 引理，得到
+\[
+ \liminf_{j\to\infty}\frac{I(1)-I(1-h_j)}{h_j}
+ \ge\int_{E_1}g_1\log g_1
+ =\int_1^\infty\frac{t-2\log t}{t^2}\,dt=\infty .
+\]
+最后一步因为充分大的 $t$ 满足 $t-2\log t\ge t/2$。又 $I(1)=1$ 且 $0<I(1-h)\le1$，所以 $N(1-h)=I(1-h)^{1/(1-h)}\le I(1-h)$。于是 $N$ 在 $1$ 处的左差商同样无界，不能把内闭区间上的 Lipschitz 估计直接延伸到整个闭区间。
+\end{supplement}
+
+\begin{furtherreading}
+Folland, \textit{Real Analysis}（第 2 版）§6.1 命题 6.9、6.10 分别讨论按高度分拆和幂次插值，也包括最高指标为 $\infty$ 的情形。该节习题 6 要求构造恰在指定范围内幂次可积的函数。可比较该题的提示与这里的两个对数积分。
+\end{furtherreading}
+
+
+\section{距离与完备性}\label{sec:complete20}
+
+\subsection{为什么要把几乎处处相等的函数看成同一个点？}
+
+先固定 $p\ge1$。若用 $\|f-g\|_p$ 测量距离，$[0,1]$ 上的零函数与 $\ind_{\Q\cap[0,1]}$ 距离为零。但它们在每个有理点的取值都不同。要使距离为零恰好表示两点相同，就得说清空间里的「点」究竟是什么。
+
+\begin{courseconcept}
+\begin{definition}[等价类与距离]
+在 $E$ 上所有满足 $\|f\|_p<\infty$ 的可测函数中，定义
+\[
+ f\sim g\quad\Longleftrightarrow\quad f=g\ \aeq,\qquad
+ [f]=\{\widetilde f:\widetilde f\sim f\}.
+\]
+把原来的函数集合暂记为 $\mathcal L^p(E)$。按此关系取商得到
+$\widetilde L^p(E)=\mathcal L^p(E)/{\sim}$，每个点是一整个等价类。对 $1\le p\le\infty$ 规定
+\[
+ d_p([f],[g])=\|f-g\|_p .
+\]
+\end{definition}
+\end{courseconcept}
+
+若分别换成 $f_1\sim f$ 和 $g_1\sim g$，去掉两处例外集的并，便有 $f_1-g_1=f-g$。因而距离与代表元的选取无关。现在 $d_p\ge0$，且
+\[
+ d_p([f],[g])=0\ \Longleftrightarrow\ f=g\ \aeq\
+ \Longleftrightarrow\ [f]=[g].
+\]
+交换两项不改变绝对值，这就是对称性。把 $f-g$ 写成 $(f-h)+(h-g)$，用 Minkowski 不等式即得三角不等式。
+
+以下仍把商空间写作 $L^p(E)$，把 $[f]$ 简写为 $f$。凡涉及具体点上的取值，则重新选定代表元。
+
+\begin{classroomqa}[小于一次幂时，怎样保留三角不等式？]
+上回在两个不交单位区间上已经看到 $0<p<1$ 时 $\|f-g\|_p$ 不满足三角不等式，但 $(a+b)^p\le a^p+b^p$ 对 $a,b\ge0$ 成立。因此可以统一记
+\[
+ D_p(f,g)=
+ \begin{cases}
+ \|f-g\|_p,&1\le p\le\infty,\\
+ \|f-g\|_p^p=\displaystyle\int_E|f-g|^p\,dm,&0<p<1 .
+ \end{cases}
+\]
+第二行的三角不等式先逐点用 $|f-g|^p\le |f-h|^p+|h-g|^p$，再积分。取商前 $D_p$ 是伪度量，也称半度量。取商后两行都给出真正的距离。无论取哪一行，距离趋于零都等价于 $\|f-g\|_p$ 趋于零。
+\end{classroomqa}
+
+\subsection{先找候选极限，再用两次 Fatou 引理}
+
+一列近似函数 $f_j$ 越到后面彼此越接近，我们能否找到一个函数，让整列都向它靠近？第八回的打字机序列在每个点都发散，然而它每项的支集长度趋于零，故对每个有限正幂次都有 $\|f_j\|_p\to0$。不能指望直接把整列在每一点的极限拿来当答案。
+
+\begin{courseboard}
+\begin{theorem}[完备性]\label{thm:complete20}
+对 $0<p\le\infty$，$L^p(E)$ 在距离 $D_p$ 下完备。也就是说，若 $f_j\in L^p(E)$ 且
+\[
+ \lim_{j,k\to\infty}\|f_j-f_k\|_p=0 ,
+\]
+则存在 $f\in L^p(E)$，使 $\|f_j-f\|_p\to0$。这样的 $f$ 在几乎处处相等的意义下唯一。
+\end{theorem}
+\end{courseboard}
+
+当 $\|f_j-f\|_p\to0$ 时，常称 $(f_j)$ 在 $L^p$ 中收敛于 $f$，记作 $f_j\xrightarrow{L^p}f$，以与几乎处处收敛和依测度收敛（$f_j\meas f$）区分。
+
+先证 $1\le p<\infty$ 的情形。第十一回证明 $L^1$ 完备时，把相邻项的差加成级数来构造极限。这里换一条路。第八回已经证明，依测度基本列一定有极限。若能把积分误差换成误差集的测度，就能先借用这个结论找到候选极限。
+
+\begin{lemma}[Chebyshev 不等式]\label{lem:cheb20}
+若 $0<p<\infty$，$u\in L^p(E)$，则对每个 $\eta>0$ 有
+\[
+ \|u\|_p\ge\eta\,m\{|u|>\eta\}^{1/p}.
+\]
+\end{lemma}
+
+\begin{proof}
+只保留超水平集上的积分，便得到
+\[
+ \int_E|u|^p\,dm\ge\int_{\{|u|>\eta\}}|u|^p\,dm
+ \ge\eta^p\,m\{|u|>\eta\}.
+\]
+第二步即使超水平集零测也成立，这时两端都为零。取 $1/p$ 次方即得结论。
+\end{proof}
+
+\begin{proof}[完备性的证明（$1\le p<\infty$）]
+\textbf{思路：}当 $1\le p<\infty$ 时，先用 Chebyshev 不等式得到依测度基本列，再由依测度 Cauchy 准则和 Riesz 定理取子列 $f_{n_k}\to f$ 几乎处处成立。第一次对 $|f_{n_k}|^p$ 用 Fatou 引理，结合子列有界性得 $f\in L^p$。第二次固定充分大的 $j$，对 $|f_j-f_{n_k}|^p$ 用 Fatou 引理，得整列收敛。最后用距离的三角不等式证唯一性。
+
+\textbf{第一步，抽出几乎处处收敛的子列。}固定 $\eta>0$，对 $u=f_j-f_k$ 应用引理，得到
+\[
+ m\{|f_j-f_k|>\eta\}\le\eta^{-p}\|f_j-f_k\|_p^p
+ \longrightarrow0\qquad(j,k\to\infty).
+\]
+因此 $(f_j)$ 是依测度基本列。由第\ref{ch:08}回定理~\ref{thm:cauchy-meas}，存在几乎处处有限的可测函数 $f$，使 $f_j\meas f$。再由 Riesz 子列定理~\ref{thm:riesz-subseq} 选出 $f_{n_k}\to f$ 几乎处处成立。这两步都不需要 $m(E)<\infty$。
+
+\textbf{第二步，证明候选极限属于原空间。}现在 $f$ 虽然已找到，$\int_E|f|^p$ 是否有限还不知道。为了使用 Fatou 引理，只须给子列尾部找一个统一的积分上界。由基本列条件，取 $K$ 使 $i,j\ge K$ 时 $\|f_{n_i}-f_{n_j}\|_p<1$。固定其中一项 $f_{n_K}$，对 $k\ge K$ 有
+\[
+ \|f_{n_k}\|_p\le\|f_{n_K}\|_p+\|f_{n_k}-f_{n_K}\|_p
+ \le\|f_{n_K}\|_p+1 .
+\]
+因而
+\[
+ \int_E |f|^p\,dm\le\liminf_{k\to\infty}\int_E |f_{n_k}|^p\,dm
+ \le(\|f_{n_K}\|_p+1)^p<\infty .
+\]
+这里控制的是积分的大小，无须找到逐点控制所有 $|f_{n_k}|^p$ 的可积函数。
+
+\textbf{第三步，从子列回到整列。}任给 $\varepsilon>0$，先选 $N$ 使 $j,\ell\ge N$ 时 $\|f_j-f_\ell\|_p<\varepsilon$。现在固定任意一个 $j\ge N$，只让子列的下标 $n_k$ 走向无穷。在 $f_{n_k}\to f$ 的点上，$|f_j-f_{n_k}|^p\to|f_j-f|^p$。再次用 Fatou 引理，
+\[
+ \|f_j-f\|_p^p
+ \le\liminf_{k\to\infty}\int_E|f_j-f_{n_k}|^p\,dm
+ \le\varepsilon^p.
+\]
+最后一个界成立，因为 $n_k$ 终会超过 $N$。这个 $N$ 在挑选 $j$ 之前就已确定，所以是整列的每一项 $j\ge N$ 都有 $\|f_j-f\|_p\le\varepsilon$。由 $\varepsilon$ 任意即得收敛。若还有另一个极限 $g$，则 $D_p(f,g)\le D_p(f,f_j)+D_p(f_j,g)\to0$，故两者是同一等价类。
+\end{proof}
+
+第一次用 Fatou 引理，问的是「极限本身有多大」。第二次把一项固定住，问的是「这一项离极限还有多远」。两次都只让同一条已知几乎处处收敛的子列取极限。
+
+\begin{supplement}[两个剩余范围的完备性]
+\textbf{当 $0<p<1$ 时，}上面只有用 Minkowski 不等式估计子列大小的地方需要改。换成
+\[
+ \|f_{n_k}\|_p^p\le\|f_{n_K}\|_p^p+\|f_{n_k}-f_{n_K}\|_p^p
+ \le\|f_{n_K}\|_p^p+1.
+\]
+Chebyshev 不等式和两次 Fatou 引理仍适用，所得收敛正是 $D_p$ 收敛。
+
+\textbf{当 $p=\infty$ 时，}不能再使用有限幂次的误差集估计。好在每一对指标 $j,k$ 都有
+\[
+ |f_j(x)-f_k(x)|\le\|f_j-f_k\|_\infty\quad\aeq
+\]
+把所有指标对的例外集合并成一个零测集 $Z$。于是在 $E\setminus Z$ 上，整列函数一致满足 Cauchy 条件。令 $f(x)=\lim_j f_j(x)$，并在 $Z$ 上补零，所得函数可测。
+
+给定 $\varepsilon>0$，取 $N$ 使所有 $j,k\ge N$ 的距离都小于 $\varepsilon$。固定 $j\ge N$ 令 $k\to\infty$，可得 $|f_j-f|\le\varepsilon$ 在 $E\setminus Z$ 上处处成立。取 $j=N$，由 $|f|\le|f_N|+\varepsilon$ 得 $f$ 本性有界。再取任意 $j\ge N$，即得 $\|f_j-f\|_\infty\le\varepsilon$。这里能一次选定 $Z$，正是因为指标对只有可数多个。
+\end{supplement}
+
+因此 $1\le p\le\infty$ 时，$L^p(E)$ 是完备的赋范线性空间，也称 Banach 空间。$0<p<1$ 时仍是完备的度量空间，但上面的距离没有来自范数的一次齐次性。
+
+\begin{furtherreading}
+周民强《实变函数论》第 3 版 §6.2 印刷第 257--259 页，定理 6.4、6.5 讨论 $1\le p\le\infty$ 时的距离与完备性。第 258 页先对差函数用 Fatou 引理，再由三角不等式推出 $f\in L^p$。可与这里先估计子列大小的顺序比较。
+\end{furtherreading}
+
+\section{有限幂次下的稠密逼近}\label{sec:dense20}
+
+现在知道基本列有极限，反过来问，给定一个 $L^p$ 函数，要从多简单的函数出发就能逼近它？第十二回已在 $L^1$ 中把函数值分层、把集合换成方体，再把跳跃改成连续过渡。现在每次改动的代价要用 $p$ 次幂来算。
+
+\begin{courseconcept}
+\begin{definition}[稠密子集]
+称 $\Gamma\subseteq L^p(E)$ 在 $L^p(E)$ 中\textbf{稠密}，若对每个 $f\in L^p(E)$ 和每个 $\varepsilon>0$，都有 $g\in\Gamma$ 满足 $\|f-g\|_p<\varepsilon$。用 $D_p(f,g)<\varepsilon$ 表述也等价，因为在 $0<p<1$ 时只需把误差要求换成 $\varepsilon^p$。
+\end{definition}
+\end{courseconcept}
+
+\begin{courseboard}
+\begin{theorem}[三类稠密子集]\label{thm:dense20}
+设 $0<p<\infty$。下列三类函数在 $L^p(E)$ 中各自稠密。
+\begin{enumerate}
+ \item 属于 $L^p(E)$ 的简单函数。
+ \item 方体阶梯函数在 $E$ 上的限制，即有限个有界轴平行方体的示性函数作线性组合后限制到 $E$。
+ \item 紧支连续函数 $g\in C_c(\R^n)$ 在 $E$ 上的限制。
+\end{enumerate}
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}[简单函数逼近]
+给定 $f\in L^p(E)$。用第七回的简单函数逼近定理，分别从下方逼近 $f_+$ 和 $f_-$，再相减得到简单函数 $s_j$。在每一点，两部分中至少有一项为零，所以 $|s_j|\le|f|$，且 $s_j\to f$ 几乎处处成立。于是
+\[
+ |s_j|^p\le|f|^p,\qquad |s_j-f|^p\le (2|f|)^p=2^p|f|^p .
+\]
+前一式保证每个 $s_j$ 都属于 $L^p$，后一式给出了可积控制。由控制收敛定理，$\int_E|s_j-f|^p\to0$，故 $\|s_j-f\|_p\to0$。
+\end{proof}
+
+为什么要在第一类前加上「属于 $L^p(E)$」？在 $E=\R$ 上，常函数 $1$ 也是简单函数，但它的每个有限正幂次的积分都无穷大。真正需要保留的非零值层只能有有限测度。
+
+\begin{supplement}[把后两步的误差算清楚]
+设 $s=\sum_{i=1}^k c_i\ind_{A_i}$ 是已经选好的简单函数，$A_i$ 两两不交，略去所有 $c_i=0$ 的层。若没有剩余的层，取零函数即可。否则
+\[
+ |c_i|^p m(A_i)\le\int_E |s|^p<\infty .
+\]
+所以每个 $A_i$ 都能用有限个有界方体之并 $B_i$ 逼近，使 $m(A_i\symd B_i)$ 任意小。把第 $i$ 层换成 $c_i\ind_{B_i\cap E}$，误差的 $p$ 次幂积分为
+\[
+ |c_i|^p m\big(A_i\symd (B_i\cap E)\big)
+ \le |c_i|^p m(A_i\symd B_i).
+\]
+各层都能做到 $D_p$ 误差小于 $\varepsilon/(3k)$。有限相加后由 $D_p$ 的三角不等式，总误差小于 $\varepsilon/3$。各 $B_i$ 可以重叠。每个 $B_i$ 内部则可选同一网格中互不相交的小方体，使并集的示性函数等于各方体示性函数之和。选取的细节见本回末节。
+
+最后将所得阶梯函数延至全空间，按 $\psi=\sum_i c_i\ind_{B_i}$ 定义。它有界且支集有界。记 $M=\sup|\psi|$，$M=0$ 时不必再改动。取开球 $B$ 包含支集，由 Lusin 定理选紧集 $K\subset B$，使 $\psi|_K$ 连续，且 $m(B\setminus K)$ 任意小。在闭集 $K\cup B^c$ 上取 $\psi$ 的值，两部分之间有正距离，且球外的值都是零。由 Tietze 延拓定理得到 $g\in C_c(\R^n)$，满足 $|g|\le M$，并在 $K\cup B^c$ 上与 $\psi$ 相同。于是
+\[
+ \int_E|g-\psi|^p\le(2M)^p m(B\setminus K).
+\]
+先固定阶梯函数，才知道要把 $m(B\setminus K)$ 压到多小。令这一步的 $D_p$ 误差也小于 $\varepsilon/3$，加上最初选简单函数时预留的 $\varepsilon/3$，就能让总距离小于 $\varepsilon$。
+\end{supplement}
+
+\begin{example}[无穷范数下，球外的误差无法忽略]
+在 $\R$ 上取 $f\equiv1\in L^\infty(\R)$。无论 $g\in C_c(\R)$ 的支集有多大，总有一条射线上 $g=0$，所以 $\|f-g\|_\infty\ge1$。取 $g=0$ 可达到这个下界。这里用到的只是 $g$ 在某个有界区间外为零。因此，紧支连续函数和有限个有界区间的示性函数的线性组合，在 $L^\infty(\R)$ 中都不稠密。
+\end{example}
+
+\begin{supplement}[无穷范数下仍能用简单函数逼近]
+对本性有界的实值函数，先改动一个零测集，使它处处落在某个有界区间。把这个区间分成有限段，每段长度小于 $\varepsilon$，将其中的函数值都换成相应的左端点。得到的简单函数与原函数的本性上确界误差不超过最大段长。这里允许非零值层有无穷测度，正好和有限幂次的约束不同。
+\end{supplement}
+
+
+\section{把一个函数平移到远处}\label{sec:translate20}
+
+第十二回考察短距离平移。现在固定 $f$，把 $g$ 平移到远处，再将两者相加。若两个函数都只在有界区域内非零，迟早会完全错开。若它们在任意远处都有非零的尾部呢？
+
+\begin{courseboard}
+\begin{proposition}[远平移后的幂次积分]\label{prop:far20}
+设 $0<p<\infty$，$f,g\in L^p(\R^n)$，对 $t\in\R^n$ 记 $g_t(x)=g(x+t)$。则
+\[
+ \lim_{|t|\to\infty}\int_{\R^n}|f(x)+g(x+t)|^p\,dx
+ =\int_{\R^n}|f|^p\,dm+\int_{\R^n}|g|^p\,dm .
+\]
+\end{proposition}
+\end{courseboard}
+
+即使 $g$ 紧支，固定 $x$ 后 $g(x+t)\to0$ 也不能推出左端只剩 $f$ 的积分。取 $f=0$ 就能看到，平移从未改变 $g$ 的幂次积分。
+
+\subsection{紧支时，两个球终于不再相交}
+
+\begin{proof}[第一步]
+\textbf{思路：}对紧支连续函数，把两者的支集都装进半径 $M$ 的球里，当平移距离 $|t|>2M$ 时，原函数 $f$ 与平移后的 $g_t$ 支集完全不相交；因此在每一点至多有一个非零，可以直接把 $|f+g_t|^p$ 拆成 $|f|^p+|g_t|^p$，积分后用平移不变性即得精确等式。
+
+设 $f,g\in C_c(\R^n)$。取 $M>0$ 使 $\supp f\cup\supp g\subseteq B_M(0)$。因为 $g_t(x)=g(x+t)$，它的支集在 $B_M(-t)$ 里。若 $f(x)$ 与 $g_t(x)$ 同时非零，就有
+\[
+ |t|=|(x+t)-x|\le |x+t|+|x|<2M .
+\]
+所以当 $|t|>2M$ 时，每一点上至少有一项是零。
+\begin{center}
+\begin{tikzpicture}[x=1.3cm,y=1.3cm,font=\small]
+ \draw[CourseDefinition,thick,fill=CourseDefinition!7] (0,0) circle(1);
+ \draw[CourseResult,thick,fill=CourseResult!8] (5.6,0) circle(1);
+ \draw[CourseDefinition,thick,fill=CourseDefinition!30] (-.71,-.02)
+    ..controls (-.66,.75) and (.09,.84)..(.18,.39)
+    ..controls (.28,-.16) and (.39,-.77)..(-.22,-.58)
+    ..controls (-.58,-.43) and (-.80,-.45)..cycle;
+ \draw[CourseResult,thick,fill=CourseResult!32] (5.39,.23)
+    ..controls (5.47,.80) and (6.24,.69)..(6.26,.07)
+    ..controls (6.28,-.50) and (5.38,-.96)..(5.39,-.46)
+    ..controls (5.44,-.18) and (5.35,-.05)..cycle;
+ \foreach \xx/\lab in {0/{-t},5.6/0}{
+   \fill (\xx,0) circle(1.3pt) node[below=2pt] {$\lab$};
+ }
+ \draw[->] (0,0)--(1,0) node[pos=.60,above,inner sep=2pt] {$M$};
+ \draw[->] (5.6,0)--(4.6,0) node[pos=.60,above,inner sep=2pt] {$M$};
+ \draw[<->,CourseAside] (1.10,0)--(4.5,0)
+   node[midway,above] {$|t|-2M$};
+ \node at (0,1.29) {$\supp g_t\subseteq B_M(-t)$};
+ \node at (5.6,1.29) {$\supp f\subseteq B_M(0)$};
+\end{tikzpicture}
+\end{center}
+左边的球心在 $-t$，因为 $x+t=0$ 时 $x=-t$。故对每个 $p>0$，此时都有
+\[
+ |f+g_t|^p=|f|^p+|g_t|^p .
+\]
+两边积分，第二项令 $y=x+t$，就得 $\|f+g_t\|_p^p=\|f\|_p^p+\|g\|_p^p$。
+\end{proof}
+
+\subsection{一般函数的误差为什么与平移量无关？}
+
+任给 $\varepsilon>0$，利用稠密性，先选好 $F,G\in C_c(\R^n)$ 使
+\[
+ \|f-F\|_p<\varepsilon,\qquad \|g-G\|_p<\varepsilon .
+\]
+再把 $G$ 和 $g$ 一起移动，记 $G_t(x)=G(x+t)$。对\emph{任意} $t$ 都有 $\|g_t-G_t\|_p=\|g-G\|_p$。这是能用同一对近似函数处理所有远平移的原因。
+
+如何把第一步的等式传给原函数？先试着比较 $\|f+g_t\|_p$ 和 $\|F+G_t\|_p$。当 $p\ge1$ 时可用反三角不等式，$p<1$ 时就得改为比较幂次积分。
+
+\begin{proof}[第二步（$1\le p<\infty$）]
+先把两个幂次积分各取 $1/p$ 次方。记
+\[
+ S(u,v)=\big(\|u\|_p^p+\|v\|_p^p\big)^{1/p}.
+\]
+在 $\|f+g_t\|_p$ 和 $S(f,g)$ 之间插入 $\|F+G_t\|_p$ 和 $S(F,G)$，把误差拆成三项，
+\begin{align*}
+ \big|\|f+g_t\|_p-S(f,g)\big|
+ &\le\big|\|f+g_t\|_p-\|F+G_t\|_p\big|\\
+ &\quad+\big|\|F+G_t\|_p-S(F,G)\big|\\
+ &\quad+\big|S(F,G)-S(f,g)\big|.
+\end{align*}
+第一项由反三角不等式及 Minkowski 不等式控制，
+\[
+ \big|\|f+g_t\|_p-\|F+G_t\|_p\big|
+ \le\|f-F\|_p+\|g_t-G_t\|_p<2\varepsilon .
+\]
+中间一项在 $|t|$ 足够大时等于零。最后一项表面上含有四个范数，实际只要比较两个二维向量。对 $a,b,c,d\ge0$，
+\[
+ \left|(a^p+b^p)^{1/p}-(c^p+d^p)^{1/p}\right|
+ \le\big(|a-c|^p+|b-d|^p\big)^{1/p}.
+\]
+这是二维的反三角不等式，也可以把两个分量分别当作在两个不交单位区间上的常值，直接使用上回的结论。代入 $(\|F\|_p,\|G\|_p)$ 和 $(\|f\|_p,\|g\|_p)$，再分别估计分量之差，
+\[
+ |S(F,G)-S(f,g)|\le
+ \big(\|F-f\|_p^p+\|G-g\|_p^p\big)^{1/p}
+ \le 2^{1/p}\varepsilon .
+\]
+先让 $|t|\to\infty$，得到
+\[
+ \limsup_{|t|\to\infty}\big|\|f+g_t\|_p-S(f,g)\big|
+ \le(2+2^{1/p})\varepsilon\le4\varepsilon .
+\]
+最后令 $\varepsilon\downarrow0$，再对极限取 $p$ 次幂，即得原来的积分公式。
+\end{proof}
+
+\Needspace{12\baselineskip}
+\begin{proof}[第三步（$0<p<1$）]
+对任意实数 $a,b$，由 $|a|\le|b|+|a-b|$ 和小于一次幂时的次可加性，得 $|a|^p\le|b|^p+|a-b|^p$。交换 $a,b$ 便有
+\[
+ \big||a|^p-|b|^p\big|\le|a-b|^p .
+\]
+例如 $p=1/2$ 时，这就是 $|\sqrt{|a|}-\sqrt{|b|}|\le\sqrt{|a-b|}$。记 $J(u)=\int_{\R^n}|u|^p$。上式积分后给出 $|J(u)-J(v)|\le J(u-v)$。因此直接在积分之间插入相应的近似量，
+\begin{align*}
+ |J(f+g_t)-J(f)-J(g)|
+ &\le |J(f+g_t)-J(F+G_t)|\\
+ &\quad+|J(F+G_t)-J(F)-J(G)|\\
+ &\quad+|J(F)-J(f)|+|J(G)-J(g)|.
+\end{align*}
+第一项至多为 $J(f-F)+J(g_t-G_t)<2\varepsilon^p$，中间一项仍在 $|t|$ 足够大时消失。最后两项之和至多为 $J(F-f)+J(G-g)<2\varepsilon^p$。所以左端的上极限至多是 $4\varepsilon^p$，令 $\varepsilon\downarrow0$ 即得结论。
+\end{proof}
+
+\begin{classroomqa}[为什么先固定精度，再让平移量趋于无穷？]
+紧支函数 $F,G$ 是按精度挑出的。误差要求越小，近似函数的支集可能越大，保证中间项为零所需的平移距离也可能越长。对于已经固定的一对 $F,G$，只要 $|t|>2M$，中间项就一直是零，而另外两项的上界对所有 $t$ 通用。这便足以证明极限。
+\end{classroomqa}
+
+\begin{supplement}[精选例题：远平移后的内积]
+设 $f,g\in L^2(\R^n)$ 为实值函数。展开平方，利用平移不改变平方积分，得到
+\[
+ 2\int_{\R^n} f(x)g(x+t)\,dx
+ =\|f+g_t\|_2^2-\|f\|_2^2-\|g\|_2^2\longrightarrow0 .
+\]
+左端的积分由 Cauchy--Schwarz 不等式保证存在。取 $f=g$ 时，这说明一个平方可积函数与它自身的远平移之间内积趋于零，尽管两者的范数始终相同。
+\end{supplement}
+
+\section{逼近函数能否预先排成一列？}\label{sec:sep20}
+
+稠密性允许看过 $f$ 再选近似函数，方体的位置和函数的每个取值都可以因 $f$ 而变。假如事先给出一张可数的函数表，往后无论拿到哪一个 $f$、要求多小的误差，都只能从表里选，还能做到吗？
+
+\begin{courseconcept}
+\begin{definition}[可分性]
+一个度量空间若有可数稠密子集，就称为\textbf{可分}的。具体到 $L^p(E)$，即存在一列事先选定的函数 $(\varphi_k)$，对每个 $f\in L^p(E)$ 和每个 $\varepsilon>0$，都有某个 $k$ 使 $\|f-\varphi_k\|_p<\varepsilon$。
+\end{definition}
+\end{courseconcept}
+
+\Needspace{11\baselineskip}
+\subsection{用有理数确定方体和高度}
+
+\begin{courseboard}
+\begin{proposition}
+设 $E\subseteq\R^n$ 可测且 $m(E)>0$。对每个 $0<p<\infty$，$L^p(E)$ 都可分。
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+\textbf{思路：}取所有系数为有理数、底集为有理顶点立方体的阶梯函数构成可数集 $\Gamma$；对任意 $L^p$ 函数，先用简单函数再过渡到有理系数与有限个有理立方体的近似，利用 $D_p$ 距离的三角不等式把误差控制在任意小，从而证明 $\Gamma$ 稠密。
+
+取
+\[
+ \Gamma=\left\{\sum_{j=1}^k c_j\ind_{I_j\cap E}:
+ k\in\Z_+,\quad c_j\in\Q,\quad
+ I_j\text{ 是顶点坐标为有理数的轴平行立方体}\right\}.
+\]
+一个这样的立方体由坐标逐分量最小的有理顶点和一条正有理边长唯一确定（开闭边界只差零测集）。固定 $k$ 时只须选有限多个有理数，所有选择至多可数。再对 $k$ 取可数并，$\Gamma$ 仍至多可数。
+
+还要核实，要求立方体和系数都有理，不会使原来的逼近失效。
+
+\textbf{先改立方体。}给定有限测度的可测集 $A\subseteq E$，取紧集 $K$ 和开集 $U$ 使
+\[
+ K\subseteq A\subseteq U,\qquad m(U\setminus K)<\delta.
+\]
+若 $K$ 为空就用空集逼近。否则由紧性可取 $\rho>0$，使 $K$ 的 $\rho$ 邻域包含在 $U$ 内。把 $\R^n$ 分成边长 $2^{-j}$ 的半开网格立方体，取 $j$ 足够大使 $\sqrt n\,2^{-j}<\rho$。所有与 $K$ 相交的立方体只有有限个，且都含于 $U$。它们互不相交，并集 $B$ 满足 $K\subseteq B\subseteq U$。于是
+\[
+ m\big(A\symd(B\cap E)\big)\le m(U\setminus K)<\delta .
+\]
+按简单函数的每一层分别这样做，就得到了由有理顶点立方体组成的阶梯函数。各层允许使用不同网格。
+
+\textbf{再改高度。}此时立方体已经固定。把一个系数 $c$ 换成有理数 $q$，只引入
+\[
+ \|(c-q)\ind_{I\cap E}\|_p^p=|c-q|^p\,m(I\cap E)
+\]
+这么大的幂次积分误差。右边的测度有限，所以可以令每项的 $D_p$ 误差任意小。利用 $D_p$ 的三角不等式把有限项相加，就可任意逼近前面的阶梯函数。再结合简单函数稠密性，得 $\Gamma$ 稠密。
+\end{proof}
+
+\subsection{无穷范数下，移动一点跳跃就相距一}
+
+什么地方用到了 $p<\infty$？把长度为 $s$ 的区间改成长为 $t$ 的区间，若只移动右端点，幂次积分误差恰好是 $|s-t|$。但只要端点不同，无穷范数就能在新添的那一段上看到完整的高度差。
+
+\begin{courseboard}
+\begin{proposition}
+$L^\infty([0,1])$ 不可分。
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+令 $u_t=\ind_{[0,t]}$，$0<t\le1$。当 $s<t$ 时，$u_t-u_s=\ind_{(s,t]}$，而 $m((s,t])=t-s>0$，故 $\|u_t-u_s\|_\infty=1$。这样得到不可数多个两两相距 $1$ 的点。
+
+若有可数稠密集 $\{\varphi_k:k\ge1\}$，以这些点为中心、以 $1/3$ 为半径的开球就会盖住全部 $u_t$。若每个球至多装下一个 $u_t$，这些球合起来只能装下可数多个。因此存在 $s\ne t$ 和同一个 $k$，使
+\[
+ 1=\|u_s-u_t\|_\infty
+ \le\|u_s-\varphi_k\|_\infty+\|\varphi_k-u_t\|_\infty
+ <\tfrac23 ,
+\]
+矛盾。
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[x=9cm,y=1.85cm,font=\small]
+ \fill[CourseResult!16] (.43,0) rectangle (.66,1);
+ \draw[->,CourseAside] (-.065,0)--(1.12,0) node[right] {$x$};
+ \draw[->,CourseAside] (0,-.08)--(0,1.4);
+ \draw[CourseResult,very thick] (0,1)--(.66,1) (.66,0)--(1,0);
+ \draw[CourseDefinition,very thick,dashed] (0,1)--(.43,1) (.43,0)--(1,0);
+ \foreach \xx/\lab/\col in {.43/s/CourseDefinition,.66/t/CourseResult}{
+  \draw[\col,dotted] (\xx,0)--(\xx,1);
+  \fill[\col] (\xx,1) circle(1.9pt);
+  \draw[\col,fill=white] (\xx,0) circle(1.9pt);
+  \node[below=2pt] at (\xx,0) {$\lab$};
+ }
+ \node[below left] at (0,0) {$0$};
+ \node[left] at (0,1) {$1$};
+ \node[below] at (1,0) {$1$};
+ \draw[<->,CourseAside] (.43,1.23)--(.66,1.23) node[midway,above] {$t-s$};
+ \draw[CourseResult,very thick] (.77,.86)--(.87,.86) node[right] {$u_t$};
+ \draw[CourseDefinition,very thick,dashed] (.77,.52)--(.87,.52) node[right] {$u_s$};
+\end{tikzpicture}
+\end{center}
+阴影的宽是 $t-s$，高是 $1$。固定有限 $p>0$，$\|u_t-u_s\|_p=(t-s)^{1/p}$ 可以随宽度缩小而任意小。固定正的宽度，让 $p\to\infty$，这个量却回到 $1$。这也解释了为何简单函数虽稠密，在无穷范数下却选不出可数稠密子集。
+
+\begin{supplement}[换成任意正测度集]
+将 $E$ 与逐渐扩大的方体 $[-k,k]^n$ 相交，取一个正测度交集 $B$。记
+\[
+ B_t=B\cap\{x:x_1\le t\},\qquad h(t)=m(B_t).
+\]
+若 $t_j\to t$，则在超平面 $\{x_1=t\}$ 之外，$\ind_{B_{t_j}}$ 逐点趋于 $\ind_{B_t}$。超平面为零测集，且所有示性函数都由 $\ind_B$ 控制，故 $h$ 连续。于是从 $0$ 到 $m(B)$ 的每个值都能取到。不同测度的两个 $B_t$ 相差一个正测度集，示性函数便相距 $1$。同样的半径 $1/3$ 的球至多容纳其中一个，故 $L^\infty(E)$ 不可分。
+\end{supplement}
+
+\textbf{回到最初的平方积分。}在 $|f|=1$ 两侧分别比较幂次，就能看出中间幂次可积。若把中间幂次拆成两项之积，再用 Hölder 不等式，便能由一端的收敛和另一端的有界性推出中间幂次的收敛。临界函数 $1/[x(\log x)^2]$ 则提醒我们，不能从中间一点的可积性反推邻近幂次都可积。
+
+固定幂次后，完备性问「近似值彼此靠近，能否找到极限」，稠密性问「用哪些函数能逼近给定的极限」，可分性再问「能否事先把这些函数排成一列」。例如远平移时，稠密性让我们先换用紧支函数，三角不等式控制换回来时的误差。这正是要按幂次选取距离 $D_p$ 的理由。
+
+\begin{furtherreading}
+周民强《实变函数论》第 3 版 §6.2 印刷第 260 页，定义 6.5、引理 6.6 与定理 6.7 说明如何由二进方体上的阶梯函数得到可数稠密集，范围为 $1\le p<\infty$。本回用 $D_p$ 累加近似误差，使论证也适用于 $0<p<1$。Folland, \textit{Real Analysis}（第 2 版）§6.1 命题 6.7 及定理 6.8(e) 可对照有限幂次与无穷范数下简单函数的选取。
+\end{furtherreading}
+
+\clearpage
+\CourseReviewHeading
+\fi
+
+
+\ReviewSection{幂次插值与临界例子}
+
+设 $E\subseteq\R^n$ 为正测度可测集，以下取实值函数。设 $0<r<s<\infty$。若 $f\in L^r(E)\cap L^s(E)$，则对每个 $r\le p\le s$，在 $|f|\le1$ 处有 $|f|^p\le|f|^r$，在 $|f|>1$ 处有 $|f|^p\le|f|^s$。于是 $f\in L^p$。$p_j\to p$ 且各 $p_j\in[r,s]$ 时，用 $|f|^r+|f|^s$ 控制 $|f|^{p_j}$，得 $I(p)=\int_E|f|^p$ 连续。非零情形 $N(p)=\|f\|_p=\exp(\log I(p)/p)$ 也连续，零函数直接处理。
+
+\begin{courserecap}[插值不等式的指数怎样配]
+设 $r<p<s$。将 $1/p$ 表成 $1/r,1/s$ 的凸组合，
+\[
+ \frac1p=\frac\lambda r+\frac{1-\lambda}s,\quad 0<\lambda<1 .
+\]
+对 $|f|^{p\lambda}|f|^{p(1-\lambda)}$ 用共轭指数 $r/(p\lambda),s/[p(1-\lambda)]$，就有
+\[
+ \int_E |f|^p\le
+ (\int_E |f|^r)^{p\lambda/r}(\int_E |f|^s)^{p(1-\lambda)/s},
+ \qquad \|f\|_p\le\|f\|_r^\lambda\|f\|_s^{1-\lambda}.
+\]
+例如 $\|f\|_2\le\|f\|_1^{1/3}\|f\|_4^{2/3}$，因此一阶范数趋零、四阶范数有界就能推出二阶范数趋零。
+\end{courserecap}
+
+对非零 $f$，插值不等式说明 $\Phi(\sigma)=\log\|f\|_{1/\sigma}$ 在 $[1/s,1/r]$ 上凸。任取内部闭子区间，两边各多留一段，用两侧割线斜率夹住内部割线斜率，即得 Lipschitz 连续。换回 $p$ 再取指数，$N$ 在 $(r,s)$ 上局部 Lipschitz 连续（在开区间上等价于内闭 Lipschitz 连续，不同子区间的常数未必统一），因而在 $(r,s)$ 的任意闭子区间上绝对连续、对 $p$ 几乎处处可导并满足 Newton--Leibniz 公式。若 $f\in\bigcap_{0<p<\infty}L^p(E)$，则可用更大区间把任意正闭区间纳入内部，从而 $N$ 在 $\R_+=(0,\infty)$ 上内闭 Lipschitz 连续。
+
+只知 $r,s$ 两端可积时，$N$ 在整个 $[r,s]$ 上仍绝对连续。连续凸函数 $\Phi$ 在最小值点两侧分别单调。两端短区间上的增量绝对值之和由端点附近的总变化控制，中段用 Lipschitz 估计。取倒数保持区间内部不交且只使总长放大有限倍，取指数时增量也只放大有限倍。因此 $N$ 几乎处处可导且可由导数的积分恢复增量。
+
+\textbf{交与和。}对 $r\le p\le s$，
+\[
+ L^r(E)\cap L^s(E)\subseteq L^p(E)\subseteq L^r(E)+L^s(E).
+\]
+左边用共同上界。右边把 $f\in L^p$ 拆成 $f\ind_{\{|f|>1\}}\in L^r$ 与 $f\ind_{\{|f|\le1\}}\in L^s$ 之和，两个部分的相应幂都不超过 $|f|^p$。
+
+\textbf{临界例子。}在 $E_1=(0,e^{-1})$ 与 $E_2=(e,\infty)$ 上分别取 $g_1,g_2$ 为 $g(x)=1/[x(\log x)^2]$ 的限制，令 $x=e^{-t},e^t$，两个 $p$ 次幂积分化为 $\int_1^\infty e^{(p-1)t}t^{-2p}\,dt$ 与 $\int_1^\infty e^{(1-p)t}t^{-2p}\,dt$。单独来看，$g_1\in L^p(E_1)\iff 0<p\le1$，$g_2\in L^p(E_2)\iff 1\le p\le\infty$；合在 $E=E_1\cup E_2$ 上，第一段排除 $p>1$ 与 $p=\infty$，第二段排除 $p<1$，故仅有 $p=1$ 可行。进一步取 $h=g^{1/p_0}$，可将唯一可积的幂次从 $1$ 移至任意 $0<p_0<\infty$（且仍本性无界）。
+
+\Needspace{4\baselineskip}
+只取第一段 $g_1$，便能看出端点未必 Lipschitz。$g_1\ge1$ 且 $I(1)=1$。对非负差商 $(g_1-g_1^{1-h})/h$ 用 Fatou 引理，因 $\int g_1\log g_1=\int_1^\infty (t-2\log t)t^{-2}\,dt=\infty$，故 $I$ 在 $1$ 的左差商趋于无穷。由 $N(1-h)\le I(1-h)\le1$，$N$ 也如此。
+
+\ReviewSection{距离与完备性}
+
+函数按几乎处处相等取商。对 $1\le p\le\infty$，距离 $D_p(f,g)=\|f-g\|_p$。对 $0<p<1$，改用 $D_p(f,g)=\|f-g\|_p^p$，因为 $a,b\ge0$ 时 $(a+b)^p\le a^p+b^p$。取商前距离为零只说明几乎处处相等，取商后才说明是同一个点。当 $\|f_j-f\|_p\to0$（等价于 $D_p(f_j,f)\to0$）时，记作 $f_j\xrightarrow{L^p}f$。
+
+\begin{courserecap}[基本列怎样找到极限]
+设 $\|f_j-f_k\|_p\to0$（$j,k\to\infty$），先取 $0<p<\infty$。固定 $\eta>0$，只在 $|f_j-f_k|>\eta$ 的地方积分即得 Chebyshev 估计
+\[
+ m\{|f_j-f_k|>\eta\}\le\eta^{-p}\|f_j-f_k\|_p^p\to0.
+\]
+依测度基本列收敛于某个几乎处处有限的可测函数 $f$。用 Riesz 定理取子列 $f_{n_k}\to f$ 几乎处处成立。以下两步只让这条子列取极限。
+
+固定子列尾部一项 $f_{n_K}$，其后的项到它的距离都小于 $1$。由 $D_p$ 的三角不等式知 $\|f_{n_k}\|_p^p$ 有界。第一次用 Fatou 引理得 $\int|f|^p\le\liminf_k\|f_{n_k}\|_p^p<\infty$。
+
+给定 $\varepsilon>0$，先取 $N$ 使 $j,\ell\ge N$ 时 $\|f_j-f_\ell\|_p<\varepsilon$。固定任意 $j\ge N$，第二次用 Fatou 引理得
+\[
+ \|f_j-f\|_p^p\le\liminf_k\|f_j-f_{n_k}\|_p^p\le\varepsilon^p .
+\]
+故整列收敛。整个过程没有假设 $m(E)$ 有限。
+\end{courserecap}
+
+当 $p=\infty$ 时，合并所有指标对的零测例外集，在余下各点有 $|f_j-f_k|\le\|f_j-f_k\|_\infty$ 同时成立。故整列一致满足 Cauchy 条件。取逐点极限，在例外集上补零。固定 $j$ 让 $k\to\infty$，得到尾部各项与极限之间一致的误差估计，也得极限本性有界。因此 $0<p\le\infty$ 时均完备，其中 $1\le p\le\infty$ 时为 Banach 空间。
+
+\ReviewSection{稠密逼近与远平移}
+
+设 $0<p<\infty$。先选简单函数 $s_j\to f$ 几乎处处且 $|s_j|\le |f|$，用 $2^p|f|^p$ 控制 $|s_j-f|^p$，得 $s_j\to f$ 在 $L^p$ 中成立。非零值层 $A$ 测度有限。把 $c\ind_A$ 改成 $c\ind_{B\cap E}$，其中 $B$ 为有限个方体之并，幂次积分误差至多 $|c|^p m(A\symd B)$。再以 Lusin、Tietze 两定理将有界且支集有界的阶梯函数改为紧支连续函数，保留上界 $M$，若只在测度小于 $\delta$ 的集合上改变，幂次积分误差至多 $(2M)^p\delta$。有限项误差用 $D_p$ 相加。
+
+\Needspace{16\baselineskip}
+\textbf{远平移。}对 $f,g\in L^p(\R^n)$，记 $g_t(x)=g(x+t)$。则
+\[
+ \lim_{|t|\to\infty}\|f+g_t\|_p^p=\|f\|_p^p+\|g\|_p^p .
+\]
+先选紧支连续函数 $F,G$，使 $\|f-F\|_p,\|g-G\|_p<\varepsilon$。平移不改变后一误差。若支集都含于 $B_M(0)$，当 $|t|>2M$ 时，$F,G_t$ 支集分离，结论对它们已是等式。
+
+当 $p\ge1$，先比较 $\|f+g_t\|_p$ 与 $S(f,g)=(\|f\|_p^p+\|g\|_p^p)^{1/p}$。插入 $\|F+G_t\|_p$ 与 $S(F,G)$，第一项误差由反三角不等式控制在 $2\varepsilon$ 内，中间项终为零，最后一项用二维反三角不等式估计至多 $2^{1/p}\varepsilon$。当 $p<1$，改用 $\big||a|^p-|b|^p\big|\le|a-b|^p$ 比较幂次积分，两头误差各至多 $2\varepsilon^p$。都要先固定近似函数，再让 $|t|\to\infty$，最后令 $\varepsilon\downarrow0$。
+
+\ReviewSection{可分性与无穷范数}
+
+可分指存在可数稠密子集。对 $0<p<\infty$，取有理系数、有理顶点立方体的示性函数的有限线性组合，限制到 $E$。这族函数至多可数。对每个有限测度层 $A$，选 $K\subseteq A\subseteq U$，$K$ 紧、$U$ 开且 $m(U\setminus K)$ 任意小。取足够细的二进网格，所有碰到 $K$ 的立方体都在 $U$ 中且只有有限个。固定立方体后，将系数改成有理数也只增加任意小的误差，故这族函数稠密。
+
+$L^\infty(\R)$ 中，常函数 $1$ 与任意紧支函数的距离都至少为 $1$（仅用到紧支性，与连续性无关），故紧支连续函数与方体阶梯函数均不稠密；允许非零值层具无穷测度的简单函数却仍稠密，只需把有界值域细分。稠密不保证可分。在 $[0,1]$ 上，$u_t=\ind_{[0,t]}$（$0<t\le1$）两两相距 $1$。若存在可数稠密集，以其中各点为中心的半径 $1/3$ 的球就能覆盖所有 $u_t$。每个球至多容纳一个，否则两点距离小于 $2/3$，与相距 $1$ 矛盾。可数个球至多盖住可数多个 $u_t$，而参数 $t$ 有不可数多个。
+
+一般的正测度集 $E\subseteq\R^n$ 中，取有界可测集 $B\subseteq E$ 使 $m(B)>0$。由控制收敛定理和超平面零测，$t\mapsto m(B\cap\{x_1\le t\})$ 连续，取遍 $[0,m(B)]$。不同测度的截集给出相距 $1$ 的示性函数，故 $L^\infty(E)$ 同样不可分。
+

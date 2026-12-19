@@ -1,4 +1,4 @@
-\chapter{量误差集辨三种收敛\quad 取大闭集见函数连续}\label{ch:08}
+\chapter{量残集细辨三收敛\quad 剪微隙鲁津见连续}\label{ch:08}
 
 \ifreviewonly\else
 
@@ -53,7 +53,7 @@
 \]
 可知 $f$ 自动几乎处处有限。
 
-下文凡用绝对差比较几乎处处有限的函数，都先在公共零测集 $N_0$ 上将各项和极限统一改为 $0$，仍用原记号。这样每个差都有定义。换回原函数时，从好集中再删去 $N_0$ 即可，三种收敛性都不受影响。
+下文凡用绝对差比较几乎处处有限的函数，都先在公共零测集 $N_0$ 上将其统一改为 $0$（仍用原记号），使每个差都有定义；换回原函数时从好集中删去 $N_0$ 即可，不影响三种收敛性。
 
 \section{有限测度下的 Lebesgue 定理与 Egoroff 定理}
 
@@ -102,6 +102,8 @@
 \end{courseboard}
 
 \begin{proof}
+\textbf{思路：}借上一个定理中尾并测度 $m(B_j(1/i))\to 0$ 的性质，对每个精度 $1/i$ 选下标 $k_i$ 使坏尾并测度小于 $\eta 2^{-i}$；把这些坏尾并全部挖去后，总挖去测度小于 $\eta$，在剩余集合上对所有 $1/i$ 都从 $k_i$ 起一致满足误差界。
+
 任给 $\eta>0$。由定理~\ref{thm:lebesgue-ae-meas} 的证明，对每个正整数 $i$，当 $j\to\infty$ 时有 $m(B_j(1/i))\to0$。因此可以为每个 $i$ 选取正整数 $k_i$，使得
 \[
   m\bigl(B_{k_i}(1/i)\bigr)=m\!\left(\bigcup_{k=k_i}^{\infty}E_k(1/i)\right)<\frac{\eta}{2^i}.
@@ -132,6 +134,8 @@
 \end{proposition}
 
 \begin{proof}
+\textbf{思路：}按定义对每个 $1/j$ 取好集 $A_j$：把所有 $A_j$ 取并，其补集测度小于任意 $1/j$ 从而为零，说明几乎处处收敛；依测度收敛则只需先选充分大的 $j$ 使补集测度小于 $\eta$，再在该好集 $A_j$ 上用一致收敛控制大下标时的坏集。
+
 对每个正整数 $j$，按定义取可测好集 $A_j\subseteq E$，使 $m(E\setminus A_j)<1/j$ 且 $f_k|_{A_j}\rightrightarrows f|_{A_j}$。
 \begin{itemize}
   \item \textbf{证几乎处处收敛：}令 $A=\bigcup_{j=1}^{\infty}A_j$。对每个 $j$ 都有 $E\setminus A\subseteq E\setminus A_j$，故 $m(E\setminus A)<1/j$，令 $j\to\infty$ 得 $m(E\setminus A)=0$。对任意 $x\in A$，必存在某个 $j$ 使 $x\in A_j$，由在 $A_j$ 上的一致收敛自然有 $f_k(x)\to f(x)$。（注意这里并不宣称在 $\bigcup_j A_j$ 上一致收敛，收敛序号随 $j$ 变化，恰好足够推出逐点收敛。）
@@ -355,6 +359,8 @@
 \end{courseboard}
 
 \begin{proof}
+\textbf{思路：}第一种证法沿用依测度 Cauchy 准则中的构造，抽出近一致收敛的子列，再由依测度极限的唯一性认出极限。第二种直接选递增的 $k_i$，使 $m(E_{k_i}(2^{-i}))<2^{-i}$。删去第 $j$ 项起所有坏集的并，剩余部分上的误差一致趋零，删去的测度也随 $j$ 趋零。
+
 \textbf{方法一：沿用 Cauchy 准则的构造。}因 $f_k\meas f$，故 $\{f_k\}$ 是依测度基本列。定理~\ref{thm:cauchy-meas} 的证明已经构造出子列 $\{f_{k_i}\}$ 与函数 $\widetilde{f}$，使 $f_{k_i}\auconv\widetilde{f}$，进而 $f_{k_i}\meas\widetilde{f}$。但依测度收敛传给子列，亦有 $f_{k_i}\meas f$，由唯一性知 $\widetilde{f}=f\ \aeq$。把零测集 $\{\widetilde{f}\neq f\}$ 从每个好集 $A_j$ 中删去，既不改变舍去的测度，又使 $f_{k_i}\auconv f$ 与 $f_{k_i}\to f\ \aeq$ 同时成立。
 
 \textbf{方法二，利用已知的极限直接选取子列。}现在可以直接比较 $f_k$ 与 $f$。固定 $i$ 后，依测度收敛保证 $m(E_k(2^{-i}))\to0$。因此从 $k_0=0$ 开始，每次都能选出 $k_i>k_{i-1}$，使 $m(E_{k_i}(2^{-i}))<2^{-i}$。取
@@ -531,6 +537,8 @@ Lusin 定理给出的 $F$ 在整个 $\R^n$ 中闭。正因如此，可以用第\
 \end{corollary}
 
 \begin{proof}
+\textbf{思路：}对 Lusin 定理给出的闭集 $F$ 上的连续限制应用 Tietze 延拓定理。若 $|f|\le M$，可直接取满足 $|g_\varepsilon|\le M$ 的延拓。再依次取 $\varepsilon=2^{-k}$ 得到连续函数 $g_k$，因坏集测度之和有限，几乎每一点只落在有限个坏集中，故 $g_k$ 在该点最终等于 $f$。
+
 对第 1 条，由定理~\ref{thm:lusin} 选出闭集 $F\subseteq E$，使 $m(E\setminus F)<\varepsilon$ 且 $f|_F$ 实值连续。取上述延拓 $g_\varepsilon$，则 $\{x\in E:f(x)\ne g_\varepsilon(x)\}\subseteq E\setminus F$。若 $|f|\le M$，直接用有界延拓定理即可保持 $\sup_{\R^n}|g_\varepsilon|\le M$。
 
 对第 2 条，对每个 $k\in\Z_+$ 按第 1 条取闭集 $F_k\subseteq E$ 与连续函数 $g_k:\R^n\to\R$，使 $m(E\setminus F_k)<2^{-k}$ 且在 $F_k$ 上 $g_k=f$。令下极限集
@@ -579,6 +587,8 @@ Lusin 定理给出的 $F$ 在整个 $\R^n$ 中闭。正因如此，可以用第\
 \end{center}
 
 \begin{proof}
+\textbf{思路：}由 (3) 推 (2) 时，$\widetilde E$ 未必可测。先给 $E\setminus\widetilde E$ 取等测包 $G$，再从 $E\setminus G$ 内取大闭集。由 (2) 推 (1) 时，用一列这样的闭集覆盖几乎整个 $E$，逐一检验水平集，余下的零测部分由完备性处理。另由 (4) 可直接取相等集的下极限，在其上连续函数列逐点最终等于 $f$。
+
 定理~\ref{thm:lusin} 与推论~\ref{cor:lusin-tietze} 已分别证明 $(1)\Rightarrow(2)$ 和 $(2)\Rightarrow(4)$。在条件 (2) 下取 $\widetilde E=F$，在条件 (4) 下取 $\widetilde E=\{x\in E:f(x)=g(x)\}$，都得到 (3)。下面证明 $(3)\Rightarrow(2)$ 和 $(2)\Rightarrow(1)$，再给出一条由 (4) 直接推出 (1) 的证法，以比较两种构造。
 
 \textbf{$(3)\Rightarrow(2)$，先给例外集取等测包。}由于尚不知 $\widetilde E$ 是否可测，不能直接对它使用闭集内逼近。令 $B=E\setminus\widetilde E$。对每个 $j\ge1$ 取开集 $O_j\supseteq B$ 使 $m(O_j)<m^*(B)+1/j$，令 $G=\bigcap_jO_j$。则 $G$ 是 $G_\delta$ 集，且 $m^*(B)\le m(G)\le\inf_jm(O_j)\le m^*(B)$，故 $m(G)=m^*(B)<\varepsilon$。

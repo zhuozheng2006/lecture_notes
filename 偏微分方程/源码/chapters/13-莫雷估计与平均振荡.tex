@@ -62,7 +62,7 @@
 \[
  f_E=\fint_E f(y)\,dy:=\frac1{|E|}\int_E f(y)\,dy .
 \]
-下面对 $u(x)-u(y)$ \textbf{先取绝对值再取平均}，估计 $\fint_{B_r(x)}|u(x)-u(y)|\,dy$。这样做一举两得：它比 $|u(x)-u_{B_r(x)}|$ 更强（由三角不等式直接控制后者），而且被积函数处处非负，既方便使用 Tonelli 定理交换积分次序，又允许我们在后续步骤中放心放大积分区域。
+下面对 $u(x)-u(y)$ \textbf{先取绝对值再取平均}，估计 $\fint_{B_r(x)}|u(x)-u(y)|\,dy$。这样做有两个好处：一方面，它比 $|u(x)-u_{B_r(x)}|$ 更强（由三角不等式直接控制后者）；另一方面，被积函数处处非负，既方便使用 Tonelli 定理交换积分次序，又允许我们在后续步骤中放心放大积分区域。
 
 \begin{courseboard}
 \begin{lemma}[以观察点为球心的平均估计]\label{lem:ray18}
@@ -77,6 +77,8 @@
 \end{courseboard}
 
 \begin{proof}
+\textbf{思路：}沿从球心 $x$ 出发的每条射线用微积分基本定理把 $|u(y)-u(x)|$ 控制为沿射线的梯度积分，再对球内所有点 $y$ 积分并按极坐标交换半径次序，把沿途梯度的累积折算成带奇异权 $|x-z|^{1-n}$ 的球体积分。
+
 固定单位方向向量 $\omega\in\Sph^{n-1}$，沿射线从球心 $x$ 走向球内任意一点 $y=x+s\omega$（$0<s<r$），用 $\lambda\in[0,s]$ 标记沿途经过的距离。对一元函数 $\lambda\mapsto u(x+\lambda\omega)$ 使用微积分基本定理，并利用 $|\omega|=1$，得到
 \[
  |u(x+s\omega)-u(x)|
@@ -254,7 +256,7 @@
 \[
  |u(x)-u(y)|\le C_{n,p}\|\nabla u\|_p\,|x-y|^{1-n/p}.
 \]
-回望这两小节：同一个奇异核 $|x-z|^{1-n}$，在固定半径的单位球上给出上确界控制，当两个球的半径都取为 $r=|x-y|$ 时，则给出精确的 Hölder 连续模。
+回头看这两小节：同一个奇异核 $|x-z|^{1-n}$，在固定半径的单位球上给出上确界控制，当两个球的半径都取为 $r=|x-y|$ 时，则给出精确的 Hölder 连续模。
 
 \Needspace{6\baselineskip}
 \begin{classroomqa}[弱导数只在几乎处处有意义，怎样得到对每一对点的结论？]
@@ -262,6 +264,16 @@
 \end{classroomqa}
 
 \Needspace{9\baselineskip}
+\begin{supplement}[Morrey 估计中的指数还能提高吗]
+设 $n<p<\infty$，$\gamma=1-n/p$。若试图把连续指数 $\gamma$ 换成严格更大的 $\beta\in(\gamma,1]$，哪怕允许右端使用整个非齐次范数 $\|u\|_{W^{1,p}}$，估计也必然失效。验证方法依然是量纲伸缩：任取非常数的 $\varphi\in C_c^\infty(\R^n)$，把图像向原点收缩的同时按比例压低高度，使梯度范数保持不变，即令 $u_\lambda(x):=\lambda^{-\gamma}\varphi(\lambda x)$（$\lambda\ge1$）。直接换元给出
+\[
+ \|u_\lambda\|_p=\lambda^{-1}\|\varphi\|_p,\qquad
+ \|\nabla u_\lambda\|_p=\|\nabla\varphi\|_p,\qquad
+ [u_\lambda]_\beta=\lambda^{\beta-\gamma}[\varphi]_\beta .
+\]
+当 $\lambda\uparrow\infty$ 时，右端的 $\|u_\lambda\|_{W^{1,p}}$ 一致有界，左端的 $[u_\lambda]_\beta$ 却因 $\beta-\gamma>0$ 趋于无穷。第十二回用伸缩猜出了最优可积指数，这里同一个伸缩又检验了 Morrey 连续指数的锐度。
+\end{supplement}
+
 \subsection{无穷指数与 Lipschitz 代表}
 若梯度几乎处处有界，对光滑函数，直接沿线段积分就能得到 Lipschitz 估计。可是第十二回的尖角例子已经表明，磨光后梯度未必在 $L^\infty$ 中收敛。能不能保住同一个梯度上界，只对函数值取极限？
 
@@ -288,7 +300,7 @@
 \]
 由 Lebesgue 微分定理，$E$ 在 $\R^n$ 中占满测度，因而稠密于 $\R^n$。对 $E$ 中任意两点 $x,y$，令 $\varepsilon\downarrow0$ 即得 $|u(x)-u(y)|\le M|x-y|$ 及 $|u(x)|\le\|u\|_\infty$。于是对任意 $x\in\R^n$，任取 $E$ 中点列 $x_j\to x$，上式说明 $(u(x_j))$ 必为 Cauchy 列且极限与点列选取无关；以此极限定义 $\widetilde u(x)$，它与 $u$ 在满测集 $E$ 上重合，且上确界与 Lipschitz 估计全部延拓到全空间，连续代表随之唯一确定。
 
-如果不愿借用 Lebesgue 微分定理，也可以在每个闭球 $\overline{B_k(0)}$ 上对一致有界且等度连续的序列 $(u_{1/j})$ 应用 Arzelà--Ascoli 定理，经对角线法抽出在全空间局部一致收敛的子列；结合磨光在局部 $L^1$ 中的收敛性，同样认出极限函数是 $u$ 的唯一 Lipschitz 代表。两条路径的共同基石，都是非负磨光核完整保住了梯度的统一上界。
+如果不愿借用 Lebesgue 微分定理，也可以在每个闭球 $\overline{B_k(0)}$ 上对一致有界且等度连续的序列 $(u_{1/j})$ 应用 Arzelà--Ascoli 定理，经对角线法抽出在全空间局部一致收敛的子列；结合磨光在局部 $L^1$ 中的收敛性，同样认出极限函数是 $u$ 的唯一 Lipschitz 代表。这两种证明依赖的都是同一个事实：非负磨光核完整保持了梯度的统一上界。
 \end{supplement}
 
 \section{临界指数与有界平均振荡}
@@ -313,7 +325,31 @@
 
 这两次平均的作用不同。第一次给每个球选出参照值 $f_B$，第二次衡量球内各点偏离它的平均幅度。若漏掉绝对值，正负偏差会完全抵消，$\fint_B(f-f_B)=0$ 对一切局部可积函数都成立。若改用偏差的本质上确界，一个无界尖峰就会使估计失效。先取平均再对球取上确界，能容许某些无界奇点，同时要求各个位置和尺度的平均偏差都有统一上界。
 
-由于球均值关于 $f$ 线性，绝对齐次性与三角不等式都直接从积分传到上确界。但给 $f$ 加上任意常数都不改变 $[f]_{\mathrm{BMO}}$，因此它只是一个\textbf{半范数}（文献中虽偶见双竖线记号，实际意义仍是半范数）。反过来，若 $[f]_{\mathrm{BMO}}=0$，则对每个整数 $j\ge1$，$f$ 在球 $B_j(0)$ 上几乎处处等于常数 $f_{B_j(0)}$；因为这族球相互嵌套，相邻球的常数必彼此相等，故 $f$ 在全空间几乎处处为常数。只有在模去常函数之后，$[f]_{\mathrm{BMO}}$ 才成为真正的范数。
+球均值关于 $f$ 线性。特别地，$(f+g)-(f+g)_B=(f-f_B)+(g-g_B)$。先逐球估计，再取上确界，就有
+\[
+ [cf]_{\mathrm{BMO}}=|c|[f]_{\mathrm{BMO}},\qquad
+ [f+g]_{\mathrm{BMO}}\le [f]_{\mathrm{BMO}}+[g]_{\mathrm{BMO}} .
+\]
+但给 $f$ 加上任意常数都不改变 $[f]_{\mathrm{BMO}}$，因此它只是一个\textbf{半范数}（文献中虽偶见双竖线记号，实际意义仍是半范数）。反过来，若 $[f]_{\mathrm{BMO}}=0$，则对每个整数 $j\ge1$，$f$ 在球 $B_j(0)$ 上几乎处处等于常数 $f_{B_j(0)}$；因为这族球相互嵌套，相邻球的常数必彼此相等，故 $f$ 在全空间几乎处处为常数。在 $L^2$ 里，相差一个几乎处处为零的函数就代表同一元素。这里还要多走一步，模掉常函数，$[f]_{\mathrm{BMO}}$ 才成为真正的范数。
+
+容易比较它和 $L^\infty$ 的大小。若 $f$ 本质有界，则 $|f_B|\le\|f\|_\infty$，因此
+\[
+ [f]_{\mathrm{BMO}}\le 2\|f\|_\infty .
+\]
+谈论集合包含时，先用 $\mathrm{BMO}$ 指半范数有限的函数，只把几乎处处相等的函数视为相同。这样 $L^\infty\subset\mathrm{BMO}$，稍后会看到这个包含是严格的。若用 $\mathrm{BMO}$ 指模掉常数后的空间，映射 $f\mapsto[f]$ 会把所有常函数送到零，此时也应将 $L^\infty$ 对常数取商再谈单射。
+
+\begin{supplement}[模掉常数以后为什么完备]
+给每个等价类选出在 $B_1(0)$ 上均值为零的唯一代表。设这些代表组成一列 $f_j$，且 $[f_j-f_k]_{\mathrm{BMO}}\to0$。要找极限，先在每个球 $B_R=B_R(0)$（$R\ge1$）上证明它们在 $L^1$ 中是 Cauchy 列。令 $h=f_j-f_k$，则
+\[
+ |h_{B_R}|=|h_{B_R}-h_{B_1}|
+ \le\fint_{B_1}|h-h_{B_R}|\le R^n[h]_{\mathrm{BMO}}.
+\]
+于是 $\fint_{B_R}|h|\le(1+R^n)[h]_{\mathrm{BMO}}$。依次取整数半径，所得各个极限在较小球上一致到零测集，拼成 $f\in L^1_{\mathrm{loc}}$，且 $f_{B_1}=0$。
+
+给定 $\delta>0$，取 $N$ 使得 $j,k\ge N$ 时 $[f_j-f_k]_{\mathrm{BMO}}\le\delta$。固定任意球 $B$ 和 $j\ge N$，让 $k\to\infty$。在 $B$ 上的 $L^1$ 收敛保证球均值也收敛，故 $\fint_B|(f_j-f)-(f_j-f)_B|\le\delta$。选 $N$ 时与 $B$ 无关，现在才对球取上确界，便得 $[f_j-f]_{\mathrm{BMO}}\le\delta$。由三角不等式 $f$ 也有有限的半范数，商空间因而是 Banach 空间。
+\end{supplement}
+
+只知道一个函数的梯度属于 $L^n$，怎样把它同刚才的平均偏差联系起来？这正是下述临界嵌入要回答的问题。
 
 \begin{courseboard}
 \begin{theorem}[一阶临界嵌入]\label{thm:bmo18}
@@ -458,7 +494,7 @@
 \]
 再对 $x$ 积分并交换次序，又冒出一个 $\|K\|_1$，两边开 $q$ 次方后恰好仍是 $\|K\|_1$。
 
-\textbf{第二步：球内的径向收缩逼近。} 固定 $1\le q<\infty$ 与 $f\in W^{1,q}(B)$。若直接在球上磨光，靠近球面的点还需要用到球外的数据。可以先把自变量往球心收缩，让原来的函数值够覆盖一个更大的球。对 $0<\delta<1$ 令 $f_\delta(x):=f((1-\delta)x)$，其定义域扩大为半径 $(1-\delta)^{-1}>1$ 的同心大球，恰好在 $\partial B$ 外侧留出了磨光余量。换元检验弱导数定义立得 $\nabla f_\delta(x)=(1-\delta)(\nabla f)((1-\delta)x)$。将 $f$ 与各弱偏导数分别作为 $L^q$ 函数零延拓到 $\R^n$；对任一 $h\in L^q(\R^n)$，伸缩算子 $h\mapsto h((1-\delta)\,\cdot)$ 的范数为 $(1-\delta)^{-n/q}$（对 $\delta\le1/2$ 一致有界），在稠密子集 $C_c(\R^n)$ 上由一致连续性易知收敛，故 $h((1-\delta)\,\cdot)\to h$ 于 $L^q(\R^n)$，限制回 $B$ 即得 $f_\delta\to f$ 于 $W^{1,q}(B)$。对固定的 $\delta$ 选取半径小于 $(1-\delta)^{-1}-1$ 的磨光核，令核半径趋零即可逼近 $f_\delta$，从而取得在 $W^{1,q}(B)$ 中趋于 $f$ 的 $C^\infty(\overline B)$ 序列 $(f_j)$。均值同步收敛，因为 $|(f_j)_B-f_B|\le |B|^{-1/q}\|f_j-f\|_{L^q(B)}\to0$。再次强调，这里从未声称 $f$ 的零延拓属于 $W^{1,q}(\R^n)$（否则边界跳跃会产生分布项）。
+\textbf{第二步：球内的径向收缩逼近。} 固定 $1\le q<\infty$ 与 $f\in W^{1,q}(B)$。若直接在球上磨光，靠近球面的点还需要用到球外的数据。可以先把自变量往球心收缩，让原来的函数值够覆盖一个更大的球。对 $0<\delta<1$ 令 $f_\delta(x):=f((1-\delta)x)$，其定义域扩大为半径 $(1-\delta)^{-1}>1$ 的同心大球，恰好在 $\partial B$ 外侧留出了磨光余量。换元检验弱导数定义立得 $\nabla f_\delta(x)=(1-\delta)(\nabla f)((1-\delta)x)$。将 $f$ 与各弱偏导数分别作为 $L^q$ 函数零延拓到 $\R^n$；对任一 $h\in L^q(\R^n)$，伸缩算子 $h\mapsto h((1-\delta)\,\cdot)$ 的范数为 $(1-\delta)^{-n/q}$（对 $\delta\le1/2$ 一致有界），在稠密子集 $C_c(\R^n)$ 上由一致连续性可以直接看出收敛，故 $h((1-\delta)\,\cdot)\to h$ 于 $L^q(\R^n)$，限制回 $B$ 即得 $f_\delta\to f$ 于 $W^{1,q}(B)$。对固定的 $\delta$ 选取半径小于 $(1-\delta)^{-1}-1$ 的磨光核，令核半径趋零即可逼近 $f_\delta$，从而取得在 $W^{1,q}(B)$ 中趋于 $f$ 的 $C^\infty(\overline B)$ 序列 $(f_j)$。均值同步收敛，因为 $|(f_j)_B-f_B|\le |B|^{-1/q}\|f_j-f\|_{L^q(B)}\to0$。再次强调，这里从未声称 $f$ 的零延拓属于 $W^{1,q}(\R^n)$（否则边界跳跃会产生分布项）。
 
 \textbf{第三步：取无穷指数并还原任意球。} 若 $f\in W^{1,\infty}(B)$，因球 $B$ 测度有限，每个有限 $q\ge1$ 的估计都适用。对任意非零有界函数 $h\in L^\infty(B)$ 与任意 $0<t<\|h\|_\infty$，有夹逼
 \[
@@ -471,19 +507,24 @@
 
 要由球上的 Poincaré 不等式推出定理 \ref{thm:bmo18}，关键是检查除以球体积后，估计是否还依赖所选的半径。
 
-\begin{supplement}[从球上估计完成临界嵌入的证明]
-给定 $f\in W^{1,n}(\R^n)$，因为任何有限半径的球 $B=B_r(a)$ 测度有限，由 Hölder 不等式立即知 $f\in W^{1,1}(B)$。先对 $B$ 应用引理 \ref{lem:poinball18} 的 $q=1$ 情形，除以 $|B|$ 后再对 $\fint_B|\nabla f|$ 用一次 Hölder 不等式（配常函数 $1$）：
+\begin{proof}[定理 \ref{thm:bmo18} 的证明]
+给定 $f\in W^{1,n}(\R^n)$。有限半径的球 $B=B_r(a)$ 测度有限，由 Hölder 不等式有 $f\in W^{1,1}(B)$。先保留积分，不急着除以球的体积。用引理 \ref{lem:poinball18} 的 $q=1$ 情形，再把 $|\nabla f|$ 与常函数 $1$ 配对。设 $1/n+1/n'=1$，则
 \[
  \begin{aligned}
- \fint_B |f-f_B|
- &\le C_n r\fint_B|\nabla f|
- \le C_n r\,|B|^{-1/n}\|\nabla f\|_{L^n(B)}\\
- &= C_n\alpha_n^{-1/n}\|\nabla f\|_{L^n(B)}
- \le C'_n\|\nabla f\|_{L^n(\R^n)} .
+ \|f-f_B\|_{L^1(B)}
+ &\le C_n r\|\nabla f\|_{L^1(B)}
+ \le C_n r\,\|\nabla f\|_{L^n(B)}\|1\|_{L^{n'}(B)}\\
+ &\le C'_n r^{1+n/n'}\|\nabla f\|_{L^n(B)}
+ = C'_n r^n\|\nabla f\|_{L^n(B)} .
  \end{aligned}
 \]
-注意 $|B|^{-1/n}=\alpha_n^{-1/n}r^{-1}$，恰好与前面的 $r$ 精确相消！对所有球心 $a\in\R^n$ 与半径 $r>0$ 取上确界，即得定理 \ref{thm:bmo18}。反观一般指数 $p$，同一计算会在右端留下因子 $r^{1-n/p}$；唯有恰在临界指数 $p=n$ 处，放大或缩小观察尺度都不改变这一上界。
-\end{supplement}
+当 $n=1$ 时取 $n'=\infty$，常函数的范数为 $1$。现在除以 $|B|=\alpha_n r^n$，得到
+\[
+ \fint_B |f-f_B|
+ \le C''_n\|\nabla f\|_{L^n(B)}\le C''_n\|\nabla f\|_{L^n(\R^n)}.
+\]
+对所有球心 $a\in\R^n$ 与半径 $r>0$ 取上确界即得结论。换成一般指数 $p$，同一计算会在右端留下因子 $r^{1-n/p}$，只有在 $p=n$ 时才能恰好消掉半径。
+\end{proof}
 
 \Needspace{7\baselineskip}
 \begin{supplement}[精选例题：每个球上振荡有界，函数仍可无界]
@@ -499,7 +540,7 @@
  =\sigma_{n-1}\int_0^{1/2}\frac{\rho^{n-1}\,d\rho}{\rho^n\,\log^n(e/\rho)}
  =\sigma_{n-1}\int_{\log(2e)}^\infty\frac{dt}{t^n}<\infty \qquad (n\ge2).
 \]
-在环域 $1/2\le|x|<1$ 上 $f$ 光滑有界。为确认这是弱梯度，在挖去 $B_\varepsilon(0)$ 的区域上对任意测试函数 $\varphi\in C_c^\infty(\R^n)$ 分部积分，内球面边界项至多为 $C\varepsilon^{n-1}\log\log(e/\varepsilon)\to0$（因 $n-1\ge1$），故确有 $f\in W^{1,n}(\R^n)\subset\mathrm{BMO}(\R^n)$。这个例子也与第九回遥相呼应：二维 $H^1(\R^2)$ 虽然控不住点值，却能一致控住所有球上的平均振荡。
+在环域 $1/2\le|x|<1$ 上 $f$ 光滑有界。为确认这是弱梯度，在挖去 $B_\varepsilon(0)$ 的区域上对任意测试函数 $\varphi\in C_c^\infty(\R^n)$ 分部积分，内球面边界项至多为 $C\varepsilon^{n-1}\log\log(e/\varepsilon)\to0$（因 $n-1\ge1$），故确有 $f\in W^{1,n}(\R^n)\subset\mathrm{BMO}(\R^n)$。这个例子也和第九回的结论对得上：二维 $H^1(\R^2)$ 虽然控不住点值，却能一致控住所有球上的平均振荡。
 \end{supplement}
 
 \begin{supplement}[一维临界点为何例外]
@@ -540,7 +581,7 @@
 连续减半 $j$ 次后，三角不等式给出
 $|f_{B_{2^{-j}r}(a)}-f_{B_r(a)}|\le 2^n j M$。这个上界与两球半径之比的对数成正比。这样的增长真的会发生吗？
 
-取 $f(x)=\log(1/|x|)$，原点处任意赋值。换元 $x=rz$ 得
+在全空间中要用到原点的距离，取 $f(x)=\log(1/|x|)=-\log|x|$，原点处任意赋值。单写实对数 $\log x$ 在实轴负半边没有定义。换元 $x=rz$ 得
 $f_{B_r(0)}=\log(1/r)+f_{B_1(0)}$，于是半径每减半一次，球均值恰好增加 $\log 2$。还须证明 $f$ 在所有球上的平均振荡有界。若 $|a|\ge 2r$，则 $B_r(a)$ 内各点到原点的距离之比至多为 $3$，振荡不超过 $\log 3$。若 $|a|<2r$，则 $B=B_r(a)\subset B_{3r}(0)$。选取参照常数 $c=\log(1/r)$，由 $|f_B-c|\le\fint_B |f-c|$ 得
 \[
  \fint_B|f-f_B|
@@ -550,17 +591,49 @@ $f_{B_r(0)}=\log(1/r)+f_{B_1(0)}$，于是半径每减半一次，球均值恰�
 最后的积分有限，是因为 $\rho^{n-1}|\log\rho|$ 在零点附近可积。由此确认 $f\in\mathrm{BMO}(\R^n)$。相较之下，若 $f$ 还满足 $\gamma$ 阶 Hölder 估计，半径第 $i$ 次减半时均值增量至多为 $C(2^{-i}r)^\gamma$，这时增量的绝对值之和就收敛了。
 \end{supplement}
 
-\begin{supplement}[Morrey 估计中的指数还能提高吗]
-设 $n<p<\infty$，$\gamma=1-n/p$。若试图把连续指数 $\gamma$ 换成严格更大的 $\beta\in(\gamma,1]$，哪怕允许右端使用整个非齐次范数 $\|u\|_{W^{1,p}}$，估计也必然失效。验证方法依然是量纲伸缩：任取非常数的 $\varphi\in C_c^\infty(\R^n)$，把图像向原点收缩的同时按比例压低高度，使梯度范数保持不变，即令 $u_\lambda(x):=\lambda^{-\gamma}\varphi(\lambda x)$（$\lambda\ge1$）。直接换元给出
+\subsection{远处的平均值能增长多快}
+刚才的对数例子给出 $L^\infty\subsetneq\mathrm{BMO}$。若只关心无穷远处的积分，二者仍有一个共同点。对每个 $\varepsilon>0$，都有
 \[
- \|u_\lambda\|_p=\lambda^{-1}\|\varphi\|_p,\qquad
- \|\nabla u_\lambda\|_p=\|\nabla\varphi\|_p,\qquad
- [u_\lambda]_\beta=\lambda^{\beta-\gamma}[\varphi]_\beta .
+ f\in\mathrm{BMO}(\R^n)\quad\Longrightarrow\quad
+ \int_{\R^n}\frac{|f(x)|}{(1+|x|)^{n+\varepsilon}}\,dx<\infty .
 \]
-当 $\lambda\uparrow\infty$ 时，右端的 $\|u_\lambda\|_{W^{1,p}}$ 一致有界，左端的 $[u_\lambda]_\beta$ 却因 $\beta-\gamma>0$ 趋于无穷。第十二回用伸缩猜出了最优可积指数，这里同一个伸缩又检验了 Morrey 连续指数的锐度。
+对有界函数，单位球外的径向积分只需估计 $\int_1^\infty r^{-1-\varepsilon}\,dr$。即使再乘上 $\log(2+r)$ 或它的平方根，积分仍然收敛。要把这个想法用于 BMO 函数，须将对数增长理解为对球均值的限制，不能假定每个点的函数值都受一个对数控制。
+
+\begin{supplement}[按半径翻倍的次数求和]
+记 $B_j=B_{2^j}(0)$、$M=[f]_{\mathrm{BMO}}$。把前面对同心球的估计倒过来用，每把半径扩大一倍，均值至多改变 $2^nM$。于是
+\[
+ \fint_{B_j}|f|\le M+|f_{B_j}|
+ \le |f_{B_0}|+(1+2^nj)M .
+\]
+在环带 $B_{j+1}\setminus B_j$ 上，将分母用 $2^{j(n+\varepsilon)}$ 从下估计，把分子的积分放大到 $B_{j+1}$，得到
+\[
+ \int_{B_{j+1}\setminus B_j}\frac{|f(x)|}{(1+|x|)^{n+\varepsilon}}\,dx
+ \le C_n\,2^{-j\varepsilon}\bigl(|f_{B_0}|+(j+1)M\bigr).
+\]
+在单位球 $B_0=B_1(0)$ 上同样有 $\int_{B_0}|f|\le |B_0|(|f_{B_0}|+M)$；将单位球与 $j=0,1,2,\ldots$ 的环带估计相加（利用 $\sum_{j=0}^\infty (j+1)2^{-j\varepsilon}<\infty$），便得显式的定量界
+\[
+  \int_{\R^n}\frac{|f(x)|}{(1+|x|)^{n+\varepsilon}}\,dx
+  \le C_{n,\varepsilon}\bigl(|f_{B_1(0)}|+[f]_{\mathrm{BMO}}\bigr).
+\]
+估计里必须有一个参照均值来确定常数部分。若去掉 $\varepsilon$，取 $f=1$ 就得到发散的对数积分。结合前一节的对数局部奇点可见，BMO 与 $L^\infty$ 相距并不远，在局部奇性与远处均值增长两方面都恰好停留在对数量级。
 \end{supplement}
 
+
+
 \Needspace{25\baselineskip}
+给有界函数乘上一个缓慢增长的因子，能否造出无界的 BMO 函数？对数增长若还嫌快，可以再试双对数、三重对数。加权可积性只是筛选例子的第一步，关键还在各个球上的振荡。
+
+\begin{supplement}[反复取对数与任意改变符号有何不同]
+令 $F(t)=\log(1+|t|)$。它是 Lipschitz 常数为一的函数。以 $F(f_B)$ 为参照常数，便有
+\[
+ \fint_B|F(f)-(F(f))_B|
+ \le 2\fint_B|F(f)-F(f_B)|\le 2\fint_B|f-f_B|.
+\]
+从 $f(x)=-\log|x|$ 开始，反复作用 $F$，就得到在原点附近按双对数、三重对数等速度增长的无界例子。加一保证每次取对数都有意义。
+
+若用有界函数 $\operatorname{sgn}(x_1)$ 乘 $f$，绝对值几乎处处不变，带权积分仍有限。但乘积在每个 $B_r(0)$ 上均值为零。当 $0<r<1$ 时，其平均振荡至少为 $\log(1/r)$。任意有界因子未必保住 BMO。
+\end{supplement}
+
 \section{从一阶到高阶的 Sobolev 嵌入}
 
 \begin{coursemotivation}
@@ -588,6 +661,8 @@ $f_{B_r(0)}=\log(1/r)+f_{B_1(0)}$，于是半径每减半一次，球均值恰�
 此外，在无穷指数处恒有 $W^{k,\infty}(\R^n)\hookrightarrow C^{k-1,1}(\R^n)$。
 \end{theorem}
 \end{courseboard}
+
+不必逐行硬记。固定 $k$，让 $p$ 增大，$k-n/p$ 也随之增大。它为负时提高可积性，等于零时看平均振荡，转正后才由整数部分和小数部分读出连续性。固定 $p$ 增加 $k$ 也可以这样读。每逢差值恰为整数，或 $p$ 取 $1,\infty$，都应回到证明核对端点。
 
 \textbf{固定二阶，横向对比三种典型情形。} 设 $k=2$，$p=2$。在三维空间中，$s=2-3/2=1/2$，落在非整数正区间，因此 $H^2(\R^3)$ 中的函数必有 $C^{0,1/2}$ 代表；降到二维平面，则 $s=2-2/2=1$ 恰为正整数，函数拥有一切严格小于 $1$ 的 Hölder 指数，但其梯度仅处在 $W^{1,2}(\R^2)$ 的临界线上，单凭此条件还不足以保证全局 Lipschitz 连续。如果仍在二维保持 $k=2$，而将可积指数改为端点 $p=1$，虽然此时 $s=0$，但混合偏导数 $\partial_1\partial_2 u$ 的绝对可积性却反倒能直接给出有界连续代表 $C_b^0(\R^2)$。
 
@@ -707,9 +782,7 @@ L.\ C.\ Evans，\textit{Partial Differential Equations}（第 2 版，2010），
 若进一步知道 $v\in H^2(\R^3)$，则 $2-3/2=1/2$，速度有界且具有半阶 Hölder 连续代表。此时可将第一个因子直接放入 $L^\infty$，从而得到 $\|(v\cdot\nabla)v\|_2\le C\|v\|_{H^2}\|\nabla v\|_2$。这两次估计说明，同一个方程里，能控制几阶导数直接决定了可以在哪个空间中处理非线性项。
 \end{supplement}
 
-最初我们问，一处的浓度或温度由哪里的数据决定。匀速输运沿着一条特征线读出初值，热方程对整个初温取加权平均，波动方程只用到波锥内和锥面上的数据。稳态问题则要看内部源项和边界值。若进一步追问数据中的误差会传给解多少，就要先说清想估计的是一个点、两点之差，还是整个区域上的积分。即使已知同一份梯度估计，换一个维数，能回答的问题也会随之改变。
-
-\PDECompareModels
+在全空间里控制一个函数的大小之后，还能不能控制它在一个超平面上的值？若有一整列函数都满足同一个估计，能否让其中一条子列收敛？下一回从这两个问题入手。
 \clearpage
 \fi
 
@@ -750,6 +823,10 @@ L.\ C.\ Evans，\textit{Partial Differential Equations}（第 2 版，2010），
 \]
 由于 $|B|=\alpha_n r^n$，半径 $r$ 恰好消去。当 $n\ge2$ 时，函数仍可无界。例如在原点附近保留 $\log\log(e/|x|)$，在远处光滑截断，其梯度的 $n$ 次幂积分便归结为 $\int_{\log(2e)}^\infty t^{-n}\,dt<\infty$。在一维，$W^{1,1}(\R)$ 中的函数反而都有绝对连续的有界代表，因为可沿实轴直接积分。
 \end{courserecap}
+
+\textbf{振荡与增长。} $[f]_{\mathrm{BMO}}\le 2\|f\|_\infty$。半范数为零恰好意味着 $f$ 几乎处处为常数，模掉常数得到 Banach 空间。$\log(1/|x|)$ 属于 BMO 却无界。相邻倍径球的均值之差至多为 $2^n[f]_{\mathrm{BMO}}$，故第 $j$ 次加倍后球上的 $|f|$ 平均值为 $O_f(1+j)$。按环带求和，$\int_{\R^n}|f(x)|(1+|x|)^{-n-\varepsilon}\,dx<\infty$ 对每个 $\varepsilon>0$ 成立，关键是 $\sum_{j\ge0}(1+j)2^{-j\varepsilon}<\infty$。
+
+取 $F(t)=\log(1+|t|)$，用 $F(f_B)$ 作参照得 $[F(f)]_{\mathrm{BMO}}\le2[f]_{\mathrm{BMO}}$，故还可以反复取对数。反过来，$\operatorname{sgn}(x_1)\log(1/|x|)$ 同样加权可积，原点小球上的均值却为零，平均振荡至少为 $\log(1/r)$。
 
 \clearpage
 \ReviewSection{整数阶嵌入的判别与端点}

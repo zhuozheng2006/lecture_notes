@@ -1,4 +1,4 @@
-\chapter{微移紧集寻交点\quad 细分矩体估和集}\label{ch:05}
+\chapter{微移紧集生邻域\quad 细剖矩体定和集}\label{ch:05}
 
 \ifreviewonly\else
 
@@ -31,6 +31,8 @@
 \end{courseboard}
 
 \begin{proof}
+\textbf{思路：}若 $E_k\uparrow E$，把 $E$ 拆成首项 $E_1$ 和各增量层 $E_{j+1}\setminus E_j$。各块两两不交，故 $m(E_k)$ 正是计算 $m(E)$ 的级数的部分和。若 $E_k\downarrow E$，选 $m(E_N)<\infty$，对 $k\ge N$ 考察递增列 $E_N\setminus E_k$，再从 $m(E_N)$ 中减去相应测度。
+
 （1）先看集合逐步扩大的情形。把每一步新添的点单独记下来，就不会有同一个点被算两次。于是
 \[
  E=E_1\dcup(E_2\setminus E_1)\dcup(E_3\setminus E_2)\dcup\cdots,
@@ -137,6 +139,8 @@
 \end{lemma}
 
 \begin{proof}
+\textbf{思路：}反设交集为空，则并集 $A$ 中每一点至多落入 $k-1$ 个 $A_i$ 中；把 $A$ 按元素所属的下标子集拆成两两不交的原子块，用两种方式统计所有原子块在各 $A_i$ 中出现的测度总和，得出 $\sum m(A_i)\le (k-1)m(A)$，与题设矛盾。
+
 反设 $\bigcap_{i=1}^{k}A_i=\varnothing$。令 $A:=\bigcup_{i=1}^{k}A_i\subseteq\Omega$。下文都在 $A$ 中取相对补集，这样得到的各块都是可测的。
 
 怎样把「每一点算几次」写成测度的等式？把属于同样几个集合的点放在一起。例如 $k=3$ 时，只属于 $A_1$ 的点算一次，属于 $A_1,A_2$ 但不属于 $A_3$ 的点就算两次。一般地，用非空指标集 $I\subseteq\{1,\dots,k\}$ 记录一个点恰好属于哪些集合，记
@@ -205,6 +209,8 @@
 \end{theorem}
 
 \begin{proof}
+\textbf{思路：}先指出找到长度 $k$ 的等差数列等价于交集 $\bigcap_{j=1}^k(A+ja)$ 非空；为此先在 $A$ 内取正测度紧集 $K$，再对充分小的平移向量 $a$ 使所有平移都落在 $K$ 的小邻域 $K_\eta$ 内且测度之和大于 $(k-1)m(K_\eta)$，直接套用前一个计数引理即得。
+
 若 $x\in\bigcap_{j=1}^k(A+ja)$，则 $x-ka,\dots,x-a$ 都在 $A$ 中，取 $z=x-ka$ 即可。反过来，给定这样的起点 $z$，令 $x=z+ka$ 就得到公共点。若把指标改为从 $0$ 到 $k$，共有 $k+1$ 项，只需对 $k+1$ 应用定理后将各集合平移 $-a$。取 $a\ne0$ 时各点互不相同，$a=0$ 时允许各项重合。
 
 当 $k=1$ 时任取 $z\in A$ 即可。以下设 $k\ge 2$。
@@ -283,6 +289,8 @@
 \end{theorem}
 
 \begin{proof}
+\textbf{思路：}先分别找到 $A,B$ 所占比例超过 $2/3$ 的矩体，再细分出满足同一比例要求的同边长方体 $Q,Q^{\prime}$。取 $a$ 使 $Q^{\prime}+a=Q$，则 $D=A\cap(B+a)$ 有正测度。由单集合情形，$D-D$ 含原点的一个邻域，而 $D-D\subseteq(A-B)-a$，故 $A-B$ 含 $a$ 的一个邻域。
+
 取 $\varepsilon=1/3$，由引理~\ref{lem:density-box} 分别找轴平行矩体 $I,J$ 使
 \[
  m(A\cap I)>\frac{2}{3}m(I),\qquad m(B\cap J)>\frac{2}{3}m(J).
@@ -461,6 +469,8 @@
 \end{supplement}
 
 \begin{proof}[定理~\ref{thm:bm} 的证明]
+\textbf{思路：}先用均值不等式处理两个轴平行闭矩体。对内部两两不交的有限个闭矩体之并，按矩体总数归纳，沿同一坐标方向将两集合按相同体积比例切分，分别估计两侧的和集。再用网格矩体从外逼近紧集，最后从可测集内部选取紧集。
+
 零测度的情形已由平移解决。若一集测度无穷，在另一集中任取一点作平移，就知和集的外测度也是无穷。以下先看两集测度均有限且为正的情形。
 
 \textbf{第一步：两个轴平行闭矩体。}设 $A=\prod_{i=1}^n[\alpha_i,\alpha_i+a_i]$、$B=\prod_{i=1}^n[\beta_i,\beta_i+b_i]$，各边长 $a_i,b_i>0$。逐坐标相加得 $A+B=\prod_{i=1}^n[\alpha_i+\beta_i,\alpha_i+\beta_i+a_i+b_i]$（验证反向包含：对 $0\le u_i\le a_i+b_i$，取 $s_i=\min(u_i,a_i)\in[0,a_i]$，则 $u_i-s_i\in[0,b_i]$，各坐标独立）。将待证不等式两边同除以 $m(A+B)^{1/n}=\bigl(\prod_{i=1}^n(a_i+b_i)\bigr)^{1/n}$ 归一化，目标化为
@@ -577,6 +587,8 @@
 \end{courseboard}
 
 \begin{proof}
+\textbf{思路：}充分性把可测集写成 $F_\sigma$ 集与零测集之并，分别用连续性保持 $F_\sigma$ 与 $N$ 性质保持零测；必要性用反证法，假设某零测集 $Z$ 的像正测，在像中取不可测子集 $A$，再取 $A$ 在 $Z$ 中的原像作为零测子集导出矛盾。
+
 （$\Leftarrow$）由前面的分解，$E=F\cup Z$，其中 $F$ 是 $F_\sigma$ 集，$m_n(Z)=0$。连续性保证 $f(F)$ 仍是 $F_\sigma$ 集，$N$ 性质保证 $f(Z)$ 零测，所以 $f(E)=f(F)\cup f(Z)$ 可测。
 
 （$\Rightarrow$）反设某零测集 $Z$ 的像不是零测集。由假设，$f(Z)$ 可测且 $m_k(f(Z))>0$。这还没有产生矛盾。关键在于 $Z$ 的每个子集都可测，按假设，它们的像也必须可测。我们要在 $f(Z)$ 里找到一个不可测子集，再说明它恰好是 $Z$ 的某个子集的像。
@@ -676,6 +688,8 @@
 \end{proposition}
 
 \begin{proof}
+\textbf{思路：}在一维先取测度大于 $c$ 的紧子集 $B$。围绕 $B$ 的可数稠密点列挖去总长小于 $m(B)-c$ 的开区间，得到无内点紧集 $C$。再用 $y\mapsto m(C\cap[-y,y])$ 在 $y\ge0$ 上的连续性及介值定理截出测度为 $c$ 的紧集。高维时改用同心闭球。
+
 先在 $\R$ 上构造，再说明如何推广到 $\R^n$。
 
 \textbf{第一步：取紧子集。}由推论~\ref{cor:compact-inner}，取紧集 $B\subseteq E$ 使 $m(B)>c$。
@@ -730,7 +744,7 @@
 把一个正测度紧集平移一小段，它与原来的集合一定有公共点吗？先找一个能同时装下两者的邻域，再看两者若不相交，测度之和会不会超过邻域的测度。
 
 \begin{itemize}
-  \item \textbf{单调连续。}设各 $E_k$ 可测。若 $E_k\uparrow E$，把每次新添的部分分开相加，就有 $m(E_k)\uparrow m(E)$。若 $E_k\downarrow E$ 且某个 $m(E_N)<\infty$，对 $E_N\setminus E_k$ 用从下连续性，再从 $m(E_N)$ 中减去这部分，得 $m(E_k)\downarrow m(E)$。若每项测度都无穷大，结论可能失效，例如 $(k,\infty)\downarrow\varnothing$。
+  \item \textbf{单调连续。}设各 $E_k$ 可测。若 $E_k\uparrow E$，把 $E_1$ 与各增量层 $E_{j+1}\setminus E_j$ 的测度相加，就有 $m(E_k)\uparrow m(E)$。若 $E_k\downarrow E$ 且某个 $m(E_N)<\infty$，对 $E_N\setminus E_k$ 用从下连续性，再从 $m(E_N)$ 中减去这部分，得 $m(E_k)\downarrow m(E)$。若每项测度都无穷大，结论可能失效，例如 $(k,\infty)\downarrow\varnothing$。
   \item \textbf{上下极限：}总有 $m(\liminf E_k)\le\liminf m(E_k)$。若对某个 $N$，从 $N$ 开始的尾并测度有限，则 $\limsup m(E_k)\le m(\limsup E_k)$。只要求每项有限还不够，可取 $E_k=[k,k+1)$。
   \item \textbf{紧集邻域：}非空紧集 $K$ 的 $\delta$-开邻域 $K_\delta=\{d(x,K)<\delta\}$ 满足 $K_{1/j}\downarrow K$ 且 $m(K_1)<\infty$，故 $m(K_\delta)\downarrow m(K)$。（有界集 $S$ 的邻域测度收敛到 $m(\overline{S})$，如 $\Q\cap[0,1]$。）
   \item \textbf{计数引理：}设 $k\ge2$，可测集 $A_1,\dots,A_k\subseteq\Omega$（$\Omega$ 不必可测），若 $\sum_{i=1}^k m(A_i)>(k-1)m^*(\Omega)$，则 $\bigcap A_i\ne\varnothing$。证明时将 $A=\bigcup A_i$ 按所属指标集 $I$ 划出原子块 $D_I$，若无公共点，每个非空块至多计 $k-1$ 次，交换有限求和即得矛盾；若 $m^*(\Omega)<\infty$，还能得到下界 $m(\bigcap A_i)\ge\sum m(A_i)-(k-1)m^*(\Omega)$。

@@ -1,4 +1,4 @@
-\CourseVolume{卷一}{曲线凌空（局部标架与整体拓扑）}
+\CourseVolume{卷一}{曲线几何（局部标架与整体拓扑）}
 \chapter{循弧长巧立活动标架\quad 凭曲率挠率重绘曲线}
 
 \ifreviewonly\else
@@ -100,6 +100,8 @@
 \end{courseboard}
 
 \begin{proof}
+\textbf{思路：}由主法向和挠率的定义，已知 $T'=\kappa N$ 与 $\langle N',B\rangle=\tau$。对标架的正交归一关系求导，补齐 $N',B'$ 的各分量，再对 $B=T\times N$ 求导验算。
+
 第一式正是主法向量的定义。对 $N'$ 按正交基 $\{T,N,B\}$ 分解：由 $\langle N,N\rangle=1$ 得 $\langle N',N\rangle=0$；对 $\langle N,T\rangle=0$ 求导得 $\langle N',T\rangle=-\langle N,T'\rangle=-\langle N,\kappa N\rangle=-\kappa$；再由挠率定义 $\langle N',B\rangle=\tau$，立得 $N'=-\kappa T+\tau B$。
 
 同理，逐一取内积确定 $B'$ 的三个分量：由 $\langle B,B\rangle=1$ 得 $\langle B',B\rangle=0$；由 $\langle B,T\rangle=0$ 求导得 $\langle B',T\rangle=-\langle B,T'\rangle=-\langle B,\kappa N\rangle=0$；由 $\langle B,N\rangle=0$ 求导得 $\langle B',N\rangle=-\langle B,N'\rangle=-\tau$，由此即得 $B'=-\tau N$。也可以直接对叉积 $B=T\times N$ 求导验算：$B'=T'\times N+T\times N'=\kappa(N\times N)+T\times(-\kappa T+\tau B)=\tau(T\times B)=-\tau N$，结果完全一致。
@@ -299,7 +301,7 @@
 \begin{example}[收缩圆周的显式解与面积归零反例]
 对于半径为 $R(t)$ 的圆周，方程化为常微分方程 $R'(t)=-1/R(t)$，积分即得 $R(t)^2=R(0)^2-2t$，圆周在有限时刻 $T^*=R(0)^2/2$ 均匀收缩为一点。
 
-对于一般光滑嵌入的平面闭曲线，著名的 Gage--Hamilton--Grayson 定理断言：在曲线缩短流下，曲线先变凸再收缩为一点，并在缩灭前经适当平移与重缩放后趋近于圆周（此处仅引述该深刻定理，公式 \eqref{eq:csf-length} 本身只说明长度变短）。若初始曲线有自交，圆化定理不再直接适用，而且“所围有向面积”本身就可能退化。例如正则八字曲线 $r(u)=(\sin u,\sin 2u)$ 关于 $y$ 轴对称，左叶逆时针、右叶顺时针，两叶的有向面积正负相消，总有向面积恒为零，无法借重缩放将有向面积固定为正数。
+对于一般光滑嵌入的平面闭曲线，著名的 Gage--Hamilton--Grayson 定理断言：在曲线缩短流下，曲线先变凸再收缩为一点，并在缩灭前经适当平移与重缩放后趋近于圆周（这里只引述这一结论，公式 \eqref{eq:csf-length} 本身只说明长度变短）。若初始曲线有自交，圆化定理不再直接适用，而且“所围有向面积”本身就可能退化。例如正则八字曲线 $r(u)=(\sin u,\sin 2u)$ 关于 $y$ 轴对称，左叶逆时针、右叶顺时针，两叶的有向面积正负相消，总有向面积恒为零，无法借重缩放将有向面积固定为正数。
 \begin{center}
 \begin{tikzpicture}[x=1cm,y=1cm,>=Stealth]
 \begin{scope}[shift={(-2.75,0)}]
@@ -366,6 +368,8 @@
 \end{courseboard}
 
 \begin{proof}
+\textbf{思路：}先证唯一性。用保向刚体运动对齐一点的位置与标架，证明对应标架向量之差的长度平方和恒为零，再由切向量相同推出曲线重合。为证存在性，先解线性 Frenet 方程组，验证所得标架保持正交归一和右手定向，再积分 $e_1$ 得到曲线。
+
 \textbf{唯一性：} 设 $r_1,r_2$ 为满足相同 $(\kappa,\tau)$ 的两条弧长参数曲线，Frenet 标架分别记为 $(T_1,N_1,B_1)$ 与 $(T_2,N_2,B_2)$。在基准点 $s_0$ 处，两个标架均为右手标准正交基，故存在唯一旋转矩阵 $Q\in\mathrm{SO}(3)$ 将 $(T_1,N_1,B_1)(s_0)$ 映为 $(T_2,N_2,B_2)(s_0)$；再作平移 $a=r_2(s_0)-Qr_1(s_0)$。以 $\tilde r_1=Qr_1+a$ 替代 $r_1$（保向刚体运动保持弧长、$\kappa$ 与 $\tau$），不妨一开始就设在 $s_0$ 处两点位置与标架完全重合。
 
 定义差向量 $U=T_1-T_2$、$V=N_1-N_2$、$W=B_1-B_2$。要同时比较这三支向量，可以把三个差的长度平方加起来，这就是总能量法。令 $f(s)=|U(s)|^2+|V(s)|^2+|W(s)|^2$。由 Frenet 公式的线性性，$U,V,W$ 同样满足 Frenet 方程组，故

@@ -1,0 +1,840 @@
+\chapter{换标架重求高斯曲率\quad 循方程再辨全脐曲面}
+\label{ch:dg-frames}
+\ifreviewonly\else
+\begin{coursemotivation}
+在一张白纸上画一族同心圆。沿其中一个圆走，始终让一支箭头指向圆外，另一支沿圆周指向前方。这副标架转了一整圈，纸却是平的。换到球面上，沿纬圈也可以这样选两支箭头。只凭标架沿途的转动，能分清哪一部分来自选法，哪一部分透露出曲面本身的弯曲吗？
+\end{coursemotivation}
+
+\section{从曲线上的三支箭头到曲面上的对偶标架}
+\label{sec:dg-frame-dual}
+第一回沿单位速曲线 $\gamma(s)$ 取过一副会动的标架。切向量 $e_1=\gamma'$ 确定以后，它的垂面里仍有整整一圈单位向量可选。怎样由曲线自身指出一个方向？对 $\langle e_1,e_1\rangle=1$ 求导，得 $e_1'\perp e_1$。只要曲率 $\kappa=|e_1'|>0$，就能取
+\[
+ e_2=\frac{e_1'}{|e_1'|},\qquad e_3=e_1\times e_2.
+\]
+若 $e_1'=0$，仍能补成标准正交基，只是这条选取规则失效了。Frenet 公式记录的正是这副标架沿曲线怎样转动。
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\small]
+ \draw[thick,midarrow=.85] (-2.1,0.85) .. controls (-1.1,-.3) and (.8,-.45) .. (2.1,1.1) node[right] {$\gamma$};
+ \coordinate (P) at (0,-.03);
+ \fill (P) circle (1.4pt);
+ \draw[->,thick,accentblue] (P)--++(1.42,.06) node[right] {$e_1$};
+ \draw[->,thick,accentblue] (P)--++(-.05,1.52) node[above] {$e_2$};
+ \draw[->,thick,accentblue] (P)--++(-.76,-.74) node[below] {$e_3$};
+ \begin{scope}[xshift=7cm]
+  \path[fill=accentblue!5,draw=gray] (-2.3,-.3) .. controls (-1,-.7) and (0,-1.2) .. (1.65,-.86)
+  -- (2.33,.47) .. controls (.55,.14) and (-.5,.67) .. (-1.62,1.03) -- cycle;
+  \node at (1.73,.05) {$\Sigma$};
+  \draw[->,thick,accentblue] (0,0)--(1.1,-.35) node[below right] {$e_1$};
+  \draw[->,thick,accentblue] (0,0)--(.6,.85) node[right] {$e_2$};
+  \draw[->,thick,accentblue] (0,0)--(-.16,1.65) node[above] {$e_3=n$};
+  \draw[->,thick] (0,0)--(-1.2,.63) node[left] {$X$};
+  \fill (0,0) circle (1.4pt);
+ \end{scope}
+\end{tikzpicture}
+\end{center}
+
+看右图。曲面已给出一条法线，选定单位法向 $n$ 后，便可用它作 $e_3$。在一小块定向曲面 $\Sigma$ 上选光滑的单位切向量场 $e_1$，例如将参数向量 $r_u$ 单位化，再令 $e_2=n\times e_1$。这样得到一副\textbf{适配曲面的正交活动标架}。第七回的自然标架 $(r_u,r_v,n)$ 便于交换偏导，但前两支箭头通常长度不一，夹角也随点变化。现在基向量之间的内积都是常数，代价是 $e_1,e_2$ 未必是某套坐标的坐标向量。
+
+\subsection*{先固定一点，怎样读出分量？}
+固定 $p\in\Sigma$，先不对任何东西求导。给出一支向量 $V\in\R^3$，想读出它沿 $e_\alpha$ 的分量，可用线性函数 $V\mapsto\langle V,e_\alpha\rangle$。例如 $V=2e_1-e_2$，同 $e_1,e_2,e_3$ 分别取内积，依次得到 $2,-1,0$。把这几个数再乘回各自的轴并相加，就把 $V$ 恢复了。这个操作在坐标计算中很常见。现在要把读出各个数的线性函数也当作研究对象。
+
+\needspace{12\baselineskip}
+\begin{courseconcept}
+\begin{definition}[对偶标架与度量形式]
+以下希腊指标 $\alpha,\beta,\gamma$ 取 $1,2,3$，拉丁指标 $i,j,k,\ell$ 取 $1,2$。重复的求和指标按各自范围求和。记
+\[
+ \widehat\omega^\alpha(V)=\langle V,e_\alpha\rangle,\qquad
+ \widehat\omega^\alpha(e_\beta)=\delta^\alpha_\beta.
+\]
+这三支余向量构成 $\R^3$ 的对偶空间的一组基。点 $p$ 变化时，它们也随之变化。将输入限制为曲面切向量，所得的 $1$-形式记为 $\omega^\alpha$。于是
+\[
+ \omega^i(e_j)=\delta^i_j,\qquad \omega^3=0,\qquad
+ X=\omega^1(X)e_1+\omega^2(X)e_2\quad(X\in T_p\Sigma).
+\]
+切空间 $T_p\Sigma$ 的对偶空间称为\textbf{余切空间}，记作 $T_p^*\Sigma$。它的一组基 $(\omega^1,\omega^2)$ 称为切标架的\textbf{对偶标架}，这两个形式也称为\textbf{度量形式}。
+\end{definition}
+\end{courseconcept}
+
+在有限维实内积空间里，每个线性函数都可唯一写成与某一向量取内积。规定两个线性函数的内积等于它们对应的向量的内积，就给对偶空间配上了内积。因而上面的两组对偶基在各自的空间中也都是标准正交基。注意 $\widehat\omega^3(n)=1$ 与 $\omega^3=0$ 并不冲突，$n$ 根本不在后一个形式的定义域里。
+
+先分清两支箭头。选定空间原点 $O$ 后，位置向量 $r(p)=\overrightarrow{Op}$ 只记录点的位置，它未必沿切面，也未必沿法线。例如球面的原点若选在球心，位置向量沿法线，换一个原点就未必了。沿曲面移动时，位置的变化率 $dr_p(X)$ 却一定在切平面里。换原点只给 $r$ 减去一个常向量，$dr$ 不变。
+
+把位置向量写成 $r\colon U\subset\R^2\to\R^3$，其中 $r=(r^1,r^2,r^3)$，自变量为 $(u,v)$ 或 $(x^1,x^2)$。在固定直角坐标基 $\xi_1=(1,0,0),\xi_2=(0,1,0),\xi_3=(0,0,1)$ 下，
+\[
+ dr=(dr^1,dr^2,dr^3)=\sum_{\alpha=1}^3dr^\alpha\otimes\xi_\alpha.
+\]
+这里 $\eta\otimes V$ 表示把参数方向 $Y$ 送到向量 $\eta(Y)V$ 的映射。因此 $dr$ 作用在参数方向 $(a,b)$ 上，得到切向量 $a r_u+b r_v$。沿曲面的任意 $\R^3$ 值向量场都能按固定基逐分量微分，哪怕这个场本身不切于曲面。
+
+改用随点移动的基，把 $dr(Y)$ 沿三支箭头分解。第三个分量恒为零。把参数方向 $Y$ 与它的像 $dr(Y)$ 对应起来，约定在参数域上用 $\omega^i$ 简写 $Y\mapsto\omega^i(dr(Y))$，就有
+\begin{equation}\label{eq:dg22dr}
+ dr=\omega^1\otimes e_1+\omega^2\otimes e_2
+    =\omega^1 e_1+\omega^2 e_2 .
+\end{equation}
+若把 $r$ 直接看作包含映射 $\Sigma\hookrightarrow\R^3$，这一步还有一个简短的检验。沿曲面曲线 $\gamma$ 求导，有 $(r\circ\gamma)'=\gamma'$，所以
+\[
+ dr(e_i)=\bigl(e_i(r^1),e_i(r^2),e_i(r^3)\bigr)=e_i=\omega^\alpha(e_i)e_\alpha.
+\]
+在 $e_1,e_2$ 上分别相等，就对所有切向量相等。若用坐标写 $X=X^1\partial_u+X^2\partial_v$，先算 $dr(X)=X^1r_u+X^2r_v$，再同 $e_i$ 取内积才得到 $\omega^i(X)$。因此可以任意选正交切标架，却不能把坐标分量 $X^i$ 直接当成标架分量。
+
+\begin{supplement}[精选例题：标架一定要沿着参数线吗？]
+取 $r(u,v)=(2u,v,0)$，选 $e_1=(1,1,0)/\sqrt2$、$e_2=(-1,1,0)/\sqrt2$。这两支单位向量都不沿参数线。对 $X=\partial_u+2\partial_v$，先按坐标求导，再作正交分解，
+\[
+ dr(X)=r_u+2r_v=(2,2,0),\qquad
+ \omega^1(X)=2\sqrt2,\quad \omega^2(X)=0 .
+\]
+坐标分量是 $(1,2)$，换到这副标架却只沿第一支轴。借助工具得到分量后，试着自己反算一遍。这里 $2\sqrt2\,e_1=(2,2,0)$ 正好还原了 $dr(X)$。
+\end{supplement}
+
+式 \eqref{eq:dg22dr} 的末式省略了形式与向量之间的 $\otimes$。若两个因子都是形式，乘法却有好几种，须仔细区分。
+
+\subsection*{两个线性函数怎样相乘？}
+先取两个 $1$-形式 $\eta,\zeta$。给它们各一个向量，得到二重线性函数
+\[
+ (\eta\otimes\zeta)(X,Y)=\eta(X)\zeta(Y).
+\]
+交换 $X,Y$ 后，值一般会变。像把方阵拆成对称部分和反对称部分那样，取这两次结果的半和与半差，得到
+\[
+ \eta\zeta=\tfrac12(\eta\otimes\zeta+\zeta\otimes\eta),\qquad
+ \operatorname{Alt}(\eta\otimes\zeta)=\tfrac12(\eta\otimes\zeta-\zeta\otimes\eta).
+\]
+前者是\textbf{对称积}。后者在交换输入时变号，叫作反对称化。对更多个输入，也可以把所有排列后的值取平均，或先乘上排列的符号再取平均。这些都只是一个点上的代数运算。
+
+在参数域上，第一基本形式量的是 $dr(X)$ 与 $dr(Y)$ 的内积。仍把参数方向和对应的切向量认同。将两个切向量沿 $e_1,e_2$ 分解，利用两轴正交且长度为一，就得到
+\begin{equation}\label{eq:dg22metric}
+ \I(X,Y)=\omega^1(X)\omega^1(Y)+\omega^2(X)\omega^2(Y),
+ \qquad \I=(\omega^1)^2+(\omega^2)^2 .
+\end{equation}
+右端的平方正是对称积。若要量有向面积，交换两条边却应当变号。以下采用使单位正方形面积为一的\textbf{外积}（楔积）约定
+\[
+ (\eta\wedge\zeta)(X,Y)=
+ \begin{vmatrix}\eta(X)&\eta(Y)\\\zeta(X)&\zeta(Y)\end{vmatrix}.
+\]
+因此 $\eta\wedge\zeta=-\zeta\wedge\eta$，$\eta\wedge\eta=0$，而
+$(\omega^1\wedge\omega^2)(e_1,e_2)=1$。正向标架下的面积形式就是 $dA=\omega^1\wedge\omega^2$。例如同一支 $X$ 填两次，内积给出长度平方，外积必给出零。
+
+\begin{supplement}[楔积里的二分之一去了哪里？]
+也常把反对称化本身记作楔积。暂记这种写法为 $\wedge_{\!a}$，则 $\eta\wedge_{\!a}\zeta=\tfrac12\eta\wedge\zeta$。在这种写法下，若把 $1$-形式的外微分也记成 $d_a\eta=\tfrac12 d\eta$，从 $1$-形式到 $2$-形式的结构方程两边就同除以二。一般地，$p$ 形式与 $q$ 形式的张量积取交错平均，得到通常楔积的 $\binom{p+q}{p}^{-1}$ 倍。计算有向面积或用 Stokes 公式时，要把外积、外微分与积分的约定一起核对。下文一律用行列式约定，与上一回 $d\omega=-K\,dA$ 相同。
+\end{supplement}
+
+\section{联络形式与对偶基的协变导数}
+\label{sec:dg-frame-connection}
+现在让点动起来。式 \eqref{eq:dg22dr} 中的 $e_i$ 随位置改变，用来读出分量的 $\omega^i$ 也得跟着变。上一回已经会对切向量场求导。怎样对一支读分量的线性函数求导，才能使二者始终配合？
+
+\subsection*{先写出沿哪个方向转向哪根轴}
+曲面上取切向量 $X$，$D_X=\nabla_X$ 表示上一回的切向协变导数。因为 $D_Xe_i$ 对 $X$ 线性，它沿 $e_j$ 的分量就是一个 $1$-形式作用在 $X$ 上的结果。定义
+\begin{equation}\label{eq:dg22conn}
+ \omega_i{}^j(X)=\langle D_Xe_i,e_j\rangle,\qquad
+ D_Xe_i=\omega_i{}^j(X)e_j,\qquad De_i=\omega_i{}^j\otimes e_j .
+\end{equation}
+称 $\omega_i{}^j$ 为\textbf{联络形式}。下标 $i$ 指哪根轴在变化，上标 $j$ 指沿哪根轴读出变化量，括号里才是求导方向。取 $X=e_k$ 就得到 $D_{e_k}e_i=\omega_i{}^j(e_k)e_j$。第一回沿曲线只需填入一个方向，这里同一副标架可以沿两条独立的方向变化。
+
+\begin{exercise}[正交性给出的约束]
+由度量相容性证明 $\omega_i{}^j=-\omega_j{}^i$，再想一想，坐标基下的 Christoffel 符号为什么通常没有这种反对称性。
+\end{exercise}
+\begin{proof}
+沿任意 $X$ 对内积求导，得到
+\[
+ 0=X\langle e_i,e_j\rangle
+ =\langle D_Xe_i,e_j\rangle+\langle e_i,D_Xe_j\rangle
+ =\omega_i{}^j(X)+\omega_j{}^i(X).
+\]
+左边为零用到了 $\langle e_i,e_j\rangle=\delta_{ij}$ 是常数。换成坐标基 $r_i,r_j$ 后，左端是 $X(g_{ij})$，右端还要借 $g$ 取内积。即使两条坐标线正交，长度也不必恒定。
+\end{proof}
+
+于是对角元全为零，切向转动只剩一个独立的形式。记
+\[
+ \omega=\omega_1{}^2=-\omega_2{}^1,\qquad
+ D_Xe_1=\omega(X)e_2,\quad D_Xe_2=-\omega(X)e_1 .
+\]
+若取上一回的标架 $e_1=r_u/\sqrt E,\ e_2=r_v/\sqrt G$，这里的 $\omega$ 恰是式 \eqref{eq:dg21oneform} 中的 $\omega$。下面会直接从度量求出它。
+
+\subsection*{给余向量求导，负号从哪里来？}
+一支余向量 $\eta$ 和一支向量 $Y$ 可以先组成 $\eta\otimes Y$。它把 $V$ 送到 $\eta(V)Y$。让 $\eta$ 直接作用在 $Y$ 上，就只剩一个数 $\eta(Y)$。这种把一个向量位置和一个余向量位置配对的运算叫作\textbf{缩并}。在基下，它正是这个线性变换的迹。
+
+要把 $D$ 推广到张量，希望它满足两件事。一是对张量积服从 Leibniz 法则，
+\[
+ D_X(\eta\otimes Y)=(D_X\eta)\otimes Y+\eta\otimes D_XY .
+\]
+二是求导与缩并可交换。对上式缩并，左边便是沿 $X$ 求标量函数 $\eta(Y)$ 的导数。因此只能定义
+\begin{equation}\label{eq:dg22dual}
+ (D_X\eta)(Y)=X\bigl(\eta(Y)\bigr)-\eta(D_XY).
+\end{equation}
+这是个必要条件，还要检查右边确实给出余向量。把 $Y$ 换成 $fY$，第一项多出 $(Xf)\eta(Y)$，第二项恰好也多出同一项。相减只剩原式的 $f$ 倍。再用可加性，便知这一数只依赖 $Y$ 在所考察点的值。由 $D_{fX}Y=fD_XY$ 还可看出它对 $X$ 也是函数线性的。
+
+特别取 $\eta=\omega^i,\ Y=e_k$，配对 $\omega^i(e_k)=\delta^i_k$ 恒定。因而
+\[
+ (D_X\omega^i)(e_k)
+ =-\omega^i\bigl(\omega_k{}^j(X)e_j\bigr)=-\omega_k{}^i(X).
+\]
+已知一个余向量在每根基向量上的值，就能用对偶基把它写出来。
+\begin{courseboard}[向量基与对偶基一起动]
+\[
+ \begin{aligned}
+ D_{e_\ell}e_i&=\omega_i{}^j(e_\ell)e_j,&
+ D_{e_\ell}\omega^i&=-\omega_k{}^i(e_\ell)\,\omega^k,\\
+ De_i&=\omega_i{}^j\otimes e_j,&
+ D\omega^i&=-\omega_k{}^i\otimes\omega^k .
+ \end{aligned}
+\]
+$D\omega^i$ 是二重协变张量，第一个位置填求导方向，第二个位置填被读取的向量。这里的 $\otimes$ 若省掉，就容易误认成对称积或楔积。
+\end{courseboard}
+
+记住乘法法则和求导与缩并可交换，就能随时重推各阶张量的导数。这里的负号来自配对恒定，与基是否正交无关。再用正交性给出的 $\omega_2{}^1=-\omega_1{}^2$，便有 $D_X\omega^1=\omega(X)\omega^2$。
+
+\begin{supplement}[分量不变，向量就不变吗？]
+沿平面单位圆逆时针走，取外径向 $e_1$ 与正向切向 $e_2$。令 $Y=e_1$，分量恒为 $(1,0)$，却有 $D_{e_2}Y=e_2$。在 $\omega^2(Y)$ 的导数中，$\omega^2(D_{e_2}Y)=1$ 和 $(D_{e_2}\omega^2)(Y)=-1$ 恰好抵消。只对分量求导，就漏掉了标架的转动。
+\end{supplement}
+
+
+\begin{classroomqa}[向量也能作用在余向量上吗？]
+可以。给定 $Y$，让它把 $\eta$ 送到 $\eta(Y)$，就把向量看成了对偶空间上的线性函数。于是同一张量 $\omega^i\otimes e_k$ 既可以看成从切空间到自身的映射 $V\mapsto\omega^i(V)e_k$，也可以看成二重线性函数 $(V,\eta)\mapsto\omega^i(V)\eta(e_k)$。这里用的是向量空间与二次对偶的自然对应。若要把 $Y$ 直接看成切空间上的线性函数 $V\mapsto\langle Y,V\rangle$，还得指定一个内积。
+\end{classroomqa}
+
+\section{外微分与第一组结构方程}
+\label{sec:dg-frame-first}
+沿半径走一步，再沿圆周走一步，若交换次序，落点会相同吗？这里的“一步”若指同样的弧长，在大圆和小圆上就会扫过不同的角度。这样的先后差异，要把两个方向对调才看得出来。现在我们已经会对 $1$-形式求协变导数。把导数的两个输入互换再相减，会剩下什么？
+
+\subsection*{小写的外微分与大写的协变微分}
+在坐标 $(u,v)$ 下，一个光滑函数 $f$ 的微分是 $df=f_u\,du+f_v\,dv$。对 $1$-形式 $\eta=P\,du+Q\,dv$，规定它的\textbf{外微分}为
+\begin{equation}\label{eq:dg22d}
+ d\eta=dP\wedge du+dQ\wedge dv=(Q_u-P_v)\,du\wedge dv.
+\end{equation}
+这正是上一回用 Green 公式时出现的组合。为什么 $dP\wedge du$ 只留下 $-P_v\,du\wedge dv$？沿 $u$ 的导数乘上 $du\wedge du$ 就消失了，沿 $v$ 的导数乘上 $dv\wedge du$ 则要变号。一般坐标下，若 $\eta=\sum_i f_i\,dx^i$，同样取 $d\eta=\sum_i df_i\wedge dx^i$。
+
+外微分把次数提高一。越过 $p$ 个 $1$-形式要变号 $p$ 次，所以对 $p$-形式 $\eta$，乘法法则的第二项带因子 $(-1)^p$。再做一次外微分，结果恒为零。
+\[
+ d(\eta\wedge\zeta)=d\eta\wedge\zeta+(-1)^p\eta\wedge d\zeta
+ \quad(\deg\eta=p),\qquad d^2=0.
+\]
+例如 $p=1$ 时，$d(\eta f)=f\,d\eta-\eta\wedge df$，把 $f$ 写到左边便是 $d(f\eta)=df\wedge\eta+f\,d\eta$。这些规则可由坐标展开逐项验证。对函数，$d^2f=(f_{vu}-f_{uv})\,du\wedge dv=0$ 只用到了混合偏导可交换。一般地，每一项都是函数乘上一串坐标微分的楔积，第二次求导同样只剩混合偏导的差。
+
+\begin{courseboard}
+\begin{proposition}[外微分是协变微分两种次序之差]
+设 $D$ 为曲面的 Levi-Civita 联络。对任意 $1$-形式 $\eta$ 及切向量场 $X,Y$，
+\begin{equation}\label{eq:dg22alt}
+ d\eta(X,Y)=(D_X\eta)(Y)-(D_Y\eta)(X).
+\end{equation}
+从而在正交活动标架下，
+\[
+ d\eta=\omega^1\wedge D_{e_1}\eta+\omega^2\wedge D_{e_2}\eta.
+\]
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+\textbf{思路：}先在局部坐标基 $(\partial_u,\partial_v)$ 上直接按对偶协变微分公式算出 $(D_{\partial_u}\eta)(\partial_v)-(D_{\partial_v}\eta)(\partial_u)$，利用无挠性消去联络项使其等于 $d\eta(\partial_u,\partial_v)$；再验证等式右端 $\sum \omega^k\wedge D_{e_k}\eta$ 在任意一对向量 $(X,Y)$ 上展开后恰好给出同一张量表达式。
+
+先在坐标基上算。式 \eqref{eq:dg22dual} 给出
+\[
+ \begin{aligned}
+ (D_{\partial_u}\eta)(\partial_v)&=\partial_u Q-\eta(D_{\partial_u}\partial_v),\\
+ (D_{\partial_v}\eta)(\partial_u)&=\partial_v P-\eta(D_{\partial_v}\partial_u).
+ \end{aligned}
+\]
+联络无挠，坐标向量的交换子又为零，所以右侧两个修正项相等。两式相减正好得到式 \eqref{eq:dg22d} 在 $(\partial_u,\partial_v)$ 上的值。两边都是反对称双线性形式，在这一对基向量上相等就处处相等。这个推导也说明，换一套坐标算出的 $d\eta$ 不会变。
+
+再把 $\sum_k\omega^k\wedge D_{e_k}\eta$ 作用在 $(X,Y)$ 上，按行列式展开，
+\[
+ \sum_k\omega^k(X)(D_{e_k}\eta)(Y)
+   -\sum_k\omega^k(Y)(D_{e_k}\eta)(X).
+\]
+因为 $X=\sum_k\omega^k(X)e_k$，第一个和恰为 $(D_X\eta)(Y)$。第二个和交换了 $X,Y$，得到 $(D_Y\eta)(X)$。两者相减便是所求。
+\end{proof}
+
+\begin{classroomqa}[换成活动标架，还能直接对两个分量求偏导再相减吗？]
+把式 \eqref{eq:dg22dual} 代回 \eqref{eq:dg22alt}，无挠性给出 $D_XY-D_YX=[X,Y]$，于是
+\[
+ d\eta(X,Y)=X\bigl(\eta(Y)\bigr)-Y\bigl(\eta(X)\bigr)-\eta([X,Y]).
+\]
+坐标方向 $\partial_u,\partial_v$ 可以交换，一般的 $e_1,e_2$ 却未必。取 $\eta=\omega^i$ 最能看出区别。两个分量都是常数，前两项都消失，恰好留下 $d\omega^i(e_1,e_2)=-\omega^i([e_1,e_2])$。若将最后一项也删去，就会错断所有对偶标架都由坐标微分组成。
+\end{classroomqa}
+
+\subsection*{从对偶标架读出联络}
+把 $D_{e_k}\omega^i=-\omega_\ell{}^i(e_k)\,\omega^\ell$ 放进上面的命题，先把求导方向 $k$ 的和收回来，
+\begin{align*}
+ d\omega^i
+ &=-\sum_{\ell=1}^2
+      \left(\sum_{k=1}^2\omega_\ell{}^i(e_k)\,\omega^k\right)\wedge\omega^\ell\\
+ &=-\sum_{\ell=1}^2\omega_\ell{}^i\wedge\omega^\ell
+   =\sum_{\ell=1}^2\omega^\ell\wedge\omega_\ell{}^i .
+\end{align*}
+括号里是按对偶基重新展开的 $\omega_\ell{}^i$。最后的负号靠调换楔积次序消掉。代入 $\omega_1{}^1=\omega_2{}^2=0$，便得到两个很短的等式。
+
+\begin{courseboard}[第一组结构方程的切向部分]
+\begin{equation}\label{eq:dg22first}
+ \boxed{\quad d\omega^1=\omega\wedge\omega^2,\qquad
+              d\omega^2=\omega^1\wedge\omega,\qquad
+              \omega=\omega_1{}^2.\quad}
+\end{equation}
+\end{courseboard}
+
+能否由这两个方程把 $\omega$ 解出来？在二维，任意 $2$-形式都是面积形式的倍数。设
+\[
+ d\omega^1=p\,\omega^1\wedge\omega^2,\qquad
+ d\omega^2=q\,\omega^1\wedge\omega^2.
+\]
+写 $\omega=a\,\omega^1+c\,\omega^2$，第一个方程只留下 $a$，第二个只留下 $c$。故 $a=p,\ c=q$。给定一组正交余标架，联络形式就由它唯一确定。这里的唯一性是相对于\emph{选定的标架}而言的。
+
+\begin{supplement}[从第一基本形式直接选余标架]
+已知 $\I=E\,du^2+2F\,du\,dv+G\,dv^2$，$E>0,\ EG-F^2>0$。与其先选两根箭头再取对偶，不如在平方和 \eqref{eq:dg22metric} 里配方。选正向坐标，得到
+\[
+ \omega^1=\sqrt E\,du+\frac{F}{\sqrt E}\,dv,\qquad
+ \omega^2=\sqrt{\frac{EG-F^2}{E}}\,dv .
+\]
+这两式的系数矩阵行列式为 $\sqrt{EG-F^2}>0$，所以确实给出了两个独立的形式。求它们的对偶基，恰是先把 $r_u$ 单位化，再从 $r_v$ 中减去沿 $r_u$ 的分量并单位化。
+
+若 $F=0$，设 $\omega=A\,du+B\,dv$。一边有
+$d\omega^1=-(\sqrt E)_v\,du\wedge dv$ 与
+$d\omega^2=(\sqrt G)_u\,du\wedge dv$，另一边的系数分别为 $A\sqrt G$ 与 $B\sqrt E$。故
+\[
+ \omega=-\frac{E_v}{2\sqrt{EG}}\,du+\frac{G_u}{2\sqrt{EG}}\,dv .
+\]
+这就又得到了上一回从两条坐标线的测地曲率算出的形式。
+\end{supplement}
+
+\subsection*{把第三根轴也算进去}
+切向公式只记下了标架在面内怎样转动。若希望读出法向弯曲，还得把切投影丢掉的项找回来。将 $e_1,e_2,e_3$ 分别看成 $\R^3$ 值函数，在\emph{固定直角坐标基}下逐分量微分，再用活动标架展开，
+\begin{equation}\label{eq:dg22de}
+ de_\alpha=\sum_{\beta=1}^3\omega_\alpha{}^\beta e_\beta,\qquad
+ \omega_\alpha{}^\beta(X)=\langle de_\alpha(X),e_\beta\rangle .
+\end{equation}
+为什么展开的系数存在且唯一？例如，先把第一支轴的变化沿三根轴写全，
+\[
+ de_1=\omega_1{}^1 e_1+\omega_1{}^2 e_2+\omega_1{}^3 e_3 .
+\]
+两边输入同一切向量 $X$，右边就是 $de_1(X)$ 在正交基下的唯一分解。同 $e_\beta$ 作内积取出第 $\beta$ 个分量，它对 $X$ 线性，随基点光滑，故确实给出一个 $1$-形式。再对 $\langle e_1,e_1\rangle=1$ 求导，第一项才因 $\omega_1{}^1=0$ 消失。
+
+对 $\langle e_\alpha,e_\beta\rangle$ 求导仍给出
+$\omega_\alpha{}^\beta=-\omega_\beta{}^\alpha$。当两个指标都只取 $1,2$ 时，这与式 \eqref{eq:dg22conn} 相符，因为取切分量前后，与 $e_j$ 的内积不变。完整的 $de_i$ 则多了 $\omega_i{}^3 n$。
+
+\subsection*{直接对位置向量微分两次，哪一步需要小心？}
+从 $dr=\sum_\beta\omega^\beta e_\beta$ 出发，若把活动标架错当成常量，就会得到 $d\omega^\beta=0$。要使 $d^2r=0$ 的写法有确切含义，先在固定基下计算。设 $e_\beta=\sum_a e_\beta^a\xi_a$，第 $a$ 个分量满足
+\[
+ 0=d^2r^a
+   =\sum_{\beta=1}^3\bigl(e_\beta^a\,d\omega^\beta
+                   -\omega^\beta\wedge de_\beta^a\bigr).
+\]
+这里的上标 $a$ 枚举三个固定分量。再把三行合成向量等式，代入 \eqref{eq:dg22de}，便有
+\[
+ 0=\sum_{\alpha=1}^3
+ \left(d\omega^\alpha-\sum_{\beta=1}^3\omega^\beta\wedge
+               \omega_\beta{}^\alpha\right)e_\alpha .
+\]
+对任意一对输入向量，括号里都是实数。三支箭头逐点线性无关，故每个括号都等于零。这条证明说明了为什么在变动的基下，不能把对系数求外微分当成全部运算。
+
+在周围空间取光滑正交标架，令 $r$ 为恒等映射。限制到曲面以前，第一组结构方程为
+\[
+ \begin{aligned}
+ d\widehat\omega^1&=\widehat\omega^2\wedge\widehat\omega_2{}^1
+                     +\widehat\omega^3\wedge\widehat\omega_3{}^1,\\
+ d\widehat\omega^2&=\widehat\omega^1\wedge\widehat\omega_1{}^2
+                     +\widehat\omega^3\wedge\widehat\omega_3{}^2,\\
+ d\widehat\omega^3&=\widehat\omega^1\wedge\widehat\omega_1{}^3
+                     +\widehat\omega^2\wedge\widehat\omega_2{}^3 .
+ \end{aligned}
+\]
+局部可以沿每条短法线保持三根轴不动，把适配标架延伸出去。具体说，映射 $\Phi(u,v,t)=r(u,v)+t n(u,v)$ 在 $t=0$ 处的三个偏导是 $r_u,r_v,n$，线性无关，故逆函数定理允许这样做。现在沿 $t=0$ 限制到曲面，$\omega^3$ 消失，前两行成为式 \eqref{eq:dg22first}。第三行左端限制到曲面后也恒为零：一方面，对上述沿法线不变的延拓，由 $\langle n,n\rangle=1$ 有 $n_u,n_v\perp n$，从而 $\Phi_u=r_u+tn_u\perp n$、$\Phi_v=r_v+tn_v\perp n$、$\Phi_t=n$，于是 $\widehat\omega^3=\langle d\Phi,n\rangle=dt$ 在整个管状邻域内都是闭形式，$d\widehat\omega^3=0$；更一般地，对任意光滑延拓，限制到 $\Sigma$ 的拉回映射 $\iota^*$ 与外微分可交换，故 $\iota^*(d\widehat\omega^3)=d(\iota^*\widehat\omega^3)=d\omega^3=0$。第三行右端仍有内容，
+\begin{equation}\label{eq:dg22third}
+ 0=\omega^1\wedge\omega_1{}^3+\omega^2\wedge\omega_2{}^3 .
+\end{equation}
+这里消失的是位移的法向分量。切轴\emph{变化量}的法向分量 $\omega_i{}^3$ 未必消失，否则连球面上的法向都不会变化。
+
+\begin{furtherreading}
+陈维桓《微分几何》（第 2 版，2017）§7.4，第 350--351 页的式 (4.12)--(4.14) 对照了正交化与配方两条路。第 353 页定理 4.1 由两支余标架求联络形式，第 355 页式 (4.25) 可核对正交坐标下两个偏导的次序。
+\end{furtherreading}
+
+
+\section{第二组结构方程与 Gauss 曲率}
+\label{sec:dg-frame-second}
+第一组方程从度量读出了面内转动 $\omega$。要知道它怎样反映曲率，先看看另外两个独立的形式 $\omega_1{}^3,\omega_2{}^3$ 量了什么。它们的下标指两根切轴，上标指法向。把上下两个指标交换，便改为量法向的变化。
+
+\subsection*{切向与法向之间的两次换号}
+以下将 $\II$ 在\emph{这一副正交标架}下的分量记为 $b_{ij}=\II(e_i,e_j)$。它们通常不同于在 $(r_u,r_v)$ 下的 $L,M,N$。为避免混淆，保留第五回的约定
+\[
+ h_{ij}=\langle dn(e_i),e_j\rangle=-b_{ij},\qquad
+ K=\det(dn)=\det(h_{ij})=\det(b_{ij}).
+\]
+最后两个行列式的写法用到了此时的度量矩阵为单位阵。沿 $e_j$ 分别求 $e_i$ 与 $n$ 的导数，就能看清两种记法的关系，
+\begin{align*}
+ \omega_i{}^3(e_j)&=\langle de_i(e_j),n\rangle
+    =-\langle e_i,dn(e_j)\rangle=b_{ji},\\
+ \omega_3{}^i(e_j)&=\langle dn(e_j),e_i\rangle=h_{ji}=-b_{ji}.
+\end{align*}
+第一行就是对 $\langle e_i,n\rangle=0$ 求导。若从式 \eqref{eq:dg22third} 出发，把两个 $1$-形式按 $\omega^1,\omega^2$ 展开，则
+\[
+ 0=(b_{21}-b_{12})\,\omega^1\wedge\omega^2.
+\]
+面积形式处处非零，故又得到 $b_{12}=b_{21}$。现在把两行完整写出，
+\begin{equation}\label{eq:dg22b}
+ \begin{aligned}
+ \omega_1{}^3&=b_{11}\omega^1+b_{12}\omega^2,&
+ \omega_3{}^1&=h_{11}\omega^1+h_{12}\omega^2,\\
+ \omega_2{}^3&=b_{12}\omega^1+b_{22}\omega^2,&
+ \omega_3{}^2&=h_{12}\omega^1+h_{22}\omega^2 .
+ \end{aligned}
+\end{equation}
+右列给出 Weingarten 方程 $dn=\omega_3{}^1 e_1+\omega_3{}^2 e_2$。在标准正交基下，升降指标不改变分量的数值，交换两根轴的次序却会改变联络形式的符号。见到两个指标都写在下方的 $\omega_{ij}$，先查它取的是 $\langle de_i,e_j\rangle$ 还是 $\langle de_j,e_i\rangle$。
+
+\begin{classroomqa}[展开联络形式，该乘基向量还是对偶形式？]
+看左端要接收什么，又要给出什么。$\omega_3{}^1$ 接收一个切向量，给出一个数，所以它必须按 $\omega^1,\omega^2$ 展开。$dn(X)$ 本身是向量，这时才把 $\omega_3{}^1(X),\omega_3{}^2(X)$ 乘在 $e_1,e_2$ 上。以外法向半径 $R$ 球面为例，$n=r/R$，于是 $\omega_3{}^i=\omega^i/R$，$\omega_i{}^3=-\omega^i/R$。这与 $h=\I/R,\ \II=-\I/R$ 完全一致。
+\end{classroomqa}
+
+\subsection*{再求一次外微分，应该对谁求？}
+希望得到含 $d\omega$ 的式子。既然第一组方程里已有 $\omega$，不妨对其中的 $d\omega^1=\omega^2\wedge\omega_2{}^1$ 再微分一次，
+\[
+ 0=d^2\omega^1
+   =d\omega^2\wedge\omega_2{}^1-\omega^2\wedge d\omega_2{}^1.
+\]
+看似只剩一个未知量，能从两端约去 $\omega^2$ 吗？这里两项都是 $3$-形式。二维切平面内任取三个向量都线性相关，交替三重线性函数在它们上面只可能取零。因而无论 $d\omega_2{}^1$ 是什么，两项早已各自为零。这一步不能给出曲率。
+
+要留下有用的 $2$-形式，就得从含联络形式的\emph{一阶}等式开始。式 \eqref{eq:dg22de} 中的 $de_\alpha$ 恰好合适。把 $e_\alpha$ 的三个固定坐标分量看成普通函数，对各分量用 $d^2=0$，再像上一节处理 $d^2r$ 那样合并，得到
+\begin{align*}
+ 0=d^2e_\alpha
+ &=\sum_\beta\left(d\omega_\alpha{}^\beta\, e_\beta
+             -\omega_\alpha{}^\beta\wedge de_\beta\right)\\
+ &=\sum_\gamma\left(d\omega_\alpha{}^\gamma
+          -\sum_\beta\omega_\alpha{}^\beta\wedge
+                     \omega_\beta{}^\gamma\right)e_\gamma .
+\end{align*}
+第二行第一项把求和指标 $\beta$ 改名为 $\gamma$，第二项把 $de_\beta$ 展开到 $e_\gamma$ 方向。两项才可以合并。分别取三个方向的分量，就得到下一组方程。
+
+\begin{classroomqa}[同一个 $d$，怎么既能作用在标架上，又能作用在它的微分上？]
+把 $e_\alpha$ 看成取值在固定向量空间 $\R^3$ 中的 $0$-形式。用三根固定的直角坐标轴 $\xi_a$ 展开，三个分量都是普通函数。做一次外微分，三个分量就都是 $1$-形式，再做一次便是 $2$-形式。一般地，若 $\eta=\sum_a\eta^a\xi_a$，就取 $d\eta=\sum_a(d\eta^a)\xi_a$。换一组固定基，换基矩阵是常数，结果不变。
+
+例如 $X=\sum_a X^a\xi_a$ 是空间向量场，$\sigma$ 是普通 $1$-形式。$X^a$ 是函数，$\sigma X^a$ 已经是 $1$-形式，故
+\[
+ (dX)^a=dX^a,\qquad
+ \bigl(d(\sigma\otimes X)\bigr)^a=d(\sigma X^a)
+       =X^a\,d\sigma-\sigma\wedge dX^a .
+\]
+取 $\sigma=\omega_\alpha{}^\beta$、$X=e_\beta$ 再对 $\beta$ 求和，就得到上面计算的负号。若用变动的基，只对分量求导会漏掉最后一项。不能将这套逐分量的做法原样搬到任意张量场上。
+\end{classroomqa}
+
+\begin{courseboard}[第二组结构方程]
+在三维欧氏空间中沿曲面取适配标架，有
+\begin{equation}\label{eq:dg22second}
+ d\omega_\alpha{}^\gamma=\sum_{\beta=1}^3
+ \omega_\alpha{}^\beta\wedge\omega_\beta{}^\gamma
+ \qquad(1\le\alpha,\gamma\le3).
+\end{equation}
+这里即使只关心两个切向指标，中间指标 $\beta$ 也得取到 $3$。注意 $\omega^3=0$ 来自输入向量相切，$\omega_3{}^3=0$ 来自法向量有单位长度。这两个理由都不能消去 $\omega_i{}^3$。
+\end{courseboard}
+
+\begin{classroomqa}[这里的 $de_i$ 和 $De_i$ 是同一个导数吗？]
+要先问在哪个空间求协变导数。对标量函数，$D_X f=Xf=df(X)$。对切标架，沿曲面曲线在固定直角坐标中逐分量求导，恰好就是欧氏空间的协变导数。曲面自身的 $D$ 只保留切投影，所以
+\[
+ de_i(X)=\nabla^{\R^3}_X e_i=D_Xe_i+\omega_i{}^3(X)n .
+\]
+例如沿单位球面的大圆走，令 $e_1$ 沿单位切向。以弧长为参数，空间中的加速度指向球心，故 $de_1(e_1)=-n$（取外法向），而 $D_{e_1}e_1=0$。如果先把每个 $de_i$ 投影到切平面，再照搬上面的 $d^2=0$，就抹去了途经 $e_3$ 的那一项。正是这一项给出了曲率。
+\end{classroomqa}
+
+把 $dr$ 和 $de_\alpha$ 的展开并排看，出现了度量形式 $\omega^\alpha$ 与联络形式 $\omega_\alpha{}^\beta$ 两组系数。再对它们作外微分，两组结构方程的右端仍然只用这两类形式的外积。这说的是计算不必引入第三类未知形式，绝不意味着每一支都是闭形式。例如 $K\ne0$ 时就有 $d\omega_1{}^2\ne0$，下面来算这一项。
+
+\subsection*{一条通向法向再折回的路}
+在 \eqref{eq:dg22second} 中取 $\alpha=2,\gamma=1$。中间经过 $1$ 或 $2$ 都会碰到一个对角元，只有 $2\to3\to1$ 留下。下图的每一条箭头都从被求导的轴指向取分量的轴。
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\small]
+ \node[circle,draw,inner sep=3pt] (u) at (-3.1,0) {$e_2$};
+ \node[circle,draw,inner sep=3pt] (v) at (3.1,0) {$e_1$};
+ \node[circle,draw,inner sep=3pt] (n) at (0,1.5) {$e_3$};
+ \draw[->,thick,accentblue] (u)--node[above left] {$\omega_2{}^3$} (n);
+ \draw[->,thick,accentblue] (n)--node[above right] {$\omega_3{}^1$} (v);
+ \draw[->,dashed] (u)--node[below=2pt] {$\omega_2{}^1$} (v);
+\end{tikzpicture}
+\end{center}
+依箭头次序代入 \eqref{eq:dg22b}。第一段读出 $b$ 的第二行，第二段读出 $-b$ 的第一行，故
+\begin{align*}
+ d\omega_2{}^1
+  &=\omega_2{}^3\wedge\omega_3{}^1\\
+  &=(b_{12}\omega^1+b_{22}\omega^2)
+       \wedge(-b_{11}\omega^1-b_{12}\omega^2)\\
+  &=(b_{11}b_{22}-b_{12}^2)\,\omega^1\wedge\omega^2
+   =K\,dA.
+\end{align*}
+$b_{11}b_{22}$ 的正号来自两次变号。一次由 $h=-b$ 给出，另一次由交换 $\omega^2$ 与 $\omega^1$ 的次序给出。交换起点和终点，沿 $1\to3\to2$ 计算，便得到一对符号相反的式子，
+\begin{equation}\label{eq:dg22gauss}
+ \boxed{\quad d\omega_2{}^1=K\,dA,\qquad
+ d\omega=d\omega_1{}^2=-K\,dA.\quad}
+\end{equation}
+这是第七回的 Gauss 方程。由第一基本形式配方得 $\omega^1,\omega^2$，再由 \eqref{eq:dg22first} 解出 $\omega$，最后取 $d\omega$ 在 $\omega^1\wedge\omega^2$ 前的系数，再变一次号。全程都不需要看曲面外部，却求出了两个主曲率的乘积。
+
+\begin{supplement}[精选例题：纸上的圆与球面上的纬圈]
+用同一个计算比较这两副标架。设 $\I=ds^2+f(s)^2\,d\theta^2$，$f>0$，取沿 $s,\theta$ 增大方向的正向单位标架。于是
+\[
+ \omega^1=ds,\quad \omega^2=f(s)\,d\theta,\quad
+ d\omega^1=0,\quad d\omega^2=f'(s)\,ds\wedge d\theta.
+\]
+第一组方程给出 $\omega=f'(s)\,d\theta$，再微分即得
+\[
+ f''(s)\,ds\wedge d\theta=-Kf(s)\,ds\wedge d\theta,
+ \qquad K=-\frac{f''(s)}{f(s)}.
+\]
+这也解释了第六回旋转曲面上那个二阶导数从何而来。下面同取 $\theta$ 递增，比较相邻两个圆周。
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\small]
+ \begin{scope}[xshift=-3.05cm]
+  \draw[gray] (0,0) circle (1.32);
+  \draw[thick,midarrow=.33] (0:1.02) arc (0:360:1.02);
+  \draw[gray,dashed] (0,0)--(25:1.02);
+  \fill (0,0) circle(1pt) node[below] {$O$};
+  \coordinate (P) at (25:1.02);
+  \fill (P) circle(1.3pt);
+  \draw[->,thick,accentblue] (P)--++(25:.86) node[right] {$e_1$};
+  \draw[->,thick,accentblue] (P)--++(115:.91) node[above] {$e_2$};
+  \node at (0,-1.75) {$f(s)=s$};
+ \end{scope}
+ \begin{scope}[xshift=3.05cm]
+  \draw[gray] (0,0) circle (1.45);
+  \draw[gray,dashed] (1.45,0) arc (0:180:1.45 and .38);
+  \draw[gray] (-1.45,0) arc (180:360:1.45 and .38);
+  \draw[dashed] (1.16,.87) arc (0:180:1.16 and .28);
+  \draw[thick,midarrow=.27] (-1.16,.87) arc (180:360:1.16 and .28);
+  \draw[gray] (0,1.45)--(0,-1.45);
+  \fill (0,.59) circle (1.3pt);
+  \draw[->,thick,accentblue] (0,.59)--(0,-.44) node[below right=1pt,inner sep=1.5pt,fill=white] {$e_1$};
+  \draw[->,thick,accentblue] (0,.59)--(1.75,.59) node[right] {$e_2$};
+  \node at (0,-1.84) {$f(s)=R\sin(s/R)$};
+ \end{scope}
+\end{tikzpicture}
+\end{center}
+左图取平面极坐标，$s>0$。沿任一圆周都有 $\oint\omega=2\pi$。标架虽转了一圈，这个数却不随半径变化，$d\omega=0$。注意极坐标标架在圆心无定义，不能用它直接在整个圆盘上套 Stokes 公式。
+
+右图在外法向球面上取 $s=R\varphi$，$\varphi$ 为余纬，$0<s<\pi R$。此时 $\omega=\cos\varphi\,d\theta$，一周的积分为 $2\pi\cos\varphi$，沿平行场的角度变化则为 $-2\pi\cos\varphi$，正是上一回切锥展开的结果。又有
+\[
+ d\omega=-\sin\varphi\,d\varphi\wedge d\theta
+         =-\frac{1}{R^2}\,dA .
+\]
+若误把 $\omega_1{}^2$ 当成 $\omega_2{}^1$，便会算出负曲率。平面上两者的外微分都是零，单用平面验算还发现不了这个错。
+\end{supplement}
+
+\begin{supplement}[把标架转一下，曲率为何不动？]
+在一小片上将两支切轴同时旋转一个随点变化的角 $\psi$。写
+\[
+ \widetilde e_1=\cos\psi\,e_1+\sin\psi\,e_2,\qquad
+ \widetilde e_2=-\sin\psi\,e_1+\cos\psi\,e_2 .
+\]
+对第一式求协变导数，系数的导数合成 $d\psi\,\widetilde e_2$，两根旧轴的导数合成 $\omega\,\widetilde e_2$。于是
+\[
+ \widetilde\omega=\omega+d\psi,\qquad
+ d\widetilde\omega=d\omega,\qquad
+ \widetilde\omega^1\wedge\widetilde\omega^2=\omega^1\wedge\omega^2 .
+\]
+最后一式用到旋转的行列式为 $1$。标架怎样转取决于选法，式 \eqref{eq:dg22gauss} 却给出同一个 $K$。即使沿整条闭路不能单值地选取实角 $\psi$，逐点附近的这个证明仍然成立。
+\end{supplement}
+
+
+\section{二阶张量的协变导数与 Codazzi 方程}
+\label{sec:dg-frame-codazzi}
+式 \eqref{eq:dg22second} 还有两行没用。与其马上展开，不妨先问它们应当限制哪些量。因为 $\omega_1{}^3,\omega_2{}^3$ 里有第二基本形式的三个系数，对它们微分时会出现 $db_{ij}$。可是只对分量求导，连平面上转动的一支箭头都算不准。现在要对一个双线性形式求导，要补上几项？
+
+\subsection*{两个输入位置各补一项}
+先让 $T$ 是任意二重协变张量，暂不要求对称。写
+\[
+ T=\sum_{i,j}T_{ij}\,\omega^i\otimes\omega^j,\qquad
+ T_{ij}=T(e_i,e_j),\qquad T_{ij,k}=(D_{e_k}T)(e_i,e_j).
+\]
+逗号后面记求导方向。$e_k(T_{ij})$ 只是一个函数沿 $e_k$ 的方向导数，下面要看它同 $T_{ij,k}$ 差多少。对三个因子依次用乘法法则，
+\begin{align*}
+ D_{e_k}T
+ &=e_k(T_{ij})\,\omega^i\otimes\omega^j\\
+ &\quad +T_{ij}\,(D_{e_k}\omega^i)\otimes\omega^j
+       +T_{ij}\,\omega^i\otimes D_{e_k}\omega^j\\
+ &=e_k(T_{ij})\,\omega^i\otimes\omega^j\\
+ &\quad -T_{ij}\,\omega_\ell{}^i(e_k)\,\omega^\ell\otimes\omega^j
+        -T_{ij}\,\omega_\ell{}^j(e_k)\,\omega^i\otimes\omega^\ell .
+\end{align*}
+最后一行的两项还不能照抄作 $\omega^i\otimes\omega^j$ 的系数。在第一项把求和用的 $i,\ell$ 互换名称，在第二项把 $j,\ell$ 互换名称。这样只是把有限和重新编号，没有交换 $T$ 的两个输入，也没有用到 $T$ 对称。
+
+\begin{courseboard}[二重协变张量的分量公式]
+\begin{equation}\label{eq:dg22tensor}
+ T_{ij,k}=e_k(T_{ij})
+    -T_{\ell j}\,\omega_i{}^\ell(e_k)
+    -T_{i\ell}\,\omega_j{}^\ell(e_k).
+\end{equation}
+也可直接对 $T(e_i,e_j)$ 求导。总变化减去 $T(D_{e_k}e_i,e_j)$ 和 $T(e_i,D_{e_k}e_j)$，剩下的正是张量本身的变化。
+\end{courseboard}
+
+同一套乘法法则与哑指标改名对任意阶混合张量都成立：每个\textbf{协变}（下标，对应 $\omega^i$）位置因 $D_{e_k}\omega^i=-\omega_\ell{}^i(e_k)\,\omega^\ell$ 带来一个负号修正，每个\textbf{反变}（上标，对应 $e_i$）位置因 $D_{e_k}e_i=\omega_i{}^\ell(e_k)e_\ell$ 带来一个正号修正。例如对 $(1,1)$ 型张量 $S=S_j{}^i\,\omega^j\otimes e_i$，其协变导数分量为
+\[
+ S_j{}^i{}_{,k}=e_k(S_j{}^i)+S_j{}^\ell\,\omega_\ell{}^i(e_k)-S_\ell{}^i\,\omega_j{}^\ell(e_k).
+\]
+
+式 \eqref{eq:dg22tensor} 在坐标基下也有对应的写法。把 $e_k$ 换成 $\partial_k$，把 $D_{e_k}e_i$ 在第 $\ell$ 个方向的分量 $\omega_i{}^\ell(e_k)$ 换成 $\Gamma^\ell_{ki}$，就回到第七回式 \eqref{eq:codazzi-eq} 里的协变导数。不过在正交标架下，不能只把坐标系数 $\Gamma^c_{ba}$ 乘上换基矩阵。若 $e_i=A_i{}^a\partial_a$，逆矩阵记作 $(A^{-1})_c{}^j$（即 $\partial_c=(A^{-1})_c{}^j e_j$），对任意切向量 $X=X^b\partial_b$ 求协变导数，便有
+\[
+ D_X e_i=\bigl(X(A_i{}^c)+A_i{}^a X^b\Gamma^c_{ba}\bigr)\partial_c,
+ \qquad
+ \omega_i{}^j=\bigl(dA_i{}^c+A_i{}^a\Gamma^c_{ba}\,dx^b\bigr)(A^{-1})_c{}^j .
+\]
+右端首项 $dA\cdot A^{-1}$ 记下的是标架自身的转动，说明联络形式不是张量。即便在平坦欧氏平面上取直角坐标（$\Gamma^c_{ba}=0$），极坐标标架仍因 $dA\cdot A^{-1}\ne0$ 而有非零的 $\omega=d\theta$。
+
+用度量试算最容易发现指标是否放错。在这副标架中 $\I_{ij}=\delta_{ij}$，所以
+\[
+ (D_{e_k}\I)(e_i,e_j)
+ =e_k(\delta_{ij})-\omega_i{}^j(e_k)-\omega_j{}^i(e_k)=0 .
+\]
+第一项因分量恒定而消失，后两项因反对称而抵消。只检查第一项就停下来，会错以为在活动标架里分量恒定的任意张量都平行。
+
+\subsection*{把第二基本形式代回去}
+第二基本形式的对称性给出
+\[
+ \II=b_{ij}\omega^i\omega^j
+    =\tfrac12 b_{ij}(\omega^i\otimes\omega^j+\omega^j\otimes\omega^i)
+    =b_{ij}\,\omega^i\otimes\omega^j .
+\]
+对它用式 \eqref{eq:dg22tensor}。把沿 $e_1,e_2$ 的两个结果合成一个 $1$-形式，记为
+\begin{equation}\label{eq:dg22db}
+ (Db)_{ij}:=b_{ij,k}\,\omega^k
+    =db_{ij}-b_{\ell j}\omega_i{}^\ell-b_{i\ell}\omega_j{}^\ell .
+\end{equation}
+左端是先求张量的协变微分再取分量，右端首项是把分量当成函数求微分。分清这一点，就可以把第七回的第二条相容条件写得很短。
+
+\begin{courseboard}
+\begin{theorem}[正交标架下的 Codazzi 方程]
+在曲面的正交活动标架下，第二基本形式满足
+\begin{equation}\label{eq:dg22codazzi}
+ \boxed{\quad b_{ij,k}=b_{ik,j}.\quad}
+\end{equation}
+即第二个输入方向与求导方向可以交换。结合 $b_{ij}=b_{ji}$，可知三个指标在协变微分中完全对称。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+\textbf{思路：}前面是对 $\omega_1{}^2$ 作外微分得到 Gauss 方程，这里改对含法向指标的联络形式 $\omega_i{}^3=b_{ij}\omega^j$ 作外微分并代入第二组结构方程。求导时既要对系数 $b_{ij}$ 求微分，又要对余标架 $\omega^j$ 用第一组结构方程展开；通过调换楔积次序和哑指标改名，把各项都整理成 $(\cdots)\wedge\omega^j$ 的形式，就能直接认出第二基本形式的协变导数 $(Db)_{ij}$，从而从面积形式的系数中读出对称性。
+
+从第二组结构方程选出两行
+\[
+ d\omega_1{}^3=\omega_1{}^2\wedge\omega_2{}^3,\qquad
+ d\omega_2{}^3=\omega_2{}^1\wedge\omega_1{}^3 .
+\]
+也可选 $d\omega_3{}^1=\omega_3{}^2\wedge\omega_2{}^1$ 与
+$d\omega_3{}^2=\omega_3{}^1\wedge\omega_1{}^2$。两种选法由反对称性互相换算。用 $\omega_i{}^3=b_{ij}\omega^j$ 把前两行合写为
+\[
+ db_{ij}\wedge\omega^j+b_{ij}\,d\omega^j
+      =\omega_i{}^\ell\wedge b_{\ell j}\omega^j.
+\]
+第一组方程说 $d\omega^j=\omega^\ell\wedge\omega_\ell{}^j$。若先按三维写成 $\omega^\alpha\wedge\omega_\alpha{}^j$，限制到曲面后因 $\omega^3=0$，中间指标才缩为 $1,2$。先对调楔积，再把求和指标改名，就有
+\[
+ b_{ij}\,d\omega^j
+ =-b_{ij}\,\omega_\ell{}^j\wedge\omega^\ell
+ =-b_{i\ell}\,\omega_j{}^\ell\wedge\omega^j .
+\]
+固定 $i=1$。因 $\omega_1{}^1=0$，右边只剩一项，移到左边得
+\[
+ \bigl(db_{1j}-b_{1\ell}\,\omega_j{}^\ell-b_{2j}\,\omega_1{}^2\bigr)
+       \wedge\omega^j=0 .
+\]
+求和的是 $j,\ell$。取 $i=2$，最后一项中的 $b_{2j}\omega_1{}^2$ 换为 $b_{1j}\omega_2{}^1$。
+
+合写两式，乘在 $\omega^j$ 前的恰是式 \eqref{eq:dg22db}，
+\begin{align*}
+ 0&=\sum_j\bigl(db_{ij}-b_{\ell j}\omega_i{}^\ell
+                           -b_{i\ell}\omega_j{}^\ell\bigr)\wedge\omega^j\\
+  &=\sum_{j,k} b_{ij,k}\,\omega^k\wedge\omega^j
+   =(b_{i2,1}-b_{i1,2})\,\omega^1\wedge\omega^2 .
+\end{align*}
+最后一步没有把每个系数分别置零。$j=k$ 时外积本来就为零，其余两项合成一个差。面积形式不为零，故 $b_{i2,1}=b_{i1,2}$，这就是 $j\ne k$ 时的结论。$j=k$ 时两边自然相同。
+\end{proof}
+
+至此，第五回与第七回在自然标架下的整套框架都在对偶标架下重新建立起来。两套写法按求导阶次一一对应：
+\begin{center}
+\small\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{@{}l>{\hsize=0.96\hsize\raggedright\arraybackslash}X>{\hsize=1.04\hsize\raggedright\arraybackslash}X@{}}
+\toprule
+几何层级 & 自然标架 $(r_1,r_2,n)$（坐标切向量） & 适配正交标架 $(e_1,e_2,e_3)$（对偶形式） \\
+\midrule
+度量（零阶） & $\I=g_{ij}\,dx^i dx^j$ & $\I=(\omega^1)^2+(\omega^2)^2$，$dA=\omega^1\wedge\omega^2$ \\
+联络与形算子（一阶） & Gauss--Weingarten 方程给出 $\Gamma^k_{ij}$ 与 $b_{ij}$ & 第一组结构方程由 $d\omega^i$ 定 $\omega=\omega_1{}^2$；$\omega_i{}^3=b_{ij}\omega^j$ \\
+曲率与相容性（二阶） & 交换偏导得 Gauss 方程与 $(\nabla_i b)_{jk}=(\nabla_j b)_{ik}$ & 第二组结构方程给出 $d\omega_2{}^1=K\,dA$ 与 $b_{ij,k}=b_{ik,j}$ \\
+\bottomrule
+\end{tabularx}
+\end{center}
+切向量方法把度量系数留在 $g_{ij}$ 里、换取坐标导数可交换；活动标架方法把度量矩阵化为单位阵、代价是两支切轴未必可交换。后一条路线把联络与曲率都放进微分形式，也便于直接接入 Stokes 公式与 de Rham 上同调。
+
+\section{全脐点曲面与正交标架的选择}
+\label{sec:dg-frame-umbilic}
+第五回已经证明，连通曲面若处处为脐点，就落在某个平面或球面上。当时为了证明各点的比例因子相同，要对法向的两个坐标偏导再求一次导数。现在把第一基本形式的矩阵化成单位阵，能否直接从 Codazzi 方程看出这个比例不能变？
+
+\begin{example}[从一个张量等式取迹]
+在一个连通的定向曲面片上，设每一点都是脐点。于是 $\II=\lambda\I$，即
+$b_{ij}=\lambda\delta_{ij}$。
+这里 $\lambda=(b_{11}+b_{22})/2$ 是光滑函数，且按本书约定等于 $-H/2$。微分乘积，因 $D\I=0$ 而有
+\[
+ b_{ij,k}=(e_k\lambda)\delta_{ij}
+       +\lambda(D_{e_k}\I)(e_i,e_j)
+       =(e_k\lambda)\delta_{ij}.
+\]
+可见消失的是整个度量的协变导数。现在式 \eqref{eq:dg22codazzi} 给出
+\[
+ (e_k\lambda)\delta_{ij}=(e_j\lambda)\delta_{ik}
+ \qquad\text{对每一组 }i,j,k\text{ 都成立。}
+\]
+希望单独留下 $e_k\lambda$，就固定 $k$，令 $j=i$ 后对 $i=1,2$ 求和。这是对头两个位置\textbf{取迹}。左边有两份相同的导数，右边只有 $i=k$ 时 $\delta_{ik}=1$，故
+\[
+ 2e_k\lambda=\sum_{i=1}^2(e_i\lambda)\delta_{ik}=e_k\lambda .
+\]
+若觉得这个求和太快，只取 $k=1$ 写开，左边是 $e_1\lambda+e_1\lambda$，右边是 $e_1\lambda+0$。所以两个方向上都有 $e_k\lambda=0$。它们张成每一点的切平面，故 $d\lambda=0$，再由连通性知 $\lambda$ 为常数。
+
+回到 $dn=-\lambda\,dr$。若 $\lambda=0$，则 $n$ 恒定，$\langle r,n\rangle$ 也恒定。若 $\lambda\ne0$，则 $d(r+n/\lambda)=0$，所以 $r+n/\lambda$ 为固定球心，半径为 $1/|\lambda|$。若曲面开始时未选全局法向，可以逐片取法向。反向时 $n,\lambda$ 同时变号，球心不变。相交的平面片也只能给出同一切平面。沿连通曲面接续这些邻域，就得到定理 \ref{thm:all-umbilic} 的结论。
+\end{example}
+
+\needspace{8\baselineskip}
+\begin{classroomqa}[在整片邻域都让度量矩阵等于单位阵，岂不是把曲面展平了？]
+法坐标在中心满足 $g_{ij}=\delta_{ij}$。现在却在整片邻域里使用 $\langle e_i,e_j\rangle=\delta_{ij}$，还对它求了导数。关键在于，前者对\emph{坐标向量}作要求，后者只对\emph{标架}作要求。只要参数片正则，逐点作光滑的正交化就能得到这样的标架。若还要求有参数 $(u,v)$ 使 $r_u=e_1,\ r_v=e_2$，就必须有
+\[
+ [e_1,e_2]f=e_1(e_2f)-e_2(e_1f)=0
+\]
+对每个光滑函数 $f$ 成立。一般标架做不到。第三回得到的正交坐标可以使坐标方向平行于给定的两根正交轴，长度因子却不能一起随手去掉。
+\end{classroomqa}
+
+选了这样的标架，第二基本形式还能写成 $b_{ij}$ 吗？当然可以。$\II$ 本来就是每一点切空间上的双线性形式，对任何一组基都能取分量。例如 $e_i=A_i{}^a r_a$ 时，
+\[
+ [\I]_{e}=A\begin{pmatrix}E&F\\F&G\end{pmatrix}A^{\mathsf T}=\Id,
+ \qquad [\II]_{e}=A\begin{pmatrix}L&M\\M&N\end{pmatrix}A^{\mathsf T}
+                  =(b_{ij}) .
+\]
+这里 $A$ 的第 $i$ 行记录 $e_i$ 在坐标基下的分量。也可直接取 $b_{ij}=-\langle dn(e_i),e_j\rangle$。这些计算逐点进行，无须假定 $[e_1,e_2]=0$。若 $\II=\lambda\I$，变换后的矩阵就是 $\lambda\Id$。仅把第一张矩阵变成单位阵，并不能使第二张自动成为数量矩阵。
+
+即使纸是平的，章首选的那副标架也未必能用作坐标基。在 $s>0$ 的极坐标片上，$e_1=\partial_s,\ e_2=s^{-1}\partial_\theta$，因而
+\[
+ [e_1,e_2]f=-\frac{1}{s^2}\,\partial_\theta f,\qquad
+ [e_1,e_2]=-\frac1s\,e_2 .
+\]
+这并不妨碍改用直角坐标找到另一副既正交归一又可交换的标架。球面则不同。若能在一整片上取到这样的标架，上面算出的 $d\omega^i(e_1,e_2)$ 就都为零。第一组方程迫使 $\omega=0$，再由 Gauss 方程得 $K=0$，与 $K=1/R^2$ 矛盾。
+
+\begin{supplement}[两种走法为什么没有合上？]
+从半径 $s$ 处的 $P$ 出发。先沿径向走 $a>0$ 再沿圆周走 $b>0$，到达 $A$。反过来走，到达 $B$。两条路上的每一步都按实际长度量。
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\small]
+ \coordinate (O) at (0,0); \coordinate (P) at (2,0);
+ \coordinate (Q) at (4,0); \coordinate (A) at (30:4);
+ \coordinate (B) at (60:4); \coordinate (C) at (60:2);
+ \draw[gray,dashed] (O)--(P) (O)--(C) (O)--(A);
+ \draw[gray,dashed] (A) arc(30:60:4);
+ \draw[thick,accentblue,midarrow] (P)--(Q) node[midway,below=3pt] {$a$};
+ \draw[thick,accentblue,midarrow] (Q) arc (0:30:4) node[midway,right=4pt] {$b$};
+ \draw[thick,midarrow] (P) arc (0:60:2) node[midway,left=5pt] {$b$};
+ \draw[thick,midarrow] (C)--(B) node[midway,left=2pt] {$a$};
+ \foreach \p/\d in {O/left,P/below,Q/below,A/right,B/above}
+    \fill (\p) circle(1.35pt) node[\d] {$\p$};
+ \node[anchor=west,align=left] at (5.05,1.65)
+   {到 $A$ 转过 $b/(s+a)$，\\[6pt]到 $B$ 转过 $b/s$。};
+\end{tikzpicture}
+\end{center}
+两条圆弧一样长，外圈的圆心角却较小。角差为 $b/s-b/(s+a)=ab/[s(s+a)]$，乘上外圈半径，就得到由 $A$ 到 $B$ 的外圈弧长 $ab/s$。于是从 $B$ 看 $A$，在二阶近似下位移为 $-(ab/s)e_2$，正与 $ab[e_1,e_2]$ 相符。这里取 $a,b$ 很小，比较同一坐标片内的两条路。
+\end{supplement}
+
+\needspace{8\baselineskip}
+\begin{supplement}[可交换就能找到坐标吗？]
+若 $[e_1,e_2]=0$，则 $d\omega^1=d\omega^2=0$。要让 $e_1,e_2$ 成为所求坐标向量，只需找到两个函数 $x,y$ 使 $dx=\omega^1,\ dy=\omega^2$。外微分为零的形式称为\textbf{闭形式}，能写成另一个形式的外微分的称为\textbf{恰当形式}。在一个小坐标矩形内写 $\omega^1=P\,du+Q\,dv$，则闭性正是 $Q_u=P_v$。先沿 $u$ 方向走，再沿 $v$ 方向走，定义
+\[
+ x(u,v)=\int_{u_0}^{u} P(t,v_0)\,dt+
+             \int_{v_0}^{v} Q(u,t)\,dt .
+\]
+立刻有 $x_v=Q(u,v)$。另一个偏导为
+\[
+ x_u=P(u,v_0)+\int_{v_0}^{v}P_v(u,t)\,dt=P(u,v).
+\]
+同理得到 $y$。因为 $dx\wedge dy=\omega^1\wedge\omega^2\ne0$，由逆函数定理，缩小邻域后 $(x,y)$ 确为坐标。又因 $dx,dy$ 同时与 $\partial_x,\partial_y$ 和 $e_1,e_2$ 对偶，两组基只能相同。这也给出了 Poincaré 引理在平面小矩形上对闭 $1$-形式的证明。$d^2=0$ 保证恰当形式必闭，这里从闭性反求原函数才是反方向。
+\end{supplement}
+
+标架能否直接充当坐标向量，要看两轴能否交换。开头的平面与球面上，沿圆周走一圈，标架都在转。比较相邻圆周，消去换标架添上的 $d\psi$，留下的 $d\omega$ 才量出曲率。
+
+\begin{supplement}[局部的联络形式怎样给出整体的曲率积分？]
+正向标架在重叠处相差一个转角，联络形式局部相差 $d\psi$。所以 $d\omega$ 能拼成全局的 $2$-形式，$\omega$ 却未必。若球面有全局光滑正交切标架，$\omega$ 也全局有定义，由 Stokes 公式，
+\[
+ \int_{S^2} K\,dA=-\int_{S^2}d\omega=-\int_{\partial S^2}\omega=0 .
+\]
+这与上一回算出的 $4\pi$ 矛盾。由此还能推出，球面上每个光滑切向量场都必有零点，否则先把它单位化，再用法向叉乘，就能构造出这样的标架。
+
+每个 $2$-形式在曲面上都是闭的，因为再微分就是零。能否写成某个全局 $1$-形式的外微分，却是另一个问题。把闭形式按相差一个恰当形式来分类，就得到 de Rham 上同调。在这里，总曲率非零足以看出曲率形式所给的类非零。陈省身对高维 Gauss--Bonnet 定理的内蕴证明也用到微分形式。把眼前的计算推广到高维时，需要重新构造与维数相配的曲率形式。
+\end{supplement}
+
+\begin{furtherreading}
+陈维桓《微分几何》（第 2 版，2017）§7.4，第 347--349 页式 (4.6)--(4.10) 在自然标架下核对 Gauss 与 Codazzi 方程。再读第 353--354 页式 (4.20)--(4.22)，比较两支法向联络形式与第二基本形式的对应。第 356--357 页例 3 可用来练习逐行代入第二组方程。Jeffrey M. Lee，\emph{Manifolds and Differential Geometry}（2009），第 10 章第 441 页用闭形式空间与恰当形式空间的商定义 de Rham 上同调，可对照球面的例子。
+\end{furtherreading}
+\fi
+
+
+\ifreviewonly\else\clearpage\fi
+\BookReview{
+\ReviewSection{活动标架、对偶标架与第一组结构方程}
+在平面上沿圆周走，让两根轴始终指向径向与切向，标架会转一圈。要从转动里看出曲率，还得比较相邻圆周上的转动。
+
+在一小块定向曲面上取光滑正向标准正交切标架 $e_1,e_2$，令 $e_3=n$。希腊指标取 $1,2,3$，拉丁指标取 $1,2$，重复指标求和。对切向量 $X$ 置 $\omega^\alpha(X)=\langle X,e_\alpha\rangle$。于是 $\omega^3=0$，$\omega^i(e_j)=\delta^i_j$。认同参数方向与相应的切向量，就有
+\[
+ dr=\omega^i e_i,\qquad
+ \I=(\omega^1)^2+(\omega^2)^2,\qquad
+ dA=\omega^1\wedge\omega^2 .
+\]
+位置向量 $r$ 随原点改变，$dr$ 不变。输入 $X=X^1\partial_u+X^2\partial_v$，先求 $dr(X)=X^1r_u+X^2r_v$，再与 $e_i$ 作内积才得到 $\omega^i(X)$。
+
+这里 $(\eta\otimes\zeta)(X,Y)=\eta(X)\zeta(Y)$，对称积 $\eta\zeta$ 取两种次序的半和，外积取
+\[
+ (\eta\wedge\zeta)(X,Y)=\eta(X)\zeta(Y)-\eta(Y)\zeta(X).
+\]
+所以 $(\omega^1\wedge\omega^2)(e_1,e_2)=1$。
+
+在固定直角坐标基下逐分量求导，再按活动标架分解，
+\[
+ de_\alpha=\omega_\alpha{}^\beta e_\beta,\qquad
+ \omega_\alpha{}^\beta(X)=\langle de_\alpha(X),e_\beta\rangle .
+\]
+对 $\langle e_\alpha,e_\beta\rangle=\delta_{\alpha\beta}$ 求导，得 $\omega_\alpha{}^\beta=-\omega_\beta{}^\alpha$。欧氏空间中 $de_i(X)=\nabla^{\R^3}_Xe_i$，在曲面上只取切投影 $D_Xe_i=\omega_i{}^j(X)e_j$，两者相差 $\omega_i{}^3(X)n$。记 $\omega=\omega_1{}^2=-\omega_2{}^1$。对张量积用乘法法则，并要求求导与缩并可交换，就有
+\[
+ (D_X\eta)(Y)=X(\eta(Y))-\eta(D_XY),\qquad
+ D_X\omega^i=-\omega_j{}^i(X)\omega^j .
+\]
+第二式只需把第一式作用在 $Y=e_j$ 上，利用配对恒定。负号由对偶性给出。
+
+\begin{courserecap}[先由两支余标架求面内联络]
+若 $\eta=P\,du+Q\,dv$，则 $d\eta=(Q_u-P_v)\,du\wedge dv$。交换协变微分的两个输入再相减，无挠性让坐标基下的修正项抵消，故
+\[
+ d\eta(X,Y)=(D_X\eta)(Y)-(D_Y\eta)(X)
+   =X(\eta(Y))-Y(\eta(X))-\eta([X,Y]).
+\]
+于是 $d\eta=\omega^k\wedge D_{e_k}\eta$。代入对偶基的导数，得 $d\omega^i=\omega^j\wedge\omega_j{}^i$，即
+\[
+ d\omega^1=\omega\wedge\omega^2,\qquad
+ d\omega^2=\omega^1\wedge\omega .
+\]
+若左端分别为 $p\,dA,q\,dA$，则 $\omega=p\,\omega^1+q\,\omega^2$。在正交坐标中取 $\omega^1=\sqrt E\,du,\ \omega^2=\sqrt G\,dv$，便得 $\omega=(-E_v\,du+G_u\,dv)/(2\sqrt{EG})$。
+\end{courserecap}
+
+\newpage
+\ReviewSection{第二组结构方程与曲率的符号}
+由外微分法则 $d(\eta\wedge\zeta)=d\eta\wedge\zeta+(-1)^p\eta\wedge d\zeta$（$\deg\eta=p$）与 $d^2=0$（特别地，对 $1$-形式 $\eta$ 与函数 $f$ 有 $d(\eta f)=f\,d\eta-\eta\wedge df$），对 $dr=\omega^\alpha e_\alpha$ 用 $d^2r=0$ 逐分量算得 $d\omega^\alpha=\omega^\beta\wedge\omega_\beta{}^\alpha$。其中第三行是 $0=\omega^i\wedge\omega_i{}^3$。记
+\[
+ b_{ij}=\II(e_i,e_j)=-\langle dn(e_i),e_j\rangle=-h_{ij},\qquad
+ \omega_i{}^3=b_{ji}\omega^j=-\omega_3{}^i.
+\]
+第三行化为 $(b_{21}-b_{12})\,dA=0$，故 $b_{ij}=b_{ji}$，可写 $\omega_i{}^3=b_{ij}\omega^j$。$\omega^3$ 为零只说明位移切于曲面，切向量场的空间导数仍可有法向分量。
+
+直接在第一组方程上再微分一次，只会得到恒为零的 $3$-形式。改对 $de_\alpha=\omega_\alpha{}^\beta e_\beta$ 求外微分，比较 $d^2e_\alpha=0$ 在每根轴上的系数，得
+\[
+ d\omega_\alpha{}^\gamma
+    =\omega_\alpha{}^\beta\wedge\omega_\beta{}^\gamma.
+\]
+从 $e_2$ 到 $e_1$，中间只有 $e_3$ 有贡献。故
+\[
+ d\omega_2{}^1=\omega_2{}^3\wedge\omega_3{}^1
+  =(b_{11}b_{22}-b_{12}^2)\,dA=K\,dA,\qquad
+ d\omega=-K\,dA.
+\]
+先作切投影就会漏掉经过法向的项。若标架旋转了角 $\psi$，则 $\widetilde\omega=\omega+d\psi$，所以 $d\widetilde\omega=d\omega$，从而 $d\omega=-K\,dA$ 在重叠片上拼成整体 $2$-形式。若 $S^2$ 上存在整体光滑正交切标架，则 Stokes 公式给出 $\int_{S^2}K\,dA=-\int_{S^2}d\omega=0$，与总曲率 $4\pi$ 矛盾，故 $S^2$ 上无处处非零的光滑切向量场。取 $\I=ds^2+f(s)^2d\theta^2$，$f>0$。由余标架 $ds,f\,d\theta$ 得 $\omega=f'\,d\theta,\ K=-f''/f$。平面极坐标中 $f=s$，标架转一圈而 $K=0$。外法向球面上 $f=R\sin(s/R)$，$\omega=\cos(s/R)\,d\theta$，故 $K=1/R^2$。
+
+\ReviewSection{二阶张量、Codazzi 方程与全脐点曲面}
+令 $T=T_{ij}\,\omega^i\otimes\omega^j$，逗号后记求导方向。两个余向量因子分别求导，各补一个修正项，
+\[
+ T_{ij,k}:=(D_{e_k}T)(e_i,e_j)
+   =e_k(T_{ij})-T_{\ell j}\omega_i{}^\ell(e_k)-T_{i\ell}\omega_j{}^\ell(e_k).
+\]
+取 $T=\I$ 时分量为 $\delta_{ij}$，两项修正因反对称恰好抵消，故 $D\I=0$。取 $T=\II$，在 $d\omega_i{}^3=\omega_i{}^\ell\wedge\omega_\ell{}^3$ 中代入 $\omega_i{}^3=b_{ij}\omega^j$，再用第一组方程展开 $d\omega^j$，得到
+\[
+ 0=(db_{ij}-b_{\ell j}\omega_i{}^\ell-b_{i\ell}\omega_j{}^\ell)\wedge\omega^j
+ =b_{ij,k}\omega^k\wedge\omega^j=(b_{i2,1}-b_{i1,2})dA .
+\]
+这就是 $b_{ij,k}=b_{ik,j}$。连通定向曲面上若处处为脐点，$b_{ij}=\lambda\delta_{ij}$，由 $D\I=0$ 得 $(e_k\lambda)\delta_{ij}=(e_j\lambda)\delta_{ik}$。固定 $k$，令 $j=i$ 再求和，得 $2e_k\lambda=e_k\lambda$。故 $d\lambda=0$，$\lambda$ 恒定。由 $dn=-\lambda\,dr$，零值给出平面片，非零值给出以 $r+n/\lambda$ 为固定球心的球面片。
+
+整片上能选正交单位标架，并不保证有坐标使 $r_u=e_1,r_v=e_2$。坐标向量必可交换，平面极坐标的单位标架却有 $[\partial_s,s^{-1}\partial_\theta]=-s^{-2}\partial_\theta$。若一副正交单位标架确实可交换，便有 $d\omega^i(e_1,e_2)=-\omega^i([e_1,e_2])=0$。于是 $\omega=0$，必有 $K=0$。
+}
