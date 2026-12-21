@@ -184,7 +184,9 @@ $X(s)=\partial_t\Gamma(s,0)\in T_{\gamma(s)}\Sigma$
 \end{courseboard}
 
 \begin{proof}
-任取 $v\in T_p\Sigma$。要计算 $(d\exp_p)_0(v)$，只需挑选切平面 $T_p\Sigma$ 中过原点且初切向为 $v$ 的一条曲线，最简洁的选择莫过于直线 $t\mapsto tv$。将其经 $\exp_p$ 送到曲面再求初速度，按定义立刻得到
+\textbf{思路：}要用逆函数定理，只需算出 $\exp_p$ 在零向量处的微分。沿直线 $t\mapsto tv$ 来算，§9.2 的测地线缩放关系恰好把像曲线写成初速度为 $v$ 的测地线。
+
+任取 $v\in T_p\Sigma$，有
 \[
  (d\exp_p)_0(v)=\left.\frac{d}{dt}\right|_{t=0}\exp_p(tv)
      =\left.\frac{d}{dt}\right|_{t=0}\gamma_v(t)=\gamma_v'(0)=v .
@@ -194,7 +196,7 @@ $X(s)=\partial_t\Gamma(s,0)\in T_{\gamma(s)}\Sigma$
 
 当 $\exp_p:B_\delta(0)\to U$ 为微分同胚时，称 $U$ 为 $p$ 的一个\textbf{法邻域}（normal neighborhood）。从 $p$ 到任意 $q\in U$，恰有一条初速度在 $B_\delta(0)$ 中、于时刻 $1$ 到达 $q$ 的测地线。下一节将证明它在整个曲面上也是最短的。
 
-这里的唯一性限制了初速度，并且固定了中心。以球面北极为中心，设球半径为 $R$，把第八回大圆的显式解写成
+这里的唯一性限制了初速度，并且固定了中心。以球面北极为中心，设球半径为 $R$，把第八回 §8.5 大圆的显式解写成
 \[
  \exp_p(sv)=p\cos(s/R)+Rv\sin(s/R),\qquad |v|=1.
 \]
@@ -291,14 +293,16 @@ $X(s)=\partial_t\Gamma(s,0)\in T_{\gamma(s)}\Sigma$
 \end{tikzpicture}
 \end{center}
 
-把初方向转动一点，径线的终点便沿 $C_\ell$ 移动，径线长度却没有改变。§9.1 第一变分公式中保留下来的活动端点项，恰好能把这个事实转成两个向量正交的条件。
+要看径线与圆周的交角，可以让终点沿圆周移动。这正是 §9.1 的第一变分公式保留活动端点项的用处。
 
 \begin{proof}
+\textbf{思路：}改变初方向，保持每段径线的长度不变。这样弧长的导数为零，而第一变分中的积分项和起点项也都为零，剩下的终点项便给出正交性。
+
 对每个固定的 $\theta$，曲线 $s\mapsto X(s,\theta)$ 都是从 $p$ 出发的单位速测地线，满足 $|X_s(s,\theta)|\equiv 1$ 与 $(X_{ss})^\top\equiv 0$。于是从 $p$ 到 $X(\ell,\theta)$ 的径向弧长
 \[
   L(\theta)=\int_0^\ell |X_s(s,\theta)|\,ds=\ell
 \]
-恒为常数，与角度 $\theta$ 无关。这里变动的一端恰好沿测地圆走。如果把两端都固定，第一变分看不出终点处的交角。现在把 $\theta$ 视为变分参数、$X_\theta$ 视为变分向量场，对 $L(\theta)\equiv\ell$ 求导并直接应用弧长第一变分公式 \eqref{eq:first-variation}（交换混合偏导后分部积分），即得
+与角度 $\theta$ 无关。把 $\theta$ 视为变分参数、$X_\theta$ 视为变分向量场，对 $L(\theta)\equiv\ell$ 求导并直接应用弧长第一变分公式 \eqref{eq:first-variation}（交换混合偏导后分部积分），即得
 \[
  0=L'(\theta)
    =\int_0^\ell\langle X_s,X_{s\theta}\rangle\,ds
@@ -361,7 +365,7 @@ $X(s)=\partial_t\Gamma(s,0)\in T_{\gamma(s)}\Sigma$
 \end{courseboard}
 
 \begin{proof}
-设 $q$ 的径向坐标为 $\ell$。只要从中心出发，走到 $q$ 之前或恰在 $q$ 处，就一定会碰到半径为 $\ell$ 的圆周。只计算第一次碰到圆周为止的那段路，就足够给全程估出下界。
+\textbf{思路：}设 $q$ 的径向坐标为 $\ell$。任意路径都得先碰到半径为 $\ell$ 的圆周，哪怕后来走出了法邻域。只计算第一次碰到圆周为止的路长，再用本节的 Gauss 引理把它与径向坐标的增量比较。
 
 记 $h(s,\theta)=\sqrt{G(s,\theta)}>0$，于是 $\I=ds^2+h^2d\theta^2$。任取连接 $p,q$ 的分段光滑曲线 $c:[a,b]\to\Sigma$。开测地盘 $U_\ell=\exp_p(B_\ell(0))$ 位于法邻域 $U$ 内。因为 $\ell<\delta$，闭盘 $\overline{B_\ell(0)}$ 仍在 $\exp_p$ 的微分同胚范围中。它的像是紧集，因而在整个曲面中闭，包含 $\overline{U_\ell}$。反向包含也成立，因为闭球的每一点都能从开球内沿半径逼近，连续映射把这列点送到像中的收敛点列。故该像正好是 $\overline{U_\ell}$。再由单射性，去掉开盘后剩下的边界就是 $C_\ell$。记
 \[
@@ -413,7 +417,7 @@ $X(s)=\partial_t\Gamma(s,0)\in T_{\gamma(s)}\Sigma$
 \[
   h(0,\theta)=0,\qquad h_s(0,\theta)=1,\qquad h_{ss}(0,\theta)=0.
 \]
-另一方面，将测地极坐标 $E=1$、$G=h^2$ 代入第七回正交坐标的 Gauss 曲率公式 \eqref{eq:orth-K}，所有对 $\theta$ 求导的项全部消失，只留下极为简洁的\textbf{Jacobi 方程}：
+另一方面，将测地极坐标 $E=1$、$G=h^2$ 代入第七回 §7.2 正交坐标的 Gauss 曲率公式 \eqref{eq:orth-K}，所有对 $\theta$ 求导的项全部消失，只留下极为简洁的\textbf{Jacobi 方程}：
 \[
   K=-\frac{1}{h}\frac{\partial^2 h}{\partial s^2}
   \quad\Longleftrightarrow\quad h_{ss}+K h=0\qquad (s>0).
@@ -478,7 +482,7 @@ $X(s)=\partial_t\Gamma(s,0)\in T_{\gamma(s)}\Sigma$
 \[
      r_u\parallel e_1,\qquad r_v\parallel e_2 .
 \]
-回到第三回定理 \ref{thm:orth-coord} 的证明：对曲面上任意两个光滑且线性无关的方向场（此处为正交单位场 $e_1,e_2$），只需适当缩小邻域，即可借积分因子造出局部坐标 $(u,v)$ 满足 $r_u\parallel e_1,r_v\parallel e_2$（允许两族坐标切向量各自乘以非零光滑函数）。于是 $u$-坐标线沿给定测地线族行走，$v$-坐标线处处与之正交（第二族本身不必是测地线）。
+回到第三回 §3.4 正交坐标存在性（定理 \ref{thm:orth-coord}）的证明：对曲面上任意两个光滑且线性无关的方向场（此处为正交单位场 $e_1,e_2$），只需适当缩小邻域，即可借积分因子造出局部坐标 $(u,v)$ 满足 $r_u\parallel e_1,r_v\parallel e_2$（允许两族坐标切向量各自乘以非零光滑函数）。于是 $u$-坐标线沿给定测地线族行走，$v$-坐标线处处与之正交（第二族本身不必是测地线）。
 
 上述两族方向只有正交条件，沿各条曲线怎样选取参数还有自由。下一节倒过来构造坐标网。先固定一条基准测地线 $\eta(u)$，再从它的各点沿面内单位法向发出测地线。此时改用 $u$ 表示基线弧长，用 $v$ 表示法测地线上的有向弧长。这种取法称为 \textbf{Fermi 坐标}，又称沿线的测地平行坐标或高斯法坐标。我们还要验证这样选出的两族坐标线在离开基线后仍处处正交。
 
@@ -564,18 +568,20 @@ $X(s)=\partial_t\Gamma(s,0)\in T_{\gamma(s)}\Sigma$
 \end{proposition}
 \end{courseboard}
 
-这里需要区分 $d_\Sigma(q,\eta(u))$ 和 $\min_{z\in J}d_\Sigma(q,z)$。前者只比较到指定端点的路线，后者还允许在整段基线上选择端点。我们先让端点自由移动，用第一变分证明最短段必垂直于基线，再由坐标的单射性辨认垂足。这样推理时尚未用到两族坐标线正交。
+这里需要区分 $d_\Sigma(q,\eta(u))$ 和 $\min_{z\in J}d_\Sigma(q,z)$。前者只比较到指定端点的路线，后者还允许在整段基线上选择端点。
 
 \begin{proof}
+\textbf{思路：}先让基线上各点共用一个法球半径，才能在移动起点时得到光滑变化的最短段。再排除端点处取到最小值的可能，用 §9.1 的第一变分公式确定最短段的方向，最后由坐标的单射性认出垂足。这样就能从距离的性质推出两族坐标线正交。
+
 \textbf{第一步：选取对附近各点通用的法球半径。} 这次要让起点 $z$ 在基线上移动。若只对每个 $z$ 分别选法邻域，还不能保证移到邻近起点后，原终点仍在相应的法邻域里。因此把起点也作为变量并保留在输出中。考虑切丛中 $(p,0)$ 附近的光滑映射 $\Psi(z,w)=(z,\exp_z w)$。在局部坐标下，沿零截面有 $\Psi(z,0)=(z,z)$，沿纤维有 $(d\exp_p)_0=\Id$，故
 \[
  d\Psi_{(p,0)}(\xi,\zeta)=(\xi,\xi+\zeta).
 \]
-这个线性映射可逆。由逆函数定理，$\Psi$ 在 $(p,0)$ 的某邻域内是到其像的微分同胚。用局部标准正交标架表示 $w$，便能在该邻域内取一个乘积区域 $z\in W,\ |w|<\delta_0$，其中 $p\in W$。于是对每个 $z\in W$，$\exp_z$ 都把半径 $\delta_0$ 的开球微分同胚地映到法邻域 $U_{\delta_0}(z)$。由上一节的距离结论，从 $z$ 到 $y\in U_{\delta_0}(z)$ 的唯一最短测地段就是径向弧，长度为 $|\exp_z^{-1}(y)|$。
+这个线性映射可逆。由逆函数定理，$\Psi$ 在 $(p,0)$ 的某邻域内是到其像的微分同胚。用局部标准正交标架表示 $w$，便能在该邻域内取一个乘积区域 $z\in W,\ |w|<\delta_0$，其中 $p\in W$。于是对每个 $z\in W$，$\exp_z$ 都把半径 $\delta_0$ 的开球微分同胚地映到法邻域 $U_{\delta_0}(z)$。由 §9.3 的径向最短性，从 $z$ 到 $y\in U_{\delta_0}(z)$ 的唯一最短测地段就是径向弧，长度为 $|\exp_z^{-1}(y)|$。
 
 再缩小 $W$，使 $W\times W$ 落在上述指数映射族限制于 $|w|<\delta_0$ 的像内。这是可行的，因为该像含 $(p,p)$ 的开邻域。于是 $W$ 中的任意两点 $z,y$ 都满足 $y\in U_{\delta_0}(z)$。
 
-现在缩小 $\varepsilon_1\in(0,\delta_0/2)$，使 Fermi 映射 $r$ 在闭矩形 $[-\varepsilon_1,\varepsilon_1]^2$ 上（及略大的开矩形上）是微分同胚，且整个矩形的像包含于 $W$。记基准闭弧 $J=\eta([-\varepsilon_1,\varepsilon_1])$。因为 $\eta$ 是从 $p$ 出发的单位速径向测地线，由上一节结论立知对一切 $a\in[-\varepsilon_1,\varepsilon_1]$ 均有精确距离 $d_\Sigma(p,\eta(a))=|a|$。最近点有可能落在闭弧的端点，那时就只能作单侧变分。为排除这一点，下面要把最近点到 $p$ 的距离估到 $\varepsilon_1$ 以下。再取更小的邻域参数 $\varepsilon_2:=\varepsilon_1/5$，考察小矩形 $Q_0=(-\varepsilon_2,\varepsilon_2)^2$ 内的点 $q=r(u,v)$。
+现在缩小 $\varepsilon_1\in(0,\delta_0/2)$，使 Fermi 映射 $r$ 在闭矩形 $[-\varepsilon_1,\varepsilon_1]^2$ 上（及略大的开矩形上）是微分同胚，且整个矩形的像包含于 $W$。记基准闭弧 $J=\eta([-\varepsilon_1,\varepsilon_1])$。因为 $\eta$ 是从 $p$ 出发的单位速径向测地线，由 §9.3 的径向最短性知对一切 $a\in[-\varepsilon_1,\varepsilon_1]$ 均有精确距离 $d_\Sigma(p,\eta(a))=|a|$。最近点有可能落在闭弧的端点，那时就只能作单侧变分。为排除这一点，下面要把最近点到 $p$ 的距离估到 $\varepsilon_1$ 以下。再取更小的邻域参数 $\varepsilon_2:=\varepsilon_1/5$，考察小矩形 $Q_0=(-\varepsilon_2,\varepsilon_2)^2$ 内的点 $q=r(u,v)$。
 
 \textbf{第二步：确定最近点。} 因为基线与法测地线都是单位速的，三角不等式给出
 \[
@@ -660,7 +666,7 @@ $X(s)=\partial_t\Gamma(s,0)\in T_{\gamma(s)}\Sigma$
 \end{courserecap}
 
 \newpage
-\textbf{从固定端点到自由端点。} 设起点允许沿一条曲线 $\eta$ 滑动，终点固定。对于一条驻定弧，先取固定两端的变分，便知它是测地线。再让起点以速度 $\eta'(0)$ 滑动，积分项已经消失，第一变分公式就只剩边界项
+\textbf{从固定端点到自由端点。} 设起点允许沿一条曲线 $\eta$ 滑动，终点固定。把驻定弧按弧长参数化，先取固定两端的变分，便知它是测地线。再让起点以速度 $\eta'(0)$ 滑动，积分项已经消失，第一变分公式就只剩边界项
 \[
  0=L'(0)=-\langle\gamma'(0),\eta'(0)\rangle.
 \]
@@ -668,7 +674,11 @@ $X(s)=\partial_t\Gamma(s,0)\in T_{\gamma(s)}\Sigma$
 
 \ReviewSection{沿线 Fermi 坐标与点到基线的距离}
 \begin{courserecap}[沿线 Fermi 坐标与半测地度量]
-沿单位速测地线 $\eta(u)$ 取面内单位法向 $X(u)$，令 $r(u,v)=\exp_{\eta(u)}(vX(u))$。在基线上 $(r_u,r_v)$ 为标准正交基，故逆函数定理给出局部坐标。取基线的一段短闭弧 $J$，在其内点附近考察 $P=r(u,v)$。紧性保证最近点存在，缩小邻域就能排除两个端点。让起点沿 $J$ 滑动，第一变分公式说明最短段必与 $J$ 正交，再利用坐标的单射性确定垂足为 $\eta(u)$，于是 $d_\Sigma(P,J)=|v|$。
+沿单位速测地线 $\eta(u)$ 取面内单位法向 $X(u)$，令 $r(u,v)=\exp_{\eta(u)}(vX(u))$。在基线上 $(r_u,r_v)$ 为标准正交基，故逆函数定理给出局部坐标。要证明 $|v|$ 就是到基线的距离，还得允许最短段的起点在基线上移动。
+
+取 $p=\eta(0)$。映射 $(z,w)\mapsto(z,\exp_z w)$ 在 $(p,0)$ 处的微分是 $(\xi,\zeta)\mapsto(\xi,\xi+\zeta)$，可逆。由逆函数定理，附近各点可共用一个法球半径。再缩小邻域，使其中任意两点都落在彼此的法球内。由\ifreviewonly §9.2\else §9.3\fi 的径向最短性，两点间有唯一短测地段实现距离，且由上述光滑逆映射知它随端点光滑变化。
+
+在此邻域取短闭弧 $J=\eta([-\varepsilon,\varepsilon])$，考察充分靠近 $p$ 的 $P=r(u,v)\notin J$。紧性给出最近点 $z\in J$。因为 $d_\Sigma(p,z)\le2d_\Sigma(p,P)<\varepsilon$，而两端点到 $p$ 的距离均为 $\varepsilon$，故 $z$ 是内点。让 $z$ 沿 $J$ 滑动，§9.1 第一变分公式说明最短段在 $z$ 处垂直于 $J$。于是它也是短法测地段，由坐标单射性知 $z=\eta(u)$，$d_\Sigma(P,J)=|v|$。当 $P\in J$ 时两边都是零。
 
 在基线两侧，距离函数的 $1$-Lipschitz 性给出 $|\nabla_\Sigma v|\le1$。又因 $\langle\nabla_\Sigma v,r_v\rangle=1$ 且 $|r_v|=1$，必有 $\nabla_\Sigma v=r_v$。由连续性，此式在基线上也成立。因此 $\langle r_v,r_u\rangle=\partial_u v=0$，即 $\I=q^2du^2+dv^2$，其中 $q=|r_u|>0$。若只需证明正交，也可直接计算
 \[

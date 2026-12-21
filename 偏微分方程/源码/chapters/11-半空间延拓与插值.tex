@@ -3,7 +3,11 @@
 \ifreviewonly\else
 
 \begin{coursemotivation}
-上回把正半轴上的 $f(t)=e^{-t}$ 偶反射到负半轴。反射后函数在原点接上了，左导数却是 $1$，右导数是 $-1$。能否换个接法，让斜率也接上？
+要把半轴或半空间上的 Sobolev 函数延拓到全空间，最简单的做法是对 $f(t)=e^{-t}$（$t>0$）作偶反射（第十回 §10.3）。接成的 $F(t)=e^{-|t|}$ 在原点连续，一阶导数却从左边的 $1$ 跳到右边的 $-1$。右极限减去左极限，跳量是 $-2$。它正是二阶分布导数中点质量的系数：
+\[
+ F''=e^{-|t|}-2\delta_0 .
+\]
+所以 $F\in H^1(\R)$，却不属于 $H^2(\R)$。能否换个接法，让斜率甚至更高阶导数也接上？
 
 试在 $t<0$ 时写成 $c_1 f(-t)+c_2 f(-2t)$。要让函数值和一阶导数都接上，只需 $c_1+c_2=1$、$-c_1-2c_2=1$，解得 $c_1=3$、$c_2=-2$。把半轴换成半空间，沿着每一条垂直于边界的直线都这样接，能同时控制各个方向的导数吗？
 \end{coursemotivation}
@@ -68,7 +72,7 @@
 \]
 对 $|\alpha|\le m$ 平方求和，得到 $\|E_k f\|_{H^m(\R^n)}\le C_{n,k}\|f\|_{H^m(U)}$。这里用到全空间中频率范数与弱导数范数的等价性。由于每项只涉及原函数的同阶导数，\textbf{同一个} $E_k$ 对所有整数 $0\le m\le k$ 同时有界。这正是后面做插值所需的条件。
 
-当 $k\ge1$ 时，第十回的构造只用 $k$ 个尺度，匹配至 $k-1$ 阶，就足以消去计算第 $k$ 阶弱导数时的边界项。例如延拓到 $H^1$ 只需偶反射，而要让一阶经典导数也接上，就可改用 $3f(x',-x_n)-2f(x',-2x_n)$。满足范数估计的延拓有多种选择。
+当 $k\ge1$ 时，第十回 §10.3 的多尺度反射构造只用 $k$ 个尺度，匹配至 $k-1$ 阶，就足以消去计算第 $k$ 阶弱导数时的边界项。例如延拓到 $H^1$ 只需偶反射，而要让一阶经典导数也接上，就可改用 $3f(x',-x_n)-2f(x',-2x_n)$。满足范数估计的延拓有多种选择。
 
 \paragraph{第二步：从光滑函数传到一般函数。}
 若 $f_\ell\in C_c^\infty(\overline U)$ 在 $H^k(U)$ 中趋于 $f$，刚才的估计应用于 $f_\ell-f_i$，就表明 $(E_kf_\ell)$ 在 $H^k(\R^n)$ 中是 Cauchy 列。将其极限记作 $E_kf$。对两列逼近之差使用同一估计，便知极限与选择无关，且范数估计仍成立。限制到 $U$ 后有 $L^2$ 收敛，因而 $(E_kf)|_U=f$。对每个低阶 $m$ 也可以这样延拓。各阶构造在公共定义域上一致，因为它们有同一个 $L^2$ 极限。
@@ -204,7 +208,7 @@
 
 对非半整数阶 $t>0$，在有界光滑区域上把 $\widetilde H^t(\Omega)$ 的元素限制到域内可与 $H_0^t(\Omega)$ 等价认同。例如 $t=1$ 时，紧支测试函数零延拓前后的弱导数范数完全相同。对 $0<t<1/2$ 这一结论也成立。到了 $t=1/2$，两种闭包就可能不同。看一维区间 $\Omega=(0,1)$ 上的常函数 $1$。
 \begin{itemize}[topsep=0.2em,itemsep=0.1em]
-  \item 在域内范数下，常函数 $1$ 的半阶差商恒为零，$[1]_{1/2,(0,1)}=0$，要证明 $1\in H_0^{1/2}(0,1)$，仍须将它近似为紧支函数。取 $0<\varepsilon<1/4$，借助第十回的迹定理，把一维半阶范数交给二维一阶能量控制。若把同一个二维凸起压窄 $\varepsilon$ 倍，梯度平方的放大恰被面积缩小抵消，能量不会下降。要让它趋零，可将过渡摊在一段越来越长的对数半径区间上。具体地，在二维平面绕原点取径向截断 $w_\varepsilon(r)$：在 $r\le\varepsilon^2$ 上等于 $1$，在 $r\ge\varepsilon$ 上等于 $0$，中间取 $\log(\varepsilon/r)/\log(1/\varepsilon)$。由极坐标计算，$\|w_\varepsilon\|_2^2\le\pi\varepsilon^2$、$\|\nabla w_\varepsilon\|_2^2=2\pi/\log(1/\varepsilon)$。这里过渡区的导数为 $-1/(r\log(1/\varepsilon))$，梯度平方积分中的 $r\,dr$ 使它恰好只剩一个对数分母。两处接缝函数值连续，分部积分时边界项抵消，故分段算出的梯度就是弱梯度。第十回的迹估计给出 $v_\varepsilon(x):=w_\varepsilon(|x|)\to0$ 于 $H^{1/2}(\R)$。于是 $1-v_\varepsilon(x)-v_\varepsilon(1-x)$ 在两端邻域恒为零，且在域内半阶范数下趋于 $1$。逐个在支撑与端点的间距内磨光，即得所需的 $C_c^\infty((0,1))$ 逼近；
+  \item 在域内范数下，常函数 $1$ 的半阶差商恒为零，$[1]_{1/2,(0,1)}=0$，要证明 $1\in H_0^{1/2}(0,1)$，仍须将它近似为紧支函数。取 $0<\varepsilon<1/4$，借助第十回 §10.2 的迹定理，把一维半阶范数交给二维一阶能量控制。若把同一个二维凸起压窄 $\varepsilon$ 倍，梯度平方的放大恰被面积缩小抵消，能量不会下降。要让它趋零，可将过渡摊在一段越来越长的对数半径区间上。具体地，在二维平面绕原点取径向截断 $w_\varepsilon(r)$：在 $r\le\varepsilon^2$ 上等于 $1$，在 $r\ge\varepsilon$ 上等于 $0$，中间取 $\log(\varepsilon/r)/\log(1/\varepsilon)$。由极坐标计算，$\|w_\varepsilon\|_2^2\le\pi\varepsilon^2$、$\|\nabla w_\varepsilon\|_2^2=2\pi/\log(1/\varepsilon)$。这里过渡区的导数为 $-1/(r\log(1/\varepsilon))$，梯度平方积分中的 $r\,dr$ 使它恰好只剩一个对数分母。两处接缝函数值连续，分部积分时边界项抵消，故分段算出的梯度就是弱梯度。第十回的迹估计给出 $v_\varepsilon(x):=w_\varepsilon(|x|)\to0$ 于 $H^{1/2}(\R)$。于是 $1-v_\varepsilon(x)-v_\varepsilon(1-x)$ 在两端邻域恒为零，且在域内半阶范数下趋于 $1$。逐个在支撑与端点的间距内磨光，即得所需的 $C_c^\infty((0,1))$ 逼近；
   \item 若把常函数 $1$ 零延拓到全直线得指示函数 $\ind_{(0,1)}$，其全空间半阶差商积分却因跨过两端点而对数发散：
   \begin{align*}
     [\ind_{(0,1)}]_{1/2,\R}^2
@@ -370,7 +374,7 @@ $\int_{\{w\le N\}} w^z F(z)\overline g\,d\xi$。两边的模都不超过 $\|F\|_
 \end{example}
 
 \begin{supplement}[精选例题：傅里叶变换的 Hausdorff--Young 不等式]
-第四回给出 $\|\widehat f\|_\infty\le(2\pi)^{-n/2}\|f\|_1$，Plancherel 定理给出 $\|\widehat f\|_2=\|f\|_2$。与卷积例子相比，输入指数从 $1$ 增大到 $2$ 时，输出指数反而从无穷降到 $2$。试推出 $1\le p\le2$ 时的估计
+第四回 §4.1 给出 $\|\widehat f\|_\infty\le(2\pi)^{-n/2}\|f\|_1$，第八回 §8.1 的 Plancherel 定理给出 $\|\widehat f\|_2=\|f\|_2$。与卷积例子相比，输入指数从 $1$ 增大到 $2$ 时，输出指数反而从无穷降到 $2$。试推出 $1\le p\le2$ 时的估计
 \[
   \|\widehat f\|_{L^{p'}(\R^n)}
   \le (2\pi)^{n\left(\frac{1}{2}-\frac{1}{p}\right)}\|f\|_{L^p(\R^n)},
@@ -402,7 +406,7 @@ $\int_{\{w\le N\}} w^z F(z)\overline g\,d\xi$。两边的模都不超过 $\|F\|_
 \section{Slobodeckij 差商半范数与半空间跨界延拓}
 \label{sec:frac-diff}
 
-如果只给区域内部的函数值，怎样算出半阶范数？第九回检验临界反例时，在直线上把 $|f(x)-f(y)|^2$ 除以 $|x-y|^2$，再对 $x,y$ 积分。回到 §11.2 的第三种描述，在 $n$ 维空间里要把距离提升到多少次幂，才能在频域里恰好得到 $|\xi|^{2s}$？
+如果只给区域内部的函数值，怎样算出半阶范数？第九回 §9.4 检验临界反例时，在直线上把 $|f(x)-f(y)|^2$ 除以 $|x-y|^2$，再对 $x,y$ 积分。回到 §11.2 的第三种描述，在 $n$ 维空间里要把距离提升到多少次幂，才能在频域里恰好得到 $|\xi|^{2s}$？
 
 \Needspace{15\baselineskip}
 \begin{courseboard}
@@ -427,7 +431,7 @@ $\int_{\{w\le N\}} w^z F(z)\overline g\,d\xi$。两边的模都不超过 $\|F\|_
 \[
   [f]_{s,\R^n}^2=\int_{\R^n}\!\left(\int_{\R^n}|f(x+h)-f(x)|^2\,dx\right)\frac{dh}{|h|^{n+2s}}.
 \]
-对固定位移 $h$，先在 $\Schw(\R^n)$ 上验证平移的傅里叶变换公式 $\mathcal F\bigl(f(\cdot+h)\bigr)(\xi)=e^{ih\cdot\xi}\widehat f(\xi)$；因平移与傅里叶变换都是 $L^2(\R^n)$ 等距且 $\Schw(\R^n)$ 稠密，这一等式对全体 $f\in L^2(\R^n)$ 几乎处处成立。由 Plancherel 定理及 $|e^{ih\cdot\xi}-1|^2=4\sin^2(h\cdot\xi/2)$，对每个 $h\in\R^n$ 都有
+对固定位移 $h$，先在 $\Schw(\R^n)$ 上验证平移的傅里叶变换公式 $\mathcal F\bigl(f(\cdot+h)\bigr)(\xi)=e^{ih\cdot\xi}\widehat f(\xi)$；因平移与傅里叶变换都是 $L^2(\R^n)$ 等距且 $\Schw(\R^n)$ 稠密，这一等式对全体 $f\in L^2(\R^n)$ 几乎处处成立。由第八回 §8.1 的 Plancherel 定理及 $|e^{ih\cdot\xi}-1|^2=4\sin^2(h\cdot\xi/2)$，对每个 $h\in\R^n$ 都有
 \[
  \int_{\R^n}|f(x+h)-f(x)|^2\,dx
  =4\int_{\R^n}\sin^2\!\left(\frac{h\cdot\xi}{2}\right)|\widehat f(\xi)|^2\,d\xi .
@@ -486,7 +490,7 @@ $\int_{\{w\le N\}} w^z F(z)\overline g\,d\xi$。两边的模都不超过 $\|F\|_
 如果边界是一条弯曲的线或一张曲面，每个小片都能拉平，但两个小片可能重叠。怎样拼回去才能在重叠处仍得到原来的函数？
 
 \begin{furtherreading}
-L.\ C.\ Evans，\textit{Partial Differential Equations}（第 2 版，2010），§§5.3--5.4 讨论光滑逼近与延拓。E.\ M.\ Stein，\textit{Singular Integrals and Differentiability Properties of Functions}（1970），第 VI 章给出半空间与 Lipschitz 域上的通用延拓构造。关于插值，可对读刘保平《偏微分方程讲义》附录 A.1--A.2，特别是用频率权验证中间阶的推论 A.13 及限制回区域的例 A.15；若希望系统研读抽象插值空间理论及其在 Sobolev 空间中的应用，可进一步参考 L.\ Tartar，\textit{An Introduction to Sobolev Spaces and Interpolation Spaces}（Springer，2007）。
+L.\ C.\ Evans，\textit{Partial Differential Equations}（第 2 版，2010），§5.3.3 定理 3 与 §5.4 定理 1。可比较两次拉平边界后的做法，先向内取值做光滑逼近，再用反射构造一阶延拓。E.\ M.\ Stein，\textit{Singular Integrals and Differentiability Properties of Functions}（1970），第 VI 章给出半空间与 Lipschitz 域上的通用延拓构造。关于插值，可对读刘保平《偏微分方程讲义》附录 A.1--A.2，特别是用频率权验证中间阶的推论 A.13 及限制回区域的例 A.15；若希望系统研读抽象插值空间理论及其在 Sobolev 空间中的应用，可进一步参考 L.\ Tartar，\textit{An Introduction to Sobolev Spaces and Interpolation Spaces}（Springer，2007）。
 \end{furtherreading}
 
 \fi
@@ -503,11 +507,11 @@ L.\ C.\ Evans，\textit{Partial Differential Equations}（第 2 版，2010），
   \item \textbf{弱导数与复插值：} 整数阶采用各弱导数的 $L^2$ 范数，中间阶取 $[L^2(\Omega),H^k(\Omega)]_{s/k}$（整数 $k>s$）。同一延拓和限制在两端有界且先延拓再限制为恒等，插值后仍然如此；
   \item \textbf{差商刻画：} 对 $s=k+\sigma$（$0<\sigma<1$）在 $\|f\|_{H^k(\Omega)}^2$ 上加各 $k$ 阶导数的 $[v]_{\sigma,\Omega}^2=\iint_{\Omega\times\Omega}\frac{|v(x)-v(y)|^2}{|x-y|^{n+2\sigma}}\,dx\,dy$。令 $y=x+h$，由 Plancherel、Tonelli、伸缩与旋转得 $[v]_{\sigma,\R^n}^2=c_{n,\sigma}\int|\xi|^{2\sigma}|\widehat v|^2\,d\xi$。补上 $\|v\|_2^2$ 才得到与 $\|v\|_{H^\sigma}^2$ 等价的量。偶反射使跨界点对距离缩小，故 $[Ev]_{\sigma,\R^n}\le2[v]_{\sigma,U}$。高阶用 $E_k$，反射后的导数系数之和为一，跨界差仍化成域内差。
 \end{itemize}
-\textbf{零边界与负阶辨析：} $H_0^t(\Omega)$ 为 $C_c^\infty(\Omega)$ 按\emph{域内} $H^t(\Omega)$ 范数的闭包，常约定 $H^{-t}(\Omega)=(H_0^t(\Omega))^*$；限制商 $H^{-t}_{\mathrm{res}}(\Omega)$ 的对偶则是按\emph{全空间}范数闭包得到的 $\widetilde H^t(\Omega)$。在临界半阶 $t=1/2$，区间 $(0,1)$ 上的常函数 $1\in H_0^{1/2}(0,1)$ 但 $\ind_{(0,1)}\notin H^{1/2}(\R)$（边界权积分发散），两者不能混同。
+\textbf{零边界与负阶辨析：} 设 $t>0$。$H_0^t(\Omega)$ 为 $C_c^\infty(\Omega)$ 按\emph{域内} $H^t(\Omega)$ 范数的闭包，常约定 $H^{-t}(\Omega)=(H_0^t(\Omega))^*$；限制商 $H^{-t}_{\mathrm{res}}(\Omega)$ 的对偶则是按\emph{全空间}范数闭包得到的 $\widetilde H^t(\Omega)$。在临界半阶 $t=1/2$，区间 $(0,1)$ 上的常函数 $1\in H_0^{1/2}(0,1)$ 但 $\ind_{(0,1)}\notin H^{1/2}(\R)$（边界权积分发散），两者不能混同。
 
 \ReviewSection{Hadamard 三线引理与 Riesz--Thorin 复插值}
 \begin{itemize}[topsep=0.15em,itemsep=0.1em]
   \item 设 $F$ 在 $0<\Re z<1$ 内全纯，在闭带上连续有界。若 $|F(iy)|\le A$、$|F(1+iy)|\le B$（$A,B>0$），先乘 $A^{z-1}B^{-z}$ 让两边的上界都变成 $1$。再乘 $e^{\varepsilon(z^2-1)}$，让上下两条横边的函数值在高度趋于无穷时趋零。用最大模原理再令 $\varepsilon\downarrow0$，得 $|F(\theta+iy)|\le A^{1-\theta}B^\theta$。
-  \item Riesz--Thorin 定理将同一线性算子的端点界变为 $M_0^{1-\theta}M_1^\theta$，输入、输出指数的倒数分别线性插值。固定卷积核得到 Young 不等式 $\|f*g\|_r\le\|f\|_p\|g\|_q$（$1+1/r=1/p+1/q$）。对傅里叶变换在 $L^1\to L^\infty$ 与 $L^2\to L^2$ 间插值，得 $\|\widehat f\|_{p'}\le(2\pi)^{n(1/2-1/p)}\|f\|_p$（$1\le p\le2$）。
+  \item Riesz--Thorin 定理将同一线性算子的端点界变为 $M_0^{1-\theta}M_1^\theta$，输入、输出指数的倒数分别线性插值。固定卷积核得到 Young 不等式 $\|f*g\|_r\le\|f\|_p\|g\|_q$（$1+1/r=1/p+1/q$）。\textbf{补充。} 对傅里叶变换在 $L^1\to L^\infty$ 与 $L^2\to L^2$ 间插值，得 $\|\widehat f\|_{p'}\le(2\pi)^{n(1/2-1/p)}\|f\|_p$（$1\le p\le2$）。
 \end{itemize}
 }

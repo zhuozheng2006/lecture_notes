@@ -3,7 +3,7 @@
 \ifreviewonly\else
 
 \begin{coursemotivation}
-上回算积分时，我们把函数值达到某个高度的点放在一起。现在有一列函数 $f_1,f_2,\ldots$。固定高度 $1$，每个函数都给出一个集合 $A_n=\{x:f_n(x)\ge 1\}$。怎样描述这些集合随 $n$ 的变化？
+分析函数时，常按函数值分层，把达到某个高度的点收集成一个集合。面对一列函数 $f_1,f_2,\ldots$，固定高度 $1$，每个函数都给出一个集合 $A_n=\{x:f_n(x)\ge 1\}$。怎样描述这些集合随 $n$ 的变化？
 
 固定一个点 $x$，看看哪些项里有它。假如它在每个偶数项里都出现，在奇数项里都不出现，它会出现无穷多次。假如它从第十项起每次都出现，它也会出现无穷多次。可是第一种情形下，示性函数 $\ind_{A_n}(x)$ 在 $0$ 和 $1$ 之间来回变，第二种情形下却趋于 $1$。怎样用集合的交、并，把「出现无穷多次」和「从某一项起每次都出现」区分开来？
 \end{coursemotivation}
@@ -56,7 +56,7 @@
  \qquad
  \liminf_{n\to\infty}\ind_{A_n}(x)=\ind_{\liminf_{n\to\infty} A_n}(x).
 \]
-数列收敛恰好意味着上、下极限相等。只取 $0,1$ 的数列若还在两个值之间来回变化，上极限就是 $1$，下极限就是 $0$。所以集合列有极限，恰好意味着每个点的归属最终稳定。开始稳定的指标可以随点而变。若 $A_{2k-1}=A$、$A_{2k}=B$，则下极限为 $A\cap B$，上极限为 $A\cup B$，反复改变归属的点恰好组成对称差 $A\symd B=(A\setminus B)\cup(B\setminus A)$。第\ref{ch:05}回的集合列 Fatou 不等式与第\ref{ch:09}回的函数 Fatou 引理也可以用示性函数联系起来。
+数列收敛恰好意味着上、下极限相等。只取 $0,1$ 的数列若还在两个值之间来回变化，上极限就是 $1$，下极限就是 $0$。所以集合列有极限，恰好意味着每个点的归属最终稳定。开始稳定的指标可以随点而变。若 $A_{2k-1}=A$、$A_{2k}=B$，则下极限为 $A\cap B$，上极限为 $A\cup B$，反复改变归属的点恰好组成对称差 $A\symd B=(A\setminus B)\cup(B\setminus A)$。第\ref{ch:05}回 §5.1 的集合列 Fatou 不等式与第\ref{ch:09}回 §9.5 的函数 Fatou 引理也可以用示性函数联系起来。
 
 \begin{example}[单调集合列]
 若集合列单调递增，即 $A_1\subseteq A_2\subseteq\cdots$（常记为 $A_n\uparrow$），则任一点只要落入某一个 $A_k$，以后便永远留在其中，故 $\liminf_n A_n=\limsup_n A_n=\bigcup_{n=1}^{\infty}A_n$，记作 $A_n\uparrow \bigcup_{n=1}^{\infty}A_n$。若集合列单调递减，即 $A_1\supseteq A_2\supseteq\cdots$（记为 $A_n\downarrow$），则一点一旦在某步离开便永不回来，只有始终属于每一项的点才能留下，故 $\lim_n A_n=\bigcap_{n=1}^{\infty}A_n$，记作 $A_n\downarrow \bigcap_{n=1}^{\infty}A_n$。
@@ -109,6 +109,8 @@
 \end{proposition}
 
 \begin{proof}
+\textbf{思路：}判定一个点是否属于原像，只要检查它的函数值。判定一个点是否属于像，却要找出原像点。对于交集，关键在于能否对所有集合用同一个原像点。
+
 先看原像。$x$ 属于并集的原像，表示 $f(x)$ 至少属于一个 $B_\alpha$，也就是 $x$ 至少属于一个 $f^{-1}(B_\alpha)$。把「至少一个」改为「每一个」，就得到交集的公式。再看补集，$f(x)$ 不在 $B$ 中恰好表示 $x$ 不在 $f^{-1}(B)$ 中。最后把 $B\setminus C$ 写成 $B\cap(Y\setminus C)$，用刚证出的两条公式即可。
 
 对像而言，$y\in f(\bigcup_\alpha A_\alpha)$ 意味着至少有一个 $A_\alpha$ 含有 $y$ 的原像点，故像保持并。若 $y\in f(\bigcap_\alpha A_\alpha)$，则有同一个原像点属于所有 $A_\alpha$，所以 $y\in\bigcap_\alpha f(A_\alpha)$。反过来，后一个条件只要求每个 $A_\alpha$ 各含一个原像点。当 $f$ 单射时这些原像点必相同，故反向包含也成立。若 $f$ 不是单射，取 $x_1\ne x_2$ 满足 $f(x_1)=f(x_2)$，则两个单点集的交为空，像却有交点。最后，单射时 $x\in A$ 满足 $f(x)\notin f(B)$ 当且仅当 $x\notin B$，这就给出了差集公式。
@@ -129,7 +131,9 @@
 \end{courseboard}
 
 \begin{proof}
-直接解等式 $A=F(A)$ 有困难时，可先保留一半条件 $A\subseteq F(A)$。如果能找到满足这一条件的最大集合 $T$，只要再证 $F(T)$ 也满足条件，就能反过来得到 $F(T)\subseteq T$。为此令
+\textbf{思路：}直接解等式 $A=F(A)$ 有困难时，可先保留一半条件 $A\subseteq F(A)$。如果能找到满足这一条件的最大集合 $T$，只要再证 $F(T)$ 也满足条件，就能反过来得到 $F(T)\subseteq T$。
+
+为此令
 \[
  \mathcal{S}:=\{A\subseteq X:A\subseteq F(A)\},\qquad
  T:=\bigcup_{A\in\mathcal{S}}A.
@@ -186,7 +190,9 @@
 \end{coursemotivation}
 
 \begin{proof}[证法一（Tarski 不动点法）]
-我们想把 $X$ 拆成互不相交的两块 $T$ 与 $X\setminus T$，在 $T$ 上直接用 $f$，在 $X\setminus T$ 上反过来用 $g^{-1}$。这里 $g^{-1}$ 指从 $g(Y)$ 到 $Y$ 的逆映射。因此 $X$ 中不在 $g(Y)$ 里的点必须先归入 $T$。要让拼接而成的映射
+\textbf{思路：}我们想把 $X$ 拆成互不相交的两块 $T$ 与 $X\setminus T$，在 $T$ 上直接用 $f$，在 $X\setminus T$ 上反过来用 $g^{-1}$。两块的像要恰好互补，把这个要求写成关于 $T$ 的方程，就可以用本回 §2.2 的不动点定理。
+
+这里 $g^{-1}$ 指从 $g(Y)$ 到 $Y$ 的逆映射。因此 $X$ 中不在 $g(Y)$ 里的点必须先归入 $T$。要让拼接而成的映射
 \[
  \widetilde{f}(x)=
  \begin{cases}
@@ -206,7 +212,7 @@
 \]
 验证 $h$ 保序：若 $A\subseteq B\subseteq X$，则 $f(A)\subseteq f(B)$；在 $Y$ 中取补使包含反转，$Y\setminus f(A)\supseteq Y\setminus f(B)$；取 $g$ 的像保持包含方向，$g(Y\setminus f(A))\supseteq g(Y\setminus f(B))$；最后在 $X$ 中再取一次补，包含方向再次反转回来，故 $h(A)\subseteq h(B)$。
 
-由定理~\ref{thm:tarski}，存在不动点 $T\subseteq X$ 满足 $h(T)=T$，即 $X\setminus T=g(Y\setminus f(T))$。特别地，$X\setminus T\subseteq g(Y)$，故 $g^{-1}$ 在 $X\setminus T$ 上处处良定义。此时两块限制映射均为双射：
+由本回 §2.2 定理~\ref{thm:tarski}，存在不动点 $T\subseteq X$ 满足 $h(T)=T$，即 $X\setminus T=g(Y\setminus f(T))$。特别地，$X\setminus T\subseteq g(Y)$，故 $g^{-1}$ 在 $X\setminus T$ 上处处良定义。此时两块限制映射均为双射：
 \[
 \begin{array}{ccc}
  T & \xrightarrow[\text{双射}]{\;f|_T\;} & f(T) \\[1.1em]
@@ -290,7 +296,9 @@ $A_0$ 与 $A_1$ 的全部差别，仅仅是多出最外层环带 $D_0$。因为 
 \end{proof}
 
 \begin{proof}[定理~\ref{thm:cb} 的证法二]
-怎样得到引理所需的三个集合？从 $X$ 出发，它和 $Y$ 未必有包含关系。先用 $g$ 把 $Y$ 换成 $X$ 的子集 $g(Y)$。再把 $X$ 经 $f$ 送到 $Y$，接着经 $g$ 送回 $X$，得到 $g(Y)$ 内的一份与 $X$ 等势的集合。这样就有
+\textbf{思路：}怎样得到引理所需的三个集合？从 $X$ 出发，它和 $Y$ 未必有包含关系。先用 $g$ 把 $Y$ 换成 $X$ 的子集 $g(Y)$。再把 $X$ 经 $f$ 送到 $Y$，接着经 $g$ 送回 $X$，得到 $g(Y)$ 内的一份与 $X$ 等势的集合。
+
+这样就有
 \[
  \underbrace{g(f(X))}_{A_2} \;\subseteq\; \underbrace{g(Y)}_{A_1} \;\subseteq\; \underbrace{X}_{A_0}.
 \]
@@ -514,7 +522,7 @@ Russell 悖论涉及不加限制地收集所有满足 $x\notin x$ 的集合。�
 \[
  J_x:=\bigl(f(x-),\,f(x+)\bigr).
 \]
-验证它们两两不相交：若 $x,y\in S$ 且 $x<y$，任取中间点 $t\in(x,y)$，由单调性有 $f(x+)\le f(t)\le f(y-)$，故前一区间的右端点不超过后一区间的左端点，即使两端恰好相等，两个开区间也没有公共点。由引理~\ref{lem:disjoint-intervals}，$S$ 至多可数。
+验证它们两两不相交：若 $x,y\in S$ 且 $x<y$，任取中间点 $t\in(x,y)$，由单调性有 $f(x+)\le f(t)\le f(y-)$，故前一区间的右端点不超过后一区间的左端点，即使两端恰好相等，两个开区间也没有公共点。由本回 §2.5 引理~\ref{lem:disjoint-intervals}，$S$ 至多可数。
 \end{proof}
 
 \subsection{凸函数的不可导点至多可数}
@@ -524,7 +532,9 @@ Russell 悖论涉及不加限制地收集所有满足 $x\notin x$ 的集合。�
 \end{theorem}
 
 \begin{proof}
-要给每个不可导点配一个开区间，可以试着把左、右导数作为端点。为此要先证明两侧导数都存在，再证明它们按点的位置从小到大排列。对 $x<y$，记连接 $(x,f(x))$ 与 $(y,f(y))$ 的割线斜率为
+\textbf{思路：}要给每个不可导点配一个开区间，可以试着把左、右导数作为端点。为此要先证明两侧导数都存在，再证明它们按点的位置从小到大排列。
+
+对 $x<y$，记连接 $(x,f(x))$ 与 $(y,f(y))$ 的割线斜率为
 \[
  q(x,y):=\frac{f(y)-f(x)}{y-x}.
 \]
@@ -572,12 +582,12 @@ Russell 悖论涉及不加限制地收集所有满足 $x\notin x$ 的集合。�
 \[
  f'_-(x)\le f'_+(x)\le q(x,y)\le f'_-(y)\le f'_+(y)\qquad(x<y).
 \]
-在每个不可导点 $x$ 处，必然 $f'_-(x)<f'_+(x)$，于是可在斜率轴上配以非空开区间 $J_x:=(f'_-(x),f'_+(x))$。注意检查不同不可导点 $x<y$ 的区间不交时，真正要用的是链条中间那一环——前一区间的右端点 $f'_+(x)$ 不超过后一区间的左端点 $f'_-(y)$，从而 $J_x\cap J_y=\varnothing$。再由引理~\ref{lem:disjoint-intervals}，不可导点集至多可数。
+在每个不可导点 $x$ 处，必然 $f'_-(x)<f'_+(x)$，于是可在斜率轴上配以非空开区间 $J_x:=(f'_-(x),f'_+(x))$。注意检查不同不可导点 $x<y$ 的区间不交时，真正要用的是链条中间那一环——前一区间的右端点 $f'_+(x)$ 不超过后一区间的左端点 $f'_-(y)$，从而 $J_x\cap J_y=\varnothing$。再由本回 §2.5 引理~\ref{lem:disjoint-intervals}，不可导点集至多可数。
 \end{proof}
 
 \section{不可数集的原型：\texorpdfstring{$\R$ 与 $\mathcal{P}(\N)$}{R 与 P(N)} 等势}
 
-上面的对角线法证明了 $\mathcal P(\N)$ 不可数。要把这个结论传给 $\R$，我们来证明 $\mathcal P(\N)\sim\R$。为让下标与小数位次一致，先用 $j\mapsto j+1$ 把从 $0$ 开始的 $\N$ 换成从 $1$ 开始的 $\Z_+$，相应的幂集也等势。若直接用小数展开建立双射，同一个数可能有两种展开。借助 Cantor--Bernstein 定理，我们可以分别选择两种编码，只需各自保证单射。
+本回 §2.4 的 Cantor 对角线法证明了 $\mathcal P(\N)$ 不可数。要把这个结论传给 $\R$，我们来证明 $\mathcal P(\N)\sim\R$。为让下标与小数位次一致，先用 $j\mapsto j+1$ 把从 $0$ 开始的 $\N$ 换成从 $1$ 开始的 $\Z_+$，相应的幂集也等势。若直接用小数展开建立双射，同一个数可能有两种展开。借助 Cantor--Bernstein 定理，我们可以分别选择两种编码，只需各自保证单射。
 
 \paragraph{第一步：从 $\mathcal{P}(\Z_+)$ 到 $\R$ 的单射（三进制编码）。}
 将每个子集 $A\subseteq\Z_+$ 映为 $[0,1]$ 中的三进制级数（只使用数字 $0$ 与 $2$）：
@@ -607,7 +617,7 @@ Russell 悖论涉及不加限制地收集所有满足 $x\notin x$ 的集合。�
 \]
 若 $x<y$，显然 $G(x)\subseteq G(y)$；再由有理数稠密性取 $q\in(x,y)\cap\Q$，其编号 $j=\varphi^{-1}(q)$ 属于 $G(y)$ 而不属于 $G(x)$，故 $G(x)\subsetneq G(y)$，$G$ 是单射。
 
-合起两步，由 Cantor--Bernstein 定理即得 $\mathcal{P}(\Z_+)\sim\R$，结合 $\mathcal{P}(\N)\sim\mathcal{P}(\Z_+)$ 得到 $\mathcal{P}(\N)\sim\R$。再由 Cantor 定理（命题~\ref{prop:cantor-powerset}）得 $|\N|<|\mathcal{P}(\N)|$，故 $\R$ 不可数，且 $|\R|=2^{\aleph_0}$。
+合起两步，由 Cantor--Bernstein 定理即得 $\mathcal{P}(\Z_+)\sim\R$，结合 $\mathcal{P}(\N)\sim\mathcal{P}(\Z_+)$ 得到 $\mathcal{P}(\N)\sim\R$。再由 Cantor 定理（本回 §2.4 命题~\ref{prop:cantor-powerset}）得 $|\N|<|\mathcal{P}(\N)|$，故 $\R$ 不可数，且 $|\R|=2^{\aleph_0}$。
 
 \begin{supplement}[无穷序列的基数]
 正整数的每个子集都可以用一列 $0,1$ 表示，所以 $0,1$ 序列和实数一样多。若每一项都可以取任意自然数，序列会更多吗？一方面，所有 $0,1$ 序列都包括在内。另一方面，记录每一项的编号和取值，就把序列 $(a_j)$ 唯一地表示成集合 $\{(j,a_j):j\in\Z_+\}$。这个集合是可数集 $\Z_+\times\N$ 的子集。因此

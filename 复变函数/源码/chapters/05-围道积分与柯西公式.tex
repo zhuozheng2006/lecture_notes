@@ -3,13 +3,13 @@
 \ifreviewonly\else
 
 \begin{coursemotivation}
-上回沿单位圆绕了一圈，对数的值增加了 $2\pi i$。把圆周写成 $z(t)=e^{it}$，就有 $z'(t)=iz(t)$。从 $t=0$ 走到 $2\pi$，直接算得
+沿同一条闭曲线积分，为什么有的积分只要看起点和终点，有的还得看曲线绕过了哪些点？以单位圆周 $z(t)=e^{it}$（$0\le t\le 2\pi$）为例，有 $z'(t)=iz(t)$，从 $t=0$ 走到 $2\pi$，直接算得
 \[
  \int_0^{2\pi} z'(t)\,dt=z(2\pi)-z(0)=0,\qquad
  \int_0^{2\pi}\frac{z'(t)}{z(t)}\,dt=\int_0^{2\pi} i\,dt=2\pi i .
 \]
 
-同一条路，起点和终点也相同。为什么把每一步的增量除以当时的 $z$，加起来就不再是零了？先把沿曲线累加这件事说清楚。
+同一条路，起点和终点也相同。为什么 $\int z'(t)\,dt=0$，而把每一步增量除以 $z(t)$ 后绕一圈却得到非零的 $2\pi i$（这正是第四回 §4.5 中对数绕原点一周增加 $2\pi i$ 的根源）？本回从可求长曲线与围道积分的定义出发，建立复分析最核心的积分工具——柯西积分定理与柯西积分公式，揭示闭曲线积分何时为零、又如何由边界值反推区域内部的函数值。
 \end{coursemotivation}
 
 \section{有界变差与可求长曲线}
@@ -227,7 +227,7 @@ $\int_{\gamma\circ\phi} f\,dz=\int_\gamma f\,dz$。这是因为 $\phi$ 将分点
 回看单位圆上的计算。对每个整数 $m\ne-1$，$z^{m+1}/(m+1)$ 都是 $z^m$ 在去心平面上的原函数，$m\ge0$ 时还可取整个平面为定义域。反过来，$\int_{|z|=1}dz/z=2\pi i\ne0$ 说明 $1/z$ 在 $\C\setminus\{0\}$ 上没有单值原函数，因而该域上也不存在满足 $e^{L(z)}=z$ 的全纯对数 $L$。
 
 \begin{supplement}[闭路积分为零时，怎样找回原函数]
-设 $f$ 在区域 $G$ 上连续，每条闭折线上的积分都为零。固定 $a\in G$，想把从 $a$ 到 $z$ 的积分记成 $F(z)$，先要保证两件事。由第\ref{ch:02}回的折线连通性，域内总有一条折线从 $a$ 通到 $z$。若沿第一条去、沿第二条返回，就得到闭折线，因而两条路上的积分相同。这样定义的 $F(z)$ 才只依赖终点。
+设 $f$ 在区域 $G$ 上连续，每条闭折线上的积分都为零。固定 $a\in G$，想把从 $a$ 到 $z$ 的积分记成 $F(z)$，先要保证两件事。由第\ref{ch:02}回 §2.2 的折线连通性，域内总有一条折线从 $a$ 通到 $z$。若沿第一条去、沿第二条返回，就得到闭折线，因而两条路上的积分相同。这样定义的 $F(z)$ 才只依赖终点。
 
 要算 $F'(z)$，先在 $G$ 内取以 $z$ 为心的小圆盘。只要 $z+h$ 在盘内，就可沿原路走到 $z$，再接一小段直线走到 $z+h$。于是对 $h\ne0$ 有
 \[
@@ -245,7 +245,7 @@ $\int_{\gamma\circ\phi} f\,dz=\int_\gamma f\,dz$。这是因为 $\phi$ 将分点
 \[
   \int_{\partial\Omega}P\,dx+Q\,dy=\iint_\Omega(Q_x-P_y)\,dx\,dy.
 \]
-对在 $\overline\Omega$ 开邻域内 $C^1$ 的复函数 $f=u+iv$，将复积分拆为实部与虚部并两次应用 Green 公式：
+对在 $\overline\Omega$ 开邻域内 $C^1$ 的复函数 $f=u+iv$，将复积分拆为实部与虚部并两次应用多元微积分的 Green 公式：
 \[
 \begin{aligned}
   \int_{\partial\Omega}f(z)\,dz
@@ -327,7 +327,7 @@ $\int_{\gamma\circ\phi} f\,dz=\int_\gamma f\,dz$。这是因为 $\phi$ 将分点
 \]
 令 $\varepsilon\downarrow 0$ 即证 $\int_{\partial T_0}f\,dz=0$。
 
-\textbf{（2）用微分形式记住 Green 公式的符号。} 熟悉多元微积分或微分几何的读者，可以用楔积 $\wedge$ 记住有向面积元的符号。同元自乘为零（$dx\wedge dx=dy\wedge dy=0$）、换序变号（$dy\wedge dx=-dx\wedge dy$）。结合第\ref{ch:04}回分解 $df=(\partial_z f)\,dz+(\partial_{\bar z}f)\,d\bar z$，展开即得 $dz\wedge dz=0$ 与 $d\bar z\wedge dz=(dx-idy)\wedge(dx+idy)=2i\,dx\wedge dy$，于是 Green 公式浓缩为
+\textbf{（2）用微分形式记住 Green 公式的符号。} 熟悉多元微积分或微分几何的读者，可以用楔积 $\wedge$ 记住有向面积元的符号。同元自乘为零（$dx\wedge dx=dy\wedge dy=0$）、换序变号（$dy\wedge dx=-dx\wedge dy$）。结合第\ref{ch:04}回 §3.2 分解 $df=(\partial_z f)\,dz+(\partial_{\bar z}f)\,d\bar z$，展开即得 $dz\wedge dz=0$ 与 $d\bar z\wedge dz=(dx-idy)\wedge(dx+idy)=2i\,dx\wedge dy$，于是 Green 公式浓缩为
 \[
   \int_{\partial D}f\,dz=\iint_D df\wedge dz=2i\iint_D\partial_{\bar z}f\,dx\,dy.
 \]
@@ -384,7 +384,7 @@ $\max_K|F_h-f|\le\omega(\sqrt2 h)\to0$。平均的好处是动正方形就能求
  |2i\,\partial_{\bar z}F_h(z)|
  \le \frac{8h}{4h^2}\,\omega(\sqrt2 h)=\frac{2}{h}\,\omega(\sqrt2 h).
 \]
-设边界共 $b$ 个分支，总长为 $L$。沿各分支每走弧长 $h$ 切一段，末段可较短，合计至多 $L/h+b$ 段。距边界不超过 $\sqrt2 h$ 的点到某段起点的距离至多为 $(\sqrt2+1)h<3h$，故边界带的面积不超过 $9\pi h^2(L/h+b)$。若只看逐点估计，因子 $1/h$ 可能趋于无穷。现在只需在这个面积至多为 $9\pi h(L+bh)$ 的窄带上积分，恰能消掉 $1/h$。由 Green 公式，
+设边界共 $b$ 个分支，总长为 $L$。沿各分支每走弧长 $h$ 切一段，末段可较短，合计至多 $L/h+b$ 段。距边界不超过 $\sqrt2 h$ 的点到某段起点的距离至多为 $(\sqrt2+1)h<3h$，故边界带的面积不超过 $9\pi h^2(L/h+b)$。若只看逐点估计，因子 $1/h$ 可能趋于无穷。现在只需在这个面积至多为 $9\pi h(L+bh)$ 的窄带上积分，恰能消掉 $1/h$。由多元微积分的 Green 公式，
 \[
  \left|\int_{\partial\Omega} F_h(z)\,dz\right|
  \le 18\pi(L+bh)\,\omega(\sqrt2 h)\longrightarrow0.
@@ -413,7 +413,7 @@ $\max_K|F_h-f|\le\omega(\sqrt2 h)\to0$。平均的好处是动正方形就能求
 \begin{proof}
 \textbf{思路：}挖去以 $z$ 为中心的小闭盘。对 $f(w)/(w-z)$ 用柯西积分定理，把原边界 $\partial\Omega$ 各分支的正向积分之和化为逆时针小圆积分。将 $f(w)$ 在 $z$ 处作一阶展开，常数项给出 $2\pi i f(z)$，一次项的贡献为零，余项的贡献由 $ML$ 估计趋于零。
 
-固定内点 $z\in\Omega$，取 $\varepsilon>0$ 充分小使闭圆盘 $\overline B(z,\varepsilon)\subseteq\Omega$。挖去该闭圆盘后得到 $\Omega_\varepsilon=\Omega\setminus\overline B(z,\varepsilon)$。它仍连通。事实上，给定其中两点，先在 $\Omega$ 内用折线连接它们。取半径略大于 $\varepsilon$ 的同心圆，仍在 $\Omega$ 内且两点都在圆外。若折线穿过小盘，就把首次到达这个圆到最后一次离开之间的路段换成圆弧。于是两点仍能在 $\Omega_\varepsilon$ 中相连。在这个新区域上，函数 $w\mapsto\frac{f(w)}{w-z}$ 内部全纯、闭包连续，由柯西积分定理其全部正向边界积分为零。注意新挖小洞作为 $\Omega_\varepsilon$ 的内边界正向是顺时针，移到等号右边改为通常的逆时针方向正好变一次号，于是
+固定内点 $z\in\Omega$，取 $\varepsilon>0$ 充分小使闭圆盘 $\overline B(z,\varepsilon)\subseteq\Omega$。挖去该闭圆盘后得到 $\Omega_\varepsilon=\Omega\setminus\overline B(z,\varepsilon)$。它仍连通。事实上，给定其中两点，先在 $\Omega$ 内用折线连接它们。取半径略大于 $\varepsilon$ 的同心圆，仍在 $\Omega$ 内且两点都在圆外。若折线穿过小盘，就把首次到达这个圆到最后一次离开之间的路段换成圆弧。于是两点仍能在 $\Omega_\varepsilon$ 中相连。在这个新区域上，函数 $w\mapsto\frac{f(w)}{w-z}$ 内部全纯、闭包连续，由本回 §5.4 有界区域柯西积分定理，其全部正向边界积分为零。注意新挖小洞作为 $\Omega_\varepsilon$ 的内边界正向是顺时针，移到等号右边改为通常的逆时针方向正好变一次号，于是
 \[
   \int_{\partial\Omega}\frac{f(w)}{w-z}\,dw=\int_{|w-z|=\varepsilon}\frac{f(w)}{w-z}\,dw.
 \]
@@ -465,7 +465,7 @@ $\max_K|F_h-f|\le\omega(\sqrt2 h)\to0$。平均的好处是动正方形就能求
 \]
 系数 $c_j$ 与待求的内点 $z$ 无关。若 $K$ 是 $\Gamma$ 内部的紧集，核 $f(w)/(w-z)$ 在 $\Gamma\times K$ 上一致连续，故前面控制积分和误差的同一个连续模适用于所有 $z\in K$。网格趋零时，这些有理函数便在 $K$ 上一致逼近 $f$。
 
-CauchyNet 将这一思路用于多变量近似，隐藏层单元取各坐标移位倒数的乘积，输出层再作线性组合。若回到单变量情形，让函数在围道内部有极点，则即使 $z$ 不是极点，积分里也会出现其他项。第\ref{ch:11}回的留数定理将说明如何计算这些贡献。
+CauchyNet 将这一思路用于多变量近似，隐藏层单元取各坐标移位倒数的乘积，输出层再作线性组合。若回到单变量情形，让函数在围道内部有极点，则即使 $z$ 不是极点，积分里也会出现其他项。第\ref{ch:11}回 §10.3 的留数定理将说明如何计算这些贡献。
 \end{supplement}
 
 \begin{supplement}[一个边界值问题与两个实积分]

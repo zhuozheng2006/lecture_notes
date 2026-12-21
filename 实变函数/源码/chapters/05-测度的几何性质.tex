@@ -3,7 +3,7 @@
 \ifreviewonly\else
 
 \begin{coursemotivation}
-把 $[0,1]$ 向右平移一点，只要移动的距离小于 $1$，新旧两个区间就有重叠。换成上回那个长度为 $1/2$ 的胖 Cantor 集呢？它连一小段区间都不含，凭什么保证平移后还有公共点？
+把 $[0,1]$ 向右平移一点，只要移动的距离小于 $1$，新旧两个区间就有重叠。换成测度为 $1/2$ 的胖 Cantor 集呢？它虽有正测度，却连一小段区间都不含，凭什么保证微小平移后仍与自身有公共点？
 
 把这个紧集记作 $K$。把离 $K$ 不到 $\delta$ 的点放在一起，就得到 $K$ 的一个邻域。只要平移的距离小于 $\delta$，原来的集合和平移后的集合就都在这个邻域里。如果邻域的测度小于 $2m(K)$，两份集合就一定有重叠，因为两份互不相交时测度之和恰好是 $2m(K)$。现在只差一步。把邻域逐渐缩小，它的测度会不会趋于 $m(K)$？
 \end{coursemotivation}
@@ -57,7 +57,7 @@
 
 \subsection{一般集合列的上下极限不等式（集合版 Fatou）}
 
-一列集合时而扩大、时而缩小时，还能用刚才的定理吗？回到第\ref{ch:02}回，令 $I_k:=\bigcap_{j=k}^{\infty}E_j$，$U_k:=\bigcup_{j=k}^{\infty}E_j$。略去前几项时，尾交只会扩大，尾并只会缩小，所以 $I_k\uparrow\liminf E_k$，$U_k\downarrow\limsup E_k$。又有 $I_k\subseteq E_k\subseteq U_k$。这样就能用两列单调集合的测度，从两边估计 $m(E_k)$。
+一列集合时而扩大、时而缩小时，还能用刚才的定理吗？回到第\ref{ch:02}回 §2.1 对集合列上下极限的刻画，令 $I_k:=\bigcap_{j=k}^{\infty}E_j$，$U_k:=\bigcup_{j=k}^{\infty}E_j$。略去前几项时，尾交只会扩大，尾并只会缩小，所以 $I_k\uparrow\liminf E_k$，$U_k\downarrow\limsup E_k$。又有 $I_k\subseteq E_k\subseteq U_k$。这样就能用两列单调集合的测度，从两边估计 $m(E_k)$。
 
 \begin{proposition}[集合列上下极限的测度估计]\label{prop:set-fatou}
 设 $\{E_k\}_{k=1}^{\infty}$ 为可测集列，则恒有
@@ -72,6 +72,8 @@
 \end{proposition}
 
 \begin{proof}
+\textbf{思路：}尾交包含在尾部每一项中，尾并包含尾部每一项。这样就有两列单调的集合，可以用本节测度的连续性把集合的极限和测度的极限联系起来。
+
 对每个 $k$ 及一切 $j\ge k$，有 $I_k\subseteq E_j$，故 $m(I_k)\le\inf_{j\ge k}m(E_j)$。令 $k\to\infty$，左端由从下连续性趋于 $m(\liminf E_k)$，右端按定义趋于 $\liminf m(E_k)$，即得第一式。
 
 同样，对一切 $j\ge k$ 有 $E_j\subseteq U_k$，故 $\sup_{j\ge k}m(E_j)\le m(U_k)$。在尾并有限条件 $m(U_N)<\infty$ 下，令 $k\to\infty$，右端由从上连续性趋于 $m(\limsup E_k)$，左端趋于 $\limsup m(E_k)$，即得第二式。四项连起来就是
@@ -81,7 +83,7 @@
 当 $\liminf E_k=\limsup E_k=E$ 时，两端皆为 $m(E)$，夹逼即得 $\lim m(E_k)=m(E)$。
 \end{proof}
 
-注意第二式的条件是「\emph{尾并}测度有限」，单靠「每个 $E_k$ 自身测度有限」并不足够。取 $E_k=[k,k+1)\subset\R$：每项测度恒为 $1$，但每一点至多落入一个区间，故 $\limsup E_k=\varnothing$，此时 $1=\limsup m(E_k)>m(\limsup E_k)=0$。从积分视角看，$\ind_{\liminf E_k}=\liminf\ind_{E_k}$，第一式对应于第\ref{ch:09}回 Fatou 引理在示性函数上的特例。
+注意第二式的条件是「\emph{尾并}测度有限」，单靠「每个 $E_k$ 自身测度有限」并不足够。取 $E_k=[k,k+1)\subset\R$：每项测度恒为 $1$，但每一点至多落入一个区间，故 $\limsup E_k=\varnothing$，此时 $1=\limsup m(E_k)>m(\limsup E_k)=0$。从积分视角看，$\ind_{\liminf E_k}=\liminf\ind_{E_k}$，第一式对应于第\ref{ch:09}回 §9.5 Fatou 引理在示性函数上的特例。
 
 \subsection{紧集的开邻域收缩}
 
@@ -111,7 +113,7 @@
 \end{lemma}
 
 \begin{proof}
-先沿着半径 $1/j$ 考察这列开邻域，以便使用定理~\ref{thm:meas-cont}。紧集的两个性质在这里各有用处。
+\textbf{思路：}先沿着半径 $1/j$ 考察这列开邻域，以便使用本回 §5.1 定理~\ref{thm:meas-cont}。闭性决定交集恰好是 $K$，有界性保证第一项的测度有限。
 
 因为 $K$ 闭，每个 $x\notin K$ 都有一个与 $K$ 不交的开球 $B_r(x)$。一旦 $1/j<r$，就有 $x\notin K_{1/j}$。而 $K$ 中的点始终留在邻域里，所以 $K_{1/j}\downarrow K$。又因为 $K$ 有界，若 $K\subseteq B_R(0)$，就有 $K_1\subseteq B_{R+1}(0)$，从而 $m(K_1)<\infty$。现在可以用从上连续性得到 $m(K_{1/j})\downarrow m(K)$。
 
@@ -215,7 +217,7 @@
 
 当 $k=1$ 时任取 $z\in A$ 即可。以下设 $k\ge 2$。
 
-若 $A$ 无界或形状很复杂，我们不用平移整个 $A$。由紧内逼近（推论~\ref{cor:compact-inner}），可在 $A$ 中取一个紧集 $K$，使 $0<m(K)<\infty$。在 $K$ 中找到的点列自然也在 $A$ 中。现在要让 $k$ 个平移集有公共点，就得使邻域的测度小于 $\frac{k}{k-1}m(K)$。这个数严格大于 $m(K)$，而由引理~\ref{lem:compact-nbhd}，$m(K_\eta)$ 随 $\eta\downarrow0$ 趋于 $m(K)$。所以能取到 $\eta>0$ 使
+若 $A$ 无界或形状很复杂，我们不用平移整个 $A$。由紧内逼近（第\ref{ch:04}回 §4.5 推论~\ref{cor:compact-inner}），可在 $A$ 中取一个紧集 $K$，使 $0<m(K)<\infty$。在 $K$ 中找到的点列自然也在 $A$ 中。现在要让 $k$ 个平移集有公共点，就得使邻域的测度小于 $\frac{k}{k-1}m(K)$。这个数严格大于 $m(K)$，而由本回 §5.1 引理~\ref{lem:compact-nbhd}，$m(K_\eta)$ 随 $\eta\downarrow0$ 趋于 $m(K)$。所以能取到 $\eta>0$ 使
 \[
  (k-1)m(K_\eta)<k\,m(K).
 \]
@@ -223,7 +225,7 @@
 \[
  K+ja\subseteq K_\eta\qquad(j=1,2,\dots,k).
 \]
-由平移不变性，这 $k$ 个集合的测度之和为 $\sum_{j=1}^k m(K+ja)=k\,m(K)>(k-1)m(K_\eta)$。由计数引理~\ref{lem:counting}（取 $\Omega=K_\eta$）可得 $\bigcap_{j=1}^k(K+ja)\ne\varnothing$，再由 $K\subseteq A$ 得证。
+由平移不变性，这 $k$ 个集合的测度之和为 $\sum_{j=1}^k m(K+ja)=k\,m(K)>(k-1)m(K_\eta)$。由本回 §5.2 计数引理~\ref{lem:counting}（取 $\Omega=K_\eta$）可得 $\bigcap_{j=1}^k(K+ja)\ne\varnothing$，再由 $K\subseteq A$ 得证。
 \end{proof}
 
 \begin{center}
@@ -244,12 +246,12 @@
 \end{courseboard}
 
 \begin{proof}
-若 $a=x-y$ 且 $x,y\in A$，则 $x=y+a$ 同时属于 $A$ 和 $A+a$。反过来，公共点总能写成这样的 $x=y+a$，所以 $a\in A-A$。在定理~\ref{thm:steinhaus-ap} 中取 $k=2$，将非空的交集 $(A+a)\cap(A+2a)$ 平移 $-a$，就得到 $A\cap(A+a)\ne\varnothing$。因此 $B_\delta(0)\subseteq A-A$。这里的 $A-A$ 收集所有两点之差，与删去 $A$ 的全部元素所得的空集 $A\setminus A$ 含义不同。
+若 $a=x-y$ 且 $x,y\in A$，则 $x=y+a$ 同时属于 $A$ 和 $A+a$。反过来，公共点总能写成这样的 $x=y+a$，所以 $a\in A-A$。在本回 §5.2 定理~\ref{thm:steinhaus-ap} 中取 $k=2$，将非空的交集 $(A+a)\cap(A+2a)$ 平移 $-a$，就得到 $A\cap(A+a)\ne\varnothing$。因此 $B_\delta(0)\subseteq A-A$。这里的 $A-A$ 收集所有两点之差，与删去 $A$ 的全部元素所得的空集 $A\setminus A$ 含义不同。
 \end{proof}
 
 \Needspace{10\baselineskip}
 \begin{supplement}[固定足够小的公差时，起点集有正测度]
-设 $k\ge2$ 且 $m^*(\Omega)<\infty$。在引理~\ref{lem:counting} 的求和中保留公共交集这一块。交集外的点至多计 $k-1$ 次，交集内的点恰计 $k$ 次。因此
+设 $k\ge2$ 且 $m^*(\Omega)<\infty$。在本回 §5.2 引理~\ref{lem:counting} 的求和中保留公共交集这一块。交集外的点至多计 $k-1$ 次，交集内的点恰计 $k$ 次。因此
 \[
  m\!\left(\bigcap_{i=1}^{k}A_i\right)\ge\sum_{i=1}^{k}m(A_i)-(k-1)m^*(\Omega).
 \]
@@ -274,7 +276,9 @@
 \end{lemma}
 
 \begin{proof}
-先设 $0<m(A)<\infty$。要找占比超过 $1-\varepsilon$ 的一块，先让覆盖矩体的体积之和足够接近 $m(A)$。具体来说，要让 $m(A)$ 除以总体积仍大于 $1-\varepsilon$，所以取总体积的上限为 $m(A)/(1-\varepsilon)$。这个上限严格大于 $m(A)=m^*(A)$，由外测度定义可取一列正体积开矩体 $I_j$ 覆盖 $A$，使 $\sum_j m(I_j)$ 小于这个上限。即使矩体有重叠，由 $A=\bigcup_j(A\cap I_j)$ 与次可加性仍有
+\textbf{思路：}若覆盖的总体积只比 $m(A)$ 多一点，$A$ 在各矩体中所占比例的加权平均就很接近 $1$。至少有一块的占比会超过给定的门槛。
+
+先设 $0<m(A)<\infty$。要找占比超过 $1-\varepsilon$ 的一块，先让覆盖矩体的体积之和足够接近 $m(A)$。具体来说，要让 $m(A)$ 除以总体积仍大于 $1-\varepsilon$，所以取总体积的上限为 $m(A)/(1-\varepsilon)$。这个上限严格大于 $m(A)=m^*(A)$，由第\ref{ch:04}回 §4.2 的外测度定义可取一列正体积开矩体 $I_j$ 覆盖 $A$，使 $\sum_j m(I_j)$ 小于这个上限。即使矩体有重叠，由 $A=\bigcup_j(A\cap I_j)$ 与次可加性仍有
 \[
  1-\varepsilon<\frac{m(A)}{\sum_j m(I_j)}
  \le\frac{\sum_j m(A\cap I_j)}{\sum_j m(I_j)}
@@ -291,7 +295,7 @@
 \begin{proof}
 \textbf{思路：}先分别找到 $A,B$ 所占比例超过 $2/3$ 的矩体，再细分出满足同一比例要求的同边长方体 $Q,Q^{\prime}$。取 $a$ 使 $Q^{\prime}+a=Q$，则 $D=A\cap(B+a)$ 有正测度。由单集合情形，$D-D$ 含原点的一个邻域，而 $D-D\subseteq(A-B)-a$，故 $A-B$ 含 $a$ 的一个邻域。
 
-取 $\varepsilon=1/3$，由引理~\ref{lem:density-box} 分别找轴平行矩体 $I,J$ 使
+取 $\varepsilon=1/3$，由本回 §5.3 引理~\ref{lem:density-box} 分别找轴平行矩体 $I,J$ 使
 \[
  m(A\cap I)>\frac{2}{3}m(I),\qquad m(B\cap J)>\frac{2}{3}m(J).
 \]
@@ -337,7 +341,7 @@
  \ge m(A\cap Q)+m\bigl((B+a)\cap Q\bigr)-m(Q)
  >\left(\frac{2}{3}+\frac{2}{3}-1\right)m(Q)>0.
 \]
-于是可测集 $D:=A\cap(B+a)$ 具有正测度。对 $D$ 应用推论~\ref{cor:steinhaus}，存在 $r>0$ 使 $B_r(0)\subseteq D-D\subseteq A-(B+a)=(A-B)-a$，两边同加 $a$ 即得 $B_r(a)\subseteq A-B$。（把 $B$ 换成 $-B$ 即得 $A+B$ 亦有内点。）
+于是可测集 $D:=A\cap(B+a)$ 具有正测度。对 $D$ 应用本回 §5.2 推论~\ref{cor:steinhaus}，存在 $r>0$ 使 $B_r(0)\subseteq D-D\subseteq A-(B+a)=(A-B)-a$，两边同加 $a$ 即得 $B_r(a)\subseteq A-B$。（把 $B$ 换成 $-B$ 即得 $A+B$ 亦有内点。）
 \end{proof}
 
 \begin{coursemotivation}
@@ -345,7 +349,7 @@
 \end{coursemotivation}
 
 \begin{supplement}[积分视角另证：对所有平移量取平均]
-学过第\ref{ch:13}回的 Tonelli 定理后，可以直接对平移向量积分。先在 $A,B$ 中各取一个正测度紧子集，仍记为 $A,B$。对每个 $t\in\R^n$，令 $g(t):=m(A\cap(B+t))$。由于 $A,B$ 是 Borel 集，$(x,t)\mapsto\ind_A(x)\ind_B(x-t)$ 非负可测。由 Tonelli 定理与平移、反射不变性，
+学过第\ref{ch:13}回 §13.2 的 Tonelli 定理后，可以直接对平移向量积分。先在 $A,B$ 中各取一个正测度紧子集，仍记为 $A,B$。对每个 $t\in\R^n$，令 $g(t):=m(A\cap(B+t))$。由于 $A,B$ 是 Borel 集，$(x,t)\mapsto\ind_A(x)\ind_B(x-t)$ 非负可测。由 Tonelli 定理与平移、反射不变性，
 \[
  \int_{\R^n}g(t)\,dt
  =\int_{\R^n}\ind_A(x)\left(\int_{\R^n}\ind_B(x-t)\,dt\right)dx
@@ -358,12 +362,12 @@
  |g(t+h)-g(t)|\le \int_{\R^n}\bigl|\ind_B(u-h)-\ind_B(u)\bigr|\,du\longrightarrow0
  \qquad(h\to0).
 \]
-最后一步用到了 $L^1$ 平移连续性（定理~\ref{thm:trans-cont}）。由于 $g(t)>0$ 蕴含 $t\in A-B$，这个非空开集就包含在差集中。
+最后一步用到了 $L^1$ 平移连续性（第\ref{ch:12}回 §12.2 定理~\ref{thm:trans-cont}）。由于 $g(t)>0$ 蕴含 $t\in A-B$，这个非空开集就包含在差集中。
 \end{supplement}
 
 \section{一般 Vitali 代表元、Hamel 基与外测度的取值}
 
-第\ref{ch:04}回从每一组相差有理数的点里选出一个代表，要求它落在 $(0,1)$ 中。若允许代表散布在整条实轴上，原来那个有限的长度上界就没有了。怎样证明代表集仍然不可测？关键在于，无论代表选在哪里，两个不同代表的差都不可能是有理数。
+第\ref{ch:04}回 §4.1 构造 Vitali 不可测集时，从每一组相差有理数的点里选出一个代表，要求它落在 $(0,1)$ 中。若允许代表散布在整条实轴上，原来那个有限的长度上界就没有了。怎样证明代表集仍然不可测？关键在于，无论代表选在哪里，两个不同代表的差都不可能是有理数。
 
 设 $V\subseteq\R$ 对模 $\Q$ 等价关系每类恰取一个代表，这等价于同时满足两条性质：
 \[
@@ -371,7 +375,7 @@
 \]
 覆盖性保证每一类都有代表。两个不同的代表若相差有理数，两个不同的有理平移集就会相交，反过来也成立。因此，即使 $V$ 无界，假设它可测也会遇到下列矛盾。
 \begin{itemize}
-  \item 若 $V$ 可测且 $m(V)>0$，由推论~\ref{cor:steinhaus} 知 $V-V$ 包含原点开邻域 $(-\delta,\delta)$，其中必含非零有理数，与 $(V-V)\cap\Q=\{0\}$ 矛盾；
+  \item 若 $V$ 可测且 $m(V)>0$，由本回 §5.2 推论~\ref{cor:steinhaus} 知 $V-V$ 包含原点开邻域 $(-\delta,\delta)$，其中必含非零有理数，与 $(V-V)\cap\Q=\{0\}$ 矛盾；
   \item 若 $m(V)=0$，则可数并 $\R=\bigcup_{q\in\Q}(V+q)$ 测度为零，矛盾。
 \end{itemize}
 同理，在 $\R^n$ 中对模 $\Q^n$（$x\sim y\iff x-y\in\Q^n$）每类恰取一代表（例如 $n$ 重笛卡尔积 $V^n=V\times\cdots\times V$ 正是其中一种合法选取），也可利用 $\Q^n$ 的可数性和稠密性证明代表集不可测。
@@ -388,7 +392,7 @@
 给定无理数 $r$，$0$ 与 $1/r$ 不属于同一个模 $\Q$ 的等价类。选代表时可同时选这两点，再为其余各类各选一个代表。伸缩后 $rV$ 同时含有 $0,1$，于是它在同一个模 $\Q$ 的类中有两个代表。
 \end{supplement}
 
-要使外测度无穷，可以设法让代表集在乘以正整数后保持不变。这样 $2V=V$ 会给出 $2m^*(V)=m^*(V)$，而零值已被排除。为此我们把 $V$ 选成有理数域上的向量子空间。第\ref{ch:07}回构造 Cauchy 加性方程的不可测解时还会用到下面的 Hamel 基。
+要使外测度无穷，可以设法让代表集在乘以正整数后保持不变。这样 $2V=V$ 会给出 $2m^*(V)=m^*(V)$，而零值已被排除。为此我们把 $V$ 选成有理数域上的向量子空间。第\ref{ch:07}回 §7.6 构造 Cauchy 加性方程的不可测解时还会用到下面的 Hamel 基。
 
 把 $\R$ 看作有理数域 $\Q$ 上的向量空间。若 $H\subseteq\R$ 在 $\Q$ 上线性无关且张成 $\R$，就称 $H$ 为一组 \textbf{Hamel 基}。换句话说，每个实数都能唯一地写成 $H$ 中有限个元素的有理线性组合（忽略零系数）。这样的基必不可数。事实上，若 $H$ 至多可数，固定项数后，选取基向量和有理系数的方式都至多可数。再对所有有限项数取可数并，仍不可能得到整条实直线。
 
@@ -407,6 +411,8 @@
 \end{proposition}
 
 \begin{proof}
+\textbf{思路：}用有理平移覆盖实轴，可以排除外测度为零的情形。再利用 $V$ 中的点放大任意正整数倍仍在 $V$ 中，把一块正外测度的有界部分任意放大。
+
 由 $\R=\bigcup_{q\in\Q}(V+q)$ 知 $m^*(V)>0$。由于 $V=\bigcup_{j=1}^{\infty}(V\cap[-j,j])$，由次可加性必存在某个 $j$ 使有界部分 $E:=V\cap[-j,j]$ 满足 $0<m^*(E)\le 2j<\infty$。利用 $V$ 作为 $\Q$-子空间对正整数倍伸缩封闭，对一切正整数 $N\ge 1$ 皆有 $NE\subseteq V$，从而
 \[
  m^*(V)\ge m^*(NE)=N\,m^*(E).
@@ -427,7 +433,7 @@
 \]
 这里 $T$ 是包含在 $V$ 中的可数加法子群，且在 $\R$ 中稠密。$W$ 可测且含 $K$，所以 $m(W)>0$。又因 $V\subseteq W^c$，有 $m(W^c)\ge m^*(V)>0$。
 
-现在对 $W,W^c$ 应用定理~\ref{thm:steinhaus-two}，知 $W-W^c$ 包含一个非空开区间。由稠密性，可在其中取 $t\in T$，写成 $t=w-u$，其中 $w\in W$，$u\in W^c$。可是 $w\in K+s$ 对某个 $s\in T$ 成立，于是 $u=w-t\in K+(s-t)\subseteq W$，矛盾。
+现在对 $W,W^c$ 应用本回 §5.3 定理~\ref{thm:steinhaus-two}，知 $W-W^c$ 包含一个非空开区间。由稠密性，可在其中取 $t\in T$，写成 $t=w-u$，其中 $w\in W$，$u\in W^c$。可是 $w\in K+s$ 对某个 $s\in T$ 成立，于是 $u=w-t\in K+(s-t)\subseteq W$，矛盾。
 
 将开头的判据用于 $[0,c]$，得到 $m^*(V\cap[0,c])=c$。去掉右端点至多去掉一个零测集，所以 $m^*(V\cap[0,c))=c$。
 
@@ -463,7 +469,7 @@
 \end{enumerate}
 
 \begin{supplement}[两个可测集的和集可能不可测]
-取不可测集 $V\subseteq[0,1]$，在平面中令 $P:=V\times\{0\}$、$Q:=\{0\}\times[0,1]$。二者都落在线段上，都是平面零测集。但 $P+Q=V\times[0,1]$ 在每个 $y\in[0,1]$ 处的水平截面都是不可测集 $V$。由第\ref{ch:13}回的切片定理，平面可测集的水平截面几乎处处可测，故 $P+Q$ 不可测。
+取不可测集 $V\subseteq[0,1]$，在平面中令 $P:=V\times\{0\}$、$Q:=\{0\}\times[0,1]$。二者都落在线段上，都是平面零测集。但 $P+Q=V\times[0,1]$ 在每个 $y\in[0,1]$ 处的水平截面都是不可测集 $V$。由第\ref{ch:13}回 §13.2 的切片定理，平面可测集的水平截面几乎处处可测，故 $P+Q$ 不可测。
 
 若希望两个加数都有正测度，令 $U=B_1((10,0))$，取 $A=P\cup U$、$B=Q\cup U$。和集中含有开球 $U+U$，而凡是涉及 $U$ 的和，其第一坐标都大于 $9$。故 $(A+B)\cap[0,1]^2=P+Q$ 仍不可测，$A+B$ 也不可测。
 \end{supplement}
@@ -497,7 +503,8 @@
   于是 $\phi$ 连续。切面从 $B$ 左侧移到 $B$ 右侧时，$\phi$ 从 $m(B)$ 降到 $0$。由介值定理有 $s_0$ 使 $\phi(s_0)=t\,m(B)$。将 $B$ 平移，使切面 $\{x_1=s_0\}$ 与 $\{x_1=0\}$ 对齐。分别平移 $A,B$ 也只会使和集整体平移，三个测度都不变。仍把平移后的集合记作 $B$，令 $B_+=B\cap\{x_1\ge0\}$、$B_-=B\cap\{x_1\le0\}$。于是每侧块数至多为 $N(B)$，且 $m(B_+)/m(B)=t$、$m(B_-)/m(B)=1-t$。
 \end{itemize}
 
-\begin{center}
+\noindent\begin{minipage}{\linewidth}
+\centering
 \begin{tikzpicture}[scale=0.64,font=\small]
   % 左侧 A 与右上 A 全等，同一矩形被分成等长两半。
   \draw[fill=accentblue!12] (0,1.75) rectangle (1,2.6);
@@ -520,7 +527,7 @@
 \end{tikzpicture}
 
 {\small 左图的 $A$ 原有三块，切开后每侧各有两块。右图将 $B$ 的切面与之对齐。图中取 $t=1/2$，两侧只需面积相等，形状可以不同。}
-\end{center}
+\end{minipage}\par\medskip
 
 对齐切面后，同侧和落在各自半空间内，至多在零测超平面 $\{x_1=0\}$ 上相遇：
 \[
@@ -553,7 +560,7 @@
  \ge m(P_A)^{1/n}+m(P_B)^{1/n}
  \ge m(A)^{1/n}+m(B)^{1/n}.
 \]
-要让 $\varepsilon$ 趋于零，还得知道 $A+B$ 是紧集。任取其中的一列点 $a_j+b_j$。先用 $A$ 的紧性抽出子列使 $a_{j_\ell}\to a\in A$，再用 $B$ 的紧性从这些指标中抽出子列使 $b_{j_{\ell_r}}\to b\in B$。沿着最后这列指标，两项和就收敛到 $a+b\in A+B$。所以 $A+B$ 是紧集。由引理~\ref{lem:compact-nbhd}，令 $\varepsilon\downarrow0$，最左端趋于 $m(A+B)^{1/n}$。这样也就不需要分别估计 $m(P_A)-m(A)$ 和 $m(P_B)-m(B)$。
+要让 $\varepsilon$ 趋于零，还得知道 $A+B$ 是紧集。任取其中的一列点 $a_j+b_j$。先用 $A$ 的紧性抽出子列使 $a_{j_\ell}\to a\in A$，再用 $B$ 的紧性从这些指标中抽出子列使 $b_{j_{\ell_r}}\to b\in B$。沿着最后这列指标，两项和就收敛到 $a+b\in A+B$。所以 $A+B$ 是紧集。由本回 §5.1 引理~\ref{lem:compact-nbhd}，令 $\varepsilon\downarrow0$，最左端趋于 $m(A+B)^{1/n}$。这样也就不需要分别估计 $m(P_A)-m(A)$ 和 $m(P_B)-m(B)$。
 
 这里紧性很重要。两\emph{闭}集之和未必闭，例如 $P=\{j:j\in\Z,\ j\ge2\}$ 与 $Q=\{-j+1/j:j\in\Z,\ j\ge2\}$ 均闭，但 $P+Q$ 含一切 $1/j$ 却不含其极限 $0$。
 
@@ -561,7 +568,7 @@
 \[
  m(K_A)^{1/n}+m(K_B)^{1/n}\le m(K_A+K_B)^{1/n}\le m^*(A+B)^{1/n}.
 \]
-右端不随两个紧子集改变。先固定 $K_B$，由推论~\ref{cor:compact-inner} 可让 $m(K_A)$ 任意接近 $m(A)$，所以把左端第一项换成 $m(A)^{1/n}$ 后，不等式对每个 $K_B$ 仍成立。再同样处理 $K_B$，就得到 $m(A)^{1/n}+m(B)^{1/n}\le m^*(A+B)^{1/n}$。
+右端不随两个紧子集改变。先固定 $K_B$，由第\ref{ch:04}回 §4.5 推论~\ref{cor:compact-inner} 可让 $m(K_A)$ 任意接近 $m(A)$，所以把左端第一项换成 $m(A)^{1/n}$ 后，不等式对每个 $K_B$ 仍成立。再同样处理 $K_B$，就得到 $m(A)^{1/n}+m(B)^{1/n}\le m^*(A+B)^{1/n}$。
 \end{proof}
 
 \begin{supplement}[为什么体积要开 $n$ 次方？两个正体积矩体何时取等？]
@@ -572,7 +579,7 @@
 
 平移和旋转都把可测集变成可测集。若只知道映射 $f:\R^n\to\R^k$ 连续，还能保证每个可测集 $E$ 的像 $f(E)$ 都可测吗？先从连续映射一定保持的性质入手。紧集的像仍然紧，因而可测。一般的可测集离紧集还有多远？
 
-由定理~\ref{thm:regularity}，可把 $E$ 写成 $F\cup Z$，其中 $F=\bigcup_i F_i$ 是闭集的可数并，$Z$ 是零测集。闭集 $F_i$ 的像未必闭，但可以先把 $F_i$ 截成一列紧集 $F_i\cap\overline{B}_j(0)$。令 $j$ 取遍正整数，这些紧集的并就是 $F_i$。所以 $f(F)$ 是可数个紧集的并，属于 $F_\sigma$，一定可测。剩下要看的是零测集 $Z$ 的像。下一回将看到，即使 $f$ 是区间之间的同胚，$f(Z)$ 也可能不可测。
+由第\ref{ch:04}回 §4.5 定理~\ref{thm:regularity}，可把 $E$ 写成 $F\cup Z$，其中 $F=\bigcup_i F_i$ 是闭集的可数并，$Z$ 是零测集。闭集 $F_i$ 的像未必闭，但可以先把 $F_i$ 截成一列紧集 $F_i\cap\overline{B}_j(0)$。令 $j$ 取遍正整数，这些紧集的并就是 $F_i$。所以 $f(F)$ 是可数个紧集的并，属于 $F_\sigma$，一定可测。剩下要看的是零测集 $Z$ 的像。下一回将看到，即使 $f$ 是区间之间的同胚，$f(Z)$ 也可能不可测。
 
 \begin{courseconcept}
 \begin{definition}[\texorpdfstring{Lusin $N$ 性质}{Lusin N 性质}]
@@ -589,11 +596,11 @@
 \begin{proof}
 \textbf{思路：}充分性把可测集写成 $F_\sigma$ 集与零测集之并，分别用连续性保持 $F_\sigma$ 与 $N$ 性质保持零测；必要性用反证法，假设某零测集 $Z$ 的像正测，在像中取不可测子集 $A$，再取 $A$ 在 $Z$ 中的原像作为零测子集导出矛盾。
 
-（$\Leftarrow$）由前面的分解，$E=F\cup Z$，其中 $F$ 是 $F_\sigma$ 集，$m_n(Z)=0$。连续性保证 $f(F)$ 仍是 $F_\sigma$ 集，$N$ 性质保证 $f(Z)$ 零测，所以 $f(E)=f(F)\cup f(Z)$ 可测。
+（$\Leftarrow$）由第\ref{ch:04}回 §4.5 正则性定理的分解，$E=F\cup Z$，其中 $F$ 是 $F_\sigma$ 集，$m_n(Z)=0$。连续性保证 $f(F)$ 仍是 $F_\sigma$ 集，$N$ 性质保证 $f(Z)$ 零测，所以 $f(E)=f(F)\cup f(Z)$ 可测。
 
 （$\Rightarrow$）反设某零测集 $Z$ 的像不是零测集。由假设，$f(Z)$ 可测且 $m_k(f(Z))>0$。这还没有产生矛盾。关键在于 $Z$ 的每个子集都可测，按假设，它们的像也必须可测。我们要在 $f(Z)$ 里找到一个不可测子集，再说明它恰好是 $Z$ 的某个子集的像。
 
-对每个与 $f(Z)$ 相交的模 $\Q^k$ 等价类，从交集中各选一个代表，构成 $A$。若 $A$ 可测，因 $A-A$ 不含非零有理向量，由 Steinhaus 定理知 $m_k(A)=0$。但 $A$ 的可数个有理平移覆盖 $f(Z)$，矛盾。因此 $A$ 不可测。下一回定理~\ref{thm:pos-has-nonmeas} 还会给出这一事实的另一种证法。
+对每个与 $f(Z)$ 相交的模 $\Q^k$ 等价类，从交集中各选一个代表，构成 $A$。若 $A$ 可测，因 $A-A$ 不含非零有理向量，由 Steinhaus 定理知 $m_k(A)=0$。但 $A$ 的可数个有理平移覆盖 $f(Z)$，矛盾。因此 $A$ 不可测。下一回 §6.4 定理~\ref{thm:pos-has-nonmeas} 还会给出这一事实的另一种证法。
 
 令 $Z_0=Z\cap f^{-1}(A)$。这里完全不需要知道 $f^{-1}(A)$ 是否可测。只要 $Z_0\subseteq Z$，完备性就保证 $Z_0$ 可测且零测。又因 $A\subseteq f(Z)$，每个 $y\in A$ 在 $Z$ 内至少有一个原像，故 $f(Z_0)=A$，与假设矛盾。
 \end{proof}
@@ -603,9 +610,9 @@
 \end{theorem}
 
 \begin{proof}
-当 $L=0$ 时，像集至多含一个点。以下设 $L>0$。Lipschitz 条件控制两点间的距离，所以可以先用直径容易计算的立方体覆盖零测集，再把每块的像装进一个球里。由上一个命题，只要这些球的总体积能任意小就够了。
+\textbf{思路：}Lipschitz 条件控制两点间的距离，所以可以先用直径容易计算的立方体覆盖零测集，再把每块的像装进一个球里。要让这些球的总体积随原覆盖的总体积一起趋于零，关键在于比较边长的 $n$ 次幂与 $k$ 次幂。
 
-设 $Z\subseteq\R^n$ 满足 $m_n(Z)=0$。任给 $0<\varepsilon<1$，借助立方体覆盖与外测度的等价性，取边长为 $\ell_j$ 的 $n$ 维立方体 $\{I_j\}$ 覆盖 $Z$，使 $\sum_j\ell_j^n<\varepsilon$（特别地 $\ell_j<1$）。在每个 $I_j$ 内任取一点 $x_j$，因 $I_j$ 的对角线长为 $\sqrt{n}\,\ell_j$，由 Lipschitz 条件有
+当 $L=0$ 时，像集至多含一个点。以下设 $L>0$。设 $Z\subseteq\R^n$ 满足 $m_n(Z)=0$。任给 $0<\varepsilon<1$，由第\ref{ch:04}回 §4.2 开盒覆盖与开立方体覆盖的等价性，取边长为 $\ell_j$ 的 $n$ 维立方体 $\{I_j\}$ 覆盖 $Z$，使 $\sum_j\ell_j^n<\varepsilon$（特别地 $\ell_j<1$）。在每个 $I_j$ 内任取一点 $x_j$，因 $I_j$ 的对角线长为 $\sqrt{n}\,\ell_j$，由 Lipschitz 条件有
 \[
  f(I_j)\subseteq\overline{B}\bigl(f(x_j),\,L\sqrt{n}\,\ell_j\bigr)\subseteq\R^k.
 \]
@@ -692,7 +699,7 @@
 
 先在 $\R$ 上构造，再说明如何推广到 $\R^n$。
 
-\textbf{第一步：取紧子集。}由推论~\ref{cor:compact-inner}，取紧集 $B\subseteq E$ 使 $m(B)>c$。
+\textbf{第一步：取紧子集。}由第\ref{ch:04}回 §4.5 推论~\ref{cor:compact-inner}，取紧集 $B\subseteq E$ 使 $m(B)>c$。
 
 \textbf{第二步，去掉一批小区间使集合没有内点。}为了让 $B$ 中任何一个开区间都缺少至少一个点，先找 $B$ 的一个可数稠密子集。不能直接取 $B\cap\Q$，因为在 $[0,1]\setminus\Q$ 中也能取到正测度紧集。
 

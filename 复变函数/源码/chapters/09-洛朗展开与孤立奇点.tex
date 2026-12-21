@@ -3,13 +3,13 @@
 \ifreviewonly\else
 
 \begin{coursemotivation}
-上回研究单位圆盘上的全纯映射。现在把圆心挖去，比较三个在 $0<|z|<1$ 内全纯的函数
+全纯函数在区域内处处解析，但在孤立的“挖空点”（孤立奇点）附近却可能呈现截然不同的奇异行为。比较三个在穿孔圆盘 $0<|z|<1$ 内全纯的函数
 \[
  \frac{\sin z}{z},\qquad \frac{1}{z},\qquad e^{1/z}.
 \]
 把 $z$ 换成很小的正实数，第一个值接近 $1$，后两个值都很大。换成很小的负实数再试一次，最后一个值却接近 $0$。
 
-同样只缺了原点，哪些函数只要补上一个值就能在整个盘上全纯？如果不能补，怎样分清后两种情形？
+同样只缺了原点，哪些函数只需补上一个值就能恢复全纯（可去奇点）？不能补时，发散趋于无穷的极点与剧烈震荡的本性奇点又该如何精确区分？本回将建立圆环上的 Laurent 展开与三类孤立奇点的完整刻画，并导出 Casorati--Weierstrass 定理与 $\Aut(\C)$ 的分类。
 \end{coursemotivation}
 
 \section{可去奇点与 Morera 定理}
@@ -66,15 +66,15 @@
   &=\left|\frac{1}{s-z_0}\int_{[z_0,s]}\bigl(f(w)-f(z_0)\bigr)\,dw\right|\\
   &\le\sup_{w\in[z_0,s]}|f(w)-f(z_0)|\longrightarrow 0\qquad(s\to z_0).
 \end{align*}
-因此 $F$ 在 $B(p,r)$ 上全纯且 $F'=f$。由第\ref{ch:07}回，全纯函数的导数依然全纯，故 $f$ 全纯。
+因此 $F$ 在 $B(p,r)$ 上全纯且 $F'=f$。由第\ref{ch:07}回 §6.1 的 Taylor 展开定理，全纯函数的导数依然全纯，故 $f$ 全纯。
 \end{proof}
 
 \begin{proof}[用 Morera 定理完成 Riemann 可去奇点判据的证明]
 \textbf{思路：}按 Morera 定理检验 $g$ 沿闭三角形边界的积分。若 $a$ 在边上或内部，先分割使它成为子三角形的顶点，再从顶点切去小三角形。剩余部分的边界积分为零，小三角形上由有界性与周长趋零得积分趋零。将 $g$ 的 Taylor 级数除以 $z-a$ 即得延拓。
 
-欲证前述 $g$ 在 $B(a,R)$ 全纯，由 Morera 定理只需检验对每个含于 $B(a,R)$ 的闭三角形 $T$ 皆有 $\int_{\partial T}g\,dz=0$。若 $a\notin T$，由柯西积分定理直接为零；若 $a\in T$，分三种位置处理（如下图所示）：
+欲证前述 $g$ 在 $B(a,R)$ 全纯，由本节 §9.1 Morera 定理只需检验对每个含于 $B(a,R)$ 的闭三角形 $T$ 皆有 $\int_{\partial T}g\,dz=0$。若 $a\notin T$，由第五回 §5.4 柯西积分定理直接为零；若 $a\in T$，分三种位置处理（如下图所示）：
 \begin{enumerate}
-  \item \textbf{$a$ 是 $T$ 的一个顶点：} 沿过 $a$ 的两条边各截去比例为 $\lambda\in(0,1)$ 的短边，将 $T$ 分为一个顶角在 $a$ 的小相似三角形 $T_\lambda$ 与一个避开 $a$ 的梯形 $Q_\lambda$。公共截边正反抵消，在避开 $a$ 的梯形上由柯西定理得 $\int_{\partial Q_\lambda}g\,dz=0$，于是
+  \item \textbf{$a$ 是 $T$ 的一个顶点：} 沿过 $a$ 的两条边各截去比例为 $\lambda\in(0,1)$ 的短边，将 $T$ 分为一个顶角在 $a$ 的小相似三角形 $T_\lambda$ 与一个避开 $a$ 的梯形 $Q_\lambda$。公共截边正反抵消，在避开 $a$ 的梯形上由第五回 §5.4 柯西积分定理得 $\int_{\partial Q_\lambda}g\,dz=0$，于是
   \[
     \left|\int_{\partial T}g\,dz\right|=\left|\int_{\partial T_\lambda}g\,dz\right|
     \le \lambda\,\ell(\partial T)\sup_{T_\lambda}|g|\longrightarrow 0\qquad(\lambda\downarrow 0),
@@ -144,7 +144,9 @@
 \end{proposition}
 
 \begin{proof}
-因 $|f(z)|\to\infty$，在充分小去心圆盘 $B_0(a,r)$ 内 $|f(z)|>1$，故倒数 $h=1/f$ 在 $B_0(a,r)$ 全纯且 $h(z)\to 0$（$z\to a$）。由可去奇点定理，$h$ 可全纯延拓至 $h(a)=0$。因为 $h$ 不恒为零，其零点 $a$ 有唯一有限阶 $m\ge 1$，可写 $h(z)=(z-a)^m u(z)$（$u$ 全纯且 $u(a)\ne 0$）。由连续性再缩小圆盘，使 $|u(z)-u(a)|<|u(a)|/2$。这样在 $a$ 附近就能令 $g=1/u$（全纯且 $g(a)\ne 0$），在 $G\setminus\{a\}$ 上令 $g(z)=(z-a)^m f(z)$，这两种写法在交集上一致，因而给出了整个 $G$ 上的全纯函数。反过来看，任何这样的分解都会使 $1/f=(z-a)^m/g(z)$ 在 $a$ 有 $m$ 阶零点，故 $m$ 唯一。
+\textbf{思路：}函数的模趋于无穷，倒数便趋于零。把倒数延拓到中心后，它的零点阶数就是原函数的极点阶数。
+
+因 $|f(z)|\to\infty$，在充分小去心圆盘 $B_0(a,r)$ 内 $|f(z)|>1$，故倒数 $h=1/f$ 在 $B_0(a,r)$ 全纯且 $h(z)\to 0$（$z\to a$）。由本回 §9.1 的可去奇点定理，$h$ 可全纯延拓至 $h(a)=0$。因为 $h$ 不恒为零，由第六回 §6.3 的零点分解知其零点 $a$ 有唯一有限阶 $m\ge 1$，可写 $h(z)=(z-a)^m u(z)$（$u$ 全纯且 $u(a)\ne 0$）。由连续性再缩小圆盘，使 $|u(z)-u(a)|<|u(a)|/2$。这样在 $a$ 附近就能令 $g=1/u$（全纯且 $g(a)\ne 0$），在 $G\setminus\{a\}$ 上令 $g(z)=(z-a)^m f(z)$，这两种写法在交集上一致，因而给出了整个 $G$ 上的全纯函数。反过来看，任何这样的分解都会使 $1/f=(z-a)^m/g(z)$ 在 $a$ 有 $m$ 阶零点，故 $m$ 唯一。
 \end{proof}
 
 为什么要求 $g(a)\ne0$？若允许分子也为零，同一函数还可以写成 $(z-a)^k g(z)/(z-a)^{m+k}$，仅看分母就会多算 $k$ 阶。极点的阶 $m$ 有两种读法。对 $f$ 而言，它是使 $(z-a)^n f(z)$ 能全纯延拓到 $a$ 的\textbf{最小}非负整数 $n$。对 $1/f$ 而言，它是能从 Taylor 级数中提出、同时保持余因子全纯的\textbf{最大}幂次。
@@ -331,11 +333,13 @@ $1/z$ 与 $e^{1/z}$ 的区别，能不能直接从展开式看出来？在上节
 这里“靠近 $a$”和“靠近目标值”可以同时做到。给定 $b\in\C$，取 $\delta_n\downarrow0$ 且 $\delta_n<R$，在每个 $B_0(a,\delta_n)$ 中选一点 $z_n$ 使 $|f(z_n)-b|<1/n$，便有 $z_n\to a$ 且 $f(z_n)\to b$。若要使函数值在球面上趋于 $\infty$，也只须在第 $n$ 步改用目标值 $n$，要求 $|f(z_n)-n|<1$，这样 $|f(z_n)|>n-1$。不能由此断言 $f$ 真正取到了每一个有限值，例如 $e^{1/z}$ 从不为零。
 
 \begin{proof}
+\textbf{思路：}若函数值避开了以 $b$ 为心的一整个圆盘，取 $1/(f-b)$ 就得到有界函数。补上中心值后，只要看这个值是否为零，就能把原来的奇点归到另外两类之一。
+
 反设存在 $\delta\in(0,R)$、$b\in\C$ 与 $\varepsilon>0$，使对一切 $z\in B_0(a,\delta)$ 皆有 $|f(z)-b|\ge\varepsilon$。取倒数构造有界全纯函数
 \[
   g(z)=\frac{1}{f(z)-b},\qquad |g(z)|\le\frac{1}{\varepsilon}\quad(z\in B_0(a,\delta)).
 \]
-由有界型可去奇点定理，$g$ 可全纯延拓到 $a$。分两种情形：
+由本回 §9.1 的有界型可去奇点定理，$g$ 可全纯延拓到 $a$。分两种情形：
 \begin{itemize}
   \item 若 $g(a)\ne 0$，则 $f(z)=b+\frac{1}{g(z)}$ 在 $a$ 处可全纯延拓，故 $a$ 为可去奇点，矛盾；
   \item 若 $g(a)=0$，由于 $g$ 在去心邻域处处非零，故 $a$ 为 $g$ 的有限 $k$ 阶零点，写 $g(z)=(z-a)^k h(z)$（$h(a)\ne 0$），则 $f(z)=b+\frac{(z-a)^{-k}}{h(z)}$ 的最低负幂为 $-k$（$1/h(a)\ne 0$ 且常数 $b$ 不抵消负幂），故 $a$ 为 $k$ 阶极点，仍与本性奇点矛盾。\qedhere
@@ -368,7 +372,7 @@ $1/z$ 与 $e^{1/z}$ 的区别，能不能直接从展开式看出来？在上节
 \end{itemize}
 对整函数 $f$，在原点展开 $f(z)=\sum_{n\ge0}a_n z^n$，于是 $f(1/w)$ 的主部恰是 $\sum_{n\ge1}a_n w^{-n}$，并不包含常数项。故常数函数在 $\infty$ 可去，次数为 $d\ge1$ 的多项式在 $\infty$ 有 $d$ 阶极点，非多项式的整函数（\textbf{超越整函数}，如 $e^z,\sin z$）在 $\infty$ 有本性奇点。
 
-第\ref{ch:09}回求出了圆盘的自同构群。若把定义域换成整个复平面，无穷远处的行为会怎样限制自同构？
+第\ref{ch:09}回 §8.3 求出了圆盘的自同构群。若把定义域换成整个复平面，无穷远处的行为会怎样限制自同构？
 
 \begin{theorem}[复平面的双全纯自同构群 \texorpdfstring{$\Aut(\C)$}{Aut(C)}]
 复平面 $\C$ 的双全纯自同构（双射且 $f,f^{-1}$ 皆全纯）恰为全体非常数仿射变换：
@@ -382,7 +386,7 @@ $1/z$ 与 $e^{1/z}$ 的区别，能不能直接从展开式看出来？在上节
 
 设 $f\in\Aut(\C)$，则 $f$ 为整函数。穷举 $f$ 在 $\infty$ 处的三种奇点可能：
 \begin{enumerate}
-  \item \textbf{若 $\infty$ 可去：} $f$ 在某大圆盘外有界，在闭圆盘内连续有界，由 Liouville 定理 $f$ 为常数，与双射矛盾。
+  \item \textbf{若 $\infty$ 可去：} $f$ 在某大圆盘外有界，在闭圆盘内连续有界，由第六回 §6.2 Liouville 定理，$f$ 为常数，与双射矛盾。
   \item \textbf{若 $\infty$ 为本性奇点：} 大 Picard 定理会直接否定单射性。其实只需 Casorati--Weierstrass 定理。令 $E=\{|z|>1\}$，换坐标 $w=1/z$ 后，这正对应 $0<|w|<1$。若 $f(1/w)$ 在原点有本性奇点，便知 $f(E)$ 在 $\C$ 中稠密，可选 $z_n\in E$ 使 $f(z_n)\to f(0)$。由\textbf{逆映射的连续性}，$z_n=f^{-1}(f(z_n))\to0$，与 $|z_n|>1$ 矛盾。也可写成 $f(\overline E)=\overline{f(E)}=\C$，这迫使 $f(0)$ 在 $\overline E$ 上也有原像。此处正向连续只保证 $f(\overline E)\subseteq\overline{f(E)}$，反向包含用到了逆映射的连续性。
   \Needspace{4\baselineskip}
   \item \textbf{故 $\infty$ 必为极点：} 从而 $f$ 为非常数多项式，设次数为 $d\ge 1$。若 $d\ge 2$，则 $f'$ 为非常数多项式，由代数基本定理必有零点 $z_0$，与链式法则 $(f^{-1})'(f(z_0))f'(z_0)=1$ 矛盾。故 $d=1$，即 $f(z)=az+b$（$a\ne 0$）。反之仿射变换的逆 $(w-b)/a$ 仍全纯。\qedhere

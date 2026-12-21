@@ -3,7 +3,7 @@
 \ifreviewonly\else
 
 \begin{coursemotivation}
-上回判断一个映射是否可测，要看可测集的原像。现在只看实值函数 $f$。比如取实轴上的区间 $(2,+\infty)$，它的原像就是所有满足 $f(x)>2$ 的点。若把 $2$ 换成任意实数 $t$，只检查这些集合 $\{x:f(x)>t\}$，够不够判断 $f$ 可测？
+在抽象测度空间里，判断一个映射是否可测，原则上要检验目标空间中每个可测集的原像是否可测（第\ref{ch:06}回 §6.2）。现在把目光聚焦到实值函数 $f$。比如取实轴上的区间 $(2,+\infty)$，它的原像就是所有满足 $f(x)>2$ 的点。若把 $2$ 换成任意实数 $t$，只检查这些集合 $\{x:f(x)>t\}$，够不够判断 $f$ 可测？
 
 还要为取极限留出余地。设 $f_k(0)=k$，在 $x\ne0$ 时令 $f_k(x)=\min\{k,|x|^{-1/2}\}$。在原点以外，极限是 $|x|^{-1/2}$。在原点，函数值却一直增大，趋于 $+\infty$。允许把无穷大也记作函数值，就不用先从定义域中删去原点了。
 \end{coursemotivation}
@@ -28,13 +28,13 @@
 \end{definition}
 \end{courseconcept}
 
-要与第\ref{ch:06}回的可测映射定义对照，先写出 $\RR$ 的 Borel $\sigma$-代数
+要与第\ref{ch:06}回 §6.2 的可测映射定义对照，先写出 $\RR$ 的 Borel $\sigma$-代数
 \[
   \mathcal{B}(\RR):=\sigma\bigl(\mathcal{B}(\R)\cup\sets{\{-\infty\},\{+\infty\}}\bigr),
 \]
 即每个集合都可写成 $B\cup D$，其中 $B\in\mathcal B(\R)$，$D\subseteq\{-\infty,+\infty\}$。这样的集合对取补和可数并封闭，因为可以把实数部分与两个端点分别处理。反过来，每个 $B\cup D$ 都是生成族中至多三个集合的并。
 
-由命题~\ref{prop:pullback-pushforward}，原像可测的目标集全体构成 $\sigma$-代数 $\mathcal{B}_f$。因此只要半直线 $(t,+\infty]$ 生成 $\mathcal{B}(\RR)$，检验它们的原像 $\{f>t\}$ 就足够了。
+由第\ref{ch:06}回 §6.2 命题~\ref{prop:pullback-pushforward}，原像可测的目标集全体构成 $\sigma$-代数 $\mathcal{B}_f$。因此只要半直线 $(t,+\infty]$ 生成 $\mathcal{B}(\RR)$，检验它们的原像 $\{f>t\}$ 就足够了。
 
 \begin{supplement}[{为什么半直线 $(t,+\infty]$ 生成 $\mathcal{B}(\RR)$}]
 记 $\mathcal{S}=\sigma(\sets{(t,+\infty]: t\in\R})$。首先，每个闭半直线 $[b,+\infty]=\bigcap_{j=1}^{\infty}(b-1/j,+\infty]$ 属于 $\mathcal{S}$，进而对任意 $a<b$，开区间 $(a,b)=(a,+\infty]\setminus[b,+\infty]$ 属于 $\mathcal{S}$。又 $\R=\bigcup_{j\ge1}(-j,j)\in\mathcal S$，故 $\mathcal S$ 中包含于 $\R$ 的集合构成 $\R$ 上的 $\sigma$-代数。因为开区间生成 $\mathcal{B}(\R)$，故 $\mathcal{B}(\R)\subseteq\mathcal{S}$。其次，两个无穷端点都在 $\mathcal{S}$ 中：
@@ -155,7 +155,7 @@
 
 \section{用简单函数从下方逼近非负可测函数}
 
-上节已经知道，可测函数的逐点极限仍然可测。反过来，给定一个可测函数，能否把它写成一列更容易计算的函数的极限？回想第\ref{ch:01}回的分层办法。Riemann 积分把定义域分成小区间，这里改为把函数值分成若干层。把同一层里的函数值都换成这层的下端点，就得到一个不超过原函数的近似。若总共只分有限层，近似函数就只取有限多个值。
+上节已经知道，可测函数的逐点极限仍然可测。反过来，给定一个可测函数，能否把它写成一列更容易计算的函数的极限？回想第\ref{ch:01}回 §1.2 的分层办法。Riemann 积分把定义域分成小区间，这里改为把函数值分成若干层。把同一层里的函数值都换成这层的下端点，就得到一个不超过原函数的近似。若总共只分有限层，近似函数就只取有限多个值。
 
 \begin{courseconcept}
 \begin{definition}[简单函数]
@@ -199,7 +199,7 @@ $s=\ind_A+\ind_B$ 在 $A\cap B$ 上取 $2$，在对称差 $A\symd B$ 上取 $1$�
 \end{courseboard}
 
 \begin{proof}
-先想想只精确到小数点后几位有什么不足。若 $f$ 无界，即使只保留整数部分，也可能得到无穷多个不同的值。要使近似函数只取有限多个值，我们还要定一个上限，超过上限的都按上限算。
+\textbf{思路：}先想想只精确到小数点后几位有什么不足。若 $f$ 无界，即使只保留整数部分，也可能得到无穷多个不同的值。要使近似函数只取有限多个值，我们还要定一个上限，超过上限的都按上限算。
 
 若每一步都重新划分，新的下端点有可能比旧的还低。把每一层从中间分成两半，旧的分点都保留下来，新取的下端点就只可能升高或不变。再把上限加倍，原先超过上限的值也能逐步得到逼近。具体地，在第 $k$ 步把 $[0,2^k)$ 分成 $4^k$ 个长为 $2^{-k}$ 的左闭右开小段，每段取左端点。达到或超过 $2^k$ 的部分统一取 $2^k$。这样得到
 \[
@@ -295,11 +295,13 @@ $s=\ind_A+\ind_B$ 在 $A\cap B$ 上取 $2$，在对称差 $A\symd B$ 上取 $1$�
 \end{corollary}
 
 \begin{proof}
+\textbf{思路：}要从代数推到它生成的 $\sigma$-代数，只需用本节单调类定理。为此要检查两测度相等这一条件，能否在集合递增和递减取极限时都保留下来。
+
 令 $\mathcal{C}:=\sets{E\in\sigma(\mathcal{A}): \mu(E)=\nu(E)}$，则 $\mathcal{A}\subseteq\mathcal{C}$。若 $E_j\in\mathcal C$ 且 $E_j\uparrow E$，由测度的从下连续性，
 \[
   \mu(E)=\lim_j\mu(E_j)=\lim_j\nu(E_j)=\nu(E).
 \]
-若 $E_j\downarrow E$，同一等式由从上连续性得到。只有这一步需要检查 $\mu(E_1)=\nu(E_1)<\infty$。于是 $\mathcal C$ 是单调类，由定理~\ref{thm:monotone-class} 得 $\mathcal C=\sigma(\mathcal A)$。
+若 $E_j\downarrow E$，同一等式由从上连续性得到。只有这一步需要检查 $\mu(E_1)=\nu(E_1)<\infty$。于是 $\mathcal C$ 是单调类，由本回 §7.4 定理~\ref{thm:monotone-class} 得 $\mathcal C=\sigma(\mathcal A)$。
 \end{proof}
 
 \begin{supplement}[怎样把唯一性推广到无限测度]
@@ -308,7 +310,7 @@ $s=\ind_A+\ind_B$ 在 $A\cap B$ 上取 $2$，在对称差 $A\symd B$ 上取 $1$�
 为什么强调 $A_j$ 来自生成代数？取 $X=[0,1)$，令 $\mathcal A$ 为左闭右开子区间的有限并所成的代数，它生成 $X$ 的 Borel $\sigma$-代数。取 $D_1=X\cap\Q$、$D_2=X\cap(\sqrt{2}+\Q)$，定义 $\mu_i(B)=\#(B\cap D_i)$。每个测度都是 $\sigma$-有限的，因为 $D_i$ 可数且其补集为零测集。两个点集都稠密，所以两个测度在每个非空的代数成员上都取无穷大。然而 $\mu_1(\{0\})=1$，$\mu_2(\{0\})=0$。可见单凭两个测度各自 $\sigma$-有限，不能直接推广推论。
 \end{supplement}
 
-第\ref{ch:13}回证明乘积空间的 Tonelli 定理时，还会从矩形的有限并出发，用单调类定理把截面测度的积分公式推广到乘积 $\sigma$-代数。
+把一个矩形按竖直方向切开，沿水平方向积分各截面的测度，就得到矩形的体积。怎样把这个公式推广到一般可测集？第\ref{ch:13}回 §13.3 在欧氏空间里先处理开集和有界闭集，再用单调收敛与零测集的性质完成证明。该回 §13.4 还会提到另一条路。在抽象的 $\sigma$-有限乘积空间中，可先在有限测度的矩形内用本节的单调类定理，把公式从矩形的有限并推广到乘积 $\sigma$-代数，再逐步扩大矩形。
 
 \section{几乎处处相等与 Borel 代表元}
 
@@ -321,14 +323,16 @@ $s=\ind_A+\ind_B$ 在 $A\cap B$ 上取 $2$，在对称差 $A\symd B$ 上取 $1$�
 \end{proposition}
 
 \begin{proof}
+\textbf{思路：}由本回 §7.1 的水平集判据，只须逐个比较两个函数的超水平集。改变函数值的点很少，超水平集也只可能在这些点上发生变化。
+
 对任意 $t\in\R$，若 $x\in\{g>t\}\setminus\{f>t\}$，则 $g(x)>t\ge f(x)$，必有 $g(x)\neq f(x)$；同理 $\{f>t\}\setminus\{g>t\}\subseteq\{g\neq f\}$。合并即得
 \[
   \{g>t\}\symd\{f>t\}\subseteq\{g\neq f\}.
 \]
-右端是零测集，由 Lebesgue 测度的完备性知左端对称差可测。又 $\{g>t\}=\{f>t\}\symd\bigl(\{g>t\}\symd\{f>t\}\bigr)$，两个可测集的对称差仍可测，故 $\{g>t\}$ 可测。
+右端是零测集，由第\ref{ch:04}回 §4.3 所证的 Lebesgue 测度完备性知左端对称差可测。又 $\{g>t\}=\{f>t\}\symd\bigl(\{g>t\}\symd\{f>t\}\bigr)$，两个可测集的对称差仍可测，故 $\{g>t\}$ 可测。
 \end{proof}
 
-现在设可测函数列 $f_k$ 在零测集 $N$ 之外收敛。先在整个 $E$ 上取 $h=\limsup_k f_k$，由定理~\ref{thm:countable-sup-lim}，$h$ 可测。在 $E\setminus N$ 上，$h$ 就是所求的极限。若在 $N$ 上任意指定极限函数的值，得到的函数与 $h$ 几乎处处相等，所以上面的命题正好保证它仍可测。
+现在设可测函数列 $f_k$ 在零测集 $N$ 之外收敛。先在整个 $E$ 上取 $h=\limsup_k f_k$，由本回 §7.2 定理~\ref{thm:countable-sup-lim}，$h$ 可测。在 $E\setminus N$ 上，$h$ 就是所求的极限。若在 $N$ 上任意指定极限函数的值，得到的函数与 $h$ 几乎处处相等，所以上面的命题正好保证它仍可测。
 
 这个论证用到了完备性。对 Borel 可测性，任意改值可能破坏结论。例如取三分 Cantor 集中的一个非 Borel 子集 $N$，把零函数在 $N$ 上改成 $1$，所得 $\ind_N$ 就不是 Borel 函数。反过来，若从 Lebesgue 可测函数出发，能否恰当地选择零测集上的值，使新函数 Borel 可测？
 
@@ -339,9 +343,9 @@ $s=\ind_A+\ind_B$ 在 $A\cap B$ 上取 $2$，在对称差 $A\symd B$ 上取 $1$�
 \end{courseboard}
 
 \begin{proof}
-若逐一把水平集 $\{f>t\}$ 换成与之几乎处处相同的 Borel 集，还要保证这些集合随 $t$ 增大而缩小。用简单函数逼近可以避开这个困难。每一步只需处理有限个示性函数，整个构造只会产生可数多个例外集。
+\textbf{思路：}若逐一把水平集 $\{f>t\}$ 换成与之几乎处处相同的 Borel 集，还要保证这些集合随 $t$ 增大而缩小。用简单函数逼近可以避开这个困难。每一步只需处理有限个示性函数，整个构造只会产生可数多个例外集。
 
-\textbf{第一步：示性函数。}设 $f=\ind_A$，其中 $A\subseteq E$ 可测。由第\ref{ch:04}回正则性定理，存在 $F_\sigma$ 集 $B\subseteq A$ 使 $m(A\setminus B)=0$；也可取 $G_\delta$ 集 $G\supseteq A$ 使 $m(G\setminus A)=0$，再令 $B=G\cap E$，后一种取法用到 $E$ 本身是 Borel 集以保证 $B$ 为 Borel 集。令 $\widetilde{f}=\ind_B$，则 $\widetilde{f}$ Borel 可测，且 $\{\widetilde{f}\neq f\}=A\symd B$ 为零测集。
+\textbf{第一步：示性函数。}设 $f=\ind_A$，其中 $A\subseteq E$ 可测。由第\ref{ch:04}回 §4.5 正则性定理，存在 $F_\sigma$ 集 $B\subseteq A$ 使 $m(A\setminus B)=0$；也可取 $G_\delta$ 集 $G\supseteq A$ 使 $m(G\setminus A)=0$，再令 $B=G\cap E$，后一种取法用到 $E$ 本身是 Borel 集以保证 $B$ 为 Borel 集。令 $\widetilde{f}=\ind_B$，则 $\widetilde{f}$ Borel 可测，且 $\{\widetilde{f}\neq f\}=A\symd B$ 为零测集。
 
 \textbf{第二步：简单函数。}把 $f$ 写成标准表示 $f=\sum_{i=1}^{q}c_i\ind_{A_i}$。由于 $f$ 可测，各等值集 $A_i$ 都可测。对每个 $A_i\subseteq E$ 按第一步取 Borel 集 $B_i\subseteq E$ 使 $m(A_i\symd B_i)=0$，令 $\widetilde{f}=\sum_{i=1}^{q}c_i\ind_{B_i}$。则 $\widetilde{f}$ Borel 可测，且无论各 $B_i$ 是否重叠，只要 $x$ 不落入任何一个误差集 $A_i\symd B_i$，每项 $\ind_{B_i}(x)=\ind_{A_i}(x)$，故
 \[
@@ -349,7 +353,7 @@ $s=\ind_A+\ind_B$ 在 $A\cap B$ 上取 $2$，在对称差 $A\symd B$ 上取 $1$�
 \]
 右端为零测集，从而 $\widetilde{f}=f\ \aeq$。
 
-\textbf{第三步：一般可测函数。}由定理~\ref{thm:simple-approx} 后的注记，取简单可测函数列 $\{\varphi_k\}$ 使 $\varphi_k(x)\to f(x)$ 在 $E$ 上处处成立。对每个 $k$，由第二步取 Borel 简单函数 $\psi_k:E\to\R$ 满足 $\psi_k=\varphi_k\ \aeq$。记每一步的例外零测集为 $D_k=\{\psi_k\neq\varphi_k\}$，令 $D=\bigcup_{k=1}^{\infty}D_k$，则 $m(D)=0$。
+\textbf{第三步：一般可测函数。}由本回 §7.3 定理~\ref{thm:simple-approx} 后的注记，取简单可测函数列 $\{\varphi_k\}$ 使 $\varphi_k(x)\to f(x)$ 在 $E$ 上处处成立。对每个 $k$，由第二步取 Borel 简单函数 $\psi_k:E\to\R$ 满足 $\psi_k=\varphi_k\ \aeq$。记每一步的例外零测集为 $D_k=\{\psi_k\neq\varphi_k\}$，令 $D=\bigcup_{k=1}^{\infty}D_k$，则 $m(D)=0$。
 
 在 $E\setminus D$ 上，$\psi_k$ 已逐点收敛到 $f$。若想让它在余下的点也收敛，需注意 $D$ 未必是 Borel 集，直接在 $D$ 上改值可能破坏 Borel 可测性。对每个 $j$ 取开集 $O_j\supseteq D$ 使 $m(O_j)<2^{-j}$，令 $N=\bigcap_{j\ge1}O_j$。这样 $N$ 是包含 $D$ 的 Borel 零测集。令
 \[
@@ -367,11 +371,11 @@ $s=\ind_A+\ind_B$ 在 $A\cap B$ 上取 $2$，在对称差 $A\symd B$ 上取 $1$�
     0, & x\in E\cap N.
   \end{cases}
 \]
-由于定理~\ref{thm:countable-sup-lim} 的证明只用到 $\sigma$-代数的可数并交，完全适用于 Borel $\sigma$-代数，因此处处极限 $\widetilde{f}$ 是 Borel 可测函数；又在 $E\setminus N$ 上 $\widetilde{f}=f$，而 $m(E\cap N)=0$，故 $\widetilde{f}=f\ \aeq$。
+由于本回 §7.2 定理~\ref{thm:countable-sup-lim} 的证明只用到 $\sigma$-代数的可数并交，完全适用于 Borel $\sigma$-代数，因此处处极限 $\widetilde{f}$ 是 Borel 可测函数；又在 $E\setminus N$ 上 $\widetilde{f}=f$，而 $m(E\cap N)=0$，故 $\widetilde{f}=f\ \aeq$。
 \end{proof}
 
 \begin{supplement}[用上极限直接选取代表元]
-若只要求得到某个 Borel 代表元，也可令 $\widetilde f=\limsup_k\psi_k$。这个广义实值函数处处有定义，且由定理~\ref{thm:countable-sup-lim} 知它 Borel 可测。由于 $\psi_k$ 在 $E\setminus D$ 上收敛到 $f$，已有 $\widetilde f=f\ \aeq$。若 $f$ 几乎处处有限，则 $\{|\widetilde f|=\infty\}$ 为 Borel 零测集，在其上统一改成零便得到实值的 Borel 代表元。两种构造都不能推出原来的 $f$ 本身 Borel 可测。
+若只要求得到某个 Borel 代表元，也可令 $\widetilde f=\limsup_k\psi_k$。这个广义实值函数处处有定义，且由本回 §7.2 定理~\ref{thm:countable-sup-lim} 知它 Borel 可测。由于 $\psi_k$ 在 $E\setminus D$ 上收敛到 $f$，已有 $\widetilde f=f\ \aeq$。若 $f$ 几乎处处有限，则 $\{|\widetilde f|=\infty\}$ 为 Borel 零测集，在其上统一改成零便得到实值的 Borel 代表元。两种构造都不能推出原来的 $f$ 本身 Borel 可测。
 
 若 $E$ 只知是 Lebesgue 可测集，先在 $\R^n\setminus E$ 上补零。对于阈值 $t\ge0$，上水平集保持不变。对于 $t<0$，上水平集添上了 $\R^n\setminus E$，因而仍可测。在 $\R^n$ 上选取 Borel 代表元再限制到 $E$，就得到关于相对 Borel 集族 $\mathcal B(E)$ 可测的代表元。
 \end{supplement}
@@ -388,7 +392,7 @@ $s=\ind_A+\ind_B$ 在 $A\cap B$ 上取 $2$，在对称差 $A\symd B$ 上取 $1$�
 \]
 特别地 $f(r)=r\,f(1)$。这相当于说，加性函数自动是 $\Q$-线性的。
 
-有理数上的取值能否决定整个函数？第\ref{ch:05}回介绍的 Hamel 基给出了反例。在 $\R$ 作为 $\Q$ 上的向量空间的一组基 $H$ 上任意指定 $f(h)$，就能唯一地按 $\Q$-线性延拓到 $\R$。具体地，把 $x$ 写成互异基向量 $h_i\in H$ 的有理线性组合 $x=\sum_{i=1}^s q_i h_i$，再令 $f(x)=\sum_{i=1}^s q_i f(h_i)$。基展开的唯一性保证定义没有歧义。两数相加时，每个基向量的系数分别相加，所以这样定义的 $f$ 满足加法方程。只要比值 $f(h)/h$ 不全相同，便得到一个不能写作 $cx$ 的加性函数。
+有理数上的取值能否决定整个函数？第\ref{ch:05}回 §5.4 介绍的 Hamel 基给出了反例。在 $\R$ 作为 $\Q$ 上的向量空间的一组基 $H$ 上任意指定 $f(h)$，就能唯一地按 $\Q$-线性延拓到 $\R$。具体地，把 $x$ 写成互异基向量 $h_i\in H$ 的有理线性组合 $x=\sum_{i=1}^s q_i h_i$，再令 $f(x)=\sum_{i=1}^s q_i f(h_i)$。基展开的唯一性保证定义没有歧义。两数相加时，每个基向量的系数分别相加，所以这样定义的 $f$ 满足加法方程。只要比值 $f(h)/h$ 不全相同，便得到一个不能写作 $cx$ 的加性函数。
 
 \begin{supplement}[非线性加性函数的图像为何在平面中稠密]
 选取斜率不同的两个图像向量 $u=(h_1,f(h_1))$、$v=(h_2,f(h_2))$。它们是 $\R^2$ 的一组实基，而 $\Q$-线性保证 $ru+sv$ 在 $r,s\in\Q$ 时仍是图像上的点。对平面中任意一点 $\alpha u+\beta v$，以有理数分别逼近 $\alpha,\beta$，便得到一列趋于该点的图像点。
@@ -403,7 +407,7 @@ $s=\ind_A+\ind_B$ 在 $A\cap B$ 上取 $2$，在对称差 $A\symd B$ 上取 $1$�
 \end{courseboard}
 
 \begin{proof}
-对加性函数，增量 $f(x+t)-f(x)$ 等于 $f(t)$。因此只需证明 $t\to0$ 时 $f(t)\to0$。我们先在原点附近给 $|f|$ 找一个界，再利用加性把这个界缩小。
+\textbf{思路：}对加性函数，增量 $f(x+t)-f(x)$ 等于 $f(t)$。因此只需证明 $t\to0$ 时 $f(t)\to0$。我们先在原点附近给 $|f|$ 找一个界，再利用加性把这个界缩小。
 
 \textbf{第一步：在正测度集上找到一致界。}因为 $f$ 处处有限，下列递增的可测集覆盖 $[0,1]$：
 \[
@@ -411,7 +415,7 @@ $s=\ind_A+\ind_B$ 在 $A\cap B$ 上取 $2$，在对称差 $A\symd B$ 上取 $1$�
 \]
 由 $1\le\sum_jm(A_j)$ 可知，存在 $j_0$ 使得 $A=A_{j_0}$ 的测度为正，且 $|f|\le j_0$ 在 $A$ 上成立。这是唯一直接用到可测性的一步。若只知道 $f$ 限制在某个正测度可测集上可测，用该集替代 $[0,1]$，论证仍成立。
 
-\textbf{第二步：在原点附近得到一致界。}正测集 $A$ 未必包含任何区间，但由第\ref{ch:05}回的推论~\ref{cor:steinhaus}，差集 $A-A$ 必包含原点的一个开邻域 $(-\delta,\delta)$（$\delta>0$）。对任意 $|t|<\delta$，可写成 $t=y-z$（$y,z\in A$），再利用加性得
+\textbf{第二步：在原点附近得到一致界。}正测集 $A$ 未必包含任何区间，但由第\ref{ch:05}回 §5.2 的 Steinhaus 定理（推论~\ref{cor:steinhaus}），差集 $A-A$ 必包含原点的一个开邻域 $(-\delta,\delta)$（$\delta>0$）。对任意 $|t|<\delta$，可写成 $t=y-z$（$y,z\in A$），再利用加性得
 \[
   |f(t)|=|f(y)-f(z)|\le |f(y)|+|f(z)|\le 2j_0=:M.
 \]
@@ -428,7 +432,7 @@ $s=\ind_A+\ind_B$ 在 $A\cap B$ 上取 $2$，在对称差 $A\symd B$ 上取 $1$�
 由第二至第四步可见，只要加性函数在某个正测度可测集上有界，就必为线性函数。若在该集上只有上界，还能得到同样的结论吗？
 
 \begin{supplement}[只有单侧界时改用和集]
-设 $m(A)>0$，$A$ 可测且 $f\le M$ 在 $A$ 上成立。只知道 $f(y),f(z)\le M$，无法直接估计 $|f(y)-f(z)|$，但能控制 $f(y+z)$。由定理~\ref{thm:steinhaus-two}，$A+A$ 包含某个开区间 $(a-\delta,a+\delta)$。当 $|t|<\delta$ 时有
+设 $m(A)>0$，$A$ 可测且 $f\le M$ 在 $A$ 上成立。只知道 $f(y),f(z)\le M$，无法直接估计 $|f(y)-f(z)|$，但能控制 $f(y+z)$。由第\ref{ch:05}回 §5.3 定理~\ref{thm:steinhaus-two}，$A+A$ 包含某个开区间 $(a-\delta,a+\delta)$。当 $|t|<\delta$ 时有
 \[
  f(a)\pm f(t)=f(a\pm t)\le 2M,\qquad |f(t)|\le 2M-f(a).
 \]
