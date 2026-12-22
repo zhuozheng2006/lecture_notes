@@ -1,0 +1,395 @@
+\chapter{合三个月形求球面面积\quad 转两根轴线辨椭圆长短}\label{ch:g5area}
+\newcommand{\GeoLune}{%
+\begin{tikzpicture}[thick,scale=.93]
+\draw (0,0) circle (1.8);
+\fill[CourseResult!12] (0,1.8) arc[start angle=90,end angle=270,x radius=.90,y radius=1.8]
+ arc[start angle=270,end angle=450,x radius=1.559,y radius=1.8];
+\draw[CourseResult,very thick] (0,1.8) arc[start angle=90,end angle=270,x radius=.90,y radius=1.8]
+ arc[start angle=270,end angle=450,x radius=1.559,y radius=1.8];
+\node[above] at (0,1.8) {$N$};
+\node[below] at (0,-1.8) {$S$};
+\node at (.33,0) {$L(\theta)$};
+\begin{scope}[shift={(5.5,0)}]
+\fill[CourseResult!12] (0,0)--(30:1.8) arc(30:120:1.8)--cycle;
+\draw (0,0) circle(1.8);
+\foreach \a in {30,120,210,300} \draw[CourseResult] (0,0)--(\a:1.8);
+\draw (30:.69) arc (30:120:.69);
+\node at (75:1.04) {$\theta$};
+\node at (255:.60) {$N$};
+\end{scope}
+\end{tikzpicture}%
+}
+\ifreviewonly\else
+
+三个角恰为直角的球面三角形占单位球面的八分之一。若把其中一个角稍微张大，面积会增加多少？上一回预告的答案相当简洁。用弧度计算，三个角的和比 $\pi$ 多多少，面积就有多大。要理解这件事，先找一块最容易从角度看出面积的球面区域。
+
+\section{球面二角形的面积}\label{sec:g5lune}
+\subsection{允许把哪些面积加起来}
+平面上的平行四边形可以剪下一角，平移后拼成矩形。这里已默认移动不改变面积，拼起来时又可把两片的面积相加。在球面上没有这样的矩形可供比较，仍然可以要求面积具有类似的性质。
+
+考虑由有限条大圆弧围成的区域，允许有限次分割、拼合。对它们采用下列面积规则。面积非负，区域包含关系给出相应的面积大小关系。内部不相交、至多共用边或顶点的有限块拼在一起时，面积相加，边界弧本身不占面积。球面等距变换保持面积。最后定下单位，单位球的总面积是 $4\pi$。
+
+这些规则把两件事分开了。一件是构造面积函数，说明它的确存在，可以用曲面积分来做。另一件是承认这样的面积以后，考察有多少结论已被规则决定。我们先做后一件事。眼下只切有限刀，也不要求球面的任意子集一定有面积。
+
+\begin{definition}[球面二角形]
+在两个对径点之间作两条大圆半圆弧。它们像两条经线，夹出的区域称为球面二角形，也叫月形。固定一边，另一边绕对径轴扫过角 $\theta$（$0\le\theta\le 2\pi$），取扫过的那片区域，记面积为 $L(\theta)$。
+\end{definition}
+
+\begin{center}
+\GeoLune
+\end{center}
+左图看见两条大圆半弧，右图沿极轴俯视，取 $\theta=\pi/2$ 作示意。俯视图的扇形只用来数转过几份，不能拿投影扇形的平面面积代替球面面积。
+
+\subsection{从等分到任意角}
+若 $\theta=2\pi/n$，绕极轴逐次转 $\theta$，就用 $n$ 个全等月形铺满球面。因而
+\[
+ L(2\pi/n)=\frac{4\pi}{n},\qquad
+ L(2\pi m/n)=\frac{4\pi m}{n}=2\cdot\frac{2\pi m}{n}\quad(0\le m\le n).
+\]
+上式在 $m=0$ 时把一条半圆弧的面积算作零，在 $m=n$ 时给出全球面积。这时只证明了整周的有理倍。能否把一个无理倍的角也切成有限个全等小角，恰好拼满一周？这条路走不通，但可用略窄和略宽的两块夹住它。
+
+固定起始半圆，若 $0<\theta<2\pi$，取 $m=\lfloor n\theta/(2\pi)\rfloor$。三个月形有包含关系，所以
+\[
+ \frac{4\pi m}{n}\le L(\theta)\le\frac{4\pi(m+1)}{n}.
+\]
+$2\theta$ 也在这个区间内，而宽度 $4\pi/n$ 可以任意小。故 $L(\theta)=2\theta$。这里用实数的逼近性质就够了，无须事先假定面积随角度连续。
+
+\section{三个月形中的重复面积}\label{sec:g5excess}
+沿用上一回的约定，三个顶点不在同一大圆上，边都取短弧。设球面三角形 $T$ 的三个内角是 $A,B,C$。把三边各自延长成大圆。这三条圆把球面分成八个三角形。为了把哪些块重复计算说清楚，给每条大圆两侧分别记正负号，取包含 $T$ 的一侧为正。依次按 $A,B,C$ 所对的三条大圆记号，$T$ 就是 $(+,+,+)$。这里忽略不占面积的边界。
+
+为什么正好有八块？按上一回的约定把顶点与单位向量认同。以三个顶点的单位向量作基，三条边所在的平面各由一个坐标为零刻画。每组正负号都可先取三个相应的 $\pm1$ 作为坐标，再把所得向量除以长度，得到球面上的一点。同一组符号内任意两点的连线段保持各坐标的符号，沿径向投回球面就得到连接两点的短弧。故每组符号恰对应一块。
+
+\begin{center}
+\begin{tikzpicture}[font=\small,thick]
+\coordinate (A) at (2.4,3.2);\coordinate(B) at (.8,.55);\coordinate(C) at (5.2,.55);
+\fill[CourseResult!12] (A)--(B)--(C)--cycle;
+\draw[CourseAside] ($(A)!-.22!(B)$)--($(B)!-.25!(A)$)
+ ($(A)!-.22!(C)$)--($(C)!-.25!(A)$) (-.8,.55)--(6.7,.55);
+\node[above=7pt] at (A) {$A$};\node[below right] at (B) {$B$};\node[below left] at (C) {$C$};
+\node[CourseResult] at (2.7,1.42) {$T$};
+\node at (2.7,-.15) {$T_A$};
+\node at (4.96,2.05) {$T_B$};
+\node at (.55,2.05) {$T_C$};
+\end{tikzpicture}
+\end{center}
+上图只画邻接关系。跨过 $A$ 的对边进入 $T_A=(-,+,+)$，跨过 $B$ 或 $C$ 的对边则分别进入 $T_B=(+,-,+)$ 与 $T_C=(+,+,-)$。三角形 $T$ 连同 $T_A$，正是另外两个正半球相交的月形，它的顶点是 $A$ 和 $A$ 的对径点。于是若 $S,S_A,S_B,S_C$ 分别表示面积，
+\[
+ 2A=S+S_A,\qquad 2B=S+S_B,\qquad 2C=S+S_C.
+\]
+也可以把三个相对的月形一起算进来。以 $A$ 为例，除了 $T\cup T_A$，在两条边反向延伸的一侧也有一个角为 $A$ 的月形。两块合计 $4A$。对三个顶点都这样做，六个月形把球面盖了几次？
+
+沿三条大圆分割以后，只要有两个符号相同，该点就落入这两个符号指定的一个月形。例如 $(-,+,+)$ 只落在 $A$ 对应的一对月形之一。三个符号全同的点被盖三次，其余各点恰好被盖一次。对径映射保持面积，故 $T$ 及其对径三角形的面积都是 $S$。先算一遍全球，再给这两个三角形各添两遍，
+\[
+ 4A+4B+4C=4\pi+2S+2S.
+\]
+注意右端的 $4S$ 只是多算的部分，两块三角形各有第一遍已经算在 $4\pi$ 里了。
+
+若只取起初的三个月形，为什么只要看这四块？对径映射把三个符号同时反转，把这四块一一送到另外四块，且保持面积。因而 $S+S_A+S_B+S_C=2\pi$。这四块合计恰有半个球面的面积，不必恰好沿某一条大圆围成一个半球。将三式相加，先抽出这一份，再看还剩什么，
+\[
+ 2(A+B+C)=3S+S_A+S_B+S_C
+         =2S+2\pi .
+\]
+\begin{courseboard}[球面三角形的角超与面积]
+单位球面上，由三条大圆短弧围成的非退化凸三角形满足
+\[
+ S=A+B+C-\pi .
+\]
+\end{courseboard}
+
+\begin{supplement}[非退化三角形为什么有正面积]
+若仅假定面积非负，怎样排除零？取三角形内一点 $P$。由于 $P$ 到三条边所在平面的距离都为正，可取比这三个距离都小的 $\delta>0$。球面上与 $P$ 的弦长小于 $\delta$ 的点都在三角形内。把 $P$ 旋转到任一球面点，旋转后的三角形也就覆盖了该点周围同样大的一片。现在只需把球面盖住，看看需要多少次旋转。
+
+把包住单位球的立方体分成有限个小立方体，使每个小立方体的体对角线都短于 $\delta$。在每个碰到球面的小立方体中选一个球面点，将 $P$ 旋转到那里。这一次就盖住了这小块内的所有球面点。于是有限个旋转后的三角形足以盖住全球。若原三角形面积为零，它们的面积也都为零。沿所有边界大圆作共同分割，每小块至少计入一次，故全球面积至多为这有限个三角形的面积和，即零，与 $4\pi$ 矛盾。
+\end{supplement}
+
+现在 $S>0$ 给出 $A+B+C>\pi$。以北极和赤道上的两点为顶点时，赤道两角都是直角，北极角为 $\theta\in(0,\pi)$。三角形的面积就是 $\theta$，也恰是整个月形的一半。若只把北极角增加 $\delta$，仍使 $\theta+\delta<\pi$，并让两端留在赤道上，面积就增加 $\delta$。更一般地，单看一个角的改变不能断定面积怎样变，还须问另两角是否也改变。
+
+\begin{supplement}[半径与面积单位]
+若球半径为 $R$，相似放大时两条独立的长度尺度都乘 $R$，面积乘 $R^2$，而角度不变。因此面积为 $R^2(A+B+C-\pi)$。把半径变成原来的两倍，三直角三角形仍占全球八分之一，面积便从 $\pi/2$ 变为 $2\pi$。
+\end{supplement}
+
+\subsection{能有限拼合，还是只能取极限}
+积分给出的面积若在这些区域上也满足同样的规则，它就不能给出另一个答案。月形和三角形的面积已由上面的推理确定，再作有限次三角剖分，同样的结论就适用于可如此剖分的区域。这个结论并未把任意子集都宣布为可测，也没有把有限可加自动推广成可数可加。
+
+就连“用积分算面积”也要分清允许哪些集合。考虑单位正方形里两个坐标都是有理数的点组成的集合 $D$。无论怎样把正方形切成有限个小矩形，每个有内点的小矩形都既有 $D$ 中的点，又有不在 $D$ 中的点。因此示性函数 $\mathbf 1_D$ 的黎曼下和永远为零、上和永远为一。按勒贝格面积，$D$ 是可数多个单点的并，每个单点的面积为零，由可数可加性得面积为零。这个差别在前面有限条大圆弧围成的图形上并不会出现。
+
+反过来，面积相等的两个图形，能不能把一个切成有限块，再通过刚体运动逐块拼成另一个？在欧氏平面上，对多边形可以。要求只能切有限刀十分要紧，层层剖分、越拼越近还没有给出一次有限拼法。把问题推到三维多面体，等体积却不足以保证这样的拼合。这便涉及希尔伯特第三问题，除体积以外还要研究切割拼合时保持的量，例如德恩不变量。研究这些剪拼关系还会通向代数 $K$ 理论。这里留下一个思考方向，比较面积公式的两种证明时，分清哪些只用有限可加，哪些还经过极限。
+
+\section{把点乘和叉乘放在同一个乘法里}\label{sec:g5quat}
+上面收束了球面几何的边角与面积计算。回到第三、四回留下的向量乘积问题：把平面点写成复数，可以用乘一个单位复数表示旋转。到了三维，是否也能一次乘法就兼顾向量的长度、角度和方向？单独用点乘，结果只剩实数，无法再和一个向量作点乘。单独用叉乘，所得仍是向量，却没有结合律。哈密顿的四元数给出另一种做法，给三维向量再配上一个实数。
+
+\begin{definition}[四元数]
+令 $\mathbb H=\R\oplus\R i\oplus\R j\oplus\R k$。写
+\[
+ q=t+ai+bj+ck=q_0+\vec q,\qquad
+ q_0=t,\qquad \vec q=ai+bj+ck .
+\]
+称 $q_0$ 为数量部分，$\vec q$ 为向量部分。加法逐分量作。乘法对实数双线性，以 $1$ 为单位元，满足
+\[
+ i^2=j^2=k^2=-1,\,
+ ij=k,\, jk=i,\, ki=j,\qquad
+ ji=-k,\, kj=-i,\, ik=-j .
+\]
+\end{definition}
+
+固定其中一个虚单位，例如 $j$，则 $a+bj$ 这一整个平面已经可以照复数的方式相乘。三张这样的复平面共用一条实轴。真正新增的规则是分属不同平面的虚单位怎样相乘。
+
+例如 $ij$ 与 $ji$ 符号相反，所以这套乘法不交换。由表可直接算出 $(ij)k=k^2=-1$ 与 $i(jk)=i^2=-1$，故这一项可简写为 $ijk=-1$。任意三个因子的结合律稍后用矩阵证明。用右手单位正交基把三维向量 $\vec v=(v_1,v_2,v_3)$ 认作纯四元数 $v_1i+v_2j+v_3k$。两纯四元数相乘时，同名虚单位项给负的点乘，异名虚单位成对相减，给出叉乘，
+\[
+ \vec v\vec w=-\vec v\cdot\vec w+\vec v\times\vec w .
+\]
+例如 $i$ 的系数是 $v_2w_3-v_3w_2$。交换前后顺序，数量部分不动，向量部分变号。于是
+\[
+ \vec v\cdot\vec w=-\tfrac12(\vec v\vec w+\vec w\vec v),\qquad
+ \vec v\times\vec w=\tfrac12(\vec v\vec w-\vec w\vec v).
+\]
+若先定义共轭 $\bar q=t-ai-bj-ck$，纯向量就有 $\bar{\vec v}=-\vec v$。此时点乘也能写成 $\tfrac12(\vec v\bar{\vec w}+\vec w\bar{\vec v})$。把 $\vec v=\vec w=i$ 代回去，左边是一，右边也必须是一。比较不同记法时，这个检验能及时发现漏掉的共轭或负号。特别地，把数量部分记作实部 $\operatorname{Re}$ 时，$\operatorname{Re}(\vec v\vec w)$ 本身等于点乘的相反数。给第二个因子添上共轭虽修正了数量部分的符号，向量部分也跟着变了号。
+
+\begin{supplement}[为什么可以连续相乘、为什么可以除]
+结合律涉及三个因子。与其一一检查所有三元组，不如把乘法表放进已有结合律的矩阵里，只验证两两相乘的结果。取复数单位 $\mathrm i$，把 $q$ 写成矩阵
+\[
+ M(q)=\begin{pmatrix}t+a\mathrm i&b+c\mathrm i\\-b+c\mathrm i&t-a\mathrm i\end{pmatrix}.
+\]
+将 $1,i,j,k$ 分别代入，所得四个矩阵相乘正合上面的乘法表。例如前两个虚单位的像分别是对角阵 $\operatorname{diag}(\mathrm i,-\mathrm i)$ 和上下非对角元为 $1,-1$ 的矩阵，顺次相乘就得到两非对角元同为 $\mathrm i$ 的 $M(k)$。其余各项同样可验。由双线性，$M(pq)=M(p)M(q)$。从矩阵第一行可以读回四个实数，这个表示不会把两个不同的四元数混为一谈，故矩阵乘法的结合律也给出四元数的结合律。
+
+又因为 $\vec q\times\vec q=\vec0$，
+\[
+ q\bar q=\bar q q=t^2+a^2+b^2+c^2 .
+\]
+若 $q\ne0$，右边是严格正的实数，把 $\bar q$ 除以它就得到左右两侧都有效的逆。满足 $q\bar q=1$ 的四元数称为单位四元数，此时逆元恰是 $\bar q$。
+\end{supplement}
+
+\begin{supplement}[用一次乘法读出两种积]
+把 $\vec v=(1,2,0)$、$\vec w=(0,1,3)$ 分别写成 $i+2j$、$j+3k$。相乘得
+\[
+ (i+2j)(j+3k)=k-3j-2+6i=-2+(6i-3j+k).
+\]
+读出 $\vec v\cdot\vec w=2$ 和 $\vec v\times\vec w=(6,-3,1)$。若只有现成的四元数乘法程序，就可以这样同时算出点乘和叉乘。拿后一结果分别与 $\vec v,\vec w$ 点乘，两个零还能检验分量有没有抄错。
+\end{supplement}
+
+两支纯四元数的乘积把点乘和有向面积放在了一起。但乘一个单位四元数未必把三维向量送回三维向量，例如 $i^2=-1$ 是实数。要用四元数描述空间旋转，还得想办法让结果仍是纯四元数。
+
+\begin{supplement}[怎样让旋转后的向量仍在三维空间里]
+取沿转轴的单位向量 $\vec e$，把它看成纯四元数，便有 $\vec e^{\,2}=-1$。记 $q=c+s\vec e$，其中 $c=\cos t,\ s=\sin t$。由 $q\bar q=1$，可以试着左乘 $q$ 再右乘它的逆 $\bar q$。这样做有一个好处。沿轴的分量与 $q$ 交换，两次乘法恰好抵消。
+
+若 $\vec v\perp\vec e$，点乘为零，故 $\vec e\vec v=\vec e\times\vec v=-\vec v\vec e$。于是 $\vec v\bar q=q\vec v$，从而
+\[
+ q\vec v\bar q=q^2\vec v
+ =(c^2-s^2)\vec v+2cs(\vec e\times\vec v).
+\]
+两分量合起来就是上回绕轴转过 $2t$ 的公式。要转过 $\theta$，取 $t=\theta/2$ 即可。
+\end{supplement}
+
+写几何证明时若只要平面法向量，直接用叉乘往往更清楚。先认出一种工具在哪些问题上会出现，再决定眼前是否采用它，比一开始就背下繁长的运算表更有帮助。
+
+\begin{courseboard}[实数上的结合除代数]
+在有限维、有单位元 $1\ne0$、乘法结合、每个非零元可逆的实代数中，按同构分类只有 $\R,\C,\mathbb H$ 三种。这是弗罗贝尼乌斯定理，此处只用它说明条件的约束力，不以它证明四元数的性质。
+\end{courseboard}
+若还要求交换性，四元数便被排除。若放宽结合性，又可以讨论八元数。所谓“唯一”要保留这些条件并按同构理解，改一套字母或坐标并未得到另一种除代数。
+
+\section{更换标架时，点留在原处}\label{sec:g5frame}
+上一节把不同的运算合在同一个式子里，现在反过来，看看怎样把同一幅图形写成不同的式子。若按方程次数，通常会先讲直线、平面，再讲二次曲线。若想看清几何变换的作用，则不妨先挑一个图形，让方程一旦化简就能读出真正有用的几何量。平面二次曲线正适合作例子。直线斜放时仍然看得出是直线，一个椭圆斜放时，方程里却可能多出 $xy$ 项，连长短轴都难辨认。
+
+\subsection{二次方程中的几个二}
+把二次方程写成
+\[
+ Ax^2+2Bxy+Cy^2+2Dx+2Ey+F=0,\qquad(A,B,C)\ne(0,0,0).
+\]
+为何只有三项带二？给 $(x,y)$ 添一个分量一，方程就可写成
+\[
+ \begin{pmatrix}x&y&1\end{pmatrix}
+ \begin{pmatrix} A&B&D\\ B&C&E\\ D&E&F\end{pmatrix}
+ \begin{pmatrix}x\\y\\1\end{pmatrix}=0.
+\]
+对称矩阵的两个 $B$ 分别给出 $xBy$ 和 $yBx$。一次项同样来自与末分量一的两次配对，故也带二。若手中的方程写成 $xy$ 的系数为 $b$，放入矩阵时记得两处各放 $b/2$。
+
+想辨认图形，常选方便的坐标系让尽可能多的项消失，这就是求标准形。另一个有用的问题是，哪些系数的组合无论怎样移轴、转轴都不变？若能直接找到这样的量，有些分类便不必先算出整套新坐标。要回答两问，先算清换标架的方向。
+
+\subsection{谁表示谁}
+在纸上固定一点 $P$，让坐标纸在它下面移动。旧标架记为 $[O;\vec e_1,\vec e_2]$，新标架记为 $[O';\vec e'_1,\vec e'_2]$。点 $P$ 在两者中的坐标列分别为 $u=(x,y)^{\mathsf T}$ 和 $u'=(x',y')^{\mathsf T}$。在旧标架里量出新原点及两支新基向量，记
+\[
+ \begin{aligned}
+ \overrightarrow{OO'}&=(\vec e_1,\vec e_2)p,\qquad p=\binom hk,\\
+ (\vec e'_1,\vec e'_2)&=(\vec e_1,\vec e_2)R,\qquad
+ R=\begin{pmatrix}a&b\\c&d\end{pmatrix}.
+ \end{aligned}
+\]
+第一列 $(a,c)^{\mathsf T}$ 是 $\vec e'_1$ 在旧基下的坐标，第二列 $(b,d)^{\mathsf T}$ 是 $\vec e'_2$ 在旧基下的坐标。由新基不共线知 $R$ 可逆。若别处把向量写成行，就先认准基向量排成了行还是列，不能只照抄字母的次序。
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,thick]
+\coordinate(O)at(0,0);\coordinate(Q)at(2.4,.72);\coordinate(P)at(6,2.8);
+\draw[->] (O) node[below left]{$O$}--(1.15,0) node[below]{$\vec e_1$};
+\draw[->] (O)--(0,1.15) node[left]{$\vec e_2$};
+\draw[->,CourseResult](Q) node[below]{$O'$}--++(-20:1.15) node[right]{$\vec e'_1$};
+\draw[->,CourseResult](Q)--++(70:1.15) node[above]{$\vec e'_2$};
+\draw[->,CourseDefinition](O)--(Q);
+\draw[->,CourseDefinition](Q)--(P) node[right]{$P$};
+\draw[->,CourseAside,dashed](O)--(P);
+\end{tikzpicture}
+\end{center}
+虚线与两段实线有同一终点。由
+$\overrightarrow{OP}=\overrightarrow{OO'}+\overrightarrow{O'P}$ 得
+\[
+ (\vec e_1,\vec e_2)u
+ =(\vec e_1,\vec e_2)p+(\vec e_1,\vec e_2)R u'.
+\]
+基下的分解唯一，比较系数可知
+\[
+ \boxed{u=Ru'+p},\qquad u'=R^{-1}(u-p).
+\]
+数据是用旧基表示新基，结果却能用新坐标表示旧坐标。原因就在第二段路 $\overrightarrow{O'P}$，它的两个新分量各乘一支新基向量，正好选出 $R$ 两列的线性组合。要把旧方程写成新方程，直接代入 $u=Ru'+p$ 即可，连逆矩阵都不用求。若 $P=O'$，代入 $u'=0$ 应得到 $u=p$，这是核对平移符号的简便办法。
+
+\subsection{移轴与转轴}
+只换原点叫作移轴，$R=I$，即 $x=x'+h$、$y=y'+k$。若在正向单位正交坐标中只绕原点把两轴逆时针转 $\theta$，则 $p=0$。第一支新基向量的旧坐标为 $(\cos\theta,\sin\theta)$，再转直角得到第二支，故
+\[
+ R_\theta=\begin{pmatrix}\cos\theta&-\sin\theta\\
+                    \sin\theta&\cos\theta\end{pmatrix}.
+\]
+这里 $R_\theta^{-1}=R_\theta^{\mathsf T}=R_{-\theta}$，所以轴转正角，固定点的坐标按负角改变。反射也能保持距离，却会改变标架的手性。一般仿射标架甚至可以剪切和伸缩，若想直接从方程读出长度，就要保留单位正交这个条件。
+
+\begin{supplement}[第一支新基向量已知，第二支怎样选]
+设新旧两组基都单位正交，记 $R$ 的列为 $r_1,r_2$，旧基单位正交保证 $r_i^{\mathsf T}r_j$ 正是两支新基向量的点乘。新基也单位正交，所以 $R^{\mathsf T}R=I$。反过来，这个矩阵等式恰好说两支新基向量长度为一且互相垂直。
+
+在平面上固定 $r_1=(c,s)^{\mathsf T}$，其中 $c=\cos\theta,\ s=\sin\theta$。与它垂直且单位长的向量只有一对相反向量。把图中的第一支新基向量逆时针转直角得到左图的第二支，顺时针转直角得到右图的第二支。
+\begin{center}
+\begin{tikzpicture}[>=Stealth,thick]
+\foreach \x/\y in {0/125,5.3/-55}{
+ \begin{scope}[shift={(\x,0)}]
+ \draw[->,CourseAside] (-.6,0)--(2,0) node[right] {$x$};
+ \draw[->,CourseAside] (0,-.45)--(0,1.8) node[above] {$y$};
+ \draw[->,CourseResult] (0,0)--(35:1.8) node[right] {$r_1$};
+ \draw[->,CourseDefinition] (0,0)--(\y:1.8) node[right] {$r_2$};
+ \draw (.72,0) arc(0:35:.72) node[midway,right] {$\theta$};
+ \end{scope}
+}
+\node at (.3,-2.18) {$r_2=(-s,c)^{\mathsf T},\quad\det R=1$};
+\node at (5.6,-2.18) {$r_2=(s,-c)^{\mathsf T},\quad\det R=-1$};
+\end{tikzpicture}
+\end{center}
+右图可由左图只反转第二支新基向量得到。长度和夹角都没有改变，但两根轴的定向翻转了。
+\end{supplement}
+
+\begin{furtherreading}
+尤承业《解析几何》（2004 年第 1 版）第 3 章第 1 节 1.5，页 131–133，命题 3.2 先说明直角坐标之间的过渡矩阵为什么正交，再列出平面上的两种矩阵。对照图 3.1，辨认哪一幅只转动了轴，哪一幅还换了手性。
+\end{furtherreading}
+
+\section{斜放的椭圆怎样显出长轴}\label{sec:g5ellipse}
+试求 $x^2+2xy+5y^2=1$ 的两条半轴。顺手配方得到
+\[
+ (x+y)^2+4y^2=1.
+\]
+这确实把方程化成了两个平方的和。可若设 $X=x+y,\ Y=y$，反解得 $(x,y)=(X-Y,Y)$。沿新纵轴走一个单位，对应原坐标里的 $(-1,1)$，它既非单位长，又不与 $(1,0)$ 正交。因此原椭圆的半轴长不能读作 $1,1/2$。
+
+\begin{supplement}[把配方得到的网格画回原平面]
+左图把 $X,Y$ 当作两条互相垂直的单位轴，右图把相同的一格格坐标按 $x=X-Y,\ y=Y$ 送回原平面。每格半个单位。竖线变斜，横线不转。观察 $P=(1,0)$ 和 $Q=(0,1/2)$ 的像。
+\begin{center}
+\begin{tikzpicture}[scale=1.9,thick,>=Stealth]
+\begin{scope}
+\draw[CourseAside!65,step=.5,thin] (-1,-.5) grid (1,.5);
+\draw[->] (-1.15,0)--(1.22,0) node[right] {$X$};
+\draw[->] (0,-.7)--(0,.8) node[above] {$Y$};
+\draw[CourseResult,very thick] (0,0) ellipse[x radius=1,y radius=.5];
+\fill (1,0) circle(.033) node[below right] {$P$};
+\fill (0,.5) circle(.033) node[above right] {$Q$};
+\end{scope}
+\draw[->,CourseDefinition] (1.63,0)--(2.2,0);
+\begin{scope}[shift={(4,0)}]
+\foreach \t in {-1,-.5,0,.5,1}
+ \draw[CourseAside!65,thin] ({\t+.5},-.5)--({\t-.5},.5);
+\foreach \t in {-.5,0,.5}
+ \draw[CourseAside!65,thin] ({-1-(\t)},\t)--({1-(\t)},\t);
+\draw[->] (-1.35,0)--(1.45,0) node[right] {$x$};
+\draw[->] (0,-.7)--(0,.8) node[above] {$y$};
+\draw[CourseResult,very thick,domain=0:360,samples=90] plot ({cos(\x)-.5*sin(\x)},{.5*sin(\x)});
+\draw[CourseDefinition] (0,0)--(-.5,.5);
+\fill (1,0) circle(.033) node[above right] {$P'$};
+\fill (-.5,.5) circle(.033) node[above left] {$Q'$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+$P'=(1,0)$，$Q'=(-1/2,1/2)$。两向径点乘为 $-1/2$，不能同为半轴。
+\end{supplement}
+
+原式没有一次项，点 $(x,y)$ 与 $(-x,-y)$ 同进同出，原点已经是中心。只转轴便有望消去交叉项。记 $c=\cos\theta,s=\sin\theta$，令 $M=\left(\begin{smallmatrix}1&1\\1&5\end{smallmatrix}\right)$。原式左边是 $u^{\mathsf T}Mu$，将 $u=R_\theta u'$ 代入，得到的新矩阵为
+\[
+ \begin{aligned}
+ R_\theta^{\mathsf T}MR_\theta
+ &=\begin{pmatrix}c&s\\-s&c\end{pmatrix}
+   \begin{pmatrix}1&1\\1&5\end{pmatrix}
+   \begin{pmatrix}c&-s\\s&c\end{pmatrix}\\
+ &=\begin{pmatrix}
+ c^2+2cs+5s^2 & c^2+4cs-s^2\\
+ c^2+4cs-s^2 & s^2-2cs+5c^2
+ \end{pmatrix}.
+ \end{aligned}
+\]
+第一项等于把新第一轴方向 $(c,s)$ 直接代进原来的二次式。右上角需要两个方向交叉配对。第二支新方向是 $(-s,c)$，故
+\[
+ M\binom{-s}{c}=\binom{c-s}{5c-s},\qquad
+ c(c-s)+s(5c-s)=c^2+4cs-s^2 .
+\]
+因 $M$ 对称，左下角已经知道了。右下角把第一项中的 $(c,s)$ 换成 $(-s,c)$ 即可。
+
+要消去交叉项，须令非对角元为零。把二次的三角式收成二倍角式，
+\[
+ \cos2\theta+2\sin2\theta=0,\qquad \tan2\theta=-\frac12 .
+\]
+这里 $\cos2\theta=0$ 不可能满足前式，故可作除法。无需解出 $\theta$，取 $\cos2\theta=2/\sqrt5$、$\sin2\theta=-1/\sqrt5$。两个对角元之和为六，第一个是
+\[
+ 3-2\cos2\theta+\sin2\theta=3-\sqrt5,
+\]
+所以新方程为
+\[
+ (3-\sqrt5)x'^2+(3+\sqrt5)y'^2=1 .
+\]
+两个系数都正，图形确为椭圆。第一项系数较小，因此沿 $x'$ 轴走到椭圆需走得更远。两半轴长分别为 $1/\sqrt{3-\sqrt5}$ 和 $1/\sqrt{3+\sqrt5}$。若把两倍角的正弦、余弦同时反号，两轴只会对调。
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=2.25]
+ \draw[->,CourseAside](-1.46,0)--(1.52,0)node[right]{$x$};
+ \draw[->,CourseAside](0,-.84)--(0,.86)node[above]{$y$};
+ \begin{scope}[rotate=-13.28253]
+  \draw[CourseResult,very thick](0,0)ellipse[x radius=1.14412,y radius=.43702];
+  \draw[->](-1.35,0)--(1.42,0)node[right]{$x'$};
+  \draw[->](0,-.78)--(0,.77)node[right]{$y'$};
+  \draw[CourseDefinition,very thick](0,0)--(1.14412,0);
+  \fill[CourseDefinition](1.14412,0)circle(.033);
+ \end{scope}
+ \draw[->](.75,0)arc[start angle=0,end angle=-13.28253,radius=.75];
+ \node at(-6.6:.96){$\theta$};
+\end{tikzpicture}
+\end{center}
+图中取 $-\pi/4<\theta<0$，从旧横轴顺时针转过一个锐角才到长轴。沿这个方向走，离开原点时 $x$ 与 $y$ 异号，交叉项为负。沿长轴的单位步长使二次式取值 $3-\sqrt5<1$，故比沿横轴走得更远才到边界。
+
+\begin{supplement}[这两个数和黄金比例的联系]
+令 $\varphi=(1+\sqrt5)/2$，则 $3+\sqrt5=2\varphi^2$，而两系数之积为四，故 $3-\sqrt5=2/\varphi^2$。半轴长与相应系数的平方根成反比，故长短半轴之比为 $\sqrt{(3+\sqrt5)/(3-\sqrt5)}=\varphi^2$。这也给出了检验根号及轴次序的办法。
+\end{supplement}
+
+从一块球面区域到一个斜放的椭圆，判断图形时都要先问工具保留了什么。等积剪拼保面积，未必保边长。一般坐标代换能去掉交叉项，却未必允许读出真实的轴长。现在已用转轴解决一个具体例子。再遇到任意二次方程，可否在转轴之前就读出这两个平方项系数，提前知道它表示哪类图形？
+
+\Needspace{33\baselineskip}
+\fi
+\begin{chapterreview}
+\ReviewSection{角超为什么给出面积}
+单位球面总面积 $4\pi$。面积非负、单调、有限可加且在等距变换下不变。等分周角再拼合，得角为 $\theta$ 的月形面积 $2\theta$，先对周角的有理倍成立，再用相差 $1/n$ 周的两角夹逼。非退化短弧凸三角形面积记为 $S$，跨三边的邻块面积记为 $S_A,S_B,S_C$。三边所在大圆分球面为八块，每对对径块中恰有一块属于上述四块，故合计 $2\pi$。将 $2A=S+S_A$ 及另两式相加，得 $S=A+B+C-\pi$。也可连同对径月形一起数，全球盖一遍，原三角形与对径像各多盖两遍，故 $4(A+B+C)=4\pi+4S$。三角形含小圆盘，有限次旋转可覆盖全球，故 $S>0$ 且 $A+B+C>\pi$。等面积的平面多边形能通过有限次剪拼互相转化，等体积的多面体却未必能这样拼合。
+\ifreviewonly
+\begin{center}
+\GeoLune
+\end{center}
+四个直角月形铺满球面，故 $L(\pi/2)=\pi$，可检查系数 $2$。
+\fi
+
+\ReviewSection{四元数与三维向量}
+$q=t+ai+bj+ck$，$i^2=j^2=k^2=ijk=-1$。乘法结合，$ij=k=-ji$，另两组循环。共轭保留实部，虚部取反。将 $q$ 映为复矩阵 $\left(\begin{smallmatrix}t+a\mathrm i&b+c\mathrm i\\-b+c\mathrm i&t-a\mathrm i\end{smallmatrix}\right)$，核对基的乘法表即知它保乘法，第一行可恢复 $q$，故结合律由矩阵继承。纯四元数相乘，
+$\vec v\vec w=-\vec v\cdot\vec w+\vec v\times\vec w$。对调两因子，数量部分不变，向量部分反号。代入 $i^2=-1$ 核对点乘前的负号。若改读 $\vec v\bar{\vec w}$ 的数量部分，就直接得到点乘，但向量部分要反号才得叉乘。又由 $\vec q\times\vec q=\vec0$ 得 $q\bar q=\bar q q=t^2+a^2+b^2+c^2$，故非零四元数皆可逆，逆元为 $\bar q/(t^2+a^2+b^2+c^2)$。按弗罗贝尼乌斯定理，有限维实结合除代数按同构仅有 $\R,\C,\mathbb H$。
+
+绕单位轴向量 $\vec e$ 转角 $\theta$，取 $q=\cos(\theta/2)+\vec e\sin(\theta/2)$，把 $\vec v$ 送到 $q\vec v\bar q$。沿轴分量与 $q$ 交换，保持不动。若 $\vec v\perp\vec e$，则 $\vec v\bar q=q\vec v$，故结果为 $q^2\vec v$，这解释了为什么要取半角。
+
+\ReviewSection{固定点，移动坐标轴}
+新原点及两支新基向量的旧坐标分别为 $p$、$R$ 的两列。由 $\overrightarrow{OP}=\overrightarrow{OO'}+\overrightarrow{O'P}$ 得旧坐标 $u=Ru'+p$，代回旧方程时不用求逆。移轴取 $R=I$，转轴取 $p=0$ 及
+\[
+ R_\theta=\begin{pmatrix}\cos\theta&-\sin\theta\\\sin\theta&\cos\theta\end{pmatrix}.
+\]
+对椭圆 $(x+y)^2+4y^2=1$，取 $x+y,y$ 为坐标时新基 $(1,0),(-1,1)$ 不正交。改用转轴，令 $R_\theta^{\mathsf T}MR_\theta$ 的非对角元 $\cos2\theta+2\sin2\theta=0$，得对角元 $3\mp\sqrt5$，半轴长为 $1/\sqrt{3\mp\sqrt5}$。
+\end{chapterreview}

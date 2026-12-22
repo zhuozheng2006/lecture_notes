@@ -1,0 +1,463 @@
+\chapter{循平行线认定实比例\quad 换仿射基辨明不变量}\label{ch:g13real}
+\newcommand{\GeoShearOrder}{%
+\begin{tikzpicture}[>=Stealth]
+ \draw[->](-3,0)--(3,0)node[right]{$x$};
+ \draw[CourseDefinition,thick,->](0,1.45)--(-2,-1.45)node[below]{$S_kF(P)$};
+ \draw[CourseResult,thick,->](0,1.45)--(2,-1.45)node[below]{$FS_k(P)$};
+ \draw[dashed](0,1.45)node[above]{$P$}--(0,-1.45)node[below]{$F(P)$};
+ \draw[CourseDefinition,->](0,-1.45)--(-1.91,-1.45);
+ \fill (-1,0)circle(1.6pt) (1,0)circle(1.6pt);
+\end{tikzpicture}%
+}
+\ifreviewonly\else
+
+在一条直线上，依次标出坐标为 $0,1,\sqrt3$ 的三点。作一次仿射变换，以前两点的像为新的零点和单位点，第三点的像还在 $\sqrt3$ 处吗？\S\ref{sec:g12ratio} 已解决有理数的情形。若直接取一列有理数趋于 $\sqrt3$，就得解释为何它们的像也趋向所求的像。保直线的定义没有给出连续性。能否先证明原来位于一个有理点左边的点，变换后仍在相应的一侧？
+
+\section{借平行线把两个实数乘起来}\label{sec:g13scale}
+\subsection{五个点怎样定出第六个点}
+
+设 $\phi$ 是 $E^3$ 上把每条直线映成整条直线的双射。由 \S\ref{sec:g12parallel}、\S\ref{sec:g12add}，$\phi$ 保平行，并且
+\[
+ T=\phi_*,\qquad
+ T(\overrightarrow{PQ})=\overrightarrow{\phi(P)\phi(Q)}
+\]
+是自由向量空间 $V=V(E^3)$ 上的可加双射。固定 $\vec a\ne\vec0$。平行于 $\vec a$ 的向量经 $T$ 后仍平行于 $T(\vec a)$，且 $T(\vec a)\ne\vec0$。因此每个 $\lambda\in\R$ 决定唯一的 $\bar\lambda$，使
+\[
+ T(\lambda\vec a)=\bar\lambda\,T(\vec a).
+\]
+此时横线表示由 $\phi,\vec a$ 和 $\lambda$ 决定的实数，还不知道它是不是 $\lambda$。
+
+有了加法，$T((r+s)\vec a)$ 可以拆开。要处理乘法，得把 $\lambda\mu\vec a$ 看成 $\mu\vec a$ 再放大 $\lambda$ 倍。难处在于，改用 $\mu\vec a$ 作参照以后，对应的倍数会不会变？以下用两条平行线把这两次比较画在一起。
+
+\begin{center}
+\begin{tikzpicture}[thick,>=Stealth]
+ \coordinate(O) at (0,0);
+ \coordinate(A) at (1.4,1.55);
+ \coordinate(C) at (3,.4);
+ \coordinate(B) at ($(A)!.6!(C)$);
+ \coordinate(Ap) at ($(O)!1.85!(A)$);
+ \coordinate(Cp) at ($(O)!1.85!(C)$);
+ \coordinate(Bp) at ($(O)!1.85!(B)$);
+ \draw[CourseAside] (Ap)--(O)--(Cp) (O)--(Bp);
+ \draw[->,CourseDefinition](A)--(C);
+ \draw[->,CourseResult](Ap)--(Cp);
+ \foreach \p/\s/\w in {A/A/left,B/B/below,C/C/below right,Ap/{A'}/above,Bp/{B'}/above,Cp/{C'}/right,O/O/left}
+   \fill(\p)circle(1.6pt)node[\w]{$\s$};
+ \node[above right] at (1.75,1.42) {$\vec a$};
+ \node[above right] at (3.21,2.54) {$\lambda\vec a$};
+ \draw[->] (6.2,1.32)--(7.28,1.32) node[midway,above]{$\phi$};
+ \begin{scope}[xshift=7.95cm]
+ \coordinate(o) at (0,0);
+ \coordinate(a) at (.85,1.33);
+ \coordinate(c) at (2.72,.69);
+ \coordinate(b) at ($(a)!.6!(c)$);
+ \coordinate(ap) at ($(o)!1.85!(a)$);
+ \coordinate(cp) at ($(o)!1.85!(c)$);
+ \coordinate(bp) at ($(o)!1.85!(b)$);
+ \draw[CourseAside] (ap)--(o)--(cp) (o)--(bp);
+ \draw[->,CourseDefinition](a)--(c);
+ \draw[->,CourseResult](ap)--(cp);
+ \fill(b)circle(1.6pt)node[below,yshift=-12pt]{$B_1$}; \foreach \p/\s/\w in {a/A/left,c/C/below right,ap/{A'}/above,bp/{B'}/above,cp/{C'}/right,o/O/left}
+   \fill(\p)circle(1.6pt)node[\w]{$\s_1$};
+ \end{scope}
+\end{tikzpicture}
+\end{center}
+右图下标 $1$ 表示取像。图中只用相交和平行关系，暂不把图上两段的长短或内外次序当作已知。
+
+取 $\overrightarrow{AC}=\vec a$，在直线 $AC$ 上取 $B$ 使 $\overrightarrow{AB}=\mu\vec a$。再取直线外一点 $O$。由 $O$ 出发，将 $A,B,C$ 的位置向量同乘 $\lambda$，得到 $A',B',C'$。于是
+\[
+ \overrightarrow{A'C'}=\lambda\vec a,\qquad
+ \overrightarrow{A'B'}=\lambda\mu\vec a .
+\]
+先看 $\lambda\ne0,1$。固定中心 $O$ 及其像 $O_1$ 后，知道 $A,C,B,A',C'$ 的像，$B'$ 的像便由 $O_1B_1$ 和 $A'_1C'_1$ 的交点确定。这就是五个点定出第六个点的含义。
+
+在像图中，沿 $O_1A_1$ 量得某个有向倍数 $k$，使 $\overrightarrow{O_1A'_1}=k\overrightarrow{O_1A_1}$。因 $A'_1$ 与 $O_1,A_1$ 均不同，$k\ne0,1$。以 $O_1$ 为中心、$k$ 为系数的位似（允许负系数），必把 $A_1C_1$ 送到经过 $A'_1$ 且与 $A_1C_1$ 平行的直线。这条线只能是 $A'_1C'_1$。它与直线 $O_1C_1$、$O_1B_1$ 相交，说明同一次位似也把 $C_1,B_1$ 送到 $C'_1,B'_1$。由此
+\[
+ \overrightarrow{A'_1C'_1}=k\overrightarrow{A_1C_1},\qquad
+ \overrightarrow{A'_1B'_1}=k\overrightarrow{A_1B_1}.
+\]
+第一式说 $k=\bar\lambda$，用到第二式中便得
+\[
+ \boxed{T(\lambda\mu\vec a)=\bar\lambda\,T(\mu\vec a)}.
+\]
+即使 $B=A$ 或 $B=C$，式子仍成立。$\lambda=0,1$ 时直接代入即可。可见把作为参照的 $\vec a$ 换成 $\mu\vec a$（$\mu\ne0$），缩放系数仍为同一个 $\bar\lambda$。把右端再展开一次，比较 $T(\vec a)$ 的系数，就有
+\[
+ \overline{\lambda\mu}=\bar\lambda\,\bar\mu .
+\]
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+ \draw[CourseAside](-2.85,1.71)--(1.9,-1.14) (-2.85,-1.71)--(1.9,1.14) (-2.85,-.57)--(1.9,.38);
+ \draw[->,thick,CourseDefinition](1.9,-1.14)node[below]{$A$}--(1.9,1.14)node[above]{$C$};
+ \draw[->,thick,CourseResult](-2.85,1.71)node[above]{$A'$}--(-2.85,-1.71)node[below]{$C'$};
+ \fill(0,0) circle(1.5pt) node[below=4pt]{$O$};
+ \fill(1.9,.38)circle(1.5pt)node[right]{$B$};
+ \fill(-2.85,-.57)circle(1.5pt)node[left]{$B'$};
+ \node[right] at (3,.6){$\lambda=-3/2,\quad\mu=2/3$};
+ \node[right] at (3,-.4){$\overrightarrow{A'B'}=-\overrightarrow{AC}$};
+\end{tikzpicture}
+\end{center}
+负倍数时两条平行线在 $O$ 的两侧，仍可用同样的交点认出 $B'$。如果只比较长度，上图中 $\lambda\mu=-1$ 的负号就会丢掉。
+
+\begin{supplement}[在另一条方向上能否沿用同一倍数]
+上面的证明只比较平行的底边及其上的分段，用到了一个线外点。若要在比较大小之前先去掉对方向的依赖，可以取与 $\vec a$ 不平行的 $\vec b$。记缩放 $\vec a,\vec b,\vec a+\vec b$ 时各自出现的系数为 $u,v,w$。可加性给出
+\[
+ uT(\vec a)+vT(\vec b)=T(\lambda(\vec a+\vec b))
+ =wT(\vec a)+wT(\vec b).
+\]
+两支像向量仍不平行，因为相交于一点的两条不同直线不能有相同的像。因此比较系数得 $u=v=w$。若两支非零向量平行，可另选一支与它们不平行的向量，分别比较。在实直线上，恰恰少了这支辅助向量。回看 \S\ref{sec:g12formula} 中的 $x\mapsto x^3$。从 $0$ 到 $1$ 和从 $1$ 到 $2$ 的位移都是 $1$，像点间的位移却分别为 $1$ 和 $7$。在这个例子里，连自由向量的像都不能定义。
+\end{supplement}
+
+\subsection{从平方到大小次序}
+从乘法里怎样读出正负？令 $\mu=\lambda$，就有
+\[
+ T(\lambda^2\vec a)=\bar\lambda\,T(\lambda\vec a)
+ =\bar\lambda^2 T(\vec a).
+\]
+给定 $t>0$，可取实数 $\lambda=\sqrt t\ne0$。若 $\bar\lambda=0$，则 $T(\lambda\vec a)=T(\vec0)$，与单射性矛盾。故 $\bar t=\bar\lambda^2>0$。而 $t<0$ 时，$\bar t=-\overline{-t}<0$，这里用的是可加性。在直线上说，正倍延长仍为正倍，反向仍为反向。注意 $\bar t$ 中的 $t$ 可取任意实数，不能只检验有理数的平方。
+
+给定 $r,s\in\R$，为了比较 $\bar r,\bar s$，先把它们的差还原为一个数的像，
+\[
+ (\bar r-\bar s)T(\vec a)
+    =T(r\vec a)-T(s\vec a)
+    =T((r-s)\vec a)
+    =\overline{r-s}\,T(\vec a).
+\]
+因此 $\bar r-\bar s$ 与 $r-s$ 同号。由\S\ref{sec:g12ratio} 的有理数齐次性，$s$ 若有理便有 $\bar s=s$。这说明在 $r$ 左边的有理数都在 $\bar r$ 左边，在 $r$ 右边的也都在 $\bar r$ 右边。实数由它对有理数所作的分割确定，因而 $\bar r=r$。具体说，若 $r<\bar r$，两者之间必有有理数 $s$，此时 $r<s$ 却有 $\bar r>s=\bar s$，与保序矛盾。另一种严格不等式同样被排除。这里并没有把极限穿过 $T$。
+
+\begin{courseboard}[仿射变换诱导实线性同构]
+对所有 $\vec a\in V$ 及 $r\in\R$，都有 $T(r\vec a)=rT(\vec a)$。非零向量的情形刚已证明，零向量的情形由 $T(\vec0)=\vec0$ 得到。结合可加性和双射性，得
+\[
+ \operatorname{Aff}(E^3)\longrightarrow\operatorname{GL}(V),\qquad
+ \phi\longmapsto \phi_* .
+\]
+\end{courseboard}
+
+原先 $\sqrt3$ 所在的位置现在确定了。回看这段推导，平行线给出了实数的乘法，平方使正数可辨，最后才用到有理数的稠密性。这与用戴德金分割刻画实数的想法相通。换成其他数域，例如讨论 $p$ 进数时，不能照搬这一套按实数大小比较的论证。
+
+\begin{supplement}[换数域时可能出现什么]
+二维复向量空间 $\C^2$ 上逐坐标取复共轭。复直线 $P+tU$ 的像为 $\overline P+\bar t\,\overline U$，仍是整条复直线，映射也是可加双射。可是把向量乘 $\mathrm i$ 再取像，等于把像乘 $-\mathrm i$。因此只凭这些几何与加法性质，在复数域上确实推不出复线性。这里横线按通常含义表示复共轭。
+\end{supplement}
+
+\begin{furtherreading}
+尤承业《解析几何》（2004 年第 1 版）第 4 章第 2 节，印刷页 187–189，定理 4.1。比较图 4.5 的作法。书里先对不共线向量比较同一伸缩，继而引入第三个方向，最后从正实数能开平方推到有理数夹逼。
+\end{furtherreading}
+
+\section{从分比回到仿射坐标式}\label{sec:g13affeq}
+\S\ref{sec:g1ratio} 定义的简单比也常称为分比。$A\ne B$，$P$ 在直线 $AB$ 上且 $P\ne B$ 时，
+\[
+ (A,B;P)=\frac{\overrightarrow{AP}}{\overrightarrow{PB}}=t
+ \quad\Longleftrightarrow\quad
+ \overrightarrow{AP}=t\overrightarrow{PB}.
+\]
+这里的比表示数乘的系数。将 $T$ 作用在等式的两端，实数齐次性就给出
+\[
+ \overrightarrow{\phi(A)\phi(P)}
+       =t\overrightarrow{\phi(P)\phi(B)} .
+\]
+可见有序共线三点的分比保持不变，内分、外分都在其中。若 $P=B$，像仍与终点重合，按先前的约定两边都记作无穷。反过来，若已知分比不变，可以把 $\vec a,\lambda\vec a$ 首尾相接来比较。直接取 $\overrightarrow{PB}=\vec a\ne\vec0,\ \overrightarrow{AP}=\lambda\vec a$，则 $\lambda\ne-1$ 时 $A\ne B$，利用 $T$ 由像点位移定义这一事实，保持这个分比就给出 $T(\lambda\vec a)=\lambda T(\vec a)$。$\lambda=-1$ 已由可加性得到。
+
+回到一个仿射标架 $F=[O;\vec e_1,\vec e_2,\vec e_3]$，把三支基向量排成一行，简写为 $E$。令
+\[
+ \overrightarrow{O\phi(O)}=EC,\qquad
+ (T(\vec e_1),T(\vec e_2),T(\vec e_3))=EA .
+\]
+$A$ 的每一列是一个基向量的像在原基下的坐标。由于 $T$ 可逆，$A$ 可逆。若 $\overrightarrow{OP}=EX$，现在已能对 $X$ 的三个实数分量使用齐次性，故
+\[
+ \overrightarrow{O\phi(P)}
+ =\overrightarrow{O\phi(O)}+T(\overrightarrow{OP})
+ =EC+EAX.
+\]
+这就完成了\S\ref{sec:g12formula} 留下的论证。$\phi$ 的坐标式为 $Y=AX+C$。线性的是诱导的向量变换 $X\mapsto AX$。点的坐标变换还多了常数列 $C$，只有原点不动时才是线性映射。
+
+\section{同一个变换怎样换标架}\label{sec:g13change}
+\subsection{输入与输出都要改写}
+同一面墙上的挂钟，把指针绕钟心转过三十度。以钟心为原点，旋转没有平移项。改用墙角作原点，同一次旋转就会多出常数列。怎样从一个式子认出这是同一个动作？先求换标架时整个仿射式怎样改变。
+
+另取标架 $F'=[O';\vec e'_1,\vec e'_2,\vec e'_3]$。沿用 \S\ref{sec:g5frame} 把新基写在旧基里的办法，这里记
+\[
+ \overrightarrow{OO'}=ER,\qquad
+ (\vec e'_1,\vec e'_2,\vec e'_3)=ES .
+\]
+其中 $R$ 为列，$S$ 为可逆矩阵。$P$ 的新旧坐标用 $X',X$ 表示，$\phi(P)$ 的新旧坐标用 $Y',Y$ 表示。两点都按同一条规则换坐标，
+\[
+ X=SX'+R,\qquad Y=SY'+R.
+\]
+若只在 $Y=AX+C$ 右边代入第一个式子，得到的是像点的旧坐标。要读出它的新坐标，还应将第二个式子也代入，
+\[
+ SY'+R=A(SX'+R)+C.
+\]
+因此 $Y'=A'X'+C'$，其中
+\[
+ \boxed{A'=S^{-1}AS,\qquad C'=S^{-1}(AR+C-R)}.
+\]
+移原点只改常数列。令 $S=I$，可见 $C'=0$ 的条件恰是 $AR+C=R$。也就是说，只有把原点放在不动点上，才能把这条坐标式的常数列完全消去。
+
+\begin{supplement}[不动点有多少个]
+把 $AR+C=R$ 写成 $(I-A)R=C$，就能用一个线性方程组同时回答“能否消去常数列”和“原点有几种选法”。若 $C$ 不在 $I-A$ 的列空间内，方程无解。若求得一个解 $R_0$，其余解与它的差都满足 $(I-A)U=0$，故全体不动点为
+\[
+ R_0+\ker(I-A).
+\]
+若 $1$ 不是 $A$ 的特征值，$I-A$ 可逆，这时，任意常数列都能消去，且新原点唯一。$1$ 是特征值时，还要查方程是否有解。
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+ \foreach \p in {0,4.1,8.2}{
+  \begin{scope}[xshift=\p cm]
+   \draw[->](-1.52,0)--(1.52,0);
+   \draw[->](0,-1.15)--(0,1.15);
+  \end{scope}
+ }
+ \draw[->,CourseDefinition,thick] (.88,0) arc[start angle=0,end angle=90,radius=.88];
+ \fill[CourseResult](0,0) circle(2.4pt);
+ \draw[CourseResult,very thick](2.76,0)--(5.44,0);
+ \draw[CourseDefinition,->](4.9,.87)--(4.9,-.87);
+ \draw[CourseDefinition,->](3.3,-.87)--(3.3,.87);
+ \draw[CourseDefinition,->,thick](7.4,.87)--(8.6,-.87);
+ \draw[CourseDefinition,->,thick](8.6,-.87)--(9.8,.87);
+ \node at (0,-1.58){旋转，定一点};
+ \node at (4.1,-1.58){反射，定一线};
+ \node at (8.2,-1.58){滑反射，无不动点};
+\end{tikzpicture}
+\end{center}
+中、右两图的线性部分都是 $(x,y)\mapsto(x,-y)$。若平移项为 $(a,b)$，不动点方程就是 $0=a,\ 2y=b$。图中均取 $b=0$，中图 $a=0$，右图 $a\ne0$。改变原点能消去的恰是垂直于镜线的平移分量。
+\end{supplement}
+
+\begin{supplement}[精选例题]\label{sup:g13center}
+在平面直角坐标系内写 $Y=(-y+3,x+1)^{\mathsf T}$。能否只改原点，把式子化成绕原点转直角？线性部分 $(x,y)\mapsto(-y,x)$ 已经合适。解
+\[
+ a=-b+3,\qquad b=a+1
+\]
+得 $(a,b)=(1,2)$。沿用两支基，把原点移到这里，写 $x=x'+1,y=y'+2$，则
+\[
+ (-y+3,x+1)^{\mathsf T}=(1-y',2+x')^{\mathsf T}.
+\]
+减去新原点坐标，像点的新坐标才是 $(-y',x')^{\mathsf T}$。若换成非零平移，$A=I,C\ne0$，则 $R+C=R$ 无解。方程中多出常数列究竟能否消去，要看变换本身。
+\end{supplement}
+
+\subsection{把常数列也纳入矩阵}
+记忆 $C'$ 中的三个加减项容易出错。给坐标列添一个分量 $1$，常数列就是矩阵中与它相乘的最后一列。设
+\[
+ H=\begin{pmatrix}S&R\\0&1\end{pmatrix},\quad
+ M=\begin{pmatrix}A&C\\0&1\end{pmatrix},\quad
+ M'=\begin{pmatrix}A'&C'\\0&1\end{pmatrix}.
+\]
+从 $X'$ 出发，一条路先换到旧标架，再按旧式求像。另一条路先按新式求像，再换到旧标架。
+\begin{center}
+\begin{tikzpicture}[>=Stealth,thick]
+ \node(X) at(0,0){$\binom{X}{1}$};
+ \node(Y) at(4,0){$\binom{Y}{1}$};
+ \node(U) at(0,-2.05){$\binom{X'}{1}$};
+ \node(V) at(4,-2.05){$\binom{Y'}{1}$};
+ \draw[->,CourseResult](U)--(X)node[midway,left]{$H$};
+ \draw[->,CourseResult](X)--(Y)node[midway,above]{$M$};
+ \draw[->,CourseDefinition](U)--(V)node[midway,below]{$M'$};
+ \draw[->,CourseDefinition](V)--(Y)node[midway,right]{$H$};
+\end{tikzpicture}
+\end{center}
+两路给出的都是 $\binom{Y}{1}$，即 $MH=HM'$。这里矩阵相等可由先取 $X'=0$，再取三支标准列验证。前一次比较末列，后三次分别减去末列便比较了其余三列。因此
+\[
+ M'=H^{-1}MH,\qquad
+ H^{-1}=\begin{pmatrix}S^{-1}&-S^{-1}R\\0&1\end{pmatrix}.
+\]
+这正是矩阵的共轭。先把输入还原，再做原来的变换，最后把输出改写。矩阵从右往左读，分块乘开就重得上面的两个式子。
+
+\begin{classroomqa}[为什么二次曲线换轴时乘的是转置？]
+二次型 $X^{\mathsf T}BX$ 最后是一个数。将 $X=SX'$ 代入两个位置，得到 $X'^{\mathsf T}S^{\mathsf T}BSX'$。变换 $X\mapsto AX$ 的结果却是一支坐标列，必须用 $S^{-1}$ 换回新坐标。正交矩阵的逆恰等于转置，才会让两种写法看起来相同。试取 $S=2I$，前一矩阵乘四，后一矩阵原样不动。
+\end{classroomqa}
+
+换原点能否消去常数列，取决于有没有不动点。若没有，能否保留线性部分的矩阵，只靠换基把常数列化成一支标准基列？
+
+\begin{supplement}[没有不动点，常数列就不能简化了吗？]
+反射后接平移，轴向平移分量不能靠更换原点消去。再看一个错切后接平移，
+\[
+ (x,y)\longmapsto(x+y+h,\ y+k).
+\]
+不动点应满足 $y=-h$ 以及 $k=0$，故无不动点时 $k\ne0$。保持原点不变，怎样让平移量 $(h,k)$ 在新基里最简单？把平移向量本身取作第二支基向量 $\vec e'_2$，其新坐标便是 $(0,1)$。还希望保留原来的错切矩阵，就得让第一支基向量等于第二支在错切下的增量。因此取
+\[
+ \vec e'_1=(k,0),\qquad \vec e'_2=(h,k).
+\]
+两列的行列式是 $k^2\ne0$，确为一组基。线性部分把 $\vec e'_1$ 送到自身，把 $\vec e'_2$ 送到 $\vec e'_1+\vec e'_2$，坐标式化为 $(x',y')\mapsto(x'+y',y'+1)$。这里把两个参数都消去了，而不动点仍然不存在。
+\end{supplement}
+
+\begin{furtherreading}
+尤承业《解析几何》（2004 年第 1 版）第 4 章第 3 节，页 200–203，命题 4.6–4.8。书中用两套标架与各自的像排成方框，推导线性部分怎样复合和换基。按命题 4.6 的记号，先作 $A$ 后作 $B$ 得 $BA$，页 202 页首应按前一行的 $BA$ 读。这里给点的坐标添一维，是为了连常数项也一起计算。
+
+刘毅《仿射变换的仿射分类》（2017 年修订）第 1–2 页给出同样的分块共轭式，并继续讨论 $C'$ 不能消去时还可以化到什么程度。
+\end{furtherreading}
+
+\section{仿射特征与保距特征}\label{sec:g13features}
+给点配坐标，给曲面配方程，给仿射变换配矩阵和常数列，都是选定标架以后的解析表示。希望从这些表示里读出点之间怎样关联、曲面有哪些对称、变换究竟做了什么，就要辨认哪些结论在换标架时依旧成立。
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+几何对象 & 选标架后的表示 & 改选标架时的检查 \\
+\midrule
+点 $P$ & 坐标列 $X$ & $X=SX'+R$ \\
+曲面 & 方程 $f(X)=0$ & 代入 $f(SX'+R)=0$ \\
+仿射变换 & $Y=AX+C$ & 输入、输出都换坐标 \\
+\bottomrule
+\end{tabular}
+\end{center}
+如同用代数不变量辨别曲线那样，也可以研究变换自身的特征。在任意仿射标架间变换都不改变的量或性质，叫作\textbf{仿射特征}。只在单位正交标架间变换作检查，所得称为\textbf{保距特征}。前一类当然也是后一类。若进一步只准选右手单位正交标架，原来不能区分的两个方向还可能被区分开。要分清两件事，一是研究的这个变换是否保距，二是拿什么标架来比较它的表现。
+
+\subsection{手性、变积系数和迹}
+$\det(S^{-1}AS)=\det A$。因此即使换到斜标架，仍然能由 $\det A$ 的符号判定 $\phi$ 保向还是反向。其绝对值也有几何含义。由 \S\ref{sec:g4triple} 的混合积公式，取三支不共面的向量，以它们为基，设 $A_0$ 是 $T$ 在这组基下的矩阵，则
+\[
+ \frac{[T(\vec a)\,T(\vec b)\,T(\vec c)]}
+ {[\vec a\,\vec b\,\vec c]}=\det A_0=\det A .
+\]
+故平行六面体的体积都乘 $|\det A|$，称为变积系数。平面上对应的是面积倍数。分子、分母的有向体积可以同时变号，比值不变。
+
+还有哪些数也经得起换基？把 $A$ 改为 $tI-A$，便有
+\[
+ \det(tI-S^{-1}AS)=\det\bigl(S^{-1}(tI-A)S\bigr)=\det(tI-A).
+\]
+所以特征多项式不变，特征值和迹也不变。这里迹是对角元之和，$n$ 阶情形中取 $n-1$ 个 $t$ 的项只可能从主对角线上选出，故 $t^{n-1}$ 的系数就是迹的相反数。两变换的迹若不同，不可能在某两副标架下写成相同的坐标式。上述量全相同却未必足够，例如恒等变换与非零平移的线性部分都是 $I$，一个处处不动，另一个没有不动点。
+
+\subsection{转角和位移长度为何不同}
+平面上已约定正向时，绕一点旋转的角度可取 $0\le\theta<2\pi$。若准许交换标架的手性，记绕原点逆时针转角 $\theta$ 的旋转矩阵为 $R_\theta$，把第二支基向量取反，就由
+\[
+ \begin{pmatrix}1&0\\0&-1\end{pmatrix}
+ R_\theta
+ \begin{pmatrix}1&0\\0&-1\end{pmatrix}=R_{-\theta}
+\]
+看出有向角会变号。空间旋转还有一个立即遇到的问题，轴的两端可以互换，从另一端看去顺逆也对调。因此，若没有额外定向数据，取
+\[
+ \alpha=\min(\theta,2\pi-\theta)\in[0,\pi]
+\]
+才合适。恒等变换对应零角。
+
+乍看转角须量角器才能读。其实平面旋转的矩阵迹是 $2\cos\alpha$，空间旋转在轴方向多一个不动分量，迹是 $1+2\cos\alpha$。只要原来知道这是旋转，即使在斜标架里，矩阵也保留了这个迹。从特征值看，平面部分给出 $e^{\mathrm i\alpha},e^{-\mathrm i\alpha}$，两根不附顺序，故也只确定折回 $[0,\pi]$ 的角。这个角是仿射特征。但一般的仿射换基未必保留矩阵的正交性。
+
+\begin{supplement}[换一副基后直角怎样读]
+在单位正交基下取逆时针直角旋转，换基时把第一支基向量加倍，第二支不变。此时
+\[
+ A=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\qquad
+ S=\begin{pmatrix}2&0\\0&1\end{pmatrix},\qquad
+ A'=S^{-1}AS=\begin{pmatrix}0&-1/2\\2&0\end{pmatrix}.
+\]
+两列用坐标平方和计算，长度变为 $2$ 与 $1/2$，新矩阵不再正交。它的迹仍是零，给出 $\cos\alpha=0$。若要在新标架里直接检验保距，内积矩阵为 $G=S^{\mathsf T}S$，这时 $A'^{\mathsf T}GA'=G$。读转角和检验保距使用了不同的数据。
+\end{supplement}
+
+非零平移恰相反。取一个垂直于平移向量的平面，它与其像之间的距离就是平移量。由 $A=I$ 可知 $C'=S^{-1}C$，改原点 $R$ 不影响它。若 $S$ 正交，$|C'|=|C|$。若 $S=2I$，坐标列长度就只剩一半。真实长度当然没有被改写坐标的操作缩短，改变的是用这副坐标的分量直接套平方和公式所读到的数。只给任意仿射标架里的坐标式，无法靠它认出原来的平移量。因此平移量是保距特征，却不是仿射特征。
+
+\subsection{错切量能不能由矩阵认出}
+在单位正交标架下，平面错切
+\[
+ (x,y)\longmapsto(x+ky,y),\qquad k\ne0
+\]
+逐点固定横轴。离轴一个单位的点都平移了 $|k|$，这个正数叫作错切量。轴没有指定正向，故取长度。错切本身并不保距，例如原点到 $(0,1)$ 的距离从一变为 $\sqrt{1+k^2}$。可是用等距变换同时搬动轴和图形，离轴一单位、移动多远这两件事都原样保留。于是一个不保距的变换也有保距特征。
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,thick]
+\foreach \x/\k/\klab in {0/1.65/{|k_1|},6.45/.78/{|k_2|}}{
+ \begin{scope}[xshift=\x cm]
+ \draw[->](-.5,0)--(4.95,0)node[right]{$\ell$};
+ \draw[CourseAside,dashed](0,0)--(0,1.52)--(2.45,1.52)--(2.45,0);
+ \draw[CourseDefinition](0,0)--(\k,1.52)--({2.45+\k},1.52)--(2.45,0);
+ \draw[->,very thick,CourseResult](0,1.52)--(\k,1.52)node[midway,above]{$\klab$};
+ \node[left]at(0,.71){$1$};
+ \end{scope}
+}
+\end{tikzpicture}
+\end{center}
+两图中虚线表示原矩形，底边均在错切轴 $\ell$ 上，顶边移动的长度不同。怎样让两个不同的错切呈现相同的矩阵？原点仍取在轴上，取第一支基向量为 $\vec e_1=(0,1)$，第二支取为它错切后的位移 $\vec e_2=(k,0)$。于是
+\[
+ T(\vec e_1)=\vec e_1+\vec e_2,\qquad T(\vec e_2)=\vec e_2.
+\]
+无论错切量多少，按这一顺序取基，点的坐标式一律成为
+\[
+ \begin{pmatrix}x'\\y'\\1\end{pmatrix}
+ \longmapsto
+ \begin{pmatrix}1&0&0\\1&1&0\\0&0&1\end{pmatrix}
+ \begin{pmatrix}x'\\y'\\1\end{pmatrix}.
+\]
+代价是第二支基向量的长度恰随错切量而变。只准换单位正交标架时就做不到这一点。
+
+\begin{supplement}[从任一单位正交标架计算错切量]
+若错切轴已是横轴，$A-I$ 中只有一个非零元 $k$。所以错切量的平方为
+\[
+ k^2=\operatorname{tr}\big((A-I)^{\mathsf T}(A-I)\big).
+\]
+这个量是 $A-I$ 所有元素的平方和。换单位正交标架有 $A'-I=S^{\mathsf T}(A-I)S$，代入后中间的 $SS^{\mathsf T}$ 消去，整个乘积只作相似变换，迹不变。空间中若逐点固定一个平面，让每个点沿面内同一方向移动，位移与到平面的有向距离成正比，取一支单位法向量和两支面内单位正交向量作基，也只需查单位法向量的位移长度。
+\end{supplement}
+
+\section{先定住一点，再分离平移}\label{sec:g13split}
+二次曲线的分类、马鞍面和单叶双曲面的直纹性，都促使我们追问图形有哪些对称。现在把使图形彼此对应的动作本身拿来研究，可能的变化就多了。空间中一点只用三个坐标，仿射变换却要 $A$ 的九个分量和 $C$ 的三个分量，还要求 $\det A\ne0$。把反射和错切接连作一次，未必一眼就能叫出结果的名称。所幸无论名称如何，恒等变换、逆变换和复合始终在这族变换之中。先在保距变换中看看怎样利用这点。
+
+\begin{supplement}[一次反射接一次错切会怎样]
+以横轴为镜线作反射 $F$，再作同轴错切 $S_k$，得到
+\[
+ S_kF(x,y)=(x-ky,-y),\qquad FS_k(x,y)=(x+ky,-y).
+\]
+两个结果都逐点固定横轴，每一点与其像的中点均在横轴上。第一式的位移向量为 $-y(k,2)$，第二式为 $y(k,-2)$。所以 $k\ne0$ 时，两次复合给出方向不同的斜反射。
+
+\begin{center}
+\GeoShearOrder
+\end{center}
+图取 $k>0$。横轴上的两个黑点分别平分通往两像点的线段。先反射把高度的符号改变了，接下来的错切便向左移。
+\end{supplement}
+
+\Needspace{6\baselineskip}
+在 \S\ref{sec:g11decomp} 中，四反射定理允许把空间保距变换写成至多四个平面反射的复合。若事先指定一个参考点，能否另作一种分解，使得各部分都由原来的变换唯一确定？
+
+\begin{proposition}[指定一点后的唯一分解]
+固定 $O\in E^3$，每个 $\phi\in\operatorname{Isom}(E^3)$ 都唯一写成
+\[
+ \phi=\tau\circ\psi,\qquad
+ \tau\ \text{为平移},\quad\psi\in\operatorname{Isom}(E^3),\quad\psi(O)=O .
+\]
+允许零平移。复合从右向左，先作 $\psi$ 再平移。
+\end{proposition}
+\begin{proof}
+\textbf{思路：}要认出平移了多少，先找一个只受平移影响的点。指定的 $O$ 正是这样的点，消去它的位移后再检验留下的变换。
+
+若有这种分解，则 $\phi(O)=\tau(\psi(O))=\tau(O)$。所以 $\tau$ 必须是平移向量为 $\overrightarrow{O\phi(O)}$ 的那一个平移。$\tau$ 一定，$\psi=\tau^{-1}\circ\phi$ 也就唯一确定了。反过来，照此取 $\tau,\psi$，两个保距变换的复合仍然保距，且
+\[
+ \psi(O)=\tau^{-1}(\phi(O))=\tau^{-1}(\tau(O))=O.
+\]
+左边再复合 $\tau$ 便还原为 $\phi$，故分解存在。
+\end{proof}
+
+换一个 $O$，平移部分一般也跟着变。例如绕一根轴转直角，参考点在轴上就不必平移，离开轴就需要平移。固定了 $O$ 之后，选以 $O$ 为原点的单位正交标架，$\psi$ 的常数列为零，且由保距性知其矩阵为三阶正交阵。现在只需辨认这个矩阵的几何意义。
+
+\Needspace{9\baselineskip}
+\begin{classroomqa}[固定一点的反向保距变换一定是平面反射吗？]
+不一定。以 $O$ 为中心的中心对称 $X\mapsto-X$ 保距，行列式为 $-1$，固定点只有 $O$。任一平面反射却把镜面上每一点都固定。若先绕第三轴转半周，再关于垂直于它的坐标平面作反射，则
+\[
+ (x,y,z)\longmapsto(-x,-y,z)\longmapsto(-x,-y,-z).
+\]
+这就给出刚才的反例。反向情形必须容纳旋转与反射的复合。
+\end{classroomqa}
+
+最初，直线上两个有理位置之间的点能否保持次序还是疑问。现在已有整套坐标式，还能从变换自身读出不依赖标架的量。下一步要从正交矩阵里找出旋转轴。三阶矩阵的特征多项式次数为奇数，必有实根。这一个实根能在多大程度上决定变换？两个分解好的变换相继施行时，怎样把结果重新写成这种唯一分解？
+
+\fi
+\begin{chapterreview}
+\ReviewSection{仿射变换为何保持实数比例}
+仿射变换 $\phi$ 的诱导映射 $T=\phi_*$ 是可加双射，已知有理数齐次。固定 $\vec a\ne0$，写 $T(\lambda\vec a)=\bar\lambda T(\vec a)$。令 $\vec a=\overrightarrow{AC}$，$\mu\vec a=\overrightarrow{AB}$。当 $\lambda\ne0,1$ 时，以线外点 $O$ 为中心作有向比为 $\lambda$ 的位似，得 $A',B',C'$。像图中两条底边仍平行。以 $\phi(O)$ 为中心，把 $\phi(A)$ 送到 $\phi(A')$ 的位似也就把另两点送到相应的像点，因为过它们的中心连线与第二条底边各只交于一点。由整条底边知位似系数是 $\bar\lambda$，再看分段即得
+\[
+ T(\lambda\mu\vec a)=\bar\lambda\,T(\mu\vec a).
+\]
+$\lambda=0,1$ 时直接代入。取 $\mu=\lambda$ 得 $\overline{\lambda^2}=\bar\lambda^2$。正数有非零平方根，非零向量的像非零，故正数仍正。由 $\bar r-\bar s=\overline{r-s}$ 得保序。有理数逐个固定，稠密性给 $\bar r=r$。从未假设连续。把 $T$ 作用在 $\overrightarrow{AP}=t\overrightarrow{PB}$ 上，分比即保留。
+
+\ReviewSection{换标架与不变量}
+$Y=AX+C$，其中 $C$ 是原点的像的坐标，$A$ 的列是基向量的像的坐标。换标架用 $X=SX'+R$、$Y=SY'+R$，得到
+\[
+ A'=S^{-1}AS,\qquad C'=S^{-1}(AR+C-R).
+\]
+给点坐标添末分量一，令 $M=\bigl(\begin{smallmatrix}A&C\\0&1\end{smallmatrix}\bigr)$，$H=\bigl(\begin{smallmatrix}S&R\\0&1\end{smallmatrix}\bigr)$，两式合为 $M'=H^{-1}MH$。消去常数列等价于解 $(I-A)R=C$，有解时原点可取任一不动点。
+
+行列式的正负给保向、反向，绝对值给变积系数。迹、特征值也不变，平面旋转的迹是 $2\cos\alpha$，空间旋转的迹是 $1+2\cos\alpha$，故已知是旋转时，可由迹读出折入 $[0,\pi]$ 的转角。平移量、离错切轴一个单位处的位移长度都依赖度量。若只给出斜标架中的矩阵和常数列，还缺少基向量的内积。能谈错切的保距特征，并不要求错切保距。变换复合时，次序同样影响几何结果，例如同轴反射与错切一般不可交换。
+\ifreviewonly
+\begin{center}
+\scalebox{.87}{\GeoShearOrder}
+\end{center}
+$F$ 关于横轴反射，$S_k$ 作错切 $(x,y)\mapsto(x+ky,y)$，取 $k>0$。先反射就改变了高度的符号，于是同一个 $P$ 分别落在虚线两侧。
+\fi
+
+\ReviewSection{选定参考点的作用}
+空间保距变换有唯一分解 $\phi=\tau\circ\psi$，其中 $\psi(O)=O$，$\tau$ 为平移。$\tau(O)=\phi(O)$ 确定平移，$\psi=\tau^{-1}\circ\phi$ 便固定 $O$。在以 $O$ 为原点的单位正交标架下，$\psi$ 由正交矩阵给出。$-I$ 反向却只固定原点，须允许先转动再反射。
+\end{chapterreview}

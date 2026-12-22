@@ -1,0 +1,451 @@
+\chapter{选定标架分清点与向量\quad 辨明左右算准内外两积}\label{ch:g3frame}
+\newcommand{\GeoNormalTurn}{%
+\begin{tikzpicture}[>=Stealth,thick,scale=.88]
+ \draw[CourseDefinition] (0,0) circle (.12);
+ \fill[CourseDefinition] (0,0) circle (.035);
+ \node[below left] at (0,0) {$\vec a$};
+ \draw[->] (0,0)--(3,0) node[right] {$\vec b_\perp$};
+ \draw[->,CourseDefinition] (1,0) arc[start angle=0,end angle=90,radius=1];
+ \draw[->,CourseResult,very thick] (0,0)--(0,3.3) node[above] {$\vec a\times\vec b$};
+ \draw[densely dashed] (0,3)--(-1.5,3) node[left]{转过直角};
+ \draw[thin] (.27,0)--(.27,.27)--(0,.27);
+\end{tikzpicture}%
+}
+\ifreviewonly\else
+
+纸上只留下两个数组 $(1,0,0)$ 和 $(0,1,0)$。能断定它们彼此垂直吗？如果这两行数代表两个点，问题还少了一个顶点。如果它们代表两支向量，也要先查明坐标轴是不是互相垂直。再问一句，两支向量依次作叉乘，结果会指向第三根轴的正向吗？这一次，连轴长都给定为一、轴间夹角都给定为直角，还缺一条信息。
+
+\section{空间的结构与典范模型}\label{sec:g3structure}
+
+\subsection{直观给出了什么}
+
+第二回 \S\ref{sec:g2intersection} 把向量分解化成了直线与平面求交。图上分明只有一个交点，为什么还要列方程？方程中的三个主元把这个“分明”变成了可以检验的理由。
+
+拿一个圆锥形容器盛满水，接连倒三次，恰好装满与它等底等高的圆柱形容器。将圆盘分成许多狭长扇形，正反交错排开，形状越来越接近一个长方形。这两个实验很容易让人想出体积比和面积公式。若追问为什么三次\emph{恰好}倒满，或两条波浪边在极限中究竟给出多长的直边，就需要比实物演示更准确的说法。
+
+\begin{supplement}[把两种观察化成计算]
+圆锥高为 $h$，底半径为 $r$。从顶点沿高量出距离 $s$，相似三角形给出平行截面的半径 $rs/h$。因而一层一层累加的体积为
+\[
+    \int_0^h\pi r^2\frac{s^2}{h^2}\,ds=\frac13\pi r^2h.
+\]
+分割圆盘时，可以先用内接正 $2n$ 边形代替曲边图形。把中心与相邻顶点相连，$2n$ 个小三角形的面积和为
+$n r^2\sin(\pi/n)$。它趋于 $\pi r^2$，而外切正 $2n$ 边形的面积
+$2nr^2\tan(\pi/(2n))$ 也趋于同一值。内外两面夹住圆盘，才知道曲边部分的误差确实趋于零。
+\end{supplement}
+
+分析中用 $\varepsilon$ 与 $\delta$ 说清“足够接近”，几何中用有序点对和平移说清“同一支箭头”，都有一个共同的用处，即让两个人可以核查同一句话。关于微积分基础的争论常被称作“第二次数学危机”。从皮亚诺公理刻画自然数，到从有理数构造实数，再到用集合和映射描述空间，都要分清哪些对象先给出，哪些关系另有规则。像下棋时无须追问棋子由哪块木头制成，却必须知道它怎样走。
+
+二十世纪三十年代开始活动的布尔巴基学派，以集体笔名编写数学著作，突出这种按结构组织数学的做法。读到一个新空间，先把它的底集合与另给的数据分别写出。度量空间 $(X,d)$ 给出两点间距离，向量空间 $(V,+,\cdot)$ 给出加法和数乘，实数作为域有加法和乘法，减法和除以非零数可由逆元说明。即使底集合相同，允许提出的问题也会随结构改变。连续函数可以加起来，若再给它们之间的距离，就能继续问一列函数是否收敛。
+
+\needspace{11\baselineskip}
+\subsection{两个平面怎样算相同}
+
+在第一回 \S\ref{sec:g1metric} 的典范模型 $E^3$ 里取两个不同平面，各自保留空间中两点间的欧氏距离 $d_E$。两个平面所含的点有所不同，然而若有一个保距双射，就可以把一个平面上的几何原封不动地搬到另一个平面上。
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=.96]
+ \filldraw[draw=CourseRecall,fill=CourseRecall!6](-.5,0)--(3.5,0)--(4.6,2.2)--(.6,2.2)--cycle;
+ \filldraw[draw=CourseDefinition,fill=CourseDefinition!6](6.3,1.7)--(9.8,2.8)--(11.3,.95)--(7.8,-.15)--cycle;
+ \draw[CourseRecall,thick](.75,.45)--(2.55,.45)--(1.65,1.6)--cycle;
+ \draw[CourseDefinition,thick](7.65,1.38)--(9.42,1.93)--(9.14,.62)--cycle;
+ \node[left] at (.75,.45){$A$};\node[right] at (2.55,.45){$B$};\node[above] at (1.65,1.6){$C$};
+ \node[left] at (7.65,1.38){$A'$};\node[above] at (9.42,1.93){$B'$};\node[right] at (9.14,.62){$C'$};
+ \draw[->,thick] (4.5,1)--node[above]{$f$}(6.4,1);
+\end{tikzpicture}
+\end{center}
+
+图中两个三角形是空间图形的投影，只示意沿 $f$ 追踪对应点的方法。边长由距离决定，所以边长为一的正三角形仍是边长为一的正三角形。再看中线。边 $BC$ 的中点 $M$ 是同时满足
+$d_E(B,M)=d_E(M,C)=d_E(B,C)/2$ 的唯一一点。分别以 $B,C$ 为圆心、以边长之半为半径画圆，两圆外切，切点就是唯一满足条件的点。因此 $f(M)$ 就是 $B'C'$ 的中点。线段也由距离等式
+$d_E(A,X)+d_E(X,M)=d_E(A,M)$ 刻画，因为欧氏三角不等式当且仅当 $X$ 落在线段 $AM$ 上时取等号。这样，三条中线共点的结论也能移过去。
+
+\begin{furtherreading}
+刘毅《欧氏几何的度量模型》（2018 年 9 月 18 日修订）第 1 页用等距同构定义一般的欧氏几何空间。第一回 \S\ref{sec:g1metric} 已解出第 2 页末尾的圆盘与带状区域两题，重读该页可对照这里用等距同构转移中线共点的做法，进一步体会哪些性质能直接从距离恢复。
+\end{furtherreading}
+
+\section{仿射标架与两种坐标}\label{sec:g3affine}
+
+把整个 $E^3$ 作一次非零平移，每一对点的距离都保持，却没有任何一个点留在原处。因此距离本身不会挑出一个原点。向量空间 $V(E^3)$ 中却有一个天然的零向量，由所有重合点对共同代表。这个区别说明，要把点同向量联系起来，需要作出选择。
+
+\begin{definition}[仿射标架与仿射坐标]
+取一点 $O\in E^3$ 和三支有顺序的、线性无关的向量 $\vec e_1,\vec e_2,\vec e_3\in V(E^3)$，称
+$\mathcal F=[O;\vec e_1,\vec e_2,\vec e_3]$ 为一个\textbf{仿射标架}。若
+\[
+     \overrightarrow{OP}=a_1\vec e_1+a_2\vec e_2+a_3\vec e_3,
+\]
+则称 $(a_1,a_2,a_3)$ 为点 $P$ 相对于 $\mathcal F$ 的仿射坐标。向量 $\vec v$ 相对于这个标架的坐标，是将 $\vec v$ 本身按三个基向量分解得到的系数。
+\end{definition}
+
+第二回 \S\ref{sec:g2intersection} 的空间分解定理同时保证了系数存在且唯一。反过来，任给三个数，先组合出一个向量，再以 $O$ 为起点画出该向量，就得到唯一的点。这里先选原点建立 $P\leftrightarrow\overrightarrow{OP}$，再选有序基建立向量与三元组的对应。方向不必互相垂直，长度也未作规定。
+
+若 $P,Q$ 在同一标架下分别有坐标 $p_i,q_i$，则由
+$\overrightarrow{PQ}=\overrightarrow{OQ}-\overrightarrow{OP}$ 得
+\[
+     \overrightarrow{PQ}=\sum_{i=1}^3(q_i-p_i)\vec e_i.
+\]
+只换原点为 $O'$，且 $\overrightarrow{OO'}=\sum_i h_i\vec e_i$，则点的坐标从 $p_i$ 变成 $p_i-h_i$，两点的坐标差却原样保留。因而只要基不动，向量的坐标与原点选取无关。
+
+\begin{supplement}[同一列数字的两种读法]
+典范坐标中，取 $O=(2,0,0)$，取
+$\vec e_1=(1,0,0)$、$\vec e_2=(1,1,0)$、$\vec e_3=(0,0,1)$。
+在这个标架下，点的坐标 $(0,1,0)$ 指从 $O$ 走一步 $\vec e_2$ 所到达的点，即典范坐标为 $(3,1,0)$ 的点。向量的坐标 $(0,1,0)$ 却指位移 $\vec e_2$ 本身，它的典范分量是 $(1,1,0)$。两次读数相同，使用的运算不同。
+\end{supplement}
+
+同样写成三个实数，可能表示典范模型中的点，可能表示某个标架下的点坐标，也可能表示向量的分量。做一页计算，开头写明标架、给点和向量用不同记号，过几天再看仍然知道减掉的究竟是哪一个原点。
+
+\section{从做功到点乘}\label{sec:g3dot}
+
+只给加法与数乘，我们已经能讨论子空间与直和。例如把一个平面内的位移沿两条不平行的直线唯一分解，就把平面向量空间写成了两个一维子空间的直和。可是把直角坐标网拉斜，原有的线性关系不变，夹角却变了。要把夹角也算出来，还需引入什么运算？
+
+数乘把一个数与一支向量相乘。若两个输入都是向量，输出可以是数，也可以仍是向量。记 $V=V(E^3)$，这两种运算分别写作
+\[
+  V\times V\longrightarrow\R,\quad(\vec a,\vec b)\longmapsto\vec a\cdot\vec b,
+  \qquad
+  V\times V\longrightarrow V,\quad(\vec a,\vec b)\longmapsto\vec a\times\vec b .
+\]
+后一种结果还可以与第三支向量作点乘，得到混合积
+$[\vec a\,\vec b\,\vec c]=(\vec a\times\vec b)\cdot\vec c$。下一回将证明它也等于 $\vec a\cdot(\vec b\times\vec c)$，三个向量循环轮换不改变结果。先问点乘为什么只给一个数。
+
+一辆车沿直轨走过位移 $\vec s$，有人沿斜方向施加恒力 $\vec F$。只有沿着轨道的分量对这段位移做功，反向的分量还要算负功。若把力与位移的夹角记为 $\theta$，便有
+\[
+   W=(|\vec F|\cos\theta)|\vec s|.
+\]
+沿曲线运动、力又随位置改变时，可在各小段上分别考虑力在前进方向的分量，再把这些微小的功累加起来。恒力沿直线做功给出了两个向量产生一个实数的直观例子。
+
+\begin{definition}[点乘的几何定义]
+非零向量 $\vec a,\vec b$ 的夹角取为 $[0,\pi]$ 内的无向角 $\theta$。定义它们的点乘，也称点积或内积，为
+\[
+   \vec a\cdot\vec b=|\vec a|\,|\vec b|\cos\theta .
+\]
+有一个向量为零时，直接规定点乘为零，此时不指定夹角。
+\end{definition}
+
+要确认右边有意义，先看长度。把有序点对同时平移，两端点距离不变，因而同一自由向量的代表都有相同的长度。再看角。把两支箭头移到同一个起点，换起点只会使整张图作一次平移。空间中的两条射线并没有指定哪面朝向读者，故这里无须给夹角规定顺时针和逆时针。
+
+\subsection{先量投影，可以暂不量弧}
+
+在单位圆上用弧长量角，需要先说明弧长怎样求。点乘只用到余弦，能否从直线段的长度直接得到它？取两支非零向量，把 $\vec a=\overrightarrow{OA}$、$\vec b=\overrightarrow{OB}$ 放在同一平面，在直线 $OA$ 上取 $B$ 的垂足 $H$，沿 $OA$ 的正向量出有向长度 $s=\overline{OH}$。
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+ \foreach \u/\v/\name in {0/1.8/锐角,6.5/-1.35/钝角}{
+  \begin{scope}[xshift=\u cm]
+   \draw[black!48](-1.95,0)--(3.45,0);
+   \draw[->,thick,CourseRecall](0,0)--(3.2,0)node[below]{$A$};
+   \draw[->,thick,CourseDefinition](0,0)--(\v,1.9)node[above]{$B$};
+   \draw[dashed](\v,1.9)--(\v,0)node[below]{$H$};
+   \draw(\v,.2)--(\v+.2,.2)--(\v+.2,0);
+   \node[below] at (0,0){$O$};
+   \draw[->,CourseResult] (0,-.68)--node[below]{$s$}(\v,-.68);
+   \node at (.6,2.4){\small \name};
+  \end{scope}
+ }
+\end{tikzpicture}
+\end{center}
+
+左图垂足在正向，右图在反向。两图都用 $\cos\theta=s/|\vec b|$，因此右图给负数。若 $H=O$ 则余弦为零。若两向量平行，直接取 $H=B$，余弦为 $1$ 或 $-1$。在直角三角形中用勾股关系消去高 $BH$，得到
+\[
+ \begin{aligned}
+ |AB|^2-|\vec b|^2
+ &=\bigl((|\vec a|-s)^2+|BH|^2\bigr)
+   -\bigl(s^2+|BH|^2\bigr)\\
+ &=|\vec a|^2-2|\vec a|s .
+ \end{aligned}
+\]
+由于 $\overrightarrow{AB}=\vec b-\vec a$，点乘还可写成三个长度的组合
+\[
+ \vec a\cdot\vec b
+ =\frac{|\vec a|^2+|\vec b|^2-|\vec b-\vec a|^2}{2}.
+\]
+这个式子只用到距离和四则运算。它也适用于零向量。
+
+\begin{classroomqa}[还没有量角，怎样认出垂线？]
+对非零的 $\vec a,\vec b$，勾股等式 $|AB|^2=|OA|^2+|OB|^2$ 就是直角的判据。只凭距离便能检验，代入上式又恰好得到 $\vec a\cdot\vec b=0$。这还告诉我们如何只凭距离寻找垂足。若 $B$ 不在直线 $OA$ 上，试取 $H$ 在此直线上，再在直线上任取一点 $T\ne H$。检验 $|BT|^2=|BH|^2+|HT|^2$，就能判定 $BH$ 与直线是否垂直。这样即使垂足恰好是 $O$，取 $T=A$ 仍可检验。若一支向量为零，点乘仍为零，却没有相应的直角三角形。
+\end{classroomqa}
+
+\begin{exercise}
+同一对向量，一种算法量长度和夹角，另一种算法只读坐标。它们会不会总给出同一个数？若 $\vec a,\vec b$ 在典范坐标下的分量分别为 $a_i,b_i$，证明点乘的几何定义与 $\sum_i a_i b_i$ 相同。
+\end{exercise}
+
+\begin{supplement}[两种定义相遇的地方]
+把上式的三个长度平方分别写成三项平方和。第 $i$ 项的贡献为
+\[
+  \tfrac12\bigl(a_i^2+b_i^2-(b_i-a_i)^2\bigr)=a_i b_i.
+\]
+将三项相加便是所求。计算的依据始终是典范模型中的距离公式。若先用内积展开 $|\vec b-\vec a|^2$ 来证明内积的分配律，就会把待证的性质预先用掉。
+\end{supplement}
+
+\section{为什么正交标架特别好算}\label{sec:g3orthogonal}
+
+点乘已经能从距离算出，反过来由点乘能恢复什么？把同一个向量放入两次，就恢复了长度。两个非零向量再各自除以长度，就恢复了夹角。
+\[
+ |\vec a|=\sqrt{\vec a\cdot\vec a},\qquad
+ \angle(\vec a,\vec b)=
+ \arccos\frac{\vec a\cdot\vec b}{|\vec a|\,|\vec b|}.
+\]
+分式确在 $[-1,1]$ 内，因为它就是上一节所构造的余弦。取反余弦的主值，恰与无向夹角的范围相合。
+
+\begin{definition}[单位正交标架]
+若仿射标架的三个基向量满足
+\[
+  \vec e_i\cdot\vec e_j=\delta_{ij}
+  =\begin{cases}1,&i=j,\\0,&i\ne j,\end{cases}
+\]
+就称它为单位正交标架。这里 $\delta_{ij}$ 是克罗内克记号。对角线上的 $1$ 指明轴上一步的长度，非对角线上的 $0$ 指明轴间的直角。
+\end{definition}
+
+在典范坐标里，点乘只是对应项相乘后求和。若把正交基换成另外三支彼此垂直的单位向量，这条公式还成立吗？把三支新基向量的九个分量全部写出再相乘可以做完，但看不清消掉的项为什么恰好都为零。先找点乘的运算规律，才能把这些零集中在同一个地方看。
+
+\begin{proposition}[点乘的三条性质]
+点乘对称、双线性且正定。具体说来，
+\begin{align*}
+ \vec a\cdot\vec b&=\vec b\cdot\vec a,\\
+ (\lambda\vec a_1+\mu\vec a_2)\cdot\vec b
+ &=\lambda(\vec a_1\cdot\vec b)+\mu(\vec a_2\cdot\vec b),\\
+ \vec a\cdot(\lambda\vec b_1+\mu\vec b_2)
+ &=\lambda(\vec a\cdot\vec b_1)+\mu(\vec a\cdot\vec b_2),\\
+ \vec a\cdot\vec a&\ge0,\qquad
+ \vec a\cdot\vec a=0\ \Longleftrightarrow\ \vec a=\vec0.
+\end{align*}
+\end{proposition}
+
+\begin{proof}
+\textbf{思路：}先只在典范坐标里检查这些与所选基无关的等式，再用它们处理任意的基。
+
+对应项相乘可交换次序，故点乘对称。把第二个向量固定，在每一项使用
+$(\lambda u_i+\mu v_i)b_i=\lambda u_i b_i+\mu v_i b_i$
+并求和，就得到对第一个变量的线性。利用对称性把第二个变量换到前面再换回去，得到另一条线性等式。一般的双线性运算未必对称，故仍将两条线性分别写明。最后，三个实数的平方和非负，等于零恰在三项全为零时成立。
+\end{proof}
+
+现在若 $\vec a=\sum_i a_i\vec e_i$、$\vec b=\sum_j b_j\vec e_j$，先把第一个变量拆开，再把第二个变量拆开，得
+\[
+    \vec a\cdot\vec b
+   =\sum_{i,j} a_i b_j(\vec e_i\cdot\vec e_j).
+\]
+在单位正交标架下，六个交叉项全消失，三个对角项的系数都是一。于是 $\vec a\cdot\vec b=\sum_i a_i b_i$ 确实照旧成立。这个推导没有用到三维的特殊性，$V(E^n)$ 中只须将下标范围改为 $1,\ldots,n$。
+
+回到开头的两行数。用 \S\ref{sec:g3affine} 补充例子的斜基，坐标 $(1,0,0)$ 与 $(0,1,0)$ 分别代表 $\vec e_1$ 与 $\vec e_2$，它们在典范坐标下的点乘为 $1$，夹角是 $\pi/4$。若只按两行数字对应相乘，就会误判为垂直。一般仿射标架下必须保留 $\vec e_i\cdot\vec e_j$ 这些系数。
+
+\begin{supplement}[用斜基计算正四面体两条对棱中点的距离]
+正四面体 $ABCD$ 的棱长均为 $a$，$E,F$ 分别为 $AB,CD$ 的中点。若一定要选直角坐标轴，总得为几个顶点算出高度和投影。试只保留题目已经给出的长度与夹角。
+\begin{center}
+\begin{tikzpicture}[scale=.96,>=Stealth,thick]
+ \coordinate (A) at (1.6,3.05);\coordinate (B) at (0,0);
+ \coordinate (C) at (5,-.3);\coordinate (D) at (4.35,2.05);
+ \coordinate (E) at ($(A)!.5!(B)$);\coordinate (F) at ($(C)!.5!(D)$);
+ \draw (A) node[above]{$A$}--(B) node[below left]{$B$}--(C) node[below]{$C$}--(D) node[above right]{$D$}--cycle;
+ \draw[densely dashed] (B)--(D);
+ \draw (A)--(C);
+ \draw[CourseResult,very thick,->] (E)--(F);
+ \fill (E) circle(1.5pt) node[left]{$E$} (F) circle(1.5pt) node[right]{$F$};
+\end{tikzpicture}
+\end{center}
+取 $\vec u=\overrightarrow{AB}$、$\vec v=\overrightarrow{AC}$、$\vec w=\overrightarrow{AD}$。以 $A$ 为原点，$E$ 只走 $\vec u$ 的一半，$F$ 取后两支的平均。于是
+\[
+  2\overrightarrow{EF}=-\vec u+\vec v+\vec w.
+\]
+三组夹角都是 $60^\circ$，故不同基向量的点乘都是 $a^2/2$。逐对相乘，
+\[
+ 4|EF|^2
+ =3a^2+2(-\vec u\cdot\vec v-\vec u\cdot\vec w+\vec v\cdot\vec w)
+ =2a^2 .
+\]
+所以 $|EF|=a/\sqrt2$。三个交叉项的符号取决于从 $E$ 到 $F$ 怎样走，把这三项都抹掉，恰好就把斜基错当成了正交基。
+\end{supplement}
+
+\begin{furtherreading}
+尤承业《解析几何》（2004 年第 1 版）第一章 §3.3，印刷页 29 的定理 1.3，从投影证明双线性。§3.4 印刷页 32 的例 1.14 刻意选取正四面体的三条棱作斜基，求一对对棱中点之间的距离。遇到非正交基时，基向量的点乘恰是需要带进计算的几何资料。
+\end{furtherreading}
+
+\section{叉乘为什么要分左右手}\label{sec:g3cross}
+
+与单位向量点乘给出沿该方向的有向投影长度。要描述转动，还想把转轴的方向和转动的强弱一起记下来。在磁场中，电荷量为 $q$ 的粒子以速度 $\vec v$ 运动，所受磁力为 $q\vec v\times\vec B$，力不为零时，它的方向与速度、磁场 $\vec B$ 都垂直。这样的运算要输出一支新向量。
+
+设 $\vec a,\vec b$ 不共线。以它们为邻边的平行四边形，底为 $|\vec a|$，高为 $|\vec b|\sin\theta$。用这个面积作长度，向垂直于平行四边形的方向画箭头，有几种画法？
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+ \foreach \u/\v/\name in {0/1/第一种,6.5/-1/第二种}{
+  \begin{scope}[xshift=\u cm]
+   \filldraw[fill=CourseDefinition!8,draw=CourseDefinition]
+   (0,0)--(3.1,-.45)--(4.2,.3)--(1.1,.75)--cycle;
+   \draw[->,very thick,CourseRecall](0,0)--(3.1,-.45) node[below]{$\vec a$};
+   \draw[->,very thick,CourseRecall](0,0)--(1.1,.75) node[above]{$\vec b$};
+   \draw[->,very thick,CourseResult](0,0)--(0,1.6*\v);
+   \node at (2.2,-1.4) {\small\name};
+  \end{scope}
+ }
+\end{tikzpicture}
+\end{center}
+
+以两向量张成的平面作镜面反射，平面上的点全都不动，两支法向箭头却会互换。无论量长度还是量夹角，两图都没有差别。右手四指从 $\vec a$ 按小于 $\pi$ 的转角弯向 $\vec b$，拇指所指方向就选定了其中一支。要把这个身体动作写进数学定义，先得给“右手”一个坐标上的判据。
+
+\subsection{给有序基分类}
+
+先约定典范模型中按顺序排列的三个标准单位向量
+$\vec\varepsilon_1,\vec\varepsilon_2,\vec\varepsilon_3$ 构成右手基。对另一组有序基，把各支向量在典范基下的分量依次排成三列，记所得矩阵为 $A$，即
+\[
+ (\vec e_1,\vec e_2,\vec e_3)
+   =(\vec\varepsilon_1,\vec\varepsilon_2,\vec\varepsilon_3)A.
+\]
+由于列向量线性无关，$\det A\ne 0$。若 $\det A>0$ 称相应的仿射标架为\textbf{右手标架}，若 $\det A<0$ 称为\textbf{左手标架}。这里无须假设基向量单位正交，原点也没有参与判断。连续移动基向量时，行列式连续变化。要从正变负就得经过零，此时三支向量已不成基。故只要一路保持线性无关，标架的左右手性就不会改变。
+
+若再从这组基变到第三组基，换基矩阵为 $B$，则从典范基到第三组基的矩阵为 $AB$。由 $\det(AB)=\det A\det B$ 知道，改用任意右手基作参照，判断都相同。若最初的约定反过来，左右手的名称就整个互换。这样的二选一叫作给空间选定\textbf{定向}。
+
+\begin{definition}[三维叉乘]
+对不共线的 $\vec a,\vec b$，规定叉乘（也称向量积或外积）$\vec a\times\vec b$ 同时满足下列三条。
+\begin{enumerate}
+\item 长度等于 $|\vec a|\,|\vec b|\sin\theta$，其中 $\theta$ 为两向量的无向夹角。
+\item 垂直于 $\vec a$ 和 $\vec b$。
+\item 有序三元组 $(\vec a,\vec b,\vec a\times\vec b)$ 是右手基。
+\end{enumerate}
+两向量共线时规定 $\vec a\times\vec b=\vec0$，这包括有一支为零向量的情形。
+\end{definition}
+
+前两条把选择缩到一对互为相反数的向量。换掉最后一列的符号，行列式恰好变号，故第三条能从两者中选出唯一的一支。这个说明用到了三维。在四维，两支独立向量的公共垂直方向还构成一个二维空间，只给长度就有一整圈候选向量。
+
+\Needspace{8\baselineskip}
+\subsection{从典范坐标到任意右手单位正交标架}
+
+怎样找到一支同时垂直于两支向量的箭头？行列式有两列相同时等于零，这就给了我们一个线索。在典范标架下把 $\vec a,\vec b$ 的坐标列放在前面，标准基向量放在第三列，把叉乘写成
+\[
+\begin{aligned}
+ \vec a\times\vec b
+ &=\begin{vmatrix}
+ a_1&b_1&\vec\varepsilon_1\\
+ a_2&b_2&\vec\varepsilon_2\\
+ a_3&b_3&\vec\varepsilon_3
+ \end{vmatrix}\\
+ &=(a_2b_3-a_3b_2)\vec\varepsilon_1
+  +(a_3b_1-a_1b_3)\vec\varepsilon_2
+  +(a_1b_2-a_2b_1)\vec\varepsilon_3.
+\end{aligned}
+\]
+第三列放的是向量，竖线表示按这一列作代数余子式展开的简记。对调前两列会使结果反号。展开时第二项的余子式要带负号，故分量为 $a_3b_1-a_1b_3$。
+
+\begin{supplement}[核验长度、垂直和定向]
+\textbf{思路：}先把右端当作候选向量 $\vec c$，逐一检验三个条件。这样就能从坐标定义回到几何定义。
+
+用 $\vec a$ 点乘右端，相当于把第三列换成 $a_1,a_2,a_3$，行列式有两列相同，故结果为零。用 $\vec b$ 点乘时第三列与第二列相同，故 $\vec b\cdot\vec c=0$。再把三个分量平方相加。展开后把含 $a_i^2$ 的项与交叉项分别收集，得到
+\[
+ \begin{aligned}
+ |\vec c|^2
+ &=\sum_{i<j}(a_i b_j-a_j b_i)^2\\
+ &=\sum_{i\ne j}a_i^2 b_j^2-2\sum_{i<j}a_i b_i a_j b_j\\
+ &=\Bigl(\sum_i a_i^2\Bigr)\Bigl(\sum_j b_j^2\Bigr)
+       -\Bigl(\sum_i a_i b_i\Bigr)^2 .
+ \end{aligned}
+\]
+第一回 \S\ref{sec:g1metric} 证明欧氏三角不等式时也用过这个拉格朗日恒等式。两向量非零时，右端为 $|\vec a|^2|\vec b|^2(1-\cos^2\theta)$。又因 $0\le\theta\le\pi$，开方得到的正是所需面积。若共线，各二阶子式都为零。
+
+最后，令 $a,b,c$ 为这三支向量的坐标列。沿第三列展开实数行列式 $\det(a,b,c)$，三个代数余子式恰好是 $c_1,c_2,c_3$，故
+$\det(a,b,c)=c_1^2+c_2^2+c_3^2$。
+原来两支向量不共线时此值严格为正，定向也对。换成任意右手单位正交标架后，点乘的坐标公式和行列式的符号判据仍然适用，整个检验可以照搬。
+\end{supplement}
+
+至此可以回答开头的第二问。在右手单位正交标架里，$\vec e_1\times\vec e_2=\vec e_3$。若采用左手单位正交标架，长度和垂直的条件都没变，第三条却要把结果翻向另一侧，所以 $\vec e_1\times\vec e_2=-\vec e_3$，整个分量公式也应多一个负号。
+
+\begin{supplement}[右手的斜标架能否照用公式]
+\S\ref{sec:g3affine} 例子的三支基向量按列排成上三角矩阵，行列式为一。它们虽是右手基，$\vec e_2\times\vec e_3$ 在典范基下却是 $(1,-1,0)$，并非 $\vec e_1$。不用计算也能识破错误。若答案是 $\vec e_1$，它应与 $\vec e_2$ 垂直，恰好与 \S\ref{sec:g3orthogonal} 的计算相矛盾。
+\end{supplement}
+
+\section{叉乘的运算律与括号}\label{sec:g3jacobi}
+
+交换前两列，行列式变号。固定一列，对另一列作线性组合，各代数余子式中相应的分量也按原来的系数作线性组合。因此叉乘反对称且双线性，具体为
+\begin{align*}
+ \vec a\times\vec b&=-\vec b\times\vec a,\\
+ (\lambda\vec a+\mu\vec b)\times\vec c
+ &=\lambda(\vec a\times\vec c)+\mu(\vec b\times\vec c),\\
+ \vec a\times(\lambda\vec b+\mu\vec c)
+ &=\lambda(\vec a\times\vec b)+\mu(\vec a\times\vec c).
+\end{align*}
+特别地，$\vec a\times\vec a=\vec0$。点乘后得到一个数，叉乘后仍得到向量，因而可以继续叉乘。
+
+\begin{supplement}[把空间中的叉乘拆成平面上的动作]
+固定 $\vec a\ne\vec0$，先看叉乘怎样改变一支向量。将 $\vec b$ 正交投影到垂直于 $\vec a$ 的平面，得 $\vec b_\perp$。沿 $\vec a$ 的分量不产生面积，故叉乘的长度为 $|\vec a|\,|\vec b_\perp|$。从 $\vec a$ 的正端向原点看，$\vec b_\perp$ 逆时针转过直角就与 $\vec a\times\vec b$ 同向。若投影为零，叉乘也为零。
+
+\begin{center}
+\GeoNormalTurn
+\end{center}
+图中圆点表示 $\vec a$ 垂直纸面向外。弧箭头给出旋转方向，虚线所指是刚转完、还未伸缩时的终点。
+
+于是固定左边一支的叉乘可拆成正交投影、平面旋转和按 $|\vec a|$ 伸缩三步。最后的伸缩不能丢，只有 $\vec a$ 为单位向量时才可以省去。三步都把首尾相接的折线送到首尾相接的折线，也保持实数倍的关系。这就从图上解释了右变量的线性。
+\end{supplement}
+
+这样的连乘能否随意挪动括号？
+
+\begin{supplement}[用两根坐标轴检验结合律]
+取右手单位正交基。由分量公式，沿 $1,2,3$ 的循环次序有
+$\vec e_1\times\vec e_2=\vec e_3$、$\vec e_2\times\vec e_3=\vec e_1$ 和 $\vec e_3\times\vec e_1=\vec e_2$。据此算得
+\[
+ (\vec e_1\times\vec e_1)\times\vec e_2=\vec0,\qquad
+ \vec e_1\times(\vec e_1\times\vec e_2)
+  =\vec e_1\times\vec e_3=-\vec e_2 .
+\]
+两种加括号的方法得到了不同结果。
+\end{supplement}
+
+虽然没有结合律，保持括号的位置，让三个输入依次循环一位，所得三项却满足以下关系。
+
+\begin{proposition}[雅可比恒等式]
+对任意三支向量，
+\[
+ (\vec a\times\vec b)\times\vec c
+ +(\vec b\times\vec c)\times\vec a
+ +(\vec c\times\vec a)\times\vec b=\vec0.
+\]
+\end{proposition}
+
+\begin{proof}
+\textbf{思路：}记左端为 $J(\vec a,\vec b,\vec c)$。叉乘的双线性使 $J$ 对每一个变量分别线性，因此只需在右手单位正交基上检验三支基向量的组合。
+
+在右手单位正交基下逐次展开，
+\[
+ J(\vec a,\vec b,\vec c)
+   =\sum_{i,j,k}a_i b_j c_k J(\vec e_i,\vec e_j,\vec e_k).
+\]
+若 $i,j,k$ 互不相同，内层叉乘是剩下的那支基向量或其相反向量，再与它叉乘，三项各自为零。若有重复，因 $J$ 在循环换位下不变，可以先设 $i=j$。第一项为零，另两项的内层叉乘互为相反向量，外层再同乘 $\vec e_i$，刚好抵消。这就穷尽了所有可能。
+\end{proof}
+
+一个平行四边形的面积和正法向如今都装进了 $\vec a\times\vec b$。若再与第三支向量点乘，就能从第三支向量中取出有向的高。底面积乘高，正好通向平行六面体的体积。
+
+\begin{furtherreading}
+尤承业《解析几何》（2004 年第 1 版）第一章 §4 开头，印刷页 34 从力矩引入向量积，§4.3 印刷页 36 用投影、旋转和伸缩解释固定一边时的线性。§4.4 印刷页 38 的式 (1.6) 与例 1.15 连起坐标公式和三角形面积。三支向量连作两次叉乘的化简可接读 §5.1 印刷页 40 的命题 1.4。
+\end{furtherreading}
+
+\Needspace{29\baselineskip}
+\fi
+\begin{chapterreview}
+\ReviewSection{先说明哪一种坐标}
+欧氏空间的保距双射保留线段和中点。距离本身不指定原点。仿射标架 $[O;\vec e_1,\vec e_2,\vec e_3]$ 由一点与一组有序基构成。点 $P$ 的坐标是 $\overrightarrow{OP}$ 在该基下的系数。若 $P,Q$ 的坐标分别为 $p_i,q_i$，则 $\overrightarrow{PQ}$ 的分量为 $q_i-p_i$。平移原点会改变点坐标，保持向量分量。
+
+\ReviewSection{点乘要查基向量的长度与夹角}
+点乘对称、双线性、正定。有零向量时点乘为零，夹角无定义。两向量非零时
+\[
+ \vec a\cdot\vec b=|\vec a|\,|\vec b|\cos\theta
+ =\tfrac12\bigl(|\vec a|^2+|\vec b|^2-|\vec a-\vec b|^2\bigr),
+ \qquad 0\le\theta\le\pi.
+\]
+把 $\vec b$ 分解成沿 $\vec a$ 和垂直于它的两部分。用勾股定理计算 $|\vec b|^2$ 和 $|\vec a-\vec b|^2$，相减消去垂直分量的平方，就得到上式。代入典范距离公式可证双线性，因而对任意基有 $\vec a\cdot\vec b=\sum_{i,j}a_i b_j(\vec e_i\cdot\vec e_j)$。单位正交时 $\vec e_i\cdot\vec e_j=\delta_{ij}$，故只剩 $\sum_i a_i b_i$。斜基下要保留交叉项。由 $|\vec a|^2=\vec a\cdot\vec a$ 求长度，用两向量的点乘除以长度之积，再取反余弦求夹角。
+
+\ReviewSection{叉乘还要查定向}
+以典范基为右手基，新基在典范坐标下按列组成矩阵 $A$。行列式为正是右手，为负是左手。不共线时 $\vec a\times\vec b$ 垂直两边，长为 $|\vec a|\,|\vec b|\sin\theta$，与前两支依次构成右手基。共线时为零。右手单位正交基下的分量为
+\[
+ (a_2b_3-a_3b_2,\ a_3b_1-a_1b_3,\ a_1b_2-a_2b_1).
+\]
+左手单位正交基下整体变号，斜基下不能直接套用。可用 $|\vec a\times\vec b|^2=|\vec a|^2|\vec b|^2-(\vec a\cdot\vec b)^2$ 核对长度。
+\ifreviewonly
+\begin{center}
+\GeoNormalTurn
+\end{center}
+圆点表示 $\vec a$ 指向读者。把 $\vec b$ 投到垂直于 $\vec a$ 的平面上，逆时针转直角，再乘 $|\vec a|$。
+\fi
+
+\ReviewSection{连续叉乘要保留括号}
+叉乘反对称、双线性，没有结合律，不能随意移动括号。在右手单位正交基下，$(\vec e_1\times\vec e_1)\times\vec e_2=\vec0$，但 $\vec e_1\times(\vec e_1\times\vec e_2)=-\vec e_2$。固定左结合并循环轮换，得到雅可比恒等式
+\[
+ (\vec a\times\vec b)\times\vec c
+ +(\vec b\times\vec c)\times\vec a
+ +(\vec c\times\vec a)\times\vec b=\vec0.
+\]
+左端对每个变量分别线性，只需让三个位置各自遍取右手单位正交基中的向量。三支各异时，内层叉乘平行于剩下的一支，各项分别为零。有重复时一项为零，另两项相消。
+\end{chapterreview}

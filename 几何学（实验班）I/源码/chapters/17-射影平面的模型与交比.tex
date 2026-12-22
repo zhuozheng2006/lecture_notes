@@ -1,0 +1,367 @@
+\chapter{认对径点看半扭转\quad 比四点求调和共轭}\label{ch:g18models}
+\newcommand{\GeoPencilCut}{%
+\begin{tikzpicture}[scale=1.02]
+ \coordinate(O)at(0,0);
+ \foreach \x/\lab/\low/\up in {-2.8/A/below left/above right,-1/B/below left/above right,1/C/below right/above left,2.8/D/below right/above left}{
+  \draw[CourseDefinition] (O)--({1.7*\x},4.25);
+  \pgfmathsetmacro{\lam}{3.5/(2.5-.08*\x)}
+  \fill(\x,2.5)circle(1.45pt)node[\low]{$\lab$};
+  \fill({\lam*\x},{2.5*\lam})circle(1.45pt)node[\up]{$\lab'$};
+ }
+ \draw[CourseResult,thick](-3.35,2.5)--(3.35,2.5)node[right]{$\ell$};
+ \draw[CourseResult,thick](-4.7,3.124)--(4.7,3.876)node[right]{$\ell'$};
+ \fill(O)circle(1.6pt)node[below]{$O$};
+\end{tikzpicture}%
+}
+\ifreviewonly\else
+在普通平面上画双曲线，纸张边界截断了它的四个端头。若把平面上所有线向添回来，顺着其中一支一直走，将从哪个端头回来？为什么一个原来朝上的标记，走过无穷远点时又像是朝下了？
+
+\section{同一个圆锥换一张截面}\label{sec:g18cone}
+仿射变换保持平行，扩张后把无穷远线送到无穷远线。换成倾斜的中心投影，可以使原来的无穷远线变成普通线，普通线也可以被挪到无穷远处。若想研究双曲线在无穷远处的样子，不妨让那两个点回到眼前来。
+
+\begin{example}[双曲线的另一支从哪里来]
+两叶相接于顶点的圆锥 $x^2+y^2=z^2$ 被 $z=1$ 截出一个圆。将截面慢慢转动，开始时仍截成椭圆。某个位置截面平行于一条母线，交线成为抛物线。再转过去，截面又碰到圆锥的另一叶，于是出现双曲线的另一支。它在刚出现时可能远得画不下。
+\end{example}
+\begin{supplement}[跟踪一支曲线的去向]
+取截面 $z=1+kx$，$k\ge0$。把截线上各点用 $x,y$ 标记，得到
+\[
+ (1-k^2)x^2-2kx+y^2=1.
+\]
+$k\ne1$ 时配方得
+\[
+ (1-k^2)\left(x-\frac{k}{1-k^2}\right)^2+y^2=\frac1{1-k^2}.
+\]
+故 $0\le k<1$ 是椭圆，$k>1$ 是双曲线。$k=1$ 时 $y^2=1+2x$ 为抛物线。当 $k\ne1$ 时把 $y=0$ 代回去，两个交点的横坐标为
+\[
+ -\frac1{1+k},\qquad \frac1{1-k}.
+\]
+第二个在 $k$ 走向 $1$ 时先向右消失，又从左边回来。对 $k>1$，这个点的 $z$ 坐标为 $1/(1-k)<0$，已经落到圆锥的另一叶。这里 $x,y$ 构成截面上的仿射坐标，未必是单位正交坐标，足以辨认三种类型。
+\end{supplement}
+
+\begin{center}
+\begin{tikzpicture}[scale=.82]
+ \foreach \shift/\name in {0/{k=0},4.9/{k=1},10.15/{k=\sqrt2}}{
+  \begin{scope}[xshift=\shift cm]
+  \ifdim\shift pt>6pt
+   \draw[->,black!40](-2.55,0)--(2,0)node[right]{$x$};
+   \draw[->,black!40](.65,-1.75)--(.65,1.8)node[above]{$y$};
+  \else
+  \draw[->,black!40](-2.35,0)--(2,0)node[right]{$x$};
+  \draw[->,black!40](0,-1.75)--(0,1.8)node[above]{$y$};
+  \fi
+  \node at(0,-2.17){$\name$};
+  \ifdim\shift pt=0pt
+   \draw[CourseDefinition,thick](0,0)circle(1);
+  \else\ifdim\shift pt<6pt
+   \draw[CourseDefinition,thick,domain=-1.7:1.7,samples=50,smooth]plot({(\x*\x-1)/2},\x);
+  \else
+   \begin{scope}[xshift=.65cm]
+    \draw[CourseDefinition,thick,domain=-1.4:1.4,smooth,samples=50]plot({-sqrt(2)+sqrt(1+\x*\x)},\x);
+    \draw[CourseResult,thick,domain=-1.16:1.16,smooth,samples=50]plot({-sqrt(2)-sqrt(1+\x*\x)},\x);
+   \end{scope}
+  \fi\fi
+  \end{scope}
+ }
+\end{tikzpicture}
+\end{center}
+
+\begin{classroomqa}[换一条线作无穷远线，原来的两个点怎么办？]
+双曲线的两条渐近线给出两个不同的线向。若选一条在有限点相切的切线作新的无穷远线，原来的两个线向都会变成普通点。新图像是一条抛物线，原来的无穷远线此时是一条普通直线，和这条抛物线正好有两个交点。若选一条和曲线没有实交点的线作无穷远线，眼前就会出现椭圆。这里先从截面理解现象，后面用方程研究射影圆锥曲线。
+\end{classroomqa}
+
+\section{过原点的直线怎样成为一个点}\label{sec:g18space}
+线向完备化从普通平面出发，点和线各有两类。现在希望一开始就让它们彼此平等。固定 $\R^3$ 的原点 $O$，把所有过 $O$ 的直线合在一起，称为一个\textbf{直线把}。每条过心直线在一张不过心的截面上，或给出一个交点，或给出一个线向。这正是第十六回 \S\ref{sec:g17extend} 的两种读法。
+
+\begin{definition}[线性模型]
+把 $\R^3$ 的每个一维线性子空间看作一个点，所得点集记作 $\mathbb{RP}^2$。给定一个二维线性子空间 $W$，所有包含在 $W$ 中的一维子空间组成一条射影直线 $P(W)$。点在线上，指相应子空间的包含关系。
+\end{definition}
+不同两点的代表直线张成唯一一个二维空间。不同的两个二维空间合起来张成 $\R^3$，所以交空间的维数为 $2+2-3=1$。这同时给出两点定线与两线定点。取一张不过原点的仿射平面 $\Pi$，把 $P(W)$ 截到这张平面上，若 $W\cap\Pi=a$ 是直线，对应点集为 $P(a)$。若 $W\parallel \Pi$，对应的是无穷远线。因此 $\mathbb{RP}^2$ 与 $P(\Pi)$ 的对应既是双射又保线，确实是同一种几何的两个模型。
+
+\begin{classroomqa}[另一种定义为什么看不到三维空间？]
+也可以从点、线和它们之间的关联关系出发，直接规定两异点定一线、两异线交于一点，再要求有四点，其中任意三点不共线。这是一种更一般的公理化做法。这里从实数出发，具体构造的是实射影平面。拿到两种定义要分开问。我们构造出的点和线是否满足那组公理？满足公理的平面是否都和我们构造的同一个样子？
+
+前一问，两条关联性质已经验证。三条坐标轴和由 $(1,1,1)$ 张成的直线还给出所需的四个点。后一问不能直接倒过来。
+\end{classroomqa}
+
+\begin{supplement}[检验公理能否刻画实射影平面]
+只将这里的实数换成模二的数，三维空间就只有七个非零向量，每支单独代表一点。两点定线、两线定点仍然成立，同样能找出所需的四点，但这张平面连点数都和实射影平面不同。反过来看，单靠这组公理证明的定理，在这个七点平面上也必须成立。
+\end{supplement}
+
+\subsection{消去非零倍数}
+一个点由一支非零向量 $v$ 张成，记作 $[v]$。除去零向量，是因为零向量张不成一维空间。对 $v,w\ne0$，
+\[
+ [v]=[w]\quad\Longleftrightarrow\quad v=\lambda w
+ \ \text{对某个 }\lambda\in\R^\times\text{ 成立}.
+\]
+所以
+\[
+ \mathbb{RP}^2=(\R^3\setminus\{0\})/\R^\times .
+\]
+右边是非零实数乘法群作用的轨道集。对列向量 $(x,y,z)^{\mathsf T}$，也写成齐次坐标 $[x:y:z]$。以 $z=1$ 为截面，$z\ne0$ 时读作普通点 $(x/z,y/z)$，$z=0$ 时读作方向 $[x:y:0]$。
+
+\begin{supplement}[双曲线的两个端头如何接上]
+将 $x=X/Z,\ y=Y/Z$ 代入 $xy=1$，乘去 $Z^2$ 得 $XY=Z^2$。这个方程对代表的选取没有要求，还可以用它补上原图中看不到的点。令 $Z=0$，得两个无穷远点 $[1:0:0]$ 和 $[0:1:0]$。靠近前一个点，改令 $X=1$，便有
+\[
+ [X:Y:Z]=[1:t^2:t].
+\]
+$t\ne0$ 时在原图中读出 $(1/t,t)$。让 $t$ 从小正数经过零变为小负数，恰从第一象限向右的那一端接到第三象限向左的那一端。换成 $Y=1$ 又得到另一对接法。走过无穷远点只须换一种坐标。
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=.94,font=\small]
+ \draw[->,gray](-2.52,0)--(2.65,0)node[right]{$x$};
+ \draw[->,gray](0,-1.5)--(0,1.64)node[above]{$y$};
+ \draw[->,thick,CourseResult,domain=.65:2.5,samples=45]plot(\x,{1/\x});
+ \draw[->,thick,CourseDefinition,domain=-2.5:-.65,samples=45]plot(\x,{1/\x});
+ \fill[CourseResult](2,.5)circle(1.5pt)node[above]{$P_+$};
+ \fill[CourseDefinition](-2,-.5)circle(1.5pt)node[below]{$P_-$};
+ \node at(0,-2.03){$Z=1,\quad xy=1$};
+ \begin{scope}[xshift=6.4cm]
+ \draw[->,gray](-2.3,0)--(2.5,0)node[right]{$t$};
+ \draw[->,gray](0,-.65)--(0,1.64)node[above]{$u$};
+ \draw[->,thick,CourseResult,domain=2.1:.09,samples=45]plot(\x,{.34*\x*\x});
+ \draw[->,thick,CourseDefinition,domain=0:-2.1,samples=45]plot(\x,{.34*\x*\x});
+ \fill[CourseResult](1.25,.53125)circle(1.5pt)node[right]{$P_+$};
+ \fill[CourseDefinition](-1.25,.53125)circle(1.5pt)node[left]{$P_-$};
+ \fill(0,0)circle(1.5pt)node[below right]{$[1:0:0]$};
+ \node at(0,-2.03){$X=1,\quad u=t^2$};
+ \end{scope}
+\end{tikzpicture}
+\end{center}
+图中 $t=Z/X,\ u=Y/X$，两幅图上的 $P_\pm$ 都取 $t=\pm1/2$。右图里从 $P_+$ 沿曲线走向 $P_-$，始终在曲线上方标出一点 $u=t^2+\varepsilon$，$\varepsilon>0$。$t\ne0$ 时，这个标记在左图中的坐标为
+\[
+ (x,y)=(1/t,\,t+\varepsilon/t).
+\]
+当 $t$ 变号，偏移量 $\varepsilon/t$ 也变号。因此它在第一象限一支的上方，却在第三象限一支的下方。走过一次无穷远线，原来朝上的标记就这样翻到了下方。
+\end{supplement}
+
+\section{球面认同对径点，怎样留下半扭转}\label{sec:g18mobius}
+仅除以正数倍时，每条射线恰有一个单位代表，所得是球面 $S^2$。再除以负数倍，就是把 $v$ 和 $-v$ 看作同一点，于是
+\[
+ \mathbb{RP}^2=S^2/\{\pm1\}.
+\]
+过原点的平面在球面上截出大圆，所以一条射影直线就由一个大圆上的对径点成对认同而成。两个不同的大圆交于一对对径点，认同后恰是一个点。
+
+\begin{classroomqa}[既然只要一半，留北半球是否足够？]
+北半球内部每点各取一次，赤道上每对对径点只留一个，例如取一段半开半圆。这样选代表，确实能列全所有点。可是走到这段弧的一头，再往前一步，图上可能要跳到对面。若直接用留下的形状判断哪些点挨着，便会得出错误的印象。看邻近关系时，须把完整的边界连同它的认同规则一起画出。
+\end{classroomqa}
+
+\subsection{把球冠和中腰分开}
+用两条关于赤道对称的纬线 $z=\pm h$，其中 $0<h<1$，把球面分成南北两个球冠与中间的环带。南球冠和北球冠逐点对应，认同后只剩一张闭圆盘。环带用经度 $\theta$ 和高度 $z$ 表示，对径点变换写成
+\[
+ (\theta,z)\longmapsto(\theta+\pi,-z).
+\]
+所以只截出 $0\le\theta\le\pi$ 的半圈带子即可。两端要按 $(0,z)\sim(\pi,-z)$ 粘合，左上角接到右下角，左下角接到右上角。这正是把矩形扭半圈再粘成的莫比乌斯带。
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+ \draw[CourseDefinition,thick](0,0)circle(1.55);
+ \fill[CourseDefinition!10](-1.34,.78)arc(150:210:1.55)--(1.34,-.78)arc(-30:30:1.55)--cycle;
+ \draw[dashed,black!45](1.55,0)arc(0:180:1.55 and .20);
+ \draw[CourseRecall](-1.55,0)arc(180:360:1.55 and .20);
+ \foreach \z in {-.775,.775}{
+  \draw[dashed,black!45](1.342,\z)arc(0:180:1.342 and .18);
+  \draw[CourseRecall](-1.342,\z)arc(180:360:1.342 and .18);
+ }
+ \node at(0,1.15){球冠};\node at(0,-1.21){球冠};
+ \draw[->](1.9,0)--(3.25,0)node[midway,above]{取半圈};
+ \fill[CourseDefinition!10](3.65,-.85)rectangle(8.25,.85);
+ \draw[CourseDefinition,thick](3.65,-.85)--(8.25,-.85) (3.65,.85)--(8.25,.85);
+ \draw[->,CourseResult,very thick](3.65,-.85)node[below]{$B$}--(3.65,.85)node[above]{$A$};
+ \draw[->,CourseResult,very thick](8.25,.85)node[above]{$B$}--(8.25,-.85)node[below]{$A$};
+ \draw[dashed](3.65,0)--(8.25,0)node[right]{赤道};
+ \node at(3.65,-1.55){$\theta=0$};\node at(8.25,-1.55){$\theta=\pi$};
+\end{tikzpicture}
+\end{center}
+
+沿北球冠的边界走一周。经度从 $0$ 到 $\pi$ 的半圈正是矩形的上边 $AB$。再从 $\pi$ 走到 $2\pi$，把每一点换成它的对径点，得到下边从左到右的 $BA$。所以带子只有一条边界圈，恰与圆盘的整个边界一一配好。把两者沿边界粘合就得到射影平面。这样分开再粘合还有一个好处。在带子中线旁标出朝向上边的一支小箭头，顺着中线走一圈，回到出发位置时它却朝下了。再走一圈，才把箭头带回原来的方向。回到仿射图上，让一条闭路横穿无穷远线一次，局部的左右也会在绕行后互换。若试着用纸在三维空间里把圆盘和带子接起来，纸面容易相穿。交叉处的两层没有被认同，辨认点时仍须按原先的粘法。
+
+\begin{supplement}[在普通平面里找回圆盘和带子]
+球面上满足 $Z\ne0$ 的点 $(X,Y,Z)$ 由 $Z=1$ 的截面读作 $(x,y)=(X/Z,Y/Z)$。于是
+\[
+ x^2+y^2=\frac{1-Z^2}{Z^2}.
+\]
+两球冠 $|Z|\ge h$ 对应半径 $\sqrt{1-h^2}/h$ 的闭圆盘。其外部连同边界和整个无穷远线，恰对应刚才的莫比乌斯带。无穷远线是带子的中线，圆周是它的边界，两者不可混淆。去掉中线，留下的是闭圆盘的外部连同原来的圆周。用极坐标写，便是 $S^1\times [r_0,\infty)$，其中 $r_0=\sqrt{1-h^2}/h$。
+\end{supplement}
+
+
+\section{四点交比为什么只有一个值}\label{sec:g18cross}
+把仿射平面的图形放到射影平面，简单比不再随着投影保持。例如原来一条线段的中点，拍照后可能已偏向远端。若把消失点也记下来，第四个点给出的信息可以把中点认回来。
+
+在普通直线上取仿射坐标，四个相异点 $A,B,C,D$ 的坐标分别为 $a,b,c,d$。交比又称复比，取两个简单比的比值
+\[
+ (A,B;C,D)=\frac{(A,B;C)}{(A,B;D)}
+ =\frac{(c-a)(d-b)}{(b-c)(a-d)} .
+\]
+这里 $(A,B;C)=\overline{AC}/\overline{CB}$ 取有向线段。若改用 $\overline{AC}/\overline{BC}$ 的约定，分子、分母两个简单比同时变号，交比不变。若四点里有无穷远点，长度便无从量起。换用代表向量，看看比值中哪些因子可以约掉。
+
+\begin{definition}[共面四向量的交比]
+取四支同属一个二维空间、任意两支不成比例的非零向量 $a_1,a_2,a_3,a_4$。唯一写出
+\[
+ a_3=s_1a_1+t_1a_2,\qquad
+ a_4=s_2a_1+t_2a_2 .
+\]
+四个系数均非零。将四支向量的交比以及它们所代表的共线四点 $A_i=[a_i]$ 的交比定义为
+\[
+ (A_1,A_2;A_3,A_4)=(a_1,a_2;a_3,a_4)=\frac{s_2t_1}{s_1t_2}.
+\]
+\end{definition}
+把 $a_3$ 放大一百倍，$s_1,t_1$ 同时放大一百倍。把 $a_1$ 放大一百倍，$s_1,s_2$ 同时缩成百分之一。另两支类似，负倍数也一样消去。故此数只依赖四个一维子空间。
+
+在 $Z=1$ 的图上，把直线写成 $U+tV$，其中 $U$ 是直线上坐标为零的点，$V$ 是取定的单位位移，两者的末分量分别为 $1,0$。以 $V,U$ 为基，四点就可以用列 $(a,1)^{\mathsf T},(b,1)^{\mathsf T},(c,1)^{\mathsf T},(d,1)^{\mathsf T}$ 作代表。由
+\[
+ s_1+t_1=1,\qquad as_1+bt_1=c
+\]
+解出 $s_1=(b-c)/(b-a),\ t_1=(c-a)/(b-a)$。故 $t_1/s_1=(A,B;C)$，对 $D$ 解同一线性方程组即得 $t_2/s_2=(A,B;D)$。两种定义完全相合。若 $D$ 在无穷远处，取 $a_4=(1,0)^{\mathsf T}$，则 $t_2=-s_2$，交比化为 $-(A,B;C)$。这里没有向无穷远点量长度。
+
+\clearpage
+\begin{supplement}[用二阶行列式计算]
+在四个向量所在的二维空间中任选基，以 $[u,v]_2$ 表示两列坐标的行列式。由 $[a_1,a_3]_2=t_1[a_1,a_2]_2$ 和 $[a_2,a_3]_2=-s_1[a_1,a_2]_2$，以及对 $a_4$ 同样的式子，得到
+\[
+ (A_1,A_2;A_3,A_4)=
+ \frac{[a_1,a_3]_2[a_2,a_4]_2}{[a_2,a_3]_2[a_1,a_4]_2}.
+\]
+换基使每个行列式都乘同一个非零因子，商不受影响。四支向量若同时经一个线性同构变换，分解系数更是原封不动。至于所有保线双射是否都保交比，还得继续证明。
+\end{supplement}
+
+\section{一束直线上的交比}\label{sec:g18pencil}
+\begin{proposition}[点线交比的协调性]
+过同一点 $O$ 的四条不同射影直线 $\ell_1,\ldots,\ell_4$，被不过 $O$ 的两条线截出 $A_1,\ldots,A_4$ 和 $A'_1,\ldots,A'_4$，两列点都按 $\ell_1,\ldots,\ell_4$ 的编号排列，则
+\[
+ (A_1,A_2;A_3,A_4)=(A'_1,A'_2;A'_3,A'_4).
+\]
+所以可以用任意一条这样的截线定义共点四线的交比。
+\end{proposition}
+
+\begin{center}
+\GeoPencilCut
+\end{center}
+
+\begin{proof}
+\textbf{思路：}普通图里只改变每支射线截到的长度。用线性模型把同一件事再写一次，便可以连截点在无穷远处的情形一起处理。
+
+在普通平面内，若 $O$ 与各截点均有限，$\overrightarrow{OA_i}$ 和 $\overrightarrow{OA'_i}$ 各代表同一条过原点的直线。以 $O$ 为原点，截线上的普通点可以写成 $u+tv$，其中 $u,v$ 独立。用 $v,u$ 作基，点的列坐标正是 $(t,1)^{\mathsf T}$。故共线四点交比就是四支向量交比，更换截线并不改变结果。
+
+\textbf{补充证明（允许截点在无穷远处）。}设 $O$ 对应一维空间 $L$，两截线对应二维空间 $U,U'$。因截线不过 $O$，有 $\R^3=U\oplus L=U'\oplus L$。沿 $L$ 从 $U$ 投到 $U'$，将 $u=u'+v$（$u'\in U',v\in L$）送到 $u'$，这是线性同构，逆为反向投影。代表 $\ell_i$ 的二维空间包含 $L$，故当 $u$ 代表 $A_i$ 时，$u'$ 仍在该空间中，必代表 $A'_i$。由分解系数不变得到结论。
+\end{proof}
+
+\begin{classroomqa}[怎样检查截线选得合不合适？]
+一条截线若过 $O$，四个交点不再互异，交比无从定义。若它只是与某条射线在普通图中平行，交点在无穷远处，仍由上述证明覆盖。换截线要始终按原来四条线的编号读点，不能看见图上左右次序变化就重新排序。
+\end{classroomqa}
+
+\section{中点、消失点与第四调和点}\label{sec:g18conjugate}
+\begin{definition}[调和点列]
+若 $(A,B;C,D)=-1$，称这四点构成调和点组，$C,D$ 关于 $A,B$ 调和共轭，$D$ 称为 $A,B,C$ 的第四调和点。交比为 $-1$ 的四条共点线称为调和线束。
+\end{definition}
+在普通坐标中取 $A=0,\ B=1$。先设 $C,D$ 都有限，坐标分别为 $t,s$，且四点互异。则
+\[
+ \frac{t}{1-t}=-\frac{s}{1-s},\qquad
+ s=\frac{t}{2t-1}.
+\]
+若 $t=1/2$，上式没有有限解。此时 $(A,B;C)=1$，取 $D$ 为无穷远点恰使交比为 $-1$。反过来，若照片中知道原方向的消失点，把它与两个端点用来作第四调和点，就是原中点在照片中的位置。
+
+\begin{example}[从平行四边形画出调和点列]
+在平行四边形中，两条对角线交于 $C$。过 $C$ 作平行于底边的直线，交两腰于 $A,B$，再记底边的无穷远点为 $D$。由于中心对称，$C$ 是 $AB$ 的中点，所以 $(A,B;C,D)=-1$。把整幅图投影到另一平面，两条底边的像可以相交，交点就是 $D$ 的像。原来的 $AB$ 和它的像都在由投影中心与 $AB$ 张成的平面内，正是同一线束的两条截线。由点线交比的协调性，投影后的四点仍然调和。
+\end{example}
+
+\begin{center}
+\begin{tikzpicture}[scale=.99]
+ \draw[thick,CourseDefinition](0,0)rectangle(3.5,2.6);
+ \draw[black!60](0,0)--(3.5,2.6) (3.5,0)--(0,2.6);
+ \draw[->,CourseResult,thick](-.15,1.3)--(4.35,1.3)node[above]{$D_\infty$};
+ \foreach \x/\n/\p in {0/A/above left,1.75/C/above,3.5/B/below right}{\fill(\x,1.3)circle(1.2pt)node[\p=2pt]{$\n$};}
+ \begin{scope}[xshift=5.8cm,yshift=1.3cm]
+ \draw[thick,CourseDefinition](0,-1.3)--(3,-.52)--(3,.52)--(0,1.3)--cycle;
+ \draw[black!60](0,-1.3)--(3,.52)(0,1.3)--(3,-.52);
+ \draw[CourseDefinition,dashed](3,-.52)--(5,0)--(3,.52);
+ \draw[CourseResult,thick](-.3,0)--(5,0);
+ \foreach \x/\n/\p in {0/{A'}/above left,{15/7}/{C'}/above,3/{B'}/above right,5/{D'}/right}{\fill(\x,0)circle(1.2pt)node[\p=2pt]{$\n$};}
+ \end{scope}
+\end{tikzpicture}
+\end{center}
+
+\begin{supplement}[量一量照片里的中点]
+右图沿 $A'B'$ 取坐标 $A'=0,\ B'=3,\ D'=5$。若把中点的像猜成 $3/2$，其简单比为 $1$，另一个简单比却是 $5/(3-5)=-5/2$，两者之商并非 $-1$。设 $C'$ 的坐标为 $c$，解
+\[
+ \frac c{3-c}=\frac52
+ \quad\Longrightarrow\quad c=\frac{15}7.
+\]
+因此中点的像确实偏向消失点的方向。若消失点跑到左边，先保留有向线段的符号再算即可。
+\end{supplement}
+
+上面算出的是原中点的像。若不量长度，能否只靠直尺和消失点找到它？
+
+\begin{supplement}[用直尺找第四调和点]
+已知共线的相异三点 $A,B,C$。在 $AB$ 外任取 $P$，在 $PC$ 上另取异于 $P,C$ 的点 $Q$。依次作
+\[
+ R=PB\cap AQ,\qquad S=PA\cap BQ,\qquad D=RS\cap AB .
+\]
+为什么最后得到的 $D$ 恰与 $C$ 调和共轭？
+
+\textbf{思路：}把 $C$ 在 $A,B$ 两个方向上的系数都吸收到代表中，便只需说明 $D$ 把一个系数变号。
+
+若 $C=[sa_0+tb_0]$，因它异于 $A=[a_0],B=[b_0]$，有 $st\ne0$。改取 $a=sa_0,b=tb_0$，便有 $C=[a+b]$。$P$ 不在 $AB$ 上，且 $Q$ 不等于 $P,C$，故 $Q$ 的代表在 $P$ 和 $C$ 的代表方向上系数都非零。把 $a+b$ 的系数归一，再把另一系数吸收到 $P$ 的代表 $p$ 中，就有 $Q=[p+a+b]$。那么 $p+b$ 既在 $p,b$ 的张成空间中，又是 $Q$ 的代表减去 $a$，所以 $R=[p+b]$；类似地，$p+a$ 既在 $p,a$ 的张成空间中，又是 $Q$ 的代表减去 $b$，故 $S=[p+a]$。相减得 $D=[a-b]$，故 $(A,B;C,D)=-1$。这也证明结果与辅助点的选取无关。
+\begin{center}
+\begin{tikzpicture}[scale=1.06]
+ \coordinate(A)at(0,0); \coordinate(B)at(4,0); \coordinate(C)at(3,0);
+ \coordinate(P)at(1,3); \coordinate(Q)at(2,1.5); \coordinate(D)at(6,0);
+ \coordinate(R)at({16/7},{12/7}); \coordinate(S)at(.8,2.4);
+ \draw[black!45](A)--(P)--(B) (A)--(R) (B)--(S) (P)--(C);
+ \draw[CourseDefinition,thick](A)--(D);
+ \draw[CourseResult,thick](S)--(D);
+ \foreach \n/\p in {A/below,B/below,C/below,P/above,Q/below,D/below,R/above right,S/left}
+   \fill (\n)circle(1.1pt)node[\p]{$\n$};
+\end{tikzpicture}
+\end{center}
+可改选辅助点避开无穷远的中间交点。若 $C$ 是中点，便有 $RS\parallel AB$。
+\end{supplement}
+
+下面把两种算法合起来用。先以叉乘求两线的交点，再用刚才的线性组合作第四调和点。
+
+\begin{supplement}[把五条线的题做到底]
+刘毅《实射影平面》（2018 年修订）习题 7 依次给出五条线的行代表
+\[
+ (1,2,3),\ (2,-1,-1),\ (0,1,1),\ (-1,1,0),\ (1,5,3).
+\]
+记 $A=l_1\cap l_2,\ B=l_3\cap l_4,\ C=AB\cap l_5$，求 $C$ 和第四调和点 $D$。行代表 $(p,q,r)$ 表示直线 $pX+qY+rZ=0$。两行的叉乘与它们都正交，所以代表两线的交点。前两次叉乘给出
+\[
+ a=(1,7,-5)^{\mathsf T},\qquad b=(-1,-1,1)^{\mathsf T}.
+\]
+有 $l_5a=21,\ l_5b=-3$，所以 $l_5(a+7b)=0$。因此
+\[
+ C=[a+7b]=[-3:0:1],\qquad
+ D=[a-7b]=[4:7:-6].
+\]
+原来的 $AB$ 为 $X+2Y+3Z=0$，两点都在其上。因 $AB$ 与 $l_5$ 只交于 $C$，第四调和点不在 $l_5$ 上，不能用 $l_5D=0$ 检验它，应核对两个系数之比反号。
+\end{supplement}
+
+至此只用同一束直线的不同截面，就能说明投影后的调和关系。若给出任意一个保线双射，还没有说明它能分解成这些已经会处理的动作。射影变换下交比不变的完整证明，正要从这个问题入手。
+
+\begin{furtherreading}
+尤承业《解析几何》（2004 年第 1 版）印刷页 230–233 可对照直线把，235、237、243 页可对照交比及调和点列。刘毅《实射影平面》习题 7 同时用到两线求交与第四调和点。
+\end{furtherreading}
+\clearpage
+\fi
+\begin{chapterreview}
+\ReviewSection{射影平面的三个模型}
+$\mathbb{RP}^2$ 的点为 $\R^3$ 中的一维子空间，线为一个二维空间所含的一维子空间全体。用 $Z=1$ 截出普通点，$Z=0$ 的方向读成无穷远点。双曲线 $XY=Z^2$ 在 $X=1$ 时为 $[1:t^2:t]$，越过 $t=0$ 就从一支走到另一支。
+
+把 $S^2$ 上对径点认同，两个球冠合成一张圆盘，中间环带用经度 $\theta\in[0,\pi]$ 与高度 $z$ 按 $(0,z)\sim(\pi,-z)$ 粘成莫比乌斯带。圆盘边界和带子唯一的边界接合。赤道的像即带子的中线，对应无穷远线。
+
+\ReviewSection{交比的三种算法}
+相异共线的四个有限点按次序取交比 $(\overline{AC}/\overline{CB})/(\overline{AD}/\overline{DB})$。若前三点有限而 $D$ 在无穷远，则分母取 $-1$。四点代表若满足 $a_3=s_1a_1+t_1a_2,\ a_4=s_2a_1+t_2a_2$，则
+\[
+ (A_1,A_2;A_3,A_4)
+ =\frac{s_2t_1}{s_1t_2}
+ =\frac{[a_1,a_3]_2[a_2,a_4]_2}{[a_2,a_3]_2[a_1,a_4]_2}.
+\]
+其中 $[u,v]_2$ 是在同一组基下以 $u,v$ 为列的二阶行列式。每支代表的倍数因子都抵消。过一点的四线用不过该点的截线读交比，换截线时保持次序。两个截面所对应的二维子空间都与中心所代表的一维子空间互补，沿后一空间投影便得到线性同构，分解系数保持不变。
+\ifreviewonly
+\begin{center}
+\GeoPencilCut
+\end{center}
+图中各点都有限。以 $O$ 为原点，每一对 $\overrightarrow{OA_i},\overrightarrow{OA'_i}$ 成比例，代入行列式公式便知交比不变。若有无穷远点，就用上段的线性投影。
+\fi
+
+\ReviewSection{交比为负一}
+$C=[a+b]$ 时，关于 $A=[a], B=[b]$ 的第四调和点为 $D=[a-b]$。若 $A=0,B=1$，则有限点 $t\ne0,1,1/2$ 的调和共轭为 $t/(2t-1)$。中点与无穷远点互为共轭。在照片中，原来直线的消失点与原中点的像仍关于两端点的像调和共轭。
+\end{chapterreview}

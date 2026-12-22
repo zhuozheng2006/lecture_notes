@@ -1,0 +1,427 @@
+\chapter{辨反演追交比变迁\quad 观圆族识分式作用}\label{ch:gmobius}
+\newcommand{\GeoMirror}{%
+\begin{tikzpicture}[font=\small,>=Stealth]
+ \begin{scope}[scale=1.55]
+ \draw[CourseAside!65] (-.36,0)--(2.45,0);
+ \draw[very thick,CourseRecall] (1,-.34)--(1,1.64) node[above] {$L$};
+ \draw[CourseResult,thick,<->] (.06,1)--(1.94,1);
+ \draw (1,1.13)--(1.13,1.13)--(1.13,1);
+ \foreach \x/\y/\t in {2/1/P,0/1/Q,0/0/O} {\fill (\x,\y) circle (1.3pt) node[above left] {$\t$};}
+ \node at (1,-.68) {镜像关于 $L$ 对称};
+ \end{scope}
+ \draw[thick,->,CourseAside] (4,1.92)--(5.5,1.92) node[midway,above] {$\tau$};
+ \draw[thick,<-,CourseAside] (4,.61)--(5.5,.61) node[midway,below] {$\tau^{-1}$};
+ \begin{scope}[shift={(6.65cm,0cm)},scale=2.23]
+ \draw[CourseAside!65] (-.32,0)--(1.27,0);
+ \draw[thick,CourseRecall] (.5,0) circle(.5);
+ \node[CourseRecall] at (1.1,.44) {$C$};
+ \draw[densely dotted] (.5,0)--(.4,.2);
+ \draw[thick,->,CourseResult] (.4,.2)--(.016,.968) node[pos=.62,right=3pt] {$\sigma_C$};
+ \fill (0,0) circle(.95pt) node[below left] {$O$};
+ \fill (.5,0) circle(.95pt) node[below] {$S$};
+ \fill (.4,.2) circle(.95pt) node[right] {$U$};
+ \fill (0,1) circle(.95pt) node[above] {$V$};
+ \node at (.5,-.78) {反演点与圆心共线};
+ \end{scope}
+\end{tikzpicture}%
+}
+\ifreviewonly\else
+
+把 $2$ 送到 $1/2$，把 $1/2$ 送回 $2$，再把 $0$ 和 $\infty$ 交换。这样的变换很像单位圆反演。若再知道它把 $\mathrm i$ 送到 $-\mathrm i$，还能这样说吗？$\mathrm i$ 在单位圆上，反演应该把它留在原地。一个式子里少写一条共轭线，能使图形的运动方式彻底改变。要辨认一个复杂的复合变换，可以先追踪定向、四点交比和几族容易画出的圆。
+
+\section{反演的复合与定向}\label{sec:gmgroup}
+\subsection{同一个变换能否一会儿保向，一会儿反向}
+以 $p$ 为圆心、半径为 $r>0$ 的反演把 $z-p$ 乘以 $r^2/|z-p|^2$。只看长度，似乎用 $r^2/(z-p)$ 充当新向量就行。可是若 $z-p$ 的辐角为 $\theta$，这支向量的辐角是 $-\theta$，一般已经离开了原来的射线。把 $|z-p|^2$ 拆成两个共轭因子，约掉 $z-p$，得到
+\[
+             \sigma_{p,r}(z)=p+\frac{r^2}{\overline z-\overline p}.
+\]
+约定 $p,\infty$ 交换。特别地，单位圆反演是 $z\mapsto 1/\overline z$。若再关于实轴反射一次，才得到 $z\mapsto1/z$。要在同一个框架中处理这两个变换，先要看反演的复合究竟能做哪些事。
+
+\begin{courseconcept}
+\begin{definition}[莫比乌斯变换]
+在 $\widehat E^n=E^n\cup\{\infty\}$ 上，由有限个球面反演复合成的变换称为莫比乌斯（Möbius）变换，取 $n\ge2$。全体这样的变换记为 $\mathcal M_n$。偶数次反演的复合记入 $\mathcal M_n^+$，奇数次反演的复合记入 $\mathcal M_n^-$。
+\end{definition}
+\end{courseconcept}
+
+任意两次操作串在一起仍是有限次复合。恒等变换可由同一个反演作两次得到，求逆只须把次序倒过来，因为每次反演都是对合。故 $\mathcal M_n$ 是群。每个反演都保持广义球面，保留角的大小，颠倒定向。由上一回 \S\ref{sec:ginvprop} 的反演导数公式，每个有限非中心点处的导数使径向反转，其他正交方向只受正伸缩的影响。复合 $k$ 次便使定向乘上 $(-1)^k$。要用导数判断，只要挑一点，使它在各次操作中都不走到无穷远。每个中间步骤至多要排除一个点的原像，有限次以后总能挑到。若同一个变换有两种分解，就对两种分解同时避开这些点，比较同一个导数的行列式符号。可见两种分解的奇偶性一定相同。
+
+因此符号给出了满同态 $\varepsilon:\mathcal M_n\to\{1,-1\}$。保向部分 $\mathcal M_n^+$ 是它的核，因而是指数为二的正规子群。换成加法记号，商群就是 $\mathcal M_n/\mathcal M_n^+\cong\Z/2\Z$。直接数也能看出这两件事。若 $g$ 用了 $k$ 次反演，$h$ 用了 $2m$ 次，则 $ghg^{-1}$ 可用 $2k+2m$ 次，仍然保向。又若 $s,t$ 都反向，则 $st^{-1}$ 保向，所以所有反向变换都在同一个陪集里。固定一次反演 $\tau$，就有
+\[
+ \mathcal M_n^-=\mathcal M_n^+\tau=\tau\mathcal M_n^+,\qquad
+ \mathcal M_n=\mathcal M_n^+\rtimes\langle\tau\rangle.
+\]
+这里的\textbf{半直积}有一个具体的乘法理由。每个元素唯一写成 $g\tau^e$，其中 $g$ 保向，$e=0$ 或 $1$。相乘时
+\[
+       (g\tau^e)(h\tau^d)=g(\tau^e h\tau^{-e})\tau^{e+d}.
+\]
+括号内仍保向，但未必等于 $h$。例如，实轴反射会把向上平移共轭成向下平移。下面先核实直线反射确实属于这个群，第三节再用两次反射得到平移。写成一对数据与这两个数据可以各自独立相乘是两回事。
+
+\subsection{为什么直线反射也能由圆反演作出}
+把一条直线和 $\infty$ 看成无穷大圆，自然想把关于这条直线的反射也叫作反演。它逐点固定直线上的点，也固定 $\infty$，把线的两侧对调。可定义里只许使用普通圆。取一个中心不在这条线上的普通圆反演 $\tau$，把直线变成普通圆 $C$，关于 $C$ 反演一次，再用 $\tau$ 返回。这个复合逐点固定原直线，还要核实它确实把每点送到镜像位置。先在二维平面中核实。
+
+把镜面换成圆的好处，是可以只用已有的操作。设镜面为 $L$，像圆为 $C=\tau(L)$，关于 $C$ 的反演为 $\sigma_C$。从左图右侧的 $P$ 到左侧的 $Q$ 有两条路。沿水平线段走是所求的镜像，借右图绕行则依次用 $\tau,\sigma_C,\tau^{-1}$。取单位圆反演作 $\tau$，把 $L$ 取在 $x=1$，就有下图的具体位置。
+
+\begin{center}
+\GeoMirror
+\end{center}
+
+从 $P=2+\mathrm i$ 出发，$\tau$ 把它送到 $U=(2+\mathrm i)/5$。右图中 $S=1/2$，$V=\mathrm i$，且 $V-S=5(U-S)$，于是 $SU\cdot SV=1/4$，恰是像圆半径的平方。再用 $\tau$ 把 $V$ 送回，得到 $Q=\mathrm i$。只验一个点还不够。下面把 $L$ 的位置和出发点都放开，检查绕行所得确实是同一面镜子的反射。
+
+\begin{supplement}[直接算出镜像]
+以所选中心为原点、反演半径为单位，取实轴垂直于给定直线。这样 $\tau(z)=1/\overline z$，直线方程为 $\operatorname{Re}z=b\ne0$，这里 $b$ 是非零常数。改选坐标只用于写方程。代入 $z=1/\overline w$，得 $\operatorname{Re} w=b|w|^2$。配方看出像圆过原点，圆心为 $s=1/(2b)$，半径为 $|s|$。于是
+\[
+ \sigma_{s,|s|}(w)=s+\frac{s^2}{\overline w-s}
+       =\frac{s\overline w}{\overline w-s},
+ \qquad
+ (\tau\circ\sigma_{s,|s|}\circ\tau)(z)
+       =\frac1s-\overline z=2b-\overline z .
+\]
+这恰把 $(x,y)$ 送到 $(2b-x,y)$，还固定 $\infty$。还有哪些点不能直接通分？$0$ 依次到 $\infty,s,2b$，$2b$ 依次到 $s,\infty,0$，而 $\infty$ 依次到 $0,0,\infty$，恰好都符合镜像公式。
+
+高维时，过反演中心和待映点作垂直于镜面的二维截面，即令它包含镜面的法向。若待映点就在法线上，任选一个这样的截面即可。像球的球心也在这条法线上，所以三次反演都可在截面内完成，刚才的计算仍然适用。
+\end{supplement}
+
+\begin{furtherreading}
+Alan F. Beardon 的 \textit{The Geometry of Discrete Groups}（Springer，1983 年第 1 版，GTM 第 91 卷）第 3 章 §3.1 定义 3.1.1 一开始就把球面反演和超平面反射一并列为生成元。第 31–32 页定理 3.2.4、3.2.5 给出不依赖坐标的解释。逐点固定广义球面的莫比乌斯变换只有恒等和关于它的反射。用 $\tau$ 换图，原来互为镜像的点便成为关于像圆的反演点。上面的计算在平面里直接实现了这件事。
+\end{furtherreading}
+
+从现在起，把普通圆反演和直线反射都算作一次\textbf{广义圆反演}。用三次普通圆反演代替一次直线反射，不会改变奇偶性，却可能改变计数。讨论最少要用几次时，须先说明允许哪一种操作。
+
+\begin{classroomqa}[只要能用仿射式写出，就能用反演实现吗？]
+反演保持夹角的大小。仿射变换把线段送到线段，若又保角，任一非退化三角形与它的像就必须相似。剪切 $(x,y)\mapsto(x+y,y)$ 把两条正坐标轴的方向送到 $(1,0),(1,1)$，直角变成了半个直角。这样的变换即使可逆，也不可能由反演复合而成。
+\end{classroomqa}
+
+\section{复交比怎样检验四点共圆}\label{sec:gcr}
+在实射影直线上，给三个点标上 $0,\infty,1$ 后，第四点能用交比定位。把实数换成复数，平面上并不共线的四点也有相应的量。
+
+\begin{courseconcept}
+\begin{definition}[复交比]
+对扩充复平面 $\widehat{\C}=\C\cup\{\infty\}$ 上依次给出的四个互异点，令
+\[
+        (z_1,z_2;z_3,z_4)
+          =\frac{(z_3-z_1)(z_4-z_2)}{(z_3-z_2)(z_4-z_1)}.
+\]
+若有一点为 $\infty$，把分子、分母中同时涉及它的两个因子之比取为 $1$。
+\end{definition}
+\end{courseconcept}
+例如 $(0,\infty;z,1)=z$。互异保证交比有限而非零。若四点都有限，把分子减去分母得到 $(z_1-z_2)(z_3-z_4)$，故交比也不会等于 $1$。有 $\infty$ 时约去那一对因子，余下两个差也不相等。反过来，上例让 $z$ 取遍 $\C\setminus\{0,1\}$ 就实现了每一个可能的值。交换头两个点使交比变成倒数，次序不可忽略。
+
+\begin{classroomqa}[要先检查四点共线吗？]
+不用。以 $0,\infty,\mathrm i,1$ 为例，三个有限点围成了一个直角三角形，交比仍有定义，而且等于 $\mathrm i$。原先实射影几何中要把四点取在同一条射影直线上。这里也有这样一条线，整个扩充复平面就可以看作一条复射影直线。下一节会给出它的齐次坐标。
+\end{classroomqa}
+
+\begin{courseboard}
+\begin{theorem}[复交比与广义圆]\label{thm:gcr}
+保向莫比乌斯变换保持复交比，反向莫比乌斯变换把它变成复共轭。四个互异点在同一个广义圆上，当且仅当它们的复交比为实数。
+\end{theorem}
+\end{courseboard}
+\Needspace{4\baselineskip}
+\begin{proof}
+\textbf{思路：} 反演看起来对四点各给出一个不同的分母，交比却让每点在上下各出现一次，正好把它们消去。再用反演把前三点所在的广义圆拉直，第四点是否落在这条线上就只看一个比值。
+
+对一次反演 $\sigma=\sigma_{p,r}$，先假定四点有限且异于 $p$。两像相减，
+\[
+     \sigma(z_j)-\sigma(z_i)
+       =-\frac{r^2\overline{(z_j-z_i)}}
+             {(\overline z_j-\overline p)(\overline z_i-\overline p)}.
+\]
+代入交比，四个含 $p$ 的因子各在上下出现一次，常数 $-r^2$ 也在上下各出现两次，约分后只剩原交比的共轭。若四点里有 $p$ 或 $\infty$，甚至二者都有，可用避开 $p$ 的有限点分别趋近它们。其像分别趋于 $\infty$ 和 $p$。原像与像中都各至多有一项趋于无穷，含这项的两个因子之比趋于 $1$，其他差的极限非零。反复取共轭，偶数次回到原数，奇数次仍为共轭。这就证明了第一句。
+
+在同一条直线上，有限点可写成 $z_j=u+t_jv$，其中 $t_j$ 为实数，$v\ne0$。约掉公因子 $v$，便知交比为实数。若其中一点是 $\infty$，同样成立。普通圆上选四点之外的一点作反演中心，四点的像便共线。交比的共轭为实数，原数也为实数。
+
+反过来，先过前三点作唯一的广义圆。三点有限且不共线时取外接圆，共线时取直线，含 $\infty$ 时取过另两点的直线。假设第四点在这个广义圆之外。若前三点在普通圆上，就取该圆上异于这三点的一点作反演中心，前三点变成有限共线的点，第四点即使原在 $\infty$，也只会变成线外的反演中心。若前三点已在直线上，而其中一点是 $\infty$，就取线上异于它们的有限点作反演中心。直线保持不变，四点的像都有限。其余情形无须变换。现在仍把像记作 $z_j$，则
+\[
+     \frac{z_3-z_1}{z_3-z_2}\in\R,\qquad
+     \frac{z_4-z_2}{z_4-z_1}\notin\R .
+\]
+先在下图中比较从 $z_4$ 看去的两个方向。分子、分母同时反向不改变商，故只要看两条射线是否落在同一直线上。图中把 $z_3$ 放在 $z_2$ 右边只为画图方便，把它移到另外两点之间，前一个商变为负实数，仍然非零。
+
+\begin{center}
+\begin{tikzpicture}[font=\small,>=Stealth]
+\draw[CourseAside] (-.65,0)--(7.1,0);
+\coordinate (v) at (3.9,1.85);
+\draw[thick,CourseRecall,->] (v)--(0,0);
+\draw[thick,CourseResult,->] (v)--(2.9,0);
+\draw[CourseDefinition,thick] ([shift={(205.38:.86)}]v) arc (205.38:241.61:.86);
+\node[CourseDefinition] at (3.02,1.05) {$\theta$};
+\foreach \x/\j in {0/1,2.9/2,6.5/3} {\fill (\x,0) circle(1.7pt) node[below] {$z_{\j}$};}
+\fill (v) circle(1.7pt) node[above] {$z_4$};
+\end{tikzpicture}
+\end{center}
+
+后一个商的辐角是向量 $z_4-z_2$ 与 $z_4-z_1$ 的辐角之差。若商为实数，差就是 $\pi$ 的整数倍，两向量共线，第四点也在线上了。前一个商非零，故总交比非实。反演只能取共轭，不会把非实数变成实数。
+\end{proof}
+
+\begin{furtherreading}
+刘毅《扩充复平面》（2018 年修订）第 3–4 页给出正向蕴涵的另一种看法。关于公共广义圆反演，四点逐个不动，而交比又须变成自身的共轭，所以它一定是实数。这种证法用的是逐点不动。若只知圆作为集合不变，四点还可能在圆周上移动。
+\end{furtherreading}
+
+\Needspace{5\baselineskip}
+\begin{supplement}[读不同的书怎样核对交比次序]
+同一组点换一种排列，实数性不变，数值却可能变。Beardon 第 4 章 §4.4 第 75 页的方括号约定与这里的圆括号满足
+\[
+ [z_1,z_2,z_3,z_4]_{\rm B}
+ =\frac{(z_1-z_3)(z_2-z_4)}{(z_1-z_2)(z_3-z_4)}
+ =(z_1,z_4;z_3,z_2).
+\]
+核对时先找哪三个位置放 $0,1,\infty$。书中的 $[0,1,z,\infty]_{\rm B}=z$ 正是这里的 $(0,\infty;z,1)=z$。若照搬四点的次序到本讲义，$(0,1;z,\infty)$ 就成了 $z/(z-1)$。
+\end{supplement}
+
+\section{两类分式和它们的矩阵}\label{sec:gflt}
+\subsection{复合以后分式为何不升次}
+反演的复合次数没有上限。只看定义，很难从一个式子判断它是否属于这个群。先把一次反演的公式通分，
+\[
+              \sigma_{p,r}(z)=
+              \frac{p\overline z+r^2-|p|^2}{\overline z-\overline p}.
+\]
+分子、分母都是关于 $\overline z$ 的一次式或常数，再代入一个同类分式，两边会出现同一个分母，因而有希望只留下这两类式子。
+
+\begin{courseboard}
+\begin{theorem}[平面莫比乌斯变换的分式表示]\label{thm:gflt}
+设 $a,b,c,d\in\C$，$ad-bc\ne0$。扩充复平面的保向莫比乌斯变换恰为分式线性变换（FLT），反向莫比乌斯变换恰为共轭分式线性变换（CFLT）。二者分别写成
+\[
+      f_A(z)=\frac{az+b}{cz+d},\qquad
+      f_A(\overline z)=\frac{a\overline z+b}{c\overline z+d},
+             \qquad A=\begin{pmatrix}a&b\\c&d\end{pmatrix}.
+\]
+\end{theorem}
+\end{courseboard}
+
+当 $c\ne0$，$f_A$ 把 $-d/c$ 送到 $\infty$，把 $\infty$ 送到 $a/c$。分母为零时分子不为零，否则 $ad-bc=0$。当 $c=0$，$a,d$ 均非零，$\infty$ 固定。对第二个式子，先把自变量共轭再照此办理。若去掉行列式条件，非零的两行可能成比例，分式在有定义处成为常数，无法给出双射。
+
+\begin{proof}
+\textbf{思路：} 先把复合写成矩阵乘法，证明反演生成的变换跑不出这两类。再反向把一般分式拆成平移、复数乘法和取倒数，逐个实现。
+
+写 $A_j=\left(\begin{smallmatrix}a_j&b_j\\c_j&d_j\end{smallmatrix}\right)$，将 $f_{A_1}(z)$ 代入 $f_{A_2}$，
+\[
+ \frac{a_2(a_1z+b_1)+b_2(c_1z+d_1)}
+      {c_2(a_1z+b_1)+d_2(c_1z+d_1)}
+       = f_{A_2A_1}(z).
+\]
+先别急着记这个次序。分子中的一次项系数是 $a_2a_1+b_2c_1$，常数项是 $a_2b_1+b_2d_1$，恰是把第二个矩阵的第一行分别乘第一个矩阵的两列。同样把第二行乘进去，分母便是
+\[
+      (c_2a_1+d_2c_1)z+(c_2b_1+d_2d_1).
+\]
+在普通点上可以通分。遇到极点或无穷远点时，直接按前面的约定取极限即可，因为分母为零处分子非零，且当 $z$ 趋于无穷时分式极限正是规定的像。又记 $\kappa(z)=\overline z$，$\kappa(\infty)=\infty$。由
+$\kappa\circ f_A=f_{\overline A}\circ\kappa$，每遇到共轭号都可把它移到最右端，只须把经过的矩阵逐项共轭。可逆性在相乘和共轭时都保留。由于圆反演的矩阵行列式为 $-r^2\ne0$，它的公式最右端有一个 $\kappa$，偶数次反演后共轭号两两抵消，奇数次则还剩一个。
+
+反过来，$c=0$ 时只要先乘 $a/d$ 再加 $b/d$。当 $c\ne0$，先除出常数项使余下的分子不再含 $z$，
+\[
+       f_A(z)=\frac ac+\frac{bc-ad}{c}\,\frac1{cz+d}.
+\]
+按从内到外的次序，先乘 $c$ 再加 $d$，然后取倒数，乘一个非零复数，最后平移。现在只须实现三种操作。
+
+关于平行两直线先后反射，平移量等于由第一条线指向第二条线的垂直向量的两倍。沿法线取坐标，正是 $t\mapsto 2s_1-t\mapsto t+2(s_2-s_1)$。所以可实现任意平移。对 $a\ne0$，把乘 $a$ 分成正伸缩与旋转。绕原点先后关于半径 $r_1,r_2$ 的圆反演，得到 $(r_2/r_1)^2z$。关于过原点、从正实轴量起方向角为 $\alpha$ 的直线，反射公式为 $z\mapsto e^{2\mathrm i\alpha}\overline z$，因为先转 $-\alpha$ 再共轭，最后转回。两次这样的反射给出转角 $2(\alpha_2-\alpha_1)$。于是任意正伸缩和旋转都能做到。至于 $1/z$，只须作单位圆反演再关于实轴反射。平移、乘非零复数、取倒数这三类操作都用了偶数次反演，故都保向。再在最初添一次 $\kappa$，便实现了共轭分式。故两类式子都没有多收任何变换。
+\end{proof}
+
+\begin{exercise}[反演次数]
+给定一个分式线性变换或共轭分式线性变换，最少需要几次广义圆反演？非零平移至少要两次，因为一次一定反向，且上面的构造确实只用两次。试再研究 $z\mapsto az$。
+\end{exercise}
+
+\begin{classroomqa}[乘一个复数总能用两次吗？]
+正实数倍只改变尺度，单位复数倍只旋转。二者分别用两次，合在一起先得到的是四次的上界。若还想少做两次，需要检查能否换一对反演圆，把两个动作合在一起。尤其不能漏掉负实数倍中含有的半周旋转。
+\end{classroomqa}
+
+下面直接用不动点检验哪些非零复数倍能缩减到两次反演。
+
+\begin{supplement}[检查两次反演的可能性]
+设 $f(z)=az$，$a\ne0,1$。若 $f=\sigma_2\circ\sigma_1$，则 $\sigma_1\circ f\circ\sigma_1=f^{-1}$，所以 $\sigma_1$ 把 $f$ 的不动点集送到 $f^{-1}$ 的不动点集。两者都是 $\{0,\infty\}$。而 $\sigma_2=f\circ\sigma_1$ 在这两个点上的作用与 $\sigma_1$ 相同。
+
+若二者逐个固定 $0,\infty$，就都是过原点的直线反射，乘积只能是旋转。若二者都互换 $0,\infty$，就都是以原点为心的反演，乘积只能是正伸缩。故除了 $|a|=1$ 或 $a>0$ 这两类情形，其余非零倍数都恰须四次，奇数次由定向排除。$a=1$ 时一次也无须作。
+\end{supplement}
+
+从特例转向一般分式，同样可以设法先让无穷远点固定，再数所需的反演次数，由此给出全群的统一上界。
+
+\begin{supplement}[一般的上界]
+王长平《几何学讲义》预印本第六章 §1 定理 1.2、1.5 给出分解方法和四次的上界。关键是把非仿射分式的极点消去时，顺手选好反演半径，使剩下的动作已经是等距变换。
+
+当 $c\ne0$ 时写 $F(z)=q+A/(z-p)$，其中 $q=a/c$，$p=-d/c$，\mbox{$A=(bc-ad)/c^2\ne0$}。用 $q$ 作反演中心，因为 $F(\infty)=q$，这样复合以后无穷远点便回到原处。再选 $r^2=|A|$，得到
+\[
+        \sigma_{q,r}(F(z))=q+\frac{|A|}{\overline A}
+                                (\overline z-\overline p).
+\]
+系数的模为一，故是反向等距变换。对共轭分式，把 $z$ 换成 $\overline z$，就得到保向等距变换。依 \S\ref{sec:g11decomp} 逐顶点反射的办法，平面只须固定三个不共线的点。每一步的中垂线经过所有已经固定的顶点，固定三点的等距变换只能是恒等，故至多用三次直线反射，再把最初的圆反演作一次即可。
+
+若 $c=0$，变换是 $T(z)=az+b$ 或 $T(z)=a\overline z+b$，这里已约去常数分母。当 $|a|=1$ 时它本来就等距。若 $|a|\ne1$，除共同固定的 $\infty$ 外，两式各有唯一的有限不动点，前者为 $b/(1-a)$，后者把 $z=a\overline z+b$ 的共轭代回原式得到 $(a\overline b+b)/(1-|a|^2)$。把坐标原点取在那里，$T$ 成为正伸缩复合一次旋转或反射。伸缩与旋转各用两次广义圆反演，所以总数仍不超过四。这个上界还能解决反向情形的最少次数问题。反向变换最少需要一次或三次。怎样判断它本身是否就是一次反演？
+\begin{itemize}
+ \item 若 $c\ne0$，把它写成 $q+A/(\overline z-\overline p)$，其中 $\overline p=-d/c$。若它是一个普通圆反演，就必须交换 $\infty,p$，所以 $p=q$，并且 $A$ 须为正实数。反过来，这两个条件给出圆心 $p$、半径 $\sqrt A$ 的反演。
+ \item 若 $c=0$，写成 $a\overline z+b$。因为它固定 $\infty$，若只用一次广义圆反演，就只能是直线反射。作两次得到 $|a|^2z+a\overline b+b$，故须有 $|a|=1$ 且 $a\overline b+b=0$。这时 $b/2$ 是不动点，以它为新原点就得到 $z\mapsto a\overline z$，确是直线反射。
+\end{itemize}
+以上条件不满足时便恰须三次。例如 $\overline z+1$ 作两次是非零平移。又如上一回的负反演 $-1/\overline z$ 虽是对合，却没有不动点。这两种都需要三次。
+
+保向的情形还差一步。若能换一套坐标，把一般分式改写成平移或乘一个复数，就可用这里的计算。可是换坐标时，最少次数会不会也跟着变？这两个问题将在 \S\ref{sec:gmclasses} 用不动点和三点唯一性一起解决。
+\end{supplement}
+
+\subsection{从复射影直线看矩阵的倍数}
+分子分母通分时为什么恰好出现矩阵乘法？回想实射影平面上一点的齐次坐标 $[x:y:1]$。用三阶矩阵左乘，新坐标要同时除以新的末分量才能读回仿射坐标。只要末分量不为零，得到的就是两个分母相同的分式。复数的情形恰好可以少用一个分量。把 $z$ 写成 $[z:1]$，把 $\infty$ 写成 $[1:0]$，这就把 $\widehat{\C}$ 看成了\textbf{复射影直线} $\mathbb{CP}^1$。这里 $[u:v]$ 表示非零复列向量的比例类，分量可以同时乘任意非零复数。在线性变换下，
+\[
+ \begin{pmatrix}a&b\\c&d\end{pmatrix}
+ \begin{pmatrix}u\\v\end{pmatrix}
+    =\begin{pmatrix}au+bv\\cu+dv\end{pmatrix}.
+\]
+取 $[u:v]=[z:1]$，所得两分量的比正是 $f_A(z)$。分母为零也无妨，结果就是 $[1:0]$。两个变换先后作用于同一个列向量，先用的矩阵自然写在右边。
+
+非零标量矩阵对所有比例类不起作用。反过来，只要一个矩阵给出的变换固定 $0,\infty,1$，固定前两个点便要求 $b=c=0$，再固定 $1$ 要求 $a=d$。故这个群同态的核恰为非零标量矩阵，结合定理 \ref{thm:gflt} 得
+\[
+     \mathcal M_2^+\cong\operatorname{PGL}(2,\C)
+       =\operatorname{GL}(2,\C)/\{\lambda I:\lambda\in\C,\ \lambda\ne0\}.
+\]
+四个复数参数中可以挑一个非零的归一为 $1$，余下三个可在行列式非零的范围内选取，故局部有三个复参数，也就是六个实参数。平面仿射群也有六个实参数，线性部分占四个，平移占两个。两群的作用却不同。刚才的剪切破坏了直角，分式 $1/z$ 又把不过原点的直线连同 $\infty$ 变成了过原点的圆。
+
+实射影直线只有一个实维度，复射影直线有一个复维度，即两个实维度。这正解释了为何一个名为“直线”的对象可以容纳整个扩充复平面。在射影平面中，一个非零齐次一次方程定出一条直线。在复射影直线上，方程 $au+bv=0$ 的系数若不全为零，就只定出一个点 $[-b:a]$。因而比起实射影平面，实射影直线更便于比较两种交比。在实射影直线的实数坐标里，交比本来就实，无法借它的虚部区分共圆与否。复数的辐角使这种判别成为可能。复射影直线与实射影平面的差别还可从无穷远处看出，前者在那里只有一个点，后者有整条线。
+
+取 $Z_j$ 为 $z_j$ 的齐次代表，写 $[ij]=\det(Z_i,Z_j)$。交比又可以写成
+\[
+                  (z_1,z_2;z_3,z_4)
+                  =\frac{[31][42]}{[32][41]}.
+\]
+把 $Z_j$ 取为 $(z_j,1)^{\mathsf T}$ 就得原式，取为 $(1,0)^{\mathsf T}$ 就自动实现无穷远点的约定。各个代表所乘的倍数在上下各出现一次。对所有代表同时左乘 $A$，每个行列式都多出同一个因子 $\det A$，它也被约掉了。这样从射影坐标又得到了一次交比的不变性。
+
+\begin{supplement}[换到行列式为一的代表]
+在复数域，任一非零数都有两个互为相反数的平方根。给 $A$ 乘以 $1/\sqrt{\det A}$，得到行列式为 $1$ 的代表。换一个平方根只会使新矩阵变号。因此
+\[
+        \operatorname{PGL}(2,\C)\cong
+        \operatorname{SL}(2,\C)/\{I,-I\}.
+\]
+这里 $\operatorname{SL}$ 表示行列式为一的矩阵群。若只允许实数矩阵，负行列式乘实数的平方仍为负数，便不能对所有代表照搬这个步骤。
+\end{supplement}
+
+\section{倒数与平移怎样搬动圆网}\label{sec:gmgrid}
+\subsection{围绕两个不动点的半周旋转}
+回到开头的 $g(z)=1/z$。解 $z=1/z$ 得 $\pm1$ 两个不动点，$0,\infty$ 互换。单位圆整体不变，圆周上的作用是复共轭，所以上半圆和下半圆互换，圆内和圆外也互换。实轴连同 $\infty$ 也整体不变，$(0,1)$ 与 $(1,\infty)$ 互换，负半轴上也有相应的两段互换。若先作单位圆反演，任何与单位圆正交的圆都作为集合保持，再关于实轴反射才得到它在 $g$ 下的像。故“与单位圆正交”本身还不保证在 $g$ 下原位不动。
+
+譬如圆心在 $2\mathrm i$、半径为 $\sqrt3$ 的圆，圆心距的平方为 $4=1+3$，所以和单位圆正交。它经单位圆反演后仍在原位，再经实轴反射就到了下半平面。
+
+要看整个平面的运动，先画过两个不动点的圆，再画与这一族正交的圆。前者如同球面上联结两极的经线，后者如同纬线。两极都固定时，每一段经线移到哪里，能不能用一个转角概括？
+
+\begin{center}
+\begin{tikzpicture}[scale=1.34,font=\small]
+\begin{scope}
+ \clip (-2.65,-1.7) rectangle (2.65,1.7);
+ \draw[CourseRecall] (-2.65,0)--(2.65,0);
+ \foreach \b in {-1.6,-.72,-.3,0,.3,.72,1.6}{
+   \pgfmathsetmacro{\rad}{sqrt(1+\b*\b)}
+   \draw[CourseRecall] (0,\b) circle (\rad);
+ }
+ \draw[CourseResult] (0,-1.7)--(0,1.7);
+ \foreach \c in {-1.8,-1.25,-1.045,1.045,1.25,1.8}{
+  \pgfmathsetmacro{\rad}{sqrt(\c*\c-1)}
+  \draw[CourseResult] (\c,0) circle(\rad);
+ }
+ \draw[thick,CourseDefinition] (0,0) circle(1);
+\end{scope}
+ \foreach \x/\a in {-1/{-1},1/1}
+  {\fill (\x,0) circle(1.9pt) node[above right,fill=white,inner sep=.55pt] {$\a$};}
+ \node at (0,-2.06){过两极的圆族与正交圆族};
+\end{tikzpicture}
+\end{center}
+
+\begin{supplement}[把两极搬到零点与无穷远]
+取 $w=(z-1)/(z+1)$，令 $1,-1$ 分别对应 $0,\infty$。过 $1,-1$ 的广义圆变成过原点的直线，正交的一族变成以原点为心的圆。为什么正交族必为同心圆？一条直线不可能同时垂直于所有径向直线，而与某条径向直线正交的圆，在交点处的半径必沿这条直线，故圆心也在其上。所以圆心只能是原点。反过来，将同心圆作逆变换就得到所求圆族。回到 $z$ 平面，便是图中满足 $|z-1|/|z+1|=\text{常数}$ 的绿色圆族，比值为 $1$ 时得到虚轴。计算
+\[
+       \frac{1/z-1}{1/z+1}=-\frac{z-1}{z+1}
+\]
+说明 $g$ 在 $w$ 坐标里只是 $w\mapsto-w$。每条径向直线的两条射线互换，每个以原点为心的圆上的点移到对径点。故原图中每个过两极的圆都保留，两极之间的两段弧互换。每个绿色圆也保留。
+
+若想把球面上的轴直接找出来，取 $z=x+\mathrm i y$，它在单位球上的点是
+\[
+          (X,Y,Z)=\frac{(2x,2y,|z|^2-1)}{1+|z|^2},
+\]
+由北极与赤道面上该点的连线和球面再相交得到。把 $z$ 换成 $1/z=(x-\mathrm i y)/|z|^2$，结果为 $(X,-Y,-Z)$。这正是绕 $X$ 轴旋转半周。实轴上的 $\pm1$ 对应这条轴穿过球面的两点。
+\end{supplement}
+
+\subsection{无穷远点附近的平移}
+再看 $f(z)=z+1$。有限处每点向右走一格，水平线各自不动，每条竖线移到右邻。可在唯一的不动点 $\infty$ 附近，怎样画出“向右走一格”？
+
+\begin{exercise}[把远处搬到近处]
+用 $w=g(z)=1/z$ 把无穷远点变为原点。写出 $f$ 在 $w$ 坐标中的表达式，画出原来方格网的像。
+\end{exercise}
+\begin{supplement}[先还原旧坐标，再施行平移]
+输入的是 $w$，要先还原 $z=g^{-1}(w)$，才能在旧平面上平移，最后再取新坐标。所以需要的是
+\[
+        T(w)=(g\circ f\circ g^{-1})(w)
+              =\frac{1}{1/w+1}=\frac{w}{1+w}.
+\]
+一时想不清次序，可先检查变换的不动点个数。若误用 $f\circ g\circ f^{-1}$，求得的是 $1/(w-1)+1$，它虽然也固定 $0$，却还固定 $2$。这是把原有两个不动点的 $g$ 换了坐标。对正确的式子，$T(w)-w=-w^2/(1+w)$，原点附近的位移只有二阶小，且 $T'(0)=1$。一个非恒等的变换在不动点处的一阶作用也可以是恒等。
+
+\end{supplement}
+
+式子写出来以后，再把原来的方格网逐条换到 $w$ 平面上，便能看见这一平移在原点附近如何运作。
+
+\Needspace{18\baselineskip}
+\begin{supplement}[把方格网换成两族相切的圆]
+在每条水平线和竖线上各取几个点，逐个取倒数，便能看出图像怎样接近原点。要画得准确，最好先写出整条线变换后的方程。
+\begin{center}
+\begin{tikzpicture}[scale=1.11,font=\small,>=Stealth]
+ \begin{scope}[shift={(-3.1,0)}]
+  \foreach \x in {-2,-1.3333,-.6667,0,.6667,1.3333,2}{
+    \draw[CourseResult] (\x,-2.05)--(\x,2.05);
+    \draw[CourseRecall] (-2.05,\x)--(2.05,\x);
+  }
+  \fill[CourseDefinition] (.6667,.6667) circle(2pt) node[above left] {$z$};
+  \draw[very thick,->,CourseDefinition] (.6667,.6667)--(1.3333,.6667);
+  \fill[CourseDefinition] (1.3333,.6667) circle(2pt) node[above right=2pt,fill=white,inner sep=.8pt] {$z+1$};
+  \node at (0,-2.42){平面上的方格网};
+ \end{scope}
+ \draw[->,thick] (-.66,0)--(.66,0) node[midway,above] {$1/z$};
+ \begin{scope}[shift={(3.1,0)}]
+  \foreach \s in {-1,1}{
+   \foreach \k in {1,2,3}{
+    \pgfmathsetmacro{\rr}{1/\k}
+    \draw[CourseResult] (\s*\rr,0) circle(\rr);
+    \draw[CourseRecall] (0,\s*\rr) circle(\rr);
+   }
+  }
+  \draw[CourseResult] (0,-2.07)--(0,2.07);
+  \draw[CourseRecall] (-2.07,0)--(2.07,0);
+  \fill (0,0) circle(1.8pt) node[above right,fill=white,inner sep=1pt] {$0$};
+  \fill[CourseDefinition] (1,-1) circle(2pt);
+  \draw[very thick,->,CourseDefinition] (1,-1) arc(0:36.87:1);
+  \fill[CourseDefinition] (.8,-.4) circle(2pt);
+  \node at (0,-2.42){换坐标后过原点的两族广义圆};
+ \end{scope}
+\end{tikzpicture}
+\end{center}
+
+图左的箭头从 $z=1+\mathrm i$ 到 $2+\mathrm i$。图右相应从 $(1-\mathrm i)/2$ 到 $(2-\mathrm i)/5$。为什么会沿圆弧走？设 $w=u+\mathrm i v$，由 $z=1/w$ 得
+\[
+ \begin{aligned}
+      \operatorname{Im} z=b &\quad\Longleftrightarrow\quad -v=b(u^2+v^2),\\
+      \operatorname{Re} z=a &\quad\Longleftrightarrow\quad u=a(u^2+v^2).
+ \end{aligned}
+\]
+这两个等价式先在 $w\ne0$ 处读。每条原直线添上无穷远点，所得的像都过 $0$。两图采用了不同的显示比例。对非零参数，将两式配方，第一族的圆心为 $(0,-1/(2b))$，第二族的圆心为 $(1/(2a),0)$，各自的半径都是圆心到原点的距离，参数为零时分别得到实轴、虚轴。同族各圆在 $0$ 相切，两族相交时彼此正交。$T$ 把第一族每个圆保留下来，把第二族中标号为 $a$ 的圆换成标号为 $a+1$ 的圆。于是那些越聚越密的圆，记录的仍是一格一格的平移。把平面图投回球面，所有圆共过的 $0$ 就对应原来观察不到的无穷远点。
+\end{supplement}
+
+
+
+\Needspace{9\baselineskip}
+\begin{furtherreading}
+关于分式表示和交比，可读王长平《几何学讲义》第六章 §1 定理 1.1、1.2 和 §2 定理 2.1、2.2。再对照刘毅《扩充复平面》第 3–4 页的练习和交比判别。读到三次反演的构造时，不妨先核对哪个圆经过反演中心，哪个圆变成直线，再比较所用次数。
+
+若要练习把分式拆成反演，刘毅《双曲平面的几种模型》（2018 年）第 4 页第 15 题给出了
+$\psi(z)=(1-\mathrm i z)/(z-\mathrm i)$。先写成 $-\mathrm i+2/(z-\mathrm i)$，就能认出这是关于以 $\mathrm i$ 为心、半径 $\sqrt2$ 的圆反演，再关于实轴反射。它将单位圆变为实轴添上 $\infty$，用圆内的 $0$ 可检验哪一侧对应上半平面。
+\end{furtherreading}
+
+\Needspace{26\baselineskip}
+\fi
+\begin{chapterreview}
+\ReviewSection{定向与共圆}
+圆反演 $\sigma_{p,r}(z)=p+r^2/(\overline z-\overline p)$ 交换 $p,\infty$。直线反射可用一次反演把线变为圆、关于像圆反演、再作逆变换来实现。偶数次反演保向，奇数次反向，在两种分解中同时避开经过 $\infty$ 的有限多个起点，比较导数行列式的符号，奇偶性必相同。保向部分是正规子群，固定一次反演可把全群写成半直积。
+
+四个有序互异点的复交比为
+$\frac{(z_3-z_1)(z_4-z_2)}{(z_3-z_2)(z_4-z_1)}$，涉及 $\infty$ 的两个因子同时删去。一次反演使交比取共轭，各点多出的分母上下各出现一次。四点共广义圆等价于交比为实数。把前三点所在的圆拉直，第四点若在线外，两个从它出发的方向之比就不可能是实数。
+\ifreviewonly
+\begin{center}
+\GeoMirror
+\end{center}
+令 $\tau$ 为单位圆反演，$L$ 为直线 $x=1$。按 $P\to U\to V\to Q$ 走，像圆 $C$ 的圆心与半径分别为 $1/2,1/2$。代入反演公式得 $\tau\sigma_C\tau(z)=2-\overline z$，这才说明每一点都到了镜像位置。
+\fi
+
+\ReviewSection{分式与换坐标}
+记 $A=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)$，$ad-bc\ne0$，保向变换为 $f_A(z)=(az+b)/(cz+d)$。反向变换先将自变量共轭。$c\ne0$ 时先除出常数 $a/c$，剩下常数乘 $1/(cz+d)$，即可拆为平移、乘非零复数、取倒数。旋转与正伸缩各用两次广义圆反演，二者合成未必只用两次。若 $az$ 非恒等且为两次反演的复合，用其中任一反演共轭，所得是原复合的逆。故每个反演都保持原不动点集 $\{0,\infty\}$，且两者在这对点上的作用相同。若逐点固定，就是过原点的直线反射，若互换，就是以原点为心的圆反演。前者只给旋转，后者只给正伸缩。
+
+写 $z=[z:1]$，$\infty=[1:0]$，则 $f_B\circ f_A=f_{BA}$。把共轭移到最右端时要把经过的矩阵逐项共轭。固定 $0,\infty,1$ 的矩阵必为非零标量矩阵，保向群同构于 $\operatorname{PGL}(2,\C)$。
+
+$1/\overline z$ 逐点固定单位圆，$1/z$ 只固定 $\pm1$，在球面上绕两点连线转半周。令 $w=(z-1)/(z+1)$，它在新坐标中即 $w\mapsto-w$。要看平移 $z\mapsto z+1$ 在 $\infty$ 附近的作用，取 $w=1/z$，先回到旧坐标再平移，得到 $w\mapsto w/(1+w)$。水平线和竖线变成过 $0$ 的两族广义圆，一族各自保持，另一族依次移位。
+\end{chapterreview}

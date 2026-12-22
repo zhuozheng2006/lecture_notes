@@ -1,0 +1,601 @@
+\chapter{逐变换辨几何不变量\quad 借向量判三线共一点}\label{ch:g1}
+\ifreviewonly\else
+
+在三角形每条边上取一个点，分别连向对面的顶点。都取中点时，三条中线交于一点。把一个分点沿着边挪开，另外两条线没有动，交点也没有动，新画的线便不再经过它。要想保住共点，另外两个分点该怎样配合？若把三角形拉长、压扁，答案会不会变？
+
+这个问题里有两种看图的习惯。一种量边长、比角度，另一种只问哪些点在一条线上，同一条边怎样分成两段。要知道解题究竟用得着哪些量，可以先看允许图形怎样变。
+
+\section{变换群与欧氏度量}\label{sec:g1metric}
+在平面上作平移、旋转或者镜面反射，任意两点的距离都不变。若还准许等比例放大、缩小，长度会变，角度和长度的比仍然保留。再把平面单独沿水平方向拉长一倍，原来沿右上方与水平线成 $45^\circ$ 的直线斜率变成 $1/2$，角度也保不住了。不过一条线段的中点依旧落在两端像点的正中。
+
+克莱因的埃尔朗根纲领把这种比较组织起来。给定一个空间 $X$ 和一族从 $X$ 到自身的双射 $G$，其中有恒等变换，对复合和求逆封闭，便有了一个作用在 $X$ 上的\emph{变换群}。考察在 $G$ 中每个变换下都保持的性质，就得到相应的几何。把群扩大，要通过的检验更多，能够保留的性质只会减少或不变。
+
+等距变换、相似变换、可逆仿射变换的范围依次扩大。仿射变换在坐标里可写成 $x\mapsto Lx+b$，其中 $L$ 是可逆线性变换。不同方向上的两段长度不一定按同一倍数变化，但同一条直线上的分点比例会保留，本回将算清其中的缘由。到射影几何里还要扩充空间，给平行直线添上共同的无穷远点。也可以换研究对象，例如在球面上考虑保持这个球面的欧氏等距变换所诱导的变换。双曲几何还可以有外观大不相同的模型。怎样判断两个模型说的是同一种几何？先从最熟悉的距离入手。
+
+\begin{furtherreading}
+尤承业《解析几何》（北京大学出版社，2004 年第 1 版）第 4 章第 4 节 4.3，页 214–215，按变换群区分几何。读完本回的重心后，可回看同页例 4.3，试解释为什么沿三条边依次按相同的简单比取点时，可以先到正三角形上去证明两个重心重合。
+\end{furtherreading}
+
+\subsection{给空间装上距离}
+若只知道两点是实数组 $x=(x_1,\ldots,x_n)$ 和 $y=(y_1,\ldots,y_n)$，还得说清楚怎样量远近。在熟悉的平面和三维空间里，勾股定理把各坐标方向上的差合成一条线段的长度。沿用这种量法，给 $\R^n$ 配上
+\[
+ d_E(x,y)=\sqrt{(x_1-y_1)^2+\cdots+(x_n-y_n)^2}.
+\]
+所得度量空间记为 $E^n$，是 $n$ 维欧氏几何的典范模型。记号 $\R^n$ 单独出现时常常只交代所用的实数组，写 $E^n$ 则特意指出采用的度量。
+
+\begin{definition}[度量空间]
+给定集合 $X$，若函数 $d\colon X\times X\to\R$ 对任意 $x,y,z\in X$ 满足
+\[
+ \begin{gathered}
+ d(x,y)\ge0,\qquad d(x,y)=0\ \Longleftrightarrow\ x=y,\\
+ d(x,y)=d(y,x),\qquad d(x,y)\le d(x,z)+d(z,y),
+ \end{gathered}
+\]
+就称 $d$ 是 $X$ 上的度量，$(X,d)$ 是度量空间。
+\end{definition}
+
+第一行使零距离恰好认得出重合的点。第二行说来回一样远，绕道不会更短。其实取往返路线 $x,y,x$，就有 $0=d(x,x)\le 2d(x,y)$，非负性已经包含在其余条件里。
+
+\begin{supplement}[从平方和验证绕道不等式]
+$d_E$ 的前三条性质可逐项读出。验证最后一条时，令 $u_i=x_i-z_i$，$v_i=z_i-y_i$，要比较的是 $\sum_i(u_i+v_i)^2$ 与 $(\sqrt{\sum_i u_i^2}+\sqrt{\sum_i v_i^2})^2$。同样的平方项抵掉，只剩交叉项。展开恒等式
+\[
+ \Bigl(\sum_i u_i^2\Bigr)\Bigl(\sum_i v_i^2\Bigr)
+ -\Bigl(\sum_i u_i v_i\Bigr)^2
+ =\sum_{i<j}(u_i v_j-u_j v_i)^2\ge0
+\]
+右边非负，开方就有 $\sum_i u_iv_i\le\sqrt{\sum_i u_i^2}\sqrt{\sum_i v_i^2}$。这正是交叉项所需的上界。这个证明对某一段长度为零的情况同样有效。
+
+还能从这里看出，怎样绕道才不多走路？若两段都非零，取等时每个 $u_iv_j-u_jv_i$ 都为零。选 $u_k\ne0$，便有 $v_j=(v_k/u_k)u_j$。上界取等还要求 $\sum_i u_iv_i>0$，所以这个倍数为正。于是从 $y$ 经 $z$ 到 $x$ 是沿同一方向直走。加上有一段为零的情形，恰在 $z$ 位于闭线段 $xy$ 上时取等。
+\end{supplement}
+
+\begin{definition}[等距同构]
+若双射 $f\colon(X_1,d_1)\to(X_2,d_2)$ 满足
+\[
+ d_2(f(x),f(y))=d_1(x,y)\qquad(x,y\in X_1),
+\]
+就称它为等距同构。与 $E^n$ 等距同构的度量空间称为 $n$ 维欧氏几何空间。
+\end{definition}
+
+保距本身已经保证单射，因为像点重合就迫使原来的距离为零。还要求满射，是为了目标空间里每个点都能找到原像。否则一条直线按原样放进平面就保距，整张平面却不能由这条直线代替。恒等映射、保距双射的逆与复合仍保距，因而等距同构是一种等价关系。
+
+在一块黑板的所有点中，没有哪一点天生该做原点。同一块黑板改从另一角量坐标，或者反过来量，原先两点的距离不变。还可以想象鱼从弯曲的鱼缸向外看，或人通过哈哈镜观察物体。视野变形时不能直接拿镜面上的刻度当原物的长度。若能用双射 $f$ 给各点重新编号，就得连同量法一起搬过去，规定 $d'(f(x),f(y))=d(x,y)$。只有这样才知道换了描述以后，距离关系仍旧相同。同样，物理学里改用另一组坐标来描述同一过程，分量的数值可以变，物理规律却不应取决于坐标的选择。在流形上使用局部坐标，也得检查所得结论与这项选择无关。
+
+\subsection{子集上量的是哪一段}
+在 $E^4$ 中令 $x_2=0$，把留下的点写成 $(x_1,0,x_3,x_4)$。删去恒为零的第二坐标，就与 $E^3$ 中的点一一对应，两点距离公式中恰好少掉一个零项。若改取
+\[
+ H=\{x\in E^4:x_1+2x_2+3x_3+4x_4=0\},
+\]
+它也在继承距离下构成三维欧氏空间。不过直接删去 $x_1$ 虽能做出双射，平方和里被删掉的一项未必为零。
+
+\begin{supplement}[斜超平面上的等距坐标]
+在 $H$ 中选三条彼此垂直的单位方向。具体可取
+\[
+ u=\frac{(2,-1,0,0)}{\sqrt5},\quad
+ v=\frac{(3,6,-5,0)}{\sqrt{70}},\quad
+ w=\frac{(2,4,6,-7)}{\sqrt{105}} .
+\]
+代入方程可知三个数组都在 $H$，且各自分量平方和为一，两两对应分量乘积的和为零。因而展开平方就得到 $su+tv+rw$ 到零点的距离平方是 $s^2+t^2+r^2$，相减后同样给出任意两点的距离。给定 $H$ 中一点，从最后一个分量向前依次能解出 $r,t,s$，余下的第一分量由方程确定。这就证明了满射。
+\end{supplement}
+
+弯曲的面提示了另一处容易混淆的地方。两点在柱面上，从三维空间继承的是穿过空间的弦长。若限定沿柱面行走，量的却是沿面的最短路程。例如在半径 $r$ 的圆柱同一横截面上取一对对径点，弦长 $2r$，沿面走半圈长 $\pi r$。怎样排除斜着走更短？把绕过的各圈依次展开，两端的水平距离是 $\pi r$ 的奇数倍。任何一条路都不短于这个水平距离，半圈正好达到下界。把柱面剪开展平时保留的是沿面的局部量法。完整圆柱还要处理绕一周后回到原处的情形，不能据此把整个圆柱认作欧氏平面。
+
+\begin{exercise}
+给平面闭圆盘 $B_r=\{(x,y):x^2+y^2\le r^2\}$ 配上继承的欧氏距离。证明不同的正半径给出互不等距同构的圆盘。先想一想，若不许指定哪一点是圆心，怎样从距离本身重新读出半径？
+\end{exercise}
+
+\begin{supplement}[最远的两点]
+任意两点经圆心绕行，路程至多 $2r$，而一对对径点相距恰为 $2r$。等距同构把所有点对一一对应，故两边的最大距离必须相等。这样就从度量恢复了 $r$。
+
+若把圆盘换成无限长的开带 $0<y<1$，它与全平面的直径都无穷大。还可问每对不同点 $P,Q$ 能否再向前延长一倍，找到 $R$ 使 $d(P,Q)=d(Q,R)$ 且 $d(P,R)=2d(P,Q)$。在欧氏平面，三角不等式取等说明 $Q$ 在 $PR$ 之间，再由两段等长知它是中点。对开带中的 $P=(0,1/4)$、$Q=(0,3/4)$，唯一候选 $(0,5/4)$ 已经出界。这一条只用距离描述的性质又把两者分开了。
+\end{supplement}
+
+\begin{furtherreading}
+刘毅《欧氏几何的度量模型》（2018 年修订），第 1–2 页从度量给出典范模型，列出超平面、平行线、圆盘和带状区域的练习。上面给出了其中几题的解法。还可以用同一标准检验自己对有向线段和平移的定义。
+\end{furtherreading}
+
+\section{自由向量的线性运算}\label{sec:g1vectors}
+几何上没有指定的原点，但从 $A$ 走到 $B$ 的位移并不需要原点。保留这一步，把出发地点忘掉，便得到可随处使用的箭头。遇到代数式时先找一找它对应哪幅图，再用代数检查这幅图表达的关系。这样，符号自己就能提示下一步怎样画辅助线。
+
+\begin{definition}[自由向量]
+把以 $A$ 为起点、$B$ 为终点的有向线段看作有序点对 $(A,B)$。若一次平移能把 $(A,B)$ 送到 $(C,D)$，就把它们视为等价。一个等价类称为一个向量，记作 $\overrightarrow{AB}$。所有向量组成的集合记作 $V$。向量的模或长度为
+\[
+ |\overrightarrow{AB}|=d_E(A,B).
+\]
+\end{definition}
+
+不动、移回、接连移两次都属于平移，分别说明这个关系自反、对称、传递。平移不改变两端距离，所以模与代表的选取无关。连接两支相等箭头的起点和终点，在非退化情形就围成平行四边形。若全部点在一条直线上，平移的说法仍可直接用。
+
+所有 $\overrightarrow{AA}$ 都给出零向量 $\vec 0$。非零向量由长度和方向决定。比较两支箭头的方向时，把它们平移到同一起点，看终点是否在同一条射线上。若在反向的两条射线上，就称反向。同向或反向的非零向量称为平行。零向量没有方向，约定它与任意向量平行。把 $\vec a=\overrightarrow{AB}$ 的端点交换，得到反向量 $-\vec a=\overrightarrow{BA}$。
+
+\subsection{一条折线和两条对角线}
+给定起点 $O$，把 $\vec a$ 的一支代表平移到 $O$ 出发，终点 $A$ 唯一，因为送起点到 $O$ 的平移只有一个。再从 $A$ 出发走 $\vec b$ 到 $P$，定义
+\[
+ \vec a+\vec b=\overrightarrow{OP},\qquad
+ \overrightarrow{OA}=\vec a,\qquad \overrightarrow{AP}=\vec b.
+\]
+改选起点，整条折线同时平移，连接首尾的箭头仍属原来的等价类。这就是三角形法则。再把 $\vec b$ 移到 $O$ 出发，记其终点为 $B$，就得到平行四边形法则。
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=1.05,thick]
+\coordinate(O) at (0,0);\coordinate(A) at (4.4,0);\coordinate(B) at (1.3,2.3);\coordinate(P) at (5.7,2.3);
+\draw[->] (O) node[below left]{$O$}--node[below]{$\vec a$}(A) node[below right]{$A$};
+\draw[->] (O)--node[left]{$\vec b$}(B) node[above left]{$B$};
+\draw[->] (A)--node[right]{$\vec b$}(P) node[above right]{$P$};
+\draw[->] (B)--node[above]{$\vec a$}(P);
+\draw[->,CourseResult] (O)--node[pos=.72,above,sloped]{$\vec a+\vec b$}(P);
+\draw[->,CourseDefinition] (B)--node[pos=.66,below,sloped]{$\vec a-\vec b$}(A);
+\end{tikzpicture}
+\end{center}
+沿 $OAP$ 或 $OBP$ 走，终点都是 $P$，这说明加法交换。另一条对角线从 $B$ 指向 $A$，因为由 $B$ 先回 $O$ 再到 $A$，位移为 $-\vec b+\vec a$。因此
+\[
+ \vec a-\vec b:=\vec a+(-\vec b)=\overrightarrow{BA}.
+\]
+也可以把 $-\vec b$ 接在 $\vec a$ 的终点，或者以两者为邻边补平行四边形，取得的是同一支差向量。判断差的箭头指向时，检查 $\vec b+(\vec a-\vec b)=\vec a$ 即可。
+
+\begin{classroomqa}[没有坐标，凭什么能作平行四边形？]
+对同一平面上的两条不同直线，平行指它们不相交。在欧氏平面里，过直线外的一点有且仅有一条直线与它平行。两支不共线的箭头确定一个平面，过两个终点分别作对边的平行线，交点恰是 $P$。若两支箭头共线，直接在一条直线上首尾相接即可。在空间中必须保留共面的要求，否则异面直线也不相交。
+\end{classroomqa}
+
+把第三支箭头 $\vec c$ 再接上，先把头两步合并或先把末两步合并，得到的总位移都从同一出发点指向同一终点。原地不动以及走完再原路返回，又给出 $\vec a+\vec0=\vec a$ 和 $\vec a+(-\vec a)=\vec0$。请把这些图形论证逐一写成证明。下一回将用坐标差把加法与数乘的各条运算律一并核实。
+
+\subsection{把一个三角形的三条边一起伸缩}
+给定 $\lambda\in\R$，定义 $|\lambda\vec a|=|\lambda|\,|\vec a|$。对非零向量，$\lambda>0$ 时方向不变，$\lambda<0$ 时方向反转。$\lambda=0$ 或 $\vec a=\vec0$ 时结果为零向量。下一回用典范坐标的坐标差刻画自由向量后，就会看到每个分量都乘了 $\lambda$。
+
+数乘时，$1\vec a=\vec a$。$(-1)\vec a$ 由数乘得到，$-\vec a$ 由调换起终点得到，长度和方向告诉我们两者相等。连续伸缩让长度倍数相乘，反向两次又回到原方向。在同一直线上，沿正反两向走过的有向长度相加，便有 $(\lambda+\mu)\vec a=\lambda\vec a+\mu\vec a$。
+
+向量有不同方向时，为什么还有 $\lambda(\vec a+\vec b)=\lambda\vec a+\lambda\vec b$？把折线 $OAP$ 的两个终点 $A,P$ 从 $O$ 出发按同一倍数 $\lambda>0$ 伸缩到 $A',P'$，两三角形相似，对应边平行且同向，长度成比例。因此 $\overrightarrow{A'P'}=\lambda\overrightarrow{AP}$，再走一遍三角形法则即得所求。负倍数再关于 $O$ 作中心对称，零倍数使三点合一。若原来三点共线，只用有向长度便足够。
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,thick]
+ \coordinate (O) at (0,0);
+ \coordinate (A) at (2.6,0);
+ \coordinate (P) at (1.8,1.4);
+ \coordinate (Q) at (5.2,0);
+ \coordinate (R) at (3.6,2.8);
+ \coordinate (S) at (-2.6,0);
+ \coordinate (T) at (-1.8,-1.4);
+ \draw[densely dashed] (T)--(R) (S)--(Q);
+ \draw[->,CourseResult] (O)--(R) node[above]{$P'$};
+ \draw[->,CourseResult] (O)--(Q) node[below]{$A'$};
+ \draw[->,CourseResult] (Q)--node[right,pos=.52]{$2\vec b$}(R);
+ \draw[->] (O)--(A) node[below]{$A$};
+ \draw[->] (O)--(P) node[above left]{$P$};
+ \draw[->] (A)--node[left,pos=.58]{$\vec b$}(P);
+ \draw[->,CourseDefinition] (O)--(S) node[above]{$A''$};
+ \draw[->,CourseDefinition] (S)--node[left]{$-\vec b$}(T) node[below]{$P''$};
+ \draw[->,CourseDefinition] (O)--(T);
+ \node[above left] at (O){$O$};
+\end{tikzpicture}
+\end{center}
+看图中从 $A$ 指向 $P$ 的一边。两个端点一同沿射线走到原距离的两倍，得到从 $A'$ 指向 $P'$ 的一边。若两个端点都关于 $O$ 取对称点，得到从 $A''$ 指向 $P''$ 的一边。负号改变了方向，仍须从起点的像指向终点的像。
+
+\begin{classroomqa}[换到球面上，这样的相似还成立吗？]
+相似三角形可以任意放大，是这里用到的欧氏几何性质。把球面上的大圆弧当作直线段，两条不同的大圆必相交，平行线的构造已经失效。固定球面上，三个角还会制约三角形的大小。可见以相似说明分配律时，已经用到了所处空间的特殊性质。
+\end{classroomqa}
+
+\section{向量分解与仿射标架}\label{sec:g1basis}
+把一块重物放在斜面上，重力只有一个方向。为了研究它会不会滑动，要把重力拆成沿斜面和垂直斜面的两部分。前者与摩擦力一起影响切向运动，后者在法向上与支持力相比较。把平行四边形法则倒过来用，就能从一条对角线找出两条邻边。
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,thick]
+\draw[fill=CourseAside!5] (-3,-2.2)--(2,-2.2)--(2,.3)--cycle;
+\coordinate (O) at (0,1.2);\coordinate (T) at (-1.2,.6);
+\coordinate (N) at (1.2,-1.2);\coordinate (G) at (0,-1.8);
+\draw[densely dashed,CourseAside] (T)--(G)--(N);
+\draw[->,CourseDefinition] (O)--node[above left] {沿斜面}(T);
+\draw[->,CourseResult] (O)--node[above right,pos=.2] {垂直斜面}(N);
+\draw[->] (O)--node[right,pos=1] {重力}(G);
+\end{tikzpicture}
+\end{center}
+
+图中把三支箭头一同移开，便于辨别方向。沿斜面的分量斜向左下，法向分量斜向右下，水平方向恰好抵消。两条方向互相垂直很方便，但只要两条方向不同且不平行，补平行四边形的办法仍然有效。
+
+\subsection{什么时候能够唯一分解}
+把一组向量都从同一点 $O$ 画出。若这些有向线段在同一直线上，就称它们\emph{共线}，若它们在同一平面上，就称它们\emph{共面}。整个图一起平移，判断不受 $O$ 影响。
+
+\begin{definition}[线性相关]
+对 $\vec a_1,\ldots,\vec a_n$，若存在不全为零的实数 $\lambda_1,\ldots,\lambda_n$，使
+\[
+ \lambda_1\vec a_1+\cdots+\lambda_n\vec a_n=\vec 0,
+\]
+则称这些向量线性相关。若只有全部系数为零才使等式成立，就称它们线性无关。
+\end{definition}
+
+“不全为零”允许某些系数为零。两向量共线，当且仅当它们线性相关。若 $\vec a\ne\vec 0$，共线时可用有向长度的比把 $\vec b$ 写成 $\vec a$ 的倍数。反过来，在非平凡关系中挑出任一非零系数，就能将相应向量写成另一个的倍数。若 $\vec a=\vec 0$，关系 $1\vec a+0\vec b=\vec 0$ 仍成立。
+
+\begin{proposition}[共面与分解]
+若 $\vec a,\vec b$ 不共线，则 $\vec a,\vec b,\vec c$ 共面当且仅当存在实数 $s,t$ 使 $\vec c=s\vec a+t\vec b$，且这时 $s,t$ 唯一。对任意三个向量，共面当且仅当它们线性相关。
+\end{proposition}
+
+\begin{proof}
+\textbf{思路：}把平行四边形的对角线拆成两条邻边，就能把共面写成一个线性关系。若前两支共线，平行四边形的作法失效，但前两支自己就给出了所需的关系。
+
+先设 $\vec a,\vec b$ 不共线，三支向量都从同一点出发。若三者共面，过 $\vec c$ 的终点分别作与两方向平行的直线，截得两个分量，便有 $\vec c=s\vec a+t\vec b$。若终点已在某条轴上，另一分量取零。反过来，两方向的任意线性组合仍落在原平面。若有两种分解，相减得
+\[
+ (s-s')\vec a+(t-t')\vec b=\vec0.
+\]
+因 $\vec a,\vec b$ 不共线，故 $s=s',\ t=t'$，唯一性成立。
+
+再看任意三个向量 $\vec a,\vec b,\vec c$。若三者共面且前两支不共线，由上面的分解移项得 $s\vec a+t\vec b-\vec c=\vec0$。若前两支共线，它们已有非平凡零关系，给 $\vec c$ 配系数零即得三者的非平凡关系。反过来，若存在不全为零的系数使 $\lambda_1\vec a+\lambda_2\vec b+\lambda_3\vec c=\vec0$，挑出任一非零系数即可将该向量表成其余两向量的线性组合，故它落在其余两向量所处的某个平面内，三者共面。
+\end{proof}
+
+\begin{classroomqa}[共面就一定能把第三个向量写成前两个的组合吗？]
+未必。取沿斜面向上的同一支向量两次，再取一支垂直斜面的非零向量。三者共面，但前两支怎样组合都得不到第三支。此时前两支已共线，命题中只保证三者线性相关，并不保证第三个向量一定能由前两个表出。
+\end{classroomqa}
+
+\subsection{坐标依赖标架，平行性不依赖}
+在 $E^3$ 中，任选一点 $O$ 和三个不共面的有序向量 $\vec e_1,\vec e_2,\vec e_3$，称 $[O;\vec e_1,\vec e_2,\vec e_3]$ 为一个\emph{仿射标架}。过向量 $\vec v$ 的终点，沿第三个方向退回前两个方向张成的过 $O$ 的平面，就把问题化成了平面上的分解。这个交点存在且唯一，因为第三个方向不平行于该平面。下一回再从方程核实这一点。于是
+\[
+ \vec v=v_1\vec e_1+v_2\vec e_2+v_3\vec e_3 .
+\]
+右边三个系数是 $\vec v$ 的坐标。若它们有两组，相减便违背三个基向量的线性无关性。点 $P$ 的坐标则取 $\overrightarrow{OP}$ 的坐标。只挪原点会改变点的坐标，保持基向量时自由向量的坐标不变。改换基向量，同一向量可有不同的坐标。
+
+\begin{exercise}
+设 $\vec a,\vec b$ 在同一仿射标架中的坐标是 $(a_1,a_2,a_3)$ 和 $(b_1,b_2,b_3)$。证明它们平行当且仅当
+\[
+ \begin{vmatrix}a_1&a_2\\b_1&b_2\end{vmatrix}
+ =\begin{vmatrix}a_2&a_3\\b_2&b_3\end{vmatrix}
+ =\begin{vmatrix}a_3&a_1\\b_3&b_1\end{vmatrix}=0,
+ \qquad
+ \begin{vmatrix}a&b\\c&d\end{vmatrix}:=ad-bc.
+\]
+\end{exercise}
+
+\begin{supplement}[怎样避免分母为零]
+成比例的两行自然使所有二阶子式为零，有一行为零也一样。反过来若 $\vec a\ne\vec 0$，先找 $a_i\ne0$。对每个 $j$，由 $a_ib_j-a_jb_i=0$ 得 $b_j=(b_i/a_i)a_j$。用同一个非零分量作分母，便把三个比例统一起来。若 $\vec a=\vec0$，按约定平行。
+\end{supplement}
+
+\subsection{行列式的正负和大小}
+在平面里选正向的单位正交基 $\vec e_1,\vec e_2$。用 $\vec a=(a_1,a_2)$ 和 $\vec b=(b_1,b_2)$ 作邻边，第四个顶点的坐标为 $(a_1+b_1,a_2+b_2)$。试证明这个平行四边形的有向面积是
+\[
+ \Delta=a_1b_2-a_2b_1.
+\]
+特别想一想，当 $\Delta<0$ 时变的是图形的大小，还是两条边的次序？
+
+\begin{supplement}[底乘有向高]
+把非零底边 $\vec a$ 左转直角，归一化得 $(-a_2,a_1)/|\vec a|$。把 $\vec b$ 分解为沿底边和沿这个单位法向的两项，后者的系数 $h$ 就是有向高。若 $\vec b=s\vec a+h(-a_2,a_1)/|\vec a|$，将第二个分量乘 $a_1$ 减去第一个分量乘 $a_2$，正好消去 $s$，得 $a_1b_2-a_2b_1=h|\vec a|$。所以底长乘有向高就是 $\Delta$。负号说明第二条边在第一条有向边的右侧，普通面积为 $|\Delta|$。若底边为零，两种面积都为零。在正向单位正交基下，坐标中的单位方格直接代表正向的一单位面积。一般标架还要乘基向量所张平行四边形的有向面积。
+\end{supplement}
+
+坐标换元时，一个很小的方格经过线性近似变成小平行四边形。这个面积倍数解释了重积分换元公式里为什么会出现导数矩阵行列式的绝对值。换元公式本身还需分析上的假设与证明。
+
+\section{三点共线与简单比}\label{sec:g1ratio}
+给定不同的两点 $A,B$，直线上一个点 $C$ 可以由从 $A$ 出发走了几倍的 $\overrightarrow{AB}$ 唯一确定。也可以问 $C$ 把 $AB$ 分成什么比。两种问法用的是不同的分母。
+
+\begin{proposition}[直线的仿射参数]
+设 $A\ne B$，任取点 $O$。三点 $A,B,C$ 共线当且仅当存在 $t\in\R$ 使
+\[
+ \overrightarrow{OC}=(1-t)\overrightarrow{OA}+t\overrightarrow{OB}.
+\]
+此时 $t$ 唯一，且不依赖于 $O$ 的选择。
+\end{proposition}
+
+\begin{proof}
+由共线得 $\overrightarrow{AC}=t\overrightarrow{AB}$，用 $\overrightarrow{OC}-\overrightarrow{OA}$ 和 $\overrightarrow{OB}-\overrightarrow{OA}$ 分别代入两边，移项即得上式。步骤可以倒过来做，故充分性也成立。若 $t,t'$ 对应同一点，就有 $(t-t')\overrightarrow{AB}=\vec 0$，所以 $t=t'$。换成 $O'$ 时，右边增加 $(1-t+t)\overrightarrow{O'O}$，恰好与左边的增量相等。两项系数和为一正是换原点时等式仍成立的原因。
+\end{proof}
+
+\begin{classroomqa}[原点也在这条直线上，分解是否仍唯一？]
+若只写 $\overrightarrow{OC}=u\overrightarrow{OA}+v\overrightarrow{OB}$，两个方向共线时可以加上任一非平凡零关系，系数确实不唯一。加上 $u+v=1$ 以后，$v$ 正是唯一的 $t$。尤其取 $O=A$，第一支向量为零，第二个系数由 $C$ 决定，第一项系数仍由和为一确定。
+\end{classroomqa}
+
+\subsection{用行列式消去原点}
+设平面仿射坐标为 $A=(a_1,a_2)$，$B=(b_1,b_2)$，$C=(c_1,c_2)$。试证三点共线当且仅当
+\[
+ D=\begin{vmatrix}a_1&b_1&c_1\\a_2&b_2&c_2\\1&1&1\end{vmatrix}=0.
+\]
+第三行填入的三个 $1$ 正好用来记录系数和的约束。三阶行列式可以按第一行展开，每次删去所取元素的行和列，依次带上正、负、正号，得到
+\[
+\begin{aligned}
+\det(a_{ij})_{3\times3}
+ &=a_{11}\begin{vmatrix}a_{22}&a_{23}\\a_{32}&a_{33}\end{vmatrix}
+ -a_{12}\begin{vmatrix}a_{21}&a_{23}\\a_{31}&a_{33}\end{vmatrix}
+ +a_{13}\begin{vmatrix}a_{21}&a_{22}\\a_{31}&a_{32}\end{vmatrix}.
+\end{aligned}
+\]
+检验一行可能写错的下标，不妨把相同的两列代进去，看应当抵消的项是否真能抵消。发现错误以后要看它只影响一个符号，还是会使原来的证明方法走不通。
+
+\begin{supplement}[降成一个二阶行列式]
+展开再整理，$D=(b_1-a_1)(c_2-a_2)-(b_2-a_2)(c_1-a_1)$。这就是将 $\overrightarrow{AB}$、$\overrightarrow{AC}$ 排成两列得到的行列式。它为零恰好说明两向量平行。若有两点重合，行列式自动为零，三点也能放在一条直线上。
+\end{supplement}
+
+\begin{exercise}
+在三维单位正交坐标中，试用几何方法证明三阶行列式的绝对值等于三个列向量所张平行六面体的体积。把二维的“底乘高”换成“底面积乘高”，还能怎样推广到更高维？
+\end{exercise}
+
+\Needspace{8\baselineskip}
+\subsection{从整段作单位到以后段作单位}
+\begin{definition}[简单比或定比]
+设 $A\ne B$，$C$ 在直线 $AB$ 上且 $C\ne B$。唯一使
+$\overrightarrow{AC}=\lambda\overrightarrow{CB}$ 成立的实数 $\lambda$ 称为 $C$ 关于有序点对 $A,B$ 的简单比，记为
+\[
+ (A,B;C)=\frac{\overrightarrow{AC}}{\overrightarrow{CB}}.
+\]
+这个商只用于分母非零的共线向量，表示有向倍数。
+\end{definition}
+
+若以整段为单位，前段是 $t$，后段就是 $1-t$。改以后段为单位，有
+\[
+ \lambda=\frac{t}{1-t},\qquad t=\frac{\lambda}{1+\lambda},\qquad
+ \overrightarrow{OC}=\frac{\overrightarrow{OA}+\lambda\overrightarrow{OB}}{1+\lambda}.
+\]
+最后一式也可以直接由 $\overrightarrow{OC}-\overrightarrow{OA}
+=\lambda(\overrightarrow{OB}-\overrightarrow{OC})$ 得到。检验方向最方便的办法是代入中点，两段同向等长，此时 $\lambda=1$，而 $t=1/2$。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,>=Stealth,font=\small]
+\draw[<->,thick] (0,0)--(12,0);
+\foreach \x/\p/\t/\l in {3/A/0/0,6/M/{1/2}/1,9/B/1/{\infty}}{
+ \fill (\x,0) circle(1.7pt) node[above=2pt]{$\p$};
+ \node at (\x,-.48) {$t=\t$};
+ \node at (\x,-1.03) {$\lambda=\l$};
+}
+\foreach \x/\r in {1.3/{-1<\lambda<0},4.5/{0<\lambda<1},7.5/{\lambda>1},10.7/{\lambda<-1}}
+ \node[CourseResult] at (\x,.7) {$\r$};
+\end{tikzpicture}
+\end{center}
+
+图中 $M$ 是中点。从 $A$ 朝 $B$ 走，内分时 $\lambda>0$，越过 $B$ 时，后段反向，$\lambda<-1$。在 $A$ 的另一侧，前段较短且反向，故 $-1<\lambda<0$。两端越走越远时 $\lambda$ 都趋于 $-1$。只要 $A\ne B$，有限点就不可能给出 $-1$，否则 $\overrightarrow{AC}+\overrightarrow{CB}=\vec0$ 会迫使 $A=B$。
+
+\begin{classroomqa}[分点恰好是末端，为什么只记一个无穷？]
+当 $C=B$ 时分母为零，没有实数商。从左逼近 $t=1$ 得 $+\infty$，从右逼近得 $-\infty$。若只想记住这是同一个位置 $B$，可用一个额外的符号 $\infty$ 标记它，如图所示。这个约定不允许把 $0\cdot\infty$ 当作普通实数乘积。以下凡要乘除简单比，均先排除相应的端点。
+
+倘若连 $A\ne B$ 也去掉会怎样？当 $A=B\ne C$ 时，两支向量恰好反向等长，商确实是 $-1$。可是任意一个不同于 $A$ 的点都给出同一个商，已经不能凭它确定分点。若三点重合，等式 $\vec0=\lambda\vec0$ 对任意 $\lambda$ 都成立，连倍数也不唯一。
+\end{classroomqa}
+
+简单比在直线各段上的变化已经清楚，交换三点的次序又会怎样改变比值？
+
+\begin{exercise}
+设 $A,B,C$ 是互异的共线点。证明
+\[
+ (A,B;C)(B,A;C)=1,\qquad (A,B;C)+(A,C;B)=-1.
+\]
+再从有向线段的定义重建 $\lambda$ 与 $t$ 的两条换算式。
+\end{exercise}
+
+\begin{supplement}[调换哪两个点]
+交换前两点，分子分母对调且都反向，故得到倒数。交换后两点，第二项为 $\overrightarrow{AB}/\overrightarrow{BC}$，统一分母后分子为 $\overrightarrow{AC}-\overrightarrow{AB}=\overrightarrow{BC}$，除以 $\overrightarrow{CB}$ 便得 $-1$。还可以把 $x\mapsto Lx+b$ 代入 $\overrightarrow{AC}=\lambda\overrightarrow{CB}$。平移项抵消，线性部分与数乘交换，故简单比在可逆仿射变换下不变。这说明开头的三角形怎样拉伸都不妨碍用简单比讨论共点。日后研究射影变换时，还会把两个简单比配成四点的交比。
+\end{supplement}
+
+\begin{furtherreading}
+尤承业《解析几何》（2004 年第 1 版）第 1 章第 1 节 1.4，页 10–11 的命题 1.2 和式 (1.1)–(1.3) 区分分解的唯一性与参数的唯一性。书中以 $s$ 记这里的 $t$，以 $(A,B,C)$ 记 $(A,B;C)$。页 11–13 例 1.3 从不同的起点分解向量求简单比。核算最后一项时，$\overrightarrow{AO}=\tfrac57\overrightarrow{AE}$ 给出 $(A,E;O)=5/2$，注意分点 $O$ 应放在最后。
+\end{furtherreading}
+
+\section{从重心到塞瓦定理}\label{sec:g1ceva}
+\subsection{为什么平均位置给出固定的点}
+给定 $n\ge1$ 个点 $A_1,\ldots,A_n$，任选一个点 $O$，作向量
+\[
+ \vec v=\frac1n\sum_{i=1}^n\overrightarrow{OA_i}.
+\]
+从 $O$ 出发按 $\vec v$ 走，得到唯一的点 $M$。若改从 $O'$ 出发，平均向量中每一项都多走了一段 $\overrightarrow{O'O}$，于是
+\[
+ \frac1n\sum_{i=1}^n\overrightarrow{O'A_i}
+ =\overrightarrow{O'O}+\frac1n\sum_{i=1}^n\overrightarrow{OA_i}
+ =\overrightarrow{O'O}+\overrightarrow{OM}=\overrightarrow{O'M}.
+\]
+平均向量变了，终点还是 $M$。称这个点为点组的\emph{重心}。特别取 $O'=M$，就得到完全不提辅助原点的刻画
+\[
+ \overrightarrow{MA_1}+\cdots+\overrightarrow{MA_n}=\vec0.
+\]
+若另有 $N$ 满足此式，把每一项写作 $\overrightarrow{NM}+\overrightarrow{MA_i}$，便有 $n\overrightarrow{NM}=\vec0$，所以 $N=M$。
+
+两点取平均得到中点，三点取平均时，先将其中两个合成它们的中点，相应权重就变成二。这个小变化提示我们，若要把中点移到某个定比分点，应该允许三个点带不同的权重。
+
+\begin{supplement}[三个等比分点的重心为什么没动]
+把三角形 $ABC$ 的三条有向边 $AB,BC,CA$ 各走相同的一段比例 $0<t<1$，依次到达 $D,E,F$。从图上看，小三角形既转了方向又变了大小，它的重心在哪里？
+\begin{center}
+\begin{tikzpicture}[scale=.95,thick]
+\foreach \s/\u/\v/\w in {0/2.15/3.724/4.3,6.8/1.15/2.85/5.15}{
+ \begin{scope}[xshift=\s cm]
+  \coordinate (A) at (0,0);\coordinate (B) at (\w,0);\coordinate (C) at (\u,\v);
+  \coordinate (D) at ($(A)!.34!(B)$);
+  \coordinate (E) at ($(B)!.34!(C)$);
+  \coordinate (F) at ($(C)!.34!(A)$);
+  \coordinate (G) at ({(\w+\u)/3},{\v/3});
+  \draw (A) node[below left]{$A$}--(B) node[below right]{$B$}--(C) node[above]{$C$}--cycle;
+  \draw[CourseResult,fill=CourseResult!5] (D) node[below]{$D$}--(E) node[right]{$E$}--(F) node[left]{$F$}--cycle;
+  \draw[densely dashed,CourseDefinition] (C)--($(A)!.5!(B)$) (E)--($(D)!.5!(F)$);
+  \fill[CourseDefinition] (G) circle (1.7pt) node[below left]{$G$};
+ \end{scope}
+}
+\end{tikzpicture}
+\end{center}
+先看左图。正三角形绕重心 $G$ 转 $120^\circ$，三个顶点依次轮换，分点也依次轮换。旋转保持向量的加法和数乘，因而将三个分点的平均位置送到轮换后的平均位置。这个平均值不变，故分点的重心在旋转下不动，只能也是 $G$。右图看不见这样的旋转，但保留了同一组系数。取任意原点 $O$，写出
+\[
+ \overrightarrow{OD}=(1-t)\overrightarrow{OA}+t\overrightarrow{OB}
+\]
+以及另外两条轮换式。相加后，每个顶点贡献的系数都是 $(1-t)+t=1$，故两组三个位置向量之和相同，除以三便得同一个重心。这也是一种把左图的结论搬到右图的办法。只要分点的比例相同，便无须照搬左图的角度。
+\end{supplement}
+
+\subsection{已知交点，怎样消去它}
+\begin{theorem}[塞瓦定理]
+设 $A,B,C$ 不共线，$D,E,F$ 分别是边 $AB,BC,CA$ 的内点。直线 $CD,AE,BF$ 共点的充要条件是
+\[
+ (A,B;D)(B,C;E)(C,A;F)=1.
+\]
+若取点放宽到三边所在直线且避开顶点，乘积为一的充要条件是三线共点或三线互相平行。
+\end{theorem}
+
+\begin{center}
+\begin{tikzpicture}[thick,font=\small]
+\coordinate(A) at (0,0);\coordinate(B) at (5.6,0);\coordinate(C) at (2.1,3.8);
+\coordinate(D) at ($(A)!.6!(B)$);\coordinate(E) at ($(B)!{4/7}!(C)$);
+\coordinate(F) at ($(C)!{1/3}!(A)$);\coordinate(O) at ($(D)!{4/9}!(C)$);
+\draw (A) node[below left]{$A$}--(B) node[below right]{$B$}--(C) node[above]{$C$}--cycle;
+\draw[CourseResult] (C)--(D) node[below]{$D$} (A)--(E) node[above right]{$E$} (B)--(F) node[left]{$F$};
+\fill[CourseDefinition] (O) circle(2pt) node[below left=2pt]{$O$};
+\begin{scope}[shift={(7.7,0)}]
+\coordinate(A) at (0,0);\coordinate(B) at (4,0);\coordinate(C) at (2,2.2);
+\coordinate(D) at (2,0);\coordinate(E) at (0,4.4);\coordinate(F) at (4,4.4);
+\draw (A) node[below left]{$A$}--(B) node[below right]{$B$}--(C) node[right=3pt]{$C$}--cycle;
+\draw[densely dashed] (E)--(C)--(F);
+\draw[CourseResult] (A)--(E) node[above]{$E$} (B)--(F) node[above]{$F$} (D) node[below]{$D$}--(2,4.4);
+\end{scope}
+\end{tikzpicture}
+\end{center}
+左图把三个分点都放在边内。右图让两个分点越过 $C$，三条绿色直线互相平行。两幅图的简单比乘积都是一，为什么一幅图能找到交点，另一幅却不能？先看能找到交点时，三个比之间有什么关系。
+
+\begin{proof}
+\textbf{思路：}以交点为原点，三个顶点的位置向量就满足三条关系。消元既能求出简单比的乘积，又能找出交点应有的权重。反过来，能否用这些权重算出交点，取决于它们的和是否为零。
+
+记三个简单比依次为 $\lambda,\mu,\nu$。先设三线交于 $O$。这个点不在三边所在直线上。例如若 $O$ 在 $AB$ 上，它既是 $AE$ 与 $AB$ 的交点 $A$，又是 $BF$ 与 $AB$ 的交点 $B$，这与 $A\ne B$ 矛盾。所以 $\vec u=\overrightarrow{OA}$、$\vec v=\overrightarrow{OB}$、$\vec w=\overrightarrow{OC}$ 两两不共线。
+
+选交点作原点，共线条件 $O,C,D$ 立刻变成两支向量成比例，定比分点公式又能消去 $D$。具体地，
+\[
+ \overrightarrow{OD}=\frac{\vec u+\lambda\vec v}{1+\lambda}
+ =-\frac{x}{1+\lambda}\vec w .
+\]
+把未知倍数写成 $-x/(1+\lambda)$，移项以后首项系数正好是一。沿三边轮换，得到
+\[
+ \begin{aligned}
+  \vec u+\lambda\vec v+x\vec w&=\vec0,\\
+  \vec v+\mu\vec w+y\vec u&=\vec0,\\
+  \vec w+\nu\vec u+z\vec v&=\vec0.
+ \end{aligned}
+\]
+三支向量在同一平面里，不能令一行里的三个系数分别为零。要用到两两不共线，先消掉一支。第一行减去第二行的 $\lambda$ 倍，第一行的 $\nu$ 倍减去第三行，给出
+\[
+ (1-\lambda y)\vec u+(x-\lambda\mu)\vec w=\vec0,\qquad
+ (\lambda\nu-z)\vec v+(x\nu-1)\vec w=\vec0.
+\]
+分别比较 $\vec w$ 的系数，得 $x=\lambda\mu$ 和 $x\nu=1$，于是 $\lambda\mu\nu=1$。
+
+反过来，已知 $\lambda\mu\nu=1$，从刚才必需的关系 $\vec u+\lambda\vec v+\lambda\mu\vec w=\vec0$ 反求交点。另取已知点 $M$，将 $\vec u,\vec v,\vec w$ 分别写成 $\overrightarrow{MA}-\overrightarrow{MO}$、$\overrightarrow{MB}-\overrightarrow{MO}$、$\overrightarrow{MC}-\overrightarrow{MO}$。若 $1+\lambda+\lambda\mu\ne0$，便得到唯一候选
+\[
+ \overrightarrow{MO}
+ =\frac{\overrightarrow{MA}+\lambda\overrightarrow{MB}
+       +\lambda\mu\overrightarrow{MC}}{1+\lambda+\lambda\mu}.
+\]
+内分时三项权重全正，分母必定不为零。写得对称些，可取 $a=1,b=\lambda,c=\lambda\mu$（三个权重同乘非零数无妨），这时
+\[
+ \lambda=b/a,\quad\mu=c/b,\quad\nu=a/c,\qquad
+ \overrightarrow{MO}=\frac{a\overrightarrow{MA}+b\overrightarrow{MB}
+ +c\overrightarrow{MC}}{a+b+c}.
+\]
+现在把候选点 $O$ 代回检验三组共线。依定义有 $a\vec u+b\vec v+c\vec w=\vec0$。因分点是有限点，各对权重的和都非零（例如 $a+b=0$ 会给出 $\lambda=-1$）。于是
+\[
+ \overrightarrow{OD}=\frac{a\vec u+b\vec v}{a+b}
+ =-\frac{c}{a+b}\vec w,\quad
+ \overrightarrow{OE}=-\frac{a}{b+c}\vec u,\quad
+ \overrightarrow{OF}=-\frac{b}{c+a}\vec v.
+\]
+故 $C,D,O$、$A,E,O$、$B,F,O$ 三组共线同时成立，三线交于 $O$。
+\end{proof}
+
+特别取 $a=b=c=1$，三条中线便都经过刚才构造的重心。沿从 $C$ 到 $D$ 的方向，$\overrightarrow{OD}=-\overrightarrow{OC}/2$，所以重心把每条中线按 $2:1$ 分开，较长的一段靠顶点。
+
+\begin{classroomqa}[满足乘积条件，三线会不会平行？]
+会。看塞瓦定理下方的右图，$D$ 是 $AB$ 中点，$C$ 分别是 $BE$、$AF$ 的中点，所以三个简单比为 $1,-2,-1/2$。相应权重为 $1,1,-2$，其和恰为零。除以权重之和来求交点，在这里行不通。
+\end{classroomqa}
+
+有两个外分点时也可能在三角形外交于一点。把 $AB$ 向 $A$ 外延长半个边长到 $D$，把 $BC$ 向 $C$ 外延长半个边长到 $E$，仍取 $F$ 为 $CA$ 的中点。
+\begin{center}
+\begin{tikzpicture}[thick,scale=1.04]
+ \coordinate (A) at (0,0);\coordinate (B) at (4.5,0);\coordinate (C) at (2.4,2.1);
+ \coordinate (D) at (-2.25,0);\coordinate (E) at (1.35,3.15);
+ \coordinate (F) at (1.2,1.05);\coordinate (O) at (.54,1.26);
+ \draw (A) node[below]{$A$}--(B) node[below]{$B$}--(C) node[right]{$C$}--cycle;
+ \draw[densely dashed] (A)--(D) node[below]{$D$} (C)--(E) node[above]{$E$};
+ \draw[CourseResult] (A)--(E) (B)--(O) (C)--(D);
+ \fill (F) circle (1.6pt) node[below]{$F$};
+ \fill[CourseDefinition] (O) circle (1.7pt) node[above left]{$O$};
+\end{tikzpicture}
+\end{center}
+\begin{supplement}[两个外分点怎样给出有限交点]
+此图的三个简单比为 $-1/3,-3,1$，可取权重 $3,-1,3$。权重和为五，故交点存在。又因 $F$ 是中点，取 $M=F$ 时首尾两项抵消，得到 $\overrightarrow{FO}=-\overrightarrow{FB}/5$。负号说明交点确实越过 $F$，落在三角形外。可见只数外分点的个数，还分不清共点与平行。
+\end{supplement}
+
+当权重和为零时，交点退到无穷远，对应三线互相平行的情形。下面补齐这一分支的两个方向。
+
+\begin{supplement}[补证延长线上的平行情形]
+若 $a+b+c=0$，改看不除分母的向量
+\[
+ \vec h=a\overrightarrow{MA}+b\overrightarrow{MB}+c\overrightarrow{MC}.
+\]
+移原点增加的项被系数和消去。取 $M=A$ 即知 $\vec h\ne\vec0$，因为 $\overrightarrow{AB},\overrightarrow{AC}$ 不共线且 $b,c$ 非零。再分别取 $M=C,A,B$，利用定比分点公式得
+\[
+ \vec h=(a+b)\overrightarrow{CD}
+       =(b+c)\overrightarrow{AE}
+       =(c+a)\overrightarrow{BF}.
+\]
+且由 $A,B,C$ 不共线及分点不为顶点，三线互不重合，故三线互相平行。
+
+还须证平行也会给出乘积一。设三线有共同方向，将各点正交投影到平面内垂直于此方向的数轴，记 $A,B,C$ 的投影坐标为 $p,q,r$。三数互异，否则某一边平行于第三顶点引出的那条线，它们便不能相交于有限分点。$D,E,F$ 的投影依次为 $r,p,q$。把投影轴选作第一坐标轴，取向量等式的第一分量便保留了有向比例式，于是
+\[
+ \lambda\mu\nu=\frac{r-p}{q-r}\cdot\frac{p-q}{r-p}\cdot\frac{q-r}{p-q}=1 .
+\]
+这就补齐了两个方向。
+\end{supplement}
+
+\Needspace{12\baselineskip}
+\section{梅涅劳斯定理}\label{sec:g1menelaus}
+前面把分点连到对顶点，问三线能否共点。现在只看三个分点，问它们能否共线。此时要保留外分的负号，一条直线通常穿过三角形的两边，并在另一边的延长线上截出第三点。
+
+\begin{theorem}[梅涅劳斯定理]
+设 $A,B,C$ 不共线，$P,Q,R$ 分别在直线 $AB,BC,CA$ 上，且均不为顶点。则
+\[
+ P,Q,R\ \text{共线}\quad\Longleftrightarrow\quad
+ (A,B;P)(B,C;Q)(C,A;R)=-1 .
+\]
+\end{theorem}
+
+\begin{center}
+\begin{tikzpicture}[thick,scale=.93,font=\small]
+\draw (0,0) node[below]{$A$}--(4,0) node[below]{$B$}--(1.5,3.6) node[above]{$C$}--cycle;
+\draw[densely dashed] (4,0)--(8,0);
+\draw[CourseResult] (-.4,2.52)--(8.7,-.21) node[right]{$\ell$};
+\fill (8,0) circle(1.6pt) node[above]{$P$} (2.94737,1.51579) circle(1.6pt) node[above right]{$Q$} (.88889,2.13333) circle(1.6pt) node[above left]{$R$};
+\end{tikzpicture}
+\end{center}
+图中 $P$ 在 $B$ 外，$\overrightarrow{AP}$ 与 $\overrightarrow{PB}$ 反向。另两点内分，故只有一个负号。请先试用向量代数证明这个判据，再看下面把共线写成行列式的办法。
+
+\begin{supplement}[三个分点怎样排成三列]
+\textbf{思路：}共线性与所选的仿射标架无关。取从同一顶点出发的两条有向边作基，三个分点的坐标就只含各自的简单比，可以直接代入共线判据。
+
+取 $A$ 为原点，以 $\overrightarrow{AB},\overrightarrow{AC}$ 为基。三顶点坐标依次为 $(0,0),(1,0),(0,1)$。记三个简单比依次为 $p,q,r$，定比分点公式给出
+\[
+ P=\left(\frac p{1+p},0\right),\quad
+ Q=\left(\frac1{1+q},\frac q{1+q}\right),\quad
+ R=\left(0,\frac1{1+r}\right).
+\]
+把这三列坐标下方各添一，分别乘以非零数 $1+p,1+q,1+r$ 清除分母。共线条件化为
+\[
+ 0=\begin{vmatrix}p&1&0\\0&q&1\\1+p&1+q&1+r\end{vmatrix}
+   =p\bigl(q(1+r)-(1+q)\bigr)+(1+p)=1+pqr.
+\]
+每步都可逆，所以一个计算就给出两个方向。这也包括三个点都外分的情形。
+\end{supplement}
+
+\begin{furtherreading}
+尤承业《解析几何》（2004 年第 1 版）第 1 章习题 1.1，页 14、15 的第 7、18 题分别讨论重心和简单比。页 16 第 22 题先限于内点，再问推广到边所在直线时的变化，第 23 题是截线判据。这几处给出题目，可用来检验自己是否能从分点公式重建论证。
+\end{furtherreading}
+
+开头的问题已有了具体答案。三点内分时若一个简单比乘了 $k>0$，另两个简单比的乘积就要除以 $k$，三条线才能仍交于一点。这条规律只用到直线上的比例，仿射变换便足以保留它。回顾整个过程，画平行线、平移箭头、把向量分解成几部分，都曾借助熟悉的欧氏图形。若要从最初的定义逐一核实这些操作的合法性，下一步就得分辨，哪些事实是图形提示的，哪些已经由定义证明了。
+\Needspace{26\baselineskip}
+\fi
+\begin{chapterreview}
+\ReviewSection{从度量到自由向量}
+等距变换保距离，相似变换还允许整体伸缩。可逆仿射变换可以沿不同方向伸缩不同的倍数，仍保留同一直线上的有向比。
+
+度量非负，零距离等价于两点重合，交换两点不变，并满足三角不等式。等距同构是保距双射。$E^n$ 给 $\R^n$ 配上坐标差平方和的平方根。检验两模型不等距，先找只依赖距离的量。闭圆盘 $B_r$ 最远点对相距 $2r$，无需预先认出圆心。柱面上的弦长和沿面最短路则是两种量法。
+
+平移可重合的有向线段代表同一向量，模为端点间距离。首尾相接得和，共同起点时从 $\vec b$ 终点指向 $\vec a$ 终点得到 $\vec a-\vec b$。平行四边形说明交换律，三段折线说明结合律。数乘按绝对值伸缩，负数反向，零给零向量。用相似三角形重建 $\lambda(\vec a+\vec b)=\lambda\vec a+\lambda\vec b$。
+
+\ReviewSection{分解、定向与简单比}
+若系数不全为零的线性组合等于零向量，就称这组向量线性相关。对两向量，这等价于共线，对三向量则等价于共面。共面时，只有前两向量不共线，第三个才有唯一分解。三个不共面有序向量配一个原点构成空间仿射标架。两向量平行等价于它们的三维坐标排成两行所得的三个二阶子式都为零，反推时零向量单列，其余情形选非零分量作分母。正向单位正交坐标中，二阶行列式 $a_1b_2-a_2b_1$ 是有向面积，取绝对值得普通面积。三点的平面坐标各列下添一，所得行列式为零等价于共线。
+
+当 $A\ne B$，点 $C$ 在直线 $AB$ 上等价于 $\overrightarrow{AC}=t\overrightarrow{AB}$，即 $\overrightarrow{OC}=(1-t)\overrightarrow{OA}+t\overrightarrow{OB}$。换原点时各位置向量同增一项，系数和为一保证等式两边的增量相等。若 $C\ne B$，则
+\[
+ \lambda=(A,B;C)=\frac{\overrightarrow{AC}}{\overrightarrow{CB}}=\frac{t}{1-t},
+ \qquad
+ t=\frac{\lambda}{1+\lambda},\qquad
+ \overrightarrow{OC}=\frac{\overrightarrow{OA}+\lambda\overrightarrow{OB}}{1+\lambda}.
+\]
+中点 $t=1/2$、$\lambda=1$。内分 $\lambda>0$，越过 $B$ 有 $\lambda<-1$，退到 $A$ 外有 $-1<\lambda<0$。$C=B$ 时只用 $\infty$ 标记，不作实数运算。三点互异时交换前两点取倒数，交换后两点得到 $-1-\lambda$。
+
+\ifreviewonly\else\Needspace{12\baselineskip}\fi
+\ReviewSection{重心、共点与共线}
+$n$ 个点的平均位置向量给出与原点无关的重心 $M$，取 $M$ 自身为原点得 $\sum_i\overrightarrow{MA_i}=\vec0$。
+
+在三角形各边所在直线 $AB,BC,CA$ 上依次取非顶点 $D,E,F$，简单比为 $\lambda,\mu,\nu$。由塞瓦定理，$CD,AE,BF$ 共点或平行当且仅当 $\lambda\mu\nu=1$。共点时取交点 $O$ 为原点，$\overrightarrow{OA}+\lambda\overrightarrow{OB}$ 与 $\overrightarrow{OC}$ 共线。轮换后消去一支向量，比较另两支的系数即可。平行时沿共同方向投到垂直的数轴，三边投影均非零，三个有向比相乘得一。反之取权重 $1,\lambda,\lambda\mu$，和非零时加权平均给出交点，和为零时加权和给出共同方向。内分时权重全正，故必共点。三权相等得重心，分中线为 $2:1$。三边按同一比例循环取点，新位置向量之和不变，故重心不变。
+
+梅涅劳斯定理问的是三个分点本身共线，乘积应为 $-1$。取 $A$ 为原点、$\overrightarrow{AB},\overrightarrow{AC}$ 为基，把分点坐标填进三点共线行列式，逐列清分母，展开得到 $1+\lambda\mu\nu=0$。
+\end{chapterreview}

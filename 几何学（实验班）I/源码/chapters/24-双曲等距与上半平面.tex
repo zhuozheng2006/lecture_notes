@@ -1,0 +1,418 @@
+\chapter{三次反射定变换\quad 两种模型共量尺}\label{ch:ghiso}
+\newcommand{\GeoIdealEnds}{%
+\begin{tikzpicture}[font=\small,>=Stealth]
+\foreach \x in {-4.68,0,4.68}{
+ \begin{scope}[shift={(\x,0)}]
+ \draw[CourseAside,->] (-1.83,0)--(2.1,0);
+ \draw[CourseRecall,very thick] (-.57,0)--(-.57,2.15);
+ \end{scope}}
+\begin{scope}[shift={(-4.68,0)}]
+ \draw[CourseResult,very thick] (1.59,0) arc(0:180:1.52);
+ \fill (-.57,1.379) circle(1.3pt);
+ \node at (0,-.51){相交};
+\end{scope}
+\begin{scope}
+ \draw[CourseResult,very thick] (.8,0)--(.8,2.15);
+ \draw[CourseDefinition,dashed] (-.57,.36)--(.8,.36) (-.57,1.83)--(.8,1.83);
+ \node at (0,-.51){渐近平行};
+\end{scope}
+\begin{scope}[shift={(4.68,0)}]
+ \draw[CourseResult,very thick] (1.83,0) arc(0:180:.92);
+ \draw[CourseDefinition,thick] (-.57,1.15931) arc(90:38.41:1.15931);
+ \node at (0,-.51){有公垂线};
+\end{scope}
+\end{tikzpicture}%
+}
+\ifreviewonly\else
+
+保持圆盘的莫比乌斯变换都保双曲距离。反过来，怎样从三个点的像认出一个保距双射？
+
+\section{等距变换为什么只需三次反射}\label{sec:ghreflect}
+\subsection{交换两点，留下中垂线}
+设双曲直线 $L$ 为直径。关于这条直径的欧氏反射保持圆盘，所以也保双曲距离。若 $L$ 在圆上，因为这个圆与边界正交，关于该圆的反演也保持圆盘。两种变换都逐点固定 $L$，都把两侧互换，作两遍都回到原处。因此把两种变换统称为\textbf{关于双曲直线 $L$ 的反射}。
+
+要把 $A$ 送到不同的点 $B$，先在双曲线段 $AB$ 上找一个到两端等距的点 $M$。这在实直径的刻度上只要取两数的平均值。再把 $M$ 送到原点，旋转使 $AB$ 落在实直径上。由刻度 $u(t)=\log((1+t)/(1-t))$ 是严格递增的奇函数，两个端点一定化成 $-r,r$，其中 $0<r<1$。在这幅图里，关于虚直径的反射就交换两点。搬回原图，所得反射的轴正好过 $M$ 且与 $AB$ 垂直。共轭保留反向性并搬动整条不动轴。垂直性来自 \S\ref{sec:ginvprop} 的保角性。搬回后的变换确为该轴的反射，因为它和按定义作出的反射都是反向莫比乌斯变换，且逐点固定轴上任取的三个点，由 \S\ref{sec:gmthree} 的唯一性即知相同。
+
+这条轴叫作 $AB$ 的\textbf{中垂线}，其上的点距 $A,B$ 当然相等。反过来，取相等距离的点 $z$，在刚才的坐标下，由 \S\ref{sec:ghdisk} 的距离公式，等价于
+\[
+           \left|\frac{z-r}{1-rz}\right|
+            =\left|\frac{z+r}{1+rz}\right|.
+\]
+两边平方以后如何看出 $\operatorname{Re}z=0$？利用
+$1-|T_{\pm r}(z)|^2=(1-r^2)(1-|z|^2)/|1\mp rz|^2$，
+两个分子相同且为正，只须 $|1-rz|=|1+rz|$。平方相减恰得 $4r\operatorname{Re}z=0$，确在虚直径上。这就证明了中垂线正是到两端等距的点集。
+
+反过来，怎样从轴出发画出一点的像？设 $A$ 不在轴 $L$ 上，先按广义圆反演取像 $B$。它与 $A$ 在轴的两侧，$L$ 上各点都到 $A,B$ 等距。因此 $L$ 上任取两点都在 $AB$ 的中垂线上。两点确定唯一的双曲直线，故两线重合。因此 $AB$ 与 $L$ 垂直，垂足把 $AB$ 平分。也可以先从 $A$ 作垂线，经过垂足后再走同样长的一段。这样的垂线至多一条，否则由两个垂足与 $A$ 构成的三角形将有两个直角，与上一回的内角和结论矛盾。若 $A$ 就在轴上，则保留 $A$ 不动。
+
+\begin{courseboard}
+\begin{theorem}[三点决定等距变换]\label{thm:ghthree}
+双曲平面的一个等距变换由不在同一条双曲直线上的三点的像唯一确定。任一等距变换都可写成至多三个双曲反射的复合。因此圆盘的全体等距变换恰是保持圆盘的莫比乌斯变换在盘内的限制。
+\end{theorem}
+\end{courseboard}
+\begin{proof}
+\textbf{思路：} 若两个候选像点给出完全相同的三段距离，原来指定的三个参照点都得落在候选像点的中垂线上。用同一件事还可以保证每次反射移好一个点以后，不再挪动已经固定好的点。
+
+设 $F$ 固定三个不共线的点 $A,B,C$。若有 $X$ 的像 $Y\ne X$，则 $A,B,C$ 都与 $X,Y$ 等距，故都在 $XY$ 的中垂线上，矛盾。若两个等距变换在三个点上取值相同，将其中一个的逆复合到另一个左边，所得变换固定这三个点，所以两变换相同。
+
+再给定任意等距变换 $F$。若 $F(A)\ne A$，在 $F$ 左边复合关于 $F(A)A$ 中垂线的反射，使所得变换 $F_1$ 固定 $A$。若已固定就省略这一步。接着有
+\[
+              d_D(A,F_1(B))=d_D(F_1(A),F_1(B))=d_D(A,B).
+\]
+所以若要把 $F_1(B)$ 反射到 $B$，所用中垂线必经过 $A$。这样得到固定 $A,B$ 的 $F_2$。最后若 $F_2(C)\ne C$，同样因为 $A,B$ 均到这两个点等距，中垂线就是 $AB$。再反射一次，三个点都固定，所得变换即为恒等。倒过来读，因反射是自身的逆，$F$ 至多是三次反射的复合。每次反射都保持圆盘，反向包含又已由交比不变性证明。
+\end{proof}
+
+这里的“不共线”要用双曲直线判断。三个点虽不在同一条欧氏直线上，却可能落在同一条正交开弧上。此时关于该弧的反射和恒等变换都固定它们，不能得到唯一性。还须分清存在与唯一。扩充复平面上的保向分式可以把三点随意送往指定的三个不同点，双曲平面上却必须先检查三条边长。
+
+\begin{supplement}[三条边长相等时能否搬到一起]
+把第一个三角形的顶点依次搬到第二个三角形的对应顶点。如果第一次反射已经把 $A$ 送到 $A'$，由边长相等，$B$ 的新位置和 $B'$ 到 $A'$ 的距离相等。第二次反射便能保持 $A'$ 不动而把 $B$ 移好。剩下的两条边长相等，保证 $C$ 的当前位置和 $C'$ 若不同，便被关于 $A'B'$ 的反射交换。若两点已重合就无须再作反射。故三边对应相等就能推出全等。
+\end{supplement}
+
+\subsection{保圆盘的分式有几个参数}
+把圆盘的保向等距变换 $F$ 写成分式时，最容易认出的点是被它送到盘心的 $a=F^{-1}(0)$。$T_a$ 也把 $a$ 送到 $0$。两种搬法差在哪一步？令 $G=F\circ T_a^{-1}$，则 $G(0)=0$。它保持到 $0$ 的双曲距离，故由 \S\ref{sec:ghdisk} 的径向公式也保持模。
+
+分式 $G$ 在 $0$ 处有定义且取值为零，把分母常数项化为一，就有 $G(z)=kz/(cz+1)$。由 $|G(z)|=|z|$，对 $0<|z|<1$ 都有 $|cz+1|=|k|$。若 $c\ne0$，让 $cz$ 分别取同一小正数和它的相反数，左边便有两个不同的值。故 $c=0$ 且 $|k|=1$，两种搬法只差一次绕盘心的旋转。
+
+若 $F$ 反向，先对输出取共轭，便得到保向变换，$0$ 的原像仍为 $a$。最后再取共轭，把旋转角重新记作 $\theta$，就得到两种形式
+\[
+ \begin{aligned}
+ \text{保向}\qquad &F(z)=e^{\mathrm i\theta}\frac{z-a}{1-\overline a z},\\
+ \text{反向}\qquad &F(z)=e^{\mathrm i\theta}\frac{\overline z-\overline a}{1-a\overline z},
+                      \qquad |a|<1,\quad \theta\in\R/(2\pi\Z).
+ \end{aligned}
+\]
+这里 $a$ 有两个实参数，$\theta$ 又有一个。固定原点时 $a=0$，只剩旋转及旋转与反射的复合，正好是 $O(2)$。在其他点，先把该点送到原点，再共轭回来，稳定子也同构于 $O(2)$。这回答了 \S\ref{sec:ghaxiom} 比较六种几何时留下的问题。
+
+\begin{furtherreading}
+刘毅《双曲平面的几种模型》（2018 年修订）命题 9、定义 10 和练习 11–13。命题 9 使用三圆的公共点。若担心这些圆的欧氏圆心与双曲圆心不同，不妨假设有两个公共点，作它们的双曲中垂线，就能直接推出三个双曲圆心共线的矛盾。
+\end{furtherreading}
+
+\section{把一个理想端点送到无穷远}\label{sec:ghupper}
+\subsection{从圆盘换到上半平面}
+盘里每条测地线都有两个理想端点。若把其中一个送到无穷远，测地线就成了直线，沿线的计算也许会容易。连同这个点所在的边界圆一起搬，它将变成一条欧氏直线。取它作实轴，并把圆盘放在上侧，得到\textbf{上半平面模型}（UHP），点集为
+\[
+                     \mathbb H=\{x+\mathrm i y:y>0\}.
+\]
+
+怎样实际操作？先把选定的端点转到 $\mathrm i$。以 $\mathrm i$ 为心、$\sqrt2$ 为半径反演，于是 $\mathrm i$ 到 $\infty$，$1,-1$ 各留原处，边界变成实轴。因为 $0$ 的像是 $-\mathrm i$，内部被送入下半平面，再关于实轴反射就到达所需的一侧。这正是\S\ref{sec:gmgrid} 末尾用过的换图
+\[
+          \psi(z)=-\mathrm i+\frac{2}{z-\mathrm i}
+                   =\frac{1-\mathrm i z}{z-\mathrm i},
+       \qquad
+          \operatorname{Im}\psi(z)=\frac{1-|z|^2}{|z-\mathrm i|^2}.
+\]
+分式中 $2$ 从哪里来？反演写成 $\mathrm i+2/(\overline z+\mathrm i)$，分子就是反演半径的平方。关于实轴反射时对整个式子取共轭，分母便从 $\overline z+\mathrm i$ 变为 $z-\mathrm i$。如果把分子误写成 $2\mathrm i$，代 $z=0$ 得 $-2-\mathrm i$，已经不在上半平面内。
+
+还有一个能迅速发现符号错误的检验。若把反演的分母原封不动地留下，只把外面的 $\mathrm i$ 改成 $-\mathrm i$，就会写出 $2/(\overline z+\mathrm i)-\mathrm i$。原点被它送到 $-3\mathrm i$，而 $1$ 被送到 $1-2\mathrm i$，连边界都没送到实轴。分子正确还不够，反射须作用于整个像。
+
+虚部的式子也验证了选对半平面。$\psi$ 是扩充复平面的双射，盘外与边界的像都不在上半平面，所以开盘的像恰好是整个 $\mathbb H$。这幅地图并不唯一。例如在 $\psi$ 之后加任一实数，仍旧保持上半平面和交比。更一般地，拿任一广义圆作边界，选两侧中任一侧作点集，用正交弧和交比来量距离。通过平移、转动、缩放和必要时的一次反演，总能把它化到圆盘或上半平面。
+
+\begin{center}
+\begin{tikzpicture}[font=\small,>=Stealth]
+\begin{scope}[shift={(-3.4,0)},scale=1.55]
+ \filldraw[draw=CourseAside,fill=CourseRecall!6] (0,0) circle(1);
+ \draw[very thick,CourseRecall] (-1,0)--(1,0);
+ \draw[very thick,CourseResult] (0,-1)--(0,1);
+ \node[above] at (0,1){$\mathrm i$};
+ \node[below] at (0,-1){$-\mathrm i$};
+ \node[left] at (-1,0){$-1$};
+ \node[right] at (1,0){$1$};
+ \fill (0,0) circle(.9pt) node[below left]{$0$};
+\end{scope}
+\draw[->,thick] (-1.13,0)--(-.03,0) node[midway,above]{$\psi$};
+\begin{scope}[shift={(3,-1.1)},scale=1.55]
+ \fill[CourseRecall!6] (-1.58,0) rectangle (1.58,1.76);
+ \draw[CourseAside,->] (-1.63,0)--(1.66,0);
+ \draw[CourseRecall,very thick] (1,0) arc(0:180:1);
+ \draw[CourseResult,very thick,->] (0,0)--(0,1.75) node[right]{$\infty$};
+ \node[below] at (-1,0){$-1$};\node[below] at (1,0){$1$};\node[below] at (0,0){$0$};
+ \fill (0,1) circle(.9pt) node[above right]{$\mathrm i$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+上图两条直径有不同的去处。经过 $\mathrm i$ 的那条变成竖直线，另一条变成半圆。一般地，与实轴正交的广义圆只有两类，分别是中心在实轴的圆，以及垂直实轴的直线。前者在上半平面截出开半圆，后者在其中截出上射线。说它们是完整双曲直线时，端点都不算进去。
+
+\subsection{留在虚轴上量长度}
+定义 $\mathbb H$ 中两点的距离为经 $\psi^{-1}$ 回到圆盘后的距离，记为 $d_{\mathbb H}$。这样得到的几何与共形圆盘等距同构，都是\textbf{双曲平面} $H^2$。因为 $\psi$ 保交比，若一条线上的点依次为 $\xi,z,w,\eta$，其中 $\xi,\eta\in\R\cup\{\infty\}$，便有
+\[
+                    d_{\mathbb H}(z,w)=-\log(z,w;\xi,\eta).
+\]
+在虚轴上取 $z=\mathrm i y_1,w=\mathrm i y_2$，$0<y_1<y_2$，沿向上的方向理想端点依次是 $0,\infty$。交比中含 $\infty$ 的两项约去，只剩 $y_1/y_2$。因此垂直运动的自然刻度是高度的对数。
+
+\begin{supplement}[用同一条竖线检查距离公式的正负号]
+同一条竖线上的两点记作 $z_j=x+\mathrm i y_j$，$y_j>0$。实平移 $z\mapsto z-x$ 保上半平面且保交比，把它们送上虚轴。先把无穷远端换成实数 $T$，取交比的极限，
+\[
+ \lim_{T\to\infty}\left|
+ \frac{\mathrm i y_1-0}{\mathrm i y_2-0}
+ \frac{\mathrm i y_2-T}{\mathrm i y_1-T}\right|
+ =\frac{y_1}{y_2}.
+\]
+若逆向取两个端点，结果变成倒数。交换两点也有同样效果。因此不依赖排列的距离是
+\[
+ d_{\mathbb H}(z_1,z_2)=\left|\log\frac{y_1}{y_2}\right|.
+\]
+检验时不妨先取 $z_1=2\mathrm i,z_2=\mathrm i$。距离应为 $\log 2$，直接写 $-\log(z_1/z_2)$ 就会得到负数。再把这对点一同向右平移一个单位，$(1+2\mathrm i)/(1+\mathrm i)=(3+\mathrm i)/2$ 甚至不再是实数。先减掉公共实部，再让次序不影响答案，这两步缺一不可。
+\end{supplement}
+
+若 $z,w$ 不在同一条竖线上，从两点求半圆的圆心和端点有些麻烦，下面先推导不依赖理想端点的距离公式。仿照把圆盘中的一点移到原点的办法，要从 $\mathbb H$ 到 $D$ 作一个把 $z$ 送到 $0$ 的分式。分子用 $u-z$，分母怎样选？在实轴上分子分母要等模，故用关于实轴的镜像，取
+\[
+      F_z(u)=\frac{u-z}{u-\overline z}.
+\]
+上半平面内的点到 $z$ 更近，下半平面内的点到 $\overline z$ 更近。实轴上的点到两者等距，$\infty$ 则映到 $1$。这个分式在扩充复平面上是双射，故单位圆盘内的每一点都有唯一的上半平面原像。作为两模型间的莫比乌斯变换，它保交比和正交关系，因而保距。取 $y=\operatorname{Im}z$，$v=\operatorname{Im}w$，代入 \S\ref{sec:ghdisk} 的圆盘公式，
+\[
+ \begin{aligned}
+  d_{\mathbb H}(z,w)&=\log\frac{1+r}{1-r},
+     &r&=\frac{|w-z|}{|w-\overline z|},\\
+  \cosh d_{\mathbb H}(z,w)
+    &=\frac{1+r^2}{1-r^2}
+      =1+\frac{|z-w|^2}{2yv}.
+ \end{aligned}
+\]
+最后一步用了 $|w-\overline z|^2-|w-z|^2=4yv$。同样的水平位移放得越高，双曲距离越小。若两点在同一竖线上，右端化为 $(y/v+v/y)/2$，确与对数刻度一致。
+
+\begin{supplement}[沿虚轴找最近点]
+水平平移不改变高度。由此会不会以为从 $P=x+\mathrm i y$ 到虚轴走一条水平线最快？水平线段甚至不是双曲线段。设 $L$ 是虚轴在上半平面中的部分，$Q=\mathrm i t\in L$。上面的公式给出
+\[
+     \cosh d_{\mathbb H}(P,Q)
+        =\frac{1}{2y}\left(t+\frac{|P|^2}{t}\right)
+        \ge \frac{|P|}{y},
+\]
+只在 $t=|P|$ 时取等。由于 $\cosh$ 在非负半轴上严格递增，最近点便是 $H=\mathrm i|P|$。若 $x\ne0$，过 $P,H$ 的测地线是以 $0$ 为心的半圆，在最高点 $H$ 处恰与虚轴垂直。若 $x=0$，最近点就是 $P$。由 $\cosh^2 d-\sinh^2 d=1$ 得
+\[
+   \sinh d_{\mathbb H}(P,L)=\frac{|x|}{y}.
+\]
+\begin{center}
+\begin{tikzpicture}[font=\small,>=Stealth,scale=1.28]
+ \draw[CourseAside,->] (-.9,0)--(3.4,0);
+ \draw[CourseRecall,thick] (0,0) node[below] {$0$}--(0,3.02) node[above] {$L$};
+ \draw[CourseAside,densely dashed] (0,1.5)--(2,1.5)--(2,0);
+ \draw[CourseDefinition,thick] (0,0)--(2,1.5);
+ \draw[CourseResult,very thick] (0,2.5) arc(90:36.869898:2.5);
+ \draw (0,2.36)--(.14,2.36)--(.14,2.5);
+ \fill (0,2.5) circle(1.3pt) node[left] {$H$}
+       (0,1.5) circle(1.3pt) node[left] {$\mathrm i y$}
+       (2,1.5) circle(1.3pt) node[right] {$P$};
+ \node at (1.06,-.48) {最近点在更高处};
+ \begin{scope}[shift={(6.15,0)}]
+ \draw[CourseAside,->] (-1.94,0)--(1.94,0);
+ \draw[CourseRecall,thick] (0,0)--(0,3.02) node[above] {$L$};
+ \foreach \i in {-1,1}{
+   \draw[CourseDefinition,thick] (0,0)--({1.72*\i},2.58);
+   \foreach \y in {.87,1.74}{
+     \draw[CourseResult,thick] (0,{\y*sqrt(13)/3}) arc(90:{90-33.690068*\i}:{\y*sqrt(13)/3});
+     \fill ({2*\y*\i/3},\y) circle(1pt);
+   }}
+ \node at (0,-.48) {与 $L$ 等距的两支曲线};
+ \end{scope}
+\end{tikzpicture}
+\end{center}
+
+左图取 $P=2+3\mathrm i/2$，垂足的高度是 $5/2$，最短路沿着以原点为心的绿弧。由 $\sinh(\log 3)=4/3$，得距离为 $\log 3$。右图另取 $|x|/y=2/3$，两支斜射线上每一点到 $L$ 都一样远，四段绿弧的双曲长度相等。斜射线虽画成直的，却不与实轴垂直，所以不是测地线。参看 Beardon 第 130 页定理 7.2.1、第 162 页式 (7.20.1)–(7.20.3)。
+\end{supplement}
+
+\section{实系数矩阵中的定向}\label{sec:ghreal}
+\subsection{为什么要看行列式的符号}
+与圆盘类似，保持 $\mathbb H$ 的莫比乌斯变换都保距，反之由 $\psi$ 共轭回圆盘和 \S\ref{sec:ghreflect} 的三反射分解，每个等距变换也都来自莫比乌斯变换。它的分式有一个新特点，所有系数可同时取成实数。
+
+理由在于这种变换必须保持边界 $\R\cup\{\infty\}$。$0,1,\infty$ 的三个像都是扩充实数。按 \S\ref{sec:gmthree} 的三点构造，用实系数就能实现相应的保向分式，若反向就先取共轭。由唯一性，得到的正是原来的变换。现在考察
+\[
+     F_A(z)=\frac{az+b}{cz+d},\qquad
+      A=\begin{pmatrix}a&b\\c&d\end{pmatrix}\in\operatorname{GL}(2,\R).
+\]
+分子分母同乘 $c\overline z+d$，虚部变成
+\[
+      \operatorname{Im}F_A(z)
+       =\frac{\det A}{|cz+d|^2}\operatorname{Im}z.
+\]
+把矩阵 $A$ 整体改成 $-A$，行列式、分式都不变。若把函数 $F_A$ 改成 $-F_A$，只要给矩阵的第一行变号，行列式就反了号。
+
+因此保向分式要使 $\mathbb H$ 不变，就要 $\det A>0$。反向分式 $F_A(\overline z)$ 多了一次取共轭，必须 $\det A<0$ 才把下半平面送回来。比如 $1/z$ 把 $\mathrm i$ 送到 $-\mathrm i$，$1/\overline z$ 却是保持上半平面的单位圆反演。
+
+\begin{courseboard}
+\begin{proposition}[上半平面的等距变换群]\label{prop:ghreal}
+保向等距群和全体等距群分别同构于
+\[
+ \operatorname{PSL}(2,\R)=\operatorname{SL}(2,\R)/\{\pm I\},
+ \qquad
+ \operatorname{PGL}(2,\R)=\operatorname{GL}(2,\R)/\R^\times I.
+\]
+\end{proposition}
+\end{courseboard}
+\begin{proof}
+\textbf{思路：} 每个实可逆矩阵都应当有一个在上半平面内的动作，行列式的正负恰好告诉我们是否要附加复共轭。然后检查复合和核。
+
+给 $A$ 配上 $\det A>0$ 时的 $F_A(z)$ 或 $\det A<0$ 时的 $F_A(\overline z)$。实系数保证 $F_A(\overline z)=\overline{F_A(z)}$，所以两个动作复合时，所有共轭都可移到最右边。两次共轭抵消，恰与行列式符号相乘相合，分式的复合又对应矩阵相乘。这给出一个满同态。落在核里的动作必保向，且对上半平面的每个 $z$ 都有 $az+b=z(cz+d)$。比较系数可得 $b=c=0$、$a=d$。反过来，实非零标量矩阵都给出恒等变换，故得第二个同构。
+
+取商以后怎样相乘？若 $A,B$ 改用代表 $\lambda A,\mu B$，则乘积改成 $\lambda\mu AB$。这说明 $[A][B]=[AB]$ 与代表无关。再把行列式的符号记在每一类上，它给出到 $\{1,-1\}$ 的满同态，核恰是保向部分。因此保向子群正规且指数为二。两个反向动作相乘回到保向部分，就对应两个负号的乘积为正。
+
+限制到保向部分，每个正行列式矩阵都可除以 $\sqrt{\det A}$ 化为行列式一，而不改变分式。此时表示同一分式的实标量只剩正负一，得到第一个同构。负行列式即使乘上任意实非零标量也不能变成正的，若要归一，可以除以 $\sqrt{-\det A}$ 化成行列式负一。
+\end{proof}
+
+\begin{furtherreading}
+刘毅《双曲平面的几种模型》定义 14、练习 15–16 和注记 17。定义 14 的竖直情形可用有序交比重新验证，尤其留意非零实部的消去。王长平《几何学讲义》预印本第六章 §4 命题 4.1–4.4 给出直线、距离、变换与线元。该节定义 4.1 若取圆心 $-1$、半径 $1$ 的圆盘，以 $-2$ 为中心、半径 $2$ 反演，边界上 $0$ 固定，$-1+\mathrm i$ 变成 $2\mathrm i$，圆心 $-1$ 变成 $2$。得到的是右半平面，还要旋转四分之一周才能得到这里的上半平面。
+
+与 \S\ref{sec:gflt} 的复射影群比较，在复数域中任一非零数都有平方根，实数域上的负数则没有实平方根。因此 $\operatorname{PSL}(2,\R)$ 在 $\operatorname{PGL}(2,\R)$ 中指数为二。在 $n$ 阶实矩阵中，标量乘法使行列式乘以标量的 $n$ 次方，奇数阶时任一非零行列式都可调到一，偶数阶时符号仍保留。
+\end{furtherreading}
+
+\subsection{同一张地图上认出三种运动}
+绕盘心旋转时，图上的同心圆就是各点扫过的轨道。把整幅图用 $\psi$ 搬到上半平面，中心变成 $\mathrm i$。以它为双曲圆心、以 $\log 2$ 为半径的圆，怎样在纸上画出来？沿虚轴向上、向下走 $\log2$，分别到 $2\mathrm i$ 和 $\mathrm i/2$。这条圆关于虚轴对称，故欧氏圆心是这两点的中点 $5\mathrm i/4$，欧氏半径为 $3/4$。若绕着 $5\mathrm i/4$ 作通常的旋转，就连应当固定的 $\mathrm i$ 都搬动了。
+
+\begin{center}
+\begin{tikzpicture}[font=\small,>=Stealth]
+\foreach \x in {-4.75,0,4.75}{
+ \begin{scope}[shift={(\x,0)}]
+ \fill[CourseRecall!6] (-2,0) rectangle (2,2.82);
+ \draw[CourseAside,->] (-2.03,0)--(2.06,0);
+ \end{scope}
+}
+\begin{scope}[shift={(-4.75,0)},scale=1.23]
+ \draw[CourseAside,dashed] (0,0)--(0,2.24);
+ \draw[CourseRecall,thick] (0,1.25) circle(.75);
+ \draw[CourseResult,very thick,->] (.75,1.25) arc(0:62:.75);
+ \fill (0,.5) circle(1pt) node[below left,inner sep=1pt]{$\mathrm i/2$};
+ \fill (0,1) circle(1pt) node[left]{$\mathrm i$};
+ \draw[CourseRecall] (0,1.25) circle(1.5pt);
+ \fill (0,2) circle(1pt) node[above right,inner sep=1pt]{$2\mathrm i$};
+\end{scope}
+\begin{scope}
+ \foreach \y in {.45,1.27,2.09}{
+   \draw[CourseRecall,thick] (-1.86,\y)--(1.86,\y);
+   \draw[CourseResult,very thick,->] (-.85,\y)--(.6,\y);
+   \fill (-.85,\y) circle(1.3pt);
+ }
+\end{scope}
+\begin{scope}[shift={(4.75,0)}]
+ \foreach \r in {.42,.84,1.68}{
+   \draw[CourseRecall,thick] (\r,0) arc(0:180:\r);
+   \fill (0,\r) circle(1.3pt);
+ }
+ \draw[CourseResult,very thick,->] (0,0)--(0,2.7);
+ \draw[CourseResult,dashed,->] (0,0)--(1.8,1.8);
+\end{scope}
+\node at (-4.75,-.43){固定内点的旋转};
+\node at (0,-.43){沿水平方向平移};
+\node at (4.75,-.43){以边界点为心伸缩};
+\end{tikzpicture}
+\end{center}
+
+中图的平移 $z\mapsto z+b$，$b\in\R\setminus\{0\}$，只固定理想点 $\infty$。每条水平线添上 $\infty$，便与扩充实轴相切。搬回圆盘，得到一族在同一理想点与边界内切的圆。右图取 $z\mapsto\lambda z$，$\lambda>0,\ \lambda\ne1$。它固定理想点 $0,\infty$，将以 $0$ 为心的半圆送到另一条这样的半圆，把虚轴留在原位。虚轴上每一点的对数刻度都增加 $\log\lambda$，所以沿这条轴看，伸缩就是双曲平移。若伸缩中心改为实轴上任一点 $x_0$，公式改为 $x_0+\lambda(z-x_0)$，轴也随之平移。
+
+\begin{supplement}[同一对点为什么要用两条不同的圆]
+把 $P=\mathrm i,Q=4\mathrm i$ 放在虚轴上。双曲中点 $M$ 的高度取几何平均，得 $2\mathrm i$。在欧氏图上平分线段却得到 $5\mathrm i/2$。图中实心点 $M$ 与空心点 $E$ 正好相差半个单位。
+
+\begin{center}
+\begin{tikzpicture}[font=\small,>=Stealth,scale=1.08]
+\draw[CourseAside,->] (-3,0)--(3,0);
+\draw[CourseAside] (0,0)--(0,4.34);
+\draw[CourseRecall,thick] (0,2.5) circle(1.5);
+\draw[CourseResult,very thick] (2,0) arc(0:180:2);
+\draw[CourseDefinition,dashed] (-2.5,2.5)--(2.5,2.5);
+\draw (0,1.86)--(.14,1.86)--(.14,2);
+\foreach \y/\t in {1/P,2/M,4/Q}{\fill (0,\y) circle(1.5pt) node[above left=1pt] {$\t$};}
+\draw[fill=white] (0,2.5) circle(2pt) node[above right] {$E$};
+\draw[CourseRecall] (1.22,3.37)--(2.56,3.84) node[right] {过 $P,Q$ 的双曲圆};
+\draw[CourseDefinition] (2.5,2.5)--(2.56,2.5) node[right] {欧氏中垂线};
+\draw[CourseResult] (1.6,1.2)--(2.56,.78) node[right] {双曲中垂线};
+\end{tikzpicture}
+\end{center}
+
+蓝圆以 $M$ 为双曲圆心、半径为 $\log 2$，它在这张图上的欧氏圆心是 $E$。为什么绿半圆才是双曲中垂线？把 $Q$ 改为 $r^2\mathrm i$，$r>1$。到两端等距的条件是 $|z-\mathrm i|^2=|z-r^2\mathrm i|^2/r^2$，展开即得 $|z|=r$。关于这条半圆的反演 $z\mapsto r^2/\overline z$ 正好交换两点。这也给出了用上半平面证明中垂线性质的办法，见 Beardon 第 164 页 §7.21。
+\end{supplement}
+
+还有别的保向等距运动吗？取实矩阵代表 $A$，归一到 $\det A=1$，并排除恒等。有限不动点满足的方程和相应的判别式为
+\[
+                 cz^2+(d-a)z-b=0,\qquad
+       \Delta=(a+d)^2-4.
+\]
+为什么 $c=0$ 时还要计入 $\infty$？把方程写成齐次式 $cX^2+(d-a)XY-bY^2=0$。此时有因子 $Y$，代表无穷远点 $[1:0]$。若又有 $d=a$，排除了恒等就有 $b\ne0$，这个点恰为二重根。换代表 $A\mapsto -A$ 不改变判别式。
+\begin{enumerate}
+ \item $\Delta<0$ 时两根共轭，有且只有一个在 $\mathbb H$ 内。把它送到 $\mathrm i$，再换回圆盘，就得到绕 $0$ 的旋转，称为\textbf{椭圆型}。
+ \item $\Delta=0$ 时只有一个二重的理想不动点。把它送到 $\infty$，分式化为 $z\mapsto kz+b$，$k>0$。若 $k\ne1$ 还会固定实数 $b/(1-k)$，故只能是平移，称为\textbf{抛物型}。
+ \item $\Delta>0$ 时两个理想点分别不动。先把一个送到 $\infty$，再实平移使另一个到 $0$。现有 $b=0$，只剩正伸缩，称为\textbf{双曲型}。
+\end{enumerate}
+上面把内点 $x+\mathrm i y$ 送到 $\mathrm i$ 可用 $(z-x)/y$，把有限理想点 $p$ 送到 $\infty$ 可用 $-1/(z-p)$。若正伸缩的倍率小于一，用 $z\mapsto-1/z$ 交换两个理想端点，倍率就变成原来的倒数。故双曲型总可选取 $\lambda>1$。特别是有两个理想不动点时，伸缩因子为正实数，不可能还附带一个非平凡的旋转。反向的等距变换另属一类，例如关于虚轴的反射 $z\mapsto-\overline z$ 就固定这条轴上的每一点。
+
+\begin{supplement}[把圆盘与上半平面的矩阵对起来]
+固定 $\mathrm i$ 的实分式满足 $a=d,\ b=-c$，归一后 $a^2+b^2=1$。于是可写成
+\[
+ R_t(z)=
+ \frac{\cos(t/2)z+\sin(t/2)}{-\sin(t/2)z+\cos(t/2)}.
+\]
+怎样核对半角？$R'_t(\mathrm i)=1/(\cos(t/2)-\mathrm i\sin(t/2))^2=e^{\mathrm i t}$。用 $\psi^{-1}\circ R_t\circ\psi$ 换回圆盘。由于 $R_t$ 固定 $\psi(0)=\mathrm i$，链式法则中的 $(\psi^{-1})^\prime(\mathrm i)$ 与 $\psi^\prime(0)$ 互为倒数，故所得旋转在 $0$ 的导数也等于 $e^{\mathrm i t}$，所以转角正是 $t$。
+
+在圆盘中，代入本回第一节的保向公式，把行列式调成一，得到
+\[
+ B=\frac{1}{\sqrt{1-|a|^2}}
+ \begin{pmatrix}
+ e^{\mathrm i\theta/2}&-a e^{\mathrm i\theta/2}\\
+ -\overline a e^{-\mathrm i\theta/2}&e^{-\mathrm i\theta/2}
+ \end{pmatrix},
+ \qquad B^*JB=J,\quad J=\operatorname{diag}(1,-1).
+\]
+这里 $B^*$ 是共轭转置，$J$ 代表一正一负的埃尔米特型 $|u|^2-|v|^2$。反过来，若 $\det B=1$ 且 $B^*JB=J$，比较 $B^{-1}=JB^*J$ 和二阶逆矩阵公式，得到
+\[
+   B=\begin{pmatrix}p&q\\\overline q&\overline p\end{pmatrix},
+   \qquad |p|^2-|q|^2=1.
+\]
+于是 $p\ne0$，取 $a=-q/p$ 和 $e^{\mathrm i\theta/2}=p/|p|$ 就回到上式。这些矩阵组成 $\operatorname{SU}(1,1)$。矩阵 $B$ 和 $-B$ 定义同一分式，反过来，定义同一分式的两个矩阵只差一个标量因子，行列式为一使这个因子只能是 $\pm1$。把这两个代表认作一个元素，就得到商群 $\operatorname{PSU}(1,1)=\operatorname{SU}(1,1)/\{\pm I\}$。它与 $\operatorname{PSL}(2,\R)$ 在 $\operatorname{PSL}(2,\C)$ 中由 $\psi$ 共轭，恰好是同一保向等距群在两幅图上的表示。
+\end{supplement}
+
+\section{两条直线的三种位置}\label{sec:ghparallel}
+把一条直线的一个理想端点移到无穷远，再用实平移使另一个端点移到 $0$。现在第一条线就是虚轴。第二条若不与它重合，要么是竖线，要么是半圆。要判断两线怎样相对，只须看端点。
+
+\begin{center}
+\GeoIdealEnds
+\end{center}
+
+\begin{enumerate}
+ \item 半圆的两个端点分处 $0$ 两边时，与虚轴恰有一个交点。这时四个理想端点沿扩充实轴交替出现。把图搬回圆盘，就是两对端点沿边界圆交替出现。
+ \item 两线恰有一个公共理想端点时，把这个端点放在 $\infty$，两线同时成为竖线。这叫\textbf{渐近平行}。若两线为 $x=0,x=b$，在同一高度 $y$ 处各取一点，则
+ \[
+       \cosh d_{\mathbb H}(\mathrm i y,b+\mathrm i y)=1+\frac{b^2}{2y^2}.
+ \]
+ 当 $y\to\infty$，两点距离趋于 $0$，但任何两个实际的点都不能使距离达到 $0$。所以两线的距离下确界为零，却不相交。图上两道虚线只是比较同一高度的点，并非双曲线段。
+ \item 若两线不交又没有公共理想端点，就可设另一条是以 $0<u<v$ 为端点的半圆。若两个端点均为负，先关于虚轴反射。两线有唯一的\textbf{公垂线}。垂直于虚轴的双曲直线只能是以 $0$ 为心的半圆，设半径为 $R$。它还须与另一半圆正交，故
+ \[
+       R^2=\left(\frac{u+v}{2}\right)^2-\left(\frac{v-u}{2}\right)^2=uv.
+ \]
+ 正根唯一，且 $u<\sqrt{uv}<v$，确实相交。这样的两线也叫\textbf{超平行线}。
+\end{enumerate}
+
+\begin{supplement}[为什么公垂线段最短]
+把公垂线移到虚轴，两条原直线就化成以 $0$ 为心的半圆，设半径分别为 $r<R$。给两半圆上的点 $z,w$，有 $|z-w|\ge R-r$，且 $\operatorname{Im}z\le r,\ \operatorname{Im}w\le R$，故
+\[
+     \cosh d_{\mathbb H}(z,w)
+       \ge 1+\frac{(R-r)^2}{2rR}
+       =\cosh\left(\log\frac Rr\right).
+\]
+要取等，两个高度须同时达到各自最大值，只有公垂线的两个垂足 $\mathrm i r,\mathrm i R$ 做得到。由 $\cosh$ 在非负半轴上严格递增，最短距离为 $\log(R/r)$，且由这一对点唯一达到。
+\end{supplement}
+
+回到过线外一点 $P$ 作平行线。给定一条双曲直线的两个理想端点，每个端点都确定一条过 $P$ 而趋向它的直线。把那个端点送到 $\infty$，就只能作过 $P$ 的竖线。这是两条渐近平行线。把 $P$ 搬到圆盘中心去看，另有一个开角度范围内的直径都与已知线超平行。前面按“不相交”来定义平行，两类都包含在内。有些书专用“平行”称前一类，用“不交”合称两类，读时要先辨清定义。
+
+\Needspace{23\baselineskip}
+\fi
+\begin{chapterreview}
+\ReviewSection{中垂线和三次反射}
+将 $AB$ 的双曲中点送到 $0$，再把两端放到 $\pm r$，关于虚直径反射便交换两点。用 $1-|T_{\pm r}(z)|^2$ 比较两段距离，分子同为 $(1-r^2)(1-|z|^2)>0$，故等距等价于 $|1-rz|=|1+rz|$，恰给同一条中垂线。固定不共线三点的等距变换若将 $X$ 送到不同的 $Y$，三个固定点就全在 $XY$ 的中垂线上，矛盾。依次用中垂线反射把三个像点移回原处，已固定的点与新一对点等距，故不会再动。至多三次反射得到全部等距变换。
+
+保向圆盘等距为 $e^{\mathrm i\theta}(z-a)/(1-\overline a z)$，其中 $a$ 是 $0$ 的原像。复合 $T_a^{-1}$ 后的保向分式固定 $0$，形如 $kz/(cz+1)$。它保模，故 $|cz+1|$ 为常数，只能有 $c=0$，留下旋转。反向再加一次复共轭。点稳定子同构于 $O(2)$。
+
+\ReviewSection{上半平面与实射影群}
+$\psi(z)=(1-\mathrm i z)/(z-\mathrm i)$ 把圆盘等距地搬到上半平面。直线为竖线或圆心在实轴上的开半圆。用 $(u-z)/(u-\overline z)$ 把 $z$ 移至圆盘中心。若 $y=\operatorname{Im}z,\ v=\operatorname{Im}w$，则
+\[
+  \cosh d_{\mathbb H}(z,w)=1+\frac{|z-w|^2}{2yv}.
+\]
+竖线上距离为 $|\log(y/v)|$，中点高度是 $\sqrt{yv}$。在虚轴上取 $\mathrm i t$ 作候选垂足，最小化 $t+|z|^2/t$ 得 $t=|z|$。两线理想端点交替则相交，共一端点则渐近平行，互不相交又无公共端点则有唯一公垂线。虚轴与端点为 $0<u<v$ 的半圆之公垂线为以 $0$ 为心、半径 $\sqrt{uv}$ 的半圆。
+
+记 $A=\left(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\right)\in\operatorname{GL}(2,\R)$。保向用实分式，行列式正。反向先取共轭，行列式负。三个相异理想点的像把矩阵确定到非零实数倍。分式作用在 $z$ 上时，虚部变成 $(\det A)\operatorname{Im}z/|cz+d|^2$，先取共轭则虚部再变一次号。保向等距群是 $\operatorname{PSL}(2,\R)$，全群是 $\operatorname{PGL}(2,\R)$，负行列式的类要按反向式作用。
+
+保向非恒等实分式归一到 $\det A=1$ 后，看 $(\operatorname{tr} A)^2-4$。负时有一个内点不动，化为绕盘心旋转。为零时只有一个理想不动点，化为水平平移。正时有两个理想不动点，交换两端可使倍率取倒数，故可化为 $z\mapsto\lambda z$（$\lambda>1$），沿虚轴对数刻度平移 $\log\lambda$。
+\ifreviewonly
+\begin{center}
+\GeoIdealEnds
+\end{center}
+中图两竖线共用理想端点 $\infty$，虚线所连两点的距离随高度增大而趋于零，虚线本身并非测地线。右图短弧与两线都正交。
+\fi
+
+\end{chapterreview}

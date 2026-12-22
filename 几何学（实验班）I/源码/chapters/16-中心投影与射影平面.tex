@@ -1,0 +1,299 @@
+\chapter{投影巧证三点共线\quad 添点补全仿射平面}\label{ch:g17projection}
+\newcommand{\GeoSightLine}{%
+\begin{tikzpicture}[x=1.16cm,y=.91cm,>=Stealth,font=\small]
+\draw[CourseRecall,very thick] (-.8,0)--(5.05,0) node[right] {$\Pi$};
+\draw[CourseDefinition,very thick] (0,-2.6)--(0,2.87) node[above] {$\Pi'$};
+\draw[CourseAside,thick,dashed] (-.68,2)--(4.2,2) (3,2.67)--(3,-1.19);
+\draw[CourseResult,very thick,->] (3,2)--(0,-2);
+\draw[CourseAside,thin] (3,2)--(0,0);
+\foreach \x/\y/\name/\pos in {0/0/H/below left,3/2/O/above right,3/0/l/below right,0/2/l'/above left,1.5/0/P/below right,0/-2/P'/left}
+ \fill (\x,\y) circle(1.55pt) node[\pos] {$\name$};
+\node[align=left,anchor=west] at (3.57,1.1) {竖直视线不遇 $\Pi'$\\水平视线不遇 $\Pi$};
+\end{tikzpicture}%
+}
+\ifreviewonly\else
+第十五回两张纸板的 Desargues 空间图里藏着两种问题。一种问两张不同平面上的三角形，一种只问一张平面上的三角形。前一种有现成的交线可用，后一种还得把这条线找出来。先把平面上的结论换个样子看。
+
+\section{两对边平行，第三对呢}\label{sec:g17parallel}
+\begin{proposition}
+若两个三角形的对应顶点连线共点于 $K$，且 $AB\parallel A'B'$、$AC\parallel A'C'$，则 $BC\parallel B'C'$。这里各对应顶点互异，$K$ 不在各边线上。
+\end{proposition}
+\begin{proof}
+\textbf{思路：}三条直线上都量一个从 $K$ 出发的有向倍数。两对平行关系中都有过 $A$ 的边，可以用它把三个倍数连起来。
+
+写 $\overrightarrow{KA'}=k_A\overrightarrow{KA}$，对 $B,C$ 同样记有向倍数 $k_B,k_C\ne0$。因 $A'B'\parallel AB$，设 $\overrightarrow{A'B'}=\lambda\overrightarrow{AB}$，即 $k_B\overrightarrow{KB}-k_A\overrightarrow{KA}=\lambda(\overrightarrow{KB}-\overrightarrow{KA})$。由于 $K\notin AB$，$\overrightarrow{KA},\overrightarrow{KB}$ 线性无关，比较系数得 $k_A=k_B=\lambda$。同样，由 $AC\parallel A'C'$ 与 $K\notin AC$ 得 $k_A=k_C$。于是 $\overrightarrow{B'C'}=k_A\overrightarrow{BC}$，又因 $B\ne B'$ 且 $K\notin BC$，两线不重合，故 $BC\parallel B'C'$。换句话说，三个顶点都经过同一次位似，中心为 $K$，位似比 $k_A$ 可以为负。
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.18]
+ \coordinate(K)at(0,0);
+ \foreach \x/\y/\p/\n in {1.3/1.46/above/A,1.2/.22/above left/B,2.5/-.75/below/C}{
+  \draw[black!50](K)--({2.2*\x},{2.2*\y});
+  \coordinate(\n)at(\x,\y);\coordinate(\n1)at({2*\x},{2*\y});
+  \fill(\n)circle(1.3pt)node[\p]{$\n$};
+  \fill(\n1)circle(1.3pt)node[\p]{$\n'$};
+ }
+ \fill(K)circle(1.3pt)node[left]{$K$};
+ \draw[thick,CourseDefinition](B)--(A)--(C) (B1)--(A1)--(C1);
+ \draw[thick,CourseResult](B)--(C) (B1)--(C1);
+\end{tikzpicture}
+\end{center}
+
+在玻璃板上画这两个三角形，用点光源照到倾斜的地面。玻璃板上原来的平行线在地面上可以相交，而同一个点的影子还是一个点。倘若能反过来安排玻璃板和光源，把两对相交边变成两对平行边，就可以用刚证明的命题了。还有一条路是用第一回 \S\ref{sec:g1menelaus} 的梅涅劳斯定理核对分比。这里想再试一回立体的办法，看看第十五回的立体图究竟缺了哪一步。
+
+\section{缺掉的一条线正好有用}\label{sec:g17central}
+\begin{definition}[中心投影]
+给定两张平面 $\Pi,\Pi'$ 及不在两面上的一点 $O$。对 $P\in\Pi$，若直线 $OP$ 与 $\Pi'$ 有交点，就把它记作 $P'$。由 $P$ 到 $P'$ 是以 $O$ 为中心、由 $\Pi$ 到 $\Pi'$ 的中心投影。
+\end{definition}
+这里用的是整条直线。即使交点在射线 $OP$ 的反向延长线上，仍取它作像。若两面平行，所有视线都能找到交点，且从一个平面到另一个平面只需关于 $O$ 作（可正可负的）位似。若两面不平行，过 $O$ 作与 $\Pi'$ 平行的平面，交 $\Pi$ 于 $l$。这条 $l$ 上的点都没有通常意义的像。反过来，过 $O$ 作与 $\Pi$ 平行的平面，交 $\Pi'$ 于 $l'$，$l'$ 上的点也没有通常意义的原像。记这个投影为 $p_O$，则 $p_O:\Pi\setminus l\longrightarrow\Pi'\setminus l'$ 是双射，逆向仍沿同一条视线找点。
+\begin{supplement}[沿两平面的交线看过去]
+把书摊成直角，一页平放，一页竖起，书脊就是两页的交线。仿照尤承业《解析几何》第五章图 5.7，将这幅空间图沿书脊方向看成截面图。两页成了两条相交直线，平行于书脊的 $l,l'$ 各缩成一个点。为看清反向延长的视线，两页都延伸到书脊以外。
+\begin{center}
+\GeoSightLine
+\end{center}
+图中 $H$ 是书脊在截面上的点，它的像还是它自己。由 $O$ 经过 $P$ 的视线穿过 $H$ 下方的 $P'$。若将 $P$ 在图上向右移至 $l$，视线变成竖直的，$P'$ 就沿着 $\Pi'$ 越走越远。反过来，从 $\Pi'$ 上的 $l'$ 往回找原像会遇到水平视线。两条缺掉的线都与书脊平行，却都与书脊不同。
+\end{supplement}
+
+\begin{proposition}[相交与平行怎样转换]
+设 $\Pi,\Pi'$ 不平行。在 $\Pi$ 内取一条不同于 $l$ 的直线 $a$。它有像的部分投到 $\Pi'$ 中的一条直线上。不同直线所得像线不同。对两条都异于 $l$ 的不同直线 $a,b$，若它们的交点落在 $l$ 上，像线就平行。反过来，若两像线平行，且 $a,b$ 有有限交点，它必在 $l$ 上。
+\end{proposition}
+\begin{proof}
+\textbf{思路：}先不逐点追踪影子，改看整条直线与光源张成的平面。
+
+过 $O$ 与 $a$ 作平面 $\Sigma_a$，它不平行于 $\Pi'$，否则 $a=l$。视线都在 $\Sigma_a$ 内，故像线为 $a'=\Sigma_a\cap\Pi'$，其上只有落在 $l'$ 上的点可能缺少原像。由 $O,a'$ 也能还原 $\Sigma_a$，再用 $\Sigma_a\cap\Pi$ 还原 $a$。
+
+若 $X=a\cap b$ 落在 $l$ 上，$\Sigma_a,\Sigma_b$ 交于 $OX$，恰好平行于 $\Pi'$。故两像线不能在 $\Pi'$ 上相交。反过来，只要 $X\notin l$，$p_O(X)$ 就是两像线的公共点。
+\end{proof}
+
+\begin{proof}[Desargues 定理的中心投影证明]
+\textbf{思路：}要用上一节的平行线命题，就要让两个边交点同时失去有限像。先用这两点定出例外线，再选择投影中心 $O$。至于三条顶点连线的交点 $K$，它也可能失去有限像，这时应把位似换成平移。
+
+沿用第十五回 Desargues 定理的条件：同一平面内两个非退化三角形对应顶点互异，三条对应顶点连线互异且共点于 $K$，$K$ 不在两三角形的任何边线上。三对对应边各有唯一的有限交点。取 $X=AB\cap A'B'$，$Z=AC\cap A'C'$。
+
+投影后还要看得见两个三角形，因此先确认 $X\ne Z$ 且六个顶点都不在 $l=XZ$ 上。$X$ 不能是 $A$，否则 $A,A',B'$ 共线，结合 $A\ne A'$ 知 $AA'=A'B'$，迫使 $K\in A'B'$，与题设矛盾。交换顶点的记号，同样可知 $X\notin\{A,B,A',B'\}$，$Z\notin\{A,C,A',C'\}$。特别地 $X\ne Z$，否则两者同为 $AB\cap AC=A$。
+
+若 $A\in XZ$，因 $A\ne X$ 有 $XZ=AB$，于是 $Z\in AB\cap AC=\{A\}$，与 $Z\ne A$ 矛盾。互换两三角形排除 $A'$。又因 $AB$ 与 $XZ$ 只交于 $X\ne B$，故 $B\notin XZ$。沿 $AC,A'B',A'C'$ 同法排除其余顶点。
+
+从原平面 $\Pi$ 外取一点 $O$，作平面 $\Sigma=Ol$，再取不过 $O$ 且平行于 $\Sigma$ 的平面 $\Pi'$，使 $l$ 恰为投向 $\Pi'$ 时没有有限像的直线。六个顶点均有有限像，记作 $A_1,B_1,C_1$ 与 $A'_1,B'_1,C'_1$。因第一、第二对对应边的交点落在 $l$ 上，这两对像边分别平行。
+
+若 $K\notin l$，三条对应顶点连线的像共点于 $p_O(K)$，它不在任何像边上，否则沿视线投回便有 $K$ 落在相应边上。由上一节的命题，第三对像边平行。
+
+若 $K\in l$，则三条对应顶点连线的像互相平行，取它们的公共非零方向向量 $v$。每条像边都与过其端点的那条顶点连线相交而不重合，故均不沿 $v$ 的方向。把三对对应像点的位移写作 $\overrightarrow{A_1A'_1}=t_Av$、$\overrightarrow{B_1B'_1}=t_Bv$、$\overrightarrow{C_1C'_1}=t_Cv$，于是
+\[
+ \overrightarrow{A'_1B'_1}-\overrightarrow{A_1B_1}
+ =\overrightarrow{B_1B'_1}-\overrightarrow{A_1A'_1}
+ =(t_B-t_A)v.
+\]
+因 $A_1B_1\parallel A'_1B'_1$，左端是第一条像边方向向量的倍数。这个方向和 $v$ 线性无关，两边只可能同时为零，故 $t_B=t_A$。对第二对平行像边用同一恒等式得 $t_C=t_A$。从而 $t_B=t_C\ne0$，且第三条像边不沿 $v$，于是平移 $t_Bv$ 把 $B_1C_1$ 送到与其严格平行的 $B'_1C'_1$。
+
+两种情形下第三对像边皆平行。题设给出 $Y=BC\cap B'C'$ 存在，若 $Y\notin l$，则 $p_O(Y)$ 会是这对平行线的交点，矛盾。故 $Y\in l$，三点共线。
+\end{proof}
+
+\begin{classroomqa}[原图不预先保证第三对边相交怎么办？]
+若原图没有预先保证第三对边 $BC,B'C'$ 相交，结论应读作它们或交在 $l$ 上，或互相平行。后一种情形还能说明这两条边与 $l$ 平行：两边的投影平面交于一条过 $O$ 的直线，它既平行于 $\Pi$ 也平行于 $\Pi'$，方向只能与 $l$ 相同。
+\end{classroomqa}
+
+这就补上了第十五回从空间图回到平面图时缺的一步。我们只用两个已知交点选定 $l$，再选光源和接收影子的平面。六个顶点一起投出，无须预先猜测第三个交点的位置。证明平行关系时借助了比例，最后留下的结论却只涉及点和线的关联。
+
+
+\section{给每个线向添一个点}\label{sec:g17completion}
+若只想证明上一道题，投影缺几处还可以另作说明。若想把中心投影作为两个平面之间的变换，就要问能否把本来没有像和没有原像的情形一并补上。只要求集合间的双射，任意配对有时也能做到，问题是还得把线送到线。
+
+在 $\Pi$ 内把方向相同的直线归为一类，允许一条直线与自己同类，且不区分正反。这个等价类叫作\textbf{线向}，用其中一条直线 $a$ 作代表，记为 $[a]$。正如有向线段取平移等价类得到自由向量，整数对 $(m,n)$ 在 $n\ne0$ 时按分数相等取类得到有理数，一整类已有的对象可以充当一个新对象。
+
+\begin{definition}[线向完备化]
+以 $l_\infty$ 表示所有线向组成的集合，称为无穷远线。实射影平面的一个模型是
+\[
+ P(\Pi)=\Pi\sqcup l_\infty .
+\]
+$\Pi$ 中的点叫普通点，每个 $[a]\in l_\infty$ 叫一个无穷远点，也叫理想点。线只有两类
+\[
+ P(a)=a\sqcup\{[a]\}\quad\text{及}\quad l_\infty .
+\]
+前者称为普通线，后者只含无穷远点。
+\end{definition}
+符号 $\sqcup$ 表示不相交并。这里的“完备化”指补全点和线的关联。在原平面上走得再远，也找不到一个有限点充当某组平行直线的公共点。普通射线沿相反方向走，所指的理想点却是同一个，因为我们取的是直线的平行类。将来在扩充复平面上，整个复平面只添一个点。这两种补法目的不同，射影平面要分别保存不同的线向。
+
+\begin{proposition}[点线的关联]
+任意两不同点恰在同一条线上，任意两不同线恰有一个公共点。
+\end{proposition}
+\begin{proof}
+\textbf{思路：}有普通对象和新增对象两种，分别看是否涉及无穷远线。
+
+两普通点沿用原直线，普通点和一个线向给出过此点沿该方向的直线，两不同线向只能同在 $l_\infty$ 上。两普通线在原平面内相交时，线向不同，不会多出交点。若平行，公共点恰是相同的线向。最后 $P(a)$ 和 $l_\infty$ 恰好共用 $[a]$。
+\end{proof}
+
+\section{中心投影怎样扩张为保线双射}\label{sec:g17extend}
+\begin{theorem}
+给定不在 $\Pi,\Pi'$ 上的投影中心 $O$，原来的中心投影可扩张为双射
+\[
+ \bar p_O:P(\Pi)\longrightarrow P(\Pi'),
+\]
+将每一条线映成整条线。
+\end{theorem}
+
+\begin{proof}
+\textbf{思路：}把一个点始终留在同一条过 $O$ 的视线上。普通点同视线有交点，线向就用平行视线来表示。
+
+对普通点 $Q$ 作直线 $OQ$，对无穷远点 $[a]$ 则过 $O$ 作平行于 $a$ 的直线。得到一条视线 $r$ 后，在 $\Pi'$ 中读它
+\begin{enumerate}
+\item 若 $r$ 交 $\Pi'$，取 $r\cap\Pi'$ 作像。
+\item 若 $r$ 平行于 $\Pi'$，取 $\Pi'$ 中与 $r$ 平行的线向作像。
+\end{enumerate}
+在每一面上，任一视线都恰有一个读法。交换两面便得到逆，故不仅补足了原来缺少原像的普通点，也给每个新加的无穷远点找到了唯一原像。
+
+再证保线。$P(a)$ 对应于平面 $Oa$ 中过 $O$ 的所有直线，连平行于 $a$ 的那条也在内。$l_\infty$ 则对应于过 $O$ 且平行于 $\Pi$ 的平面内过 $O$ 的所有直线。任取这样一个平面，若它交 $\Pi'$ 于 $b$，全体视线在 $\Pi'$ 上就读作 $P(b)$。若它与 $\Pi'$ 平行，便读成 $l'_\infty$。这就证明两类线的像都是整条线。
+\end{proof}
+
+\textbf{练习。}在 $\Pi'$ 上任选一条仿射直线 $b$，具体写出 $[b]$ 的原像，注意它会有两种可能。
+\begin{supplement}[沿视线找回原像]
+要让像恰是 $[b]$，过 $O$ 的视线必须平行于 $b$。它若与 $\Pi$ 交于 $Q$，就有 $Q\in l$，原像是普通点 $Q$。它若也平行于 $\Pi$，在 $\Pi$ 内任作一条同方向的直线 $a$ 即得原像 $[a]$。两面相交时后一种方向正是交线的方向。两面平行时所有方向都属于后一种。
+\end{supplement}
+
+\begin{classroomqa}[一个线向本来是个点，怎么求它的像？]
+不要把一整条 $a$ 的像和那个点 $[a]$ 的像混在一起。若两面不平行，设 $l,l'$ 分别是先前缺像和缺原像的两条线。对 $[a]$，只须看过 $O$ 平行于 $a$ 的一条视线。除 $a\parallel l$ 或 $a=l$ 外，它与 $\Pi'$ 相交，交点在 $l'$ 上。只有平行于两面的那条视线，才在两面上都读成无穷远点。因此
+\[
+ \bar p_O(l_\infty)=P(l'),\qquad \bar p_O(P(l))=l'_\infty .
+\]
+注意 $P(l)$ 和 $P(l')$ 并不彼此对应。$l'$ 是过 $O$ 而平行于 $\Pi$ 的平面与 $\Pi'$ 的交线，也要和两张原平面的交线 $\Pi\cap\Pi'$ 区分。若只算普通点，会在上述第一式中漏掉 $[l']$。
+
+还有一个容易看错的地方。若 $a$ 的线向不平行于 $\Pi'$，$[a]$ 的像是普通点，它在 $a$ 的像线上，却并非这条像线的无穷远点。像线的无穷远点反而来自 $a\cap l$。
+\end{classroomqa}
+
+\section{无穷远线有什么特别}\label{sec:g17proj}
+\begin{definition}[射影变换]
+两个实射影平面模型之间把线映成线的双射称为射影变换。一个模型 $P(\Pi)$ 到自身的全体射影变换在复合下构成射影变换群，记作 $\operatorname{Proj}(P(\Pi))$。
+\end{definition}
+逆也保线。给定目标上的一条线，先取其上两点的原像，连接原像得到一条线，它的像只能是原来的目标线。恒等映射保持每条直线，两个保线映射复合后仍把直线映成直线，故上面确实得到群。
+
+\begin{proposition}
+仿射变换扩张成射影变换后，恰好构成保持无穷远线的子群。若允许全体射影变换，$l_\infty$ 可以送到任一指定的普通线。
+\end{proposition}
+\begin{proof}
+\textbf{思路：}第一句只须看线向如何变，第二句可借用另一张平面作一次中转。
+
+仿射变换保平行，故以 $[a]\mapsto[f(a)]$ 补出线向的像，没有代表元的歧义。用逆映射同样补全，就得到保线双射。反过来，若射影变换 $\varphi$ 保持 $l_\infty$，它在余集上是双射，删掉每条普通线的无穷远点后，仍把仿射直线映成整条仿射直线，故限制 $f=\varphi|_\Pi$ 正是第十一回 \S\ref{sec:g12def} 定义的仿射变换。对任一仿射直线 $a$，有 $\varphi([a])=\varphi(P(a)\cap l_\infty)=P(f(a))\cap l_\infty=[f(a)]$，故 $\varphi$ 在 $l_\infty$ 上的作用唯一确定，恰为 $f$ 的扩张。
+
+给定普通线 $P(b)\subset P(\Pi)$。取 $O\notin\Pi$，过 $O$ 和 $b$ 作平面 $\Sigma$，再作平行于 $\Sigma$ 且与它不同的辅助平面 $\Pi_1$。任选仿射标架把 $\Pi$ 仿射地送到 $\Pi_1$，扩张后 $l_\infty$ 就到了 $\Pi_1$ 的无穷远线。以 $O$ 为中心从 $\Pi_1$ 投回 $\Pi$，按上一节的计算，后者的像正是 $P(\Sigma\cap\Pi)=P(b)$。两次合起来得到所求的自变换。
+\end{proof}
+
+因此无穷远线之所以特别，在于一开始选定了普通平面。只从射影变换群看，任何线都能担任它的角色。
+
+\section{消失点与投影计算}\label{sec:g17drawing}
+站在海边看航船远去，两列等间距的标记在视野里渐渐靠拢。先略去地球弯曲的影响，只研究理想平面上的透视。一种方向的平行线在图上趋向同一点，平行方向不同，消失点也随之改变。下面把这个观察落实为可以作图的公式。
+
+\begin{supplement}[一条直街照在画面上]
+设地面为 $z=0$，眼睛位于 $O=(0,0,h)$，画面为 $y=1$，$h>0$。由 $O$ 向地面点 $P=(x,y,0)$ 连线，
+\[
+ O+t\overrightarrow{OP}=(tx,ty,h(1-t)).
+\]
+若 $y\ne0$，取 $t=1/y$，画面上的横坐标和高度就是
+\[
+ u=\frac xy,\qquad v=h\left(1-\frac1y\right).
+\]
+沿着任一直线 $x=x_0$ 向远处走，图上的点都趋向 $(0,h)$。事实上消去 $y$ 得 $u=x_0(1-v/h)$。两条路边的像线都经过这个点，但没有一个有限的地面点能给出 $v=h$。方向不同，消失点也会变。沿 $x=my+b$ 走，消失点为 $(m,h)$。这些消失点在同一条地平线上。还差地面上与画面平行的横向直线。它的线向恰映到这条地平线的无穷远点。这等于把图中地平线向左、向右无限延伸的两个端头接到同一点上。
+\end{supplement}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.02,>=Stealth]
+ \draw[CourseRecall,thick](-4,3)--(4,3)node[right]{$v=h$};
+ \coordinate(V) at (0,3);
+ \fill[CourseRecall!7](-3.6,0)--(3.6,0)--(V)--cycle;
+ \foreach \i in {-3,-2,...,3}{\draw[CourseDefinition] (1.2*\i,0)--(V);}
+ \foreach \i in {1,2,3,4,5,6}{\draw[black!60]({-3.6/\i},{3-3/\i})--({3.6/\i},{3-3/\i});}
+ \draw[CourseResult,thick](-3.6,0)--(V)--(3.6,0);
+ \fill(V)circle(1.8pt)node[above]{$(0,h)$};
+ \node at(0,-.48){同样的进深，越远画得越窄};
+\end{tikzpicture}
+\end{center}
+
+\begin{supplement}[用消失点画等距地砖]
+怎样画出一排排实际等长、看起来却越来越短的地砖？这里取上例中 $y=1,2,\ldots$ 各横排作砖缝。第 $j$ 排与第 $j+1$ 排之间的图上高度差为
+\[
+ h(1-1/(j+1))-h(1-1/j)=\frac{h}{j(j+1)}.
+\]
+若想不用量尺，从一块地砖延长对角线，找出此方向的消失点。过相邻砖的已知顶点向这个消失点连线，与下一纵缝相交，就确定了新一排的一个顶点。如此可向远处接着作图。关键是同一组平行对角线共享一个消失点。
+\end{supplement}
+
+地砖在同一水平面上。若把一块砖竖直向上抬高，沿着它的边望去，消失点会变吗？
+
+\begin{supplement}[立方体的两个有限消失点]
+取一条竖棱的下端为 $(0,1,0)$，令底面上相邻两棱的位移为 $(\pm0.6,0.6,0)$，竖棱长为 $0.6\sqrt2$。这样，底面两组棱在地面上的斜率分别取 $1,-1$。由上式，它们在图上分别指向 $V_+=(1,h)$ 和 $V_-=(-1,h)$。若棱在高度 $z_0$ 处，视线参数仍是 $1/y$，画面高度变成 $h+(z_0-h)/y$。因此顶面各棱延长后仍指向底面相应棱的消失点。竖棱平行于画面，因而仍竖直。
+\begin{center}
+\begin{tikzpicture}[scale=1.06,font=\small]
+\coordinate (L) at (-4,4.5);\coordinate (R) at (4,4.5);
+\draw[CourseAside] (-4.6,4.5)--(4.6,4.5);
+\fill (L) circle(1.7pt) node[above] {$V_-$};
+\fill (R) circle(1.7pt) node[above] {$V_+$};
+\foreach \j/\y in {0/0,1/3.39411}{
+ \coordinate (a\j) at (0,\y);
+ \coordinate (b\j) at (-1.5,{1.6875+.625*\y});
+ \coordinate (c\j) at (1.5,{1.6875+.625*\y});
+ \coordinate (d\j) at (0,{(27+5*\y)/11});
+ \draw[CourseRecall!65,dotted] (L)--(b\j) (L)--(d\j);
+ \draw[CourseDefinition!70,dotted] (R)--(c\j) (R)--(d\j);
+ \draw[CourseRecall,very thick] (a\j)--(b\j);
+ \draw[CourseDefinition,very thick] (a\j)--(c\j);}
+\draw[CourseRecall,very thick] (c1)--(d1);
+\draw[CourseDefinition,very thick] (b1)--(d1);
+\draw[CourseAside,dashed] (b0)--(d0)--(c0) (d0)--(d1);
+\draw[very thick] (a0)--(a1) (b0)--(b1) (c0)--(c1);
+\end{tikzpicture}
+\end{center}
+图取 $h=9/8$，把画面上的两坐标同时放大四倍。先画最近的竖棱，连两端到左右消失点。在两侧各定一条竖棱，用左边棱的上端去连右消失点，右边棱的上端去连左消失点，交点就是顶面最远的顶点。底面同样作出。最远的竖棱与最近的竖棱在图上有一段重合。虚线画遮住的边，点线画为作图而延长的部分。试把一组棱转到平行画面，图上的一个消失点就会退到无穷远处。
+\end{supplement}
+
+\section{圆的像为什么会有无穷远的分支}\label{sec:g16circle}
+两面不平行时，原平面的例外线 $l$ 被送到无穷远线。原来圆上有几个点落在 $l$ 上，像曲线就有几个无穷远点。平面二次曲线的渐近方向给了我们一个猜法。若像仍是非退化二次曲线，那么 $l$ 与圆相离、相切、相交于两点时，像应分别是椭圆、抛物线、双曲线。下面直接求出像的方程，既检验这个猜想，也查清哪些投影中心不能选。
+
+\begin{supplement}[同一投影中心，要一种抛物线和一种双曲线]
+刘毅《实射影平面》（2018 年修订）习题 1 取 $\Gamma:x^2+y^2=1,\ z=0$。求所有中心 $A$，使 $\Gamma$ 投到 $yz$ 面得到抛物线，投到 $xz$ 面得到双曲线。
+
+\textbf{思路：}看哪些视线与目标平面平行。若有一个切点没有有限像，就是抛物型的线索。若有两个不同点没有有限像，就要检查双曲型。还得先排除投影中心落在原面或目标面的情形。
+
+设 $A=(a,b,c)$，须有 $abc\ne0$。从 $A$ 反投影，$yz$ 面上的点 $(0,Y,Z)$ 所在的视线写成 $A+t((0,Y,Z)-A)$。令末坐标 $c+t(Z-c)=0$，得到 $t=c/(c-Z)$，故原像满足
+\[
+ x=\frac{-aZ}{c-Z},\qquad y=\frac{cY-bZ}{c-Z}.
+\]
+所以像曲线的方程为
+\[
+ (cY-bZ)^2+a^2Z^2=(c-Z)^2 .
+\]
+$Z=c$ 时左端至少为 $a^2c^2>0$，故清分母未增加实点。将二次项写成 $(cY-bZ)^2+(a^2-1)Z^2$，它为抛物型恰在 $a^2=1$。此时方程简化为 $(cY-bZ)^2=c^2-2cZ$，确为非退化抛物线。
+
+交换 $x,y$ 的地位，另一投影为
+\[
+ (cX-aZ)^2+(b^2-1)Z^2+2cZ-c^2=0.
+\]
+要使二次项异号，须 $b^2<1$。写 $k=1-b^2>0$，配方得
+\[
+ (cX-aZ)^2-k(Z-c/k)^2=-c^2b^2/k .
+\]
+因 $bc\ne0$，右端非零，的确是双曲线。两种要求合起来是
+\[
+ a=\pm1,\qquad 0<|b|<1,\qquad c\ne0 .
+\]
+再看原来的圆，$x=a$ 正好相切，$y=b$ 正好截出两个不同点。如果只按交点数取 $b=0$，投影中心已经在 $xz$ 面上，普通投影退化了。
+\end{supplement}
+
+\begin{furtherreading}
+尤承业《解析几何》（2004 年第 1 版）印刷页 222–224 由透视图引出共线问题，第 224 页定理 5.1A、B、C 分别对应三对边都相交、一对平行、两对平行，印刷页 230–233 可对照扩大平面与点线关联。画地砖的透视图时，可以检查同一方向的砖缝是否都指向同一点。
+\end{furtherreading}
+\Needspace{12\baselineskip}
+\fi
+\begin{chapterreview}
+\ReviewSection{把两个交点投到无穷远}
+在同一平面内设两个非退化三角形的对应顶点互异，三条对应顶点连线互异且共点于边线外的 $K$。若三对对应边各有唯一的有限交点，Desargues 定理断言这三点共线。由非退化性与 $K$ 不在边线上，前两个交点互异，连成直线 $l$ 且六个顶点均不在 $l$ 上。从面外点 $O$ 投向平行于 $Ol$ 而不过 $O$ 的平面，两对像边平行。若 $K\notin l$，比较两组平行边在顶点连线方向上的分量，得同一位似比。若 $K\in l$，对应顶点沿同一方向移动，两对平行边迫使三个位移相等。故第三对像边也平行，原交点只能在 $l$ 上。
+
+\ReviewSection{给一条视线两种读法}
+$P(\Pi)=\Pi\sqcup l_\infty$，一个线向添一点，$P(a)=a\sqcup\{[a]\}$。过投影中心的直线和截面相交便读交点，平行便读线向。每一张过心平面给出一条线。这样中心投影成为保线双射。两面相交时，记 $\Pi$ 上无有限像的线为 $l$、$\Pi'$ 上无有限原像的线为 $l'$，有 $\bar p_O(l_\infty)=P(l')$、$\bar p_O(P(l))=l'_\infty$，两条缺口线不彼此对应。
+\ifreviewonly
+\begin{center}
+\scalebox{.9}{\GeoSightLine}
+\end{center}
+沿两平面的交线看去，例外线 $l,l'$ 各缩成一点。视线 $OP$ 在两面上都截出有限点。经过 $l$ 的视线在 $\Pi'$ 上只给出方向。
+\fi
+
+\ReviewSection{指定一条线以后才有仿射性}
+把射影直线映成整条射影直线的双射称为射影变换。保持无穷远线的射影变换限制在普通平面上就是仿射变换，且在无穷远线上的作用由限制唯一确定。要把无穷远线送到 $P(b)$，先仿射地移到与平面 $Ob$ 平行且不过 $O$ 的辅助平面，再从 $O$ 投回。海平面远处的消失点给出线向的直观，其中与画面平行的方向仍在无穷远。地面 $z=0$、画面 $y=1$（取画面二维坐标 $(x,z)$）、眼睛 $(0,0,h)$ 时，沿 $x=my+b$ 远望得消失点 $(m,h)$。
+\end{chapterreview}

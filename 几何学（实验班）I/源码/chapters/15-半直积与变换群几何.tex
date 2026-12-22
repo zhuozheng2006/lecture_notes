@@ -1,0 +1,314 @@
+\chapter{析半直积重看共轭\quad 借变换群比较几何}\label{ch:g16group}
+\newcommand{\GeoTurnTranslate}{%
+\begin{tikzpicture}[scale=1.35,>=Stealth,font=\small]
+\draw[->,CourseAside] (-.35,0)--(2.85,0);
+\draw[->,CourseAside] (0,-.32)--(0,1.95);
+\draw[->,very thick,CourseDefinition] (0,0)--(1,0) node[midway,below] {$c$};
+\draw[->,very thick,CourseResult] (0,0)--(0,1) node[midway,left] {$h_*c$};
+\draw[->,CourseRecall,thick] (0,0)--(1.72,.46) node[midway,above] {$b$};
+\draw[->,very thick,CourseResult] (1.72,.46)--(1.72,1.46) node[midway,right] {$h_*c$};
+\draw[->,dashed,CourseAside] (1.72,.46)--(2.72,.46) node[right] {$b+c$};
+\draw[dotted] (0,1)--(1.72,1.46);
+\node[above] at (1.72,1.46) {$b+h_*c$};
+\node[below left] at (0,0) {$O$};
+\end{tikzpicture}%
+}
+\ifreviewonly\else
+桌上放一张纸，纸的中心放一枚棋子。先把棋子向东挪一寸，再让它随纸绕纸中心逆时针转过直角，棋子就停在中心以北一寸。若先转纸再向东挪棋子，棋子却在中心以东。平移和转动虽然都在保距群里，却不能随意交换次序。若一定要把所有平移写在左边，需要把平移的向量作怎样的调整？
+
+\begin{courseboard}[从计算练出判断]
+求交点、换坐标、化二次曲线为标准形，反复动笔才容易看出符号和图形的关系。即使答案随手可查，也先自己把乘法做一遍。算完下面两个仿射变换的复合，拿原点试一下，再倒过来算一次。这样的检验比单记“次序不能换”更能说明是哪一项变了。看懂别人写出的结果与自己能算出来，中间还隔着从哪一步开始、哪个符号可疑、得数与预想是否吻合等一串判断。即使可以请机器代算，判断答案可信与否的本领也得自己练。
+\end{courseboard}
+
+\section{把平移与固定一点的变换重新合起来}
+以下在 $E^n$ 中讨论，取 $n\ge 2$。在第十一回 \S\ref{sec:g12parallel} 至第十二回 \S\ref{sec:g13scale} 的证明中，几何构造只用到平面内的平行关系和直线外的辅助点。由平方辨别正负、再由有理数的稠密性推出实数齐次，这两步也都不依赖维数。把最后写坐标时的三支基向量换成 $n$ 支，便可沿用 \S\ref{sec:g13affeq} 的仿射变换刻画。因此，每个仿射变换 $g$ 都会诱导一个可逆线性变换 $g_*$，使
+$\overrightarrow{g(P)g(Q)}=g_*\overrightarrow{PQ}$。记 $V$ 为自由向量空间。沿着“先做 $h$、再做 $g$”的顺序跟踪一条线段，得到 $(gh)_*=g_*h_*$。这个同态忘记了平移。事实上，所有位移都不变，意味着 $g(P)=g(O)+\overrightarrow{OP}$，也就是纯平移。反过来，选定 $O$，每个可逆线性变换 $L$ 都能由 $g(O+v)=O+Lv$ 实现。同态 $g\mapsto g_*$ 既是满射，核又是平移群，由第十四回 \S\ref{sec:g15quot} 的第一同构定理 $G/\ker f\cong\operatorname{Im}f$ 得
+\[
+ \operatorname{Aff}(E^n)/\operatorname{Transl}(E^n)\cong\operatorname{GL}(V).
+\]
+取 $b=\overrightarrow{Og(O)}$，把 $g(O)$ 平移回去，所得 $h=\tau_{-b}g$ 固定 $O$。于是 $g=\tau_b h$。分解中 $h$ 固定 $O$，所以只要看 $O$ 的像就能读出 $b$，也随之确定了 $h$。两个这样的表达式相乘，必须把右侧因子里的平移越过第一个线性部分。直接作用于 $O+v$，
+\[
+ h\tau_c h^{-1}(O+v)=O+h_*(h_*^{-1}v+c)=O+v+h_*c.
+\]
+所以
+\[
+ (\tau_b h)(\tau_c k)=\tau_{b+h_*c}\,hk .
+\]
+只有当 $h_*$ 不动 $c$ 时，两段平移才可原样相加。若 $h$ 把横轴正向转到纵轴正向，$\tau_c$ 沿横轴平移一单位，换过顺序后就要沿纵轴平移一单位。
+\begin{center}
+\GeoTurnTranslate
+\end{center}
+图中 $h$ 是逆时针的直角旋转。原点先沿 $c$ 走再转过直角，落在 $O+h_*c$。末了再作 $\tau_b$，实线箭头的终点才是原点的像。虚线代表忘掉共轭后得到的错误终点。
+
+
+写成坐标式，$(b,A)$ 表示 $X\mapsto AX+b$，于是
+\[
+ (b,A)(c,B)=(b+Ac,AB).
+\]
+若选用单位正交标架，保距变换恰好要求线性部分为正交矩阵。两个正交矩阵的乘积仍正交，所以上式也给出保距群的乘法。带着具体的项 $Ac$ 再去看抽象定义，就会认出它在一般群里由谁来代替。
+\begin{supplement}[同一次变换怎样同时作用于点和位移]
+尤承业《解析几何》（2004 年第 1 版）第四章第 5.4 小节第 219 页先后列出点与向量的变换公式。要把两式合成一次矩阵乘法，只要给点的坐标列添一个 $1$，给位移添一个 $0$。道理在于，两点相减所得的末分量恰为 $1-1=0$。于是
+\[
+ T=\begin{pmatrix}A&b\\0&1\end{pmatrix},\qquad
+ T\binom{X}{1}=\binom{AX+b}{1},\qquad
+ T\binom{v}{0}=\binom{Av}{0}.
+\]
+把第二个变换的矩阵放在 $T$ 的右边，乘积的末列就是 $\binom{Ac+b}{1}$。求逆时也可先问如何把点送回去，先减 $b$ 再作用 $A^{-1}$，故 $(b,A)^{-1}=(-A^{-1}b,A^{-1})$。平移分量一般不能只换负号。
+\end{supplement}
+
+\section{从两群构造新群，或从一群拆出两群}
+\begin{definition}[外半直积]
+给定群 $N,Q$ 及群同态 $\alpha:Q\to\operatorname{Aut}(N)$。记 $\alpha(q)=\alpha_q$。在有序对的集合 $N\times Q$ 上规定
+\[
+ (n_1,q_1)(n_2,q_2)=\bigl(n_1\alpha_{q_1}(n_2),q_1q_2\bigr).
+\]
+这样得到的群叫作外半直积，记为 $N\rtimes_\alpha Q$。若 $\alpha_q$ 对所有 $q$ 都是恒等变换，就得到逐分量相乘的直积 $N\times Q$。
+\end{definition}
+
+\begin{supplement}[这种乘法当真成群吗]
+\textbf{思路：}先乘哪两个元素，第二分量都一样。第一分量要用两次保乘法，一次对 $N$ 中的积，一次对 $Q$ 中的积。
+
+把三个元素 $(n_i,q_i)$ 依次相乘，先乘头两个，第一分量为
+\[
+ n_1\alpha_{q_1}(n_2)\alpha_{q_1q_2}(n_3).
+\]
+先乘后两个则为
+\[
+ n_1\alpha_{q_1}\bigl(n_2\alpha_{q_2}(n_3)\bigr)
+ =n_1\alpha_{q_1}(n_2)\alpha_{q_1}\bigl(\alpha_{q_2}(n_3)\bigr).
+\]
+第一处展开用的是 $\alpha_{q_1}$ 为自同构，随后由 $\alpha_{q_1}\alpha_{q_2}=\alpha_{q_1q_2}$ 知两式相同。以下抽象群的单位元简记为 $1$，于是单位元是 $(1,1)$，两边乘回去可核得
+\[
+ (n,q)^{-1}=\bigl(\alpha_{q^{-1}}(n^{-1}),q^{-1}\bigr).
+\]
+直积仅保证来自不同因子的 $(n,1),(1,q)$ 交换。若原来的因子有不交换的元素，直积本身也不交换。例如在 $D_4\times C_2$ 中，取 $D_4$ 的四分之一周旋转和一条对称轴的反射，配上同一个单位元，这两对元素仍然不能交换。
+\end{supplement}
+
+\begin{supplement}[半直积里哪一半是正规的]
+把 $N,Q$ 分别看成 $(n,1)$ 和 $(1,q)$ 这些有序对组成的子群。第二分量投影是满同态，核正是前一群。后一群共轭前一群的元素时，有
+\[
+ (1,q)(n,1)(1,q)^{-1}=(\alpha_q(n),1).
+\]
+若后一群也正规，用 $(n,1)$ 共轭 $(1,q)$，所得
+$(n\alpha_q(n^{-1}),q)$ 的第一分量就必须为 $1$。这就迫使 $\alpha_q(n)=n$ 对所有 $q,n$ 成立。反过来，作用平凡时第一分量投影也是同态，核恰为后一群。因此两群同时正规恰好对应平凡作用。此时可以把 $n_1q_1n_2q_2$ 原样重排为 $n_1n_2q_1q_2$。
+\end{supplement}
+
+构造外半直积以前，$N,Q$ 可以互不相干。反过来，若手里已经有一个群 $G$，怎样认出它的半直积结构？
+
+\begin{definition}[内半直积]
+设 $N\trianglelefteq G$，$H\le G$。若每一个 $g\in G$ 恰有一种写法 $g=nh$，其中 $n\in N,\ h\in H$，就称这是一个内半直积分解，写作 $G=N\rtimes H$。
+\end{definition}
+
+\begin{proposition}
+前述唯一分解等价于 $G=NH$ 且 $N\cap H=\{1\}$。这时以 $\alpha_h(n)=hnh^{-1}$ 定义作用，外半直积 $N\rtimes_\alpha H$ 通过 $(n,h)\mapsto nh$ 同构于 $G$。
+\end{proposition}
+\begin{proof}
+\textbf{思路：}将两个分解中的同类项移到等号同一侧，便能用交集检查唯一性。再看两个分解相乘时，夹在中间的 $h_1$ 怎样越过 $n_2$。
+
+存在性就是 $G=NH$。若 $x$ 同时属于两群，$x\cdot1=1\cdot x$，只有 $x=1$ 才能唯一。反过来，若 $n_1h_1=n_2h_2$，则 $n_2^{-1}n_1=h_2h_1^{-1}$ 属于交集，交集平凡即得唯一性。
+
+由正规性，共轭 $n\mapsto hnh^{-1}$ 在 $N$ 内给出自同构，逆为用 $h^{-1}$ 共轭。连续共轭给出 $\alpha_{hk}=\alpha_h\alpha_k$。于是
+\[
+ n_1h_1n_2h_2=n_1\underbrace{(h_1n_2h_1^{-1})}_{\text{仍在 }N\text{ 中}}h_1h_2
+ =n_1\alpha_{h_1}(n_2)h_1h_2.
+\]
+唯一分解给双射，这行等式说明双射保乘法。
+\end{proof}
+
+因而选定原点与单位正交标架之后，
+\[
+\begin{aligned}
+ \operatorname{Aff}(E^3)&=\operatorname{Transl}(E^3)\rtimes
+       \operatorname{Stab}_{\operatorname{Aff}(E^3)}(O)
+        \cong\R^3\rtimes\operatorname{GL}(3,\R),\\
+ \operatorname{Isom}(E^3)&\cong \R^3\rtimes\operatorname{O}(3).
+\end{aligned}
+\]
+左边的分解从群中挑出两个子群，右边用矩阵作用在向量上来构造群。二者分工如同一个给定向量空间的直和分解与从几个空间出发构造的外直和。
+
+\section{只知道核与商，能否恢复原群}
+\begin{definition}[短正合列与扩张]
+一列群同态
+\[
+ \{1\}\longrightarrow N\xrightarrow{\iota}G
+ \xrightarrow{\pi}Q\longrightarrow\{1\}
+\]
+称为短正合列，如果在 $N,G,Q$ 三个位置，进来的像都恰好等于出去的核。逐处翻译，第一处说 $\ker\iota=\{1\}$，所以 $\iota$ 是单射。第二处说 $\iota(N)=\ker\pi$，给出 $G$ 的正规子群。第三处说 $\operatorname{Im}\pi=Q$，所以 $\pi$ 是满射。认同 $N$ 和 $\iota(N)$ 后，$G/N\cong Q$。由给定的 $N,Q$ 反求 $G$，就遇到群的扩张问题。
+\end{definition}
+
+\begin{supplement}[哪一步会得到半直积]
+如果有群同态 $\sigma:Q\to G$ 使 $\pi\sigma=\operatorname{id}_Q$，就说短正合列\textbf{分裂}。这时 $H=\sigma(Q)$ 是子群。由于 $\pi(\sigma(q))=q$，限制映射 $\pi|_H$ 与 $\sigma:Q\to H$ 互为逆，故 $H$ 恰好从每个陪集取出一个代表。对每个 $g$，取 $h=\sigma(\pi(g))$，则 $\pi(gh^{-1})=1$，所以 $g=nh$。再由 $\pi|_H$ 单射可知 $N\cap H=\{1\}$。反过来，若 $G=N\rtimes H$，则 $\pi(nh)=\pi(h)$ 保证 $\pi|_H$ 是满射，而 $\ker(\pi|_H)=N\cap H=\{1\}$ 保证它是单射。取这个同构的逆即得 $\sigma$。单从每个陪集任选一个代表容易，要使所选代表在乘法下也合得来却未必办得到。
+\end{supplement}
+
+\begin{example}[四次转动与一次翻面]
+记 $C_m$ 为 $m$ 阶循环群。试将下列短正合列中缺的一项填满
+\[
+ \{1\}\longrightarrow C_4\longrightarrow\;?\;
+ \longrightarrow C_2\longrightarrow\{1\}.
+\]
+\end{example}
+能否把 $C_2$ 的非单位元提升成一个二阶元素？以下用 $s$ 表示这个非单位元在 $G$ 中的一个原像。要为 $C_2$ 的元素在 $G$ 中选出一组保持乘法的代表，只须把单位元送到 $1$，非单位元送到 $s$，并保证 $s^2=1$。这是乘法表里唯一需要检查的一格。因此，扩张分裂当且仅当核外有二阶元素。$C_4=\langle r\rangle$ 的自同构只能把 $r$ 送到另一个生成元，即 $r$ 或 $r^{-1}$。因此有以下两种半直积。
+\begin{itemize}
+\item 若二阶代表 $s$ 与 $r$ 交换，作用平凡，得到 $C_4\times C_2$。
+\item 若 $srs^{-1}=r^{-1}$，得到正方形的八阶二面体群 $D_4$。只要取 $r$ 为四分之一周旋转，$s$ 为任一对称轴反射，就能看见转向的颠倒。
+\end{itemize}
+还有一种立即能看到的写法。取加法群 $C_8=\Z/8\Z$，按奇偶投到 $C_2$，核是四个偶数类。奇数类的阶都是八，没有一个能作二阶代表。这一列不分裂。看图中的两行，令每个点左乘核外的 $s$，便从一行走到另一行。有没有一根箭头可以立刻沿原路返回？
+\begin{supplement}[隔行走两步]
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\small]
+\foreach \x/\k in {0/0,6.5/1}{
+\begin{scope}[shift={(\x,0)}]
+\foreach \i in {0,...,3}{
+\node[fill=CourseRecall!9,circle,inner sep=3pt] (a\i) at (1.36*\i,1.3) {\ifnum\k=0 $(\i,0)$\else $\the\numexpr 2*\i\relax$\fi};
+\node[fill=CourseDefinition!10,circle,inner sep=3pt] (b\i) at (1.36*\i,0) {\ifnum\k=0 $(\i,1)$\else $\the\numexpr 2*\i+1\relax$\fi};
+\draw[CourseResult,thick,->] (a\i) to[bend right=12] (b\i);
+}
+\ifnum\k=0
+\foreach \i in {0,...,3}{\draw[CourseDefinition,thick,->] (b\i) to[bend right=12] (a\i);}
+\node at (2.04,-.84) {$C_4\times C_2$，加 $(0,1)$};
+\else
+\foreach \i/\j in {0/1,1/2,2/3}{\draw[CourseDefinition,thick,->] (b\i) -- (a\j);}
+\draw[CourseDefinition,thick,->] (b3.east)--(4.68,0)--(4.68,2)--(0,2)--(a0.north);
+\node at (2.04,-.84) {$C_8$，加 $1$};
+\fi
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+两边都用加法，上行是核，下行是另一个陪集。在左图，代表 $(0,1)$ 连加两次使每个点复位，故可用它生成补子群，即与核合起来给出唯一分解的那个子群。在右图，从零出发加两次 $1$ 只走到 $2$。换成任一奇数 $s$，$2s$ 模八仍不为零。只看商群却看不出差别，两图都在两个陪集之间往返。
+\end{supplement}
+
+前三个群中，$C_8$ 有八阶元素，另两个没有。另两个又恰有一个交换，所以确实两两不同。
+
+\begin{classroomqa}[三个例子已是全部吗？]
+还缺一个。四元数群 $Q_8=\{\pm1,\pm i,\pm j,\pm k\}$ 中，$\langle i\rangle$ 是四阶循环群，指数为二。它之外的 $\pm j,\pm k$ 的平方都等于 $-1$，也找不出二阶代表。这是另一个不分裂的例子。它与 $D_4$ 都不交换，却仅有一个二阶元素。$D_4$ 则有四个反射和一个半周旋转共五个二阶元素。
+\end{classroomqa}
+
+\begin{supplement}[不调用八阶群分类来证明没有第五种]
+\textbf{思路：}让 $s$ 表示核外的任一元素，暂不要求它是二阶的。除共轭作用外，还须记录 $s^2$ 在核里的位置。
+
+商群有两个元素，所以核 $\langle r\rangle$ 与陪集 $\langle r\rangle s$ 恰好分完 $G$。每个元素唯一写成 $r^a$ 或 $r^as$，其中 $0\le a<4$。用 $s$ 共轭给出核的自同构，而 $\pi(s)^2=1$ 又说明 $s^2$ 在核里，故
+\[
+ srs^{-1}=r^\varepsilon,\qquad s^2=r^b,
+ \qquad\varepsilon\in\{1,-1\},\quad b\in\{0,1,2,3\}.
+\]
+把 $s$ 移过 $r$ 并用 $s^2$ 归并，两式已经决定任意两个元素的乘积。例如两个核外元素相乘，$(r^as)(r^ds)=r^{a+\varepsilon d+b}$。但换一个核外代表 $s'=r^cs$，就有
+\[
+ (s')^2=r^{b+(1+\varepsilon)c}.
+\]
+若 $\varepsilon=1$，$b$ 偶时能选 $c$ 使指数为零模四，得到直积。$b$ 奇时 $s^2$ 是核的生成元，故 $s$ 有八阶，得到 $C_8$。
+
+若 $\varepsilon=-1$，$s$ 总与自己的平方交换，故 $r^b=sr^bs^{-1}=r^{-b}$，只能有 $b=0,2$。前者得到 $D_4$，后者得到 $Q_8$。确切地说，取复矩阵
+\[
+ R=\begin{pmatrix}\mathrm i&0\\0&-\mathrm i\end{pmatrix},\qquad
+ S=\begin{pmatrix}0&1\\-1&0\end{pmatrix},
+ \qquad \mathrm i^2=-1 .
+\]
+相乘即得 $R^2=S^2=-I$，$SRS^{-1}=R^{-1}$。八个矩阵 $\pm I,\pm R,\pm S,\pm RS$ 互异，按刚才的规则乘仍在其中。令 $i,j,k$ 分别对应 $R,S,RS$，便得到 $Q_8$ 的乘法。所以最后这一种也确实存在。
+\end{supplement}
+
+
+\section{换一个群，几何问题怎样改变}
+上面的四个群说明，同样的核和商能容纳不同的乘法。回到几何，连点集都可以一个不换，只改允许施行的变换，图形可供区别的性质就会变化。
+
+\subsection{为什么要比较几何}
+拿一张纸画三角形，先研究边角关系，再用坐标方程讨论曲线的交点与切线。这两种工作都容易认作几何。换成球面，三边改取大圆弧，自北极出发、经度相差九十度的两条经线弧和一段赤道可以围出三个直角。以后学到双曲几何时还会见到，三角形的内角和小于两个直角。这些彼此有别的结果怎样放到一个问题里来考察？
+
+用微积分研究曲线，可以问一条曲线在某点往哪里弯，拿到方程还可求两条曲线怎样相交。力学、天文和航海都带来这样的计算。古典几何的作图和证明并未因此消失。又有一类问题从透视图来，图上两条原来平行的直线可以相交。代数几何还研究多项式的零点集。如此多的方法和对象一起出现，才有把不同几何摆在一起比较的需要。
+
+把自己放在十九世纪的处境里，问题会更尖锐。平面上一个三角形的内角和若能小于两个直角，究竟是哪条前提变了？怎样判断这样一门新几何的推理同样可靠？先把它放在一个已经了解的空间里作出模型，就可以把新命题转成能够检查的老问题。
+
+1872 年克莱因的埃尔朗根纲领给出一种比较方法。把一个空间 $X$ 和作用在其上的变换群 $G$ 一起给定，考察图形在 $G$ 的变换下保持的性质。用群谈几何，与用坐标、微积分研究曲线曲面可以并行。坐标计算仍然做，计算的目的变成了辨认允许的变换和它们留下的量。
+
+这也说明为什么同一张纸适合两种不同的问题。若两椭圆只差一个方向上的伸缩，仿射变换就能互相送到。更一般地，把椭圆的中心平移到原点，再沿两条轴分别按相应半轴长的倒数伸缩，就得到单位圆。于是非退化实椭圆在仿射群下只有一个轨道。保距变换却不能任意更改长轴的长度。群越小，要求一个量在其中所有变换下保持，就越容易。对同一空间上 $H\le G$，任一 $G$ 不变量都是 $H$ 不变量，反过来一般不成立。从求轨道的角度看，原来同一类的图形现在可能分成几类。
+
+\subsection{把变换限制到子空间}
+给定 $Y\subset X$，先取使 $g(Y)=Y$ 的所有 $g\in G$，再把它们限制到 $Y$ 上，得到 $Y$ 上的一个变换群。只要求保持整个 $Y$。如果要求每一点不动，留在 $Y$ 上的动作就全是恒等了。
+
+以 $E^3$ 中的单位球面 $S^2$ 为例。一个保距变换若保持这张球面，就固定球心，因而以球心为原点时由正交矩阵给出。反过来，任何三阶正交矩阵都保持单位球面。过球心的平面被送到同类平面，因而大圆变为大圆。这样便能从空间保距群中找出研究球面的变换。
+
+若只在球面上量距离，会不会得到更多变换？把单位球面上的点看成单位向量，沿大圆从 $u$ 到 $v$ 的最短弧长就是圆心角 $\theta\in[0,\pi]$，故 $u\cdot v=\cos\theta$。保持这种距离就保持内积，反过来也成立。任取一组单位正交基 $e_1,e_2,e_3$，它们的像仍是一组单位正交基。每个点 $u$ 与这三点的内积正是它的三个坐标，所以它的像在新基下也有这三个坐标。可见球面的每个保距变换都来自唯一的正交变换。
+\begin{supplement}[为何球心也会被固定]
+半径为一的球面若有两个不同球心，每个球面点到两个球心等距，就都在它们的中垂面内，这与球面含有四个不共面点矛盾。保距变换把球面送到以球心的像为心的同半径球面，故保持球面必固定球心。
+\end{supplement}
+
+\subsection{从射影几何向两边看}
+把更多的几何放在一个较大的变换群中，再用稳定子取回各自的几何，这是纲领中尤其适合用射影几何试验的想法。譬如在射影平面中指定一条线后，只许保持这条线的变换作用，删去这条线，便能看回仿射平面。日后还可在扩充复平面上，利用保持特定区域的分式线性变换研究双曲平面。
+
+\begin{courseboard}[看清每一对里的空间与变换]
+\[
+\begin{array}{ll}
+ (E^3,\operatorname{Isom}(E^3)) & (\mathbb{RP}^2,\operatorname{PGL}(3,\R))\\
+ (S^2,\operatorname{Isom}(S^2)) & (\mathbb H^2,\operatorname{Isom}(\mathbb H^2))\\
+ (E^3,\operatorname{Aff}(E^3)) & (\widehat{\C},\operatorname{Möb}(\widehat{\C}))
+\end{array}
+\]
+左列已有坐标或直观模型。右列依次要弄清射影平面、双曲平面、扩充复平面上的变换。遇到拓扑空间 $X$，还可以考察它的自同胚群 $\operatorname{Homeo}(X)$。
+\end{courseboard}
+
+\Needspace{8\baselineskip}
+伽罗瓦理论研究域扩张以及代数方程的根。将它和这些几何的联系并提，着眼于两边都可以通过变换及其不变量组织问题。把许多几何纳入射影几何来比较，带有当时探索统一方法的背景。后来研究微分流形、纤维丛和拓扑问题时，还要研究各点附近的性质和由局部组成整体的方式。不能由一个熟悉的模型便断定一切几何都由同一个群给出。另一面，在瑟斯顿的三维流形几何化纲领中，又会遇到八种模型几何。把空间和变换群配在一起的眼光，在这里仍然有用。庞加莱猜想、佩雷尔曼与里奇流是沿这条线索可以继续了解的课题。
+
+\Needspace{10\baselineskip}
+\section{两三角形里藏着哪一条线}
+梅涅劳斯定理和塞瓦定理都借分比给出判据。抛开长短和角度，连分比和平行也不用，一道几何题还可以问什么？
+
+\begin{theorem}[Desargues 定理（德扎格定理）的平面形式]
+在同一平面内给定两个非退化三角形 $ABC$ 和 $A'B'C'$。每对对应顶点都不重合，连线 $AA',BB',CC'$ 交于同一点 $K$。设三条连线互异，$K$ 不在两三角形的边线上，各对对应边均有唯一的交点
+\[
+ X=AB\cap A'B',\quad Y=BC\cap B'C',\quad Z=CA\cap C'A'.
+\]
+那么 $X,Y,Z$ 共线。这里的边都指延长后的整条直线。
+\end{theorem}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.06, every node/.style={font=\small}]
+ \coordinate(K)at(0,5.5);
+ \coordinate(A)at(-1.8,3.2); \coordinate(B)at(0,.65); \coordinate(C)at(1.65,1.42);
+ \coordinate(D)at({-1.8*2.3/5.5},{3.2*7.8/5.5});
+ \coordinate(E)at(0,{.65*7.8/2.95}); \coordinate(F)at({1.65*2.3/3.72},{1.42*7.8/3.72});
+ \coordinate(X)at({1.8*.65/2.55},0); \coordinate(Y)at({-1.65*.65/.77},0);
+ \coordinate(Z)at({1.65+3.45*1.42/1.78},0);
+ \draw[black!45](K)--(A) (K)--(B) (K)--(C);
+ \draw[CourseDefinition!65](A)--(X) (C)--(Y) (A)--(Z);
+ \draw[CourseResult!65](D)--(X) (F)--(Y) (D)--(Z);
+ \draw[CourseDefinition,very thick](A)--(B)--(C)--cycle;
+ \draw[CourseResult,very thick](D)--(E)--(F)--cycle;
+ \draw[CourseRecall,thick](-2.2,0)--(4.9,0);
+ \foreach \n/\l/\p in {A/A/left,B/B/left,C/C/right,D/A'/left,E/B'/below right,F/C'/above right,K/K/above,X/X/below,Y/Y/below,Z/Z/below}
+  \fill (\n)circle(1.25pt)node[\p]{$\l$};
+\end{tikzpicture}
+\end{center}
+
+自己画图时，若两条对应边几乎平行，交点很可能远在纸外。可先从 $K$ 引三条线，在上面错开安排两组三个点，让一部分对应边在图内相交，再延长另一些边。交点跑得太远就沿原来的射线移动一个顶点，保住共点的条件。
+
+先遮住三条连线的上段，把两三角形想成分别画在两张相交的纸板上。再放回 $K$，想象三条视线从 $K$ 射出，依次穿过两张纸板。每一对对应边都在同一张过 $K$ 的平面内，它们的交点既在第一张纸板上，又在第二张纸板上。三个交点就只能在两张纸板的交线上。把纸板的交线看成折痕，$K$ 看成点光源，一面上的三角形在另一面上投出影子。沿同一条视线，即使影子的一部分被原图遮住，也仍能用延长线找回它。
+
+\begin{classroomqa}[加画两张纸板就证明了吗？]
+原题中两个三角形明明在同一张纸上，此时两个所在平面重合，哪有唯一的一条交线？把图看出立体感，是想到了另一道容易的题。下一回将把同一张纸上的两个三角形一起投到另一平面上，让两对对应边分别变成平行线。再从第三对像边平行，推回原图中三个交点共线。
+\end{classroomqa}
+
+\begin{furtherreading}
+刘毅《群的初步知识》（2018 年修订）第 1–2 页用仿射变换引出诱导同态，第 3–4 页由商群、短正合列转到扩张问题。第四页的两个半直积可与本回不分裂的两个群对照，观察商群的生成元能否提升成同阶元素。
+\end{furtherreading}
+\Needspace{22\baselineskip}
+\fi
+\begin{chapterreview}
+\ReviewSection{从共轭认出半直积}
+$(b,A)$ 表示 $X\mapsto AX+b$，则 $(b,A)(c,B)=(b+Ac,AB)$，逆为 $(-A^{-1}b,A^{-1})$。移过线性部分的平移要换向量。$\operatorname{Aff}(E^3)\cong\R^3\rtimes\operatorname{GL}(3,\R)$，单位正交坐标下把线性部分换成 $\operatorname{O}(3)$ 得保距群。
+
+外半直积用群同态 $\alpha:Q\to\operatorname{Aut}(N)$ 规定 $(n,q)(m,p)=(n\alpha_q(m),qp)$。作用平凡时是直积。内半直积要求 $N\trianglelefteq G$、$H\le G$、$G=NH$、$N\cap H=\{1\}$，给出唯一分解 $nh$，作用为共轭 $\alpha_h(n)=hnh^{-1}$。
+\ifreviewonly
+\begin{center}
+\GeoTurnTranslate
+\end{center}
+令 $h$ 为逆时针直角旋转，矩阵为 $A$。先平移 $c$ 再旋转，原点落到 $h_*c=Ac$。再平移 $b$ 就得到实线终点，虚线箭头 $b+c$ 是忘掉共轭后的错误终点。
+\fi
+
+\ReviewSection{核与商不足以定出原群}
+短正合列 $1\to N\to G\xrightarrow{\pi}Q\to1$ 要求在 $N,G,Q$ 各处，进来的像等于出去的核。把 $N$ 看成 $\ker\pi$。若能从每个陪集各选一个代表组成子群 $H$，就有 $G=N\rtimes H$。这时称正合列分裂，等价地，有群同态 $\sigma:Q\to G$ 使 $\pi\sigma=\operatorname{id}_Q$。核为 $C_4$、商为 $C_2$ 时，核外元素 $s$ 对生成元 $r$ 共轭只能得 $r^{\pm1}$。可选 $s^2=1$ 时分别得 $C_4\times C_2,D_4$。换代表 $s'=r^cs$ 时 $(s')^2=r^{(1\pm1)c}s^2$，正号时指数增加 $2c$，负号时指数不变。若选不到二阶代表，取正号时 $s^2$ 必是 $r$ 的奇次幂，故 $s$ 有八阶，得到 $C_8$。取负号时 $s$ 对核作取逆又固定 $s^2$，只剩 $s^2=r^2$，得到 $Q_8$。
+
+\ReviewSection{比较群，也比较图形}
+群扩大，不变量只会减少或不变。限制到子空间先取保持它的稳定子。例如保持单位球面的空间保距变换固定球心。反过来，球面距离决定两点的内积，所以球面保距变换由一组单位正交基的像唯一确定，对应于正交群。
+
+Desargues 定理考虑同一平面内两个非退化三角形，各对对应顶点不重合。若三条对应顶点连线互异且共点于 $K$，$K$ 不在任一边线上，各对对应边都有唯一交点，则这三个交点共线。两三角形分居不同平面时交线给出解释。平面情形的证明留到下一回，关键是把两对相交边投成两对平行边。
+\end{chapterreview}

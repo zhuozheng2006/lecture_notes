@@ -1,0 +1,330 @@
+\chapter{循平移细辨向量加法\quad 借交点巧分空间向量}\label{ch:g2proof}
+\newcommand{\GeoPlaneDecomposition}{%
+\begin{tikzpicture}[>=Stealth,scale=1.08]
+ \filldraw[fill=CourseRecall!6,draw=CourseRecall!70](-.65,-.5)--(5.8,-.5)--(7.5,1.75)--(1.05,1.75)--cycle;
+ \node[CourseRecall] at (6.24,1.18){$\Pi$};
+ \coordinate (O) at (.6,0);\coordinate (A) at (3.6,0);
+ \coordinate (B) at (1.52,1.23);\coordinate (P) at (4.52,1.23);
+ \coordinate (C) at (.25,2.35);\coordinate (D) at (4.17,3.58);
+ \draw[CourseRecall,dashed] (B)--(P)--(A);
+ \draw[->,thick] (O)--node[below]{$x\vec a$}(A);
+ \draw[->,thick] (O)--node[left,pos=.74]{$y\vec b$}(B);
+ \draw[->,thick,CourseRecall] (O)--(P);
+ \draw[->,thick,CourseDefinition] (O)--node[left,pos=.89]{$\vec c$}(C);
+ \draw[CourseDefinition,densely dashed] ($(P)!-.45!(D)$)--(P) (D)--($(P)!1.19!(D)$)node[right]{$\ell$};
+ \draw[->,thick,CourseDefinition] (P)--node[right]{$z\vec c$}(D);
+ \draw[->,thick,CourseResult] (O)--node[above,sloped,pos=.61]{$\vec d$}(D);
+ \node[below left] at (O){$O$};\node[right] at (P){$P$};\node[above left] at (D){$D$};
+\end{tikzpicture}%
+}
+\ifreviewonly\else
+
+过空间一点作直线，让它平行于一个指定的向量，图上这条线穿过了一个平面。很容易伸手指出交点，可是凭什么断定交点一定存在，且只有一个？倘若把直线的方向改一改，它可能再也碰不到平面，也可能整条落在平面上。用平行线分解向量时，必须找出排除这两种情形的那个条件。
+
+再往前问一步，画图时把一支箭头搬到另一支的末端，有没有改变原来的向量？第一回 \S\ref{sec:g1vectors}--\S\ref{sec:g1basis} 已用过平移和向量分解。本回沿两条线索回看这套方法。一条线索追到平移的定义，查清哪些等式需要证明。另一条从直线与平面相交的问题出发，看空间的三维性究竟用在哪里。
+
+\section{平移等价与零向量}\label{sec:g2translation}
+
+在上回的平行四边形图中，整支箭头要平移，两个端点不能各移各的。怎样从四个点的坐标看出只用了一次平移？在 $E^3$ 的典范模型里，给定实数三元组 $h=(h_1,h_2,h_3)$，令
+\[
+ T_h(x_1,x_2,x_3)=(x_1+h_1,x_2+h_2,x_3+h_3).
+\]
+每一点的第 $i$ 个坐标都加同一个 $h_i$。所以两点坐标之差不变，由差的平方和算出的欧氏距离也不变。
+
+恒等平移、逆平移 $T_{-h}$ 和两次平移的复合 $T_kT_h=T_{h+k}$ 给出了平移等价关系的三条性质。将上回的自由向量全体 $V$ 更明确地记成 $V(E^3)$。下面的判据可以免去作图。
+
+\begin{proposition}[平移留下的三个数]
+设 $A,B$ 的坐标分别为 $(x_1,x_2,x_3)$ 和 $(y_1,y_2,y_3)$。自由向量 $\overrightarrow{AB}$ 由三元组
+\[
+   (y_1-x_1,\ y_2-x_2,\ y_3-x_3)
+\]
+完全刻画。特别地，$\overrightarrow{AB}=\vec 0$ 当且仅当 $A=B$。
+\end{proposition}
+
+\begin{proof}
+\textbf{思路：}先固定第一支箭头要搬到哪里。它的起点一旦指定，平移量也就固定了。能否同时把终点送到指定位置，恰由三项坐标差决定。
+
+设第二支箭头的两端为 $A',B'$，第 $i$ 项坐标分别为 $x'_i,y'_i$。若存在所需的平移，则
+$y_i'-x_i'=(y_i+h_i)-(x_i+h_i)=y_i-x_i$。
+反过来，若每一项坐标差相等，取 $h_i=x_i'-x_i$。它已经把 $A$ 送到 $A'$，并且
+\[
+ y_i+h_i=(y_i-x_i)+x_i'=y_i',
+\]
+所以也把 $B$ 送到了 $B'$。任意给定三个实数，取起点为坐标原点、终点为这三个实数所定的点，便能实现这一组差。
+
+零向量是所有重合点对 $(P,P)$ 的共同等价类。若 $A=B$，直接得到 $\overrightarrow{AB}=\vec0$。若 $A\ne B$，至少一项 $x_i\ne y_i$，无论同时加什么 $h_i$，这一项仍不相等。因而它不可能平移成一个重合点对。
+\end{proof}
+
+\begin{classroomqa}[判定零向量能否只看两端的距离？]
+可以。若要判定两个非零向量相等，单看长度就不够了，例如一支箭头与其反向量等长却不同向。平移保持距离，所以同一个向量的任意代表都有相同的长度。零向量的长度为零。若 $A\ne B$，由距离的正定性，$d(A,B)>0$，这支箭头便不能代表零向量。这里已经有了距离，尚无需引入两个向量的内积。若将来只给出一个抽象的向量空间，未指定长度，这条捷径就无从谈起。
+\end{classroomqa}
+
+\begin{furtherreading}
+刘毅《欧氏几何的度量模型》（2018 年 9 月 18 日修订）第 2 页把平移写成各个分量分别加上常数，末段追问典范模型的原点能否自然搬到任一欧氏几何空间。想一想，若先作一次非零平移再作等距同构，距离仍然完全一样，原点的像却到哪里去了？
+\end{furtherreading}
+
+\section{八条运算律为何值得逐条验证}\label{sec:g2axioms}
+
+第一回 \S\ref{sec:g1ceva} 用三个内分点的简单比判定三线共点。若另作辅助线，往往得先挑出三角形的一条边。用向量却能让三个顶点轮流充当起点，写出形式相同的三个关系。要看清这种对称的写法有什么根据，就得先弄清加法的次序怎样改变。
+
+沿三角形法则从 $O$ 走到 $A$，再从 $A$ 走到 $B$，分别记这两支向量为 $\vec a,\vec b$，分量为 $a_i,b_i$。第 $i$ 个坐标先增加 $a_i$ 再增加 $b_i$，故和向量 $\overrightarrow{OB}$ 的第 $i$ 项改变量恰为 $a_i+b_i$。上一节已经说明，这三项差一旦确定，选择哪个 $O$ 都得到同一向量。这样也包含了两个向量共线、平行四边形压成线段的情形。
+
+\begin{supplement}[把两幅三角形补成平移图]
+把同一条折线路径画在两个地方，所得的和向量一定相同吗？设两次作图为 $OAB$ 和 $O'A'B'$，前后两步分别相等。由
+$\overrightarrow{OA}=\overrightarrow{O'A'}$ 知，把 $O$ 送到 $O'$ 的平移也把 $A$ 送到 $A'$。由
+$\overrightarrow{AB}=\overrightarrow{A'B'}$ 知，把 $A$ 送到 $A'$ 的平移也把 $B$ 送到 $B'$。这两次平移有同一个点 $A$ 的相同像 $A'$，平移量只能都是 $\overrightarrow{AA'}$。因而 $\overrightarrow{OB}=\overrightarrow{O'B'}$。这个证明把两步粘合在中间点 $A$，连折线折回去、三点共线的情形也不用另画一幅图。
+\end{supplement}
+
+同样，$\lambda\vec a$ 的第 $i$ 项是 $\lambda a_i$。这一规定与沿原方向伸缩相合，因为所得长度是
+$\sqrt{\sum_i(\lambda a_i)^2}=|\lambda|\sqrt{\sum_i a_i^2}$。
+负数把方向倒转，零把终点送回起点。这里的乘法输入一个实数和一个向量，输出一个向量。以后，两个向量的内积还会给出一个实数，用来研究长度和角度。到了有定向的三维欧氏空间，两个向量又能作外积得到一个向量。这些新运算带进了额外的几何信息，不能仅从加法和数乘读出。
+
+\needspace{17\baselineskip}
+\begin{courseboard}[从具体运算中抽出的八条规律]
+对任意 $\vec a,\vec b,\vec c\in V(E^3)$ 及 $\lambda,\mu\in\R$，加法满足
+\begin{align*}
+ \text{（1）}\quad &\vec a+\vec b=\vec b+\vec a,\\
+ \text{（2）}\quad &(\vec a+\vec b)+\vec c=\vec a+(\vec b+\vec c),\\
+ \text{（3）}\quad &\vec a+\vec 0=\vec 0+\vec a=\vec a,\\
+ \text{（4）}\quad &\vec a+(-\vec a)=\vec 0.
+\end{align*}
+其中（3）要求有一个共同的零元，（4）要求每个向量都有加法逆元。数乘还满足
+\begin{align*}
+ \text{（5）}\quad &(\lambda\mu)\vec a=\lambda(\mu\vec a),\\
+ \text{（6）}\quad &1\vec a=\vec a,\\
+ \text{（7）}\quad &\lambda(\vec a+\vec b)=\lambda\vec a+\lambda\vec b,\\
+ \text{（8）}\quad &(\lambda+\mu)\vec a=\lambda\vec a+\mu\vec a.
+\end{align*}
+\end{courseboard}
+
+两条分配律切开的是不同的和。（7）把一条有转折的路径整体伸缩，等于把每一段按同一倍数伸缩再接起来。（8）沿同一个向量连续走两段，倍数可以异号，于是也容许折返。区别在几何图上很清楚，写进公式后反而容易忽略。
+
+\subsection{同一个终点，两种加括号的次序}
+
+加法交换律可从平行四边形的两条折线路径读出。结合律多了第三支箭头。将三支箭头依次接成 $O,A,B,C$，先看 $O$ 到 $B$，再看 $A$ 到 $C$，两次省去的中间点不同。
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=1.08]
+ \coordinate (O) at (0,0);\coordinate (A) at (3.3,0);
+ \coordinate (B) at (4.7,2.1);\coordinate (C) at (7.1,2.55);
+ \draw[thick,->] (O)--node[below]{$\vec a$}(A);
+ \draw[thick,->] (A)--node[left,pos=.34]{$\vec b$}(B);
+ \draw[thick,->] (B)--node[above]{$\vec c$}(C);
+ \draw[->,dashed,CourseDefinition,thick] (O)--node[above,sloped,pos=.56]{$\vec a+\vec b$}(B);
+ \draw[->,dashed,CourseRecall,thick] (A)--node[below,sloped,pos=.42]{$\vec b+\vec c$}(C);
+ \draw[->,CourseResult,thick] (O)--(C);
+ \node[left] at (O){$O$};\node[below] at (A){$A$};
+ \node[above left] at (B){$B$};\node[right] at (C){$C$};
+\end{tikzpicture}
+\end{center}
+
+把左边虚线接上 $\vec c$，或把 $\vec a$ 接上右边虚线，都得到从 $O$ 到 $C$ 的总位移。图是空间折线的示意，论证只用首尾相接，不要求四点共面。若要把每一步落实到实数上，只需在每一项比较
+\[
+ (a_i+b_i)+c_i=a_i+(b_i+c_i).
+\]
+这一步用的是实数加法结合律。由三项差相同才得出向量相等。若直接把向量加法结合律当作理由，就把所要证明的事情当作前提了。
+
+另一种作图从共同起点画三支箭头。先补出前两支的平行四边形，再沿第三支平移整个平行四边形。上下两面相对的顶点由相等的箭头相连，侧面也是平行四边形。先在底面走两步再上升，或先沿侧面合并两步，都走到同一个对顶点。若平行六面体压扁，还可以回到上面的逐项等式。
+
+\begin{exercise}
+从坐标差出发验证其余七条，尤其区分（5）里的两次乘法和（7）、（8）里的两种加法。
+\end{exercise}
+
+\begin{supplement}[余下的分量核算]
+固定 $i$。（1）比较 $a_i+b_i$ 与 $b_i+a_i$。（3）取三个分量全为零的向量，（4）把代表的首尾对调，使每个分量都变成 $-a_i$。（5）比较 $(\lambda\mu)a_i$ 与 $\lambda(\mu a_i)$，（6）使用 $1a_i=a_i$。最后两式化成
+\[
+ \lambda(a_i+b_i)=\lambda a_i+\lambda b_i,\qquad
+ (\lambda+\mu)a_i=\lambda a_i+\mu a_i.
+\]
+等式在每一项都由实数的运算律成立。特别要留意，$(\lambda+\mu)\vec a=(\mu+\lambda)\vec a$ 只把同一个实数换了一种写法，单凭实数加法交换律就够了。它并没有把数乘分到两项上，不能替代（8）。
+\end{supplement}
+
+\begin{furtherreading}
+尤承业《解析几何》（北京大学出版社，2004 年第 1 版）第一章 §1.2，印刷页 5–6，从长度和方向检验数乘的规律。读图 1.5 前可先想想，若两向量恰好平行，原来的图还能否给出证明？书中把这一种情形化为同一方向上实数倍的计算。
+\end{furtherreading}
+
+\section{公理、模型与学习几何的方法}\label{sec:g2model}
+
+读到一张列着八条等式的表，逐字都看懂了，还可以问一句，为什么偏偏把它们放在一起？若把箭头换成同样大小的实矩阵，或换成定义在同一集合上的实值函数，原先那些关于起点和终点的话就用不上了。可是对应位置相加，或在每一点相加，这八条仍然成立。
+
+\needspace{5\baselineskip}
+\begin{definition}[实向量空间]
+给定非空集合 $V$，给定加法 $V\times V\to V$ 和数乘 $\R\times V\to V$。如果它们满足上一节的八条规律，就称 $V$ 连同这两种运算为实向量空间，也称实线性空间。
+\end{definition}
+
+在抽象定义中，八条规律是公理。现在若从定义推出一个结论，凡是满足这八条的模型就都能用它。若想把结论用到由点对构成的箭头上，先得完成上一节的验证。公理好比替不同方言传话的翻译。每个模型各有说法，验证公理才使这些说法彼此接通。
+
+\begin{supplement}[为什么零元只能有一个]
+设 $\vec 0$ 和 $\vec 0'$ 都有零元的性质。把它们相加，先用第一个零元的性质得到 $\vec 0+\vec 0'=\vec 0'$，再用第二个得到 $\vec 0+\vec 0'=\vec 0$，所以两者相等。这个证明从头到尾只查了运算律，因而对函数和矩阵也一样有效。
+
+在抽象空间中，$0\vec v=\vec0$ 也须从公理推出。把 $(0+0)\vec v$ 展开，得到 $0\vec v=0\vec v+0\vec v$，两边加上 $0\vec v$ 的加法逆元即可。同样，展开 $\lambda(\vec0+\vec0)$ 可得 $\lambda\vec0=\vec0$。于是 $\vec v+(-1)\vec v=(1-1)\vec v=\vec0$，所以取相反向量就是乘以 $-1$。除以非零实数 $\lambda$ 则是乘以 $1/\lambda$，由（5）、（6）知它恰好撤销了乘以 $\lambda$ 这一步。
+\end{supplement}
+
+从少数假设出发推出许多命题，欧几里得《几何原本》便是一个古老的范例。读这类论证时，要辨明哪些话规定了词义，哪些话承担了推理的责任。说点“没有部分”，尚不能据此求出直线与平面的交点。若只凭图像补入一个假设，也就不清楚推理究竟在哪些空间有效。另一方面，假设之间还不能互相矛盾。若在通常实数运算中又容许 $0=1$，任给 $x$ 都有 $x=x\cdot1=x\cdot0=0$，本想区分的数全混在了一起。用实数三元组建立模型，自然就把核查的依据追到了实数的性质。
+
+\subsection{把新名词还原成可以检查的问题}
+
+几何与拓扑常常研究同一批对象，却允许不同的变换。欧氏几何问距离是否保持，射影几何关心点线的关联，点集拓扑先问邻近关系和连续性。沿着“允许怎样变，什么量不变”的问题往下走，群作用的语言会反复出现。新概念头一次露面时，往往只会套用定义，能说清用途要等它在几个不同的问题里再出现。若初见群的定义觉得生疏，可以先拿平移试一遍，找出复合、恒等变换、逆变换，随后遇到新变换再做同样的检查。再往后，曲线曲面与基本群、覆盖空间，微分流形与微分拓扑，同调论与示性类，都是把几何与拓扑两方面的问题放在一起看的机会。
+
+自学时可先分辨两类值得多花时间的地方。一类是后面的论证马上要用的，例如向量的相等与分解。另一类是入门时最难看出定义意图的，例如怎样用不同的变换区分几何。已经看出动机的计算，则可以自己顺着教材推一遍。读尤承业《解析几何》时，把节后的习题依次看过，至少要能指出每道题能从哪个条件入手。读王长平《几何学讲义》的双曲几何部分，若有文字叙述而缺图，先按文字画出点、线及其关联，检查图里有没有悄悄多出条件。可以查另一份参考书，也可以试着用搜索引擎或人工智能工具找另一种说法，最后仍要对照定义逐步核实。
+
+\section{线性相关怎样描述维数}\label{sec:g2dimension}
+
+说周围的空间有上、下、左、右、前、后六个方向，为什么又说它只有三维？因为反向走可以用负倍数表示。即便在平面上沿正六边形的六个顶点各画一支从中心出发的箭头，也未必需要六个数来记录位置。前两个相邻方向一旦选定，其余四支都能沿这两个方向分解。要数的是有多少个方向彼此不能替代。
+
+\begin{supplement}[六支箭头只用两个数]
+\begin{center}
+\begin{tikzpicture}[thick,>=Stealth,scale=.9]
+ \draw[thin,densely dashed] (0:2.0) \foreach \a in {60,120,...,360} {--(\a:2.0)};
+ \foreach \a/\p/\lab in {0/right/\vec u,60/above right/\vec v,120/above left/\vec v-\vec u,180/left/-\vec u,240/below left/-\vec v,300/below right/\vec u-\vec v}{
+  \draw[->,CourseDefinition] (0,0)--(\a:2.0) node[\p]{$\lab$};
+ }
+ \draw[->,CourseResult,very thick] (0:2.0)--(60:2.0);
+ \node at (210:.72){$O$};
+\end{tikzpicture}
+\end{center}
+取指向相邻两顶点的 $\vec u,\vec v$。从 $\vec u$ 的终点指向 $\vec v$ 的终点的有向边表示 $\vec v-\vec u$。它与第三支半径平行、同向、等长，因为正六边形由六个等边三角形拼成。其余三支分别取反向即可。若只准许一步沿某条射线走，确有六种选择。准许用任意实数倍并把几步相加以后，六支里就只须留两支了。
+\end{supplement}
+
+第一回 \S\ref{sec:g1basis} 用线性关系来识别共线与共面。在任意实向量空间里也可以这样检验。给定 $\vec v_1,\ldots,\vec v_n$，以实数 $a_1,\ldots,a_n$ 为系数，考察它们的\textbf{线性组合}
+\[
+   a_1\vec v_1+\cdots+a_n\vec v_n .
+\]
+看这组向量是否相关，就要问能否取到一组\emph{不全为零}的系数，使上式为零向量。
+
+为什么专看能否凑出零？一旦有非平凡的关系，选 $a_j\ne0$，把第 $j$ 项移到一边再除以 $a_j$，就有
+\[
+   \vec v_j=-\sum_{i\ne j}\frac{a_i}{a_j}\vec v_i.
+\]
+这一项的作用已经可以由其余各项代替。反过来，只要有一项能被其余项表示，移项后就得到一个系数为 $1$ 的关系。特别地，有零向量在内就相关，只需在零向量前放 $1$，别的项都放 $0$。
+
+英文中线性组合为 linear combination（LC），线性相关为 linearly dependent（LD），线性无关为 linearly independent（LI）。要区分“能替换其中一个”和“能替换指定的那个”。例如 $\vec a,2\vec a,\vec b$ 中若 $\vec a,\vec b$ 不共线，则三者相关，但无论怎样组合前两项，都得不到 $\vec b$。
+
+\begin{proposition}[线性相关与指定向量的分解]
+在任意实向量空间中，设 $\vec a,\vec b$ 线性无关。则 $\vec a,\vec b,\vec c$ 线性相关的充要条件是存在唯一一对实数 $x,y$ 使
+\[
+    \vec c=x\vec a+y\vec b.
+\]
+\end{proposition}
+\begin{proof}
+\textbf{思路：}要解出的向量已指定为 $\vec c$，必须保证在非平凡线性关系中它前面的系数非零。前两个向量线性无关恰好保证这一点。
+
+若 $u\vec a+v\vec b+w\vec c=\vec0$，且 $u,v,w$ 不全为零，则 $w=0$ 会迫使 $u=v=0$，矛盾。因此可以除以 $w$，得到 $x=-u/w,\ y=-v/w$。反之，有分解便有 $x\vec a+y\vec b-\vec c=\vec0$，其中 $-1$ 非零。若另有 $x',y'$，相减得到 $(x-x')\vec a+(y-y')\vec b=\vec0$，由线性无关知两项系数均为零。
+\end{proof}
+
+对照上回“两向量共线等价于线性相关、三向量共面等价于线性相关”的几何刻画，上面这段纯线性代数推理恰好给出了指定向量的唯一分解。在二维平面里可以放下两支不共线的箭头，再放第三支，它总能沿前两支分解。在有限维空间里，能取出的线性无关向量的最大个数就是维数。
+
+任意一组达到这个数目的无关向量都能表示每一个向量。假如有一个向量表示不了，把它添进来。新的一组若有非平凡关系，新向量的系数就不能为零，否则原来那组已相关。可是这个系数一旦非零，便能解出新向量，也与假设矛盾。这就说明添入新向量后仍然无关，与原来的数目已达最大相矛盾。可见，选取一组向量作基，关键是线性无关且能表示空间中每个向量。即使在有角度可言的欧氏空间，也无须让它们彼此垂直。
+
+若把一组向量的坐标按列排成矩阵，其中最多能选出的线性无关列数就叫作矩阵的列秩。下面在三维的具体模型中看看为何三列独立就够了。
+
+\section{沿一个方向把空间问题化到平面上}\label{sec:g2intersection}
+
+\begin{theorem}[三维空间的向量分解]
+在 $V(E^3)$ 中，若 $\vec a,\vec b,\vec c$ 不共面，对任意 $\vec d$，存在唯一一组三个实数 $x,y,z$ 使
+\[
+    \vec d=x\vec a+y\vec b+z\vec c.
+\]
+\end{theorem}
+
+\begin{proof}
+\textbf{思路：}若能沿 $\vec c$ 把 $\vec d$ 的终点送到 $\vec a,\vec b$ 张成的平面上，平面中的分解就可接手。先在图上找出所需的交点，再回到三个实数的模型验证这一步。
+
+取共同起点 $O$，设 $\overrightarrow{OD}=\vec d$。由于 $\vec a,\vec b,\vec c$ 不共面，前两个向量必不共线，否则在它们的关系式中给 $\vec c$ 配上系数零就会得到矛盾。因此
+\[
+  \Pi=\{O+x\vec a+y\vec b:x,y\in\R\}
+\]
+是过 $O$ 的一个平面。记号 $O+\vec u$ 表示从 $O$ 走出位移 $\vec u$ 后到达的点。过 $D$ 沿 $\vec c$ 作直线 $\ell=\{D-z\vec c:z\in\R\}$。若交点是 $P$，就有
+$\overrightarrow{PD}=z\vec c$，剩下的 $\overrightarrow{OP}$ 正是所要的平面分量。
+
+\begin{center}
+\GeoPlaneDecomposition
+\end{center}
+
+先假定交点存在。过 $P$ 分别沿 $\vec b,\vec a$ 作平行线，让它们截出图中从 $O$ 发出的两条邻边。用平行四边形法则，便有 $\overrightarrow{OP}=x\vec a+y\vec b$。再接上 $\overrightarrow{PD}$ 就走到了 $D$。图中褐色的方向可以是斜的，并不要求与平面垂直。判断交点是否存在，等价于问
+$O+x\vec a+y\vec b=D-z\vec c$ 有无解。用 \S\ref{sec:g2translation} 的坐标差记法，这就是
+\[
+ \begin{pmatrix}
+  a_1&b_1&c_1\\ a_2&b_2&c_2\\ a_3&b_3&c_3
+ \end{pmatrix}
+ \begin{pmatrix}x\\y\\z\end{pmatrix}
+ =\begin{pmatrix}d_1\\d_2\\d_3\end{pmatrix}.
+\]
+为什么任给右端都能解？对系数矩阵作初等行变换，若有一列缺主元，则齐次方程组有自由未知量，取其中一个为 $1$，其余自由未知量为零，再回代，就得到三列之间不全为零的线性关系，与不共面矛盾。因而三列都有主元。矩阵又恰有三行，每行便也有主元，对任意右端都可回代且只有一解。于是图中的交点确实存在且唯一，也就得到了所求的分解。
+\end{proof}
+
+\needspace{10\baselineskip}
+\begin{classroomqa}[把平面写成一个方程，另两个方程从哪里来？]
+三维空间中的一条直线还可以写成两个不平行平面的交线。设 $\vec c$ 的第三个分量 $c_3\ne0$，其余情形只须交换坐标次序。以 $O$ 为原点，从 $X=D-z\vec c$ 的第三项解出 $z$，代入前两项，得
+\[
+  c_3(X_1-d_1)=c_1(X_3-d_3),\qquad
+  c_3(X_2-d_2)=c_2(X_3-d_3).
+\]
+这两个条件恰好刻画 $\ell$，没有丢掉方向。再加上 $\Pi$ 的一个方程，就有三个关于交点坐标的方程。这与前面的三个未知系数是两种设元方式。若从点、线、面及其关联公理出发，可以另走公理化的道路。选了实数模型，便要能说清每条直线、每个平面由哪些条件刻画。
+\end{classroomqa}
+
+\needspace{9\baselineskip}
+\begin{supplement}[把第三个方程也写出来]
+取
+\[
+  F(\vec u)=\det[\,\vec a\ \vec b\ \vec u\,],
+\]
+方括号内按列排出三个向量的分量。将 $\vec u$ 按刚证出的定理分解成
+$x\vec a+y\vec b+z\vec c$，由行列式对最后一列的线性及同列时取零，得到
+$F(\vec u)=zF(\vec c)$。系数矩阵满秩，故 $F(\vec c)\ne0$。于是 $F(\overrightarrow{OX})=0$ 正是平面方程。求交点时将直线代入平面方程，就有 $F(\vec d)-zF(\vec c)=0$，所以只有
+$z=F(\vec d)/F(\vec c)$ 这一种可能。若方向换成平面内的非零向量 $\vec u$，则 $F(\vec u)=0$，直线上 $F$ 的值恒为 $F(\vec d)$。此时或处处不交，或整条线都在平面上。
+\end{supplement}
+
+下面的算例把求得的交点坐标与分解系数摆在一起对照，避免把两组三元数混为一谈。
+
+\begin{supplement}[交点的坐标与分解的系数]
+沿用上面先求交点的办法，试让三支箭头都不沿坐标轴。取
+\[
+ \vec a=(1,0,1),\quad \vec b=(0,1,1),\quad
+ \vec c=(1,1,0),\quad \vec d=(3,1,2).
+\]
+前两支的组合形如 $(x,y,x+y)$，所以过坐标原点的平面方程是 $X_3=X_1+X_2$。方向 $\vec c$ 不满足这个方程。将过 $D$ 的直线代入平面方程，得到
+\[
+ X=(3-z,1-z,2),\qquad 2=(3-z)+(1-z).
+\]
+第一式描述整条直线，第二式挑出交点，解得 $z=1$。于是 $P=(2,0,2)$，从 $O$ 到 $P$ 只用两倍的 $\vec a$。接上 $\overrightarrow{PD}=\vec c$，便有 $\vec d=2\vec a+0\vec b+\vec c$。求交点时得到的三个坐标是 $(2,0,2)$，分解时的三个系数是 $(2,0,1)$。第三个系数记录从 $P$ 到 $D$ 走几倍的 $\vec c$，与交点的第三个坐标没有必然联系。
+\end{supplement}
+
+\begin{furtherreading}
+尤承业《解析几何》（2004 年第 1 版）第一章 §1.3，印刷页 7–9 的定理 1.1 和命题 1.1，先作平行线分解向量，再用分解的唯一性检验共面判据。对照时留意图 1.7 中的 $E$ 就是这里的 $P$。以线性相关来解释共面时，可以先处理平面内的系数，再核查直线与平面相交的依据。
+\end{furtherreading}
+
+三支不共面的向量已经能表示所有位移。任取四支向量，若前三支共面，它们之间已有非平凡的关系。若前三支不共面，第四支便能用它们表示。两种情形都说明四支向量必相关。另一方面，三个坐标方向的单位向量确实线性无关，因为它们的线性组合的三项坐标恰好等于三个系数。所以这里的维数恰为三。若把三个向量放到四维空间里，消元时有三列主元也未必每一行都有主元。那张相交图所倚仗的，正是三列和三行数目相同这件事。选定一个原点和三个不共面的有序向量后，每一点就能由三个唯一的分解系数来记录，这便回到了仿射标架。
+
+\fi
+\ifreviewonly\else\needspace{25\baselineskip}\fi
+\begin{chapterreview}
+\ReviewSection{从平移检验运算律}
+$E^3$ 的点由实数三元组给出。$V(E^3)$ 中的自由向量是有序点对按共同平移得到的等价类。把 $A$ 移到 $A'$ 所需的平移量已经确定，它也把 $B$ 移到 $B'$ 当且仅当两支箭头的三项坐标差逐项相同。因此 $\overrightarrow{AB}=\vec0$ 等价于 $A=B$。也可用平移保持距离和距离的正定性直接检验 $\overrightarrow{AB}=\vec0\implies A=B$。
+
+箭头首尾相接就是坐标差逐项相加，伸缩对应逐项数乘。实向量空间的八条规律中，加法交换、结合，有零元，每个向量有加法逆元。数乘满足
+\[
+ (\lambda\mu)\vec a=\lambda(\mu\vec a),\qquad 1\vec a=\vec a,
+\]
+\[
+ \lambda(\vec a+\vec b)=\lambda\vec a+\lambda\vec b,\qquad
+ (\lambda+\mu)\vec a=\lambda\vec a+\mu\vec a .
+\]
+在抽象空间里这些是公理，在点对模型中要从实数运算验证。两条分配律分别拆开向量和与实数和。把 $\lambda+\mu$ 换成 $\mu+\lambda$ 只用实数加法交换律。
+
+\ReviewSection{把交点变成方程组}
+$\sum_i a_i\vec v_i=\vec0$ 有系数不全为零的解，称这组向量线性相关。只可直接解出系数非零的那一项。两个向量相关即共线，三个向量相关即共面。若 $\vec a,\vec b$ 不共线，三者相关就保证每个非平凡关系中 $\vec c$ 的系数非零，故可唯一写成 $\vec c=x\vec a+y\vec b$。若前两支共线，第三支未必能由它们表示。
+
+在 $E^3$ 中给定不共面的 $\vec a,\vec b,\vec c$，要分解 $\vec d=\overrightarrow{OD}$，过 $D$ 沿 $\vec c$ 作直线，交前两支张成的过 $O$ 平面于 $P$。$\overrightarrow{OP}$ 给出前两项，$\overrightarrow{PD}$ 给出第三项。交点存在且唯一的依据是
+\[
+  [\,\vec a\ \vec b\ \vec c\,](x,y,z)^{\mathsf T}=\vec d
+\]
+的系数矩阵三列无关，故三列有主元，又因恰有三行而每行有主元。解出的三数是分解系数，不能直接当成交点坐标。若另选一个平面内的非零方向，则直线或与平面无交，或整个包含在内。能取的无关向量的最大个数才是维数，上下、左右、前后各算一对相反方向。
+\ifreviewonly
+\begin{center}
+\GeoPlaneDecomposition
+\end{center}
+先沿 $\ell$ 退到平面上的 $P$，再读平行四边形的两边。这里做的是沿 $\vec c$ 的投影，$\ell$ 可以斜交 $\Pi$。
+\fi
+
+\end{chapterreview}

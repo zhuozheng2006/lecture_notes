@@ -1,0 +1,33 @@
+% !TeX program = xelatex
+% 几何学 · 讲义（详版）与复习版共用这一份源码。
+% 各章见 chapters/，编排顺序见分卷目录.tex。
+% 在本目录运行以下两条命令分别生成详版与复习版。
+% latexmk -xelatex 几何学I-讲义.tex
+% latexmk -xelatex 几何学I-复习讲义.tex
+\ifdefined\ReviewEdition
+  \PassOptionsToClass{11pt}{ctexrep}
+\else
+  \PassOptionsToClass{12pt}{ctexrep}
+\fi
+\documentclass[UTF8,a4paper,oneside,openany,fontset=fandol]{ctexrep}
+
+% 几何学：封面、页眉、PDF 标题都从这里取，全书只写这一处。
+\def\CourseName{几何学I}
+\usepackage{course-notes-style}
+
+% 长根号和大型括号在复制、搜索和文本核验时也要有对应的 Unicode 字符。
+\usepackage{unicode-math}
+\setmathfont{latinmodern-math.otf}
+
+\begin{document}
+
+\CourseCover
+
+% 详版卷首为「前言与阅读说明」，复习版为「知识框架」，由宏自动选择。
+\CoursePreface
+% 两版共用的核心记号约定；改符号只改这一个文件。
+\input{记号约定.tex}
+
+% 一章一文件，按知识脉络顺序排列（章序可与讲授顺序不同）。
+\input{分卷目录.tex}
+\end{document}

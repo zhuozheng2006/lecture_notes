@@ -1,0 +1,333 @@
+\chapter{从点的像追问线性\quad 借平行线传递比例}\label{ch:g12affine}
+\newcommand{\GeoObliqueStretch}{%
+\begin{tikzpicture}[>=Stealth]
+ \begin{scope}
+  \draw[->](-.2,0)--(4.4,0)node[right]{$\ell$};
+  \draw[CourseDefinition,thick] (0,0)--(1,1.8)--(3.7,1.8)--(2.7,0);
+  \draw[CourseResult,thick,fill=CourseResult!9] (0,0)--(.5,.9)--(3.2,.9)--(2.7,0)--cycle;
+  \draw[CourseResult,->] (3.88,1.8)--(3.38,.9);
+  \node[above] at (2.35,1.8) {$k=1$};
+  \node at (1.55,.47) {$k=1/2$};
+ \end{scope}
+ \begin{scope}[xshift=6.1cm]
+  \draw[->](-.4,0)--(4.2,0)node[right]{$\ell$};
+  \draw[CourseDefinition,thick](.9,0)--(1.8,1.35)--(3.9,1.35)node[above]{$P$}--(3,0);
+  \draw[CourseResult,thick,fill=CourseResult!8](.9,0)--(0,-1.35)--(2.1,-1.35)node[below]{$P'$}--(3,0)--cycle;
+  \draw[dashed](3.9,1.35)--(3.9,0);
+  \fill(3,0) circle(1.5pt) node[below right]{$M$};
+  \node at (1.35,-.66) {$k=-1$};
+ \end{scope}
+\end{tikzpicture}%
+}
+\ifreviewonly\else
+把一摞书从上面轻推一下，底层不动，越高的书错开得越远。从侧面看，原来的矩形变成了平行四边形。斜边变长了，直角也没有了，原来一字排开的标记却仍能排成一条直线。如果只要求把直线变成直线，一条线上的点能否任意打乱次序，再放到另一条直线上？
+
+把 \S\ref{sec:g11decomp} 中至多四次反射的坐标式连续代入，的确能算出任何保距变换的坐标式。可是那样做很难分清，公式中的哪些成分只靠保直线就能得到。不妨把问题拆成两步。先看只保直线时，坐标式能有多大自由。再看两点之间的距离也要保持时，还能留下哪些变换。
+
+\section{保直线究竟要求什么}\label{sec:g12def}
+\begin{definition}[仿射变换]
+称双射 $\phi:E^3\to E^3$ 为仿射变换（affine transformation），若对每一条直线 $\ell$，像集
+\[
+ \phi(\ell)=\{\phi(P):P\in\ell\}
+\]
+仍是一整条直线。全体仿射变换记为 $\operatorname{Aff}(E^3)$。平面 $E^2$ 上的定义完全类似。
+\end{definition}
+
+第八回从坐标方程出发讨论过仿射性质。这次的定义只对点集提出要求，没有预先规定中点如何映，也没有要求连续。可是任取不同两点 $A,B$，像直线包含 $\phi(A),\phi(B)$，也就只能是连接这两个像点的直线。因而
+\[
+ \phi(\ell_{AB})=\ell_{\phi(A)\phi(B)} .
+\]
+反过来，在像空间任取一条直线 $m$，在其上选两个不同的点，记它们的原像为 $A,B$。上式给出 $\phi(\ell_{AB})=m$，所以 $\phi^{-1}(m)=\ell_{AB}$。这就说明逆映射也保直线。恒等变换保直线，保直线的双射复合仍是同样的双射，所以 $\operatorname{Aff}(E^3)$ 在复合下成群。
+
+\begin{example}[保距变换都在其中]
+三点共线可由距离刻画。将三个距离中的最大者排在左端，等号形如
+\[
+ d_E(A,C)=d_E(A,B)+d_E(B,C).
+\]
+欧氏三角不等式取等恰好表示 $B$ 在线段 $AC$ 上，正如 \S\ref{sec:g1metric} 中用距离辨认中点时所见。保距变换和它的逆都保留这个等号，便把任一整条直线送到整条直线。
+\end{example}
+
+\begin{example}[带平移项的可逆矩阵]
+固定仿射标架，点用坐标列 $X$ 表示。取
+\[
+ A\in\operatorname{GL}(3,\R),\qquad C\in\R^3,\qquad \phi(X)=AX+C .
+\]
+这是双射，逆为 $Y\mapsto A^{-1}(Y-C)$。把直线 $X=X_0+tU$ 代入，得
+\[
+ \phi(X)=AX_0+C+tAU,\qquad t\in\R.
+\]
+$U\ne0$ 时 $AU\ne0$，参数仍走遍所有实数，故像确是一条直线。
+\end{example}
+
+这里 $\operatorname{GL}(n,\R)$ 由实 $n$ 阶方阵中行列式非零者组成。正交群
+\[
+ \operatorname{O}(n)
+ =\{A\in\operatorname{GL}(n,\R):A^{\mathsf T}A=I\}
+\]
+要求列向量两两正交且长度为一。方阵满足 $A^{\mathsf T}A=I$ 就有 $A^{-1}=A^{\mathsf T}$，所以 $AA^{\mathsf T}=I$，行向量也如此。
+
+\begin{proposition}[矩阵式中哪些保距]
+在单位正交标架下，$X\mapsto AX+C$ 保距当且仅当 $A$ 正交。
+\end{proposition}
+\begin{proof}
+\textbf{思路：}两点的坐标一相减，平移项就消去。任意列 $U$ 都是一个坐标差，因而保距恰指 $|AU|=|U|$ 对所有 $U$ 成立。
+
+若 $A^{\mathsf T}A=I$，直接平方即可。反过来，对 $U,V,U+V$ 分别用长度不变，得
+\[
+ 2(AU)\cdot(AV)=|A(U+V)|^2-|AU|^2-|AV|^2=2U\cdot V.
+\]
+取 $U,V$ 为各对标准基列，正得 $A^{\mathsf T}A=I$。
+\end{proof}
+若用斜坐标或基向量并非单位长，记 $G=(\vec e_i\cdot\vec e_j)$，应将上式换成 $A^{\mathsf T}GA=G$。仿射性与正交性对坐标的要求有别。
+
+\section{位似、错切与斜反射}\label{sec:g12examples}
+先不急着断言矩阵式已经给出全部仿射变换。试把几种看得见的动作写成这种形式，辨认各自的参数。
+
+\begin{example}[位似]
+指定中心 $O$（也称位似极）及非零常数 $k$，令 $\overrightarrow{OP'}=k\overrightarrow{OP}$。若 $O$ 的坐标为 $U$，则
+\[
+ X'=U+k(X-U)=kX+(1-k)U.
+\]
+当 $k>0$，对应点在从 $O$ 出发的同一射线上。下文单说位似而不注明系数的符号时，约定取这一情形。若也允许 $k<0$，还要再作一次关于 $O$ 的中心对称。按系数符号区分时，前者叫正位似，后者叫负位似。$k=0$ 会把全空间塌到一点，必须除去。位似（homothety）除把图形变为相似图形，还使对应边互相平行或重合，任意相似变换未必如此。
+\end{example}
+
+\begin{supplement}[先把相似比调回一]
+位似的系数 $k$ 带符号，所有长度却都变成原来的 $|k|$ 倍。若双射 $f$ 满足 $d_E(fP,fQ)=s\,d_E(P,Q)$，其中 $s>0$ 为常数，就称它为相似比为 $s$ 的相似变换。取任一点作中心，记系数为 $1/s$ 的位似为 $H$，则 $H\circ f$ 保距。已知保距变换和位似都保直线，故 $f=H^{-1}\circ(H\circ f)$ 也是仿射变换。这样分解并不要求 $f$ 有位似中心。
+\end{supplement}
+
+\begin{example}[错切]
+在平面取单位正交坐标，固定 $x$ 轴，沿它把高度 $y$ 的整行平移 $ky$。便得到错切（shear）
+\[
+ S_k(x,y)=(x+ky,y),\qquad
+ A=\begin{pmatrix}1&k\\0&1\end{pmatrix}.
+\]
+把高度标准化为一，带符号的移动量就是 $k$，不指定轴向时只取它的绝对值 $|k|$ 作错切量。量一摞书的错切程度，须用顶端移动量除以总高。在单位正交坐标下，以从竖直方向朝横轴正向偏转为正，量得倾角 $\theta$，便有 $k=\tan\theta$。从行列式看面积不变，从 $(0,1)$ 被送到 $(k,1)$ 看 $k\ne0$ 时长度有变。
+\end{example}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=.98]
+\foreach \t in {0,.25,...,2}{
+ \draw[CourseRecall] (0,\t)--(2.3,\t);
+ \draw[CourseDefinition] ({4.5+.65*\t},\t)--({6.8+.65*\t},\t);
+}
+\draw[thick,CourseRecall](0,0)rectangle(2.3,2);
+\draw[thick,CourseDefinition](4.5,0)--(6.8,0)--(8.1,2)--(5.8,2)--cycle;
+\draw[->] (2.65,1)--(4.25,1)node[midway,above]{$S_k$};
+\draw[dashed](4.5,0)--(4.5,2.55);
+\draw[<->] (4.5,2.35)--(5.8,2.35)node[midway,above]{$kh$};
+\draw[<->](-.22,0)--(-.22,2)node[midway,left]{$h$};
+\end{tikzpicture}
+\end{center}
+
+\begin{supplement}[错切轴换了方向怎么办]
+设轴上有一点 $M$，取沿轴的单位向量 $\vec e$ 和单位法向量 $\vec n$。高度须带符号，因此可写
+\[
+ S_k(P)=P+k\bigl(\overrightarrow{MP}\cdot\vec n\bigr)\vec e.
+\]
+换一个轴上点 $M$，点积不变。点在轴的另一侧，点积反号，因而向相反方向移动。第一次错切只沿轴移动，不改高度，所以共用同一轴和同一对单位向量时，$S_b\circ S_a=S_{a+b}$，尤其 $S_k^{-1}=S_{-k}$。
+\end{supplement}
+
+\begin{example}[斜压缩、斜伸长和斜反射]
+在平面内，取直线 $\ell$、其上一点 $O$ 和沿线的向量 $\vec u\ne0$。再取一支不平行于 $\ell$ 的向量 $\vec v$。每一点唯一写成 $P=O+x\vec u+y\vec v$。固定 $\ell$ 不动，沿 $\vec v$ 调整横过 $\ell$ 的那一支分量，令
+\[
+ \phi(P)=O+x\vec u+ky\vec v,\qquad k\ne0.
+\]
+$0<k<1$ 是压缩，$k>1$ 是伸长，$k=-1$ 则为反射。在 $k=-1$ 的情形，若 $\vec v$ 斜交 $\ell$，$P$ 与像点的中点仍在 $\ell$ 上，但连接它们的线通常不垂直于 $\ell$，这便是斜反射。它做两次还原，却不一定保距。
+\end{example}
+
+\begin{center}
+\GeoObliqueStretch
+\end{center}
+左图沿同一斜方向缩短一半。右图中 $M$ 是 $PP'$ 的中点，垂足却在 $M$ 右边。只检查做两遍能否还原，分不出斜反射与正反射。
+
+\begin{supplement}[平行投影为什么有时是仿射变换]
+换一个平面接收投影，也能把矩形变成平行四边形。设 $\Pi_1,\Pi_2$ 是两个平面，沿 $\vec v$ 向 $\Pi_2$ 投影。为使每条投影线都恰交两个平面各一次，要求 $\vec v$ 不平行于任一平面。写 $\Pi_2$ 为 $F(P)=\vec n\cdot\overrightarrow{OP}+d=0$，则
+\[
+ P\longmapsto P-\frac{F(P)}{\vec n\cdot\vec v}\vec v .
+\]
+该式把 $\Pi_1$ 双射到 $\Pi_2$，沿同一方向投回即得逆。将 $\Pi_1$ 上直线的参数式代入，像关于参数仍为一次，且由单射性不退化为一点。给两平面各选标架，就得到平面坐标之间的仿射变换。若把出发集合换成整个 $E^3$，一条投影线上的所有点就有同一个像，单射性随即消失。
+\end{supplement}
+
+“仿射”一词的字面不能代替定义。微分几何里也会遇到“仿射联络”，讨论弯曲空间不同点的切空间如何联系。这里判定一个变换是否仿射，只看它是否为双射、是否把直线映成直线。
+
+\section{把坐标公式拆成两件事}\label{sec:g12formula}
+\begin{theorem}[仿射变换的坐标式]\label{thm:g12coord}
+相对于任一固定仿射标架，$E^3$ 上每一个仿射变换都唯一写成
+\[
+ X\longmapsto AX+C,\qquad A\in\operatorname{GL}(3,\R),\quad C\in\R^3.
+\]
+\end{theorem}
+
+对平面也有同样的结论。下面的证明只用到能在一条直线外选点，因此不能照搬到一维。例如实直线上的双射 $x\mapsto x^3$ 把整条线映成自己，却不保中点。\par
+从右式验证保直线已经做过。从保直线反推公式却有困难。几何定义只说哪些点落在同一条直线上，矩阵式甚至断言线上每个参数 $t$ 如何传过去。为什么相差这么大的两种描述竟会相等？
+
+看一对点的坐标差，常数列 $C$ 被消去，只剩下 $A$。这提示先研究点的变化怎样引起自由向量的变化，再单独找回一个点的像。
+
+\begin{proposition}[诱导的线性变换]\label{prop:g12induced}
+每个 $\phi\in\operatorname{Aff}(E^3)$ 都唯一诱导一个向量空间的线性同构
+\[
+ \phi_*:V(E^3)\longrightarrow V(E^3),\qquad
+ \phi_*(\overrightarrow{PQ})=\overrightarrow{\phi(P)\phi(Q)}.
+\]
+\end{proposition}
+
+\begin{proof}[先由命题推出坐标式]
+\textbf{思路：}把从 $O$ 到 $\phi(P)$ 的路在 $\phi(O)$ 处分开。前一段固定，后一段正是命题里两点之间的向量。
+
+以 $E=(\vec e_1,\vec e_2,\vec e_3)$ 表示基向量排成的一行，$\overrightarrow{OP}=EX$。设 $C$ 为 $\phi(O)$ 的点坐标。把 $\phi_*(\vec e_j)$ 的坐标按列排成 $A$，即
+\[
+ (\phi_*(\vec e_1),\phi_*(\vec e_2),\phi_*(\vec e_3))=EA.
+\]
+若命题成立，线性给出 $\phi_*(EX)=(EA)X$，又因同构，$A$ 可逆。于是
+\[
+ \overrightarrow{O\phi(P)}
+ =\overrightarrow{O\phi(O)}+\overrightarrow{\phi(O)\phi(P)}
+ =EC+\phi_*(EX)=E(C+AX).
+\]
+读出坐标即得定理。代 $X=0$ 可读出 $C$，再代三个标准基列减去 $C$，便逐列读出 $A$，所以写法唯一。
+\end{proof}
+
+记 $V=V(E^3)$。从 $V$ 到自身的全体线性映射记作 $\operatorname{End}(V)$。其中可逆的组成 $\operatorname{GL}(V)$。命题断言仿射变换 $\phi$ 诱导的线性变换 $\phi_*$ 属于后者。两个不同的平移都诱导恒等变换，所以单看 $\phi_*$ 会丢掉 $\phi(O)$ 的信息。
+
+现在回到命题本身。$\phi_*$ 的公式看似已经把它定义了，却仍要逐件检查。它至多有一种取法，因为每支自由向量都能写成 $\overrightarrow{PQ}$。能不能取这种写法，要看平移代表线段后所得的像向量是否相同。这一步叫作良定义。然后还要证明保加法、保实数数乘和可逆。先研究几何定义究竟能推出多少性质。
+
+\section{由保直线推出保平行}\label{sec:g12parallel}
+\begin{proposition}
+仿射变换保持直线相交、共面、平行和异面的关系，把平面映成平面，也把平行四边形和平行六面体分别映为同类图形。
+\end{proposition}
+\begin{proof}
+\textbf{思路：}空间中不相交的直线未必平行，须先找到完全用直线和交点描述平面的办法。
+
+双射保持集合的交，因为同一像点只有一个原像。过一点 $O$ 的两条不同直线 $l,m$ 因而仍映成两条不同的相交直线，确定一张像平面。原平面内若有 $P$ 不在 $l,m$ 上，过它取一条与 $l,m$ 都不平行且不过 $O$ 的直线，交两线于不同点 $U,V$。$\phi(P)$ 在 $\phi(U),\phi(V)$ 所定的直线上，故在这张像平面内。对 $\phi^{-1}$ 同样论证，便得到整张平面。
+
+两条不同直线平行恰在它们共面且无公共点时成立。这两个条件都保留，异面也就保留。用两组对边所在直线分别平行刻画平行四边形，再把平行六面体的六个面逐一来看，结论随之成立。这里先说顶点及其连线的关系。线段上的点是否还在两端之间，要等到证明保分比才有保证。
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth]
+ \draw[CourseDefinition](-.3,0)--(3.45,0)node[right]{$l$} (.25,-.3)--(.25,2.4)node[above]{$m$};
+ \draw[CourseResult,thick](-.15,2.08)--(3.45,-.44);
+ \foreach \x/\y/\s/\d in {.25/0/O/below left,.25/1.8/V/below left,2.82143/0/U/below,1.35/1.03/P/above right}
+   \fill(\x,\y)circle(1.55pt)node[\d]{$\s$};
+ \draw[->](4.05,1.12)--(5,1.12)node[midway,above]{$\phi$};
+ \begin{scope}[xshift=5.7cm]
+  \draw[CourseDefinition](-.45,-.06)--(3.75,.5)node[right]{$l'$} (-.13,-.39)--(.86,2.58)node[above]{$m'$};
+  \draw[CourseResult,thick](.03,2.1325)--(3.6,.05);
+  \foreach \x/\y/\s/\d in {0/0/O'/below,.6/1.8/V'/below left,3/.4/U'/below,1.62667/1.20111/P'/above right}
+   \fill(\x,\y)circle(1.55pt)node[\d]{$\s$};
+ \end{scope}
+\end{tikzpicture}
+\end{center}
+撇号表示取像。先用 $l',m'$ 定出平面，再用 $U',V'$ 定出其中一条线。这里只用到 $P'$ 在这条线上，画在两点之间与否并不影响论证。
+
+\begin{classroomqa}[逆映射在这里起什么作用？]
+仅证明原平面上的点都落在候选像平面上，所得只是包含关系。若不反过来检查，就没有排除像平面还容纳原平面以外的点的像。双射和整条直线的条件共同保证逆也保直线，这才可以把包含加强成相等。
+\end{classroomqa}
+
+\section{平行四边形使自由向量有了像}\label{sec:g12add}
+设 $\overrightarrow{PQ}=\overrightarrow{P'Q'}$。若两段不在同一直线上，$PQQ'P'$ 是平行四边形。在像图上，沿两条不同的折线从 $\phi(P)$ 走到 $\phi(Q')$，总位移相同。两组对边各自平行，所以两条路径都是把同一个位移沿两支邻边的方向分解。邻边不共线，分解唯一，故
+\[
+ \overrightarrow{\phi(P)\phi(Q)}
+ =\overrightarrow{\phi(P')\phi(Q')}.
+\]
+若四点共线而向量非零，先到这条线外选 $R$，取 $\overrightarrow{RS}=\overrightarrow{PQ}$。分别以 $RS$ 与两原段作平行四边形，像向量就都等于 $\overrightarrow{\phi(R)\phi(S)}$。零向量的任意代表都是起终点重合的线段，其像仍为零。这样 $\phi_*$ 便良定义。
+
+\begin{center}
+\begin{tikzpicture}[scale=1.03,>=Stealth]
+ \draw[black!45](-.5,0)--(8,0);
+ \draw[CourseRecall] (0,0)--(1.6,1.8)--(4.2,1.8)--(2.6,0);
+ \draw[CourseDefinition] (5,0)--(1.6,1.8) (7.6,0)--(4.2,1.8);
+ \foreach \x/\y/\name in {0/0/P,2.6/0/Q,5/0/{P'},7.6/0/{Q'}}{
+  \fill(\x,\y)circle(1.3pt)node[below]{$\name$};
+ }
+ \draw[->,thick,CourseResult](0,0)--(2.6,0);
+ \draw[->,thick,CourseResult](5,0)--(7.6,0);
+ \draw[->,thick,CourseResult](1.6,1.8)node[above]{$R$}--(4.2,1.8)node[above]{$S$};
+\end{tikzpicture}
+\end{center}
+
+加法也可从平行四边形看出。不共线的 $\vec a,\vec b$ 从一点出发，和向量为对角线。像四边形中的对应对角线给出
+\[
+ \phi_*(\vec a+\vec b)=\phi_*(\vec a)+\phi_*(\vec b).
+\]
+若 $\vec a,\vec b$ 共线，可引入不共线的第三支向量 $\vec c$，将 $(\vec a+\vec b)+\vec c$ 与 $\vec a+(\vec b+\vec c)$ 比较。当 $\vec a+\vec b\ne\vec0$ 且两项均非零时，涉及的每次加法都落在已经处理的不共线情形。两式消去 $\phi_*(\vec c)$ 即可。若一项为零则直接成立，若两项相反，只需交换代表线段的起点与终点。
+
+\begin{supplement}[良定义以后还可以抄近路]
+把 $\vec a,\vec b$ 改用首尾相接的代表 $\overrightarrow{PQ}$ 和 $\overrightarrow{QR}$。此时连退化情形也不必分开
+\[
+ \phi_*(\vec a+\vec b)=\overrightarrow{\phi(P)\phi(R)}
+ =\overrightarrow{\phi(P)\phi(Q)}+\overrightarrow{\phi(Q)\phi(R)}.
+\]
+这条捷径的前提正是可以任意更换代表。若在良定义之前就用，等于预先假定了待证之事。
+\end{supplement}
+
+至于可逆性，$\phi^{-1}$ 也保直线，所以它同样诱导出良定义的 $(\phi^{-1})_*$。在任一代表 $\overrightarrow{PQ}$ 上先作 $\phi_*$ 再作 $(\phi^{-1})_*$，两端点都回到原处。反序亦然，故
+\[
+ (\phi^{-1})_*=(\phi_*)^{-1}.
+\]
+这里先得到集合映射的逆，要称线性同构还差实数数乘一步。
+
+\section{有理数倍以后还差在哪里}\label{sec:g12ratio}
+连续相加给出 $\phi_*(n\vec a)=n\phi_*(\vec a)$，其中 $n$ 为正整数。由于零和相反向量都保持，结论对每个整数都成立。再令 $r=p/q$，其中 $p\in\Z,\ q\in\Z_+$，则
+\[
+ q\phi_*(r\vec a)=\phi_*(qr\vec a)=\phi_*(p\vec a)=p\phi_*(\vec a).
+\]
+除以 $q$ 就得到有理数倍的关系。若一条线段两端点的像相距 $a$，中点的像到一端会不会只有 $a/3$ 或 $a/\pi$？取 $q=2,p=1$，可知中点必映成中点，这段距离只能是 $a/2$。但这个办法只会做有限次加减和等分，怎样才能管住无理数倍？
+
+若取一列有理数趋向 $\sqrt2$，能否直接取极限？现在只知道 $\phi_*$ 可加，尚不知道它连续。若画两个相似三角形来传递比值，像中可以确认的也只是两条线平行，未必能确认同一直线上的那个点还按原比例分线段。连点的先后次序都未说明，不应先把像点画在自己希望的位置上。
+
+\begin{center}
+\begin{tikzpicture}[scale=1.12,>=Stealth]
+ \coordinate(O)at(0,0); \coordinate(A)at(.5,1.4); \coordinate(C)at(2,.4);
+ \coordinate(B)at(1.1,1);
+ \draw (O)node[below]{$O$}--({.5*sqrt(3)},{1.4*sqrt(3)})node[above]{$A'$}--({2*sqrt(3)},{.4*sqrt(3)})node[right]{$C'$}--cycle;
+ \draw[CourseDefinition,thick](A)node[left]{$A$}--(C)node[below]{$C$};
+ \draw[CourseResult,thick](O)--({1.1*sqrt(3)},{sqrt(3)})node[above]{$B'$};
+ \fill(B)circle(1.3pt)node[below=3pt]{$B$};
+ \draw[->](4.35,1.25)--(5.4,1.25)node[midway,above]{$\phi$};
+ \begin{scope}[xshift=6cm]
+  \draw (0,0)node[below]{$\phi(O)$}--(1.1,2.6)node[above]{$\phi(A)$}--(4,.6)node[right]{$\phi(C)$}--cycle;
+  \draw[CourseDefinition,thick]({1.1/sqrt(2)},{2.6/sqrt(2)})node[left]{$\phi(A')$}--({4/sqrt(2)},{.6/sqrt(2)})node[below]{$\phi(C')$};
+  \draw[CourseResult,thick](0,0)--(2.26,1.8)node[above right]{$\phi(B)$};
+  \fill({2.26/sqrt(2)},{1.8/sqrt(2)})circle(1.3pt)node[right=4pt]{$\phi(B')$};
+ \end{scope}
+\end{tikzpicture}
+\end{center}
+
+左图取 $OA'/OA=OC'/OC=\sqrt3$，于是 $AC\parallel A'C'$，$O,A,A'$ 与 $O,C,C'$ 各自共线。$B$ 在直线 $AC$ 上，$B'$ 是 $OB$ 与 $A'C'$ 的交点。右图故意把内外次序反过来，只表示推理之初还未排除的疑虑。固定 $O$ 的像以后，知道 $A,C,B,A',C'$ 的像，$B'$ 的像就只能是 $\phi(O)\phi(B)$ 与 $\phi(A')\phi(C')$ 的交点。换句话说，大三角形的底边如何分割，受小三角形底边上对应分点的限制。
+
+固定 $\vec a\ne0$，共线性使每个实数 $\lambda$ 先对应一个待定的 $\bar\lambda$，即
+\[
+ \phi_*(\lambda\vec a)=\bar\lambda\phi_*(\vec a).
+\]
+让 $\overrightarrow{AC}=\vec a$，$\overrightarrow{AB}=\mu\vec a$。上图提示，若把底边向量的像乘以 $\bar\lambda$，就得到另一条底边向量的像。那么从 $A$ 到 $B$ 这一段也能用同一个倍数吗？要证明的便是
+\[
+ \phi_*(\lambda\mu\vec a)=\bar\lambda\,\phi_*(\mu\vec a).
+\]
+这一步只须比较同一方向的两段，便能把实数的乘法带进证明。接下来须把平行线作图写成论证，再辨认出 $\bar\lambda=\lambda$，才能完成诱导线性变换的证明。
+
+\begin{furtherreading}
+尤承业《解析几何》（2004 年第 1 版）第四章印刷页 182–184 对照保直线、错切及逆变换。印刷页 187–189 定理 4.1 从平行关系走向线性，尤其应比较引入第三支向量的理由，以及有理数倍以后仍需补哪一步。王长平《几何学讲义》预印本第二章 §3 定理 3.2、3.8 可分别对照空间仿射变换及平面等距变换的矩阵条件。
+\end{furtherreading}
+\clearpage
+\fi
+\begin{chapterreview}
+\ReviewSection{仿射性与保距性各用什么检验}
+仿射变换是把每条直线映成整条直线的双射，集合记为 $\operatorname{Aff}(E^3)$。可逆的 $X\mapsto AX+C$ 把参数直线 $P+tv$（$v\ne0$）映到 $(AP+C)+t(Av)$，因 $A$ 可逆故 $Av\ne 0$，必保直线。反向推导要到下一回才完成。在单位正交标架下，保距再要求 $A^{\mathsf T}A=I$。中心为 $U$ 的位似给出 $A=kI$、$C=(1-k)U$，其中 $k\ne0$。错切 $S_k:(x,y)\mapsto(x+ky,y)$ 保面积，$k\ne0$ 时不保距。错切保留高度，故 $S_bS_a=S_{a+b}$。斜基下 $(x,y)\mapsto(x,-y)$ 是斜反射，不能由坐标矩阵看似正交就断言保距。
+\ifreviewonly
+\begin{center}
+\GeoObliqueStretch
+\end{center}
+从轴 $\ell$ 沿斜线量有向距离，分别乘以 $1/2$ 和 $-1$。右图 $M$ 平分 $PP'$，但虚线垂足在 $M$ 右边。
+\fi
+
+\ReviewSection{为什么能从点过渡到自由向量}
+在任一像直线上取两个不同的点，连接其原像的直线映满这条像直线，故逆也保直线。两条相交线与各自取点所定的连线扫出平面，逆向再证一次得保平面。因此共面不交、平行四边形都保留。令
+\[
+ \phi_*(\overrightarrow{PQ})=\overrightarrow{\phi(P)\phi(Q)}.
+\]
+相等向量表示成平行四边形同向对边。若共线，另取线外的相等代表过渡。良定义后，把两向量首尾相接就得可加性，逆为 $(\phi^{-1})_*$。若再证实数齐次，取 $C$ 为 $\phi(O)$ 的坐标，$A$ 的列为各 $\phi_*(\vec e_i)$ 的坐标，把 $O$ 到 $\phi(P)$ 的路在 $\phi(O)$ 处分开即得 $AX+C$。
+
+\ReviewSection{从有理数过渡到实数的缺口}
+可加性给整数齐次，$q\phi_*((p/q)\vec a)=p\phi_*(\vec a)$ 给有理齐次，特别地中点映成中点。尚不能假定连续，也不能只凭保平行就断言分点保持先后次序。对 $\vec a\ne0$，由共线性写 $\phi_*(\lambda\vec a)=\bar\lambda\phi_*(\vec a)$。下一回将用平行线把同一比例传给任一分段 $\mu\vec a$，读出乘法关系，再由保平方推出保序。
+\end{chapterreview}

@@ -1,0 +1,274 @@
+\chapter{选代表辨明陪集乘法\quad 换编号认出共轭关系}\label{ch:g15}
+\newcommand{\GeoCosetTest}{%
+\begin{tikzpicture}[font=\small,>=Stealth]
+ \foreach \y/\g/\d/\name in {1.9/e/1/恒等,0/r/-1/半周转动}{
+ \begin{scope}[shift={(0,\y)}]
+  \node[anchor=east] at(-.82,0){\name};
+  \foreach \x in {0,3.8,7.6}{
+   \draw[CourseAside](\x-.85,0)--(\x+.85,0);
+   \draw[CourseAside](\x,-.33)--(\x,.33);
+  }
+  \fill[CourseDefinition](0,0)circle(2pt)node[below left]{$O$};
+  \draw[->,CourseDefinition,thick](1.22,0)--(2.58,0)node[midway,above]{$t$};
+  \fill[CourseDefinition](4.47,0)circle(2pt)node[below]{$(1,0)$};
+  \draw[->,CourseResult,thick](5.02,0)--(6.38,0)node[midway,above]{$\g$};
+  \fill[CourseResult]({7.6+.67*\d},0)circle(2pt)node[below]{$(\d,0)$};
+ \end{scope}}
+\end{tikzpicture}%
+}
+\ifreviewonly\else
+
+只记一个整数除以五所得的余数，原来的整数是找不回来的。可是若只想知道两个整数相加的余数，两张只写余数的纸片就够用了。把整数换成一群运动，把“有同一余数”换成“把原点送到同一点”，还能这样做吗？
+
+\section{从取余数到陪集}\label{sec:g15coset}
+固定正整数 $n$。把相差 $n$ 的整数倍的数归在一起，$a$ 所在的类是 $a+n\Z$，记为 $\bar a$。整数除以 $n$ 只有 $0,\ldots,n-1$ 这些余数，故有 $n$ 类。把两个代表元由 $a,b$ 换成 $a+kn,b+ln$，和只多了 $(k+l)n$。因而规定
+\[
+ \bar a+\bar b=\overline{a+b}
+\]
+是有意义的。结合律由整数加法继承，零元为 $\bar0$，$-\bar a=\overline{-a}$。这便是剩余类加法群 $\Z/n\Z$。负模数和它的绝对值给出同一个子群，因而只需考虑 $n>0$。
+
+把整数问题搬到只有有限个元素的集合上，有时能直接排除一整类可能性。例如，若整系数方程有整数解，把等式两边都取模，所得方程也一定有解，因为加法和乘法都与取余相容。后一条只需展开 $(a+kn)(b+ln)$，除了 $ab$ 外各项都被 $n$ 整除。要排除整数解，便可以先挑一个便于穷举的模数。例如 $x^2+y^2=2027$，平方除以 $4$ 的余数只有 $0,1$，两个这样的数相加得不到 $2027$ 的余数 $3$，所以没有整数解。只查模 $2$ 就看不出这一点。
+
+还可以再忘掉一部分信息。若 $m\mid n$ 且 $m>0$，把模 $n$ 的余数再模 $m$，就得到满同态
+\[
+ \Z/n\Z\longrightarrow\Z/m\Z,\qquad a+n\Z\longmapsto a+m\Z .
+\]
+换代表元时加上的是 $n$ 的倍数，当然也是 $m$ 的倍数。核由 $0,m,\ldots,(n/m-1)m$ 所在的类组成，共有 $n/m$ 个元素。若 $m\nmid n$，$0$ 和 $n$ 在出发处相同，到达处却不同。映射连定义都立不住。
+
+\subsection{类里可以换掉哪一边的因子}
+一方面，用子群保留自己感兴趣的那些元素。另一方面，用商把希望忽略的差别抹去。整数加法不分左右，换成一般群 $G$，子群 $H\le G$ 给出两种归类办法，
+\[
+ gH=\{gh:h\in H\},\qquad Hg=\{hg:h\in H\}.
+\]
+前者叫\textbf{左陪集}，后者叫\textbf{右陪集}，看的是代表元 $g$ 在哪一边。左陪集的全体记为 $G/H$，右陪集的全体记为 $H\backslash G$。此刻它们只是两个集合。把左陪集当作一个点来看，何时两个名字指同一点？
+\[
+ gH=kH\quad\Longleftrightarrow\quad k^{-1}g\in H .
+\]
+左边成立，$g=ge$ 属于 $kH$。反过来，若 $g=kh_0$，则 $h_0H=H$，因为左乘 $h_0$ 在 $H$ 上有逆操作，故 $gH=kH$。由此只要两陪集共有一点 $p$，便都等于 $pH$。每个元素又落在自己的陪集中，所以左陪集将 $G$ 分成互不相交的块。右陪集用 $gk^{-1}\in H$ 判别，理由是 $g=h_0k$ 时 $Hh_0=H$。
+
+\section{商群何时存在}\label{sec:g15quot}
+要把陪集看成可乘的新元素，试规定 $(gH)(kH)=gkH$。改用 $gh_1,kh_2$ 两个代表元，得到
+\[
+ (gh_1)(kh_2)=gk\,(k^{-1}h_1k)\,h_2 .
+\]
+末尾的 $h_2$ 无妨，困难在夹在中间的 $h_1$。越过 $k$ 后它变成了共轭元 $k^{-1}h_1k$，要能并入末尾，正需要这个元素仍在 $H$ 里。
+\begin{courseboard}
+\begin{proposition}[陪集乘法的判据]
+设 $H\le G$。以下三条等价。
+\begin{enumerate}
+\item 在 $G/H$ 上按代表元相乘有良好定义。
+\item $H$ 是 $G$ 的正规子群。
+\item 每个 $k\in G$ 都满足 $kH=Hk$。
+\end{enumerate}
+\end{proposition}
+\end{courseboard}
+\begin{proof}
+\textbf{思路：} 上面的移动已经指出充分条件。反过来只要用单位元和 $H$ 中任一元素代表同一个陪集，便能逐一取出共轭条件。
+
+若乘法无歧义，由 $hH=H$ 得 $hkH=kH$，故 $k^{-1}hk\in H$。这对所有 $h\in H$ 成立，因而 $k^{-1}Hk\subseteq H$。将 $k$ 换成 $k^{-1}$ 得 $kHk^{-1}\subseteq H$，两端左乘 $k^{-1}$、右乘 $k$ 得到反向包含。于是 $H$ 正规。反过来，若 $H$ 正规，前式末尾的两个因子都在 $H$ 中，乘法确与代表元无关。最后，$k^{-1}Hk=H$ 两端左乘 $k$ 就得到 $Hk=kH$，变形可逆。
+\end{proof}
+
+此时记 $N=H$，所得的群叫作 $G$ 模 $N$ 的\textbf{商群}。结合律从 $G$ 继承，单位元是 $N$，$gN$ 的逆是 $g^{-1}N$。左右陪集相同只表示作为集合相同，未说 $kh=hk$。实际把 $h$ 移到另一边后，它可能换成了 $H$ 中另一个元素。
+
+\subsection{从核到商，从商到核}
+按 \S\ref{sec:g14hom}，若 $f:G\to K$ 是同态，$f(g)=f(k)$ 等价于 $k^{-1}g\in\ker f$。刚才的判据说明同一个像所对应的全体原像，恰为核的一个左陪集。反过来，每个正规子群 $N$ 都是某个同态的核。只要取自然投影
+\[
+ \pi:G\longrightarrow G/N,\qquad g\longmapsto gN .
+\]
+按乘法定义它是满同态，$gN=N$ 恰表示 $g\in N$。于是“忽略一部分差别”有了精确的意思。
+\begin{supplement}[第一同构定理：把同一个像只算一次]
+映射 $g\ker f\mapsto f(g)$ 有良好定义并且单射，因为两边的相等条件完全相同。像群里的每个 $f(g)$ 都有原像 $g\ker f$，故这是到 $\operatorname{Im} f$ 的满射。它还保持乘法，因为 $f(gk)=f(g)f(k)$。于是 $G/\ker f\cong\operatorname{Im} f$，这就是群的\textbf{第一同构定理}。例如两仿射变换诱导相同的向量变换，当且仅当它们相差一次平移。因此把全部平移忽略之后，剩下的群恰同构于一般线性群。
+\end{supplement}
+
+\subsection{正规性往哪一边能传下去}
+给定 $H\le G,\ N\trianglelefteq G$。交集 $H\cap N$ 含单位元，对乘法和取逆封闭。若 $x$ 在交集里，$h\in H$，则 $hxh^{-1}$ 属于 $H$，因为三个因子都在 $H$ 中。它也属于 $N$，因为 $N$ 在整个 $G$ 中正规。于是
+\[
+ H\cap N\trianglelefteq H .
+\]
+尤其当 $N\le H$ 时，$N$ 在较小的环境 $H$ 里仍然正规。反过来，若 $N_2\trianglelefteq N_1$ 且 $N_1\trianglelefteq G$，能否就说 $N_2\trianglelefteq G$？第一条只管 $N_1$ 中元素所作的共轭，外面的元素却可能把 $N_2$ 搬到 $N_1$ 里面另一个位置。等看见正方形的对称群，再来找这个反例。
+
+\section{一张乘法表怎样变成一群变换}\label{sec:g15act}
+两个有限群是否同构，可以想成两张乘法表能否靠重新命名就完全重合。改名字时，行标、列标和表中的结果必须一起改。哪怕两个群都只有十个元素，逐一试过所有命名也很麻烦。理解一个群，还可以换一个问题来问。它能怎样搬动一个集合中的点？
+
+\begin{definition}[群作用]
+一个群 $G$ 在集合 $S$ 上的左作用是一个映射 $G\times S\to S$，记 $(g,x)\mapsto gx$，满足
+\[
+ ex=x,\qquad (gh)x=g(hx)\qquad(g,h\in G,\ x\in S).
+\]
+\end{definition}
+不妨把 $S$ 取成欧氏空间，$G$ 取成仿射群或保距变换群。第一条说恒等变换把每个点留在原处，第二条就是复合的次序。若换成 $\R^n$ 和矩阵群 $\operatorname{GL}(n,\R)$ 或 $\operatorname O(n)$，左乘列向量也是作用，而且还保持向量的加法和数乘。定义本身只用到集合，在点上是否有别的结构、变换是否保留那些结构，要另外说明。
+
+从这两条还可以多读出一步。固定 $g$ 后，映射 $\varphi_g:x\mapsto gx$ 总是双射，因为 $\varphi_{g^{-1}}$ 是它的双侧逆。全体双射在复合下组成置换群 $\operatorname{Sym}(S)$，而 $\varphi_{gh}=\varphi_g\varphi_h$ 说明 $g\mapsto\varphi_g$ 是一个群同态。反过来，给这样的同态，把 $gx$ 定义成 $\varphi_g(x)$，也满足两条公理。两个群元素可能给出相同的双射。这个同态为单射时称作用是\textbf{忠实}的。这时每个元素都能由它对点的作用认出来。
+
+\begin{supplement}[只要求复合律够不够]
+在一个至少有两个点的集合中选定 $p$，让每个群元素都把所有点送到 $p$。这样 $(gh)x$ 与 $g(hx)$ 永远相等，然而连 $e$ 都没有让每个点留在原处。若另知每个元素都给出双射，便可以从 $\varphi_e\varphi_e=\varphi_e$ 两边消去一个 $\varphi_e$，这时第一条才会自动成立。
+\end{supplement}
+
+\subsection{不用另外找空间的三种作用}
+无论 $G$ 是什么群，都可把它本身暂时只看作一个集合。固定 $g$，对其中的点 $u$ 写出
+\[
+ L_g(u)=gu,\qquad R_g(u)=ug^{-1},\qquad T_g(u)=gug^{-1}.
+\]
+为什么右乘要特意加一个逆？试写 $\widetilde R_g(u)=ug$，则 $\widetilde R_g(\widetilde R_h(u))=uhg$，末尾两个因子的次序颠倒。按左作用的约定，需要的是 $ugh$。逆恰好把次序再翻一次，
+\[
+ R_g(R_h(u))=uh^{-1}g^{-1}=u(gh)^{-1}=R_{gh}(u).
+\]
+若本来就约定从右边作右作用，直接用 $u\cdot g=ug$ 满足 $(u\cdot g)\cdot h=u\cdot(gh)$，也没有矛盾。其余两式分别由结合律与
+$g(huh^{-1})g^{-1}=(gh)u(gh)^{-1}$ 验证。取 $g=e$，三者都是恒等。
+
+这里有两个层次容易混淆。$g\mapsto L_g$ 是从 $G$ 到置换群的同态，可是固定一个 $g$ 后，$L_g$ 本身是从 $G$ 到 $G$ 的映射。当 $g\ne e$ 时，$L_g$ 和 $R_g$ 把单位元送走，因此作为 $G$ 到自身的映射都不是群同态。共轭 $T_g$ 却保乘法，因 $guvg^{-1}=(gug^{-1})(gvg^{-1})$，又有逆 $T_{g^{-1}}$，故是自同构。把所有群自同构记作 $\operatorname{Aut}(G)$，就有同态 $G\to\operatorname{Aut}(G),\ g\mapsto T_g$。若 $G$ 交换，每个 $T_g$ 都是恒等。由共轭得到的自同构称为内自同构。它们构成 $\operatorname{Aut}(G)$ 的一个子群，未必给出全部自同构。例如 $\Z$ 的取负映射保加法且可逆，却不可能由共轭得到。与此相对，左乘作用从 $L_g(e)$ 就能读回 $g$。于是 $g\mapsto L_g$ 把 $G$ 同构地放进 $\operatorname{Sym}(G)$ 中。这就是凯莱定理。即使手头只有一张群的乘法表，每一行也已写出一个置换。
+
+再看共轭。哪些 $g$ 一点都不搬？条件是对每个 $u$ 都有 $gug^{-1}=u$，也就是 $gu=ug$。所有这样的元素构成群的\textbf{中心} $Z(G)$，正好是共轭作用的核。把本回已经证明的 $G/\ker f\cong\operatorname{Im}f$ 用于 $g\mapsto T_g$，即得内自同构群同构于 $G/Z(G)$。同一个群改用另一种作用，能够看出的信息便不同。
+
+\begin{supplement}[精选例题：只记原点的像，可否相乘]
+固定 $x\in S$，所有 $gx$ 构成它的轨道。令 $H=G_x=\{g:gx=x\}$，称为稳定子。恒等变换固定 $x$，两个固定 $x$ 的变换的复合与逆仍固定 $x$，故 $H$ 是子群。由于
+\[
+ gx=kx\ \Longleftrightarrow\ k^{-1}g\in H\ \Longleftrightarrow\ gH=kH,
+\]
+轨道上的每一点恰对应一个左陪集。若 $G$ 有限，左乘 $g$ 给出 $H$ 与 $gH$ 的双射，因此 $|G|=|Gx|\,|G_x|$。数点无须给陪集定乘法。
+
+取平面保距变换群，$x=O$，令 $r(X)=-X$，$t(X)=X+(1,0)$。有 $rH=H$，但 $rt$ 把原点送到 $(-1,0)$，$t$ 却把原点送到 $(1,0)$。可见只记原点的像，不足以算复合后的去处。先施行的 $t$ 已经把原点移走，$r$ 对原点的保证管不到新点。这就回答了开头的问题。
+\begin{center}
+\GeoCosetTest
+\end{center}
+沿两行从左往右读，第一步完全相同。第二步选的两个变换在原点处也没有分别，可它们在 $(1,0)$ 处的值相反。于是 $eH=rH$，而 $etH\ne rtH$。
+
+尽管不能把两个陪集相乘，仍然可以让一个群元素搬动一个陪集。规定 $g\cdot(kH)=(gk)H$，将 $k$ 换为 $kh$，$h\in H$，右端不变。这次左因子 $g$ 是给定的元素，无须给它另选代表。对应 $kH\mapsto kx$ 正好把这个作用换回原来在轨道上的作用，因为 $(gk)x=g(kx)$。
+\end{supplement}
+
+\section{正多边形的对称群}\label{sec:g15dihedral}
+把 \S\ref{sec:g14stab} 中的正五边形换成平面正 $n$ 边形 $P_n$，$n\ge3$。选定一个顶点及其相邻顶点。第一个点有 $n$ 种去处，第二个点只有相邻的两个位置可选，选定以后沿边走一圈，每一步都只能走向前一个点以外的相邻点。反过来，旋转可实现前一种绕行次序的全部 $n$ 种选择，先反射再旋转实现另外 $n$ 种。三个不共线顶点的像已能确定平面保距变换，故恰有 $2n$ 个对称。
+
+记 $\rho$ 为绕中心转 $2\pi/n$，$\nu$ 为过一个顶点和中心的轴反射。正多边形的平面保距对称群称为\textbf{二面体群}，
+\[
+ D_n=\{\rho^j,\rho^j\nu:0\le j<n\},\qquad C_n=\langle\rho\rangle=\{\rho^j:0\le j<n\}.
+\]
+其中 $C_n$ 由一个元素生成，叫作 $n$ 阶循环群。定向符号相乘，故保向的部分 $C_n$ 是定向符号同态的核，因而在 $D_n$ 中正规。也有书把本群记作 $D_{2n}$，下标数的是元素个数。辨认记号时可以先问正五边形那一群有多少个元素。
+
+“二面”还可这样理解。把正多边形想成一块有正反两面的薄片。平面中的镜面反射，在空间中可用绕那条镜轴转半周来实现，薄片翻过一面。每个平面对称恰有一种保持空间定向的延拓，因为法向的去向必须与平面定向的变化相配。若两种空间定向都算，便又多一倍。正多面体也给出一批有限变换群，一会儿来看最小的正四面体。
+
+\subsection{共轭把镜轴搬到哪里}
+$C_n$ 中的转角相加，当然交换。加入 $\nu$ 后怎样看出不再交换？看 $\rho\nu\rho^{-1}$ 会不会等于 $\nu$。设 $\nu$ 的镜轴为 $l$，点 $P$ 被这个复合固定，等价于
+\[
+ \nu(\rho^{-1}P)=\rho^{-1}P
+ \quad\Longleftrightarrow\quad \rho^{-1}P\in l
+ \quad\Longleftrightarrow\quad P\in\rho(l).
+\]
+这是关于 $\rho(l)$ 的反射，因为把一对对称点一同转动，公共垂直平分线也随之转动。若求 $\rho^{-1}\nu\rho$，就该用 $\rho^{-1}(l)$。把复合顺序颠倒，轴也要往反方向搬。
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=1.06,font=\small]
+\foreach \a in {90,162,234,306,18}{\fill (\a:1.5) circle (1.4pt);}
+\draw[thick] (90:1.5)--(162:1.5)--(234:1.5)--(306:1.5)--(18:1.5)--cycle;
+\draw[very thick,CourseDefinition] (-90:1.92)--(90:1.92) node[above] {$l$};
+\draw[very thick,CourseResult] (-18:2.02)--(162:2.02) node[left] {$\rho(l)$};
+\draw[very thick,CourseRecall,dashed] (198:2.02)--(18:2.02) node[right] {$\rho^{-1}(l)$};
+\draw[->,thick,CourseResult] (90:1.72) arc (90:162:1.72) node[midway,above left] {$\rho$};
+\fill (0,0) circle (1.5pt) node[below right,yshift=-2mm] {$O$};
+\end{tikzpicture}
+\end{center}
+图中原轴过上顶点，逆时针转过 $72^\circ$ 后改过左上顶点。直线没有定向，要回到自身，转角须为 $\pi$ 的整数倍。$n\ge3$ 时 $0<2\pi/n<\pi$，故新旧镜轴不同，即 $\rho\nu\ne\nu\rho$。同样的道理，拿旋转去共轭平移，得到的仍是平移，只是位移向量转了方向。抽象符号 $gug^{-1}$ 在这里表示将一个动作的几何特征一起搬走。
+
+若把转角取成 $\pi$，由半周转动和关于一条过中心的直线的反射生成的群记作 $D_2$。要画出它的对称图形，可将一条线段的中部向两侧略微撑开，想成一只关于两条垂直轴对称的狭长透镜。两条轴反射的积是半周转动，交换次序仍为半周转动。此时 $D_2$ 有四个元素，恰为交换群（常称克莱因四元群）。讨论非交换性时必须保留 $n\ge3$。
+\begin{center}
+\begin{tikzpicture}[font=\small,>=Stealth]
+\foreach \x/\a/\b/\c/\d/\lab in {0/A/B/P/Q/原图,4.18/B/A/P/Q/沿竖轴反射,8.36/A/B/Q/P/沿横轴反射}{
+ \begin{scope}[shift={(\x,0)}]
+ \draw[CourseAside,dashed](-1.62,0)--(1.62,0)(0,-.86)--(0,.86);
+ \draw[CourseDefinition,thick](-1.22,0) ..controls(-.62,.8)and(.62,.8)..(1.22,0)
+ ..controls(.62,-.8)and(-.62,-.8)..cycle;
+ \fill[CourseResult](-1.22,0)circle(1.6pt)node[below left]{$\a$}
+    (1.22,0)circle(1.6pt)node[below right]{$\b$};
+ \fill[CourseRecall](0,.60)circle(1.6pt)node[above right]{$\c$}
+    (0,-.60)circle(1.6pt)node[below right]{$\d$};
+ \node at(0,-1.32){\lab};
+ \end{scope}}
+\end{tikzpicture}
+\end{center}
+只盯住 $A,B$ 两个端点，图中的横轴反射和恒等就分不开。再标出上、下两点 $P,Q$，能看出两个独立的交换。四个元素在端点集上的作用不忠实，在四个标记上的作用却是忠实的。
+
+\begin{supplement}[正规子群的正规子群]
+回到 \S\ref{sec:g15quot} 留下的问题。取 $G=D_4$，令 $\nu$ 为过一对相对顶点的反射。令 $H=\{e,\rho^2,\nu,\rho^2\nu\}$，$K=\{e,\nu\}$。半周转动保持每一条过中心的直线，故与 $\nu$ 交换，$H$ 是四元交换子群（同构于克莱因四元群），$K\trianglelefteq H$。$H$ 占了群的一半，$g\notin H$ 时 $gH,Hg$ 都是余下的四个元素，故 $H\trianglelefteq G$。而 $\rho\nu\rho^{-1}$ 的轴是另一条对角线，所以它不在 $K$ 中。正规性确实不能逐层向上推出。
+\end{supplement}
+
+\section{给有向圈换编号}\label{sec:g15sym}
+把 $1,\dots,n$ 任意重排，得到有限集合的一个双射。所有这些双射构成\textbf{对称群}，也称 $n$ 元置换群 $S_n$。第一个像有 $n$ 种选法，下一个有 $n-1$ 种，依次下去共有 $n!$ 种。将像写在原编号的下面，乘法仍从右往左读。例如
+\[
+ \begin{pmatrix}1&2&3&4\\4&3&2&1\end{pmatrix}
+ \begin{pmatrix}1&2&3&4\\2&3&1&4\end{pmatrix}
+ =
+ \begin{pmatrix}1&2&3&4\\3&2&4&1\end{pmatrix}.
+\]
+沿着 $1$ 追，右表先给 $2$，左表再从上行找 $2$，得 $3$。同样从 $2,3,4$ 出发，分别走到 $2,4,1$。两张表的下行不能逐列相乘。
+
+\subsection{正四面体为何有二十四个对称}
+把正四面体看成实心凸体。过任一顶点作与对面平行的平面，四面体其余部分都在平面的同一侧，所以这个顶点不可能是四面体中两个不同点的中点。其余点则可以在所在的棱、面或内部沿某个方向向两侧各走同样的一小段，成为所得线段的中点。保距变换保持中点，故正四面体的对称必将顶点送到顶点。四个顶点不共面，故依 \S\ref{sec:g11four} 的四点定理，四个顶点的像唯一决定这个保距变换。反过来任意排列四顶点，六条棱长全相等，四点间的距离全保留。以第一个顶点为原点，向其余三个顶点引三支向量。它们是一组基，点乘可由三边长通过
+$2u\cdot v=|u|^2+|v|^2-|u-v|^2$ 恢复。把这组基线性地送到像四面体的相应三支向量，便保留全部点乘。再把起点平移到新位置，就实现了所指定的保距变换。复合对应于顶点置换的复合，故全对称群同构于 $S_4$。
+
+任一排列都可以用一串对换做出。把应排第一的顶点换到第一位，再把应排第二的顶点换到第二位，直至排完。每交换两个顶点，有向体积换一次号。这也可把四个点的坐标各添一个末分量 $1$ 排成四列，由交换两列看出。因而保向对称恰对应偶置换，构成 $A_4$。一般把置换作用在标准基上，所得置换矩阵的行列式叫作置换的符号。它在复合下相乘，交换两个编号给 $-1$，所以无论选哪一串对换，次数的奇偶性总由最终的行列式决定。故符号为 $1$ 的偶置换构成正规子群 $A_n\trianglelefteq S_n$，称为交错群。若 $n\ge2$，固定一个对换左乘，使奇偶两类一一对应，两类各有 $n!/2$ 个。
+
+\subsection{同样大小的圈能否彼此搬动}
+从每个编号向它的像画一支箭头。每点恰有一入一出，沿箭头走，在有限个点里终会重访某点。第一次重访的一定是出发点，否则这个点有两个不同的前驱。取走走过的一圈，其余各点仍一入一出。这样得到不相交的有向圈，连不动点也算作长度一的圈。沿箭头记录一圈所经的编号，就是循环记法。
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\small,every node/.style={inner sep=2pt}]
+\foreach \x/\a/\b/\c/\d/\e in {0/1/2/3/4/5,4.3/1/2/3/5/4}{
+ \begin{scope}[shift={(\x,0)}]
+ \node (A) at (-.85,.92) {$\a$};\node (B) at (.85,.92) {$\b$};
+ \draw[->,thick,CourseDefinition] (A) to[bend left=29] (B);
+ \draw[->,thick,CourseDefinition] (B) to[bend left=29] (A);
+ \node (C) at (0,0) {$\c$};\node (D) at (-.85,-1.08) {$\d$};\node (E) at (.85,-1.08) {$\e$};
+ \draw[->,thick,CourseResult] (C)--(D);\draw[->,thick,CourseResult] (D)--(E);\draw[->,thick,CourseResult] (E)--(C);
+ \node at (0,-1.7) {$(\a\,\b)(\c\,\d\,\e)$};
+ \end{scope}
+}
+\begin{scope}[shift={(8.6,0)}]
+\foreach \i in {1,...,5}{\node (v\i) at ({162-72*\i}:1.2) {$\i$};}
+\foreach \i/\j in {1/2,2/3,3/4,4/5,5/1}{\draw[->,thick,CourseRecall] (v\i)--(v\j);}
+\node at (0,-1.7) {$(1\,2\,3\,4\,5)$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+左图的 $3$ 走向 $4$，中图的 $3$ 却走向 $5$。两图下行分别是 $(2,1,4,5,3)$ 和 $(2,1,5,3,4)$，它们是不同的置换。但只要把左图的编号 $4,5$ 互换，箭头一支也不搬，就得到中图。右图是单独的一个五元圈，无论怎样给左图换号，也不能把两个圈接成一个。
+
+\begin{courseboard}
+\begin{theorem}[置换群的共轭类]
+$S_n$ 的两个元素共轭，当且仅当每一种长度的圈数都相同。
+\end{theorem}
+\end{courseboard}
+\begin{proof}
+\textbf{思路：} 用一条箭头看共轭的效果。反过来，先配圈再配点，使配好的每一对箭头都与同一个重编号相容。
+
+若 $u(i)=j$，那么 $(gug^{-1})(g(i))=g(j)$。故共轭把每个编号 $i$ 改成 $g(i)$，圈的长度、个数都不变。反过来，若 $u,v$ 的圈数按长度对应，就将等长的圈两两配对。在每对圈上各选一个起点 $a,b$。若圈长为 $m$，规定
+\[
+ g(u^j(a))=v^j(b)\qquad(0\le j<m).
+\]
+这样两个圈一一对应。最后一步也吻合，因为两边再走一步同时回到起点。各圈互不相交且覆盖全部编号，合起来给出一个置换 $g$，处处有 $gu=vg$，所以 $v=gug^{-1}$。
+\end{proof}
+因此在 $S_n$ 中列共轭类，只需列出把 $n$ 写成若干正整数之和的无序分拆。换镜轴与换编号的共同点也在这里。原来的动作未必保持原位，动作之间的关系却被整套搬到了新位置。接下来若想从正规子群和商群拼回原群，就得知道这些搬动怎样参与乘法。
+
+\begin{furtherreading}
+刘毅《群的初步知识》（2018 年 11 月 5 日修订）第 2 页的置换例还可用来辨别两种稳定子。保持子集 $A$ 指 $gA=A$，允许内部互换；逐点固定则须对每个 $a\in A$ 有 $ga=a$。回看透镜图，$D_2$ 的四个元素都保持左右端点组成的集合，只有恒等变换与横轴反射逐点固定它。再看第 2–3 页的同态、核与商群。试分别对整数取余和提取仿射变换的线性部分这两个同态写出 $G/\ker f\cong\operatorname{Im}f$，辨清核在定义域里，像在目标群中。第 4 页的群扩张例子用到二面体群中反射对旋转的共轭。
+\end{furtherreading}
+\Needspace{33\baselineskip}
+\fi
+\begin{chapterreview}
+\ReviewSection{什么时候可以忘掉代表元}
+$H\le G$ 时 $gH=kH$ 当且仅当 $k^{-1}g\in H$，左陪集两两相等或不交。试取 $(gH)(kH)=gkH$。换代表后有 $(gh_1)(kh_2)=gk(k^{-1}h_1k)h_2$，故乘法无歧义恰要求 $H$ 正规，即每个 $k$ 都有 $k^{-1}Hk=H$，也即 $Hk=kH$。必要性以 $hH=H$ 右乘 $kH$ 即得。陪集 $H$ 是商群的单位元，它在自然投影下的原像就是子群 $H$。同态像中各点原像皆为核的陪集，故 $G/\ker f\cong\operatorname{Im} f$（第一同构定理）。
+
+$N\trianglelefteq G,\ H\le G$ 时，$H\cap N\trianglelefteq H$，因为用 $H$ 的元素共轭两边仍分别留在各自子群。正规性不传递。正方形的恒等、半周转动和两条对角线反射组成交换的克莱因四元群。它占全群一半，唯一的非平凡左、右陪集都是其补集，故正规。其中恒等和一条对角线反射组成的子群在四元群内正规，却被四分之一周转动共轭到另一条对角线上。
+
+\ReviewSection{用点的去向查乘法}
+左作用满足 $ex=x,\ (gh)x=g(hx)$，等价于同态 $G\to\operatorname{Sym}(S)$，因为 $g^{-1}$ 给出逆置换。由 $gx=kx\iff k^{-1}g\in G_x$，稳定子 $G_x=\{g:gx=x\}$ 的左陪集给轨道上的点编号。左乘 $g\cdot(kG_x)=gkG_x$ 总有定义，两个陪集却未必能相乘。半周转动和恒等都固定原点，先平移一步再分别做它们，原点却走到相反方向。
+
+在群自身上有 $u\mapsto gu,\ ug^{-1},\ gug^{-1}$。右乘时取逆，是为了使 $h^{-1}g^{-1}=(gh)^{-1}$ 符合左作用的次序。左乘在单位元的值是 $g$，所以忠实。共轭的核是中心 $Z(G)$。共轭总保持乘法，左乘与右乘只有在 $g=e$ 时才保持乘法。平面正 $n$ 边形的对称群 $D_n$ 由转角 $2\pi/n$ 的 $\rho$ 和轴反射 $\nu$ 生成，指定一个顶点的像与沿边绕行的方向，共有 $2n$ 个选择。旋转群 $C_n$ 是定向符号的核。若 $\nu$ 的镜轴为 $l$，则 $\rho\nu\rho^{-1}$ 是以 $\rho(l)$ 为轴的反射，故 $n\ge3$ 时不交换。
+\ifreviewonly
+\begin{center}
+\GeoCosetTest
+\end{center}
+取 $H$ 为原点的稳定子，$t$ 为右移 $(1,0)$，$r$ 为绕原点半周转动。两行里 $eH=rH$，而 $etH\ne rtH$。先把代表元 $e,r$ 各右乘 $t$ 再取左陪集，结果就不同。若把两个相等的集合各右乘 $t$，仍有 $eHt=rHt$。
+\fi
+
+\ReviewSection{共轭就是给箭头图换号}
+$S_n$ 有 $n!$ 个元素，置换矩阵的行列式给出符号同态，每次对换使其变号，核是偶置换组成的 $A_n$。正四面体任一顶点排列保全部棱长，故保一组棱向量的全部点乘，唯一延拓为保距变换，全群、保向群分别是 $S_4,A_4$。把 $u$ 画成 $i\to u(i)$ 的不交有向圈。$gug^{-1}$ 只把编号换成 $g(i)$。等长圈可逐对按箭头配点得到 $gu=vg$，故圈长及其重数恰好分出共轭类。$(1\,2)(3\,4\,5)$ 与 $(1\,2)(3\,5\,4)$ 不同而共轭，和五元圈不共轭。
+\end{chapterreview}

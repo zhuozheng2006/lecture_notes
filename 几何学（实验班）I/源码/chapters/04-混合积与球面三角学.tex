@@ -1,0 +1,416 @@
+\chapter{辨标架细量有向体积\quad 取法向巧解球面三角}\label{ch:g4sphere}
+\newcommand{\GeoSphereTangent}{%
+\begin{tikzpicture}[thick,>=Stealth]
+\begin{scope}
+ \draw[CourseAside] (0,0) circle(1.85);
+ \draw[CourseAside,dashed] (-1.85,0) arc[start angle=180,end angle=0,x radius=1.85,y radius=.65];
+ \draw[CourseAside] (-1.85,0) arc[start angle=180,end angle=360,x radius=1.85,y radius=.65];
+ \coordinate(A) at (0,1.73);\coordinate(B) at (-1.308,-.46);\coordinate(C) at (1.308,-.46);
+ \draw[CourseResult,very thick,fill=CourseResult!8] (A) .. controls (-.72,1.47) and (-1.32,.55) .. (B)
+ arc[start angle=225,end angle=315,x radius=1.85,y radius=.65]
+ .. controls (1.32,.55) and (.72,1.47) .. (A);
+ \draw[dashed] (A)--(0,0)--(B) (0,0)--(C);
+ \node[above=4pt] at (A) {$\alpha$};\node[below] at (B) {$\beta$};\node[below] at (C) {$\gamma$};
+ \node[below] at (0,-.65) {$a$};
+\end{scope}
+\begin{scope}[shift={(5.1,-.35)}]
+ \draw[->] (0,0)--(2.45,0) node[right] {$t_\beta$};
+ \draw[->] (0,0)--(40:2.45) node[right] {$t_\gamma$};
+ \draw[->,CourseResult] (0,0)--(90:2.45) node[above] {$n_\beta$};
+ \draw[->,CourseResult] (0,0)--(130:2.45) node[above] {$n_\gamma$};
+ \draw (1,0) arc (0:40:1) node[midway,right] {$A$};
+ \draw[CourseResult] (0,1) arc (90:130:1) node[midway,above] {$A$};
+ \fill (0,0) circle(1.7pt) node[below] {$\alpha$};
+\end{scope}
+\end{tikzpicture}%
+}
+\ifreviewonly\else
+
+从北极沿一条经线走到赤道，朝东沿赤道走四分之一圈，再沿另一条经线回到北极。这条闭合路线有三个直角。它的三条边一样长，却不满足平面直角三角形的勾股定理。球面上的三角形究竟怎样由边求角、由角求边？
+
+若只沿着弧线看，很难把任意两个角放在一起计算。退到球心来看，经线、赤道都落在过球心的平面里。找出这些平面的法向量，便可用点乘和叉乘量角。第三回 \S\ref{sec:g3dot} 和 \S\ref{sec:g3cross} 已把两种乘法分别弄清楚，这里还少一件工具。对两支法向量做叉乘时，得到的方向容易看出，长度却牵涉三个不同的向量。先研究怎样把三个向量合成一个数。
+
+\section{有向体积与标架的选择}\label{sec:g4triple}
+\subsection{几何量与标架坐标的分工}
+上回发现，斜基下不能照搬点乘和叉乘的坐标公式。若用三支向量的坐标列算行列式，换一组基，算出的数会不会变？要回答这个问题，得先说清几何上究竟量的是什么。
+
+用长为 $3,4,5$ 的绳段围成三角形来作直角，把地块分成三角形比较面积，都可以从图形得到启发。可是说点“没有部分”，还不能判断哪个点在另两点之间。用直边图形逐次逼近曲边区域，也得说明每一步比的是什么、怎样取极限。类似的例子是级数 $1-1+1-1+\cdots$。两两配对看似得零，留出首项再配对又像是得一。其实部分和在一和零之间交替，级数并不收敛。把前 $n$ 个部分和的平均值取极限，才得到 $1/2$。
+
+回到几何里，坐标能把“介于两点之间”说得很精确。在 $(E^3,d_E)$ 里，严格介于不同点 $P,Q$ 之间的点可以写作 $(1-t)P+tQ$ 且 $0<t<1$，点的坐标是现成的。可若把一个三维空间放在 $E^4$ 中，写成 $x_1+x_2+x_3+x_4=1$，它上面就没有现成的三根正交坐标轴。想在其中重现 $E^3$ 的方格，须取一个点当原点，并在这个超平面内选三支单位正交的方向向量。两点坐标相减后，右端的常数消去，所以这三支向量的分量各自满足 $v_1+v_2+v_3+v_4=0$。这样的选择不唯一。以下把 $V(E^3)$ 简记为 $V$，区分向量自身所确定的量和写下它们时借用的标架。
+
+\begin{classroomqa}[典范标架里的三支基向量究竟是什么？]
+在典范模型里，它们的分量依次是 $(1,0,0)$、$(0,1,0)$ 和 $(0,0,1)$。任取一组基，用它自己作坐标基时，也会写出这三组数。单看这三组数并不能证明所取的是右手单位正交基。要比较两个标架，得把两组向量放到同一标架下再看。
+\end{classroomqa}
+
+\subsection{用一块底面选定高的正向}
+\begin{definition}[混合积]
+在已选定右手方向的三维欧氏空间里，令
+\[
+ [\vec a\,\vec b\,\vec c]=(\vec a\times\vec b)\cdot\vec c.
+\]
+这是从 $V\times V\times V$ 到 $\R$ 的映射，三个位置上的向量分别参与线性运算。
+\end{definition}
+
+若 $\vec a,\vec b$ 不共线，令 $\vec n=(\vec a\times\vec b)/|\vec a\times\vec b|$。叉乘的长度等于底面积，$\vec n\cdot\vec c$ 等于有向高，于是
+\[
+ [\vec a\,\vec b\,\vec c]=|\vec a\times\vec b|(\vec n\cdot\vec c).
+\]
+这就是三支向量所张平行六面体的有向体积。把斜棱的终点往平行于底面的方向挪，高不变。让终点穿过底面所在的平面时，高的符号反转。若底面退化，叉乘为零，体积也为零。因此混合积为零恰好表示三向量共面。
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,thick,scale=.9]
+\coordinate (O) at (0,0);\coordinate (A) at (4.4,0);
+\coordinate (B) at (1.4,1.3);\coordinate (D) at (5.8,1.3);
+\coordinate (C) at (2.45,3.5);\coordinate (H) at (2.45,.65);
+\fill[CourseResult!10] (O)--(A)--(D)--(B)--cycle;
+\draw[CourseAside] (B)--(D)--(A) (A)--($(A)+(C)$) (D)--($(D)+(C)$) (B)--($(B)+(C)$);
+\draw[CourseAside] (C)--($(A)+(C)$)--($(D)+(C)$)--($(B)+(C)$)--cycle;
+\draw[->] (O)--(A) node[below] {$\vec a$};
+\draw[->] (O)--(B);\node at (1.60,.84) {$\vec b$};
+\draw[->] (O)--(C) node[above] {$\vec c$};
+\draw[->,CourseResult] (O)--(0,3.15) node[left] {$\vec n$};
+\draw[dashed,CourseDefinition] (C)--node[right,pos=.48] {$h$} (H)--(O);
+\draw[CourseDefinition] (H)++(.23,0)--++(0,.23)--++(-.23,0);
+\draw[CourseDefinition] (H)--++(.6,0);
+\end{tikzpicture}
+\end{center}
+
+图中 $h=\vec n\cdot\vec c$。取绝对值才得到通常的高和体积。这个解释也给出了第一回 \S\ref{sec:g1ratio} 三阶行列式体积练习所需的几何量，下面证明它怎样与行列式相接。
+
+\subsection{少掉的一个因子}
+在右手单位正交基下写 $\vec a,\vec b,\vec c$ 的坐标为三列。把叉乘的三个分量逐一与 $c_i$ 相乘相加，得到
+\[
+\begin{aligned}
+ [\vec a\,\vec b\,\vec c]
+ &=(a_2b_3-a_3b_2)c_1+(a_3b_1-a_1b_3)c_2
+     +(a_1b_2-a_2b_1)c_3\\
+ &=\begin{vmatrix}a_1&b_1&c_1\\a_2&b_2&c_2\\a_3&b_3&c_3\end{vmatrix}.
+\end{aligned}
+\]
+还有一种更短的核验。两边都是三线性的，只需让三列依次取基向量。两列相同时两边都是零。若三列为 $\vec e_1,\vec e_2,\vec e_3$ 的某一排列，先叉前两支，再和第三支点乘，循环排列得一，另三种排列得负一，和行列式的值相同。
+
+按第三列展开便得到上式。沿循环下标先写三个正项 $a_1b_2c_3,a_2b_3c_1,a_3b_1c_2$，再把每项 $b,c$ 的下标交换得到三个待减项。这种对角线记法到四阶就不适用了，按行或列展开、乘以 $(-1)^{i+j}$ 的代数余子式方法则仍适用。
+
+交换任意两列，行列式变号。循环轮换相当于交换两次，因而
+\[
+ [\vec a\,\vec b\,\vec c]=[\vec b\,\vec c\,\vec a]
+ =[\vec c\,\vec a\,\vec b],
+ \qquad
+ (\vec a\times\vec b)\cdot\vec c=\vec a\cdot(\vec b\times\vec c).
+\]
+最后一步用点乘的对称性。这条换位公式常能把夹在点乘两侧的两个叉乘挪到一起。
+
+\begin{classroomqa}[只要是右手基，就可以照抄这个行列式吗？]
+拿原来的三支单位基向量作待测向量，再把每支基向量都放大成原来的两倍，右手次序没有变。三个待测向量的新坐标列却都除以二，行列式只剩 $1/8$，而原来三个向量张成的体积仍是一。行列式只记录用了多少个基底的平行六面体，还得问每个这样的六面体体积多大。
+\end{classroomqa}
+
+\begin{proposition}[任意基下的混合积]
+设 $X$ 的三列依次为 $\vec a,\vec b,\vec c$ 在有序基 $\vec e_1,\vec e_2,\vec e_3$ 下的坐标，则
+\[
+ [\vec a\,\vec b\,\vec c]=[\vec e_1\,\vec e_2\,\vec e_3]\det X .
+\]
+\end{proposition}
+\begin{proof}
+由三线性将左边展开为 $\sum_{i,j,k}a_i b_j c_k[\vec e_i\,\vec e_j\,\vec e_k]$。两指标相同时，相应项为零。其余六项中的混合积按排列顺序各等于基的混合积或它的相反数，提取共同因子后正是上述六项展开。
+\end{proof}
+
+所以右手单位正交标架可直接用坐标行列式，左手单位正交标架要添负号。一般标架要保留基的有向体积。恰好有向体积为一的斜基也能直接用行列式。这里始终固定空间的定向。若连同“正向”的定义一起翻转，叉乘与混合积本身也会变号，不能把这件事和只改写坐标混在一起。
+
+\begin{supplement}[在斜基里怎样读出一个分量]
+若 $\vec d=x\vec a+y\vec b+z\vec c$，与 $\vec a$ 点乘通常不能单独留下 $x$，因为 $\vec b,\vec c$ 可能都不垂直于 $\vec a$。改与 $\vec b\times\vec c$ 点乘，后两项立即消失。记 $D=[\vec a\,\vec b\,\vec c]\ne0$，循环使用这一办法便得
+\[
+ x=\frac{[\vec d\,\vec b\,\vec c]}{D},\qquad
+ y=\frac{[\vec a\,\vec d\,\vec c]}{D},\qquad
+ z=\frac{[\vec a\,\vec b\,\vec d]}{D}.
+\]
+例如 $x$ 是用 $\vec d$ 和用 $\vec a$ 作斜棱时，两座同底平行六面体的有向高之比。把分子分母都换成同一标架下的坐标行列式，基的有向体积正好约去。这就是三元线性方程组的克拉默法则。
+\end{supplement}
+
+\section{怎样消去连续的叉乘}\label{sec:g4product}
+\subsection{绕轴转动的正号}
+给一条定向轴，取沿它的单位向量 $\vec e$。若 $\vec v\perp\vec e$，则 $\vec e\times\vec v$ 的长度等于 $|\vec v|$，且与 $\vec v$ 垂直。从轴的正端向原点看，把 $\vec v$ 逆时针转直角就得到这支向量。图中让轴指向读者，两根虚线分别给出转动后的向量在原方向和垂直方向上的分量。
+
+\begin{center}
+\begin{tikzpicture}[thick,>=Stealth]
+\coordinate(O) at (0,0);\coordinate(P) at (35:3.1);
+\draw[CourseAside] (3.1,0) arc(0:90:3.1);
+\draw[->] (O)--(3.1,0) node[right] {$\vec v$};
+\draw[->] (O)--(0,3.1) node[above] {$\vec e\times\vec v$};
+\draw[dashed,CourseDefinition] (P)--(P|-O) node[below] {$|\vec v|\cos\theta$};
+\draw[dashed,CourseDefinition] (P)--(P-|O) node[left] {$|\vec v|\sin\theta$};
+\draw[->,CourseResult] (O)--(P) node[above right] {$\vec v(\theta)$};
+\draw[->] (1,0) arc(0:35:1) node[midway,right] {$\theta$};
+\draw (O) circle(.09);\fill (O) circle(.03) node[below left] {$\vec e$};
+\end{tikzpicture}
+\end{center}
+
+因此转角 $\theta$ 后的向量是
+\[
+ \vec v(\theta)=\cos\theta\,\vec v+\sin\theta\,(\vec e\times\vec v).
+\]
+这个二项式是为单位轴向量和垂直于轴的 $\vec v$ 推出的。忘记谁叉谁，就令轴指向自己，想象表盘上由三点钟转向十二点钟。
+
+\begin{supplement}[斜着的向量]
+沿轴分量 $\vec u=(\vec e\cdot\vec v)\vec e$ 不动，只转动 $\vec v-\vec u$。把上式用到后一部分，并注意 $\vec e\times\vec u=\vec0$，便得到
+\[
+ \vec v(\theta)=\cos\theta\,\vec v+\sin\theta\,(\vec e\times\vec v)
+       +(1-\cos\theta)(\vec e\cdot\vec v)\vec e .
+\]
+将 $\vec v=\vec e$ 代回，立刻看出末项不可少。
+\end{supplement}
+
+\subsection{二重叉乘和拉格朗日恒等式}
+点乘一次就给出实数，叉乘却仍给向量，还可以继续叉下去。遇到一长串已加括号的叉乘，若能把相邻两次叉乘改写成点乘与数乘，就能逐步缩短式子。外层若把内部的向量放在左边，可先用反对称性换到右边。
+
+\begin{courseboard}[二重叉乘公式]
+\[
+ \vec a\times(\vec b\times\vec c)
+ =(\vec a\cdot\vec c)\vec b-(\vec a\cdot\vec b)\vec c .
+\]
+\end{courseboard}
+
+为什么结果只涉及 $\vec b,\vec c$ 两个方向？当它们不共线时，外层叉乘必垂直于它们的法向量，因而落在这两个方向所张的平面内。再与 $\vec a$ 点乘应当得到零，右端两项恰好抵消。不过仅凭垂直还不能确定倍数与正负。取 $\vec a=\vec b=\vec e_1$，$\vec c=\vec e_2$，在右手单位正交基上左端为 $-\vec e_2$，就能记住第二项前的负号。
+
+\begin{supplement}[只需核验基向量]
+两端对三个位置分别线性，故只需把 $\vec a,\vec b,\vec c$ 换成单位正交基里的 $\vec e_i,\vec e_j,\vec e_k$。若 $j=k$，两端同时为零。若三者互异，内层叉乘沿 $\vec e_i$，再叉一次为零，右端两点乘也为零。若 $j\ne k$ 且 $i=j$，绕 $\vec e_j$ 连转两次直角，结果是 $-\vec e_k$。若 $i=k$，交换内层次序多出一个负号，结果为 $\vec e_j$。这四种情形恰与右端一致。这里也可对照左结合的写法
+\[
+ (\vec a\times\vec b)\times\vec c
+ =(\vec c\cdot\vec a)\vec b-(\vec c\cdot\vec b)\vec a.
+\]
+即将 $(\vec a\times\vec b)\times\vec c=-\vec c\times(\vec a\times\vec b)$ 按原式展开（依次以 $\vec c,\vec a,\vec b$ 充当三个因子），再将所得两项反号。
+\end{supplement}
+
+将左结合式连同两个循环轮换式相加，每一项都与另一项抵消，就重得第三回 \S\ref{sec:g3jacobi} 的雅可比恒等式。再看两支法向量的点乘。先用混合积换位，再消去内部连续的叉乘，得到拉格朗日恒等式
+\[
+\begin{aligned}
+ (\vec a\times\vec b)\cdot(\vec c\times\vec d)
+ &=\vec a\cdot\bigl(\vec b\times(\vec c\times\vec d)\bigr)\\
+ &=(\vec a\cdot\vec c)(\vec b\cdot\vec d)
+   -(\vec a\cdot\vec d)(\vec b\cdot\vec c)\\
+ &=\begin{vmatrix}
+ \vec a\cdot\vec c&\vec b\cdot\vec c\\
+ \vec a\cdot\vec d&\vec b\cdot\vec d
+ \end{vmatrix}.
+\end{aligned}
+\]
+令 $\vec c=\vec a,\vec d=\vec b$，便是叉乘长度的平方公式。现在把不同的 $\vec c,\vec d$ 留下，正好可以比较球面上两条大圆弧所处的平面。
+
+\section{球面上的边、角与距离}\label{sec:g4sphere}
+夜空中两颗星究竟相隔多远，观测者未必知道。若只想知道从一个方向转到另一个方向要转多少，则把两条视线截在以观测者为中心的单位球面上，问题就有了确定的答案。沿天赤道、黄道等大圆量弧，也会遇到这样的三角学问题。一颗行星在恒星背景前逐夜变换方位，要预报它下一次出现在哪里，先得能把某一时刻测到的几段角距离换算成别的角距离。这是古代天文计算推动球面三角学的一个原因。
+
+\begin{definition}[球面距离]
+在 $E^3$ 中取单位球面 $S^2$，将球面点与从球心指向该点的单位向量认同。规定
+\[
+ d_S(\alpha,\beta)=\arccos(\alpha\cdot\beta)\in[0,\pi].
+\]
+过球心的平面截球面所得的圆叫作大圆。两点不同且不对径时，这个距离等于连接两点的大圆劣弧长。
+\end{definition}
+
+从球心看的夹角是弧度，单位圆上恰与弧长相等。球面任意两点相距至多 $\pi$，不像平面上的点可以任意远离。对径点可沿不同的大圆半周走到，最短路不唯一。日常所谓的“沿纬线一直走”，若离开赤道，所循的圆就不再是大圆了。
+
+\begin{supplement}[距离的三角不等式]
+设 $u=d_S(\alpha,\gamma)$，$v=d_S(\gamma,\beta)$。若 $u+v\ge\pi$，已经够大。否则把 $\alpha,\beta$ 都分成沿 $\gamma$ 和垂直于 $\gamma$ 两部分。两垂直分量长度是 $\sin u,\sin v$，点乘不小于 $-\sin u\sin v$。所以
+\[
+ \alpha\cdot\beta\ge\cos u\cos v-\sin u\sin v=\cos(u+v).
+\]
+在 $[0,\pi]$ 上余弦递减，故 $d_S(\alpha,\beta)\le u+v$。非负、对称和分离不同点可从定义读出。
+
+为何弧长真能实现最短距离？固定起点 $\alpha$，沿任意分段光滑球面曲线 $x(t)$ 记 $\rho(t)=d_S(\alpha,x(t))$。在光滑且 $0<\rho<\pi$ 的部分，对 $\cos\rho=\alpha\cdot x$ 求导，得 $-\sin\rho\,\rho'=\alpha\cdot x'$。又因 $x\cdot x'=0$ 有
+\[
+ |\rho'|=\frac{|(\alpha-\cos\rho\,x)\cdot x'|}{\sin\rho}\le |x'|.
+\]
+这是因为分子第一支向量的长度恰为 $\sin\rho$。对非零的目标距离 $L$，为避开分母为零的端点，取 $0<\varepsilon<L/2$。由连续性，曲线先后达到 $\varepsilon$ 和 $L-\varepsilon$ 这两个距离。截到首次达到后者为止，再向前找最后一次达到前者的时刻。两时刻之间分母始终非零，分段积分便知这段路长至少为 $L-2\varepsilon$。再令 $\varepsilon\downarrow0$，所得曲线长度至少为 $L$。两点不对径时大圆短弧达到下界。若两点对径，连接它们的任一大圆半弧长都是 $\pi$，也都达到下界。
+\end{supplement}
+
+以下取不在同一大圆上的三点，沿三条短弧围成通常的凸球面三角形。用 $\alpha,\beta,\gamma$ 表示三个顶点的单位向量，$A,B,C$ 表示相应内角，$a,b,c$ 表示相应对边的弧长，全都在 $(0,\pi)$ 中。特别地
+\[
+ a=\angle(\beta,\gamma),\qquad b=\angle(\gamma,\alpha),
+ \qquad c=\angle(\alpha,\beta).
+\]
+
+\begin{center}
+\GeoSphereTangent
+\end{center}
+左图的三条弧是球面上的测地线段。右图另取一个角度作示意，只画出 $\alpha$ 处切平面，从球面外侧看，$t_\beta,t_\gamma$ 分别指向沿两弧出发的方向。它们的夹角定义了 $A$，也就是两条弧所在的两个半平面沿球心至 $\alpha$ 所成的二面角。
+
+\begin{classroomqa}[用平面法向量量角，会不会误取补角？]
+令 $t_\beta=\beta-(\alpha\cdot\beta)\alpha$，即从 $\beta$ 去掉径向分量，类似地取 $t_\gamma$。第一支向量仍在 $\alpha,\beta$ 张成的平面内，又与 $\alpha$ 垂直，正好沿大圆在 $\alpha$ 处的切线。因 $t_\beta\cdot\beta=\sin^2 c>0$，它朝向通往 $\beta$ 的短弧；对 $t_\gamma$ 用同一计算得 $t_\gamma\cdot\gamma=\sin^2 b>0$，同样朝向通往 $\gamma$ 的短弧。由同一支 $\alpha$ 从左侧作叉乘，把两向量在切平面上同转直角，得 $n_\beta=\alpha\times\beta$ 和 $n_\gamma=\alpha\times\gamma$。同转保持夹角，故这两支法向量的夹角正是 $A$。若只把其中一支交换叉乘顺序，就会误取 $\pi-A$。这里无需法向量单位化，接下来恰好要用它们的长度。
+\end{classroomqa}
+\section{球面正弦定理与余弦定理}\label{sec:g4trig}
+若想把球面三角形分割成直角三角形，须先选辅助弧，再设法消掉分割时引进的新边和新角。向量方法能直接比较界定 $A$ 的两个平面。有了两支法向量，要求 $\sin A$ 自然先算叉乘，要求 $\cos A$ 就先算点乘。原来三条弧的长度都已经藏在顶点向量的夹角里，运算后只需认出它们。
+
+\subsection{叉乘给出正弦}
+两支法向量的长度分别是 $\sin c,\sin b$，所以
+\[
+ |(\alpha\times\beta)\times(\alpha\times\gamma)|
+       =\sin c\,\sin b\,\sin A.
+\]
+另一方面，用 \S\ref{sec:g4product} 的二重叉乘公式，先把第一个括号当作一整个向量，便有
+\[
+\begin{aligned}
+ (\alpha\times\beta)\times(\alpha\times\gamma)
+ &=\bigl((\alpha\times\beta)\cdot\gamma\bigr)\alpha
+   -\bigl((\alpha\times\beta)\cdot\alpha\bigr)\gamma\\
+ &=[\alpha\,\beta\,\gamma]\,\alpha .
+\end{aligned}
+\]
+第二项消失，是因为叉乘垂直于参与运算的 $\alpha$。两大圆平面的交线正是 $\alpha$ 所在的轴，结果也确实沿着它。取模，再除以 $\sin a\sin b\sin c>0$，右端不随循环轮换而改变，得到
+
+\begin{courseboard}[球面正弦定理]
+\[
+ \frac{\sin A}{\sin a}=\frac{\sin B}{\sin b}=\frac{\sin C}{\sin c}
+ =\frac{|[\alpha\,\beta\,\gamma]|}{\sin a\,\sin b\,\sin c}.
+\]
+\end{courseboard}
+若只从一条边的正弦去求边，$a$ 与 $\pi-a$ 仍可能混淆。这时还要看余弦的符号。
+
+\subsection{点乘给出余弦}
+直接量两法向量的点乘得 $\sin c\sin b\cos A$。用前面的拉格朗日恒等式算同一个数，则有
+\[
+ (\alpha\times\beta)\cdot(\alpha\times\gamma)
+ =(\alpha\cdot\alpha)(\beta\cdot\gamma)
+  -(\alpha\cdot\gamma)(\alpha\cdot\beta)=\cos a-\cos b\cos c .
+\]
+这里不能取绝对值，钝角时余弦正要保留负号。移项得到
+
+\begin{courseboard}[球面余弦定理]
+\[
+ \cos a=\cos b\cos c+\sin b\sin c\cos A .
+\]
+轮换 $a,b,c$ 及对应角，得到另两式。
+\end{courseboard}
+
+若 $A=\pi/2$，这一式变成 $\cos a=\cos b\cos c$。本回开头的路线满足 $a=b=c=\pi/2$，代入得到 $0=0$。这种直角关系取代了熟悉的平方和。若三边都缩到 $O(\varepsilon)$，利用 $\sin x=x+O(x^3)$、$\cos x=1-x^2/2+O(x^4)$，得到
+\[
+ 1-\tfrac12 a^2=1-\tfrac12(b^2+c^2)+bc\cos A+O(\varepsilon^4).
+\]
+两边的常数一抵消，二阶项就给出平面余弦定理的形式。小范围内两种几何相近，在整颗球上却不能直接套用平面公式。
+
+\section{极三角形与由角求边}\label{sec:g4polar}
+对顶角求余弦，原先还需给出两条边。若想把角与边的地位交换，最好在同一个球上找到一个新三角形，使它的边长能量出原来的角。刚才的每一条边都提供了一支法向量，将它化成单位向量，就得到球面上的一个新点。
+
+\begin{definition}[极三角形]
+按循环次序取
+\[
+ \alpha'=\frac{\beta\times\gamma}{\sin a},\qquad
+ \beta'=\frac{\gamma\times\alpha}{\sin b},\qquad
+ \gamma'=\frac{\alpha\times\beta}{\sin c}.
+\]
+三支向量长度均为一。它们各自垂直于另外两原顶点向量，但与对应的原顶点点乘非零。将它们的线性关系依次与原顶点点乘，便知三者线性无关。以这三点为顶点，仍用短弧作边，就有了一个新球面三角形。
+\end{definition}
+
+试验证新三角形的边角关系为
+\[
+ a'=\pi-A,\quad b'=\pi-B,\quad c'=\pi-C,\qquad
+ A'=\pi-a,\quad B'=\pi-b,\quad C'=\pi-c.
+\]
+
+\begin{supplement}[为什么两次取极都要检查符号]
+新边 $a'$ 量的是 $\gamma\times\alpha$ 与 $\alpha\times\beta$ 的夹角。量 $A$ 时用的是 $\alpha\times\gamma$ 与 $\alpha\times\beta$，恰有一支反向，所以 $a'=\pi-A$。轮换得其余两式。
+
+要量新角，干脆再作一次相同的构造。设 $T=[\alpha\,\beta\,\gamma]\ne0$。借用上一节正弦定理证明中的叉乘计算，
+\[
+ \beta'\times\gamma'
+ =\frac{(\gamma\times\alpha)\times(\alpha\times\beta)}
+ {\sin b\sin c}
+ =\frac{T\alpha}{\sin b\sin c}.
+\]
+归一化后 $\alpha''=\operatorname{sgn}(T)\alpha$。另外两个顶点同乘一个符号，故再取极所得三角形即使整体到了对径一侧，边长仍是 $a,b,c$。已证的边长公式给出 $a=a''=\pi-A'$，新角关系也就得到了。
+
+新三角形本身的定向如何？用上面求出的 $\beta'\times\gamma'$ 与 $\alpha'$ 点乘，
+\[
+ [\alpha'\,\beta'\,\gamma']
+ =\frac{T^2}{\sin a\sin b\sin c}>0.
+\]
+可见按这套循环次序取出的三支法向量总排成右手基。原三角形若是左手次序，就不可能连续取两次极后逐点原样返回。
+\end{supplement}
+
+将极三角形代入 $\cos c'=\cos a'\cos b'+\sin a'\sin b'\cos C'$。补角的正弦不变，余弦变号，因此
+\[
+ -\cos C=\cos A\cos B-\sin A\sin B\cos c.
+\]
+\begin{courseboard}[对偶余弦定理]
+\[
+ \cos C=-\cos A\cos B+\sin A\sin B\cos c .
+\]
+\end{courseboard}
+极三角形的正弦定理只会再给出原来的正弦比例。余弦定理却给出了新信息。已知一个非退化球面三角形的三个角，就能算出
+\[
+ \cos c=\frac{\cos C+\cos A\cos B}{\sin A\sin B}.
+\]
+边长在 $(0,\pi)$ 内，由余弦唯一确定。轮换可求三边。所以同一单位球上的两个三角形，三角对应相等就全等。这里全等指能由一个球面等距变换使它们重合，允许反射。
+
+\begin{supplement}[从三条边到一个等距变换]
+在单位正交基下把两组三顶点单位向量分别按列排成 $3\times3$ 矩阵 $X,Y$。三条边相等意味着相应顶点两两点乘相等，故 $X^{\mathsf T}X=Y^{\mathsf T}Y$。由非退化性两矩阵可逆。要把第一组三个顶点逐一送到第二组，线性变换矩阵必须满足 $QX=Y$，故取 $Q=YX^{-1}$。由两组点乘相同，$Q^{\mathsf T}Q=(X^{-1})^{\mathsf T}Y^{\mathsf T}YX^{-1}=I$。它把原三顶点分别送到目标顶点，限制在单位球面上又保持点乘、球面距离和短弧，因而给出所需的全等。
+\end{supplement}
+
+要解一个球面三角形，已知两边及夹角可先求第三边，再用余弦定理求另外两个角。若已知两角及夹边，就对极三角形做同样的事。三边三角都求出了，怎样继续求中线的长？
+
+\begin{supplement}[从弦的中点走到弧的中点]
+令 $M$ 为从 $\beta$ 到 $\gamma$ 的短弧的中点。下图只画这条大圆所在的平面。弦中点 $N=(\beta+\gamma)/2$ 在球内，须将它沿半径推到球面才得到 $M$。
+
+\begin{center}
+\begin{tikzpicture}[thick,>=Stealth]
+\coordinate(O) at (0,0);\coordinate(B) at (45:2.4);
+\coordinate(C) at (-45:2.4);\coordinate(M) at (2.4,0);
+\coordinate(N) at (B|-O);\coordinate(S) at ($(B)+(C)$);
+\draw[CourseAside] (-59:2.4) arc(-59:59:2.4);
+\draw[CourseResult,very thick] (C) arc(-45:45:2.4);
+\draw[->] (O)--(B) node[above] {$\beta$};
+\draw[->] (O)--(C) node[below] {$\gamma$};
+\draw[CourseAside,dashed] (B)--(S)--(C);
+\draw[CourseAside] (B)--(C);
+\draw[->,CourseDefinition] (O)--(S) node[right] {$\beta+\gamma$};
+\draw (N)++(-.17,0)--++(0,.17)--++(.17,0);
+\draw (.78,0) arc(0:45:.78) node[midway,right,yshift=1.2mm] {$a/2$};
+\fill (O) circle(1.5pt) node[left] {$O$};
+\fill (N) circle(1.5pt) node[below left] {$N$};
+\fill[CourseResult] (M) circle(1.7pt) node[above right] {$M$};
+\end{tikzpicture}
+\end{center}
+
+等腰三角形 $O\beta\gamma$ 给出 $|ON|=\cos(a/2)>0$。于是 $M=(\beta+\gamma)/(2\cos(a/2))$。记中线的球面长为 $m=d_S(\alpha,M)$，则
+\[
+ \cos m=\alpha\cdot M=\frac{\cos b+\cos c}{2\cos(a/2)}.
+\]
+在开头三个角都是直角的例子里，分子为零，故 $m=\pi/2$。从北极走到赤道弧中点，确实也要走四分之一圆周。
+\end{supplement}
+
+\Needspace{6\baselineskip}
+从三角形三个内角还能读出单位球面上的面积 $A+B+C-\pi$。这说明角和大于 $\pi$，包含另一球面三角形且多出正面积的三角形，内角和也更大。开头的三直角三角形占全球的八分之一，面积应为 $4\pi/8=\pi/2$，与上式吻合。为什么角和恰好多出一块面积？若把三个角各自夹住的球面区域拼在一起，哪些地方被重复计算？下一回从面积应该满足的性质出发证明这个公式。在此以前，三条三角学定理的推导都没有用它。
+
+\fi
+\begin{chapterreview}
+\ReviewSection{混合积、标架与二重叉乘}
+固定空间的定向，$[\vec a\,\vec b\,\vec c]=(\vec a\times\vec b)\cdot\vec c$ 等于底面积乘有向高，零值判共面。它三线性，换两项变号，循环不变，故 $(\vec a\times\vec b)\cdot\vec c=\vec a\cdot(\vec b\times\vec c)$。在有序基下令三列坐标为 $X$，则混合积为 $[\vec e_1\,\vec e_2\,\vec e_3]\det X$。右手单位正交基的因子是一，左手单位正交基是负一，只知右手还不够。若要从 $\vec d=x\vec a+y\vec b+z\vec c$ 中求 $x$，就与 $\vec b\times\vec c$ 点乘。当三支基向量无关时，$x=[\vec d\,\vec b\,\vec c]/[\vec a\,\vec b\,\vec c]$。
+
+若 $|\vec e|=1$ 且 $\vec e\perp\vec v$，从轴正端看，转角 $\theta$ 得 $\cos\theta\,\vec v+\sin\theta(\vec e\times\vec v)$。一般向量须保留沿轴分量。消去连续的叉乘用
+\[
+ \vec a\times(\vec b\times\vec c)
+ =(\vec a\cdot\vec c)\vec b-(\vec a\cdot\vec b)\vec c.
+\]
+以 $\vec a=\vec b=\vec e_1,\vec c=\vec e_2$ 验负号。三线性使得只需验证基向量。混合积换位后用这一式，得
+\[
+ (\vec a\times\vec b)\cdot(\vec c\times\vec d)=
+ (\vec a\cdot\vec c)(\vec b\cdot\vec d)-(\vec a\cdot\vec d)(\vec b\cdot\vec c).
+\]
+
+\ReviewSection{用法向量求球面三角形的边角}
+单位球面距离为两单位向量的夹角。三点 $\alpha,\beta,\gamma$ 不在同一大圆，顶点内角依次为 $A,B,C$，相应对边的短弧长为 $a,b,c$。在 $\alpha$ 处，把 $\beta,\gamma$ 投到垂直于 $\alpha$ 的平面，再同向转直角，得到 $\alpha\times\beta,\alpha\times\gamma$。它们的夹角是 $A$，长度分别为 $\sin c,\sin b$。两法向量叉乘得 $[\alpha\,\beta\,\gamma]\alpha$，取模后除以 $\sin a\sin b\sin c$ 再循环。点乘得 $\cos a-\cos b\cos c$，须保留符号。于是
+\[
+ \frac{\sin A}{\sin a}=\frac{\sin B}{\sin b}=\frac{\sin C}{\sin c},
+ \qquad \cos a=\cos b\cos c+\sin b\sin c\cos A.
+\]
+把 $\beta\times\gamma,\gamma\times\alpha,\alpha\times\beta$ 各自单位化，得到极三角形。量新边时一支法向量反向，故 $a'=\pi-A$。再取极时，$\beta'\times\gamma'=[\alpha\,\beta\,\gamma]\alpha/(\sin b\sin c)$。归一化后，三个原顶点向量同乘混合积的符号，边长不变，所以 $A'=\pi-a$。代入余弦定理得
+\[
+ \cos C=-\cos A\cos B+\sin A\sin B\cos c.
+\]
+三角决定三边。若在单位正交基下将两组三顶点单位向量按列排为 $3\times3$ 矩阵 $X,Y$，由三点不在同一大圆知 $X$ 可逆。对应边长相等则 $X^{\mathsf T}X=Y^{\mathsf T}Y$，故 $YX^{-1}$ 是把两者重合的正交变换。求弧中点可把两端的单位向量相加，再归一化。对径点的和为零，恰好说明这时不能唯一指定一条短弧。三个直角对应三条 $\pi/2$ 的边，该三角形占单位球面总面积 $4\pi$ 的八分之一，面积为 $\pi/2$，平面勾股定理在此失效。
+\ifreviewonly
+\begin{center}
+\scalebox{.92}{\GeoSphereTangent}
+\end{center}
+右图在切平面内同向转动两支切向量，夹角仍为 $A$。反转一支法向量才得到补角。
+\fi
+
+\end{chapterreview}

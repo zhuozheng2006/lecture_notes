@@ -1,0 +1,69 @@
+\providecommand{\N}{\mathbb{N}}
+\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}
+\providecommand{\R}{\mathbb{R}}
+\providecommand{\C}{\mathbb{C}}
+
+同一张三角形的照片，放大后边长变了，内角没变。如果照片贴在一面墙上，我们从斜侧方拍它，直角可能变成锐角，平行线的像也可能相交。如果事先画上三条中线，斜拍以后，三条线的像依然交于一点，却未必还是新三角形的三条中线。为什么这几件事有的经不起变换，有的却保留了下来？
+
+\ifreviewonly\else
+\begin{supplement}[两种次序得到的中点]
+用一张具体的照片检验。取 $A=(-2,0)$、$B=(2,0)$、$C=(0,3)$，把每一点 $(x,y)$ 的两个坐标都除以 $1+y/3$。这个分母随高度变化，上面的点被压缩得更多。为什么边还能保持笔直？记像点为 $(u,v)$。由 $v=y/(1+y/3)$ 反解得 $y=v/(1-v/3)$。把它代回 $u=x/(1+y/3)$，得 $x=u/(1-v/3)$。三角形内 $0\le v\le 3/2$，分母不会消失。原来直线上的关系 $ax+by=c$ 化为
+\[
+ au+(b+c/3)v=c.
+\]
+所以每条边的像仍在一条直线上。
+
+\begin{center}
+\begin{tikzpicture}[font=\small,>=Stealth,scale=1.08]
+\draw[thick] (-2,0) node[below] {$A$}--(2,0) node[below] {$B$}--(0,3) node[above] {$C$}--cycle;
+\draw[CourseRecall,thick] (-2,0)--(1,1.5) (2,0)--(-1,1.5) (0,3)--(0,0);
+\fill[CourseRecall] (1,1.5) circle(2pt) node[above right] {$M$};
+\fill[CourseRecall] (0,1) circle(2pt);
+\draw[->,CourseAside,thick] (2.15,1.35)--(3.6,1.35) node[midway,above] {斜拍};
+\begin{scope}[shift={(6.1,0)}]
+\draw[thick] (-2,0) node[below] {$A'$}--(2,0) node[below] {$B'$}--(0,1.5) node[above] {$C'$}--cycle;
+\draw[CourseRecall,thick] (-2,0)--(.66667,1) (2,0)--(-.66667,1) (0,1.5)--(0,0);
+\draw[CourseDefinition,dashed,thick] (-2,0)--(1,.75);
+\fill[CourseRecall] (.66667,1) circle(2pt) node[above right] {$M'$};
+\fill[CourseDefinition] (1,.75) circle(2pt) node[right=5pt] {$N$};
+\fill[CourseRecall] (0,.75) circle(2pt);
+\end{scope}
+\end{tikzpicture}
+\end{center}
+
+先在原图中取 $BC$ 的中点 $M=(1,3/2)$，拍出来是 $M'=(2/3,1)$。若先拍照，再在 $B'C'$ 上取中点，却得到 $N=(1,3/4)$。蓝色三条线仍然共点，交点正是原图重心 $(0,1)$ 的像 $(0,3/4)$。棕色虚线才是从 $A'$ 出发重新画的中线。卷四会解释这类各坐标共用一个一次分母的公式从哪里来。
+\end{supplement}
+\fi
+
+要回答这样的问题，先说清楚允许怎样移动或改造图形，再问能靠什么量认出变换前后的图形。下面几类变换展示了限制逐步放宽时，哪些量还可以用。末行给每个方向各添一个无穷远点，让“相交”也能包括原来平行的两条直线。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,
+  typ/.style={anchor=west,font=\small\bfseries,text=CourseRecall},
+  txt/.style={anchor=west,font=\small},edge/.style={thick,draw=CourseResult}]
+\foreach \y/\n/\d in {0/等距变换/距离与角度,-1.3/相似变换/角度与长度比,-2.6/仿射变换/平行性与共线点的有向比,-3.9/射影变换/关联关系与共线四点的交比}{
+  \node[typ] at (0,\y){\n};
+  \node[txt] at (6.7,\y){\d};
+}
+\foreach \y in {0,-1.3,-2.6}
+  \draw[->,CourseAside] (1.1,\y-.33) -- (1.1,\y-.95);
+\foreach \a/\b/\c/\d/\y in {1.3/0/1.3/.75/0,1.7/0/1.7/.98/-1.3,1.7/.6/2.3/.9/-2.6,2.4/.5/1.85/.97/-3.9}{
+  \begin{scope}[shift={(3.45,\y-.44)}]
+    \draw[edge] (0,0)--(\a,0)--(\c,\d)--(\b,\d)--cycle;
+    \draw[CourseDefinition] (0,0)--(\c,\d) (\a,0)--(\b,\d);
+  \end{scope}
+}
+\end{tikzpicture}
+\end{center}
+
+对照图中两条对角线。前三行中，交点都是两条对角线各自的中点。末行的上、下底长度不同，交点到上底较近。可见“交点的像还是交点”和“中点的像还是中点”是两件事。仿射变换两者都能保证，射影变换一般只能保证前者。
+
+\noindent\textbf{从图中读出全书的线索}\quad
+卷一从向量分解和乘积出发，求交点、量体积，再用球面三角学计算边角和面积。转动坐标轴还能帮我们认出斜放的椭圆。卷二沿着这个问题研究二次曲线和空间曲面，看看换了标架，方程里的哪些量仍然不变。卷三转向变换本身。例如，要把一个空间图形移到与它全等的另一个图形上，至多要做几次平面反射？图中箭头向下表示允许的变换越来越多，其中仿射变换要先延拓到射影平面。
+
+卷四从平行线的交点说起，用齐次坐标研究圆锥曲线与点线对偶。卷五从圆反演出发。只加一个无穷远点，便能把直线与圆一起研究。这和卷四按方向添上整条无穷远线不同。在圆盘里重新规定距离，又得到双曲几何。卷六放下量尺，只要求映射来回都连续，考察哪些图形仍能彼此区分。
+
+\medskip
+\noindent\textbf{记号约定}\quad
+$\N=\{0,1,2,\ldots\}$，$\Z_+=\{1,2,\ldots\}$，$\R$ 与 $\C$ 分别为实数域与复数域。$E^n$ 表示 $n$ 维欧氏空间。$A,B$ 是点，$\overrightarrow{AB}$ 是从 $A$ 到 $B$ 的位移，$|\overrightarrow{AB}|$（也简记为 $|AB|$）是长度。用位置向量的线性组合表示一个点，系数之和须为一，结果才与原点的选择无关。方括号 $[x_0:\cdots:x_n]$ 表示一组齐次坐标，所有分量不能同时为零，整体乘以同一非零数仍表示同一点。
