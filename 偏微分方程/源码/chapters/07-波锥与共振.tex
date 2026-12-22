@@ -10,11 +10,11 @@
 
 \section{后向波锥、能量球与有限传播速度}
 
-固定要观察的时刻 $T$ 和位置 $x_0$。在较早的时刻 $s$，离观测还差 $T-s$，以速度 $a$ 最多能走 $a(T-s)$。把每个时刻得到的球叠起来，就得到\textbf{后向波锥}
+先猜测信号的传播速度不超过 $a$。若猜测成立，信号要在时刻 $T$ 到达 $x_0$，在时刻 $s$ 就必须已经进入以 $x_0$ 为心、半径为 $a(T-s)$ 的闭球。把这些球按时间叠起来，得到候选的\textbf{后向波锥}
 \[
  C(T,x_0) := \bigl\{(s,y) : 0\le s\le T,\ |y-x_0|\le a(T-s)\bigr\}.
 \]
-它在初始时刻 $s=0$ 截出的底盘是闭球 $D(T,x_0)=\overline{B}(x_0,aT)$，称为点 $(T,x_0)$ 的\textbf{依赖区域}；若关心时刻 $T$ 的整块空间区域 $\Omega$，将其上各点的后向波锥取并集 $\bigcup_{x\in\Omega}C(T,x)$（当 $\Omega$ 为一维区间时，在时空图中呈向下加宽的梯形），便得到整块区域 $\Omega$ 的依赖区域。反过来，若初始扰动集中在某个非空紧集 $K\subset\R^n$ 中，到时刻 $t$ 可能感受到这份扰动的空间区域（\textbf{影响区域}）至多是离 $K$ 距离不超过 $at$ 的点集。
+它在初始时刻 $s=0$ 截出的底盘是闭球 $D(T,x_0)=\overline{B}(x_0,aT)$。下文将用能量估计证明，知道底面上的初值和锥内的外力就足以确定顶点的解。因此称这个球为点 $(T,x_0)$ 的\textbf{依赖区域}。说它足够，并没有断言球内每一点都会影响顶点。若关心时刻 $T$ 的整块空间区域 $\Omega$，将其上各点的后向波锥取并集 $\bigcup_{x\in\Omega}C(T,x)$（当 $\Omega$ 为一维区间时，在时空图中呈向下加宽的梯形），便得到整块区域 $\Omega$ 的依赖区域。反过来，若初始扰动集中在某个非空紧集 $K\subset\R^n$ 中，到时刻 $t$ 可能感受到这份扰动的空间区域（\textbf{影响区域}）至多是离 $K$ 距离不超过 $at$ 的点集。
 
 \begin{classroomqa}[影响区域定义里的量词是“存在”而非“任意”]
 设 $K\subset\R^n$ 是非空紧集，时刻 $t$ 可能受到 $K$ 中\emph{某处}扰动影响的区域应写为各点前向锥底的\textbf{并集}：
@@ -106,7 +106,7 @@
 \end{courseboard}
 
 \begin{remark}[从能量为零推到顶点为零的细微步骤]
-对两个解作差，初值与外力在相应区域上都为零，故 $A(s)=0$ 对所有 $0\le s<T$ 成立。由连续性，在每个截面 $B_s$ 上都有 $u_t=0$ 且 $\nabla u=0$。固定 $y\in B_s$，因为 $B_s\subset B_\tau$（$0\le\tau\le s$），沿竖直线从底面出发积分得 $u(s,y)=g(y)=0$。再由连续性抵达侧面与锥顶。直接令 $s=T$ 只会得到零体积集合上的积分为零，无法据此判断顶点的值。
+下文用 $u$ 表示两解之差，$g$ 表示初位移之差。此时初值与外力在相应区域上都为零，故 $A(s)=0$ 对所有 $0\le s<T$ 成立。由连续性，在每个截面 $B_s$ 上都有 $u_t=0$ 且 $\nabla u=0$。固定 $y\in B_s$，因为 $B_s\subset B_\tau$（$0\le\tau\le s$），沿竖直线从底面出发积分得 $u(s,y)=g(y)=0$。再由连续性抵达侧面与锥顶。直接令 $s=T$ 只会得到零体积集合上的积分为零，无法据此判断顶点的值。
 
 扰动速度至多为 $a$，这个上界确实可以达到。例如在一维取非零 $\psi\in C_c^\infty(\R)$，令 $g=\psi, h=-a\psi'$，解为右行波 $u(t,x)=\psi(x-at)$，支集右端点恰以速度 $a$ 推进。对于难以求出显式解的变系数或非线性问题，仍可尝试用方程消去能量导数中的最高阶项，再估计通量和剩余的体积分。
 \end{remark}
@@ -133,7 +133,7 @@ L.\ C.\ Evans, \textit{Partial Differential Equations}（第二版，2010），�
 
 \section{强 Huygens 原理与奇偶维的后效差异}
 
-刚才已经知道信号最早什么时候能到。信号传到以后，再过多久才会完全消失？第六回 §6.2、§6.4 和 §6.5 的显式公式告诉我们，要看解用到了球面上的数据，还是球内的数据。设无外力问题的初始数据 $(g,h)$ 支在非空紧集 $\overline{K}$ 内，观察点 $x_0\notin\overline{K}$，记它到 $\overline{K}$ 的最近与最远距离为
+上一节给出了信号抵达所需时间的下界，但没有保证届时一定能观测到信号。信号传到以后，再过多久才会完全消失？第六回 §6.2、§6.4 和 §6.5 的显式公式告诉我们，要看解用到了球面上的数据，还是球内的数据。设无外力问题的初始数据 $(g,h)$ 支在非空紧集 $\overline{K}$ 内，观察点 $x_0\notin\overline{K}$，记它到 $\overline{K}$ 的最近与最远距离为
 \[
  d_{\min} = \min_{y\in\overline{K}}|y-x_0|,
  \qquad
@@ -154,7 +154,7 @@ L.\ C.\ Evans, \textit{Partial Differential Equations}（第二版，2010），�
 \end{classroomqa}
 
 \begin{supplement}[二维余波的衰减率]
-取 $g=0$、二维非负紧支初速度 $h$（总质量 $m=\int_{\R^2}h\,dy>0$），当 $at>d_{\max}$ 时在二维公式两边乘 $t$，分母 $\sqrt{1-|y-x_0|^2/(a^2t^2)}$ 在 $\supp h$ 上一致趋于 $1$，即得精确量级：
+取 $g=0$、二维非负紧支初速度 $h$（总质量 $m=\int_{\R^2}h\,dy>0$），当 $at>d_{\max}$ 时，积分圆盘已包含全部初速度。把分母 $\sqrt{a^2t^2-|y-x_0|^2}$ 中的 $at$ 提出来，就能看出应在二维公式两边乘 $t$。此时分母 $\sqrt{1-|y-x_0|^2/(a^2t^2)}$ 在 $\supp h$ 上一致趋于 $1$，即得精确量级：
 \[
  t\,u(t,x_0)
  = \frac{1}{2\pi a^2}\int_{\supp h}\frac{h(y)}{\sqrt{1-|y-x_0|^2/(a^2t^2)}}\,dy
@@ -209,7 +209,9 @@ L.\ C.\ Evans, \textit{Partial Differential Equations}（第二版，2010），�
        + \int_0^t \frac{\sin\bigl(\omega_n(t-s)\bigr)}{\omega_n}f_n(s)\,ds
  \right)\sin\frac{n\pi x}{\ell}.
 \end{equation}
-速度系数多除一次 $\omega_n$，因为对时间求导会把 $\omega_n$ 乘回来；同时外力积分项 $v_n(t)=\int_0^t\frac{\sin(\omega_n(t-s))}{\omega_n}f_n(s)\,ds$ 直接验算满足 $v_n(0)=v_n'(0)=0$，不会干扰初位移与初速度系数 $g_n,h_n$。与热方程不同，此处没有高斯衰减因子 $e^{-\kappa\lambda_n t}$ 。因此在逐项求二阶导数验证经典解之前，还要检查数据的光滑度和系数的衰减（例如齐次时 $\sum_n(\omega_n^2|g_n|+\omega_n|h_n|)<\infty$ 便保证所需导数级数一致收敛）。在端点角点上，$C^2$ 解要求相容性条件 $g=0$、$h=0$ 以及 $a^2 g'' + f(0,\cdot)=0$ 在 $x=0,\ell$ 均成立。
+为什么正弦项的系数是 $h_n/\omega_n$？在 $t=0$ 对时间求导，$\sin(\omega_n t)$ 的导数恰好等于 $\omega_n$。再看外力积分项 $v_n(t)=\int_0^t\frac{\sin(\omega_n(t-s))}{\omega_n}f_n(s)\,ds$，直接验算可知 $v_n(0)=v_n'(0)=0$，因此两项初值都保持不变。
+
+与热方程不同，此处没有高斯衰减因子 $e^{-\kappa\lambda_n t}$。因此在逐项求二阶导数验证经典解之前，还要检查数据的光滑度和系数的衰减（例如齐次时 $\sum_n(\omega_n^2|g_n|+\omega_n|h_n|)<\infty$ 便保证所需导数级数一致收敛）。这一步只控制求导。要让初值也逐点成立，还得让连续数据与两端的零边值相容。此时一致收敛的正弦级数与原函数有相同的系数，由正弦系的完备性先知两者几乎处处相等，再由连续性知处处相等。角点的更高阶限制将在 §7.4 单独导出。
 
 如果两端位移是随时间变化的非零函数 $u(t,0)=\varphi_1(t)$、$u(t,\ell)=\varphi_2(t)$，依然只需先减去线性插值 $b(t,x)=(1-\frac{x}{\ell})\varphi_1(t)+\frac{x}{\ell}\varphi_2(t)$（满足 $b_{xx}\equiv 0$），转化为齐次边值问题（新外力 $f-b_{tt}$、新初位移 $g-b(0,\cdot)$、新初速度 $h-b_t(0,\cdot)$），并在两端 $x_1=0, x_2=\ell$ 核对三条（直至二阶）角点相容条件：$g(x_j)=\varphi_j(0)$、$h(x_j)=\varphi_j'(0)$、$a^2 g''(x_j)+f(0,x_j)=\varphi_j''(0)$。
 
@@ -229,7 +231,7 @@ L.\ C.\ Evans, \textit{Partial Differential Equations}（第二版，2010），�
  \qquad
  I_n(t) := \int_0^t \sin\bigl(\omega_n(t-s)\bigr)\sin(\omega s)\,ds.
 \]
-用积化和差拆出和频与差频：
+外力能否持续放大这个模态，取决于各时刻的贡献能否同向累积。把正弦的乘积写成余弦之差，就能看出哪一项会随 $s$ 振荡而相互抵消，哪一项会保持常值。
 \[
  I_n(t) = \frac{1}{2}\int_0^t
  \Bigl[\cos\bigl(\omega_n t - (\omega_n+\omega)s\bigr)
@@ -282,7 +284,7 @@ L.\ C.\ Evans, \textit{Partial Differential Equations}（第二版，2010），�
  \[
   h(0)=h(\ell)=0.
  \]
- \item 若二阶导数也连续至角点，沿固定侧壁再求一次时间导数得 $u_{tt}(t,b)=0$，沿底面求两次空间导数得 $u_{xx}(0,b)=g''(b)$；把这两者代回方程 $u_{tt}-a^2 u_{xx}=F$，便得到缺一不可的\textbf{二阶相容条件}：
+ \item 若二阶导数也连续至角点，沿固定侧壁再求一次时间导数得 $u_{tt}(t,b)=0$，沿底面求两次空间导数得 $u_{xx}(0,b)=g''(b)$。方程原先只在内部成立。各项连续到角点，所以可先令内点趋于角点，再把这两个值代入 $u_{tt}-a^2 u_{xx}=F$，便得到缺一不可的\textbf{二阶相容条件}：
 \begin{courseboard}[固定端的二阶相容条件]
  \[
   a^2 g''(b) + F(0,b) = 0, \qquad b=0,\ell.
@@ -330,7 +332,7 @@ L.\ C.\ Evans, \textit{Partial Differential Equations}（第二版，2010），�
 初值在 $r=1$ 处有无限陡的边缘，在原点也不光滑，不能直接套用经典解定理。对每个固定的 $0<t<1$，可以先在 $r=0,1$ 的小邻域作光滑修正，保留 $r=t$ 附近的轮廓。三维 Kirchhoff 公式只用积分球面上的数据和径向导数，所以修正后的解在 $(t,0)$ 都给出上式的值。这里用到了强 Huygens 原理，仅凭有限传播归结到整个锥底还不够。这一计算也不能推出某个光滑解在有限时刻爆破。
 
 \begin{supplement}[把尖点换成光滑紧支初值，聚焦放大依然无界]
-固定观测时刻 $t=1$，取光滑紧支函数 $\psi\in C_c^\infty((-1,1))$ 满足 $\psi(0)=0$、$\psi'(0)=1$。对任意 $0<\varepsilon<1/2$，定义径向光滑初值
+固定观测时刻 $t=1$，要使 $G(1)+G'(1)$ 很大，可以把同一个光滑轮廓沿半径方向压窄。这样高度不变，斜率却按宽度的倒数增大。取光滑紧支函数 $\psi\in C_c^\infty((-1,1))$ 满足 $\psi(0)=0$、$\psi'(0)=1$。对任意 $0<\varepsilon<1/2$，定义径向光滑初值
 \[
  g_\varepsilon(y) = G_\varepsilon(|y|),
  \qquad G_\varepsilon(r) := \psi\!\left(\frac{r-1}{\varepsilon}\right).
@@ -355,7 +357,7 @@ L.\ C.\ Evans, \textit{Partial Differential Equations}（第二版，2010），�
  \le C_{a,T}\left(\|g\|_{H^s}+\|h\|_{H^{s-1}}
              +\int_0^T\|f(t)\|_{H^{s-1}}\,dt\right).
 \]
-第八回 §8.2 定义相应的完备空间后，此式可由逼近推广到右端有限的数据。初速度和外力比初位移少需一阶导数。若 $s>n/2$，反演公式和 Cauchy 不等式给出
+此处只对光滑速降数据使用这个不等式。等第八回 §8.2 完备化后，便可对两组逼近数据的差使用同一估计，使解在有限时间段上一致地按 $H^s$ 范数收敛。这样得到的极限未必是经典解。初速度和外力比初位移少需一阶导数。若 $s>n/2$，反演公式和 Cauchy 不等式给出
 $\|u(t)\|_\infty\le(2\pi)^{-n/2}\|\langle\xi\rangle^{-s}\|_2\|u(t)\|_{H^s}$，其中第一个范数恰在 $2s>n$ 时有限。
 \end{supplement}
 
@@ -374,18 +376,19 @@ $\|u(t)\|_\infty\le(2\pi)^{-n/2}\|\langle\xi\rangle^{-s}\|_2\|u(t)\|_{H^s}$，�
 这里撇号表示共轭指数，$\|g\|_{\dot H^s}=\||\xi|^s\widehat g\|_2$。左边是先对空间取 $L^q$ 范数，再对时间取 $L^p$ 范数。以三维为例，四个指数都取 $4$，便有 $s=1/2$，左边就是时空 $L^4$ 范数。此类估计还利用了波的色散性质，此处不作证明。
 \end{supplement}
 
-回到那两根弦。把两个解相减，在不断缩小的区间里计算差的能量。起初能量为零，以后又不会增加，两根弦在中点就会保持一致，直到外面的影响可能传到为止。波动方程中乘 $u_t$ 的用意正在这里，它把加速度和张力的作用写成动能与势能的变化。
+回到两根弦。把方程相减，再乘差解的时间导数。在收缩区间内，差解的动能与势能之和从零开始且不增加，故外界影响到达前，两根弦在中点始终一致。
 
-有限传播只限制影响能从多远处传来。波前经过后有没有余波，还要看维数。能否控制振幅，还要看数据变化得多快。热方程能迅速压低高频，波动方程却可能保留它们。怎样在衡量初始数据时把这种变化也算进去？
+有限传播限制了影响能从多远处传来，有没有余波还要看维数。热流迅速压低高频，波却可能保留高频。怎样衡量数据变化的快慢？第八至十三回将用导数积分来控制振幅。
 
 \begin{furtherreading}
-周蜀林《偏微分方程》（第一版，2005）§4.2.2（印刷第 187 页起）从弦的驻波讨论振动元、频率与共振。可把书中的振动元同上式的空间投影逐一对应。
+周蜀林《偏微分方程》（第一版，2005）§4.2.2（第 187 页起）从驻波讨论振动元与共振，可对照空间投影。
 
-本章角点相容条件与三维球面聚焦可对照周蜀林《偏微分方程》（第 2 版，2023）第 4 章中混合问题与高维波动方程表示公式，以及 L.\ C.\ Evans，\textit{Partial Differential Equations}（第 2 版，2010）§2.4.1（Kirchhoff 公式）、§2.4.3（能量方法）；由 $L^\infty$ 估计失效引出的导数积分控制，将在接下来的第八至十三回 Sobolev 空间理论中得到系统回答。
+角点相容与球面聚焦可参看周书第二版（2023）第 4 章。Evans，\textit{Partial Differential Equations}（第二版，2010）§2.4.1、§2.4.3 分别给出 Kirchhoff 公式和能量方法。
 \end{furtherreading}
 
 \fi
 
+\ifreviewonly\else\clearpage\fi
 \BookReview{
 \ReviewSection{依赖域、后向波锥与强 Huygens 原理}
 比较两个解，先让它们作差。到观测时刻还剩 $T-s$ 时，只检查半径 $a(T-s)$ 内的差。
@@ -393,23 +396,23 @@ $\|u(t)\|_\infty\le(2\pi)^{-n/2}\|\langle\xi\rangle^{-s}\|_2\|u(t)\|_{H^s}$，�
 若后向波锥 $C(T,x_0)=\{(s,y):0\le s\le T,\,|y-x_0|\le a(T-s)\}$ 的底面上初位移和初速度相同，锥内外力相同，则两解在顶点 $(T,x_0)$ 相等。若仅改变紧集 $K$ 上的初值，时刻 $t$ 的影响域包含在 $\bigcup_{y\in K}\overline{B}(y,at)$ 中。
 \end{courserecap}
 \begin{itemize}
- \item \textbf{收缩球局部能量法}：在 $B_s=B(x_0,a(T-s))$ 上记 $A(s)=\int_{B_s}(u_t^2+a^2|\nabla u|^2)$ 与外力能量 $B_f(s)=\int_{B_s}f(s,y)^2\,dy$。边界以速度 $a$ 收缩带来的 $-a(u_t^2+a^2|\nabla u|^2)$ 恰好压住分部积分通量 $2a^2u_t\partial_\nu u$，得 $A'\le A+B_f$。乘 $e^{-s}$ 积分可知零数据时 $A=0$。沿竖直线积分 $u_t=0$，再用连续性到达锥顶，得唯一性与有限传播速度。
+ \item \textbf{收缩球局部能量法}：记 $u,f$ 分别为解与外力之差。在 $B_s=B(x_0,a(T-s))$ 上记 $A(s)=\int_{B_s}(u_t^2+a^2|\nabla u|^2)$ 与外力能量 $B_f(s)=\int_{B_s}f(s,y)^2\,dy$。边界以速度 $a$ 收缩带来的 $-a(u_t^2+a^2|\nabla u|^2)$ 与分部积分通量 $2a^2u_t\partial_\nu u$ 相加，配方后不大于零，得 $A'\le A+B_f$。乘 $e^{-s}$ 积分可知零数据时 $A=0$。沿竖直线积分 $u_t=0$，再用连续性到达锥顶，得唯一性与有限传播速度。
  \item \textbf{强 Huygens 原理与后效}：外力相同、两项初值之差均支在非空紧集 $K$ 内时，奇数维 $n\ge3$ 只需球面上的初值差及其导数。故 $at>\max_{y\in K}|x_0-y|$ 后，$x_0$ 处两解之差归零。若无外力且两项初值均支在 $K$ 内，解本身归零。无外力、零初位移、非负非零紧支初速度 $h$ 总质量为 $m$ 时，一维波前扫过后留下 $m/(2a)$，二维由正圆盘核得 $t\,u(t,x_0)\to m/(2\pi a^2)$。更高偶数维也可有后效，符号、衰减率须按本维公式判断。
 \end{itemize}
 \ReviewSection{有限弦振动与共振条件}
 \begin{itemize}
- \item \textbf{固定端有限弦与共振}：特征模态 $e_n=\sin(n\pi x/\ell)$，固有频率 $\omega_n=an\pi/\ell$（与热方程相同空间基，但时间变为谐振而非衰减）；齐次无外力亦可由奇延拓加 $2\ell$-周期延拓接回 d'Alembert 公式。对频率 $\omega>0$，周期外力 $A(x)\sin(\omega t)$ 产生线性增长共振 $\propto t\cos(\omega_k t)$ 当且仅当\textbf{同时满足} $\omega=\omega_k$ 且空间投影 $A_k=\frac2\ell\int_0^\ell A(x)e_k(x)\,dx\ne 0$。
+ \item \textbf{固定端有限弦与共振}：特征模态 $e_n=\sin(n\pi x/\ell)$，固有频率 $\omega_n=an\pi/\ell$（与热方程相同空间基，但时间变为谐振而非衰减）；齐次无外力亦可由奇延拓加 $2\ell$-周期延拓接回 d'Alembert 公式。对频率 $\omega>0$，周期外力 $A(x)\sin(\omega t)$ 在第 $k$ 个模态上产生线性增长的共振项 $\propto t\cos(\omega_k t)$ 当且仅当\textbf{同时满足} $\omega=\omega_k$ 且空间投影 $A_k=\frac2\ell\int_0^\ell A(x)e_k(x)\,dx\ne 0$。前一条使差频为零，模态积分中出现因子 $t$。后一条保证这个模态确实受力。
 \end{itemize}
 
-\ifreviewonly\clearpage\fi
+\clearpage
 \ReviewSection{固定端弦的二阶角点相容条件}
-\begin{courserecap}[固定端弦的角点相容条件]
+\begin{courserecap}[端点始终不动，初速度和初加速度也须为零]
 固定端弦 $u_{tt}-a^2u_{xx}=F$ 的闭域 $C^2$ 解满足 $u(t,b)=0$（$b=0,\ell$）。对边值求两次时间导数，再由方程消去 $u_{tt}$，初值 $(g,h)$ 须满足 $g(b)=0$、$h(b)=0$ 以及 $a^2 g''(b)+F(0,b)=0$（特别在齐次情形下 $g''(0)=g''(\ell)=0$ 不可遗漏）。
 \end{courserecap}
 \ReviewSection{两类最大值估计在波动方程中的失效}
 \begin{itemize}
  \item \textbf{边界最大值原理失效}：$\sin t\sin x$ 满足 $u_{tt}-u_{xx}=0$，在矩形 $(0,\pi)\times(0,\pi)$ 整条时空边界上为零，但在内部恒正且取到 $1$。
- \item \textbf{三维 $L^\infty$ 初位移估计失效}：波速为 $1$ 的三维径向零初速度波在球心满足 $u(t,0)=G(t)+tG'(t)$。取 $G(r)=(1-r)_+^\alpha$（$0<\alpha<1$）给出粗糙初值的聚焦；取光滑紧支轮廓 $G_\varepsilon(r)=\psi((r-1)/\varepsilon)$（$\psi(0)=0,\psi'(0)=1$）则 $\|g_\varepsilon\|_\infty\le\|\psi\|_\infty$ 而 $u_\varepsilon(1,0)=1/\varepsilon$ 任意大。
- \item \textbf{替代估计}：低频以 $t$、高频以 $1/(a|\xi|)$ 控制初速度乘子。令 $\|v\|_{H^s}=\|(1+|\xi|^2)^{s/2}\widehat v\|_2$，则有限时间内 $u$ 的 $H^s$ 范数由 $g$ 的 $H^s$ 范数、$h$ 的 $H^{s-1}$ 范数和 $f$ 的 $L^1_tH^{s-1}_x$ 范数控制。$s>n/2$ 时还能控制点值。
+ \item \textbf{三维 $L^\infty$ 初位移估计失效}：设三维初位移为 $g(x)=G(|x|)$，初速度为零，波速为 $1$。在球心，球面平均就是 $G(t)$，由第六回的 Kirchhoff 公式得 $u(t,0)=G(t)+tG'(t)$。取 $G(r)=(1-r)_+^\alpha$（$0<\alpha<1$），当 $t\uparrow1$ 时导数项发散。取光滑紧支轮廓 $G_\varepsilon(r)=\psi((r-1)/\varepsilon)$（$\psi(0)=0,\psi'(0)=1$）则 $\|g_\varepsilon\|_\infty\le\|\psi\|_\infty$ 而 $u_\varepsilon(1,0)=1/\varepsilon$ 任意大。
+ \item \textbf{替代估计}：先取光滑速降数据，低频以 $t$、高频以 $1/(a|\xi|)$ 控制初速度乘子。令 $\|v\|_{H^s}=\|(1+|\xi|^2)^{s/2}\widehat v\|_2$，则有限时间内 $u$ 的 $H^s$ 范数由 $g$ 的 $H^s$ 范数、$h$ 的 $H^{s-1}$ 范数和 $f$ 的 $L^1_tH^{s-1}_x$ 范数控制。$s>n/2$ 时，权的倒数平方可积，故由 Cauchy 不等式控制反演积分和点值。
 \end{itemize}
 }

@@ -33,7 +33,7 @@
 \end{courseconcept}
 
 \Needspace{5\baselineskip}
-后两种收敛为什么要先去掉公共零测集 $N_0$？比较函数值时要做减法。若两者在某点都取 $+\infty$，相减就没有定义。因为只有可数多个函数，各自的无穷值点集又都零测，所以可以一次把这些点全部排除。在余集上，$|f_k-f|$ 是实值可测函数，因而第\ref{ch:07}回 §7.1 的水平集判据保证每个 $E_k(\varepsilon)$ 都可测。
+后两种收敛为什么要先去掉公共零测集 $N_0$？比较函数值时要做减法。若两者在某点都取 $+\infty$，相减就没有定义。因为只有可数多个函数，各自的无穷值点集又都零测，所以可以一次把这些点全部排除。在余集上，$|f_k-f|$ 由第七回 §7.2 的运算法则可测，因而同回 §7.1 的水平集判据保证每个 $E_k(\varepsilon)$ 都可测。
 
 比较三个定义时，先看收敛所需的序号 $K$ 可以依赖哪些量。
 \begin{itemize}
@@ -94,7 +94,7 @@
 \begin{coursemotivation}
 只要求误差不超过 $\varepsilon$ 时，删去 $B_j(\varepsilon)$ 就够了。可是要求误差再小一半，原来留下的点未必还能从第 $j$ 项起都满足要求。我们可以让起始序号随精度改变，但要始终保留同一批点。
 
-为此，先为误差 $1$ 删去测度小于 $\eta/2$ 的集合，再为误差 $1/2$ 删去测度小于 $\eta/4$ 的集合，依次下去。第 $i$ 次为误差 $1/i$ 所删的测度小于 $\eta/2^i$。这样总共删去的测度小于 $\eta$，剩下的点能同时满足所有精度的要求。这就是 Egoroff（叶戈罗夫）定理的证明思路。
+给定任何误差要求 $\varepsilon>0$，总能找到更小的 $1/i$。这样只须同时处理可数种精度，就有希望控制所有删去部分的总测度。这就是下面 Egoroff（叶戈罗夫）定理的出发点。
 \end{coursemotivation}
 
 \begin{courseboard}
@@ -104,7 +104,7 @@
 \end{courseboard}
 
 \begin{proof}
-\textbf{思路：}借本回 §8.2 的 Lebesgue 定理证明中尾并测度 $m(B_j(1/i))\to 0$ 的性质，对每个精度 $1/i$ 选下标 $k_i$ 使坏尾并测度小于 $\eta 2^{-i}$；把这些坏尾并全部挖去后，总挖去测度小于 $\eta$，在剩余集合上对所有 $1/i$ 都从 $k_i$ 起一致满足误差界。
+\textbf{思路：}若每次都允许删去测度同样大的集合，就无法保证总共删掉的测度仍然小。给第 $i$ 次分配 $\eta/2^i$，各次相加恰好是 $\eta$。接下来只要为每个 $i$ 找到一个足够靠后的起点。
 
 任给 $\eta>0$。由本回 §8.2 定理~\ref{thm:lebesgue-ae-meas} 的证明，对每个正整数 $i$，当 $j\to\infty$ 时有 $m(B_j(1/i))\to0$。因此可以为每个 $i$ 选取正整数 $k_i$，使得
 \[
@@ -136,7 +136,7 @@
 \end{proposition}
 
 \begin{proof}
-\textbf{思路：}按定义对每个 $1/j$ 取好集 $A_j$：把所有 $A_j$ 取并，其补集测度小于任意 $1/j$ 从而为零，说明几乎处处收敛；依测度收敛则只需先选充分大的 $j$ 使补集测度小于 $\eta$，再在该好集 $A_j$ 上用一致收敛控制大下标时的坏集。
+\textbf{思路：}要在一点得到收敛，只须这个点落在某一个好集内。于是可把好集取并，看看还有多少点漏在外面。依测度收敛只要求坏集足够小，选一个补集测度足够小的好集就够了。
 
 对每个正整数 $j$，按定义取可测好集 $A_j\subseteq E$，使 $m(E\setminus A_j)<1/j$ 且 $f_k|_{A_j}\rightrightarrows f|_{A_j}$。
 \begin{itemize}
@@ -156,7 +156,7 @@
 \]
 故 $f_k$ 既不依测度收敛于 $0$，也不近一致收敛于 $0$。回看本回 §8.2 定理~\ref{thm:lebesgue-ae-meas} 的证明，此时 $B_j(1/2)=(j,+\infty)\setminus\Z$。各区间均不含端点，所以尾并也不含整数。虽然尾并递减到空集，每一项的测度却都是 $+\infty$，不能应用从上连续性。
 
-事实上，任取 $n\ne j$，$|f_n-f_j|$ 恰在两个互不相交的单位区间上取 $1$，故 $m(\{|f_n-f_j|>1/2\})=2$。由下一节的 Cauchy 准则可知，这列函数没有依测度极限。
+事实上，任取 $n\ne j$，$|f_n-f_j|$ 恰在两个互不相交的单位区间上取 $1$，故 $m(\{|f_n-f_j|>1/2\})=2$。若有依测度极限 $g$，则这个集合包含在 $\{|f_n-g|>1/4\}\cup\{|f_j-g|>1/4\}$ 中。令两下标一起趋于无穷，右边的测度应趋于零，矛盾。这也解释了为什么下一节要比较两项之间的差。
 \end{example}
 
 \begin{example}[打字机序列——依测度收敛但处处不收敛]
@@ -410,17 +410,17 @@
 若 $m(E)<\infty$，由 Egoroff 定理，可把判据中的「近一致」换成「几乎处处」。在 $\R$ 上却不能这样换。移动区间列本身已处处趋于零，当然每条子列也如此，但它不依测度趋于零。
 \end{supplement}
 \begin{supplement}[依测度收敛可以用距离描述吗]
-把几乎处处相等的有限可测函数看作同一个元素。当 $m(E)<\infty$ 时，令 $h(t)=t/(1+t)$（$t\ge0$），可以用积分定义距离
+本段给出两种距离。第一种留到读完第九回后再看，第二种只用坏集的测度，可以直接验证。把几乎处处相等的有限可测函数看作同一个元素。当 $m(E)<\infty$ 时，令 $h(t)=t/(1+t)$（$t\ge0$），可以用积分定义距离
 \[
   d(f,g)=\int_E h(|f-g|)\,dx.
 \]
-学过积分后可以验证，$h$ 递增，且 $h(s+t)\le h(s)+h(t)$，因为把分子拆成两项后分别缩小分母，所得正是右端。因此 $d$ 满足三角不等式。若 $D=\{|f-g|>\varepsilon\}$，将积分分成 $D$ 和 $E\setminus D$ 两部分可得
+为何先把误差代入 $h$？若直接积分绝对误差，即使 $m(E)$ 有限，少数点上很大的误差也可能使积分发散。用 $h$ 把每一点的贡献限制在 $1$ 以内，同时保留对小误差的分辨能力。第一种距离用到第\ref{ch:09}回 §9.1、§9.3 的积分单调性与可加性。函数 $h$ 递增，且 $h(s+t)\le h(s)+h(t)$，因为把分子拆成两项后分别缩小分母，所得正是右端。因此 $d$ 满足三角不等式。若 $D=\{|f-g|>\varepsilon\}$，将积分分成 $D$ 和 $E\setminus D$ 两部分可得
 \[
  h(\varepsilon)m(D)\le d(f,g)\le m(D)+h(\varepsilon)m(E).
 \]
 左边的估计中，先固定 $\varepsilon>0$，两边除以 $h(\varepsilon)>0$。若 $d(f_k,f)\to0$，就有 $m(\{|f_k-f|>\varepsilon\})\to0$。反过来，给定 $\eta>0$，先选 $\varepsilon$ 使 $h(\varepsilon)m(E)<\eta/2$。这里用到了 $m(E)<\infty$。再由依测度收敛取 $k$ 充分大，使 $m(\{|f_k-f|>\varepsilon\})<\eta/2$，从而 $d(f_k,f)<\eta$。
 
-仍设 $m(E)<\infty$。若只想用误差集的测度定义距离，可以用 \textbf{Ky Fan 度量}
+仍设 $m(E)<\infty$。若只想用误差集的测度定义距离，可以要求同一个数 $a$ 同时限制误差和例外集的测度。使这个要求成立的 $a$ 越小，两个函数就越接近。取所有可行值的下确界，就得到 \textbf{Ky Fan 度量}
 \[
  \rho(f,g)=\inf\sets{a>0:m(\{|f-g|>a\})\le a}.
 \]
@@ -684,15 +684,15 @@ Lusin 定理与连续延拓见周民强 §3.3 的定理 3.18、推论 3.19 与 3
 \begin{itemize}
   \item \textbf{几乎处处收敛。}除去一个零测集后逐点收敛，序号可依赖 $x$。等价地，对每个 $\varepsilon>0$，$m(\limsup_kE_k(\varepsilon))=0$。
   \item \textbf{依测度收敛。}对每个 $\varepsilon>0$，$m(E_k(\varepsilon))\to0$，坏集可随 $k$ 变化。若只知道 $f_k$ 几乎处处有限，在删去各项的无穷值点后仍把极限的无穷值点计入坏集，则此判据也能推出 $f$ 几乎处处有限。
-  \item \textbf{近一致收敛。}对每个 $\eta>0$，有可测集 $A\subseteq E$ 使 $m(E\setminus A)<\eta$ 且 $f_k|_A\rightrightarrows f|_A$。同一 $A$ 对所有精度通用，可以取成闭集，若 $m(E)<\infty$，还可取为紧集。等价地，对每个 $\varepsilon>0$，$m(B_j(\varepsilon))\to0$。
+  \item \textbf{近一致收敛。}对每个 $\eta>0$，有可测集 $A\subseteq E$ 使 $m(E\setminus A)<\eta$ 且 $f_k|_A\rightrightarrows f|_A$。同一 $A$ 对所有精度通用，可以取成闭集，若 $m(E)<\infty$，还可取为紧集。等价地，对每个 $\varepsilon>0$，$m(B_j(\varepsilon))\to0$。从一致收敛的好集出发，充分靠后的尾并都落在好集之外。反过来，按下方 Egoroff 证明给每个精度分配可求和的误差即可，此时不再需要 $m(E)<\infty$。
 \end{itemize}
 \end{courserecap}
 
 \begin{enumerate}
   \item \textbf{Lebesgue 定理。} 当 $m(E)<\infty$ 时，几乎处处收敛推出依测度收敛。几乎每个点只落在有限多个坏集中，所以 $B_j(\varepsilon)$ 递减至零测集。由从上连续性，$m(E_j(\varepsilon))\le m(B_j(\varepsilon))\to0$。这里要求极限几乎处处有限，例如 $[0,1]$ 上的 $f_k\equiv k$ 处处趋于 $+\infty$，却不能用绝对差来说明依测度收敛。
-  \item \textbf{Egoroff 定理。} 同样条件下，为每个精度 $1/i$ 选 $k_i$，使 $m(B_{k_i}(1/i))<\eta 2^{-i}$。把这些尾并集一次删去，总共删去的测度小于 $\eta$。在余集 $A$ 上，从第 $k_i$ 项起误差都不超过 $1/i$，故一致收敛。$[0,1]$ 上的 $x^k$ 说明只允许删去一个零测集时，余下部分的收敛未必一致。
+  \item \textbf{Egoroff 定理。} 同样条件下，为每个精度 $1/i$ 选 $k_i$，使 $m(B_{k_i}(1/i))<\eta 2^{-i}$。把这些尾并集一次删去，总共删去的测度小于 $\eta$。在余集 $A$ 上，从第 $k_i$ 项起误差都不超过 $1/i$。任给 $\varepsilon>0$，取 $1/i<\varepsilon$，同一个 $k_i$ 便适用于 $A$ 中所有点，故一致收敛。$[0,1]$ 上的 $x^k$ 说明只允许删去一个零测集时，余下部分的收敛未必一致。
   \item \textbf{近一致收敛推出另外两种收敛。} 取好集 $A_j$ 使 $m(E\setminus A_j)<1/j$。在 $\bigcup_j A_j$ 上逐点收敛，其补集为零测集。对每个固定的 $j,\varepsilon$，最终 $E_k(\varepsilon)\subseteq E\setminus A_j$。
-  \item \textbf{依测度完备性与 Riesz 子列。}若对每个 $\varepsilon>0$，$m(\{|f_n-f_\ell|>\varepsilon\})\to0$（$n,\ell\to\infty$），称为依测度基本列。取严格递增的 $k_i$，使 $n,\ell\ge k_i$ 时 $m(\{|f_n-f_\ell|>2^{-i}\})<2^{-i}$。令 $D_i=\{|f_{k_{i+1}}-f_{k_i}|>2^{-i}\}$，则 $\bigcup_{i\ge j}D_i$ 的测度至多 $2^{1-j}$。在余集上求相邻差之和，得 $|f_{k_\ell}-f_{k_i}|<2^{1-i}$（$\ell>i\ge j$），故子列在其上一致收敛。令 $j\to\infty$ 即得近一致收敛，再由整列的 Cauchy 条件及三角不等式推出依测度收敛。若已知 $f_k\meas f$，可直接选 $m(E_{k_i}(2^{-i}))<2^{-i}$ 得到近一致收敛子列。三种极限均几乎处处唯一。
+  \item \textbf{依测度完备性与 Riesz 子列。}若对每个 $\varepsilon>0$，$m(\{|f_n-f_\ell|>\varepsilon\})\to0$（$n,\ell\to\infty$），称为依测度基本列。取严格递增的 $k_i$，使 $n,\ell\ge k_i$ 时 $m(\{|f_n-f_\ell|>2^{-i}\})<2^{-i}$。令 $D_i=\{|f_{k_{i+1}}-f_{k_i}|>2^{-i}\}$，则 $\bigcup_{i\ge j}D_i$ 的测度至多 $2^{1-j}$。在余集上把第 $i$ 项到第 $\ell$ 项之间的相邻差逐个相加，得 $|f_{k_\ell}-f_{k_i}|<2^{1-i}$（$\ell>i\ge j$），由实数的完备性先逐点取极限，再让上式中的 $\ell$ 趋于无穷，误差界与点无关，故子列在其上一致收敛。各余集逐渐扩大，重叠处的逐点极限相同，剩下的零测集上补零就得到同一个可测函数。令 $j\to\infty$ 即得近一致收敛，再由整列的 Cauchy 条件及三角不等式推出依测度收敛。若已知 $f_k\meas f$，可直接选 $m(E_{k_i}(2^{-i}))<2^{-i}$ 得到近一致收敛子列。三种极限均几乎处处唯一。
 \end{enumerate}
 
 \ReviewSection{三种收敛的反例与关系图}
@@ -726,7 +726,7 @@ Lusin 定理与连续延拓见周民强 §3.3 的定理 3.18、推论 3.19 与 3
 \begin{courserecap}[大闭集上的连续性]
 \textbf{Lusin 定理。}设 $E\subseteq\R^n$ 可测，$f:E\to\RR$ 可测且几乎处处有限。对任意 $\varepsilon>0$，存在闭集 $F\subseteq E$，使 $m(E\setminus F)<\varepsilon$ 且 $f|_F:F\to\R$ 连续。连续性只沿 $F$ 中的点检验，原函数在 $E$ 中仍可能处处不连续，如 Dirichlet 函数。
 \end{courserecap}
-证明分三步，注意各步使用的集合运算。
+怎样让限制函数连续？先让有限个值层彼此分开，再问能否把一列这样的函数放到同一个闭集上取极限。
 \begin{enumerate}
   \item \textbf{简单函数 $f=\sum_{i=1}^{q}c_i\ind_{A_i}$：}取标准表示，对每个等值集 $A_i$ 选闭集 $F_i\subseteq A_i$ 使 $m(A_i\setminus F_i)<\varepsilon/q$，令 $F=\bigcup_{i=1}^{q}F_i$。因各 $F_i$ 两两不交且闭，每点 $x\in F_i$ 到闭集 $\bigcup_{j\neq i}F_j$ 有正距离（无需块间有统一正距），故 $f|_F$ 在相对邻域内常值，从而连续。
   \item \textbf{有界可测函数 $|f|\le M$：}取简单可测函数列 $\varphi_k\rightrightarrows f$。由第一步取闭集 $F_k\subseteq E$ 使 $m(E\setminus F_k)<\varepsilon 2^{-k}$ 且 $\varphi_k|_{F_k}$ 连续。令 $F=\bigcap_{k=1}^{\infty}F_k$，由连续函数列的一致极限仍连续可知 $f|_F$ 连续。

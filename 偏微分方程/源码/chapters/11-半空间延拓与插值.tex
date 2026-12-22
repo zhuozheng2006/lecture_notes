@@ -3,7 +3,7 @@
 \ifreviewonly\else
 
 \begin{coursemotivation}
-要把半轴或半空间上的 Sobolev 函数延拓到全空间，最简单的做法是对 $f(t)=e^{-t}$（$t>0$）作偶反射（第十回 §10.3）。接成的 $F(t)=e^{-|t|}$ 在原点连续，一阶导数却从左边的 $1$ 跳到右边的 $-1$。右极限减去左极限，跳量是 $-2$。它正是二阶分布导数中点质量的系数：
+半轴上的函数可以绕原点作偶反射，但这样能保留多少阶导数？看第十回 §10.3 的例子 $f(t)=e^{-t}$（$t>0$）。接成的 $F(t)=e^{-|t|}$ 在原点连续，一阶导数却从左边的 $1$ 跳到右边的 $-1$。右极限减去左极限，跳量是 $-2$。它正是二阶分布导数中点质量的系数：
 \[
  F''=e^{-|t|}-2\delta_0 .
 \]
@@ -39,7 +39,7 @@
 \end{coursemotivation}
 
 \paragraph{第一步：在平坦边界上拼接。}
-先取 $f\in C_c^\infty(\overline U)$。固定切向坐标 $x'$。当 $x_n<0$ 时，向另一侧反射，再把到边界的距离分别放大为原来的 $1,\ldots,k+1$ 倍，令
+先取 $f\in C_c^\infty(\overline U)$。当 $k\ge1$ 时，第十回 §10.3 为得到 $H^k$ 延拓，只需接齐函数值以及直到 $k-1$ 阶的导数。这里进一步要求光滑数据延拓后仍有连续的 $k$ 阶导数，因此还要多满足一个条件，多用一个反射尺度。固定切向坐标 $x'$。当 $x_n<0$ 时，向另一侧反射，再把到边界的距离分别放大为原来的 $1,\ldots,k+1$ 倍，令
 \[
  E_k f(x',x_n):=
  \begin{cases}
@@ -93,7 +93,7 @@
       0, & x_n\le -\delta.
     \end{cases}
   \]
-  于是 $g_\delta$ 的支撑有界。在扩大的开半空间 $U_\delta:=\{x_n>-\delta\}$ 上，任取 $\psi\in C_c^\infty(U_\delta)$。换元 $y=x+\delta e_n$ 后，$y\mapsto\psi(y-\delta e_n)$ 的支撑紧含于 $U$，可以检验 $f_R$ 的弱导数。于是
+  定义中用的是加号，因为原来在 $y$ 处的值移到了 $y-\delta e_n$。支撑仍然有界，原边界则移到了 $x_n=-\delta$。在扩大的开半空间 $U_\delta:=\{x_n>-\delta\}$ 上，任取 $\psi\in C_c^\infty(U_\delta)$。换元 $y=x+\delta e_n$ 后，$y\mapsto\psi(y-\delta e_n)$ 的支撑紧含于 $U$，可以检验 $f_R$ 的弱导数。于是
   \[
    \int_{U_\delta} g_\delta(x)D^\alpha\psi(x)\,dx
    =(-1)^{|\alpha|}\int_U D^\alpha f_R(y)\,\psi(y-\delta e_n)\,dy .
@@ -155,16 +155,16 @@
  H^s_{\mathrm{res}}(\Omega):=H^s(\R^n)/\ker R_\Omega,\qquad
  \|f\|_{\mathrm{res}}:=\inf\bigl\{\|F\|_{H^s(\R^n)} : F\in H^s(\R^n),\;F|_\Omega=f\bigr\}.
 \]
-核 $\ker R_\Omega$ 由支撑在 $\R^n\setminus\Omega$ 内的 $H^s(\R^n)$ 分布组成。由于 $H^s$ 收敛蕴含分布收敛，核是闭子空间。给定任一代表 $F$，从它减去在核上的正交投影，就得到同一等价类中唯一的最小范数代表。因此商空间与 $(\ker R_\Omega)^\perp$ 等距同构，仍是 Hilbert 空间。这个代表一般随 $s$ 改变。若希望在多个阶数上使用同一个显式公式，前面的反射就更方便。
+核 $\ker R_\Omega$ 由支撑在 $\R^n\setminus\Omega$ 内的 $H^s(\R^n)$ 分布组成。由于 $H^s$ 收敛蕴含分布收敛，核是闭子空间。给定任一代表 $F$，从它减去在核上的正交投影，余项 $F_\perp$ 仍限制为 $f=R_\Omega F$。其余代表都写成 $F_\perp+K$，其中 $K\in\ker R_\Omega$。由勾股等式，范数的平方比 $\|F_\perp\|^2$ 恰好多出 $\|K\|^2$，所以最小范数代表唯一。因此商空间与 $(\ker R_\Omega)^\perp$ 等距同构，仍是 Hilbert 空间。这个代表一般随 $s$ 改变。若希望在多个阶数上使用同一个显式公式，前面的反射就更方便。
 
 \paragraph{第二种描述：区域弱导数与复插值。}
 对非负整数 $k$，沿用 §11.1 的弱导数范数。若 $F\in H^k(\R^n)$ 且 $F|_\Omega=f$，弱导数也随之限制，缩小积分域即得 $\|f\|_{H^k(\Omega)}\le C\|F\|_{H^k(\R^n)}$。对所有 $F$ 取下确界得到一个方向。反过来，只要有弱导数空间上的有界延拓算子 $E_k$，就有 $\|f\|_{\mathrm{res}}\le\|E_k f\|_{H^k(\R^n)}\le C'\|f\|_{H^k(\Omega)}$。这解释了整数阶两种定义等价的原因。
 
-至于非整数正阶 $0<s<k$，可以借下一节的复插值方法由两个端点生成中间空间：
+至于非整数正阶 $0<s<k$，先记下要证明的关系。下一节将定义方括号表示的复插值空间，并证明算子端点估计与全空间频率权的插值公式。这里先看这两个结果将怎样用到区域上：
 \[
   H^s(\Omega):=[L^2(\Omega),H^k(\Omega)]_{s/k}.
 \]
-这里 $k$ 可取任意大于 $s$ 的整数，所得范数彼此等价。事实上，同一对算子 $E_k$ 与 $R_\Omega$ 在零阶和 $k$ 阶均有界，且 $R_\Omega E_k=\mathrm{Id}$。在参数 $\theta=s/k$ 处插值，全空间一侧得到 $H^s(\R^n)$。在区域一侧，限制算子把每个全空间代表送入插值空间，延拓算子又为其中的每个元素选出一个全空间代表。记区域的插值空间为 $X_\theta$。对满足 $R_\Omega F=f$ 的每个 $F$ 都有 $\|f\|_{X_\theta}\le C\|F\|_{H^s(\R^n)}$，故可在右端对全体代表取下确界。反过来，$E_k f$ 是一个可供选用的代表，因此
+假定已知这两条插值结论，并且区域已有 §11.1 那样的延拓。那么 $k$ 可取任意大于 $s$ 的整数，所得范数彼此等价。原因是同一对算子 $E_k$ 与 $R_\Omega$ 在零阶和 $k$ 阶均有界，且 $R_\Omega E_k=\mathrm{Id}$。在参数 $\theta=s/k$ 处插值，全空间一侧得到 $H^s(\R^n)$。在区域一侧，限制算子把每个全空间代表送入插值空间，延拓算子又为其中的每个元素选出一个全空间代表。记区域的插值空间为 $X_\theta$。对满足 $R_\Omega F=f$ 的每个 $F$ 都有 $\|f\|_{X_\theta}\le C\|F\|_{H^s(\R^n)}$，故可在右端对全体代表取下确界。反过来，$E_k f$ 是一个可供选用的代表，因此
 \[
  \|f\|_{\mathrm{res}}\le \|E_k f\|_{H^s(\R^n)}
  \le C'\|f\|_{X_\theta}.
@@ -183,7 +183,7 @@
  \left(\|f\|_{H^k(\Omega)}^2+
  \sum_{|\alpha|=k}[D^\alpha f]_{\sigma,\Omega}^2\right)^{1/2}.
 \]
-这给出与前两种描述等价的范数。§\ref{sec:frac-diff} 先在全空间和半空间证明这一点。§\ref{sec:domain-transfer} 再说明怎样处理弯曲边界。
+第三种描述与前两种的等价性还需证明。§\ref{sec:frac-diff} 先在全空间和半空间证明这一点。§\ref{sec:domain-transfer} 再说明怎样处理弯曲边界。
 
 对 $t>0$，在全空间，$C_c^\infty(\R^n)$ 在 $H^t(\R^n)$ 中稠密，$(H^t(\R^n))^*\cong H^{-t}(\R^n)$。一旦出现边界，定义负阶空间前就得先回答一个问题。我们究竟要对哪个正阶空间取对偶？
 
@@ -198,17 +198,17 @@
 \begin{supplement}[整数阶的零延拓与对偶]
 在 $(0,1)$ 上，$1\notin H_0^1(0,1)$，因为端点取值对 $H^1$ 范数连续，紧支逼近列的端点值却全为零。反过来，$u(x)=x(1-x)$ 的支撑一直伸到两端，仍有 $u\in H_0^1(0,1)$。事实上，在距端点 $\varepsilon$ 内将它截为零，距端点 $2\varepsilon$ 外保持原值，用导数为 $O(\varepsilon^{-1})$ 的光滑函数过渡。过渡层内 $u=O(\varepsilon)$，求导新增的一项至多为 $O(1)$，而层的总长为 $O(\varepsilon)$，故导数误差的 $L^2$ 范数趋于零。
 
-一般地，设 $k\in\N$。若 $\varphi\in C_c^\infty(\Omega)$，零延拓 $J\varphi$ 满足 $D^\alpha J\varphi=J D^\alpha\varphi$。采用同一弱导数平方和范数时，$J$ 等距。连续延拓后，$JH_0^k(\Omega)$ 是 $H^k(\R^n)$ 的闭子空间。若 $k\ge1$，并设 $\Omega$ 为光滑有界域，则对 $|\alpha|\le k-1$，紧支逼近列的 $\alpha$ 阶导数在 $H^{k-|\alpha|}$ 中收敛。由下一回的边界迹定理，这些导数的极限也具有零迹。
+一般地，设 $k\in\N$。若 $\varphi\in C_c^\infty(\Omega)$，零延拓 $J\varphi$ 满足 $D^\alpha J\varphi=J D^\alpha\varphi$。采用同一弱导数平方和范数时，$J$ 等距。连续延拓后，$JH_0^k(\Omega)$ 是 $H^k(\R^n)$ 的闭子空间。若 $k\ge1$，并设 $\Omega$ 为光滑有界域，则对 $|\alpha|\le k-1$，紧支逼近列的 $\alpha$ 阶导数在 $H^{k-|\alpha|}$ 中收敛。因此一旦下一回建立边界迹的连续性，就能把零迹传到极限。下面比较对偶空间只用零延拓的等距性。
 
 给定 $H_0^k(\Omega)$ 上的连续线性泛函，先把它移到这个闭子空间，再用 Hahn--Banach 定理延拓到 $H^k(\R^n)$。这就得到一个 $H^{-k}(\R^n)$ 中的代表。两代表的差恰在 $JH_0^k(\Omega)$ 上为零，由稠密性，这等价于差在 $\Omega$ 内作分布限制后为零。因此整数阶时 $H^{-k}(\Omega)$ 与限制商 $H^{-k}_{\mathrm{res}}(\Omega)$ 等价。
 \end{supplement}
 
 \begin{supplement}[限制定义的负阶对偶与临界半阶 $t=1/2$ 的精细差别]
-如果坚持用第一种路线（全空间限制与商范数）定义负阶空间 $H^{-t}_{\mathrm{res}}(\Omega)=H^{-t}(\R^n)/\ker R_\Omega$，它的对偶空间是什么？因为 $F\in H^{-t}(\R^n)$ 落在 $\ker R_\Omega$ 中恰等价于它与每个 $\varphi\in C_c^\infty(\Omega)$ 的配对为零，商去这一零化子之后，对偶恰好对应把 $C_c^\infty(\Omega)$ 零延拓到全空间、再按\textbf{全空间范数} $\|\cdot\|_{H^t(\R^n)}$ 取闭包所得的空间，常记作 $\widetilde H^t(\Omega)$（即 $\bigl(\widetilde H^t(\Omega)\bigr)^*\cong H^{-t}_{\mathrm{res}}(\Omega)$）。
+如果坚持用第一种路线（全空间限制与商范数）定义负阶空间 $H^{-t}_{\mathrm{res}}(\Omega)=H^{-t}(\R^n)/\ker R_\Omega$，它的对偶空间是什么？因为 $F\in H^{-t}(\R^n)$ 落在 $\ker R_\Omega$ 中恰等价于它与每个 $\varphi\in C_c^\infty(\Omega)$ 的配对为零，由刚才同样的 Hahn--Banach 延拓论证，商去这一零化子之后，对偶恰好对应把 $C_c^\infty(\Omega)$ 零延拓到全空间、再按\textbf{全空间范数} $\|\cdot\|_{H^t(\R^n)}$ 取闭包所得的空间，常记作 $\widetilde H^t(\Omega)$（即 $\bigl(\widetilde H^t(\Omega)\bigr)^*\cong H^{-t}_{\mathrm{res}}(\Omega)$）。
 
-对非半整数阶 $t>0$，在有界光滑区域上把 $\widetilde H^t(\Omega)$ 的元素限制到域内可与 $H_0^t(\Omega)$ 等价认同。例如 $t=1$ 时，紧支测试函数零延拓前后的弱导数范数完全相同。对 $0<t<1/2$ 这一结论也成立。到了 $t=1/2$，两种闭包就可能不同。看一维区间 $\Omega=(0,1)$ 上的常函数 $1$。
+作为补充，下面的非半整数阶结论只作介绍，不参与临界例子的证明。对非半整数阶 $t>0$，在有界光滑区域上把 $\widetilde H^t(\Omega)$ 的元素限制到域内可与 $H_0^t(\Omega)$ 等价认同。例如 $t=1$ 时，紧支测试函数零延拓前后的弱导数范数完全相同。对 $0<t<1/2$ 这一结论也成立。到了 $t=1/2$，两种闭包就可能不同。看一维区间 $\Omega=(0,1)$ 上的常函数 $1$。这里先用全空间限制的商范数来量域内误差，跨界积分则用第九回 §9.2 已证的全空间差商公式。
 \begin{itemize}[topsep=0.2em,itemsep=0.1em]
-  \item 在域内范数下，常函数 $1$ 的半阶差商恒为零，$[1]_{1/2,(0,1)}=0$，要证明 $1\in H_0^{1/2}(0,1)$，仍须将它近似为紧支函数。取 $0<\varepsilon<1/4$，借助第十回 §10.2 的迹定理，把一维半阶范数交给二维一阶能量控制。若把同一个二维凸起压窄 $\varepsilon$ 倍，梯度平方的放大恰被面积缩小抵消，能量不会下降。要让它趋零，可将过渡摊在一段越来越长的对数半径区间上。具体地，在二维平面绕原点取径向截断 $w_\varepsilon(r)$：在 $r\le\varepsilon^2$ 上等于 $1$，在 $r\ge\varepsilon$ 上等于 $0$，中间取 $\log(\varepsilon/r)/\log(1/\varepsilon)$。由极坐标计算，$\|w_\varepsilon\|_2^2\le\pi\varepsilon^2$、$\|\nabla w_\varepsilon\|_2^2=2\pi/\log(1/\varepsilon)$。这里过渡区的导数为 $-1/(r\log(1/\varepsilon))$，梯度平方积分中的 $r\,dr$ 使它恰好只剩一个对数分母。两处接缝函数值连续，分部积分时边界项抵消，故分段算出的梯度就是弱梯度。第十回的迹估计给出 $v_\varepsilon(x):=w_\varepsilon(|x|)\to0$ 于 $H^{1/2}(\R)$。于是 $1-v_\varepsilon(x)-v_\varepsilon(1-x)$ 在两端邻域恒为零，且在域内半阶范数下趋于 $1$。逐个在支撑与端点的间距内磨光，即得所需的 $C_c^\infty((0,1))$ 逼近；
+  \item 在域内范数下，常函数 $1$ 的半阶差商恒为零，$[1]_{1/2,(0,1)}=0$，要证明 $1\in H_0^{1/2}(0,1)$，仍须将它近似为紧支函数。取 $0<\varepsilon<1/4$，借助第十回 §10.2 的迹定理，把一维半阶范数交给二维一阶能量控制。若把同一个二维凸起压窄 $\varepsilon$ 倍，梯度平方的放大恰被面积缩小抵消，能量不会下降。要让它趋零，可将过渡摊在一段越来越长的对数半径区间上。具体地，在二维平面绕原点取径向截断 $w_\varepsilon(r)$：在 $r\le\varepsilon^2$ 上等于 $1$，在 $r\ge\varepsilon$ 上等于 $0$，中间取 $\log(\varepsilon/r)/\log(1/\varepsilon)$。由极坐标计算，$\|w_\varepsilon\|_2^2\le\pi\varepsilon^2$、$\|\nabla w_\varepsilon\|_2^2=2\pi/\log(1/\varepsilon)$。这里过渡区的导数为 $-1/(r\log(1/\varepsilon))$，梯度平方积分中的 $r\,dr$ 使它恰好只剩一个对数分母。两处接缝函数值连续，分部积分时边界项抵消，故分段算出的梯度就是弱梯度。把这个连续紧支函数磨光，磨光列在二维平面上一致收敛，也在 $H^1$ 中收敛。前者给出直线上的逐点极限，后者由迹估计给出直线上的 $L^2$ 极限，故迹恰为通常的限制。再由第十回的迹估计得 $v_\varepsilon(x):=w_\varepsilon(|x|)\to0$ 于 $H^{1/2}(\R)$。于是 $1-v_\varepsilon(x)-v_\varepsilon(1-x)$ 在两端邻域恒为零，且在域内半阶范数下趋于 $1$。每个近似函数在两端附近已经为零，零延拓后属于 $H^1(\R)$。逐个在支撑与端点的间距内磨光，即得所需的 $C_c^\infty((0,1))$ 逼近；
   \item 若把常函数 $1$ 零延拓到全直线得指示函数 $\ind_{(0,1)}$，其全空间半阶差商积分却因跨过两端点而对数发散：
   \begin{align*}
     [\ind_{(0,1)}]_{1/2,\R}^2
@@ -239,9 +239,9 @@
 \[
   \|T\|_{[X_0,X_1]_\theta\to [Y_0,Y_1]_\theta}\le M_0^{1-\theta} M_1^\theta .
 \]
-例如，傅里叶变换把 $(L^2(\R^n),H^k(\R^n))$ 送到同一频率空间上的两个 $L^2$ 空间，权分别是 $1$ 和 $\langle\xi\rangle^{2k}$。在 $\theta=s/k$ 处，中间权为 $\langle\xi\rangle^{2s}$。因此全空间的插值结果恰为 $H^s(\R^n)$，而限制和延拓给出 §11.2 的区域结论。
+例如，傅里叶变换把 $(L^2(\R^n),H^k(\R^n))$ 送到同一频率空间上的两个 $L^2$ 空间，权分别是 $1$ 和 $\langle\xi\rangle^{2k}$。本节稍后将直接验证，在 $\theta=s/k$ 处，中间权为 $\langle\xi\rangle^{2s}$。因此全空间的插值结果恰为 $H^s(\R^n)$，而限制和延拓给出 §11.2 的区域结论。
 
-为了理解这里的几何平均，先研究一个标量问题。如果全纯函数的模在两条平行直线上各有上界，在中间的平行线上能给出怎样的估计？
+为什么上界会是这个几何平均？设想把输入向量和检验输出的泛函都选成复参数 $z$ 的全纯函数，把算子估计化成对一个标量全纯函数的估计。两条边界线就能分别利用已有的两个端点界，实部为 $\theta$ 的直线则对应想求的中间界。先研究这个标量问题。如果全纯函数的模在两条平行直线上各有上界，在中间的平行线上能给出怎样的估计？
 
 \begin{courseboard}
 \begin{lemma}[Hadamard 三线引理]\label{lem:three-lines}
@@ -275,7 +275,7 @@
 \end{center}
 
 \begin{supplement}[Hadamard 三线引理的复分析证明]
-先看 $A^{z-1}B^{-z}F(z)$。它在两条竖直边上的模至多为 $1$。把无限带截成矩形后，还有上下两条水平边要控制。为此，对 $\varepsilon>0$ 引入 Phragmén--Lindelöf 衰减因子，令
+两侧的上界不同，先找一个无零点的全纯函数，使它在左右两边的模分别为 $A,B$。取 $A^{1-z}B^z$ 正好合适，因为它的模只依赖 $\Re z$，对数又是 $\Re z$ 的一次函数。用它除 $F$，所得 $A^{z-1}B^{-z}F(z)$ 在两侧的模都不超过 $1$。把无限带截成矩形后，还有上下两条水平边要控制。所乘因子应当全纯，且在竖边上模不超过 $1$。注意 $\Re(z^2)=(\Re z)^2-(\Im z)^2$，减去 $1$ 就能抵消实部平方的最大值，并保留随高度增大的衰减。于是对 $\varepsilon>0$ 引入 Phragmén--Lindelöf 衰减因子，令
 \[
   G_\varepsilon(z):=A^{z-1}B^{-z}\,e^{\varepsilon(z^2-1)}F(z).
 \]
@@ -295,7 +295,7 @@
 \end{supplement}
 
 \begin{supplement}[复插值空间中的元素从哪里来]
-给 $X_0+X_1$ 配上范数 $\inf_{a=a_0+a_1}(\|a_0\|_{X_0}+\|a_1\|_{X_1})$。考虑在闭带上有界连续、在开带内全纯的 $X_0+X_1$ 值函数 $F$。要求 $t\mapsto F(j+it)$ 在 $X_j$ 中连续，且当 $|t|\to\infty$ 时趋于零，$j=0,1$。记这些函数组成的空间为 $\mathcal A$，令
+给 $X_0+X_1$ 配上范数 $\inf_{a=a_0+a_1}(\|a_0\|_{X_0}+\|a_1\|_{X_1})$。这是 Banach 空间，因为加法映射把 $X_0\oplus_1 X_1$ 按闭核取商得到它。核闭正是因为两项连续映入同一个 Hausdorff 空间。考虑在闭带上有界连续、在开带内全纯的 $X_0+X_1$ 值函数 $F$。要求 $t\mapsto F(j+it)$ 在 $X_j$ 中连续，且当 $|t|\to\infty$ 时趋于零，$j=0,1$。记这些函数组成的空间为 $\mathcal A$，令
 \[
  \|F\|_{\mathcal A}=\max_{j=0,1}\sup_{t\in\R}\|F(j+it)\|_{X_j},
  \qquad [X_0,X_1]_\theta=\{F(\theta):F\in\mathcal A\}.
@@ -381,7 +381,7 @@ $\int_{\{w\le N\}} w^z F(z)\overline g\,d\xi$。两边的模都不超过 $\|F\|_
   \qquad \frac{1}{p}+\frac{1}{p'}=1 .
 \]
 
-\medskip\noindent\textbf{解}\quad 把傅里叶变换视作定义在 $L^1(\R^n)+L^2(\R^n)$（先在公共稠密子空间 $\Schw(\R^n)$ 上验证）的同一个线性算子 $\Four$。两端指标与算子界分别为
+\medskip\noindent\textbf{解}\quad 先核对两个端点确实用同一个算子。对 $f\in L^1\cap L^2$，先截断再磨光，取同一列光滑紧支函数在两种范数下逼近。变换后一方面一致收敛，另一方面按 $L^2$ 收敛，两极限几乎处处相等。因此可把两端的变换合成 $L^1+L^2$ 上的一个线性算子 $\Four$。两端指标与算子界分别为
 \[
   (p_0,q_0)=(1,\infty),\quad M_0=(2\pi)^{-n/2};
   \qquad
@@ -407,6 +407,8 @@ $\int_{\{w\le N\}} w^z F(z)\overline g\,d\xi$。两边的模都不超过 $\|F\|_
 \label{sec:frac-diff}
 
 如果只给区域内部的函数值，怎样算出半阶范数？第九回 §9.4 检验临界反例时，在直线上把 $|f(x)-f(y)|^2$ 除以 $|x-y|^2$，再对 $x,y$ 积分。回到 §11.2 的第三种描述，在 $n$ 维空间里要把距离提升到多少次幂，才能在频域里恰好得到 $|\xi|^{2s}$？
+
+\textbf{补充（先用伸缩确定幂次）。} 若分母暂写成 $|x-y|^q$，将函数换成 $f(\lambda x)$，$\lambda>0$，双重积分换元后多出 $\lambda^{q-2n}$。另一方面，频谱变成 $\lambda^{-n}\widehat f(\xi/\lambda)$，所以带权积分 $\int|\xi|^{2s}|\widehat f|^2$ 多出 $\lambda^{2s-n}$。两边要按同一比例变化，必须有 $q=n+2s$。这只确定了候选幂次，等式本身还要证明。
 
 \Needspace{15\baselineskip}
 \begin{courseboard}
@@ -482,7 +484,7 @@ $\int_{\{w\le N\}} w^z F(z)\overline g\,d\xi$。两边的模都不超过 $\|F\|_
 \[
   \frac{1}{d^{n+2\sigma}}\le \frac{j^{n+2\sigma}}{d_j^{n+2\sigma}}.
 \]
-把有限和的平方用各项平方之和的常数倍控制，再以 $jr$ 换去 $r$，每项都由 $C_{n,k,\sigma}[v]_{\sigma,U}^2$ 控制。若两点都在下半空间，先把差写为 $\sum_j b_j[v(x',jt)-v(y',jr)]$。此时法向距离由 $|t-r|$ 变成 $j|t-r|$，分母估计仍至多多出 $j^{n+2\sigma}$。换元 $(t,r)\mapsto(jt,jr)$ 还给出 $j^{-2}$，这些因子只涉及有限多个反射尺度。这里正好用到第 $k$ 阶也匹配。少一个条件，跨界差就未必能写成域内差的线性组合。
+把有限和的平方用各项平方之和的常数倍控制，再以 $jr$ 换去 $r$，每项都由 $C_{n,k,\sigma}[v]_{\sigma,U}^2$ 控制。若两点都在下半空间，先把差写为 $\sum_j b_j[v(x',jt)-v(y',jr)]$。此时法向距离由 $|t-r|$ 变成 $j|t-r|$，对分母取倒数后，估计中至多出现因子 $j^{n+2\sigma}$。换元 $(t,r)\mapsto(jt,jr)$ 还给出 $j^{-2}$，这些因子只涉及有限多个反射尺度。跨界时尤其要注意 $\sum_j b_j=1$。若系数和不为 $1$，拆完差后还会剩下 $(1-\sum_j b_j)v(x',t)$，无法直接用域内差商估计。这就是延拓时连第 $k$ 阶也要匹配的原因。
 \end{supplement}
 
 再看开头的反射。切向求导不改变系数，法向每求一次导数才乘上一个 $-j$。所以在半轴上算好的那些系数，沿每条法线都可以用。对整数阶，接好导数后就能直接积分。对分数阶，既可以用同一个算子在两端的估计作插值，也可以只算区域内各点对的差商。有界延拓保证这些算法得到的范数彼此等价。
@@ -498,16 +500,18 @@ L.\ C.\ Evans，\textit{Partial Differential Equations}（第 2 版，2010），
 \BookReview{
 \ReviewSection{半空间光滑逼近、多尺度反射与三种正阶描述}
 \begin{courserecap}[半空间多尺度反射与三步光滑逼近]
-在 $U=\R^n_+$ 上保留 $f$，在 $x_n<0$ 令 $E_k f(x',x_n)=\sum_{j=1}^{k+1}c_j f(x',-jx_n)$。每对 $x_n$ 求一次导数就多乘一个 $-j$，所以解 $\sum_{j=1}^{k+1}(-j)^r c_j=1$（$0\le r\le k$）接齐各阶法向导数。换元给平方积分带来 $j^{-1}$，开方后合起来的因子为 $j^{\alpha_n-1/2}$，故同一 $E_k$ 在 $H^m(U)\to H^m(\R^n)$ 上有界（$0\le m\le k$ 为整数）。先对全空间光滑紧支函数的限制证明，再用稠密性。对一般 $f$ 先截断 $f_R=\chi(x/R)f$，再置 $g_\delta(x)=f_R(x+\delta e_n)$（$x_n>-\delta$，下方填零），最后以半径 $h<\delta$ 磨光，使卷积球碰不到接缝。三步误差依次控制在 $\varepsilon/3$ 内。
+若 $k\ge1$，分片光滑函数的拼接要保持 $H^k$，只需两侧直到 $k-1$ 阶的导数相接，以免分部积分留下界面项。若要得到 $C^k$ 延拓，就须再接齐第 $k$ 阶导数。在 $U=\R^n_+$ 上保留 $f$，在 $x_n<0$ 令 $E_k f(x',x_n)=\sum_{j=1}^{k+1}c_j f(x',-jx_n)$。每对 $x_n$ 求一次导数就多乘一个 $-j$，所以解 $\sum_{j=1}^{k+1}(-j)^r c_j=1$（$0\le r\le k$）接齐各阶法向导数。换元给平方积分带来 $j^{-1}$，若法向求导 $\alpha_n$ 次，开方后的因子为 $j^{\alpha_n-1/2}$，故同一 $E_k$ 在 $H^m(U)\to H^m(\R^n)$ 上有界（$0\le m\le k$ 为整数）。
+
+以上计算先对全空间光滑紧支函数的限制进行，再用稠密性推广。对一般 $f$ 先截断 $f_R=\chi(x/R)f$，再置 $g_\delta(x)=f_R(x+\delta e_n)$（$x_n>-\delta$，下方填零），最后以半径 $h<\delta$ 磨光，使卷积球碰不到接缝。三步误差依次控制在 $\varepsilon/3$ 内。
 \end{courserecap}
 
 同一个函数在区域外可以有许多种接法。怎样只用域内数据刻画它的光滑性？在半空间或有界光滑域上，$H^s(\Omega)$（$s>0$）有三种等价描述。
 \begin{itemize}[topsep=0.15em,itemsep=0.1em]
   \item \textbf{限制与商范数：} $H^s_{\mathrm{res}}(\Omega)=H^s(\R^n)/\ker R_\Omega$，$\|f\|_{\mathrm{res}}=\inf_{F|_\Omega=f}\|F\|_{H^s(\R^n)}$；
   \item \textbf{弱导数与复插值：} 整数阶采用各弱导数的 $L^2$ 范数，中间阶取 $[L^2(\Omega),H^k(\Omega)]_{s/k}$（整数 $k>s$）。同一延拓和限制在两端有界且先延拓再限制为恒等，插值后仍然如此；
-  \item \textbf{差商刻画：} 对 $s=k+\sigma$（$0<\sigma<1$）在 $\|f\|_{H^k(\Omega)}^2$ 上加各 $k$ 阶导数的 $[v]_{\sigma,\Omega}^2=\iint_{\Omega\times\Omega}\frac{|v(x)-v(y)|^2}{|x-y|^{n+2\sigma}}\,dx\,dy$。令 $y=x+h$，由 Plancherel、Tonelli、伸缩与旋转得 $[v]_{\sigma,\R^n}^2=c_{n,\sigma}\int|\xi|^{2\sigma}|\widehat v|^2\,d\xi$。补上 $\|v\|_2^2$ 才得到与 $\|v\|_{H^\sigma}^2$ 等价的量。偶反射使跨界点对距离缩小，故 $[Ev]_{\sigma,\R^n}\le2[v]_{\sigma,U}$。高阶用 $E_k$，反射后的导数系数之和为一，跨界差仍化成域内差。
+  \item \textbf{差商刻画：} 对 $s=k+\sigma$（$0<\sigma<1$）在 $\|f\|_{H^k(\Omega)}^2$ 上加各 $k$ 阶导数的 $[v]_{\sigma,\Omega}^2=\iint_{\Omega\times\Omega}\frac{|v(x)-v(y)|^2}{|x-y|^{n+2\sigma}}\,dx\,dy$。令 $y=x+h$，由 Plancherel、Tonelli、伸缩与旋转得 $[v]_{\sigma,\R^n}^2=c_{n,\sigma}\int|\xi|^{2\sigma}|\widehat v|^2\,d\xi$。补上 $\|v\|_2^2$ 才得到与 $\|v\|_{H^\sigma}^2$ 等价的量。偶反射将跨界点对映到同侧后，距离只会减小或不变，故 $[Ev]_{\sigma,\R^n}\le2[v]_{\sigma,U}$。高阶用 $E_k$，反射后的导数系数之和为一，跨界差仍化成域内差。
 \end{itemize}
-\textbf{零边界与负阶辨析：} 设 $t>0$。$H_0^t(\Omega)$ 为 $C_c^\infty(\Omega)$ 按\emph{域内} $H^t(\Omega)$ 范数的闭包，常约定 $H^{-t}(\Omega)=(H_0^t(\Omega))^*$；限制商 $H^{-t}_{\mathrm{res}}(\Omega)$ 的对偶则是按\emph{全空间}范数闭包得到的 $\widetilde H^t(\Omega)$。在临界半阶 $t=1/2$，区间 $(0,1)$ 上的常函数 $1\in H_0^{1/2}(0,1)$ 但 $\ind_{(0,1)}\notin H^{1/2}(\R)$（边界权积分发散），两者不能混同。
+\textbf{零边界与负阶辨析：} 设 $t>0$。$H_0^t(\Omega)$ 为 $C_c^\infty(\Omega)$ 按\emph{域内} $H^t(\Omega)$ 范数的闭包，常约定 $H^{-t}(\Omega)=(H_0^t(\Omega))^*$；限制商 $H^{-t}_{\mathrm{res}}(\Omega)$ 的对偶则是按\emph{全空间}范数闭包得到的 $\widetilde H^t(\Omega)$。在临界半阶 $t=1/2$，区间 $(0,1)$ 上的常函数 $1\in H_0^{1/2}(0,1)$。可在二维平面上绕两端作径向截断，令其在半径 $\varepsilon^2$ 到 $\varepsilon$ 之间随对数半径从一降到零。每个截断的梯度平方积分为 $2\pi/\log(1/\varepsilon)$，取迹后以任意小的半阶代价消去端点值，再在区间内磨光。然而 $\ind_{(0,1)}\notin H^{1/2}(\R)$（边界权积分发散），两者不能混同。
 
 \ReviewSection{Hadamard 三线引理与 Riesz--Thorin 复插值}
 \begin{itemize}[topsep=0.15em,itemsep=0.1em]

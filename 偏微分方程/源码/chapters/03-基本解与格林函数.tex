@@ -2,7 +2,7 @@
 \ifreviewonly\else
 
 \begin{coursemotivation}
-一块板的边缘始终保持零温，板内有一小块地方持续放热。达到平衡后，板上某处有多热？由调和函数的极值原理（第二回 §2.4）可知，给定热源和边界温度后，平衡态温度分布至多有一个。但唯一性并未告诉我们如何把解算出来——为此，需要弄清每一点的热源对观察点的影响。
+一块有界薄板的边缘始终保持零温，板内有一小块地方持续放热。达到平衡后，板上某处有多热？若有两种平衡温度分布，它们的差在板内调和，在边缘为零。由第二回 §2.4 的极值原理，这个差处处为零。可见热源和边界温度一旦给定，平衡态至多有一个。但唯一性并未告诉我们如何把解算出来——为此，需要弄清每一点的热源对观察点的影响。
 
 先让放热的地方越来越小，保持总功率不变。把它理想化为一个点，再暂时把板看成没有边界的整个平面。离这个点越远，温度怎样变化？
 \end{coursemotivation}
@@ -22,7 +22,7 @@
 \]
 
 \begin{classroomqa}[Euler 方程的幂次解与二维对数解是怎么自然想到的？]
-为什么解 $r^2 U''+(n-1)r U'=0$ 时自然想到试探幂函数 $r^a$，到了二维又冒出 $\log r$？只需作对数换元 $r=e^t$、$Y(t)=U(e^t)$，得到 $rU'=Y'$ 与 $r^2U''=Y''-Y'$，Euler 方程化为常系数方程 $Y''+(n-2)Y'=0$：特征根为 $0$ 与 $2-n$；$n\ge 3$ 时两根相异给出 $A+Br^{2-n}$，$n=2$ 时重根 $0$ 给出 $A+Bt=A+B\log r$。
+为什么解 $r^2 U''+(n-1)r U'=0$ 时自然想到试探幂函数 $r^a$，到了二维又冒出 $\log r$？方程里每次求导都配着一个 $r$，可以找新变量 $t$ 使 $\frac{d}{dt}=r\frac{d}{dr}$。这要求 $dr/dt=r$，于是作对数换元 $r=e^t$、$Y(t)=U(e^t)$，得到 $rU'=Y'$ 与 $r^2U''=Y''-Y'$，Euler 方程化为常系数方程 $Y''+(n-2)Y'=0$：特征根为 $0$ 与 $2-n$；$n\ge 3$ 时两根相异给出 $A+Br^{2-n}$，$n=2$ 时重根 $0$ 给出 $A+Bt=A+B\log r$。
 \end{classroomqa}
 
 若要求在原点也调和，只有常数解能保留下来。这里需要的恰好是另一个解。它在原点以外处处调和，却能通过原点附近任意小的球面传递非零的总通量，三维点电荷的 $1/r$ 势就是这样的例子。为确定常数和符号，先说明为什么选 $-\Delta$。对实值紧支光滑函数 $v$，分部积分给出
@@ -33,7 +33,7 @@
 
 \begin{courseconcept}
 \begin{definition}[\texorpdfstring{$-\Delta$}{负 Laplace 算子} 的基本解]
-为使原点点源的负梯度的外向通量恰好归一为 $+1$，定义 $-\Delta$ 在 $\R^n$（$n\ge 2$）中的\textbf{基本解}（fundamental solution）为
+单位点源每单位时间放出一单位热量，稳态时任一以它为心的球面都应流出同样多的热量。取热导率为一，径向热通量密度就是 $-U^\prime(r)$。令 $-\sigma_{n-1}r^{n-1}U'(r)=1$，积分并取加法常数为零。由此得到 $\R^n$（$n\ge2$）上 $-\Delta$ 的一个\textbf{基本解}（fundamental solution）
 \begin{equation}\label{eq:fund-sol}
   \Gamma(z)=\begin{cases}
     -\dfrac{1}{2\pi}\log|z|, & n=2,\\[8pt]
@@ -92,11 +92,11 @@
 \[
   -\Delta u(x)=\int_{\R^n}\Gamma(z)\bigl(-\Delta_z w(z)\bigr)\,dz.
 \]
-取小半径 $\varepsilon>0$ 与罩住 $\supp w$ 的大半径 $R>|x|+S+1$（其中 $\supp f\subset B(0,S)$）。内小球上的积分满足 $\bigl|\int_{B_\varepsilon}\Gamma(-\Delta w)\,dz\bigr|\le\|\Delta f\|_\infty\int_{B_\varepsilon}|\Gamma|\,dz\to 0$。在光滑环域 $D=B_R\setminus\overline{B_\varepsilon}$ 上，利用分部积分的\textbf{格林第二恒等式}
+在原点外，若将 $\Delta$ 移到 $\Gamma$ 上，体积分就会消失。要保留点源的作用，先把原点隔开，让它的贡献留在小球面上。取小半径 $\varepsilon>0$ 与罩住 $\supp w$ 的大半径 $R>|x|+S+1$（其中 $\supp f\subset B(0,S)$）。内小球上的积分满足 $\bigl|\int_{B_\varepsilon}\Gamma(-\Delta w)\,dz\bigr|\le\|\Delta f\|_\infty\int_{B_\varepsilon}|\Gamma|\,dz\to 0$。在光滑环域 $D=B_R\setminus\overline{B_\varepsilon}$ 上，利用分部积分的\textbf{格林第二恒等式}
 \[
   \int_D(p\Delta q-q\Delta p)\,dz=\int_{\partial D}(p\,\partial_\nu q-q\,\partial_\nu p)\,dS
 \]
-（由格林第一恒等式 $\int_D p\Delta q=\int_{\partial D}p\partial_\nu q-\int_D\nabla p\cdot\nabla q$ 交换 $p,q$ 相减即得）。因为 $\Gamma$ 在环域 $D$ 内处处调和（$\Delta\Gamma=0$）且 $w$ 在外球面 $\partial B_R$ 附近恒为零，所有外边界项消失，只需考察\textbf{内球面 $\partial B_\varepsilon$} 上的两项。
+要得到这个公式，先写出格林第一恒等式 $\int_D p\Delta q=\int_{\partial D}p\partial_\nu q-\int_D\nabla p\cdot\nabla q$，再交换 $p,q$，把两式相减即可。因为 $\Gamma$ 在环域 $D$ 内处处调和（$\Delta\Gamma=0$）且 $w$ 在外球面 $\partial B_R$ 附近恒为零，所有外边界项消失，只需考察\textbf{内球面 $\partial B_\varepsilon$} 上的两项。
 \begin{center}
 \begin{tikzpicture}[scale=.76,>=Stealth]
  \draw[thick] (0,0) circle (1.46);
@@ -158,7 +158,7 @@
 
 式中前两项可以由数据计算。最后一项却含有 Dirichlet 问题中未知的 $\partial_\nu u$。要消去它，只需让它前面的系数在边界上为零。若随便减去一个具有相同边值的函数 $\psi$，用格林第二恒等式时又会出现 $\int_\Omega u\,\Delta\psi$，未知量从边界转到了内部。因此要求 $\Delta\psi=0$。还要让 $\psi$ 在 $x$ 处没有奇点，否则可能把刚得到的 $u(x)$ 也减掉。
 
-为此，假定对每个固定内点 $x\in\Omega$，存在一个关于 $y$ 的辅助调和函数 $\phi^x\in C^2(\Omega)\cap C^1(\overline\Omega)$（称为\textbf{调和校正项 / corrector}；在半空间与球体上将在下两节显式构造），使其在边界 $\partial\Omega$ 上与基本解 $\Gamma(y-x)$ 取相同的值：
+为此，假定对每个固定内点 $x\in\Omega$，存在一个关于 $y$ 的辅助调和函数 $\phi^x\in C^2(\Omega)\cap C^1(\overline\Omega)$（称为\textbf{调和校正项}，本回 §3.4 会给出半空间和球内的具体构造），使其在边界 $\partial\Omega$ 上与基本解 $\Gamma(y-x)$ 取相同的值：
 \[
   \Delta_y\phi^x(y)=0\quad (y\in\Omega),\qquad \phi^x(y)=\Gamma(y-x)\quad (y\in\partial\Omega).
 \]
@@ -186,7 +186,7 @@
 在 \eqref{eq:green-rep} 中，$x$ 是固定的观察点，积分和外法向导数都作用在 $y$ 上。调和校正项在极点附近光滑，故在分布意义下 $-\Delta_yG(x,\cdot)=\delta_x$。若要把 $x$ 看成变量，也需知道 $G(x,y)=G(y,x)$。全空间的 $\Gamma(x-y)$ 只依赖距离，交换两点自然不变。有边界时，$G$ 通常分别依赖两点相对于边界的位置，交换两点的对称性需要另证。
 
 \begin{classroomqa}[推导公式时用了 $C^1(\overline\Omega)$，为什么构造出的泊松解只要求连续到边界？]
-推导 \eqref{eq:green-rep} 时边界积分用到了 $\partial_\nu u$（推导时已假定 $u\in C^1(\overline\Omega)$），这一步为何不妨碍我们用泊松积分处理连续边值？推导公式时不妨先假设已有光滑解 $u\in C^2(\Omega)\cap C^1(\overline\Omega)$ 以获得表达式；一旦拿到公式 \eqref{eq:green-rep}，在 $f=0$ 的情形可把右端当作候选解。给定仅连续的 $g$，直接验证积分在内部光滑调和，再证明 $x\to x_0\in\partial\Omega$ 时极限等于 $g(x_0)$。想要把导数也控到边界，则需额外加强边界与数据的光滑性。
+先假设有足够光滑的解，目的是找出它必须满足的公式。用到 $\partial_\nu u$ 的那一步需要 $u\in C^1(\overline\Omega)$。但在 \eqref{eq:green-rep} 的右端，未知的法向导数已经消失了。当 $f=0$ 时，只要知道边值就能写出候选解。给定仅连续的 $g$，直接验证积分在内部光滑调和，再证明 $x\to x_0\in\partial\Omega$ 时极限等于 $g(x_0)$。想要把导数也控到边界，则需额外加强边界与数据的光滑性。
 \end{classroomqa}
 
 \begin{courseboard}
@@ -196,9 +196,9 @@
 \end{courseboard}
 
 \begin{proof}
-\textbf{思路：}为避免偷用对称性，固定变元次序记 $p(y)=G(a,y)$ 与 $q(y)=G(b,y)$，在挖去以 $a,b$ 为心的两个小球后的双孔区域上应用格林第二恒等式，使外边界积分为零；再令两小球半径趋于零，用主奇部通量极限读出 $q(a)=p(b)$。
+\textbf{思路：}在 $a$ 附近，一个格林函数提供单位点源，另一个光滑，可以借点源读出后者在 $a$ 的值。在 $b$ 附近两者交换角色。格林第二恒等式把这两个值联系起来。
 
-如果一开始就把积分变量在一个核里放第一位、在另一个核里放第二位再随意调换，就悄悄偷用了待证的对称性。保持两个核中的变元次序一致，令 $p(y)=G(a,y)$ 与 $q(y)=G(b,y)$。
+令 $p(y)=G(a,y)$、$q(y)=G(b,y)$。两个式子都把积分变量放在第二位，因为目前只知道关于第二个变量的方程和边值。
 
 挖去以 $a,b$ 为心的两个互不相交的小球，得双孔区域 $D=\Omega\setminus\bigl(\overline{B(a,\varepsilon)}\cup\overline{B(b,\varepsilon)}\bigr)$。在 $D$ 上 $p,q$ 均光滑调和，且在外边界 $\partial\Omega$ 上 $p=q=0$，格林第二恒等式只剩下两个内球面：
 \[
@@ -218,11 +218,13 @@
  \node at (0,.48) {$D$};
 \end{tikzpicture}
 \end{center}
-两个内球面的外法向 $\nu$ 均指向各自球心。逐项核对四个极限（$\varepsilon\downarrow 0$）：在 $a$ 球面上，$q$ 光滑有界，把 $p=\Gamma(\cdot-a)-\phi^a$ 拆成奇异项与光滑校正项，前者给 $\int_{\partial B(a,\varepsilon)}q\,\partial_\nu\Gamma(\cdot-a)\,dS\to q(a)$，而光滑校正项满足 $-\int_{\partial B(a,\varepsilon)}q\,\partial_\nu\phi^a\,dS=O(\varepsilon^{n-1})\to 0$；至于 $\int_{\partial B(a,\varepsilon)}p\,\partial_\nu q\,dS$，奇异项与光滑项分别按 $O(\varepsilon|\log\varepsilon|+\varepsilon)$ 与 $O(\varepsilon^{n-1})$ 趋零。同理在 $b$ 球面上，$\int_{\partial B(b,\varepsilon)}q\,\partial_\nu p\,dS\to 0$，而 $\int_{\partial B(b,\varepsilon)}p\,\partial_\nu q\,dS\to p(b)$。代回带减号的恒等式得到
+两个内球面的外法向 $\nu$ 均指向各自球心。令 $\varepsilon\downarrow 0$。在 $a$ 球面上，$q$ 光滑有界，把 $p=\Gamma(\cdot-a)-\phi^a$ 拆成奇异项与光滑校正项，前者给 $\int_{\partial B(a,\varepsilon)}q\,\partial_\nu\Gamma(\cdot-a)\,dS\to q(a)$，而光滑校正项满足 $-\int_{\partial B(a,\varepsilon)}q\,\partial_\nu\phi^a\,dS=O(\varepsilon^{n-1})\to 0$；至于 $\int_{\partial B(a,\varepsilon)}p\,\partial_\nu q\,dS$，奇异项与光滑项分别按 $O(\varepsilon|\log\varepsilon|+\varepsilon)$ 与 $O(\varepsilon^{n-1})$ 趋零。
+
+在 $b$ 球面上角色互换，$p$ 光滑，奇性只在 $q$ 中，故 $\int_{\partial B(b,\varepsilon)}q\,\partial_\nu p\,dS\to 0$，而 $\int_{\partial B(b,\varepsilon)}p\,\partial_\nu q\,dS\to p(b)$。代回带减号的恒等式得到
 \[
   0=q(a)-p(b)=G(b,a)-G(a,b),
 \]
-即 $G(a,b)=G(b,a)$（两个内球面箭头方向一致，减号完全来自格林第二恒等式本身）。
+即 $G(a,b)=G(b,a)$。两个内球面都取指向各自球心的法向，两个极限之间的减号来自格林第二恒等式。
 \end{proof}
 
 \section{平面镜像与球面反演：半空间与球内泊松核}
@@ -237,7 +239,7 @@
 \[
   \partial_{y_n}G_H(x,y)=-\frac{1}{\sigma_{n-1}}\left(\frac{y_n-x_n}{|y-x|^n}-\frac{y_n+x_n}{|y-\bar x|^n}\right).
 \]
-再令 $y_n=0$，两分母相等而两分子互为相反数，恰好\textbf{同号相加}得出因子 $2$，这就是\textbf{半空间泊松核}：
+再令 $y_n=0$，两个分式分母相同、分子互为相反数。格林函数里取的是两项的差，所以相减后得到因子 $2$，这就是\textbf{半空间泊松核}：
 \[
   K_H(x,y):=-\partial_{\nu_y}G_H(x,y)=\frac{2x_n}{\sigma_{n-1}|x-y|^n}>0\qquad (x\in H,\;y\in\partial H).
 \]
@@ -313,7 +315,7 @@
 远区估计的幂次来自两个不同的维数。边界 $\partial H$ 是 $n-1$ 维，令 $r=|y-x_0|$ 后，其极坐标面积元的径向因子为 $r^{n-2}\,dr$；泊松核的分母则来自 $n$ 维基本解，给出 $r^{-n}$。两者相乘恒为 $r^{-2}\,dr$，所以当 $|x-x_0|<\delta_1/2$ 时，半径 $\delta_1$ 外的核质量至多为 $C_n x_n/\delta_1$。先用边值在 $x_0$ 的连续性选定 $\delta_1$，再令 $x\to x_0$，远区质量就趋于零。
 
 \begin{supplement}[半空间零边值唯一性：为何必须限定有界？]
-在无界半空间 $H$ 中，函数 $u(x)=x_n$ 调和且在边界 $\partial H$ 恒为零，说明若允许无界解，零边值也不能确定解。为什么限制在有界解中就会唯一？设两个有界调和解在边界取同值，差 $w$ 在 $H$ 有界调和且连续到边界为零。将 $w$ 关于超平面 $x_n=0$ 作\textbf{奇延拓}到全空间 $\R^n$。具体做法如下：任取一个球心在 $x_n=0$ 上的球，把上半球面上的 $w$ 与下半球面上的奇反射值拼成连续的球面数据，再用本回 §3.4 稍后推出的球内泊松公式解这个球上的 Dirichlet 问题。由对称性与唯一性，所得球内调和解必为奇函数，因此在赤道圆盘上为零；再由第二回 §2.4 的极值原理，这个解在上半球内等于 $w$，在下半球内等于 $w$ 的奇反射。这样一来，奇延拓后的 $w$ 在整个 $\R^n$ 上调和且有界，由第二回 §2.5 的 Liouville 定理必为常数，再由奇性只能恒为零。这一论证只用到了边界连续性，无须预先假定 $w$ 在边界有法向导数。
+在无界半空间 $H$ 中，函数 $u(x)=x_n$ 调和且在边界 $\partial H$ 恒为零，说明若允许无界解，零边值也不能确定解。为什么限制在有界解中就会唯一？设两个有界调和解在边界取同值，差 $w$ 在 $H$ 有界调和且连续到边界为零。要证明跨过边界的延拓仍调和，我们先解决球内的边值问题，本节求出球内泊松积分后就能回到这里。
 \end{supplement}
 
 \begin{supplement}[精选例题：半平面的边界加热窗口与张角几何]
@@ -427,8 +429,8 @@
  2^{n+1}\|g\|_\infty R^{n-2}\frac{R^2-|x|^2}{\delta^n}\longrightarrow0
  \qquad (x\to y_0).
 \]
-因此解连续取到边值，唯一性由极值原理保证。在球心处 $K_R(0,y)=1/(\sigma_{n-1}R^{n-1})$，恰好回到球面平均。注意，内部紧集上的导数估计依赖于离边界的距离，连续边值并不保证导数一直有界到边界。
-
+由此可知解连续地取到边值，§2.4 的极值原理又保证了解的唯一性。在球心处 $K_R(0,y)=1/(\sigma_{n-1}R^{n-1})$，恰好回到球面平均。内部的导数估计依赖于离边界的距离，连续边值并不保证导数一直有界到边界。
+\begin{supplement}[用球内公式完成半空间上的唯一性证明]回到边界上为零的有界调和函数 $w$。将 $w$ 关于超平面 $x_n=0$ 作\textbf{奇延拓}到全空间 $\R^n$。具体做法如下：任取一个球心在 $x_n=0$ 上的球，把上半球面上的 $w$ 与下半球面上的奇反射值拼成连续的球面数据，再用上面刚验证的球内泊松公式解这个球上的 Dirichlet 问题。由对称性与唯一性，所得球内调和解必为奇函数，因此在赤道圆盘上为零；再由第二回 §2.4 的极值原理，这个解在上半球内等于 $w$，在下半球内等于 $w$ 的奇反射。这样一来，奇延拓后的 $w$ 在整个 $\R^n$ 上调和且有界，由第二回 §2.5 的 Liouville 定理必为常数，再由奇性只能恒为零。这一论证只用到了边界连续性，无须预先假定 $w$ 在边界有法向导数。\end{supplement}
 \begin{supplement}[圆盘内的角变量公式]
 令 $n=2$，写 $x=\rho(\cos\theta,\sin\theta)$、$y=R(\cos\varphi,\sin\varphi)$，记 $g_\partial(\varphi)=g(y)$。面积元 $dS_y=R\,d\varphi$ 与分母中的 $R$ 相消，用余弦定理展开 $|x-y|^2$ 即得
 \[
@@ -477,7 +479,7 @@
 \[
   Lu=\sum_{i,j=1}^n a_{ij}(x)\partial_{ij}u+\sum_{i=1}^n b_i(x)\partial_i u+c(x)u
 \]
-（对称矩阵 $(a_{ij}(x))$ 处处正定），普通球面均值公式通常也会失效。极值原理、Liouville 性质、内部导数估计和光滑性还能保留到什么程度？这取决于系数和低阶项。例如考虑 $-u''+cu=0$，$u(0)=u(\pi)=0$。当 $c\ge0$ 时，极值原理与能量法都保证只有零解。当 $c=-1$ 时，$-c$ 恰是区间上第一 Dirichlet 特征值 $\lambda_1=(\pi/\pi)^2=1$，于是 $u(x)=\sin x$ 也是解，唯一性和最大值原理同时失效。第五回 §5.2 与第七回 §7.3 还会遇到这个特征值。
+（对称矩阵 $(a_{ij}(x))$ 处处正定），普通球面均值公式通常也会失效。极值原理、Liouville 性质、内部导数估计和光滑性还能保留到什么程度？这取决于系数和低阶项。例如考虑 $-u''+cu=0$，$u(0)=u(\pi)=0$。当 $c\ge0$ 时，乘以 $u$ 并分部积分，端点项为零，故 $\int_0^\pi((u')^2+cu^2)\,dx=0$。这迫使 $u$ 为常数，因而为零。也可用极值原理，$c>0$ 时在正最大值点应有 $u''=cu>0$，矛盾，负最小值同样排除。$c=0$ 时用 §2.4。当 $c=-1$ 时，$-c$ 恰是区间上第一 Dirichlet 特征值 $\lambda_1=(\pi/\pi)^2=1$，于是 $u(x)=\sin x$ 也是解，唯一性和最大值原理同时失效。第五回 §5.2 与第七回 §7.3 还会遇到这个特征值。
 
 在缺少显式公式时，可以先假设解存在，直接用数据的大小估计解的大小。这类不依赖于求解过程的界称为\textbf{先验估计}（a priori estimates）。
 
@@ -533,7 +535,7 @@
 \begin{proof}
 \textbf{思路：}对 $v\in C_c^1(\Omega)$，零延拓到边长 $2d$ 的盒子再从盒底积分，只能直接给出较粗的常数 $4d^2$。一般零边值函数的零延拓在边界还未必可微。不妨沿第 $n$ 个坐标方向把区域切成一段段区间，每段都从零边值的端点积起，这样用到的长度至多是直径 $d$。
 
-固定前 $n-1$ 个坐标 $x'$，竖直直线与开集 $\Omega$ 的交集 $I_{x'}=\{t\in\R:(x',t)\in\Omega\}$ 是至多可数个互不相交的开区间 $\bigcup_j (a_j,b_j)$（见下图：非凸区域的同一条竖线可能反复穿进穿出，绝不能从最底端一次积到最顶端）。每一段长度 $b_j-a_j\le d$，且端点 $a_j,b_j$ 均落在边界 $\partial\Omega$ 上，故 $v(x',a_j)=0$。由 Fubini 定理，对几乎每个 $x'$，$\partial_n v$ 在整个切片上平方可积，在每个有限区间上也就绝对可积。先从 $a_j+\eta$ 积到 $t$。令 $\eta\downarrow0$ 时，左端的 $v(x',a_j+\eta)$ 由边界连续性趋于零，右端漏掉的一段积分由绝对可积性趋于零。再用 Cauchy--Schwarz 不等式得
+固定前 $n-1$ 个坐标 $x'$，竖直直线与开集 $\Omega$ 的交集 $I_{x'}=\{t\in\R:(x',t)\in\Omega\}$ 是至多可数个互不相交的开区间 $\bigcup_j (a_j,b_j)$（见下图：非凸区域的同一条竖线可能反复穿进穿出，各段之间的空隙不在定义域内）。每一段长度 $b_j-a_j\le d$，且端点 $a_j,b_j$ 均落在边界 $\partial\Omega$ 上，故 $v(x',a_j)=0$。由 Fubini 定理，对几乎每个 $x'$，$\partial_n v$ 在整个切片上平方可积，在每个有限区间上也就绝对可积。先从 $a_j+\eta$ 积到 $t$。令 $\eta\downarrow0$ 时，左端的 $v(x',a_j+\eta)$ 由边界连续性趋于零，右端漏掉的一段积分由绝对可积性趋于零。再用 Cauchy--Schwarz 不等式得
 \[
   |v(x',t)|^2=\left|\int_{a_j}^t \partial_n v(x',s)\,ds\right|^2
   \le (t-a_j)\int_{a_j}^{b_j}|\partial_n v(x',s)|^2\,ds.
@@ -578,10 +580,10 @@
   \le \frac{\varepsilon}{2}\int_\Omega|u|^2\,dx+\frac{1}{2\varepsilon}\int_\Omega|f|^2\,dx
   \le \frac{\varepsilon C_P}{2}\int_\Omega|\nabla u|^2\,dx+\frac{1}{2\varepsilon}\int_\Omega|f|^2\,dx.
 \]
-取 $\varepsilon=1/C_P$，右边第一项恰是左边的一半，移项整理得到 $\int_\Omega|\nabla u|^2\,dx\le d^2\int_\Omega|f|^2\,dx$；再套用一次庞加莱不等式即得合并的 $H^1$ 能量估计。
+令 $\varepsilon C_P/2=1/2$，即取 $\varepsilon=1/C_P$，右边第一项恰是左边的一半，移项整理得到 $\int_\Omega|\nabla u|^2\,dx\le d^2\int_\Omega|f|^2\,dx$；再套用一次庞加莱不等式即得合并的 $H^1$ 能量估计。
 \end{proof}
 
-第八回 §8.2、§8.4 起将系统讨论 Sobolev 空间。把 $C_c^\infty(\Omega)$ 按 $H^1$ 范数完备化得到 $H_0^1(\Omega)$，它以逼近的方式保留了零边值约束。整个 $H^1(\Omega)$ 中还有非零常数，此时不可能只用梯度控制函数本身。第十三回 §13.3 讨论球上的 Poincaré 不等式时，会用减去平均值来排除这同一种障碍。
+第八回 §8.2、§8.4 讨论全空间上的 Sobolev 空间与光滑逼近。在这里的有界域上，记 $\|v\|_{H^1}^2=\|v\|_2^2+\|\nabla v\|_2^2$。把 $C_c^\infty(\Omega)$ 按 $H^1$ 范数完备化得到 $H_0^1(\Omega)$，它以逼近的方式保留了零边值约束。整个 $H^1(\Omega)$ 中还有非零常数，此时不可能只用梯度控制函数本身。第十三回 §13.3 讨论球上的 Poincaré 不等式时，会用减去平均值来排除这同一种障碍。
 
 \begin{supplement}[若只给法向导数，哪些数据相容？]
 先在有界、连通而光滑的 $\Omega$ 上试解 $-\Delta u=f$、$\partial_\nu u=g$。取 $u\in C^2(\overline\Omega)$，把方程在全域积分便得到必要条件
@@ -640,14 +642,14 @@ Poisson 方程可以描述扩散达到平衡后的状态。若要研究到达平
 \begin{furtherreading}
 周蜀林《偏微分方程》（第 1 版，2005）§2.1 的印刷页 34、36 分别给出定理 2.10、2.11。基本解与牛顿势可读周书第 2 版（2023）§2.2 和 L. C. Evans, \emph{Partial Differential Equations}（第 2 版，2010）§2.2.1 定理 1。留意挖去小球后内边界的法向。调和函数的内部正则性及实解析性见 Evans §2.2.3 定理 6、7、10。
 
-本章格林函数、镜像法、球面反演与泊松核可对照周蜀林《偏微分方程》（第 2 版，2023）§2.2 与 L. C. Evans, \emph{Partial Differential Equations}（第 2 版，2010）§2.2.4 定理 12--15。能量法可接读周书第 2 版 §2.4 与 Evans §2.2.5 定理 16、17。另见 Evans §5.8.1 定理 1、2，比较减去平均值与指定零边值怎样分别排除常函数。
+本章格林函数、镜像法、球面反演与泊松核可对照周蜀林《偏微分方程》（第 2 版，2023）§2.2 与 L. C. Evans, \emph{Partial Differential Equations}（第 2 版，2010）§2.2.4 定理 12--15。能量法可接读周书第 2 版 §2.4 与 Evans §2.2.5 定理 16、17。比较两种 Poincaré 不等式时，Evans §5.8.1 定理 1、2 分别在连通有界光滑域与球上减去平均值。指定零边值的版本见 §5.6.1 定理 3。
 \end{furtherreading}
 
 \fi
 
 \BookReview{
 \ReviewSection{基本解与牛顿势}
-把单位点源放在原点，为什么要同时检查微分方程和通量？离开原点，由 $(r^{n-1}U')'=0$ 解出径向调和函数，再令 $-\nabla\Gamma$ 的外向通量为 $1$。前一步只确定解的形式，后一步才定出常数。
+把单位点源放在原点，为什么要同时检查微分方程和通量？离开原点，由 $(r^{n-1}U')'=0$ 解出径向调和函数，再令 $-\nabla\Gamma$ 的外向通量为 $1$。前一步给出解的形式，后一步确定奇异项的系数。加法常数仍可任选，这里取零。
 \begin{courserecap}[拉普拉斯算子的基本解]
 \[
   \Gamma(z)=\begin{cases}-\dfrac{1}{2\pi}\log|z|,& n=2,\\ \dfrac{|z|^{2-n}}{(n-2)\sigma_{n-1}},& n\ge 3,\end{cases}
@@ -658,25 +660,25 @@ Poisson 方程可以描述扩散达到平衡后的状态。若要研究到达平
 设 $f\in C_c^2(\R^n)$。因 $\Gamma$ 局部可积，计算 $u=\Gamma*f$ 的二阶导数时可在积分号下对 $w(z)=f(x-z)$ 求导。核 $\Gamma$ 在原点外调和。在环域上用格林第二恒等式，内壁法向指向球心，$\int\Gamma\partial_\nu w\to0$，$\int w\partial_\nu\Gamma\to f(x)$，故 $-\Delta u=f$，即 $-\Delta\Gamma=\delta_0$。当 $n\ge3$ 时，牛顿势在无穷远趋于零，任一有界解与它只差一个常数。二维时，远处的主项为 $-(\int f)\log|x|/(2\pi)$，故 $\int f=0$ 时同样成立。若 $\int f\ne0$ 却有有界解，它与牛顿势之差是至多对数增长的整调和函数。内点估计令其梯度恒为零，故它无法抵消对数主项。
 
 \ReviewSection{格林函数与两类经典泊松核}
-在光滑有界域上设 $-\Delta u=f$，$u|_{\partial\Omega}=g$，$u$ 光滑到边界。从 $\Gamma(y-x)$ 减去同边值的调和函数得 $G(x,y)$，消去未知的 $\partial_\nu u$。
+在光滑有界域上设 $-\Delta u=f$，$u|_{\partial\Omega}=g$，$u$ 光滑到边界。从 $\Gamma(y-x)$ 减去与它有相同边值的调和函数得 $G(x,y)$。它在边界为零，正好消去未知的 $\partial_\nu u$，在内部仍保留原来的点源。
 \begin{courserecap}[Dirichlet 格林表示]
 \[
   u(x)=\int_\Omega G(x,y)f(y)\,dy-\int_{\partial\Omega}g(y)\,\partial_{\nu_y}G(x,y)\,dS_y.
 \]
 \end{courserecap}
 
-挖去两极点附近的小球，对 $G(a,\cdot),G(b,\cdot)$ 用格林第二恒等式得 $G(a,b)=G(b,a)$。
+挖去两极点附近的小球，对 $G(a,\cdot),G(b,\cdot)$ 用格林第二恒等式。外边界上两函数都为零，两内球面的点源通量分别读出对方的值，故 $G(a,b)=G(b,a)$。
 
 半空间取镜像 $\bar x=(x',-x_n)$，减去 $\Gamma(y-\bar x)$。单位球对 $x\ne0$ 取 $x^*=x/|x|^2$。球面上有 $|x||y-x^*|=|y-x|$，所以应从基本解中减去 $\Gamma(|x|(y-x^*))$。两类泊松核 $-\partial_{\nu_y}G$ 均为正且积分为 $1$，
 \[
   K_H(x,y)=\frac{2x_n}{\sigma_{n-1}|x-y|^n},\qquad
   K_R(x,y)=\frac{R^2-|x|^2}{\sigma_{n-1}R|x-y|^n}.
 \]
-球内有源时体积分用 $G_R=R^{2-n}G_{B_1}(x/R,y/R)$。对有界连续边值，近处用连续性，远处用核的积分趋零，即可验证边界极限。半空间有界解之差经奇延拓由 Liouville 定理知为零，允许线性增长则可加 $x_n$。
+球内有源时体积分用 $G_R=R^{2-n}G_{B_1}(x/R,y/R)$。对有界连续边值，先用核的总质量为 $1$，把目标点的边值移入积分相减。近处边值之差小，远处核的积分趋零，便得到边界极限。两半空间有界解之差 $w$ 在边界为零。以边界点为心取球，将球面数据奇反射后作球内泊松积分。由唯一性它仍为奇函数，故赤道上为零，再由上半球唯一性知它在上半球等于 $w$。因而 $w$ 的奇延拓在整个空间调和，由第二回的 Liouville 定理和奇性知它为零，允许线性增长则可加 $x_n$。
 
 \ifreviewonly\clearpage\fi
 \ReviewSection{椭圆先验估计与热传导建模}
-在直径为 $d$ 的有界域中取 $x_0$，令 $w=(d^2-|x-x_0|^2)/(2n)$。它在闭域上非负，又恰好满足 $-\Delta w=1$，因此适合估计任意有界源项的贡献。若 $-\Delta u=f$，$u|_{\partial\Omega}=g$，则 $v_\pm=\|g\|_\infty+\|f\|_\infty w\pm u$ 在边界上非负，且 $-\Delta v_\pm\ge0$。由最小值原理，域内也有 $v_\pm\ge0$，从而得到 $\|u\|_\infty\le\|g\|_\infty+\frac{d^2}{2n}\|f\|_\infty$，故解唯一且稳定。
+在直径为 $d$ 的有界域中取 $x_0$，令 $w=(d^2-|x-x_0|^2)/(2n)$。它在闭域上非负，又恰好满足 $-\Delta w=1$，因此适合估计任意有界源项的贡献。若 $-\Delta u=f$，$u|_{\partial\Omega}=g$，则 $v_\pm=\|g\|_\infty+\|f\|_\infty w\pm u$ 在边界上非负，且 $-\Delta v_\pm\ge0$。对任意 $\eta>0$，$v_\pm-\eta|x-x_0|^2$ 的拉普拉斯量严格为负，故最小值只能在边界取得，至少为 $-\eta d^2$。令 $\eta\downarrow0$，域内也有 $v_\pm\ge0$，从而得到 $\|u\|_\infty\le\|g\|_\infty+\frac{d^2}{2n}\|f\|_\infty$，故解唯一且稳定。
 
 对宽 $D$ 条带内的光滑有界域，零边值时沿垂线逐段积分得 $\|u\|_2\le D\|\nabla u\|_2$，代入 $\int|\nabla u|^2=\int fu$ 得 $\|\nabla u\|_2\le D\|f\|_2$，可取 $D=d$。
 

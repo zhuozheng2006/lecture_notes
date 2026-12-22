@@ -77,7 +77,7 @@
 \end{proposition}
 
 \begin{proof}
-\textbf{思路：}数乘与平方可直接换算阈值。利用有理数稠密性把 $\{f-g>t\}$ 写成 $\bigcup_{r\in\Q}(\{f>r\}\cap\{g<r-t\})$，再以 $-g$ 代 $g$ 得到加法。乘法可化为平方与加减，倒数按符号分情况检验，正负部也由水平集判定。
+\textbf{思路：}要检验差的可测性，需把 $f(x)>g(x)+t$ 拆成两个各只涉及一个函数的条件。在两数之间插入有理数 $r$ 就能做到，而且只须对可数个 $r$ 作并。得到加减法后，乘法也可化成平方与加减。
 
 我们逐项用水平集验证：
 \begin{enumerate}
@@ -129,7 +129,7 @@
 \end{theorem}
 
 \begin{proof}
-\textbf{思路：}先用 $\{\sup_k f_k>t\}=\bigcup_k\{f_k>t\}$ 说明可数上确界可测，取负号立得下确界可测；再把上极限写成尾列上确界的下确界、下极限写成尾列下确界的上确界，逐点极限自然随之可测。
+\textbf{思路：}上确界不一定能取到。若想从一列函数中找出一项来见证上确界超过了某个高度，就得在比较时留出严格的差距。处理好确界以后，再把同一方法用于各条尾列。
 
 对任意实数 $t\in\R$，一个数集的上确界严格大于 $t$ 当且仅当其中至少有一个数严格大于 $t$，因此
 \[
@@ -260,7 +260,7 @@ $s=\ind_A+\ind_B$ 在 $A\cap B$ 上取 $2$，在对称差 $A\symd B$ 上取 $1$�
 \end{theorem}
 
 \begin{proof}
-\textbf{思路：}只需证最小单调类 $\mathcal C$ 实际上是 $\sigma$-代数，为此分两步检查它对补集与有限并封闭：先定义在 $\mathcal C$ 中「补集仍在 $\mathcal C$ 内」的子族并验证它是单调类，再用「对固定 $A$ 使 $A\cup B\in\mathcal C$ 的全体 $B$」两次套用单调类极小性把有限并从代数 $\mathcal A$ 推广到整个 $\mathcal C$。
+\textbf{思路：}要使最小单调类 $\mathcal C$ 成为 $\sigma$-代数，还缺取补和有限并这两步。取补只涉及一个集合，可以一次把结论从 $\mathcal A$ 推广到 $\mathcal C$。取并涉及两个集合，先固定一个，让另一个从 $\mathcal A$ 变到 $\mathcal C$，再交换两者的角色。
 
 简记 $\mathcal C=\mathcal C(\mathcal A)$。若 $E_j\in\mathcal C$ 且 $E_j\uparrow E$，则每个包含 $\mathcal A$ 的单调类都含各 $E_j$，因而也含 $E$，所以 $E\in\mathcal C$。递减交同理。这说明 $\mathcal C$ 确实是单调类。由于 $\sigma(\mathcal A)$ 本身是包含 $\mathcal A$ 的单调类，所以 $\mathcal C\subseteq\sigma(\mathcal A)$。
 
@@ -436,7 +436,7 @@ $s=\ind_A+\ind_B$ 在 $A\cap B$ 上取 $2$，在对称差 $A\symd B$ 上取 $1$�
 \[
  f(a)\pm f(t)=f(a\pm t)\le 2M,\qquad |f(t)|\le 2M-f(a).
 \]
-这就回到了第三步。若仅有下界，对 $-f$ 使用同一论证即可。因此非线性加性函数在每个正测度可测集上都既无上界又无下界，且限制在该集上也不可测。
+这就回到了第三步。若仅有下界，对 $-f$ 使用同一论证即可。因此非线性加性函数在每个正测度可测集上都既无上界又无下界。若限制在该集上的函数可测，用 $|f|\le j$ 截出的可测集就随 $j$ 增大而覆盖原集，其中必有一个正测度集，仍与上述结论矛盾。
 \end{supplement}
 
 \textbf{为什么反复考察水平集？} 开头问过，只知道各个 $\{f>t\}$ 可测够不够。答案是肯定的，甚至只需检查有理数 $t$。例如开头的极限函数在原点取 $+\infty$，其余地方取 $|x|^{-1/2}$。若 $t>0$，它的上水平集就是 $(-1/t^2,1/t^2)$，若 $t\le0$，上水平集就是 $\R$。这些集合都可测，所以原点的无穷值不妨碍我们判断可测性。
@@ -462,9 +462,9 @@ $s=\ind_A+\ind_B$ 在 $A\cap B$ 上取 $2$，在对称差 $A\symd B$ 上取 $1$�
 \textbf{运算与极限封闭性：}
 \begin{itemize}
   \item 对实值可测函数，数乘、平方、和、差、积、分母非零时的商、正负部 $f_\pm=\max(\pm f,0)$ 与绝对值均可测。对 $t\ge0$，$\{f^2>t\}=\{f>\sqrt t\}\cup\{f<-\sqrt t\}$。乘积可用 $4fg=(f+g)^2-(f-g)^2$。
-  \item 差的可测性用到 $\Q$ 的稠密性和可数性，$\{f-g>t\}=\bigcup_{r\in\Q}(\{f>r\}\cap\{g<r-t\})$。对广义实值函数可直接比较，避免未定义的减法。
+  \item 为检验 $f-g>t$，在 $g+t$ 与 $f$ 之间插入有理数 $r$。稠密性保证能插入，可数性保证只需作可数并，故 $\{f-g>t\}=\bigcup_{r\in\Q}(\{f>r\}\cap\{g<r-t\})$。对广义实值函数可直接比较，避免未定义的减法。
   \item $\ind_A$ 可测 $\iff$ $A$ 可测；单调函数必 Borel 可测。
-  \item 可数点态确界与极限保持可测性：$\{\sup_k f_k>t\}=\bigcup_k\{f_k>t\}$，$\inf_k f_k=-\sup_k(-f_k)$，$\limsup_k f_k=\inf_j\sup_{k\ge j}f_k$，$\liminf_k f_k=\sup_j\inf_{k\ge j}f_k$。不可数上确界未必可测（取不可测集 $V$，则 $\sup_{a\in V}\ind_{\{a\}}=\ind_V$）。
+  \item 上确界严格超过 $t$ 时总有一项超过 $t$，故 $\{\sup_k f_k>t\}=\bigcup_k\{f_k>t\}$，$\inf_k f_k=-\sup_k(-f_k)$，$\limsup_k f_k=\inf_j\sup_{k\ge j}f_k$，$\liminf_k f_k=\sup_j\inf_{k\ge j}f_k$。不可数上确界未必可测（取不可测集 $V$，则 $\sup_{a\in V}\ind_{\{a\}}=\ind_V$）。
 \end{itemize}
 
 \ReviewSection{简单函数逼近与单调类定理}
@@ -480,12 +480,12 @@ $s=\ind_A+\ind_B$ 在 $A\cap B$ 上取 $2$，在对称差 $A\symd B$ 上取 $1$�
 \textbf{单调类定理。}集合代数含空集，且对补集和有限并封闭。单调类对可数递增并和可数递减交封闭。若 $\mathcal A$ 是集合代数，则包含它的最小单调类 $\mathcal C$ 等于 $\sigma(\mathcal A)$。由最小性已有 $\mathcal C\subseteq\sigma(\mathcal A)$，反向包含分三步证明。
 \begin{enumerate}
   \item \textbf{补集：}$\mathcal{M}=\{E\in\mathcal{C}:E^c\in\mathcal{C}\}$ 是含 $\mathcal{A}$ 的单调类 $\implies \mathcal{M}=\mathcal{C}$。
-  \item \textbf{有限并。}固定 $E\in\mathcal C$，令 $\mathcal{M}_E=\{F\in\mathcal{C}:F\cup E\in\mathcal{C}\}$。它是单调类。先取 $E\in\mathcal A$，由集合代数对有限并封闭知 $\mathcal A\subseteq\mathcal M_E$，故 $\mathcal M_E=\mathcal C$。这说明只要两集合中有一个属于 $\mathcal A$，它们的并就在 $\mathcal C$ 中。所以即使固定任意 $E\in\mathcal C$，仍有 $\mathcal A\subseteq\mathcal M_E$，再用一次最小性即可。
+  \item \textbf{有限并。}固定 $E\in\mathcal C$，令 $\mathcal{M}_E=\{F\in\mathcal{C}:F\cup E\in\mathcal{C}\}$。它是单调类。先取 $E\in\mathcal A$，由集合代数对有限并封闭知 $\mathcal A\subseteq\mathcal M_E$，故 $\mathcal M_E=\mathcal C$。这说明 $\mathcal A$ 中任一集合与 $\mathcal C$ 中任一集合的并都在 $\mathcal C$ 中。所以即使固定任意 $E\in\mathcal C$，仍有 $\mathcal A\subseteq\mathcal M_E$，再用一次最小性即可。
   \item \textbf{可数并：}有限部分并 $S_k=\bigcup_{j=1}^{k}E_j\in\mathcal{C}$ 且递增至 $\bigcup_{j=1}^{\infty}E_j\in\mathcal{C}$。
 \end{enumerate}
 
 \Needspace{5\baselineskip}
-\textbf{有限测度的唯一性。}若有限测度 $\mu,\nu$ 在生成代数上相等，则由从下、从上连续性，它们取值相等的集合构成单调类。因此两个测度在整个生成的 $\sigma$-代数上相等。有限性用在递减交这一步。若总测度无穷，但有生成代数中的 $A_j\uparrow X$ 且 $\mu(A_j)=\nu(A_j)<\infty$，先比较 $B\mapsto\mu(B\cap A_j)$ 与 $B\mapsto\nu(B\cap A_j)$，再令 $j\to\infty$ 即可。
+\textbf{有限测度的唯一性。}若有限测度 $\mu,\nu$ 在生成代数上相等，则由从下、从上连续性，它们取值相等的集合构成单调类。因此两个测度在整个生成的 $\sigma$-代数上相等。有限性用在递减交这一步。若总测度无穷，但有生成代数中的 $A_j\uparrow X$ 且 $\mu(A_j)=\nu(A_j)<\infty$，先比较 $B\mapsto\mu(B\cap A_j)$ 与 $B\mapsto\nu(B\cap A_j)$，再由从下连续性令 $j\to\infty$ 即可。
 
 \ReviewSection{几乎处处相等、Borel 代表元与 Cauchy 方程}
 
@@ -495,7 +495,7 @@ $s=\ind_A+\ind_B$ 在 $A\cap B$ 上取 $2$，在对称差 $A\symd B$ 上取 $1$�
 \begin{enumerate}
   \item 示性函数 $\ind_A$：取 $F_\sigma$ 集 $B\subseteq A$（或 $G_\delta$ 集与 $E$ 交）使 $m(A\symd B)=0$，取 $\ind_B$。
   \item 简单函数：逐项替换，误差落在有限并 $\bigcup(A_i\symd B_i)$ 内。
-  \item 一般函数用简单函数逐点逼近，记作 $\varphi_k\to f$。每项换成几乎处处相等的 Borel 简单函数 $\psi_k$。取一个零测的 $G_\delta$ 集 $N$，使它包含所有 $\{\psi_k\neq\varphi_k\}$。令 $v_k=\psi_k\ind_{E\setminus N}$。在 $N$ 外，$v_k$ 与 $\varphi_k$ 逐项相等。在 $E\cap N$ 上，$v_k$ 恒为零。因此处处极限 $\widetilde f=\lim_k v_k$ 存在，且 Borel 可测，与 $f$ 几乎处处相等。
+  \item 一般函数用简单函数逐点逼近，记作 $\varphi_k\to f$。每项换成几乎处处相等的 Borel 简单函数 $\psi_k$。所有 $\{\psi_k\neq\varphi_k\}$ 的并虽零测，却未必是 Borel 集。要在上面改值又保住 Borel 可测性，先用一个零测的 $G_\delta$ 集 $N$ 盖住这个并集。令 $v_k=\psi_k\ind_{E\setminus N}$。在 $N$ 外，$v_k$ 与 $\varphi_k$ 逐项相等。在 $E\cap N$ 上，$v_k$ 恒为零。因此处处极限 $\widetilde f=\lim_k v_k$ 存在，且 Borel 可测，与 $f$ 几乎处处相等。
 \end{enumerate}
 
 \Needspace{10\baselineskip}
@@ -505,4 +505,4 @@ $s=\ind_A+\ind_B$ 在 $A\cap B$ 上取 $2$，在对称差 $A\symd B$ 上取 $1$�
 \]
 先选 $k$ 使 $M/k<\varepsilon$ 即得连续性，再由 $f(r)=rf(1)$ 对有理数 $r$ 成立，推出 $f(x)=xf(1)$ 对所有实数成立。
 
-若只知 $f\le L$ 在某个正测度可测集 $A$ 上成立，取 $(a-\delta,a+\delta)\subseteq A+A$，则 $f(a)\pm f(t)\le2L$ 给出 $|f(t)|\le2L-f(a)$。故非线性加性函数在任一正测度可测集上都上下无界，且其限制不可测。
+若只知 $f\le L$ 在某个正测度可测集 $A$ 上成立，由第\ref{ch:05}回 \ifreviewonly §5.2\else §5.3\fi{} 的双集合 Steinhaus 定理取 $(a-\delta,a+\delta)\subseteq A+A$。若 $|t|<\delta$，则 $a\pm t$ 都是 $A$ 中两点的和，故 $f(a)\pm f(t)\le2L$，即 $|f(t)|\le2L-f(a)$。故非线性加性函数在任一正测度可测集上都上下无界。若限制可测，总有某一层 $|f|\le j$ 具有正测度，矛盾。
