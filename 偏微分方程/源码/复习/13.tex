@@ -1,0 +1,55 @@
+\begin{RefUnit}{13.1}
+\Topic{13.1}{从线段积分到球平均}
+\Fact{一维估计}{对 $u\in W^{1,p}(\R)$ 的局部绝对连续代表，$1<p\le\infty$ 时由区间积分及 Hölder 不等式得 $|u(y)-u(x)|\le\|u'\|_p|y-x|^{1-1/p}$。在单位区间上平均还给出 $\|u\|_\infty\le\|u\|_p+\|u'\|_p$。}
+\Reason{在任一有限区间，以弱导函数的积分作原函数，与 $u$ 之差的分布导数为零，故相差常数。这给出局部绝对连续代表。对 $\int_x^yu'$ 用 Hölder 即得增量界，再对 $y\in[x,x+1]$ 平均 $|u(x)|\le|u(y)|+|u(x)-u(y)|$。}
+\Fact{高维改用平均}{高维中单条线段的体积为零。先对光滑函数沿从 $x$ 出发的射线积分，再平均所有球内终点，得
+\[
+ \fint_{B_r(x)}|u(x)-u(y)|\,dy
+ \le\frac1{n\alpha_n}\int_{B_r(x)}
+ \frac{|\nabla u(z)|}{|x-z|^{n-1}}\,dz .
+\]
+写 $y=x+s\omega$，射线上积分变量为 $\lambda$。在 $0\le\lambda\le s\le r$ 上先积 $s$ 得 $(r^n-\lambda^n)/n$。换回体积元 $dz=\lambda^{n-1}d\lambda\,dS_\omega$ 时出现奇异核。}
+\Pitfall{高维中 $\int_0^1|\nabla u(x+t(y-x))|^p\,dt$ 无法直接由体积分控制。弱梯度在任一指定线段上甚至可任意修改。先对光滑逼近取遍球内终点，得到只涉及体积分的统一估计，才可以传到极限。}
+\end{RefUnit}
+\begin{RefUnit}{13.2}
+\Topic{13.2}{莫雷估计与连续代表}
+\Fact{振幅与增量}{若 $n<p<\infty$，$u\in W^{1,p}(\R^n)$，则存在唯一连续代表满足
+\[
+ \|u\|_\infty\le C_{n,p}(\|u\|_p+\|\nabla u\|_p),\qquad
+ |u(x)-u(y)|\le C_{n,p}\|\nabla u\|_p |x-y|^{1-n/p}.
+\]
+核 $|z|^{1-n}$ 在 $B_r$ 上的 $L^{p'}$ 范数为 $Cr^{1-n/p}$，收敛条件 $n-(n-1)p'>0$ 正给出 $p>n$。在单位球中加减邻点值再平均可控振幅。}
+\Fact{两点共用中间值}{令 $r=|x-y|$，在 $B_r(x)\cap B_r(y)$ 上平均 $|u(x)-u(z)|+|u(y)-u(z)|$。交集包含以中点为心、半径 $r/2$ 的球，换成两整球的平均至多损失因子 $2^n$。用振幅估计处理光滑逼近列之差即可传到一般函数。}
+\Fact{无穷指数}{$p=\infty$ 时非负磨光核保持梯度上界。在 Lebesgue 点取极限后延拓，得到 Lipschitz 代表，其常数至多为 $\|\,|\nabla u|\,\|_\infty$。}
+\Reason{有限 $p$ 时，同一 $W^{1,p}$ 逼近列因振幅估计在全空间一致 Cauchy，故有连续极限。由局部 $L^p$ 收敛，它就是原函数的代表。无穷指数时，磨光后沿任意线段积分得到统一的 Lipschitz 常数，Lebesgue 点集满测且稠密，其上的极限有唯一连续延拓。}
+\Fact{指数的最优性}{若用梯度范数控制 $\gamma$ 阶增量，令 $u_\lambda(x)=u(\lambda x)$，则增量半范数按 $\lambda^\gamma$ 缩放，梯度范数按 $\lambda^{1-n/p}$ 缩放。令 $\lambda\to\infty$ 即排除任何更高指数。}
+\end{RefUnit}
+\begin{RefUnit}{13.3}
+\Topic{13.3}{临界指数与有界平均振荡}
+\Fact{球上减均值}{记 $f_B=\fint_B f$。半径为 $r$ 的球上，对 $f\in W^{1,q}(B)$，$1\le q\le\infty$，
+\[
+ \|f-f_B\|_{L^q(B)}\le C_n r\|\nabla f\|_{L^q(B)}.
+\]
+从球内任意点出发，射线长至多 $2r$，可用截断核 $|z|^{1-n}\ind_{B_{2r}}$ 控制。核的 $L^1$ 范数正比于 $r$，再用 Young 不等式。}
+\Fact{临界嵌入}{先取均值，再取偏差绝对值的平均。$W^{1,n}(\R^n)$ 中有
+\[
+ [f]_{\rm BMO}=\sup_B\fint_B|f-f_B|\le C_n\|\nabla f\|_n .
+\]
+因为 $r|B|^{-1/n}$ 与尺度无关。这是模掉常数的半范数。$n\ge2$ 时，截断的 $\log\log(e/|x|)$ 属于 $W^{1,n}$ 却无界。}
+\Reason{由球上 Poincaré 不等式和 Hölder，平均振荡至多为 $C r|B|^{-1/n}\|\nabla f\|_{L^n(B)}$。双对数函数的梯度模在原点附近为 $1/(r\log(e/r))$，其 $n$ 次方径向积分化为 $\int^\infty t^{-n}dt$，当 $n>1$ 收敛。挖去小球分部积分的内壁项为 $O(r^{n-1}\log\log(e/r))$，故没有额外的点质量。}
+\Fact{有限指数}{对 $n\ge2$，将输入指数 $n/2$ 的一阶嵌入用于 $|u|^j$，再用 Hölder 得 $\|u\|_{jn}^j\le Cj\|u\|_{(j-1)n}^{j-1}\|\nabla u\|_n$。从 $j=2$ 归纳、插值并用光滑稠密性，得 $W^{1,n}(\R^n)\hookrightarrow L^q$ 对所有 $n\le q<\infty$ 成立。}
+\Fact{增长限制}{$|f_B-f_{2B}|\le2^n[f]_{\rm BMO}$，故原点同心球上 $|f|$ 的平均至多按对数增长。逐环带求和得 $\int |f(x)|(1+|x|)^{-n-\varepsilon}dx<\infty$ 对每个 $\varepsilon>0$ 成立。反向一般不成立。}
+\Reason{在 $B$ 上平均 $|f-f_{2B}|$ 即得相邻均值的差。对 $B_1,\ldots,B_{2^j}$ 的倍增链求和，$|f|$ 的平均至多为 $C(1+j)$，因而带权积分由 $\sum (1+j)2^{-j\varepsilon}$ 控制。反向取紧支截断的 $|x|^{-\alpha}$，$0<\alpha<n$，虽局部可积，原点半径 $r$ 球的平均振荡却按 $r^{-\alpha}$ 放大。}
+\Fact{模常数后的完备性}{统一选 $f_{B_1}=0$ 的代表。对两项之差 $h$、$R\ge1$，$|h_{B_R}|\le\fint_{B_1}|h-h_{B_R}|\le R^n[h]_{\rm BMO}$，故 BMO 的 Cauchy 列在每个大球中都是 $L^1$ 的 Cauchy 列。拼合局部极限，先对任一球传递误差估计，再取上确界即得 BMO 收敛。}
+\end{RefUnit}
+\Needspace{30\baselineskip}
+\begin{RefUnit}{13.4}
+\Topic{13.4}{高阶嵌入的指数判别}
+\Fact{先算差值}{设 $k\ge1$ 为整数，$1\le p<\infty$，令 $s=k-n/p$。全空间用 $W^{k,p}$ 全范数。每降一阶，可积指数的倒数减少 $1/n$。若 $s<0$，可嵌入 $L^q$，$p\le q\le q_*$，其中 $1/q_*=1/p-k/n$。若 $s=m+\gamma>0$，$m\in\N$、$0<\gamma<1$，降至 $W^{m+1,n/(1-\gamma)}$ 后用 Morrey 得 $C^{m,\gamma}$。}
+\Fact{整数端点}{$p>1$ 时，$s=0$ 给出所有 $p\le q<\infty$ 的 $L^q$ 控制和 BMO 估计。$s=m\in\Z_+$ 给出所有 $C^{m-1,\gamma}$，$0<\gamma<1$。截断的 $x_1^m\log\log(e/|x|)$ 在 $m=0$ 时否定有界性，在 $m\ge1$ 时否定 Lipschitz 端点。}
+\Reason{对各阶导数同步使用一阶嵌入，逐次得到 $W^{k-j,p_j}$，其中 $1/p_j=1/p-j/n$，直到下一步碰到临界或超临界。若 $s=m$，先到 $W^{m+1,n}$，再将第 $m$ 阶及以下导数放入任意充分高的有限 $L^q$。$m\ge1$ 时对第 $m-1$ 阶导数用 Morrey 并取 $q=n/(1-\gamma)$ 即得结论。}
+\Fact{反例为何可积}{令 $L=\log(e/|x|)$，对截断的 $x_1^m\log L$ 求 $k=m+n/p$ 阶导数，必有至少一阶落在对数上，故最高阶为 $O(|x|^{-n/p}/L)$。径向积分 $\int^\infty t^{-p}dt$ 在 $p>1$ 时收敛，低阶更易积，分部积分内壁余项趋零。沿第一坐标轴，第 $m-1$ 阶导数与原点的差商含 $m!\log L$，故 $m\ge1$ 时达不到 Lipschitz。}
+\Fact{两个例外}{$p=1$ 时逐轴积分控制一致范数，$W^{n+m,1}\hookrightarrow C_b^m$。$p=\infty$ 时 $W^{k,\infty}\hookrightarrow C^{k-1,1}$。光滑有界域可先延拓再限制，控制函数本身须保留低阶项。}
+\Reason{对紧支光滑 $v$，沿各坐标从负无穷积分，得到 $|v(x)|\le\|\partial_1\cdots\partial_n v\|_1$。应用于 $|\beta|\le m$ 阶导数，再以光滑逼近列一致收敛传到 $W^{n+m,1}$。无穷指数时，对每个 $k-1$ 阶导数使用 Lipschitz 代表结论。}
+\Fact{对流项}{若 $v\in H^1(\R^3)$，由 Hölder 不等式和全空间嵌入得 $\|(v\cdot\nabla)v\|_{3/2}\le\|v\|_6\|\nabla v\|_2\le C\|\nabla v\|_2^2$。在光滑有界域上，零迹时仍可用此界，一般须保留 $C\|v\|_{H^1}\|\nabla v\|_2$。若提高到 $H^2$，则 $2-3/2=1/2$，$v$ 已有界，可把乘积放进 $L^2$。}
+\end{RefUnit}

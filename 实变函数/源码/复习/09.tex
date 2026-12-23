@@ -1,0 +1,42 @@
+\begin{RefUnit}{9.1}
+\Topic{9.1}{非负积分的定义次序}
+\Fact{简单函数}{在测度空间 $(E,\mathcal A,m)$ 上，非负简单可测函数按有限值分层，$\varphi=\sum_i a_i\ind_{A_i}$，各 $A_i$ 不交。定义 $\int_E\varphi\,dm=\sum_i a_i m(A_i)$，约定 $0\cdot\infty=0$。比较不同表示时，先补齐零值层，再取两组分块的交。}
+\Fact{一般函数}{对可测 $f:E\to[0,+\infty]$，定义}
+\[\int_E f\,dm=\sup\left\{\int_E\varphi\,dm:0\le\varphi\le f,\ \varphi\text{ 简单可测}\right\}.\]
+\Fact{比较}{积分有限才称可积。对可测 $A$，$\int_A f=\int_E f\ind_A$。由定义得单调性和非负齐次性。相加两个简单下界先给出 $\int f+\int g\le\int(f+g)$，反向可用递增逼近。}
+\Fact{表示无关}{在公共细分 $A_i\cap B_j$ 上两个简单函数都恒定。按一行或一列相加恢复原积分，因而表示不影响结果。对 $\varphi,\psi$ 也在同一细分上逐块使用 $(a_i+b_j)m(A_i\cap B_j)$ 的分配律，便得简单函数积分可加。一般下界 $s\le f+g$ 虽可拆成 $\min(s,f)$ 与余项，两部分却未必简单，故反向仍需逼近。}
+\end{RefUnit}
+\begin{RefUnit}{9.2}
+\Topic{9.2}{单调收敛定理}
+\Fact{Levi 定理}{非负可测列 $f_j\uparrow f$ 几乎处处，$f$ 可测，则 $\int f_j\uparrow\int f$，允许结果为无穷，不要求公共可积上界。在共同例外零集上统一补零，可先处理处处递增的情形。}
+\Fact{关键比较}{令 $I=\lim_j\int f_j$，先有 $I\le\int f$。任取简单可测下界 $0\le\varphi\le f$ 和 $0<\alpha<1$，则 $E_j=\{f_j\ge\alpha\varphi\}\uparrow E$。对每层用测度从下连续性，得 $I\ge\alpha\int\varphi$。令 $\alpha\uparrow1$ 再取上确界。}
+\Reason{具体写 $\varphi=\sum_i a_i\ind_{A_i}$，其中 $A_i$ 不交。若 $\varphi(x)>0$，则 $f(x)\ge\varphi(x)>\alpha\varphi(x)$，所以该点最终进入 $E_j$。在 $\varphi=0$ 处从一开始就进入。于是}
+\[\int f_j\ge\alpha\sum_i a_i m(A_i\cap E_j)\ \longrightarrow\ \alpha\sum_i a_i m(A_i).\]
+\Fact{零集改值}{任意非负可测函数限制在零测集上的简单下界积分都是零。把简单函数各层与零集作差不改积分，故在同一可测零集上统一补零的做法合法。}
+\Pitfall{不能直接取 $\alpha=1$。如 $f_j=1-1/j$ 递增到 $\varphi=f=1$，却始终达不到该层高度。}
+\end{RefUnit}
+\begin{RefUnit}{9.3}
+\Topic{9.3}{非负级数与零积分判据}
+\Fact{逐项积分}{先用两列非负简单函数递增逼近证明积分可加。再对非负可测函数 $h_j$ 的部分和用单调收敛，得}
+\[\int_E\sum_{j\ge1}h_j\,dm=\sum_{j\ge1}\int_E h_j\,dm.\]
+\Fact{零积分}{非负可测 $f$ 满足 $\int f=0$ 当且仅当 $f=0$ 几乎处处。由 $\ind_{\{f>1/k\}}/k\le f$ 知每个正阈值层零测，再取并。若积分有限，由 $k\,m\{f=\infty\}\le\int f$ 知无穷值集零测。}
+\Fact{递减列}{$f_j\downarrow f\ge0$ 且某项 $f_N$ 可积时，对 $f_N-f_j$ 用单调收敛，得 $\int f_j\downarrow\int f$。若无有限项，$(0,1)$ 上 $x^{-1}\ind_{(0,1/j)}$ 逐点趋零而积分全为无穷。}
+\Fact{两个非负展开}{在 $(0,1)$ 展开 $1/(1-x)$，在正半轴展开 $e^{-x}/(1-e^{-x})$。各项非负，可先求和再积分，也可逐项积分。分部积分得 $\int_0^1(-\log x)x^{j-1}dx=\int_0^\infty x e^{-jx}dx=1/j^2$。利用已知的平方倒数和，有}
+\[\int_0^1\frac{\log x}{x-1}\,dx=\int_0^\infty\frac{x}{e^x-1}\,dx=\sum_{j\ge1}\frac1{j^2}=\frac{\pi^2}6.\]
+\end{RefUnit}
+\begin{RefUnit}{9.4}
+\Topic{9.4}{图像下方的测度}
+\Fact{两种截面}{设 $E\subseteq\R^n$ 可测，$f\ge0$ 可测。令 $G_f=\{(x,t):x\in E,\ 0\le t<f(x)\}$。竖直截面长 $f(x)$，水平截面是 $\{f>t\}$。可在 $t$ 与 $f(x)$ 之间插入有理数，把 $G_f$ 写成可数个可测直积的并。}
+\Fact{横纵积分}{对 $\ind_{G_f}$ 用 Tonelli 定理，得到}
+\[m_{n+1}(G_f)=\int_E f\,dm_n=\int_0^\infty m_n\{f>t\}\,dt.\]
+\Fact{单调性}{若 $f_j\uparrow f$ 处处成立，则 $G_{f_j}\uparrow G_f$。上边界取严格不等号，正好避免极限高度从未被某一项达到的困难。此图像解释依赖 Tonelli，单调收敛定理本身先由简单下界证明。}
+\Fact{可测性}{具体地，$G_f=\bigcup_{q\in\Q,\ q>0}\{f>q\}\times[0,q)$。把每个底面分成 Borel 部分与零测余集。前者与区间的直积可由连续投影取原像后相交，后者用体积和任意小的盒覆盖再乘高度 $q$，故仍为零测集。}
+\end{RefUnit}
+\begin{RefUnit}{9.5}
+\Topic{9.5}{法图引理与单侧控制}
+\Fact{下极限}{对几乎处处非负的可测列 $f_j$，不要求单调或收敛。取 $h_k=\inf_{j\ge k} f_j$，则 $h_k\uparrow\liminf f_j$ 且 $\int h_k\le\inf_{j\ge k}\int f_j$，因此}
+\[\int\liminf_j f_j\le\liminf_j\int f_j.\]
+\Fact{可积单侧界}{若实值可测列有公共可积下界 $g$，对 $f_j-g$ 应用同一引理，原不等式仍成立。若有公共可积上界 $h$，对 $h-f_j$ 应用，得到 $\limsup_j\int f_j\le\int\limsup_j f_j$。}
+\Reason{以公共上界为例，$\liminf(h-f_j)=h-\limsup f_j$ 几乎处处成立。对非负列用下极限估计，两端同减有限的 $\int h$ 并变号，便得到上极限的反向估计。几何上，若 $0\le t<\liminf f_j(x)$，则从某项起 $t<f_j(x)$，所以 $G_{\liminf f_j}\subseteq\liminf G_{f_j}$，也能看出原不等式的方向。}
+\Pitfall{在实轴上，$\ind_{(j,j+1)}$ 与 $j\ind_{(0,1/j)}$ 均逐点趋零，积分却恒为一。前者向远处移动，后者集中到小集合。取负号便说明无公共下界时原不等式也可失效。}
+\end{RefUnit}

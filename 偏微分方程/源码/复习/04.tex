@@ -1,0 +1,69 @@
+\begin{RefUnit}{4.1}
+\Topic{4.1}{热方程的数据与速降函数}
+\Fact{初边值}{设 $a>0$。$u_t-a^2\Delta u=f$ 给定 $u(0,x)=g(x)$，有侧壁时可指定温度、法向导数或二者的线性组合。热导率 $k$ 下外向热通量密度为 $-k\partial_\nu u$。若要连续到初始角点，Dirichlet 数据 $q$ 必须满足 $q(0,x)=g(x)$。}
+\Fact{Schwartz 空间}{$f\in\Schw(\R^n)$ 指光滑且每一项 $x^\alpha D^\beta f$ 有界。任一导数乘任意多项式后仍可积，故频域求导和空间分部积分都可反复进行。紧支光滑函数和正参数高斯是典型例子。}
+\Reason{对任意多项式 $P$，将 $PD^\beta f$ 再乘 $(1+|x|^2)^m$ 仍有界，取 $2m>n$ 就有可积控制。反例是常数函数，虽有界却不绝对可积，不能直接用普通积分定义其傅里叶变换。}
+\Fact{对称归一化}{采用 $\widehat f(\xi)=(2\pi)^{-n/2}\int_{\R^n}e^{-ix\cdot\xi}f(x)\,dx$。逆变换把负号换成正号，前因子不变。由此 $\|\widehat f\|_\infty\le(2\pi)^{-n/2}\|f\|_1$。}
+\end{RefUnit}
+\begin{RefUnit}{4.2}
+\Topic{4.2}{傅里叶运算与高斯变换}
+\Fact{求导与衰减}{对速降函数，分部积分和对参数求导分别给出
+\[
+ \widehat{D^\alpha f}=(i\xi)^\alpha\widehat f,\qquad
+ \widehat{x^\alpha f}=i^{|\alpha|}D_\xi^\alpha\widehat f,\qquad
+ \widehat{\Delta f}=-|\xi|^2\widehat f .
+\]
+用 $(1+|\xi|^2)^N\widehat f=\widehat{(1-\Delta)^N f}$，再把 $f$ 换成 $x^\alpha f$，可控制变换后每个速降半范数。}
+\Fact{卷积与伸缩}{对 $\lambda>0$，
+\[
+ \widehat{f*g}=(2\pi)^{n/2}\widehat f\,\widehat g,\qquad
+ \Four[f(\cdot/\lambda)](\xi)=\lambda^n\widehat f(\lambda\xi).
+\]
+交换积分还给出 $\int \widehat f g=\int f\widehat g$。结合反演得 $\widehat{fg}=(2\pi)^{-n/2}\widehat f*\widehat g$。}
+\Reason{将 $x=y+z$ 代入卷积的变换，指数分成 $e^{-iy\cdot\xi}e^{-iz\cdot\xi}$，绝对可积使两个积分可分开。原式只有一个归一化因子，补成两个便留下 $(2\pi)^{n/2}$。伸缩时令 $x=\lambda y$，体积元给出 $\lambda^n$。}
+\Fact{高斯常数}{对 $b>0$，$\Four[e^{-b|\cdot|^2}](\xi)=(2b)^{-n/2}e^{-|\xi|^2/(4b)}$。一维对 $g'=-2bxg$ 作变换，由 $\widehat g(0)$ 定常数，高维再按坐标相乘。}
+\Reason{一维中 $i\xi\widehat g=-2bi\partial_\xi\widehat g$，所以 $\widehat g=C e^{-\xi^2/(4b)}$。高斯积分给 $C=(2\pi)^{-1/2}\sqrt{\pi/b}=1/\sqrt{2b}$。}
+\end{RefUnit}
+\begin{RefUnit}{4.3}
+\Topic{4.3}{高斯正则化与反演}
+\Fact{可换序的反演积分}{取 $f\in\Schw$，先乘可积因子，再用高斯变换和换元得到
+\[
+ \begin{aligned}
+ I_\lambda(y)&=(2\pi)^{-n/2}\int e^{iy\cdot\xi-\lambda^2|\xi|^2}\widehat f(\xi)\,d\xi\\
+ &=\pi^{-n/2}\int e^{-|z|^2}f(y-2\lambda z)\,dz .
+ \end{aligned}
+\]
+当 $\lambda\downarrow0$，第一行用 $\widehat f\in L^1$，第二行用 $f$ 有界连续。两极限相等即 $\Four^{-1}\widehat f=f$，再作一次正变换得 $\widehat{\widehat f}(x)=f(-x)$。}
+\Fact{范数与适用范围}{由反演与积分配对得 $\int f\overline g=\int\widehat f\,\overline{\widehat g}$，因此变换等距延拓到 $L^2$。若 $f,\widehat f$ 都可积，逆积分给出 $f$ 的连续代表。}
+\Reason{对 $g$ 的反演式取共轭后乘 $f$，换序得内积公式。由速降函数在 $L^2$ 中稠密，以等距性取极限。若仅有 $f,\widehat f\in L^1$，阻尼积分一致趋于连续的逆积分，而高斯卷积由平移连续性在 $L^1$ 中趋于 $f$。在每个紧集比较两极限即得几乎处处相等。}
+\Pitfall{仅有 $f\in L^1$ 时，频谱未必可积。去掉阻尼后直接把两个积分换序，会遇到模恒为一的振荡因子。}
+\Fact{边界例子}{在一维取 $f=\ind_{[-1,1]}$，直接积分得 $\widehat f=\sqrt{2/\pi}\sin\xi/\xi$。每个周期中都有固定长度的一段使 $|\sin\xi|\ge1/2$，故绝对值积分由调和级数发散。}
+\end{RefUnit}
+\begin{RefUnit}{4.4}
+\Topic{4.4}{因果热核与杜阿梅尔公式}
+\Fact{每个频率的演化}{时间向前，令 $b=a^2|\xi|^2$。方程变为 $\partial_t\widehat u+b\widehat u=\widehat f$，初温的衰减因子为 $e^{-bt}$，时刻 $s$ 的热源只衰减 $t-s$。反演给出
+\[
+ K(t,x)=\frac{e^{-|x|^2/(4a^2t)}}{(4\pi a^2t)^{n/2}}\quad(t>0),\qquad
+ S_tg=K(t,\cdot)*g ,
+\]
+\[
+ u(t)=S_tg+\int_0^t S_{t-s}f(s)\,ds .
+\]}
+\Reason{先对速降数据乘积分因子 $e^{bt}$，在 $[0,t]$ 积分并除回，得到 $e^{-bt}\widehat g+\int_0^te^{-b(t-s)}\widehat f(s)\,ds$。高斯公式给 $\widehat K=(2\pi)^{-n/2}e^{-bt}$，恰由卷积定理抵消归一化因子。一般数据可直接验证所得公式。}
+\Fact{时间的方向}{负时间补零，求导时初温产生 $g\delta_0(t)$。对 $b>0$，时间乘子 $(b+i\tau)^{-1}$ 的极点为 $ib$。逆积分的相位 $e^{it\tau}$ 使 $t>0$ 时在上半平面闭合，$t<0$ 时在下半平面闭合。所得卷积核为 $\ind_{\{t>0\}}e^{-bt}$。零频直接积分 $\partial_t\widehat u=\widehat f$。}
+\Reason{以卷积核的归一化写逆积分，前因子为 $1/(2\pi)$。半径 $R>2b$ 的上半圆弧贡献受 $C\int_0^\pi e^{-tR\sin\theta}\,d\theta$ 控制。由对称性和前半段 $\sin\theta\ge 2\theta/\pi$ 知其为 $O((tR)^{-1})$。上半平面的留数为 $e^{-bt}/i$，下半平面无极点。}
+\Fact{半群}{乘子相乘给出 $S_tS_s=S_{t+s}$。核非负且积分为一，故齐次演化保持可积初温的总热量，并使一致范数不增。}
+\end{RefUnit}
+\Needspace{30\baselineskip}
+\begin{RefUnit}{4.5}
+\Topic{4.5}{全空间热解的正则性与初值}
+\Fact{存在条件}{$g\in C_b(\R^n)$、$f\in C_c^{1,2}([0,\infty)\times\R^n)$ 时，热核公式给出连续到初始面的解，在正时间具有连续的一阶时间和二阶空间导数。$S_tg\to g$ 可用近似单位逐点验证，源项贡献至多为 $t\|f\|_\infty$。一致回到初温可另假设 $g$ 一致连续。}
+\Reason{令 $y=x-2a\sqrt t\,z$，则 $S_tg(x)$ 是 $g(x-2a\sqrt t\,z)$ 在密度 $\pi^{-n/2}e^{-|z|^2}$ 下的平均。沿 $(t,x)\to(0,x_0)$ 用控制收敛得初值。若 $g$ 一致连续，先截去质量很小的尾部，在剩余有界 $z$ 上可对所有 $x$ 同时控制误差。}
+\Fact{处理刚注入的热源}{齐次项远离 $t=0$ 时可任意次对核求导。源项改写为 $v(t)=\int_0^t S_s f(t-s)\,ds$，先让导数作用于 $f$。因
+\[
+ \partial_s[S_s f(t-s)]=a^2\Delta S_s f(t-s)-S_s f_t(t-s),
+\]
+在 $[\varepsilon,t]$ 积分后，$S_tf(0)$ 与变上限求导项抵消，$S_\varepsilon f(t-\varepsilon)\to f(t)$，故 $v_t-a^2\Delta v=f$。}
+\Pitfall{直接把两个空间导数放在核上，其 $L^1$ 范数按 $s^{-1}$ 增长，不能在零点附近直接用这一上界换序。}
+\Fact{高斯初温}{取 $g=K(\tau,\cdot)$ 且无源，由半群性得 $u(t,x)=K(t+\tau,x)$，该公式还可延至 $t>-\tau$。当 $t\downarrow-\tau$，总质量仍为一，但中心值趋于无穷，极限是点质量，不能作为连续初温继续使用。}
+\end{RefUnit}

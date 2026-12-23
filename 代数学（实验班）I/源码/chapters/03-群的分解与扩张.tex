@@ -46,7 +46,7 @@
 \begin{supplement}[注记：有限单群分类与奇数阶定理的证明规模]
 有限单群分类的证明分散在一百多位作者的论文中，累计超过一万页。主要工作始于 1955 年，1983 年宣布完成，后来发现的一处缺口直到 2004 年才由一部上千页的专著补齐；把这批文献重整为便于查阅和核对的系统证明，同样需要几代数学家的接力。
 
-这里引用 Feit--Thompson 奇数阶定理（肖梁 2023 年讲义注 3.3.5，印刷页 22）。它断言一切奇数阶有限群皆可解，1963 年的原证明长达 255 页。Gonthier 团队于 2012 年借助 Coq 完成了全文的形式化机器验证（成果发表于 2013 年）。尽管计算机能够逐步核验推理无误，数学家们依然在追寻更简短、更透明的证明，以期真正看清“群阶为奇数”这一条件究竟在深层怎样约束了群的结构。
+这里引用 Feit--Thompson 奇数阶定理（肖梁 2023 年讲义注 3.3.5，印刷页 22）。它断言一切奇数阶有限群皆可解，1963 年的原证明长达 255 页。Gonthier 团队于 2012 年用 Coq 完成了奇数阶定理的一份完整形式化证明（成果发表于 2013 年）。尽管计算机能够逐步核验推理无误，数学家们依然在追寻更简短、更透明的证明，以期真正看清“群阶为奇数”这一条件究竟在深层怎样约束了群的结构。
 \end{supplement}
 
 \coursetopic{合成列与 Jordan--Hölder 定理}
@@ -321,16 +321,16 @@ $24,48$ 阶群有指数 $3$ 的 Sylow $2$-子群，$36$ 阶群有指数 $4$ 的 
 由此立刻看出 $G'$ 的最小性：若 $N\trianglelefteq G$ 且 $G/N$ 交换，则每个 $[x,y]$ 在商群中都变为单位元，迫使 $G'\le N$；反过来，只要把 $G'$ 压成单位元，等式 $xy=yx[x,y]$ 在商群中便化作交换律。这正引出了下面的阿贝尔化泛性质。
 
 \begin{courseboard}[阿贝尔化的泛性质]
-记 $G_\ab = G/G'$，$\pi:G\to G_\ab$ 为自然投影，称为 $G$ 的\textbf{阿贝尔化}（abelianization）。$G_\ab$ 是阿贝尔群，且对任意阿贝尔群 $A$ 及任意群同态 $f:G\to A$，存在唯一的群同态 $\bar f:G_\ab\to A$ 使 $f=\bar f\circ\pi$。即与 $\pi$ 复合给出自然双射
+记 $G_{\ab} = G/G'$，$\pi:G\to G_{\ab}$ 为自然投影，称为 $G$ 的\textbf{阿贝尔化}（abelianization）。$G_{\ab}$ 是阿贝尔群，且对任意阿贝尔群 $A$ 及任意群同态 $f:G\to A$，存在唯一的群同态 $\bar f:G_{\ab}\to A$ 使 $f=\bar f\circ\pi$。即与 $\pi$ 复合给出自然双射
 \[
-  \Hom(G_\ab,A) \xrightarrow{\ \sim\ } \Hom(G,A).
+  \Hom(G_{\ab},A) \xrightarrow{\ \sim\ } \Hom(G,A).
 \]
 \end{courseboard}
 
 \begin{center}
 \begin{tikzpicture}[>=Stealth,font=\small]
   \node (G) at (0,1.6) {$G$};
-  \node (Gab) at (0,0) {$G_\ab = G/G'$};
+  \node (Gab) at (0,0) {$G_{\ab} = G/G'$};
   \node (A) at (3.2,1.6) {$A$（阿贝尔群）};
   \draw[->>] (G) -- (Gab) node[midway,left] {$\pi$};
   \draw[->] (G) -- (A) node[midway,above] {$f$};
@@ -339,16 +339,16 @@ $24,48$ 阶群有指数 $3$ 的 Sylow $2$-子群，$36$ 阶群有指数 $4$ 的 
 \end{center}
 
 \begin{proof}
-对任意 $x,y\in G$，在商群 $G/G'$ 中有 $(xG')(yG')=(xy)G'=(yx[x,y])G'=(yG')(xG')$，故 $G_\ab$ 阿贝尔。若 $f:G\to A$ 映入阿贝尔群，则 $f([x,y])=[f(x),f(y)]=1$，即 $G'\le\ker f$，由第一回 §1.3 商群的泛性质即得唯一的 $\bar f:G_\ab\to A$ 满足 $f=\bar f\circ\pi$。
+对任意 $x,y\in G$，在商群 $G/G'$ 中有 $(xG')(yG')=(xy)G'=(yx[x,y])G'=(yG')(xG')$，故 $G_{\ab}$ 阿贝尔。若 $f:G\to A$ 映入阿贝尔群，则 $f([x,y])=[f(x),f(y)]=1$，即 $G'\le\ker f$，由第一回 §1.3 商群的泛性质即得唯一的 $\bar f:G_{\ab}\to A$ 满足 $f=\bar f\circ\pi$。
 \end{proof}
 
-若 $G'\le M\le G$，则 $M/G'$ 是阿贝尔群 $G/G'$ 的子群，必然正规。由第一回 §1.3 的对应定理，$M$ 自动正规于 $G$，且 $G/M$ 是 $G/G'$ 的商群。反过来，任何阿贝尔商 $G/M$ 都要求 $G'\le M$。因此，$G_\ab$ 常称为 $G$ 的“最大阿贝尔商”。
+若 $G'\le M\le G$，则 $M/G'$ 是阿贝尔群 $G/G'$ 的子群，必然正规。由第一回 §1.3 的对应定理，$M$ 自动正规于 $G$，且 $G/M$ 是 $G/G'$ 的商群。反过来，任何阿贝尔商 $G/M$ 都要求 $G'\le M$。因此，$G_{\ab}$ 常称为 $G$ 的“最大阿贝尔商”。
 
 \paragraph{二面体群的导子群与阿贝尔化。} 在 $D_{2n}=\langle r,s\mid r^n=s^2=1,\ srs=r^{-1}\rangle$ 中，先算一个交换子 $[s,r]=s^{-1}r^{-1}sr=r^2$，可知 $\langle r^2\rangle\le D_{2n}'$。另一方面，$\langle r^2\rangle\trianglelefteq D_{2n}$，且在商群 $D_{2n}/\langle r^2\rangle$ 中 $\bar r^2=1$ 推出 $\bar r^{-1}=\bar r$，原关系化作 $\bar s\bar r\bar s=\bar r$，两生成元交换故商群阿贝尔；结合导子群的最小性，就得到 $D_{2n}'=\langle r^2\rangle$。
 
 计算阿贝尔化时，与第一回 §1.3 计算 $\Hom(D_{2n},\C^\times)$ 时一样，按 $n$ 的奇偶性分两种情形：当 $n$ 为奇数时，$\gcd(2,n)=1$ 故 $\langle r^2\rangle=\langle r\rangle$，由 $r\mapsto 1,\ s\mapsto -1$ 给出到 $\{\pm 1\}$ 的满同态；当 $n$ 为偶数时，由 $r\mapsto(1,-1),\ s\mapsto(-1,1)$ 给出到 $\{\pm 1\}^2$ 的满同态（验证 $r^n=1$ 恰好用到 $n$ 为偶数，再借标准形易核其核正是 $\langle r^2\rangle$）。几何上，第一坐标记录变换是否保持平面定向（旋转保定向、反射反定向）；而只有当 $n$ 为偶数时，第二坐标才能无歧义地记录旋转步数的奇偶——$n$ 为奇数时绕满一圈 $r^n=1$ 会把幂次的奇偶颠倒，第二项便无从定义。综上，
 \[
-  (D_{2n})_\ab \cong
+  (D_{2n})_{\ab} \cong
   \begin{cases}
     C_2, & n\text{ 为奇数},\\
     C_2\times C_2, & n\text{ 为偶数}.
@@ -646,7 +646,7 @@ $1500=2^2\cdot3\cdot5^3$。若群交换，$2$ 部分有 $4$ 和 $(2,2)$ 两种�
 \begin{proof}
 \textbf{思路：}两子群的乘积要按分量相乘，必须能交换来自不同子群的因子。利用两边的正规性，看看交换这两个因子所差的元素同时落在哪两个子群中。
 
-欲证乘法映射为同态，只需验证 $H,K$ 逐元交换，即 $khk^{-1}h^{-1}=1$。由 $H\trianglelefteq G$ 知 $(khk^{-1})h^{-1}\in H$，由 $K\trianglelefteq G$ 知 $k(hk^{-1}h^{-1})\in K$，于是它落入 $H\cap K=1$ 中。映射显然满射到 $HK$；又 $hk=1$ 推出 $h=k^{-1}\in H\cap K=1$，故单射。
+欲证乘法映射为同态，只需验证 $H,K$ 逐元交换，即 $khk^{-1}h^{-1}=1$。由 $H\trianglelefteq G$ 知 $(khk^{-1})h^{-1}\in H$，由 $K\trianglelefteq G$ 知 $k(hk^{-1}h^{-1})\in K$，于是它落入 $H\cap K=1$ 中。由 $HK$ 的定义，映射满射到 $HK$；又 $hk=1$ 推出 $h=k^{-1}\in H\cap K=1$，故单射。
 \end{proof}
 
 \coursetopic{半直积的乘法是怎样得到的？}
@@ -814,7 +814,7 @@ $1500=2^2\cdot3\cdot5^3$。若群交换，$2$ 部分有 $4$ 和 $(2,2)$ 两种�
 
 \ifreviewonly\Needspace{10\baselineskip}\else\Needspace{18\baselineskip}\fi
 \ReviewSection{导列与中心列的区别}
-记交换子 $[x,y]=x^{-1}y^{-1}xy$，$[H,K]$ 为所有 $[h,k]$（$h\in H,k\in K$）生成的子群。由 $xy=yx[x,y]$ 知，对 $N\trianglelefteq G$，$G/N$ 阿贝尔当且仅当导子群 $G'=[G,G]\le N$，故一切到阿贝尔群的同态都唯一地经阿贝尔化 $G_\ab=G/G'$ 分解。
+记交换子 $[x,y]=x^{-1}y^{-1}xy$，$[H,K]$ 为所有 $[h,k]$（$h\in H,k\in K$）生成的子群。由 $xy=yx[x,y]$ 知，对 $N\trianglelefteq G$，$G/N$ 阿贝尔当且仅当导子群 $G'=[G,G]\le N$，故一切到阿贝尔群的同态都唯一地经阿贝尔化 $G_{\ab}=G/G'$ 分解。
 
 \begin{itemize}
   \item \textbf{可解性：} 若群 $G$ 有一个相邻商均为阿贝尔群的有限次正规列，就称 $G$ 可解。令 $G^{(0)}=G,\ G^{(i+1)}=[G^{(i)},G^{(i)}]$；从 $G$ 往下数，任意阿贝尔商列的第 $i$ 步都包含 $G^{(i)}$，故可解等价于导列有限步抵达 $1$（对有限群又等价于合成因子全为素数阶循环群）。
@@ -836,7 +836,7 @@ $1500=2^2\cdot3\cdot5^3$。若群交换，$2$ 部分有 $4$ 和 $(2,2)$ 两种�
 
 \ifreviewonly\clearpage\else\par\Needspace{10\baselineskip}\fi
 \ReviewSection{直积、半直积与扩张}
-先记下一般结论（详版 §7.5 证明，复习版 §7.2、§7.3 回顾证明）。有限生成阿贝尔群总同构于 $\Z^r\oplus C_{d_1}\oplus\cdots\oplus C_{d_t}$（$r\ge 0$，$2\le d_1\mid\cdots\mid d_t$，有限部分可空），自由秩 $r$ 与不变因子序列唯一决定。当 $\gcd(m,n)=1$ 时，同时被 $m,n$ 整除就被 $mn$ 整除，故取两种余数的映射 $C_{mn}\to C_m\times C_n$ 核平凡、两端同阶，是同构（中国剩余定理），因此可自由按素数幂拆成初等因子；反向合并时只需把各素数的幂次升序排列、靠右对齐，再逐列相乘。
+先记下一般结论（证明见 §7.5）。有限生成阿贝尔群总同构于 $\Z^r\oplus C_{d_1}\oplus\cdots\oplus C_{d_t}$（$r\ge 0$，$2\le d_1\mid\cdots\mid d_t$，有限部分可空），自由秩 $r$ 与不变因子序列唯一决定。当 $\gcd(m,n)=1$ 时，同时被 $m,n$ 整除就被 $mn$ 整除，故取两种余数的映射 $C_{mn}\to C_m\times C_n$ 核平凡、两端同阶，是同构（中国剩余定理），因此可自由按素数幂拆成初等因子；反向合并时只需把各素数的幂次升序排列、靠右对齐，再逐列相乘。
 
 有限阿贝尔群是各 Sylow 子群的直积，因而有限情形可独立证明。对非平凡有限阿贝尔 $p$-群 $A$，从最大阶元 $a$ 开始。在与 $\langle a\rangle$ 交为零的子群中，取按包含关系极大的 $B$。若 $C=\langle a\rangle+B\ne A$，由 Cauchy 定理在 $A/C$ 取 $p$ 阶元 $x+C$，写 $px=ma+b$，其中 $b\in B$。因 $|a|=p^r$ 最大且 $|x|$ 也是 $p$ 的幂，$p^rx=0$。于是 $p^{r-1}ma=-p^{r-1}b\in\langle a\rangle\cap B=0$，故 $p\mid m$。改取 $y=x-(m/p)a$ 就有 $py\in B$。若 $b'+iy\in\langle a\rangle$，其中 $b'\in B$，模 $C$ 得 $p\mid i$，故此元亦在 $B$，只能为零。这样就能把 $B$ 扩到 $B+\langle y\rangle$，矛盾。因此 $A=\langle a\rangle\oplus B$，对 $B$ 归纳即可。
 

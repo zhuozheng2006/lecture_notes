@@ -1,0 +1,33 @@
+\begin{RefUnit}{10.1}
+\Topic{10.1}{变号积分与绝对可积}
+\Fact{正负部分}{对广义实值可测 $f$，令 $f_\pm=\max(\pm f,0)$。$\int f_+,\int f_-$ 至少一个有限才能定义 $\int f=\int f_+-\int f_-$。两者都有限等价于 $\int|f|<\infty$，记作 $f\in L^1(E)$。}
+\Fact{线性与估值}{对可积函数有线性。复函数按实虚部分别积分，由 $|f|\le|\operatorname{Re}f|+|\operatorname{Im}f|\le2|f|$ 得同一可积性判据。若 $I=\int f\ne0$，乘 $\overline I/|I|$ 再取实部得 $|I|\le\int|f|$。}
+\Reason{对可积实函数先用 $|f+g|\le|f|+|g|$ 确认和可积。恒等式 $(f+g)_++f_-+g_-=(f+g)_-+f_++g_+$ 两边全是非负项，逐项积分后可以移项，得到可加性。负数倍交换正负部分，正数倍沿用非负齐次性。复值情形再按实部、虚部展开即可。}
+\Pitfall{$(\sin x)/x$ 在正半轴上的反常积分收敛，但按半周期分块，绝对积分第 $k$ 块至少为 $2/((k+1)\pi)$，正负两部分均发散，Lebesgue 积分无定义。}
+\end{RefUnit}
+\begin{RefUnit}{10.2}
+\Topic{10.2}{控制收敛定理}
+\Fact{假设与结论}{设实值或复值可测列 $f_j$ 几乎处处趋于可测 $f$，且有同一个 $g\in L^1$ 满足 $|f_j|\le g$ 几乎处处。则各项和极限均可积，并且}
+\[\int |f_j-f|\longrightarrow0,\qquad \int f_j\longrightarrow\int f.\]
+\Fact{两侧夹逼}{先在共同满测集取极限得 $|f|\le g$。对实函数分别对 $g+f_j$ 与 $g-f_j$ 用 Fatou 引理，得到 $\int f\le\liminf\int f_j$ 和 $\limsup\int f_j\le\int f$。复函数分开处理。再用 $2g$ 控制绝对误差。}
+\Fact{选控制函数}{有限测度上，一致有界就足够。无限测度上，常数界通常不可积，需在无穷远处另找衰减估计。}
+\Fact{变动区间}{对 $\alpha>0$，把 $(1-x/j)^j x^{\alpha-1}$ 从 $(0,j)$ 向正半轴补零。由 $1-x/j\le e^{-x/j}$，各项都被 $e^{-x}x^{\alpha-1}$ 控制。原点处靠 $\alpha>0$ 保证可积，无穷远靠指数衰减。逐点极限正是此上界，故积分趋于 $\Gamma(\alpha)$。}
+\Fact{振荡因子}{对 $x>0$，$j\sin(x/j)/x\to1$，绝对值至多为一。乘上 $(1+x^2)^{-1}$ 后便有可积控制，故}
+\[\lim_{j\to\infty}\int_0^\infty\frac{j\sin(x/j)}{x(1+x^2)}\,dx=\int_0^\infty\frac{dx}{1+x^2}=\frac\pi2.\]
+\end{RefUnit}
+\begin{RefUnit}{10.3}
+\Topic{10.3}{变号级数的逐项积分}
+\Fact{绝对收敛}{若可测实或复函数满足 $\sum_j\int|h_j|<\infty$，则 $g=\sum_j|h_j|$ 可积，故原级数几乎处处绝对收敛。和函数在余下的零集补零，所有部分和均由 $g$ 控制。}
+\[\int\sum_jh_j=\sum_j\int h_j,\qquad \left\|\sum_{j>N}h_j\right\|_1\le\sum_{j>N}\|h_j\|_1.\]
+\Fact{取极限}{先对各项的绝对值用非负级数定理，得 $\int g=\sum_j\int|h_j|<\infty$。再对部分和用控制收敛。尾项误差逐点不超过 $\sum_{j>N}|h_j|$，再取积分得到上式的尾和界。}
+\Fact{另一条路}{若已知部分和几乎处处收敛，只需部分和有公共可积控制即可换序。例 $h_j(x)=(-1)^{j+1}x^{j-1}$ 在 $(0,1)$ 上部分和介于零与一，故逐项积分得 $\log 2=\sum_{j\ge1}(-1)^{j+1}/j$，但绝对积分和发散。}
+\Pitfall{各项积分一致有界不能替代部分和受控。单看积分数值还会漏掉正负抵消。}
+\Fact{失效例子}{令 $s_j=j\ind_{(0,1/j)}$，$s_0=0$，$h_j=s_j-s_{j-1}$。则 $\sum h_j=0$ 处处成立，各项的绝对积分至多为二，但 $\sum_j\int h_j=\lim_j\int s_j=1$。即使积分数列的级数收敛，仍不能据此交换求和与积分。}
+\end{RefUnit}
+\begin{RefUnit}{10.4}
+\Topic{10.4}{允许上界随项改变}
+\Fact{广义控制收敛}{设 $f_j,f$ 都是实值可测函数，且 $f_j\to f$ 几乎处处，$|f_j|\le g_j$ 几乎处处，且 $g_j,g\in L^1$、$\|g_j-g\|_1\to0$，则 $f\in L^1$ 且 $\|f_j-f\|_1\to0$，因此可交换积分与极限。无须事先知道 $g_j$ 逐点收敛。}
+\Fact{超出部分}{先由 Fatou 知 $\int|f|\le\liminf\int g_j<\infty$。令 $u_j=|f_j-f|$，用 $|g|+|f|$ 截断它。截断部分由通常控制收敛趋零，余下部分至多 $|g_j-g|$，其积分也趋零。}
+\Fact{典型例子}{$f_j=\ind_{(j,j+1/j)}$ 的支撑区间不交，公共上界的积分至少为 $\sum1/j$。但取 $g_j=f_j$、$g=0$ 即有 $\|g_j-g\|_1=1/j$。}
+\Fact{另一种充分条件}{若改知非负控制 $g_j\to g$ 几乎处处且 $\int g_j\to\int g<\infty$，则 $\min(g_j,g)\to g$ 且受 $g$ 控制。由 $|g_j-g|=g_j+g-2\min(g_j,g)$，即得 $L^1$ 收敛，仍可用上面的结论。只知道控制函数积分有界则不够，取 $f_j=g_j=j\ind_{(0,1/j)}$ 即可。}
+\end{RefUnit}

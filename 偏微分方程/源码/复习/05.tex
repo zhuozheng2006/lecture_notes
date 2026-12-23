@@ -1,0 +1,79 @@
+\begin{RefUnit}{5.1}
+\Topic{5.1}{瞬时磨光与半轴冷却}
+\Fact{传播与衰减}{齐次热流 $S_tg$ 对有界连续初温在 $t>0$ 立即光滑。若 $g$ 非负、非零且紧支，核严格为正，任意远处立即升温。令 $d=\dist(x,\supp g)$，则
+\[
+ 0<S_tg(x)\le (4\pi a^2t)^{-n/2}e^{-d^2/(4a^2t)}\|g\|_1 .
+\]
+有持续热源时光滑性受源项限制。一维取 $f=|x|^3$，$u+|x|^5/(20a^2)$ 满足齐次方程，减回这一项会失去五阶可微性。}
+\Reason{在任一正时间紧区间，热核的各阶导数都被多项式乘固定高斯控制，可在卷积下求导。对非负初温，在其支集上以 $|x-y|\ge d$ 放大核即得上界。反例用 $(|x|^5)''=20|x|^3$。若要使热源紧支，可取时空光滑截断 $\chi$，令 $u=-\chi |x|^5/(20a^2)$、$f=u_t-a^2u_{xx}$，在 $\chi=1$ 的邻域内保留同样的奇性。}
+\Fact{半轴冷却}{初温为一、端温为零，奇延拓构造的有界解及其累计散热量为
+\[
+ u_0(t,x)=\frac{2}{\sqrt\pi}\int_0^{x/(2a\sqrt t)}e^{-q^2}\,dq,\qquad
+ Q_0(t)=\int_0^\infty(1-u_0)\,dx=2a\sqrt{t/\pi}.
+\]}
+\Reason{把初值奇延拓为符号函数，卷积时两半轴之差化为 $\int_{-x}^xK(t,y)\,dy$，缩放即得公式。写 $1-u_0=2\int_x^\infty K(t,y)\,dy$，用非负性换序得 $Q_0=2\int_0^\infty yK(t,y)\,dy$。而 $\int_0^\infty K_x\,dx=-K(t,0)$，故角点附近的增长会改变散热量。}
+\Pitfall{角点处初边值不相容。若只给 $x>0$ 的逐点初值和 $t>0$ 的端值，$u_0+cK_x$ 也满足这些数据，散热积分却多出 $cK(t,0)$。此附加项在初始角点附近无界。}
+\end{RefUnit}
+\begin{RefUnit}{5.2}
+\Topic{5.2}{区间热流的模态与边值化归}
+\Fact{固定零温}{在 $(0,\ell)$ 取 $X_m=\sin(m\pi x/\ell)$、$\lambda_m=(m\pi/\ell)^2$，$m\ge1$。初温 $\varphi$ 的投影为 $\varphi_m=\frac2\ell\int_0^\ell\varphi X_m$。各模态满足 $u_m'+a^2\lambda_m u_m=f_m$，由此得区间热核
+\[
+ G(t,x,y)=\frac2\ell\sum_{m\ge1}e^{-a^2\lambda_mt}X_m(x)X_m(y).
+\]
+初温用 $G(t)$，时刻 $s$ 的热源用 $G(t-s)$。连续且端点相容的初温经奇周期延拓后，由近似单位可证一致回到初值。}
+\Reason{分离变量得 $-X''=\lambda X$，两端为零。乘 $X$ 积分排除非正本征值，正弦解在右端为零给 $\sqrt\lambda\,\ell=m\pi$。原方程乘 $X_m$ 后分部积分两次，边界项消失，解所得常微分方程再求和即得热核。}
+\Fact{收敛与晚时行为}{对 $L^2$ 初温，由正弦系的完备性、Parseval 等式及 $|e^{-a^2\lambda_m t}-1|\le1$ 得 $L^2$ 初值收敛。齐次解在 $t\ge\delta>0$ 可任意阶逐项求导，因高斯衰减压倒任意 $m$ 的幂。若 $j$ 为首个非零系数的下标，乘 $e^{a^2\lambda_jt}$ 后其余模态一致衰减，极限为 $\varphi_jX_j$。}
+\Fact{边界处理}{端温为可微函数 $g_1,g_2$ 时，减去 $h=(1-x/\ell)g_1+(x/\ell)g_2$，新初温为 $\varphi-h(0)$，新热源为 $f-h_t$。绝热边界用余弦基，另有常数模态，齐次演化保留平均值。高维光滑有界域可用相应边界条件下 $-\Delta$ 的正交归一本征函数。}
+\Reason{因 $h_{xx}=0$，直接代入 $u-h$ 即得新源。只给连续端温时可用保留初端值的光滑函数一致逼近，比较原理控制差解。要将导数极限传入方程，还需引用齐次热方程的内点估计。若 $u_t,u_{xx}$ 连续到角点，还须 $g_j'(0)=a^2\varphi''(b_j)+f(0,b_j)$，其中 $b_1=0,b_2=\ell$。}
+\Fact{一般区域}{在光滑有界域取正交归一系 $e_j$，弱本征关系为 $\int\nabla e_j\cdot\nabla v=\lambda_j\int e_jv$，零边值用 $v\in H^1_0$，绝热用 $v\in H^1$。引用自伴算子的谱定理得到完备系后，热核写为 $\sum_j e^{-a^2\lambda_jt}e_j(x)e_j(y)$（取实基）。常数本征函数对应的零本征值解释了绝热时平均值不衰减。}
+\end{RefUnit}
+\begin{RefUnit}{5.3}
+\Topic{5.3}{抛物边界与极值原理}
+\Fact{弱最大值原理}{令 $L=\partial_t-a^2\Delta$，$Q_T=(0,T]\times\Omega$，$\Omega$ 有界。若 $Lu\le0$ 且经典解连续到闭柱体，则最大值可在
+\[
+ \partial_pQ_T=(\{0\}\times\overline\Omega)\cup((0,T]\times\partial\Omega)
+\]
+上取得。正时间的空间内点若取最大值，有 $\Delta u\le0$，且时间左导数非负，连顶面也如此。对 $u-\varepsilon t$ 用严格不等式，再令 $\varepsilon\downarrow0$。}
+\Fact{比较与稳定}{若 $Lu\le Lv$ 且抛物边界上 $u\le v$，则全域 $u\le v$。取 $Lu=f$，与 $\pm(B+tF)$ 比较得 $|u|\le B+tF$，其中 $B=\sup_{\partial_pQ_T}|u|$、$F=\sup_{Q_T}|f|$。对差使用即得唯一性和连续依赖。}
+\Fact{强最大值原理}{在连通域上，次解若于 $t_0>0$ 的空间内点取全局最大值，后向热球的正权平均迫使等号传至所有更早时刻，故 $0\le t\le t_0$ 恒取该值。结论不限制未来。}
+\Fact{热球平均}{取 $E=\{(s,y):s<t,\ K(t-s,x-y)>k\}$，$k=r^{-n}$，且闭热球包含于 $Q_T$。对 $Lu\le0$，
+\[
+ u(t,x)\le\frac{k}{4a^2}\iint_E u(s,y)\frac{|x-y|^2}{(t-s)^2}\,dy\,ds .
+\]
+齐次解取等号，特别地代入常数一知权重总量为一。}
+\Reason{令 $\tau=t-s,z=x-y,v=u(t-\tau,x-z)$，在 $q>k$ 取 $\Phi(q)=q-k-k\log(q/k)$，其余置零。因 $\Phi(k)=\Phi'(k)=0$，对 $I=\int\Phi(K)v\,dz$ 求导并分部积分无边界项。由 $v_\tau+a^2\Delta v\ge0$ 得 $I'\ge-a^2 k\int_{K>k}|\nabla\log K|^2v$。初端由热核集中性得 $I(0+)=u(t,x)$，末端截面消失。积分并代入 $\nabla\log K=-z/(2a^2\tau)$ 即得。}
+\Fact{等号的传播}{在最大点，正权平均迫使小热球内处处同值，轴线上靠连续性补齐。用有限长折线以有界速度向较早目标点移动，路径紧含于域内，可统一取小 $r$。一步 $\tau$ 的位移为 $O(\tau)$，小于截面半径 $\sqrt{2na^2\tau\log(r^2/(4\pi a^2\tau))}$，故有限步可达。初端与同一时刻由连续性补足。}
+\end{RefUnit}
+\begin{RefUnit}{5.4}
+\Topic{5.4}{全空间热解的增长限制}
+\Fact{高斯增长类}{全空间在每个有限时间带上满足统一界 $|u(t,x)|\le M e^{A|x|^2}$ 的经典解，可由初值和热源唯一确定。比较两个解时，在短时间 $0\le t\le T$ 用齐次热解
+\[
+ V(t,x)=(2T-t)^{-n/2}\exp\!\left(\frac{|x|^2}{4a^2(2T-t)}\right).
+\]
+令 $16a^2TA\le1$，则 $\varepsilon V$ 在充分远的侧壁压过增长项。先在大球内比较，再令 $\varepsilon\downarrow0$，逐段覆盖给定的时间带。}
+\Reason{记 $q=2T-t$。直接计算 $V_t/V=a^2\Delta V/V=n/(2q)+|x|^2/(4a^2q^2)$。在 $|x|=R$ 上，指数系数至少为 $1/(8a^2T)>A$。对差解 $w$，先固定 $\varepsilon>0$ 再选 $R$，使 $\pm w-\varepsilon V$ 在抛物边界非正。由弱最大值原理，对任意固定内点令 $\varepsilon\downarrow0$ 得 $w=0$。}
+\Fact{Tychonoff 反例}{一维取 $a=1$，令 $\phi(t)=e^{-1/t^2}$ 在 $t=0$ 补零，则
+\[
+ U(t,x)=\sum_{j\ge0}\frac{\phi^{(j)}(t)x^{2j}}{(2j)!}
+\]
+是零初温的非零热解。两次空间求导正好把下标移一位，而 $U(t,0)=\phi(t)$。该例每个固定正时刻在空间上都有界，失控发生在 $t\downarrow0$ 与 $|x|\to\infty$ 同时出现时。}
+\Reason{在小复圆 $|z-t|=\delta t$ 上有 $\Re(z^{-2})\ge c/t^2$。Cauchy 估计给 $|\phi^{(j)}|\le j!(\delta t)^{-j}e^{-c/t^2}$，结合 $(2j)!\ge(j!)^2$ 得 $|U|\le e^{-c/t^2+x^2/(\delta t)}$。故有界空间区间上一致回到零，正时间紧块上求导只多出多项式因子。}
+\Fact{固定时刻的抵消}{将 $\phi$ 按 $t^{-2}$ 展开，借助 $\int_0^\infty e^{-ts}s^{2m-1}\,ds=(2m-1)!\,t^{-2m}$，令 $H(s)=\sum_{m\ge1}(-1)^m s^{2m-1}/(m!(2m-1)!)$。各次求导引入 $(-s)^j$，求和成为余弦，故
+\[
+ U(t,x)=1+\int_0^\infty e^{-ts}H(s)\cos(x\sqrt s)\,ds .
+\]
+绝对值级数中的 $\cosh(|x|\sqrt s)$ 可由 $e^{x^2/(2t)}e^{ts/2}$ 支配，换序合法。于是 $\sup_x|U(t,x)|\le e^{1/t^2}$，令 $s=y^2$ 再用 Riemann--Lebesgue 引理得 $U(t,x)\to1$（$|x|\to\infty$）。该界不能在整个时间带统一。}
+\end{RefUnit}
+\begin{RefUnit}{5.5}
+\Topic{5.5}{热量耗散与反向热方程}
+\Fact{能量恒等式}{在零 Dirichlet 或绝热边界下，乘 $u$ 后空间分部积分得
+\[
+ \frac12\|u(t)\|_2^2+a^2\int_0^t\|\nabla u(s)\|_2^2\,ds
+ =\frac12\|\varphi\|_2^2+\int_0^t\!\!\int fu .
+\]
+全空间应先验证远处通量消失。用 $2fu\le f^2+u^2$ 和 Grönwall 不等式，可得 $\|u(t)\|_2^2\le e^t(\|\varphi\|_2^2+\int_0^t\|f\|_2^2)$。齐次零边值还可由 Poincaré 不等式推出指数衰减。}
+\Reason{令 $Y=\|u\|_2^2$，则 $Y'\le Y+\|f\|_2^2$，乘 $e^{-t}$ 积分即可。若 $f=0$ 且 $\|u\|_2\le C_P\|\nabla u\|_2$，则 $Y'\le-2a^2Y/C_P^2$。全空间可乘 $\chi_R^2u$，其中 $\chi_R$ 在 $B_R$ 等于一、在 $B_{2R}$ 外为零且 $|\nabla\chi_R|\le C/R$。当 $u,\nabla u$ 时空平方可积，误差受 $(C/R)\|u\|_{L^2_{t,x}}\|\nabla u\|_{L^2_{t,x}}$ 控制，趋于零。}
+\Fact{终温反演}{在 $(0,\pi)$、$a=1$、固定零温且无源时，终温正弦系数 $b_m=e^{-m^2T}c_m$。存在 $L^2$ 初温当且仅当 $\sum|b_m|^2e^{2m^2T}<\infty$，存在时唯一。即使 $b_m=e^{-m}$ 也不能满足。}
+\Reason{每一乘子严格为正，故初温系数只能为 $c_m=e^{m^2T}b_m$。正弦系完备，Parseval 等式将存在条件精确化为 $\sum|c_m|^2<\infty$。若只保留 $m\le N$，终温的 $L^2$ 误差反演至初时最多放大 $e^{N^2T}$ 倍。}
+\Pitfall{终温 $k^{-1}\sin(kx)$ 趋于零，任意固定 $t<T$ 的振幅却为 $k^{-1}e^{k^2(T-t)}$。截去高频可限制误差放大，同时会损失细节。}
+\end{RefUnit}

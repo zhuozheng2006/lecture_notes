@@ -1,0 +1,59 @@
+\begin{RefUnit}{16.1}
+\Topic{16.1}{黏性输运与扩散}
+\Fact{沿线变化}{取 $\nu>0$，黏性 Burgers 方程为
+\[
+ u_t+\partial_x(u^2/2)=\nu u_{xx},\qquad
+ \frac d{dt}u(t,X(t))=\nu u_{xx}(t,X(t))\quad(X'=u).
+\]
+沿特征的波高变化还依赖邻近点的曲率，不能仅由脚点值决定。去掉非线性通量得到扩散率为 $\nu$ 的热方程，去掉扩散项则回到无黏守恒律。}
+\Reason{链式法则给 $\frac d{dt}u(t,X)=u_t+X'u_x$。取 $X'=u$ 只消去输运项，无法消去曲率。另将方程写为 $u_t+\partial_x(u^2/2-\nu u_x)=0$，在 $[a,b]$ 上积分，质量变化率等于两端总通量之差。由此可区分非线性搬运与沿负梯度的扩散。}
+\Fact{叠加的限制}{即使 $u,v$ 各自满足方程，代入 $u+v$ 后仍多出 $\partial_x(uv)$。可先利用热方程的线性叠加得到正热解，再作对数导数变换。正性保证对数和分母有意义。}
+\Pitfall{黏性系数对应热核参数 $a^2=\nu$。变换公式含 $1/\nu$，考察消黏性极限时应先对每个 $\nu>0$ 求解，再让 $\nu\downarrow0$。}
+\end{RefUnit}
+\begin{RefUnit}{16.2}
+\Topic{16.2}{科尔与霍普夫变换}
+\Fact{双向变换}{若 $\phi_t=\nu\phi_{xx}$ 且 $\phi>0$ 光滑，令 $w=\log\phi$，则 $w_t-\nu w_{xx}=\nu w_x^2$，对 $x$ 求导即得 $u=-2\nu w_x$ 满足黏性方程。反向取 $U=\int_0^xu(t,y)\,dy$，有 $U_t+U_x^2/2-\nu U_{xx}=b(t)$。先减去 $\int_{t_0}^tb(s)\,ds$ 得 $V$，再令 $\phi=e^{-V/(2\nu)}$。}
+\Reason{$w_x=\phi_x/\phi$，$w_{xx}=\phi_{xx}/\phi-w_x^2$。令 $u=cw_x$，则 $u_t+uu_x-\nu u_{xx}=c(2\nu+c)w_xw_{xx}$，故非零系数取 $-2\nu$。反向对 $U_t+U_x^2/2-\nu U_{xx}$ 求 $x$ 导数为零，积分常数 $b(t)=u(t,0)^2/2-\nu u_x(t,0)$。减去其时间原函数后，有 $\phi_t-\nu\phi_{xx}=-\phi(V_t+V_x^2/2-\nu V_{xx})/(2\nu)=0$。}
+\Fact{有界连续初值}{设 $g=u(0,\cdot)$，取
+\[
+ \phi_0(x)=\exp\!\left(-\frac1{2\nu}\int_0^xg(y)\,dy\right),\qquad
+ K_\nu(t,x)=\frac{e^{-x^2/(4\nu t)}}{\sqrt{4\pi\nu t}} .
+\]
+高斯衰减压过 $\phi_0$ 至多指数的增长，利用 $\phi_0'=-g\phi_0/(2\nu)$ 得
+\[
+ \phi=K_\nu*\phi_0,\qquad
+ u=\frac{K_\nu*(g\phi_0)}{K_\nu*\phi_0},\qquad
+ \inf g\le u\le\sup g .
+\]
+比值为正权平均。分子与分母分别回到 $g\phi_0$ 和 $\phi_0$，给 $\phi$ 乘正常数不改变解。}
+\Reason{令 $M=\|g\|_\infty$，则 $\phi_0(y)\le e^{M|y|/(2\nu)}$。在正时间紧块上高斯与其任意阶导数乘此指数仍可积，且空间分部积分远端为零，因此 $\phi_x=K_\nu*\phi_0'$。以 $y=x+2\sqrt{\nu t}\,z$ 换元，固定有界 $x$ 和小时间时被积函数由 $Ce^{-z^2+C|z|}$ 控制，初值收敛由控制收敛定理得到。}
+\end{RefUnit}
+\begin{RefUnit}{16.3}
+\Topic{16.3}{行波、固定阶梯与消黏性极限}
+\Fact{光滑行波}{设 $u_L>u_R$，$s=(u_L+u_R)/2$、$d=(u_L-u_R)/2$。两支热解 $\phi_c=\exp(-cx/(2\nu)+c^2t/(4\nu))$ 取 $c=u_L,u_R$，相加后变换得
+\[
+ u^\nu=s-d\tanh\!\left(\frac{d(x-st)}{2\nu}\right).
+\]
+中心速度为 $s$，中心斜率为 $-d^2/(2\nu)$。这条行波的初值随 $\nu$ 改变。}
+\Reason{每支指数满足 $(\phi_c)_t=\nu(\phi_c)_{xx}$，其加权平均中两权之比为 $\phi_{u_L}/\phi_{u_R}=e^{-d(x-st)/\nu}$。代入 $s\pm d$ 便可整理成双曲正切。若给两支乘不同正常数，权比只多一个常数因子，因而波形平移，不改变速度。}
+\Fact{固定阶梯}{若初值始终在原点跳跃，须分别计算左右半轴的卷积。记 $\Phi$ 为标准正态分布函数，配方得
+\[
+ A=\phi_{u_L}\Phi\!\left(\frac{u_Lt-x}{\sqrt{2\nu t}}\right),\qquad
+ B=\phi_{u_R}\Phi\!\left(\frac{x-u_Rt}{\sqrt{2\nu t}}\right),\qquad
+ u^\nu=\frac{u_LA+u_RB}{A+B}.
+\]
+两种解在固定 $t>0$、$\nu\downarrow0$ 时均在 $x<st$ 趋于 $u_L$，在 $x>st$ 趋于 $u_R$，中心始终取 $s$。}
+\Reason{在各半轴展开指数并配方，
+\[
+ -\frac{(x-y)^2}{4\nu t}-\frac{cy}{2\nu}
+ =-\frac{(y-x+ct)^2}{4\nu t}-\frac{cx}{2\nu}+\frac{c^2t}{4\nu}.
+\]
+积分到零或从零开始即得两个正态概率。若 $x<st$，则 $u_Lt-x>0$，左侧概率趋一，而 $B/A$ 至多为 $2e^{d(x-st)/\nu}$，趋零。右侧对称。中心处两指数和两概率分别相等，故均值为 $s$。}
+\Fact{熵的方向}{对凸熵 $\eta$、$q'(v)=v\eta'(v)$，
+\[
+ \partial_t\eta(u^\nu)+\partial_x q(u^\nu)
+ =\nu\partial_{xx}\eta(u^\nu)-\nu\eta''(u^\nu)|u_x^\nu|^2 .
+\]
+末项非正。第一项的两个导数移到测试函数上后为 $O(\nu)$。一致有界且几乎处处收敛时即可传到极限，得到分布意义下的熵不等式。}
+\Reason{以 $\eta'(u^\nu)$ 乘方程，利用 $\eta'(u^\nu)u_{xx}^\nu=\partial_{xx}\eta(u^\nu)-\eta''(u^\nu)|u_x^\nu|^2$。对非负紧支光滑测试函数 $\varphi$，留下的扩散项模至多为 $\nu\|\eta(u^\nu)\|_\infty\|\varphi_{xx}\|_1$，其余项由控制收敛通过极限。得到熵解还须核对初值，这里的极限阶梯只移动了 $st$，故局部 $L^1$ 回到初态。}
+\end{RefUnit}

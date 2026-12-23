@@ -1,0 +1,52 @@
+\begin{RefUnit}{5.1}
+\Topic{5.1}{有界变差与可求长曲线}
+\Fact{长度}{对连续曲线 $\gamma:[a,b]\to\C$，令 $V(\gamma)=\sup_P\sum_j|\gamma(t_j)-\gamma(t_{j-1})|$，上确界取遍有限分割。加细只会增大折线长或使它不变。变差有限称可求长，长度按参数区间可加，重复行走的部分重复计入。}
+\Reason{在分割中插入中间时刻 $c$，三角不等式使折线长不减。于是总变差不超过左右变差之和。反向分别取两边任意分割再拼合，取上确界即得可加性。保向或反向的同胚重参数化只会对应地改变分点，不改变长度。}
+\Fact{积分公式}{分段 $C^1$ 时，$V(\gamma)=\int_a^b|\gamma'(t)|\,dt$。上界来自对每段的导数积分取模，下界把小段增量用切向量乘参数增量近似，误差由各段上导数的一致连续性控制。}
+\Reason{在一段 $C^1$ 参数区间取网格不超过 $\delta$ 的分割。令 $\omega$ 为 $\gamma'$ 的连续模，则 $|\Delta\gamma_j-\gamma'(\tau_j)\Delta t_j|\le \omega(\delta)\Delta t_j$。由反三角不等式，折线长与 $|\gamma'|$ 的 Riemann 和最多相差 $(b-a)\omega(\delta)$。取极限即得下界，再按各段相加。}
+\Pitfall{$\gamma(t)=t\sin(1/t)$ 在 $t=0$ 补零后连续，但在 $t_j=(\pi/2+j\pi)^{-1}$ 交替取值 $\pm t_j$，相邻距离之和发散。}
+\end{RefUnit}
+\begin{RefUnit}{5.2}
+\Topic{5.2}{黎曼与斯蒂尔切斯积分}
+\Fact{存在条件}{$f:[a,b]\to\C$ 连续，$\gamma$ 有界变差。任取分割 $P$ 和各小段内的标记点 $\tau_j$，网格趋零时 $\sum_j f(\tau_j)\Delta\gamma_j$ 趋于与取点无关的 $\int_a^b f\,d\gamma$。此处积分器本身可有跳跃。}
+\Fact{误差界}{记 $\omega_f(\delta)=\sup_{|s-t|\le\delta}|f(s)-f(t)|$。细分每段并重新取样引起的误差至多为 $\omega_f(\|P\|)V(\gamma)$。两组分割取公共加细即可相互比较。}
+\Reason{未加细的每项都可将 $\Delta\gamma_j$ 拆为子段增量之和。两和相减后，子段增量乘的是同一原始区间上两个函数值的差。逐项取模求和即得上界。因此网格均小于 $\delta$ 的任意两和相差至多 $2\omega_f(\delta)V(\gamma)$，由一致连续性及 $\C$ 完备性，极限存在且唯一。}
+\Fact{运算法则}{积分对两项分别线性，对区间可加，模不超过 $\|f\|_\infty V(\gamma)$。若 $\gamma$ 连续且分段 $C^1$，可换成普通积分 $\int_a^b f(t)\gamma'(t)\,dt$。}
+\Fact{换成普通积分}{在每个光滑段代入 $\Delta\gamma_j=\int_{t_{j-1}}^{t_j}\gamma'(t)\,dt$，把常值 $f(\tau_j)$ 换成 $f(t)$ 的总误差被 $\omega_f(\|P\|)\int_a^b|\gamma'|$ 控制，故趋于零。线性与模的上界可直接从积分和取极限，插入分点又给出区间可加性。}
+\end{RefUnit}
+\begin{RefUnit}{5.3}
+\Topic{5.3}{围道积分、长度估计与原函数}
+\Fact{计算}{若 $\gamma$ 可求长，$f$ 在轨迹上连续，则 $\int_\gamma f\,dz=\int_a^b(f\circ\gamma)\,d\gamma$。保向重参数化不变，反向变号。正向单位圆上 $z^m$ 的积分在整数 $m=-1$ 时为 $2\pi i$，其余为零。}
+\Reason{重参数化使分割和标记点一一对应，紧区间上的一致连续性使变换后的网格仍趋零。反向时各增量变号。正向单位圆取 $z=e^{it}$，则 $z^m\,dz=i e^{i(m+1)t}\,dt$，一个周期上只有 $m=-1$ 的常数项积分不消失。}
+\Fact{长度估计}{以弧长为积分器，得到下式。固定可求长曲线时，可把轨迹上的一致极限移入积分。}
+\[\left|\int_\gamma f\,dz\right|\le\int_\gamma|f|\,|dz|\le V(\gamma)\max_{\gamma}|f|.\]
+\Reason{弧长函数 $s(t)=V(\gamma|_{[a,t]})$ 满足 $|\Delta\gamma_j|\le\Delta s_j$，对积分和取模得第一式。第二式用于 $f_n-f$，积分差至多为 $V(\gamma)\sup_\gamma |f_n-f|$，故可交换一致极限与积分。}
+\Fact{原函数}{区域上连续的 $f$ 有全纯原函数 $F$，等价于沿每条闭折线的积分都为零。此时任意可求长路上的积分等于 $F$ 的终值减初值。反向从基点沿折线积分定义 $F$，在末端补一条短直线求导。}
+\Fact{任意可求长路}{若 $F'=f$，把曲线细分到各小段都在域内小圆盘中。每段端点间沿直线积分 $f$，恰为 $\Delta F_j$。用左端点的值代替弦上的 $f$，总误差至多为弦上最大振荡乘 $V(\gamma)$。曲线紧邻域上 $f$ 一致连续，网格趋零时该误差趋零，$\sum\Delta F_j$ 又正好望远镜相消。}
+\Fact{反向构造}{两条同端点折线拼成闭折线，故所得 $F$ 与路径无关。末端加从 $z$ 到 $z+h$ 的线段，则}
+\[\frac{F(z+h)-F(z)}h-f(z)=\int_0^1\bigl(f(z+th)-f(z)\bigr)\,dt\longrightarrow0.\]
+\end{RefUnit}
+\begin{RefUnit}{5.4}
+\Topic{5.4}{有界区域的柯西积分定理}
+\Fact{边界正向}{有界区域 $\Omega$ 的边界由有限条两两不交的分段光滑 Jordan 曲线组成。沿边界走，区域应在左侧，故外圈逆时针、内圈顺时针。若 $f$ 在域内全纯且在闭包连续，则 $\int_{\partial\Omega}f\,dz=0$。有孔时各圈的积分未必分别为零。}
+\Fact{格林公式}{若 $f$ 在闭包邻域为 $C^1$，直接有 $\int_{\partial\Omega}f\,dz=2i\iint_\Omega\dbar f\,dx\,dy$。只有边界连续性时，不能直接对边界求导。}
+\Reason{在 $f\,dz=f\,dx+if\,dy$ 中分别对实虚部用 Green 公式，得到 $if_x-f_y=2i\dbar f$。取 $f=\bar z$ 时积分等于 $2i\,\operatorname{Area}(\Omega)$，可校验符号。}
+\Fact{古尔萨引理}{对域内闭三角形逐次四等分，保留边界积分模最大的一块。减去公共点处的一阶近似，第 $n$ 步积分模为 $o(4^{-n})$，乘回 $4^n$ 仍趋零。故三角形积分为零，剖分多边形时内边相消。}
+\Fact{三角形的误差}{除去嵌套三角形交点 $a$ 处的 $f(a)+f'(a)(z-a)$，其闭路积分为零。第 $n$ 块直径与周长各为原来的 $2^{-n}$ 倍，余项是 $o(2^{-n})$，故由长度估计得上述界。四个子三角形积分之和是母三角形积分，每次最多损失因子四。}
+\Fact{仅连续到边界}{先把 $f$ 连续延拓到平面。具体地，对 $K=\overline\Omega$ 上连续的 $g$，选有限个小球 $B(p_j,r)$ 覆盖 $K$，中心在 $K$，使半径内函数值相差至多 $\|g\|_\infty/2$。令 $\phi_j=(r-|z-p_j|)_+$，定义下式}
+\[A_g(z)=\frac{\sum_j \phi_j(z)g(p_j)}{d(z,K)+\sum_j\phi_j(z)}.\]
+\Fact{延拓与平均}{分母处处正，$A_g$ 连续且模不超过 $\|g\|_\infty$，在 $K$ 上逼近误差至多减半。从 $g=f$ 起，依次对余差重复，上述函数之和一致收敛到连续延拓 $F$。令 $F_h$ 为 $F$ 在以 $z$ 为中心、边长 $2h$ 的正方形 $Q_h(z)$ 上的面积平均。对上下限求导可得 $F_h\in C^1$ 且}
+\[2i\dbar F_h(z)=\frac1{4h^2}\int_{\partial Q_h(z)}F(w)\,dw.\]
+\Fact{边界窄带}{正方形含在域内时对角剖分，由三角形引理右端为零。其余内点距边界至多 $\sqrt2h$。边界有限长，按弧长切成 $O(1/h)$ 段，用半径 $3h$ 的圆盘覆盖窄带，面积为 $O(h)$。减去常数 $F(z)$ 后右端为 $O(\omega_F(\sqrt2h)/h)$，其中连续模取在 $K$ 的固定紧邻域。于是 Green 公式的面积积分趋零，而 $F_h\to f$ 在边界上一致，原边界积分也为零。}
+\end{RefUnit}
+\begin{RefUnit}{5.5}
+\Topic{5.5}{柯西积分公式与边界数据}
+\Fact{取值}{对上节的正向边界及同样的 $f$，在内点 $z$ 挖去一个小圆盘，外部原边界积分等于小圆逆时针积分。令半径趋零，得到}
+\[f(z)=\frac1{2\pi i}\int_{\partial\Omega}\frac{f(w)}{w-z}\,dw.\]
+\Reason{在挖孔区域对 $f(w)/(w-z)$ 使用积分定理。小圆作为内边界原取顺时针，移到等式另一端后改为逆时针。在 $w=z+\varepsilon e^{it}$ 上，积分分成 $2\pi i f(z)$ 与误差，后者模不超过 $2\pi\max_{|w-z|=\varepsilon}|f(w)-f(z)|$。连续性使它趋零。}
+\Fact{平均值}{若 $f$ 在圆盘内全纯、在闭盘连续，取 $z$ 为圆心，得 $f(z)=\frac1{2\pi}\int_0^{2\pi}f(z+re^{it})\,dt$，其中 $r$ 为半径。取 $f(w)=e^w,z=0,r=1$ 后，实部积分为 $2\pi$，虚部积分为零。}
+\Fact{实积分}{参数化时 $dw/(w-z)=i\,dt$，将 $e^{e^{it}}=e^{\cos t}e^{i\sin t}$ 的实虚部分开，得}
+\[\int_0^{2\pi}e^{\cos t}\cos(\sin t)\,dt=2\pi,\qquad \int_0^{2\pi}e^{\cos t}\sin(\sin t)\,dt=0.\]
+\Fact{边界限制}{公式的积分和在域内任意紧集上一致逼近 $f$，因为该紧集与边界有正距离。连续边值未必能全纯延拓到盘内。单位圆上的 $\bar w=1/w$ 沿圆周积分非零，违反积分定理。}
+\Fact{有理逼近}{在各边界段 $w_{j-1}$ 到 $w_j$ 上取标记点 $\zeta_j$，积分和为 $\sum_j c_j/(\zeta_j-z)$，其中 $c_j=f(\zeta_j)(w_j-w_{j-1})/(2\pi i)$。核在 $\partial\Omega\times K$ 上一致连续，故 \See{5.2} 的误差界对所有 $z\in K\subset\Omega$（$K$ 紧）同时成立。两全纯延拓边值相同时，公式作用于差函数还给出唯一性。}
+\end{RefUnit}

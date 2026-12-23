@@ -1,0 +1,73 @@
+\begin{RefUnit}{6.1}
+\Topic{6.1}{振动弦与波动方程的杜阿梅尔公式}
+\Fact{波速}{均匀弦的张力为 $T$，线密度为 $\rho$。小斜率时，短弦段两端竖直合力约为 $T[u_x(t,x+\delta)-u_x(t,x)]$，除以质量 $\rho\delta$ 得 $u_{tt}=a^2u_{xx}$，其中 $a=\sqrt{T/\rho}$。高维方程为 $u_{tt}-a^2\Delta u=f$。}
+\Fact{初速度算子}{记 $S(t)q$ 为初位移零、初速度 $q$ 的自由波。对足够光滑的初位移 $g$、初速度 $h$ 和外力 $f$，
+\[
+ u(t)=\partial_t S(t)g+S(t)h+\int_0^t S(t-s)f(s)\,ds .
+\]
+因 $S(0)=0$，第一次求导无上限项，第二次由 $S'(0)=I$ 恢复外力。全空间中 $S(t)$ 的乘子为 $\sin(a|\xi|t)/(a|\xi|)$，零频取极限 $t$。其时间导数的乘子为 $\cos(a|\xi|t)$。}
+\Reason{空间变换后每个频率满足 $\widehat u_{tt}+(a|\xi|)^2\widehat u=\widehat f$。零初位移、单位初速度的解是上述正弦乘子，其导数恰有单位初位移、零初速度。将外力项求导两次，除上限项外都满足齐次方程，两次初值均为零。}
+\Pitfall{固定 $t>0$，初速度乘子不绝对可积。写空间核时需另行推导或采用分布反演。}
+\end{RefUnit}
+\begin{RefUnit}{6.2}
+\Topic{6.2}{一维行波与端点反射}
+\Fact{达朗贝尔公式}{分解算子为 $(\partial_t-a\partial_x)(\partial_t+a\partial_x)$，$g(x-at)$ 向右传播，$g(x+at)$ 向左传播。对光滑数据，
+\[
+ \begin{aligned}
+ u(t,x)&=\frac{g(x-at)+g(x+at)}2+\frac1{2a}\int_{x-at}^{x+at}h(y)\,dy\\
+ &\quad+\frac1{2a}\int_0^t\int_{x-a(t-s)}^{x+a(t-s)} f(s,y)\,dy\,ds .
+ \end{aligned}
+\]
+初位移只取两端点，速度在底边积分，外力在后向三角形内积分。}
+\Reason{无源且 $g=0$ 时令 $w=(\partial_t+a\partial_x)u$，则 $w_t-aw_x=0$，$w(0,x)=h(x)$。沿另一族特征积分得 $\int_0^t h(x-at+2as)\,ds$，换元即得 $S(t)h$。对 $S(t)g$ 求导读出两端初位移，源项逐时使用 $S(t-s)$。}
+\Fact{半轴反射}{无外力时固定零端用奇延拓，自由端 $\partial_xu(t,0)=0$ 用偶延拓。若 $0\le x<at$，固定端初位移的贡献为 $[g(x+at)-g(at-x)]/2$，速度积分的上下限变成 $at-x$ 与 $at+x$。}
+\Fact{角点条件}{若 $u(t,0)=\varphi(t)$ 且解在角点也为 $C^2$，则 $g(0)=\varphi(0)$、$h(0)=\varphi'(0)$、$a^2g''(0)+f(0,0)=\varphi''(0)$。}
+\Fact{非零端值与外力}{固定端将源项也作奇延拓，达朗贝尔公式中负半轴部分与正半轴抵消，故内积分的下限改为 $|x-a(t-s)|$。若端值为 $\varphi$，还要在 $t>x/a$ 时加上 $\varphi(t-x/a)$，这是沿右行特征传来的边界波。要使两段在特征上拼成 $C^2$ 解，函数值和前两阶导数均须相接，恰对应角点三式。}
+\end{RefUnit}
+\begin{RefUnit}{6.3}
+\Topic{6.3}{球面平均方程与径向降维}
+\Fact{平均任意自由波}{固定观察点 $x$，记 $\langle q\rangle_{x,r}=\fint_{\partial B_1}q(x+r\omega)\,dS_\omega$。对光滑自由波取 $M(t,r)=\langle u(t,\cdot)\rangle_{x,r}$，则
+\[
+ M_{tt}=a^2\left(M_{rr}+\frac{n-1}{r}M_r\right),\qquad
+ M(t,0)=u(t,x),\quad M_r(t,0)=0 .
+\]
+理由是 $\sigma_{n-1}r^{n-1}M_r=\int_{B_r(x)}\Delta u$，再求一次半径导数便回到球面积分。原解无需径向对称。}
+\Fact{消去低阶项}{平均后的初值分别为 $\langle g\rangle_{x,r}$ 与 $\langle h\rangle_{x,r}$。三维取 $N=rM$，有 $N_{tt}=a^2N_{rr}$ 且 $N(t,0)=0$。将 $N$ 奇延拓到全轴，求一维行波后取 $N_r(t,0)$ 恢复原解。高维取 $r^{n-2}M$ 可先消去零阶项。}
+\Reason{平均对 $r$ 为偶函数，因为 $\omega\mapsto-\omega$ 保持测度，故 $M_r(t,0)=0$。记 $W=r^{n-2}M$，将 $M=r^{2-n}W$ 代回，上式中 $W/r^2$ 的系数相消，得 $W_{tt}=a^2(W_{rr}+(3-n)W_r/r)$。三维时 $W_r(t,0)=M(t,0)$。}
+\end{RefUnit}
+\begin{RefUnit}{6.4}
+\Topic{6.4}{三维球面公式与二维圆盘公式}
+\Fact{Kirchhoff 公式}{三维取 $S_3(t)h=t\langle h\rangle_{x,at}$。求 $\partial_t S_3(t)g$ 时球面半径也随时间变化，故无外力解为
+\[
+ u(t,x)=\big\langle g(y)+(y-x)\cdot\nabla g(y)+t h(y)\big\rangle_{x,at}.
+\]
+对 $g\in C^3$、$h\in C^2$ 可逐项求导。持续外力另加 $\int_0^t S_3(t-s)f(s)\,ds$。}
+\Reason{对 $N$ 的奇初速度 $r\langle h\rangle_{x,r}$ 套一维公式，在 $r=0$ 对积分上下限求导得 $N_r(t,0)=t\langle h\rangle_{x,at}$。反向验证时，球平均 $A(r)$ 满足 $\Delta_x A=A''+2A'/r$，故 $tA(at)$ 满足自由波方程，且在零时取值零、导数 $h$。}
+\Fact{Hadamard 降维}{二维数据沿第三坐标常值延拓。半径 $R=at$ 的上下半球投影到圆盘，每片面积元为 $R\,dy/\sqrt{R^2-|y-x|^2}$，得
+\[
+ S_2(t)h(x)=\frac1{2\pi a}\int_{B_{at}(x)}
+ \frac{h(y)}{\sqrt{a^2t^2-|y-x|^2}}\,dy .
+\]
+边缘奇性可积，径向积分 $\int_0^R r(R^2-r^2)^{-1/2}\,dr=R$。求初位移项时先令 $y=x+at z$ 固定积分域，再对 $t$ 求导。}
+\Fact{投影系数}{上半球是图形 $y_3=\sqrt{R^2-|y-x|^2}$，故面积因子 $\sqrt{1+|\nabla y_3|^2}=R/y_3$。乘两片，再乘三维平均中的 $t/(4\pi R^2)$，恰得 $1/(2\pi a)$。所得解与第三坐标无关，三维拉普拉斯即为二维拉普拉斯。}
+\end{RefUnit}
+\Needspace{30\baselineskip}
+\begin{RefUnit}{6.5}
+\Topic{6.5}{任意维数的初速度算子}
+\Fact{奇维递推}{令 $D=r^{-1}\partial_r$、$L_b=\partial_r^2+(b/r)\partial_r$。因 $DL_b=L_{b+2}D$，从 $r^{n-2}M$ 对应的 $L_{3-n}$ 出发，$n=2k+1\ge3$ 时作用 $k-1$ 次即得到一维自由波。取原点一次项得
+\[
+ S_n(t)h=\frac1{(n-2)!!}
+ \left(\frac1t\partial_t\right)^{k-1}
+ \left[t^{n-2}\langle h\rangle_{x,at}\right].
+\]}
+\Reason{逐项求导可见 $DL_bv$ 与 $L_{b+2}Dv$ 都等于 $v'''/r+bv''/r^2-bv'/r^3$。$M(t,r)=u(t,x)+O(r^2)$，故 $D^{k-1}(r^{2k-1}M)$ 的一次项为 $(2k-1)!!\,r u(t,x)$。对这一奇函数用一维公式，零点的径向导数等于变换后初速度在 $at$ 的值除以 $a$。以 $D_r=a^{-2}t^{-1}\partial_t$ 换元便得到双阶乘系数。}
+\Fact{偶维投影}{当 $n=2k\ge2$，将高一维公式沿末坐标投影，$\sigma_n=|\partial B_1^{\,n+1}|$，得到
+\[
+ S_n(t)h=\frac1{(n-1)!!}
+ \left(\frac1t\partial_t\right)^{k-1}
+ \left[t^{n-1}\frac{2}{\sigma_n}
+ \int_{|z|<1}\frac{h(x+at z)}{\sqrt{1-|z|^2}}\,dz\right].
+\]
+奇维只取球面数据及导数，偶维依赖整个实心球。两式取 $h=1$ 都应给出 $t$。初位移再多一次时间导数，取 $g\in C^{k+2}$、$h,f\in C^{k+1}$ 足以求经典解。}
+\Reason{把单位球面上、下两片分别投影到单位球，每片雅可比为 $(1-|z|^2)^{-1/2}$。将高一维奇维公式中的球面均值换成两片积分，所有时间微分留在外侧。若 $h=1$，带权均值为一，逐次求导产生的奇数乘积恰好约去双阶乘。}
+\end{RefUnit}

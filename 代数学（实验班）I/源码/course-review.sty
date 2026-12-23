@@ -1,0 +1,25 @@
+% 分卷、章回、节、页眉和字体均由原 course-notes-style 模板排印。
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{course-review}[2026/12/23]
+\providecommand{\N}{\mathbb{N}}\providecommand{\Z}{\mathbb{Z}}
+\providecommand{\Q}{\mathbb{Q}}\providecommand{\R}{\mathbb{R}}\providecommand{\C}{\mathbb{C}}
+% 顺着页码打开同目录中的详版。PDF 对目标页使用从零开始的页索引。
+\newcommand{\DetailPage}[1]{%
+  \begingroup
+  \edef\RefPageNumber{\csname RefDetail#1\endcsname}%
+  \special{pdf:bann << /Subtype /Link /Border [0 0 0] /A << /S /GoToR
+    /F << /Type /Filespec /F <\RefFileBytes> /UF <\RefFileName> >>
+    /D [\number\numexpr\RefPageNumber-1\relax\space /Fit] >> >>}%
+  详版第\,\RefPageNumber\,页\special{pdf:eann}%
+  \endgroup}
+\newenvironment{RefUnit}[1]{\par}{\par}
+\newcommand{\Topic}[2]{\csname RefTitle#1\endcsname}
+\newcommand{\ReviewHeading}[2]{%
+  \section[#2]{#2\hfill\mbox{\normalfont\small \DetailPage{#1}}}%
+  \label{rs:#1}}
+\newcommand{\See}[1]{\hyperref[rs:#1]{\mbox{§#1}}}
+\newcommand{\Quick}[1]{\subsection*{#1}}
+\newcommand{\Fact}[2]{\par\noindent\textbf{#1}\enspace\ignorespaces#2\par}
+\newcommand{\Pitfall}[1]{\Fact{注}{#1}}
+\newcommand{\Reason}[1]{\par\noindent{\bfseries 证明}\enspace\ignorespaces#1\par}
+\endinput

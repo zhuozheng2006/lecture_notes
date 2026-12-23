@@ -1,0 +1,68 @@
+\begin{RefUnit}{3.1}
+\Topic{3.1}{径向方程与负拉普拉斯算子的基本解}
+\Fact{单位点源}{取 $n\ge2$，$\sigma_{n-1}=|\partial B_1|$。离开原点，径向调和方程化为 $(r^{n-1}U')'=0$。再使每个球面上 $-\nabla\Gamma$ 的外向通量为一，舍去加法常数，得
+\[
+ \Gamma(z)=
+ \begin{cases}
+ -\dfrac1{2\pi}\log |z|,&n=2,\\[2pt]
+ \dfrac{|z|^{2-n}}{(n-2)\sigma_{n-1}},&n\ge3,
+ \end{cases}
+ \qquad \nabla\Gamma(z)=-\frac{z}{\sigma_{n-1}|z|^n}.
+\]}
+\Reason{利用 $\nabla U=U'(r)z/r$，求散度即为 $U''+(n-1)U'/r$。通量条件 $-\sigma_{n-1}r^{n-1}U'=1$ 决定常数。积分 $r^{1-n}$ 时，只有 $n=2$ 给对数。局部可积性来自体积元中的 $r^{n-1}$，它使径向积分的被积函数在零点附近至多为 $O(r(1+|\log r|))$。}
+\Fact{分布恒等式}{核在原点附近可积。对紧支光滑 $\varphi$，挖去 $B_\varepsilon$ 后分部积分，内壁外法向指向球心，故 $\partial_\nu\Gamma=1/(\sigma_{n-1}\varepsilon^{n-1})$。带 $\partial_\nu\varphi$ 的项趋零，另一项趋于 $\varphi(0)$，即 $\int\Gamma(-\Delta\varphi)=\varphi(0)$。}
+\Pitfall{本书约定 $-\Delta\Gamma=\delta_0$。若求解的是 $\Delta u=f$，卷积前要反号。}
+\end{RefUnit}
+\begin{RefUnit}{3.2}
+\Topic{3.2}{牛顿势与无穷远条件}
+\Fact{源项叠加}{对 $f\in C_c^2(\R^n)$，
+\[
+ u(x)=(\Gamma*f)(x)=\int_{\R^n}\Gamma(z)f(x-z)\,dz
+ \quad\Longrightarrow\quad u\in C^2,\quad -\Delta u=f .
+\]
+将导数放在平移后的 $f$ 上。在 $x$ 的紧邻域内，积分只涉及固定紧集上的可积核。再对 $f(x-\cdot)$ 使用点源恒等式。直接对核求两次导数可能产生不可积奇性。}
+\Fact{远场判别}{$n\ge3$ 时牛顿势为 $O(|x|^{2-n})$，趋零条件唯一确定解。二维令 $M=\int f$，由 $\log|x-y|=\log|x|+O(|x|^{-1})$ 得
+\[
+ u(x)=-\frac{M}{2\pi}\log|x|+O(|x|^{-1}) .
+\]
+故二维有界解存在当且仅当 $M=0$。若 $M\ne0$ 仍有有界解，两解之差是至多对数增长的整调和函数，由内点估计只能是常数，无法抵消主项。}
+\Fact{两解比较与局部化}{两个全空间有界解之差调和，由 Liouville 定理为常数。若都趋于零，常数也为零。只在开集内讨论时，取光滑截断 $\chi$ 在较小内球上等于一、支集位于较大内球。对局部 $C^2$ 源项，把 $\chi f$ 延零后作势，在小球上 $u-\Gamma*(\chi f)$ 调和，切掉的远处源项只影响调和部分。}
+\end{RefUnit}
+\begin{RefUnit}{3.3}
+\Topic{3.3}{格林函数与边值表示}
+\Fact{消去未知边界量}{在光滑有界域中固定 $x$，令 $h_x$ 调和且在边界上等于 $\Gamma(y-x)$，取 $G(x,y)=\Gamma(y-x)-h_x(y)$。于是 $-\Delta_yG=\delta_x$，$G|_{\partial\Omega}=0$。对足够光滑的解 $-\Delta u=f$、$u|_{\partial\Omega}=g$，有
+\[
+ u(x)=\int_\Omega G(x,y)f(y)\,dy
+      -\int_{\partial\Omega}g(y)\,\partial_{\nu_y}G(x,y)\,dS_y .
+\]
+第二格林恒等式中的 $G\partial_\nu u$ 因零边值消失，外法向导数作用于积分变量 $y$。}
+\Reason{设 $u\in C^2(\Omega)\cap C^1(\overline\Omega)$ 且 $f$ 连续到边界，假定调和修正已构造且在边界足够光滑。在挖孔域上对 $u\nabla G-G\nabla u$ 求散度得 $Gf$。内壁上 $u\partial_\nu G$ 的积分趋向 $u(x)$，$G\partial_\nu u$ 的积分为 $O(\varepsilon(1+|\log\varepsilon|))$，移项即得表示式。}
+\Fact{核的性质}{同时挖去两极点的小球，对 $G(x,\cdot)$ 和 $G(z,\cdot)$ 应用第二格林恒等式，外边界无贡献，两内球面分别读出对方在极点的值，得到 $G(x,z)=G(z,x)$。在表示式中取 $u=1$ 可检验边界核 $-\partial_{\nu_y}G$ 的总质量为一。}
+\end{RefUnit}
+\begin{RefUnit}{3.4}
+\Topic{3.4}{镜像、球面反演与泊松核}
+\Fact{像点的选择}{上半空间取 $\bar x=(x',-x_n)$，从 $\Gamma(y-x)$ 减去 $\Gamma(y-\bar x)$。单位球中 $x\ne0$ 时取 $x^*=x/|x|^2$，减去 $\Gamma(|x|(y-x^*))$，因 $|y|=1$ 时 $|x||y-x^*|=|y-x|$。球心处取极限。}
+\Fact{边界积分}{对有界连续边值 $g$，调和延拓为 $\int_{\partial\Omega}K(x,y)g(y)\,dS_y$。半空间和原点为心、半径 $R$ 的球分别用
+\[
+ K_H=\frac{2x_n}{\sigma_{n-1}|x-y|^n},\qquad
+ K_R=\frac{R^2-|x|^2}{\sigma_{n-1}R|x-y|^n}.
+\]
+两核均正且质量为一。减去目标边界值后，近处用连续性，远处用核的质量趋零。球内若有源，另加体积分，核为 $R^{2-n}G_{B_1}(x/R,y/R)$。}
+\Reason{在边界对两个点源沿法向求导再取负。球面上 $\nu=y/R$，代入像点距离关系后，两个分子中含 $x\cdot y$ 的项抵消，余下 $R^2-|x|^2$。球内质量由常数解检验。半空间投影 $y\mapsto(y-x)/|y-x|$ 将边界映到单位下半球，面积因子为 $x_n/|x-y|^n$，故积分为一。两核在内部关于 $x$ 调和，可在任一紧内域对积分求导。}
+\Fact{跳跃边值}{上半平面上边界函数为区间 $(a,b)$ 的示性函数时，积分给出 $u(x,y)=(\arctan((b-x)/y)-\arctan((a-x)/y))/\pi$。令 $x=a+cy$，$y\downarrow0$ 得 $1/2+\arctan(c)/\pi$，说明边界连续性用在何处。}
+\Pitfall{半空间的有界解唯一，可将两解之差奇反射成整调和函数，再用 Liouville 定理。放宽到线性增长时，任意加上 $cx_n$ 都不改变边值。}
+\Reason{为验证奇反射跨边界调和，取球心在边界上的球，用球内核延拓球面上的连续奇数据。由对称性及唯一性，所得解在赤道上为零，在上半球由极值原理等于原差函数，在下半球等于其奇反射。故能用整空间 Liouville 定理，奇常数只能为零。}
+\end{RefUnit}
+\Needspace{30\baselineskip}
+\begin{RefUnit}{3.5}
+\Topic{3.5}{椭圆估计与二阶方程分类}
+\Fact{屏障比较}{设有界域直径为 $d$，$-\Delta u=f$，$u$ 连续到边界且边值为 $g$。取 $x_0\in\Omega$，$w=(d^2-|x-x_0|^2)/(2n)$，则 $w\ge0$、$-\Delta w=1$。对 $\|g\|_\infty+\|f\|_\infty w\pm u$ 用最小值原理得到
+\[
+ \|u\|_\infty\le\|g\|_\infty+\frac{d^2}{2n}\|f\|_\infty .
+\]}
+\Reason{两个比较函数 $v$ 都有 $-\Delta v\ge0$ 且边界非负。若内部出现负值，给 $v$ 加足够小的 $\varepsilon w$ 后仍有负的内点最小值。此处 $\Delta(v+\varepsilon w)\ge0$，与 $\Delta(v+\varepsilon w)\le-\varepsilon$ 矛盾。}
+\Fact{能量与相容}{零边值时，沿宽度 $D$ 的条带逐线积分有 $\|u\|_2\le D\|\nabla u\|_2$。再用 $\int|\nabla u|^2=\int fu$ 得 $\|\nabla u\|_2\le D\|f\|_2$。改给 $\partial_\nu u=g$ 须满足 $\int_\Omega f+\int_{\partial\Omega}g=0$，连通域内两解只差常数。}
+\Reason{在条带方向的每个连通线段上由零端点积分，$|u|^2\le D\int_{\text{线段}}|\partial_1u|^2$，沿线再积、再对横截面积分即得第一式。以 $u$ 乘方程并分部积分，右端用 Cauchy 不等式，约去 $\|\nabla u\|_2$。Neumann 情形直接积分方程得相容条件。两解之差 $v$ 的能量恒等式给出 $\int|\nabla v|^2=0$。}
+\Fact{主部惯性}{主部矩阵正定或负定为椭圆型。波算子的时间方向与空间方向异号。热算子的空间部分定号，时间方向二阶系数为零，还需一阶时间导数描述演化。热通量 $-k\nabla u$ 与能量守恒给出扩散率 $k/(\rho_m c)$，其中 $\rho_m c$ 为单位体积热容。}
+\Fact{二元判别}{二阶主部 $Au_{xx}+2Bu_{xy}+Cu_{yy}$ 的矩阵行列式为 $AC-B^2$。正时两特征值同号，负时异号，分别为椭圆型与双曲型。零且矩阵非零时秩一，属抛物型主部。换坐标对主部作可逆合同变换，因此正负惯性指数不变。}
+\end{RefUnit}

@@ -1,0 +1,64 @@
+\begin{RefUnit}{2.1}
+\Topic{2.1}{调和方程的变分与概率来源}
+\Fact{极小曲面}{图形的面积为 $\int_\Omega\sqrt{1+|\nabla u|^2}\,dx$。固定边界，沿紧支光滑函数作一阶变分得到
+\[
+ \divg\!\left(\frac{\nabla u}{\sqrt{1+|\nabla u|^2}}\right)=0 .
+\]
+小斜率下去掉常数，保留二次项即 Dirichlet 能量 $\tfrac12\int|\nabla u|^2$。其驻点满足 $\int\nabla u\cdot\nabla\varphi=0$，对 $C^2$ 函数等价于调和方程 $\Delta u=0$。}
+\Reason{将 $u+t\varphi$ 代入面积，在零点求导，得到 $\int\nabla u\cdot\nabla\varphi/\sqrt{1+|\nabla u|^2}$，分部积分即得极小曲面方程。对 Dirichlet 能量 $E$，若 $u$ 调和且 $v$ 与它同边值，展开平方，交叉项 $\int\nabla u\cdot\nabla(v-u)=0$，故 $E(v)-E(u)=E(v-u)\ge0$。}
+\Fact{随机游走}{等概率沿坐标轴正负方向走一步，指定出口的命中概率等于相邻 $2n$ 点的平均。对光滑候选解，步长 $h$ 下邻点平均减中心值为 $h^2\Delta u/(2n)+o(h^2)$。这个极限解释了方程来源，离散解的收敛还需另证。}
+\Reason{按第一次落脚点分解命中事件，得到相邻点平均。每一对相反方向的 Taylor 展开中一次项相消，二次项合为 $h^2\partial_{ii}u$，求和后除以 $2n$。}
+\Fact{边界类型}{Dirichlet 给 $u$，Neumann 给外法向导数 $\partial_\nu u$，Robin 在同一点给 $\alpha u+\beta\partial_\nu u$。纯 Neumann 数据对加常数不敏感。}
+\Fact{不变性}{若 $v(x)=u(cOx+b)$，其中 $O$ 正交、$c\ne0$，则 Hessian 为 $c^2O^\mathsf{T}(D^2u)O$。取迹得 $\Delta v(x)=c^2(\Delta u)(cOx+b)$，故平移、旋转和伸缩都保持调和性。}
+\end{RefUnit}
+\begin{RefUnit}{2.2}
+\Topic{2.2}{球面平均与球体平均}
+\Fact{平均值公式}{记 $\alpha_n=|B_1|$，$\sigma_{n-1}=|\partial B_1|=n\alpha_n$。若 $u\in C^2(\Omega)$，$\overline{B_r(x)}\subset\Omega$，则球面平均 $M(r)$ 满足
+\[
+ M(r)=\fint_{\partial B_1}u(x+r\omega)\,dS_\omega,\qquad
+ M'(r)=\frac{1}{\sigma_{n-1}r^{n-1}}\int_{B_r(x)}\Delta u\,dy .
+\]
+拉回单位球面后对半径求导，出现外法向导数，再用散度定理。调和时 $M(r)=M(0)=u(x)$。}
+\Fact{双向转换}{球体平均为 $\frac n{r^n}\int_0^r s^{n-1}M(s)\,ds$。球面平均恒等于中心值即可逐层积分，反向则先乘球体积再求导。若每个中心和所有充分小半径都满足均值公式，对 $C^2$ 函数可由上式令 $r\downarrow0$ 推回 $\Delta u=0$。}
+\Reason{若球体平均恒为 $u(x)$，两边乘 $\alpha_n r^n$ 并求导，就得球面平均恒为 $u(x)$。于是 $M'(r)=0$，故 $\fint_{B_r(x)}\Delta u=0$。让 $r\downarrow0$，由 $\Delta u$ 连续得 $\Delta u(x)=0$。}
+\Pitfall{单个球心或单个半径的平均值等式不能代替整个区域上的平均值性质。}
+\end{RefUnit}
+\begin{RefUnit}{2.3}
+\Topic{2.3}{径向磨光与调和正则性}
+\Fact{磨光核}{取径向 $\eta\in C_c^\infty(B_1)$，$\eta\ge0$ 且 $\int\eta=1$，置 $\eta_\varepsilon(y)=\varepsilon^{-n}\eta(y/\varepsilon)$。若连续 $u$ 在每个内球上满足均值公式，则当 $\dist(x,\partial\Omega)>\varepsilon$ 时
+\[
+ (\eta_\varepsilon*u)(x)=
+ \int_0^\varepsilon \eta_\varepsilon(r)\,\sigma_{n-1}r^{n-1}
+ \fint_{\partial B_r(x)}u\,dS\,dr=u(x).
+\]
+这里径向性使同一球面上的权相同，最后一步用核的总质量。}
+\Fact{固定尺度求导}{任一内点附近都能共用一个正的 $\varepsilon$。在该邻域内 $D^\alpha u=(D^\alpha\eta_\varepsilon)*u$，核的每阶导数光滑紧支，故 $u\in C^\infty(\Omega)$。此时可用球面平均的导数公式推出调和性。}
+\Fact{仅有局部可积性时}{若 $u\in L^1_{\rm loc}$ 对几乎处处的中心、所有允许内球满足体平均等式，半径积分的绝对连续性给出几乎处处半径的球面平均等式。因此在每个相对紧的内域上 $u$ 几乎处处等于固定尺度的磨光。所得光滑函数在重叠处几乎处处相等，由连续性处处相等，拼成光滑代表。它的体平均等式再由连续性推广到每个中心，故调和。}
+\Pitfall{一般连续函数的磨光只在尺度趋零时逼近原函数。这里固定尺度就相等，才可把光滑性直接传给原函数。}
+\end{RefUnit}
+\begin{RefUnit}{2.4}
+\Topic{2.4}{正调和函数的比较与极值原理}
+\Fact{Harnack 不等式}{若 $u\ge0$ 调和，$y\in B_r(x)$ 且 $\overline{B_{2r}(x)}\subset\Omega$，比较 $B_r(y)$ 与 $B_{2r}(x)$ 的体积平均得 $u(y)\le 2^n u(x)$。用有限球链连接紧致连通集 $K\subset\Omega$ 中各点，得到 $\sup_Ku\le C(K,\Omega,n)\inf_Ku$。比较常数受所需步数影响。}
+\Reason{取 $2r<\dist(K,\partial\Omega)$，以中心在 $K$ 的半径 $r/3$ 的球有限覆盖 $K$。若球之间不能通过相交的球连起来，就分开了 $K$。相邻中心相距小于 $r$，由非负性，较小球上的积分不超过大球上的积分。沿链每一步最多损失因子 $2^n$，两端再各比较一次。}
+\Fact{强极值原理}{在连通开集内取到全域最大值 $M$ 时，附近每个小球上 $M-u$ 非负且平均为零，故极大点集既开又相对闭，$u$ 恒定。对 $-u$ 同理。非负调和函数在连通域上或处处为正，或恒为零。}
+\Fact{边界控制}{有界域中若 $u$ 连续到边界，最大值和最小值均可在边界取得。两调和函数之差仍调和，故边值的一致误差控制内部误差，Dirichlet 解至多一个。}
+\Reason{紧闭包上有最大点。若最大点在内部，则强极值原理给出该连通分支上恒定，连续性把同一值传到边界。将此结论分别用于 $u-v$ 和 $v-u$ 即得误差估计。}
+\end{RefUnit}
+\begin{RefUnit}{2.5}
+\Topic{2.5}{内点估计、解析性与消失阶}
+\Fact{逐阶估计}{在内球 $\overline{B_r(x)}\subset\Omega$ 上，调和函数满足
+\[
+ |D^\alpha u(x)|\le C_{n,k}\,r^{-n-k}\int_{B_r(x)}|u|,\qquad |\alpha|=k .
+\]
+对调和的 $\partial_i u$ 用均值公式，再把体积分改写成 $u$ 的边界积分。全空间上令 $r\to\infty$，有界调和函数必为常数。若增长至多为 $m$ 次幂，$m\in\N$，则为至多 $m$ 次的多项式。}
+\Reason{具体地，$\partial_i u(x)=|B_s|^{-1}\int_{\partial B_s(x)}u\nu_i$。在 $r/2<s<r$ 上积分即可得 $k=1$ 的估计。又有 $|\partial_i u(x)|\le n\sup_{B_s(x)}|u|/s$。先用均值公式在半径 $r/2$ 的球内以 $Cr^{-n}\int_{B_r}|u|$ 控制上确界，再把这半径分成 $k$ 段，逐层对调和导数使用后一估计，代价为 $(2nk/r)^k$。由 $k^k\le e^k k!$ 得阶乘界。多项式增长时取 $k=m+1$ 令 $r\to\infty$，所有该阶导数消失，Taylor 公式即为多项式。}
+\Fact{实解析性}{迭代一阶估计时逐步分配半径，可使 $C_{n,k}\le A_n B_n^k k!$。在线段附近用同一大球控制积分，结合 $\sum_{|\alpha|=k}1/\alpha!=n^k/k!$，小邻域内 Taylor 余项趋零。}
+\Fact{频率}{同心球上记 $E=\int_{B_r}|\nabla u|^2=\int_{\partial B_r}u u_\nu$、$S=\int_{\partial B_r}u^2$。当 $S>0$，
+\[
+ N=\frac{rE}{S},\qquad N'=\frac{2r}{S^2}
+ \left(S\int_{\partial B_r}u_\nu^2-E^2\right)\ge0 .
+\]
+球心处首个非零齐次项为 $m$ 次时，$N(0+)=m$。若 $u$ 本身齐次，频率恒为其次数。}
+\Reason{以球心为原点。拉回单位球面求导得 $S'=(n-1)S/r+2E$。向量场 $V=|\nabla u|^2y-2(y\cdot\nabla u)\nabla u$ 的散度中混合项抵消，余下 $(n-2)|\nabla u|^2$。散度定理给出 $rE'=(n-2)E+2r\int_{\partial B_r}u_\nu^2$。代入商法则，含维数项抵消，剩下的括号由 Cauchy 不等式非负。}
+\Fact{读取消失阶}{写 $u(r\omega)=r^m P_m(\omega)+O(r^{m+1})$，则 $ru_\nu=mr^mP_m+O(r^{m+1})$。将二式代入 $N=\int_{\partial B_r}u(ru_\nu)/\int_{\partial B_r}u^2$，约去共同幂次，因 $\int_{\partial B_1}P_m^2>0$ 得极限 $m$。}
+\end{RefUnit}
