@@ -1,14 +1,14 @@
 %% course-notes-style.sty —— 课程笔记统一排印模版
 %% 唯一权威副本。各课程资料目录的「当前源码」放同一份，不各自改写；
-%% 需要新能力时先改模版这一份，再同步到各课程，避免五份副本继续漂移。
+%% 需要新能力时先改模版这一份，再同步到各课程，确保各份副本一致。
 %%
 %% 用法（主稿）：
 %%   \def\CourseName{课程名}
 %%   \usepackage{course-notes-style}
 %%
-%% 依赖：XeLaTeX + ctex（fontset=fandol）+ TeX Live 完整安装。
+%% 依赖：XeLaTeX + ctex（fontset=fandol）+ STIX Two + 宋体-简、楷体-简。
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{course-notes-style}[2026/12/02 v1.0 课程笔记统一排印]
+\ProvidesPackage{course-notes-style}[2026/12/26 v1.2 课程笔记统一排印]
 
 % ---------------------------------------------------------------- 依赖
 \RequirePackage[a4paper,margin=2.4cm,headheight=15pt]{geometry}
@@ -44,7 +44,7 @@
 \providecommand{\CourseName}{课程名}
 
 % ---------------------------------------------------------------- 两版开关
-% 复习版入口只写 \def\ReviewEdition{1} 后 \input 主稿，数学内容只维护一份。
+% 复习版入口用 \def\ReviewEdition{1} 选取版式，按节独立编写。
 \newif\ifreviewonly
 \ifdefined\ReviewEdition\reviewonlytrue\fi
 
@@ -57,14 +57,46 @@
 \definecolor{accentblue}{RGB}{45,78,118}
 
 % ---------------------------------------------------------------- 字体
-% 正文宋体、讲解动机楷体；Fandol 楷体只有一个字重，强调一律换真宋体粗体，
-% 不能用合成斜体，否则印刷发虚。
-\setCJKfamilyfont{coursetext}[BoldFont=FandolSong-Bold.otf,
-  ItalicFont=FandolKai-Regular.otf,BoldItalicFont=FandolSong-Bold.otf]
-  {FandolSong-Regular.otf}
-\setCJKfamilyfont{coursevoice}[BoldFont=FandolSong-Bold.otf,
-  ItalicFont=FandolKai-Regular.otf,BoldItalicFont=FandolSong-Bold.otf]
-  {FandolKai-Regular.otf}
+% M2 和 E2。STIX Two 由 TeX Live 的 stix2-otf 提供。
+\setmainfont{STIXTwoText-Regular.otf}[
+  BoldFont=STIXTwoText-Bold.otf,ItalicFont=STIXTwoText-Italic.otf,
+  BoldItalicFont=STIXTwoText-BoldItalic.otf]
+% 无衬线转置符号也从数学字体取，避免落回默认的西文无衬线字体。
+\newcommand{\CourseMathFont}{%
+  \unimathsetup{mathsf=sym}%
+  \setmathfont{STIXTwoMath-Regular.otf}}
+
+% Z2、H2 和 K2。保留原来的黑体提示字，不使用合成加粗。
+% 若本机的系统字体文件路径不同，可在载入本包之前定义下面两个目录（末尾带 /）。
+\providecommand{\CourseSongDir}{/System/Library/Fonts/Supplemental/}
+\providecommand{\CourseKaiDir}{/System/Library/AssetsV2/com_apple_MobileAsset_Font8/88d6cc32a907955efa1d014207889413890573be.asset/AssetData/}
+\IfFileExists{\CourseSongDir Songti.ttc}{%
+  \def\CourseSongFace{Songti.ttc}%
+  \def\CourseSongOptions{Path=\CourseSongDir,FontIndex=6}%
+  \def\CourseBoldFace{Songti.ttc}%
+  \def\CourseBoldOptions{Path=\CourseSongDir,FontIndex=1}%
+}{%
+  \def\CourseSongFace{Songti SC Regular}\def\CourseSongOptions{}%
+  \def\CourseBoldFace{Songti SC Bold}\def\CourseBoldOptions{}%
+}
+\IfFileExists{\CourseKaiDir Kaiti.ttc}{}{%
+  \renewcommand{\CourseKaiDir}{/System/Library/Fonts/Supplemental/}}
+\IfFileExists{\CourseKaiDir Kaiti.ttc}{%
+  \def\CourseKaiFace{Kaiti.ttc}%
+  \def\CourseKaiOptions{Path=\CourseKaiDir,FontIndex=0}%
+}{\def\CourseKaiFace{Kaiti SC Regular}\def\CourseKaiOptions{}}
+\newcommand{\CourseSetChinese}[3]{%
+  \edef\CourseUseFace{%
+    \unexpanded{#1}{#2}[#3,%
+      BoldFont={\CourseBoldFace},BoldFeatures={\CourseBoldOptions},%
+      ItalicFont={\CourseKaiFace},ItalicFeatures={\CourseKaiOptions},%
+      BoldItalicFont={\CourseBoldFace},BoldItalicFeatures={\CourseBoldOptions}]}%
+  \CourseUseFace}
+\CourseSetChinese{\setCJKmainfont}{\CourseSongFace}{\CourseSongOptions}
+\CourseSetChinese{\setCJKfamilyfont{coursetext}}{\CourseSongFace}{\CourseSongOptions}
+\CourseSetChinese{\setCJKfamilyfont{coursevoice}}{\CourseKaiFace}{\CourseKaiOptions}
+\renewcommand{\songti}{\CJKfamily{coursetext}}
+\renewcommand{\kaishu}{\CJKfamily{coursevoice}}
 \newcommand{\CourseVoiceFont}{\normalfont\CJKfamily{coursevoice}}
 
 % ---------------------------------------------------------------- 版面与章回分卷
@@ -383,5 +415,27 @@
 \makeatother
 
 \CourseTheoremBookmarks
+
+% 只替换双线体大写字母。其余数学字形仍由课程导言中的 unicode-math 提供。
+% AMS 的 MSBM 字母占用 ASCII 字位，另附 ToUnicode 表供 PDF 搜索和复制。
+\DeclareMathAlphabet{\CourseAMSbb}{U}{msb}{m}{n}
+\AddToHook{shipout/firstpage}{%
+  \special{pdf:mapline msbm10 default msbm10.pfb -u coursebb.cmap}%
+  \special{pdf:mapline msbm7 default msbm7.pfb -u coursebb.cmap}%
+  \special{pdf:mapline msbm5 default msbm5.pfb -u coursebb.cmap}}
+\ExplSyntaxOn
+\cs_new_protected:Npn \course_blackboard:n #1
+  {
+    \regex_match:nnTF { \A [A-Z]+ \Z } {#1}
+      % 作为普通数学对象整体交给重音命令，避免 XeTeX 在 Type 1 字母上查 OpenType 重音。
+      { \mathord{\CourseAMSbb{#1}\kern0pt} }
+      { \course_original_bb:n {#1} }
+  }
+\AddToHook{begindocument/end}
+  {
+    \cs_set_eq:NN \course_original_bb:n \mathbb
+    \cs_set_eq:NN \mathbb \course_blackboard:n
+  }
+\ExplSyntaxOff
 
 \endinput
