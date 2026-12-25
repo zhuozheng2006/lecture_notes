@@ -1,10 +1,6 @@
-\chapter{数绕转细计原像\quad 证开映独镇极值}\label{ch:08}
+\chapter{数绕转细计原像重数\quad 证开映射禁内点极值}\label{ch:08}
 
-\ifreviewonly\else
-
-\begin{coursemotivation}
 只知道全纯函数在闭曲线上的边界值，能否反推出曲线内部有多少个零点？先看最简单的 $f(z)=z^2$：当 $z$ 沿单位圆逆时针走一圈时，像点 $z^2$ 的辐角增加 $4\pi$，恰好绕原点走了两圈，而盘内零点 $0$ 的重数也正好是 $2$。一般的像曲线可能自交，甚至会在某些地方折返。怎样把方向也算进去，使正走一圈与反走一圈恰好抵消？
-\end{coursemotivation}
 
 上回已经知道，$0$ 是二重零点。若把目标值从 $0$ 移到 $1/4$，便能看见两个不同的原像 $1/2$ 与 $-1/2$。换成一般的全纯函数，圆周的像可能有自交。要看绕行圈数与原像个数还有没有这样的关系，先得说明对一条自交的曲线怎样数圈。
 
@@ -30,9 +26,7 @@
 \end{theorem}
 \end{courseboard}
 
-\begin{coursemotivation}
 英语的 index 在这里指 winding number。把一支箭从 $a$ 指向正在移动的 $\gamma(t)$，逆时针转一圈记 $1$，顺时针转一圈记 $-1$。两种转向相互抵消，最后留下的是净圈数。
-\end{coursemotivation}
 
 \Needspace{4\baselineskip}
 \begin{proof}
@@ -52,7 +46,15 @@
 \]
 由闭性 $\gamma(1)=\gamma(0)$ 约去非零因子即得 $e^{g(1)}=1$，故 $g(1)\in 2\pi i\Z$，也就是 $n(\gamma;a)=\frac{g(1)}{2\pi i}\in\Z$。从 $h(t)=\gamma(0)-a$ 还可直观读出：$\Im g(t)$ 正是沿曲线行进时辐角相对于起点的连续总增量。
 
-若只假设曲线可求长，不能直接对原参数求导。一个想法是用分段光滑闭路逼近。这里既要保证逼近曲线避开 $a$，又要论证相应积分收敛，才能利用 $\Z$ 的闭性。下方的补证改用局部对数，把每小段上的积分写成端点差，省去对逼近过程的控制。
+若只假设曲线可求长，不能直接对原参数求导。一个想法是用分段光滑闭路逼近。这里既要保证逼近曲线避开 $a$，又要论证相应积分收敛，才能利用 $\Z$ 的闭性。改用局部对数就能把每段积分写成端点差。
+
+令 $d=\dist(a,\Gamma)>0$。由一致连续性可将 $[0,1]$ 分成有限段 $[t_{k-1},t_k]$，使每段轨迹都在开盘 $B(\gamma(t_{k-1}),d)$ 内。这个开盘单连通，$z-a$ 在其上全纯且无零点，故由 §4.4 可取解析对数 $L_k$，满足 $e^{L_k(z)}=z-a$。记相应子曲线为 $\gamma_k$，由原函数定理，
+\[
+ \exp\left(\int_{\gamma_k}\frac{dz}{z-a}\right)
+ =\exp\bigl(L_k(\gamma(t_k))-L_k(\gamma(t_{k-1}))\bigr)
+ =\frac{\gamma(t_k)-a}{\gamma(t_{k-1})-a}.
+\]
+将各段结果相乘，首尾相消，右端为 $1$。因此 $\int_\gamma dz/(z-a)\in 2\pi i\Z$。每段可以自由选择对数分支，改换分支只在端点同时加上同一个常数。
 
 \textbf{（2）反向与拼接。} 反向变号直接由曲线积分反向公式得；两闭路共享基点时，将参数区间 $[0,1]$ 前半段参数化为 $\gamma$、后半段参数化为 $\sigma$，积分按区间可加性直接相加（两圈在别处是否相交毫不影响）。
 
@@ -70,45 +72,17 @@
 整数值常函数趋于 $0$，只能恒等于 $0$。
 \end{proof}
 
-\begin{classroomqa}[怎样理解绕无穷远点的圈数？]
-平面公式只允许代入有限点。它已经固定了一个参照点 $\infty$，把通向 $\infty$ 的无界分支规定为零圈。若想把 $\infty$ 作为待考察点，就要在曲线外另选一点作参照，用分式线性变换（见第\ref{ch:09}回 §8.1）把它送到新坐标的无穷远。原来的 $\infty$ 变成有限点后，即可计算平面绕数。参照点一变，结果也可能改变，球面上可以不依赖坐标地谈论的是两个点的绕数差。
-\end{classroomqa}
+\textbf{怎样理解绕无穷远点的圈数？}\enspace 平面公式只允许代入有限点。它已经固定了一个参照点 $\infty$，把通向 $\infty$ 的无界分支规定为零圈。若想把 $\infty$ 作为待考察点，就要在曲线外另选一点作参照，用分式线性变换（见第\ref{ch:09}回 §8.1）把它送到新坐标的无穷远。原来的 $\infty$ 变成有限点后，即可计算平面绕数。参照点一变，结果也可能改变，球面上可以不依赖坐标地谈论的是两个点的绕数差。
 
-\begin{supplement}[改变参照点时，两个平面绕数怎样相减]
-设闭的可求长平面曲线 $\gamma$ 避开两个相异有限点 $a,b$。作分式线性变换 $M(z)=(z-a)/(z-b)$，把待考察点 $a$ 送到原点、把参照点 $b$ 送往无穷远。由对数导数与换元立得
-\[
-  n(M\circ\gamma;0)=\frac{1}{2\pi i}\int_\gamma
-  \left(\frac{1}{z-a}-\frac{1}{z-b}\right)dz=n(\gamma;a)-n(\gamma;b).
-\]
-固定这两个点却另选坐标，所得变换与 $M$ 只差一个固定 $0,\infty$ 的分式线性变换，即乘以非零常数，不改变绕数。这也解释了相对绕数的坐标无关性。
+\ReadFurther{7-1}{1}{改变参照点与相对绕数}
 
-例如，将逆时针单位圆 $\gamma(t)=e^{2\pi it}$ 置于反演坐标 $w=1/z$ 中（即以原点 $0$ 为参照、把原来的 $\infty$ 移至 $w=0$），像曲线变为顺时针单位圆 $e^{-2\pi it}$，绕新原点的圈数恰好为 $-1$。
-\end{supplement}
+\label{extra:10.1}
 
-\begin{supplement}[一般可求长闭曲线绕数为整数的直接补证与 Brouwer 不动点定理]\label{extra:10.1}
-\textbf{（1）一般可求长闭曲线。} 令 $d=\dist(a,\Gamma)>0$。由一致连续性可将 $[0,1]$ 分成有限段 $[t_{k-1},t_k]$，使每段轨迹都在开盘 $B(\gamma(t_{k-1}),d)$ 内。这个开盘单连通，$z-a$ 在其上全纯且无零点，故由 §4.4 可取解析对数 $L_k$，满足 $e^{L_k(z)}=z-a$。记相应子曲线为 $\gamma_k$，由原函数定理，
-\[
- \exp\left(\int_{\gamma_k}\frac{dz}{z-a}\right)
- =\exp\bigl(L_k(\gamma(t_k))-L_k(\gamma(t_{k-1}))\bigr)
- =\frac{\gamma(t_k)-a}{\gamma(t_{k-1})-a}.
-\]
-将各段结果相乘，首尾相消，右端为 $1$。因此 $\int_\gamma dz/(z-a)\in 2\pi i\Z$。每段可以自由选择对数分支，改换分支只在端点同时加上同一个常数。
-
-\textbf{（2）从可求长曲线到连续闭路。} 不用积分，只把每段对数的虚部增量相加再除以 $2\pi$，便能给任意连续闭路定义绕数。细分时若沿用原来的分支，新增端点处的值在相邻两段中符号相反，增量和就不变。若在细段上另选分支，两分支沿这一段的差连续且取值于 $2\pi i\Z$，必为一个常数，故增量仍不变。这样两种分割就可取公共细分来比较。上面的乘积又说明总增量是 $2\pi$ 的整数倍。连续选取辐角后，乘积的辐角增量相加，商的辐角增量相减。
+\textbf{从可求长曲线到连续闭路。} 不用积分，只把每段对数的虚部增量相加再除以 $2\pi$，便能给任意连续闭路定义绕数。细分时若沿用原来的分支，新增端点处的值在相邻两段中符号相反，增量和就不变。若在细段上另选分支，两分支沿这一段的差连续且取值于 $2\pi i\Z$，必为一个常数，故增量仍不变。这样两种分割就可取公共细分来比较。上面的乘积又说明总增量是 $2\pi$ 的整数倍。连续选取辐角后，乘积的辐角增量相加，商的辐角增量相减。
 
 绕数在避开 $a$ 的连续形变（同伦）下不变。先把每个曲线点 $z$ 换成 $(z-a)/|z-a|$，化为绕原点的单位圆周值闭路。若两条这样的闭路 $q_1,q_2$ 满足 $\max_t|q_1(t)-q_2(t)|<1$，其商落在 $B(1,1)$，有单值对数，故绕数之差为零。一般同伦在紧参数方形上一致连续，沿形变参数细分成有限步即可。
 
-\textbf{（3）二维 Brouwer 不动点定理。} 把一张闭圆盘形的地图连续揉折后放回原来的圆盘，总有一点恰落在原位。一般的 Brouwer 定理适用于任意有限维闭球，这里证明平面情形。若连续映射 $F:\overline\D\to\overline\D$ 没有不动点，便可在整个闭盘定义方向
-\[
- u(z)=\frac{z-F(z)}{|z-F(z)|}.
-\]
-在 $|z|=1$ 上比较两种形变：
-\[
- u_t(z)=\frac{z-tF(z)}{|z-tF(z)|},\qquad
- v_t(z)=u((1-t)z),\qquad 0\le t\le1 .
-\]
-当 $t<1$ 时 $|tF(z)|<1$，当 $t=1$ 时 $F(z)\ne z$。所以第一式把正向单位圆连续变到 $u$ 的边界值，其绕数为 $1$。第二式却把同一边界值收缩为常值 $u(0)$，绕数应为 $0$。矛盾。
-\end{supplement}
+\ReadFurther{7-2}{2}{绕数与平面不动点定理}
 
 \section{柯西型积分的逐项求导引理}
 
@@ -161,9 +135,7 @@
 \]
 更一般地，任取 $b\notin G$，用 $1/(w-b)$ 作同样的计算，就会多出 $-n(\gamma;b)/(a-b)$ 这一项。
 
-\begin{coursemotivation}
 能否先把曲线换成比较容易处理的形状？若直接断言两条相邻曲线围出的窄区域内外沿积分相等，就可能用到正在证明的柯西定理。另一条思路是用多项式一致逼近曲线的参数化。然而，单靠位置接近，连一般连续函数的积分收敛也保证不了。例如 $\gamma_n(t)=n^{-1}e^{2\pi i n^2t}$ 在 $[0,1]$ 上一致趋于零，$\int_{\gamma_n}\bar z\,dz$ 却恒为 $2\pi i$。半径虽小，绕行次数恰好抵消了半径平方的衰减。Dixon 的办法是保持路径不动，改为研究积分对测试点的依赖。
-\end{coursemotivation}
 
 \begin{proof}[Dixon 整函数证明]
 \textbf{思路：}把等式两边相减，域内就出现一个可以补去奇性的差商。域外虽然不能取函数值，却能用原来的柯西型积分。零绕数使两种写法在交集上一致，拼出的整函数在无穷远处趋于零，便可用第六回 §6.2 的 Liouville 定理收尾。
@@ -225,7 +197,7 @@
 因此 $H$ 是全平面有界整函数，由第六回 §6.2 Liouville 定理，$H$ 为常数；又在无穷远趋于 $0$，故 $H(z)\equiv 0$。特别地，令 $z=a\in G\setminus\Gamma$，把 $\int_\gamma\Phi(a,w)\,dw=0$ 拆开即证所求公式。
 \end{proof}
 
-\begin{supplement}[多曲线版、高阶导数公式、一般同调柯西定理与单连通等价刻画]
+\textbf{同调柯西定理及其推论。}
 设 $f$ 在开集 $G$ 上全纯，$\gamma_1,\dots,\gamma_s$ 为 $G$ 内的闭可求长曲线，轨迹分别为 $\Gamma_j$。在 Dixon 的证明中，把轨迹换成 $\Gamma_*=\bigcup_{j=1}^s\Gamma_j$，把积分换成有限和，把 $V$ 换成总绕数 $N(w)=\sum_j n(\gamma_j;w)$ 为零的开集 $V_* \subseteq \C\setminus\Gamma_*$。若 $N(w)=0$ 对所有 $w\notin G$ 成立，两种表达式之差仍为 $2\pi i f(z)N(z)$，在交集上为零。于是有以下结论。
 \begin{enumerate}
   \item \textbf{一般柯西积分公式与高阶导数公式。} 对一切 $a\in G\setminus\bigcup_{j=1}^s\Gamma_j$ 及 $k\in\N$（在 $a$ 的小邻域内 $N$ 为常数，逐次对 $a$ 求导并调用引理 $F_m'=mF_{m+1}$），
@@ -242,16 +214,14 @@
 
   第\ref{ch:04}回 §3.3 还证明了在单连通区域上，每个实调和函数都有全局调和共轭。反之，若每个实调和函数都有调和共轭，就可对 $\log|h|$ 取共轭，按第\ref{ch:05}回 §4.4 的方法得到 $h$ 的解析对数。补上刚才的多边形判据，这些性质对平面区域就彼此等价了。下文用到的正向推论已经证完。第\ref{ch:13}回 §11.3 还会从沿路径开拓的角度看同样的单值性问题。
 \end{enumerate}
-\end{supplement}
 
-\begin{classroomqa}[怎样把多条闭路拼成一条？]
+\textbf{闭路的拼接。}
 直接相加很方便，但若手里只有单曲线的结论，还能怎么办？
 \begin{itemize}
   \item 若 $G$ \textbf{连通}，就能从第一条曲线的基点出发，用域内折线接到其余各曲线。为应用积分公式，还要避开测试点 $a\in G\setminus\bigcup\Gamma_j$。若有折线穿过 $a$，就在 $G$ 内取一个以 $a$ 为心的小圆盘，把穿过圆心的部分改成两段绕开圆心的弦。沿每条连接路去，绕完相应曲线再原路折返。连接路的两次积分恰好抵消，对 $a$ 及域外点的绕数贡献也相消，便可以应用单曲线公式。
   \item 若想直接沿相交的曲线走完一笔，不必枚举可能有无穷多个的交点。把每条曲线看成图的一个顶点，两条曲线相交就连一条边。在图的每个连通块中取一棵生成树，每条树边只挑一个交点。沿一条曲线走到接头时，先走完相接的子树再回来。不同块之间若仍在 $G$ 的同一分支，可另加往返折线。
   \item 若曲线落在 $G$ 的不同连通分支中，连接路就不存在了。此时直接对积分求和仍然适用。下图每对圆都取在相应开圆环的内部，画出的圆是积分路径。
 \end{itemize}
-\end{classroomqa}
 
 \begin{center}
 \begin{tikzpicture}[scale=0.86]
@@ -333,9 +303,8 @@
   \exists\,\varepsilon_0>0\quad\forall\,\varepsilon\in(0,\varepsilon_0)\quad\exists\,\delta>0\quad\forall\,\beta\in B(\alpha,\delta)\setminus\{\alpha\},\qquad N_\varepsilon(\beta)=m.
 \]
 \end{courseboard}
-\begin{coursemotivation}
+
 先选原像端的半径 $\varepsilon$，再选像端的半径 $\delta$，最后才允许目标值 $\beta$ 在去心小盘中自由移动。这就是四层交替量词的几何含义。以 $f(z)=z^m$、$a=0$ 为例，半径 $\varepsilon$ 的圆周映成半径 $\varepsilon^m$ 的圆周，所以可以取 $\delta=\varepsilon^m$。若让 $\varepsilon$ 任意缩小，就不可能一直用同一个正的 $\delta$。
-\end{coursemotivation}
 
 \begin{proof}
 \textbf{思路：}本节 §7.4 的原像计数公式给出的是重数之和，怎样保证这些根彼此不同？只要把 $a$ 之外的临界点排除在小圆盘外，变化后的目标值在盘内就不会有重根。
@@ -467,7 +436,7 @@
   \item \textbf{正规族与 Montel 定理。} 若全纯函数族 $\mathcal F$ 在每个紧子集上一致有界，便能给族中任意函数列取出一个在所有紧子集上一致收敛到全纯函数的子列。这是 Montel 定理的一种形式。事实上，稍大圆盘上的一致界经 Cauchy 估计给出较小圆盘内的导数一致界，于是得到等度连续性。第\ref{ch:14}回 §12.3 的 Arzelà--Ascoli 判据解释了怎样据此抽取子列。这里把值域看作带欧氏距离的 $\C$。在第\ref{ch:01}回 §1.4 的有理函数迭代中，值域是带弦距离的黎曼球面，允许球面意义下的极限取 $\infty$；迭代族在某邻域按这种意义正规的点组成 Fatou 集。
 \end{itemize}
 
-\begin{supplement}[推论：调和函数的极值原理与最小模原理]\label{extra:min-mod-harm}
+\textbf{推论：调和函数的极值原理与最小模原理。}\enspace \label{extra:min-mod-harm}
 \textbf{（1）调和函数的平均值与极值原理。} 设实值函数 $u$ 在区域 $\Omega$ 上调和。对 $\overline B(z_0,r)\subseteq\Omega$，紧性保证半径可稍稍扩大而仍留在域内。这个稍大的圆盘单连通，由 §3.3 可在其上取调和共轭 $v$。将圆周均值公式用于 $f=u+iv$，取实部得
 \[
  u(z_0)=\frac1{2\pi}\int_0^{2\pi}u(z_0+re^{i\theta})\,d\theta .
@@ -475,7 +444,6 @@
 若 $u$ 在 $z_0$ 取局部极大值，则 $|e^f|=e^u$ 在此取局部最大值。由最大模原理，$e^f$ 为常数，故 $u$ 在这张局部坐标盘上为常数。怎样推广到整个 $\Omega$？虽然调和共轭未必全域存在，$u_x-iu_y$ 却在每个小盘上等于相应的 $f'$，故是全域全纯函数。它在一个开盘上为零，由恒等定理处处为零。于是 $\nabla u=0$，$u$ 在连通域上恒定。对 $-u$ 应用这一论证即得极小值原理。
 
 \textbf{（2）最小模原理与代数基本定理。} 设 $f$ 在区域 $\Omega$ 上全纯且非常数。若 $f(a)\ne0$，在 $a$ 附近对 $1/f$ 应用最大模原理可知，$|f|$ 不会在 $a$ 处取局部最小值，否则 $f$ 在小盘上恒定，由恒等定理在 $\Omega$ 上恒定。因此 $|f|$ 的内点极小值只能是零。若 $p$ 是非常数多项式，因 $|p(z)|\to\infty$，可取 $R$ 使 $|z|\ge R$ 时 $|p(z)|>|p(0)|$。在闭盘 $\overline B(0,R)$ 上取到的最小模必在盘内达到，故 $p$ 有零点。
-\end{supplement}
 
 现在把开头的平方函数换成 $f(z)=z^m$，其中 $m\in\Z_+$。沿单位圆逆时针走一圈，像曲线绕原点 $m$ 圈。把目标值从 $0$ 移到任意 $0<|w|<1$ 的点，途中不碰到像曲线，绕数便一直是 $m$。在 $w=0$ 时数到的是一个 $m$ 重根，在别处数到的是 $m$ 个单根。
 
@@ -483,28 +451,45 @@
 
 下一回研究 $f:\D\to\D$ 全纯且 $f(0)=0$ 的情形。对 $f(z)/z$ 用最大模原理可得 Schwarz 引理。商未必仍取值于 $\D$，例如 $f(z)=z$ 时商恒为 $1$。
 
-\begin{furtherreading}
-从绕数、Cauchy 公式、零点计数到开映射与最大模原理，见 Conway I（第 2 版）第 IV 章 §§4--7（第 80--99 页，第 84--86 页对照 Dixon 证明）及第 VI 章 §1（第 128--129 页）。小 Picard 定理见第 XII 章 §2（第 296--297 页）。另见谭小江、伍胜健《复变函数简明教程》（2006 年）§3.4、§3.6（印刷第 93--108 页），以及王晓光《复变函数》第 17.1--17.3 节（绕数与 Brouwer 不动点定理）；Rudin RCA 第 10 章（印刷第 214--223 页）亦给出全局 Cauchy 定理与开映射证明。关于 Thurston 映射，见 A.\ Douady \& J.\ H.\ Hubbard, \textit{A proof of Thurston's topological characterization of rational functions}, Acta Math.\ 171 (1993), §1（第 263 页）。
-\end{furtherreading}
-
 \Needspace{10\baselineskip}
-\fi
 
-\BookReview{
+\Needspace{9\baselineskip}\section*{本回拓展与选读}
 
+\StudyFurther{7-1}{1}{7.1}{改变参照点与相对绕数}
+设闭的可求长平面曲线 $\gamma$ 避开两个相异有限点 $a,b$。作分式线性变换 $M(z)=(z-a)/(z-b)$，把待考察点 $a$ 送到原点、把参照点 $b$ 送往无穷远。由对数导数与换元立得
+\[
+  n(M\circ\gamma;0)=\frac{1}{2\pi i}\int_\gamma
+  \left(\frac{1}{z-a}-\frac{1}{z-b}\right)dz=n(\gamma;a)-n(\gamma;b).
+\]
+固定这两个点却另选坐标，所得变换与 $M$ 只差一个固定 $0,\infty$ 的分式线性变换，即乘以非零常数，不改变绕数。这也解释了相对绕数的坐标无关性。
+
+例如，将逆时针单位圆 $\gamma(t)=e^{2\pi it}$ 置于反演坐标 $w=1/z$ 中（即以原点 $0$ 为参照、把原来的 $\infty$ 移至 $w=0$），像曲线变为顺时针单位圆 $e^{-2\pi it}$，绕新原点的圈数恰好为 $-1$。
+
+\StudyFurther{7-2}{2}{7.1}{绕数与平面不动点定理}
+把一张闭圆盘形的地图连续揉折后放回原来的圆盘，总有一点恰落在原位。一般的 Brouwer 定理适用于任意有限维闭球，这里证明平面情形。若连续映射 $F:\overline\D\to\overline\D$ 没有不动点，便可在整个闭盘定义方向
+\[
+ u(z)=\frac{z-F(z)}{|z-F(z)|}.
+\]
+在 $|z|=1$ 上比较两种形变：
+\[
+ u_t(z)=\frac{z-tF(z)}{|z-tF(z)|},\qquad
+ v_t(z)=u((1-t)z),\qquad 0\le t\le1 .
+\]
+当 $t<1$ 时 $|tF(z)|<1$，当 $t=1$ 时 $F(z)\ne z$。所以第一式把正向单位圆连续变到 $u$ 的边界值，其绕数为 $1$。第二式却把同一边界值收缩为常值 $u(0)$，绕数应为 $0$。矛盾。
+
+\begin{chapterreview}
 \AddReviewBookmark{1. 绕数的定义与性质}
-\begin{courserecap}[1.\enspace 绕数的定义与性质]
-设 $\gamma:[0,1]\to\C$ 为闭可求长曲线，轨迹为 $\Gamma$，$a\notin\Gamma$。则 $n(\gamma;a)=\frac{1}{2\pi i}\int_\gamma\frac{dz}{z-a}\in\Z$。分段光滑时令 $g(t)=\int_0^t\gamma'(s)/(\gamma(s)-a)\,ds$，求导知 $e^{-g(t)}(\gamma(t)-a)$ 为常数，故 $e^{g(1)}=1$。一般情形，把曲线分段放入避开 $a$ 的小盘，各取 $z-a$ 的解析对数（第四回）。每段积分取指数得两端 $z-a$ 之比，连乘为 $1$。绕数反向变号、拼接相加，在每个补分支上为常数，在无界分支为零。
-\end{courserecap}
+
+\par\smallskip\noindent \textbf{1.\enspace 绕数的定义与性质。}\enspace 设 $\gamma:[0,1]\to\C$ 为闭可求长曲线，轨迹为 $\Gamma$，$a\notin\Gamma$。则 $n(\gamma;a)=\frac{1}{2\pi i}\int_\gamma\frac{dz}{z-a}\in\Z$。分段光滑时令 $g(t)=\int_0^t\gamma'(s)/(\gamma(s)-a)\,ds$，求导知 $e^{-g(t)}(\gamma(t)-a)$ 为常数，故 $e^{g(1)}=1$。一般情形，把曲线分段放入避开 $a$ 的小盘，各取 $z-a$ 的解析对数（第四回）。每段积分取指数得两端 $z-a$ 之比，连乘为 $1$。绕数反向变号、拼接相加，在每个补分支上为常数，在无界分支为零。
+
 \begin{enumerate}[start=2,itemsep=1pt,topsep=1pt]
   \item \AddReviewBookmark{2. 一般同调柯西公式与定理（Dixon 证明）}\textbf{一般同调柯西公式与定理（Dixon 证明）。} 设 $f$ 在开集 $G$ 全纯，闭可求长曲线 $\gamma_j$ 的轨迹为 $\Gamma_j\subseteq G$（$1\le j\le s$），且域外总绕数 $N(w)=\sum_j n(\gamma_j;w)=0\ (\forall\,w\notin G)$。则对 $a\in G\setminus\bigcup\Gamma_j$ 与 $k\ge 0$ 有
-  \setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}
 
   \[
     N(a)f^{(k)}(a)=\frac{k!}{2\pi i}\sum_{j=1}^s\int_{\gamma_j}\frac{f(w)}{(w-a)^{k+1}}\,dw,\qquad \sum_{j=1}^s\int_{\gamma_j}f(w)\,dw=0.
   \]
   先证 $k=0$。移项合并积分便出现差商。令 $V$ 为轨迹外 $N=0$ 的部分。在 $G$ 上对差商 $(f(w)-f(z))/(w-z)$（对角线上取 $f'(z)$）沿各曲线积分求和，在 $V$ 上改积 $f(w)/(w-z)$。前者由 Taylor 展开消去奇性，后者分母非零，均可局部在积分号下求导。因域外总绕数为零，$G\cup V=\C$。两式在交集上相差 $2\pi i f(z)N(z)=0$，故拼成整函数。它在无穷远处趋零，由 Liouville 定理恒为零。绕数局部恒定，再求导即得高阶公式。对 $(w-z_0)f(w)$ 用同一构造，在 $z_0\in V$ 取值即得积分定理。
-\ifreviewonly\else\Needspace{22\baselineskip}\fi
+\Needspace{22\baselineskip}
   \item \AddReviewBookmark{3. 原像计数、局部重根分裂与开映射}\textbf{原像计数、局部重根分裂与开映射。} 设 $f$ 在区域 $\Omega$ 上全纯且非常数，$\gamma$ 为域内闭可求长曲线，域外绕数为零，$\beta\notin f(\Gamma)$。轨迹与非零绕数点合成域内紧集。取闭包仍紧含于域内的开邻域，提出 $f-\beta$ 在其中的有限个零点对应的线性因子。余下因子的对数导数全纯，积分为零，故
   \[
    n(f\circ\gamma;\beta)=\frac{1}{2\pi i}\int_\gamma\frac{f'}{f-\beta}\,dz
@@ -519,5 +504,9 @@
     |f(z_0)|\le\frac{1}{\pi r^2}\iint_{B(z_0,r)}|f|\,dA .
   \]
 \end{enumerate}
-}
+\end{chapterreview}
 
+\Needspace{4\baselineskip}
+\begin{furtherreading}
+从绕数、Cauchy 公式、零点计数到开映射与最大模原理，见 Conway I 第 IV 章 §§4--7（第 80--99 页，第 84--86 页对照 Dixon 证明）及第 VI 章 §1（第 128--129 页）。小 Picard 定理见第 XII 章 §2（第 296--297 页）。另见谭小江、伍胜健《复变函数简明教程》（2006 年）§3.4、§3.6（印刷第 93--108 页），以及王晓光《复变函数》第 17.1--17.3 节（绕数与 Brouwer 不动点定理）；Rudin RCA 第 10 章（印刷第 214--223 页）亦给出全局 Cauchy 定理与开映射证明。关于 Thurston 映射，见 A.\ Douady \& J.\ H.\ Hubbard, \textit{A proof of Thurston's topological characterization of rational functions}, Acta Math.\ 171 (1993), §1（第 263 页）。
+\end{furtherreading}

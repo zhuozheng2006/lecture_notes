@@ -1,10 +1,6 @@
 \chapter{引虚数实轴添新维\quad 演乘法平面见旋转}\label{ch:01}
 
-\ifreviewonly\else
-
-\begin{coursemotivation}
 把向量 $(x,y)$ 逆时针转过直角，得到 $(-y,x)$。再转一次，得到 $(-x,-y)$，效果和乘以 $-1$ 一样。能不能把第一次旋转也写成乘以一个数？若把这个数叫作 $i$，它就应当满足 $i^2=-1$。实数中找不到这样的数。我们试着把平面上的点当作数，看看该怎样定义乘法。
-\end{coursemotivation}
 
 \section{由有序实数对构造复数域}
 
@@ -69,8 +65,8 @@
 \end{proof}
 
 \Needspace{9\baselineskip}
-\begin{supplement}[用 \texorpdfstring{$2\times 2$}{2×2} 实矩阵验证结合律与几何含义]
-将复数 $z=a+ib$ 对应到如下 $2\times 2$ 实矩阵：
+
+\textbf{用 \texorpdfstring{$2\times 2$}{2×2} 实矩阵验证结合律与几何含义。}\enspace 将复数 $z=a+ib$ 对应到如下 $2\times 2$ 实矩阵：
 \[
   M(a,b)=\begin{pmatrix} a & -b \\ b & a \end{pmatrix}.
 \]
@@ -79,7 +75,6 @@
   M(a,b)M(c,d)=\begin{pmatrix} ac-bd & -(ad+bc) \\ ad+bc & ac-bd \end{pmatrix}=M(ac-bd,\,ad+bc).
 \]
 由于矩阵的第一列唯一决定了有序对 $(a,b)$，矩阵乘法的结合律与分配律立刻转化为复乘法的结合律与分配律；而行列式 $\det M(a,b)=a^2+b^2$ 再次说明：只要 $(a,b)\ne(0,0)$，矩阵就可逆，且其逆矩阵正是 $M\bigl(\frac{a}{a^2+b^2},\frac{-b}{a^2+b^2}\bigr)$。第\ref{ch:04}回 §3.4 由 Cauchy--Riemann 方程写出实微分时，还会见到这个矩阵。
-\end{supplement}
 
 \section{公理对照：热带半环与代数结构}
 
@@ -95,27 +90,22 @@
 
 这套运算称为 max-plus 运算，是\textbf{热带代数}（tropical algebra）的一个例子。名称中的“热带”与巴西数学家 Imre Simon 在自动机理论中的工作有关。用 $\max$ 或 $\min$ 表示择优，用 $+$ 表示叠加，就能把一些组合优化问题写成代数运算。在热带几何中，类似的对数极限还能把某些代数曲线转化成分段线性的图形。
 
-\begin{supplement}[热带运算下的域公理]
-三个数无论先比较哪两个，最终取到的总是三者中的最大值。因此 $\oplus$ 满足结合律，也满足交换律。$\odot$ 继承了普通加法的这两条性质，即使有一项为 $-\infty$，结果也都等于 $-\infty$。对任意 $a\in\R\cup\{-\infty\}$，有 $a\oplus(-\infty)=\max(a,-\infty)=a$，所以新加法的单位元（零元）是 $-\infty$；又有 $a\odot 0=a+0=a$，所以新乘法的单位元（一元）是实数 $0$。对任意有限实数 $a\in\R$（即非“零元”元素），存在唯一的乘法逆元 $-a$ 使 $a\odot(-a)=0$。分配律同样成立，因为实数平移保持大小次序：
+\textbf{热带运算下的域公理。}\enspace 三个数无论先比较哪两个，最终取到的总是三者中的最大值。因此 $\oplus$ 满足结合律，也满足交换律。$\odot$ 继承了普通加法的这两条性质，即使有一项为 $-\infty$，结果也都等于 $-\infty$。对任意 $a\in\R\cup\{-\infty\}$，有 $a\oplus(-\infty)=\max(a,-\infty)=a$，所以新加法的单位元（零元）是 $-\infty$；又有 $a\odot 0=a+0=a$，所以新乘法的单位元（一元）是实数 $0$。对任意有限实数 $a\in\R$（即非“零元”元素），存在唯一的乘法逆元 $-a$ 使 $a\odot(-a)=0$。分配律同样成立，因为实数平移保持大小次序：
 \[
   a\odot(b\oplus c)=a+\max(b,c)=\max(a+b,\,a+c)=(a\odot b)\oplus(a\odot c).
 \]
 若 $a=-\infty$，上式两边也都等于 $-\infty$。但任取有限实数 $a$，对所有 $b$ 都有 $a\oplus b\ge a>-\infty$，因而 $a$ 没有加法逆元——核对公理时，“单位元存在”与“逆元存在”须分开检验。这个交换半环中每个异于零元的元素都有乘法逆元，依此意义称为\textbf{半域}（semifield）。
 
-\end{supplement}
-
 \paragraph{从通常加法到零温极限。} 这一运算可由通常加法取极限得到：对正实数 $x>0$ 引入带温度参数 $T>0$ 的对数坐标 $a=T\log x$（从而 $x=e^{a/T}$）。两正数相乘对应新坐标相加 $a+b$；两正数相加则对应形变加法
 \[
   a\oplus_T b=T\log\bigl(e^{a/T}+e^{b/T}\bigr).
 \]
-\begin{supplement}[零温极限的误差界]
-令 $m=\max(a,b)$，提取公因子 $e^{m/T}$ 得到 $e^{a/T}+e^{b/T}=e^{m/T}\bigl(e^{(a-m)/T}+e^{(b-m)/T}\bigr)$。因括号内两项之一为 $1$，另一项落在 $(0,1]$ 内，故括号取值于 $(1,2]$，两边取对数再乘 $T$ 即得双边夹逼估计：
+
+\textbf{零温极限的误差界。}\enspace 令 $m=\max(a,b)$，提取公因子 $e^{m/T}$ 得到 $e^{a/T}+e^{b/T}=e^{m/T}\bigl(e^{(a-m)/T}+e^{(b-m)/T}\bigr)$。因括号内两项之一为 $1$，另一项落在 $(0,1]$ 内，故括号取值于 $(1,2]$，两边取对数再乘 $T$ 即得双边夹逼估计：
 \[
   m\le a\oplus_T b\le m+T\log 2.
 \]
 固定有限实数 $a,b$，令 $T\downarrow0$，误差上界 $T\log2$ 趋于零，形变加法的极限就是 $\max(a,b)$。至于原来的加法零元 $x=0$，对每个固定的 $T>0$ 都有 $\lim_{x\downarrow0}T\log x=-\infty$，因此约定它对应 $-\infty$。作第一个极限时，原来的两个正数 $x=e^{a/T},y=e^{b/T}$ 随 $T$ 一起变。若反过来固定 $x,y>0$，则 $T\log(x+y)$ 只会趋于零，也就看不出两个坐标中谁更大。
-
-\end{supplement}
 
 \paragraph{联程机票模型。} 设可选的中转站有有限个，从城市 $i$ 到中转站 $j$ 的票价为 $a_{ij}$，从 $j$ 到目的地 $k$ 的票价为 $b_{jk}$，不通航记作 $+\infty$。固定 $j$ 时两段票价相加，再比较各个 $j$ 的总价，最低联程票价为
 \[
@@ -234,7 +224,7 @@
 \]
 因而这段弧与虚轴上相应点的距离一致趋于零。另一支 $x=R+\sqrt{R^2-y^2}$ 则移出任何固定的有界区域。第\ref{ch:09}回 §8.2 研究分式线性变换时，将把直线与圆周统称为\textbf{广义圆}。
 
-\begin{supplement}[倒数变换与 Ptolemy 不等式]\label{extra:2.1}
+\begin{example}[倒数变换与托勒密不等式]\label{extra:2.1}
 用复数倒数把一个顶点“送到无穷远”，能把四边形的经典几何定理化归为最基本的三角不等式。设 $a,b,c,d\in\C$ 为四个互异复数。看所求不等式左边的乘积 $|a-c|\,|b-d|$。若把两边同除以 $|a-d|\,|b-d|\,|c-d|$，这一项就变成
 \[
  \frac{|a-c|}{|a-d|\,|c-d|}
@@ -249,7 +239,7 @@
   |a-c|\,|b-d|\le |a-b|\,|c-d|+|a-d|\,|b-c|.
 \]
 等号成立当且仅当 $B$ 落在连接 $A,C$ 的线段上。特别地，若 $a,b,c,d$ 依次落在同一圆周上，先把 $d$ 平移到原点。平移后的圆可写成 $|z-q|=|q|$（$q\ne0$）。展开并除以 $|z|^2$，这里 $z$ 表示平移后的坐标，代入 $w=1/z$ 得到直线方程 $2\Re(qw)=1$。从 $a$ 经 $b$ 到 $c$ 而不经过 $d$ 的圆弧连续且单射地映入这条直线。沿直线取实坐标后得到区间上的连续单射，必严格单调，故 $B$ 在 $A,C$ 之间。这就证明了圆内接四边形的 Ptolemy 等式。
-\end{supplement}
+\end{example}
 
 \section{复分析的三条途径与应用}
 
@@ -280,9 +270,7 @@
 
 把一个函数写成实部和虚部，就能用上面的\textbf{微分方程}判断它是否复可微。Weierstrass 从\textbf{幂级数}出发，问它能否在每一点附近展开成收敛的复幂级数。Cauchy 从\textbf{曲线积分}出发，问能否从圆周上的值算出圆内的值。三条途径后来汇入同一个理论体系，数学史上也把这种整理过程称作经典化（canonicalization）。
 
-\begin{coursemotivation}
 把要求从一点推广到一片区域。在开集上处处复可微的函数称为全纯函数。实函数 $x|x|$ 处处可微，却在原点没有二阶导数。全纯函数为什么在每一点附近都能展开成幂级数？第五、六回的 Cauchy 积分公式会把盘内的值写成沿圆周的积分，展开其中的分母就能找到级数的各项。下面先看能用复数乘法直接计算的二次多项式，再看它引出的几类问题。
-\end{coursemotivation}
 
 \begin{center}
 \begin{minipage}{\linewidth}\centering
@@ -334,8 +322,7 @@
 
 还可以用这个例子检验 Cauchy--Riemann 方程。写 $c=\alpha+i\beta$，则 $u=x^2-y^2+\alpha$，$v=2xy+\beta$，所以 $u_x=2x=v_y$，$u_y=-2y=-v_x$。
 
-\begin{supplement}[一般二次多项式的仿射标准化与 Fatou / Julia / Mandelbrot 集]
-给定任意二次多项式 $p(z)=az^2+bz+d$（$a\ne 0$），希望换坐标后每一步迭代都变成“平方再加常数”。若 $L(z)=uz+v$，$u\ne0$，就要使 $L(p(z))$ 与 $L(z)^2$ 只相差一个常数。比较二次项、一次项，依次得到 $ua=u^2$、$ub=2uv$，所以 $u=a$、$v=b/2$。由此选定可逆仿射变换 $w=L(z)=az+b/2$。直接展开两边可得
+\textbf{一般二次多项式的仿射标准化与 Fatou / Julia / Mandelbrot 集。}\enspace 给定任意二次多项式 $p(z)=az^2+bz+d$（$a\ne 0$），希望换坐标后每一步迭代都变成“平方再加常数”。若 $L(z)=uz+v$，$u\ne0$，就要使 $L(p(z))$ 与 $L(z)^2$ 只相差一个常数。比较二次项、一次项，依次得到 $ua=u^2$、$ub=2uv$，所以 $u=a$、$v=b/2$。由此选定可逆仿射变换 $w=L(z)=az+b/2$。直接展开两边可得
 \[
   L\bigl(p(z)\bigr)=a(az^2+bz+d)+\frac{b}{2}=\left(az+\frac{b}{2}\right)^2+\left(ad+\frac{b}{2}-\frac{b^2}{4}\right)=\bigl(L(z)\bigr)^2+c,
 \]
@@ -349,7 +336,6 @@
   \item 在参数平面上固定初值为临界点 $0$，让 $c$ 变动，得到 \textbf{Mandelbrot 集} $M=\{c\in\C:(P_c^n(0))_{n\ge 0}\text{ 有界}\}$。
 \end{itemize}
 放大某些图形的局部，常能看到近似重复的结构，细节却会变化。关于参数集的 \textbf{MLC 猜想}（Mandelbrot set is Locally Connected）问的是 $M$ 是否局部连通，即对 $M$ 中任一点，能否在它的每个相对邻域内找到该点的连通邻域。这一问题关系到能否用组合模型描述 $M$ 的拓扑结构。
-\end{supplement}
 
 \paragraph{2.\enspace 双曲几何、几何群论与 Sullivan 字典。}
 在曲率恒负的\textbf{双曲平面}中，测地三角形的内角和小于 $\pi$，过直线外一点有无穷多条与该直线不相交的测地线。第\ref{ch:09}回 §8.4 将在单位圆盘 $\D$ 上用 Poincaré 度量给出这一几何的标准模型。
@@ -396,29 +382,27 @@ Turing 研究过可计算实数。Hilbert 与 Ackermann 的判定问题则问，
 
 开头的直角旋转现在有了两种算法。用坐标算，乘以 $i$ 把 $(x,y)$ 换成 $(-y,x)$。用极坐标看，$i$ 的模为 $1$，辐角为 $\pi/2$，所以长度不变，方向转过直角。以后用差商研究曲线怎样变形时，两种算法都会用到。
 
-\begin{furtherreading}
-复数域构造、极坐标与复平面几何对应主教材 Conway I，第 I 章 §§1--5（印刷第 1--7 页）；中文教材可并读谭小江、伍胜健《复变函数简明教程》§1.1（印刷第 1--6 页），以及王晓光《复变函数》第 2.3 节（用复数证明 Ptolemy--Euler 定理）与第 13.2--13.3 节（广义圆与交比）。关于 Sullivan 无游荡域定理与拓展读物，可参阅 D.\ Sullivan, \textit{Quasiconformal homeomorphisms and dynamics I}, Ann.\ of Math.\ 122 (1985), 401--418，以及 M.\ Bonk 与 D.\ Meyer, \textit{Expanding Thurston Maps} (AMS, 2017)。
-\end{furtherreading}
-
 \Needspace{23\baselineskip}
 
-\fi
-
-\BookReview{
+\begin{chapterreview}
 \begin{enumerate}
   \item \AddReviewBookmark{1. 复数域的构造与域公理对照}\textbf{复数域的构造与域公理对照。} 希望乘以 $i$ 把 $(x,y)$ 变成 $(-y,x)$，连续乘两次就得到 $i^2=-1$。把实数 $a$ 对应到 $(a,0)$，取 $i=(0,1)$。展开乘积并用 $i^2=-1$，得到 $(a+ib)(c+id)=(ac-bd)+i(ad+bc)$。若 $a+ib\ne0$，由 $(a+ib)(a-ib)=a^2+b^2>0$ 可知逆元是 $(a-ib)/(a^2+b^2)$。
 
   对照热带代数 $(\R\cup\{-\infty\},\max,+)$：新零元为 $-\infty$、新乘法单位元为 $0$，分配律成立，有限实数 $a$ 的乘法逆元为 $-a$，但 $\max(a,b)\ge a$，故有限的 $a$ 不可能有加法逆元。令 $m=\max(a,b)$。提出 $e^{m/T}$ 后括号内的和在 $1$ 与 $2$ 之间，故 $T\log(e^{a/T}+e^{b/T})$ 与 $m$ 相差至多 $T\log 2$，令 $T\downarrow0$ 即得零温极限。
 \end{enumerate}
 \AddReviewBookmark{2. 共轭、模与极坐标乘法}
-\begin{courserecap}[2.\enspace 共轭、模与极坐标乘法]
-写 $z=a+ib$（$a,b\in\R$）。共轭 $\bar z=a-ib$ 是关于实轴的镜像反射，满足 $|z|^2=z\bar z$、$\Re z=(z+\bar z)/2$、$\Im z=(z-\bar z)/(2i)$。对 $z\ne 0$，全体辐角为集合 $\Arg z=\theta+2\pi\Z$，主辐角 $\arg z\in[0,2\pi)$ 唯一确定。由正弦、余弦的和角公式，极坐标下乘以 $r(\cos\theta+i\sin\theta)$ 等价于缩放 $r$ 倍并逆时针旋转 $\theta$；求乘积、商或共轭的主辐角时须按 $2\pi$ 折回 $[0,2\pi)$。
-\end{courserecap}
+
+\par\smallskip\noindent \textbf{2.\enspace 共轭、模与极坐标乘法。}\enspace 写 $z=a+ib$（$a,b\in\R$）。共轭 $\bar z=a-ib$ 是关于实轴的镜像反射，满足 $|z|^2=z\bar z$、$\Re z=(z+\bar z)/2$、$\Im z=(z-\bar z)/(2i)$。对 $z\ne 0$，全体辐角为集合 $\Arg z=\theta+2\pi\Z$，主辐角 $\arg z\in[0,2\pi)$ 唯一确定。由正弦、余弦的和角公式，极坐标下乘以 $r(\cos\theta+i\sin\theta)$ 等价于缩放 $r$ 倍并逆时针旋转 $\theta$；求乘积、商或共轭的主辐角时须按 $2\pi$ 折回 $[0,2\pi)$。
+
 \begin{enumerate}[start=3]
   \item \AddReviewBookmark{3. 几何对象的复数方程}\textbf{几何对象的复数方程。} 三角不等式 $|z_1-z_2|\le|z_1-z_3|+|z_3-z_2|$ 由 $|u+v|^2=|u|^2+|v|^2+2\Re(u\bar v)$ 与 $\Re(u\bar v)\le |u||v|$ 得到，等号恰在 $z_3\in[z_1,z_2]$ 时成立。写 $z=(z-w)+w$ 再交换 $z,w$，得到 $\bigl||z|-|w|\bigr|\le|z-w|$。直线与圆统一归入广义圆方程 $A|z|^2+\bar Bz+B\bar z+C=0$（$A,C\in\R$）：$A=0,B\ne 0$ 为直线，$A\ne 0$ 且 $|B|^2-AC>0$ 为圆周。对互异四点 $a,b,c,d$，把与 $d$ 有关的三个距离都移到分母里，就会出现倒数之差。令 $T(z)=1/(z-d)$。将 $|T(a)-T(b)|=|a-b|/(|a-d|\,|b-d|)$ 及另两式代入像点的三角不等式，清去分母即得 Ptolemy 不等式
   \[
       |a-c|\,|b-d|\le |a-b|\,|c-d|+|b-c|\,|a-d|.
   \]
 \end{enumerate}
-}
+\end{chapterreview}
 
+\Needspace{4\baselineskip}
+\begin{furtherreading}
+复数域构造、极坐标与复平面几何对应主教材 Conway I，第 I 章 §§1--5（印刷第 1--7 页）；中文教材可并读谭小江、伍胜健《复变函数简明教程》§1.1（印刷第 1--6 页），以及王晓光《复变函数》第 2.3 节（用复数证明 Ptolemy--Euler 定理）与第 13.2--13.3 节（广义圆与交比）。关于 Sullivan 无游荡域定理与拓展读物，可参阅 D.\ Sullivan, \textit{Quasiconformal homeomorphisms and dynamics I}, Ann.\ of Math.\ 122 (1985), 401--418，以及 M.\ Bonk 与 D.\ Meyer, \textit{Expanding Thurston Maps} (AMS, 2017)。
+\end{furtherreading}

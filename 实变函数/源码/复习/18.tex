@@ -1,0 +1,72 @@
+\begin{RefUnit}{18.1}
+\Topic{18.1}{范数的对偶表示与反向测试}
+\Fact{范数公式}{在正测度 Lebesgue 可测集 $E\subseteq\R^n$ 上取实值函数。$1\le p,q\le\infty$，$1/p+1/q=1$。若 $f\in L^p(E)$，则}
+\[
+ \|f\|_p=\sup_{\|g\|_q=1}\left|\int_E fg\,dm\right|
+ =\sup_{0\ne g\in L^q}\frac{\int_E fg\,dm}{\|g\|_q}.
+\]
+\Reason{Hölder 给上界。若 $f\ne0$ 且 $1<p<\infty$，取 $g=|f|^{p-1}\operatorname{sgn}f$，则 $fg=|g|^q=|f|^p$。$p=1$ 取 $\operatorname{sgn}f$。$p=\infty$ 取 $0<\eta<\|f\|_\infty$，把 $\{|f|>\|f\|_\infty-\eta\}$ 与大球相交得有界正测度集 $B$。用 $g=\mathbf1_B\operatorname{sgn}f$ 就得到 $B$ 上的平均值。令 $\eta\downarrow0$。}
+\Fact{上确界未必取到}{$f(x)=x$ 在 $(0,1)$ 上的无穷范数为 $1$，但 $\|g\|_1=1$ 时 $\int x|g|<1$。在 $(1-\eta,1)$ 上取平均得 $1-\eta/2$。范数公式只计算积分泛函的范数，未刻画全部有界线性泛函。}
+\Fact{反向测试}{若 $f$ 可测，尚不知可积性，只要对每个由 $\R^n$ 上非负紧支简单函数限制到 $E$ 得到的 $g$ 有 $\int_E|f|g\le M\|g\|_q$，$M<\infty$，就有 $f\in L^p$ 且 $\|f\|_p\le M$。}
+\Reason{球示性函数测试先给局部可积性。$1<p<\infty$ 时取简单函数截于递增大球，使 $0\le g_k\uparrow|f|^{p-1}$。由 $g_k^{q-1}\le |f|$，有 $\|g_k\|_q^q\le M\|g_k\|_q$。$g_k$ 有界且紧支故范数有限，约去非零因子并用 $(q-1)p=q$ 得 $\int g_k^q\le M^p$，零范数时也成立。单调收敛即得结论。}
+\Fact{两个端点}{$p=1$ 用大球示性函数，令球半径趋于无穷。$p=\infty$ 时若 $\{|f|>\lambda\}$ 对某个 $\lambda>M$ 有正测度，取其有界正测度子集的示性函数测试，便有 $\lambda\le M$，矛盾。}
+\end{RefUnit}
+\begin{RefUnit}{18.2}
+\Topic{18.2}{积分形式的 Minkowski 不等式}
+\Fact{混合积分}{设 $h$ 在 $\R^n\times\R^k$ 上联合 Lebesgue 可测，$1\le p\le\infty$。按 \See{13.1} 在截面不可测的例外参数上把截面积分或范数补零，则}
+\[
+ \left\|\int |h(\cdot,y)|\,dy\right\|_p
+ \le \int\|h(\cdot,y)\|_p\,dy=:M.
+\]
+\Reason{有限幂次的切片范数可测性用 Tonelli。无穷范数大于 $a\ge0$ 等价于 $\{|h(\cdot,y)|>a\}$ 有正测度。设 $M<\infty$，用非负紧支简单函数 $g(x)$ 测试。由 Tonelli 换序，再对 $x$ 用 Hölder，}
+\[
+ \int g(x)\!\left(\int |h(x,y)|\,dy\right)dx
+ \le\int\|g\|_q\|h(\cdot,y)\|_p\,dy=M\|g\|_q .
+\]
+\Fact{变号积分}{由 \See{18.1} 的反向测试得结论，且 $M<\infty$ 时 $h(x,\cdot)$ 几乎处处可积，从而 $\|\int h(\cdot,y)\,dy\|_p\le M$。取 $h(x,y)=K(y)f(x-y)$（$K\in L^1$，$f\in L^p$），由平移不变得 $\|K*f\|_p\le\|K\|_1\|f\|_p$。}
+\end{RefUnit}
+\begin{RefUnit}{18.3}
+\Topic{18.3}{Brézis--Lieb 引理与平移}
+\Fact{分离}{若 $0<p<\infty$，$f_j\to f$ 几乎处处且 $\int|f_j|^p\le M<\infty$，记 $b_j=f_j-f$，则 $f\in L^p$ 且}
+\[
+ D_j=\bigl|\,|f_j|^p-|f|^p-|b_j|^p\,\bigr|,\qquad \int D_j\to0 .
+\]
+\Fact{辅助估计}{对 $\eta>0$，有 $\bigl|\,|a+b|^p-|b|^p\,\bigr|\le C_\eta|a|^p+\eta|b|^p$。若 $a\ne0$，置 $t=b/a$。当 $|t|>2$ 时，中值定理给出 $\bigl|\,|1+t|^p-|t|^p\,\bigr|=O(|t|^{p-1})$。减去 $\eta|t|^p$ 后两端趋于负无穷，中间紧区间上连续有界。}
+\Reason{Fatou 给出 $\int|f|^p\le M$。以 $a=f,b=b_j$ 代入，得 $(D_j-\eta|b_j|^p)_+\le(1+C_\eta)|f|^p$。固定 $\eta$，正部几乎处处趋零，由控制收敛其积分趋零。另由低幂的次可加性或高幂的凸性，}
+\[
+ \int |b_j|^p\le\max\{1,2^{p-1}\}\int(|f_j|^p+|f|^p)\le\max\{2,2^p\}M .
+\]
+\Fact{取极限}{故 $\limsup_j\int D_j\le\eta\max\{2,2^p\}M$。令 $\eta\downarrow0$。当 $p<1$ 时不能直接使用范数三角不等式。}
+\Fact{判据}{已知 $f_j,f\in L^p$ 且 $f_j\to f$ 几乎处处，则 $\int|f_j|^p\to\int|f|^p$ 当且仅当 $\int|f_j-f|^p\to0$。正向由幂次积分收敛得到有界性，再用分离式。反向可直接用反三角不等式或 $\bigl||u|^p-|v|^p\bigr|\le|u-v|^p$（$p<1$）。}
+\Fact{平移练习}{对 $f,g\in L^p(\R^n)$，$H(t)=\int|f(x)+g(x+t)|^p\,dx$，由 \See{17.5} 得 $H(\infty)=\|f\|_p^p+\|g\|_p^p$。在有限点，$p\ge1$ 比较 $H^{1/p}$，$p<1$ 比较 $H$，均归于平移连续性。低幂时先换用紧支连续函数，按幂次积分加误差。故 $H$ 连续延拓到一点紧化空间。}
+\end{RefUnit}
+\begin{RefUnit}{18.4}
+\Topic{18.4}{恒同逼近与平移连续性}
+\Fact{三个条件}{在 $\R^n$ 上，$\int K_\varepsilon=1$，$\int|K_\varepsilon|\le C$，且对每个固定 $\delta>0$，$T_\varepsilon(\delta)=\int_{|y|\ge\delta}|K_\varepsilon(y)|\,dy\to0$（$\varepsilon\downarrow0$）。若允许变号，$\|K_\varepsilon\|_1=1$ 不能替代归一化。}
+\Fact{连续点}{本性有界的 $f$ 在 $x$ 连续时，取 $\delta$ 使 $|y|<\delta$ 时 $|f(x-y)-f(x)|<\eta$。把 $f(x)$ 写进积分后按球内外拆分，误差至多 $C\eta+2\|f\|_\infty T_\varepsilon(\delta)$。}
+\Fact{范数收敛}{若 $f\in L^p$，$1\le p<\infty$，由 \See{18.2} 得}
+\[
+ \|K_\varepsilon*f-f\|_p\le
+ \int |K_\varepsilon(y)|\,\|f(\cdot-y)-f\|_p\,dy .
+\]
+\Reason{平移连续性使球内的范数差小于 $\eta$，球外至多 $2\|f\|_p$。先让 $\varepsilon\downarrow0$ 再让 $\eta\downarrow0$。无穷范数下跳跃函数的平移差可恒为一。低幂可积不保证局部可积。}
+\Fact{展缩核}{$K\in L^1$ 且 $\int K=1$ 时，取 $K_\varepsilon(y)=\varepsilon^{-n}K(y/\varepsilon)$。换元后积分与绝对值积分均不变，尾积分变为 $\int_{|z|\ge\delta/\varepsilon}|K(z)|\,dz\to0$。}
+\end{RefUnit}
+\begin{RefUnit}{18.5}
+\Topic{18.5}{强恒同逼近与逐点收敛}
+\Fact{强条件}{要求 $\int K_\varepsilon=1$，且 $|K_\varepsilon(y)|\le C\min\{\varepsilon^{-n},\varepsilon^\alpha |y|^{-n-\alpha}\}$，$C,\alpha>0$ 固定，$y=0$ 处只用第一项。记 $v_n=m(B_1(0))$。半径 $\varepsilon$ 内绝对值积分至多 $Cv_n$，半径 $\delta$ 外绝对值积分至多 $Cnv_n(\varepsilon/\delta)^\alpha/\alpha$。先取 $\delta=\varepsilon$ 得一致界，再固定 $\delta$ 得尾积分趋零。}
+\Fact{逐点结论}{对 $f\in L^1$，在每个强 Lebesgue 点 $x$ 有 $(K_\varepsilon*f)(x)\to f(x)$，从而几乎处处成立。}
+\Reason{记 $u(y)=|f(x-y)-f(x)|$。取 $\delta$ 使 $r\le2\delta$ 时 $\int_{B_r}u\le\eta v_nr^n$。内球贡献至多 $Cv_n\eta$。取 $r_k=2^k\varepsilon<\delta$，环带 $r_k\le |y|<\min(2r_k,\delta)$ 的误差至多}
+\[
+ C\varepsilon^\alpha r_k^{-n-\alpha}\eta v_n(2r_k)^n
+ =2^n Cv_n\eta\,2^{-k\alpha}.
+\]
+\Fact{远处与近处}{记 $T_\varepsilon(\delta)=\int_{|y|\ge\delta}|K_\varepsilon(y)|\,dy$，则球外误差至多 $C\varepsilon^\alpha\delta^{-n-\alpha}\|f\|_1+|f(x)|T_\varepsilon(\delta)\to0$。近处等比求和后令 $\eta\downarrow0$。}
+\Fact{反例}{仅有一般恒同逼近时可令权重集中在例外集上。例如 $I_j=(2^{-j},2^{-j}+4^{-j})$，$f=\mathbf1_{\bigcup_{j\ge1}I_j}$ 在零点的球平均趋零，因为半径约 $2^{-j}$ 时截取的总长为 $O(4^{-j})$。但 $K_\varepsilon=4^j\mathbf1_{-I_j}$（$2^{-j}<\varepsilon\le2^{1-j}$，$\varepsilon>1$ 时沿用 $K_1$）给出 $(K_\varepsilon*f)(0)=1$。}
+\end{RefUnit}
+\begin{RefUnit}{18.6}
+\Topic{18.6}{磨光核与紧支光滑逼近}
+\Fact{两个核}{有界、积分为一且满足 $|K(y)|\le A|y|^{-n-\alpha}$ 的核展缩后满足强条件。将 $y/\varepsilon$ 代入衰减界，乘 $\varepsilon^{-n}$ 得 $A\varepsilon^\alpha |y|^{-n-\alpha}$。另由有界性得 $\|K\|_\infty\varepsilon^{-n}$。例如 $\mathbf1_{B_1}/v_n$ 给出球平均。将 $c\exp(-1/(1-|y|^2))$ 在单位开球外补零，取 $c$ 使积分为一，得到紧支光滑核 $\rho$。负号使指数函数比 $1-|y|^2$ 的任意正幂更快趋零，各阶导数在边界上也都为零。}
+\Fact{卷积求导}{$f\in L^1$ 时 $\rho_\varepsilon*f\to f$ 几乎处处，$f\in L^p$（$1\le p<\infty$）时有 $L^p$ 收敛。后者由 Hölder 知局部可积。当 $|x-x_0|<1$ 时，$\rho_\varepsilon(x-y)$ 在 $|y-x_0|>1+\varepsilon$ 处为零。可先把 $f$ 截在该闭球上，再用 \See{15.6} 将任意阶导数落到核上。若 $f$ 处处为正，卷积仍处处为正，可见光滑不保证紧支。}
+\Fact{稠密}{设 $1\le p<\infty$，先选 $R$ 使 $f_R=f\mathbf1_{B_R}$ 与 $f$ 的 $L^p$ 距离小于 $\eta/2$，再选 $\varepsilon$ 使 $\rho_\varepsilon*f_R$ 与 $f_R$ 的距离小于 $\eta/2$。此时卷积光滑。若 $|x|>R+\varepsilon$，则 $|y|<R$ 蕴含 $|x-y|>\varepsilon$，故卷积在半径 $R+\varepsilon$ 的闭球外为零。两次误差之和不足 $\eta$，故 $C_c^\infty$ 在 $L^p$ 中稠密。无穷范数下常函数一是反例。}
+\end{RefUnit}

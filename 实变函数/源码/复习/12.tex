@@ -3,7 +3,7 @@
 \Fact{简单函数}{取 $f\in L^1(E)$，$E\subseteq\R^n$ 可测。将正负部分截断再分层，得到简单函数 $s_j\to f$，$|s_j|\le|f|$。由控制收敛得 $\|s_j-f\|_1\to0$。非零值 $c$ 的等值集测度至多为 $\|f\|_1/|c|$。}
 \Fact{阶梯函数}{将每个非零层 $A$ 换成有限方体并 $B$ 在 $E$ 上的限制，误差至多为 $|c|m(A\symd B)$。层数固定后，逐层分配误差。}
 \Fact{紧支连续函数}{对有限测度层，取紧集 $K\subseteq A\subseteq U$，$U$ 开且 $m(U\setminus K)$ 小。在 $U$ 内取有界开邻域包住 $K$，用距离函数作出在 $K$ 上为一、邻域外为零、介于零和一的连续函数。积分误差至多为 $m(U\setminus K)$。}
-\Fact{分配误差}{若简单函数为 $\sum_{i=1}^k c_i\ind_{A_i}$ 且 $c_i\ne0$，只需逐层将示性函数的积分距离控制在 $\varepsilon/(k|c_i|)$ 内。对连续逼近，取有界开集 $V$ 使 $K\subset V\subset U$，令 $h=d(x,V^c)/(d(x,V^c)+d(x,K))$。$K$ 为空则直接取零。误差只在 $U\setminus K$ 内且不超过一，支撑包含于紧集 $\bar V$。复值函数分实部和虚部处理。}
+\Fact{分配误差}{若简单函数为 $\sum_{i=1}^k c_i\ind_{A_i}$ 且 $c_i\ne0$，只需逐层将示性函数的积分距离控制在 $\varepsilon/(k|c_i|)$ 内。对连续逼近，取有界开集 $V$ 使 $K\subset V\subseteq\overline V\subset U$。当 $K$ 非空时可取 $V=\{x:d(x,K)<\delta\}$，其中 $\delta>0$ 足够小。令 $h=d(x,V^c)/(d(x,V^c)+d(x,K))$。$K$ 为空则直接取零。误差只在 $U\setminus K$ 内且不超过一，支撑包含于紧集 $\bar V$。复值函数分实部和虚部处理。}
 \end{RefUnit}
 \begin{RefUnit}{12.2}
 \Topic{12.2}{平移连续与变分法基本引理}
@@ -11,19 +11,20 @@
 \[\|\tau_hf-f\|_1\le2\|f-g\|_1+\|\tau_hg-g\|_1.\]
 \Fact{极限}{$g$ 一致连续且小平移都支撑在同一有界集上，故末项趋零。此法不要求 $f$ 在任何一点连续。}
 \Fact{固定因子}{$f\in L^1$，若 $g_j$ 一致有界且 $g_j\to g$ 于 $L^1$，则 $\int fg_j\to\int fg$。先截去 $|f|$ 的大值，再用有界部分估计误差。}
-\Fact{基本引理}{开集 $\Omega$ 上 $f\in L^1$，若对每个紧支连续试验函数 $\varphi$ 都有 $\int_\Omega f\varphi=0$，则 $f=0$ 几乎处处。用有界连续逼近检验正、负水平集即可。}
+\Fact{变分法基本引理}{设 $E\subseteq\R^n$ 可测，$f\in L^1(E)$。若对每个实值 $\varphi\in C_c(\R^n)$ 都有 $\int_E f\varphi=0$，则 $f=0$ 几乎处处。若 $E$ 是开集，仅用 $C_c(E)$ 测试就够了。}
 \Fact{固定因子的估计}{若 $|g_j|\le M$，由几乎处处收敛子列得 $|g|\le M$ 几乎处处。对任意 $A>0$，有}
 \[\int |f|\,|g_j-g|\le A\|g_j-g\|_1+2M\int_{\{|f|>A\}}|f|.\]
-\Fact{变分法的应用}{先选大 $A$ 再令 $j\to\infty$。对 $D=\{f>\varepsilon\}$，用 \See{12.1} 取 $0\le g_j\le1$、支撑紧含于 $\Omega$ 的连续函数在 $L^1$ 中逼近 $\ind_D$，只需使所选开外包也落在 $\Omega$ 内。于是 $\varepsilon m(D)\le\int_D f=0$。对 $-f$ 同理，再取可数正阈值得证。复值时对实、虚部分别做。}
+\Reason{先选大 $A$ 再令 $j\to\infty$，便得固定因子的结论。对实值 $f$ 及 $\varepsilon>0$，令 $D=\{x\in E:f(x)>\varepsilon\}$。因 $\varepsilon m(D)\le\|f\|_1$，可用 \See{12.1} 取 $0\le g_j\le1$、$g_j\in C_c(\R^n)$，在 $L^1(E)$ 中逼近 $\ind_D$。于是 $\varepsilon m(D)\le\int_D f=\lim_j\int_E f g_j=0$。对 $-f$ 同理，再取 $\varepsilon=1/k$ 即得结论。复值函数分实、虚部处理。}
+\Fact{支集的位置}{若 $E$ 开，把开外包 $U$ 换为 $U\cap E$。对非空紧集 $K\subset D$，取足够小的有界开邻域 $V$ 使 $K\subset V\subseteq\overline V\subset U\cap E$。这样距离函数构造出的 $g_j$ 的支集落在紧集 $\overline V$ 内，可用 $C_c(E)$ 作测试。}
 \Pitfall{在 $(0,1)$ 上，$f=x^{-1/2}$ 可积，$g_j=\sqrt j\,\ind_{(0,1/j)}$ 在 $L^1$ 中趋零，$\int fg_j$ 却恒为二。缺少统一高度界时上述估计失效。}
 \end{RefUnit}
 \begin{RefUnit}{12.3}
 \Topic{12.3}{高频振荡与周期平均}
 \Fact{从区间到函数}{在有限区间 $(a,b)$ 上，若可测 $g_j$ 一致有界且每个 $a<c<b$ 都满足 $\int_a^c g_j\to M(c-a)$，则每个 $f\in L^1(a,b)$ 都有 $\int f g_j\to M\int f$。先相减得到子区间结论，再对阶梯函数线性组合，最后用统一界吸收逼近误差。}
-\Fact{Fejér 平均}{有界可测 $T$ 周期函数 $g$ 在完整周期上贡献固定，首尾不足一周期的总误差经缩放后趋零。因此}
-\[\lim_{\lambda\to+\infty}\int_a^b f(x)g(\lambda x)\,dx=\frac{1}{T}\int_0^Tg(t)\,dt\int_a^b f(x)\,dx.\]
+\Fact{Fejér 平均}{有界可测 $T$ 周期函数 $g$ 在完整周期上贡献固定，首尾不足一周期的总误差经缩放后趋零。相位 $\theta_\lambda$ 可随正频率 $\lambda$ 任意改变，仍有}
+\[\lim_{\lambda\to+\infty}\int_a^b f(x)g(\lambda x+\theta_\lambda)\,dx=\frac{1}{T}\int_0^Tg(t)\,dt\int_a^b f(x)\,dx.\]
 \Fact{常用均值}{$g(t)=e^{it}$ 时均值为零，给出 Riemann--Lebesgue 引理。改用 $|\sin t|$ 或 $\sin^2t$，均值分别为 $2/\pi$ 与 $1/2$。}
-\Reason{记 $\bar g=T^{-1}\int_0^Tg$。对任一有限区间 $I$，换元 $t=\lambda x$，去掉完整周期后，$|\int_I(g(\lambda x)-\bar g)\,dx|\le4T\|g\|_\infty/\lambda$。故对有限个区间示性函数的线性组合也收敛。由 $|\int(f-s)(g(\lambda x)-\bar g)|\le2\|g\|_\infty\|f-s\|_1$ 可推广到任意可积 $f$，定义域为半轴或整条实轴也成立。特别有}
+\Reason{记 $\bar g=T^{-1}\int_0^Tg$。对任一有限区间 $I$，换元 $t=\lambda x+\theta_\lambda$，去掉完整周期后，$|\int_I(g(\lambda x+\theta_\lambda)-\bar g)\,dx|\le4T\|g\|_\infty/\lambda$，此界与相位无关。故对有限个区间示性函数的线性组合也收敛。由 $|\int(f-s)(g(\lambda x+\theta_\lambda)-\bar g)|\le2\|g\|_\infty\|f-s\|_1$ 可推广到任意可积 $f$，定义域为半轴或整条实轴也成立。特别有}
 \[\lim_{j\to\infty}\int_0^\infty f(x)|\sin(jx)|\,dx=\frac2\pi\int_0^\infty f(x)\,dx.\]
 \end{RefUnit}
 \begin{RefUnit}{12.4}

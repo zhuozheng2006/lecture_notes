@@ -28,12 +28,10 @@
 \end{tikzpicture}
 \end{center}
 }
-\ifreviewonly\else
-\begin{coursemotivation}
+
 在单位圆盘 $\D$ 内，从圆心到任意一点都能沿半径直走，沿途也可以用同一个 Taylor 级数计算全纯函数的值。换成弯曲狭长的区域，即使没有孔洞，连接两点的线段也可能走到区域外。能否换一套全纯坐标，把这样的区域一一映到整个单位圆盘上？
 
 先试上半平面 $\mathbb H$。分式 $w=(z-i)/(z+i)$ 把 $i$ 送到 $0$。对 $\Im z>0$，点 $z$ 离 $i$ 比离 $-i$ 近，所以 $|w|<1$。反过来，解出 $z=i(1+w)/(1-w)$，它的虚部是 $(1-|w|^2)/|1-w|^2$。只要 $|w|<1$，这个虚部就为正。若把上半平面换成任意单连通真子域 $\Omega\subsetneq\C$，边界上可能连一段直线也找不到。与其一开始就要求映满圆盘，能否先把 $\Omega$ 单叶地映入圆盘，再让像域尽量扩大，直到一个点也不漏？
-\end{coursemotivation}
 
 \section{黎曼映射问题与单叶像的单连通性}\label{sec:riemann-problem}
 
@@ -59,7 +57,9 @@
 若 $\Omega\subseteq\C$ 是单连通区域，$f:\Omega\to\C$ 全纯且单叶，则像集 $G=f(\Omega)$ 也是单连通区域。
 \end{theorem}
 
-开映射定理说明 $G$ 开，连续性保证 $G$ 连通。若用第\ref{ch:04}回 §3.3 的闭路收缩定义，单连通性可直接由同胚性得到。若改从 Jordan 曲线的内部来理解这个结论，就多出一个问题。给定 $G$ 中一条 Jordan 曲线，曲线本身可以经 $f^{-1}$ 拉回，但它在整个平面中围出的点是否都属于 $G$，还没有证明。为避免先用到结论，下面只拉回曲线，再用辐角原理数内部各点的原像。
+\begin{proof}开映射定理说明 $G$ 开，连续性保证它连通。由 §7.4 和 §3.4，逆映射连续。取 $G$ 内任意闭路，以 $f^{-1}$ 拉回 $\Omega$，在 $\Omega$ 中缩成一点，再用 $f$ 把收缩送回 $G$。这就按 §3.3 的定义证明了单连通性。\end{proof}
+
+若改从 Jordan 曲线的内部来理解这个结论，就多出一个问题。给定 $G$ 中一条 Jordan 曲线，曲线本身可以经 $f^{-1}$ 拉回，但它在整个平面中围出的点是否都属于 $G$，还没有证明。为避免先用到结论，下面只拉回曲线，再用辐角原理数内部各点的原像。
 
 对平面上任意 Jordan 曲线 $C$，记 $\operatorname{ins} C$ 与 $\operatorname{out} C$ 分别为 $\C\setminus C$ 的有界分支与无界分支。Jordan 曲线定理指出两者的公共边界都是 $C$。另引用 Jordan 曲线的绕数定理（Conway II，第 XIII 章 \S1，定理 1.3 与推论 1.4）。若 $C$ 可求长，则对任意 $w\in\operatorname{ins}C$ 有 $|n(C;w)|=1$，对任意 $w\in\operatorname{out}C$ 有 $n(C;w)=0$（内部绕数的正负随曲线定向而定）。我们还要验证单连通域的一个几何性质，对域内每条 Jordan 曲线 $C$，其整个内部 $\operatorname{ins}C$ 都落在域内。由于判据允许的曲线 $C$ 未必可求长，做围道积分之前，先要在域内构造一条从外侧围住它的分段光滑 Jordan 曲线。
 
@@ -108,30 +108,39 @@
   =\left|\frac{1}{2\pi i}\int_{f\circ\Gamma'}\frac{dw}{w-w_0}\right|
   =|n(\Gamma;w_0)|=1.
 \]
-（取绝对值避免了预先判别像曲线 $f\circ\Gamma'$ 的定向。）由此知每个 $w_0\in\operatorname{ins}\Gamma$ 在 $\operatorname{ins}\Gamma'$ 内恰有一个原像，故 $\operatorname{ins}\Gamma\subseteq f(\operatorname{ins}\Gamma')\subseteq G$，特别地 $\operatorname{ins}\gamma\subseteq\operatorname{ins}\Gamma\subseteq G$。这样便证明了 $G$ 包含其中每条 Jordan 曲线的内部。下面先用收缩定义直接证明 $G$ 单连通，再说明两种刻画为何等价。
+（取绝对值避免了预先判别像曲线 $f\circ\Gamma'$ 的定向。）由此知每个 $w_0\in\operatorname{ins}\Gamma$ 在 $\operatorname{ins}\Gamma'$ 内恰有一个原像，故 $\operatorname{ins}\Gamma\subseteq f(\operatorname{ins}\Gamma')\subseteq G$，特别地 $\operatorname{ins}\gamma\subseteq\operatorname{ins}\Gamma\subseteq G$。这样便证明了 $G$ 包含其中每条 Jordan 曲线的内部。下面再检验这一几何条件与单连通的关系。
 \end{proof}
 
-\begin{supplement}[原像内部与像内部精确相等、反演对照，以及闭路收缩短证]
-\textbf{（1）原像内部不会映到像曲线外部。} 若将上述证明中的 $w_0$ 改取在 $\operatorname{out}\Gamma$，右端绕数变为 $0$，故 $f-w_0$ 在 $\operatorname{ins}\Gamma'$ 内没有零点；至于 $\Gamma$ 上的每一点，它已经在 $\Gamma'$ 上有了原像，由 $f$ 的单射性也不能再由 $\operatorname{ins}\Gamma'$ 映出。结合主证明即得精确对应
+\textbf{原像内部不会映到像曲线外部。} 若将上述证明中的 $w_0$ 改取在 $\operatorname{out}\Gamma$，右端绕数变为 $0$，故 $f-w_0$ 在 $\operatorname{ins}\Gamma'$ 内没有零点；至于 $\Gamma$ 上的每一点，它已经在 $\Gamma'$ 上有了原像，由 $f$ 的单射性也不能再由 $\operatorname{ins}\Gamma'$ 映出。结合主证明即得精确对应
 \[
   f(\operatorname{ins}\Gamma')=\operatorname{ins}\Gamma.
 \]
 不妨与球面反演作一对照：在黎曼球面上，$f(z)=1/z$ 把单位圆映为自身，却把单位圆盘内部 $0<|z|<1$ 映到外部 $|w|>1$（圆心 $0$ 映到 $\infty$）。为什么前面的论证排除了这种“里外翻转”？对正向单位圆和任意 $|w_0|>1$，函数 $1/z-w_0$ 在圆内恰有一个零点 $1/w_0$，同时还有一个极点 $0$，辐角原理计得 $1-1=0$。主证明中能凭外点绕数为零断定圆内全无原像，关键正在于 $f$ 在整块 $\operatorname{ins}\Gamma'$ 上全纯，极点数严格为零。
 
-\textbf{（2）从闭路收缩定义出发的短证。} 若采用第\ref{ch:04}回 §3.3 的定义，只要能把每条闭路缩成一点即可。取 $G$ 中一条闭路 $\sigma$。先用 $f^{-1}$ 把它拉回 $\Omega$，再在 $\Omega$ 内把这条闭路缩成一点。把收缩的每一步都用 $f$ 送回 $G$，就得到 $\sigma$ 在 $G$ 中的收缩。这里用到的只是 $f$ 和 $f^{-1}$ 都连续，所以任意同胚都保持单连通性。
-\end{supplement}
-
-\begin{supplement}[为什么检验简单多边形已经足够]\label{extra:jordan-fill}
+\begin{proposition}[平面域的单连通判据]\label{extra:jordan-fill}
 第\ref{ch:04}回 §3.3 以“每条连续闭路都能在域内缩成一点”定义单连通。对平面区域 $G$ 而言，这一拓扑定义、“域内每条 Jordan 曲线的内部都在 $G$ 内”、以及“仅要求域内每条简单闭多边形的内部都在 $G$ 内”三条判据彼此等价。
-
-先设 $G$ 满足闭路可缩。给定 $G$ 内任意 Jordan 曲线 $\gamma$，按主定理第一步用有限圆盘构作可求长的外包圈 $\Gamma\subset G$，使 $\operatorname{ins}\gamma\subseteq\operatorname{ins}\Gamma$。若某点 $w\in\operatorname{ins}\gamma$ 竟落在 $G$ 外，则 $\Gamma$ 在 $G$ 内的连续收缩全程避开 $w$；由第\ref{ch:08}回 §7.1 绕数的同伦不变性必有 $n(\Gamma;w)=0$，与内点绕数绝对值为 $1$ 矛盾。这一构造同时也顺带跨越了 $\gamma$ 自身可能不可求长的技术障碍。
+\end{proposition}
+\begin{proof}
+先设 $G$ 满足闭路可缩。给定 $G$ 内任意 Jordan 曲线 $\gamma$，按本节外包曲线的构造用有限圆盘构作可求长的外包圈 $\Gamma\subset G$，使 $\operatorname{ins}\gamma\subseteq\operatorname{ins}\Gamma$。若某点 $w\in\operatorname{ins}\gamma$ 竟落在 $G$ 外，则 $\Gamma$ 在 $G$ 内的连续收缩全程避开 $w$；由第\ref{ch:08}回 §7.1 绕数的同伦不变性必有 $n(\Gamma;w)=0$，与内点绕数绝对值为 $1$ 矛盾。这一构造同时也顺带跨越了 $\gamma$ 自身可能不可求长的技术障碍。
 
 反之，假设 $G$ 包含其中每条简单闭多边形的内部。任取 $G$ 中连续闭路 $\sigma$：沿其紧轨迹取闭包含于 $G$ 的有限圆盘覆盖，再借助参数区间的 Lebesgue 数（§2.5）作细划分，使每一小段都落在同一个盘中。在各圆盘内沿直线把每小段连续形变为连接两端点的线段（保持端点不动），便将 $\sigma$ 同伦为一条闭折线。
 
 接下来只需处理闭折线。删去相邻的重复顶点，把非共线边的交点及共线重叠段的端点都补进顶点表，得到一张有限平面图。沿折线走，第一次遇到走过的顶点时就停下。从上次到达这个顶点起，刚走过的这段是一条小闭路，中间没有重复顶点。若它沿同一条边往返，直接沿边退回就能消去。
 
 其余情形下，这条小闭路是简单闭多边形，按假设它连同内部都在 $G$ 内。将它剖分成三角形，再用同样的对角线剖分一个顶点数相同的凸多边形。两两对应的三角形之间作仿射变换，公共边上的映射相同，拼起来就得到两个闭多边形之间的同胚。这样也看出闭多边形同胚于闭圆盘。在凸多边形内沿线段缩向接点，再把这个形变搬回来，就能在接点固定的条件下消去子闭路。每步操作都严格减少剩余边数，有限步后整条闭路缩成一点。因此，在平面区域里仅检验简单闭多边形便足以确立单连通性。
-\end{supplement}
+\end{proof}
+
+\begin{corollary}[球面补集判据]
+平面区域 $G$ 单连通，当且仅当 $\Chat\setminus G$ 连通。
+\end{corollary}
+
+\begin{proof}
+若球面补集连通，给定 $G$ 内一条简单闭多边形，补集避开这条曲线，又包含 $\infty$，故整个补集都在外部。多边形的内部全在 $G$ 内，由刚证的多边形判据知 $G$ 单连通。
+
+反过来，若球面补集不连通，可把它分成两个不交的非空闭集 $A,B$，其中 $\infty\in B$。想在域内画出围住 $A$ 的闭折线，可以借助细方格。固定 $b\in A$，平移网格使 $b$ 落在一个方格内部。取所有碰到 $A$ 的闭方格，再添上与它们共边或共顶点的一层邻格。因为 $A$ 在平面内紧，所取方格只有有限个。又因 $A$ 与 $B$ 在平面内的部分有不交的邻域，网格取到足够细，所有选中的方格便都避开 $B$。
+
+沿每个方格正向绕一周。公共边两两反向抵消。添的一层邻格使 $A$ 落在方格并的内部，所以余边避开 $A$，全在 $G$ 内。每个顶点处入边数等于出边数，故余边可以依次连成若干闭折线。它们对 $b$ 的总绕数等于原来各方格的绕数之和，恰为 $1$，因为只有一格包含 $b$。若 $G$ 单连通，每条闭折线都能在域内收缩，按 §7.1 对域外点 $b$ 的绕数都应为零，矛盾。
+\end{proof}
 
 \section{紧集穷竭与紧集上一致收敛度量}
 
@@ -187,15 +196,13 @@
 {\small 在圆环中，从内外两圈同时留出到补集的余量。当 $n$ 增大，蓝色紧集逐渐占满圆环；它的有界补分支始终包含原圆环的孔。}
 \end{center}
 
-\begin{supplement}[前三项穷竭条件能否保证第四项？第四项又用在何处？]
-在 $G=\C$ 中取
+\textbf{前三项穷竭条件能否保证第四项？第四项又用在何处？}\enspace 在 $G=\C$ 中取
 \[
   L_n=\overline B(0,3n)\setminus B(3n-1,\tfrac12),\qquad n\ge1 .
 \]
 每一层都在大圆盘靠近右缘的地方挖去一个小开盘。因为下一层的小孔完全位于 $|z|>3n$，我们仍有 $L_n\subset\operatorname{int}L_{n+1}$，且任何固定紧集最终都落入大圆盘内并远离不断右移的小孔，故前三项全部满足，足以用来检验内闭一致收敛。可是 $\Chat\setminus L_n$ 在每一层都多出一个有界补分支 $B(3n-1,\tfrac12)$，它根本没有碰到 $\Chat\setminus G=\{\infty\}$。
 
-这正是第四项单独排除的情形。虽然紧随其后构造内闭一致收敛度量时只用到前三条，但在有理函数逼近理论（特别是 \textbf{Runge 逼近定理}）中，第四项却是不可或缺的：若要把 $K_n$ 外的极点通过级数展开逐步“推走”到真正的补集 $\Chat\setminus G$ 里，就必须保证 $\Chat\setminus K_n$ 的每个连通分支都与 $\Chat\setminus G$ 相连。特别地，当 $G$ 单连通时，$\Chat\setminus G$ 是连通的；第四项立刻确保每一层的 $\Chat\setminus K_n$ 也保持连通（没有多出人工小孔），从而一切极点都能一路推到无穷远，得出“单连通区域上的每个全纯函数都能在紧集上被多项式一致逼近”这一核心推论。
-\end{supplement}
+这正是第四项单独排除的情形。虽然紧随其后构造内闭一致收敛度量时只用到前三条，但在有理函数逼近理论（特别是 \textbf{Runge 逼近定理}）中，第四项却是不可或缺的：若要把 $K_n$ 外的极点通过级数展开逐步“推走”到真正的补集 $\Chat\setminus G$ 里，就必须保证 $\Chat\setminus K_n$ 的每个连通分支都与 $\Chat\setminus G$ 相连。特别地，当 $G$ 单连通时，由 §12.1 的球面补集判据知 $\Chat\setminus G$ 连通；第四项立刻确保每一层的 $\Chat\setminus K_n$ 也保持连通（没有多出人工小孔），从而一切极点都能一路推到无穷远，得出“单连通区域上的每个全纯函数都能在紧集上被多项式一致逼近”这一核心推论。
 
 现在把内闭一致收敛装进一个具体度量。设 $(X,d)$ 为完备度量空间，$C(G,X)$ 是所有连续映射 $G\to X$ 组成的空间。先固定满足上述前三条的任一紧穷竭 $\{K_n\}_{n\ge 1}$（此处用不到第四条）。对任意 $f,g\in C(G,X)$，定义
 \[
@@ -239,9 +246,7 @@ $\rho(f_j,f)\to0$ 当且仅当函数列 $(f_j)$ 在 $G$ 的每个紧子集上一
 
 先直接核验两者的等价性：若 $\overline{\mathcal F}$ 紧，则其中（特别是 $\mathcal F$ 中）每个序列都有在 $\overline{\mathcal F}\subset C(G,X)$ 中收敛的子列；反之，若 $\mathcal F$ 正规，任取 $(g_j)\subset\overline{\mathcal F}$，可逐项选 $f_j\in\mathcal F$ 使 $\rho(g_j,f_j)<1/j$，对 $(f_j)$ 抽出收敛子列 $(f_{j_k})\to f$ 后，三角不等式立刻给出 $g_{j_k}\to f$，且闭包的闭性保证 $f\in\overline{\mathcal F}$。由第二回 §2.5 度量空间中序列紧与紧的等价性，便知 $\overline{\mathcal F}$ 紧。
 
-\begin{supplement}[同一常值族在不同值域中的正规性]
-可选的目标度量空间 $X$ 常见的有 $\R$、$\C$ 以及配备弦距离的黎曼球面 $\Chat$。为了真切体会值域选择的影响，考察任意非空区域 $G$ 上的常值函数族 $\mathcal F=\{f_n:n\ge 1\}$，其中 $f_n(z)\equiv n$。当取 $X=\C$ 时，序列 $(f_n)$ 在每一点都趋于无穷，没有任何在 $\C$ 中收敛的子列，故 $\mathcal F$ 不正规。一旦把值域换成黎曼球面 $\Chat$，由第\ref{ch:03}回 §2.6 的弦距离公式，$d_{\Chat}(f_n(z),\infty)=2/\sqrt{1+n^2}$ 与 $z$ 无关，于是 $f_n$ 在整个 $G$ 上一致收敛到常值映射 $\infty$。对族中任一序列，要么某一项重复出现无穷多次而给出常值子列，要么可抽出下标趋于无穷的子列并一致收敛于 $\infty$；因此同一族函数在 $\Chat$ 中变成了正规族。
-\end{supplement}
+\textbf{同一常值族在不同值域中的正规性。}\enspace 可选的目标度量空间 $X$ 常见的有 $\R$、$\C$ 以及配备弦距离的黎曼球面 $\Chat$。为了真切体会值域选择的影响，考察任意非空区域 $G$ 上的常值函数族 $\mathcal F=\{f_n:n\ge 1\}$，其中 $f_n(z)\equiv n$。当取 $X=\C$ 时，序列 $(f_n)$ 在每一点都趋于无穷，没有任何在 $\C$ 中收敛的子列，故 $\mathcal F$ 不正规。一旦把值域换成黎曼球面 $\Chat$，由第\ref{ch:03}回 §2.6 的弦距离公式，$d_{\Chat}(f_n(z),\infty)=2/\sqrt{1+n^2}$ 与 $z$ 无关，于是 $f_n$ 在整个 $G$ 上一致收敛到常值映射 $\infty$。对族中任一序列，要么某一项重复出现无穷多次而给出常值子列，要么可抽出下标趋于无穷的子列并一致收敛于 $\infty$；因此同一族函数在 $\Chat$ 中变成了正规族。
 
 \begin{remark}[迭代族的正规性与参数的局部连通性]
 第\ref{ch:01}回 §1.4 介绍过的二次多项式族 $P_c(z)=z^2+c$ 说明正规性怎样反映迭代的稳定性。先把参数 $c$ 固定，让初值 $z$ 在黎曼球面上变动，考察迭代生成的函数族
@@ -278,7 +283,7 @@ $\rho(f_j,f)\to0$ 当且仅当函数列 $(f_j)$ 在 $G$ 的每个紧子集上一
 
 连续到闭包是很强的要求。例如割平面 $G=\C\setminus[0,\infty)$ 上的对数分支 $L(z)=\log|z|+i\arg z$（$0<\arg z<2\pi$）处处全纯。从割线上、下两侧趋近同一个 $x>0$，极限分别为 $\log x$ 与 $\log x+2\pi i$。无论怎样定义 $L(x)$ 都无法兼顾两侧，故 $L\in H(G)\setminus A(G)$。这与第\ref{ch:13}回 §11.1 对数开拓的单值性障碍同源。
 
-\begin{supplement}[从点值子列得到同一条紧集收敛子列]
+\begin{proof}[Arzelà--Ascoli 判据的证明]
 \textbf{充分性。} 因为 $G\subseteq\C$ 可分，先取其可数稠密子集 $D=\{a_1,a_2,\ldots\}$。给定任一序列 $(f_j)\subset\mathcal F$，由条件 (1) 依次对 $a_1,a_2,\ldots$ 逐层抽取嵌套子列，使第 $m$ 条子列在 $a_m$ 处收敛；具体地，记第 $m$ 行为 $(f^{[m]}_j)_{j\ge1}$，每行都是上一行的子列。取 Cantor 对角线 $g_j=f^{[j]}_j$。第 $j+1$ 行的第 $j+1$ 项，在第 $j$ 行中的位置至少是 $j+1$，所以原下标严格递增。固定 $m$ 后，从 $g_m$ 起的各项都是第 $m$ 行的项，因此 $(g_j(a_m))$ 收敛。这样就得到在 $D$ 的\emph{每一个}点上都收敛的同一条子列。
 
 下面证明 $(g_j)$ 在每个固定非空紧集 $K\subset G$ 上一致 Cauchy（$K=\varnothing$ 自动成立）。已知收敛的只是稠密集上的值。要比较 $g_j(z)$ 和 $g_k(z)$，先把两者的自变量都移到附近同一个稠密点，再在那里比较。给定 $\varepsilon>0$，三段距离各分到 $\varepsilon/3$。移到稠密点时还要经过一次盘心，所以每一小段只用 $\varepsilon/6$。\par 由条件 (2)，对每个 $x\in K$ 取小盘 $B(x,r_x)\subset G$，使盘内任一点 $z$ 对所有 $f\in\mathcal F$ 都满足 $d(f(z),f(x))<\varepsilon/6$。由 $K$ 的紧性从中选出有限子覆盖 $B(x_1,r_{x_1}),\dots,B(x_m,r_{x_m})$，并在每个盘中各挑一个稠密点 $a^{(\ell)}\in D\cap B(x_\ell,r_{x_\ell})$。由三角不等式，同盘内任意 $z$ 与 $a^{(\ell)}$ 在任何 $f\in\mathcal F$ 下的像距都小于 $\varepsilon/6+\varepsilon/6=\varepsilon/3$。\par 由于仅有有限个稠密点 $a^{(1)},\dots,a^{(m)}$，且 $(g_j(a^{(\ell)}))$ 均收敛（从而 Cauchy），存在统一指标 $N$，使 $j,k\ge N$ 时对所有 $\ell=1,\dots,m$ 都有 $d(g_j(a^{(\ell)}),g_k(a^{(\ell)}))<\varepsilon/3$。于是对任意 $z\in K$，取包含它的某个盘及其稠密点 $a^{(\ell)}$，沿刚才的三段路用三角不等式，得到
@@ -299,11 +304,11 @@ $\rho(f_j,f)\to0$ 当且仅当函数列 $(f_j)$ 在 $G$ 的每个紧子集上一
   \le d\bigl(f_{j_k}(z_{j_k}),f(z_{j_k})\bigr)+d\bigl(f(z_{j_k}),f(a)\bigr)+d\bigl(f(a),f_{j_k}(a)\bigr)\longrightarrow 0,
 \]
 与下界 $\varepsilon_0$ 矛盾。
-\end{supplement}
+\end{proof}
 
 \subsection{从局部有界到正规，半径要留出多少？}\label{sec:montel-local}
-\begin{supplement}[为什么一般连续函数还须另查等度连续]
-对一般的连续函数，函数值控制得再好，也可能振荡得越来越快。例如 $g_n(x)=\sin(nx)$ 在实轴上都以 $1$ 为界，取 $x_n=\pi/(2n)$ 却有 $x_n\to0$ 而 $|g_n(x_n)-g_n(0)|=1$。任一非退化闭区间内，只要 $n$ 足够大，就容得下一对距离为 $\pi/(2n)$ 的相邻零点与波峰。每条子列都有这种振荡，因而不可能在该区间上一致趋于连续函数。\end{supplement}
+
+\textbf{为什么一般连续函数还须另查等度连续。}\enspace 对一般的连续函数，函数值控制得再好，也可能振荡得越来越快。例如 $g_n(x)=\sin(nx)$ 在实轴上都以 $1$ 为界，取 $x_n=\pi/(2n)$ 却有 $x_n\to0$ 而 $|g_n(x_n)-g_n(0)|=1$。任一非退化闭区间内，只要 $n$ 足够大，就容得下一对距离为 $\pi/(2n)$ 的相邻零点与波峰。每条子列都有这种振荡，因而不可能在该区间上一致趋于连续函数。
 
 在复动力系统和复分析里，正规性让我们从任意函数列中抽出收敛子列，甚至使整个族的闭包成为紧集。要判断全纯函数族是否具有这样强的性质，却只需看每个点附近能否取到一个共同的界。因为有柯西公式，一条圆周上的界已经能约束圆内函数值的变化。
 
@@ -330,9 +335,9 @@ $\mathcal F$ 局部有界，当且仅当对每个紧集 $K\subset G$，存在 $M
 \begin{exercise}
 只用紧性给出的有限性证明引理。特别想一想，若只知道在每个点上函数值有界，哪一步就做不下去？
 \end{exercise}
-\begin{supplement}[引理的证明]
+\begin{proof}
 空集情形自动成立。对非空紧集 $K\subset G$，局部有界性对每点 $a\in K$ 给出开邻域 $B(a,r_a)$ 与全族公共界 $M_a>0$（使 $z\in G\cap B(a,r_a)$ 时 $|f(z)|<M_a$）。开覆盖 $K\subset\bigcup_{a\in K} B(a,r_a)$ 有有限子覆盖 $B(a_1,r_{a_1}),\dots,B(a_m,r_{a_m})$，取 $M_K=\max\{M_{a_1},\dots,M_{a_m}\}$ 即可。如果只知道在每个单点 $a$ 上 $\{f(a):f\in\mathcal F\}$ 有界，便没有可供抽取有限子覆盖的开邻域，紧性无从把单点估计直接变成邻域估计。反过来，给定 $a\in G$，取 $r>0$ 使 $K=\overline{B(a,r)}\subset G$，直接沿用 $M_K$ 即可。还要注意，绝不能把“每个紧集上一致有界”误换成“整个 $G$ 上一致有界”：哪怕只取单个函数 $1/(1-z)$，它在 $\D$ 内局部有界，沿实轴趋近 $1$ 时却无界。
-\end{supplement}
+\end{proof}
 
 \begin{courseboard}
 \begin{theorem}[Montel 定理，复值全纯函数族]\label{thm:montel-20}
@@ -407,25 +412,13 @@ $\mathcal F\subset H(G)$ 在紧开拓扑下正规，当且仅当 $\mathcal F$ �
 矛盾。注意这一步只需要极限函数 $f$ 在 $K$ 上连续（从而有界）。
 \end{proof}
 
-\begin{classroomqa}[若最高点一路移向边界，矛盾还成立吗？]
-在 $\D$ 内考虑函数列 $f_n(z)=1/(1-z)$。它的每一项都是同一个函数，当然内闭一致收敛。但取 $z_n=1-1/n$ 就有 $|f_n(z_n)|=n$。这里的高点逃出了每个紧集，所以并无矛盾。将 $\exists a$ 放在 $\forall M$ 之前，就能先固定紧集。界略增即可互换 $<M$ 与 $\le M$，取否定时分别对应 $\ge M$ 与 $>M$。
-\end{classroomqa}
+\textbf{若最高点一路移向边界，矛盾还成立吗？}\enspace 在 $\D$ 内考虑函数列 $f_n(z)=1/(1-z)$。它的每一项都是同一个函数，当然内闭一致收敛。但取 $z_n=1-1/n$ 就有 $|f_n(z_n)|=n$。这里的高点逃出了每个紧集，所以并无矛盾。将 $\exists a$ 放在 $\forall M$ 之前，就能先固定紧集。界略增即可互换 $<M$ 与 $\le M$，取否定时分别对应 $\ge M$ 与 $>M$。
 
-\begin{supplement}[在函数空间里重看反向推理]
-固定非空紧集 $K\subset G$。在 $C(G,\C)$ 上定义 $p_K(f)=\max_K|f|$。由
-\[
-       |p_K(f)-p_K(g)|\le\max_K|f-g|
-\]
-可知 $p_K$ 在紧开拓扑下连续。若 $\mathcal F$ 正规，$p_K$ 就在紧集 $\overline{\mathcal F}$ 上有界，这恰好给出了所需的 $M_K$。
+\ReadFurther{12-1}{1}{从函数空间看正规族的紧集界}
 
-还有哪些量能这样处理？第\ref{ch:07}回 §6.2 的 Weierstrass 收敛定理告诉我们，$H(G)$ 是 $C(G,\C)$ 的闭子空间，且对每个固定的 $k$，求导映射 $f\mapsto f^{(k)}$ 从 $H(G)$ 到自身连续。再在 $a$ 处取值，$f\mapsto |f'(a)|$ 也连续。于是，只要全纯函数族非空且闭包紧，就能在闭包里找到让 $|f'(a)|$ 取到最大值的函数。这正是黎曼映射问题要用的结论。
-\end{supplement}
-
-\begin{supplement}[用导数估计得到同一常数]
 小盘内任一点 $\zeta$ 都有 $\overline{B(\zeta,r/2)}\subset\overline{B(a,r)}$。由第六回 §6.2 Cauchy 估计，$|f'(\zeta)|\le 2M/r$。再沿线段 $[a,z]$ 积分，就得到 $|f(z)-f(a)|\le 2M|z-a|/r$。也可以保留原来的小积分圆，把 $z$ 的活动半径再减到 $r/4$。两种调整都要在活动区域与积分路径之间留出一段固定的正距离。
-\end{supplement}
 
-\begin{supplement}[精选例题：同一列幂函数，加上圆周后会怎样？]
+\begin{example}[幂函数列在开圆盘和闭圆盘上的收敛性]
 在开单位圆盘 $\D$ 上考察 $f_n(z)=z^n$。对任意非空紧集 $K\subset\D$，连续函数 $|z|$ 在 $K$ 上取到严格小于 $1$ 的最大值 $r_K<1$，于是
 \[
   \sup_{z\in K}|f_n(z)|\le r_K^n\longrightarrow 0.
@@ -437,7 +430,7 @@ $\mathcal F\subset H(G)$ 在紧开拓扑下正规，当且仅当 $\mathcal F$ �
    |f_n(1)-f_n(x_n)|=1-\tfrac12=\tfrac12.
 \]
 也可以直接排除一致收敛子列：任一子列限制到 $[0,1]$ 上，在 $[0,1)$ 逐点趋于 $0$ 而在 $1$ 处恒等于 $1$，逐点极限已不连续，不可能是一列连续函数的一致极限。可见逐点相对紧不能代替等度连续。
-\end{supplement}
+\end{example}
 
 \Needspace{10\baselineskip}
 \section{归一化黎曼映射与候选族的闭包}\label{sec:riemann-extremal}
@@ -473,9 +466,8 @@ $\mathcal F\subset H(G)$ 在紧开拓扑下正规，当且仅当 $\mathcal F$ �
 
 \Needspace{7\baselineskip}
 \subsection{暂时放宽满射条件}
-\begin{coursemotivation}
+
 要证明存在性，先只要求把 $\Omega$ 单叶地映\emph{入} $\D$，暂时允许圆盘里有些点取不到。例如 $z\mapsto z/2$ 把 $\D$ 单叶地映入自身，还能把像再放大一倍。从这一族函数中怎样选出一个，使它恰好把圆盘填满？
-\end{coursemotivation}
 
 \Needspace{9\baselineskip}
 \begin{courseboard}
@@ -496,14 +488,11 @@ $\mathcal F\subset H(G)$ 在紧开拓扑下正规，当且仅当 $\mathcal F$ �
 
 把像域想象成圆盘里的气球。若它还没充满圆盘，能否使它在基点附近再张开一些？局部放大倍数 $|f^\prime(a)|$ 正好能衡量这一点。只要让这一个数变大，其他点的导数无须随之增大。
 
-\begin{supplement}[为什么比较基点导数？]
-先做一次倒推：假想归一化满射 $F:\Omega\to\D$ 已经存在。对任何满足 $h(a)=0$ 的全纯映射 $h:\Omega\to\D$，把 $h\circ F^{-1}:\D\to\D$ 代入 Schwarz 引理，立得
+\textbf{为什么比较基点导数？}\enspace 先做一次倒推：假想归一化满射 $F:\Omega\to\D$ 已经存在。对任何满足 $h(a)=0$ 的全纯映射 $h:\Omega\to\D$，把 $h\circ F^{-1}:\D\to\D$ 代入 Schwarz 引理，立得
 \[
           |h'(a)|/F'(a)=|(h\circ F^{-1})'(0)|\le1 .
 \]
 这表明若有解，它必定在基点 $a$ 处取得最大的导数模，自然引导我们在 $\overline{\mathcal F}$ 上最大化基点导数。
-
-\end{supplement}
 
 \textbf{极值落在原族里。} 固定 $a$，考虑
 \[
@@ -523,10 +512,7 @@ $f$ 现在是自变量。给 $H(\Omega)$ 以紧集上一致收敛的度量。若
 定义在全空间上的 $D$ 可取复值，因此先看连续实函数 $|D|$。
 在紧集 $\overline{\mathcal F}\subset H(\Omega)$ 上，$D$ 仅取非负实值（在 $0$ 处取 $0$，在 $\mathcal F$ 上取正实数）。因此它在某点 $F\in\overline{\mathcal F}$ 处达到有限最大值 $M$。由断言一取 $f_0\in\mathcal F$，便知 $M\ge f_0'(a)>0$，故 $F\not\equiv 0$，按断言二必有 $F\in\mathcal F$。
 
-\begin{supplement}[不用紧闭包的说法，能直接取一列函数吗？]
-取 $\overline{B(a,s)}\subset\Omega$，由第六回 §6.2 Cauchy 估计知 $0<\sup_{\mathcal F}f'(a)\le 1/s$，沿一列导数趋于上确界的序列用本回 §12.3 Montel 定理抽收敛子列，再由极限导数为正排除退化，同样得到一个极值映射 $F\in\mathcal F$。
-
-\end{supplement}
+\textbf{不用紧闭包的说法，能直接取一列函数吗？}\enspace 取 $\overline{B(a,s)}\subset\Omega$，由第六回 §6.2 Cauchy 估计知 $0<\sup_{\mathcal F}f'(a)\le 1/s$，沿一列导数趋于上确界的序列用本回 §12.3 Montel 定理抽收敛子列，再由极限导数为正排除退化，同样得到一个极值映射 $F\in\mathcal F$。
 
 \textbf{若仍有漏值，就能再放大导数。}
 反设 $F$ 不是满射，即存在漏值 $b\in\D\setminus F(\Omega)$。由 $F(a)=0\in F(\Omega)$ 知 $b\ne 0$，故 $0<|b|<1$。如果只是再接一个保持原点的圆盘自同构，它只能旋转，基点处的导数模不会变。要利用漏值，可以想到 $0<s<1$ 时 $\sqrt s>s$，开方使非零点的模变大，像却仍留在圆盘内。这个观察只提示了构造，开方后还得把基点的像移回原点，再比较导数。为使开方全纯，先用圆盘自同构 $T_b(w)=(w-b)/(1-\bar b w)$ 将漏值 $b$ 搬到原点，使 $T_b\circ F:\Omega\to\D\setminus\{0\}$ 全纯、单叶且处处无零点。由于 $\Omega$ 单连通，第四回 §4.4 的解析根存在定理保证这个无零点函数在全域可以选定一个全纯平方根。取全纯函数 $q:\Omega\to\C$ 满足
@@ -562,18 +548,9 @@ $f$ 现在是自变量。给 $H(\Omega)$ 以紧集上一致收敛的度量。若
 \]
 这里也可把 $(1+t^2)/(2t)$ 看成 $1$ 和 $|b|$ 的算术平均与几何平均的比。由于 $|b|<1$，等号不可能成立。于是 $G'(a)>F'(a)=M$，与 $M$ 的极大性矛盾。因此 $F(\Omega)=\D$，即 $F$ 是满射。再由单叶性把局部全纯逆拼成整体全纯逆，就得到了所求的双全纯映射。
 
-\begin{classroomqa}[直接比较开方前后的模，能得出导数增大吗？]
-在 $0<|w|<1$ 时，$|\sqrt{w}|>|w|$。这只提示开方值得一试。开方后基点的像已经不在圆心了，直接比较两点到圆心的距离说不出基点导数的大小。算式中的 $1-t^4$ 与 $1/(1-t^2)$ 正好记录了移动漏值和搬回基点这两步各自的影响。
-\end{classroomqa}
-\begin{supplement}[另证开方后导数严格增大]
-刚才的计算求出了放大的精确倍数。如果只想知道为什么导数必然严格增大，不妨把构造倒过来看：写 $G=\lambda T_c\circ q$（$|\lambda|=1$），从 $G$ 恢复 $F$ 只需依次撤去旋转、撤去 $T_c$、平方，再撤去 $T_b$，即
-\[
- F=\Psi\circ G,\qquad
- \Psi(u)=T_b^{-1}\!\left(\bigl[T_c^{-1}(\bar\lambda u)\bigr]^2\right).
-\]
-这里有一个关键区别：开方需要选支，反向的平方却在整个单位圆盘 $\D$ 上处处有定义。故 $\Psi:\D\to\D$ 全纯，且 $\Psi(0)=T_b^{-1}(c^2)=T_b^{-1}(-b)=0$。平方把圆盘内互为相反数的非零点合并，而其余各步都是自同构，所以 $\Psi$ 不单射（不可能是旋转）。Schwarz 引理的等号情形被排除，立即给出 $|\Psi'(0)|<1$；由链式法则，$F'(a)=|\Psi'(0)|G'(a)<G'(a)$。
-\end{supplement}
+\textbf{直接比较开方前后的模，能得出导数增大吗？}\enspace 在 $0<|w|<1$ 时，$|\sqrt{w}|>|w|$。这只提示开方值得一试。开方后基点的像已经不在圆心了，直接比较两点到圆心的距离说不出基点导数的大小。算式中的 $1-t^4$ 与 $1/(1-t^2)$ 正好记录了移动漏值和搬回基点这两步各自的影响。
 
+\ReadFurther{12-2}{2}{由施瓦茨引理比较开方前后的导数}
 
 \subsection{断言一：怎样从漏掉一个点得到漏掉一个圆盘？}
 极值法把找满射的问题化成两件事。第一件是先找到\emph{一个}满足条件的单叶映射。若 $\Omega$ 本身有界，取 $R>\sup_{z\in\Omega}|z-a|$，直接令 $f(z)=(z-a)/R$ 便已在 $\mathcal F$ 中。
@@ -605,9 +582,7 @@ $f$ 现在是自变量。给 $H(\Omega)$ 以紧集上一致收敛的度量。若
 \end{tikzpicture}
 \end{center}
 
-\begin{supplement}[补集里一定找得到这样的射线吗？]
-从 $b_0$ 出发的每条射线都可能遇到 $\Omega$。例如取 $\Omega=\C\setminus\{x+ix^2:x\ge0\}$ 与 $b_0=0$。平面同胚 $(x,y)\mapsto(x,y-x^2)$ 把它化为割平面，故它单连通，补集却不含任何射线。证明不能要求补集中有一条现成的割线。
-\end{supplement}
+\textbf{补集里一定找得到这样的射线吗？}\enspace 从 $b_0$ 出发的每条射线都可能遇到 $\Omega$。例如取 $\Omega=\C\setminus\{x+ix^2:x\ge0\}$ 与 $b_0=0$。平面同胚 $(x,y)\mapsto(x,y-x^2)$ 把它化为割平面，故它单连通，补集却不含任何射线。证明不能要求补集中有一条现成的割线。
 
 图中真正有用的是开方后得到的像域与它关于原点的对称集不相交。即使不知如何剪开平面，也可直接在 $\Omega$ 上开方。为什么选出一支后，另一支的全部值都会留在像域之外？先把 $b_0$ 移到原点，使 $p(z)=z-b_0$ 在 $\Omega$ 上处处非零。因为 $\Omega$ \textbf{单连通}，$p'/p$ 在 $\Omega$ 上存在全局全纯原函数 $L$（解析对数见第\ref{ch:05}回 §4.4，一般单连通域上的原函数结论见第\ref{ch:08}回 §7.3）。调节常数使 $e^{L(a)}=p(a)$，由 $(e^{-L}p)'=e^{-L}(p'-L'p)=0$ 及 $\Omega$ 连通得 $p=e^L$，于是 $g=e^{L/2}$ 即为 $z-b_0$ 的全纯平方根，满足 $g(z)^2=z-b_0$。
 
@@ -652,7 +627,6 @@ $f$ 现在是自变量。给 $H(\Omega)$ 以紧集上一致收敛的度量。若
 
 因为 $g$ 单叶而 $w\mapsto r/(w+g(a))$ 在 $\C\setminus\{-g(a)\}$ 上单射，$u$ 把 $\Omega$ 单叶地映入 $\D$。再以第八回 §8.3 的圆盘自同构 $T_b(w)=(w-b)/(1-\bar b w)$（$|b|<1$）作复合 $v=T_{u(a)}\circ u$，则 $v:\Omega\to\D$ 单叶且 $v(a)=0$。由第七回 §7.4 的单叶函数反函数定理可知 $v'(a)\ne0$，旋转归一化令 $f=\overline{v'(a)}\,v/|v'(a)|$，便有 $f'(a)=|v'(a)|>0$，即 $f\in\mathcal F$。
 
-
 \subsection{断言二：取极限时会失去哪几条性质？}
 第二件事是看清楚，在这样一族函数中取极限时，除了恒零函数还会不会出现别的例外。紧开拓扑已度量化，故 $F\in\overline{\mathcal F}$ 当且仅当存在 $f_n\in\mathcal F$ 满足 $f_n\to F$ 内闭一致。第\ref{ch:07}回 §6.2 的 Weierstrass 收敛定理保证 $F\in H(\Omega)$ 且 $f_n'(a)\to F'(a)$。直接取极限可得
 \[
@@ -687,12 +661,11 @@ $f$ 现在是自变量。给 $H(\Omega)$ 以紧集上一致收敛的度量。若
 
 以上证得 $\overline{\mathcal F}\subseteq\mathcal F\cup\{0\}$。反过来，要证明 $0\in\overline{\mathcal F}$ 恰好需要用到断言一（否则若 $\mathcal F$ 为空，其闭包亦为空）：取断言一构造的 $f_0\in\mathcal F$，对每个 $n\in\Z_+$ 仍有 $f_0/n\in\mathcal F$，而 $\sup_\Omega|f_0/n|\le1/n\to 0$，故 $0\in\overline{\mathcal F}$。因此 $\overline{\mathcal F}=\mathcal F\cup\{0\}$：原族 $\mathcal F$ 本身不闭也不紧，直接用来取极值的是它的紧闭包 $\overline{\mathcal F}$。
 
-
 至此两个断言都已证完。回顾两次开方，构造第一个候选函数时，先把一个域外点移到零，开方后得到整块空盘。排除极值映射的漏值时，先把盘内漏值移到零，开方后再归一化，基点导数便严格增大。两次都靠无零点与单连通性来选取全域一致的分支。
 
 \subsection{割平面及其他标准区域的显式映射}
 
-\begin{supplement}[精选例题：割平面的归一化映射与最优导数]
+\begin{example}[割平面的归一化映射与最优导数]
 在割平面 $G=\C\setminus[0,\infty)$ 上取主辐角 $0<\arg z<2\pi$，固定基点 $a=-1$。先提出一个可直接验算的问题：在所有满足 $h(-1)=0$ 的全纯映射 $h:G\to\D$（甚至不要求单叶）中，$|h'(-1)|$ 最大能取到多少？
 
 先显式构造归一化黎曼映射。令 $s(z)=\sqrt{|z|}\,e^{i\arg(z)/2}$，辐角减半把割平面 $G$ 双全纯地映到上半平面 $\mathbb{H}$（逆映射即平方），并把基点 $-1$ 映至 $s(-1)=i$。再用 Cayley 型分式线性变换把 $\mathbb{H}$ 送到 $\D$、把 $i$ 送到 $0$；在剩下的旋转自由度中，要选出使 $F'(-1)>0$ 的那一支。由 $s^2=z$ 可知 $s'(-1)=1/(2i)$。通常的 $C(w)=(w-i)/(w+i)$ 也满足 $C'(i)=1/(2i)$，所以 $(C\circ s)'(-1)=-1/4$。再转半圈，取 $F=-C\circ s$，就得到
@@ -707,39 +680,25 @@ $f$ 现在是自变量。给 $H(\Omega)$ 以紧集上一致收敛的度量。若
   \frac{i-1}{i+1}=i\qquad\text{与}\qquad \frac{i+1}{i-1}=-i.
 \]
 在割线的单侧，$s(z)$ 与 $F(z)$ 都能跨越 $1$ 局部解析开拓；但若新开集同时包含整个割平面和点 $1$，则单值函数在 $1$ 处不可能兼顾 $i$ 与 $-i$ 两个不同的极限值——这与第\ref{ch:13}回 §11.1 割平面对数无法整体开拓是同一重拓扑障碍。
-\end{supplement}
+\end{example}
 
-\begin{supplement}[标准区域的显式共形映射]
-若边界由射线或圆弧组成，可以先追踪边界和一个内点，把区域化为更熟悉的形状。以下前三种情形都能化到圆盘，最后一种还需留意无穷远点是否属于区域。
-\begin{enumerate}
-  \item \textbf{分式线性变换。} 圆盘和半平面由 Cayley 变换互换。对两条圆弧围成且有两个不同顶点的月牙形区域，把两顶点分别送到 $0$ 与 $\infty$，两条边便落在过原点的两条直线上。用一个内点确定对应的角域，再按其张角选取幂映射。
-  \item \textbf{扇形上的幂映射。} 旋转后写作 $S_\alpha=\{r e^{i\theta}:r>0,\ 0<\theta<\alpha\pi\}$，其中 $0<\alpha\le2$。在此辐角分支上取 $z^{1/\alpha}=r^{1/\alpha}e^{i\theta/\alpha}$，辐角便恰好遍历 $(0,\pi)$，故它双全纯映到上半平面。$\alpha=2$ 给出割平面的开方。
-  \item \textbf{条带上的指数。} $e^{x+iy}=e^xe^{iy}$ 将 $0<y<\pi$ 的条带双全纯映到上半平面，逆映射取辐角在 $(0,\pi)$ 的对数。
-  \item \textbf{Joukowski 映射。} $J(z)=(z+z^{-1})/2$ 将 $|z|>1$ 双全纯映到 $\C\setminus[-1,1]$。事实上 $J(z)=w$ 的两根满足 $z_1z_2=1$；单位圆上的根给出 $w=\cos\theta\in[-1,1]$，故每个段外点恰有一根在圆外。反解得 $z=w\pm\sqrt{w^2-1}$，开方时可直接使用第\ref{ch:05}回 §4.5 在 $\C\setminus[-1,1]$ 上构造的分支，选取满足 $\sqrt{w^2-1}/w\to1$（$w\to\infty$）的那一支。此时加号给出的根在无穷远附近渐近于 $2w$，位于单位圆外。由于段外区域连通，根又不可能穿过单位圆，加号在整个区域内就一直选中外根。限制到上半单位圆盘时，由 $\Im J(re^{i\theta})=\tfrac12(r-r^{-1})\sin\theta$ 及两根互为倒数，可知其像正是下半平面。
-\end{enumerate}
-
-最后一个例子为什么没有直接得到平面上的黎曼映射？在平面中，$|z|>1$ 上的圆周 $|z|=2$ 绕 $0$ 一周，不能在域内缩成一点。若在球面上将 $\infty$ 也包括进来，$z\mapsto1/z$ 就把这个扩大后的区域映到整个单位圆盘，因为原先缺少的圆心正是 $\infty$ 的像。相应地，$J$ 在球面上取 $J(\infty)=\infty$，给出到 $\Chat\setminus[-1,1]$ 的双全纯映射。
-\end{supplement}
+\ReadFurther{12-3}{3}{标准区域的显式映射}
 
 \section{黎曼映射的边界对应、素端与随机曲线}\label{sec:boundary-20}
 
 黎曼映射定理只给出区域\emph{内部}的双全纯映射 $F:\Omega\to\D$。若 $z$ 在 $\Omega$ 内趋向同一个边界点 $p$，$F(z)$ 会不会沿不同的路趋向不同的点？即使有唯一极限，两个不同的边界点会不会落到一起？给边界赋值后只需保持连续，这比第\ref{ch:13}回 §11.5 的跨界解析开拓弱得多。
 
 \begin{courseboard}
-\begin{theorem}[Jordan 边界上的连续延拓]
+\begin{theorem}[Jordan 边界上的连续延拓（引用）]
 若有界单连通区域 $\Omega$ 的边界是一条 Jordan 曲线，则黎曼映射 $F:\Omega\to\D$ 可连续延拓为 $\overline F:\overline\Omega\to\overline\D$，且 $\overline F(\partial\Omega)=\partial\D$。
 \end{theorem}
 \end{courseboard}
 
-\begin{classroomqa}[边界映射也一一对应吗？逆映射连续吗？]
-在 Jordan 情形，两个答案都是肯定的。还要证明延拓是单射。这样就有了从紧空间 $\overline\Omega$ 到 Hausdorff 空间 $\overline\D$ 的连续双射。闭集的像紧，因而闭，所以逆映射连续。
-\end{classroomqa}
+Jordan 情形的边界延拓及单射性在这里引用 Carathéodory 定理。这样就有了从紧空间 $\overline\Omega$ 到 Hausdorff 空间 $\overline\D$ 的连续双射。闭集的像紧，因而闭，所以逆映射连续。
 
-\begin{supplement}[区分两个方向的 Carathéodory 定理]
 设 $\Omega$ 有界、单连通，记 $\phi=F^{-1}:\D\to\Omega$。$\phi$ 能连续延拓到 $\overline\D$ 当且仅当 $\partial\Omega$ 局部连通。要使延拓成为两个闭包间的同胚，充要条件是 $\partial\Omega$ 为 Jordan 曲线。这时取逆即得上面的 $\overline F$。只知 $\phi$ 有连续延拓时，两个圆周点可能映到同一边界点，这就不能直接在边界上写 $\phi^{-1}$。球面上的 Jordan 区域可先将闭包外一点送到 $\infty$，再应用有界情形。下面用两个模型来检验这些条件。
-\end{supplement}
 
-\begin{supplement}[先看连续性为什么能保证满射]
+\begin{proof}[连续延拓把边界映满的证明]
 设 $\phi:\D\to\Omega$ 双全纯，并且已有连续延拓 $\overline\phi:\overline\D\to\overline\Omega$。任取 $p\in\partial\Omega$，在域内选 $z_n\to p$。由闭圆盘的紧性，$w_n=F(z_n)$ 有子列趋于某个 $w\in\overline\D$。由连续性，
 \[
               \overline\phi(w)=\lim_{j\to\infty}\phi(w_{n_j})
@@ -748,12 +707,12 @@ $f$ 现在是自变量。给 $H(\Omega)$ 以紧集上一致收敛的度量。若
 若 $w$ 在盘内，它的像便在 $\Omega$ 内，故 $w$ 必在圆周上。反过来，若某个圆周点 $\xi$ 映到内点 $q$，由逆映射 $F$ 在 $q$ 处连续，令 $r\uparrow1$ 就有 $F(q)=\lim F(\phi(r\xi))=\xi$，与 $F(q)\in\D$ 矛盾。因此 $\overline\phi(\partial\D)=\partial\Omega$。
 
 证明中用的是收敛子列。若趋近同一个 $p$ 时，两列像点有不同的极限，那么上述论证只能说明这两个极限都映回 $p$，无法证明它们相等。下面的裂缝正好会出现这种现象。
-\end{supplement}
+\end{proof}
 
 \subsection{正弦曲线与一条裂缝}
 用第\ref{ch:02}回 §2.2 的拓扑学家的正弦曲线作一段边界，再和裂缝比较。先在上半平面画出振荡曲线，再用一条弧从上方把它围起来。只要区域仍然单连通，内部就能映到圆盘。可是，在振荡积聚处任取一个小窗口，窗口里都可能出现许多彼此分开的边界弧。裂缝的情形说明了另一种困难。边界即使局部连通，同一个点仍能有两岸。
 
-\begin{supplement}[振荡边界的一个具体模型]
+\begin{example}[振荡边界的模型]
 取 $\Omega_*=\{x+iy:0<x<1,\ 0<y<2+\sin(1/x)\}$。映射
 \[
  (x,y)\longmapsto \bigl(x,y/(2+\sin(1/x))\bigr)
@@ -787,11 +746,11 @@ $f$ 现在是自变量。给 $H(\Omega)$ 以紧集上一致收敛的度量。若
 左图取 $0<x<1$，下边界为 $\ell(x)=\max\{0,\sin(1/x)\}$，上边界为 $u(x)=2+4x(1-x)$。把纵坐标换成 $(y-\ell(x))/(u(x)-\ell(x))$ 同样得到开正方形。两图的关键都在 $x$ 趋于零时不断出现的振荡。右图的虚线框把这一点看得更清楚。
 
 事实上，若 $\partial\Omega_*$ 在条带 $|y-2|<1/2$ 内有一个包含 $p$ 的连通相对邻域 $V$，则因 $V$ 含 $\partial\Omega_*$ 在 $p$ 处的某个开球截面，对充分大的正整数 $k$ 取 $x_0=1/(k\pi)$ 便有曲线点 $(x_0,2)\in V$。由连通性，$V$ 的横坐标投影必含整个区间 $[0,x_0]$，但其中有任意小的 $x\in(0,x_0)$ 满足 $\sin(1/x)=1$，此时边界上该横坐标对应的纵坐标只能是 $0$ 或 $3$，均落于 $|y-2|<1/2$ 之外，矛盾。因而从圆盘到 $\Omega_*$ 的黎曼映射不能在整个闭圆盘上连续延拓。
-\end{supplement}
+\end{example}
 
 现在看上半平面 $\mathbb H=\{z:\Im z>0\}$，从实轴向上剪开长为 $h>0$ 的一条缝。若把剪开的两岸拉直并铺到实轴上，右岸与左岸应占据两个不同的区间。怎样用公式看出这一点？
 
-\begin{supplement}[精选例题：竖缝两岸的像]
+\begin{example}[竖缝两岸的像]
 令 $U_h=\mathbb H\setminus\{iy:0<y\le h\}$。平方把 $\mathbb H$ 双全纯地映到 $\C\setminus[0,\infty)$，去掉竖缝使像域再少掉 $[-h^2,0)$。平移后令 $w=z^2+h^2$，取 $0<\arg w<2\pi$，以 $\arg w/2$ 为平方根的辐角，便得到双全纯映射
 \[
  g_h:U_h\longrightarrow\mathbb H,\qquad
@@ -804,31 +763,87 @@ $f$ 现在是自变量。给 $H(\Omega)$ 以紧集上一致收敛的度量。若
 \]
 \SlitBanksDiagram
 左岸从根部走到尖端，像从 $-h$ 走到 $0$。从尖端沿右岸返回，像从 $0$ 走到 $h$。尖端本身只有一个像，裂缝内部每一点却有两个不同的边界值。反向看，$g_h^{-1}$ 把两段实区间折叠到同一条缝上。
-\end{supplement}
+\end{example}
 
 \subsection{素端记录怎样接近边界}
 竖缝上的同一个点为什么对应两个边界值？欧氏闭包只记录走到了哪里，而共形映射还区分从哪一岸走来。以竖缝内点为心作小圆，使它既不碰实轴，也不碰尖端。圆盘内的区域被裂缝分成左右两个半圆盘。逐次缩小半径，若两条路径最终都进入左边的每个半圆盘，那么就边界对应而言，没有必要区分它们在远处怎样走来。若一条从左岸、另一条从右岸逼近，则不论怎样缩小半径，它们都在不同的分支中。这就是引入\textbf{素端}（prime end）的动机。
 
-\begin{supplement}[用横截线区分两岸]
+\ReadFurther{12-4}{4}{横截线与素端的对应}
+
+\ReadFurther{12-5}{5}{从竖缝到 Loewner 方程与随机曲线}
+
+回看开头的上半平面。那时能写出一个分式，再解出它的逆。若换成边界弯曲的单连通平面真子域，我们先只把它映入圆盘，再让基点处的导数尽量大。为什么这样就能填满圆盘？
+
+候选函数都把区域映入单位圆盘。由第六回 §6.2 Cauchy 估计，它们在每个小闭盘上都有共同的导数上界。于是可以用本回 §12.3 Montel 定理抽出在每个紧集上一致收敛的子列。第六回 §6.2 的 Weierstrass 收敛定理保证基点处的导数也随之收敛。第十回 §10.6 用圆周上 $|f|$ 的正下界证明了零点总重数的稳定性，由此得到的 Hurwitz 定理保证非常数极限仍是单叶函数。这样就找到了基点导数最大的候选函数；若它仍漏掉一点，开方再调整坐标就能使导数更大，因此它一定是满射。有了这样的圆盘坐标，第十一回 §11.3 单值性定理的第二种证明就能在圆盘内沿半径开拓函数。
+
+走到边界时还得小心。竖缝两岸的计算表明，同一个欧氏边界点仍可能对应两个素端。
+
+对于黎曼球面 $\Chat$ 上的单连通区域，若至少漏掉一点，就用分式线性变换把该点送到 $\infty$。恰好漏掉一点时得到 $\C$，漏掉至少两点时得到平面真子域，因而等价于 $\D$。整个球面是紧的，与 $\C$ 和 $\D$ 都不同胚，故自成第三类。这里仅讨论了球面上的区域。更一般的单值化定理断言，任意单连通黎曼面都双全纯等价于这三个模型之一。换一种说法，每个连通黎曼面的万有覆盖都双全纯等价于这三个模型之一。
+
+\Needspace{6\baselineskip}
+\noindent\textbf{回到前言中的等比级数}
+
+若 $f$ 在原点附近全纯，$f(0)=1$，且 $f^{(n)}(0)=n!$ 对每个 $n\ge1$ 成立，第六回 §6.1 的 Taylor 展开就给出
+\[
+ f(z)=1+z+z^2+\cdots=\frac1{1-z}\qquad\text{（在原点附近）}.
+\]
+第四回 §4.1 告诉我们，这个级数的收敛半径是 $1$，不能直接代入 $z=2$。第十一回 §11.1 讨论的是另一个问题：分式在 $\C\setminus\{1\}$ 上全纯，给出了原函数在这里的开拓；由第六回 §6.3 恒等定理，这个开拓唯一，所以沿避开 $1$ 的路径从 $0$ 走到 $2$，得到的值总是 $-1$。
+
+在 $|z|>1$ 时，把同一个分式按 $1/z$ 展开，就有
+\[
+ \frac1{1-z}=-\frac{1/z}{1-1/z}=-\sum_{n=1}^{\infty}z^{-n}.
+\]
+这个新级数可以代入 $2$，还在 $|z|=2$ 上一致收敛。沿圆周逆时针逐项积分，只有 $-1/z$ 留下来，故 $\int_{|z|=2} dz/(1-z)=-2\pi i$。也可以直接取圆内唯一极点 $1$ 处的留数 $-1$。第九、十回的两种算法在这里给出了同一个答案。
+
+从 $0$ 走到 $2$，可以沿路径逐次更换展开中心，也可以直接用分式。相邻两步必须在重叠处给出相同的函数值。这里有一个在 $\C\setminus\{1\}$ 上处处可用的分式，所以绕过 $1$ 的方向不影响结果。第四回 §4.5 的对数却不同。若沿正向多绕原点一周，函数值就会增加 $2\pi i$。
+
+\Needspace{9\baselineskip}\section*{本回拓展与选读}
+
+\StudyFurther{12-1}{1}{12.3}{从函数空间看正规族的紧集界}
+设 $\mathcal F$ 在 $C(G,\C)$ 中正规，即任一列都有内闭一致收敛子列。固定非空紧集 $K\subset G$。在 $C(G,\C)$ 上定义 $p_K(f)=\max_K|f|$。由
+\[
+       |p_K(f)-p_K(g)|\le\max_K|f-g|
+\]
+可知 $p_K$ 在紧开拓扑下连续。若 $\mathcal F$ 正规，$p_K$ 就在紧集 $\overline{\mathcal F}$ 上有界，这恰好给出了所需的 $M_K$。
+
+还有哪些量能这样处理？第\ref{ch:07}回 §6.2 的 Weierstrass 收敛定理告诉我们，$H(G)$ 是 $C(G,\C)$ 的闭子空间，且对每个固定的 $k$，求导映射 $f\mapsto f^{(k)}$ 从 $H(G)$ 到自身连续。再在 $a$ 处取值，$f\mapsto |f'(a)|$ 也连续。于是，只要全纯函数族非空且闭包紧，就能在闭包里找到让 $|f'(a)|$ 取到最大值的函数。这正是黎曼映射问题要用的结论。
+
+\StudyFurther{12-2}{2}{12.4}{由施瓦茨引理比较开方前后的导数}
+设归一化单叶映射 $F:\Omega\to\D$ 满足 $F(a)=0,F^\prime(a)>0$，漏掉 $b\in\D$。令 $T_b(w)=(w-b)/(1-\bar b w)$，取 $q^2=T_b\circ F$，记 $c=q(a)$。如果只想知道为什么导数必然严格增大，不妨把构造倒过来看：写 $G=\lambda T_c\circ q$（$|\lambda|=1$），从 $G$ 恢复 $F$ 只需依次撤去旋转、撤去 $T_c$、平方，再撤去 $T_b$，即
+\[
+ F=\Psi\circ G,\qquad
+ \Psi(u)=T_b^{-1}\!\left(\bigl[T_c^{-1}(\bar\lambda u)\bigr]^2\right).
+\]
+这里有一个关键区别：开方需要选支，反向的平方却在整个单位圆盘 $\D$ 上处处有定义。故 $\Psi:\D\to\D$ 全纯，且 $\Psi(0)=T_b^{-1}(c^2)=T_b^{-1}(-b)=0$。平方把圆盘内互为相反数的非零点合并，而其余各步都是自同构，所以 $\Psi$ 不单射（不可能是旋转）。Schwarz 引理的等号情形被排除，立即给出 $|\Psi'(0)|<1$；由链式法则，$F'(a)=|\Psi'(0)|G'(a)<G'(a)$。
+
+\StudyFurther{12-3}{3}{12.4}{标准区域的显式映射}
+若边界由射线或圆弧组成，可以先追踪边界和一个内点，把区域化为更熟悉的形状。以下前三种情形都能化到圆盘，最后一种还需留意无穷远点是否属于区域。
+\begin{enumerate}
+  \item \textbf{分式线性变换。} 圆盘和半平面由 Cayley 变换互换。对两条圆弧围成且有两个不同顶点的月牙形区域，把两顶点分别送到 $0$ 与 $\infty$，两条边便落在过原点的两条直线上。用一个内点确定对应的角域，再按其张角选取幂映射。
+  \item \textbf{扇形上的幂映射。} 旋转后写作 $S_\alpha=\{r e^{i\theta}:r>0,\ 0<\theta<\alpha\pi\}$，其中 $0<\alpha\le2$。在此辐角分支上取 $z^{1/\alpha}=r^{1/\alpha}e^{i\theta/\alpha}$，辐角便恰好遍历 $(0,\pi)$，故它双全纯映到上半平面。$\alpha=2$ 给出割平面的开方。
+  \item \textbf{条带上的指数。} $e^{x+iy}=e^xe^{iy}$ 将 $0<y<\pi$ 的条带双全纯映到上半平面，逆映射取辐角在 $(0,\pi)$ 的对数。
+  \item \textbf{Joukowski 映射。} $J(z)=(z+z^{-1})/2$ 将 $|z|>1$ 双全纯映到 $\C\setminus[-1,1]$。事实上 $J(z)=w$ 的两根满足 $z_1z_2=1$；单位圆上的根给出 $w=\cos\theta\in[-1,1]$，故每个段外点恰有一根在圆外。反解得 $z=w\pm\sqrt{w^2-1}$，开方时可直接使用第\ref{ch:05}回 §4.5 在 $\C\setminus[-1,1]$ 上构造的分支，选取满足 $\sqrt{w^2-1}/w\to1$（$w\to\infty$）的那一支。此时加号给出的根在无穷远附近渐近于 $2w$，位于单位圆外。由于段外区域连通，根又不可能穿过单位圆，加号在整个区域内就一直选中外根。限制到上半单位圆盘时，由 $\Im J(re^{i\theta})=\tfrac12(r-r^{-1})\sin\theta$ 及两根互为倒数，可知其像正是下半平面。
+\end{enumerate}
+
+最后一个例子为什么没有直接得到平面上的黎曼映射？在平面中，$|z|>1$ 上的圆周 $|z|=2$ 绕 $0$ 一周，不能在域内缩成一点。若在球面上将 $\infty$ 也包括进来，$z\mapsto1/z$ 就把这个扩大后的区域映到整个单位圆盘，因为原先缺少的圆心正是 $\infty$ 的像。相应地，$J$ 在球面上取 $J(\infty)=\infty$，给出到 $\Chat\setminus[-1,1]$ 的双全纯映射。
+
+\StudyFurther{12-4}{4}{12.5}{横截线与素端的对应}
+以 §12.5 的竖缝域 $U_h=\mathbb H\setminus\{iy:0<y\le h\}$ 为例，沿两岸趋近同一点时映射可有两个不同的极限。
 在有界单连通域 $\Omega$ 内固定基点 $a$。一条简单弧若两端是不同的边界点，其余部分都在域内，就把它去掉端点后的部分称作\textbf{横截线}。它把域分成两个分支。考虑一列不经过 $a$ 的横截线 $C_n$，其闭包两两不交，直径趋于零。每次取 $\Omega\setminus C_n$ 中不含 $a$ 的分支 $V_n$，要求 $C_{n+1}$ 落在 $V_n$ 中，且 $V_{n+1}\subset V_n$，这样就得到逐层逼近边界的一条链。
 
 两条链 $(V_n)$ 和 $(W_n)$ 代表同一素端，意思是对每个 $n$ 都有某个 $m$ 使 $V_m\subset W_n$，反过来对每个 $n$ 也能找到 $k$ 使 $W_k\subset V_n$。在竖缝例子里，可先用分式线性变换把上半平面送进圆盘，再看两岸的小半圆链。它们的分支始终不相交，故给出两个不同的素端，但其闭包的交集却是同一个点。换一条等价链，这个交集也不改变。因为对每个 $n$ 有 $\overline V_m\subseteq\overline W_n$，故 $\bigcap_m\overline V_m\subseteq\bigcap_n\overline W_n$，交换两链即得反向包含。这个交集 $\bigcap_n\overline V_n$ 称为素端的\textbf{印象}（impression），一般区域中它可能包含不止一个点。
 
 Carathéodory 的素端定理说明，给区域添上这些素端，以相应的嵌套分支描述邻域，从圆盘到该域的双全纯映射就延拓为\emph{闭圆盘到素端紧化的同胚}。因此圆周上的点始终与素端一一对应。能否再把素端换成普通边界点，是另一个问题。
-\end{supplement}
 
 既然圆周上的点能标记素端，换一个圆盘坐标会不会改变两域边界之间的对应？设 $\Omega_1,\Omega_2$ 都是单连通平面真子域，$T:\Omega_1\to\Omega_2$ 双全纯。我们可以把 $T$ 化为圆盘自同构，由此直接得到两个区域的\textbf{素端之间}的一一对应，并看出它与坐标的选择无关。
 
-\Needspace{6\baselineskip}
-\begin{supplement}[怎样把两个区域的素端对应起来]
 取黎曼映射 $\phi_j:\D\to\Omega_j$。复合映射 $A=\phi_2^{-1}\circ T\circ\phi_1$ 是圆盘自同构，因而在闭圆盘上延拓为同胚。记 $\widehat\phi_j$ 为从闭圆盘到各域素端紧化的同胚，无界区域在球面上讨论。于是
 \[
                 \widehat T=\widehat\phi_2\circ\overline A\circ\widehat\phi_1^{-1}
 \]
 在域内就是 $T$，在边界上则把素端映到素端。换用别的圆盘坐标，所得连续延拓在稠密的内部一致，故在整个紧化上相同。
-\end{supplement}
 
-\subsection{由一条生长的曲线到实轴上的驱动点}
+\StudyFurther{12-5}{5}{12.5}{从竖缝到 Loewner 方程与随机曲线}
 让裂缝从实轴上的 $0$ 出发，在上半平面内逐渐生长。先想象一条不碰自己的简单曲线 $\gamma$。每长出一段，就把余下的单连通区域重新映回 $\mathbb H$。选上半平面与选单位圆盘本来等价，这里用上半平面的好处在于，剪开曲线再拉直，尖端所对应的素端便落到实轴上的一个点 $W_t$。曲线在平面内怎么长，转化成了这个点在实轴上怎么走。
 
 \begin{center}
@@ -856,7 +871,7 @@ Carathéodory 的素端定理说明，给区域添上这些素端，以相应的
 
 这里有个容易忽略的选择。若每次都把尖端送到 $0$，就看不到 $W_t$ 的运动了。为了在不同的时刻比较尖端的位置，我们在远离裂缝的无穷远处固定坐标。把 $\infty$ 送回 $\infty$ 后，上半平面的自同构只剩 $w\mapsto aw+b$（$a>0$，$b\in\R$）。要求 $g_t(z)-z\to0$ 就同时消除了伸缩和平移的自由度，让尖端的像能够在这个固定的坐标中移动。反过来，给定整个驱动函数 $t\mapsto W_t$，就可以用 Loewner 方程恢复相应的区域演化。知道某一时刻的单个数 $W_t$ 当然不够。
 
-\begin{supplement}[弦型 Loewner 方程与半平面容量]
+\textbf{弦型 Loewner 方程与半平面容量。}
 写 $\mathbb H\setminus K_t$ 为去掉曲线后仍与无穷远相通的分支。若曲线围出了封闭区域，$K_t$ 还要包含被隔断的部分。对从 $0$ 出发的弦型演化，取无穷远处的流体动力学归一化，按半平面容量 $2t$ 计时，有
 \[
  g_t(z)=z+\frac{2t}{z}+O(|z|^{-2})\quad(z\to\infty),\qquad
@@ -870,10 +885,9 @@ Carathéodory 的素端定理说明，给区域添上这些素端，以相应的
         =z+\frac{h^2}{2z}+O(|z|^{-3}) .
 \]
 因此高度为 $h$ 的竖缝具有半平面容量 $h^2/2$。与时间参数中的系数 $2t$ 比较，恰好又得到 $h=2\sqrt t$。
-\end{supplement}
 
 \Needspace{12\baselineskip}
-\begin{courseboard}
+
 \textbf{Schramm--Loewner 演化（SLE）。}
 让驱动点做一维布朗运动。以 $B_t$ 表示从零出发、$\operatorname{Var}(B_t)=t$ 的标准布朗运动，取 $W_t=\sqrt\kappa\,B_t$，便得到弦型 $\mathrm{SLE}_\kappa$。由于 $\operatorname{Var}(\sqrt\kappa\,B_t)=\kappa t$，这里的“速度”指方差增长率 $\kappa$。随着它改变，平面轨迹几乎必然呈现三种不同的几何形态。
 \begin{center}
@@ -887,63 +901,17 @@ $\kappa\ge8$ & 空间填充曲线，遍历整个上半平面\\
 \bottomrule
 \end{tabular}
 \end{center}
-\end{courseboard}
 
 为什么很难精确抽到一条预先画定的简单曲线？在容量参数下，这条曲线决定了每个时刻的驱动点。只需固定一个正时刻 $t$，当 $\kappa>0$ 时，$W_t$ 具有连续密度，恰好等于指定实数的概率已是零。人们研究的是这些曲线的分布和几乎必然的几何性质。这个从边界对应引出的构造把复分析同概率论、临界统计物理和随机几何联系起来，也通向随机平面地图与 Liouville 量子引力的研究。
 
-\begin{supplement}[随机曲线从哪里来]
+\textbf{随机曲线从哪里来？}
 在一个 Jordan 区域的边界上标出两点，把两点之间的两段边界分别染成蓝色和黄色。用细三角格逼近这个区域，每个内部格点独立地以各半的概率取两种颜色之一。把格点看成六角形小格的中心，从使蓝格在左、黄格在右的那一端出发，沿两色之间的格边走向另一个标记点。这样得到的界面随染色而变化。
 
 当网格趋细时，三角格上的临界格点渗流的这条探索路径忽略走过它的速度后，依分布趋于连接两标记点的弦型 $\mathrm{SLE}_6$。把两端送到 $0$ 和 $\infty$，就回到上半平面中的模型。由于 $4<6<8$，极限曲线会自触却不填满区域。这里离散的界面与连续的布朗驱动过程给出了理解同一极限的两个角度。Smirnov 证明的穿越概率极限的共形不变性是关键，详细证明见 \href{https://arxiv.org/abs/math/0604487}{Camia 与 Newman}。
 
 还可以反过来问，沿边界把两张随机曲面粘合，接缝会是什么曲线？\href{https://arxiv.org/abs/1012.4797}{Sheffield} 给出了粘合两张 Liouville 量子引力随机曲面而得到 SLE 接缝的构造。有关共形焊接与配分函数的联系，见\href{https://arxiv.org/abs/2309.05177}{孙鑫与 Pu Yu 的工作}。若关心怎样在这样的曲面上量距离，可读\href{https://arxiv.org/abs/2109.01252}{丁剑、Dubédat 与 Gwynne 的综述}。关于格点模型中的相变问题，另可参阅 \href{https://www.mathunion.org/fileadmin/IMU/Prizes/Fields/2022/laudatio-hdc.pdf}{Hugo Duminil-Copin 的研究介绍}。
-\end{supplement}
 
-回看开头的上半平面。那时能写出一个分式，再解出它的逆。若换成边界弯曲的单连通平面真子域，我们先只把它映入圆盘，再让基点处的导数尽量大。为什么这样就能填满圆盘？
-
-候选函数都把区域映入单位圆盘。由第六回 §6.2 Cauchy 估计，它们在每个小闭盘上都有共同的导数上界。于是可以用本回 §12.3 Montel 定理抽出在每个紧集上一致收敛的子列。第六回 §6.2 的 Weierstrass 收敛定理保证基点处的导数也随之收敛。第十回 §10.6 用圆周上 $|f|$ 的正下界证明了零点总重数的稳定性，由此得到的 Hurwitz 定理保证非常数极限仍是单叶函数。这样就找到了基点导数最大的候选函数；若它仍漏掉一点，开方再调整坐标就能使导数更大，因此它一定是满射。有了这样的圆盘坐标，第十一回 §11.3 单值性定理的第二种证明就能在圆盘内沿半径开拓函数。
-
-走到边界时还得小心。竖缝两岸的计算表明，同一个欧氏边界点仍可能对应两个素端。
-
-对于黎曼球面 $\Chat$ 上的单连通区域，若至少漏掉一点，就用分式线性变换把该点送到 $\infty$。恰好漏掉一点时得到 $\C$，漏掉至少两点时得到平面真子域，因而等价于 $\D$。整个球面是紧的，与 $\C$ 和 $\D$ 都不同胚，故自成第三类。这里仅讨论了球面上的区域。更一般的单值化定理断言，任意单连通黎曼面都双全纯等价于这三个模型之一。换一种说法，每个连通黎曼面的万有覆盖都双全纯等价于这三个模型之一。
-
-\Needspace{6\baselineskip}
-\noindent\textbf{回到前言中的等比级数}
-
-若 $f$ 在原点附近全纯，$f(0)=1$，且 $f^{(n)}(0)=n!$ 对每个 $n\ge1$ 成立，第六回 §6.1 的 Taylor 展开就给出
-\[
- f(z)=1+z+z^2+\cdots=\frac1{1-z}\qquad\text{（在原点附近）}.
-\]
-第四回 §4.1 告诉我们，这个级数的收敛半径是 $1$，不能直接代入 $z=2$。第十一回 §11.1 讨论的是另一个问题：分式在 $\C\setminus\{1\}$ 上全纯，给出了原函数在这里的开拓；由第六回 §6.3 恒等定理，这个开拓唯一，所以沿避开 $1$ 的路径从 $0$ 走到 $2$，得到的值总是 $-1$。
-
-在 $|z|>1$ 时，把同一个分式按 $1/z$ 展开，就有
-\[
- \frac1{1-z}=-\frac{1/z}{1-1/z}=-\sum_{n=1}^{\infty}z^{-n}.
-\]
-这个新级数可以代入 $2$，还在 $|z|=2$ 上一致收敛。沿圆周逆时针逐项积分，只有 $-1/z$ 留下来，故 $\int_{|z|=2} dz/(1-z)=-2\pi i$。也可以直接取圆内唯一极点 $1$ 处的留数 $-1$。第九、十回的两种算法在这里给出了同一个答案。
-
-从 $0$ 走到 $2$，可以沿路径逐次更换展开中心，也可以直接用分式。相邻两步必须在重叠处给出相同的函数值。这里有一个在 $\C\setminus\{1\}$ 上处处可用的分式，所以绕过 $1$ 的方向不影响结果。第四回 §4.5 的对数却不同。若沿正向多绕原点一周，函数值就会增加 $2\pi i$。
-
-\Needspace{20\baselineskip}
-\begin{furtherreading}
-单叶像保持单连通的绕数论证用到了可求长 Jordan 曲线的指标，见 Conway, \textit{Functions of One Complex Variable II}，第 XIII 章 §1 定理 1.3、推论 1.4（印刷第 3 页）；平面域内简单闭曲线填充判据还可对照 Conway II，第 XIII 章 §1 命题 1.10、推论 1.11（第 5--6 页）。紧穷竭及 $C(G,X)$ 上的度量与完备性对照 Conway I，第 VII 章 §1 命题 1.2、1.10、1.12（第 142--146 页），同节命题 1.22、定理 1.23（第 148--150 页）及 §2 定理 2.9（第 153 页）分别给出 Arzelà--Ascoli 定理与 Montel 定理（含反向证明）；紧穷竭第四项在 Runge 定理中的应用见 Conway I，第 VIII 章 §1 定理 1.7 与推论 1.15。中文教材中，谭小江、伍胜健《复变函数简明教程》（2006）§8.2 定理 2（印刷第 193--195 页）从紧集出发证 Montel 定理正向：对非空紧集 $K$，若 $\rho=\dist(K,\partial G)$ 有限，在 $K$ 的闭 $\rho/2$ 邻域上取一致界 $M$，以 $z_1\in K$ 为圆心取积分半径 $\rho/2$，令 $|z_1-z_2|<\rho/4$，得到的系数为 $4M/\rho$（令 $r=\rho/2$ 即为上面的 $2M/r$；若 $G=\C$，任选有限正宽度即可）。
-
-归一化黎曼映射的极值构造对照 Conway I，第 VII 章 \S4 定理 4.2、引理 4.3 与推论 4.10（第 160--163 页），以及谭小江、伍胜健《复变函数简明教程》\S8.2 定理 1（第 191 页，证明在第 195--197 页）。两次开方的作用可分别从像域漏掉的圆盘与基点导数的放大倍数看出。割线段映射可对读 Conway II，第 XIV 章 \S1 例 1.5（第 31 页，书中将映射与线段均放大两倍）。
-
-John B.\ Garnett 与 Donald E.\ Marshall，\textit{Harmonic Measure}，第 I 章 \S3（第 13 页起），从 Jordan 区域看 Carathéodory 定理。Conway II，第 XIV 章 \S3 定理 3.4（第 41--45 页）讨论素端紧化，\S5 定理 5.5、5.6（第 49--51 页）辨析连续延拓与闭包同胚。中文可读谭小江、伍胜健《复变函数简明教程》\S8.3（第 197--199 页）。
-
-J.\ Lind 与 S.\ Rohde，\href{https://sites.math.washington.edu/~rohde/papers/spacefilling.pdf}{\textit{Spacefilling Curves and Phases of the Loewner Equation}}（2010 年预印本），第 2 页概述两处临界值，\S2.1 式 (2.1) 及其后讨论无穷远归一化。随机几何方向可从 \href{https://arxiv.org/abs/1910.04713}{\textit{Mating of trees for random planar maps and Liouville quantum gravity}} 的引言入手，了解用随机曲线编码平面地图的想法。
-\end{furtherreading}
-
-\fi
-
-\ifreviewonly\else\clearpage\fi
-\BookReview{
-\ifreviewonly\else
-\setlength{\parskip}{0pt plus .4pt}
-\setlength{\abovedisplayskip}{5pt plus 1pt}
-\setlength{\belowdisplayskip}{5pt plus 1pt}
-\fi
+\begin{chapterreview}
 \begin{enumerate}
   \item \AddReviewBookmark{1. 单叶映射与单连通域}\textbf{单叶映射与单连通域。}
   若 $f$ 在单连通域 $\Omega$ 上单叶全纯，则 $f^\prime\ne0$。否则由局部重根分裂，附近某个值会有多个原像。局部全纯逆在重叠处由单射性相合，故 $f$ 有全纯逆。把 $G=f(\Omega)$ 中的闭路拉回 $\Omega$，收缩后再用 $f$ 送回，就知 $G$ 单连通。
@@ -968,8 +936,8 @@ J.\ Lind 与 S.\ Rohde，\href{https://sites.math.washington.edu/~rohde/papers/s
   $\rho$ 的 Cauchy 列在各层上一致 Cauchy，由 $X$ 完备得相容的一致极限。每点内含于某层，故拼出的极限连续，原列依 $\rho$ 收敛。
 \end{enumerate}
 \AddReviewBookmark{3. 何时可以抽取同一个收敛子列}
-\begin{courserecap}[3.\enspace 何时可以抽取同一个收敛子列]
-若从 $\mathcal F\subset C(G,X)$ 中的任一列都能抽出一条子列，使它在每个紧集上一致收敛到某个 $f\in C(G,X)$，则称 $\mathcal F$ \textbf{正规}。子列的选取不能随紧集改变，极限可以随子列改变。正规性等价于 $\overline{\mathcal F}$ 紧，极限可落在族外。Arzelà--Ascoli 判据要求以下两点同时成立。
+
+\par\smallskip\noindent \textbf{3.\enspace 何时可以抽取同一个收敛子列。}\enspace 若从 $\mathcal F\subset C(G,X)$ 中的任一列都能抽出一条子列，使它在每个紧集上一致收敛到某个 $f\in C(G,X)$，则称 $\mathcal F$ \textbf{正规}。子列的选取不能随紧集改变，极限可以随子列改变。正规性等价于 $\overline{\mathcal F}$ 紧，极限可落在族外。Arzelà--Ascoli 判据要求以下两点同时成立。
 \begin{itemize}
   \item 对每个 $z\in G$，点值集 $\{h(z):h\in\mathcal F\}$ 在 $X$ 中闭包紧。
   \item 给定 $z\in G$ 与 $\varepsilon>0$，存在对全族通用的 $\delta>0$，使 $w\in G$ 且 $|w-z|<\delta$ 时有 $d(h(w),h(z))<\varepsilon$。这叫逐点等度连续，在每个紧集上由 Lebesgue 数得到一致等度连续。
@@ -977,11 +945,10 @@ J.\ Lind 与 S.\ Rohde，\href{https://sites.math.washington.edu/~rohde/papers/s
 在可数稠密集上对角抽取，再用有限盘覆盖和 $\varepsilon/3$ 估计得到紧集上的一致 Cauchy 子列，由 $X$ 完备得到极限。实函数 $g_n(x)=\sin(nx)$ 虽一致有界，却有 $x_n=\pi/(2n)\to0$ 而 $g_n(x_n)-g_n(0)=1$。
 
 \textbf{函数空间。} $H(G)$ 为 $G$ 上全纯函数，$A(G)$ 还要求连续延拓到闭包。割平面 $\C\setminus[0,\infty)$ 上的对数分支在割线 $x>0$ 两岸极限差 $2\pi i$，故属于 $H(G)\setminus A(G)$。
-\end{courserecap}
-\ifreviewonly\newpage\fi
+
 \AddReviewBookmark{4. Montel 定理与量词次序}
-\begin{courserecap}[4.\enspace Montel 定理与量词次序]
-以 $\C$ 为值域时，$\mathcal F\subset H(G)$ 正规当且仅当它局部有界。若每点附近有全族共用的界，取有限子覆盖就能在每个紧集上得到统一的界。反向只需在各点附近取小闭盘。
+
+\par\smallskip\noindent \textbf{4.\enspace Montel 定理与量词次序。}\enspace 以 $\C$ 为值域时，$\mathcal F\subset H(G)$ 正规当且仅当它局部有界。若每点附近有全族共用的界，取有限子覆盖就能在每个紧集上得到统一的界。反向只需在各点附近取小闭盘。
 
 设全族在 $\overline{B(a,r)}\subset G$ 上以 $M>0$ 为界。对 $|z-a|<r/2$，沿大圆相减两条柯西公式，由 $|w-z|\ge r/2$ 得
 \[
@@ -989,11 +956,10 @@ J.\ Lind 与 S.\ Rohde，\href{https://sites.math.washington.edu/~rohde/papers/s
  \delta=\min\{r/2,r\varepsilon/(2M)\}.
 \]
 这说明整族在 $a$ 处等度连续。又因点值集的闭包紧，Arzelà--Ascoli 定理保证能抽出内闭一致收敛的子列，Weierstrass 定理则保证极限仍然全纯。若不局部有界，则先有一个固定的 $a$，再任选充分小的固定闭盘 $K$，对每个 $n$ 都能选出 $f_n$ 使 $\max_K|f_n|\ge n$，与正规性矛盾。高点可移动，但必须能用同一个紧集容纳它们。
-\end{courserecap}
 
 \AddReviewBookmark{5. 归一化与候选族}
-\begin{courserecap}[5.\enspace 归一化与候选族]
-若 $\Omega\subsetneq\C$ 为单连通区域，$a\in\Omega$，存在唯一双全纯映射 $F:\Omega\to\D$ 使 $F(a)=0,\ F'(a)>0$。两个解 $f,g$ 给出 $h=f\circ g^{-1}$。$h,h^{-1}$ 均固定原点，对二者用 Schwarz 引理得 $|h'(0)|=1$，又 $h'(0)=f'(a)/g'(a)>0$，故 $h$ 恒等。
+
+\par\smallskip\noindent \textbf{5.\enspace 归一化与候选族。}\enspace 若 $\Omega\subsetneq\C$ 为单连通区域，$a\in\Omega$，存在唯一双全纯映射 $F:\Omega\to\D$ 使 $F(a)=0,\ F'(a)>0$。两个解 $f,g$ 给出 $h=f\circ g^{-1}$。$h,h^{-1}$ 均固定原点，对二者用 Schwarz 引理得 $|h'(0)|=1$，又 $h'(0)=f'(a)/g'(a)>0$，故 $h$ 恒等。
 
 为证存在性，暂不要求满射。满足这两个归一化条件的单叶全纯映射 $\Omega\to\D$ 构成候选族 $\mathcal F$。由 $|f|<1$ 和 Montel 定理知闭包紧。
 
@@ -1011,31 +977,34 @@ J.\ Lind 与 S.\ Rohde，\href{https://sites.math.washington.edu/~rohde/papers/s
      =1+\frac{(1-t)^2}{2t}>1.
 \]
 
-\end{courserecap}
-
-\ifreviewonly\newpage\fi
 \AddReviewBookmark{6. 边界对应与素端}
-\begin{courserecap}[6.\enspace 边界对应与素端]
-设 $\Omega$ 为有界单连通域，$F:\Omega\to\D$ 双全纯，记 $\phi=F^{-1}$。若 $\partial\Omega$ 是 Jordan 曲线，则 $F$ 可连续延拓到闭包，且边界一一对应。逆映射为何也连续？闭包紧，像空间 Hausdorff，连续双射即同胚。
+
+\par\smallskip\noindent \textbf{6.\enspace 边界对应与素端。}\enspace 设 $\Omega$ 为有界单连通域，$F:\Omega\to\D$ 双全纯，记 $\phi=F^{-1}$。若 $\partial\Omega$ 是 Jordan 曲线，则 $F$ 可连续延拓到闭包，且边界一一对应。逆映射为何也连续？闭包紧，像空间 Hausdorff，连续双射即同胚。
 
 若只问 $\phi$ 能否连续延拓，补充的判据是 $\partial\Omega$ 局部连通。振荡边界 $y=2+\sin(1/x)$（$0<x<1$，下方至 $y=0$）在 $(0,2)$ 处不满足它。裂缝则说明了另一种障碍，$\phi$ 即使连续延拓也可能在边界失去单射性。
-\end{courserecap}
 
-\begin{supplement}[怎样从公式读出两岸]
-取 $\mathbb H=\{z:\Im z>0\}$，$U_h=\mathbb H\setminus\{iy:0<y\le h\}$，$h>0$。先平方，再平移 $h^2$，最后开方取正虚部，得 $g_h(z)=\sqrt{z^2+h^2}:U_h\to\mathbb H$。
+\textbf{怎样从公式读出两岸。}\enspace 取 $\mathbb H=\{z:\Im z>0\}$，$U_h=\mathbb H\setminus\{iy:0<y\le h\}$，$h>0$。先平方，再平移 $h^2$，最后开方取正虚部，得 $g_h(z)=\sqrt{z^2+h^2}:U_h\to\mathbb H$。
 \SlitBanksDiagram
 固定 $0<y<h$。$x\to0$ 时，$(x+iy)^2+h^2$ 趋于正实数，虚部 $2xy$ 却在两侧变号。取辐角在 $(0,2\pi)$，左、右极限的辐角分别为 $2\pi,0$。开方后，两岸分别映到 $-\sqrt{h^2-y^2}$ 和 $\sqrt{h^2-y^2}$。两岸对应两个不同的\textbf{素端}。小圆截出的左右半圆邻域互不相交，各自缩向同一欧氏边界点。两个单连通平面真子域之间的双全纯映射经圆盘坐标化为圆盘自同构，故在两域的素端紧化之间延拓为同胚。
-\end{supplement}
 
 \AddReviewBookmark{7. 从尖端的像到随机曲线}
-\begin{courserecap}[7.\enspace 从尖端的像到随机曲线]
-将生长的裂缝逐步拉直，取上半平面的共形映射在无穷远的归一化，尖端对应的素端映到实轴上的驱动点 $W_t$。若曲线发生自触，取上半平面去掉曲线后的无界分支为映射的定义域。
+
+\par\smallskip\noindent \textbf{7.\enspace 从尖端的像到随机曲线。}\enspace 将生长的裂缝逐步拉直，取上半平面的共形映射在无穷远的归一化，尖端对应的素端映到实轴上的驱动点 $W_t$。若曲线发生自触，取上半平面去掉曲线后的无界分支为映射的定义域。
 
 \textbf{补充。} 以 $g_t(z)=z+2t/z+O(z^{-2})$ 确定时间，弦型 Loewner 方程为
 \[
  \partial_t g_t(z)=\frac{2}{g_t(z)-W_t},\qquad g_0(z)=z .
 \]
 若 $W_t$ 恒为零，则 $g_t(z)^2=z^2+4t$，上图竖缝的高度正是 $2\sqrt t$。取 $W_t=\sqrt{\kappa}B_t$（标准布朗运动）得到弦型 $\mathrm{SLE}_\kappa$。几乎必然，$0<\kappa\le4$ 时轨迹简单，$4<\kappa<8$ 时自触而不填满，$\kappa\ge8$ 时空间填充。三角格上的临界格点渗流的探索路径在极限中对应 $\kappa=6$。
-\end{courserecap}
+\end{chapterreview}
 
-}
+\Needspace{4\baselineskip}
+\begin{furtherreading}
+单叶像保持单连通的绕数论证用到了可求长 Jordan 曲线的指标，见 Conway, \textit{Functions of One Complex Variable II}，第 XIII 章 §1 定理 1.3、推论 1.4（印刷第 3 页）；平面域内简单闭曲线填充判据还可对照 Conway II，第 XIII 章 §1 命题 1.10、推论 1.11（第 5--6 页）。紧穷竭及 $C(G,X)$ 上的度量与完备性对照 Conway I，第 VII 章 §1 命题 1.2、1.10、1.12（第 142--146 页），同节命题 1.22、定理 1.23（第 148--150 页）及 §2 定理 2.9（第 153 页）分别给出 Arzelà--Ascoli 定理与 Montel 定理（含反向证明）；紧穷竭第四项在 Runge 定理中的应用见 Conway I，第 VIII 章 §1 定理 1.7 与推论 1.15。中文教材中，谭小江、伍胜健《复变函数简明教程》（2006）§8.2 定理 2（印刷第 193--195 页）从紧集出发证 Montel 定理正向：对非空紧集 $K$，若 $\rho=\dist(K,\partial G)$ 有限，在 $K$ 的闭 $\rho/2$ 邻域上取一致界 $M$，以 $z_1\in K$ 为圆心取积分半径 $\rho/2$，令 $|z_1-z_2|<\rho/4$，得到的系数为 $4M/\rho$（令 $r=\rho/2$ 即为上面的 $2M/r$；若 $G=\C$，任选有限正宽度即可）。
+
+归一化黎曼映射的极值构造对照 Conway I，第 VII 章 \S4 定理 4.2、引理 4.3 与推论 4.10（第 160--163 页），以及谭小江、伍胜健《复变函数简明教程》\S8.2 定理 1（第 191 页，证明在第 195--197 页）。两次开方的作用可分别从像域漏掉的圆盘与基点导数的放大倍数看出。割线段映射可对读 Conway II，第 XIV 章 \S1 例 1.5（第 31 页，书中将映射与线段均放大两倍）。
+
+John B.\ Garnett 与 Donald E.\ Marshall，\textit{Harmonic Measure}，第 I 章 \S3（第 13 页起），从 Jordan 区域看 Carathéodory 定理。Conway II，第 XIV 章 \S3 定理 3.4（第 41--45 页）讨论素端紧化，\S5 定理 5.5、5.6（第 49--51 页）辨析连续延拓与闭包同胚。中文可读谭小江、伍胜健《复变函数简明教程》\S8.3（第 197--199 页）。
+
+J.\ Lind 与 S.\ Rohde，\href{https://sites.math.washington.edu/~rohde/papers/spacefilling.pdf}{\textit{Spacefilling Curves and Phases of the Loewner Equation}}（2010 年预印本），第 2 页概述两处临界值，\S2.1 式 (2.1) 及其后讨论无穷远归一化。随机几何方向可从 \href{https://arxiv.org/abs/1910.04713}{\textit{Mating of trees for random planar maps and Liouville quantum gravity}} 的引言入手，了解用随机曲线编码平面地图的想法。
+\end{furtherreading}

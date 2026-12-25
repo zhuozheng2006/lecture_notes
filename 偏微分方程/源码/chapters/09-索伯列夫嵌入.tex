@@ -1,12 +1,8 @@
 \chapter{凭频谱衰减控点值\quad 斩高低频段量连续}
 
-\ifreviewonly\else
-
-\begin{coursemotivation}
 把零函数在原点的值改成 $1$，它在任一区域上的 Lebesgue 积分都不变。那么，怎样才能用积分估计一个点上的函数值呢？例如，固定一根弦的两端，已知某时刻弦的能量，能不能估计弦的中点抬得有多高？
 
 第八回 §8.3 算出，当 $s>n/2$ 时，光滑紧支函数在每一点的值都可以用 $H^s$ 范数控制。这个范数就是把频谱乘上权 $\langle\xi\rangle^s$ 后取 $L^2$ 范数。对一般的 $H^s$ 元素，怎样选取它在各点的值，使得到的函数连续？
-\end{coursemotivation}
 
 \section{由傅里叶反演推出 Sobolev 嵌入定理}
 
@@ -78,7 +74,7 @@
 
 由该定理立即得到一条推论：若 $f\in\bigcap_{s\in\R} H^s(\R^n)$，则对每个整数 $k$ 选 $s>n/2+k$，这一族唯一的 $C_0^k$ 代表彼此重合，于是 $f$ 必有 $C^\infty(\R^n)$ 代表。这条推论比较了两种导数信息：$s$ 度量 $L^2$ 意义的正则性；要保证每个 $H^s$ 函数有 $k$ 阶连续导数，须越过 $s>n/2+k$ 的门槛。这只是从范数推出光滑性的一条充分途径。例如常数 $1$ 处处光滑，在全空间却连 $H^0=L^2$ 都不属于。
 
-\begin{supplement}[精选例题：在临界阶 $s=n/2$ 直接造出失控的点值]
+\begin{example}[在临界阶 $s=n/2$ 直接造出失控的点值]
 当 $s=n/2$ 时，前面 Cauchy--Schwarz 估计中的权积分发散。这只说明原来的上界失效。要检验点值能否由范数控制，可以先限制在一个有限频带上，按 Cauchy--Schwarz 的等号条件选择频谱，再让频带逐渐扩大。
 
 在原点求值时，积分中的相位为 $1$。把 $\widehat f$ 写成 $\langle\xi\rangle^{n/2}\widehat f$ 与 $\langle\xi\rangle^{-n/2}$ 的乘积。两因子成正比时取等，故频带上须让 $\widehat f$ 正比于 $\langle\xi\rangle^{-n}$。对 $R>2$ 令
@@ -97,10 +93,9 @@
 在 $r=|\xi|\ge1$ 时，$r^{n-1}(1+r^2)^{-n/2}\asymp 1/r$，所以 $A_R\asymp\log R$。这列光滑函数的 $H^{n/2}$ 范数恒为 $1$，原点取值却以 $\sqrt{\log R}$ 的量级趋于无穷。
 
 从第八回 §8.3 的对偶定理看，$f\mapsto f(0)$ 在测试函数上恰是 $\delta_0$ 的作用。它能连续延拓到 $H^s$ 当且仅当 $\delta_0\in H^{-s}$，即 $s>n/2$。上面的构造还量出了临界处点值增长的速度。不过每个 $f_R$ 本身仍然光滑。第八回末问的是，$H^{1/2}(\R)$ 中的每个元素都有连续代表吗？要否定这一点，还得找出一个具体的函数，无论怎样改动它在零测集上的值，都不能使它连续。本回 §9.4 的双对数例子中，恰好是所构造函数的\textbf{一阶弱导数}给出这样的反例。
-\end{supplement}
+\end{example}
 
-\begin{supplement}[用相同的频率权比较波动与热扩散]
-第七回 §7.5 的反例说明，仅控制初位移的上确界不足以控制三维波的振幅。定理 \ref{thm:ch14-sob-emb} 提示我们先控制解的高阶能量，再估计点值。
+\textbf{用相同的频率权比较波动与热扩散。}\enspace 第七回 §7.5 的反例说明，仅控制初位移的上确界不足以控制三维波的振幅。定理 \ref{thm:ch14-sob-emb} 提示我们先控制解的高阶能量，再估计点值。
 \begin{itemize}
  \item \textbf{三维自由波的逐点振幅控制}：对 $u_{tt}-a^2\Delta u=0$（初值 $g,h$），回顾第六回 §6.2 频域公式 $\widehat u(t,\xi)=\cos(at|\xi|)\widehat g(\xi)+\frac{\sin(at|\xi|)}{a|\xi|}\widehat h(\xi)$。利用 $|\cos(at|\xi|)|\le 1$ 及 $\left|\frac{\sin(at|\xi|)}{a|\xi|}\right|\le\min\!\left(t,\frac{1}{a|\xi|}\right)\le C_a(1+t)\langle\xi\rangle^{-1}$，对任意 $s\ge 1$ 立刻得到高阶能量界
  \[
@@ -113,11 +108,6 @@
  因而在任意固定时间区间 $[0,T]$ 上，$H^2\times H^1$ 初值足以控制振幅。波仍可能聚焦，但第七回 §7.5 中振幅趋于无穷的那列初值不可能在这个范数下有界。
  \item \textbf{热方程的瞬时无穷平滑}：对照全空间热半群 $\widehat{S_t g}(\xi)=e^{-a^2 t|\xi|^2}\widehat g(\xi)$。对任意 $t>0$ 与任意大的 $s>0$，由 $\sup_{\xi\in\R^n}\langle\xi\rangle^s e^{-a^2 t|\xi|^2}\le C_{a,s}(1+t^{-s/2})$，立得 $\|S_t g\|_{H^s}\le C_{a,s}(1+t^{-s/2})\|g\|_2$。因此即便初温仅在 $L^2(\R^n)$ 中，只要 $t>0$ 就自动落入 $\bigcap_{s>0}H^s(\R^n)$，经 Sobolev 嵌入可知它有 $C^\infty(\R^n)$ 光滑代表。
 \end{itemize}
-\end{supplement}
-
-\begin{furtherreading}
-L.\ C.\ Evans, \textit{Partial Differential Equations}（第二版，2010），§5.6.1 定理 1 给出 Gagliardo--Nirenberg--Sobolev 不等式，§5.6.2 定理 4 给出 Morrey 不等式，§5.6.3 定理 6 汇总有界光滑域上的一般整数阶嵌入。可用这些物理空间方法对照本章的全空间频域证明。
-\end{furtherreading}
 
 \section{当 \texorpdfstring{$s>n/2$}{s>n/2} 时的 Sobolev 代数性质}
 
@@ -132,15 +122,13 @@ L.\ C.\ Evans, \textit{Partial Differential Equations}（第二版，2010），�
 \end{theorem}
 \end{courseboard}
 
-\begin{classroomqa}[为什么慢截断用过的乘法型权估计在这里不够？]
-先对速降函数计算。由 $\widehat{fg}(\xi)=(2\pi)^{-n/2}\int\widehat f(\xi-\eta)\widehat g(\eta)\,d\eta$，问题归结为如何把权 $\langle\xi\rangle^s$ 分配给两个因子。第八回 §8.4 的慢截断用到 Peetre 不等式，对任意 $r\in\R$ 有
+\textbf{为什么慢截断用过的乘法型权估计在这里不够？}\enspace 先对速降函数计算。由 $\widehat{fg}(\xi)=(2\pi)^{-n/2}\int\widehat f(\xi-\eta)\widehat g(\eta)\,d\eta$，问题归结为如何把权 $\langle\xi\rangle^s$ 分配给两个因子。第八回 §8.4 的慢截断用到 Peetre 不等式，对任意 $r\in\R$ 有
 \[
  \langle\xi\rangle^r \le 2^{|r|/2}\langle\xi-\eta\rangle^{|r|}\langle\eta\rangle^r.
 \]
 当 $r\ge0$ 时对 $1+|\xi|^2\le2(1+|\xi-\eta|^2)(1+|\eta|^2)$ 取 $r/2$ 次方即可。当 $r<0$ 时先交换 $\xi,\eta$，再对 $-r$ 应用正指数情形并移项。
 
 对于慢截断，其中一个因子是固定的光滑截断，其频谱带任意多项式权仍在 $L^1$ 中。这里若取 $r=s$，两个因子同时带上 $s$ 阶权后只知道各自在 $L^2$ 中。此时 Young 不等式只给出卷积的 $L^\infty$ 界。若希望卷积落在 $L^2$，就要保留一个可以用 $L^1$ 范数控制的因子。
-\end{classroomqa}
 
 \begin{proof}
 \textbf{思路：}由 §9.1，$s>n/2$ 时不加权的频谱属于 $L^1$。若能把乘积型的权估计改成两项之和，每项就只需给一个频谱加权，另一个仍在 $L^1$ 中。
@@ -177,55 +165,9 @@ L.\ C.\ Evans, \textit{Partial Differential Equations}（第二版，2010），�
 
 对 $s>n/2$，该估计可反复用于 $u^2,u^3$ 等没有常数项的多项式。若含有导数，则要另计微分造成的阶数损失。例如 $s>n/2+1$ 时，在 $H^{s-1}$ 中运用代数性质得 $\|u\,\partial_j u\|_{H^{s-1}}\le C\|u\|_{H^s}^2$。
 
-\begin{supplement}[两个有界因子的乘积估计]
-对任意 $s>0$ 和 $f,g\in H^s(\R^n)\cap L^\infty(\R^n)$，还有更强的估计
-\[
- \|fg\|_{H^s}\le C_{n,s}\bigl(\|f\|_{H^s}\|g\|_\infty+\|f\|_\infty\|g\|_{H^s}\bigr).
-\]
-这里的有界性单独假设，因而可取 $s\le n/2$。此时不能由 $g\in H^s\cap L^\infty$ 直接认定 $\widehat g$ 可积。即使先取速降函数，反演公式给出的也是 $\|g\|_\infty\le(2\pi)^{-n/2}\|\widehat g\|_1$。我们需要用较小的 $\|g\|_\infty$ 去控制乘积，刚才的证明只能给出较大的 $\|\widehat g\|_1$，所以还需要另一种方法。
+\ReadFurther{9-1}{1}{两个有界因子的乘积估计}
 
-一般阶的结论在此只作陈述。为理解估计的来源，考虑 $0<s<1$。记 $\delta_h f(x)=f(x+h)-f(x)$，则
-\[
- \|\delta_h(fg)\|_2\le\|g\|_\infty\|\delta_h f\|_2+\|f\|_\infty\|\delta_h g\|_2.
-\]
-把两边平方后乘 $|h|^{-n-2s}$ 积分。由 Plancherel 与 Tonelli 定理，
-\[
- \int\frac{\|\delta_h f\|_2^2}{|h|^{n+2s}}\,dh
- =c_{n,s}\int|\xi|^{2s}|\widehat f(\xi)|^2\,d\xi .
-\]
-具体说，平移差的变换为 $(e^{ih\cdot\xi}-1)\widehat f(\xi)$。换序后，$|\widehat f(\xi)|^2$ 前的系数是
-\[
- \int_{\R^n}\frac{|e^{ih\cdot\xi}-1|^2}{|h|^{n+2s}}\,dh .
-\]
-对固定的 $\xi\ne0$，先旋转坐标使 $\xi$ 指向第一坐标轴，再令 $z=|\xi|h$。分母的倒数贡献 $|\xi|^{n+2s}$，体积元贡献 $|\xi|^{-n}$，提出 $|\xi|^{2s}$ 后，就得到常数 $c_{n,s}=\int |e^{iz_1}-1|^2|z|^{-n-2s}\,dz$。原点附近分子至多为 $|z|^2$，远处至多为 $4$，故 $0<c_{n,s}<\infty$。再加上 $\|fg\|_2\le\|g\|_\infty\|f\|_2$，利用 $1+|\xi|^{2s}\asymp\langle\xi\rangle^{2s}$，即得这一范围内的估计。
-\end{supplement}
-
-\begin{supplement}[比较两个复合函数的值和梯度]
-处理多项式之外的一般光滑非线性项 $F(u)$（例如 $\sin u$、$e^u$ 或一般势能导数）时，在不动点迭代中往往不仅要估计 $F(u)$ 的范数，还要比较两个函数复合后的差 $F(u)-F(v)$ 及其导数。不妨设 $u,v$ 为实值光滑函数，$F\in C^1(\R)$。
-
-\textbf{零阶差}：在每一点 $x$ 处，沿连接 $v(x)$ 与 $u(x)$ 的线段应用微积分基本定理，即可把非线性差改写成线性因子 $(u-v)$ 乘以一个平均斜率：
-\[
- F(u)-F(v) = (u-v)\int_0^1 F'\bigl(v+\theta(u-v)\bigr)\,d\theta.
-\]
-只要 $u,v$ 一致有界（例如取值落在同一闭区间 $[-R,R]$ 内），令 $M_1:=\sup_{|t|\le R}|F'(t)|$，立刻得到 $L^2$ 稳定界
-\[
- \|F(u)-F(v)\|_2 \le M_1\|u-v\|_2.
-\]
-
-\textbf{一阶梯度差}：若进一步比较梯度，按链式法则求导后插入中间项 $F'(u)\nabla v$，拆成“导数之差”与“系数之差”两块：
-\[
- \nabla F(u)-\nabla F(v)
- = F'(u)(\nabla u-\nabla v) + \bigl(F'(u)-F'(v)\bigr)\nabla v.
-\]
-第一项仍由 $M_1\|\nabla u-\nabla v\|_2$ 直接控制；第二项则暴露出高阶差估计的真正难点——系数 $F'(u)-F'(v)$ 随 $u,v$ 的取值逐点变化。若 $F\in C^2(\R)$ 且 $M_2:=\sup_{|t|\le R}|F''(t)|$，再次用线段积分给出 $|F'(u)-F'(v)|\le M_2|u-v|$，从而
-\[
- \bigl\|\bigl(F'(u)-F'(v)\bigr)\nabla v\bigr\|_2
- \le M_2\|u-v\|_\infty\|\nabla v\|_2.
-\]
-在 $n\ge 2$ 时，$H^1$ 范数本身不能控制 $\|u-v\|_\infty$。若另知 $u,v\in H^s(\R^n)$，$s>n/2$ 且 $s\ge 1$，则由嵌入定理与上式，在任一固定的 $H^s$ 有界球内得到 $\|F(u)-F(v)\|_{H^1}\le C\|u-v\|_{H^s}$。这个估计最初只对光滑函数证明。对一般的实值 $u,v\in H^s$，分别取实值速降函数列 $u_j,v_j$ 在 $H^s$ 中逼近。由嵌入定理，两列还分别一致收敛，因而可在同一有界区间上选取 $M_1,M_2$。将估计分别用于 $u_i,u_j$ 和 $v_i,v_j$，再用三角不等式，便知 $F(u_j)-F(v_j)$ 在 $H^1$ 中为 Cauchy 列。零阶估计又说明它在 $L^2$ 中趋于 $F(u)-F(v)$，故可以在原不等式中取极限。
-
-所得估计的左端只涉及一阶导数。要控制完整的 $H^s$ 范数，还需相应的高阶或分数阶估计。此外在全空间单独讨论 $F(u)$ 时，常取 $F(0)=0$，或改估 $F(u)-F(0)$，以避免非零常数项破坏平方可积性。
-\end{supplement}
+\ReadFurther{9-2}{2}{比较两个复合函数的值和梯度}
 
 \section{分频截断与最优 Hölder 连续模}
 
@@ -306,13 +248,11 @@ $C^{k,\alpha}(\R^n)$ 由这个范数有限的 $C^k$ 函数组成。例如常数 
 \]
 连同低频 $|\xi|\le 1$ 与高频 $|\xi|>1/r$ 贡献的 $O(r^2)$ 合并得 $J(y)\le C r^2\bigl(1+\log(1/r)\bigr)$。开方之后得到的是\textbf{对数型连续模} $C r\sqrt{1+\log(1/r)}$，比 Lipschitz 所需的 $Cr$ 多出一个缓慢发散的对数因子。
 
-\begin{supplement}[平方根对数是统一估计的最佳量级吗？]
-取 $s=n/2+1$、$y=re$，其中 $e$ 是单位向量、$0<r<1/2$。将 $f\mapsto f(re)-f(0)$ 视作 $H^s$ 上的线性泛函。对其傅里叶积分用 Cauchy--Schwarz，取 $\widehat f(\xi)$ 正比于 $\langle\xi\rangle^{-2s}\overline{(e^{ir e\cdot\xi}-1)}$ 即可达等号。所以该泛函范数恰为 $(2\pi)^{-n/2}J(re)^{1/2}$。在锥形频带 $1\le |\xi|\le1/r$、$|e\cdot\xi|\ge |\xi|/2$ 上，$|re\cdot\xi|\le1$，从而 $|e^{ir e\cdot\xi}-1|\ge c r|\xi|$。这一组方向占有固定比例，球坐标给出
+\textbf{平方根对数是统一估计的最佳量级吗？}\enspace 取 $s=n/2+1$、$y=re$，其中 $e$ 是单位向量、$0<r<1/2$。将 $f\mapsto f(re)-f(0)$ 视作 $H^s$ 上的线性泛函。对其傅里叶积分用 Cauchy--Schwarz，取 $\widehat f(\xi)$ 正比于 $\langle\xi\rangle^{-2s}\overline{(e^{ir e\cdot\xi}-1)}$ 即可达等号。所以该泛函范数恰为 $(2\pi)^{-n/2}J(re)^{1/2}$。在锥形频带 $1\le |\xi|\le1/r$、$|e\cdot\xi|\ge |\xi|/2$ 上，$|re\cdot\xi|\le1$，从而 $|e^{ir e\cdot\xi}-1|\ge c r|\xi|$。这一组方向占有固定比例，球坐标给出
 \[
  J(re)\ge c_n r^2\int_1^{1/r}\frac{dt}{t}=c_n r^2\log(1/r).
 \]
 与上界合看，平方根对数的确是整个 $H^{n/2+1}$ 单位球上的最佳量级。若改取 $s=n/2+\alpha$ 且 $0<\alpha<1$，同一锥形频带给出 $J(re)\ge c r^2\int_1^{1/r}t^{1-2\alpha}\,dt\ge c_\alpha r^{2\alpha}$，故前面的 Hölder 指数也无法一致提高。这里的取等函数可以随 $r$ 改变；下面的例子进一步用一个固定函数展示 Lipschitz 性失效。
-\end{supplement}
 
 上界多出一个对数因子，尚不能直接看出某个固定函数的差商会怎样。一维临界阶是 $s=3/2$。试把 $x$ 乘上一个趋于无穷的因子，让相对原点的差商发散。还要让增长足够慢，使导数的半阶差商仍能平方积分。双对数满足这两点。取 $\chi\in C_c^\infty((-1/2,1/2))$ 在原点附近恒为 $1$，令
 \[
@@ -323,8 +263,7 @@ $C^{k,\alpha}(\R^n)$ 由这个范数有限的 $C^k$ 函数组成。例如常数 
 \]
 在原点附近，差商 $|f(x)-f(0)|/|x|=\log\log(e/|x|)\to+\infty$（$x\to 0$），因此 $f$ \textbf{不是} Lipschitz 连续的；须验证这个具体函数确实属于分数阶临界空间 $H^{3/2}(\R)$。
 
-\begin{supplement}[完整验证：双对数函数确实属于临界空间 $H^{3/2}(\R)$]
-因 $f\in L^2(\R)$ 且频域权满足 $\langle\xi\rangle^3\asymp 1+|\xi|^2\langle\xi\rangle$，要证 $f\in H^{3/2}(\R)$，只需证明它的弱导数 $h:=f'$ 属于 $H^{1/2}(\R)$。记 $L(r):=\log(e/r)$，取充分小的 $\delta>0$ 使 $\chi\equiv 1$ 在 $(-2\delta,2\delta)$ 上成立，则在 $0<|x|<2\delta$ 上逐点求导得
+\textbf{完整验证：双对数函数确实属于临界空间 $H^{3/2}(\R)$。}\enspace 因 $f\in L^2(\R)$ 且频域权满足 $\langle\xi\rangle^3\asymp 1+|\xi|^2\langle\xi\rangle$，要证 $f\in H^{3/2}(\R)$，只需证明它的弱导数 $h:=f'$ 属于 $H^{1/2}(\R)$。记 $L(r):=\log(e/r)$，取充分小的 $\delta>0$ 使 $\chi\equiv 1$ 在 $(-2\delta,2\delta)$ 上成立，则在 $0<|x|<2\delta$ 上逐点求导得
 \[
  h(x) = \log L(|x|) - \frac{1}{L(|x|)}.
 \]
@@ -359,14 +298,12 @@ $C^{k,\alpha}(\R^n)$ 由这个范数有限的 $C^k$ 函数组成。例如常数 
  第一项作换元 $u=L(x)=\log(e/x)$ 化为 $\int_{L(\delta)}^\infty u^{-2}\,du = 1/L(\delta) < \infty$；第二项在 $z\to 1^-$ 时 $\frac{\log(1/z)}{1-z}\to 1$ 有界，在 $z\to 0^+$ 时 $\log^2(1/z)$ 可积，故也有限。
 \end{enumerate}
 综上，$f\in H^{3/2}(\R)\setminus\Lip(\R)$，这个固定函数已经排除了端点处的 Lipschitz 嵌入；上面的频带估计还给出了整个单位球的最佳连续模。再看它的弱导数 $h\in H^{1/2}(\R)$。当 $x\to0$ 时，$\log L(|x|)-1/L(|x|)$ 趋于无穷，因此在原点的任意邻域里，$h$ 都不本质有界。即使改动一个零测集上的值，也无法使它在原点连续。这就回答了第八回末的问题。
-\end{supplement}
 
 回到弦的中点。在整条实轴上，$1>1/2$，所以位移的 $H^1$ 范数能控制任意一点的高度。有限长的弦若两端固定在零点，可先对光滑位移从端点积分，得到 $|u(x)|\le\sqrt{\ell}\,\|u'\|_2$（$\ell$ 为弦长）。对逼近列的差也有同一估计，故这个界传到 $H_0^1(0,\ell)$ 的连续代表。在三维，$1<3/2$，同样的一阶估计已经不够。这和第七回 §7.5 看到的球面聚焦现象并不矛盾。
 
 非线性方程还会用到乘积估计。例如第一回 §1.2、§1.5 的 $uu_x$ 和 $(v\cdot\nabla)v$ 都含有一次求导。若要用本回的代数性质直接估计 $uu_x$ 的 $H^s$ 范数，就要检查 $u$ 和 $u_x$ 都在 $H^s$ 中。用 Picard 迭代构造近似解时，也要逐项检查这类条件。
 
-\begin{supplement}[四个经典方程的频域表示与自然范数]
-同一个频率分量在热流中衰减，在波动中振荡。把这两种演化同输运、位势的估计放在一起，可以看出各自适合用什么范数控制解。
+\textbf{四个经典方程的频域表示与自然范数。}\enspace 同一个频率分量在热流中衰减，在波动中振荡。把这两种演化同输运、位势的估计放在一起，可以看出各自适合用什么范数控制解。
 \begin{center}
 \footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.22}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{1.55cm}>{\raggedright\arraybackslash}p{2.25cm}>{\raggedright\arraybackslash}p{1.95cm}>{\raggedright\arraybackslash}p{2.05cm}>{\raggedright\arraybackslash}p{1.9cm}>{\raggedright\arraybackslash}p{2.15cm}@{}}
@@ -386,15 +323,62 @@ $C^{k,\alpha}(\R^n)$ 由这个范数有限的 $C^k$ 函数组成。例如常数 
 表中频率公式取全空间，边界能量则指相应的齐次边值问题。输运一行取常速度，波一行的可逆性指同时保留位移和速度。拟线性输运可能形成激波，越过经典解的存在时间后还须讨论弱解及其选择。热流在 $L^2$ 上是单射，但其逆在值域上不连续。波方程的能量控制一阶导数，要控制高维中的振幅则须增加正则性。
 
 这些估计都针对一个解。构造解时，手里往往只有一列范数有界的近似解。怎样取出强收敛的子列，又怎样把边界条件传递到极限？下一回将分别用紧嵌入与迹定理回答这两个问题。
-\end{supplement}
 
-\fi
+\Needspace{9\baselineskip}\section*{本回拓展与选读}
 
-\BookReview{
+\StudyFurther{9-1}{1}{9.2}{两个有界因子的乘积估计}
+对任意 $s>0$ 和 $f,g\in H^s(\R^n)\cap L^\infty(\R^n)$，还有更强的估计
+\[
+ \|fg\|_{H^s}\le C_{n,s}\bigl(\|f\|_{H^s}\|g\|_\infty+\|f\|_\infty\|g\|_{H^s}\bigr).
+\]
+这里的有界性单独假设，因而可取 $s\le n/2$。此时不能由 $g\in H^s\cap L^\infty$ 直接认定 $\widehat g$ 可积。即使先取速降函数，反演公式给出的也是 $\|g\|_\infty\le(2\pi)^{-n/2}\|\widehat g\|_1$。我们需要用较小的 $\|g\|_\infty$ 去控制乘积，刚才的证明只能给出较大的 $\|\widehat g\|_1$，所以还需要另一种方法。
+
+一般阶的结论在此只作陈述。为理解估计的来源，考虑 $0<s<1$。记 $\delta_h f(x)=f(x+h)-f(x)$，则
+\[
+ \|\delta_h(fg)\|_2\le\|g\|_\infty\|\delta_h f\|_2+\|f\|_\infty\|\delta_h g\|_2.
+\]
+把两边平方后乘 $|h|^{-n-2s}$ 积分。由 Plancherel 与 Tonelli 定理，
+\[
+ \int\frac{\|\delta_h f\|_2^2}{|h|^{n+2s}}\,dh
+ =c_{n,s}\int|\xi|^{2s}|\widehat f(\xi)|^2\,d\xi .
+\]
+具体说，平移差的变换为 $(e^{ih\cdot\xi}-1)\widehat f(\xi)$。换序后，$|\widehat f(\xi)|^2$ 前的系数是
+\[
+ \int_{\R^n}\frac{|e^{ih\cdot\xi}-1|^2}{|h|^{n+2s}}\,dh .
+\]
+对固定的 $\xi\ne0$，先旋转坐标使 $\xi$ 指向第一坐标轴，再令 $z=|\xi|h$。分母的倒数贡献 $|\xi|^{n+2s}$，体积元贡献 $|\xi|^{-n}$，提出 $|\xi|^{2s}$ 后，就得到常数 $c_{n,s}=\int |e^{iz_1}-1|^2|z|^{-n-2s}\,dz$。原点附近分子至多为 $|z|^2$，远处至多为 $4$，故 $0<c_{n,s}<\infty$。再加上 $\|fg\|_2\le\|g\|_\infty\|f\|_2$，利用 $1+|\xi|^{2s}\asymp\langle\xi\rangle^{2s}$，即得这一范围内的估计。
+
+\StudyFurther{9-2}{2}{9.2}{比较两个复合函数的值和梯度}
+处理多项式之外的一般光滑非线性项 $F(u)$（例如 $\sin u$、$e^u$ 或一般势能导数）时，在不动点迭代中往往不仅要估计 $F(u)$ 的范数，还要比较两个函数复合后的差 $F(u)-F(v)$ 及其导数。不妨设 $u,v$ 为实值光滑函数，$F\in C^1(\R)$。
+
+\textbf{零阶差}：在每一点 $x$ 处，沿连接 $v(x)$ 与 $u(x)$ 的线段应用微积分基本定理，即可把非线性差改写成线性因子 $(u-v)$ 乘以一个平均斜率：
+\[
+ F(u)-F(v) = (u-v)\int_0^1 F'\bigl(v+\theta(u-v)\bigr)\,d\theta.
+\]
+只要 $u,v$ 一致有界（例如取值落在同一闭区间 $[-R,R]$ 内），令 $M_1:=\sup_{|t|\le R}|F'(t)|$，立刻得到 $L^2$ 稳定界
+\[
+ \|F(u)-F(v)\|_2 \le M_1\|u-v\|_2.
+\]
+
+\textbf{一阶梯度差}：若进一步比较梯度，按链式法则求导后插入中间项 $F'(u)\nabla v$，拆成“导数之差”与“系数之差”两块：
+\[
+ \nabla F(u)-\nabla F(v)
+ = F'(u)(\nabla u-\nabla v) + \bigl(F'(u)-F'(v)\bigr)\nabla v.
+\]
+第一项仍由 $M_1\|\nabla u-\nabla v\|_2$ 直接控制；第二项则暴露出高阶差估计的真正难点——系数 $F'(u)-F'(v)$ 随 $u,v$ 的取值逐点变化。若 $F\in C^2(\R)$ 且 $M_2:=\sup_{|t|\le R}|F''(t)|$，再次用线段积分给出 $|F'(u)-F'(v)|\le M_2|u-v|$，从而
+\[
+ \bigl\|\bigl(F'(u)-F'(v)\bigr)\nabla v\bigr\|_2
+ \le M_2\|u-v\|_\infty\|\nabla v\|_2.
+\]
+在 $n\ge 2$ 时，$H^1$ 范数本身不能控制 $\|u-v\|_\infty$。若另知 $u,v\in H^s(\R^n)$，$s>n/2$ 且 $s\ge 1$，则由嵌入定理与上式，在任一固定的 $H^s$ 有界球内得到 $\|F(u)-F(v)\|_{H^1}\le C\|u-v\|_{H^s}$。这个估计最初只对光滑函数证明。对一般的实值 $u,v\in H^s$，分别取实值速降函数列 $u_j,v_j$ 在 $H^s$ 中逼近。由嵌入定理，两列还分别一致收敛，因而可在同一有界区间上选取 $M_1,M_2$。将估计分别用于 $u_i,u_j$ 和 $v_i,v_j$，再用三角不等式，便知 $F(u_j)-F(v_j)$ 在 $H^1$ 中为 Cauchy 列。零阶估计又说明它在 $L^2$ 中趋于 $F(u)-F(v)$，故可以在原不等式中取极限。
+
+所得估计的左端只涉及一阶导数。要控制完整的 $H^s$ 范数，还需相应的高阶或分数阶估计。此外在全空间单独讨论 $F(u)$ 时，常取 $F(0)=0$，或改估 $F(u)-F(0)$，以避免非零常数项破坏平方可积性。
+
+\begin{chapterreview}
 \ReviewSection{整数阶 Sobolev 嵌入与临界阶反例}
-\begin{courserecap}[整数阶 Sobolev 嵌入]
-当 $s>n/2+k$ 时，$H^s(\R^n)\hookrightarrow C_0^k(\R^n)$（唯一连续代表，其中 $C_0^k$ 指直到 $k$ 阶导数连续且在无穷远趋零）。
-\end{courserecap}
+
+\par\smallskip\noindent \textbf{整数阶 Sobolev 嵌入。}\enspace 当 $s>n/2+k$ 时，$H^s(\R^n)\hookrightarrow C_0^k(\R^n)$（唯一连续代表，其中 $C_0^k$ 指直到 $k$ 阶导数连续且在无穷远趋零）。
+
 要从反演公式估计 $D^\beta f$ 的点值，先让 $\xi^\beta\widehat f$ 绝对可积。插入一对互为倒数的权，用 Cauchy--Schwarz 不等式得
 \[
  \|\xi^\beta\widehat f\|_1\le \|f\|_{H^s}
@@ -403,7 +387,7 @@ $C^{k,\alpha}(\R^n)$ 由这个范数有限的 $C^k$ 函数组成。例如常数 
 大半径处只需积 $r^{2|\beta|-2s+n-1}$，故要求 $s>n/2+|\beta|$。连续代表可由高斯正则化取极限得到，也可将速降逼近列在 $C_0^k$ 中取极限。
 
 在 $k=0$ 的临界阶 $s=n/2$，按上述不等式的取等条件截断频谱，取 $\widehat f_R=c_R\langle\xi\rangle^{-n}\ind_{1\le|\xi|\le R}$。令 $\|f_R\|_{H^{n/2}}=1$，则 $c_R\asymp(\log R)^{-1/2}$，而 $f_R(0)\asymp c_R\log R\to\infty$。回到三维自由波。$H^2\times H^1$ 初值能在固定时刻给出 $H^2$ 估计。由于 $2>3/2$，可以控制固定时刻的 $\|u(t)\|_\infty$。
-\ifreviewonly\else\Needspace{12\baselineskip}\fi
+\Needspace{12\baselineskip}
 \ReviewSection{Sobolev 代数、Hölder 嵌入与 Lipschitz 端点例外}
 \begin{itemize}
  \item \textbf{Sobolev 代数性质}：当 $s>n/2$ 时，用 $\langle\xi\rangle^s\le C_s(\langle\xi-\eta\rangle^s+\langle\eta\rangle^s)$ 拆分频率权，再用 $L^2*L^1\to L^2$ 与 $\|\widehat g\|_1\le C\|g\|_{H^s}$ 得 $\|fg\|_{H^s}\le C\|f\|_{H^s}\|g\|_{H^s}$。另有更强结论，对 $s>0$ 和 $f,g\in H^s\cap L^\infty$，$\|fg\|_{H^s}\le C(\|f\|_{H^s}\|g\|_\infty+\|g\|_{H^s}\|f\|_\infty)$。
@@ -411,4 +395,9 @@ $C^{k,\alpha}(\R^n)$ 由这个范数有限的 $C^k$ 函数组成。例如常数 
  \item \textbf{Hölder 嵌入与分频技巧}：当 $s=n/2+k+\alpha$（$0<\alpha<1$）时，$H^s(\R^n)\hookrightarrow C^{k,\alpha}(\R^n)$。对 $0<|y|\le1/2$，在 $|\xi|=|y|^{-1}$ 处切分频率，低频用 $|e^{iy\cdot\xi}-1|\le|y||\xi|$、高频用 $2$，两段对权积分的贡献都是 $O(|y|^{2\alpha})$，开方得到所需的 $|y|^\alpha$。
  \item \textbf{Lipschitz 端点例外}：$\alpha=1$ 时中频积分出现 $\log(1/|y|)$ 亏损；一维取 $\chi\in C_c^\infty(-1/2,1/2)$ 在原点附近恒为一。令 $f(x)=\chi(x)x\log\log(e/|x|)$，在零点和区间外补零。记 $L(x)=\log(e/|x|)$，其一阶弱导数在零点附近为 $\log L(x)-1/L(x)$。取 $\delta>0$ 使 $\chi$ 在 $(-\delta,\delta)$ 上恒为一。在 $0<y<x<\delta$ 时令 $z=y/x$，导数差由 $2\log(1/z)/L(x)$ 控制，半阶差商积分因此有限，故 $f$ 属于 $H^{3/2}(\R)$，但差商 $|f(x)-f(0)|/|x|$ 在原点附近无界。其弱导数在零点附近无界，因而还给出没有连续代表的 $H^{1/2}(\R)$ 元素。此例说明固定函数也可能失去 Lipschitz 性；对整个单位球，最佳连续模的量级为 $r\sqrt{\log(1/r)}$（$r\downarrow0$）。
 \end{itemize}
-}
+\end{chapterreview}
+
+\Needspace{4\baselineskip}
+\begin{furtherreading}
+Evans，§5.6.1 定理 1 给出 Gagliardo--Nirenberg--Sobolev 不等式，§5.6.2 定理 4 给出 Morrey 不等式，§5.6.3 定理 6 汇总有界光滑域上的一般整数阶嵌入。可用这些物理空间方法对照本章的全空间频域证明。
+\end{furtherreading}

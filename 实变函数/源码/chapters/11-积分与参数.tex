@@ -1,14 +1,10 @@
 \chapter{抽速敛子列证完备\quad 控含参差商敢求导}\label{ch:11}
 
-\ifreviewonly\else
-
-\begin{coursemotivation}
 两个函数的积分相等，它们的值就接近吗？取 $f=\ind_{(0,1)}$ 和 $g=\ind_{(1,2)}$。它们的积分都是 $1$，可是在第一个区间上 $f$ 比 $g$ 大 $1$，在第二个区间上又小 $1$。直接把差积分，两段误差正好抵消。先取绝对值再积分，就得到
 \[
  \int_{\R}(f-g)=0,\qquad \int_{\R}|f-g|=1+1=2.
 \]
 第\ref{ch:10}回 §10.2 证明控制收敛定理时，实际证明了更强的结论。把 $f_k$ 与 $f$ 在各点的差取绝对值再积分，结果趋于零。我们就用这个积分来衡量两个函数相差多少。这样一来，即使还不知道极限函数是谁，也能先比较第 $j$ 项和第 $k$ 项，问它们是否越来越接近。
-\end{coursemotivation}
 
 \section{\texorpdfstring{$L^1$}{L¹} 范数、完备性与依测度收敛}
 
@@ -26,13 +22,11 @@
 
 这样，$\|\cdot\|_1$ 就是 $L^1(E)$ 上的\textbf{范数}。若 $f_k,f\in L^1(E)$ 且 $\|f_k-f\|_1\to0$，称 $f_k$ \textbf{在 $L^1(E)$ 中收敛于 $f$}，记作 $f_k\xrightarrow{L^1}f$。
 
-\begin{supplement}[再看第\ref{ch:08}回 §8.4 的尖峰：一致收敛与 $L^1$ 收敛的不同阈值]
-对 $f_k(x)=k^\alpha x e^{-kx^2}$（$x>0$），峰高为 $k^{\alpha-1/2}/\sqrt{2e}$。这是一元连续非负函数，先在紧区间上换元，再递增扩大区间即可。用换元 $u=kx^2$ 得到
+\textbf{再看第\ref{ch:08}回 §8.4 的尖峰：一致收敛与 $L^1$ 收敛的不同阈值。}\enspace 对 $f_k(x)=k^\alpha x e^{-kx^2}$（$x>0$），峰高为 $k^{\alpha-1/2}/\sqrt{2e}$。这是一元连续非负函数，先在紧区间上换元，再递增扩大区间即可。用换元 $u=kx^2$ 得到
 \[
  \|f_k\|_1=\frac{k^{\alpha-1}}2\int_0^\infty e^{-u}\,du=\tfrac12 k^{\alpha-1}.
 \]
 一致收敛到零要求 $\alpha<1/2$，而 $L^1$ 收敛到零恰好要求 $\alpha<1$。例如 $\alpha=1/2$ 时，峰高恒定而面积趋零。$\alpha=1$ 时，面积恒为 $1/2$，整列却仍近一致收敛到零。事实上，任取 $\delta>0$，当 $k$ 足够大时，极大点 $(2k)^{-1/2}$ 已在 $\delta$ 左侧，因而 $\sup_{x\ge\delta}f_k(x)=f_k(\delta)\to0$。
-\end{supplement}
 
 从积分也能估计误差集。若在一个集合上绝对误差超过 $\varepsilon$，那么总误差至少是这个集合的测度乘 $\varepsilon$。这个估计称为 \textbf{Markov 不等式}，也称切比雪夫不等式。
 \begin{lemma}[$L^1$ 收敛蕴含依测度收敛]\label{lem:l1-to-meas}
@@ -92,11 +86,9 @@
 完备的赋范线性空间称为 Banach 空间。上面的定理说明 $L^1(E)$ 就是这样的空间。
 \section{Scheffé 引理与 Brezis--Lieb 误差公式}
 
-\begin{coursemotivation}
 第\ref{ch:10}回 §10.3 的函数 $\ind_{(k,k+1/k)}$ 逐点趋于零，积分也趋于零。它们没有公共可积上界，但只要算出各自的面积，就知道它们在 $L^1$ 中趋于零。
 
 如果极限 $f$ 不恒为零，还能这样做吗？单看 $\int|f_k|$ 和 $\int|f|$，并不知道两个函数在哪些点相差很大。下面证明，只要另知 $f_k\to f$ 几乎处处成立，就可以用这两个积分判断 $\int|f_k-f|$ 是否趋于零。
-\end{coursemotivation}
 
 \begin{courseboard}
 \begin{theorem}[Scheffé 引理]\label{thm:scheffe}
@@ -179,15 +171,13 @@ $(1)\Longrightarrow(3)$ 取 $g_k=|f_k|$、$g=|f|$，则 $\|g_k-g\|_1=\int\bigl||
 $(3)\Longrightarrow(2)$：把 $f_k$ 拆成正部与负部 $(f_k)_+$、$(f_k)_-$。它们依然几乎处处收敛于 $f_+$、$f_-$，且同时受控于 $0\le(f_k)_\pm\le|f_k|\le g_k$。对 $(f_k)_+$ 与 $(f_k)_-$ 分别应用第\ref{ch:10}回 §10.4 的广义控制收敛定理（定理~\ref{thm:gdct}），得 $f_\pm\in L^1(E)$ 且 $\int(f_k)_\pm\to\int f_\pm$，相加即得 $\|f_k\|_1=\int(f_k)_++\int(f_k)_-\to\int f_++\int f_-=\|f\|_1$。
 \end{proof}
 
-\begin{supplement}[用子列证明 $(3)\Rightarrow(1)$]
-若只想使用通常的控制收敛定理，就得找一个固定的可积上界。用 $g$ 作上界可能太小，加上 $|g_k-g|$ 就一定够了。要同时管住所有 $k$，可以把这些差的绝对值全部加起来，可是这个和未必可积。于是我们只对选出的子列求和。
+\textbf{用子列证明 $(3)\Rightarrow(1)$。}\enspace 若只想使用通常的控制收敛定理，就得找一个固定的可积上界。用 $g$ 作上界可能太小，加上 $|g_k-g|$ 就一定够了。要同时管住所有 $k$，可以把这些差的绝对值全部加起来，可是这个和未必可积。于是我们只对选出的子列求和。
 
 从原列的任意一条子列出发，由 $\|g_k-g\|_1\to0$，可以再选出一条子列，记其下标为 $k_j$，使 $\|g_{k_j}-g\|_1<2^{-j}$。令
 \[
   G:=|g|+\sum_{j=1}^{\infty}|g_{k_j}-g|.
 \]
 由非负级数逐项积分得 $\int_E G\,dm<\|g\|_1+1<\infty$。对一切 $j$ 都有 $|f_{k_j}|\le g_{k_j}\le G\ \aeq$。由控制收敛定理，$f\in L^1(E)$ 且 $\|f_{k_j}-f\|_1\to0$。若整列误差不趋于零，就能选出一条误差始终不小于某个 $\delta>0$ 的子列，与上述结论矛盾。
-\end{supplement}
 
 \paragraph{带符号的积分收敛为何不够？}
 在 $\R$ 上定义
@@ -292,7 +282,7 @@ $(3)\Longrightarrow(2)$：把 $f_k$ 拆成正部与负部 $(f_k)_+$、$(f_k)_-$�
   \item \textbf{选取误差阈值。}因为 $m(B_R)<\infty$ 已固定，选 $\eta>0$ 使 $\eta\,m(B_R)<\varepsilon$。
   \item \textbf{估计球内坏集上的积分。}记球内坏集 $A_{R,k}:=E\cap B_R\cap\{|f_k-f|>\eta\}$。因为 $\eta$ 已定而 $f_k\meas f$，有 $m(A_{R,k})\le m(\{|f_k-f|>\eta\})\to 0$。对固定可积函数 $2g$ 应用积分绝对连续性（本回 §11.4 定理~\ref{thm:ac-integral}），存在 $K$ 使一切 $k\ge K$ 满足 $\int_{A_{R,k}}2g\,dm<\varepsilon$。
 \end{enumerate}
-于是对一切 $k\ge K$，把 $E$ 切成「球外」「球内好集」「球内坏集」三块：
+于是对一切 $k\ge K$，把 $E$ 切成“球外”“球内好集”“球内坏集”三块：
 \[
   \|f_k-f\|_1=\int_E|f_k-f|\,dm
   \le\underbrace{\int_{E\setminus B_R}2g\,dm}_{\text{球外 }<\varepsilon}
@@ -314,48 +304,50 @@ $(3)\Longrightarrow(2)$：把 $f_k$ 拆成正部与负部 $(f_k)_+$、$(f_k)_-$�
 
 第一种证明也能改写到任意测度空间。大球在证明里只有两个用处，球内测度有限，球外 $g$ 的积分小。试取 $A_j=\{g>1/j\}$。由 Markov 不等式，$m(A_j)\le j\|g\|_1<\infty$。又因 $A_j\uparrow\{g>0\}$，有 $g\ind_{A_j}\uparrow g$，所以 $\int_{E\setminus A_j}g\to0$。选定足够大的 $j$，把证明中的球换成这个 $A_j$ 即可。
 
-\begin{classroomqa}[若只证出了非负函数的积分收敛，怎样得到一般结论？]
-假设已经证明，对 $0\le u_k\le g$ 且 $u_k\meas u$ 的函数列，有 $\int_E u_k\to\int_E u$，其中 $g$ 是任意固定的可积控制函数。取 $u_k=|f_k|$ 只得到 $\|f_k\|_1\to\|f\|_1$。本回 §11.2 定理~\ref{thm:scheffe} 的前提是几乎处处收敛，不能直接用在这里。根据目标不同，可以另选 $u_k$。
-\begin{itemize}
-  \item 对实函数，$|s_\pm-t_\pm|\le|s-t|$，故 $(f_k)_\pm\meas f_\pm$ 且 $0\le(f_k)_\pm\le g\ \aeq$。分别代入非负函数的结论，再相减就得到 $\int f_k\to\int f$。
-  \item 对实值或复值函数，令 $u_k=|f_k-f|$，则 $u_k\meas0$ 且 $0\le u_k\le2g\ \aeq$，因而 $\|f_k-f\|_1=\int_E u_k\to0$。
-\end{itemize}
-\end{classroomqa}
+如果只证出了非负函数的积分收敛，取 $u_k=|f_k|$ 只能得到范数收敛。要直接得到绝对误差积分趋零，可以换一个非负函数试试。
+
+对实值或复值函数，令 $u_k=|f_k-f|$。因为 $u_k\meas0$ 且 $0\le u_k\le2g\ \aeq$，非负情形就给出 $\|f_k-f\|_1=\int_E u_k\to0$。
+若只求实函数的积分收敛，也可以利用 $|s_\pm-t_\pm|\le|s-t|$，对正负部分分别应用非负情形后相减。
 
 上面的两种证明各有用途。抽取子列能把 Scheffé 引理推广到依测度收敛的情形。分区域估计则告诉我们，没有公共可积上界时，究竟还要控制哪些积分。
 
-\begin{supplement}[依测度收敛下的 Scheffé 引理]
-设 $f_k,f\in L^1(E)$ 且 $f_k\meas f$。仍有 $\|f_k\|_1\to\|f\|_1\iff\|f_k-f\|_1\to0$。从右到左由反三角不等式得到。反过来，若各项范数趋于 $\|f\|_1$，但 $\|f_k-f\|_1$ 不趋于零，取子列使 $\|f_{k_j}-f\|_1\ge\delta>0$。再抽出 $f_{k_{j_\ell}}\to f\ \aeq$，此时仍有 $\|f_{k_{j_\ell}}\|_1\to\|f\|_1$，由本回 §11.2 定理~\ref{thm:scheffe} 得 $\|f_{k_{j_\ell}}-f\|_1\to0$，矛盾。
-\end{supplement}
+\begin{corollary}[依测度收敛下的 Scheffé 引理]
+设 $f_k,f\in L^1(E)$ 且 $f_k\meas f$。仍有 $\|f_k\|_1\to\|f\|_1\iff\|f_k-f\|_1\to0$。
+\end{corollary}
+\begin{proof}
+从右到左由反三角不等式得到。反过来，若各项范数趋于 $\|f\|_1$，但 $\|f_k-f\|_1$ 不趋于零，取子列使 $\|f_{k_j}-f\|_1\ge\delta>0$。再抽出 $f_{k_{j_\ell}}\to f\ \aeq$，此时仍有 $\|f_{k_{j_\ell}}\|_1\to\|f\|_1$，由本回 §11.2 定理~\ref{thm:scheffe} 得 $\|f_{k_{j_\ell}}-f\|_1\to0$，矛盾。
+\end{proof}
 
-\begin{supplement}[Vitali 收敛定理的一个形式]
+\begin{theorem}[Vitali 收敛判据]
 设 $E\subseteq\R^n$ 可测，$f_k\in L^1(E)$，$f$ 可测且 $f_k\meas f$。则 $f\in L^1(E)$ 且 $\|f_k-f\|_1\to0$ 的充要条件是，上述小集合与球外的两种估计对 $f_k$ 一致成立。具体说，对每个 $\varepsilon>0$，可选 $\delta>0$ 和 $R>0$ 使所有 $k$ 都满足
 \[
  m(A)<\delta\Longrightarrow\int_A|f_k|<\varepsilon,\qquad
  \int_{E\setminus B_R}|f_k|<\varepsilon
 \]
-（$A\subseteq E$ 可测）。这里把小集合上的条件直接写出，以免不同教材对「一致可积」的定义有别。
+（$A\subseteq E$ 可测）。这里把小集合上的条件直接写出，以免不同教材对“一致可积”的定义有别。
+\end{theorem}
 
+\begin{proof}
 必要性来自 $\int_A|f_k|\le\int_A|f|+\|f_k-f\|_1$。先使后项对充分大的 $k$ 小于 $\varepsilon/2$，再对 $f$ 及有限个初项分别应用绝对连续性和尾部控制，取最小的 $\delta$ 和最大的 $R$ 即可。
 
-反过来，先抽出几乎处处收敛到 $f$ 的子列。对上面两类集合中的每一个，把 Fatou 引理用在这个集合上，就得到 $\int_A|f|\le\varepsilon$ 和 $\int_{E\setminus B_R}|f|\le\varepsilon$。球内怎么办？用一个大方块包住球，再把它分成有限个测度都小于 $\delta$ 的方块。每一块与 $E\cap B_R$ 的交集上，$|f|$ 的积分都不超过 $\varepsilon$，所以球内的积分有限。这就证明了 $f$ 可积。
+反过来，由 §8.4 抽出几乎处处收敛到 $f$ 的子列。对上面两类集合中的每一个，把 Fatou 引理用在这个集合上，就得到 $\int_A|f|\le\varepsilon$ 和 $\int_{E\setminus B_R}|f|\le\varepsilon$。球内怎么办？用一个大方块包住球，再把它分成有限个测度都小于 $\delta$ 的方块。每一块与 $E\cap B_R$ 的交集上，$|f|$ 的积分都不超过 $\varepsilon$，所以球内的积分有限。这就证明了 $f$ 可积。
 
 现在按证明一的办法选 $\eta$，使 $\eta m(B_R)<\varepsilon$。当 $k$ 足够大时，球内误差超过 $\eta$ 的集合测度小于 $\delta$。在这个集合上以及球外，分别用 $|f_k-f|\le |f_k|+|f|$，两处的误差积分各不超过 $2\varepsilon$。球内其余部分的误差积分小于 $\varepsilon$，所以 $\|f_k-f\|_1\le5\varepsilon$。
+\end{proof}
 
-\textbf{两项估计能否只留一项？}在 $\R$ 上比较
+\begin{example}[小集合和远处的估计缺一不可]
+在 $\R$ 上比较
 \[
  u_k=k\ind_{(0,1/k)},\qquad v_k=\frac1k\ind_{(0,k)}.
 \]
 两列都依测度趋于零，积分却恒为 $1$。$u_k$ 全部集中在 $(0,1)$ 内，但长度仅为 $1/k$ 的区间就承载了全部积分。反过来，$v_k$ 甚至一致趋于零，且 $\int_A v_k\le m(A)$。然而对任意固定的 $R>0$，当 $k>R$ 时有 $\int_{|x|>R}v_k=1-R/k\to1$。前者只缺小集合上的一致估计，后者只缺球外的一致估计。
-\end{supplement}
+\end{example}
 
 \section{含参积分的连续性与积分号下求导}
 
 设 $I$ 是开区间。固定参数 $y\in I$，对 $x$ 积分得到 $F(y)=\int_E f(x,y)\,dm(x)$。要研究 $F$ 在 $y_0$ 处的连续性，只需考察 $y_k\to y_0$ 时能否把极限移入积分号。求导时则要对差商做同样的事。
 
-\begin{supplement}[含参积分的连续性]
-设每个 $f(\cdot,y)$ 可积，对几乎每个 $x$，$f(x,\cdot)$ 在 $y_0$ 连续。若存在 $y_0$ 的一个邻域和非负可积函数 $g$，使邻域内每个 $y$ 都有 $|f(\cdot,y)|\le g\ \aeq$，则 $F$ 在 $y_0$ 连续。事实上，任取 $y_k\to y_0$，从某项起 $y_k$ 都在该邻域内。只需去掉这可数多个参数的例外集之并，便能应用控制收敛定理，得 $F(y_k)\to F(y_0)$。
-\end{supplement}
+\textbf{含参积分的连续性。}\enspace 设每个 $f(\cdot,y)$ 可积，对几乎每个 $x$，$f(x,\cdot)$ 在 $y_0$ 连续。若存在 $y_0$ 的一个邻域和非负可积函数 $g$，使邻域内每个 $y$ 都有 $|f(\cdot,y)|\le g\ \aeq$，则 $F$ 在 $y_0$ 连续。事实上，任取 $y_k\to y_0$，从某项起 $y_k$ 都在该邻域内。只需去掉这可数多个参数的例外集之并，便能应用控制收敛定理，得 $F(y_k)\to F(y_0)$。
 
 求导时需要控制差商。即使 $|f(x,y)|\le g(x)$，用三角不等式估计差商也只能得到 $2g(x)/|h|$，这个上界会随步长 $h$ 缩小而增大。对实值函数，中值定理把差商写成某个中间点的偏导数。因此，只要附近所有参数对应的偏导数都有同一个可积上界，差商也有这个上界。
 
@@ -401,11 +393,9 @@ $(3)\Longrightarrow(2)$：把 $f_k$ 拆成正部与负部 $(f_k)_+$、$(f_k)_-$�
 \]
 \end{proof}
 
-\begin{supplement}[为什么要在整个邻域内共用一个例外集？]
-取 $E=I=(0,1)$，令 $f(x,t)=\ind_{(0,t)}(x)$。每个固定的 $t$ 只有在 $x=t$ 处偏导不存在，其余各点的偏导都为 $0$。若允许例外集随 $t$ 改变，看似可以取 $g=0$，可是 $F(t)=t$，故 $F'(t)=1$。事实上，邻域内各单点例外集的并就是这个邻域，不能一并删去。对 $h>0$ 足够小，差商几乎处处等于 $h^{-1}\ind_{(t,t+h)}$，恰是面积恒为 $1$ 的窄尖峰。
-\end{supplement}
+\textbf{为什么要在整个邻域内共用一个例外集？}\enspace 取 $E=I=(0,1)$，令 $f(x,t)=\ind_{(0,t)}(x)$。每个固定的 $t$ 只有在 $x=t$ 处偏导不存在，其余各点的偏导都为 $0$。若允许例外集随 $t$ 改变，看似可以取 $g=0$，可是 $F(t)=t$，故 $F'(t)=1$。事实上，邻域内各单点例外集的并就是这个邻域，不能一并删去。对 $h>0$ 足够小，差商几乎处处等于 $h^{-1}\ind_{(t,t+h)}$，恰是面积恒为 $1$ 的窄尖峰。
 
-\begin{supplement}[精选例题：用含参积分求导建立微分方程]
+\begin{example}[对高斯余弦积分求导]
 已知 $\int_0^\infty e^{-x^2}\,dx=\sqrt{\pi}/2$，求高斯函数的余弦积分
 \[
   I(t)=\int_0^\infty e^{-x^2}\cos(tx)\,dx.
@@ -441,20 +431,13 @@ $(3)\Longrightarrow(2)$：把 $f_k$ 拆成正部与负部 $(f_k)_+$、$(f_k)_-$�
 为确定积分常数，先在 $[t,T]$ 上对 $J'$ 积分，得到 $J(t)=J(T)+\arctan T-\arctan t$。由 $|J(T)|\le1/T$，令 $T\to\infty$ 得 $J(t)=\pi/2-\arctan t=\arctan(1/t)$。
 
 当 $t\downarrow0$ 时，$J(t)\to\pi/2$。能直接把这个极限移进积分号吗？第\ref{ch:10}回 §10.1 已证明 $\sin x/x$ 的反常积分收敛，但绝对值的积分发散。所以不可能有一个可积函数在 $t$ 趋于零时控制所有这些被积函数的绝对值，否则令 $t=1/k\to0$ 就会得到 $|\sin x|/x$ 也可积。第\ref{ch:13}回 §13.6 将先截断积分区间，再估计误差，算出反常积分的值。
-\end{supplement}
+\end{example}
 
 \textbf{两个积分相等，还差什么？}回头看开头那两个示性函数。它们的积分相等，连绝对值的积分也相等，两者的 $L^1$ 距离却是 $2$。对可积函数 $f_k,f$，如果要从 $\int|f_k|\to\int|f|$ 推出 $\int|f_k-f|\to0$，再知道 $f_k$ 几乎处处收敛或依测度收敛到 $f$ 就够了。若只比较带符号的积分，即使逐点收敛，两个方向相反的尖峰也能把误差抵消掉。
 
 含参积分求导时，我们比较的是差商和偏导数。能找到一个与步长无关的可积上界，就能让两者的总误差趋于零，进而得到积分的导数。下一回换个问题。给定一个可积函数 $f$，能否自己选一个便于计算的连续函数 $g$，使 $\int|f-g|$ 小于任意给定的正数？若在有界闭区间上还要求用两个阶梯函数处处夹住 $f$，且能让它们的积分之差任意小，就回到了第\ref{ch:01}回 §1.1 的 Riemann 可积性问题。
 
-\begin{furtherreading}
-周民强《实变函数论》（第 3 版）第四章 §4.2 的定理~4.12、4.15 讨论积分的绝对连续性与依测度控制收敛。Folland, \textit{Real Analysis} (2nd ed.), §2.3 的定理~2.27 将含参积分的连续性和求导并列讨论，§2.4 的命题~2.29 比较 $L^1$ 收敛与依测度收敛。Lieb \& Loss, \textit{Analysis} (2nd ed.), §1.9（印刷第 21 页）给出 Brezis--Lieb 公式，可对照本回 $p=1$ 的证明。
-\end{furtherreading}
-
-\CourseReviewHeading
-
-\fi
-
+\begin{chapterreview}
 \ReviewSection{Scheffé 引理与控制收敛的四条陈述}
 
 怎样判断两个函数相差多少？把各点误差的绝对值积起来，就得到距离 $\|f_k-f\|_1$，其中 $\|u\|_1=\int_E|u|\,dm$。距离为零表示两个函数几乎处处相等，在 $L^1(E)$ 中便把它们视为同一元素。
@@ -463,15 +446,13 @@ $(3)\Longrightarrow(2)$：把 $f_k$ 拆成正部与负部 $(f_k)_+$、$(f_k)_-$�
 
 \textbf{完备性（Riesz--Fischer，$p=1$）。}设 $(f_k)$ 是 $L^1$ 中的 Cauchy 列。挑一条子列，使 $\|f_{k_{i+1}}-f_{k_i}\|_1<2^{-i}$。令 $G=|f_{k_1}|+\sum_i|f_{k_{i+1}}-f_{k_i}|$。逐项积分得 $\int G\le\|f_{k_1}\|_1+1$，所以 $G$ 几乎处处有限。在这些点，相邻差组成的级数绝对收敛。把前 $r-1$ 个差加到首项上恰得 $f_{k_r}$，于是子列有逐点极限 $f$。在其余点令 $f=0$。由于首项和各次变化的绝对值都已计入 $G$，有 $|f_{k_r}|\le G$，取极限得 $|f|\le G$。对 $|f_{k_r}-f|\le2G$ 用控制收敛定理，子列就在 $L^1$ 中趋于 $f$。最后用 $\|f_n-f\|_1\le\|f_n-f_{k_r}\|_1+\|f_{k_r}-f\|_1$ 和 Cauchy 条件得到整列收敛。
 
-\begin{courserecap}[范数收敛与积分收敛]
-设 $f_k\in L^1(E)$ 为实值函数，$f$ 可测且 $f_k\to f\ \aeq$。下列前三条彼此等价，且均推出第四条。
+\par\smallskip\noindent \textbf{范数收敛与积分收敛。}\enspace 设 $f_k\in L^1(E)$ 为实值函数，$f$ 可测且 $f_k\to f\ \aeq$。下列前三条彼此等价，且均推出第四条。
 \begin{enumerate}
   \item $f\in L^1(E)$ 且 $\|f_k-f\|_1\to 0$；
   \item $f\in L^1(E)$ 且 $\|f_k\|_1\to\|f\|_1$；
   \item 存在 $g_k,g\in L^1(E)$ 使 $|f_k|\le g_k\ \aeq$ 且 $\|g_k-g\|_1\to 0$；
   \item $f\in L^1(E)$ 且 $\int_E f_k\,dm\to\int_E f\,dm$。
 \end{enumerate}
-\end{courserecap}
 
 由反三角不等式，$(1)$ 推出 $(2)$，取 $g_k=|f_k|$、$g=|f|$ 也得 $(3)$。对 $(f_k)_\pm$ 分别用广义控制收敛定理再相加，得 $(3)\Rightarrow(2)$。由 $|\int(f_k-f)|\le\|f_k-f\|_1$ 得 $(1)\Rightarrow(4)$。反向一般不成立，例如 $f_k=k\ind_{(0,1/k)}-k\ind_{(1,1+1/k)}$ 逐点趋零，$\int f_k=0$ 但 $\|f_k\|_1=2$。
 
@@ -489,7 +470,6 @@ $(3)\Longrightarrow(2)$：把 $f_k$ 拆成正部与负部 $(f_k)_+$、$(f_k)_-$�
   \item \textbf{尾部控制。}令 $B_R=B(0,R)$。在可测集 $E\subseteq\R^n$ 上，$\int_{E\setminus B_R}|f|\,dm\to0$（$R\to\infty$），因为 $|f|\ind_{E\cap B_R}\uparrow|f|$ 且总积分有限。
 \end{itemize}
 
-\ifreviewonly\Needspace{6\baselineskip}\fi
 \textbf{依测度控制收敛定理。}设可测函数 $f_k,f$ 满足 $f_k\meas f$，且有非负可积函数 $g$ 使每个 $k$ 都有 $|f_k|\le g\ \aeq$。则 $f\in L^1(E)$，且 $\|f_k-f\|_1\to 0$、$\int_E f_k\to\int_E f$。先由 Riesz 子列定理抽出几乎处处收敛的子列，取极限得 $|f|\le g\ \aeq$。接着可用以下两种方法。
 \begin{enumerate}
   \item \textbf{分区域估计。}在 $E\subseteq\R^n$ 上，先选大球使球外误差积分小于 $\varepsilon$。球已固定，再选 $\eta$ 使 $\eta m(B_R)<\varepsilon$。球内误差超过 $\eta$ 的集合测度趋于零，由积分的绝对连续性，充分大的 $k$ 满足
@@ -502,7 +482,7 @@ $(3)\Longrightarrow(2)$：把 $f_k$ 拆成正部与负部 $(f_k)_+$、$(f_k)_-$�
 \end{enumerate}
 
 \textbf{Vitali 收敛定理（补充）。}设 $E\subseteq\R^n$ 可测，$f_k\in L^1(E)$，$f$ 可测且 $f_k\meas f$。则 $f\in L^1(E)$ 且 $\|f_k-f\|_1\to0$ 等价于小集合上的积分和球外积分这两项估计对 $|f_k|$ 一致成立。必要性用 $\int_A|f_k|\le\int_A|f|+\|f_k-f\|_1$ 并另计有限个初项。充分性由几乎处处收敛子列和 Fatou 引理把两项估计传给 $f$，用有限个测度足够小的方块覆盖球内部分，即知 $f$ 在球内也可积，再用上述分区域估计。检验两项条件可分别取 $\R$ 上的 $k\ind_{(0,1/k)}$ 与 $k^{-1}\ind_{(0,k)}$。两列都依测度趋零，积分恒为 $1$，前者缺小集估计，后者缺球外估计。
-\ifreviewonly \Needspace{9\baselineskip}\else\Needspace{14\baselineskip}\fi
+\Needspace{14\baselineskip}
 \ReviewSection{含参积分的连续性和求导}
 
 设 $I$ 是开区间，$y_0\in I$，实函数 $f(\cdot,y)$ 对每个 $y\in I$ 都可积，记 $F(y)=\int_E f(x,y)\,dm(x)$。把参数 $y$ 移动一点，积分会怎样变？
@@ -519,3 +499,9 @@ $(3)\Longrightarrow(2)$：把 $f_k$ 拆成正部与负部 $(f_k)_+$、$(f_k)_-$�
 \]
 
 \textbf{为什么要用同一个例外集？}取 $f(x,t)=\ind_{(0,t)}(x)$，$x,t\in(0,1)$。固定 $t$，除了 $x=t$，偏导数都是零。但 $t$ 一变，被排除的点也跟着变。直接算得 $F(t)=t$，导数是 $1$，不是零。
+\end{chapterreview}
+
+\Needspace{4\baselineskip}
+\begin{furtherreading}
+周民强 第四章 §4.2 的定理~4.12、4.15 讨论积分的绝对连续性与依测度控制收敛。Folland (2nd ed.), §2.3 的定理~2.27 将含参积分的连续性和求导并列讨论，§2.4 的命题~2.29 比较 $L^1$ 收敛与依测度收敛。Lieb \& Loss, \textit{Analysis} (2nd ed.), §1.9（印刷第 21 页）给出 Brezis--Lieb 公式，可对照本回 $p=1$ 的证明。
+\end{furtherreading}

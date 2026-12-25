@@ -89,7 +89,14 @@
   \nobreak
   \global\Course@aftervoltrue}
 % 目录中的分卷条采用克制的棕色黑体，紧凑不浪费版面。
+% 目录中的回目至少与第一节同页，分卷题与首回同页。
+\let\CourseSavedChapterLine\l@chapter
+\renewcommand*\l@chapter[2]{%
+  \if@nobreak\else\Needspace{3.45\baselineskip}\fi
+  \CourseSavedChapterLine{#1}{#2}}
 \renewcommand*\l@part[2]{%
+  \ifreviewonly\Needspace{6\baselineskip}\else
+    \Needspace{6\baselineskip}\fi%
   \ifnum \c@tocdepth >-2\relax
     \addpenalty{-\@highpenalty}%
     \addvspace{0.85em \@plus\p@}%
@@ -315,11 +322,20 @@
   \else\CourseFrontChapter{前言与阅读说明}\fi}
 
 % ---------------------------------------------------------------- 章末复习
-% 详版里「本章复习」是小节，复习版里同一段文字直接成为章正文；
-% 两版由同一份源码生成，因此只需维护一次。
+% 详版回顾随各回排印。独立复习册按同样的节号另行编写。
 % 「本章复习」不进目录、也不进书签：它固定在每章末尾，位置可预期，
 % 列进目录只是给每章添一条同名的噪音；翻到章末就到了。
-\newcommand{\CourseReviewHeading}{\section*{本回复习}}
+\newcommand{\CourseReviewHeading}{\Needspace{6\baselineskip}\section*{本回复习}}
+% 链接落在原来的提问处，往返均不依赖页码。
+\newcommand{\ReadFurther}[3]{%
+  \par\addvspace{.3\baselineskip}\noindent\phantomsection\label{from:#1}%
+  \hyperref[more:#1]{\textcolor{accentblue}{选读（#2）\enspace #3}}\par}
+\newcommand{\StudyFurther}[4]{%
+  \par\addvspace{.8\baselineskip}\Needspace{5\baselineskip}%
+  \noindent\phantomsection\label{more:#1}%
+  {\heiti\bfseries （#2）#4}\quad
+  \hyperref[from:#1]{\textcolor{accentblue}{\mbox{承接 §#3，返回原处}}}\par\nobreak}
+
 \newenvironment{chapterreview}{%
   \ifreviewonly\else\CourseReviewHeading\fi\ignorespaces}{\par}
 % 旧写法 \BookReview{...} 保留，迁移时改成 chapterreview 环境更易读。

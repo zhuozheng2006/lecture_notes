@@ -1,0 +1,586 @@
+\chapter{借高斯核延拓黎曼函数\quad 凭导数界划出无零点区}\label{ch:zeta}
+
+第一回把一个逐项相加的级数写成了按素数排列的乘积。若只看实数 $s>1$，每个因子都是正数。让 $s$ 在复平面里走，求和时各项的方向便不同了。它们能否恰好抵消？
+
+最想知道的零点偏偏落在原级数不能用的地方。先把函数延拓过去，再试着从素数幂的分布推断零点的位置。最后一步只给素数幂的加权和一个上界，甚至只在一段一段的区间上给。这样的信息怎样用来控制复函数的模？
+
+\section{从狄利克雷级数到伽马积分与高斯核}\label{sec:zeta-tools}
+
+写 $s=\sigma+it$，其中 $\sigma,t$ 是实数。以下正实数的复幂一律用实对数定义，因而 $|x^{-s}|=x^{-\sigma}$。黎曼 $\zeta$ 函数最初由狄利克雷级数
+\[
+                    \zeta(s)=\sum_{n=1}^\infty n^{-s},\qquad \Re s>1
+\]
+给出。任取 $\delta>0$，在 $\sigma\ge1+\delta$ 上，通项的模不超过 $n^{-1-\delta}$。因此在定义域的紧集上一致收敛，由 §6.2 知和函数全纯。
+
+几何级数能用一个分式求和，怎样处理这里的 $n^{-s}$？想找一个带参数的积分，把积分变量放大 $n$ 倍时，恰好从积分号下提出 $n^{-s}$。若把幂取为 $x^{s-1}$，微分 $dx$ 还贡献一次，合起来正好够用。为使无穷远处收敛，给它乘上指数衰减的因子。
+
+\begin{courseconcept}
+\begin{definition}[伽马函数]
+对 $\Re s>0$，令
+\[
+       \Gamma(s)=\int_0^\infty e^{-x}x^{s-1}\,dx .
+\]
+对任意 $\lambda>0$，以 $y=\lambda x$ 换元得
+\[
+       \int_0^\infty e^{-\lambda x}x^{s-1}\,dx=\lambda^{-s}\Gamma(s).
+\]
+\end{definition}
+\end{courseconcept}
+
+在 $0<b\le\Re s\le B$ 上，积分在 $(0,1]$ 和 $[1,\infty)$ 分别由 $x^{b-1}$ 和 $e^{-x}x^{B-1}$ 控制。乘上任意固定次的 $|\log x|$ 后仍可积。截去两端先对有限积分求导，再在紧集上一致取极限，就知 $\Gamma$ 全纯，且可在积分号下求导。分部积分时 $e^{-x}x^s$ 在两端都趋于零，所以
+\[
+             \Gamma(s+1)=s\Gamma(s),\qquad \Gamma(1)=1 .
+\]
+向右一步得到阶乘 $\Gamma(n+1)=n!$。向左一步，$\Gamma(s+1)/s$ 把原函数延到 $\Re s>-1$，在 $s=0$ 有简单极点。反复使用得到
+\[
+       \Gamma(s)=\frac{\Gamma(s+m)}{s(s+1)\cdots(s+m-1)}
+           \qquad (\Re s>-m,\ m\in\Z_+).
+\]
+相邻的表达式在重叠部分由递推式相合。在 $s=-n$ 处取 $m=n+1$，分子为 $1$，分母只有一个因子为零。因而所有极点恰为非正整数，都是一阶，留数为 $(-1)^n/n!$。
+
+\begin{lemma}
+伽马函数没有零点，因而 $1/\Gamma$ 是整函数，在非正整数处各有一个一阶零点。
+\end{lemma}
+\begin{proof}
+积分在正实轴上为正，单凭这一点还不能排除复零点。要用 §10.6 的 Hurwitz 定理，先用一族无零点函数逼近它。把 $e^{-x}$ 换成在有限区间上易于积分的 $(1-x/N)^N$，得
+\[
+ \int_0^N(1-x/N)^N x^{s-1}\,dx
+   =N^s\int_0^1(1-y)^N y^{s-1}\,dy
+   =\frac{N^s N!}{s(s+1)\cdots(s+N)} .
+\]
+末式由分部积分 $N$ 次得到，每次把 $(1-y)$ 的次数减一，把 $y$ 的次数加一。将左侧被积函数在 $x>N$ 处补零。因为 $0\le(1-x/N)^N\le e^{-x}$（$0\le x\le N$），把两个指数因子之差的绝对值乘以上面两段的幂函数界，便可由支配收敛得到关于 $s$ 的紧集一致收敛。在右半平面上，右侧各项都没有零点，极限在 $1$ 处取 $1$，故也没有零点。再用递推式向左推，知 $1/\Gamma$ 是整函数，其零点恰在非正整数。
+\end{proof}
+
+把 $\lambda$ 取成 $n$ 就能得到 $n^{-s}$。为什么还要改取 $\pi n^2$，并把 $s$ 换成 $s/2$？这样得到的是高斯函数，做 Fourier 变换以后仍是高斯函数，恰好能把积分里靠近零的一端换到无穷远处。令
+\[
+ \Theta(u)=\sum_{n\in\Z}e^{-\pi n^2u},\qquad
+ \psi(u)=\frac{\Theta(u)-1}2=\sum_{n\ge1}e^{-\pi n^2u},\qquad u>0 .
+\]
+减 $1$ 去掉 $n=0$，除以 $2$ 合并正负两项。任何 $u\ge b>0$ 上，逐项求固定阶导数引入的 $n$ 的幂都受高斯衰减控制。
+
+\begin{courseboard}
+\begin{proposition}[高斯和的反演公式]
+对每个 $u>0$，有 $\Theta(u)=u^{-1/2}\Theta(1/u)$。
+\end{proposition}
+\end{courseboard}
+
+这是 Poisson 求和公式用于高斯函数的情形。一般的求和公式在适当衰减和光滑条件下，把函数在整数处的和换成其 Fourier 变换在整数处的和。这里只需一个特例，正好可以用第十三回的泊松积分验证。
+
+\begin{proof}
+固定 $u>0$，置 $f(x)=e^{-\pi ux^2}$。按 $\widehat f(y)=\int_{\R} f(x)e^{-2\pi ixy}\,dx$ 取变换。利用 $f'(x)=-2\pi ux f(x)$，对 $y$ 求导再分部积分，得
+\[
+ \widehat f'(y)=\frac{i}{u}\int_{\R} f'(x)e^{-2\pi ixy}\,dx
+              =-\frac{2\pi y}{u}\widehat f(y).
+\]
+求导时有可积的 $2\pi |x| f(x)$ 控制，分部积分的边界项为零。把高斯积分平方后在平面上用极坐标，得到
+$\widehat f(0)^2=2\pi\int_0^\infty r e^{-\pi u r^2}\,dr=1/u$。解方程即得
+$\widehat f(y)=u^{-1/2}e^{-\pi y^2/u}$。同一积分在 $u=1/\pi$ 时，令 $t=x^2$ 还给出 $\Gamma(1/2)=\sqrt\pi$。
+
+现在把 $f$ 的所有整数平移叠在一起。$P(x)=\sum_{n\in\Z}f(x+n)$ 在 $[0,1]$ 上一致收敛，且以 $1$ 为周期。它的第 $k$ 个 Fourier 系数是
+\[
+ \int_0^1P(x)e^{-2\pi ikx}\,dx
+  =\sum_{n\in\Z}\int_n^{n+1}f(y)e^{-2\pi iky}\,dy=\widehat f(k),
+\]
+因为 $e^{2\pi ikn}=1$。把连续边值 $P(x)$ 放在圆周点 $e^{2\pi ix}$ 上，在实点 $0<r<1$ 求泊松积分。由 §13.2 的核展开，该值等于 $\sum_{k\in\Z}r^{|k|}\widehat f(k)$。令 $r\uparrow1$，§13.3 的边界极限给出 $P(0)$，右边因 $\sum_k|\widehat f(k)|<\infty$ 可逐项取极限。这就证明了 $\sum_nf(n)=\sum_k\widehat f(k)$。
+\end{proof}
+
+当 $u\ge1$ 时，由 $n^2\ge n$（$n\ge1$）有
+\[
+     0<\Theta(u)-1\le 2\sum_{n\ge1} e^{-\pi nu}
+       =\frac{2e^{-\pi u}}{1-e^{-\pi u}}\le C e^{-\pi u}.
+\]
+所以 $\Theta(u)$ 在无穷远趋于 $1$，趋于零的是 $\psi(u)$。在 $0<u\le1$ 上反演给出 $\Theta(u)\le C'u^{-1/2}$。两个端点都有了估计。
+
+\section{黎曼函数的亚纯开拓、函数方程与常数项}\label{sec:zeta-continuation}
+
+由上节的换元，把每个 $n^{-s}$ 配上同一个因子。若 $\sigma>1$，则
+\[
+ \begin{aligned}
+  \xi(s)&:=\pi^{-s/2}\Gamma(s/2)\zeta(s)\\
+        &=\sum_{n\ge1}\int_0^\infty e^{-\pi n^2u}u^{s/2-1}\,du
+          =\int_0^\infty u^{s/2-1}\psi(u)\,du .
+ \end{aligned}
+\]
+将各被积函数取绝对值，所得积分之和是
+$\pi^{-\sigma/2}\Gamma(\sigma/2)\sum_{n\ge1}n^{-\sigma}<\infty$，所以交换合法。这里的 $\xi$ 保留了两个极点，有些书把它再乘以 $s(s-1)/2$ 后才记作 $\xi$。
+
+\begin{classroomqa}[乘在一起是定义，还是需要证明的等式？]
+第一行给新函数命名。第二行把它识别为一个积分，这要用换元和绝对收敛。眼下两行都只在 $\Re s>1$ 成立。真正能向左走的一步，是把积分里会妨碍收敛的那一项分离出来。
+\end{classroomqa}
+
+\begin{courseboard}
+\begin{theorem}[对称形式的函数方程]
+$\xi$ 在复平面上有亚纯开拓，满足 $\xi(s)=\xi(1-s)$。它只有 $0,1$ 两个简单极点，留数依次为 $-1,1$。$\zeta$ 的亚纯开拓只有一个极点 $1$，留数为 $1$。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+\textbf{思路：}无穷远端有指数衰减，任意固定的幂都无妨。零端困难，用 $u\mapsto1/u$ 翻过去。分点选 $1$，因为它在反演下不动。
+
+由上节公式
+\[
+               \psi(u)=u^{-1/2}\psi(1/u)+\tfrac12(u^{-1/2}-1).
+\]
+先在 $\Re s>1$ 计算。在 $(0,1)$ 上，末两项的积分为
+\[
+        \frac12\int_0^1\bigl(u^{(s-1)/2-1}-u^{s/2-1}\bigr)\,du
+        =\frac1{s-1}-\frac1s .
+\]
+把第一项与 $u^{s/2-1}$ 相乘，令 $v=1/u$，则 $du=-v^{-2}\,dv$，上下限对换后，积分变为 $\int_1^\infty v^{(1-s)/2-1}\psi(v)\,dv$。并回原先的右半段，
+\[
+ \boxed{\displaystyle
+ \xi(s)=\frac1{s-1}-\frac1s+
+ \int_1^\infty \left(u^{s/2-1}+u^{(1-s)/2-1}\right)\psi(u)\,du .}
+\]
+任取 $s$ 的紧集，括号内两项的模都不超过 $u$ 的某个固定幂，$\psi$ 又以指数速度衰减。由截断积分在紧集上一致收敛，积分部分是整函数。这样只剩写在外面的两个极点。代入 $1-s$，两项分式交换，积分里的两项也交换。
+
+最后乘回 $\pi^{s/2}/\Gamma(s/2)$。在 $s=1$ 这个因子等于 $1$，在 $s=0$ 则等于 $s/2+O(s^2)$，恰好消去 $\xi$ 的极点，还得到 $\zeta(0)=-1/2$。由上节知该因子为整函数，因此不会再添极点。
+\end{proof}
+
+下一步要取对数导数，再除以 $s-1$。只知道极点的留数还不够，必须多算 Laurent 展开的常数项。设
+\[
+           H(s)=\zeta(s)-\frac1{s-1},\qquad
+           \gamma=\lim_{N\to\infty}\left(\sum_{n=1}^N\frac1n-\log N\right).
+\]
+为何是 Euler 常数 $\gamma$？右半平面内 $1/(s-1)=\int_1^\infty x^{-s}\,dx$。把积分和级数一起截断，在每个单位区间作差，得到
+\[
+ \sum_{1\le n<N}n^{-s}-\int_1^N x^{-s}\,dx
+       =\sum_{n=1}^{N-1}\int_n^{n+1}(n^{-s}-x^{-s})\,dx.
+\]
+对于 $n\le x\le n+1$，复值函数未必有实中值定理中的同一个中间点。沿实线段积分却总可以，在 $\sigma>0$ 上有
+\[
+   |n^{-s}-x^{-s}|=\left|s\int_n^x y^{-s-1}\,dy\right|
+            \le |s|(x-n)n^{-\sigma-1}\le |s|n^{-\sigma-1}.
+\]
+所以右端在 $\Re s>0$ 的紧集上一致收敛，在 $\Re s>1$ 与 $H$ 相等，由恒等定理知在整个右半平面都等于 $H$。代入 $1$ 时，部分和恰为 $\sum_{n<N}1/n-\log N$，与定义 $\gamma$ 的部分和只差 $1/N$。故
+\[
+                H(1)=\gamma,\qquad
+                \zeta(s)=\frac1{s-1}+\gamma+O(s-1).
+\]
+
+\section{欧拉乘积、平凡零点与临界带的两条边界}\label{sec:zeta-boundaries}
+
+要从右边起步，先在 $\sigma>1$ 把级数里所有偶数项剔除。乘以 $1-2^{-s}$ 就能做到，因为
+\[
+    (1-2^{-s})\zeta(s)=\sum_{n\ge1}n^{-s}-\sum_{n\ge1}(2n)^{-s}
+                       =\sum_{2\nmid n}n^{-s}.
+\]
+再乘 $1-3^{-s}$，剔除剩下的 $3$ 的倍数。依次用完不超过 $P$ 的所有素数后，留下 $1$ 和一些大于 $P$ 的整数。后者贡献的模至多是 $\sum_{n>P}n^{-\sigma}\to0$。于是
+\[
+ \zeta(s)\prod_{p\le P}(1-p^{-s})\longrightarrow1 .
+\]
+若 $\zeta(s)=0$，左边的每一个有限乘积乘它后都为零，矛盾。这就同时证明了无零点性和 Euler 乘积
+$\zeta(s)=\prod_p(1-p^{-s})^{-1}$，并且避开了“因子都非零，无穷乘积就非零”的误区。
+
+\textbf{向左半平面反射。}
+当 $\Re s<0$ 时，$\xi(1-s)$ 是三个非零有限因子的乘积。故
+$\zeta(s)=\pi^{s/2}\xi(1-s)/\Gamma(s/2)$ 只有在 $s=-2,-4,\ldots$ 才为零，且都是简单零点，称为\textbf{平凡零点}。同一函数方程也常写成
+\[
+        \zeta(s)=2^s\pi^{s-1}\sin(\pi s/2)\Gamma(1-s)\zeta(1-s).
+\]
+这是亚纯函数恒等式，遇到一个因子有极点时要先看乘积的极限。
+
+\textbf{核对正弦形式的常数。}\enspace 从对称形式解出 $\zeta(s)$，乘在 $\zeta(1-s)$ 前的是 $\pi^{s-1/2}\Gamma((1-s)/2)/\Gamma(s/2)$。使用伽马函数的反射式和倍元式
+\[
+ \Gamma(w)\Gamma(1-w)=\frac{\pi}{\sin\pi w},\qquad
+ \Gamma(w)\Gamma(w+1/2)=2^{1-2w}\sqrt\pi\,\Gamma(2w)
+\]
+（引用，见 Conway 第一卷第 VII 章 §7 习题 2、3，第 185 页）。先取 $w=s/2$ 换掉分母，再取 $w=(1-s)/2$ 合并两个伽马因子，就得到上式。先避开极点计算，随后作亚纯延拓。平凡零点的判断仅用对称形式即可。
+
+在 $\sigma=1$ 不能照搬 Euler 乘积的绝对收敛论证。若先在右边作一个不等式，再让 $\sigma$ 下降到 $1$，能否把假想零点的影响保留下来？
+
+\begin{courseboard}
+\begin{theorem}[边界无零点]
+直线 $\Re s=1$ 与 $\Re s=0$ 上都没有 $\zeta$ 的零点。点 $1$ 是极点，$0$ 是正则点。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+\textbf{思路：}要排除 $1+it$ 处的零点，让它给出的消失阶数超过 $1$ 处极点的阶数。寻找系数时要保证对 Euler 乘积的每一项都有同向不等式。
+
+当 $\sigma>1$ 时，对每个素数用 $-\log(1-w)=\sum_{k\ge1}w^k/k$ 在 $w=p^{-s}$ 处的展开。不同 $(p,k)$ 对应的素数幂 $p^k$ 互不相同且 $1/k\le1$，故双重级数绝对收敛：
+\[
+            \sum_p\sum_{k\ge1}\frac{p^{-k\sigma}}{k}
+          \le \sum_{n\ge2}n^{-\sigma}<\infty.
+\]
+取实部得实对数
+\[
+        \log|\zeta(\sigma+it)|
+          =\sum_p\sum_{k\ge1}\frac{p^{-k\sigma}}{k}\cos(kt\log p).
+\]
+试把频率 $0,t,2t$ 放在一起。一个非负的平方给出
+$2(1+\cos v)^2=3+4\cos v+\cos 2v$。逐项取 $v=kt\log p$，乘正权后相加，得到
+\[
+  3\log\zeta(\sigma)+4\log|\zeta(\sigma+it)|
+                   +\log|\zeta(\sigma+2it)|\ge0 .
+\]
+实数 $\sigma>1$ 时 $\zeta(\sigma)>0$，第一项可以省去绝对值。取指数后
+\[
+      \zeta(\sigma)^3|\zeta(\sigma+it)|^4|\zeta(\sigma+2it)|\ge1.
+\]
+若 $t\ne0$ 且 $1+it$ 是零点，令 $h=\sigma-1\downarrow0$。三个因子依次为 $O(h^{-3})$、$O(h^4)$、$O(1)$，最后一个因子有界是因为 $1+2it\ne1$。乘积趋于零，矛盾。再由 $\xi(s)=\xi(1-s)$ 可排除虚轴上除原点外的零点，原点已经单算过。
+\end{proof}
+
+\textbf{临界带内没有实零点。}
+对 $\Re s>0$ 定义
+$\eta(s)=\sum_{m\ge1}((2m-1)^{-s}-(2m)^{-s})$。
+§15.2 的线段积分估计保证配对后的级数在紧集上一致收敛。先在 $\Re s>1$ 分离偶数项，再由恒等定理得到 $\eta(s)=(1-2^{1-s})\zeta(s)$，在 $1$ 处按极限解释。若 $0<s<1$ 为实数，配对后的每项都为正，$1-2^{1-s}<0$，故 $\zeta(s)<0$。这个事实稍后要用来严格比较两段距离。
+
+\begin{courseconcept}
+\begin{definition}[非平凡零点与黎曼猜想]
+除平凡零点外的零点都在 $0<\Re s<1$ 内，称为\textbf{非平凡零点}。黎曼猜想的断言是，每一个这样的零点都在临界线 $\Re s=1/2$ 上。
+\end{definition}
+\end{courseconcept}
+
+这些零点关于实轴成对，因为 $\zeta(\bar s)=\overline{\zeta(s)}$ 在绝对收敛域内逐项成立，可用唯一性延拓。又由函数方程，$\rho$ 和 $1-\rho$ 同为零点。故要把零点限制在临界线上，只需排除临界线右边的零点。
+
+\section{素数幂的加权和与对数导数的极点}\label{sec:zeta-mellin}
+
+在 §10.5 里，对数导数把零点变成了极点，留数还记录了零点的重数。这里对 Euler 乘积做同一件事，恰好能从另一头看见素数幂。取 $\sigma>1$，在上节的对数级数里保留复数项，得到
+\[
+       L(s)=\sum_p\sum_{k\ge1}\frac{p^{-ks}}{k},\qquad e^{L(s)}=\zeta(s).
+\]
+求导消去分母中的 $k$。在 $\sigma\ge1+\delta$ 上，导数级数的绝对值之和至多为
+$\sum_{n\ge2}(\log n)n^{-1-\delta}<\infty$，因为每个素数幂只出现一次。故
+\[
+ -\frac{\zeta'(s)}{\zeta(s)}
+      =\sum_p\sum_{k\ge1}(\log p)p^{-ks}
+      =\sum_{n\ge1}\frac{\Lambda(n)}{n^s},\quad
+ \Lambda(n)=
+ \begin{cases}
+ \log p,& n=p^k,\ p\text{ 为素数},\ k\in\Z_+,\\
+ 0,&\text{其余情形}.
+ \end{cases}
+\]
+这就是 von Mangoldt 函数。例如 $8$ 算一次 $\log 2$，$9$ 算一次 $\log 3$，$12$ 不计，$1$ 也不计。接下来的估计要把 $n$ 限制在 $x$ 以下，还要让第 $n$ 项在刚越过 $x=n$ 时从零连续长出来。
+
+\begin{courseconcept}
+\begin{definition}[加权和与余项]
+记 $y_+=\max\{y,0\}$。对实数 $x\ge1$，定义
+\[
+ S(x)=\sum_{n\ge1}\Lambda(n)\left(\frac{x}{n}-1\right)_+,\qquad
+ G(x)=S(x)-x\log x+(1+\gamma)x .
+\]
+\end{definition}
+\end{courseconcept}
+
+每个 $x$ 只用到有限项。例如 $x=5$ 时，$5$ 自己的权重还是零，$2,3,4$ 分别贡献 $\frac32\log2,\frac23\log3,\frac14\log2$。合起来
+$S(5)=\frac74\log2+\frac23\log3$。每跨过一个素数幂 $n$，$S$ 的斜率增加 $\Lambda(n)/n$。至于减去哪些项，把 $S$ 变成积分来看就清楚了。
+
+\begin{courseboard}
+\begin{proposition}[余项的梅林变换]
+初取 $\Re s>1$，有
+\[
+ \begin{aligned}
+  F(s)&:=\int_1^\infty G(x)x^{-s-1}\,dx\\
+      &=-\frac{\zeta'(s)}{\zeta(s)}\frac1{s(s-1)}
+         -\frac1{(s-1)^2}+\frac{1+\gamma}{s-1}.
+ \end{aligned}
+\]
+在 $\Re s>0$ 内，$F$ 的亚纯开拓恰以 $\zeta$ 的非平凡零点为极点，且都是简单极点。
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+\textbf{思路：}先固定 $n$，把正部写成积分的下限。这样一个折线段贡献一个 $n^{-s}$，求和后能用对数导数。再看 $1$ 附近究竟要消去哪几项。
+
+把 $x$ 写成 $ny$，则
+\[
+ \int_n^\infty\left(\frac xn-1\right)x^{-s-1}\,dx
+ =n^{-s}\int_1^\infty(y-1)y^{-s-1}\,dy
+ =n^{-s}\left(\frac1{s-1}-\frac1s\right).
+\]
+换成 $\sigma$ 后乘 $\Lambda(n)$ 的和有限，因而可以交换求和与积分。另两项用
+\[
+ \int_1^\infty x^{-s}\,dx=\frac1{s-1},\qquad
+ \int_1^\infty(\log x)x^{-s}\,dx=\frac1{(s-1)^2}
+\]
+即得所列公式。第二式可用分部积分，$\sigma>1$ 保证上端的边界项为零。
+
+令 $h=s-1$。§15.2 给出 $\zeta(1+h)=h^{-1}(1+\gamma h+O(h^2))$。对括号里在零点附近非零的全纯函数取对数导数，得
+\[
+ -\frac{\zeta'}{\zeta}(1+h)=\frac1h-\gamma+O(h),\qquad
+ \frac1{s(s-1)}=\frac1h-1+O(h).
+\]
+乘积为 $h^{-2}-(1+\gamma)h^{-1}+O(1)$。因此减去 $x\log x$ 消去了二阶项，加上 $(1+\gamma)x$ 又消去了一阶项。$F$ 在 $1$ 处可去。
+
+若 $\rho$ 是 $\zeta$ 的 $m$ 重非平凡零点，局部分解
+$\zeta(s)=(s-\rho)^m b(s)$ 中 $b(\rho)\ne0$，于是
+\[
+ F(s)=\frac{c_\rho}{s-\rho}+\text{全纯部分},\qquad
+ c_\rho=-\frac{m}{\rho(\rho-1)}\ne0 .
+\]
+在所论半平面内，右边的表达式没有其他奇点来源。
+\end{proof}
+
+\textbf{为什么要把一次项的系数算得这么准？}\enspace 若把 $\gamma$ 换成 $\gamma+\delta$，变换会多出 $\delta/(s-1)$。接下来用 Taylor 系数探测最近的极点时，正实轴上的 $1$ 就可能挡在真正要找的零点前面。限制在 $\Re s>0$ 也有用处，式中 $1/s$ 在 $0$ 的奇性和负偶数处的平凡零点都留在讨论范围以外。
+
+\section{单侧上界怎样控制一列高阶导数}\label{sec:zeta-interval}
+
+若对所有充分大的 $x$ 已有 $|G(x)|\le x^\theta$，则 $F$ 的积分在 $\Re s>\theta$ 的紧集上一致绝对收敛，因而全纯。由上节立刻排除了这个半平面中的零点。现在去掉绝对值，且只在一些区间上给出上界。这时既不能用 $x^\theta$ 控制 $|G(x)|$，也不能保证相邻区间连在一起。
+
+\begin{courseboard}
+\begin{theorem}[区间上的单侧判据]\label{thm:zeta-oneside}
+固定 $0<\theta<1$。若存在一列 $Y_\nu\to\infty$，对每个 $\nu$ 都有
+\[
+         G(x)\le x^\theta\qquad (Y_\nu\le x\le Y_\nu^{3/2}),
+\]
+则 $\zeta$ 在 $\Re s>\theta$ 没有零点。
+\end{theorem}
+\end{courseboard}
+
+若每个充分大的 $Y$ 都可用，自然也满足假设。这里不需要这么强。只要能选到任意大的 $Y$，让\textbf{整个}区间都成立就够了。单独一个固定区间，或每段只有一个点符合上界，都不能照用下面的证明。
+
+\begin{proof}[单侧判据的证明（上界）]\renewcommand{\qedsymbol}{}
+\textbf{思路：}先用实点和复点的两个导数抵消负值的不利影响，再调节求导阶数，使积分的主要权重集中在已知上界的区间。若存在越界的零点，下一节将从它产生的极点算出同一批导数的下界。
+
+\textbf{从幂到指数。}
+令 $u=\log x$、$g(u)=G(e^u)$。这时 $dx=e^u\,du$，所以
+\[
+       F(s)=\int_0^\infty g(u)e^{-su}\,du .
+\]
+梅林变换在对数坐标里就是 Laplace 变换。先求一个处处可用的粗界。$x\ge1$ 时
+\[
+  0\le S(x)\le x\log x\sum_{2\le n\le x}\frac1n
+             \le x(\log x)^2 .
+\]
+最后一项用 $\int_1^x dt/t$ 比较，从 $2$ 开始才有这个界。由 $0<\gamma<1$、$\log x\le x$ 及 $(\log x)^2\le 2x$（展开 $e^u$），可取
+$|G(x)|\le6x^2$，即 $|g(u)|\le6e^{2u}$。这里 $\gamma$ 的上下界也可由调和和与对数积分比较得到。
+
+固定 $\sigma=252$，今后用 $t$ 调节中心的高度。对每个 $j\in\N$ 记
+\[
+       A_j(s)=\frac{(-1)^j}{j!}F^{(j)}(s),\qquad
+       K_j(u)=\frac{u^j e^{-\sigma u}}{j!}.
+\]
+在 $\Re s>2$ 的紧集上，求 $j$ 阶导后的被积函数受某个 $6u^je^{-\delta u}$ 控制，$\delta>0$。每次求导带下一个 $-u$，于是
+\[
+                A_j(\sigma+it)=\int_0^\infty g(u)e^{-itu}K_j(u)\,du.
+\]
+这里写 $(-1)^j$，是为了使实点处的积分权重非负。
+
+\textbf{只有上界时怎样用三角不等式？}
+单独估计模得到的是 $\int |g|K_j$，遇上很负的 $g$ 就失去了控制。实点的 $A_j(\sigma)$ 恰好没有振荡因子。把它原样加回来，负值便被抵消了。
+\[
+ \begin{aligned}
+ B_j(t)&:=|A_j(\sigma+it)|+A_j(\sigma)\\
+       &\le\int_0^\infty (|g(u)|+g(u))K_j(u)\,du
+        =2\int_0^\infty g(u)_+K_j(u)\,du .
+ \end{aligned}
+\]
+第二项是实数，不要再取绝对值。即使 $B_j(t)$ 为负，这个上界也成立。
+
+取假设中的 $Y=Y_\nu$，记 $U=\log Y$，$I=[U,3U/2]$。在 $I$ 上有 $g(u)_+\le e^{\theta u}$，因而
+\[
+           2\int_I g(u)_+K_j(u)\,du
+       \le 2\int_0^\infty e^{\theta u}K_j(u)\,du
+        =\frac{2}{(\sigma-\theta)^{j+1}} .
+\]
+在 $I$ 外只知粗界。令 $a=\sigma-2=250$，要估计的剩余贡献至多是
+\[
+             \frac{12}{j!}\int_{[0,\infty)\setminus I}u^je^{-au}\,du .
+\]
+若直接扩成全区间，就得到 $12a^{-j-1}$。因 $a<\sigma-\theta$，随着 $j$ 增大，这个上界比所需的界大得越来越多。
+
+\textbf{把峰顶移入已知的区间。}
+对 $j>0$，函数 $u^je^{-au}$ 的对数导数为 $j/u-a$，峰顶在 $j/a$。要把它放在 $I$ 的中点 $5U/4$ 附近，就取 $j$ 为距 $\frac54aU$ 最近的整数。这样 $Y\to\infty$ 时，$j$ 也趋于无穷。令 $v=au/j$，得
+\[
+ u^je^{-au}\,du=\left(\frac ja\right)^{j+1}e^{-j}\,h(v)^j\,dv,
+ \quad h(v)=ve^{1-v},\qquad
+ \frac{aU}j\longrightarrow\frac45,\quad
+ \frac{3aU}{2j}\longrightarrow\frac65 .
+\]
+看图中的两条曲线，它们在 $1$ 处高度相同。离开 $1$ 后，$0\le h(v)<1$，增大 $j$ 使区间外的高度迅速降低。
+
+\begin{center}
+\begin{tikzpicture}[x=7cm,y=2.6cm,>=Stealth,font=\small]
+ \fill[CourseDefinition!10] (.8,0) rectangle (1.2,1.045);
+ \draw[->] (.35,0)--(1.83,0) node[right] {$v$};
+ \foreach \v/\t in {.8/{4/5},1/{1},1.2/{6/5}}{
+  \draw[black!50,dashed] (\v,0)--(\v,1.04);
+  \node[below] at (\v,0) {$\t$};
+ }
+ \draw[thick,CourseResult,domain=.38:1.78,samples=100,smooth]
+  plot (\x,{exp(12*(ln(\x)+1-\x))});
+ \draw[very thick,CourseRecall,domain=.48:1.65,samples=100,smooth]
+  plot (\x,{exp(80*(ln(\x)+1-\x))});
+ \node[CourseResult] at (1.565,.82) {$h(v)^{12}$};
+ \draw[CourseResult,->] (1.48,.75)--(1.32,.607);
+ \node[CourseRecall] at (.51,.43) {$h(v)^{80}$};
+ \draw[CourseRecall,->] (.61,.37)--(.837,.30);
+\end{tikzpicture}
+\end{center}
+
+浅色带给出两个端点的极限位置。取整后端点略有偏移。还需比较带外面积与总面积，保证省下的因子足以补偿 $a$ 和 $\sigma-\theta$ 的差别。
+
+\textbf{两端积分的统一估计。}
+当 $Y$ 充分大时，换元后的区间包含 $[0.82,1.18]$。$h$ 在 $1$ 左侧递增、右侧递减，且
+\[
+      \max\{0.82e^{0.18},1.18e^{-0.18}\}<0.99,\qquad
+      \min\{0.98e^{0.02},1.02e^{-0.02}\}>0.999 .
+\]
+带外不能只用常数 $0.99^j$ 控制无穷长的尾巴。留一个 $h$ 不动，其余 $j-1$ 个用上界，带外积分至多为 $0.99^{j-1}\int_0^\infty h(v)\,dv=e\cdot0.99^{j-1}$。总积分至少有 $[0.98,1.02]$ 上的一段，故不小于 $0.04\cdot0.999^j$。换元带来的因子在比值中消掉，于是
+\[
+ \frac{1}{j!}\int_{[0,\infty)\setminus I}u^je^{-au}\,du
+   \le C\left(\frac{0.99}{0.999}\right)^j
+       \frac1{j!}\int_0^\infty u^j e^{-au}\,du
+   =\frac{C}{a^{j+1}}\left(\frac{0.99}{0.999}\right)^j .
+\]
+选 $252$ 的理由现在清楚了。对所有 $0<\theta<1$，
+$\frac{0.99}{0.999}\frac{\sigma-\theta}{a}
+ <\frac{0.99}{0.999}\frac{252}{250}<1$。这就把右端压到了 $C'(\sigma-\theta)^{-j}$ 以下。常数与 $Y,j,t$ 无关。
+
+合并两段，沿选出的这列 $j\to\infty$，对所有 $t\in\R$ 同时有
+\[
+                         B_j(t)\le C_1(\sigma-\theta)^{-j}.
+\]
+要结束证明，只需由一个假想的零点推出与上式不相容的下界。
+\end{proof}
+
+\section{唯一最近的极点与两次柯西估计}\label{sec:zeta-distance}
+
+上一节得到一列阶数上的上界。若只知道 $F$ 的 Taylor 级数收敛半径是 $d$，根值公式只给出系数模的 $j$ 次方根的上极限，未必能控制指定的这列 $j$。例如 $1/(1-z^2)$ 有两个一样近的极点，所有奇数次系数都恰好为零。要避免这种抵消，我们可以移动求导的中心。
+
+\begin{proof}[单侧判据的证明（续）]
+\textbf{思路：}在竖线 $\Re s=\sigma$ 上选一个点 $z$，使它比实点 $\sigma$ 更靠近某个极点，且只有一个最近极点。这样主部决定 $A_j(z)$ 的大小，其余部分连同 $A_j(\sigma)$ 都能在更大的圆上做 Cauchy 估计。
+
+反设有非平凡零点的实部大于 $\theta$。记全体非平凡零点组成的集合为 $Z$，同一点只列一次。由 §15.4，这就是 $F$ 在右半平面内的极点集。令
+\[
+                R=\min\{\sigma-\theta,\dist(\sigma,Z)\}.
+\]
+任一有界闭盘中只有有限个这样的点，否则 $\zeta$ 的零点会有有限聚点，与零点孤立性或极点附近无零点矛盾。因此上述距离能取到。
+
+\textbf{先取一个水平距离小于 $R$ 的点。}
+若 $R=\sigma-\theta$，取反设中的零点 $\rho_0$ 即可。若 $R=\dist(\sigma,Z)<\sigma-\theta$，取离实点 $\sigma$ 最近的零点 $\rho_0$。由 §15.3，它的虚部非零。直角三角形的水平边严格短于斜边，
+\[
+                 \sigma-\Re\rho_0<|\sigma-\rho_0|=R.
+\]
+在两种情形下，$z_0=\sigma+i\Im\rho_0$ 都满足 $|z_0-\rho_0|<R$。
+
+\begin{center}
+\begin{tikzpicture}[x=1.1cm,y=1.05cm,>=Stealth,font=\small]
+ \fill[CourseDefinition!8] (.4,-.3) rectangle (1.95,3.55);
+ \draw[->] (-.15,0)--(7.3,0) node[right] {$\Re s$};
+ \draw[black!65] (.4,-.3)--(.4,3.55) node[above] {$0$};
+ \draw[black!65,dashed] (1.05,-.3)--(1.05,3.55) node[above] {$\theta$};
+ \draw[black!65] (1.95,-.3)--(1.95,3.55) node[above] {$1$};
+ \draw[CourseResult,thick] (6.8,-.3)--(6.8,3.55) node[above] {$\Re s=\sigma$};
+ \draw[thick,CourseResult] (1.67,2.38)--(6.8,2.38) node[midway,above] {$\sigma-\Re\rho_0$};
+ \draw[CourseRecall,thick] (1.67,2.38)--(6.8,0) node[midway,below,sloped] {$|\sigma-\rho_0|$};
+ \draw[black!55] (6.57,2.38)--(6.57,2.15)--(6.8,2.15);
+ \draw[<->,CourseDefinition,thick] (6.8,2.05)--(6.8,2.76);
+ \fill (1.67,2.38) circle(1.6pt) node[above left] {$\rho_0$};
+ \fill (6.8,2.38) circle(1.6pt) node[right] {$z_0$};
+ \fill (6.8,0) circle(1.6pt) node[below right] {$\sigma$};
+\end{tikzpicture}
+\end{center}
+
+图中横轴压缩了 $\sigma$ 到临界带的距离。沿竖线在 $z_0$ 附近作微小移动，点到 $\rho_0$ 的距离仍小于 $R$。这样移动是为了避开几个极点并列最近的高度。
+
+\textbf{再排除并列。}
+把移动范围限制在 $|z-z_0|<\min\{1,\,R-|z_0-\rho_0|\}$，既保持 $|z-\rho_0|<R$，又只需考虑 $\overline B(z_0,R+1)$ 内有限个候选点。任意两个不同候选点的垂直平分线与 $\Re s=\sigma$ 至多交于一点。若两条线重合，那两个点就关于这条竖线对称，可它们都在竖线左侧。去掉有限个高度后，仍能选出 $z=\sigma+it$，使它有唯一最近极点 $\rho$，并且
+\[
+                 d:=|z-\rho|<R\le\sigma-\theta .
+\]
+最后的严格不等号决定了两个指数界谁大谁小。若 $d$ 比 $\sigma-\theta$ 大，$d^{-j}$ 会衰减得更快，就得不到矛盾。
+
+\textbf{在两个圆上分别估计。}
+选一个 $r$，比 $d$ 大、比 $R$ 和 $z$ 到其余极点的距离都小。两个半径为 $r$ 的闭盘都在 $\Re s>\theta$ 内。以 $\sigma$ 为圆心的盘内没有极点，以 $z$ 为圆心的盘内恰有 $\rho$。因此
+\[
+                H_\rho(s)=F(s)-\frac{c_\rho}{s-\rho}
+\]
+在第二个闭盘的邻域内全纯。把 §6.2 的 Cauchy 估计分别用于第一个盘上的 $F$ 和第二个盘上的 $H_\rho$，得到
+\[
+ |A_j(\sigma)|\le M_0r^{-j},\qquad
+ \left|A_j(z)-\frac{c_\rho}{(z-\rho)^{j+1}}\right|\le M_1r^{-j}.
+\]
+这里 $M_0,M_1$ 分别取两个函数在相应圆周上的最大模。主部求 $j$ 阶导产生的 $(-1)^jj!$ 正好与 $A_j$ 的归一化抵消。
+
+因为 $A_j(\sigma)$ 可能为负，合并时先减去它的绝对值。于是对所有充分大的 $j$，
+\[
+ B_j(t)\ge |c_\rho|d^{-j-1}-(M_0+M_1)r^{-j}
+          \ge \frac{|c_\rho|}{2}d^{-j-1}.
+\]
+第二步用到 $d/r<1$。再沿上一节选出的阶数取极限，两边同乘 $d^j$，便有
+\[
+              0<\frac{|c_\rho|}{2d}
+                \le C_1\left(\frac{d}{\sigma-\theta}\right)^j
+                    \longrightarrow0 .
+\]
+这就是矛盾，单侧判据得证。
+\end{proof}
+
+\begin{courseboard}
+\begin{corollary}[从区间估计到临界线]
+若对每个 $0<\varepsilon<1/2$，存在任意大的 $Y$，使得整个 $[Y,Y^{3/2}]$ 上都有 $G(x)\le x^{1/2+\varepsilon}$，则黎曼猜想成立。
+\end{corollary}
+\end{courseboard}
+
+\begin{proof}
+若有零点的实部为 $\beta>1/2$，取 $0<\varepsilon<\beta-1/2$，用 $\theta=1/2+\varepsilon$ 的单侧判据立即矛盾。再由 $\rho\mapsto1-\rho$ 对称，左半条带也没有非平凡零点。
+\end{proof}
+
+若有更强的 $G(x)\le\sqrt x$ 的区间估计，直接取 $\theta=1/2$ 即可。上面的推论说明只需分别处理每个正的 $\varepsilon$，可用的 $Y$ 随 $\varepsilon$ 改变。这里证完的是解析上的推论。为这些区间建立所需的算术上界，是另一项任务。
+
+\textbf{类比还能提出什么问题？}
+第一回的 Euler 乘积到这里已有两种用途。几何级数把一个素数的所有幂收在同一因子里，对数导数又把每次重复的权重变成同一个 $\log p$。回看 §11.5 后的动力学例子，把素数换成本原闭轨道、把 $\log p$ 换成轨道长度，便可以追问，轨道计数的误差与相应函数的零点有什么关系？
+
+这种提问方式也见于 §1.4 的 Sullivan 字典。考虑一个次数至少为二的有理映射，追踪 Fatou 集的一个连通分支在迭代下依次落入哪些分支。若始终不重复，便称原分支为游荡域。Sullivan 无游荡域定理说，这一列分支终会进入周期循环。把它与 Kleinian 群一侧的 Ahlfors 有限性定理对照，便会想到从形变入手。即使另有更短的证明，这种联系仍然能提示新的问题。
+
+再看二次族 $z^2+c$。参数 $c$ 使临界点 $0$ 的轨道有界时，它属于 Mandelbrot 集。问这个集合是否局部连通，问的是每个点的相对邻域里能否找到这个点的连通邻域。另一个问题是，在次数固定的有理映射中，能否用双曲映射逼近任意给定映射？这问的是稠密性。若给参数空间选定测度，再问双曲映射是否占满测度，条件就变了。有理数在实轴上稠密却为零测集，足见两种问法有别。
+
+研究拓扑问题也可以引入测度与能量估计。例如要分离两组参数，除了直接构造将它们隔开的集合，还可以问，在这两组参数上分别取值 $0,1$ 的光滑函数，其狄利克雷能量 $\int |\nabla u|^2$ 至少有多大？换一个提法，往往就有另一门课里的估计可用。读书时不妨带着一个问题去学所需的工具，学完再回来，看原来卡住的一步是否已有办法。沿同一类映射对照拓扑、几何与遍历论各自看重的量，可参读 Bonk 与 Meyer 的 \textit{Expanding Thurston Maps}。
+
+从卷首的几何级数到这里，级数的收敛范围和函数的定义范围始终需要分开。例如 $\zeta(0)=-1/2$ 来自两个极点相消，不能把它当作 $1+1+\cdots$ 的通常和。能越过收敛边界，靠的是另一种表示。要从遥远的地方探知一个极点，又回到了最初的 Taylor 系数。
+
+\begin{chapterreview}
+\par\smallskip\noindent \textbf{1.\enspace 从高斯核到对称方程。}\enspace 在 $\Re s>0$ 上 $\Gamma(s)=\int_0^\infty e^{-x}x^{s-1}\,dx$。分部积分得 $\Gamma(s+1)=s\Gamma(s)$，向左延拓后在 $0,-1,\dots$ 各有一个简单极点。以 $(1-x/N)^N$ 在 $[0,N]$ 上逼近指数，可得无零的有理函数与 $N^s$ 的乘积，紧集一致收敛及 Hurwitz 定理保证 $\Gamma$ 没有零点。
+
+设 $\Theta(u)=\sum_{n\in\Z}e^{-\pi n^2u}$，$\psi=(\Theta-1)/2$。高斯函数的 Poisson 求和给出 $\Theta(u)=u^{-1/2}\Theta(1/u)$。$u\ge1$ 时 $\psi(u)=O(e^{-\pi u})$，反演后在零端有 $\psi(u)=O(u^{-1/2})$。对 $\Re s>1$ 逐项积分，按 $\pi n^2u$ 换元，得
+\[
+      \xi(s)=\pi^{-s/2}\Gamma(s/2)\zeta(s)
+            =\int_0^\infty u^{s/2-1}\psi(u)\,du .
+\]
+在 $1$ 分段，对左段反演，得
+\[
+   \xi(s)=\frac1{s-1}-\frac1s+
+     \int_1^\infty (u^{s/2-1}+u^{(1-s)/2-1})\psi(u)\,du .
+\]
+积分部分整且对称，$\xi(s)=\xi(1-s)$。乘回 $\pi^{s/2}/\Gamma(s/2)$ 消去零处的极点，$\zeta(0)=-1/2$。唯一的极点 $1$ 的留数为 $1$。逐段比较 $n^{-s}$ 与 $\int_n^{n+1}x^{-s}\,dx$，误差至多 $|s|n^{-\sigma-1}$，可在 $s=1$ 代入，得常数项 $\gamma$。
+
+\par\smallskip\noindent \textbf{2.\enspace 无零点区域。}\enspace $\sigma=\Re s>1$ 时，依次乘 $1-p^{-s}$ 筛去素数 $p$ 的倍数。余和趋于 $1$，给出 Euler 乘积及无零点性。取对数后用 $3+4\cos v+\cos2v=2(1+\cos v)^2$，得
+\[
+                 \zeta(\sigma)^3|\zeta(\sigma+it)|^4|\zeta(\sigma+2it)|\ge1.
+\]
+若 $t\ne0$ 且 $\zeta(1+it)=0$，令 $\sigma\downarrow1$，四次零胜过三次极点，矛盾。由对称式，虚轴上没有零点，左半平面仅有负偶数处的简单零点。配对交错级数在 $0<s<1$ 为正，等于 $(1-2^{1-s})\zeta(s)$，故带内无实零点。
+
+\par\smallskip\noindent \textbf{3.\enspace 余项的变换。}\enspace $\Lambda(p^k)=\log p$（$k\ge1$），其他值为零。$\Re s>1$ 时，Euler 乘积取对数求导给出 $\sum_n\Lambda(n)n^{-s}=-\zeta'(s)/\zeta(s)$。记
+\[
+      G(x)=\sum_{n\ge1}\Lambda(n)(x/n-1)_+-x\log x+(1+\gamma)x .
+\]
+每个折线项的变换贡献 $n^{-s}/[s(s-1)]$。因此
+\[
+  F(s)=\int_1^\infty G(x)x^{-s-1}\,dx
+    =-\frac{\zeta'(s)}{\zeta(s)s(s-1)}-\frac1{(s-1)^2}+\frac{1+\gamma}{s-1}.
+\]
+由 $\zeta(s)=(s-1)^{-1}+\gamma+O(s-1)$，右边在 $1$ 处的两个负次项都抵消。右半平面内只剩非平凡零点产生的简单极点，$m$ 重零点 $\rho$ 贡献留数 $-m/[\rho(\rho-1)]$。
+
+\par\smallskip\noindent \textbf{4.\enspace 单侧判据的上界。}\enspace 设 $0<\theta<1$，存在任意大的 $Y$ 使 $G(x)\le x^\theta$ 在整个 $[Y,Y^{3/2}]$ 成立。取 $\sigma=252$，$U=\log Y$，$g(u)=G(e^u)$，$K_j(u)=u^je^{-\sigma u}/j!$。则
+\[
+  A_j(s)=(-1)^jF^{(j)}(s)/j!,\qquad
+  B_j(t)=|A_j(\sigma+it)|+A_j(\sigma)
+         \le 2\int_0^\infty g(u)_+K_j(u)\,du .
+\]
+三角不等式给 $|g|$，再加 $g$ 就只剩正部。在 $[U,3U/2]$ 内用 $e^{\theta u}$ 积分。外侧用 $6e^{2u}$，取 $j$ 最接近 $\frac54(\sigma-2)U$，使剩余权重的峰顶落在区间中央附近。按 $v=(\sigma-2)u/j$ 换元后，带外 $ve^{1-v}$ 至多 $0.99$，峰顶附近至少 $0.999$。带外保留一个可积因子，面积比至多 $C(0.99/0.999)^j$，足以得到 $B_j(t)\le C'(\sigma-\theta)^{-j}$。
+
+\par\smallskip\noindent \textbf{5.\enspace 主部给出的下界。}\enspace 记非平凡零点集为 $Z$。若 $Z$ 中有实部大于 $\theta$ 的点，取 $R=\min\{\sigma-\theta,\dist(\sigma,Z)\}$。由零点不在实轴，能选一个到竖线 $\Re s=\sigma$ 的水平距离小于 $R$ 的零点。沿此线微调高度避开有限条垂直平分线，使 $z=\sigma+it$ 的最近极点 $\rho$ 唯一，$d=|z-\rho|<R$。
+
+取 $d<r<R$ 并避开其余极点，对 $F$ 在 $\sigma$、对 $F-c_\rho/(s-\rho)$ 在 $z$ 用半径 $r$ 作 Cauchy 估计。于是 $B_j(t)\ge |c_\rho|d^{-j-1}-Cr^{-j}$。由 $d<r<\sigma-\theta$，与上述无限多个阶数的上界矛盾。若对每个充分小的 $\varepsilon>0$ 能给出 $\theta=1/2+\varepsilon$ 的算术上界，便由对称性得到黎曼猜想。
+\end{chapterreview}
+
+\Needspace{4\baselineskip}
+\begin{furtherreading}
+Conway 第一卷第 2 版第 VII 章 §7 从乘积出发推导 Gauss 公式 7.6、递推式 7.7 和积分表示 7.15（第 176、178、180--185 页）。§8 式 8.13、定理 8.14、8.17 讨论正弦形式、平凡零点和 Euler 乘积（第 192--194 页）。第 194 页习题 7、8 可比较两种无零点论证，注意 $\zeta'/\zeta$ 的系数是 $-\Lambda(n)$。
+
+单侧判据可对照 Michael O.\ Rubinstein 组织编写的工作稿
+\href{https://math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/zeta-paper.pdf}{\textit{The Alpöge--Claude proof of the Riemann hypothesis explained for the Riemann zeta function}}（2026 年 11 月 21 日）第 I 部 §1 与第 II 部 §1，特别是印刷第 26--27 页。前者区分了最终处处成立与仅在一列区间上成立的上界，后者给出高阶导数与最近极点的论证。这里对带外积分另外选取了固定的两个小区间来核算常数。
+\end{furtherreading}

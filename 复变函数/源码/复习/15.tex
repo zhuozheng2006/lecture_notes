@@ -1,0 +1,60 @@
+\begin{RefUnit}{15.1}
+\Topic{15.1}{伽马函数与高斯反演}
+\Fact{起始区域}{令 $s=\sigma+it$，正底数用实对数取幂。$\zeta(s)=\sum_{n\ge1}n^{-s}$ 在 $\sigma>1$ 的紧集上一致绝对收敛。$\sigma>0$ 时，$\Gamma(s)=\int_0^\infty e^{-x}x^{s-1}\,dx$。换元 $x=\lambda u$ 得 $\int_0^\infty e^{-\lambda u}u^{s-1}\,du=\lambda^{-s}\Gamma(s)$，其中 $\lambda>0$。}
+\Fact{递推与无零点}{分部积分给 $\Gamma(s+1)=s\Gamma(s)$，且 $\Gamma(1)=1$。用递推向左延拓，在 $-n$ 取 $\Gamma(s+n+1)/[s(s+1)\cdots(s+n)]$，故 $n\ge0$ 时 $-n$ 是留数 $(-1)^n/n!$ 的简单极点。将 $e^{-x}$ 换为 $(1-x/N)^N$ 并截在 $N$，分部积分得 $N^sN!/[s(s+1)\cdots(s+N)]$。因近似核不超过 $e^{-x}$，极限在右半平面紧集上一致。由 Hurwitz 定理和递推，$\Gamma$ 无零点，$1/\Gamma$ 整。}
+\Fact{高斯反演}{设 $\Theta(u)=\sum_{n\in\mathbb Z}e^{-\pi n^2u}$，$\psi(u)=(\Theta(u)-1)/2$。对 $u>0$ 有}
+\[\Theta(u)=u^{-1/2}\Theta(1/u),\qquad
+ \psi(u)=u^{-1/2}\psi(1/u)+\tfrac12(u^{-1/2}-1).\]
+\Reason{将 $e^{-\pi ux^2}$ 平移到各整数处求和。周期函数的第 $k$ 个 Fourier 系数等于高斯函数在 $k$ 的 Fourier 变换 $u^{-1/2}e^{-\pi k^2/u}$，可由分部积分解微分方程求出。系数绝对可和，在 $0$ 取 Fourier 和即得反演。$u\ge1$ 时用 $n^2\ge n$ 及几何级数得 $\psi(u)=O(e^{-\pi u})$，故小正数一端有 $\psi(u)=O(u^{-1/2})$。}
+\end{RefUnit}
+\begin{RefUnit}{15.2}
+\Topic{15.2}{函数方程与常数项}
+\Fact{对称形式}{本节的 $\xi(s)=\pi^{-s/2}\Gamma(s/2)\zeta(s)$ 保留两个极点。对 $\sigma>1$ 取 $\lambda=\pi n^2$ 并将 $s$ 换成 $s/2$，求和后得 $\xi(s)=\int_0^\infty u^{s/2-1}\psi(u)\,du$。取绝对值后的积分之和为 $\pi^{-\sigma/2}\Gamma(\sigma/2)\zeta(\sigma)$，故换序合法。在 $1$ 分段，对左段反演并令 $v=1/u$，得}
+\[\xi(s)=\frac1{s-1}-\frac1s+
+ \int_1^\infty\left(u^{s/2-1}+u^{(1-s)/2-1}\right)\psi(u)\,du.\]
+\Fact{极点与对称}{指数衰减控制紧集上任意固定的幂，故积分是整函数。右端在 $s\mapsto1-s$ 下不变，故 $\xi(s)=\xi(1-s)$。乘回 $\pi^{s/2}/\Gamma(s/2)$，它在 $0$ 为 $s/2+O(s^2)$，在 $1$ 为 $1$。因此 $\zeta(0)=-1/2$，$\zeta$ 仅在 $1$ 有简单极点，留数为 $1$。}
+\Fact{常数项}{$H(s)=\zeta(s)-1/(s-1)$ 在 $\sigma>1$ 等于 $\sum_{n\ge1}\int_n^{n+1}(n^{-s}-x^{-s})\,dx$。用 $s\int_n^x y^{-s-1}\,dy$ 将每项的模控制在 $|s|n^{-\sigma-1}$ 以内，故右端可延至 $\sigma>0$。代入 $1$ 得 $H(1)=\lim_N(\sum_{n<N}1/n-\log N)=\gamma$。}
+\end{RefUnit}
+\begin{RefUnit}{15.3}
+\Topic{15.3}{乘积、临界带与边界}
+\Fact{带外}{在 $\sigma>1$ 依次乘 $1-p^{-s}$ 筛去素数 $p$ 的倍数，筛至 $P$ 后余下的和与 $1$ 之差的模至多 $\sum_{n>P}n^{-\sigma}\to0$。故 $\zeta(s)\ne0$ 且 $\zeta(s)=\prod_p(1-p^{-s})^{-1}$。在 $\sigma<0$ 用 $\zeta(s)=\pi^{s/2}\xi(1-s)/\Gamma(s/2)$，仅有负偶数处的简单零点。借助伽马函数的反射与倍元式，亦得}
+\[\zeta(s)=2^s\pi^{s-1}\sin(\pi s/2)\Gamma(1-s)\zeta(1-s).\]
+\Fact{边界}{在 $\sigma>1$ 展开各因子的对数并取实部，得 $\log|\zeta(\sigma+it)|=\sum_{p,k\ge1}p^{-k\sigma}\cos(kt\log p)/k$，其中 $p$ 遍历素数。取 $v=kt\log p$，对 $3+4\cos v+\cos 2v=2(1+\cos v)^2\ge0$ 加权求和并取指数，得}
+\[\zeta(\sigma)^3|\zeta(\sigma+it)|^4|\zeta(\sigma+2it)|\ge1.\]
+\Reason{若 $t\ne0$ 且 $\zeta(1+it)=0$，令 $h=\sigma-1\downarrow0$，三因子依次为 $O(h^{-3})$、$O(h^4)$、$O(1)$，矛盾。$1$ 是极点。由函数方程和 $\zeta(0)=-1/2$，虚轴上也无零点。}
+\Fact{带内}{配对级数 $\sum_{m\ge1}((2m-1)^{-s}-(2m)^{-s})$ 由上节线段估计延至 $\sigma>0$，等于 $(1-2^{1-s})\zeta(s)$。实数 $0<s<1$ 时左边正，故 $\zeta(s)<0$。非平凡零点在 $0<\sigma<1$，关于实轴和临界线对称。黎曼猜想断言它们全在 $\sigma=1/2$。}
+\end{RefUnit}
+\begin{RefUnit}{15.4}
+\Topic{15.4}{加权和与极点}
+\Fact{素数幂}{若 $n=p^k$，$p$ 为素数且 $k\ge1$，置 $\Lambda(n)=\log p$，其余为零。$\sigma>1$ 时对 $\sum_{p,k}p^{-ks}/k$ 逐项求导，得 $-\zeta'(s)/\zeta(s)=\sum_n\Lambda(n)n^{-s}$。导数级数由 $\sum_{n\ge2}(\log n)n^{-\sigma}$ 控制。}
+\Fact{梅林变换}{令 $y_+=\max(y,0)$，$S(x)=\sum_n\Lambda(n)(x/n-1)_+$，$G(x)=S(x)-x\log x+(1+\gamma)x$。当 $\sigma>1$ 时，按 $x=ny$ 换元，每个折线项的变换为 $n^{-s}/[s(s-1)]$。乘上 $\Lambda(n)$ 后可绝对求和。故}
+\[F(s)=\int_1^\infty G(x)x^{-s-1}\,dx
+ =-\frac{\zeta'(s)}{\zeta(s)s(s-1)}-\frac1{(s-1)^2}+\frac{1+\gamma}{s-1}.\]
+\Fact{消去主部}{置 $h=s-1$。由 $\zeta(s)=h^{-1}+\gamma+O(h)$ 得 $-\zeta'/\zeta=h^{-1}-\gamma+O(h)$。乘 $h^{-1}-1+O(h)$ 后的两个负次项恰被消去。因此延拓后 $F$ 在右半平面内的极点恰为非平凡零点。$m$ 重零点 $\rho$ 产生简单极点，留数 $c_\rho=-m/[\rho(\rho-1)]$。}
+\end{RefUnit}
+\begin{RefUnit}{15.5}
+\Topic{15.5}{单侧判据与导数上界}
+\Fact{区间假设}{固定 $0<\theta<1$。若有任意大的 $Y$ 使整个 $[Y,Y^{3/2}]$ 上 $G(x)\le x^\theta$，则 $\zeta$ 在 $\Re s>\theta$ 无零点。这里没有 $|G|$ 的相应界，也不要求各段相连。}
+\Fact{取正部}{令 $u=\log x$，$g(u)=G(e^u)$。由 $0\le S(x)\le x\log x\sum_{2\le n\le x}1/n\le x(\log x)^2$ 得 $|g(u)|\le6e^{2u}$。固定 $\sigma=252$，$K_j(u)=u^je^{-\sigma u}/j!$。在 $\Re s>2$ 对 $F(s)=\int_0^\infty g(u)e^{-su}\,du$ 逐次求导，得}
+\[
+ \begin{aligned}
+ A_j(\sigma+it)&:=(-1)^j F^{(j)}(\sigma+it)/{j!}
+   =\int_0^\infty g(u)e^{-itu}K_j(u)\,du,\\
+ B_j(t)&:=|A_j(\sigma+it)|+A_j(\sigma)
+   \le2\int_0^\infty g(u)_+K_j(u)\,du.
+ \end{aligned}
+\]
+\Reason{第一项取模，第二项保留符号，$|g|+g=2g_+$。设 $U=\log Y$，$I=[U,3U/2]$。在 $I$ 内用 $g_+\le e^{\theta u}$，再扩至全半轴作伽马积分，贡献至多 $2(\sigma-\theta)^{-j-1}$。}
+\Fact{两侧尾积分}{区间外只知粗界，故需估 $u^je^{-au}/j!$ 的尾积分，其中 $a=\sigma-2=250$。取 $j$ 为最接近 $5aU/4$ 的整数，将峰顶 $j/a$ 放在 $I$ 的中点附近。作 $v=au/j$，权重正比于 $h(v)^j$，$h(v)=ve^{1-v}$，两端点趋于 $4/5,6/5$。}
+\Reason{对充分大的 $Y$，带内含 $[0.82,1.18]$。带外 $h<0.99$，留一个因子积分，得上界 $e\cdot0.99^{j-1}$。总积分至少为 $[0.98,1.02]$ 上的 $0.04\cdot0.999^j$。故尾积分至多为全积分 $a^{-j-1}$ 的 $C(0.99/0.999)^j$ 倍。因 $(0.99/0.999)(252/250)<1$，沿这列 $j\to\infty$ 对任意 $t$ 有 $B_j(t)\le C'(\sigma-\theta)^{-j}$。}
+\end{RefUnit}
+\begin{RefUnit}{15.6}
+\Topic{15.6}{最近极点与导数下界}
+\Fact{移动圆心}{反设非平凡零点集 $Z$ 中有实部大于 $\theta$ 的点。置 $R=\min\{\sigma-\theta,\dist(\sigma,Z)\}$。当 $R=\sigma-\theta$ 时，取上述零点 $\rho_0$。否则取距 $\sigma$ 最近的零点 $\rho_0$，它不在实轴，故 $\sigma-\Re\rho_0<|\sigma-\rho_0|=R$。两种情形下 $z_0=\sigma+i\Im\rho_0$ 都距 $\rho_0$ 小于 $R$。}
+\Reason{沿 $\Re s=\sigma$ 限制 $|z-z_0|<\min\{1,\,R-|z_0-\rho_0|\}$ 微调高度，既保持 $|z-\rho_0|<R$，候选极点也全在 $\overline B(z_0,R+1)$ 中，只有有限个。它们都在竖线左侧，各对的垂直平分线只排除至多一个高度。可取 $z=\sigma+it$ 使最近极点 $\rho$ 唯一且 $d=|z-\rho|<R$。并列最近时系数可能相消，如 $1/(1-z^2)$ 的奇次项。}
+\Fact{两个圆}{取 $d<r<R$，并使 $r$ 小于 $z$ 到其余极点的距离。以 $\sigma$ 为心对 $F$、以 $z$ 为心对 $F-c_\rho/(s-\rho)$ 在半径 $r$ 的圆上用 Cauchy 估计，得}
+\[ |A_j(\sigma)|\le M_0r^{-j},\qquad
+ \left|A_j(z)-c_\rho/(z-\rho)^{j+1}\right|\le M_1r^{-j}.\]
+\Reason{由 $d<r$，充分大时 $B_j(t)\ge |c_\rho|d^{-j-1}-(M_0+M_1)r^{-j}\ge |c_\rho|d^{-j-1}/2$。乘 $d^j$ 并沿上节的阶数取极限，上界因 $d<\sigma-\theta$ 趋于零，下界却为正常数，矛盾。}
+\Fact{条件推论}{若对每个 $0<\varepsilon<1/2$，上述区间假设对 $\theta=1/2+\varepsilon$ 成立，则任意实部 $\beta>1/2$ 的零点都可取 $\varepsilon<\beta-1/2$ 排除。再用对称性即得黎曼猜想。这里仍需另外证明算术上界。}
+\end{RefUnit}

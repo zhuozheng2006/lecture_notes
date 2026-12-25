@@ -1,12 +1,8 @@
 \chapter{分正负始定勒贝格积\quad 凭控制敢换积分极限}\label{ch:10}
 
-\ifreviewonly\else
-
-\begin{coursemotivation}
 前面建立的 Lebesgue 积分只针对非负函数（第\ref{ch:09}回 §9.1）。若一般实函数的图像有一部分落在横轴下方，很自然地想先算横轴上方的面积，再减去下方的面积。只要两块面积都有限，这样做就没有困难。要是两块面积都是无穷大，怎么相减呢？
 
 微积分里有个熟悉的例子。把 $\sin x/x$ 从 $0$ 积到 $R$，再让 $R$ 趋于无穷，正负两部分相互抵消，结果有有限的极限。要是先把所有正的部分加在一起，再把所有负的部分加在一起，还能得到这个结果吗？从这里可以看出，讨论变号函数时，先要说清楚积分是怎样定义的。
-\end{coursemotivation}
 
 \section{一般实函数与复函数的积分}
 
@@ -95,8 +91,7 @@
 再把常数写成 $c=a+ib$，对 $cu=au+b(iu)$ 逐项积分就得到复数齐次性。复积分的三角不等式还需多做一步。
 \end{proof}
 
-\begin{supplement}[复积分三角不等式的极分解证明]
-若只用 $|\operatorname{Re} f|,|\operatorname{Im} f|\le|f|$ 分别估计两部分，再求模，所得上界会多出因子 $\sqrt2$。为了保留常数 $1$，先把积分值旋转到正实轴上（见周民强第 3 版第四章注记，印刷第 194 页）。记 $I=\int_E f\,dm$。若 $I=0$，结论成立。否则取 $\alpha=\overline I/|I|$，则 $|\alpha|=1$、$\alpha I=|I|$。由复积分的线性，
+\textbf{复积分三角不等式的极分解证明。}\enspace 若只用 $|\operatorname{Re} f|,|\operatorname{Im} f|\le|f|$ 分别估计两部分，再求模，所得上界会多出因子 $\sqrt2$。为了保留常数 $1$，先把积分值旋转到正实轴上（见周民强第 3 版第四章注记，印刷第 194 页）。记 $I=\int_E f\,dm$。若 $I=0$，结论成立。否则取 $\alpha=\overline I/|I|$，则 $|\alpha|=1$、$\alpha I=|I|$。由复积分的线性，
 \begin{align*}
   \left|\int_E f\,dm\right|
   &=\alpha\int_E f\,dm=\int_E\alpha f\,dm
@@ -105,13 +100,10 @@
    \le\int_E|\alpha f|\,dm=\int_E|f|\,dm.
 \end{align*}
 这里等号成立当且仅当 $\alpha f=|f|\ \aeq$。事实上，等号意味着非负函数 $|f|-\operatorname{Re}(\alpha f)$ 的积分为零。由零积分判据，$\operatorname{Re}(\alpha f)=|\alpha f|$ 几乎处处成立。一个复数的实部等于它的模，恰好说明虚部为零、实部非负。所以除去零测集后，所有非零函数值都在同一条从原点出发的射线上。反过来，满足这一条件时，把这条射线旋转到非负实轴就能得到等号。若 $I=0$，取等号则等价于 $f=0\ \aeq$。
-\end{supplement}
 
 \section{Lebesgue 控制收敛定理}
 
-\begin{coursemotivation}
 第\ref{ch:09}回 §9.5 的尖峰 $j\ind_{(0,1/j)}$ 逐点趋于零，各项积分却都为 $1$。在原点附近，区间越短，峰就越高。若能找出一个固定的可积函数，让每个尖峰都落在它的图像下方，积分还可能始终不趋于零吗？
-\end{coursemotivation}
 
 先看实值函数。要证明 $\int_E u_j$ 趋于 $\int_E u$，可以分别估计这些积分的下极限和上极限。第\ref{ch:09}回 §9.5 的 Fatou 引理能估计下极限，但要求函数非负。若所有 $u_j$ 都不小于同一个可积函数 $b$，就把 $b$ 减掉，对非负的 $u_j-b$ 用 Fatou 引理。因为 $\int_E b$ 有限，两边都可以把它加回来。
 
@@ -122,13 +114,11 @@
 \]
 左式只需下界，右式只需上界，所有界都允许在一个可测零测集外成立。
 
-\begin{supplement}[只有单侧可积界时，如何移项？]
-设 $u$ 为广义实值可测函数，$b\in L^1(E)$，且 $u\ge b\ \aeq$。除去 $b$ 无穷或不等式不成立的可测零测集后，$u_-\le b_-$，故 $\int_E u$ 存在，但可能为 $+\infty$。由非负函数恒等式
+\textbf{只有单侧可积界时，如何移项？}\enspace 设 $u$ 为广义实值可测函数，$b\in L^1(E)$，且 $u\ge b\ \aeq$。除去 $b$ 无穷或不等式不成立的可测零测集后，$u_-\le b_-$，故 $\int_E u$ 存在，但可能为 $+\infty$。由非负函数恒等式
 \[
  (u-b)+u_-+b_+=u_++b_-
 \]
 逐项积分，只移去积分有限的项，得 $\int_E(u-b)=\int_E u-\int_E b$。这也适用于 $u=\liminf_j u_j$。上界的情形对 $-u_j$ 作相同论证，并用 $\liminf_j(-u_j)=-\limsup_j u_j$。
-\end{supplement}
 
 若 $u_j\to u\ \aeq$，并有 $|u_j|\le g\ \aeq$，其中 $g$ 可积，就能同时取 $b=-g$ 和 $a=g$。左式保证积分的下极限不小于 $\int_E u$，右式保证上极限不大于 $\int_E u$。于是两者都只能等于 $\int_E u$。这就说明了为什么要用同一个可积函数控制各项的绝对值。
 
@@ -200,7 +190,7 @@
 若另有拓扑结构，连续函数限制到子集上仍连续，反过来零延拓却未必连续。例如 $[0,1]$ 上的常值函数 $1$ 连续，它在 $\R$ 上的零延拓 $\ind_{[0,1]}$ 在两个端点都不连续。
 \end{remark}
 
-\begin{supplement}[精选例题：变动区间与振荡因子的控制]
+\begin{example}[变动区间与振荡因子的控制]
 若积分区域随 $k$ 改变，可用示性函数把各项延拓到同一空间。接着要找到与 $k$ 无关的可积上界，并分别检查它在端点附近和无穷远处的可积性。
 
 \textbf{（1）证明 Euler 极限式。}对任意 $\alpha>0$，要证
@@ -231,7 +221,7 @@
   \lim_{k\to\infty}\int_0^\infty\frac{k\sin(x/k)}{x(1+x^2)}\,dx
   =\int_0^\infty\frac{dx}{1+x^2}=\frac{\pi}{2}.
 \]
-\end{supplement}
+\end{example}
 
 \section{变号级数的逐项积分与共同上界的局限}
 
@@ -353,11 +343,9 @@
 \textbf{第二步：处理一般实函数。}由于 $t\mapsto t_\pm$ 连续，$(f_k)_\pm\to f_\pm\ \aeq$。又有 $0\le(f_k)_\pm\le|f_k|\le g_k\ \aeq$。对正部与负部分别应用第一步，得 $f_+,f_-\in L^1(E)$ 且相应积分收敛。相减即得结论。
 \end{proof}
 
-\begin{classroomqa}[能否直接对 $g-f_k$ 用 Fatou 引理或通常的控制收敛定理？]
-先看证明的第一步，即 $f_k\ge0$ 的情形。即使如此，$g-f_k$ 仍可能为负，题设也没有给出它的公共可积下界。例如取前面的 $f_k=g_k=u_k$、$g=0$，则 $g-f_k=-u_k$。若有可积下界 $b$，就会有 $u_k\le-b$，与前面的计算矛盾。把 $g-f_k$ 分开后，正部受 $g$ 控制，负部的积分则不超过 $\int_E|g_k-g|$，两部分就都能处理。
+\textbf{能否直接对 $g-f_k$ 用 Fatou 引理或通常的控制收敛定理？}\enspace 先看证明的第一步，即 $f_k\ge0$ 的情形。即使如此，$g-f_k$ 仍可能为负，题设也没有给出它的公共可积下界。例如取前面的 $f_k=g_k=u_k$、$g=0$，则 $g-f_k=-u_k$。若有可积下界 $b$，就会有 $u_k\le-b$，与前面的计算矛盾。把 $g-f_k$ 分开后，正部受 $g$ 控制，负部的积分则不超过 $\int_E|g_k-g|$，两部分就都能处理。
 
 若另有 $g_k\to g\ \aeq$，就可对非负列 $g_k\pm f_k$ 分别用 Fatou 引理。此时 $\bigl|\int_E g_k-\int_E g\bigr|\le\int_E|g_k-g|\to0$，故仍能消去有限的 $\int_E g$。下回将给出另一种证明，说明如何在子列上构造固定的可积上界。
-\end{classroomqa}
 
 通常的控制收敛定理还给出了 $\int_E|f_k-f|\,dm\to0$。变动上界时也能得到这一结论。因为已经知道 $f$ 可积，可以把刚证的定理用于误差列 $|f_k-f|$。它几乎处处趋于零，且由 $g_k+|f|$ 控制。这列上界与 $g+|f|$ 的绝对差仍是 $|g_k-g|$，所以满足定理的条件。
 
@@ -365,14 +353,9 @@
 
 两种控制收敛定理都给出更强的结论。先逐点取误差的绝对值，再对整个定义域积分，结果仍趋于零。下一回就用这个量衡量两个函数相差多少，进而讨论 $L^1$ 空间的完备性、积分的绝对连续性，以及含参积分中的极限与求导。
 
-\begin{furtherreading}
-周民强《实变函数论》（第 3 版）第四章 §4.2 的定理~4.10、4.14 分别给出线性性质与控制收敛定理，章末注记（二）（印刷第 194 页）讨论复积分的三角不等式。Folland, \textit{Real Analysis} (2nd ed.), §2.3 的 2.24–2.25 将控制收敛用于函数项级数。关于可变控制函数，可读 Lieb \& Loss, \textit{Analysis} (2nd ed.), §1.8（印刷第 19--20 页），尤其是定理后的注记。
-\end{furtherreading}
+\clearpage
 
-\clearpage\CourseReviewHeading
-
-\fi
-
+\begin{chapterreview}
 \ReviewSection{一般积分与绝对可积性}
 
 对一个会变号的函数，横轴上方和下方的面积能否相减？对广义实值可测函数，令 $f_\pm=\max(\pm f,0)$。若 $\int_E f_+$ 与 $\int_E f_-$ 至少一个有限，就定义 $\int_E f=\int_E f_+-\int_E f_-$。两者都有限才称\textbf{可积}，记 $f\in L^1(E)$。因为 $|f|=f_++f_-$，这等价于 $\int_E|f|\,dm<\infty$。例如 $(\sin x)/x$ 在 $(0,\infty)$ 上的反常积分收敛，但若按半周期把正负部分分开，第 $k$ 段 $[k\pi,(k+1)\pi]$ 上 $|\sin x|$ 的积分为 $2$，故该段贡献至少为 $2/((k+1)\pi)$。奇偶段各自求和都发散。复值可测函数 $f=u+iv$ 分别积分实部与虚部，由 $|f|\le|u|+|v|\le 2|f|$ 得到同一可积性判据。
@@ -381,14 +364,13 @@
 
 \ReviewSection{控制收敛定理与变号级数}
 
-\begin{courserecap}[公共可积上界的作用]
-\textbf{Lebesgue 控制收敛定理（DCT）。}设实值或复值可测函数 $f_j,f$ 满足 $f_j\to f\ \aeq$。若存在固定的 $g\in L^1(E)$ 使每个 $j$ 都有 $|f_j|\le g\ \aeq$，则 $f_j,f$ 均可积，$\int_E f_j\,dm\to\int_E f\,dm$ 且 $\int_E|f_j-f|\,dm\to0$。
-\end{courserecap}
+\par\smallskip\noindent \textbf{公共可积上界的作用。}\enspace \textbf{Lebesgue 控制收敛定理（DCT）。}设实值或复值可测函数 $f_j,f$ 满足 $f_j\to f\ \aeq$。若存在固定的 $g\in L^1(E)$ 使每个 $j$ 都有 $|f_j|\le g\ \aeq$，则 $f_j,f$ 均可积，$\int_E f_j\,dm\to\int_E f\,dm$ 且 $\int_E|f_j-f|\,dm\to0$。
+
 除去所有例外集之并，取极限得 $|f|\le g$。对实函数，$g+f_j$ 与 $g-f_j$ 都非负。对前者用 Fatou 引理，消去有限数 $\int_E g$，得 $\int f\le\liminf\int f_j$。对后者用同一引理，移项后得 $\limsup\int f_j\le\int f$。所以 $\int f_j\to\int f$。复函数分别处理实部和虚部。再对 $|f_j-f|\le2g$ 用上述结论，得到绝对误差的积分趋零。
 
 \textbf{变号级数逐项积分。}若实值或复值可测函数 $h_j$ 满足 $\sum_j\int_E|h_j|\,dm<\infty$，则非负级数逐项积分给出 $g=\sum_j|h_j|\in L^1(E)$。原级数在 $\{g<\infty\}$ 上绝对收敛，和函数在其余点补零。用 $g$ 控制所有部分和，得和函数可积且 $\int_E\sum_j h_j=\sum_j\int_E h_j$。
 
-\ifreviewonly\Needspace{19\baselineskip}\else\Needspace{29\baselineskip}\fi
+\Needspace{29\baselineskip}
 \ReviewSection{广义控制收敛定理（变动上界）}
 
 如果每个 $f_k$ 都有自己的可积上界 $g_k$，却找不到一个对所有项都适用的上界，还能取极限吗？关键是看这些上界和同一个可积函数 $g$ 相差多少。
@@ -413,3 +395,9 @@
 对一般实函数，把上述结论分别用于正部、负部再相减。若要证明 $\int|f_k-f|\to0$，再用一次同一定理即可。此时上界为 $g_k+|f|$，它和 $g+|f|$ 的绝对差仍是 $|g_k-g|$。
 
 \textbf{为什么值得让上界随项改变？}在 $\R$ 上取 $u_k=\ind_{(k,k+1/k)}$，再把右半段的符号翻转，令 $v_k=\ind_{(k,k+1/(2k))}-\ind_{(k+1/(2k),k+1/k)}$。两列都逐点趋零，且 $|v_k|=u_k\ \aeq$。由于各区间不交，$\int\sup_k u_k=\sum_k1/k=\infty$，故不存在公共可积上界。取 $g_k=u_k$、$g=0$，则 $\int|g_k-g|=1/k\to0$，可用广义控制收敛定理。
+\end{chapterreview}
+
+\Needspace{4\baselineskip}
+\begin{furtherreading}
+周民强 第四章 §4.2 的定理~4.10、4.14 分别给出线性性质与控制收敛定理，章末注记（二）（印刷第 194 页）讨论复积分的三角不等式。Folland (2nd ed.), §2.3 的 2.24–2.25 将控制收敛用于函数项级数。关于可变控制函数，可读 Lieb \& Loss, \textit{Analysis} (2nd ed.), §1.8（印刷第 19--20 页），尤其是定理后的注记。
+\end{furtherreading}

@@ -1,14 +1,10 @@
 \chapter{横纵切片换累次积\quad 翻折推移磨光卷积}\label{ch:13}
 
-\ifreviewonly\else
-
-\begin{coursemotivation}
 计算平面图形的面积或重积分时，通常把图形切成一条条窄带再累加。如果换一个方向切，算出的结果还一样吗？先看单位正方形里直线 $y=x$ 下方的三角形。竖着切，横坐标为 $x$ 的那段长 $x$。横着切，高度为 $y$ 的那段长 $1-y$。两种算法得到同一个面积，
 \[
  \int_0^1 x\,dx=\frac12=\int_0^1(1-y)\,dy.
 \]
 如果在三角形的每一点给定一个随位置变化的密度，求总质量时就要先沿每条线段对密度积分。换个方向切，算出的总质量还一样吗？
-\end{coursemotivation}
 
 把三角形外的密度补成零，记所得函数为 $f$。把平面上的两个坐标推广为两组变量 $x\in\R^p$ 和 $y\in\R^q$，我们希望按下面的方式计算积分，
 \[
@@ -76,11 +72,9 @@ Tonelli（托内利）定理说明，只要 $f$ 非负可测，上述三个问�
 
 \section{Tonelli 定理的证明：从矩体逐步扩大函数类}\label{sec:tonelli-class-proof}
 
-\begin{coursemotivation}
 先看边与坐标轴平行的矩形。横坐标落在底边所占的区间内时，竖直截线的长度就是矩形的高。横坐标在这个区间外，截线长度就是零。把截线长度积起来，得到的正是底乘高。这个计算在高维矩体上也一样。
 
 能不能把一般的可测集拆成矩体来算？开集可以这样做，其他集合则要靠作差或取极限来处理。每一步都要检查切片是否可测、内积分函数是否可测，以及积分等式是否保留。我们先固定一个积分次序，证明这三条结论。再交换 $x,y$ 的位置，两种次序算出的结果就都等于重积分。
-\end{coursemotivation}
 
 固定先积 $y\in\R^q$、再积 $x\in\R^p$。记 $L^+(\R^{p+q})$ 为全体非负 Lebesgue 可测函数，允许取 $+\infty$。对 $f$ 记 $f_x(y)=f(x,y)$，相应的内积分函数记作 $I_f$。令 $\mathcal F$ 由 $L^+(\R^{p+q})$ 中满足本回 §13.2 定理~\ref{thm:tonelli} 三条结论的函数组成。这一步只用三条结论来定义一个函数类，并未假定任意非负函数都在其中。要证 $\mathcal F=L^+(\R^{p+q})$。
 
@@ -184,9 +178,7 @@ Tonelli（托内利）定理说明，只要 $f$ 非负可测，上述三个问�
 
 \subsection{从有界闭集到一般可测集与非负可测函数}
 
-\begin{coursemotivation}
 由正则性，每个 Lebesgue 可测集都可以分成一个 $F_\sigma$ 集和一个零测集。前者能从内部用紧集递增逼近。后者要从外部用开集逼近，遇到的是递减交。怎样让递增极限的结论也适用于这里？
-\end{coursemotivation}
 
 \paragraph{第一步，用递增的紧集逼近 $F_\sigma$ 集。}
 若 $E\subseteq\R^{p+q}$ 是 $F_\sigma$ 集，写 $E=\bigcup_{j=1}^{\infty}C_j$，其中每个 $C_j$ 为闭集。令
@@ -196,7 +188,7 @@ Tonelli（托内利）定理说明，只要 $f$ 非负可测，上述三个问�
 有限个闭集的并仍闭，与闭盒相交便得到紧集。因为并入的项数不断增加，闭盒也逐渐扩大，所以 $F_k\uparrow E$。若 $E$ 已写成可数个紧集之并，直接取前 $k$ 项的并即可。于是 $\ind_{F_k}\in\mathcal F$ 且 $\ind_{F_k}\uparrow\ind_E$，故 $\ind_E\in\mathcal F$。
 
 \paragraph{第二步：有限测度首项下的递减交。}
-为从外面用开集逼近零测集，先补上一条「递减交封闭性」：设
+为从外面用开集逼近零测集，先补上一条“递减交封闭性”：设
 \[
   E_1\supseteq E_2\supseteq\cdots,\qquad
   m_{p+q}(E_1)<\infty,\qquad \ind_{E_k}\in\mathcal F\quad(k\ge 1).
@@ -288,18 +280,15 @@ Tonelli（托内利）定理说明，只要 $f$ 非负可测，上述三个问�
 若已知 $f$ 联合可测，却不知道它是否绝对可积，可以先对 $|f|$ 用 Tonelli，选择便于估计的积分次序。只要证明这个非负累次积分有限，就得到 $f\in L^1(\R^{p+q})$，从而可用 Fubini 交换原积分次序。只算出两个带符号的累次积分都有限，还不足以作此判断。
 \end{remark}
 
-\begin{supplement}[用控制收敛处理递减的开集]
-在零测集的外逼近中，也可以直接对递减的开集列 $U_k\downarrow H$ 用控制收敛。选择 $m_{p+q}(U_1)<\infty$，并令 $I_k(x)=m_q((U_k)_x)$。开集的截面仍然开；由开集的积分公式，$I_1$ 可积，因而几乎处处有限。对这样的 $x$，截面测度的上连续性给出 $I_k(x)\downarrow m_q(H_x)$。外层由 $I_1$ 控制，故
+\textbf{用控制收敛处理递减的开集。}\enspace 在零测集的外逼近中，也可以直接对递减的开集列 $U_k\downarrow H$ 用控制收敛。选择 $m_{p+q}(U_1)<\infty$，并令 $I_k(x)=m_q((U_k)_x)$。开集的截面仍然开；由开集的积分公式，$I_1$ 可积，因而几乎处处有限。对这样的 $x$，截面测度的上连续性给出 $I_k(x)\downarrow m_q(H_x)$。外层由 $I_1$ 控制，故
 \[
  \int_{\R^p}m_q(H_x)\,dx
  =\lim_{k\to\infty}\int_{\R^p}I_k(x)\,dx
  =\lim_{k\to\infty}m_{p+q}(U_k)=m_{p+q}(H).
 \]
 对一般 $G_\delta$ 集，先和递增的有界开方体相交；在每个方体内开集列的第一项就具有有限测度，最后令方体扩大。进一步，在抽象的 $\sigma$-有限乘积测度空间里，矩形上的公式可借第\ref{ch:07}回 §7.4 的单调类定理推广到乘积 $\sigma$-代数；乘积测度的完备化还须处理零集的子集。
-\end{supplement}
 
-\begin{supplement}[Tonelli 与 Fubini 的三个边界反例]
-\begin{enumerate}
+\textbf{Tonelli 与 Fubini 的三个边界反例。}\enspace \begin{enumerate}
   \item \textbf{两个累次积分都存在，值却不同。}以下有理函数例说明与 Rudin §8.9(a) 相同的现象。原书用错位级数得到 $1$ 与 $0$；这里改在 $(0,1)\times(0,1)$ 上取光滑函数
   \[
     f(x,y)=\frac{x^2-y^2}{(x^2+y^2)^2}.
@@ -318,7 +307,6 @@ Tonelli（托内利）定理说明，只要 $f$ 非负可测，上述三个问�
   \end{gather*}
   \item \textbf{只有分别可测。}在连续统假设下，可以把 $[0,1]$ 良序排列成 $(x_\alpha)_{\alpha<\omega_1}$，其中 $\omega_1$ 是第一个不可数序数，每个元素只有至多可数个前驱。取 $S=\{(x_\alpha,x_\beta):\beta<\alpha\}$。固定第一坐标，竖直切片至多可数。固定第二坐标，水平切片的补集至多可数。于是 $\ind_S$ 的两个累次积分分别为 $0$ 与 $1$。由 Tonelli 定理，$S$ 不可能 Lebesgue 可测。这个构造用到了额外的集合论假设。
 \end{enumerate}
-\end{supplement}
 
 \section{卷积的存在性与 \texorpdfstring{$L^1$}{L¹} 积分估计}
 
@@ -335,7 +323,7 @@ Tonelli（托内利）定理说明，只要 $f$ 非负可测，上述三个问�
 
 这里暂时不能断言每个 $x$ 处的积分都存在。我们先在 $(x,y)$ 的乘积空间上控制绝对值的积分，再看能对哪些 $x$ 得到结论。为使用 Tonelli 定理，先要确认两个变量一起变化时被积函数仍然可测。
 
-\begin{supplement}[卷积中联合可测性的核查]
+\begin{proof}[联合可测性的证明]
 若 $f,g$ 是 Borel 可测函数，分别与连续映射 $(x,y)\mapsto x-y$、$(x,y)\mapsto y$ 复合后再相乘，就得到一个 Borel 可测函数。对一般的 Lebesgue 可测函数，开头的不可测切片例子提醒我们，单凭映射连续还不够。
 
 由第\ref{ch:07}回 §7.5 定理~\ref{thm:borel-rep} 取与 $f,g$ 几乎处处相等的有限值 Borel 代表 $\tilde f,\tilde g$（复值时分别处理实部和虚部）。取 Borel 零测集 $N_f,N_g$ 分别包含两处差异集。需要检查的是 $x-y\in N_f$ 或 $y\in N_g$ 的那些点在乘积空间中是否仍只占零测集。
@@ -346,8 +334,8 @@ Tonelli（托内利）定理说明，只要 $f$ 非负可测，上述三个问�
 \]
 这个剪切映射是 $\R^{2n}$ 上的线性映射，因而是 Lipschitz 的。由第\ref{ch:05}回 §5.6 定理~\ref{thm:lip-meas}，它把零测集映成零测集。因此 $f(x-y)g(y)$ 与 Borel 函数 $\tilde f(x-y)\tilde g(y)$ 在 $\R^{2n}$ 中几乎处处相等，由完备性即得联合可测性。
 
-还可直接核对更换代表对每条切片的影响。固定任意 $x$，两个被积函数只可能在 $y\in(x-N_f)\cup N_g$ 时不同。反射和平移保持零测性，所以在每个 $x$ 处，两积分同时绝对收敛或同时不绝对收敛，收敛时值相同。这比只用 Tonelli 得到「几乎每条切片上相等」更强。
-\end{supplement}
+还可直接核对更换代表对每条切片的影响。固定任意 $x$，两个被积函数只可能在 $y\in(x-N_f)\cup N_g$ 时不同。反射和平移保持零测性，所以在每个 $x$ 处，两积分同时绝对收敛或同时不绝对收敛，收敛时值相同。这比只用 Tonelli 得到“几乎每条切片上相等”更强。
+\end{proof}
 
 \begin{courseboard}
 \begin{theorem}[\texorpdfstring{卷积的存在性与 $L^1$ 估计}{卷积的存在性与 L¹ 估计}]\label{thm:conv-l1}
@@ -418,13 +406,11 @@ Tonelli（托内利）定理说明，只要 $f$ 非负可测，上述三个问�
 结合第\ref{ch:11}回 §11.1 的 $L^1$ 完备性与定理~\ref{thm:conv-l1} 的范数估计，$L^1(\R^n)$ 在卷积乘法下构成交换 Banach 代数。这里说的代数是指卷积满足双线性和结合律，范数又满足乘积估计。更高幂次的空间到第十六回才定义。作为对照，这一估计也是 \textbf{Young 卷积不等式} $\|f*g\|_p\le\|f\|_1\|g\|_p$（$f\in L^1$，$g\in L^p$，$1\le p\le\infty$）在 $p=1$ 时的特例。
 \end{remark}
 
-\begin{supplement}[卷积在个别点可以发散]
-在 $\R$ 上令 $f(x)=x^{-1/2}\ind_{(0,1)}(x)$（区间外定义为零），$g(y)=f(-y)$。二者的 $L^1$ 范数都等于 $2$，但
+\textbf{卷积在个别点可以发散。}\enspace 在 $\R$ 上令 $f(x)=x^{-1/2}\ind_{(0,1)}(x)$（区间外定义为零），$g(y)=f(-y)$。二者的 $L^1$ 范数都等于 $2$，但
 \[
   \int_{\R} f(-y)g(y)\,dy=\int_0^1\frac{dt}{t}=+\infty .
 \]
 因而 $x=0$ 处原来的积分发散。范数估计说明这种情况至多发生在零测集上，在这些点补零不影响卷积的 $L^1$ 等价类。
-\end{supplement}
 
 \section{分布函数、整数层判据与下方图像体积}\label{sec:distribution16}
 
@@ -484,15 +470,13 @@ Tonelli（托内利）定理说明，只要 $f$ 非负可测，上述三个问�
 \]
 因为 $\arctan d_f$ 是有界单调函数（约定 $\arctan(+\infty)=\pi/2$），其间断点至多可数。除去这些点，两端相等，故换成非严格不等号不改变积分。
 
-\begin{supplement}[$L^p$ 层集公式与 Markov 不等式的几何直觉]
-对任意 $0<p<\infty$，若想从 $d_f$ 算出 $|f|^p$ 的积分，只需把每条竖直线段的长度换成带权积分。因为对 $a\ge0$ 有 $\int_0^a pt^{p-1}\,dt=a^p$，所以对 $t>0$ 取权重 $pt^{p-1}$。即使 $p<1$，权重在零点附近也可积，令它在 $t=0$ 时为零即可。对 $pt^{p-1}\ind_{\{0<t<|f(x)|\}}$ 用 Tonelli 定理，先积 $t$ 得 $|f(x)|^p$，先积 $x$ 得 $pt^{p-1}d_f(t)$。结合本回 §13.6 例~\ref{ex:dist-formula} 对 $|f|^p$ 的结论，就得到 \textbf{$L^p$ 层集公式}
+\textbf{$L^p$ 层集公式与 Markov 不等式的几何直觉。}\enspace 对任意 $0<p<\infty$，若想从 $d_f$ 算出 $|f|^p$ 的积分，只需把每条竖直线段的长度换成带权积分。因为对 $a\ge0$ 有 $\int_0^a pt^{p-1}\,dt=a^p$，所以对 $t>0$ 取权重 $pt^{p-1}$。即使 $p<1$，权重在零点附近也可积，令它在 $t=0$ 时为零即可。对 $pt^{p-1}\ind_{\{0<t<|f(x)|\}}$ 用 Tonelli 定理，先积 $t$ 得 $|f(x)|^p$，先积 $x$ 得 $pt^{p-1}d_f(t)$。结合本回 §13.6 例~\ref{ex:dist-formula} 对 $|f|^p$ 的结论，就得到 \textbf{$L^p$ 层集公式}
 \[
   \int_E |f(x)|^p\,dx
   =\int_0^\infty m_n\{x\in E:|f(x)|^p>s\}\,ds
   =p\int_0^\infty t^{p-1}d_f(t)\,dt.
 \]
 此外，回看第\ref{ch:11}回 §11.1 的 Markov 不等式 $t\,d_f(t)\le\int_E|f|\,dx$（$t>0$），可以从分布函数图像直接读出。因为 $d_f$ 单调不增，对 $s\in[0,t]$ 恒有 $d_f(s)\ge d_f(t)$，故 $t\,d_f(t)$ 恰是嵌在曲线 $d_f$ 下方、底宽 $t$ 而高 $d_f(t)$ 的矩形面积，自然不超过曲线下的总面积 $\int_0^\infty d_f(s)\,ds=\int_E|f|\,dx$。
-\end{supplement}
 
 \subsection{整数高度上的级数判据}
 
@@ -528,8 +512,7 @@ Tonelli（托内利）定理说明，只要 $f$ 非负可测，上述三个问�
 右端多出的 $k=0$ 项正是 $m_n\{f\ge 0\}=m_n(E)$。正向（可积推出级数收敛）仅需左侧不等式，甚至不依赖 $m_n(E)<\infty$；反向（级数收敛推出可积）则借助 $m_n(E)<\infty$ 保证右端有限。
 \end{proof}
 
-\begin{supplement}[无限测度时遗漏的低层与 $L^p$ 级数判据]
-在 $E=\R$ 上取 $f\equiv 1/2$，所有正整数层集都为空，积分却是无穷。究竟漏掉了多少？逐点有
+\textbf{无限测度时遗漏的低层与 $L^p$ 级数判据。}\enspace 在 $E=\R$ 上取 $f\equiv 1/2$，所有正整数层集都为空，积分却是无穷。究竟漏掉了多少？逐点有
 \[
  \sum_{k\ge1}\ind_{\{f\ge k\}}=\lfloor f\rfloor,\qquad
  \lfloor f\rfloor\le f\le\lfloor f\rfloor+\min(f,1)
@@ -548,7 +531,6 @@ Tonelli（托内利）定理说明，只要 $f$ 非负可测，上述三个问�
  =\sum_{k=1}^j\bigl(k^p-(k-1)^p\bigr)=j^p.
 \]
 当 $k\ge2$ 时，中值定理给出 $k^p-(k-1)^p=p\xi^{p-1}$，其中 $k/2\le k-1<\xi<k$。除以 $k^{p-1}$ 后，比值为 $p(\xi/k)^{p-1}$，而 $\xi/k$ 在 $[1/2,1]$ 中，所以无论 $p$ 大于还是小于 $1$，比值都有只依赖于 $p$ 的正下界和有限上界。首项的比值为 $1$。由非负级数逐项积分，题中的级数收敛等价于 $\int_E j^p<\infty$。最后在 $|f|\ge1$ 上有 $j\le|f|<2j$，其余部分的积分不超过 $m_n(E)$。
-\end{supplement}
 
 \subsection{从两个方向计算下方图像的体积}
 已知每一点的函数值，怎样算出函数图像与横坐标平面之间的体积？对固定的 $x$，竖直截线的长度正好是 $f(x)$。要把这些长度积起来，先得确认要量体积的集合可测。
@@ -612,10 +594,25 @@ $G_f$ 即该例中的集合 $D=\bigcup_{r\in\Q,\,r>0}\{x\in E:f(x)>r\}\times[0,r
 \]
 可测，且每条竖直截面至多一个点。由 Tonelli，$m_{n+1}(\Gamma_f)=0$。一般实值可测函数可按正负分开，负值部分先对 $-f$ 使用上述结论，再反射回来。因此是否把上边界包含进下方图像，不影响它的体积。
 
-\begin{supplement}[精选例题：用 Tonelli 与 Fubini 交换积分次序算两大经典积分]
+\ReadFurther{13-1}{1}{含有同一因子的两个换序问题}
+
+\textbf{同一块图形，为什么能沿两个方向切？}开头三角形的示性函数非负可测。沿竖直方向切得长度 $x$，沿水平方向切得长度 $1-y$。由 Tonelli 定理，两次都是在算同一个二重积分。把示性函数换成三角形上的非负可测密度，两个次序算出的总质量仍相等。若函数有正有负，验证绝对可积后就可以用 Fubini 定理换序。把直线 $y=x$ 换成非负可测函数的图像，同样的计算就说明了第\ref{ch:09}回 §9.4 用来理解单调收敛和 Fatou 引理的事实，即图像下方的体积等于函数的积分。横着切还得到了第\ref{ch:01}回 §1.2 的千层饼公式。
+
+第\ref{ch:05}回 §5.3、§5.5 有两个问题也可以从切片来理解。若 $V$ 不可测，$V\times[0,1]$ 在每个高度 $y\in[0,1]$ 上的水平截面都是 $V$。这些高度组成的集合有正测度，不能把它们全当成例外，所以这个平面集合不可测。再看两个正测度紧集 $A,B$。要使它们平移后有一块正测度的重叠部分，可以把每个平移量 $t$ 对应的重叠体积 $m(A\cap(B+t))$ 积起来。对非负 Borel 函数 $\ind_A(x)\ind_B(x-t)$ 用 Tonelli 定理。先积 $t$，反射平移不改测度，内积分为 $\ind_A(x)m(B)$，再积 $x$ 得 $m(A)m(B)>0$。因此至少有一个 $t$ 使重叠体积为正，这就补上了双集合 Steinhaus 差集定理的积分证法所需的那一步。
+
+卷积也是先固定一个变量再积分。适当选取光滑的紧支函数作权重，可以使卷积变得光滑。用基本解求方程的解、计算两个独立随机变量之和的密度，也会用到卷积。
+
+下一回回到微积分基本定理。对一段区间上的单调函数，若把各点的导数积起来，能否得到整个区间上的增量？要回答它，先得弄清哪些点上导数存在。
+
+\Needspace{9\baselineskip}\section*{本回拓展与选读}
+
+\StudyFurther{13-1}{1}{13.6}{含有同一因子的两个换序问题}
 下面两个积分都含有因子 $1/x$，都可以引入参数把它化成指数函数的积分。区别在于，第二题在整个象限上缺少绝对可积性。
 
-\textbf{（1）Frullani 积分（直接用 Tonelli 非负换序）：} 设 $0<a<b$，计算 $\displaystyle I=\int_0^\infty\frac{e^{-ax}-e^{-bx}}{x}\,dx$。\\
+\textbf{（1）用 Tonelli 定理计算 Frullani 积分。} 设 $0<a<b$，求
+\[
+ I=\int_0^\infty\frac{e^{-ax}-e^{-bx}}{x}\,dx.
+\]
 把分子看成 $e^{-xy}$ 在 $y=a,b$ 处的差。因为对 $y$ 求导会带出因子 $-x$，对任意 $x>0$ 有
 \[
   \frac{e^{-ax}-e^{-bx}}{x}=\int_a^b e^{-xy}\,dy.
@@ -654,41 +651,24 @@ $G_f$ 即该例中的集合 $D=\bigcup_{r\in\Q,\,r>0}\{x\in E:f(x)>r\}\times[0,r
   \le 2e^{-y}\in L^1(0,+\infty)
 \]
 （因 $\frac{1+y}{1+y^2}\le 1+\frac{1}{2}<2$，控制函数 $2e^{-y}$ 完全独立于 $R$），且对每个 $y>0$ 都趋于 $0$，由第\ref{ch:10}回 §10.2 的控制收敛定理当 $R\to\infty$ 时第二项趋于 $0$。于是 $\lim_{R\to\infty}\int_0^R\frac{\sin x}{x}\,dx=\frac{\pi}{2}$。这与《复变函数》中用缩进半圆留数法算出的同一结果一致，整个过程只需先截断、验证绝对可积，再换序取极限。
-\end{supplement}
 
-\textbf{同一块图形，为什么能沿两个方向切？}开头三角形的示性函数非负可测。沿竖直方向切得长度 $x$，沿水平方向切得长度 $1-y$。由 Tonelli 定理，两次都是在算同一个二重积分。把示性函数换成三角形上的非负可测密度，两个次序算出的总质量仍相等。若函数有正有负，验证绝对可积后就可以用 Fubini 定理换序。把直线 $y=x$ 换成非负可测函数的图像，同样的计算就说明了第\ref{ch:09}回 §9.4 用来理解单调收敛和 Fatou 引理的事实，即图像下方的体积等于函数的积分。横着切还得到了第\ref{ch:01}回 §1.2 的千层饼公式。
-
-第\ref{ch:05}回 §5.3、§5.5 有两个问题也可以从切片来理解。若 $V$ 不可测，$V\times[0,1]$ 在每个高度 $y\in[0,1]$ 上的水平截面都是 $V$。这些高度组成的集合有正测度，不能把它们全当成例外，所以这个平面集合不可测。再看两个正测度紧集 $A,B$。要使它们平移后有一块正测度的重叠部分，可以把每个平移量 $t$ 对应的重叠体积 $m(A\cap(B+t))$ 积起来。对非负 Borel 函数 $\ind_A(x)\ind_B(x-t)$ 用 Tonelli 定理。先积 $t$，反射平移不改测度，内积分为 $\ind_A(x)m(B)$，再积 $x$ 得 $m(A)m(B)>0$。因此至少有一个 $t$ 使重叠体积为正，这就补上了双集合 Steinhaus 差集定理的积分证法所需的那一步。
-
-卷积也是先固定一个变量再积分。适当选取光滑的紧支函数作权重，可以使卷积变得光滑。用基本解求方程的解、计算两个独立随机变量之和的密度，也会用到卷积。
-
-下一回回到微积分基本定理。对一段区间上的单调函数，若把各点的导数积起来，能否得到整个区间上的增量？要回答它，先得弄清哪些点上导数存在。
-
-\begin{furtherreading}
-乘积测度与 Tonelli--Fubini 定理的完整证明见周民强《实变函数论》（第 3 版）第四章 §4.5（印刷第 177--188 页），Folland, \textit{Real Analysis} (2nd ed.), §2.5（Thm.~2.37 抽象版与 Thm.~2.39 完备化版），Lieb \& Loss, \textit{Analysis} (2nd ed.), §1.10–1.12（印刷第 23--25 页），以及 Rudin, \textit{Real and Complex Analysis} (3rd ed.), Ch.~8（Thm.~8.8 印刷第 164 页、§8.9(a)–(c) 的原例印刷第 166--167 页与 Thm.~8.12 完备化版）。关于卷积与一般 Young 不等式，可参见周民强第六章 §6.5（印刷第 278 页，定理~6.21）与 Folland §8.2（命题 8.6--8.9 讨论卷积的基本性质，其中 8.7 给出上述 Young 不等式，命题 8.10 及定理 8.14、8.15 讨论求导与逼近）；关于分布函数与 $L^p$ 层集公式，可参见 Folland §6.4（Prop.~6.24）与 Lieb \& Loss §1.13（印刷第 26--27 页，Thm.~1.13）。
-\end{furtherreading}
-
-\CourseReviewHeading
-
-\fi
-
+\begin{chapterreview}
 \ReviewSection{切片反例、Tonelli 与 Fubini 定理}
 
 把二重积分写成两次一维积分，先得知道固定 $x$ 后，$y\mapsto f(x,y)$ 是否可测。取不可测集 $A\subseteq\R$，令 $D=\{0\}\times A$。整条纵轴的二维测度为零，由完备性知 $D$ 在平面上可测，$\ind_D$ 的二重积分为零。可是一旦固定 $x=0$，得到的就是一维不可测函数 $\ind_A$。因此只能要求对\textbf{几乎每个} $x$，切片都可测。
 
-\ifreviewonly\else\Needspace{15\baselineskip}\fi
-\begin{courserecap}[非负可测函数与绝对可积函数的累次积分]
-\textbf{Tonelli 定理（$f:\R^{p+q}\to[0,+\infty]$ 非负 Lebesgue 可测）：}
+\Needspace{15\baselineskip}
+
+\par\smallskip\noindent \textbf{非负可测函数与绝对可积函数的累次积分。}\enspace \textbf{Tonelli 定理（$f:\R^{p+q}\to[0,+\infty]$ 非负 Lebesgue 可测）：}
 \begin{enumerate}
   \item 存在 $p$ 维零测集 $N$，对每个 $x\in\R^p\setminus N$，切片 $y\mapsto f(x,y)$ 非负可测；
   \item 令 $I_f(x)=\int_{\R^q}f(x,y)\,dy$（$x\notin N$）并在 $N$ 上零延拓 $I_f(x)=0$（仅补齐外层函数，并非给不可测切片赋测度），则 $I_f$ 在 $\R^p$ 上非负可测；
   \item $\displaystyle\int_{\R^{p+q}}f\,dm_{p+q}=\int_{\R^p}I_f(x)\,dx=\int_{\R^p}\!\left(\int_{\R^q}f(x,y)\,dy\right)dx$（在 $[0,+\infty]$ 中成立，对称次序亦然）。
 \end{enumerate}
 \textbf{Fubini 定理（$f\in L^1(\R^{p+q})$ 实值或复值）：}对几乎每个 $x$ 有 $f(x,\cdot)\in L^1(\R^q)$，$I_f\in L^1(\R^p)$，且重积分与两种累次积分均有限相等。复值情形分实部和虚部处理。对实值函数，分别对 $f_+,f_-$ 用 Tonelli，由重积分有限得 $I_\pm(x)<\infty\ \aeq$，故截面绝对可积且两有限等式可安全相减。
-\end{courserecap}
 
 \paragraph{怎样从矩体推到一般非负可测函数？}
-固定先积 $y$，用 $L^+(\R^{p+q})$ 表示全体非负可测函数，把其中同时满足「几乎每条切片可测、$I_f$ 可测、$\int f=\int I_f$」的函数组成的类记为 $\mathcal F$，要证 $\mathcal F=L^+(\R^{p+q})$：
+固定先积 $y$，用 $L^+(\R^{p+q})$ 表示全体非负可测函数，把其中同时满足“几乎每条切片可测、$I_f$ 可测、$\int f=\int I_f$”的函数组成的类记为 $\mathcal F$，要证 $\mathcal F=L^+(\R^{p+q})$：
 \begin{enumerate}
   \item \textbf{半开矩体起步：}对 $Q=I_1\times I_2$，$(\ind_Q)_x=\ind_{I_2}$ 或 $0$，$I_{\ind_Q}=m_q(I_2)\ind_{I_1}$，三条化为体积乘法 $m_{p+q}(Q)=m_p(I_1)m_q(I_2)$。
   \item \textbf{哪些运算保留这三条性质？}设 $f,g\in\mathcal F$。由积分的线性，$cf,f+g\in\mathcal F$（$c\ge0$）。若 $f\ge g$ 且 $g$ 可积，在 $\{g<+\infty\}$ 上令 $h=f-g$，在 $\{g=+\infty\}$ 上令 $h=0$，以免逐点作无穷减无穷。由 $\int I_g=\int g<\infty$，对几乎每个 $x$，两切片都可测且 $I_g(x)<\infty$。在这样的切片上，由 $f=h+g$ 得 $I_h(x)=I_f(x)-I_g(x)$。在例外集上将 $I_h$ 补为零。再用 $\int I_g=\int g<\infty$ 从外积分与重积分中分别减去这一项，就有 $\int I_h=\int h$，故 $h\in\mathcal F$。若 $f_k\in\mathcal F$ 且 $f_k\uparrow f$，去掉各项例外集的可数并。先对内积分用单调收敛定理得 $I_{f_k}\uparrow I_f$，再对外积分和重积分各用一次，得 $f\in\mathcal F$。
@@ -733,5 +713,11 @@ $G_f$ 即该例中的集合 $D=\bigcup_{r\in\Q,\,r>0}\{x\in E:f(x)>r\}\times[0,r
     S=\sum_{k=1}^{\infty}m_n\{x\in E:f(x)\ge k\}.
   \]
   当 $m_n(E)<\infty$ 时 $f\in L^1(E)\iff S<\infty$。因 $S=\int_E\lfloor f\rfloor$，还需控制小数部分。若 $m_n(E)=\infty$，须另验 $\int_E\min(f,1)<\infty$。例如在 $\R$ 上取 $f\equiv1/2$，则 $S=0$ 但积分无穷。
-  \item \textbf{下方图像体积：}对非负可测 $f$，下方图像 $G_f=\{(x,t)\in E\times[0,+\infty):0\le t<f(x)\}$ 满足 $m_{n+1}(G_f)=\int_E f\,dm_n=\int_0^\infty d_f(t)\,dt$，严格证实了第\ref{ch:09}回 \ifreviewonly §9.2\else §9.4\fi{} 的下方图像公式。
+  \item \textbf{下方图像体积：}对非负可测 $f$，下方图像 $G_f=\{(x,t)\in E\times[0,+\infty):0\le t<f(x)\}$ 满足 $m_{n+1}(G_f)=\int_E f\,dm_n=\int_0^\infty d_f(t)\,dt$，严格证实了第\ref{ch:09}回  §9.4{} 的下方图像公式。
 \end{itemize}
+\end{chapterreview}
+
+\Needspace{4\baselineskip}
+\begin{furtherreading}
+乘积测度与 Tonelli--Fubini 定理的完整证明见周民强 第四章 §4.5（印刷第 177--188 页），Folland (2nd ed.), §2.5（Thm.~2.37 抽象版与 Thm.~2.39 完备化版），Lieb \& Loss, \textit{Analysis} (2nd ed.), §1.10–1.12（印刷第 23--25 页），以及 Rudin (3rd ed.), Ch.~8（Thm.~8.8 印刷第 164 页、§8.9(a)–(c) 的原例印刷第 166--167 页与 Thm.~8.12 完备化版）。关于卷积与一般 Young 不等式，可参见周民强第六章 §6.5（印刷第 278 页，定理~6.21）与 Folland §8.2（命题 8.6--8.9 讨论卷积的基本性质，其中 8.7 给出上述 Young 不等式，命题 8.10 及定理 8.14、8.15 讨论求导与逼近）；关于分布函数与 $L^p$ 层集公式，可参见 Folland §6.4（Prop.~6.24）与 Lieb \& Loss §1.13（印刷第 26--27 页，Thm.~1.13）。
+\end{furtherreading}

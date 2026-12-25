@@ -1,8 +1,5 @@
 \chapter{沿曲线积分寻原函数\quad 剖三角形证柯西定理}\label{ch:06}
 
-\ifreviewonly\else
-
-\begin{coursemotivation}
 沿同一条闭曲线积分，为什么有的积分只要看起点和终点，有的还得看曲线绕过了哪些点？以单位圆周 $z(t)=e^{it}$（$0\le t\le 2\pi$）为例，有 $z'(t)=iz(t)$，从 $t=0$ 走到 $2\pi$，直接算得
 \[
  \int_0^{2\pi} z'(t)\,dt=z(2\pi)-z(0)=0,\qquad
@@ -10,7 +7,6 @@
 \]
 
 同一条路，起点和终点也相同。为什么 $\int z'(t)\,dt=0$，而把每一步增量除以 $z(t)$ 后绕一圈却得到非零的 $2\pi i$（这正是第四回 §4.5 中对数绕原点一周增加 $2\pi i$ 的根源）？本回从可求长曲线与围道积分的定义出发，建立复分析最核心的积分工具——柯西积分定理与柯西积分公式，揭示闭曲线积分何时为零、又如何由边界值反推区域内部的函数值。
-\end{coursemotivation}
 
 \section{有界变差与可求长曲线}
 
@@ -25,17 +21,13 @@
 若 $V(\gamma)<\infty$，称 $\gamma$ 为\textbf{有界变差}（bounded variation）函数。当 $\gamma$ 连续且有界变差时，从几何一侧称之为\textbf{可求长曲线}（rectifiable curve），$V(\gamma)$ 即为其弧长。
 \end{definition}
 
-\begin{coursemotivation}
 函数值有界能限制每一步走多远。要让内接折线长度的上确界有限，还得控制所有往返的总路程。对 $f(x)=\sin(1/x)$（$0<x\le1$），取 $t_j=(\pi/2+j\pi)^{-1}$。相邻两次取样的值 $(-1)^j$ 与 $(-1)^{j+1}$ 相差 $2$。无论怎样定义 $f(0)$，含 $t_N<\cdots<t_0$ 的分割都给出至少 $2N$ 的变差。这里 $f$ 在 $0$ 处没有极限，接下来试着让它连续。
-\end{coursemotivation}
 
-\begin{supplement}[连续曲线的长度也可以无穷大]
-为使振荡在原点连续，令 $g(0)=0$，$g(x)=x\sin(1/x)$（$0<x\le1$）。由于 $|g(x)|\le x$，连续性成立。振幅虽然缩小，相邻取样点仍给出
+\textbf{连续曲线的长度也可以无穷大。}\enspace 为使振荡在原点连续，令 $g(0)=0$，$g(x)=x\sin(1/x)$（$0<x\le1$）。由于 $|g(x)|\le x$，连续性成立。振幅虽然缩小，相邻取样点仍给出
 \[
   |g(t_j)-g(t_{j+1})|=t_j+t_{j+1}.
 \]
 由于 $t_j=1/[\pi(j+1/2)]$，这些增量之和按调和级数发散。曲线 $x\mapsto g(x)$ 沿实轴反复往返，虽只在有限区间内活动，总长度却是无穷。若希望曲线不自交，取 $x\mapsto x+i g(x)$ 即可。每条弦的长度至少等于虚部增量的绝对值。
-\end{supplement}
 
 \begin{center}
 \begin{tikzpicture}[xscale=1.18,yscale=0.86]
@@ -98,7 +90,7 @@ $\omega_u(h)=\sup_{|s-t|\le h}|u(s)-u(t)|$ 度量小区间上的振荡。在紧�
 
 对一般的 $f,\gamma$，上述极限存在是 $f$ 关于 $\gamma$ 可积的定义。定理说明，$f$ 连续、$\gamma$ 有界变差是一组保证极限存在的充分条件。
 
-\begin{supplement}[加细分割如何控制误差]
+\begin{proof}
 若任取两组分点，各段的位移不容易配对。先让 $Q$ 是 $P$ 的加细分割。在 $P$ 的每个粗子区间 $I_k=[t_{k-1},t_k]$ 上，所有细小弦增量首尾相接精确还原出粗弦 $\gamma(t_k)-\gamma(t_{k-1})$。具体地，若 $I_k$ 中的粗取样点是 $\tau_k$，细区间 $J$ 中取样点是 $\xi_J$，则
 \[
  f(\tau_k)\Delta_{I_k}\gamma-\sum_{J\subseteq I_k}f(\xi_J)\Delta_J\gamma
@@ -116,7 +108,7 @@ $\omega_u(h)=\sup_{|s-t|\le h}|u(s)-u(t)|$ 度量小区间上的振荡。在紧�
 任取网格趋零的一列分割，积分和是 Cauchy 列，由 $\C$ 的完备性收敛到某个 $I$。现在固定任一带取样点的分割 $P_1$，让 $P_2$ 沿刚才的序列趋细，便有 $|S(P_1)-I|\le \omega_f(\|P_1\|)V(\gamma)$。这个界对每一种分割和取样方式都有效，故得到的是定义要求的极限。
 
 若只考虑特定的被积函数，变差无穷时积分也可能存在。例如 $f\equiv1$ 时，任何分割的积分和都等于 $\gamma(b)-\gamma(a)$。
-\end{supplement}
+\end{proof}
 
 以下设 $f,g$ 连续，$\gamma,\sigma$ 有界变差，$\alpha,\beta\in\C$。在同一个分割上计算各积分和，取极限就得到两种线性性质。把指定的分点都收入分割，又得到区间可加性。
 \[
@@ -150,11 +142,9 @@ $\omega_u(h)=\sup_{|s-t|\le h}|u(s)-u(t)|$ 度量小区间上的振荡。在紧�
 \end{definition}
 \end{courseconcept}
 
-\begin{classroomqa}[已经有界变差，为什么还要求路径连续？]
-上一节对积分变量 $\gamma$ 只要求有界变差，但这里的被积函数也含有 $\gamma$。要用上一节的存在性定理，须知道 $f\circ\gamma$ 连续。
+\textbf{已经有界变差，为什么还要求路径连续？}\enspace 上一节对积分变量 $\gamma$ 只要求有界变差，但这里的被积函数也含有 $\gamma$。要用上一节的存在性定理，须知道 $f\circ\gamma$ 连续。
 
 例如在 $[-1,1]$ 上，令 $t<0$ 时 $\gamma(t)=0$，$t\ge0$ 时 $\gamma(t)=1$。它的总变差为 $1$，而 $f(z)=z$ 在轨迹 $\{0,1\}$ 上连续。对任何含 $0$ 的分割，只有以 $0$ 为右端点的区间有非零增量。在这一段取左端点，积分和就是 $0$，取右端点，积分和就是 $1$。分割再细也消不掉这一差别。
-\end{classroomqa}
 
 \begin{example}[单位圆上的基准积分]
 取单位圆 $\gamma(t)=e^{it}$，$0\le t\le 2\pi$。辐角递增时沿逆时针方向行进，这就是圆周的正向。先看
@@ -187,14 +177,12 @@ $\int_{\gamma\circ\phi} f\,dz=\int_\gamma f\,dz$。这是因为 $\phi$ 将分点
 \]
 实、虚部各对应一个有向的第二类曲线积分。反向时两者都变号，按弧长计算的第一类曲线积分则不变。
 
-\begin{coursemotivation}
 现在能看出有限弧长的用处了。设 $f_n$ 在同一条可求长曲线的轨迹上连续，并在其上一致收敛到 $f$。由 $ML$ 估计，
 \[
  \left|\int_\gamma f_n\,dz-\int_\gamma f\,dz\right|
  \le V(\gamma)\|f_n-f\|_\infty\longrightarrow0.
 \]
 下一回把几何级数逐项积分时，靠的就是这一点。
-\end{coursemotivation}
 
 估计积分的大小只能给出上界。什么时候能直接算出它的值？若 $f=F^\prime$，沿很短的一步 $\Delta z$，乘积 $f(z)\Delta z$ 近似于 $F(z+\Delta z)-F(z)$。把这些差相加，中间的值会成对消去。要让这个想法成立，须说明所有小步的误差加起来仍趋于零。
 
@@ -229,7 +217,8 @@ $\int_{\gamma\circ\phi} f\,dz=\int_\gamma f\,dz$。这是因为 $\phi$ 将分点
 
 回看单位圆上的计算。对每个整数 $m\ne-1$，$z^{m+1}/(m+1)$ 都是 $z^m$ 在去心平面上的原函数，$m\ge0$ 时还可取整个平面为定义域。反过来，$\int_{|z|=1}dz/z=2\pi i\ne0$ 说明 $1/z$ 在 $\C\setminus\{0\}$ 上没有单值原函数，因而该域上也不存在满足 $e^{L(z)}=z$ 的全纯对数 $L$。
 
-\begin{supplement}[闭路积分为零时，怎样找回原函数]
+\begin{corollary}区域中连续函数沿每条闭折线的积分都为零，则有原函数。\end{corollary}
+\begin{proof}
 设 $f$ 在区域 $G$ 上连续，每条闭折线上的积分都为零。固定 $a\in G$，想把从 $a$ 到 $z$ 的积分记成 $F(z)$，先要保证两件事。由第\ref{ch:02}回 §2.2 的折线连通性，域内总有一条折线从 $a$ 通到 $z$。若沿第一条去、沿第二条返回，就得到闭折线，因而两条路上的积分相同。这样定义的 $F(z)$ 才只依赖终点。
 
 要算 $F'(z)$，先在 $G$ 内取以 $z$ 为心的小圆盘。只要 $z+h$ 在盘内，就可沿原路走到 $z$，再接一小段直线走到 $z+h$。于是对 $h\ne0$ 有
@@ -238,7 +227,7 @@ $\int_{\gamma\circ\phi} f\,dz=\int_\gamma f\,dz$。这是因为 $\phi$ 将分点
    =\int_0^1\!\bigl(f(z+th)-f(z)\bigr)\,dt .
 \]
 整条短线段都在距 $z$ 至多 $|h|$ 的范围内，所以由 $f$ 在 $z$ 处的连续性，右端趋于零。这就得到 $F'=f$。再回用原函数定理，便知沿任意可求长闭路的积分也为零。可见，寻找原函数时只需检查闭折线，找到原函数后却可处理曲折得多的路径。
-\end{supplement}
+\end{proof}
 
 \section{从 Green 公式与 Goursat 引理到有界区域柯西定理}
 
@@ -323,39 +312,20 @@ $\int_{\gamma\circ\phi} f\,dz=\int_\gamma f\,dz$。这是因为 $\phi$ 将分点
 {\small 左：外边界内缩、孔边界外包得到 $\overline D\subseteq\Omega$；右：多边形区域三角剖分，内部公共边正反抵消。}
 \end{center}
 
-第一步需要几何论证。构造的折线必须留在区域内，各分支不能相交，还要控制折线长度以保证积分收敛。下面先在圆盘和带圆孔的圆盘上把这条路线走完。对定理中的一般边界，再给出一条绕开折线构造的证明。
+要实现第一步，还得控制各条折线的位置和长度。圆形边界的具体构造放在章末。对一般边界，下面直接在原区域内估计。
 
-\begin{classroomqa}[三角形引理的条件更强，为何能用在仅连续到边界的区域定理上？]
 若三角形碰到原边界，确实不能直接用引理。向内缩进正是为了让 $\overline D$ 与原边界保持正距离。每个闭三角形因而都有一个开邻域包含在 $\Omega$ 内。至于边界积分的误差，还要把 $f$ 的一致连续性和近似路径的长度估计结合起来。
-\end{classroomqa}
 
-\begin{supplement}[Green 公式的符号与圆形边界的逼近]\label{extra:8.4}
+\label{extra:8.4}
 \textbf{用微分形式记住 Green 公式的符号。} 熟悉多元微积分或微分几何的读者，可以用楔积 $\wedge$ 记住有向面积元的符号。同元自乘为零（$dx\wedge dx=dy\wedge dy=0$）、换序变号（$dy\wedge dx=-dx\wedge dy$）。结合第\ref{ch:04}回 §3.2 分解 $df=(\partial_z f)\,dz+(\partial_{\bar z}f)\,d\bar z$，展开即得 $dz\wedge dz=0$ 与 $d\bar z\wedge dz=(dx-idy)\wedge(dx+idy)=2i\,dx\wedge dy$，于是 Green 公式浓缩为
 \[
   \int_{\partial D}f\,dz=\iint_D df\wedge dz=2i\iint_D\partial_{\bar z}f\,dx\,dy.
 \]
 代入反全纯函数 $f(z)=\bar z$ 即可检验符号：$\frac{1}{2i}\int_{\partial D}\bar z\,dz=\operatorname{Area}(D)$（单位圆上 $\bar z\,dz=i\,dt$，恰得 $\pi$）。
 
-\textbf{圆盘、圆环与偏心穿孔圆盘上的内部逼近。} 先看圆盘 $\Omega=B(a,R)$。令 $C_s(t)=a+se^{it}$，$0\le t\le2\pi$，$M=\max_{\overline\Omega}|f|$。对 $0<r<R$，在相同辐角处比较两圆上的积分元，先改变函数值，再改变半径，得到
-\[
- \left|\int_{C_R}f\,dz-\int_{C_r}f\,dz\right|
- \le 2\pi\bigl[R\,\omega_f(R-r)+M(R-r)\bigr]\longrightarrow0
- \quad(r\uparrow R).
-\]
-固定 $r$，用内接正 $N$ 边形代替 $C_r$。每条短弧与对应的弦同起同终，常数在二者上的积分相等。先减去弧起点处的函数值，余下部分的模至多为 $\omega_f(2\pi r/N)$。弧与弦合计总长不超过 $4\pi r$，所以积分误差至多为 $4\pi r\,\omega_f(2\pi r/N)\to0$。
+\ReadFurther{5-1}{1}{圆形边界的内部多边形逼近}
 
-有孔时，除了逼近还须保证折线不穿过孔。对于同心圆环 $\{r_0<|z-a|<R\}$，取 $r_0<s<t<R$，在两个圆周上以相同的辐角取内接正 $N$ 边形。半径 $s$ 的圆内接正多边形的边到圆心的距离是 $s\cos(\pi/N)$。只要 $s\cos(\pi/N)>r_0$ 且 $t\cos(\pi/N)>s$，两多边形间的闭环带就包含在原圆环内。
-
-下一节还需要偏心穿孔圆盘 $\Omega=B(z_0,r)\setminus\overline B(z,\varepsilon)$，其中 $d=|z-z_0|$ 满足 $d+\varepsilon<r$。要让小圆包住孔，又整个落在大圆里，小圆上离 $z_0$ 最远的距离 $d+s$ 必须小于大圆半径 $t$。因此取 $\varepsilon<s<t-d<r-d$。分别在以 $z,z_0$ 为圆心、以 $s,t$ 为半径的两圆周上内接正 $N$ 边形。取 $N$ 充分大使
-\[
-  s\cos(\pi/N)>\varepsilon,\qquad t\cos(\pi/N)>d+s .
-\]
-第一式使删去的小闭盘严格落在内多边形的内部，其每条边都在小闭盘之外。第二式使整个内多边形严格落在外多边形内部。两多边形间的闭环带遂紧含于 $\Omega$，可三角剖分并抵消所有公共边。先令 $N\to\infty$ 恢复半径 $s,t$ 的圆周积分，再令 $s\downarrow\varepsilon$、$t\uparrow r$，由上述一致连续性估计得到原来偏心穿孔圆盘的边界积分为零。
-
-更一般地，若定义在同一参数区间内的可求长曲线 $\gamma_j,\gamma$ 均取值于 $\overline\Omega$，满足 $\|\gamma_j-\gamma\|_\infty\to0$ 且 $V(\gamma_j)\le L$，则 $\int_{\gamma_j}f\,dz\to\int_\gamma f\,dz$。先把 $f\circ\gamma_j$ 换成 $h=f\circ\gamma$，误差不超过 $L\|f\circ\gamma_j-h\|_\infty\to0$。再用同一分割 $P$ 的左端点和近似两个积分，误差之和至多为 $(L+V(\gamma))\omega_h(\|P\|)$。先选 $P$ 使此项充分小，再令 $j\to\infty$，两个有限和之差即趋于零。
-\end{supplement}
-
-\begin{supplement}[一般边界的完整证明：先平均再用 Green 公式]
+\begin{proof}
 上面的多边形方法移动边界。这里换一个做法，保持边界不动，用一列 $C^1$ 函数逼近 $f$。这些函数未必全纯，我们只须让 Green 公式中的面积积分趋于零。为此让被积函数在远离边界处恒为零，再估计靠近边界的窄带。
 
 \textbf{先作连续延拓。} 记 $K=\overline\Omega$。需要一个定义在平面上的连续函数 $F$，使 $F|_K=f$。这个延拓无须全纯。先放宽要求，只求全平面上的连续函数，使它在 $K$ 上的误差不超过原函数最大模的一半。这样对误差再做一次，最大误差就只剩原来的四分之一。为了让每一步都能重复，我们对一般的 $g$ 来做。若 $f\equiv0$ 取 $F\equiv0$ 即可。对任一非零连续函数 $g:K\to\C$，记 $M=\max_K|g|$。由一致连续性选 $r>0$，使 $K$ 内距离小于 $r$ 的两点函数值相差小于 $M/2$。以有限个 $B(p_j,r)$ 覆盖 $K$，其中 $p_j\in K$。置
@@ -393,7 +363,7 @@ $\max_K|F_h-f|\le\omega(\sqrt2 h)\to0$。平均的好处是动正方形就能求
  \le 18\pi(L+bh)\,\omega(\sqrt2 h)\longrightarrow0.
 \]
 最后用 $ML$ 估计，$\left|\int_{\partial\Omega}(F_h-f)\,dz\right|\le L\max_K|F_h-f|\to0$。这就证明了原定理，整个过程中没有假设 $f'$ 连续，也没有要求 $f$ 能全纯延拓过边界。
-\end{supplement}
+\end{proof}
 
 \section{柯西积分公式（初步版）与实积分应用}
 
@@ -409,9 +379,8 @@ $\max_K|F_h-f|\le\omega(\sqrt2 h)\to0$。平均的好处是动正方形就能求
 \end{courseboard}
 
 \Needspace{2.8\baselineskip}
-\begin{coursemotivation}
+
 公式右边只用到边界值。因此满足定理条件的两个函数若在边界上相等，就在域内处处相等。反过来，给定连续的边界值，域内一定存在这样的全纯函数吗？
-\end{coursemotivation}
 
 \begin{proof}
 \textbf{思路：}挖去以 $z$ 为中心的小闭盘。对 $f(w)/(w-z)$ 用柯西积分定理，把原边界 $\partial\Omega$ 各分支的正向积分之和化为逆时针小圆积分。将 $f(w)$ 在 $z$ 处作一阶展开，常数项给出 $2\pi i f(z)$，一次项的贡献为零，余项的贡献由 $ML$ 估计趋于零。
@@ -449,7 +418,6 @@ $\max_K|F_h-f|\le\omega(\sqrt2 h)\to0$。平均的好处是动正方形就能求
 第一项令 $w=z+\varepsilon e^{it}$ 算得 $2\pi i f(z)$；第二项被积函数为常数 $f'(z)$，有原函数 $f'(z)w$，闭路积分为 $0$；第三项由 $ML$ 估计受 $2\pi\varepsilon\sup_{|w-z|=\varepsilon}|\eta(w)|$ 控制。将小 $o$ 记号还原为 $\varepsilon$--$\delta$ 量化：任给 $\delta_1>0$，存在 $\rho>0$ 使 $0<|w-z|<\rho$ 时 $|\eta(w)|<\delta_1$，故对 $0<\varepsilon<\rho$ 第三项模不超过 $2\pi\varepsilon\delta_1\to 0$。由于等式左边与 $\varepsilon$ 无关，令 $\varepsilon\downarrow 0$ 即得所求公式。
 \end{proof}
 
-\begin{classroomqa}[一次项该用 $f'(z)$ 还是 $f'(w)$？]
 展开的中心是固定点 $z$，复可微的定义给出的一次项是 $f'(z)(w-z)$。若换成 $f'(w)(w-z)$，要使改变的部分仍为 $o(|w-z|)$，就需要 $f'(w)\to f'(z)$。这要到下一回才能从柯西公式推出。此时也还不能直接对 $f'$ 套用要求导函数连续的原函数定理。
 
 其实，估计小圆上的余项只需要 $f$ 在 $z$ 处连续。把 $f(w)$ 拆成 $f(z)+(f(w)-f(z))$，由 $ML$ 估计，
@@ -458,23 +426,13 @@ $\max_K|F_h-f|\le\omega(\sqrt2 h)\to0$。平均的好处是动正方形就能求
  \le 2\pi\sup_{|w-z|=\varepsilon}|f(w)-f(z)|\longrightarrow0.
 \]
 圆周长中的 $\varepsilon$ 正好与分母的模相消。
-\end{classroomqa}
 
-\begin{supplement}[延伸：用柯西积分和作有理逼近与 CauchyNet]
-设 $\Gamma$ 是正向光滑简单闭曲线，$f$ 在 $\Gamma$ 及其内部的一个开邻域内全纯。在 $\Gamma$ 上取一列分点 $w_0,\ldots,w_m=w_0$，每段弧上选取一点 $\zeta_j$。把柯西积分换成积分和，便得到
-\[
-  f(z)\ \approx\ \sum_{j=1}^m\frac{c_j}{\zeta_j-z},
-  \qquad c_j=\frac{f(\zeta_j)(w_j-w_{j-1})}{2\pi i}.
-\]
-系数 $c_j$ 与待求的内点 $z$ 无关。若 $K$ 是 $\Gamma$ 内部的紧集，核 $f(w)/(w-z)$ 在 $\Gamma\times K$ 上一致连续，故前面控制积分和误差的同一个连续模适用于所有 $z\in K$。网格趋零时，这些有理函数便在 $K$ 上一致逼近 $f$。
+\ReadFurther{5-2}{2}{从柯西积分和到有理逼近}
 
-CauchyNet 将这一思路用于多变量近似，隐藏层单元取各坐标移位倒数的乘积，输出层再作线性组合。若回到单变量情形，让函数在围道内部有极点，则即使 $z$ 不是极点，积分里也会出现其他项。第\ref{ch:11}回 §10.3 的留数定理将说明如何计算这些贡献。
-\end{supplement}
-
-\begin{supplement}[一个边界值问题与两个实积分]
 在单位圆上给定边界值 $\bar w$，能否找到闭圆盘上连续、开圆盘内全纯的函数取这些边界值？若能，沿正向单位圆的积分应为零。可是圆周上 $\bar w=1/w$，积分为 $2\pi i$。所以边界值虽能唯一确定内部的全纯函数，却未必允许这样的函数存在。
 
-\textbf{精选例题。} 沿同一单位圆考察 $e^w$，令 $z=0$，柯西积分公式给出
+\begin{example}[柯西公式给出的两个实积分]
+沿同一单位圆考察 $e^w$，令 $z=0$，柯西积分公式给出
 \[
   \frac{1}{2\pi i}\int_{|w|=1}\frac{e^w}{w}\,dw = e^0 = 1.
 \]
@@ -484,31 +442,59 @@ $e^{e^{i\theta}}=e^{\cos\theta}\bigl(\cos(\sin\theta)+i\sin(\sin\theta)\bigr)$�
   \int_0^{2\pi} e^{\cos\theta}\cos(\sin\theta)\,d\theta = 2\pi,\qquad
   \int_0^{2\pi} e^{\cos\theta}\sin(\sin\theta)\,d\theta = 0.
 \]
-\end{supplement}
+\end{example}
 
 开头两个积分的差别现在清楚了。对每个非负整数 $m$，$z^m$ 有原函数 $z^{m+1}/(m+1)$，沿闭路积分只得到零。$1/z$ 在单位圆附近虽然全纯，却没有一个在整圈上都适用的单值对数。沿圆走一圈，辐角多了 $2\pi$，所以积分是 $2\pi i$。
 
 柯西公式正好利用了这个差别。在 $f(w)/(w-z)$ 的分子里加减 $f(z)$，小圆缩小时，只有 $f(z)/(w-z)$ 的积分留下来。换成在大圆上计算，积分路径和 $f(w)$ 都可以固定，让 $z$ 在盘内移动。这样还能算出 $f$ 的导数吗？
 
-\begin{furtherreading}
-有界变差、Riemann--Stieltjes 积分、围道积分与原函数定理对应主教材 Conway I，第 IV 章 §1（印刷第 58--67 页），Goursat 定理对应第 IV 章 §8（印刷第 100--102 页）；中文教材可参看谭小江、伍胜健《复变函数简明教程》§3.1--§3.3（印刷第 79--92 页）；从 Goursat 三角形引理到圆盘上原函数与 Cauchy 积分公式的另一条路线，可并读 Stein \& Shakarchi, \textit{Complex Analysis}, Ch.\ 2 §§1--2。关于移位倒数特征及其多变量网络近似，可参看 Hong-Kun Zhang、Xin Li、Sikun Yang 与 Zhihong Jeff Xia 的论文 \href{https://proceedings.mlr.press/v306/zhang26cy.html}{\textit{CauchyNet: Compact and Data-Efficient Learning using Holomorphic Activation Functions}}（ICML 2026，PMLR 第 306 卷，156825--156850 页）。
-\end{furtherreading}
+\Needspace{9\baselineskip}\section*{本回拓展与选读}
 
-\fi
+\StudyFurther{5-1}{1}{5.4}{圆形边界的内部多边形逼近}
+设 $f$ 在有界区域 $\Omega$ 内全纯并连续到闭包，记 $\omega_f$ 为闭包上的连续模，$M=\max_{\overline\Omega}|f|$。用 §5.4 的三角形引理消去内部多边形的边界积分，怎样估计它与原边界积分的差？
+\textbf{圆盘、圆环与偏心穿孔圆盘上的内部逼近。} 先看圆盘 $\Omega=B(a,R)$。令 $C_s(t)=a+se^{it}$，$0\le t\le2\pi$，$M=\max_{\overline\Omega}|f|$。对 $0<r<R$，在相同辐角处比较两圆上的积分元，先改变函数值，再改变半径，得到
+\[
+ \left|\int_{C_R}f\,dz-\int_{C_r}f\,dz\right|
+ \le 2\pi\bigl[R\,\omega_f(R-r)+M(R-r)\bigr]\longrightarrow0
+ \quad(r\uparrow R).
+\]
+固定 $r$，用内接正 $N$ 边形代替 $C_r$。每条短弧与对应的弦同起同终，常数在二者上的积分相等。先减去弧起点处的函数值，余下部分的模至多为 $\omega_f(2\pi r/N)$。弧与弦合计总长不超过 $4\pi r$，所以积分误差至多为 $4\pi r\,\omega_f(2\pi r/N)\to0$。
 
-\BookReview{
+有孔时，除了逼近还须保证折线不穿过孔。对于同心圆环 $\{r_0<|z-a|<R\}$，取 $r_0<s<t<R$，在两个圆周上以相同的辐角取内接正 $N$ 边形。半径 $s$ 的圆内接正多边形的边到圆心的距离是 $s\cos(\pi/N)$。只要 $s\cos(\pi/N)>r_0$ 且 $t\cos(\pi/N)>s$，两多边形间的闭环带就包含在原圆环内。
+
+§5.5 的柯西公式会用到偏心穿孔圆盘 $\Omega=B(z_0,r)\setminus\overline B(z,\varepsilon)$，其中 $d=|z-z_0|$ 满足 $d+\varepsilon<r$。要让小圆包住孔，又整个落在大圆里，小圆上离 $z_0$ 最远的距离 $d+s$ 必须小于大圆半径 $t$。因此取 $\varepsilon<s<t-d<r-d$。分别在以 $z,z_0$ 为圆心、以 $s,t$ 为半径的两圆周上内接正 $N$ 边形。取 $N$ 充分大使
+\[
+  s\cos(\pi/N)>\varepsilon,\qquad t\cos(\pi/N)>d+s .
+\]
+第一式使删去的小闭盘严格落在内多边形的内部，其每条边都在小闭盘之外。第二式使整个内多边形严格落在外多边形内部。两多边形间的闭环带遂紧含于 $\Omega$，可三角剖分并抵消所有公共边。先令 $N\to\infty$ 恢复半径 $s,t$ 的圆周积分，再令 $s\downarrow\varepsilon$、$t\uparrow r$，由上述一致连续性估计得到原来偏心穿孔圆盘的边界积分为零。
+
+更一般地，若定义在同一参数区间内的可求长曲线 $\gamma_j,\gamma$ 均取值于 $\overline\Omega$，满足 $\|\gamma_j-\gamma\|_\infty\to0$ 且 $V(\gamma_j)\le L$，则 $\int_{\gamma_j}f\,dz\to\int_\gamma f\,dz$。先把 $f\circ\gamma_j$ 换成 $h=f\circ\gamma$，误差不超过 $L\|f\circ\gamma_j-h\|_\infty\to0$。再用同一分割 $P$ 的左端点和近似两个积分，误差之和至多为 $(L+V(\gamma))\omega_h(\|P\|)$。先选 $P$ 使此项充分小，再令 $j\to\infty$，两个有限和之差即趋于零。
+
+\StudyFurther{5-2}{2}{5.5}{从柯西积分和到有理逼近}
+设 $\Gamma$ 是正向光滑简单闭曲线，$f$ 在 $\Gamma$ 及其内部的一个开邻域内全纯。在 $\Gamma$ 上取一列分点 $w_0,\ldots,w_m=w_0$，每段弧上选取一点 $\zeta_j$。把柯西积分换成积分和，便得到
+\[
+  f(z)\ \approx\ \sum_{j=1}^m\frac{c_j}{\zeta_j-z},
+  \qquad c_j=\frac{f(\zeta_j)(w_j-w_{j-1})}{2\pi i}.
+\]
+系数 $c_j$ 与待求的内点 $z$ 无关。若 $K$ 是 $\Gamma$ 内部的紧集，核 $f(w)/(w-z)$ 在 $\Gamma\times K$ 上一致连续，故前面控制积分和误差的同一个连续模适用于所有 $z\in K$。网格趋零时，这些有理函数便在 $K$ 上一致逼近 $f$。
+
+CauchyNet 将这一思路用于多变量近似，隐藏层单元取各坐标移位倒数的乘积，输出层再作线性组合。若回到单变量情形，让函数在围道内部有极点，则即使 $z$ 不是极点，积分里也会出现其他项。第\ref{ch:11}回 §10.3 的留数定理将说明如何计算这些贡献。
+
+\begin{chapterreview}
 \begin{enumerate}
   \item \AddReviewBookmark{1. 可求长曲线与 Riemann–Stieltjes 积分}\textbf{可求长曲线与 Riemann--Stieltjes 积分。} 连续曲线 $\gamma:[a,b]\to\C$ 可求长即 $V(\gamma)=\sup_P\sum|\Delta\gamma_k|<\infty$。分段 $C^1$ 时 $V(\gamma)=\int_a^b|\gamma'|\,dt$。$x\sin(1/x)$ 补零后连续，在 $t_j=(\pi/2+j\pi)^{-1}$ 处取值为 $(-1)^jt_j$。相邻两点的函数值相差 $t_j+t_{j+1}$，而 $\sum_jt_j$ 发散，故变差无穷。若 $f$ 连续、$\gamma$ 有界变差，则 $\sum f(\tau_k)\Delta\gamma_k$ 在网格趋零时收敛到 $\int_a^b f\,d\gamma$。加细 $P$ 前后两和之差的模至多为 $\omega_f(\|P\|)V(\gamma)$。这里 $\omega_f(s)$ 是自变量相距不超过 $s$ 时函数值之差的模的上确界。把两组分点取并，分别与同一个加细后的和比较。两组网格都趋于零时，两项误差也都趋于零。
   \item \AddReviewBookmark{2. 围道积分、ML 估计与原函数定理}\textbf{围道积分、$ML$ 估计与原函数定理。} 对可求长曲线与轨迹上的连续函数，$\int_\gamma f\,dz=\int_a^b(f\circ\gamma)\,d\gamma$，保向连续重参数化不变，反向变号。若允许 $\gamma$ 跳跃，复合后可能不可积。以 $s$ 表示已走过的弧长，由 $|\Delta\gamma|\le\Delta s$ 得 $\bigl|\int_\gamma f\,dz\bigr|\le\int_\gamma|f|\,|dz|\le V(\gamma)\sup_\gamma|f|$，故可交换一致极限和积分。若在轨迹的开邻域内 $F'=f$ 且 $f$ 连续，相邻分点间的短弦上积分等于 $F$ 的端点差。求和后中间项抵消，一致连续性和有限总变差保证误差趋零，故 $\int_\gamma f\,dz=F(\gamma(b))-F(\gamma(a))$。反过来，若连续函数 $f$ 在区域内沿每条闭折线的积分都为零，从某个基点到 $z$ 的折线积分就与选路无关，在末端接一小段直线可证它的导数为 $f(z)$。正向单位圆上，$z^m$ 对每个整数 $m\ne-1$ 的积分为零，$1/z$ 的积分为 $2\pi i$。
-\ifreviewonly\else\Needspace{19\baselineskip}\fi
+\Needspace{19\baselineskip}
   \item \AddReviewBookmark{3. Green 公式与有界区域柯西积分定理}\textbf{Green 公式与有界区域柯西积分定理。} 设有界区域 $\Omega$ 的边界由有限条两两不交的分段光滑 Jordan 曲线组成，外圈逆时针，内圈顺时针。若 $f$ 在 $\Omega$ 全纯、在 $\overline\Omega$ 连续，则 $\int_{\partial\Omega}f\,dz=0$。先用 Goursat 引理处理内部三角形。逐次四等分，每次保留积分模最大的一块，设原三角形的周长和直径为 $L,d$。减去嵌套三角形公共点 $a$ 处的一阶近似 $f(a)+f^\prime(a)(z-a)$，其闭路积分为零。第 $n$ 层的周长为 $2^{-n}L$，余项由复可微性一致地控制为 $o(2^{-n}d)$。两者相乘再乘回 $4^n$ 仍趋于零，故原积分为零。圆盘和圆环可用内部多边形逼近，剖分后内边相消。
 
   \textbf{补充。} 对上述边界，先把 $f$ 连续延拓到平面（详版 §5.4 用有限覆盖逐次把误差减半）。记延拓为 $F$，在以 $z$ 为中心、边长 $2h$ 的正方形 $Q_h(z)$ 上取平均 $F_h$。由变限积分，$2i\partial_{\bar z}F_h=(4h^2)^{-1}\int_{\partial Q_h(z)}F\,dw$。在域内远离边界处此项为零，在宽 $\sqrt2h$ 的边界带中减去常数 $F(z)$ 后，模至多为 $2\omega_F(\sqrt2h)/h$。按弧长 $h$ 分段，只要 $O(1/h)$ 个半径 $3h$ 的圆盘就能覆盖边界带，其面积为 $O(h)$。由 Green 公式 $\int_{\partial\Omega}F_h\,dz=2i\iint_\Omega\partial_{\bar z}F_h\,dx\,dy\to0$，再用边界上一致收敛。
 \end{enumerate}
 \AddReviewBookmark{4. 柯西积分公式（初步版）}
-\begin{courserecap}[4.\enspace 柯西积分公式（初步版）]
-在上述条件下，对内点 $z$ 挖去小闭盘 $\overline B(z,\varepsilon)\subset\Omega$，在剩余区域对 $f(w)/(w-z)$ 用柯西积分定理。小圆作为内边界顺时针，移项后改为逆时针。分子中常数项 $f(z)$ 贡献 $2\pi i f(z)$，余项积分的模至多为 $2\pi\max_{|w-z|=\varepsilon}|f(w)-f(z)|\to0$。因此 $f(z)=\frac{1}{2\pi i}\int_{\partial\Omega}\frac{f(w)}{w-z}\,dw$。
-\end{courserecap}
 
-}
+\par\smallskip\noindent \textbf{4.\enspace 柯西积分公式（初步版）。}\enspace 在上述条件下，对内点 $z$ 挖去小闭盘 $\overline B(z,\varepsilon)\subset\Omega$，在剩余区域对 $f(w)/(w-z)$ 用柯西积分定理。小圆作为内边界顺时针，移项后改为逆时针。分子中常数项 $f(z)$ 贡献 $2\pi i f(z)$，余项积分的模至多为 $2\pi\max_{|w-z|=\varepsilon}|f(w)-f(z)|\to0$。因此 $f(z)=\frac{1}{2\pi i}\int_{\partial\Omega}\frac{f(w)}{w-z}\,dw$。
+\end{chapterreview}
 
+\Needspace{4\baselineskip}
+\begin{furtherreading}
+有界变差、Riemann--Stieltjes 积分、围道积分与原函数定理对应主教材 Conway I，第 IV 章 §1（印刷第 58--67 页），Goursat 定理对应第 IV 章 §8（印刷第 100--102 页）；中文教材可参看谭小江、伍胜健《复变函数简明教程》§3.1--§3.3（印刷第 79--92 页）；从 Goursat 三角形引理到圆盘上原函数与 Cauchy 积分公式的另一条路线，可并读 Stein \& Shakarchi, \textit{Complex Analysis}, Ch.\ 2 §§1--2。关于移位倒数特征及其多变量网络近似，可参看 Hong-Kun Zhang、Xin Li、Sikun Yang 与 Zhihong Jeff Xia 的论文 \href{https://proceedings.mlr.press/v306/zhang26cy.html}{\textit{CauchyNet: Compact and Data-Efficient Learning using Holomorphic Activation Functions}}（ICML 2026，PMLR 第 306 卷，156825--156850 页）。
+\end{furtherreading}

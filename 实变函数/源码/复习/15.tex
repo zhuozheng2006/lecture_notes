@@ -48,7 +48,11 @@
 \Topic{15.6}{积分换元与光滑卷积}
 \Fact{多维换元}{开集间的 $C^1$ 微分同胚 $\varphi:\Omega\to\varphi(\Omega)$，对非负可测或可积的 $f$，有}
 \[\int_{\varphi(\Omega)}f(y)\,dy=\int_\Omega f(\varphi(x))|\det D\varphi(x)|\,dx.\]
-\Fact{从线性到局部}{记 $A=D\varphi(x_0)$。由导数连续性，$A^{-1}\circ\varphi$ 在 $x_0$ 的小球上把任意两点的距离改变到原距离的 $1\pm\varepsilon$ 范围内。对正逆映射应用 \See{5.6}，该球内可测集的像测度便夹在 $(1\pm\varepsilon)^n|\det A|$ 乘原测度之间。再缩小球使行列式的绝对值与 $|\det A|$ 的比也落在 $1\pm\varepsilon$ 内。取可数子覆盖后依次作差分块，单射保证像块不交。求和令 $\varepsilon$ 趋零即得集合换元，再从简单函数递增逼近。}
+\Fact{局部体积估计}{由 \See{5.6} 知线性变换按行列式绝对值缩放体积。这里还需要只定义在子集上的映射。用最大坐标差量距离，若 $S$ 在其定义域上是 $L$-Lipschitz，边长 $s$ 的立方体与定义域之交的像，每个坐标的振幅至多 $Ls$，可装进边长 $Ls$ 的闭立方体。对覆盖取下确界得 $m^*(S(A))\le L^n m^*(A)$。}
+\Reason{微分同胚及其逆在各自域内可用可数个闭球覆盖，每个闭球上导数有界。由线段上的中值估计和刚证的不等式，它们都把零集映为零集。又因同胚把 Borel 集映为 Borel 集，故两向都保持可测性。}
+\Fact{从线性到局部}{固定 $a\in\Omega$，令 $T=D\varphi(a)$，$\psi(x)=T^{-1}(\varphi(x)-\varphi(a))$。给定 $0<\varepsilon<1$，取小球使 $\|D\psi-I\|_\infty<\varepsilon$ 且 $|\det D\varphi|/|\det T|$ 介于 $1\pm\varepsilon$ 之间。沿线段估计 $\psi-\mathrm{id}$，得 $\psi$ 的距离比介于 $1\pm\varepsilon$ 之间。对 $\psi$ 及其逆用局部体积估计，得}
+\[(1-\varepsilon)^n|\det T|m(A)\le m(\varphi(A))\le(1+\varepsilon)^n|\det T|m(A).\]
+\Reason{对任意球内可测集 $A$，用 $\int_A|\det D\varphi|$ 替换 $|\det T|m(A)$ 时，左界再除以 $1+\varepsilon$，右界再除以 $1-\varepsilon$。取可数子覆盖，逐个减去先前各球分块。单射保证像块不交，求和并令 $\varepsilon\downarrow0$ 即得集合公式。先取像域示性函数，再用非负简单函数递增逼近，可积情形分正负部。}
 \Fact{一维有向积分}{设 $\varphi\in\mathrm{AC}[a,b]$，$I=\varphi([a,b])$。若 $f$ 在 $I$ 上有界可测，或 $\varphi$ 单调不减且 $f\in L^1(I)$，则 $\int_a^b f(\varphi)\varphi'=\int_{\varphi(a)}^{\varphi(b)}f$。导数为零或不存在处乘积补零。允许折返时保留导数符号，复合函数单独未必可测。}
 \Reason{取 $f=\ind_{(-\infty,c]}$，则 $\min(\varphi,c)$ 绝对连续，其导数几乎处处为 $f(\varphi)\varphi'$，因为在水平集 $\{\varphi=c\}$ 的非孤立可导点有 $\varphi'=0$。对每个子区间应用基本定理，再取差、线性组合并用单调类定理和 $|\varphi'|$ 控制，得有界 Borel 情形。若 $N$ 是 Borel 零集，把 $f=\ind_N$ 代入每个子区间可知 $\ind_N(\varphi)\varphi'=0$ 几乎处处。故改用有界 Lebesgue 可测代表也成立。单调不减时 $\varphi'\ge0$，可进一步对 $f_\pm$ 截断后用单调收敛。}
 \Fact{核上求导}{$f\in L^1(\R^n)$，$g\in C_c^k$，则 $f*g$ 处处绝对收敛，属于 $C^k$，对 $|\alpha|\le k$ 有 $\partial^\alpha(f*g)=f*(\partial^\alpha g)$。换元把 $x$ 放到核上，再用导数界控制差商。}
@@ -60,6 +64,10 @@
 \Fact{系数到函数}{圆周取归一化测度 $dx/(2\pi)$。若 $\sum_{n\in\Z}|a_n|^2<\infty$，则有唯一 $L^2$ 等价类以 $a_n$ 为 Fourier 系数。令 $S_N=\sum_{|n|\le N}a_ne^{inx}$，正交性给出}
 \[\|S_M-S_N\|_2^2=\sum_{N<|n|\le M}|a_n|^2\qquad(M>N).\]
 \Fact{存在与唯一}{由 $\|u\|_1\le\|u\|_2$ 先在 $L^1$ 得极限及几乎处处收敛子列。对平方差用 Fatou 得均方收敛，再逐个取系数。若两个函数的系数全同，差与全部三角多项式正交，稠密性迫使差为零。}
-\Reason{对固定 $N$，沿几乎处处收敛到 $f$ 的子列令 $M\to\infty$。Fatou 给出 $\|f-S_N\|_2^2\le\sum_{|n|>N}|a_n|^2$，故 $f\in L^2$ 且 $S_N\to f$ 于 $L^2$。由 $|\int(f-S_N)e^{-inx}\,dx/(2\pi)|\le\|f-S_N\|_1$，取极限即得第 $n$ 个系数。唯一性用到的三角多项式在 $L^2$ 中稠密，可由连续周期函数稠密及其 Fejér 平均一致逼近得到，后者在此引用。}
+\Reason{对固定 $N$，沿几乎处处收敛到 $f$ 的子列令 $M\to\infty$。Fatou 给出 $\|f-S_N\|_2^2\le\sum_{|n|>N}|a_n|^2$，故 $f\in L^2$ 且 $S_N\to f$ 于 $L^2$。由 $|\int(f-S_N)e^{-inx}\,dx/(2\pi)|\le\|f-S_N\|_1$，取极限即得第 $n$ 个系数。}
+\Fact{唯一性所需的稠密性}{先截断再分层，把 $L^2$ 逼近化为逼近示性函数。端点零测，可在 $(-\pi,\pi)$ 内按 \See{12.1} 取值在 $[0,1]$ 的紧支连续逼近，误差的平方不超过绝对误差。作周期延拓即得连续周期函数。三角多项式含常数、对复共轭封闭，且 $e^{ix}$ 分离圆周上的点。由复 Stone--Weierstrass 定理（引用），它们能一致逼近连续周期函数。}
+\Reason{反过来，给定 $f\in L^2$ 并取它的系数 $a_n$。因 $f-S_N$ 与次数不超过 $N$ 的三角多项式 $T$ 正交，}
+\[\|f-T\|_2^2=\|f-S_N\|_2^2+\|S_N-T\|_2^2.\]
+\Fact{平方和}{先固定逼近 $f$ 的 $T$ 再增大 $N$，得 $S_N\to f$ 于 $L^2$。代入 $T=0$ 并取极限，得 $\|f\|_2^2=\sum_n|a_n|^2$，所以系数唯一决定等价类。实值还原恰需 $a_{-n}=\overline{a_n}$，必要性由积分取共轭，充分性由各部分和实值。}
 \Fact{六问的分界}{可测性处理稠密零集，绝对连续控制导数恢复，换序分别看公共控制与绝对可积，函数列的极限则需指明空间。$|x|^{-1/4}$ 平方可积却无有界代表，故系数平方可和不保证 Riemann 可积。}
 \end{RefUnit}
