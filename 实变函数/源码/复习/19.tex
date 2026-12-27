@@ -1,0 +1,64 @@
+\begin{RefUnit}{19.1}
+\Topic{19.1}{双线性配对与弱收敛}
+\Fact{内积}{对实 $L^p(E),L^q(E)$ 的共轭指数 $1\le p,q\le\infty$，$\langle f,g\rangle=\int_E fg$ 是双线性配对，绝对值至多 $\|f\|_p\|g\|_q$。$p=q=2$ 时对称，且 $\langle f,f\rangle=\|f\|_2^2$，是内积。}
+\Fact{强推弱}{在实 $L^2(E)$ 中，若每个固定的 $g\in L^2(E)$ 都有 $\langle f_k,g\rangle\to\langle f,g\rangle$，记 $f_k\rightharpoonup f$。由 $|\langle f_k-f,g\rangle|\le\|f_k-f\|_2\|g\|_2$，范数收敛推出弱收敛。以两个弱极限的差作测试得唯一性。}
+\Fact{余弦列}{在 $[0,2\pi]$ 上取 $f_k(x)=\cos kx$，$k\ge1$ 为整数。$g\in L^2$ 蕴含 $g\in L^1$，由 Riemann--Lebesgue 型定理（\See{12.3}）得 $f_k\rightharpoonup0$。但 $\|f_k\|_2^2=\pi$，且 $j\ne k$ 时 $\|f_j-f_k\|_2^2=2\pi$，无强收敛子列。}
+\Reason{亦可由 \See{15.7} 选实三角多项式 $T$ 使 $\|g-T\|_2<\eta$。当 $k$ 超过 $T$ 的最高频率，由正交性 $|\langle f_k,g\rangle|=|\langle f_k,g-T\rangle|\le\sqrt\pi\eta$。}
+\Pitfall{若取 $g_k=f_k/\sqrt\pi$，内积恒为 $\sqrt\pi$。弱收敛的测试必须先固定。强收敛由 \See{18.1} 等价于对所有单位测试同时控制误差。}
+\end{RefUnit}
+\begin{RefUnit}{19.2}
+\Topic{19.2}{同心开球、等分布与保序}
+\Fact{重排条件}{以下重排各节均取 $\R^n$ 上有限值的非负可测函数，每个正高度 $t$ 的超水平集 $F_t=\{f>t\}$ 测度有限。对有限测度集 $A$，$A^*$ 是以原点为心、体积为 $m(A)$ 的开球，零体积时取空集。令 $v_n=m(B_1)$，$r_t=(m(F_t)/v_n)^{1/n}$。}
+\Fact{从层到高度}{$(\ind_A)^*=\ind_{A^*}$，一般地}
+\[
+ f^*(x)=\int_0^\infty\ind_{F_t^*}(x)\,dt
+ =\inf\{t>0:|x|\ge r_t\},\qquad \inf\varnothing=+\infty .
+\]
+\Reason{$s\downarrow t$ 时 $F_s\uparrow F_t$，故 $r_s\uparrow r_t$。若 $|x|<r_t$，则有 $s>t$ 仍使 $|x|<r_s$。若 $|x|\ge r_t$，从 $t$ 往上全无贡献。故 $\{f^*>t\}=F_t^*$，并得下确界公式。}
+\Fact{五条性质}{逐层看球知径向对称（正交变换不变）、径向不增。超水平集恒等式给出可测和等分布。由 \See{13.6} 的 $\int f^p=p\int_0^\infty t^{p-1}m(F_t)\,dt$ 得保范数（$1\le p<\infty$），无穷端点看零测度阈值。若 $f\le g$ 几乎处处，逐层体积不超过对方，重排成同心球后逐层包含，故 $f^*\le g^*$ 处处成立。}
+\Pitfall{$\ind_{(1,3)}+\ind_{(2,3)}$ 重排为 $\ind_{(-1,1)}+\ind_{(-1/2,1/2)}$。半径恰为 $1/2$ 处只剩一层，原点取 $2$。一般 $f^*(0)=\|f\|_\infty$。仅知本性有界不保证能重排，如全空间常函数 $1$。}
+\end{RefUnit}
+\Needspace{12\baselineskip}
+\begin{RefUnit}{19.3}
+\Topic{19.3}{Hardy--Littlewood 重排不等式}
+\Fact{两层独立}{对满足 \See{19.2} 条件的 $f,g$，$\int fg\le\int f^*g^*$，允许无穷。}
+\Reason{记 $F_t=\{f>t\}$，$G_s=\{g>s\}$。将两因子各写成示性函数的积分，由 Tonelli，
+\[
+ \int fg=\int_0^\infty\!\int_0^\infty m(F_t\cap G_s)\,ds\,dt.
+\]
+交集测度至多为两层测度的较小者。$F_t^*,G_s^*$ 同心，恰取此值，再由超水平集恒等式还原重排后的乘积积分。若取同一高度只会算出 $\int\min(f,g)$。}
+\Fact{平方距离}{非负 $f,g\in L^2$ 时，展开 $\|f^*-g^*\|_2^2$，平方项不变，交叉项 $-2\langle f^*,g^*\rangle\le-2\langle f,g\rangle$。故距离不增。两个不交单位区间的示性函数重排后相同，距离由 $\sqrt2$ 降为零。}
+\end{RefUnit}
+\begin{RefUnit}{19.4}
+\Topic{19.4}{幂次距离与凸函数的非扩张性}
+\Fact{距离不增}{对满足 \See{19.2} 条件的 $f,g$，$1\le p\le\infty$ 时 $\|f^*-g^*\|_p\le\|f-g\|_p$。因 $r_j\downarrow0$，重排值仅在原点可能无穷，作差前可在该点另赋有限值。对有限测度集 $A,B$，由同心球的包含关系得}
+\[
+ m(B\setminus A)\ge (m(B)-m(A))_+=m(B^*\setminus A^*).
+\]
+\Reason{有限 $p$ 时将 $|f-g|^p$ 分为 $(g-f)_+^p$ 与 $(f-g)_+^p$。前者写成从 $f$ 到 $g$ 的幂次积分，由 Tonelli，
+\[
+ \int (g-f)_+^p=p\int_0^\infty H(t)\,dt,\qquad
+ H(t)=\int_{\{f\le t<g\}}(t-f)^{p-1}\,dx .
+\]
+$p=1$ 时权重恒为 $1$，故 $H(t)=m(G_t\setminus F_t)$。$p>1$ 时把权重写成 $(p-1)\int_0^{t-f}s^{p-2}\,ds$，再用 Tonelli，
+\[
+ H(t)=(p-1)\int_0^t s^{p-2}m(G_t\setminus F_{t-s})\,ds .
+\]
+两式逐层用差集估计，再积分得正部不等式。交换 $f,g$ 后相加。}
+\Fact{无穷端点}{若 $D=\|f-g\|_\infty<\infty$，则 $m(G_{t+D})\le m(F_t)$，因而 $G_{t+D}^*\subseteq F_t^*$（$t>0$）。若 $g^*>f^*+D$，在 $f^*$ 与 $g^*-D$ 间取 $t$ 得矛盾。反向互换两函数。}
+\Fact{一般凸函数}{$J:\R\to[0,\infty)$ 凸，$J(0)=0$，则 $\int J(f^*-g^*)\le\int J(f-g)$，无需偶性。}
+\Reason{$c\ge0$ 时，$\int(f-g-c)_+=\int_0^\infty m(F_{t+c}\setminus G_t)\,dt$，重排后不增。交换两函数得另一方向的正部估计。将零直线与有理点支撑直线逐条取最大，得递增的非负凸折线。极限有限凸故连续，在有理点与 $J$ 一致。正负半轴各按初始斜率与斜率增量分解成 $(u-c)_+$、$(-u-c)_+$ 的非负组合，再用单调收敛。}
+\end{RefUnit}
+\Needspace{12\baselineskip}
+\begin{RefUnit}{19.5}
+\Topic{19.5}{保测区间判据、复合与极限}
+\Fact{原像判据}{$T:[0,1]\to[0,1]$ 保测，指每个 Lebesgue 可测集的原像可测且测度不变。只需查 $0<x<1$ 时 $T^{-1}((0,x))$ 可测且测度等于 $x$。}
+\Reason{令 $x\uparrow1$，由测度的从下连续性得 $m(T^{-1}((0,1)))=1$。端点原像均包含在零测的补集中，由完备性可测且零测。令 $x\downarrow a$ 得 $(0,a]$ 的原像测度为 $a$，相减得任意区间。相对开集分成至多可数个不交区间，取补得闭集。Borel 集原像可测，用闭开夹逼得等测度。一般可测集与某 Borel 集之差异含于 Borel 零集，其原像也零测，用完备性收尾。}
+\Fact{幺半群}{复合取原像两次即知保测，恒等为单位元，结合律成立。$T(u)=2u$（$u<1/2$）、$T(u)=2u-1$（$u\ge1/2$）把 $(0,x)$ 拉回两个长 $x/2$ 的区间，保测却非单射。两个函数同与 $T$ 复合，差的绝对值分布不变，故各 $L^p$ 距离保持。}
+\Fact{三种极限}{保测变换列的几乎处处极限、依测度极限和 $L^p$ 极限（$1\le p\le\infty$）修改零集上的值后仍保测。}
+\Reason{由有限测度和范数估计均可化到依测度收敛。抽几乎处处收敛子列保证 $T$ 几乎处处在 $[0,1]$ 内。固定 $0<x<1$，取 $0<\delta<\min(x,1-x)$，记 $D_j=\{|T_j-T|\ge\delta\}$，则
+\[
+ x-\delta-m(D_j)\le m\{T<x\}\le x+\delta+m(D_j).
+\]
+先令 $j\to\infty$ 再令 $\delta\downarrow0$ 得 $m\{T<x\}=x$。再让 $x\downarrow0$ 排除零端点原子，即得区间判据。}
+\end{RefUnit}

@@ -49,11 +49,13 @@
 \ifdefined\ReviewEdition\reviewonlytrue\fi
 
 % ---------------------------------------------------------------- 记号与配色
-\definecolor{CourseResult}{HTML}{325E58}      % 结论、判据
-\definecolor{CourseDefinition}{HTML}{795A34}  % 概念、定义
-\definecolor{CourseRecall}{HTML}{335778}      % 复习、框架
-\definecolor{CourseVoice}{HTML}{594F47}       % 讲解动机、课堂辨析
-\definecolor{CourseAside}{HTML}{53616A}       % 整理者补充
+\definecolor{CourseResult}{HTML}{325E58}      % 结论、判据（墨青）
+\definecolor{CourseDefinition}{HTML}{795A34}  % 概念、定义（赭褐）
+\definecolor{CourseRecall}{HTML}{335778}      % 复习、选读、框架（黛蓝）
+\definecolor{CourseExample}{HTML}{3F5C7A}     % 例题、算例（烟靛）
+\definecolor{CourseAlert}{HTML}{8C4B3B}       % 易错、注记、边界（绛褐）
+\definecolor{CourseVoice}{HTML}{594F47}       % 讲解动机、课堂辨析（暖灰）
+\definecolor{CourseAside}{HTML}{53616A}       % 补充、证明脉络（岩灰）
 \definecolor{accentblue}{RGB}{45,78,118}
 
 % ---------------------------------------------------------------- 字体
@@ -190,7 +192,10 @@
   {0.75em}{0.65em}{\normalfont}{0pt}{\bfseries}{}{0.7em}
   {\thmname{#1}\thmnumber{ #2}\thmnote{（#3）}}
 \newtheoremstyle{cnrem}
-  {0.6em}{0.55em}{\normalfont}{0pt}{\bfseries}{}{0.7em}
+  {0.2em}{0.2em}{\normalfont}{0pt}{\bfseries\color{CourseAlert}}{}{0.7em}
+  {\thmname{#1}\thmnumber{ #2}\thmnote{（#3）}}
+\newtheoremstyle{cnex}
+  {0.2em}{0.2em}{\normalfont}{0pt}{\bfseries\color{CourseExample}}{}{0.7em}
   {\thmname{#1}\thmnumber{ #2}\thmnote{（#3）}}
 
 \theoremstyle{cnthm}
@@ -200,8 +205,9 @@
 \newtheorem{lemma}[theorem]{引理}
 \newtheorem{corollary}[theorem]{推论}
 
-\theoremstyle{cnrem}
+\theoremstyle{cnex}
 \newtheorem{example}{例}[chapter]
+\theoremstyle{cnrem}
 \newtheorem{exercise}{思考与练习}[chapter]
 \newtheorem*{remark}{注记}
 
@@ -279,6 +285,28 @@
   borderline west={1.2pt}{-0.9pt}{CourseRecall},
   before upper={\CoursePanelHeading{CourseRecall}\CourseShortHeading{CourseRecall}{#1}}}
 
+% 例题与注记采用轻量浅底竖线框，视觉权重略低于定理/概念框，层次分明不抢戏。
+\tcolorboxenvironment{example}{
+  enhanced jigsaw,breakable,sharp corners,boxrule=0pt,frame hidden,boxsep=0pt,
+  left=\CoursePanelIndent,right=7pt,top=3.4pt,bottom=3.6pt,
+  before skip=.55\baselineskip plus 3pt minus 3pt,
+  after skip=.5\baselineskip plus 3pt minus 3pt,
+  pad at break*=3pt,lines before break=2,
+  colback=CourseExample!2.5!white,
+  borderline west={1.15pt}{-0.9pt}{CourseExample!78!white},
+  coltext=black,fontupper=\normalfont\CJKfamily{coursetext}
+}
+\tcolorboxenvironment{remark}{
+  enhanced jigsaw,breakable,sharp corners,boxrule=0pt,frame hidden,boxsep=0pt,
+  left=\CoursePanelIndent,right=7pt,top=3.5pt,bottom=4pt,
+  before skip=.5\baselineskip plus 2pt minus 2pt,
+  after skip=.48\baselineskip plus 2pt minus 2pt,
+  pad at break*=3pt,lines before break=2,
+  colback=CourseAlert!2.8!white,
+  borderline west={1.1pt}{-0.9pt}{CourseAlert!75!white},
+  coltext=black,fontupper=\normalfont\CJKfamily{coursetext}
+}
+
 % ---------------------------------------------------------------- 四类轻量提示
 % 动机用楷体正文直接推进语流，不与证明正文抢视觉重量。
 \newenvironment{coursemotivation}[1][]{%
@@ -298,12 +326,20 @@
   }
 \ExplSyntaxOff
 \newenvironment{classroomqa}[1][问题]{%
-  \begin{tcolorbox}[course open,borderline west={.9pt}{-0.9pt}{CourseVoice!56!white}]%
+  \begin{tcolorbox}[enhanced jigsaw,breakable,sharp corners,boxrule=0pt,frame hidden,boxsep=0pt,
+    left=\CoursePanelIndent,right=7pt,top=3.5pt,bottom=3.8pt,
+    before skip=.52\baselineskip,after skip=.48\baselineskip,lines before break=2,
+    colback=CourseVoice!2.6!white,
+    borderline west={1.1pt}{-0.9pt}{CourseVoice!65!white}]%
     \CourseQABody{#1}%
     {\normalfont\heiti\bfseries\color{CourseVoice}#1}\enspace\ignorespaces
 }{\end{tcolorbox}}
 \newenvironment{supplement}[1][]{%
-  \begin{tcolorbox}[course open,borderline west={.9pt}{-0.9pt}{CourseAside!68!white}]%
+  \begin{tcolorbox}[enhanced jigsaw,breakable,sharp corners,boxrule=0pt,frame hidden,boxsep=0pt,
+    left=\CoursePanelIndent,right=7pt,top=3.5pt,bottom=3.8pt,
+    before skip=.52\baselineskip,after skip=.48\baselineskip,lines before break=2,
+    colback=CourseAside!2.6!white,
+    borderline west={1.05pt}{-0.9pt}{CourseAside!68!white}]%
     \normalfont\CJKfamily{coursetext}
     {\heiti\bfseries\color{CourseAside}补充%
       \if\relax\detokenize{#1}\relax\else（#1）\fi}\enspace\ignorespaces
@@ -357,23 +393,38 @@
 % 详版回顾随各回排印。独立复习册按同样的节号另行编写。
 % 「本章复习」不进目录、也不进书签：它固定在每章末尾，位置可预期，
 % 列进目录只是给每章添一条同名的噪音；翻到章末就到了。
-\newcommand{\CourseReviewHeading}{\Needspace{6\baselineskip}\section*{本回复习}}
+\newcommand{\CourseReviewHeading}{%
+  \Needspace{6\baselineskip}%
+  \section*{\textcolor{CourseRecall}{\rule[-0.14ex]{3pt}{0.95em}}\enspace\textcolor{CourseRecall!88!black}{本回复习}}}
 % 链接落在原来的提问处，往返均不依赖页码。
+% 正文中的选读入口做成克制的浅黛蓝窄条，一眼可辨，跳过不费力。
 \newcommand{\ReadFurther}[3]{%
-  \par\addvspace{.3\baselineskip}\noindent\phantomsection\label{from:#1}%
-  \hyperref[more:#1]{\textcolor{accentblue}{选读（#2）\enspace #3}}\par}
+  \par\phantomsection\label{from:#1}%
+  \begin{tcolorbox}[enhanced,sharp corners,boxrule=0.35pt,
+    colback=CourseRecall!4.5!white,colframe=CourseRecall!24!white,
+    borderline west={1.8pt}{0pt}{CourseRecall},
+    boxsep=0pt,left=7.5pt,right=7.5pt,top=3.2pt,bottom=3.2pt,
+    before skip=.42\baselineskip,after skip=.42\baselineskip]
+    \hyperref[more:#1]{%
+      {\small\heiti\color{CourseRecall}选读（#2）}\enspace
+      {\small\normalfont\CJKfamily{coursetext}\color{black!86}#3}\hfill
+      {\small\color{CourseRecall}$\rightarrow$}}%
+  \end{tcolorbox}}
 \newcommand{\StudyFurther}[4]{%
-  \par\addvspace{.8\baselineskip}\Needspace{5\baselineskip}%
+  \par\addvspace{.85\baselineskip}\Needspace{5\baselineskip}%
   \noindent\phantomsection\label{more:#1}%
-  {\heiti\bfseries （#2）#4}\quad
-  \hyperref[from:#1]{\textcolor{accentblue}{\mbox{承接 §#3，返回原处}}}\par\nobreak}
+  {\noindent\color{CourseRecall!26!white}\rule{\linewidth}{0.45pt}\par\nobreak\vspace{2.5pt}}%
+  \noindent{\small\heiti\color{CourseRecall}选读（#2）}\enspace{\heiti\bfseries #4}\hfill
+  \hyperref[from:#1]{\small\textcolor{CourseRecall}{\mbox{$\leftarrow$ 承接 §#3}}}\par\nobreak\vspace{2pt}}
 
 \newenvironment{chapterreview}{%
   \ifreviewonly\else\CourseReviewHeading\fi\ignorespaces}{\par}
 % 旧写法 \BookReview{...} 保留，迁移时改成 chapterreview 环境更易读。
 \newcommand{\BookReview}[1]{\begin{chapterreview}#1\end{chapterreview}}
 
-\newcommand{\ReviewSection}[1]{\ifreviewonly\section{#1}\else\subsection*{#1}\fi}
+\newcommand{\ReviewSection}[1]{%
+  \ifreviewonly\section{#1}\else
+  \subsection*{\textcolor{CourseRecall}{\rule[-0.1ex]{2.4pt}{0.88em}}\enspace\textcolor{CourseRecall!85!black}{#1}}\fi}
 \newcommand{\ReviewSubsection}[1]{\ifreviewonly\subsection{#1}\else\paragraph{#1}\fi}
 
 % ---------------------------------------------------------------- 三级书签（可选）

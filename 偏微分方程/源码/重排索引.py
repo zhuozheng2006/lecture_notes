@@ -31,16 +31,6 @@ for line in listing.read_text().splitlines():
         names=re.findall(r'\\Fact\{([^{}]+)\}',section)
         index.append('% '+key+' '+title+'　'+'、'.join(names))
 assert sections==list(pages) and len(sections)==len(set(sections))
-# 长目录在完整的分卷或章回前换页，避免末页只余几个节名。
-if entry.name.startswith('代数学I-'):
-    pos=chapters.index(r'\input{复习/11.tex}')-1
-    chapters.insert(pos,r'\addtocontents{toc}{\protect\newpage}')
-if entry.name.startswith('实变函数-'):
-    pos=chapters.index(r'\input{复习/17.tex}')-1
-    chapters.insert(pos,r'\addtocontents{toc}{\protect\newpage}')
-if entry.name.startswith('偏微分方程-'):
-    pos=next(i for i,line in enumerate(chapters) if line.startswith(r'\CourseVolume{卷六}'))
-    chapters.insert(pos,r'\addtocontents{toc}{\protect\newpage}')
 (r/'分回目录.tex').write_text('\n'.join(chapters)+'\n')
 (r/'分节索引.tex').write_text('\n'.join(index)+'\n')
 (r/'页码.tex').write_text(''.join(r'\expandafter\def\csname RefDetail'+k+r'\endcsname{'+str(n)+'}\n' for k,n in pages.items()))

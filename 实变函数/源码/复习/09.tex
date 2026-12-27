@@ -13,14 +13,14 @@
 \Reason{具体写 $\varphi=\sum_i a_i\ind_{A_i}$，其中 $A_i$ 不交。若 $\varphi(x)>0$，则 $f(x)\ge\varphi(x)>\alpha\varphi(x)$，所以该点最终进入 $E_j$。在 $\varphi=0$ 处从一开始就进入。于是}
 \[\int f_j\ge\alpha\sum_i a_i m(A_i\cap E_j)\ \longrightarrow\ \alpha\sum_i a_i m(A_i).\]
 \Fact{零集改值}{任意非负可测函数限制在零测集上的简单下界积分都是零。把简单函数各层与零集作差不改积分，故在同一可测零集上统一补零的做法合法。}
-\Pitfall{不能直接取 $\alpha=1$。如 $f_j=1-1/j$ 递增到 $\varphi=f=1$，却始终达不到该层高度。}
+\Pitfall{不能直接取 $\alpha=1$。如 $f_j=1-1/j$ 递增到 $\varphi=f=1$，却始终达不到该层高度。反过来，即使降低了高度，也未必有统一的达标时刻。如 $(0,1)$ 上 $f_j=\min(jx,1)$，取 $\varphi=1$，第 $j$ 次仍漏掉 $(0,\alpha/j)$。}
 \end{RefUnit}
-\begin{RefUnit}{9.3}
+\par\Needspace{8\baselineskip}\begin{RefUnit}{9.3}
 \Topic{9.3}{非负级数与零积分判据}
-\Fact{逐项积分}{先用两列非负简单函数递增逼近证明积分可加。再对非负可测函数 $h_j$ 的部分和用单调收敛，得}
+\Fact{逐项积分}{对非负可测 $f,g$，取非负简单可测函数 $\varphi_j\uparrow f$、$\psi_j\uparrow g$。对 $\int(\varphi_j+\psi_j)=\int\varphi_j+\int\psi_j$ 三处用 Levi 定理即得可加性。再对非负可测函数 $h_j$ 的部分和用单调收敛，得}
 \[\int_E\sum_{j\ge1}h_j\,dm=\sum_{j\ge1}\int_E h_j\,dm.\]
 \Fact{零积分}{非负可测 $f$ 满足 $\int f=0$ 当且仅当 $f=0$ 几乎处处。由 $\ind_{\{f>1/k\}}/k\le f$ 知每个正阈值层零测，再取并。若积分有限，由 $k\,m\{f=\infty\}\le\int f$ 知无穷值集零测。}
-\Fact{递减列}{$f_j\downarrow f\ge0$ 且某项 $f_N$ 可积时，对 $f_N-f_j$ 用单调收敛，得 $\int f_j\downarrow\int f$。若无有限项，$(0,1)$ 上 $x^{-1}\ind_{(0,1/j)}$ 逐点趋零而积分全为无穷。}
+\Fact{递减列}{$f_j\downarrow f\ge0$ 且某项 $f_N$ 可积时，在 $f_N$ 有限的满测集上有 $f_N-f_j\uparrow f_N-f$（$j\ge N$）。由单调收敛定理，得 $\int f_j\downarrow\int f$。若无有限项，$(0,1)$ 上 $x^{-1}\ind_{(0,1/j)}$ 逐点趋零而积分全为无穷。}
 \Fact{两个非负展开}{在 $(0,1)$ 展开 $1/(1-x)$，在正半轴展开 $e^{-x}/(1-e^{-x})$。各项非负，可先求和再积分，也可逐项积分。分部积分得 $\int_0^1(-\log x)x^{j-1}dx=\int_0^\infty x e^{-jx}dx=1/j^2$。利用已知的平方倒数和，有}
 \[\int_0^1\frac{\log x}{x-1}\,dx=\int_0^\infty\frac{x}{e^x-1}\,dx=\sum_{j\ge1}\frac1{j^2}=\frac{\pi^2}6.\]
 \end{RefUnit}
@@ -32,11 +32,11 @@
 \Fact{单调性}{若 $f_j\uparrow f$ 处处成立，则 $G_{f_j}\uparrow G_f$。上边界取严格不等号，正好避免极限高度从未被某一项达到的困难。此图像解释依赖 Tonelli，单调收敛定理本身先由简单下界证明。}
 \Fact{可测性}{具体地，$G_f=\bigcup_{q\in\Q,\ q>0}\{f>q\}\times[0,q)$。把每个底面分成 Borel 部分与零测余集。前者与区间的直积可由连续投影取原像后相交，后者用体积和任意小的盒覆盖再乘高度 $q$，故仍为零测集。}
 \end{RefUnit}
-\begin{RefUnit}{9.5}
+\par\Needspace{20\baselineskip}\begin{RefUnit}{9.5}
 \Topic{9.5}{法图引理与单侧控制}
 \Fact{下极限}{对几乎处处非负的可测列 $f_j$，不要求单调或收敛。取 $h_k=\inf_{j\ge k} f_j$，则 $h_k\uparrow\liminf f_j$ 且 $\int h_k\le\inf_{j\ge k}\int f_j$，因此}
 \[\int\liminf_j f_j\le\liminf_j\int f_j.\]
-\Fact{可积单侧界}{若实值可测列有公共可积下界 $g$，对 $f_j-g$ 应用同一引理，原不等式仍成立。若有公共可积上界 $h$，对 $h-f_j$ 应用，得到 $\limsup_j\int f_j\le\int\limsup_j f_j$。}
+\Fact{可积单侧界}{若实值可测列有公共可积下界 $g$，对 $f_j-g$ 应用 Fatou 引理，再加回有限的 $\int g$，原不等式仍成立。若有公共可积上界 $h$，对 $h-f_j$ 应用，得到 $\limsup_j\int f_j\le\int\limsup_j f_j$。}
 \Reason{以公共上界为例，$\liminf(h-f_j)=h-\limsup f_j$ 几乎处处成立。对非负列用下极限估计，两端同减有限的 $\int h$ 并变号，便得到上极限的反向估计。几何上，若 $0\le t<\liminf f_j(x)$，则从某项起 $t<f_j(x)$，所以 $G_{\liminf f_j}\subseteq\liminf G_{f_j}$，也能看出原不等式的方向。}
-\Pitfall{在实轴上，$\ind_{(j,j+1)}$ 与 $j\ind_{(0,1/j)}$ 均逐点趋零，积分却恒为一。前者向远处移动，后者集中到小集合。取负号便说明无公共下界时原不等式也可失效。}
+\Pitfall{在实轴上，$\ind_{(j,j+1)}$ 与 $j\ind_{(0,1/j)}$ 均逐点趋零，积分却恒为一。前者向远处移动，后者集中到小集合。取负号便说明无公共可积下界时原不等式也可失效。}
 \end{RefUnit}

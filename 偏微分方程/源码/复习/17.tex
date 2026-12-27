@@ -1,0 +1,62 @@
+\begin{RefUnit}{17.1}
+\Topic{17.1}{质点轨迹与连续性方程}
+\Fact{物质导数}{设 $u$ 为光滑速度，$\rho>0$ 为光滑密度。沿 $X'=u(t,X)$，有 $\frac d{dt}h(t,X(t))=D_t h(t,X(t))$，其中 $D_t=\partial_t+u\cdot\nabla$。固定地点读数的变化率是 $\partial_t h$。}
+\Fact{质量守恒}{$\partial_t\rho+\divg(\rho u)=0$ 等价于 $D_t\rho+\rho\,\divg u=0$。即使 $D_t\rho=0$，固定地点的 $\partial_t\rho=-u\cdot\nabla\rho$ 仍可非零。}
+\Reason{固定光滑小区域 $V$，取单位外法向 $n$。每单位面积流出的体积率为 $u\cdot n$，故
+\[
+ \frac d{dt}\int_V\rho\,dx=-\int_{\partial V}\rho u\cdot n\,dS=-\int_V\divg(\rho u)\,dx .
+\]
+左边对时间求偏导再积分。两边相减，连续被积函数在每个小球上积分为零，故处处为零。展开散度得到物质导数形式。}
+\end{RefUnit}
+\begin{RefUnit}{17.2}
+\Topic{17.2}{动量通量、体力与应力的散度}
+\Fact{面力与体力}{以 $n$ 为外法向时，单位面积受力为 $\sigma n$，$\sigma_{ij}$ 是 $\sigma e_j$ 的第 $i$ 分量。若 $f$ 是单位质量受力，每单位体积受力为 $\rho f$。只计压强时 $\sigma=-pI$。}
+\Fact{动量守恒}{对光滑流体，令 $(u\otimes u)_{ij}=u_i u_j$、$(\divg A)_i=\sum_j\partial_j A_{ij}$，则
+\[
+ \partial_t(\rho u)+\divg(\rho u\otimes u)=\rho f+\divg\sigma,\qquad
+ \rho D_t u=\rho f+\divg\sigma .
+\]}
+\Reason{固定区域上，净流出的第 $i$ 份动量通量密度为 $(\rho u_i u)\cdot n$，面力第 $i$ 分量为 $\sum_j\sigma_{ij}n_j$。对两项逐行用散度定理，流出取负，受力取正，局部化即得第一式。其左端第 $i$ 分量为
+\[
+ \rho D_tu_i+u_i\bigl(\partial_t\rho+\divg(\rho u)\bigr).
+\]
+由质量守恒，括号内为零。跨激波时应保留守恒形式。}
+\end{RefUnit}
+\begin{RefUnit}{17.3}
+\Topic{17.3}{可压缩与不可压缩、欧拉与纳维–斯托克斯方程}
+\Fact{不可压缩}{每个随体小区域的体积变化率为 $\int_{\partial V}u\cdot n\,dS=\int_V\divg u\,dx$，故体积不变等价于 $\divg u=0$。在质量守恒且 $\rho>0$ 时，也等价于 $D_t\rho=0$。}
+\Pitfall{变密度不可压缩流须同时保留 $\divg u=0$ 与 $D_t\rho=0$。如 $u=(1,0)$、$\rho=2+\sin(x-t)$、$p$ 恒定、$f=0$，有 $D_t\rho=0$，而 $\partial_t\rho=-\cos(x-t)$。}
+\Fact{Euler 方程}{只计压强时 $\divg\sigma=-\nabla p$，动量式为 $\rho D_tu=\rho f-\nabla p$。可压缩流还需质量方程与闭合关系，如 $p=P(\rho)$。常密度 $\rho_0$ 的不可压缩流满足 $\divg u=0$、$D_tu=f-\nabla(p/\rho_0)$。无外力时取散度，得到 $-\Delta(p/\rho_0)=\sum_{i,j}\partial_i u_j\partial_j u_i$。}
+\Fact{Navier--Stokes 方程}{常系数牛顿应力 $\sigma=-pI+\mu(\nabla u+(\nabla u)^{\mathsf{T}})+\lambda(\divg u)I$ 使动量式右端多出 $\mu\Delta u+(\lambda+\mu)\nabla\divg u$。不可压缩时只余 $\mu\Delta u$。再取常密度，除以 $\rho_0$ 得运动黏度 $\nu=\mu/\rho_0$。}
+\Reason{$(\nabla u)_{ij}=\partial_j u_i$，按行取散度得 $\Delta u_i$。转置后得到 $\sum_j\partial_j\partial_i u_j=\partial_i\divg u$。刚性转动的梯度反对称，黏性应力消失。剪切流 $(y,0)$ 在法向 $e_2$ 的面上有切向力 $\mu$。}
+\end{RefUnit}
+\begin{RefUnit}{17.4}
+\Topic{17.4}{平面涡量与剪切流}
+\Fact{涡量输运}{无外力、常密度的平面不可压 Euler 方程，压强除以常密度后有 $D_tu=-\nabla p$，$\divg u=0$。令 $\omega=\partial_1u_2-\partial_2u_1$。光滑解满足 $D_t\omega=0$，沿粒子轨道涡量不变。}
+\Reason{对第二个速度分量求 $\partial_1$，减去对第一分量求 $\partial_2$。压强的混合偏导相消。求导穿过 $D_t$ 多出的两组项相减为 $\sum_k(\partial_1u_k\,\partial_k u_2-\partial_2u_k\,\partial_k u_1)=\omega\divg u$，恰为零。再求导得 $D_t\nabla\omega=-(\nabla u)^{\mathsf{T}}\nabla\omega$，此处 $(\nabla u)_{ij}=\partial_j u_i$。}
+\Fact{整体与唯一}{全平面无散初速度 $u_0\in H^s$，$s>2$，有唯一整体 $H^s$ 速度解。初涡量在 $L^1\cap L^\infty$，以衰减的 Biot--Savart 公式恢复速度，Yudovich 类内弱解整体唯一。用流函数 $u=(-\partial_2\psi,\partial_1\psi)$ 时 $\Delta\psi=\omega$。}
+\Pitfall{涡量有界，梯度仍可随时间增大。圆盘无穿透边界上有涡量梯度双指数增长的光滑例。对每个给定的 $1<p<\infty$，有全平面无外力、初涡量属 $L^1\cap L^p$ 的非唯一弱解例（预印本见详版）。}
+\Reason{全平面中求 $\Delta\psi=\omega$，将二维对数核的梯度转过直角得 Biot--Savart 核 $z^\perp/(2\pi|z|^2)$，其中 $z^\perp=(-z_2,z_1)$。近处 $|z|^{-1}$ 局部可积，配合涡量有界，远处用涡量可积。存在唯一性是外引结果。}
+\Fact{剪切流}{Couette 流 $U=(y,0)$ 无散，$U\cdot\nabla U=0$，涡量 $-1$。轨道 $(a+tb,b)$ 给染料 $h=h_0(x-ty,y)$，故 $\partial_y h=(\partial_y h_0-t\partial_xh_0)(x-ty,y)$。这只是固定底流的输运。在 $\mathbb T\times\R$ 上，速度扰动由涡量扰动按 Biot--Savart 公式恢复。涡量扰动总积分零，竖直绝对一阶矩与 Gevrey $1/s$ 范数充分小（$1/2<s\le1$）时，速度与某股邻近剪切流之差在 $L^2$ 中趋零。}
+\end{RefUnit}
+
+\begin{RefUnit}{17.5}
+\Topic{17.5}{涡量拉伸、适定性与延拓}
+\Fact{三维拉伸}{无外力、常密度的三维不可压 Euler 光滑解满足 $\omega=\nabla\times u$，$D_t\omega=(\omega\cdot\nabla)u$。平面流嵌入三维后，右端是 $\omega_3\partial_3u=0$。}
+\Reason{用 $(u\cdot\nabla)u=\nabla(|u|^2/2)-u\times\omega$。取旋度消掉梯度，展开 $\nabla\times(u\times\omega)$，由 $\divg u=\divg\omega=0$ 只留下 $(\omega\cdot\nabla)u-(u\cdot\nabla)\omega$。}
+\Fact{正则性门槛}{在 $\R^3$ 上无散 $H^s$ 初速度，$s>5/2$，局部适定。由 Fourier 反演及 Cauchy--Schwarz，$\|\nabla u\|_\infty$ 可由 $C\|u\|_{H^s}$ 乘 $\bigl(\int_{\R^3}|\xi|^2(1+|\xi|^2)^{-s}d\xi\bigr)^{1/2}$ 控制。无穷远处看 $\int_1^\infty r^{4-2s}dr$。临界范数膨胀还需专门构造初值，不能只凭估计失效断定。Bourgain 与 Li 考察的范数膨胀中，可让初值的临界范数小于 $\varepsilon$，在某个 $0<t<\varepsilon$ 时却大于 $1/\varepsilon$。}
+\Fact{延拓判据}{在全空间取整数 $m\ge3$，若 $H^m$ 解最大正向时间 $T_*<\infty$，则 $\int_0^{T_*}\|\omega(t)\|_\infty\,dt=\infty$。若解存在于 $[0,T)$，在 $T$ 附近有上界 $C(T-t)^{-\alpha}$ 且 $\alpha<1$，则可延拓过 $T$。}
+\Pitfall{指数等于一时，上界不可积还不能推出被积函数不可积。比较破裂例要说明区域、有无外力和初值类。在周期情形，对光滑速度点乘 $u$ 再积分，无散使输运项与压强项均化为整周期散度积分，故动能守恒。动能只控制速度平方积分，无法代替涡量延拓判据。}
+\Needspace{4\baselineskip}
+\Fact{奇性例的范围}{Elgindi 的全空间例用 $C^{1,\alpha}$ 初速度，Chen 与 Hou 的光滑例有边界。另有预印本给出三维无外力周期 Euler 方程的光滑例，速度有界而涡量无界。不同于有外力的黏性问题。}
+\end{RefUnit}
+
+\Needspace{12\baselineskip}
+\begin{RefUnit}{17.6}
+\Topic{17.6}{比涡量、激波与内爆}
+\Fact{声速与比涡量}{对无外力可压缩 Euler 方程，设 $\rho>0$，$p=P(\rho)$，$P'>0$。在静止常态 $\bar\rho$ 处线性化，密度扰动 $r$ 满足 $r_{tt}-P'(\bar\rho)\Delta r=0$。平面光滑解有 $D_t(\omega/\rho)=0$。}
+\Reason{线性化得 $r_t=-\bar\rho\divg u$ 和 $\bar\rho u_t=-P'(\bar\rho)\nabla r$，消去 $u$。原方程的压强项用 $H'(z)=P'(z)/z$ 化为 $-\nabla H(\rho)$。用 \See{17.4} 的相减法保留散度项，得 $D_t\omega=-\omega\divg u$。质量方程给 $D_t\rho=-\rho\divg u$，作商相消。}
+\Fact{初值条件}{远离真空时考虑相对背景的对数密度。二维的一组局部适定条件为速度及对数密度在 $H^s$、$s>7/4$，比涡量另在 $H^2$。三维的一组条件为速度与对数密度有界、一阶导数在 $H^{s-1}$、涡量在 $H^{s'}$，$2<s'<s$。均须保留相应压强律和初始声速正下界。三维的 $H^2$ 不适定例允许熵与涡量。二维反例涉及普通 $H^{7/4-\varepsilon}$ 和带方向区别的临界空间，不能直接读成上面定理的逆命题。}
+\Fact{首次奇性}{激波形成时场本身可以有界而梯度先失控。对照 Burgers 公式 $u_x=u_0'(a)/(1+tu_0'(a))$。内爆例中密度本身无界。沿轨道 $D_t\log\rho=-\divg u$，从有限正密度长到无穷要求该轨道上散度的时间积分趋于负无穷。}
+\Pitfall{一族初值的破裂时间趋零、固定光滑解有限时破裂和破裂后选取弱解是三个问题。标量熵解的结论不能直接用于多维方程组。}
+\end{RefUnit}

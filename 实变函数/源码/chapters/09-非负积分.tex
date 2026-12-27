@@ -1,10 +1,8 @@
 \chapter{蓄阶梯初定非负积\quad 守下界法图镇极限}\label{ch:09}
 
-回到第一回的例子。在 $[0,1]$ 上，函数 $f_n$ 只在前 $n$ 个有理点取 $1$，其余点取 $0$。固定一个有理点，从它被列入的那一步起，函数值就一直是 $1$。所以 $f_n$ 逐点递增到有理数集的示性函数 $f$。每个 $f_n$ 的积分都是零，能给 $f$ 也算出同样的积分吗？
+回头再看开篇那个逼近有理点示性函数的例子：在 $[0,1]$ 上，令 $f_n$ 只在前 $n$ 个有理点取 $1$、其余点取 $0$。对任何一个固定的有理点，从它被编入的那一步起函数值便恒为 $1$，于是 $f_n$ 逐点递增到 $f=\ind_{\Q\cap[0,1]}$。既然每个 $f_n$ 的积分都是 $0$，我们理应也能给极限 $f$ 算出同样的积分。
 
-按区间分割，每一小段上都有 $0$ 和 $1$，上和与下和始终相差 $1$。按函数值来分就容易了。取值为 $1$ 的那部分只有可数个点，测度为零。其余点的函数值都是 $0$。把每个值乘以相应集合的测度再相加，结果就是 $0$。
-
-这个算法直接适用于只取有限多个值的非负函数。对于一般的非负函数，可以从下方用这样的函数逐步逼近。选的逼近方法不同，最后算出的积分会一样吗？
+若是沿定义域切分小区间，每一小段里都夹杂着 $0$ 和 $1$，上下和永远相差 $1$；可改按函数值来分，事情立刻豁然开朗——取 $1$ 的点只有可数个，测度为零，其余点的值又全是 $0$，各层高度乘以相应集合测度再相加，结果自然就是 $0$。推及一般的非负可测函数，我们便以所有非负简单可测下界积分的上确界来定义它的积分：Levi 单调收敛定理将保证，无论选取哪一列非负简单可测函数递增逼近，积分都会趋于同一极限；即便撤去单调性，Fatou 引理也仍能守住下极限的不等式。
 
 \section{分层求和与非负积分的定义}
 
@@ -27,6 +25,7 @@
 其中约定 $0\cdot(+\infty)=0$。这样，即使零值层的底集有无穷测度，它对积分的贡献也为零。
 \end{definition}
 \end{courseconcept}
+第一回还算过另一个数。在 $[0,1]$ 上，有理点取 $3$，无理点取 $2$，当时我们算得 $2$。现在可以把少写的一步补上了。两层都是可测集，按 Lebesgue 测度量，第二层占 $1-0=1$。若把全部质量 $1$ 放在 $1/2$ 这个点上呢？这次第一层占 $1$，第二层占 $0$，积分就成了 $3$。
 
 同一高度的一层若再分成几块，积分会变吗？把 $A_i$ 拆成有限个两两不交的可测集 $B_{ir}$。每块的高度仍是 $a_i$，所以由有限可加性，
 \[
@@ -34,6 +33,7 @@
 \]
 因此，若 $\varphi=\sum_{j=1}^p c_j\ind_{B_j}$，其中 $c_j\ge0$ 为实数，$B_j$ 两两不交且可测，即使有些系数相同，也能直接把 $c_j m(B_j)$ 相加。没有覆盖到的地方函数值是零，补上这一块，再把高度相同的各块合并，便是标准表示。这样，遇到两个分层方式不同的简单函数时，我们就可以先把它们分成相同的几块，再逐块相加或比较。
 
+\begin{courseboard}
 \begin{proposition}[简单函数积分的基本性质]
 设 $\varphi,\psi\in L^+(E)$ 为非负简单函数，$c$ 为非负实数。它们的积分有下列性质。
 \begin{enumerate}
@@ -42,6 +42,7 @@
   \item \textbf{单调性：}若 $\varphi\le\psi$，则 $\displaystyle\int_E\varphi\,dm\le\int_E\psi\,dm$。
 \end{enumerate}
 \end{proposition}
+\end{courseboard}
 
 \begin{proof}
 \textbf{思路：}积分是把各块上的高度乘以测度再相加。要把两个函数逐块相加，先得让它们用同一批底面。
@@ -59,7 +60,7 @@
 若 $\varphi\le\psi$，则在每个非空块 $A_i\cap B_j$ 上都有 $a_i\le b_j$，在公共分划上逐项比较即得单调性。
 \end{proof}
 
-若 $f\in L^+(E)$ 取无穷多个值，刚才的有限和就不够用了。第\ref{ch:07}回 §7.3 已经给出了从下方用简单函数逼近 $f$ 的方法。如果我们希望保留积分的单调性，每个满足 $0\le\varphi\le f$ 的简单可测函数都应有 $\int_E\varphi\,dm\le\int_E f\,dm$。满足所有这些要求的最小数，正是这些简单函数积分的上确界。我们用它来定义 $f$ 的积分。这样暂时不用指定哪一列简单函数来逼近 $f$，也就不会遇到两列近似函数算出不同结果的问题。至于任选一列从下递增到 $f$ 的非负简单函数能否算出这个上确界，要由 §9.2 的单调收敛定理保证。
+若 $f\in L^+(E)$ 取无穷多个值，刚才的有限和就不够用了。§7.3 已经给出了从下方用简单函数逼近 $f$ 的方法。如果我们希望保留积分的单调性，每个满足 $0\le\varphi\le f$ 的简单可测函数都应有 $\int_E\varphi\,dm\le\int_E f\,dm$。满足所有这些要求的最小数，正是这些简单函数积分的上确界。我们用它来定义 $f$ 的积分。这样暂时不用指定哪一列简单函数来逼近 $f$，也就不会遇到两列近似函数算出不同结果的问题。至于任选一列从下递增到 $f$ 的非负简单函数能否算出这个上确界，要由 §9.2 的单调收敛定理保证。
 
 \begin{courseconcept}
 \begin{definition}[一般非负可测函数的积分]
@@ -85,7 +86,7 @@
 \begin{itemize}
   \item \textbf{与简单函数定义相容：}若 $f$ 本身是简单函数，它自己就是候选集里最大的简单下界，由简单函数的单调性知上确界恰等于原积分。
   \item \textbf{单调性与非负齐次性：}若 $f\le g$，则 $f$ 的一切简单下界皆为 $g$ 的简单下界，故 $\int_E f\,dm\le\int_E g\,dm$。对 $c>0$，$\eta\le cf\iff \eta/c\le f$ 给出候选集的一一对应，故 $\int_E cf\,dm=c\int_E f\,dm$；$c=0$ 时两边皆为 $0$。
-  \item \textbf{可加性的一边。}若 $0\le\varphi\le f$、$0\le\psi\le g$ 为简单可测下界，则 $\varphi+\psi\le f+g$，所以 $\int_E\varphi+\int_E\psi\le\int_E(f+g)$。固定 $\psi$，让 $\varphi$ 取遍 $f$ 的简单下界，得 $\int_E f+\int_E\psi\le\int_E(f+g)$。再对 $\psi$ 取上确界，就有 $\int_E f+\int_E g\le\int_E(f+g)$。
+  \item \textbf{可加性的一边：}若 $0\le\varphi\le f$、$0\le\psi\le g$ 为简单可测下界，则 $\varphi+\psi\le f+g$，所以 $\int_E\varphi+\int_E\psi\le\int_E(f+g)$。固定 $\psi$，让 $\varphi$ 取遍 $f$ 的简单下界，得 $\int_E f+\int_E\psi\le\int_E(f+g)$。再对 $\psi$ 取上确界，就有 $\int_E f+\int_E g\le\int_E(f+g)$。
 \end{itemize}
 
 \textbf{为什么不能把和的简单下界逐项拆开？}\enspace 在 $[0,1]$ 上取 $f(x)=x$、$g(x)=1-x$。简单函数 $\eta=1$ 满足 $\eta\le f+g$。若 $\eta=\varphi+\psi$ 且 $\varphi\le f$、$\psi\le g$，那么 $(f-\varphi)+(g-\psi)=0$。两项都非负，只能逐点为零，因而 $\varphi=f$、$\psi=g$，它们都不是简单函数。
@@ -96,7 +97,7 @@
 \[
   \int_E(\varphi_j+\psi_j)\,dm=\int_E\varphi_j\,dm+\int_E\psi_j\,dm.
 \]
-要让等式两边的三个积分都趋于相应的目标值，只需解决一个问题。非负函数逐点递增时，先取极限再积分，与先积分再取极限，结果相同吗？下面的单调收敛定理也常简记为 MCT。
+要在这三个积分中取极限，需要知道非负可测函数列递增时，积分与极限可以交换。这就是单调收敛定理，常简记为 MCT。
 
 \Needspace{10\baselineskip}
 \begin{courseboard}
@@ -112,7 +113,7 @@
 \begin{proof}
 \textbf{思路：}要证明 $\int f_j$ 逼近 $\int f$，只需说明它们的极限不小于任一简单下界的积分。难点在于，不同点达到指定高度的时间各不相同。先把每层的高度略微降低，再看每层中已经达到这个高度的点占了多大一块。
 
-由第\ref{ch:07}回 §7.2 定理~\ref{thm:countable-sup-lim} 知 $f\in L^+(E)$。由积分单调性，$\int_E f_1\,dm\le\int_E f_2\,dm\le\cdots\le\int_E f\,dm$，故极限
+由§7.2 定理~\ref{thm:countable-sup-lim} 知 $f\in L^+(E)$。由积分单调性，$\int_E f_1\,dm\le\int_E f_2\,dm\le\cdots\le\int_E f\,dm$，故极限
 \[
   I:=\lim_{j\to\infty}\int_E f_j\,dm\in[0,+\infty]
 \]
@@ -124,6 +125,8 @@
 \[
   E_j:=\sets{x\in E: f_j(x)\ge\alpha\varphi(x)}.
 \]
+再试一次，这回让各点快慢不同。在 $(0,1)$ 上取 $f_j(x)=\min(jx,1)$，仍取 $\varphi=1$、$\alpha=0.99$。哪一项能让所有点都过关？没有这样的一项。第 $j$ 次还差 $(0,0.99/j)$ 这一小段。证明只用得上后一个事实的推广，即每一点迟早都能过关。
+
 由 $f_j\le f_{j+1}$ 知 $E_j\subseteq E_{j+1}$。为确定并集，分两种情况。
 \begin{itemize}
   \item 若 $\varphi(x)=0$，由 $f_j(x)\ge 0$ 知对一切 $j\ge 1$ 都有 $x\in E_j$；
@@ -150,7 +153,7 @@
 
 \section{非负可加性、非负级数与零积分判据}
 
-现在回到定义积分时留下的问题。两个非负函数相加，积分能否分开来算？若有无穷多项，还能把每一项的积分加起来吗？
+用单调收敛定理先处理两个非负函数的和，再处理非负级数的部分和。这里不要求各项的非零集不交。例如 $\int_{\R}(\ind_{(0,1)}+\ind_{(0,1)})=2$，而 $m((0,1)\cup(0,1))=1$，因为函数在重叠处的高度相加。
 
 \begin{courseboard}
 \begin{corollary}[非负函数的可加性与级数逐项积分]\label{cor:nonneg-series}
@@ -168,13 +171,13 @@
 \begin{proof}
 \textbf{思路：}两次取极限时，递增的理由不同。两个函数相加时，递增性来自各自的简单逼近。取无穷和时，递增性来自每次新加的那一项都非负。
 
-对第 1 条，由第\ref{ch:07}回 §7.3 定理~\ref{thm:simple-approx} 取非负简单可测函数列 $\varphi_i\uparrow h_1$ 与 $\psi_i\uparrow h_2$，则 $\varphi_i+\psi_i\uparrow h_1+h_2$。连续利用本回 §9.2 定理~\ref{thm:mct} 与简单函数的可加性：
+对第 1 条，由§7.3 定理~\ref{thm:simple-approx} 取非负简单可测函数列 $\varphi_i\uparrow h_1$ 与 $\psi_i\uparrow h_2$，则 $\varphi_i+\psi_i\uparrow h_1+h_2$。连续利用§9.2 定理~\ref{thm:mct} 与简单函数的可加性：
 \begin{align*}
   \int_E(h_1+h_2)\,dm&=\lim_{i\to\infty}\int_E(\varphi_i+\psi_i)\,dm\\
   &=\lim_{i\to\infty}\!\left(\int_E\varphi_i\,dm+\int_E\psi_i\,dm\right)\\
   &=\int_E h_1\,dm+\int_E h_2\,dm.
 \end{align*}
-归纳即得有限和可加性。对第 2 条，记部分和 $s_N:=\sum_{j=1}^{N}h_j$，则 $0\le s_N\uparrow\sum_{j=1}^{\infty}h_j$；再用本回 §9.2 定理~\ref{thm:mct} 得
+归纳即得有限和可加性。对第 2 条，记部分和 $s_N:=\sum_{j=1}^{N}h_j$，则 $0\le s_N\uparrow\sum_{j=1}^{\infty}h_j$；再用§9.2 定理~\ref{thm:mct} 得
 \[
   \int_E\!\left(\sum_{j=1}^{\infty}h_j\right)dm=\lim_{N\to\infty}\int_E s_N\,dm
   =\lim_{N\to\infty}\sum_{j=1}^{N}\int_E h_j\,dm=\sum_{j=1}^{\infty}\int_E h_j\,dm.
@@ -196,12 +199,14 @@
 先令 $L\to\infty$，再令 $N\to\infty$，两次单调收敛给出 $\int_{\mkern1.5mu\N} h\,d\#=\sum_{n=0}^{\infty}h(n)$。于是取 $h_j(n)=a_{nj}\ge0$，推论的第 2 条就给出 $\sum_n\sum_j a_{nj}=\sum_j\sum_n a_{nj}$。
 
 接下来问一个相反的问题。若 $\int_E f\,dm=0$，是否每一点都要有 $f(x)=0$？开头的有理数集已经说明，零测集上的正值不妨碍积分为零。若正值点集有正测度，困难在于这些正值可能任意接近零，找不到一个统一的正下界。只要能在一部分正测度集上找到这样的下界，就足以证明积分严格为正。
+\begin{courseboard}
 \begin{proposition}[零积分判据]\label{prop:zero-integral}
 设 $f\in L^+(E)$，则
 \[
   \int_E f\,dm=0 \quad\Longleftrightarrow\quad f=0\ \aeq\ \text{于 }E.
 \]
 \end{proposition}
+\end{courseboard}
 
 \begin{proof}
 \textbf{思路：}积分从简单函数下界算起。若 $f$ 只在零测集上为正，所有这些下界的积分都为零。反过来，若正值点集有正测度，就要在其中找出一层，使 $f$ 在整层上都有同一个正下界。
@@ -220,24 +225,27 @@
 
 若可测函数 $f$ 仅满足 $f\ge0\ \aeq$，先把它在可测零测集 $\{f<0\}$ 上改为 $0$，再取所得非负函数的积分。下述推论说明，只要改值后仍可测，零测集上的取值就不影响积分。在不完备的测度空间里，任意改值未必保持可测性。
 
+\begin{courseboard}
 \begin{corollary}[零测改值不变积分与几乎处处版单调收敛]\label{cor:ae-mct}
+下述两条推论说明非负积分对零测集上的改动不敏感：
 \begin{enumerate}
   \item 设 $f,g\in L^+(E)$。若二者几乎处处相等，则它们的积分也相等，即 $\int_E f\,dm=\int_E g\,dm$。特别地，可测零测集上的非负积分恒为零。若 $\int_E f\,dm<\infty$，则 $f$ 几乎处处有限。
   \item \textbf{几乎处处版单调收敛定理：}若 $\{f_j\}$ 与 $f$ 均是 $E$ 上的可测函数，满足 $f_j\ge 0\ \aeq$、$f_j\le f_{j+1}\ \aeq$ 且 $f_j\to f\ \aeq$，则 $\lim_{j\to\infty}\int_E f_j\,dm=\int_E f\,dm$。
 \end{enumerate}
 \end{corollary}
+\end{courseboard}
 
 \begin{proof}
-\textbf{思路：}先用零积分判据说明，删去一个可测零测集不影响积分。再把各项的例外集合在一起，一次改值，就能用本回 §9.2 处处单调的情形。
+\textbf{思路：}先用零积分判据说明，删去一个可测零测集不影响积分。再把各项的例外集合在一起，一次改值，就能用§9.2 处处单调的情形。
 
-对第 1 条，令 $Z=\{f\neq g\}$，则 $m(Z)=0$。由可加性和本回 §9.3 命题~\ref{prop:zero-integral}，$\int_E f=\int_{E\setminus Z}f+\int_Z f=\int_{E\setminus Z}f$。对 $g$ 作相同分解，再用两者在 $E\setminus Z$ 上相等即得结论。
+对第 1 条，令 $Z=\{f\neq g\}$，则 $m(Z)=0$。由可加性和§9.3 命题~\ref{prop:zero-integral}，$\int_E f=\int_{E\setminus Z}f+\int_Z f=\int_{E\setminus Z}f$。对 $g$ 作相同分解，再用两者在 $E\setminus Z$ 上相等即得结论。
 
 若 $f$ 的积分有限，由 $n\ind_{\{f=+\infty\}}\le f$ 得到 $m(\{f=+\infty\})\le n^{-1}\int_E f\,dm$。令 $n\to\infty$，即知无穷值点集为零测集。
 
-对第 2 条，将各项非负、相邻项单调及极限关系的所有例外集取并，得到一个可测零测集 $Z$。把每个 $f_j$ 和 $f$ 在 $Z$ 上都改为 $0$，所得函数处处满足本回 §9.2 定理~\ref{thm:mct} 的条件。由第 1 条，各积分保持不变，故原式成立。
+对第 2 条，将各项非负、相邻项单调及极限关系的所有例外集取并，得到一个可测零测集 $Z$。把每个 $f_j$ 和 $f$ 在 $Z$ 上都改为 $0$，所得函数处处满足§9.2 定理~\ref{thm:mct} 的条件。由第 1 条，各积分保持不变，故原式成立。
 \end{proof}
 
-\textbf{递减列能否交换极限与积分。}\enspace 设 $f_j\in L^+(E)$ 且 $f_j\downarrow f$。若某项 $f_N$ 可积，先略去前 $N-1$ 项，并在 $\{f_N=+\infty\}$ 上把余下各项与极限统一改为零。此时 $0\le f_N-f_j\uparrow f_N-f$。用单调收敛定理，再由非负积分的可加性及 $\int_E f_N<\infty$ 得
+\textbf{递减列能否交换极限与积分：}设 $f_j\in L^+(E)$ 且 $f_j\downarrow f$。若某项 $f_N$ 可积，先略去前 $N-1$ 项，并在 $\{f_N=+\infty\}$ 上把余下各项与极限统一改为零。此时 $0\le f_N-f_j\uparrow f_N-f$。用单调收敛定理，再由非负积分的可加性及 $\int_E f_N<\infty$ 得
 \[
  \int_E f_N-\int_E f_j=\int_E(f_N-f_j)
  \ \longrightarrow\ \int_E(f_N-f)=\int_E f_N-\int_E f.
@@ -294,13 +302,15 @@
 \end{tikzpicture}
 \end{center}
 
-先预告一个几何解释。在图中固定 $x$，竖直截面的长度为 $f(x)$。固定 $t$，水平截面为 $\{f>t\}$。第\ref{ch:13}回 §13.2、§13.6 的 Tonelli 定理将说明，对 $\ind_{G_f}$ 分别沿这两个方向积分，可得
+先预告一个几何解释。在图中固定 $x$，竖直截面的长度为 $f(x)$。固定 $t$，水平截面为 $\{f>t\}$。§13.2、§13.6 的 Tonelli 定理将说明，对 $\ind_{G_f}$ 分别沿这两个方向积分，可得
 \[
   \int_E f(x)\,dm_n(x)
   =m_{n+1}(G_f)
   =\int_0^{\infty}m_n\bigl(\{x\in E: f(x)>t\}\bigr)\,dt.
 \]
-左右两端的等式就是第\ref{ch:01}回 §1.2 预告的“千层饼公式”（layer cake representation）。只证左右两端相等，现在就能做到。若 $\varphi=\sum_i a_i\ind_{A_i}$ 是按等值集表示的非负简单函数，则 $m_n(\{\varphi>t\})=\sum_{a_i>t}m_n(A_i)$。对 $t\ge0$ 积分时，第 $i$ 项出现的区间长为 $a_i$，所以总和正是 $\int_E\varphi$。一般情形取 $0\le\varphi_j\uparrow f$，则每个 $t$ 都有 $\{\varphi_j>t\}\uparrow\{f>t\}$。由测度的从下连续性，两边分别用单调收敛定理就得到所求等式。中间的体积解释留到第十三回。
+用 $[0,1]$ 上的 $f(x)=x$ 检查右边。高度恰好等于 $t$ 的点至多一个，量出来总是零。可在高度 $0\le t<1$ 处，横着画一笔穿过三角形，穿到的是整段 $(t,1]$，长 $1-t$。所以式中该量的是超过这个高度的点集。若错写成等值集，连三角形的面积都会算成零。
+
+左右两端的等式就是§1.2 预告的“千层饼公式”（layer cake representation）。只证左右两端相等，现在就能做到。若 $\varphi=\sum_i a_i\ind_{A_i}$ 是按等值集表示的非负简单函数，则 $m_n(\{\varphi>t\})=\sum_{a_i>t}m_n(A_i)$。对 $t\ge0$ 积分时，第 $i$ 项出现的区间长为 $a_i$，所以总和正是 $\int_E\varphi$。一般情形取 $0\le\varphi_j\uparrow f$，则每个 $t$ 都有 $\{\varphi_j>t\}\uparrow\{f>t\}$。由测度的从下连续性，两边分别用单调收敛定理就得到所求等式。中间的体积解释留到第十三回。
 
 设 $0\le f_j\uparrow f$ 处处成立。此时 $G_{f_j}\subseteq G_{f_{j+1}}$。若 $(x,t)\in G_f$，则 $t<f(x)$，因而总有某个 $j$ 使 $t<f_j(x)$，即 $(x,t)\in G_{f_j}$。这里的严格不等号与证明中选取 $\alpha<1$ 的作用相同。由 $G_{f_j}\uparrow G_f$，测度的下连续性恰好给出
 \[
@@ -315,7 +325,7 @@
 
 \section{非负函数列的下极限与 Fatou 引理}
 
-若非负可测函数列逐点收敛，去掉单调性后，积分还能和极限交换吗？回看第\ref{ch:08}回 §8.3 的移动区间列 $f_j=\ind_{(j,j+1)}$。对每个 $x\in\R$，当 $j>x$ 时 $f_j(x)=0$，但每一项的积分恒为 $1$。因此
+若非负可测函数列逐点收敛，去掉单调性后，积分还能和极限交换吗？回看§8.3 的移动区间列 $f_j=\ind_{(j,j+1)}$。对每个 $x\in\R$，当 $j>x$ 时 $f_j(x)=0$，但每一项的积分恒为 $1$。因此
 \[
   \int_{\R}\lim_{j\to\infty}f_j\,dm = 0 \;<\; 1 = \lim_{j\to\infty}\int_{\R}f_j\,dm.
 \]
@@ -324,21 +334,25 @@
 
 这两个例子中，极限函数的积分都较小。Fatou（法图）引理说明，只要函数非负，就不会出现相反方向的严格不等式。用下极限表述，还能去掉逐点收敛的假设。
 
+方向容易记反时，可以自己造一个例子。画一块面积为 $1$ 的矩形，让它越走越远。站在任意一点看，最后都只剩高度零。先取点态极限的那一边损失了面积，所以小于号的尖端朝它。若把矩形翻到横轴下方，丢掉的便是负面积，这也解释了为什么下面要写“非负”。
+
+\begin{courseboard}
 \begin{theorem}[Fatou 引理]\label{thm:fatou}
 设 $\{f_j\}_{j=1}^{\infty}\subseteq L^+(E)$ 是任意非负可测函数列（无需单调，也无需逐点收敛），则
 \[
   \int_E\left(\liminf_{j\to\infty}f_j\right)dm \;\le\; \liminf_{j\to\infty}\int_E f_j\,dm.
 \]
 \end{theorem}
+\end{courseboard}
 
 \begin{proof}
-\textbf{思路：}想用本回 §9.2 的单调收敛定理，就要从原列中造出一列递增的下界。第 $k$ 个下界只需满足 $h_k\le f_j$ 对所有 $j\ge k$ 成立。随着 $k$ 增大，限制就越来越少。
+\textbf{思路：}想用§9.2 的单调收敛定理，就要从原列中造出一列递增的下界。第 $k$ 个下界只需满足 $h_k\le f_j$ 对所有 $j\ge k$ 成立。随着 $k$ 增大，限制就越来越少。
 
 每次都取满足这些要求的最大下界，便得到
 \[
   h_k(x):=\inf_{j\ge k}f_j(x).
 \]
-由第\ref{ch:07}回 §7.2 的可数下确界定理，$h_k$ 可测。从第 $k$ 项改为从第 $k+1$ 项起比较，去掉了一项，下确界只可能增大或不变。所以 $0\le h_k\uparrow\liminf_j f_j$。
+由§7.2 的可数下确界定理，$h_k$ 可测。从第 $k$ 项改为从第 $k+1$ 项起比较，去掉了一项，下确界只可能增大或不变。所以 $0\le h_k\uparrow\liminf_j f_j$。
 
 先固定 $k$。对每个 $j\ge k$，都有 $h_k\le f_j$，因而 $\int_E h_k\,dm\le\int_E f_j\,dm$。左边与 $j$ 无关，可以对右边取下确界。最后再对左边用单调收敛定理，得到
 \[
@@ -356,7 +370,7 @@
 \[
   G_{\liminf_j f_j}\subseteq\bigcup_{k=1}^{\infty}\bigcap_{j=k}^{\infty}G_{f_j}=\liminf_{j\to\infty}G_{f_j}.
 \]
-反向包含可能在边界上失效。若 $0\le t=\lim_j f_j(x)$ 且各项始终大于 $t$，则 $(x,t)$ 属于右端而不属于左端。由第\ref{ch:05}回 §5.1 的集合版 Fatou 引理（命题~\ref{prop:set-fatou}）得
+反向包含可能在边界上失效。若 $0\le t=\lim_j f_j(x)$ 且各项始终大于 $t$，则 $(x,t)$ 属于右端而不属于左端。由§5.1 的集合版 Fatou 引理（命题~\ref{prop:set-fatou}）得
 \[
   m_{n+1}\bigl(G_{\liminf_j f_j}\bigr)
   \le m_{n+1}\bigl(\liminf_{j\to\infty}G_{f_j}\bigr)
@@ -373,6 +387,7 @@
 若只知道逐点收敛，尖峰列说明等号可能失效。Fatou 引理仍给出一个方向的不等式。下一回要看，若能用同一个可积函数控制每一项的绝对值，怎样再从相反方向估计，从而得到等号。
 
 \Needspace{9\baselineskip}\section*{本回拓展与选读}
+\noindent\hyperref[recap:9]{\textcolor{CourseRecall}{\small 暂时跳过选读，直接读本回复习}}\par
 
 \StudyFurther{9-1}{1}{9.3}{用非负级数计算两个积分}
 已知 $\sum_{n=1}^\infty n^{-2}=\pi^2/6$，计算
@@ -381,11 +396,11 @@
   I_2=\int_0^\infty\frac{x}{e^x-1}\,dx.
 \]
 
-几何级数 $\sum_{n\ge0}x^n$ 在 $(0,1)$ 上不一致收敛。这里可以改看展开后每一项的符号。只要各项都是非负可测函数，本回 §9.3 推论~\ref{cor:nonneg-series} 就允许逐项积分。
+几何级数 $\sum_{n\ge0}x^n$ 在 $(0,1)$ 上不一致收敛。这里可以改看展开后每一项的符号。只要各项都是非负可测函数，§9.3 推论~\ref{cor:nonneg-series} 就允许逐项积分。
 
 计算单项时可以先限于内部的紧区间。其上连续的非负函数由各小区间的最小值和最大值给出的阶梯函数夹住。由于一致连续，这两个阶梯函数的积分之差随分划变细而趋于零，故 Lebesgue 积分等于通常的 Riemann 积分。再令紧区间递增到原开区间，由单调收敛定理即可取端点极限。
 
-\textbf{第一个积分。}在 $0<x<1$ 上，$-\log x>0$，故
+\textbf{第一个积分：}在 $0<x<1$ 上，$-\log x>0$，故
 \[
   \frac{\log x}{x-1}=\frac{-\log x}{1-x}=\sum_{n=0}^\infty\bigl(-x^n\log x\bigr),\qquad -x^n\log x\ge 0.
 \]
@@ -398,7 +413,7 @@
   I_1=\sum_{n=0}^\infty\int_0^1(-x^n\log x)\,dx=\sum_{n=0}^\infty\frac{1}{(n+1)^2}=\frac{\pi^2}{6}.
 \]
 
-\textbf{第二个积分。}这是 Bose--Einstein 积分的一个特例。对 $x>0$，提取 $e^{-x}$ 后，几何级数的公比就在 $(0,1)$ 内，故
+\textbf{第二个积分：}这是 Bose--Einstein 积分的一个特例。对 $x>0$，提取 $e^{-x}$ 后，几何级数的公比就在 $(0,1)$ 内，故
 \[
   \frac{x}{e^x-1}=\frac{x e^{-x}}{1-e^{-x}}=\sum_{n=1}^\infty x e^{-nx}\qquad(x e^{-nx}\ge 0).
 \]
@@ -421,6 +436,7 @@
 零点附近被积函数与 $x^{s-2}$ 等价，故 $s=1$ 时积分发散。复参数 $\operatorname{Re}s>1$ 时，各项绝对值恰好对应实参数 $\operatorname{Re}s$ 的展开式，因而可用下回的变号级数逐项积分定理得到同一公式。
 
 \begin{chapterreview}
+\label{recap:9}
 \ReviewSection{非负积分的构造次序与基本性质}
 
 常值为 $a\ge0$ 的一层，积分就是高度 $a$ 乘以这一层所占集合的测度。只有有限层时，逐层相加即可。若函数取无穷多个值，先用有限层的函数从下方估计，再取所有估计的上确界。在测度空间 $(E,\mathcal{A},m)$ 上，记 $L^+(E)$ 为全体非负可测函数 $f:E\to[0,+\infty]$。
@@ -448,26 +464,26 @@
   \item 把 $\varphi$ 写成 $\sum_i a_i\ind_{A_i}$。在 $E_j$ 上比较得 $\int_E f_j\ge\alpha\int_{E_j}\varphi=\alpha\sum_i a_i m(A_i\cap E_j)$。对每一层都有 $A_i\cap E_j\uparrow A_i$。由测度的从下连续性，令 $j\to\infty$ 得 $I\ge\alpha\int_E\varphi$。再令 $\alpha\uparrow1$，对所有 $\varphi$ 的积分取上确界，得 $I\ge\int_E f$。
 \end{enumerate}
 
-\textbf{递减列（补充）。}若 $f_j\downarrow f\ge0$ 且某项 $f_N$ 可积，除去其无穷值点后对 $f_N-f_j\uparrow f_N-f$ 用 MCT，消去有限的 $\int f_N$ 即得 $\int f_j\downarrow\int f$。若去掉可积性条件，取 $(0,1)$ 上的 $x^{-1}\ind_{(0,1/j)}$，它逐点递减到零，各项积分却都为无穷。
+\textbf{递减列（补充）：}若 $f_j\downarrow f\ge0$ 且某项 $f_N$ 可积，除去其无穷值点后对 $f_N-f_j\uparrow f_N-f$ 用 MCT，消去有限的 $\int f_N$ 即得 $\int f_j\downarrow\int f$。若去掉可积性条件，取 $(0,1)$ 上的 $x^{-1}\ind_{(0,1/j)}$，它逐点递减到零，各项积分却都为无穷。
 
 \Needspace{5\baselineskip}
 \textbf{推论及几何解释}
 \begin{itemize}
   \item \textbf{非负可加性与逐项积分：}取简单逼近 $\varphi_i\uparrow h_1$、$\psi_i\uparrow h_2$ 得二项可加；对部分和 $s_N=\sum_{j=1}^{N}h_j\uparrow\sum_{j=1}^{\infty}h_j$ 再用 MCT 得 $\int_E\sum_{j=1}^{\infty}h_j\,dm=\sum_{j=1}^{\infty}\int_E h_j\,dm$（$h_j\in L^+(E)$）。
   \item \textbf{零积分判据：}对 $f\in L^+(E)$，$\int_E f\,dm=0\iff f=0\ \aeq$。若积分为零，由 $k^{-1}\ind_{\{f>1/k\}}\le f$ 知每个 $\{f>1/k\}$ 都是零测集，取并得 $\{f>0\}$ 零测。反过来，若 $f=0\ \aeq$，则每个非负简单下界的积分都为零。保持可测的零测集改值不影响积分。若积分有限，由 $n\,m(\{f=\infty\})\le\int_E f$ 得 $f$ 几乎处处有限。
-  \item \textbf{下方图像：}设 $f$ 是可测集 $E\subseteq\R^n$ 上的非负可测函数，令 $G_f=\{(x,t)\in E\times[0,\infty):t<f(x)\}$。竖直截面的长度是 $f(x)$，水平截面是 $\{f>t\}$。学完第\ref{ch:13}回  §13.2、§13.6{} 的 Tonelli 定理与分层积分公式后，就能验证$\int_E f\,dm_n=m_{n+1}(G_f)=\int_0^\infty m_n(\{f>t\})\,dt$。当 $0\le f_j\uparrow f$ 处处成立时，$G_{f_j}\uparrow G_f$。本回证明 MCT 只用简单下界和测度的从下连续性，后面才用 MCT 证明 Tonelli 定理。
+  \item \textbf{下方图像：}设 $f$ 是可测集 $E\subseteq\R^n$ 上的非负可测函数，令 $G_f=\{(x,t)\in E\times[0,\infty):t<f(x)\}$。竖直截面的长度是 $f(x)$，水平截面是 $\{f>t\}$。学完§13.2、§13.6{} 的 Tonelli 定理与分层积分公式后，就能验证$\int_E f\,dm_n=m_{n+1}(G_f)=\int_0^\infty m_n(\{f>t\})\,dt$。当 $0\le f_j\uparrow f$ 处处成立时，$G_{f_j}\uparrow G_f$。本回证明 MCT 只用简单下界和测度的从下连续性，后面才用 MCT 证明 Tonelli 定理。
 \end{itemize}
 
 \Needspace{13\baselineskip}
 \ReviewSection{Fatou 引理}
 
-\textbf{Fatou 引理。}若各 $f_j$ 可测且几乎处处非负，不要求单调或收敛，就有
+\textbf{Fatou 引理：}若各 $f_j$ 可测且几乎处处非负，不要求单调或收敛，就有
 \[
   \int_E\liminf_{j\to\infty}f_j\,dm\;\le\;\liminf_{j\to\infty}\int_E f_j\,dm.
 \]
 在所有负值集的并上改值为零。要用 MCT，先给第 $k$ 项以后的所有函数找一个共同下界。丢掉前面的项，要求逐渐放宽，能取到的最大下界 $h_k=\inf_{j\ge k}f_j$ 就逐渐升高。由于 $0\le h_k\uparrow\liminf_j f_j$ 且 $\int h_k\le\inf_{j\ge k}\int f_j$，用 MCT 对 $k$ 取极限即得结论。几何上对应 $G_{\liminf f_j}\subseteq\liminf G_{f_j}$ 与集合版 Fatou 引理。移动区间 $\ind_{(j,j+1)}$ 与窄尖峰 $j\ind_{(0,1/j)}$ 都逐点趋于 $0$ 而积分恒为 $1$，说明不等式可以严格成立。
 
-\textbf{公共可积上界控制哪一侧。}\enspace 下回定义变号积分后，还可得到一个反向估计。若实值可测函数 $f_j$ 都满足 $f_j\le h\ \aeq$，其中 $h$ 可积，对 $h-f_j$ 用 Fatou 引理，消去有限的 $\int h$，得到 $\limsup_j\int f_j\le\int\limsup_j f_j$。这里同时把下极限换成了上极限，单侧可积界下的移项见下回。若只知道各项非负且积分一致有界，上述两例表明积分与极限仍未必能交换。将它们取负号便得到 $\int\liminf_j(-f_j)=0>-1=\liminf_j\int(-f_j)$，说明没有公共可积下界时原不等式也可能失效。
+\textbf{公共可积上界控制哪一侧：}下回定义变号积分后，还可得到一个反向估计。若实值可测函数 $f_j$ 都满足 $f_j\le h\ \aeq$，其中 $h$ 可积，对 $h-f_j$ 用 Fatou 引理，消去有限的 $\int h$，得到 $\limsup_j\int f_j\le\int\limsup_j f_j$。这里同时把下极限换成了上极限，单侧可积界下的移项见下回。若只知道各项非负且积分一致有界，上述两例表明积分与极限仍未必能交换。将它们取负号便得到 $\int\liminf_j(-f_j)=0>-1=\liminf_j\int(-f_j)$，说明没有公共可积下界时原不等式也可能失效。
 \end{chapterreview}
 
 \Needspace{4\baselineskip}

@@ -1,0 +1,628 @@
+\chapter{从有限层取逆极限\quad 由闭子群寻中间域}
+
+前面讨论的 Galois 对应始终局限在有限扩张内，可像代数闭包 $\overline{\Q}/\Q$ 或包含全部 $7^n$ 次单位根的分圆塔 $\Q(\zeta_7)\subset\Q(\zeta_{49})\subset\cdots$ 都是无限次扩张，它们的自同构群还能与中间域一一对应吗？不妨先从这座分圆塔的前两层看起：按 §11.6，$\Q(\zeta_7)$ 与 $\Q(\zeta_{49})$ 的自同构分别由模 $7$ 与模 $49$ 的可逆指数决定。取定相容的生成元 $\zeta_{49}^7=\zeta_7$ 后，如果规定
+\[
+     \zeta_7\longmapsto\zeta_7^4,\qquad
+     \zeta_{49}\longmapsto\zeta_{49}^{25},
+\]
+那么因为 $25\equiv 4\pmod 7$，立即有 $(\zeta_{49}^{25})^7=\zeta_7^{25}=\zeta_7^4$，两层作用彼此吻合；反之，若把第二层换成与 $49$ 互素的 $24$，由于 $24\equiv 3\not\equiv 4\pmod 7$，限制下来便与第一层冲突。
+
+把所有 $7^n$ 次单位根一并添进来后，整个无限扩张上的一个自同构就恰好由一列满足相容条件 $a_{n+1}\equiv a_n\pmod{7^n}$ 的可逆指数 $a_n\bmod 7^n$ 唯一决定。一般地，无限 Galois 扩张的自同构群正是各有限 Galois 层的\textbf{逆极限}，并由此自然带有 Krull 拓扑；本回将证明，去掉所有“非闭”的病态子群后，中间域恰与群的\textbf{闭子群}一一对应，而其中的有限子扩张正好对应开子群。
+
+\section{相容的余数与幂级数}
+
+暂不要求指数可逆。约化映射 $\Z/7^{n+1}\Z\to\Z/7^n\Z$ 把 $a\bmod 7^{n+1}$ 送到 $a\bmod 7^n$。
+
+例如模 $7$ 的余数为 $3$，则模 $49$ 的余数有七种可能，恰为 $3+7k$（$0\le k<7$）。其中 $10,17$ 都可以，而 $11\equiv4\pmod7$ 不行。反向约化则唯一。
+
+\begin{courseconcept}[一列映射的逆极限]
+先以有限集之间的满射为例，给定
+\[
+ A_1\xleftarrow{f_1}A_2\xleftarrow{f_2}A_3\xleftarrow{f_3}\cdots .
+\]
+称序列 $(a_n)_{n\ge1}$ \textbf{相容}，如果 $a_n\in A_n$，且对每个 $n$ 都有 $f_n(a_{n+1})=a_n$。全体相容序列构成这列映射的\textbf{逆极限}（也称投射极限），记为
+\[
+        \varprojlim_n A_n
+        =\{(a_n)\in\prod_{n\ge1} A_n:f_n(a_{n+1})=a_n\ \text{对每个 }n\}.
+\]
+\end{courseconcept}
+
+满射保证可以从任一层指定的值出发，向左取像，向右逐次选原像。定义本身也适用于无限集和非满射。若各层是群或环，映射都是相应的同态，就逐坐标运算。例如两个相容序列相乘，$f_n(a_{n+1}b_{n+1})=a_nb_n$ 保证乘积仍然相容。以下环同态保持单位元。
+
+\coursetopic{从模七的逆元开始}
+
+对素数 $p$，将每一层取成剩余类环，映射取为自然约化。得到的环
+\[
+       \Z_p=\varprojlim_{n\ge1}\Z/p^n\Z
+\]
+称为 \textbf{$p$ 进整数环}。这里的下标 $p$ 包含全部幂次的信息，有限域仍记作 $\F_p$。整数 $a$ 给出相容序列 $(a\bmod p^n)_n$。只有 $0$ 能被每个 $p^n$ 整除，故这给出嵌入 $\Z\hookrightarrow\Z_p$。
+
+由 $2\cdot4=1+7,\ 2\cdot25=1+7^2,\ 2\cdot172=1+7^3$ 可知，$2$ 模 $7,7^2,7^3$ 的逆元依次为 $4,25,172$。一般地，$2$ 模 $7^n$ 的逆元为 $(7^n+1)/2$。逆元约化后仍是逆元，由唯一性知各层相容，故 $2^{-1}=(4,25,172,\ldots)\in\Z_7$。
+
+\par\Needspace{6\baselineskip}\phantomsection\CourseAddSubBookmark{逐层求逆}
+\begin{courseboard}[逐层求逆]
+若 $R=\varprojlim_n R_n$，则 $R^\times=\varprojlim_n R_n^\times$。特别地，
+\[
+ \Z_p^\times=\{x=(x_n)\in\Z_p:x_1\ne0\},\qquad
+ \Z_p=\Z_p^\times\sqcup p\Z_p .
+\]
+\end{courseboard}
+\begin{proof}
+若 $xy=yx=1$，则 $y_n$ 是 $x_n$ 的逆元。反过来，若每个 $x_n$ 可逆，便有 $f_n(x_{n+1}^{-1})=f_n(x_{n+1})^{-1}=x_n^{-1}$，所以各逆元组成了 $x$ 的逆。这里不需要单位群之间的映射满射。
+
+一个模 $p^n$ 的剩余类可逆，恰好是它模 $p$ 不为零。若 $x_1=0$，各 $x_{n+1}$ 都有被 $p$ 整除的代表元。将这个代表元除以 $p$ 再模 $p^n$，得到 $y_n$。换代表元只会使商改变 $p^n$ 的整数倍，且相邻两层的商相容。于是 $x=py$。反过来 $py$ 的第一坐标必为零。
+\end{proof}
+
+\begin{example}[知道所有截断就知道一个形式幂级数]
+把多项式模 $X^n$ 看，只保留次数小于 $n$ 的项。若每次多留一项，旧系数都不变，就能把第 $j$ 个系数从任一 $n>j$ 的截断中读出来。因此
+\[
+             \C[[X]]\cong\varprojlim_{n\ge1}\C[X]/(X^n).
+\]
+这个对应保持乘法，因为乘积的 $X^j$ 系数只用到两个因子从常数项到 $j$ 次项的系数。原点附近的全纯函数给出相容的 Taylor 多项式
+$\sum_{j=0}^{n-1}f^{(j)}(0)X^j/j!$。即使只给一个实变量的光滑复值函数，仍得到一个形式幂级数。取逆极限只要求截断相容，无须判定级数在某个非零点收敛。
+\end{example}
+
+\section{有向集上的逆极限}
+
+考虑所有次数的单位根时，$6\nmid10$ 且 $10\nmid6$，但 $6,10$ 都整除 $\operatorname{lcm}(6,10)=30$。模 $30$ 的余数可以同时约化到模 $6$ 和模 $10$。
+
+两个指定的余数还须模 $\gcd(6,10)=2$ 相同。例如 $13\equiv1\pmod6$ 且 $13\equiv3\pmod{10}$。若把第二个余数改为 $4$，前一个条件要求奇数，后一个要求偶数，无解。
+
+\begin{courseconcept}[有向集与逆系]
+偏序集 $(I,\le)$ 的关系满足自反性、反对称性和传递性，两个下标可以不可比。若 $I$ 非空，且对任意 $i,j$ 都存在 $k$ 使 $i\le k$、$j\le k$，就称它是\textbf{有向集}。这里允许 $k$ 等于 $i$ 或 $j$。
+
+每个 $i$ 配一个集合 $A_i$，对 $i\le j$ 给定 $\varphi_{ji}:A_j\to A_i$，要求
+\[
+     \varphi_{ii}=\id,\qquad
+     \varphi_{ki}=\varphi_{ji}\circ\varphi_{kj}\quad(i\le j\le k).
+\]
+这些对象和映射构成一个\textbf{逆系}。其逆极限及投影为
+\[
+ A=\varprojlim_{i\in I} A_i
+ =\{(a_i)\in\prod_i A_i:\varphi_{ji}(a_j)=a_i\ (i\le j)\},
+ \qquad \pi_i((a_j)_j)=a_i .
+\]
+\end{courseconcept}
+
+\coursetopic{怎样给出到逆极限的映射}
+
+设想要从 $B$ 映入 $A$。若已知每个坐标 $\lambda_i:B\to A_i$，唯一可能的像就是 $\lambda(b)=(\lambda_i(b))_i$。它属于 $A$ 的充要条件是任取 $i\le j$ 都有 $\varphi_{ji}\lambda_j=\lambda_i$。于是每族相容映射都唯一地来自一个 $\lambda:B\to A$，满足 $\pi_i\lambda=\lambda_i$。这就是逆极限的\textbf{泛性质}。群或环的情形，若各坐标都是同态，$\lambda$ 也自动是同态。
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,inner sep=2pt,font=\small]
+\node (k) at (0,1.35) {$A_k$};
+\node (j) at (3,1.35) {$A_j$};
+\node (i) at (3,0) {$A_i$};
+\draw[->] (k)--node[above] {$\varphi_{kj}$}(j);
+\draw[->] (k)--node[below left] {$\varphi_{ki}$}(i);
+\draw[->] (j)--node[right] {$\varphi_{ji}$}(i);
+\node (b) at (6,.675) {$B$};
+\node (a) at (8.45,.675) {$A$};
+\node (aj) at (10.9,1.5) {$A_j$};
+\node (ai) at (10.9,-.15) {$A_i$};
+\draw[->,dashed] (b)--node[above] {$\exists!\,\lambda$}(a);
+\draw[->] (a)--node[above left] {$\pi_j$}(aj);
+\draw[->] (a)--node[below left] {$\pi_i$}(ai);
+\draw[->] (b) to[bend left=31] node[above] {$\lambda_j$}(aj);
+\draw[->] (b) to[bend right=31] node[below] {$\lambda_i$}(ai);
+\draw[->] (aj)--node[right] {$\varphi_{ji}$}(ai);
+\end{tikzpicture}
+\end{center}
+左图保证从 $k$ 层回到 $i$ 层走哪条路都一样。右图中虚线表示由各个坐标唯一确定的映射。
+
+\par\Needspace{6\baselineskip}\phantomsection\CourseAddSubBookmark{只保留共尾的下标}
+\begin{courseboard}[只保留共尾的下标]
+设 $J\subseteq I$，而且每个 $i\in I$ 上方至少有一个 $j\in J$，即 $i\le j$。称 $J$ 在 $I$ 中\textbf{共尾}。只保留 $J$ 中的坐标，便有自然双射
+$\varprojlim_I A_i\longrightarrow\varprojlim_J A_j$。
+\end{courseboard}
+\begin{proof}
+给定 $(b_j)_{j\in J}$，取 $j\in J$ 满足 $i\le j$，置 $a_i=\varphi_{ji}(b_j)$。若另取 $j'$，先在 $I$ 中找 $j,j'$ 的共同上界，再在它上面选 $k\in J$。两次计算都得到 $\varphi_{ki}(b_k)$。若 $i\le i'$，可用同一个高于 $i'$ 的 $j$ 计算两个坐标，故 $\varphi_{i'i}(a_{i'})=a_i$。在 $J$ 上可取 $j=i$，所以恢复出的元素限制回去正是原族。相容性又迫使每个坐标都这样恢复。
+\end{proof}
+
+\coursetopic{把所有模数放在一起}
+
+在正整数上规定 $m\le_I n$ 当且仅当 $m\mid n$。最小公倍数给出共同上界。取自然约化得到整数环的\textbf{副有限完备化}
+\[
+               \widehat{\Z}=\varprojlim_{n\ge1}\Z/n\Z .
+\]
+由 $n\mid n!$ 知 $1!,2!,3!,\ldots$ 组成共尾子集。单个素数 $p$ 的幂却不共尾，因为另一素数 $q$ 不整除任何 $p^k$。把所有素数都考虑在内，中国剩余定理就能恢复每个模数下的余数。
+
+\par\Needspace{6\baselineskip}\phantomsection\CourseAddSubBookmark{所有素数处的余数}
+\begin{courseboard}[所有素数处的余数]
+按素数幂取坐标给出环同构
+\[
+  \widehat{\Z}\longrightarrow\prod_{p\ \text{素数}}\Z_p,\qquad
+  (a_n)_n\longmapsto\bigl((a_{p^r})_{r\ge1}\bigr)_p .
+\]
+\end{courseboard}
+\begin{proof}
+给定 $x_p\in\Z_p$。写 $n=\prod_{i=1}^{s}p_i^{e_i}$，取出各 $x_{p_i}$ 模 $p_i^{e_i}$ 的坐标。由中国剩余定理，有唯一 $a_n\in\Z/n\Z$ 同时给出这些余数。若 $m\mid n$，把 $a_n$ 约化到每个整除 $m$ 的素数幂都得到所需的余数，故模 $m$ 恰为 $a_m$。这样得到相容族。两种构造在每个素数幂和每个 $n$ 上都互逆，且各次投影与中国剩余同构均保持环运算。
+\end{proof}
+
+再看单位群和可逆矩阵群，得到
+\[
+    \widehat{\Z}^{\,\times}\cong\prod_p\Z_p^\times,\qquad
+    \GL_d(\widehat{\Z})\cong\prod_p\GL_d(\Z_p)\quad(d\ge1).
+\]
+确实，给每个素数一张可逆矩阵，把各处的逆矩阵也按相同方式拼起来，两者的乘积在每个坐标都是单位矩阵。
+
+\section{逆极限的拓扑}
+
+写出一个 $p$ 进整数的前 $n$ 位，只确定了一个模 $p^n$ 的余数。希望在这个精度下分不出来的点算作彼此接近。于是，对 $x=(x_i)\in\Z_p$，每个集合
+\[
+          U_n(x)=\{y:y_n=x_n\}
+\]
+都应当是 $x$ 的一个邻域。增大 $n$，邻域便缩小。若用 $x_n$ 的整数代表元 $b_n$ 近似 $x$，那么对固定的 $m$，从第 $m$ 项起所有 $b_n$ 都在 $U_m(x)$ 里。这正是我们希望赋予 $b_n\to x$ 的含义。
+
+不妨把 $7^n$ 写成一列数来体会这种拓扑：按通常的实数绝对值看，它越跑越远；可放到 $\Z_7$ 里，只要先指定想看的精度层数（比如模 $7^3$），从第三项起它就与零再无差别，层数取得再高也不过多等有限步，因而同一列数在 $\Z_7$ 中恰恰趋于零。
+
+\coursetopic{一次能指定多少坐标}
+
+在集合上指定一族开集，要求它包括空集和全集，对任意并与有限交封闭，就给出了一个\textbf{拓扑}。开集的补集称为闭集。每个集合都开的拓扑称为离散拓扑。若每个开集都是某族开集的并，就称该族为一组基。映射连续是指开集的原像开，只检验一组基即可。
+
+给逆系中各 $A_i$ 配上拓扑，并要求转移映射连续。在 $\prod_i A_i$ 上取\textbf{积拓扑}，它的基本开集只限制有限多个坐标，各自落在指定的开集里。令 $A=\varprojlim A_i$ 取子空间拓扑，即用 $A$ 和积空间的开集相交作为开集。因此，$\lambda:X\to A$ 连续当且仅当每个 $\pi_i\circ\lambda$ 连续。一个方向由投影连续即得，反向只需注意基本开集的原像为有限交
+\[
+ \lambda^{-1}\Bigl(\bigcap_{s=1}^r\pi_{i_s}^{-1}(U_s)\Bigr)
+ =\bigcap_{s=1}^r(\pi_{i_s}\circ\lambda)^{-1}(U_s).
+\]
+
+\par\Needspace{6\baselineskip}\phantomsection\CourseAddSubBookmark{离散情形，一次指定一个坐标就够了}
+\begin{courseboard}[离散情形，一次指定一个坐标就够了]
+在有向集上，若各 $A_i$ 离散，则 $A$ 有一组既开又闭的基本开集，具体为
+\[
+             \pi_i^{-1}(\{a\})=\{x\in A:x_i=a\},\qquad a\in A_i.
+\]
+\end{courseboard}
+\begin{proof}
+\textbf{思路：}取有限多个下标的共同上界 $k$，把各个条件都写成对第 $k$ 坐标的限制。
+
+每个投影连续，单点在离散空间中既开又闭，故所列集合也既开又闭。反过来，任给基本开集中的一点，先把受限制的坐标都指定为这一点的相应值。设这些条件为 $x_{i_s}=a_s$，$1\le s\le r$。反复用有向性，取共同上界 $k$，则
+\[
+ \bigcap_{s=1}^r\pi_{i_s}^{-1}(\{a_s\})
+ =\bigcup_{b\in B}\pi_k^{-1}(\{b\}),\qquad
+ B=\bigcap_{s=1}^r\varphi_{k i_s}^{-1}(\{a_s\}).
+\]
+这就从原开集里面找到了含该点的单坐标开集。
+\end{proof}
+
+例如在 $\widehat{\Z}$ 中，同时指定模 $6$ 余 $4$、模 $10$ 余 $2$，恰好是模 $30$ 余 $22$。每个非空的单坐标开集都含有一个普通整数，因而 $\Z$ 在 $\widehat{\Z}$ 中稠密，即每个非空开集都遇到 $\Z$。整数嵌入为单射，因为非零整数不能被所有正整数整除。同理 $\Z$ 在 $\Z_p$ 中稠密。
+
+当转移映射连续时，§14.2 中取共尾子集的双射还是同胚，即正反两个方向都连续。限制坐标显然连续，恢复一个坐标也只是先作一次投影，再作一次转移映射。分解 $\widehat{\Z}\cong\prod_p\Z_p$ 同样是同胚，因为恢复模 $n$ 的坐标只用有限多个素数幂的余数。
+
+\coursetopic{紧性如何把有限多项条件推广到全部条件}
+
+一个空间称为 \textbf{Hausdorff 空间}，如果任意两点只要不同，就各有一个开邻域使两邻域不相交。称空间\textbf{紧}，如果每个开覆盖都能选出有限子覆盖。取补集就得到等价说法，若一族闭集每有限多个都有公共点，则全族有公共点。后面要由各有限层的资料找一个共同代表元，正好用到后一种说法。
+
+\par\Needspace{6\baselineskip}\phantomsection\CourseAddSubBookmark{紧 Hausdorff 空间的逆极限}
+\begin{courseboard}[紧 Hausdorff 空间的逆极限]
+若各 $A_i$ 紧且 Hausdorff，转移映射连续，则 $\varprojlim A_i$ 紧且 Hausdorff。特别地，各层有限且离散时结论成立。
+\end{courseboard}
+\begin{proof}
+\textbf{思路：}把每条相容条件写成闭对角线的原像。
+
+由 Tychonoff 定理，紧空间的任意积在积拓扑下仍紧。这里引用一般情形，参见李文威《代数学方法》卷一引理 4.10.4 的证明。若积空间的两个点不同，只要在某个坐标上把它们分开，就得到积空间中互不相交的开邻域。\par\Needspace{9\baselineskip}对 $i\le j$，映射
+\[
+             \psi_{ij}\colon\prod_k A_k\longrightarrow A_i\times A_i,\qquad x\longmapsto \bigl(x_i,\varphi_{ji}(x_j)\bigr)
+\]
+连续。因 $A_i$ 是 Hausdorff 空间，不同的两点有不交开邻域，故对角线 $\Delta_i$ 闭。于是
+\[
+ \varprojlim A_i=\bigcap_{i\le j}\psi_{ij}^{-1}(\Delta_i)
+\]
+是紧空间的闭子集，因而紧。事实上，给它的任一开覆盖添上它的补集，即可在整个空间中取有限子覆盖。
+\end{proof}
+
+于是 $\Z_p,\widehat{\Z}$ 及各自的单位群都紧且 Hausdorff。对单位群，可以用 §14.1 写成有限单位群的逆极限，所取拓扑恰与它在原环中的子空间拓扑一致。这里没有要求逆系只有可数多层。
+
+后面要把紧性用在群同态的像上。紧空间的连续像仍紧，因为像的任意开覆盖拉回后有有限子覆盖，对应的开集就覆盖了像。若目标空间 Hausdorff，紧子集 $C$ 还一定闭。给定 $x\notin C$，把 $x$ 与每个 $y\in C$ 用不交的开邻域 $U_y,V_y$ 分开。取有限个 $V_y$ 盖住 $C$，对应的 $U_y$ 之交就是避开 $C$ 的 $x$ 的开邻域。
+
+\section{副有限群与开正规子群}
+
+在 $\Z_p$ 的加法群中，指定一个坐标等于零，得到约化映射的核。改指定一个别的余数，就得到这个核的一个陪集。对一般有限群的逆极限 $G$，要先问这个值能否取到。若 $a=\pi_i(g)$，则 $\pi_i(x)=a$ 恰好是说 $g^{-1}x\in\ker\pi_i$，所以原像为 $g\ker\pi_i$。若 $a\notin\im\pi_i$，原像便是空集。例如逆系 $C_2\leftarrow 1\leftarrow 1\leftarrow\cdots$ 只有一个相容族，第一坐标取不到 $C_2$ 的非单位元。
+
+回到 $\Z_7$，模 $7$ 的七个余数都能取到，整数本身就提供了七个代表。若只允许模 $7$ 的余数为零，便留下一个指数为七的子群。继续要求模 $49$ 的余数也为零，这一层的七个可能余数 $0,7,14,21,28,35,42$ 中就只保留了 $0$。每次都只用一层资料就认得出成员。
+
+\begin{courseconcept}[拓扑群与副有限群]
+群 $G$ 带有拓扑，且 $(g,h)\mapsto gh$ 和 $g\mapsto g^{-1}$ 都连续，就称为\textbf{拓扑群}。同构于一族有限离散群的逆极限的拓扑群称为\textbf{副有限群}（profinite group）。这里的同构要求既是群同构又是同胚，逆系以下均取在有向集上。
+\end{courseconcept}
+
+逆极限中的群运算连续，因为每个坐标的群运算连续。对任意拓扑群，左右平移的逆映射仍是平移，所以 $U$ 开时 $gUh$ 也开。若子群 $H$ 含单位元的一个开邻域 $U$，则 $H=\bigcup_{h\in H}hU$ 也开。
+
+\par\Needspace{6\baselineskip}\phantomsection\CourseAddSubBookmark{何时能由指数判断开性}
+\begin{courseboard}[何时能由指数判断开性]
+拓扑群的开子群必闭。若 $G$ 紧，则
+\[
+ H\text{ 开}\quad\Longleftrightarrow\quad H\text{ 闭且 }[G:H]<\infty .
+\]
+\end{courseboard}
+\begin{proof}
+若 $H$ 开，其余左陪集都开，合起来正是它的补集，故 $H$ 闭。若 $G$ 还紧，全部左陪集构成不交的开覆盖，其中有限多个就能盖住 $G$，所以陪集只有有限多个。反之，若 $H$ 闭且指数有限，其余陪集的并是有限个闭集之并，故 $H$ 开。
+\end{proof}
+
+指数有限的子群若不闭，就不一定开。选读给出一个指数为二的稠密真子群。
+\ReadFurther{14-1}{1}{指数只有二的子群也能稠密吗}
+
+\coursetopic{只知道所有连续有限商，能恢复这个群吗}
+
+设 $G=\varprojlim_i G_i$。各 $U_i=\ker\pi_i$ 都是开正规子群，由 §14.3 它们构成单位元处的一组邻域基，意思是每个含 $1$ 的开集都含某个 $U_i$。而且 $\bigcap_i U_i=\{1\}$。以下所说的有限商均指\textbf{连续有限商}。有限群取离散拓扑，商映射连续恰好要求核开，因为每个非空纤维都是核的陪集。反过来，开正规子群的指数由紧性知必有限。记 $\mathcal N$ 为 $G$ 的全体开正规子群，按\textbf{反包含}排序。交 $N_1\cap N_2$ 给出共同上界。$N'\subseteq N$ 时，转移映射为 $G/N'\to G/N$，$gN'\mapsto gN$。
+
+\par\Needspace{6\baselineskip}\phantomsection\CourseAddSubBookmark{从有限商恢复副有限群}
+\begin{courseboard}[从有限商恢复副有限群]
+设 $G$ 为副有限群。将一个元素送到它在各有限商中的像，便得到拓扑群同构
+\[
+         G\longrightarrow\varprojlim_{N\in\mathcal N}G/N,\qquad
+         g\longmapsto(gN)_N .
+\]
+只用一族开正规子群也可以，条件是每个 $N\in\mathcal N$ 都包含这族中的某一项。
+\end{courseboard}
+\begin{proof}
+\textbf{思路：}相容的陪集有有限交性质，紧性保证它们有公共代表元。
+
+每个商都有限，赋予离散拓扑。各商映射连续，因为陪集开，所以自然同态连续。核包含在所有 $U_i$ 的交里，故为平凡群。
+
+给定相容族 $(g_NN)_N$。对任意有限多个下标 $N_1,\ldots,N_r$，取 $D=N_1\cap\cdots\cap N_r$。相容性保证 $g_DD$ 同时包含在这 $r$ 个陪集里。各陪集闭，而 $G$ 紧，所以全部陪集有公共点 $g$。这说明自然同态满射。由 $gN$ 的像恰为指定 $N$ 坐标的开集，逆映射也连续。最后一句由反包含次序下的共尾性得到。
+\end{proof}
+
+也可直接读回原坐标。给定相容族，由第 $U_i$ 项取
+\[
+         g_{U_i}U_i\ \longmapsto\ \pi_i(g_{U_i})\in G_i .
+\]
+这与代表元的选择无关。若 $i\le j$，则 $U_j\subseteq U_i$，$g_{U_j}$ 可以同时代表两个陪集，于是两坐标相容。读出的 $g\in G$ 满足 $gU_i=g_{U_i}U_i$，每个 $N$ 又含某个 $U_i$，故 $gN=g_NN$。这里 $G/U_i$ 自然同构于 $\im\pi_i$，即使投影未满也能这样做。
+
+\coursetopic{有限商能辨认一个子群到什么程度}
+
+设 $H\le G$，不预设它闭。记 $q_N:G\to G/N$，$H_N=q_N(H)=HN/N$。若 $N'\subseteq N$，商映射把 $H_{N'}$ 满射到 $H_N$，因为两边都可用 $H$ 中的元素作为代表。记 $\overline H$ 为 $H$ 的闭包，即每个开邻域都遇到 $H$ 的点的全体。由刚才的同构，
+\[
+ \begin{aligned}
+ g\in\overline H
+ &\iff gN\cap H\ne\varnothing\quad\text{对所有 } N\in\mathcal N\\
+ &\iff q_N(g)\in H_N\quad\text{对所有 } N\in\mathcal N.
+ \end{aligned}
+\]
+所以
+\[
+        \overline H=\bigcap_{N\in\mathcal N}HN
+        \ \cong\ \varprojlim_{N\in\mathcal N}H_N .
+\]
+因此，子群 $H$ 与 $\overline H$ 在每个连续有限商中都有相同的像。例如 $\Z$ 和 $\widehat{\Z}$ 在每个模数下给出的余数完全相同。
+
+\section{无限 Galois 扩张与分圆域}
+
+在 Galois 扩张中，任意有限多个元素都同属某个有限 Galois 子扩张。正规性保证整个扩张的自同构限制到这一层后，仍是这一层的自同构。
+
+譬如同时问 $\sqrt2$ 和 $\sqrt[3]2$ 的去向。把二者直接生成的域拿来限制自同构，会漏掉非实立方根。改用 $(X^2-2)(X^3-2)$ 的分裂域，便把所有可能的像都留在同一层里，限制才真是这层的自同构。
+
+\begin{courseconcept}[允许次数无限的 Galois 扩张]
+称 $K/F$ 为 \textbf{Galois 扩张}，若它是代数的、可分的、正规的。即每个元素在 $F$ 上代数且极小多项式无重根，$F[X]$ 中任一不可约式只要有一根在 $K$ 中便在 $K$ 中分裂。可分性也等价于每个有限中间扩张 $E/F$ 都可分。记 $\Gal(K/F)=\Aut_F(K)$。
+\end{courseconcept}
+
+以 $\mathcal E$ 表示 $K$ 中所有满足 $E/F$ 有限 Galois 的中间域，按包含排序。给定 $x_1,\ldots,x_r\in K$，在 $K$ 内收齐各 $m_{x_i,F}$ 的根，所得共同分裂域就在 $\mathcal E$ 中。故 $K=\bigcup_{E\in\mathcal E}E$。两个这样的域的合成仍在其中，故 $\mathcal E$ 有向。若 $E\subseteq E'$，限制给出满同态 $\Gal(E'/F)\to\Gal(E/F)$，这里可用 §11.3 的有限对应。要从整个 $K$ 限制下来也能满射，需要再走一步。
+
+\par\Needspace{6\baselineskip}\phantomsection\CourseAddSubBookmark{正规扩张内的延拓}
+\begin{courseboard}[正规扩张内的延拓]
+设 $K/F$ 是正规代数扩张，$F\subseteq D\subseteq K$。每个 $F$-嵌入 $\tau:D\to K$ 都能延拓为 $K$ 的 $F$-自同构。
+\end{courseboard}
+\begin{proof}
+\textbf{思路：}目标域 $K$ 未必代数闭，但 $K/F$ 正规。用待添元素在 $F$ 上的极小式，就能保证延拓所需的根仍在 $K$ 中。
+
+把延拓 $\tau$ 的嵌入 $\sigma:B\to K$ 按延拓关系排序，$D\subseteq B\subseteq K$。空链以 $\tau$ 为上界，非空链上各定义域的并是域，映射彼此一致，并起来仍是嵌入。由 §5.3 的 Zorn 引理，存在极大的一对 $(B,\sigma)$。
+
+若 $x\in K\setminus B$，取 $g=m_{x,B}$，将系数经 $\sigma$ 变换得到 $\sigma g\in\sigma(B)[X]$。它仍不可约，又因 $g\mid m_{x,F}$ 且 $\sigma$ 固定 $F$，有 $\sigma g\mid m_{x,F}$。由正规性，右端在 $K$ 上分裂，故左端在 $K$ 中有根 $y$。依 §8.3 将 $x$ 送到 $y$ 就把 $\sigma$ 延到 $B(x)$，矛盾。故 $B=K$。最后，$\sigma$ 将每个 $m_{x,F}$ 在 $K$ 中的有限根集单射到自身，因而在该根集上满射。这些根集覆盖 $K$，故 $\sigma$ 满射。
+\end{proof}
+
+\par\Needspace{6\baselineskip}\phantomsection\CourseAddSubBookmark{有限层决定全部自同构}
+\begin{courseboard}[有限层决定全部自同构]
+若 $K/F$ 是 Galois 扩张，则限制给出群同构
+\[
+       G=\Gal(K/F)\ \xrightarrow{\ \sim\ }\
+       \varprojlim_{E\in\mathcal E}\Gal(E/F),\qquad
+       \sigma\longmapsto(\sigma|_E)_E .
+\]
+\end{courseboard}
+\begin{proof}
+每个 $E$ 在 $F$ 上正规，$\sigma$ 在 $E$ 上置换各极小式的根，故 $\sigma(E)=E$。各限制显然相容。反过来，给定相容族 $(\sigma_E)_E$，对 $x\in K$ 选一层 $E$ 含 $x$，令 $\sigma(x)=\sigma_E(x)$。若 $x$ 还属于 $E'$，相容性给出 $\sigma_E(x)=\sigma_{EE'}(x)=\sigma_{E'}(x)$，所以定义与选择无关。把两个元素放进同一层就能验证加法和乘法都保持。各 $\sigma_E^{-1}$ 同样相容，拼出 $\sigma$ 的逆。因此构造给出所求同构。
+\end{proof}
+
+由上述同构在 $G$ 上引入逆极限拓扑，称为 \textbf{Krull 拓扑}。群 $G$ 因而是副有限群。记 $N_E=\Gal(K/E)$。由延拓引理，每个 $a\in\Gal(E/F)$ 都能选到延拓 $\sigma$，故指定一个限制得到的基本开集是
+\[
+          \{\tau\in G:\tau|_E=a\}=\sigma N_E .
+\]
+特别地，$N_E$ 是开正规子群。若只要求两个自同构在给定的有限多个元素上一致，可以先把这些元素放进同一层。在这一层上指定限制，就能保证在这些元素上取值相同。若 $K/F$ 有限，可以取 $E=K$，这时 $G$ 取离散拓扑。
+
+\begin{exercise}[域取离散拓扑时的作用]
+设 $K/F$ 为 Galois 扩张，$K$ 取离散拓扑。证明作用映射 $G\times K\to K$，$(\sigma,x)\mapsto\sigma(x)$ 连续。
+\end{exercise}
+\textbf{练习解答：}给定 $(\sigma,x)$，取含 $x$ 的 $E\in\mathcal E$。在开邻域 $\sigma N_E\times\{x\}$ 上函数恒为 $\sigma(x)$。也可以直接写出一点 $\alpha$ 的原像。令 $\alpha_i=\sigma_i(\alpha)$ 遍历轨道的不重复元素，$S_\alpha=\Gal(K/F(\alpha))$。因 $\tau(\alpha_i)=\alpha$ 等价于 $\tau\sigma_i\in S_\alpha$，原像是
+\[
+               \bigsqcup_i(S_\alpha\sigma_i^{-1})\times\{\alpha_i\}.
+\]
+该轨道落在极小式的根集里，故有限。$S_\alpha$ 包含某个 $N_E$，所以开。上式也直接给出连续性。
+
+\coursetopic{把分圆域的指数一直接下去}
+
+取 $\zeta_n=\exp(2\pi i/n)$，于是 $m\mid n$ 时有 $\zeta_n^{n/m}=\zeta_m$。记
+\[
+ K_p=\Q(\mu_{p^\infty})=\bigcup_{r\ge1}\Q(\zeta_{p^r}),\qquad
+ K_\infty=\Q(\mu_\infty)=\bigcup_{n\ge1}\Q(\zeta_n).
+\]
+第二个并按整除关系取。两个域都由有限 Galois 扩张有向地并成，故其中每个元素的极小式都可分且在某一层分裂。这两族分圆域在各自的有限 Galois 子扩张中共尾，因为有限子扩张的一组基只用到有限多个单位根。不同模数有时给出同一个域，例如 $\Q(\zeta_3)=\Q(\zeta_6)$。若一个子域同时落在模数为 $m,n$ 的两层中，取最小公倍数那一层来比较，就知道由相容的自同构族在该子域上给出的限制与选层无关。
+
+由 §11.6，$\Gal(\Q(\zeta_n)/\Q)$ 用可逆指数 $a_n\bmod n$ 描述。将 $\zeta_n\mapsto\zeta_n^{a_n}$ 限制到 $\Q(\zeta_m)$，就是把 $a_n$ 模 $m$ 约化。因而有拓扑群同构
+\[
+ \begin{aligned}
+ \Gal(K_p/\Q)&\cong\varprojlim_r(\Z/p^r\Z)^\times=\Z_p^\times,\\
+ \Gal(K_\infty/\Q)&\cong\varprojlim_n(\Z/n\Z)^\times
+        =\widehat{\Z}^{\,\times}\cong\prod_p\Z_p^\times .
+ \end{aligned}
+\]
+开头的 $4,25,172,\ldots$ 就给出了 $K_7$ 的一个自同构。它的逆自同构把每个 $7$ 幂次单位根送到平方。因而它本身把每个 $7$ 幂次单位根送到唯一一个仍为 $7$ 幂次单位根的平方根。
+
+\section{闭子群与中间域}
+
+§14.4 说明连续有限商中的像决定子群的闭包。每个域元素都在某个有限层中，故各层作用相同的子群有相同的不动域。
+
+在 $\Z_7$ 的加法群里，$\Z$ 是稠密真子群。例如 $\frac12\in\Z_7\setminus\Z$，但对每个 $n\ge1$ 都有 $\frac12\equiv(7^n+1)/2\pmod{7^n}$，右端是普通整数。有限层无法区分 $\Z$ 和 $\Z_7$。
+
+\par\Needspace{6\baselineskip}\phantomsection\CourseAddSubBookmark{无限 Galois 对应}
+\begin{courseboard}[无限 Galois 对应]
+设 $K/F$ 为 Galois 扩张，$G=\Gal(K/F)$ 取 Krull 拓扑。取不动域与取逐点固定的子群给出反序的互逆双射
+\[
+ \begin{array}{ccc}
+   G\text{ 的闭子群}&&K/F\text{ 的中间域}\\
+   H&\longmapsto&K^H\\
+   \Gal(K/L)&\longleftarrow&L .
+ \end{array}
+\]
+更一般地，每个子群 $H\le G$ 都满足 $\Gal(K/K^H)=\overline H$。
+\end{courseboard}
+
+\coursetopic{先固定一个中间域，算限制映射的像}
+
+给定中间域 $L$，记 $H_L=\Gal(K/L)$。对 $x\in K$，$m_{x,L}$ 整除 $m_{x,F}$，故也在 $K$ 内分裂且没有重根。因此 $K/L$ 仍是 Galois 扩张。又 $H_L$ 是所有 $x\in L$ 的稳定子群之交。每个稳定子群开且闭，所以 $H_L$ 闭。
+
+若只盯着 $E\in\mathcal E$，限制到 $E$ 后显然必须固定 $E\cap L$。要说明这个条件已经足够，先在合成域 $EL$ 上用 §12.2，再把得到的自同构延拓到 $K$。
+
+\par\Needspace{10\baselineskip}
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\small,inner sep=2pt]
+\node (t) at (0,2.8) {$K$};
+\node (m) at (0,1.9) {$EL$};
+\node (e) at (-1.35,.85) {$E$};
+\node (l) at (1.35,.85) {$L$};
+\node (b) at (0,-.2) {$E\cap L$};
+\node (f) at (0,-1.1) {$F$};
+\draw[black!55] (t)--(m)--(e) (l)--(b)--(f);
+\draw[thick,CourseResult] (m)--(l) (e)--(b);
+\node (g) at (6.4,2.8) {$\Gal(K/L)$};
+\node (h) at (6.4,1.1) {$\Gal(EL/L)$};
+\node (u) at (6.4,-.6) {$\Gal(E/(E\cap L))$};
+\draw[->] (g)--node[right] {限制，满射}(h);
+\draw[->,thick,CourseResult] (h)--node[right] {限制，同构}(u);
+\end{tikzpicture}
+\end{center}
+左图两条深色边都是有限 Galois 扩张。右图上半的满射由 §14.5 的延拓引理用于 $K/L$ 得到。因此若 $\pi_E:G\to\Gal(E/F)$ 为限制，就有
+\[
+                    \pi_E(H_L)=\Gal(E/(E\cap L)).
+\]
+
+也可以直接把 $H_L$ 写成逆极限。对任何 $K$ 内的有限 Galois 子扩张 $L'/L$，取 $L'$ 的一组 $L$-基，总有一个 $E\in\mathcal E$ 同时包含这些基向量，故 $L'\subseteq EL$。这就说明这些 $EL$ 组成共尾族。限制到较小的域时两次限制等于一次，故各层同构相容，给出
+\[
+ H_L\cong\varprojlim_E\Gal(EL/L)
+     \cong\varprojlim_E\Gal(E/(E\cap L)).
+\]
+若不同的 $E$ 给出同一个 $EL$，在它们的合成域上比较即可。这个极限给 $H_L$ 的拓扑也正是子空间拓扑，因为在 $H_L$ 中固定 $EL$ 就是再固定 $E$，相应的子群为 $H_L\cap N_E$。
+
+\begin{proof}[无限 Galois 对应的证明]
+\textbf{思路：}在每个有限层 $E$ 上比较 $L\cap E$ 与子群的限制像，再对域取并，对群用闭包公式。
+
+从中间域 $L$ 出发，利用刚才的像等式和有限对应得
+\[
+         K^{H_L}\cap E=E^{\pi_E(H_L)}
+             =E^{\Gal(E/(E\cap L))}=E\cap L .
+\]
+各 $E$ 的并等于 $K$，所以 $K^{H_L}=L$。
+
+从任意子群 $H$ 出发，置 $L=K^H$，记 $A_E=\pi_E(H)$。限制不改变对 $E$ 中元素的作用，所以 $E\cap L=E^{A_E}$。再用有限对应，
+\[
+             \pi_E(H_L)=\Gal(E/E^{A_E})=A_E .
+\]
+因此 $H_L$ 和 $H$ 在每一层有同样的像。$N_E$ 构成单位元的一组邻域基，故 §14.4 的闭包公式给出 $\overline H=\overline{H_L}=H_L$。若 $H$ 闭，这就恢复了 $H$ 本身。固定的元素越多，容许的自同构越少，反过来也一样，故对应反序。
+\end{proof}
+
+\coursetopic{只知道全群的不动域，能否判定扩张是 Galois 的}
+
+对代数扩张 $K/F$，§11.2 的不动域判据仍然成立。若 $K/F$ 是 Galois 扩张，刚才取 $L=F$ 就得到 $K^{\Aut_F(K)}=F$。
+
+反过来，设 $K^{\Aut_F(K)}=F$。任取 $x\in K$，它在 $\Aut_F(K)$ 下的轨道 $O$ 包含在 $m_{x,F}$ 的根集里，因而有限。把轨道中每个元素只取一次，作
+\[
+                     P(T)=\prod_{y\in O}(T-y).
+\]
+每个 $F$-自同构都置换这些因子，故各系数都在不动域 $F$ 中。又 $P(x)=0$，故 $m_{x,F}\mid P$。既然 $P$ 在 $K$ 中分裂且无重根，$m_{x,F}$ 也如此。这就同时得到正规性和可分性。
+
+\begin{example}[一个真子群与整个群有同一个不动域]
+取有限域 $\F_q$ 的代数闭包 $\overline{\F}_q$（存在性见 §8.5）。每个元素都生成有限扩张，因而
+$\overline{\F}_q=\bigcup_{n\ge1}\F_{q^n}$。由 §11.6，各层的群都以 $q$ 次 Frobenius 映射 $\sigma_q:x\mapsto x^q$ 为生成元。若 $m\mid n$，从 $n$ 层到 $m$ 层限制时，$\sigma_q$ 的指数模 $m$ 约化。因此
+\[
+   \Gal(\overline{\F}_q/\F_q)\cong\varprojlim_n\Z/n\Z
+      =\widehat{\Z},\qquad \sigma_q\longleftrightarrow1 .
+\]
+$\langle\sigma_q\rangle$ 对应 $\Z$，在每层都满射，故在全群中稠密。它严格小于全群。例如在 $\prod_p\Z_p$ 中取 $2$ 处分量为 $0$、其余分量为 $1$，不可能来自一个整数，因为一个整数若在 $\Z_2$ 中为零，就只能是零。于是 $\sigma_q$ 称为全群的\textbf{拓扑生成元}。单看它的不动域，方程 $x^q=x$ 的根已恰为 $\F_q$，和整个群的不动域相同。
+\end{example}
+
+\section{指数、次数与正规性}
+
+在无限扩张中，子群与中间域的双射要求子群闭。指数与次数也要区分，因为这两个无限基数未必相等。
+
+先考虑有限子扩张。它的有限多个生成元同属某个有限 Galois 层，逐点固定这一层就固定了所有生成元。
+
+\coursetopic{开子群恰好对应有限子扩张}
+
+沿用 $G=\Gal(K/F)$ 与 $H_L=\Gal(K/L)$。对任一有限 Galois 层 $E\in\mathcal E$，取不动域得
+\[
+ H_L\supseteq N_E\quad\Longleftrightarrow\quad L\subseteq K^{N_E}=E.
+\]
+左边对某个 $E$ 成立，恰好表示 $H_L$ 开，因为各 $N_E$ 构成单位元的邻域基。右边对某个 $E$ 成立，恰好表示 $L/F$ 有限。这里不要求 $L/F$ 正规。
+
+\par\Needspace{6\baselineskip}\phantomsection\CourseAddSubBookmark{相对指数与嵌入数}
+\begin{courseboard}[相对指数与嵌入数]
+令 $F\subseteq L_2\subseteq L_1\subseteq K$，$H_i=\Gal(K/L_i)$。则 $H_1\le H_2$，而且有集合的双射
+\[
+ H_2/H_1\longrightarrow\Hom_{L_2}(L_1,K),\qquad
+               \sigma H_1\longmapsto\sigma|_{L_1}.
+\]
+这里右边指域嵌入，左边指左陪集集合。指数 $[H_2:H_1]$ 与次数 $[L_1:L_2]$ 同时有限或同时无限。有限时两者相等。
+\end{courseboard}
+\begin{proof}
+$\sigma|_{L_1}=\tau|_{L_1}$ 等价于 $\tau^{-1}\sigma\in H_1$，所以映射良定义且单射。由 §14.5 对 $K/L_2$ 使用延拓引理即得满射。
+
+$H_1$ 在紧群 $H_2$ 中闭，故指数有限等价于 $H_1$ 在 $H_2$ 中开。由 §14.6，$H_2$ 的子空间拓扑就是 $K/L_2$ 的 Krull 拓扑。对 $K/L_2$ 用开子群判据，得 $H_1$ 在 $H_2$ 中开当且仅当 $L_1/L_2$ 有限。有限时，取本原元 $\alpha$ 使 $L_1=L_2(\alpha)$。$\alpha$ 在 $L_2$ 上的极小式可分且在 $K$ 中分裂，故嵌入数恰为其次数。
+\end{proof}
+
+\begin{example}[无限时两种大小可以不同]
+在 $\overline{\F}_q/\F_q$ 中，整个域是可数多个有限集的并，且其中有任意高次的有限子扩张，所以向量空间维数恰为可数无穷。相应的指数是全群对平凡子群的指数，即 $|\widehat{\Z}|$。而 $\prod_p\Z_p$ 中每个素数处都可独立选择 $0$ 或 $1$，已经有不可数多种选择。因此把指数和次数看作基数时，不能无条件写等号。
+\end{example}
+
+\coursetopic{有限层究竟要取到多大}
+
+再从有限对应本身核算一次。对 $E\in\mathcal E$，置 $H_{i,E}=\pi_E(H_i)$。从 $H_2/H_1$ 映到 $H_{2,E}/H_{1,E}$ 的自然映射是满射，因为目标中的每个代表元都来自 $H_2$。若两陪集在各层的像永远相同，则代表元之商在每一层都落入 $H_{1,E}$，由 $H_1$ 闭知两陪集相同。反过来，给定各层相容的陪集，在 $H_2$ 中取它们的原像。这些非空闭集每有限多个都有公共点，因为可以在共同的上层选代表元。由 $H_2$ 紧，全部原像有公共点，故有集合的双射
+\[
+                H_2/H_1\simeq\varprojlim_E H_{2,E}/H_{1,E}.
+\]
+若左端有限，每对不同的陪集都在某一层分开。把有限多层合成，此后再向上走就始终是双射。用开正规子群 $N$ 写，这就是说对足够小的 $N$，有 $H_2/H_1\simeq H_2N/H_1N$。确实，只要 $N$ 包含于上述合成层的核，投到该层仍能分辨所有陪集。
+
+在域的一边，若 $L_1=L_2(\alpha)$，只须取 $E$ 含 $\alpha$，就有 $L_1E=L_2E$。由 §12.2 的次数公式和塔律，
+\[
+ \begin{aligned}
+ [L_1:L_2]&=\frac{[L_2E:L_2]}{[L_1E:L_1]}
+ =\frac{[E:E\cap L_2]}{[E:E\cap L_1]}\\
+ &=[E\cap L_1:E\cap L_2]=[H_{2,E}:H_{1,E}].
+ \end{aligned}
+\]
+最后一步用的是有限层 $E/F$ 的对应和 §14.6 的限制像等式。两个分式里的次数都有限，即便两个 $L_i/F$ 都无限，也可以这样约去。
+
+\coursetopic{交、合成与共轭}
+
+若 $L_1,L_2$ 不再要求可比，仍记其对应的闭子群为 $H_1,H_2$。逐点固定两个域就逐点固定它们的合成域。另一方面，同时被两个子群固定的元素也被它们生成的群固定。取不动域再取群会得到闭包，故
+\[
+          L_1L_2\ \longleftrightarrow\ H_1\cap H_2,\qquad
+          L_1\cap L_2\ \longleftrightarrow\
+                  \overline{\langle H_1,H_2\rangle}.
+\]
+第二式中必须取最小的\emph{闭}子群。若已知生成的子群闭，就可去掉闭包号。例如两群之一正规时，生成群等于 $H_1H_2$。这是紧集 $H_1\times H_2$ 在乘法下的连续像，由 §14.3 知它在 Hausdorff 群中闭。
+
+\textbf{两个闭子群生成的群未必闭：}取副有限群 $P=\Z_3\rtimes\{1,-1\}$，第二个因子按符号作用在加法群 $\Z_3$ 上。它是各有限群 $(\Z/3^r\Z)\rtimes\{1,-1\}$ 的逆极限，可把 $(a,\varepsilon)$ 看成变换 $x\mapsto a+\varepsilon x$。考虑
+\[
+                    s(x)=-x,\qquad t(x)=1-x .
+\]
+各自生成的群只有两元，因而闭。可是 $ts$ 是平移 $x\mapsto x+1$。两者生成的群恰由 $x\mapsto m\pm x$（$m\in\Z$）组成，因为整数平移和 $s$ 已给出所有这些变换，且它们复合后仍有此形。$\Z$ 在 $\Z_3$ 中稠密，却不含 $1/2$，所以这个生成群在 $P$ 中稠密而不闭。仅凭两个子群闭，不能省略取闭包的一步。
+
+这个例子也能在域上看到。取超越于 $\C$ 的 $t_0$，逐层选取 $t_{n+1}^3=t_n$，令 $F=\C(t_0+t_0^{-1})$。由 §10.10，$t_0+t_0^{-1}=(t_n^{2\cdot 3^n}+1)/t_n^{3^n}$ 的分子分母互素，所以 $[\C(t_n):F]=2\cdot 3^n$。取 $\zeta_n=e^{2\pi i/3^n}$，变换 $t_n\mapsto\zeta_n t_n$ 与 $t_n\mapsto t_n^{-1}$ 都固定 $F$。前者的各次幂以及它们与后者的复合给出 $2\cdot3^n$ 个不同的自同构，故这一层是 Galois 扩张。取倒数的变换把旋转共轭到其逆，向下限制把旋转指数模 $3^n$ 约化。由 §14.5，各层的并对 $F$ 的 Galois 群正是 $P$。因此上面两个二阶子群的不动域之交就是 $F$，对应的闭子群是整个 $P$。
+
+\par\Needspace{6\baselineskip}\phantomsection\CourseAddSubBookmark{正规子扩张与拓扑商群}
+\begin{courseboard}[正规子扩张与拓扑商群]
+设闭子群 $H$ 对应 $L$。对每个 $g\in G$，$gHg^{-1}$ 对应 $g(L)$。因而 $L/F$ 为 Galois 扩张当且仅当 $H\trianglelefteq G$。此时限制诱导拓扑群同构
+\[
+                        G/H\simeq\Gal(L/F).
+\]
+\end{courseboard}
+\begin{proof}
+\textbf{思路：}用延拓引理把共轭根写成群作用下的像，用紧性证明所得同构的逆连续。
+
+$g\sigma g^{-1}$ 固定 $g(L)$ 中的每个元素等价于 $\sigma$ 固定 $L$ 中的每个元素，故 $H_{g(L)}=gHg^{-1}$。若 $L/F$ 正规，所有 $g$ 都把 $L$ 映到自身。反之若 $H$ 正规，则 $g(L)=L$。给定 $x\in L$ 及其任一 $F$-共轭根 $y$，由 $K/F$ 正规知 $y\in K$。把 $x$ 送到 $y$ 的 $F$-嵌入 $F(x)\to K$ 可以延拓为 $g\in G$，所以 $y=g(x)\in L$。这就证明 $L/F$ 正规，可分性则由 $K/F$ 继承。
+
+限制 $G\to\Gal(L/F)$ 的核为 $H$，由延拓引理知它满射。目标中指定有限 Galois 子扩张上限制的基本开集，拉回后仍是同一限制条件，故该映射连续。记 $q:G\to G/H$ 为商映射，规定 $V\subseteq G/H$ 开当且仅当 $q^{-1}(V)$ 开，这就是商拓扑。由定义，诱导双射 $G/H\to\Gal(L/F)$ 连续。商空间是紧群 $G$ 的连续像，故紧。目标 Hausdorff，紧集在其中闭，所以该双射将闭集送到闭集，逆也连续。
+\end{proof}
+
+特别地，开正规子群恰好对应有限 Galois 子扩张。这也解释了为什么从所有有限 Galois 层取极限，正好得到了 §14.4 中的全部开正规商。
+
+\section{连续的 Galois 表示}
+
+第四回用矩阵研究群。无限 Galois 群的连续复表示都经某个有限商分解，连续 $p$ 进表示却可以有无限像。
+
+对域 $B$ 和 $d\ge1$，群同态 $\rho:G\to\GL_d(B)$ 称为一个 $d$ 维\textbf{表示}。选定一组基后，这等价于 $G$ 在一个 $d$ 维 $B$-向量空间上作线性变换，$g\cdot v=\rho(g)v$。当 $G$ 是 Galois 群时称为 Galois 表示。若两端都有拓扑，就可以要求 $\rho$ 连续。下面先给复矩阵空间通常的欧氏拓扑，给可逆矩阵群子空间拓扑。
+
+例如取 $\chi:\Z_7\to\C^\times$，$\chi(x)=\exp(2\pi i a/7)$，其中 $a$ 是 $x$ 模 $7$ 的整数代表。换成 $a+7k$ 时函数值不变，且 $\chi(x+y)=\chi(x)\chi(y)$。其核 $7\Z_7$ 开，故 $\chi$ 连续。这个表示只用到了模 $7$ 的余数。
+
+\par\Needspace{6\baselineskip}\phantomsection\CourseAddSubBookmark{连续复表示只能看见有限商}
+\begin{courseboard}[连续复表示只能看见有限商]
+若 $G$ 为副有限群，则每个连续表示 $\rho:G\to\GL_d(\C)$ 都有有限像。若 $G=\Gal(K/F)$，则存在一个有限 Galois 子扩张 $E/F$，使 $\rho(\sigma)$ 只取决于 $\sigma|_E$。
+\end{courseboard}
+\begin{proof}
+\textbf{思路：}取单位阵的邻域 $U$，使 $U$ 不含非平凡子群。它的原像含一个开正规子群，故该子群的像只能是平凡群。
+
+\textbf{补证这个邻域的存在：}取由欧氏范数诱导的算子范数，它满足 $\|AB\|\le\|A\|\|B\|$。令
+\[
+               U=\{A\in\GL_d(\C):\|A-I\|<1/2\}.
+\]
+若 $A=I+B\in U$ 且 $B\ne0$，平方后有
+\[
+       \|A^2-I\|=\|2B+B^2\|
+              \ge 2\|B\|-\|B\|^2>\tfrac32\|B\|.
+\]
+只要还在 $U$ 内，每平方一次，与 $I$ 的距离就增至原来的 $3/2$ 倍以上。故 $A,A^2,A^4,\ldots$ 总有一项离开 $U$。包含在 $U$ 中的子群只能是平凡群。
+
+现在 $\rho^{-1}(U)$ 是单位元的开邻域，取包含在其中的开正规子群 $N$。于是 $\rho(N)=\{I\}$，$\rho$ 经有限群 $G/N$ 分解。对 Galois 群，直接取 $N=N_E$ 即可，商群就是 $\Gal(E/F)$。
+\end{proof}
+
+\coursetopic{为何改用 $p$ 进系数}
+
+再看 $\Gal(K_p/\Q)\cong\Z_p^\times$。这个同构本身就把群连续地映入一个无限的乘法群。每固定 $r$，约化到模 $p^r$ 的像都有限，但没有哪一个 $r$ 能区分全部元素。例如 $1$ 和 $1+p^r$ 在这一层相同，到了下一层便不同。
+
+为把它写成域上的表示，先说明 $\Z_p$ 是整环。若 $x\ne0$，取其第一个非零坐标为第 $s+1$ 个。用 §14.1 除以 $p$ 的办法反复作 $s$ 次，就有 $x=p^su$，$u$ 的第一坐标非零，故 $u$ 可逆。两个非零元素的乘积仍为 $p$ 的有限次幂乘单位，而 $p$ 的幂在更高一层非零。故可取分式域 $\Q_p=\Frac(\Z_p)$，称为 \textbf{$p$ 进数域}。
+
+每个非零 $x\in\Q_p$ 都能唯一写成 $p^su$，$s\in\Z$，$u\in\Z_p^\times$。若有两个不同的指数，约去较小的幂会使一个单位落在 $p\Z_p$ 中，矛盾。令 $|x|_p=p^{-s}$，$|0|_p=0$。指数在相乘时相加，而相加时可提出指数较小的那个 $p$ 的幂，故
+\[
+         |xy|_p=|x|_p|y|_p,\qquad
+         |x+y|_p\le\max\{|x|_p,|y|_p\}.
+\]
+距离 $|x-y|_p$ 给出拓扑。在 $\Z_p$ 中，$|x-y|_p\le p^{-r}$ 正好表示模 $p^r$ 的坐标相同，故这与原有的拓扑吻合。
+
+取 $\overline\Q$ 为 $\C$ 中所有代数数构成的域。它在 $\Q$ 上正规可分。限制到 $K_p$，再读出指数，就得到 \textbf{$p$ 进分圆特征}
+\[
+ \chi_p:\Gal(\overline\Q/\Q)\longrightarrow\Z_p^\times
+             \subseteq\GL_1(\Q_p),\qquad
+ \sigma(\zeta_{p^r})=\zeta_{p^r}^{\,\chi_p(\sigma)\bmod p^r}.
+\]
+由 §14.7，限制映射连续且满射，故这是一个有无限像的连续一维表示。它之所以不受刚才的论证限制，是因为每个 $1+p^r\Z_p$（$r\ge1$）本身就是约化到模 $p^r$ 的核，任意接近 $1$ 的地方都能找到非平凡子群。例如，把开头由各层相容指数给出的分圆域自同构延拓为 $\overline\Q$ 的自同构 $\sigma$，就有 $\chi_7(\sigma)=1/2$。把这样的表示推广到更高维，研究它们同自守形式的联系，是 Langlands 纲领中的一个方向。
+
+\Needspace{10\baselineskip}
+\section*{本回拓展与选读}
+\noindent\hyperref[recap:14]{\textcolor{CourseRecall}{\small 暂时跳过选读，直接读本回复习}}\par
+
+\StudyFurther{14-1}{1}{14.4}{指数只有二的子群也能稠密吗}
+
+枚举正素数 $p_1,p_2,\ldots$，取 $K_n=\Q(\sqrt{p_1},\ldots,\sqrt{p_n})$ 及 $K=\bigcup_{n\ge1}K_n$。先证明每个根号都能独立变号，再找一个在每一层都能做到全部变号、却只占全群两个陪集之一的子群。
+
+\textbf{有限层：}$K_n/\Q$ 是有限 Galois 扩张。记录各根号的正负号，用 $0,1\in\F_2$ 分别表示不变与变号，就得到 $\Gal(K_n/\Q)\hookrightarrow\F_2^n$。若像是真子空间，取一个非零线性函数在它上面恒为零。写此函数为 $v\mapsto\sum_i c_iv_i$，则 $\prod_{c_i=1}\sqrt{p_i}$ 被全群固定，必为有理数。然而其平方是非空一组不同素数的乘积，不可能是有理数的平方。故这个嵌入满射。
+
+\textbf{无限层：}每个有限子扩张都落入某个 $K_n$，所以 $G=\Gal(K/\Q)$ 就是带积拓扑的 $\prod_{i\ge1}\F_2$。其中只有有限多个非零坐标的向量构成子空间 $W$，在任意有限多个坐标上都可取遍，故 $W$ 稠密。全为 $1$ 的向量 $v$ 不在 $W$ 中。取 $W$ 的一组基，加上 $v$ 后扩充为 $G$ 的向量空间基（可用 §5.3 的 Zorn 引理，把线性无关集按包含排序）。定义线性函数 $\ell$，令它在 $v$ 上取 $1$，其余基向量上取 $0$。则
+\[
+           W\subseteq\ker\ell\subsetneq G,\qquad [G:\ker\ell]=2 .
+\]
+由 $W$ 稠密知 $\overline{\ker\ell}=G$，按 §14.6 有 $K^{\ker\ell}=K^G=\Q$。在每个连续有限商中，$\ker\ell$ 与 $G$ 的像相同。这里 $\ell(\ker\ell)=0$ 而 $\ell(G)=\F_2$，因为 $\ell$ 并不连续，零的原像 $\ker\ell$ 不闭，因而也不开。所以仅凭抽象指数为 $2$，不能断言不动域是二次域。
+
+\begin{chapterreview}
+\label{recap:14}
+\ReviewSection{逆极限、Krull 拓扑与副有限群}
+逆极限由各层的相容坐标族组成。各层离散时，有限多个坐标条件可化为对一个共同上层的限制，故指定单个坐标值的集合构成开集基。副有限群紧且 Hausdorff，开正规子群 $N$ 构成单位元处的邻域基。子群 $H$ 在商群 $G/N$ 中的像为 $HN/N$，取回原像再求交即得 $\overline H=\bigcap_N HN$。
+
+\ReviewSection{无限 Galois 对应与连续表示}
+无限 Galois 扩张中，任意有限多个元素都同属某个有限 Galois 层 $E$。限制映射给出 $\Gal(K/F)\simeq\varprojlim_E\Gal(E/F)$。对中间域 $L$，先在 $EL/L$ 上用限制同构，再延拓到 $K$，得
+\[
+ \pi_E(\Gal(K/L))=\Gal(E/(E\cap L)).
+\]
+逐层应用有限 Galois 对应，就得到中间域与闭子群之间的反序双射。有限子扩张对应开子群，正规子扩张对应闭正规子群。域的合成对应子群的交，域的交对应生成子群的闭包。有限时相对次数等于相对指数，无限时指数仍等于嵌入数，却可能大于次数。
+
+在分圆扩张中，一切 $p$ 幂次单位根上的相容可逆指数构成 $\Z_p^\times$，同时考虑所有模数时则得到 $\widehat{\Z}^{\,\times}$。连续复矩阵表示必在某个开正规子群上平凡，因而只能经由有限商分解；分圆特征却把全部 $p$ 幂次的指数一起保留下来，给出具有无限像的连续 $p$ 进表示。
+若第一层指数为 $4$，第二层的指数恰有七种选择，即 $4+7k$（$0\le k<7$），都与 $49$ 互素。开头的 $25=4+7\cdot3$ 对应 $k=3$。依次选取 $a_{n+1}\equiv a_n\pmod{7^n}$，就得到整个七次幂分圆塔上的一个自同构。
+
+\end{chapterreview}
+
+\Needspace{6\baselineskip}
+\begin{furtherreading}
+肖梁讲义 §§20.1--20.5，印刷第 140--151 页。有限离散层的紧性见定理 20.3.3。逆极限与共尾性见例 20.2.4、引理 20.3.9 和注 20.3.10。读定理 20.4.7 时，注意对生成的子群取闭包，并区分有限次数等式与无限基数的比较。命题 20.5.2 所需的矩阵邻域估计见 §14.8。
+
+冯荣权等《代数学（四）》§1.1 定理 1.1.4，印刷第 11--13 页，及冯荣权《抽象代数》课件 7a 第 5--6、10--14、18--19 页，可核对不动域判据、有限对应与分圆域的指数。逆极限的泛性质可参看该书 §5.5 定义 5.5.3，印刷第 196 页。
+
+李文威《代数学方法》卷一，§4.10 引理 4.10.3--4.10.4、定理 4.10.6 及 §9.2 定理 9.2.4，对照副有限群的开子群与陪集的嵌入解释。Dummit--Foote，\emph{Abstract Algebra} 第三版 §14.9，印刷第 651--652、654 页，见多重二次扩张、有限域上的拓扑生成元和习题 14、19。
+\end{furtherreading}
+

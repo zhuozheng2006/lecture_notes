@@ -1,0 +1,453 @@
+\chapter{余弦振荡分强弱\quad 球层相套论重排}\label{ch:19}
+
+观察高频振荡的余弦列 $f_k(x)=\cos kx$（$k\in\Z_+$）：随着频率升高，正负波峰在任意区间 $[a,b]\subseteq[0,2\pi]$ 上迅速抵消，因而
+\[
+ \left|\int_a^b\cos kx\,dx\right|
+ =\frac{|\sin kb-\sin ka|}{k}\le\frac{2}{k}.
+\]
+即便把区间示性函数换成任意固定的测试函数 $g\in L^2[0,2\pi]$，仍有 $\int_0^{2\pi} f_k g\to0$；然而能量 $\int_0^{2\pi}f_k^2=\pi$ 始终不减，这正是“弱收敛而不强收敛”的典型写照。在厘清弱收敛的几何图景之后，我们还将借助逐层分解考察两个非负可测函数的乘积积分：只要每个正高度的超水平集测度有限，将它们全部重排成等测度的同心球，便能在保持分布不变的前提下让乘积积分达到最大。
+
+\section{内积的连续性与弱收敛}\label{sec:weak22}
+
+§18.1 和 §18.7 用积分测量范数。现在想用同样的积分测量两个函数的距离，只要把被测函数换成它们的差。给定正测度可测集 $E\subseteq\R^n$，以下先取实值函数，按几乎处处相等认同，积分用通常的 Lebesgue 测度。
+
+\begin{courseconcept}
+\begin{definition}[双线性配对与内积]
+令 $1\le p,q\le\infty$，$1/p+1/q=1$。积分给出双线性配对
+\[
+ \langle\cdot,\cdot\rangle:L^p(E)\times L^q(E)\longrightarrow\R,\qquad
+ \langle f,g\rangle=\int_E fg\,dm .
+\]
+当 $p=q=2$，这就是 $L^2(E)$ 上的内积。
+\end{definition}
+\end{courseconcept}
+
+固定一个因子，对另一个因子就能按加法和数乘把积分拆开。Hölder 不等式保证配对有意义，同时给出
+\[
+ |\langle f,g\rangle|\le\|f\|_p\|g\|_q .
+\]
+在 $L^2$ 里，两个因子来自同一个空间，可以交换次序，也可以把同一个函数填到两处。于是 $\langle f,f\rangle=\|f\|_2^2$，恰在 $f=0$ 几乎处处时为零。至于一般的共轭指数，连 $f$ 能否填进第二个位置也要先查。比如 $x^{-1/2}$ 在 $(0,1)$ 上可积，却不能再和自身相乘后积分。
+
+\begin{courseconcept}
+\begin{definition}[强收敛与弱收敛]
+在 $L^2(E)$ 中，若 $\|f_k-f\|_2\to0$，称 $f_k$ \textbf{强收敛}到 $f$。若对每个固定的 $g\in L^2(E)$ 都有
+$\langle f_k,g\rangle\to\langle f,g\rangle$，称 $f_k$ \textbf{弱收敛}到 $f$，记作 $f_k\rightharpoonup f$。
+\end{definition}
+\end{courseconcept}
+
+先确认这两种收敛之间最基本的强弱蕴含关系。
+
+\begin{courseboard}
+\begin{proposition}[内积的连续性]
+在实空间 $L^2(E)$ 中，强收敛推出弱收敛。
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+固定 $g$，由 Cauchy--Schwarz 不等式，
+\[
+ |\langle f_k,g\rangle-\langle f,g\rangle|
+ =|\langle f_k-f,g\rangle|\le\|f_k-f\|_2\|g\|_2\longrightarrow0 .
+ \qedhere
+\]
+\end{proof}
+
+弱极限也只能有一个。若 $f$ 和 $h$ 都是弱极限，则 $\langle f-h,g\rangle=0$ 对每个 $g$ 成立。既然 $f-h$ 已经固定，就可以取 $g=f-h$，从而 $\|f-h\|_2=0$。
+
+\begin{example}[余弦列能否强收敛]
+回到 $E=[0,2\pi]$。任取 $g\in L^2(E)$，由 $\|g\|_1\le\sqrt{2\pi}\|g\|_2$，可用 §12.3 的 Riemann--Lebesgue 引理，得
+\[
+ \int_0^{2\pi}g(x)\cos kx\,dx\longrightarrow0 .
+\]
+所以 $f_k\rightharpoonup0$。但 $\cos^2 kx=(1+\cos 2kx)/2$，故 $\|f_k\|_2^2=\pi$。若有强极限，由刚才的命题和弱极限的唯一性，它只能是零，又和这个范数矛盾。还可直接算出 $k\ne j$ 时 $\int_0^{2\pi}\cos kx\cos jx\,dx=0$，因为积化和差后两个频率都非零。于是 $\|f_k-f_j\|_2^2=2\pi$，连强收敛子列也没有。
+\end{example}
+
+还有一条路更能看清“固定”的作用。把 §15.7 中圆周上的归一化测度换回 $dx$，二范数只多了常数因子 $\sqrt{2\pi}$，三角多项式仍然稠密。对实值函数取逼近多项式的实部，误差不会增大。常数 $1/\sqrt{2\pi}$ 和各阶的 $\cos jx/\sqrt\pi$、$\sin jx/\sqrt\pi$（$j\ge1$）两两正交，范数均为 $1$。它们的有限线性组合稠密，所以这组函数是实 $L^2$ 的一组标准正交基。
+
+给定 $\eta>0$，先选一个实三角多项式 $T$ 使 $\|g-T\|_2<\eta$。只要 $k$ 大于 $T$ 的最高频率，由正交性 $\langle f_k,T\rangle=0$。于是
+\[
+ |\langle f_k,g\rangle|=|\langle f_k,g-T\rangle|\le\sqrt\pi\,\eta .
+\]
+这里除了稠密性，还用到了 $\|f_k\|_2$ 的统一上界。否则，选定的逼近误差可能被后面的项逐个放大。
+
+\begin{classroomqa}
+能在弱收敛的定义里取 $g=f_k$ 吗？试取单位向量 $g_k=f_k/\sqrt\pi$，立刻得到 $\langle f_k,g_k\rangle=\sqrt\pi$。每一项都能找到一把量得准的尺子，尺子却跟着频率变了。§18.1 的范数公式说，强收敛要求在所有单位向量上同时把误差压小。
+\end{classroomqa}
+
+\section{超水平集与对称递减重排}\label{sec:sym22}
+
+对有限测度集 $A,B$，$\int\ind_A\ind_B=m(A\cap B)\le\min\{m(A),m(B)\}$。若小集合包含在大集合中，就能达到这个上界。
+
+对一般非负函数，希望任取两个正高度，相应的两个超水平集总有一个包含另一个。只要把每个正高度的超水平集换成以原点为中心的等测度开球，就能同时做到。
+
+\begin{courseconcept}
+\begin{definition}[集合与非负函数的对称递减重排]
+记 $v_n=m(B_1(0))$。若 $A\subseteq\R^n$ 可测且 $m(A)<\infty$，令
+\[
+ A^*=B_{(m(A)/v_n)^{1/n}}(0),\qquad
+ (\ind_A)^*=\ind_{A^*}.
+\]
+球取开球，半径为零时约定为空集。
+
+设 $f:\R^n\to[0,\infty)$ 可测，且对每个 $t>0$ 都有 $m\{f>t\}<\infty$。记
+\[
+ F_t=\{f>t\},\qquad r_t=\left(\frac{m(F_t)}{v_n}\right)^{1/n}.
+\]
+将这些球逐层叠起，称
+\[
+ f^*(x)=\int_0^\infty\ind_{F_t^*}(x)\,dt
+       =\int_0^\infty\ind_{\{|x|<r_t\}}\,dt
+\]
+为 $f$ 的\textbf{对称递减重排}。
+\end{definition}
+\end{courseconcept}
+
+固定 $x$，原函数的高度 $f(x)$ 就是所有使 $x\in F_t$ 的正数 $t$ 所占的长度。现在只改一步，把 $F_t$ 换成 $F_t^*$。球随 $t$ 增大而缩小，所以对固定的 $x$，被积函数只可能从 $1$ 跳到 $0$，积分有意义。若 $f=\ind_A$，则 $0<t<1$ 时每一层都是 $A$，其余正高度的层为空，便回到了示性函数的定义。
+
+\begin{example}[把两块台阶向中间移]
+在实轴上取 $f=\ind_{(1,3)}+\ind_{(2,3)}$，则 $\{f>1/2\}=(1,3)$、$\{f>1\}=(2,3)$。两层的长度分别为 $2$ 和 $1$，换成以原点为中心的区间后，半径分别为 $1$ 和 $1/2$。
+\begin{center}
+\begin{tikzpicture}[x=1.22cm,y=.91cm,font=\small]
+ \begin{scope}
+ \fill[CourseResult!18] (1,0) rectangle (3,1);
+ \fill[CourseDefinition!24] (2,1) rectangle (3,2);
+ \draw[->] (-.24,0)--(3.65,0) node[right] {$x$};
+ \draw[->] (0,-.15)--(0,2.55) node[left] {$t$};
+ \foreach \h in {1,2} \draw (0,\h)--(-.06,\h) node[left] {$\h$};
+ \foreach \u in {1,2,3} \draw (\u,0)--(\u,-.06) node[below] {$\u$};
+ \draw[CourseResult,thick] (1,1)--(2,1);
+ \draw[CourseDefinition,thick] (2,2)--(3,2);
+ \foreach \u/\h in {1/1,2/2,3/2} \draw[fill=white] (\u,\h) circle (1.7pt);
+ \foreach \u/\h in {1/0,2/1,3/0} \fill (\u,\h) circle (1.7pt);
+ \node at (1.15,2.2) {$f$};
+ \end{scope}
+ \draw[->,thick,CourseAside] (4.18,1.04)--(5.47,1.04) node[midway,above] {重排};
+ \begin{scope}[xshift=9.59cm]
+ \fill[CourseResult!18] (-1,0) rectangle (1,1);
+ \fill[CourseDefinition!24] (-.5,1) rectangle (.5,2);
+ \draw[->] (-1.95,0)--(2,0) node[right] {$x$};
+ \draw[->] (0,-.15)--(0,2.55) node[left] {$t$};
+ \foreach \u/\lab in {-1/-1,-.5/-\frac12,0/0,.5/\frac12,1/1}
+  \draw (\u,0)--(\u,-.06) node[below] {$\lab$};
+ \draw[CourseResult,thick] (-1,1)--(-.5,1) (.5,1)--(1,1);
+ \draw[CourseDefinition,thick] (-.5,2)--(.5,2);
+ \foreach \u/\h in {-1/1,-.5/2,.5/2,1/1} \draw[fill=white] (\u,\h) circle (1.7pt);
+ \foreach \u/\h in {-1/0,-.5/1,.5/1,1/0} \fill (\u,\h) circle (1.7pt);
+ \node at (1.15,2.2) {$f^*$};
+ \end{scope}
+\end{tikzpicture}
+\end{center}
+图中每条横线的空心端点表示不取该值，实心点给出端点处的函数值。沿右图竖直读得
+\[
+ f^*=\ind_{(-1,1)}+\ind_{(-1/2,1/2)}.
+\]
+在半径 $1/2$ 处只剩下第一层，故值为 $1$，在原点两层都有，故值为 $2$。
+\end{example}
+
+\subsection{怎样从半径读回高度}
+
+固定 $t>0$。当 $s\downarrow t$ 时，$F_s$ 从内向外增大到 $F_t$，测度从下连续，故 $r_s\uparrow r_t$。若 $|x|<r_t$，还能找到稍大一点的 $s$ 使 $|x|<r_s$。这时从零到 $s$ 的高度都有贡献，故 $f^*(x)>t$。若 $|x|\ge r_t$，从 $t$ 往上全无贡献，故 $f^*(x)\le t$。这同时证明了
+\[
+ \{f^*>t\}=\{f>t\}^*,\qquad
+ f^*(x)=\inf\{t>0:|x|\ge r_t\},\qquad \inf\varnothing=+\infty .
+\]
+等号放在哪边值得检查。对上图的 $|x|=1/2$，若把下确界中的 $\ge$ 改成 $>$，就得等到 $t=2$ 才能停下，多算了一层。若另约定原点取零，积分虽不变，对上面的台阶函数却会破坏逐点的径向不增性。以开球积分为准，$f^*(0)=\|f\|_\infty$，允许为无穷大。对 $x\ne0$，因 $F_j\downarrow\varnothing$ 且 $m(F_1)<\infty$，有 $r_j\downarrow0$，故 $f^*(x)$ 有限。
+
+\begin{courseboard}
+\begin{proposition}[重排的五条性质]\label{prop:five22}
+设 $f,g$ 都满足本节的重排条件。
+\begin{enumerate}
+ \item $f^*$ 径向对称。若 $|x|=|y|$，则 $f^*(x)=f^*(y)$。等价地，每个正交矩阵 $A$ 都满足 $f^*(Ax)=f^*(x)$。
+ \item $f^*$ 沿径向不增。若 $|x|\le|y|$，则 $f^*(x)\ge f^*(y)$。特别地，$\lambda\ge1$ 时 $f^*(x)\ge f^*(\lambda x)$。
+ \item $f^*$ 可测，与 $f$ 等分布。对每个 $t>0$，$m\{f^*>t\}=m\{f>t\}$。
+ \item 若 $f\in L^p(\R^n)$，$1\le p\le\infty$，则 $\|f^*\|_p=\|f\|_p$。
+ \item 若 $f\le g$ 几乎处处，则 $f^*\le g^*$ 处处成立。
+\end{enumerate}
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+\textbf{思路：}同心球的包含关系由体积决定。先逐层比较，再对高度积分。\par 前两条逐层看球的示性函数即可。同长向量能由一个正交变换互相送到，故第一条的两种表述等价。第三条由超水平集的等式得到，零水平以上的点集也是 $\{f^*>1/j\}$ 的可数并。
+
+有了第三条，应用 §13.6 的分层积分公式，$1\le p<\infty$ 时
+\[
+ \int f^p\,dm=p\int_0^\infty t^{p-1}m(F_t)\,dt
+ =p\int_0^\infty t^{p-1}m\{f^*>t\}\,dt
+ =\int(f^*)^p\,dm.
+\]
+当 $p=\infty$ 时，直接比较使超水平集测度为零的阈值。最后，$f\le g$ 几乎处处使得每一层都有 $m\{f>t\}\le m\{g>t\}$。换成同心球以后，测度的大小就给出逐点的包含关系，再沿高度积分即可。
+\end{proof}
+
+若 $1\le p<\infty$ 且 $f\in L^p$ 非负，$m(F_t)\le t^{-p}\|f\|_p^p$ 自动给出重排条件。仅知 $f\in L^\infty$ 则不够，例如全空间上的常函数 $1$。
+
+第九、十回的单调收敛定理、Fatou 引理和控制收敛定理，在一般测度空间中也一样成立。重排却和 §15.2 的选球引理一样，借助了空间的几何结构。这里用到欧氏空间的一个方便之处，每个有限体积都唯一确定一个原点处开球，而且这些球按体积排成一族相互嵌套的集合。一般测度空间未必有这样的选择。即使换到带 Haar 测度的群上，平移不变也只保证平移不改变体积。若要沿用这套方法，还须另找出彼此嵌套、能实现所需体积的集合族。
+
+\section{乘积积分的重排不等式}\label{sec:product22}
+
+先回到两块区域，取有限测度集 $A,B$。若 $m(A)\le m(B)$，则 $A^*\subseteq B^*$，重排以后交集就是 $A^*$。交换 $A,B$，另一种情形也清楚了。于是
+\[
+ m(A\cap B)\le\min\{m(A),m(B)\}=m(A^*\cap B^*).
+\]
+从示性函数走到一般函数，还要决定是否把两边的高度取成同一个数。试拿 $f(x)=2$、$g(x)=3$ 的一点来算。只数两者同时超过 $t$ 的那些高度，得到的是 $2$。要得到乘积 $6$，应量长为 $2$、宽为 $3$ 的矩形，两个方向的高度各自变化。
+
+\Needspace{7\baselineskip}
+\begin{courseboard}
+\begin{theorem}[Hardy--Littlewood 重排不等式]\label{thm:HL22}
+若 $f,g$ 满足 §19.2 的重排条件，则有下式，允许无穷大。
+\[
+ \int_{\R^n}fg\,dm\le\int_{\R^n}f^*g^*\,dm .
+\]
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+\textbf{思路：}两个函数要分别按高度 $t,s$ 分层，才能把乘积积分化为各对超水平集交集的测度。\par 令 $F_t=\{f>t\}$，$G_s=\{g>s\}$。逐点将 $f,g$ 写成各层示性函数的积分，再用 Tonelli 定理，
+\[
+ \begin{aligned}
+ \int fg\,dm
+ &=\int_{\R^n}
+  \left(\int_0^\infty\ind_{F_t}(x)\,dt\right)
+  \left(\int_0^\infty\ind_{G_s}(x)\,ds\right)dx\\
+ &=\int_0^\infty\int_0^\infty m(F_t\cap G_s)\,ds\,dt\\
+ &\le\int_0^\infty\int_0^\infty m(F_t^*\cap G_s^*)\,ds\,dt
+ =\int f^*g^*\,dm .
+ \end{aligned}
+\]
+换序中所用的示性函数由 $f(x)>t$、$g(x)>s$ 确定，联合可测。末步用了 §19.2 的超水平集等式。
+\end{proof}
+
+既然对称递减重排保持每个函数的 $L^2$ 范数却只增不减两者的内积，展开平方距离便立刻得到 $L^2$ 上的非扩张性。
+
+\begin{courseboard}
+\begin{corollary}[平方距离]
+对非负 $f,g\in L^2(\R^n)$，
+$\|f^*-g^*\|_2\le\|f-g\|_2$。
+\end{corollary}
+\end{courseboard}
+
+\begin{proof}
+展开后两个平方项不变，只有交叉项变了。注意它前面的负号，
+\[
+ \|f^*-g^*\|_2^2
+ =\|f\|_2^2+\|g\|_2^2-2\langle f^*,g^*\rangle
+ \le\|f\|_2^2+\|g\|_2^2-2\langle f,g\rangle
+ =\|f-g\|_2^2 .
+ \qedhere
+\]
+\end{proof}
+
+同样的长度，放在一起就可能完全重合。取两个不交的单位区间的示性函数，原来的二范数距离为 $\sqrt2$，重排后为零。可见保住每一个函数的范数，仍然可以改变它们之间的距离。
+
+\section{重排的非扩张性}\label{sec:contract22}
+
+上一节靠内积展开直接处理了平方距离，可这套做法难以平移到一般 $p$ 次幂。不妨先从 $p=1$ 入手：两个示性函数之差的绝对值恰是对称差的示性函数，而对有限测度集 $A,B$，先看 $B$ 中未落入 $A$ 的那一部分，便有
+\[
+ m(B\setminus A)
+ =m(B)-m(B\cap A)\ge \max\{0,m(B)-m(A)\}=m(B^*\setminus A^*).
+\]
+最后的等号分两种情形。若 $B^*$ 较小，它全部落在 $A^*$ 里。若 $B^*$ 较大，减去 $A^*$ 正好剩下一圈球壳。
+
+\Needspace{9\baselineskip}
+\begin{courseboard}
+\begin{theorem}[重排不扩大距离]\label{thm:contract22}
+若 $f,g$ 满足 §19.2 的重排条件，$1\le p<\infty$，则
+\[
+ \int |f^*-g^*|^p\,dm\le\int |f-g|^p\,dm .
+\]
+特别地，对非负的 $L^p$ 函数，$\|f^*-g^*\|_p\le\|f-g\|_p$。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+\textbf{思路：}把差的绝对值分成两个方向，分别用超水平集的差集估计。$p>1$ 时还要将随点变化的权重再分一次层。\par 无穷值若出现于重排后的原点，在这一个点上另赋有限值不影响积分。以下比较超水平集时沿用原来的开球，忽略这个零集。
+
+\textbf{先只算 $g$ 超出 $f$ 的那一截：}当 $0\le a<b$ 时，$b-a$ 就是 $a\le t<b$ 的长度。要得到 $(b-a)^p$，只须改用权重 $p(t-a)^{p-1}$，因为
+\[
+ (b-a)^p=\int_a^b p(t-a)^{p-1}\,dt .
+\]
+$p=1$ 时权重恒为 $1$。若 $a\ge b$，满足 $a\le t<b$ 的集合为空。分别令 $(a,b)=(f(x),g(x))$ 和 $(g(x),f(x))$，便可写成
+\[
+ \begin{aligned}
+ I(f,g)&=\int_{\R^n}\left(\int_{\{t:f(x)\le t<g(x)\}}p(t-f(x))^{p-1}\,dt\right)dx,\\
+ \int |f-g|^p&=I(f,g)+I(g,f).
+ \end{aligned}
+\]
+只要证 $I(f,g)\ge I(f^*,g^*)$，再把 $f,g$ 调换就行。
+
+\textbf{先固定高度：}积分非负，用 Tonelli 定理交换次序，
+\[
+ I(f,g)=p\int_0^\infty H(t)\,dt,\qquad
+ H(t)=\int_{\{f\le t<g\}}(t-f(x))^{p-1}\,dx .
+\]
+$p=1$ 时 $H(t)=m(G_t\setminus F_t)$，其中 $G_t=\{g>t\}$、$F_t=\{f>t\}$。对 $t>0$，由本节开头的差集估计，
+\[
+ H(t)\ge m(G_t^*\setminus F_t^*)=m\{f^*\le t<g^*\}.
+\]
+这就证明了 $p=1$ 的情形。
+
+\textbf{再分一次层：}$p>1$ 时，集合虽然对了，权重却还依赖于 $x$。要把这个权重也变成集合，可以再用一次求幂的积分公式。对 $f(x)\le t$，
+\[
+ (t-f(x))^{p-1}=\int_{0<s\le t-f(x)}(p-1)s^{p-2}\,ds.
+\]
+即使 $1<p<2$，因 $p-2>-1$，零端仍可积。固定 $s>0$，把 $f(x)\le t<g(x)$ 与 $s\le t-f(x)$ 合并，得到
+\[
+ g(x)>t,\qquad f(x)\le t-s .
+\]
+因为 $f\ge0$，当 $s>t$ 时没有这样的点。端点 $s=t$ 不影响积分。因此再用 Tonelli 定理得
+\[
+ \begin{aligned}
+ H(t)
+ &=(p-1)\int_0^t s^{p-2}m(G_t\setminus F_{t-s})\,ds\\
+ &\ge(p-1)\int_0^t s^{p-2}m(G_t^*\setminus F_{t-s}^*)\,ds\\
+ &=\int_{\{f^*\le t<g^*\}}(t-f^*(x))^{p-1}\,dx .
+ \end{aligned}
+\]
+不等号仍是同一个差集估计。两球的高度参数不同，中心却相同，比较体积的办法照旧。乘以 $p$ 再对 $t$ 积分，便得所需不等式。
+\end{proof}
+
+\textbf{无穷端点没有幂次积分，怎样比较？}\enspace 保留重排条件，设 $D=\|f-g\|_\infty<\infty$。从 $g\le f+D$ 几乎处处得到 $G_{t+D}\subseteq F_t$（相差零集不计），故 $G_{t+D}^*\subseteq F_t^*$ 对每个 $t>0$ 成立。若某个 $x\ne0$ 满足 $g^*(x)>f^*(x)+D$，在 $f^*(x)$ 与 $g^*(x)-D$ 之间取 $t$ 就会矛盾。交换 $f,g$ 后，两向合起来得到 $\|f^*-g^*\|_\infty\le D$。
+
+上面的差集比较还给出更一般的结论。若一个方向的误差比另一个方向的误差代价大，可以把它们放进同一个不对称的凸函数。
+
+\begin{courseboard}
+\begin{theorem}[凸函数下的非扩张性]\label{thm:convex22}
+对满足定理~\ref{thm:contract22} 中重排条件的非负 $f,g$，若 $J:\R\to[0,\infty)$ 为凸函数且 $J(0)=0$，则
+\[
+ \int_{\R^n}J(f^*-g^*)\,dm\le\int_{\R^n}J(f-g)\,dm .
+\]
+\end{theorem}
+\end{courseboard}
+
+取 $J(u)=|u|^p$，$1\le p<\infty$，就得到刚证过的幂次结论。取 $J(u)=(u-c)_+=\max\{u-c,0\}$，$c\ge0$，则只对超过 $c$ 的正误差计量。为什么只要会算后一类误差，就能处理一般的凸函数？
+
+\ReadFurther{19-1}{1}{把凸函数拆成折线的转折}
+
+\section{单位区间上的保测变换}\label{sec:preserve22}
+
+重排对两个函数分别调整各层的位置。若同时对它们作同一个保测变换，距离会保持不变。例如在 $[0,1]$ 上取 $T(x)=1-x$，则 $\{f\circ T>t\}=T^{-1}(\{f>t\})$，长度不变。又因 $f\circ T-g\circ T=(f-g)\circ T$，差的绝对值的各层也保持原长。
+
+\begin{courseconcept}
+\begin{definition}[保测变换]
+称映射 $T:[0,1]\to[0,1]$ 为\textbf{保测变换}，若对每个 Lebesgue 可测集 $A\subseteq[0,1]$，其原像 $T^{-1}(A)$ 也可测，且
+\[
+ m(T^{-1}(A))=m(A).
+\]
+\end{definition}
+\end{courseconcept}
+
+这里没有要求 $T$ 可逆。复习 §6.5，两个 Lebesgue 可测函数的复合未必可测。保测变换作为内层映射却能把每个可测集拉回可测集，因而对一切可测 $f$，$f\circ T$ 可测。用 §13.6 分层，$1\le p<\infty$ 时
+\[
+ \|f\circ T-g\circ T\|_p=\|f-g\|_p\qquad(f,g\in L^p[0,1]).
+\]
+$p=\infty$ 时同样成立，只要比较使 $\{|f-g|>t\}$ 为零集的阈值即可。保测性也保证更换代表元不改变复合后的等价类。
+
+\begin{courseboard}
+\begin{proposition}[区间判据]\label{prop:preserve22}
+映射 $T:[0,1]\to[0,1]$ 保测，当且仅当对每个 $0<x<1$，$T^{-1}((0,x))$ 都可测，且
+\[
+ m(T^{-1}((0,x)))=x.
+\]
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+\textbf{思路：}由区间的原像逐步得到开集、闭集的原像，再由正则性与完备性处理一般可测集。\par 必要性直接由定义得到。反过来，测试区间都避开了 $0$ 和 $1$。令 $x\uparrow1$，由测度的从下连续性得 $m(T^{-1}((0,1)))=1$。因此两端点的原像之并是零集，由完备性，每个原像也都是零集。
+
+记 $E_x=T^{-1}((0,x))$。对 $0<a<1$ 取 $x_j\downarrow a$，$x_j>a$，则 $\bigcap_j E_{x_j}=T^{-1}((0,a])$，由测度从上连续知其测度为 $a$。从 $E_b$ 减去此集即得 $m(T^{-1}((a,b)))=b-a$，其中 $a<b\le1$。连同端点的处理，区间无论开闭都成立。相对开集可写成至多可数个不交区间之并，所以相对开集也成立，取补即得到相对闭集的结论。
+
+若 $A$ 是 Borel 集，它的原像可测，因为原像可测的集合族是包含开集的 $\sigma$ 代数。由 §4.5 的正则性，用闭集从内、开集从外把 $A$ 夹到任意精度，取原像后两边测度不变，故 $m(T^{-1}(A))=m(A)$。最后，对一般的 Lebesgue 可测集 $A$，取 Borel 集 $B$ 和 Borel 零集 $Z$ 使 $A\symd B\subseteq Z$。于是
+\[
+ T^{-1}(A)\symd T^{-1}(B)\subseteq T^{-1}(Z).
+\]
+右边已知零测，左边也零测。由完备性得到所需的可测性和测度等式。
+\end{proof}
+
+\begin{example}[把区间折成两半]
+令 $T(u)=2u$（$0\le u<1/2$），$T(u)=2u-1$（$1/2\le u\le1$）。固定 $0<x<1$，区间 $(0,x)$ 的原像是
+\[
+ (0,x/2)\ \cup\ (1/2,(1+x)/2).
+\]
+两部分各长 $x/2$，故 $T$ 保测。可是 $1/4$ 和 $3/4$ 的像都是 $1/2$。反过来若把定义中的原像擅自换成像，区间 $(0,1/2)$ 的像长为 $1$，就不保长度了。
+\end{example}
+
+弄清保测映射的定义后，我们接着检验保测变换在复合运算以及几乎处处、依测度或 $L^p$ 极限下是否依然保测。
+
+\begin{courseboard}
+\begin{proposition}[复合与三种极限]\label{prop:closed22}
+$[0,1]$ 上全体保测变换在复合下构成幺半群，即有单位元的半群。若一列保测变换几乎处处收敛、依测度收敛或在 $L^p$ 中收敛（$1\le p\le\infty$），极限在零集上适当修改后仍是保测变换。
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+\textbf{思路：}复合直接取两次原像。对极限，只需在依测度收敛下验证区间判据，先把端点左右各放宽一点再取极限。\par 复合满足结合律，恒等变换作单位元。若 $S,T$ 都保测，则 $(S\circ T)^{-1}(A)=T^{-1}(S^{-1}(A))$，两次取原像都保持可测性和测度。上例说明不必有逆元。
+
+三种极限都可以从依测度收敛来处理。区间测度有限，几乎处处收敛推出依测度收敛。有限幂次用 Chebyshev 不等式，无穷范数用本性上界。若 $T_j\to T$ 依测度，由 §8.4 取子列几乎处处收敛，因 $[0,1]$ 闭，$T$ 几乎处处取值于其中。其余点可改为零。
+
+想用区间判据，直接让 $\ind_{(0,x)}(T_j)$ 取极限却有困难。$T$ 恰好等于 $x$ 时，$T_j$ 可能在两侧跳动。为绕开端点，改用 $[0,x)$，先给 $x$ 留出一点余地。取 $0<\delta<\min(x,1-x)$，记 $D_j=\{|T_j-T|\ge\delta\}$。在 $D_j$ 外，若 $T_j<x-\delta$ 则 $T<x$，若 $T<x$ 则 $T_j<x+\delta$。所以
+\[
+ x-\delta-m(D_j)\le m\{T<x\}\le x+\delta+m(D_j).
+\]
+这里用了 $T_j$ 保测，且 $m(D_j)\le m\{|T_j-T|>\delta/2\}\to0$。先令 $j\to\infty$，再令 $\delta\downarrow0$，得到 $m\{T<x\}=x$。令 $x\downarrow0$ 得 $m\{T=0\}=0$，删掉零端点就可用命题~\ref{prop:preserve22}。
+\end{proof}
+
+把这两种保持分布的办法放在一起看。若两个函数各自重排，原来分开的两段可以叠在一起。若两个函数都和同一保测变换复合，原来不交的两段的原像仍然不交。前者能拉近距离，后者把每个距离原样留下。
+
+回到全书开头的 $f=2+\ind_{\Q}$，定义域为 $[0,1]$。保测变换把有理点集拉回零集，所以 $f\circ T=2$ 几乎处处。若在区间外补零再作对称递减重排，$0<t<2$ 时超水平集长 $1$，$t\ge2$ 时超水平集零测，所以 $f^*=2\ind_{(-1/2,1/2)}$。两种变换都保留了各层的测度，因而积分仍为 $2$。
+
+\Needspace{30\baselineskip}
+\section*{本回拓展与选读}
+\noindent\hyperref[recap:19]{\textcolor{CourseRecall}{\small 暂时跳过选读，直接读本回复习}}\par
+
+\StudyFurther{19-1}{1}{19.4}{把凸函数拆成折线的转折}
+
+要证明定理~\ref{thm:convex22}，先对每个 $c\ge0$ 比较 $(f-g-c)_+$。这个数等于所有满足 $g(x)\le t<f(x)-c$ 的正数 $t$ 所占的长度。由 Tonelli 定理和 §19.4 的差集估计，
+\[
+ \begin{aligned}
+ \int(f-g-c)_+\,dm
+ &=\int_0^\infty m(F_{t+c}\setminus G_t)\,dt\\
+ &\ge\int_0^\infty m(F_{t+c}^*\setminus G_t^*)\,dt
+ =\int(f^*-g^*-c)_+\,dm .
+ \end{aligned}
+\]
+交换 $f,g$ 就得到负方向的估计。因此只要把 $J$ 从下方逼近成这两种函数的非负线性组合，就可以用单调收敛定理收尾。
+
+\textbf{怎样从下方逼近？}\enspace 直接连接曲线上两点，凸函数的弦会跑到图像上方。换成支撑直线。具体地，依次列出所有有理数 $a_1,a_2,\ldots$，在 $a_j$ 处选择一条过 $(a_j,J(a_j))$ 且处处不高于图像的直线 $\ell_j$。为什么选得到？对任意 $u<a_j<v$，凸性给出
+\[
+ \frac{J(a_j)-J(u)}{a_j-u}\le\frac{J(v)-J(a_j)}{v-a_j}.
+\]
+左边对所有 $u<a_j$ 取上确界，右边对所有 $v>a_j$ 取下确界，任取中间的斜率即可。两端都是有限实数，因为各固定一个 $u,v$ 就能提供上下界。
+
+令 $J_N=\max(0,\ell_1,\ldots,\ell_N)$。这些非负凸折线在零点取零，逐个增大且不超过 $J$。极限也是实轴上有限的凸函数，故连续。为看清这一步，在任一闭区间两边各取一个外点，区间内任意弦的斜率都夹在左外点至左端点、右端点至右外点的两条弦的斜率之间，所以函数在该区间 Lipschitz 连续。极限和 $J$ 在有理点上相等，由连续性处处相等。
+
+\textbf{一条凸折线要用几个转折？}\enspace 在正半轴上由原点向右走，起始斜率 $b$ 非负，以后每到一个折点 $c_i>0$，斜率只会增加，增量记为 $d_i$。所以对 $u\ge0$ 有
+\[
+ J_N(u)=bu+\sum_i d_i(u-c_i)_+ .
+\]
+换成 $bu_+$ 就把这部分在负半轴上延成零。对 $u\mapsto J_N(-u)$ 在正半轴上照做，便得到另一半。两部分相加恰为 $J_N$，每个系数都非负。逐项应用刚证的估计，最后令 $N\to\infty$，即得定理。
+
+\Needspace{29\baselineskip}
+\begin{chapterreview}
+\label{recap:19}
+\ReviewSection{固定测试与同时控制}
+
+实 $L^2(E)$ 中，强收敛控制每个固定的内积误差，因为 $|\langle f_k-f,g\rangle|\le\|f_k-f\|_2\|g\|_2$。弱收敛只要求每个固定的测试都给出正确极限。$[0,2\pi]$ 上 $\cos kx$ 弱收敛到零，可用 Riemann--Lebesgue 引理，也可用三角多项式逼近测试函数再用正交性。其范数恒为 $\sqrt\pi$，没有强极限。单位测试若能跟着 $k$ 变，就可以选取 $f_k/\sqrt\pi$ 量出这个误差。
+
+\ReviewSection{重排以后，交集增大，差集缩小}
+
+对 $\R^n$ 上非负可测函数，要求每个正高度的超水平集测度有限。把 $F_t=\{f>t\}$ 换成同体积的原点开球，沿高度积分就得到径向不增的 $f^*$。由测度从下连续，$\{f^*>t\}=F_t^*$，故重排保持分布，保序，也保住各个 $L^p$ 范数。
+
+同心球中必有一个包含另一个。逐层看，交集的测度达到两个测度的较小者，差集的测度降到两测度之差的正部。两层高度独立积分得到 $\int fg\le\int f^*g^*$。在 $L^2$ 中展开平方，负的交叉项给出非扩张性。
+
+要估计 $1\le p<\infty$ 的距离，把 $(g-f)_+^p$ 写成对 $f\le t<g$ 积分的 $p(t-f)^{p-1}$ 权重。$p=1$ 直接比较差集。$p>1$ 再沿 $0<s\le t-f$ 分层，得到 $\{g>t\}\setminus\{f>t-s\}$，仍用同一个估计。互换 $f,g$ 再相加。无穷端点用错开的两层包含。任意非负凸函数 $J$ 满足 $J(0)=0$ 时，$\int J(f^*-g^*)\le\int J(f-g)$，可先做正负方向的折线，再由下逼近。
+
+\ReviewSection{所有层一起取原像}
+
+$[0,1]$ 上的自映射 $T$，只需验证 $T^{-1}((0,x))$ 可测且测度等于 $x$（$0<x<1$），就能由区间、开集、Borel 集一直推到所有 Lebesgue 可测集。先让 $x\uparrow1$ 排除端点质量，最后别漏掉零集的子集。保测变换可复合，有单位元。依测度取极限时用 $\{T_j<x\pm\delta\}$ 从两侧夹住 $\{T<x\}$ 的测度。几乎处处极限、$L^p$ 极限也由此处理。
+\end{chapterreview}
+
+\Needspace{4\baselineskip}
+\begin{furtherreading}
+周民强《实变函数论》第 3 版 §6.6 第 284 页定义 6.11 后的余弦例，先从区间示性函数做到阶梯函数。其后的注记用 $|\cos kx|$ 超过固定高度的集合说明，连依测度收敛到零也没有。
+
+Lieb 与 Loss 的 \textit{Analysis} 第 2 版 §§3.2--3.5，第 80--84 页。该书以 $|f|$ 定义重排，定理 3.4 和 3.5 对非负函数分别比较乘积积分与凸函数积分。定理 3.5 的证明按正负半轴拆分凸函数，利用单侧导数分层。这里改用凸折线，以便看清可以直接复用哪一个差集估计。
+\end{furtherreading}

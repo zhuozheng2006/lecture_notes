@@ -1,11 +1,24 @@
 """在当前源码目录编好详版后，按详版的分卷、回目、节号与 PDF 页序同步复习册。"""
 import re
+import subprocess
 from pathlib import Path
 base=Path(__file__).resolve().parent
 r=base/'复习'
 entry=base/'代数学I-修订版.tex'
 toc=entry.with_suffix('.toc').read_text()
-pages={k:int(n)+1 for n,k in re.findall(r'\}\{(\d+)\}\{section\.(\d+\.\d+)\}',toc)}
+# 读取实际 PDF 页脚，卷首页增减时也按文件的物理页跳转。
+pdf=subprocess.check_output(['mutool','draw','-q','-F','txt','-o','-',str(entry.with_suffix('.pdf'))],encoding='utf-8')
+printed={}
+sheets=pdf.rstrip('\n').split('\f')
+if sheets and not sheets[-1].strip():
+    sheets.pop()
+for pos,sheet in enumerate(sheets[1:],2):
+    lines=sheet.strip().splitlines()
+    number=lines[-1].replace(' ','') if lines else ''
+    if not number.isdecimal() or number in printed:
+        raise ValueError(f'详版物理第 {pos} 页的页脚缺失或重号')
+    printed[number]=pos
+pages={k:printed[n] for n,k in re.findall(r'\}\{(\d+)\}\{section\.(\d+\.\d+)\}',toc)}
 listing=base/'分卷目录.tex' if (base/'分卷目录.tex').exists() else entry
 chapters=[]
 sections=[]
@@ -31,16 +44,7 @@ for line in listing.read_text().splitlines():
         names=re.findall(r'\\Fact\{([^{}]+)\}',section)
         index.append('% '+key+' '+title+'　'+'、'.join(names))
 assert sections==list(pages) and len(sections)==len(set(sections))
-# 长目录在完整的分卷或章回前换页，避免末页只余几个节名。
-if entry.name.startswith('代数学I-'):
-    pos=chapters.index(r'\input{复习/11.tex}')-1
-    chapters.insert(pos,r'\addtocontents{toc}{\protect\newpage}')
-if entry.name.startswith('实变函数-'):
-    pos=chapters.index(r'\input{复习/17.tex}')-1
-    chapters.insert(pos,r'\addtocontents{toc}{\protect\newpage}')
-if entry.name.startswith('偏微分方程-'):
-    pos=next(i for i,line in enumerate(chapters) if line.startswith(r'\CourseVolume{卷六}'))
-    chapters.insert(pos,r'\addtocontents{toc}{\protect\newpage}')
+# 卷题与首回由 course-notes-style 共同留页，目录按实际行高自然分页。
 (r/'分回目录.tex').write_text('\n'.join(chapters)+'\n')
 (r/'分节索引.tex').write_text('\n'.join(index)+'\n')
 (r/'页码.tex').write_text(''.join(r'\expandafter\def\csname RefDetail'+k+r'\endcsname{'+str(n)+'}\n' for k,n in pages.items()))

@@ -31,6 +31,7 @@
 \[
  D_j=\bigl|\,|f_j|^p-|f|^p-|b_j|^p\,\bigr|,\qquad \int D_j\to0 .
 \]
+\Fact{系数给谁}{在 $(0,1)$ 上让 $f_j=1+\sqrt j\,\ind_{(0,1/j)}$。平方积分为 $1+2/\sqrt j+1$，只消去交叉项。仿照 $2|ab|\le |a|^2/\eta+\eta |b|^2$，把小系数给只知幂次积分有界的误差 $b$。}
 \Fact{辅助估计}{对 $\eta>0$，有 $\bigl|\,|a+b|^p-|b|^p\,\bigr|\le C_\eta|a|^p+\eta|b|^p$。若 $a\ne0$，置 $t=b/a$。当 $|t|>2$ 时，中值定理给出 $\bigl|\,|1+t|^p-|t|^p\,\bigr|=O(|t|^{p-1})$。减去 $\eta|t|^p$ 后两端趋于负无穷，中间紧区间上连续有界。}
 \Reason{Fatou 给出 $\int|f|^p\le M$。以 $a=f,b=b_j$ 代入，得 $(D_j-\eta|b_j|^p)_+\le(1+C_\eta)|f|^p$。固定 $\eta$，正部几乎处处趋零，由控制收敛其积分趋零。另由低幂的次可加性或高幂的凸性，}
 \[
@@ -44,7 +45,7 @@
 \Topic{18.4}{恒同逼近与平移连续性}
 \Fact{三个条件}{在 $\R^n$ 上，$\int K_\varepsilon=1$，$\int|K_\varepsilon|\le C$，且对每个固定 $\delta>0$，$T_\varepsilon(\delta)=\int_{|y|\ge\delta}|K_\varepsilon(y)|\,dy\to0$（$\varepsilon\downarrow0$）。若允许变号，$\|K_\varepsilon\|_1=1$ 不能替代归一化。}
 \Fact{连续点}{本性有界的 $f$ 在 $x$ 连续时，取 $\delta$ 使 $|y|<\delta$ 时 $|f(x-y)-f(x)|<\eta$。把 $f(x)$ 写进积分后按球内外拆分，误差至多 $C\eta+2\|f\|_\infty T_\varepsilon(\delta)$。}
-\Fact{范数收敛}{若 $f\in L^p$，$1\le p<\infty$，由 \See{18.2} 得}
+\Fact{范数收敛}{若 $f\in L^p$，$1\le p<\infty$，由积分形式的 Minkowski 不等式（\See{18.2}）得}
 \[
  \|K_\varepsilon*f-f\|_p\le
  \int |K_\varepsilon(y)|\,\|f(\cdot-y)-f\|_p\,dy .
@@ -56,7 +57,13 @@
 \Topic{18.5}{强恒同逼近与逐点收敛}
 \Fact{强条件}{要求 $\int K_\varepsilon=1$，且 $|K_\varepsilon(y)|\le C\min\{\varepsilon^{-n},\varepsilon^\alpha |y|^{-n-\alpha}\}$，$C,\alpha>0$ 固定，$y=0$ 处只用第一项。记 $v_n=m(B_1(0))$。半径 $\varepsilon$ 内绝对值积分至多 $Cv_n$，半径 $\delta$ 外绝对值积分至多 $Cnv_n(\varepsilon/\delta)^\alpha/\alpha$。先取 $\delta=\varepsilon$ 得一致界，再固定 $\delta$ 得尾积分趋零。}
 \Fact{逐点结论}{对 $f\in L^1$，在每个强 Lebesgue 点 $x$ 有 $(K_\varepsilon*f)(x)\to f(x)$，从而几乎处处成立。}
-\Reason{记 $u(y)=|f(x-y)-f(x)|$。取 $\delta$ 使 $r\le2\delta$ 时 $\int_{B_r}u\le\eta v_nr^n$。内球贡献至多 $Cv_n\eta$。取 $r_k=2^k\varepsilon<\delta$，环带 $r_k\le |y|<\min(2r_k,\delta)$ 的误差至多}
+\Reason{记 $u(y)=|f(x-y)-f(x)|$，$I(r)=r^{-n}\int_{B_r}u$。强 Lebesgue 点给出 $I(0+)=0$，反三角不等式给出 $\bigl|I(r)-v_n|f(x)|\bigr|\le r^{-n}\|f\|_1$。中间半径用球面零测和控制收敛得连续性，故 $I$ 在正半轴有界。按 $\varepsilon$ 内球与半径 $2^k\varepsilon$ 到 $2^{k+1}\varepsilon$ 的环带拆分，分别用核的两条界，
+\[
+ |(K_\varepsilon*f)(x)-f(x)|\le CI(\varepsilon)+2^nC\sum_{k=0}^\infty2^{-k\alpha}I(2^{k+1}\varepsilon).
+\]
+先用 $I$ 的统一上界和几何级数控制尾项，再令 $\varepsilon\downarrow0$ 使有限项逐项趋零。}
+\Pitfall{无穷远处 $I$ 趋于 $v_n|f(x)|$，未必为零。若只用不带绝对偏差的球平均条件，截在 $(-1,1)$ 上的符号函数在原点平均为零，单侧核 $\varepsilon^{-1}\ind_{(0,\varepsilon)}$ 却给出 $-1$（$0<\varepsilon<1$）。}
+\Fact{另一种分环法}{仍记 $u(y)=|f(x-y)-f(x)|$。取 $\delta$ 使 $r\le2\delta$ 时 $\int_{B_r}u\le\eta v_nr^n$。内球贡献至多 $Cv_n\eta$。取 $r_k=2^k\varepsilon<\delta$，环带 $r_k\le |y|<\min(2r_k,\delta)$ 的误差至多}
 \[
  C\varepsilon^\alpha r_k^{-n-\alpha}\eta v_n(2r_k)^n
  =2^n Cv_n\eta\,2^{-k\alpha}.
@@ -64,9 +71,17 @@
 \Fact{远处与近处}{记 $T_\varepsilon(\delta)=\int_{|y|\ge\delta}|K_\varepsilon(y)|\,dy$，则球外误差至多 $C\varepsilon^\alpha\delta^{-n-\alpha}\|f\|_1+|f(x)|T_\varepsilon(\delta)\to0$。近处等比求和后令 $\eta\downarrow0$。}
 \Fact{反例}{仅有一般恒同逼近时可令权重集中在例外集上。例如 $I_j=(2^{-j},2^{-j}+4^{-j})$，$f=\mathbf1_{\bigcup_{j\ge1}I_j}$ 在零点的球平均趋零，因为半径约 $2^{-j}$ 时截取的总长为 $O(4^{-j})$。但 $K_\varepsilon=4^j\mathbf1_{-I_j}$（$2^{-j}<\varepsilon\le2^{1-j}$，$\varepsilon>1$ 时沿用 $K_1$）给出 $(K_\varepsilon*f)(0)=1$。}
 \end{RefUnit}
+\Needspace{20\baselineskip}
 \begin{RefUnit}{18.6}
 \Topic{18.6}{磨光核与紧支光滑逼近}
 \Fact{两个核}{有界、积分为一且满足 $|K(y)|\le A|y|^{-n-\alpha}$ 的核展缩后满足强条件。将 $y/\varepsilon$ 代入衰减界，乘 $\varepsilon^{-n}$ 得 $A\varepsilon^\alpha |y|^{-n-\alpha}$。另由有界性得 $\|K\|_\infty\varepsilon^{-n}$。例如 $\mathbf1_{B_1}/v_n$ 给出球平均。将 $c\exp(-1/(1-|y|^2))$ 在单位开球外补零，取 $c$ 使积分为一，得到紧支光滑核 $\rho$。负号使指数函数比 $1-|y|^2$ 的任意正幂更快趋零，各阶导数在边界上也都为零。}
 \Fact{卷积求导}{$f\in L^1$ 时 $\rho_\varepsilon*f\to f$ 几乎处处，$f\in L^p$（$1\le p<\infty$）时有 $L^p$ 收敛。后者由 Hölder 知局部可积。当 $|x-x_0|<1$ 时，$\rho_\varepsilon(x-y)$ 在 $|y-x_0|>1+\varepsilon$ 处为零。可先把 $f$ 截在该闭球上，再用 \See{15.6} 将任意阶导数落到核上。若 $f$ 处处为正，卷积仍处处为正，可见光滑不保证紧支。}
-\Fact{稠密}{设 $1\le p<\infty$，先选 $R$ 使 $f_R=f\mathbf1_{B_R}$ 与 $f$ 的 $L^p$ 距离小于 $\eta/2$，再选 $\varepsilon$ 使 $\rho_\varepsilon*f_R$ 与 $f_R$ 的距离小于 $\eta/2$。此时卷积光滑。若 $|x|>R+\varepsilon$，则 $|y|<R$ 蕴含 $|x-y|>\varepsilon$，故卷积在半径 $R+\varepsilon$ 的闭球外为零。两次误差之和不足 $\eta$，故 $C_c^\infty$ 在 $L^p$ 中稠密。无穷范数下常函数一是反例。}
+\Fact{稠密}{设 $1\le p<\infty$，先选 $R$ 使 $f_R=f\mathbf1_{B_R}$ 与 $f$ 的 $L^p$ 距离小于 $\eta/2$，再选 $\varepsilon$ 使 $\rho_\varepsilon*f_R$ 与 $f_R$ 的距离小于 $\eta/2$。此时卷积光滑，支集含于 $\supp\rho_\varepsilon+\supp f_R$，因为非零乘积要求 $y$ 与 $x-y$ 各落在相应支集，且两紧集的和闭。若 $|x|>R+\varepsilon$，则 $|y|<R$ 蕴含 $|x-y|>\varepsilon$，故卷积在半径 $R+\varepsilon$ 的闭球外为零。两次误差之和不足 $\eta$，故 $C_c^\infty$ 在 $L^p$ 中稠密。无穷范数下常函数一是反例。}
+\end{RefUnit}
+\begin{RefUnit}{18.7}
+\Topic{18.7}{稠密测试与范数公式}
+\Fact{反向测试}{设 $1\le p<\infty$，$1/p+1/q=1$，$\Gamma$ 在实 $L^q(\R^n)$ 中稠密。实值可测 $f$ 若对所有 $\varphi\in\Gamma$ 满足 $\int|f\varphi|\le M\|\varphi\|_q$，$0\le M<\infty$，则 $f\in L^p$ 且 $\|f\|_p\le M$。}
+\Reason{对任意非负紧支简单函数 $h$，取 $\varphi_j\in\Gamma$ 在 $L^q$ 中趋于 $h$。有限 $q$ 时由依测度收敛抽出几乎处处收敛子列，无穷 $q$ 时删去可数个例外零集即可。Fatou 给出 $\int |f|h\le\liminf_k\int|f\varphi_{j_k}|\le M\|h\|_q$，再用 \See{18.1} 的简单函数反向测试。}
+\Fact{光滑测试}{$1<p<\infty$ 可取 $\Gamma=C_c^\infty$。$p=1$ 时它在 $L^\infty$ 中不稠密，但可直接取 $\rho_1*\ind_{B_{R+1}}$，其值在 $[0,1]$ 内且在 $B_R$ 上为 $1$，令 $R\to\infty$ 得 $\int|f|\le M$。}
+\Fact{范数公式}{已知 $f\in L^p$ 且 $\Gamma$ 稠密时，$\|f\|_p=\sup_{0\ne\varphi\in\Gamma}\int f\varphi/\|\varphi\|_q$。逼近任一非零测试，分母趋于正数，分子由 Hölder 连续。尚不知可积性时不能用此连续性代替 Fatou。}
 \end{RefUnit}

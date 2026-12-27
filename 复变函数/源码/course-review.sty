@@ -1,6 +1,8 @@
 % 分卷、章回、节、页眉和字体均由原 course-notes-style 模板排印。
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{course-review}[2026/12/23]
+\ProvidesPackage{course-review}[2026/12/26]
+% 复习册的注记色单独定义，不影响详版。
+\definecolor{CourseAlert}{HTML}{8C4B3B}
 \providecommand{\N}{\mathbb{N}}\providecommand{\Z}{\mathbb{Z}}
 \providecommand{\Q}{\mathbb{Q}}\providecommand{\R}{\mathbb{R}}\providecommand{\C}{\mathbb{C}}
 % 顺着页码打开同目录中的详版。PDF 对目标页使用从零开始的页索引。
@@ -10,16 +12,37 @@
   \special{pdf:bann << /Subtype /Link /Border [0 0 0] /A << /S /GoToR
     /F << /Type /Filespec /F <\RefFileBytes> /UF <\RefFileName> >>
     /D [\number\numexpr\RefPageNumber-1\relax\space /Fit] >> >>}%
-  详版第\,\RefPageNumber\,页\special{pdf:eann}%
+  \textcolor{CourseRecall}{详版第\,\RefPageNumber\,页}\special{pdf:eann}%
   \endgroup}
 \newenvironment{RefUnit}[1]{\par}{\par}
 \newcommand{\Topic}[2]{\csname RefTitle#1\endcsname}
 \newcommand{\ReviewHeading}[2]{%
   \section[#2]{#2\hfill\mbox{\normalfont\small \DetailPage{#1}}}%
   \label{rs:#1}}
-\newcommand{\See}[1]{\hyperref[rs:#1]{\mbox{§#1}}}
-\newcommand{\Quick}[1]{\subsection*{#1}}
-\newcommand{\Fact}[2]{\par\noindent\textbf{#1}\enspace\ignorespaces#2\par}
-\newcommand{\Pitfall}[1]{\Fact{注}{#1}}
-\newcommand{\Reason}[1]{\par\noindent{\bfseries 证明}\enspace\ignorespaces#1\par}
+\newcommand{\See}[1]{\hyperref[rs:#1]{\textcolor{CourseRecall}{\mbox{§#1}}}}
+% 复习版内部小标题：黛蓝左杠配细底线，快速定位知识块。
+\newcommand{\Quick}[1]{%
+  \subsection*{\textcolor{CourseRecall}{\rule[-0.1ex]{2.4pt}{0.86em}}\enspace\textcolor{CourseRecall!88!black}{#1}}}
+% 结论与要点：墨青小杠配墨青标题，高密度且一眼可辨。
+\newcommand{\Fact}[2]{%
+  \par\addvspace{.32\baselineskip}\noindent
+  {\textcolor{CourseResult}{\rule[0.08ex]{2.2pt}{0.76em}}\enspace\textbf{\textcolor{CourseResult}{#1}}}\enspace\ignorespaces#2\par}
+% 易错点与边界注记：绛褐轻底竖线框，与普通结论拉开层次。
+\newcommand{\Pitfall}[1]{%
+  \begin{tcolorbox}[enhanced jigsaw,breakable,sharp corners,boxrule=0pt,frame hidden,boxsep=0pt,
+    left=7.5pt,right=6.5pt,top=3pt,bottom=3.2pt,
+    before skip=.38\baselineskip,after skip=.38\baselineskip,lines before break=2,
+    colback=CourseAlert!3.2!white,
+    borderline west={1.1pt}{-0.9pt}{CourseAlert!78!white}]
+    {\heiti\bfseries\color{CourseAlert}注}\enspace\ignorespaces#1
+  \end{tcolorbox}}
+% 证明脉络：岩灰轻底竖线框，快扫复习时可一眼跳过，精读时一目了然。
+\newcommand{\Reason}[1]{%
+  \begin{tcolorbox}[enhanced jigsaw,breakable,sharp corners,boxrule=0pt,frame hidden,boxsep=0pt,
+    left=7.5pt,right=6.5pt,top=2.8pt,bottom=3pt,
+    before skip=.28\baselineskip,after skip=.4\baselineskip,lines before break=2,
+    colback=CourseAside!2.4!white,
+    borderline west={1pt}{-0.9pt}{CourseAside!58!white}]
+    {\heiti\bfseries\color{CourseAside}证明}\enspace\ignorespaces#1
+  \end{tcolorbox}}
 \endinput

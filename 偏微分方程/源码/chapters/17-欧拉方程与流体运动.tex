@@ -1,0 +1,533 @@
+\chapter{计出入推得流体方程\quad 追旋涡辨明奇性来由}
+
+站在桥上俯瞰自左向右奔流的河水，若是上游涌来一股密度较大的盐水，桥下固定仪器测得的密度读数便会渐渐攀升——但这能说明水流本身被压缩了吗？显然不能：即便每一滴水本身的密度纹丝不动，仅仅因为流过桥下的水体换了批，定点读数照样会变化。
+
+把定点观察（欧拉视角）与随水漂流（拉格朗日视角）严格区分开来，质量守恒立刻表明真正控制流体微团体积伸缩的是速度场的散度，配合动量平衡便导出经典的 Euler 流体方程。更引人入胜的是，对于无外力的常密度不可压缩 Euler 流，二维流场中的涡量只随质点平流守恒，而三维涡量方程里却多出一个致命的涡线拉伸项，它正是三维流体动力学至今悬而未决的核心难题。
+
+\section{质量守恒与物质导数}
+
+为了把桥上定点观察与随水漂流两种变化率精确联系起来，先引入流体力学的基本场量与物质导数算子。
+
+\begin{courseconcept}
+把流体当作连续介质。在时刻 $t$、位置 $x$，记速度向量为 $u(t,x)$，单位体积的质量为密度 $\rho(t,x)$，压强为标量 $p(t,x)$。先设各量足够光滑，$\rho>0$。沿流体质点计算变化率的算子叫作\textbf{物质导数}，
+\[
+ D_t=\partial_t+u\cdot\nabla,\qquad
+ (u\cdot\nabla)h=\sum_{j=1}^d u_j\partial_j h .
+\]
+对向量逐分量使用这个公式。这里 $d$ 是空间维数，$\partial_j=\partial_{x_j}$。
+\end{courseconcept}
+
+质点轨迹满足 $X'(t)=u(t,X(t))$。链式法则给出
+\[
+ \frac{d}{dt}h(t,X(t))=(D_t h)(t,X(t)).
+\]
+在桥上测到的则是固定 $x$ 时的 $\partial_t h$。即使 $D_t\rho=0$，仍有 $\partial_t\rho=-u\cdot\nabla\rho$，它未必为零。
+
+\subsection{在水中想象一个固定的盒子}
+
+用一张假想的曲面 $S$ 围出有界光滑区域 $V$，让水自由穿过它。盒子的位置固定，里面的水可以换。里面的总质量为 $\int_V\rho(t,x)\,dx$。取边界上的一小片，面元为 $dS$，单位外法向为 $n$。流速的切向分量平行于曲面，只有法向分量 $u\cdot n$ 贡献穿过曲面的通量。
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=.98]
+\draw[thick,accentblue] (0,0) ellipse (2.15 and 1.28);
+\node at (-.45,0) {$V$};
+\node at (-1.68,1.16) {$S$};
+\draw[very thick,pdeink] (2.15,0) arc (0:14:2.15 and 1.28);
+\draw[very thick,pdeink] (2.15,0) arc (0:-14:2.15 and 1.28);
+\draw[->,thick] (2.15,0)--(3.0,0) node[below] {$n$};
+\draw[->,thick,accentblue] (2.15,0)--(4,1.36) node[right] {$u$};
+\draw[dashed] (4,1.36)--(4,0);
+\draw[<->,readbar] (2.15,-.68)--(4,-.68) node[midway,below] {$u\cdot n$};
+\draw[thin,readbar] (2.15,-.23)--(2.15,-.78) (4,0)--(4,-.78);
+\draw[->,thick,accentblue] (-2.85,-.48)--(-1.28,-.48) node[above] {$u$};
+\end{tikzpicture}
+\end{center}
+先看右边。每单位时间、单位面积向外通过的体积是 $u\cdot n$，再乘 $\rho$ 才得到质量。左边箭头指向盒内，点积为负。若全边界的积分为正，盒内质量应当减少。于是
+\[
+ \frac{d}{dt}\int_V\rho\,dx
+ =-\int_S\rho u\cdot n\,dS
+ =-\int_V\divg(\rho u)\,dx .
+\]
+左边的区域不动，可把时间导数移进去。这给出每个小球上 $\partial_t\rho+\divg(\rho u)$ 的积分都是零。如果在某一点为正，由连续性，在以它为中心的一个小球里就处处为正，矛盾。负的情形同理。
+
+\begin{courseboard}
+\begin{proposition}[连续性方程]
+对每个固定小区域，质量增加率等于净流入率，等价于
+\[
+ \partial_t\rho+\divg(\rho u)=0,\qquad
+ \text{也即}\quad D_t\rho+\rho\,\divg u=0 .
+\]
+\end{proposition}
+\end{courseboard}
+\begin{proof}
+从积分到逐点的推导已在上面完成。反过来在 $V$ 上积分，对散度项用散度定理，就得到原来的质量平衡式。展开
+\[
+ \sum_j\partial_j(\rho u_j)
+ =\sum_j(\partial_j\rho)u_j+\rho\sum_j\partial_j u_j
+ =u\cdot\nabla\rho+\rho\,\divg u
+\]
+即得第二种写法。
+\end{proof}
+
+当 $\divg u<0$ 时，跟着这一小团水走会看到密度上升。桥上读数的变化还含有 $-u\cdot\nabla\rho$。先把这两种变化分开，等写出速度方程，就能造一个同时满足两条定律的例子。
+
+\section{动量平衡与应力}
+
+现在把盒内的质量换成动量 $\int_V\rho u\,dx$。就算盒内外交换的水一样重，流入的水很快，流出的水很慢，带进来的动量也可能比带出去的多。除此以外，重力会拉着盒里的水，外面的水会挤压里面的水。怎样区分这三种作用？
+
+\subsection{体积、面积与所选的法向}
+
+流出一单位质量就带走一份速度 $u$，所以向外的动量通量为 $u(\rho u\cdot n)$。重力作用在每一点的质量上。用 $f$ 表示单位质量受到的体力，例如竖直向上为第三轴时，取 $f=(0,0,-g)$，$g>0$。小体积 $dx$ 的质量是 $\rho\,dx$，它受到的体力为 $\rho f\,dx$。若另用 $F$ 表示单位体积受力，才写成 $F\,dx$，两种记法有 $F=\rho f$。
+
+邻近的水隔着一小片截面相互作用。截面转个方向，受力也可能跟着转。把单位面积上外侧对内侧的力记为 $T(n)$。同一点处，以三个坐标方向为法向得到的是三个向量，正好能排成一个矩阵。
+
+\begin{courseconcept}
+在经典连续介质的应力描述中，\textbf{应力张量} $\sigma$ 给出截面上的面力
+\[
+ T(n)=\sigma n,\qquad
+ T_i(n)=\sum_j\sigma_{ij}n_j,\qquad \sigma_{ij}=T_i(e_j).
+\]
+第 $j$ 列是以 $e_j$ 为法向时的面力。这里采用面力对法向的线性关系，因而 $T(-n)=-T(n)$。
+\end{courseconcept}
+
+\Needspace{9\baselineskip}
+只考虑正压强时，外面向里推，$T(n)=-pn$，故 $\sigma=-pI$。在下面两处截面上，取内侧为阴影一侧。先选外法向，再画压强产生的箭头，两支箭头都要指回内侧。
+
+\begin{center}
+\begin{tikzpicture}[>=Stealth,scale=.86]
+\foreach \a/\b in {0/0,6/32}{
+ \begin{scope}[shift={(\a,0)},rotate=\b]
+ \fill[accentblue!7] (-2.1,-1.05) rectangle (0,1.05);
+ \draw[thick] (0,-1.15)--(0,1.15);
+ \draw[->,thick] (0,0)--(1.36,0) node[right] {$n$};
+ \draw[->,thick,accentblue] (0,0)--(-1.55,0) node[above] {$-pn$};
+ \end{scope}}
+\end{tikzpicture}
+\end{center}
+
+若盒内的水静止，边界上 $u\cdot n=0$，压强依旧可以不为零。水能带着动量过界，力也能隔着边界传递。把这两件事合写到一个通量里之前，先分别算清符号。
+
+\subsection{哪一项要对哪一个下标求和}
+
+对固定的 $V$ 写牛顿第二定律，先扣掉流出的动量，再加两种力，
+\[
+ \frac{d}{dt}\int_V\rho u\,dx
+ =-\int_S u(\rho u\cdot n)\,dS
+   +\int_V\rho f\,dx+\int_S\sigma n\,dS .
+\]
+右边有两个向量面积分。想用散度定理，先盯住第 $i$ 个分量。第一个面积分的相应被积函数为
+\[
+ u_i\rho\sum_j u_jn_j=\sum_j(\rho u_i u_j)n_j,
+\]
+恰好是向量 $\rho u_i u$ 与 $n$ 的点积。末项换成矩阵的第 $i$ 行与 $n$ 的点积。于是约定
+\[
+ (u\otimes u)_{ij}=u_i u_j,\qquad
+ (\divg A)_i=\sum_j\partial_j A_{ij}.
+\]
+这里按行取散度，$i$ 指出正在算哪一份动量，$j$ 才沿着通量的方向求和。对每一行重复上一节的小球论证，便得到动量的守恒形式。
+
+\begin{courseboard}
+\begin{proposition}[动量方程的两种形式]
+在光滑情形，结合质量守恒，有
+\[
+ \partial_t(\rho u)+\divg(\rho u\otimes u)=\rho f+\divg\sigma
+ \quad\Longleftrightarrow\quad
+ \rho D_t u=\rho f+\divg\sigma .
+\]
+\end{proposition}
+\end{courseboard}
+\begin{proof}
+用乘积法则展开动量通量。含 $u_i$ 的导数的项组成加速度的对流部分，其余项可由连续性方程消去。
+\[
+ \sum_j\partial_j(u_i\rho u_j)
+ =\rho\,u\cdot\nabla u_i+u_i\,u\cdot\nabla\rho
+   +u_i\rho\,\divg u .
+\]
+时间导数还有 $\rho\partial_t u_i+u_i\partial_t\rho$。其中带公因子 $u_i$ 的三项合起来为
+\[
+ u_i(\partial_t\rho+u\cdot\nabla\rho+\rho\,\divg u)=0 .
+\]
+故左边恰剩 $\rho D_tu_i$。把零项添回去就是反向推导。
+\end{proof}
+
+用静水验算一次。只考虑压强时，$(\divg\sigma)_i=-\sum_j\partial_j(p\delta_{ij})=-\partial_i p$。若密度恒为 $\rho_0>0$，静止时有 $\partial_3p=-\rho_0g$。沉到两倍深处，压强相对水面的增量也加倍。漏掉 $\rho_0$ 会导致换一种密度的液体，压强增量竟然不变。还可在水中放一个完全浸没的物体，把它所占的区域记为 $V$，把静水压强线性地延入 $V$，沿封闭表面积分 $-pn$。由散度定理，静水给它的合力为 $-\int_V\nabla p\,dx$，正好与它排开的水的重力反向且等大，这就是浮力。
+
+\section{可压缩性与黏性}
+
+\subsection{不改变体积的流动}
+
+取一小团水，给它做个记号，让边界跟着质点走。它在某一时刻占据 $V$，经过很短的时间 $h$，边界沿法向移了 $h\,u\cdot n+o(h)$。沿边界累加，体积的瞬时变化率是 $\int_{\partial V}u\cdot n\,dS$。这里的区域跟水一起走。上一节的盒子固定在桥下，过界的水有进有出。
+
+\begin{courseconcept}
+每一小团流体的体积都保持不变，称流动\textbf{不可压缩}。由散度定理和小球论证，
+\[
+ \int_{\partial V} u\cdot n\,dS=0\quad\text{对每个 }V
+ \quad\Longleftrightarrow\quad \divg u=0 .
+\]
+在质量守恒且 $\rho>0$ 时，这也等价于 $D_t\rho=0$。
+\end{courseconcept}
+
+积分为零只要求进出相抵。若处处 $u\cdot n=0$，连水都过不去了。不同水层原有的密度可以不同，例如一层油、一层水，或一层淡水、一层盐水。为沿用光滑假设，下面用连续变化的盐度来想象这件事，暂时忽略扩散。
+
+\begin{example}[在桥上测密度]
+取平面上的 $u=(1,0)$，无体力，压强恒定。先挑一个处处为正的密度剖面 $2+\sin x$。想让它跟着水走，只须令
+\[
+ \rho(t,x,y)=2+\sin(x-t).
+\]
+有 $\divg u=0$，$\partial_t\rho=-\cos(x-t)$，$u\cdot\nabla\rho=\cos(x-t)$。两项抵消，$D_t\rho=0$。常速度还使 $D_tu=0$，所以只计压强时的动量方程也成立。站在 $x=0$ 的桥上，读数为 $2-\sin t$。固定地点的密度确实会变，水却始终没有被压缩。
+\end{example}
+
+把初始密度改为 $2+\sin y$ 再试一次。桥上读数现在不随时间变，仍能辨出水层之间的差别。若初始密度处处都是同一个常数，沿每条轨迹保持它才会得到时空常密度。
+
+\Needspace{11\baselineskip}
+\subsection{不计黏性时的 Euler 方程}
+
+\begin{courseboard}
+只取 $\sigma=-pI$，得到\textbf{可压缩 Euler 方程}的质量和动量部分
+\[
+ D_t\rho+\rho\,\divg u=0,\qquad
+ \rho D_tu=\rho f-\nabla p .
+\]
+若另要求不可压缩，就写成
+\[
+ \divg u=0,\qquad D_t\rho=0,\qquad \rho D_tu=\rho f-\nabla p .
+\]
+特别地，若 $\rho\equiv\rho_0>0$，仅须解 $\divg u=0$ 与
+$D_tu=f-\nabla p/\rho_0$。
+\end{courseboard}
+
+这里有个容易误删的方程。既然不可压缩与 $D_t\rho=0$ 等价，第二行能否只保留两式？这个等价用过质量方程。把质量方程换成 $D_t\rho=0$ 以后，就靠 $\divg u=0$ 才能把它还原出来。若只保留 $\divg u=0$ 和动量方程，取 $u=0$、$f=0$、$p$ 常数，连 $\rho=1+t$（$t\ge0$）也能代进去。若只保留 $D_t\rho=0$ 和动量方程，令 $\rho=1$，$u=x/(1+t)$，仍取 $f=0$、$p$ 常数。此时 $D_tu=0$，却有 $\divg u=d/(1+t)$。
+
+反过来看可压缩情形。把速度的 $d$ 个分量也算进去，只有 $d+1$ 个方程，未知量却有 $d+2$ 个。常用的补法是指定压强律 $p=P(\rho)$。若压强还取决于温度或熵，另须热力学关系和相应的演化方程。不可压缩时，压强用来维持无散约束。以常密度、无外力为例，对动量方程取散度，利用 $\partial_t\divg u=u\cdot\nabla\divg u=0$，得
+\[
+ -\Delta(p/\rho_0)=\sum_{i,j}\partial_i u_j\,\partial_j u_i .
+\]
+求压强还要配合边界条件或无穷远条件。给压强加一个仅依赖时间的量不影响速度方程。
+
+\subsection{把相邻水层的摩擦写进应力}
+
+上面一层水走得快，下面一层走得慢，层与层之间会传递切向力。若所有水层一起作等速平移，即使速度很大，也没有这种相对滑动。于是先看速度的空间导数。再试刚性转动 $u=(-y,x)$。它保持任意两点的距离，梯度矩阵却不为零。怎样才把这种转动排除掉？
+
+\begin{courseconcept}
+令 $(\nabla u)_{ij}=\partial_j u_i$。各向同性牛顿流体的一种常系数应力律为
+\[
+ \sigma=-pI+\mu\bigl(\nabla u+(\nabla u)^{\mathsf{T}}\bigr)
+             +\lambda(\divg u)I .
+\]
+两个黏性项都对称。速度梯度的对称部分量度形变，刚性转动的梯度是反对称矩阵，在这里恰好消去。$\mu$ 为剪切黏度，$\lambda$ 为第二黏度系数。纯膨胀 $u=ax$ 时，两项合成 $(\lambda+2\mu/d)(\divg u)I$。通常取 $\mu>0$，$\lambda+2\mu/d\ge0$。
+\end{courseconcept}
+
+还可用 $u=(y,0)$ 检验。取水平截面，$n=e_2$，则 $\sigma n=(\mu,-p)$。这次出现了水平力，正好把下侧较慢的水往前拉。求散度时，速度梯度和它的转置给出不同的项，分别为
+\[
+ \sum_j\partial_j\partial_j u_i=\Delta u_i,\qquad
+ \sum_j\partial_j\partial_i u_j=\partial_i\divg u .
+\]
+因此质量方程不变，动量方程改为\textbf{可压缩 Navier--Stokes 方程}的动量部分
+\[
+ \rho D_tu=\rho f-\nabla p+\mu\Delta u+(\lambda+\mu)\nabla\divg u .
+\]
+仍需说明压强如何确定。不可压缩时再加 $\divg u=0$、$D_t\rho=0$，末项消失。若进一步取常密度 $\rho_0$，则
+\[
+ \divg u=0,\qquad
+ \partial_tu+(u\cdot\nabla)u=f-\nabla(p/\rho_0)+\nu\Delta u,\qquad
+ \nu=\mu/\rho_0 .
+\]
+上一回的黏性系数 $\nu$ 在这里对应 $\mu/\rho_0$。令 $\nu=0$，保留压强和无散约束，便回到不可压缩 Euler 方程。一维无散条件 $u_x=0$ 则排除了 Burgers 方程中的斜坡初值。
+
+\subsection{先把初值问题问清楚}
+
+初值问题还取决于区域与外力。全空间、周期区域和球面都没有实体岸壁。有岸时须规定法向速度，在随地球转动的坐标系中须计入惯性力。混合流体还要分别记录各成分的通量，导电流体则要考虑电磁力及磁场的演化。
+
+先把这些选择固定，给定初值，能否在一段短时间里求出解？即使能求出一个解，也要问是否唯一。有限维常微分方程里，Peano 定理在右端连续时给出局部存在，Picard 定理再要求右端对状态变量局部一致 Lipschitz，从而还保证唯一性。例如 $z'=2\sqrt{|z|}$、$z(0)=0$ 除了零解，还有 $z(t)=\max(t-a,0)^2$（$a\ge0$）。两段在 $t=a$ 处导数都为零。
+
+给定函数空间后，短时间内解的存在性、唯一性和对初值的连续依赖合称\textbf{局部适定性}。若要预测一天后的流动，就需要能覆盖一天的寿命下界。即使解始终光滑，初值的小扰动在长时间后是否仍小，也要另作稳定性分析。
+
+\section{二维涡量与剪切流}
+
+把一小滴染料放在水面上，颜色可以被拉成极细的丝。若每一粒水的颜色都不变，为什么照片中相邻两点的色差会越来越大？先找一个由速度本身算出的量，让它也像染料一样随水走。
+
+以下研究无外力、常密度的不可压 Euler 方程。把压强除以常密度，仍用 $p$ 表示所得的量，于是
+\[
+ D_tu=-\nabla p,\qquad \divg u=0,\qquad D_t=\partial_t+u\cdot\nabla .
+\]
+初速度 $u_0$ 必须无散。设已经得到局部适定性，取解的最大正向存在区间 $[0,T_*)$。还要问 $T_*$ 是否有限，接近 $T_*$ 时哪些量先失控。即使 $T_*=\infty$，也还有长期行为的问题。例如一股平行水流受一点扰动，以后是越来越乱，还是仍接近某股平行水流？这些问题都得先说清楚用什么范数来量扰动。
+
+\subsection{对动量方程取旋度}
+压强使两条速度方程牵在一起。为消去它，把第二条方程对 $x_1$ 求导，减去第一条对 $x_2$ 的导数。右端的混合偏导恰好相消，左端就出现一个新的未知量。
+
+\begin{courseconcept}
+\begin{definition}[平面涡量]
+在平面上，速度 $u=(u_1,u_2)$ 的\textbf{涡量}为
+$\omega=\partial_1u_2-\partial_2u_1$。这里 $\partial_i$ 是对 $x_i$ 求偏导。
+\end{definition}
+\end{courseconcept}
+
+它量的是怎样的转动？在边长很小的正方形边界上逆时针绕一圈，把速度沿切线的分量对弧长积分。由平面 Green 公式，这个积分等于正方形内涡量的积分。除以面积再把方形缩向一点，在涡量连续处就得到该点的涡量。例如绕原点以角速度 $a$ 刚性转动时，$u=(-ax_2,ax_1)$，涡量是 $2a$。
+
+\begin{courseboard}
+\begin{proposition}[平面涡量的输运]
+对上述方程的光滑解，$D_t\omega=0$。若流体轨道满足 $\dot X(t)=u(t,X(t))$，则 $\omega(t,X(t))=\omega(0,X(0))$。
+\end{proposition}
+\end{courseboard}
+\begin{proof}
+空间求导不能径直穿过 $D_t$。多出的项中，导数落到了搬运速度上。写成分量就是
+\[
+ \partial_i(D_t u_j)=D_t(\partial_i u_j)+
+ \sum_{k=1}^2\partial_i u_k\,\partial_k u_j .
+\]
+分别取 $(i,j)=(1,2),(2,1)$ 再相减。两个和式的差为
+\[
+ \partial_1u_1\,\partial_1u_2+\partial_1u_2\,\partial_2u_2
+ -\partial_2u_1\,\partial_1u_1-\partial_2u_2\,\partial_2u_1
+ =\omega\,\divg u .
+\]
+于是 $D_t\omega+\omega\,\divg u=0$。用不可压缩条件，再用沿轨道的链式法则即得结论。
+\end{proof}
+
+在轨道把区域一一映到自身的时间内，涡量的最大绝对值因而不变。这里也看出了一个困难。第一回给定速度搬运染料，现在要靠被搬运的涡量找回速度。在全平面上若令 $u=(-\partial_2\psi,\partial_1\psi)$，则散度自动为零，余下的是 Poisson 方程 $\Delta\psi=\omega$。还得规定无穷远的行为。只给散度和旋度，给速度加一个常向量，这两项都察觉不到。
+
+\subsection{始终光滑，梯度能长多快}
+把涡量方程再对空间求导，设 $(\nabla u)_{ij}=\partial_j u_i$，便有
+\[
+ D_t\nabla\omega=-(\nabla u)^{\mathsf{T}}\nabla\omega .
+\]
+沿同一条轨道，右边的矩阵可以放大向量。或者盯住两粒涡量相差 $1$ 的水，若它们在平面中的距离缩到 $h$，中间某点的涡量梯度至少是 $1/h$。所以守住涡量本身还不够。
+
+下面几个研究结果用来说明问题的范围，只述结论。记 $H^s$ 为以平方可积性度量 $s$ 阶正则性的 Sobolev 空间。沿用 §8.2 的 Fourier 变换约定，在 $\R^d$ 上有
+\[
+ \|v\|_{H^s}^2=\int_{\R^d}(1+|\xi|^2)^s|\widehat v(\xi)|^2\,d\xi .
+\]
+对向量把各分量的范数平方相加。正整数阶时，由求导对应乘频率及 Plancherel 等式，这给出与弱导数定义等价的范数。非整数的 $s$ 也能代入这个式子。
+
+\textbf{光滑解与长时间增长：}从 Wolibner、Hölder 到 Kato，二维流动的整体理论有几种不同的表述。用第八回的记号来说，在 $\R^2$ 上，无散初速度 $u_0\in H^s$，$s>2$，给出唯一整体的 $H^s$ 速度解。若换到单位圆盘，取速度在边界上法向分量为零的光滑解，一般的涡量梯度上界允许双指数增长，即形如 $\exp(C\exp(Ct))$ 的上界，$C$ 可以依赖初值。Kiselev 与 Šverák 构造了圆盘上的光滑初值，使梯度的最大范数确能达到双指数增长的量级。每个有限时刻这个数仍有限。要把这个例子搬到全平面，首先得说明边界原来起了什么作用。
+
+\textbf{唯一性要在哪一类解中问？}\enspace 初速度没有那么光滑时，仍可用涡量描述解。例如在全平面上，初涡量属于 $L^1\cap L^\infty$，速度由衰减的 Biot--Savart 公式恢复，
+\[
+ u(t,x)=\frac1{2\pi}\int_{\R^2}\frac{(x-y)^\perp}{|x-y|^2}\omega(t,y)\,dy,
+ \qquad (z_1,z_2)^\perp=(-z_2,z_1).
+\]
+第三回用 $-\Delta$ 的基本解 $\Gamma=-(2\pi)^{-1}\log|x|$。这里求 $\Delta\psi=\omega$，所以取 $-\Gamma$ 的梯度，再逆时针转过直角，得到上式的核。积分在 $|x-y|<1$ 处靠涡量有界和 $1/|x-y|$ 局部可积，在外面靠涡量可积。Yudovich 理论给出在每个有限时间段保持这两种涡量界的唯一整体弱解。弱输运方程的含义是对每个紧支于 $[0,\infty)\times\R^2$ 的光滑 $\varphi$ 都有
+\[
+ \int_0^\infty\!\!\int_{\R^2}\omega(\partial_t\varphi+u\cdot\nabla\varphi)\,dx\,dt
+ +\int_{\R^2}\omega_0(x)\varphi(0,x)\,dx=0 .
+\]
+从光滑方程分部积分即可核对初值项的正号，其中用到了 $\divg u=0$。
+
+若将有界性放宽到有限次幂可积，上述唯一性还能成立吗？须说明有无外力。Vishik 的非唯一性构造包含外力。Bruè、Colombo 与 Kumar 对无外力问题给出了某个 $p>1$ 的例子。Hou、Qin、Song 与 Zhang 的预印本则对每个给定的 $1<p<\infty$ 在全平面给出初涡量属于 $L^1\cap L^p$ 的非唯一弱解例。初值可以随 $p$ 改变。即使一个函数属于每个有限次幂空间，也不能就此断定它有界，例如 $(0,1)$ 上的 $-\log x$。令 $x=e^{-s}$，所得积分为 $\int_0^\infty s^p e^{-s}\,ds<\infty$。
+
+\Needspace{16\baselineskip}
+\subsection{平行剪切流怎样拉细一滴染料}
+在水平周期、竖直无限的区域上写 $x=x_1,\ y=x_2$。取 $U(x,y)=(y,0)$，压强为常数。这叫做 Couette 流。因为速度只随高度改变，而质点不改变高度，所以 $(U\cdot\nabla)U=y\partial_x U=0$，且 $\divg U=0$。上面各层向右走，下面各层向左走，涡量恒为 $-1$。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small,>=Stealth]
+\foreach \a/\b/\t in {0/0/0,5.9/1.3/1.3}{
+ \begin{scope}[shift={(\a,0)}]
+ \draw[->,gray](-2,0)--(2,0)node[right]{$x$};
+ \draw[->,gray](0,-1.12)--(0,1.18)node[above]{$y$};
+ \filldraw[fill=CourseDefinition!15,draw=CourseDefinition,thick]
+ ({-.34-.8*\b},-.8)--({.34-.8*\b},-.8)--({.34+.8*\b},.8)--({-.34+.8*\b},.8)--cycle;
+ \foreach \k in {-.72,-.38,.38,.72}{
+  \draw[->,CourseResult,thick]({\k*\b},\k)--({\k*\b+.92*\k},\k);}
+ \node at (0,-1.49){$t=\t$};
+ \end{scope}}
+\end{tikzpicture}
+\end{center}
+图中只画一个周期内的一小块。粒子从 $(a,b)$ 走到 $(a+bt,b)$，矩形斜成平行四边形，面积不变。设染料初浓度为 $h_0(x,y)$，则
+\[
+ h(t,x,y)=h_0(x-ty,y),\qquad
+ \partial_y h=(\partial_yh_0-t\partial_xh_0)(x-ty,y).
+\]
+例如取 $h_0=1+\sin x$，浓度始终在 $0$ 与 $2$ 之间，竖直方向导数的最大绝对值却是 $t$。这算的是染料的梯度，底流的涡量始终为常数。
+
+现在稍改初速度，搬运者也会改变，刚才的公式不再给出答案。Bedrossian 与 Masmoudi 在 $\mathbb T\times\R$ 上证明，若用 Biot--Savart 公式由涡量扰动恢复速度扰动，不另加无旋流，则在涡量扰动总积分为零、竖直方向绝对一阶矩及 Gevrey $1/s$ 范数都充分小（$1/2<s\le1$）等条件下，速度相对某股邻近剪切流的差在 $L^2$ 中趋于零，极限剪切流未必恰是原来的 $(y,0)$。这里 $\mathbb T$ 表示周期方向，所用的 Gevrey 条件要求频率越高的成分衰减得越快。速度趋近剪切流与涡量出现越来越细的结构可以同时发生。
+
+\section{三维涡量与延拓判据}
+把平面流写成三维流 $u=(u_1,u_2,0)$，各分量与 $x_3$ 无关。它的旋度为 $\omega=(0,0,\omega_3)$，故 $(\omega\cdot\nabla)u=\omega_3\partial_3u=0$。一般三维流沿涡量方向的速度可以变化，这一项便要保留。
+
+\subsection{为什么三维多出拉伸项}
+\begin{courseboard}
+\begin{proposition}[涡量拉伸]
+无外力、常密度的三维不可压 Euler 方程的光滑解满足
+\[
+ \omega=\nabla\times u,\qquad D_t\omega=(\omega\cdot\nabla)u .
+\]
+\end{proposition}
+\end{courseboard}
+\begin{proof}
+用向量恒等式把输运项写成
+\[
+ (u\cdot\nabla)u=\nabla(|u|^2/2)-u\times\omega .
+\]
+例如第一分量右边是
+$\sum_i u_i\partial_1u_i-u_2(\partial_1u_2-\partial_2u_1)
++u_3(\partial_3u_1-\partial_1u_3)$，
+正好只留下沿流动方向的导数。另两项轮换下标即可。对动量方程取旋度，压强和平方项的梯度都消失，得到
+\[
+ \partial_t\omega=\nabla\times(u\times\omega)
+ =u\,\divg\omega-\omega\,\divg u+(\omega\cdot\nabla)u-(u\cdot\nabla)\omega .
+\]
+为核对第二个等号，第一分量展开是
+$\partial_2(u_1\omega_2-u_2\omega_1)-\partial_3(u_3\omega_1-u_1\omega_3)$。
+添入 $\partial_1(u_1\omega_1-u_1\omega_1)$，按乘积法则分别合并。旋度的散度恒为零，速度又无散，移项即得。
+\end{proof}
+
+对于开头嵌入三维的平面流，右端是 $\omega_3\partial_3u=0$。一般三维流却有
+\[
+ D_t\frac{|\omega|^2}{2}=\omega\cdot(\nabla u)\omega .
+\]
+矩阵的迹为零，并不使这个二次型处处为零。把一条随流体运动的短线段的两端速度相减，再除以初始长度，取极限也能看到这个矩阵。精确地说，若 $X(t,a)$ 表示从 $a$ 出发的轨道，则对初始标记求导得
+$\partial_t(\partial_{a_i}X)=(\nabla u)(t,X)\partial_{a_i}X$。
+涡量和随流体运动的切向量服从同一个线性方程，这就是“拉伸”的由来。
+
+\subsection{初值的正则性与解的寿命}
+流速对位置有多敏感，直接影响两条轨道能否靠得很近。设 $u_0\in H^s(\R^d)$。用 Fourier 反演估计一个空间导数，略去仅由维数及变换约定产生的常数，有
+\[
+ \|\nabla u_0\|_\infty
+ \le C\int_{\R^d}|\xi|\,|\widehat u_0(\xi)|\,d\xi
+ \le C\|u_0\|_{H^s}
+ \left(\int_{\R^d}\frac{|\xi|^2}{(1+|\xi|^2)^s}\,d\xi\right)^{1/2}.
+\]
+先对光滑速降函数作此计算，再以稠密性通过极限。大半径处的积分与 $\int_1^\infty r^{d+1-2s}\,dr$ 同敛散，故 $s>1+d/2$ 时可用，等号处恰好发散。
+
+三维的这一界线是 $5/2$。从 Lichtenstein 到 Kato 的局部理论中，初值的光滑性有不同的度量方法。在 $\R^3$ 上，无散初值 $u_0\in H^s$，$s>5/2$，有局部适定性。速度在 $H^s$ 中连续，时间导数在 $H^{s-1}$ 中连续。上面的计算只解释了界线的来历，构造解还需要对演化方程作估计。临界处一条估计失效，逻辑上并未排除其他证明。Bourgain 与 Li 的强不适定性结果还给出了真正的反例。
+
+\begin{classroomqa}
+\textbf{说不适定，究竟是哪一件事出了问题？}\enspace 一种现象叫做范数膨胀。以原点附近的光滑初值为例，任给小量 $\varepsilon>0$，初值范数可小于 $\varepsilon$，却在某个 $0<t_\varepsilon<\varepsilon$ 使解的同一范数大于 $1/\varepsilon$。若解映射在零点附近有公共时间段并连续地取值于该段的连续函数空间，就不可能这样。这里每次都可以换初值。固定一个光滑初值，问它的光滑解能否永远延续，是另一个问题。
+\end{classroomqa}
+
+\subsection{要延续光滑解，需积累多少涡量}
+\begin{courseboard}
+\begin{theorem}[Beale--Kato--Majda 延拓判据]
+在 $\R^3$ 上，设无外力、常密度不可压 Euler 方程的无散初速度属于 $H^m$，其中 $m\ge3$ 为整数。若相应 $H^m$ 解的最大正向存在时间 $T_*<\infty$，则
+\[
+ \int_0^{T_*}\|\omega(t)\|_{L^\infty}\,dt=\infty .
+\]
+\end{theorem}
+\end{courseboard}
+这一判据见回末所引 Chae 综述 §2.1 式 (2.4)，这里不证。若解已存在到 $T$ 以前，且该积分到 $T$ 仍有限，就能越过 $T$。例如在终点附近有 $\|\omega(t)\|_\infty\le C(T-t)^{-\alpha}$，$\alpha<1$，便能延拓。若只有 $\alpha=1$ 的上界，比较积分发散，不能由此判定实际积分也发散。
+
+\textbf{哪些量可以同时保持有界？}\enspace 对光滑周期解，速度乘到动量方程上再积分，输运项给出 $u\cdot\nabla(|u|^2/2)$，压力项给出 $\divg(pu)$。前者也是散度，故周期单元上总动能不变。动能只量速度的平方积分，判据却量它的导数在空间中的最大值。能量守恒与局部涡量越来越大并不矛盾。
+
+比较奇性构造时，可以把初值和边界各改一次。Elgindi 在全空间给出了初速度具有 $C^{1,\alpha}$ 正则性、$\alpha>0$ 充分小的有限时破裂例。怎样看清愈来愈小的结构？若它集中在 $x_*$ 附近、尺度为 $\ell(t)\downarrow0$，就用 $z=(x-x_*)/\ell(t)$ 放大这一带。自相似的想法是再除去振幅，寻找新坐标中相对稳定的剖面。尺度和振幅还得由方程决定。Chen 与 Hou 研究带边界的轴对称光滑初值，奇性在边界形成。
+
+\Needspace{11\baselineskip}
+先看下面两个区域的区别。圆柱的轴向可以取周期，质点沿这个方向能从一端绕到另一端，侧壁仍然存在。右边的三维周期单元则把三对相对的面一一粘合，没有壁面。
+\begin{center}
+\begin{tikzpicture}[x=.93cm,y=.93cm,>=Stealth,font=\small]
+ \draw[thick] (0,1) ellipse (1.12 and .30);
+ \draw[thick] (-1.12,1)--(-1.12,-1) arc (180:360:1.12 and .30)--(1.12,1);
+ \draw[dashed] (-1.12,-1) arc (180:0:1.12 and .30);
+ \draw[->,dashed] (0,-.87)--(0,1.53) node[above] {$z$};
+ \draw[->,accentblue] (2.15,.28) node[above] {侧壁}--(1.12,.04);
+ \node at (0,-1.77){有侧壁的圆柱};
+ \begin{scope}[shift={(6.1,-.05)}]
+  \draw[thick] (-1,-1) rectangle (1,1);
+  \draw[thick] (-1,1)--(-.35,1.48)--(1.65,1.48)--(1,1);
+  \draw[thick] (1,-1)--(1.65,-.52)--(1.65,1.48);
+  \draw[dashed] (-1,-1)--(-.35,-.52)--(-.35,1.48) (-.35,-.52)--(1.65,-.52);
+  \draw[->,accentblue] (-1,-.23)--(1,-.23);
+  \draw[->,accentblue] (.45,-1)--(.45,1);
+  \draw[->,accentblue] (-.82,.35)--(-.17,.83);
+  \node at (0,-1.72){三向周期单元};
+ \end{scope}
+\end{tikzpicture}
+\end{center}
+Chen 与 Hou 借助计算机完成证明，先找近似剖面，还要严格估计残差，并证明误差能在所需时间内控制住。只有一幅数值图不能完成后两步。
+
+无边界的周期问题还要另外考察。Alpöge、Buckmaster 与 Coiculescu 的预印本报告了三维无外力周期 Euler 方程的一种光滑初值构造，速度保持有界，原点的涡量却在有限时间内变得无界。给方程加上外力，或再加黏性，求解的条件就变了。尤其要把有外力的 Navier--Stokes 构造与无外力的方程分开。即使有了一种奇性，扰动初值后仍能否看到同一现象，哪些初值会趋向哪种剖面，也都另需论证。
+
+\section{可压缩流的激波与内爆}
+现在考察可压缩 Euler 方程，恢复物理压强，允许密度随流动变化。先取无外力、正密度，压强只依赖密度，$p=P(\rho)$，且 $P'(\rho)>0$。此时局部声速 $c=\sqrt{P'(\rho)}$。若在静止常态 $\bar\rho$ 附近写成 $\rho=\bar\rho+r$，保留一阶小量，得到
+\[
+ r_t+\bar\rho\,\divg u=0,\qquad
+ \bar\rho\,u_t+P'(\bar\rho)\nabla r=0 .
+\]
+第一式求时间导数，再减去第二式的散度，得到 $r_{tt}-P'(\bar\rho)\Delta r=0$。第六回的波动方程又出现了。线性化只描述小扰动的一阶近似。若声速随密度改变，波的不同部分可能互相追上。
+
+\subsection{随流走的量换成了什么}
+\begin{courseboard}
+\begin{proposition}[二维比涡量]
+在上述压强律下，平面光滑解的比涡量 $w=\omega/\rho$ 满足 $D_tw=0$。
+\end{proposition}
+\end{courseboard}
+\begin{proof}
+现在 $D_tu=-\rho^{-1}\nabla P(\rho)$。若直接对乘积求旋度，容易漏掉 $1/\rho$ 的导数。取
+\[
+ H(r)=\int_{\bar\rho}^r\frac{P'(z)}z\,dz ,
+\]
+则 $\nabla H(\rho)=\rho^{-1}\nabla P(\rho)$，右端仍是梯度。由 §17.4 相减的计算，有 $D_t\omega=-\omega\divg u$。质量守恒给出 $D_t\rho=-\rho\divg u$，所以
+\[
+ D_t(\omega/\rho)=\rho^{-1}D_t\omega-\omega\rho^{-2}D_t\rho=0 .\qedhere
+\]
+\end{proof}
+若压强另有独立的熵变量，压强梯度和密度梯度未必平行，上面的原函数就未必存在。三维时记 $w=(\nabla\times u)/\rho$。即使有这种压强律，§17.5 展开的旋度公式中还有拉伸项。保留 $-\omega\divg u$ 再除以密度，仍得 $D_tw=(w\cdot\nabla)u$。
+
+\subsection{局部理论中的几个指数}
+另记 $q=\log(\rho/\bar\rho)$ 为相对背景的对数密度。全空间上若密度趋于正的背景常数，把 $\rho$ 本身放进 $L^2$ 就已不合适。以下列举两组低正则性结果，限于各自的压强律及远离真空的条件。
+\begin{itemize}
+ \item 二维。Zhang 的局部适定性定理中，初始声速有正下界，$u_0,q_0\in H^s$，$s>7/4$，并要求 $w_0\in H^2$。这里对比涡量另加了条件。由速度的 $H^s$ 正则性直接求一次导数只给到 $H^{s-1}$。
+ \item 三维。Wang 的局部理论要求初速度、对数密度有界，空间一阶导数在 $H^{s-1}$，声速有正下界。对初涡量还要求 $H^{s'}$ 正则性，其中 $2<s'<s$。
+\end{itemize}
+这些指数能低于直接使用速度一阶导数上界时出现的指数，关键是利用了波的传播来作时空估计。两项结果均只述条件与结论，不能把不同的涡量条件删去后只比较 $s$。
+
+An、Chen 与 Yin 构造了初始扰动很小、激波却形成得很快的例子。三维的 $H^2$ 不适定性例允许熵与涡量，初值条件与上面的局部理论不同。二维在 $7/4$ 附近要分清各方向是否用同一指数。回末所引定理涉及低于 $7/4$ 的通常 Sobolev 空间和带方向区别的临界空间。结论用的是一族初值，其破裂时间趋于零。固定其中一份光滑数据，仍有一段光滑演化。
+
+\subsection{先失去的是斜率，还是密度本身}
+回想第十五回。Burgers 方程在特征相交以前有
+\[
+ x=a+t u_0(a),\qquad
+ u(t,x)=u_0(a),\qquad u_x(t,x)=\frac{u'_0(a)}{1+t u'_0(a)} .
+\]
+末式由前两式对 $a$ 求导相除而得。若 $u'_0$ 的最小值为 $-b<0$，则在 $t\uparrow1/b$ 时，这条特征上的值仍然有界，斜率却已趋于负无穷。特征的标记几乎挤到同一位置，才使求导时的分母变小。
+
+在可压缩 Euler 方程中也有类似的\textbf{激波形成}。研究流体的有限时破裂时，还会遇到 Sideris、Christodoulou 等人的工作。初值类、维数和证明中能追踪的量各有区别。例如 Luk 与 Speck 研究的情形中，速度、密度仍有界，有的空间一阶导数却先失控。要区分这种首次奇性和此后用间断面描述的激波。过了首次奇性，还能否用守恒形式延续？若有多个弱解，熵条件能选出哪个？把压缩波换成稀疏波，再加入小扰动，波形会怎样变？标量方程给出了问法，多维方程组的答案要另求。
+
+还有一种称为\textbf{内爆}的现象。沿轨道积分质量方程得到
+\[
+ \rho(t,X(t,a))=\rho(0,a)
+ \exp\!\left(-\int_0^t\divg u(\tau,X(\tau,a))\,d\tau\right).
+\]
+沿轨道有 $d(\log\rho)/dt=-\divg u$，负散度会使密度升高。若沿一条轨道从有限正密度长到无穷大，上式要求散度的时间积分趋于负无穷。这个必要条件本身构造不出解。Merle、Raphaël、Rodnianski 与 Szeftel 在适当的多方压强律下构造了三维光滑初值的内爆解，密度本身在有限时间变得无界。仅从密度峰值也推不出有正质量集中在一点。先不解方程，单在三维比较两个半径为 $h$ 的小球，球内密度分别为 $h^{-1}$、$h^{-3}$。都在 $h\downarrow0$ 时变得无界，但质量分别为 $4\pi h^2/3$ 和 $4\pi/3$。要判断集中，还得计算收缩区域内的质量。
+
+一股水流会不会失去光滑性，取决于问的是哪一个方程、哪一类初值和哪一种变化。研究管道里的流动，壁面条件和微小扰动是否改变流态往往很重要。研究首次奇性，辨认究竟哪个量先变大，才能知道下一个模型还需保留哪些效应。
+
+\subsection*{回到桥下的测量}
+
+一处的解由哪里的数据决定？匀速输运沿特征读初值，热方程对初温取加权平均，波动方程用到波锥内或锥面上的数据，稳态问题要看源项与边界值。估计误差时要区分点值、两点之差和区域积分。同一梯度估计在不同维数能控制的量也不同。
+
+现在站回第一回的桥上。给定水速时，沿一条轨迹就能追到染料的来处。若连水速也要一起求，轨迹本身便成了未知量。先用质量守恒辨认水流是否压缩，再由动量平衡看压强和黏性怎样影响速度。即使读数始终有界，附近两点的差商仍可能变大。问一条方程能算到何时，最终还要说清希望它保留哪一阶导数。
+
+\PDECompareModels
+
+\begin{chapterreview}
+\label{recap:17}
+\ReviewSection{桥上的仪器和水里的质点}
+跟着质点走用 $D_t=\partial_t+u\cdot\nabla$。固定区域的净流出量为 $\int_{\partial V}\rho u\cdot n\,dS$，用散度定理得到 $\partial_t\rho+\divg(\rho u)=0$，即 $D_t\rho=-\rho\divg u$。若每一小团水体积都不变，$\divg u=0$。于是沿轨迹密度不变，桥上仍能先后见到不同的水。取 $u=(1,0)$，$\rho=2+\sin(x-t)$ 就能检验。
+
+\ReviewSection{由受力和通量找加速度}
+流出一单位质量带走一份速度，体力按质量计，面力按面积计。对固定区域的动量作分量计算，$i$ 分量的通量是 $\rho u_i u$，面力是 $\sum_j\sigma_{ij}n_j$。于是
+\[
+ \partial_t(\rho u)+\divg(\rho u\otimes u)=\rho f+\divg\sigma .
+\]
+左边展开，所有带因子 $u_i$ 的密度与散度项凑成连续性方程，剩下 $\rho D_tu_i$。只取压强时 $\sigma=-pI$，得到 $\rho D_tu=\rho f-\nabla p$。常系数牛顿黏性另加 $\mu\Delta u+(\lambda+\mu)\nabla\divg u$。取无散可去掉后一项，再取常密度 $\rho_0$，除后得到运动黏度 $\mu/\rho_0$。
+
+\ReviewSection{涡量、剪切流与解的延拓}
+考虑无外力、常密度的不可压 Euler 方程。平面上对两个速度分量交叉求导相减，压强消失，多出来的项正是 $\omega\divg u$，故 $D_t\omega=0$。沿每一条轨道读数都不变，轨道之间却能越靠越近，梯度仍可增长。剪切流 $(y,0)$ 把起点 $(x,y)$ 的染料带到 $(x+ty,y)$，在固定位置读数要用反向坐标 $x-ty$。若连速度也一起扰动，就另有稳定性问题。
+
+三维取旋度后，$D_t\omega=(\omega\cdot\nabla)u$。靠散度为零消不掉右端。对全空间的 $H^m$ 解（整数 $m\ge3$），若涡量最大范数对时间的积分在有限端点前仍有限，就可以继续延拓。给出一个判据和找到使积分发散的初值是两步。
+
+\ReviewSection{激波与内爆}
+允许压缩后，若压强只依赖正密度，单位质量受到的压强作用力仍由势函数给出。平面上 $D_t\omega$ 与 $D_t\rho$ 各等于原量乘 $-\divg u$，所以沿轨道保持不变的是比涡量。激波形成可先表现为速度和密度的梯度失控。内爆时密度本身无界，考察沿粒子轨道的散度积分便能看出两者的区别。
+\end{chapterreview}
+
+\Needspace{17\baselineskip}
+\begin{furtherreading}
+二维不可压情形可对读 Yudovich 关于理想不可压流体的非定常流动一文（1963，俄文版第 1046、1050 页，定理 3.1、4.1）。原文在有界域中用流函数，注意与全平面速度在无穷远的条件区别。Kiselev 与 Šverák（2014）第 1206 页定理 1.1 讨论圆盘上涡量梯度的增长。Bedrossian 与 Masmoudi（2015）第 200--201 页定理 1 讨论剪切流附近的无黏阻尼。对照时先找区域，再看控制的是速度还是涡量。
+
+Beale、Kato 与 Majda（1984），\textit{Communications in Mathematical Physics} 第 94 卷，第 61--66 页。延拓判据可查 Chae 的综述，arXiv:math/0703405，§2.1 式 (2.4)。临界正则性见 Bourgain 与 Li，arXiv:1307.7090。
+
+可压缩的局部理论对照 Zhang，arXiv:2012.01060，定理 1.2，以及 Wang，arXiv:1911.05038，定理 1.1。二维低正则性反例见 An、Chen 与 Yin，arXiv:2206.14003，定理 1.2。内爆见 Merle 等，arXiv:1912.11009。近期预印本中，二维弱解非唯一性查 arXiv:2610.40553，三维周期 Euler 构造查 arXiv:2611.26772，定理 1.1。
+
+另可对照几类产生奇性的条件。Elgindi 的低正则性构造见 arXiv:1904.04795。三维可压缩情形的低正则性反例见 An、Chen 与 Yin，arXiv:2110.10647，定理 1.4。Luk 与 Speck 的激波形成工作见 arXiv:1610.00737 与 arXiv:2107.03426。
+\end{furtherreading}

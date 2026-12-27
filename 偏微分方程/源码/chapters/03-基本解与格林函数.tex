@@ -1,12 +1,14 @@
 \chapter{逐点叠加求得牛顿势\quad 巧借镜像造格林函数}
 
-一块有界薄板的边缘始终保持零温，板内有一小块地方持续放热。达到平衡后，板上某处有多热？若有两种平衡温度分布，它们的差在板内调和，在边缘为零。由第二回 §2.4 的极值原理，这个差处处为零。可见热源和边界温度一旦给定，平衡态至多有一个。但唯一性并未告诉我们如何把解算出来——为此，需要弄清每一点的热源对观察点的影响。
+一块有界薄板的边缘始终保持零温，板内有一小块地方持续放热。达到平衡后，板上某处有多热？若有两种平衡温度分布，它们的差在板内调和，在边缘为零。由§2.4 的极值原理，这个差处处为零。可见热源和边界温度一旦给定，平衡态至多有一个。但唯一性并未告诉我们如何把解算出来——为此，需要弄清每一点的热源对观察点的影响。
 
-先让放热的地方越来越小，保持总功率不变。把它理想化为一个点，再暂时把板看成没有边界的整个平面。离这个点越远，温度怎样变化？
+把总功率为一的热源集中到一点，先在全空间求出它产生的势。按源强叠加这些势，就得到 Poisson 方程的一个特解。要使边缘保持零温，还得从每个点源的势中减去一个边值相同的调和函数。修正后的势就是格林函数。
 
 \section{径向对称降维与 \texorpdfstring{$-\Delta$}{负 Laplace 算子} 的基本解}
 
 先把单位点源放在原点。离开原点，所求的势应当调和。全空间有许多非径向的调和函数，例如仿射函数、二维全纯函数的实部等。但点源与 Laplace 算子都在旋转下保持不变，这提示我们先在 $\R^n\setminus\{0\}$ 中寻找只依赖距离 $r=|x|$ 的解 $u(x)=U(r)$。对称性把偏微分方程化为常微分方程。下面取 $n\ge2$，一维情形在每个不含原点的区间上只需解 $u''=0$。
+
+有个数在动笔前就能定下。画两个同心球，把中间的球壳拿出来。壳里没有热源，穿过小球面的总热流也得穿过大球面。半径加倍时，面积乘 $2^{n-1}$，每单位面积的向外热流就该除以 $2^{n-1}$。对于径向的势，这句话预告了 $-U'(r)$ 应当怎样依赖 $r$。
 
 对 $r=|x|>0$ 直接算偏导：
 \[
@@ -18,7 +20,11 @@
   \Delta u=U''(r)+\frac{n-1}{r}U'(r)=\frac{1}{r^{n-1}}\frac{d}{dr}\bigl(r^{n-1}U'(r)\bigr)=0.
 \]
 
-\textbf{Euler 方程的幂次解与二维对数解是怎么自然想到的？}\enspace 为什么解 $r^2 U''+(n-1)r U'=0$ 时自然想到试探幂函数 $r^a$，到了二维又冒出 $\log r$？方程里每次求导都配着一个 $r$，可以找新变量 $t$ 使 $\frac{d}{dt}=r\frac{d}{dr}$。这要求 $dr/dt=r$，于是作对数换元 $r=e^t$、$Y(t)=U(e^t)$，得到 $rU'=Y'$ 与 $r^2U''=Y''-Y'$，Euler 方程化为常系数方程 $Y''+(n-2)Y'=0$：特征根为 $0$ 与 $2-n$；$n\ge 3$ 时两根相异给出 $A+Br^{2-n}$，$n=2$ 时重根 $0$ 给出 $A+Bt=A+B\log r$。
+\textbf{Euler 方程的幂次解与二维对数解是怎么自然想到的？}\enspace 方程 $r^2U''+(n-1)rU'=0$ 中每求一次导数都配一个 $r$。取 $r=e^t$，就有 $d/dt=r\,d/dr$。令 $Y(t)=U(e^t)$，则
+\[
+ Y'=rU',\qquad Y''=rU'+r^2U'',\qquad Y''+(n-2)Y'=0.
+\]
+特征根为 $0$ 与 $2-n$。$n\ge3$ 时两根相异，得 $A+Br^{2-n}$。$n=2$ 时重根 $0$ 给出 $A+Bt=A+B\log r$。
 
 若要求在原点也调和，只有常数解能保留下来。这里需要的恰好是另一个解。它在原点以外处处调和，却能通过原点附近任意小的球面传递非零的总通量，三维点电荷的 $1/r$ 势就是这样的例子。为确定常数和符号，先说明为什么选 $-\Delta$。对实值紧支光滑函数 $v$，分部积分给出
 \[
@@ -46,7 +52,9 @@
 
 \section{牛顿势与 Poisson 方程的源项生成}
 
-把点源移到 $y$ 处，其势为 $\Gamma(x-y)$。若源强分布为 $f(y)$，先把每一小块的源强乘以该块体积，得到这块上点源强度的近似值。把各块的势相加，取极限，便猜测 $-\Delta u=f$ 的一个解是\textbf{牛顿势}（Newtonian potential）$u=\Gamma*f$。可是固定 $y$ 时，除 $x=y$ 外总有 $\Delta_x\Gamma(x-y)=0$。如果逐项求导再积分，岂不是只能得到零？问题就出在能否把两次求导移入含有奇点的积分。
+把点源移到 $y$ 处，其势为 $\Gamma(x-y)$。若源强分布为 $f(y)$，先把每一小块的源强乘以该块体积，得到这块上点源强度的近似值。把各块的势相加，取极限，便猜测 $-\Delta u=f$ 的一个解是\textbf{牛顿势}（Newtonian potential）$u=\Gamma*f$。可是固定 $y$ 时，除 $x=y$ 外总有 $\Delta_x\Gamma(x-y)=0$。若把两次求导都移入积分，就会漏掉 $x=y$ 处的点源。
+
+一维里甚至可以不用奇点积分就看见这个毛病。取连续紧支的 $f$，令 $u(x)=-\tfrac12\int_{\R} |x-y|f(y)\,dy$。沿 $y=x$ 把积分拆开，第一次求导得到 $2u'(x)=\int_x^\infty f-\int_{-\infty}^x f$，再求一次就有 $-u''(x)=f(x)$。若先把绝对值在两边各求两次导，就会错过两段积分随 $x$ 移动的端点。高维里，要把这个端点换成一个小球面。
 
 \begin{courseboard}
 \begin{theorem}[牛顿势定理]\label{thm:newton-pot}
@@ -129,6 +137,8 @@
 
 全空间的牛顿势解决了方程内部的源项问题，但其边界值通常与给定的 $g$ 不同。先看看把穿孔积分法直接搬到有界区域时，会多出哪些项。
 
+关掉热源，令边界温度恒为 $1$。这时牛顿势为零，板内温度却应恒为 $1$。表示公式必须计入边值，同时消去题目没有给出的边界热流。
+
 设 $\Omega\subset\R^n$（$n\ge2$）为有界光滑区域，$f\in C(\overline\Omega)$，且 $u\in C^2(\Omega)\cap C^1(\overline\Omega)$ 满足 Poisson 边值问题 $-\Delta u=f$、$u|_{\partial\Omega}=g$。固定一个观察内点 $x\in\Omega$，在挖去小球后的区域 $\Omega\setminus\overline{B(x,\varepsilon)}$ 上对 $u(y)$ 与 $\Gamma(y-x)$ 施用格林第二恒等式，令 $\varepsilon\downarrow 0$。内球面的积分仍趋于 $u(x)$，但外边界 $\partial\Omega$ 这次留下了两项：
 \[
   u(x)=\int_\Omega \Gamma(y-x)f(y)\,dy
@@ -139,7 +149,7 @@
 
 式中前两项可以由数据计算。最后一项却含有 Dirichlet 问题中未知的 $\partial_\nu u$。要消去它，只需让它前面的系数在边界上为零。若随便减去一个具有相同边值的函数 $\psi$，用格林第二恒等式时又会出现 $\int_\Omega u\,\Delta\psi$，未知量从边界转到了内部。因此要求 $\Delta\psi=0$。还要让 $\psi$ 在 $x$ 处没有奇点，否则可能把刚得到的 $u(x)$ 也减掉。
 
-为此，假定对每个固定内点 $x\in\Omega$，存在一个关于 $y$ 的辅助调和函数 $\phi^x\in C^2(\Omega)\cap C^1(\overline\Omega)$（称为\textbf{调和校正项}，本回 §3.4 会给出半空间和球内的具体构造），使其在边界 $\partial\Omega$ 上与基本解 $\Gamma(y-x)$ 取相同的值：
+为此，假定对每个固定内点 $x\in\Omega$，存在一个关于 $y$ 的辅助调和函数 $\phi^x\in C^2(\Omega)\cap C^1(\overline\Omega)$（称为\textbf{调和校正项}，§3.4 会给出半空间和球内的具体构造），使其在边界 $\partial\Omega$ 上与基本解 $\Gamma(y-x)$ 取相同的值：
 \[
   \Delta_y\phi^x(y)=0\quad (y\in\Omega),\qquad \phi^x(y)=\Gamma(y-x)\quad (y\in\partial\Omega).
 \]
@@ -209,6 +219,8 @@
 \section{平面镜像与球面反演：半空间与球内泊松核}
 
 平面镜上的任意一点，到灯和灯的像距离相等。把平面当作区域的边界，能否也在另一侧放一个点源，让两个势相减后在边界上恰好为零？由于第二个点源在区域外，减掉它的势并不会改变区域内的源项。
+
+镜像的符号由边界条件决定。在边界附近沿法线看，两势相加得到偶函数，法向导数在边界为零。相减得到奇函数，函数值在边界为零。
 
 考虑上半空间 $H=\{x=(x',x_n)\in\R^{n-1}\times\R:x_n>0\}$。对任意内点 $x=(x',x_n)\in H$，作它关于超平面 $\partial H=\{y_n=0\}$ 的\textbf{镜像点} $\bar x=(x',-x_n)\notin H$。因为镜像点落在域外，函数 $y\mapsto\Gamma(y-\bar x)$ 在 $H$ 内处处光滑调和；又因为对所有边界点 $y=(y',0)\in\partial H$ 恒有等距关系 $|y-\bar x|=|y-x|$，故 $\Gamma(y-\bar x)$ 恰好就是所需的调和校正项：
 \[
@@ -380,9 +392,9 @@
 \]
 由此可知解连续地取到边值，§2.4 的极值原理又保证了解的唯一性。在球心处 $K_R(0,y)=1/(\sigma_{n-1}R^{n-1})$，恰好回到球面平均。内部的导数估计依赖于离边界的距离，连续边值并不保证导数一直有界到边界。
 
-\textbf{用球内公式完成半空间上的唯一性证明。}\enspace 回到边界上为零的有界调和函数 $w$。将 $w$ 关于超平面 $x_n=0$ 作\textbf{奇延拓}到全空间 $\R^n$。具体做法如下：任取一个球心在 $x_n=0$ 上的球，把上半球面上的 $w$ 与下半球面上的奇反射值拼成连续的球面数据，再用上面刚验证的球内泊松公式解这个球上的 Dirichlet 问题。由对称性与唯一性，所得球内调和解必为奇函数，因此在赤道圆盘上为零；再由第二回 §2.4 的极值原理，这个解在上半球内等于 $w$，在下半球内等于 $w$ 的奇反射。这样一来，奇延拓后的 $w$ 在整个 $\R^n$ 上调和且有界，由第二回 §2.5 的 Liouville 定理必为常数，再由奇性只能恒为零。这一论证只用到了边界连续性，无须预先假定 $w$ 在边界有法向导数。
+\textbf{用球内公式完成半空间上的唯一性证明：}回到边界上为零的有界调和函数 $w$。将 $w$ 关于超平面 $x_n=0$ 作\textbf{奇延拓}到全空间 $\R^n$。具体做法如下：任取一个球心在 $x_n=0$ 上的球，把上半球面上的 $w$ 与下半球面上的奇反射值拼成连续的球面数据，再用上面刚验证的球内泊松公式解这个球上的 Dirichlet 问题。由对称性与唯一性，所得球内调和解必为奇函数，因此在赤道圆盘上为零；再由§2.4 的极值原理，这个解在上半球内等于 $w$，在下半球内等于 $w$ 的奇反射。这样一来，奇延拓后的 $w$ 在整个 $\R^n$ 上调和且有界，由§2.5 的 Liouville 定理必为常数，再由奇性只能恒为零。这一论证只用到了边界连续性，无须预先假定 $w$ 在边界有法向导数。
 
-\textbf{圆盘内的角变量公式。}\enspace 令 $n=2$，写 $x=\rho(\cos\theta,\sin\theta)$、$y=R(\cos\varphi,\sin\varphi)$，记 $g_\partial(\varphi)=g(y)$。面积元 $dS_y=R\,d\varphi$ 与分母中的 $R$ 相消，用余弦定理展开 $|x-y|^2$ 即得
+\textbf{圆盘内的角变量公式：}令 $n=2$，写 $x=\rho(\cos\theta,\sin\theta)$、$y=R(\cos\varphi,\sin\varphi)$，记 $g_\partial(\varphi)=g(y)$。面积元 $dS_y=R\,d\varphi$ 与分母中的 $R$ 相消，用余弦定理展开 $|x-y|^2$ 即得
 \[
  u(\rho,\theta)=\frac1{2\pi}\int_0^{2\pi}
  \frac{R^2-\rho^2}{R^2+\rho^2-2R\rho\cos(\theta-\varphi)}
@@ -406,21 +418,24 @@
 
 \section{屏障函数最大模估计与 Poincaré 能量估计}
 
+不妨先拿一块半径为 $R$ 的圆板热身：边缘保持零温，板内施以均匀热源 $-\Delta u=1$。试取在边缘消失的二次函数 $C(R^2-|x|^2)$，两次求导便定出 $C=1/4$，最高温恰为 $R^2/4$。妙处在于，即便把板边剪得弯弯曲曲，只要区域还能装进这个圆里，这个函数在新边界上处处非负、内部又带着同样热源，拿它作比较便足以压住真实温度。
+
 边界形状不规则时，很难像刚才那样找到镜像点。算不出解的公式，还能从源项和边值估计解有多大吗？先把问题放宽些，考虑变系数二阶椭圆算子
 \[
   Lu=\sum_{i,j=1}^n a_{ij}(x)\partial_{ij}u+\sum_{i=1}^n b_i(x)\partial_i u+c(x)u
 \]
-（对称矩阵 $(a_{ij}(x))$ 处处正定），普通球面均值公式通常也会失效。极值原理、Liouville 性质、内部导数估计和光滑性还能保留到什么程度？这取决于系数和低阶项。例如考虑 $-u''+cu=0$，$u(0)=u(\pi)=0$。当 $c\ge0$ 时，乘以 $u$ 并分部积分，端点项为零，故 $\int_0^\pi((u')^2+cu^2)\,dx=0$。这迫使 $u$ 为常数，因而为零。也可用极值原理，$c>0$ 时在正最大值点应有 $u''=cu>0$，矛盾，负最小值同样排除。$c=0$ 时用 §2.4。当 $c=-1$ 时，$-c$ 恰是区间上第一 Dirichlet 特征值 $\lambda_1=(\pi/\pi)^2=1$，于是 $u(x)=\sin x$ 也是解，唯一性和最大值原理同时失效。第五回 §5.2 与第七回 §7.3 还会遇到这个特征值。
+（对称矩阵 $(a_{ij}(x))$ 处处正定），普通球面均值公式通常也会失效。极值原理、Liouville 性质、内部导数估计和光滑性还能保留到什么程度？这取决于系数和低阶项。例如考虑 $-u''+cu=0$，$u(0)=u(\pi)=0$。当 $c\ge0$ 时，乘以 $u$ 并分部积分，端点项为零，故 $\int_0^\pi((u')^2+cu^2)\,dx=0$。这迫使 $u$ 为常数，因而为零。也可用极值原理，$c>0$ 时在正最大值点应有 $u''=cu>0$，矛盾，负最小值同样排除。$c=0$ 时用 §2.4。当 $c=-1$ 时，$-c$ 恰是区间上第一 Dirichlet 特征值 $\lambda_1=(\pi/\pi)^2=1$，于是 $u(x)=\sin x$ 也是解，唯一性和最大值原理同时失效。§5.2 与§7.3 还会遇到这个特征值。
 
 在缺少显式公式时，可以先假设解存在，直接用数据的大小估计解的大小。这类不依赖于求解过程的界称为\textbf{先验估计}（a priori estimates）。
 
 考虑任意有界域 $\Omega$（记直径 $d=\diam\Omega$）上的 Poisson 问题 $-\Delta u=f$、$u|_{\partial\Omega}=g$（$u\in C^2(\Omega)\cap C(\overline\Omega)$）。无源（$f=0$）时极值原理直接给出 $\|u\|_\infty\le\|g\|_\infty$；有源项 $f\ne 0$ 时，怎样用一个已知辅助函数（\textbf{屏障函数}）压住 $f$？
 
-\textbf{怎样从所需的不等式确定屏障函数？}\enspace 构造屏障时可以先列出它应满足的微分不等式和边界不等式，再从低次多项式中试选。丘成桐证明 Calabi 猜想时也用辅助函数为复 Monge--Ampère 方程建立先验估计。面对手头的问题，我们先开出希望辅助函数满足的条件（在 $\overline\Omega$ 非负且 $-\Delta v=1$），马上想到最简单的二次函数 $|x|^2$ 满足 $\Delta(|x|^2)=2n$：固定一点 $x_0\in\Omega$ 使 $\Omega\subset B(x_0,d)$（平移坐标后可设 $0\in\Omega$），便试出
+\textbf{怎样从所需的不等式确定屏障函数？}\enspace 丘成桐证明 Calabi 猜想时也用辅助函数为复 Monge--Ampère 方程建立先验估计。这里要求 $v\ge0$ 于 $\overline\Omega$ 且 $-\Delta v=1$。由 $\Delta |x|^2=2n$，可试二次函数。固定 $x_0\in\Omega$，则 $\Omega\subset B(x_0,d)$（平移后可取 $x_0=0$），故取
 \[
   v(x)=\frac{d^2-|x-x_0|^2}{2n}\implies v\ge 0\ \text{于}\ \overline\Omega,\quad -\Delta v\equiv 1.
 \]
 
+\Needspace{7\baselineskip}
 \begin{courseboard}
 \begin{theorem}[有界域 Poisson 问题的 \texorpdfstring{$L^\infty$}{最大模} 先验估计]
 设 $\Omega\subset\R^n$ 为有界开集，直径 $d=\diam\Omega$，$f$ 有界。若 $u\in C^2(\Omega)\cap C(\overline\Omega)$ 满足 $-\Delta u=f$ 与 $u|_{\partial\Omega}=g$，则
@@ -481,7 +496,7 @@
 \end{center}
 \end{proof}
 
-\textbf{直径能否换成条带宽度。}\enspace 若 $\Omega$ 位于条带 $a<x_n<a+D$ 中，每个切片区间的长度都不超过 $D$，故同一证明给出
+\textbf{直径能否换成条带宽度：}若 $\Omega$ 位于条带 $a<x_n<a+D$ 中，每个切片区间的长度都不超过 $D$，故同一证明给出
 \[
  \|v\|_2\le D\|\partial_n v\|_2\le D\|\nabla v\|_2 .
 \]
@@ -501,7 +516,7 @@
 \begin{proof}
 \textbf{思路：}能量恒等式右边还含未知函数 $u$。用 Young 不等式把它和 $f$ 分开，再用 Poincaré 不等式把含 $u$ 的一项换成梯度的平方积分。只要这项的系数足够小，就能移到左边。
 
-在本回 §3.5 的引理~\ref{lem:poincare} 中取平方常数 $C_P=d^2$。对任意 $\varepsilon>0$，有
+在§3.5 的引理~\ref{lem:poincare} 中取平方常数 $C_P=d^2$。对任意 $\varepsilon>0$，有
 \[
   \int_\Omega |\nabla u|^2\,dx=\int_\Omega f u\,dx
   \le \frac{\varepsilon}{2}\int_\Omega|u|^2\,dx+\frac{1}{2\varepsilon}\int_\Omega|f|^2\,dx
@@ -510,7 +525,7 @@
 令 $\varepsilon C_P/2=1/2$，即取 $\varepsilon=1/C_P$，右边第一项恰是左边的一半，移项整理得到 $\int_\Omega|\nabla u|^2\,dx\le d^2\int_\Omega|f|^2\,dx$；再套用一次庞加莱不等式即得合并的 $H^1$ 能量估计。
 \end{proof}
 
-第八回 §8.2、§8.4 讨论全空间上的 Sobolev 空间与光滑逼近。在这里的有界域上，记 $\|v\|_{H^1}^2=\|v\|_2^2+\|\nabla v\|_2^2$。把 $C_c^\infty(\Omega)$ 按 $H^1$ 范数完备化得到 $H_0^1(\Omega)$，它以逼近的方式保留了零边值约束。整个 $H^1(\Omega)$ 中还有非零常数，此时不可能只用梯度控制函数本身。第十三回 §13.3 讨论球上的 Poincaré 不等式时，会用减去平均值来排除这同一种障碍。
+§8.2、§8.4 讨论全空间上的 Sobolev 空间与光滑逼近。在这里的有界域上，记 $\|v\|_{H^1}^2=\|v\|_2^2+\|\nabla v\|_2^2$。把 $C_c^\infty(\Omega)$ 按 $H^1$ 范数完备化得到 $H_0^1(\Omega)$，它以逼近的方式保留了零边值约束。整个 $H^1(\Omega)$ 中还有非零常数，此时不可能只用梯度控制函数本身。§13.3 讨论球上的 Poincaré 不等式时，会用减去平均值来排除这同一种障碍。
 
 \textbf{若只给法向导数，哪些数据相容？}\enspace 先在有界、连通而光滑的 $\Omega$ 上试解 $-\Delta u=f$、$\partial_\nu u=g$。取 $u\in C^2(\overline\Omega)$，把方程在全域积分便得到必要条件
 \[
@@ -536,7 +551,7 @@ Poisson 方程可以描述扩散达到平衡后的状态。若要研究到达平
 \]
 若 $\kappa$ 随位置变化，要保留 $\partial_t\rho-\divg(\kappa(x)\nabla\rho)=f$，因为展开散度还会多出 $\nabla\kappa\cdot\nabla\rho$。常系数情形达到稳态 $\partial_t\rho=0$ 时，便回到 Poisson 方程 $-\kappa\Delta\rho=f$。
 
-\textbf{温度、热量与扩散系数。}\enspace 设温度为 $u$，质量密度 $\rho_m$ 与比热 $c$ 不随时间改变，单位时间、单位体积的供热量为 $F$。通量满足 Fourier 热传导定律 $q=-k\nabla u$，其中 $k>0$ 为热导率。固定控制体的热量平衡给出
+\textbf{温度、热量与扩散系数：}设温度为 $u$，质量密度 $\rho_m$ 与比热 $c$ 不随时间改变，单位时间、单位体积的供热量为 $F$。通量满足 Fourier 热传导定律 $q=-k\nabla u$，其中 $k>0$ 为热导率。固定控制体的热量平衡给出
 \[
  \frac{d}{dt}\int_V\rho_m c u\,dx=\int_V F\,dx-\int_{\partial V}q\cdot\nu\,dS,
  \qquad \rho_m c\,u_t-\divg(k\nabla u)=F.
@@ -555,6 +570,7 @@ Poisson 方程可以描述扩散达到平衡后的状态。若要研究到达平
 若边界始终保持零温，热源也不变，稳态方程只给出最后的温度分布。要知道从初温起，温度每一刻怎样变化，还得解刚才导出的热方程。先看没有边界的情形。
 
 \Needspace{9\baselineskip}\section*{本回拓展与选读}
+\noindent\hyperref[recap:3]{\textcolor{CourseRecall}{\small 暂时跳过选读，直接读本回复习}}\par
 
 \StudyFurther{3-1}{1}{3.2}{全空间 Poisson 方程的有界解与二维对数例外}
 由牛顿势公式， $u=\Gamma*f$ 是 $-\Delta u=f$（$f\in C_c^2(\R^n)$）的特解。那么全空间上有多少个\textbf{有界经典解}？这要看基本解在无穷远的行为。
@@ -631,10 +647,11 @@ Poisson 方程可以描述扩散达到平衡后的状态。若要研究到达平
 热型还要看零特征方向上的一阶项。例如 $-\Delta_x u=0$ 若把 $t$ 当作参数，二阶部分与 $u_t-\Delta_xu=0$ 完全相同，却没有规定怎样向前演化。以上分类是逐点的，方程类型可以随位置改变。高维情形也有其他类型，如 $(2,2,0)$ 对应超双曲型。
 
 \begin{chapterreview}
+\label{recap:3}
 \ReviewSection{基本解与牛顿势}
 把单位点源放在原点，为什么要同时检查微分方程和通量？离开原点，由 $(r^{n-1}U')'=0$ 解出径向调和函数，再令 $-\nabla\Gamma$ 的外向通量为 $1$。前一步给出解的形式，后一步确定奇异项的系数。加法常数仍可任选，这里取零。
 
-\par\smallskip\noindent \textbf{拉普拉斯算子的基本解。}\enspace \[
+\par\smallskip\noindent \textbf{拉普拉斯算子的基本解：}\[
   \Gamma(z)=\begin{cases}-\dfrac{1}{2\pi}\log|z|,& n=2,\\ \dfrac{|z|^{2-n}}{(n-2)\sigma_{n-1}},& n\ge 3,\end{cases}
   \qquad \nabla\Gamma(z)=-\frac{z}{\sigma_{n-1}|z|^n}.
 \]
@@ -644,7 +661,7 @@ Poisson 方程可以描述扩散达到平衡后的状态。若要研究到达平
 \ReviewSection{格林函数与两类经典泊松核}
 在光滑有界域上设 $-\Delta u=f$，$u|_{\partial\Omega}=g$，$u$ 光滑到边界。从 $\Gamma(y-x)$ 减去与它有相同边值的调和函数得 $G(x,y)$。它在边界为零，正好消去未知的 $\partial_\nu u$，在内部仍保留原来的点源。
 
-\par\smallskip\noindent \textbf{Dirichlet 格林表示。}\enspace \[
+\par\smallskip\noindent \textbf{Dirichlet 格林表示：}\[
   u(x)=\int_\Omega G(x,y)f(y)\,dy-\int_{\partial\Omega}g(y)\,\partial_{\nu_y}G(x,y)\,dS_y.
 \]
 
@@ -665,7 +682,7 @@ Poisson 方程可以描述扩散达到平衡后的状态。若要研究到达平
 
 若把边界值改成 Neumann 条件 $\partial_\nu u=g$，对 $-\Delta u=f$ 在全域积分，由散度定理得到必要的相容条件 $\int_\Omega f+\int_{\partial\Omega}g=0$。两解之差的法向导数为零，用差本身作乘子，边界项消失，故梯度的平方积分为零。在连通域中，两解只差常数。
 
-\par\smallskip\noindent \textbf{从平衡到演化。}\enspace 若温度随时间改变，就要把积累的热量计入平衡式。守恒律 $\rho_t+\divg J=f$ 与通量 $J=-\kappa\nabla\rho$ 给出 $\rho_t-\kappa\Delta\rho=f$（常系数）。热扩散率 $\kappa=k/(\rho_m c)$ 是热导率与单位体积热容之比。温度不再改变时，热方程又回到 $-\kappa\Delta\rho=f$，这正是本回处理的 Poisson 方程。
+\par\smallskip\noindent \textbf{从平衡到演化：}若温度随时间改变，就要把积累的热量计入平衡式。守恒律 $\rho_t+\divg J=f$ 与通量 $J=-\kappa\nabla\rho$ 给出 $\rho_t-\kappa\Delta\rho=f$（常系数）。热扩散率 $\kappa=k/(\rho_m c)$ 是热导率与单位体积热容之比。温度不再改变时，热方程又回到 $-\kappa\Delta\rho=f$，这正是本回处理的 Poisson 方程。
 \end{chapterreview}
 
 \Needspace{4\baselineskip}
