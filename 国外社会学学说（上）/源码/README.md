@@ -13,6 +13,6 @@
 
 如果系统无法按名称找到中文字体，可在[导言](preamble.tex)载入[公共样式](course-notes-style.sty)前定义 `\CourseSongDir` 和 `\CourseKaiDir`，分别指向包含 `Songti.ttc` 和 `Kaiti.ttc` 的目录，末尾保留斜线。
 
-本课只编详版。正文用 `Passage` 环境排印原著节选，出处紧随引文。各回末尾附辨析题和原著阅读位置。
+本课只编详版。正文用 `Passage` 环境排印原著节选，出处紧随引文。各章末尾附辨析题和原著阅读位置。
 
 [课程目录与页码](../README.md) · [完整讲义](../国外社会学学说（上）-讲义.pdf)

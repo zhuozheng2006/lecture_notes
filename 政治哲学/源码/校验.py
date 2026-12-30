@@ -15,7 +15,7 @@ def verify(root, pdf):
         text = path.read_text()
         require(path.name.startswith(f'第{n:02}章') and r'\chapter{' in text and
                 text.count(r'\begin{chapterreview}') == 1 and text.count(r'\begin{furtherreading}') == 1,
-                str(path)+' 回次、回顾或原著阅读不完整')
+                str(path)+' 章次、回顾或原著阅读不完整')
         keys = re.findall(r'\\label\{sec:(\d+\.\d+)\}', text)
         require(keys and keys == [f'{n}.{k+1}' for k in range(len(keys))], str(path)+' 节号不连贯')
         expected += keys
