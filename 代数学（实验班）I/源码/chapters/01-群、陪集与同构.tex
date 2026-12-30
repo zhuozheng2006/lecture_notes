@@ -4,7 +4,7 @@
 \[
  B=(A^{-1}A)B=A^{-1}(AB)=A^{-1}(AC)=(A^{-1}A)C=C,
 \]
-整个过程只用到了乘法结合律、单位矩阵和逆矩阵，既不需要加法，也不依赖乘法交换律。反过来，一旦 $A$ 不可逆，就能取非零向量 $v\in\ker A$，令 $B=(v,0,\ldots,0)$、$C=0$，此时 $AB=0=AC$ 而 $B\ne C$（特别是 $A=0$ 时任意 $B,C$ 都如此），可见左乘 $A$ 可消去恰恰等价于 $A$ 可逆。
+整个过程只用到了乘法结合律、单位矩阵和逆矩阵，既不需要加法，也不依赖乘法交换律。反过来，一旦 $A$ 不可逆，就能取非零向量 $v\in\ker A$，令 $B=(v,0,\ldots,0)$、$C=0$，此时 $AB=0=AC$ 而 $B\ne C$（特别是 $A=0$ 时任取不同的 $B,C$ 都如此），可见左乘 $A$ 可消去恰恰等价于 $A$ 可逆。
 
 类似的情形也出现在几何里：正方形的对称变换在复合下同样满足消去律，比如 $r$ 是旋转时，在 $rs=rt$ 两边复合反向旋转 $r^{-1}$ 就立刻得到 $s=t$。把矩阵乘法与对称变换的这些共同骨架抽出来，就得到了\textbf{群}的概念。在群中，左乘任意元素 $a$ 都是双射（逆映射就是左乘 $a^{-1}$）；顺着这一简单事实往下走，本回将建立刻画子群规模的 Lagrange 定理，并通过第一同构定理说明：对任何保持乘法的群间映射 $f$，把映到同一点的群元并作一类，所得商群恰与 $f$ 的像同构。
 
@@ -26,9 +26,9 @@
 这里所有元素共用同一个单位元 $e$，而逆元 $a^{-1}$ 随 $a$ 变化。若运算还满足交换律 $ab=ba$，则称 $G$ 为\textbf{阿贝尔群}（abelian group，得名于数学家 Niels Henrik Abel）。如果只要求结合律成立，得到的是\textbf{半群}（semigroup）；在此基础上再要求存在单位元，则得到\textbf{幺半群}（monoid）。
 
 \end{courseconcept}
-在正方形相邻两顶点分别标红点 $P$ 和蓝点 $Q$。设 $r$ 是逆时针九十度旋转，$s$ 是沿过 $P$ 的对角线的反射。$r$ 连续作用四次才复原，$s$ 两次就复原，即 $r^4=s^2=e$。虽然 $s(P)=P$，但 $s(Q)\ne Q$，所以只看一个顶点不能判定变换是否为恒等变换。
+群的大小用集合的基数衡量：有限群 $G$ 的元素个数称为群的\textbf{阶}（order），记作 $|G|$。不过，光看群的总大小还不够，我们更常关心单个元素反复叠加何时“回到原点”。在正方形相邻两顶点分别标红点 $P$ 和蓝点 $Q$，设 $r$ 是逆时针九十度旋转，$s$ 是沿过 $P$ 的对角线的反射（虽然 $s(P)=P$，但 $s(Q)\ne Q$，故只看一个顶点不足以判定变换是否为恒等变换）：$r$ 连转四次才复原，$s$ 翻两次就复原，即 $r^4=s^2=e$。
 
-有限群 $G$ 的元素个数称为群的\textbf{阶}（order），记作 $|G|$。例如正方形有八个对称变换，其对称群的阶为 $8$。\par 元素 $a$ 的\textbf{阶}是满足 $a^d=e$ 的最小正整数 $d$。若不存在这样的 $d$，则称 $a$ 的阶为无穷。上例中 $r$ 的阶为 $4$，$s$ 的阶为 $2$。这里先约定连乘从左到右计算，稍后证明加括号的方式不影响结果。
+由此自然引出元素 $a$ 的\textbf{阶}：若存在正整数 $d$ 使 $a^d=e$，就取其中最小的正整数；若无论叠多少次都不回到单位元，则称 $a$ 的阶为无穷。上例中正方形对称群的阶为 $8$，而 $r$ 的阶为 $4$，$s$ 的阶为 $2$。（这里先约定连乘从左到右计算，稍后证明加括号的方式不影响结果。）
 
 比如整数加法群 $(\Z,+)$ 和模 $n$ 剩余类加法群 $(\Z/n\Z,+)$ 的单位元都是 $0$，非零有理数乘法群 $(\Q^\times,\cdot)$ 的单位元则是 $1$。相同的方程换一个群或幺半群，解法就可能不同。在整数里 $3x=6$ 有解，但不能靠乘以整数 $3$ 的乘法逆元求解，因为这个逆元不在整数里。一旦把 $0$ 放回有理数乘法中，不仅方程 $0\cdot b=1$ 无解，$0\cdot1=0\cdot2$ 也使消去律立即失效。
 
@@ -42,7 +42,11 @@
 
 幺半群 $M$ 中全体有双侧逆的元素组成\textbf{单位群} $M^\times$。它含单位元，取逆仍在其中，乘积的逆由穿脱法则给出。例如集合 $X$ 上的自映射按复合构成幺半群，单位恰为双射。约定 $ab$ 表示先做 $b$ 再做 $a$。若 $ab=\id$，由 $a(b(x))=x$ 知 $a$ 满射、$b$ 单射。若还有 $ba=\id$，交换二者的角色就知道它们都是双射。反过来，双射按唯一的原像定义逆映射。
 
-乘法记号下，常把单位元 $e$ 写成 $1$。\par\Needspace{5\baselineskip}在非负整数集上令 $b(n)=n+1$，$a(n)=\max\{n-1,0\}$。由于\[ (ab)(n)=a(n+1)=n,\qquad (ba)(0)=b(0)=1\ne0, \]可见 $ab=1$ 未必推出 $ba=1$。
+乘法记号下，常把单位元 $e$ 写成 $1$。在一般幺半群中，要说 $a,b$ 互为逆元，必须\textbf{左右两边同时抵消}：单凭 $ab=1$ 未必能推出 $ba=1$。例如在非负整数集上令右移 $b(n)=n+1$、左移 $a(n)=\max\{n-1,0\}$，则
+\[
+  (ab)(n)=a(n+1)=n,\qquad (ba)(0)=b(0)=1\ne 0,
+\]
+可见 $ab=1$ 而 $ba\ne 1$，这只反驳了对\textbf{一对元素}的推断。若幺半群中\textbf{每个元素}都有右逆，情形就不同了。
 
 有限幺半群中，若每个 $a$ 都可左消去，则左乘 $L_a:x\mapsto ax$ 单射，因而满射。取 $ab=1$，由 $a(ba)=a1$ 消去 $a$ 得 $ba=1$，所以整个幺半群是群。若只给一对 $ab=1$，则 $L_aL_b=\id$，在有限集上两者必互逆，故也有 $ba=1$。但这只保证了这一对可逆。例如乘法幺半群 $\{0,1,-1\}$ 中 $(-1)^2=1$，零仍无逆。若想从左消去推出群公理，有限性和单位元能各自省去吗？
 
@@ -50,7 +54,7 @@
 
 前面非负整数集上的右移 $b$ 没有右逆，因为对任意自映射 $c$ 都有 $(bc)(0)=c(0)+1>0$。
 
-若幺半群中\textbf{每个元素}都有右逆，结论就不依赖有限性。取 $ab=bc=1$，则 $a=a(bc)=(ab)c=c$，所以 $ba=bc=1$。若只假设半群有公共右单位元 $e$ 且每元都有右逆，取 $ab=bc=e$ 只能先得到 $a=ec$。选读中将用这个等式证明 $ba=e$ 和 $ea=a$。
+回到每个元素都有右逆的情形，这时无须有限性。任取 $a$，依次选 $b,c$ 使 $ab=bc=1$，则 $a=a(bc)=(ab)c=c$，所以 $ba=bc=1$。若只假设半群有公共右单位元 $e$ 且每元都有右逆，取 $ab=bc=e$ 只能先得到 $a=ec$。选读中将用这个等式证明 $ba=e$ 和 $ea=a$。
 
 \ReadFurther{1-2}{2}{从右单位元和右逆推出群公理}
 
@@ -119,7 +123,9 @@
 
 对一般的生成元集合 $S$，把每个生成元和它的形式逆都当作字母。字的逆是把字母倒序后逐个取逆。把规定的关系 $u=v$ 写成关系字 $uv^{-1}$ 等于空字。允许在字的任何位置插入或删去相邻的互逆字母，也允许插入或删去一个关系字或其逆。能经有限步互相变到的字视为等价。每一步在两端接上别的字后依然可做，故等价类可以用拼接相乘。拼接满足结合律，空字代表单位元，每个字拼上自己的逆都能从中间向两端消成空字。这样就得到了一个群，记作 $\langle S\mid R\rangle$，其中 $R$ 是所列的关系字集合。特别地，把 $u$ 换成 $v$ 是允许的，因为可以先在 $u$ 后插入 $v^{-1}v$，再删去 $uv^{-1}$。
 
-回到 $r,s$。单凭上述三条关系就能把任意字化简为标准形 $r^is^\epsilon$，所以所定义的抽象群至多包含 $2n$ 个元素；反过来，当 $n\ge 3$ 时，正 $n$ 边形的旋转与反射满足这三条关系且恰给出 $2n$ 个两两不同的对称变换，倘若有两个不同的标准形在抽象群里相等，就不可能得到这么多不同的变换，因此全部 $2n$ 个标准形必定互异，所定义的群恰好就是 $D_{2n}$。\par\textbf{小阶情形。}当 $n=1$ 时，关系迫使 $r=1$，只剩一个可取二阶的 $s$，得到 $C_2$。当 $n=2$ 时，$r=r^{-1}$，故 $r,s$ 交换。取 $C_2\times C_2$ 两个坐标的生成元就能实现全部四种标准形。
+回到 $r,s$。单凭上述三条关系就能把任意字化简为标准形 $r^is^\epsilon$，所以所定义的抽象群至多包含 $2n$ 个元素；反过来，当 $n\ge 3$ 时，正 $n$ 边形的旋转与反射满足这三条关系且恰给出 $2n$ 个两两不同的对称变换，倘若有两个不同的标准形在抽象群里相等，就不可能得到这么多不同的变换，因此全部 $2n$ 个标准形必定互异，所定义的群恰好就是 $D_{2n}$。
+
+\textbf{小阶情形：}当 $n=1$ 时，关系迫使 $r=1$，只剩一个可取二阶的 $s$，得到 $C_2$。当 $n=2$ 时，$r=r^{-1}$，故 $r,s$ 交换。取 $C_2\times C_2$ 两个坐标的生成元就能实现全部四种标准形。
 
 在\textbf{生成元与关系表现}（presentation）中，群元间的所有等式都必须能由所列关系推出。虽然 $C_3$ 的生成元同样满足 $t^6=1$，但表现 $\langle t\mid t^6=1\rangle$ 定义的却是 $C_6$ 而非 $C_3$，因为仅凭 $t^6=1$ 推不出 $t^3=1$（在 $C_6$ 中前者成立而后者不成立）。反过来，同一个群也可以拥有截然不同的表现，例如
 \[
@@ -136,9 +142,11 @@
 
 \ReadFurther{1-4}{4}{三个位置只填两种颜色，有多少种填法能把两色都用上？}
 
-固定 $\sigma\in S_n$ 和字母 $a$。依次列出 $a,\sigma(a),\sigma^2(a),\ldots$，第一次重复的必是 $a$，因为 $\sigma^j(a)=\sigma^i(a)$（$j>i$）蕴含 $\sigma^{j-i}(a)=a$。
+把置换写成两行对照表虽直观，却很难一眼看清它反复复合后的规律。更好的办法是盯住某个字母 $a$，追踪 $\sigma$ 一次次把它送到哪里：$a,\sigma(a),\sigma^2(a),\ldots$。由于字母只有有限个，序列迟早会重复；又因 $\sigma$ 是双射，$\sigma^j(a)=\sigma^i(a)$（$j>i$）立刻推出 $\sigma^{j-i}(a)=a$，故第一次重复必然正好回到起点 $a$。
 
-设 $a_1,\dots,a_m$ 两两相异，记号 $(a_1\,a_2\,\dots\,a_m)$ 称为长度为 $m$ 的\textbf{循环}（$m$-cycle），表示将 $a_1\mapsto a_2\mapsto\cdots\mapsto a_m\mapsto a_1$ 并保持其余所有字母不动的置换；沿循环轮换起点并不改变置换本身，即 $(a_1\,a_2\,\dots\,a_m)=(a_2\,\dots\,a_m\,a_1)$。\par 任意置换 $\sigma\in S_n$ 都可以写成若干不相交循环的乘积。上面的序列给出含 $a$ 的一个循环。再取一个尚未出现的字母，所得循环与原循环不交，否则沿逆置换回溯，新起点也在原循环内。如此继续，直到每个字母都出现。由于每个字母的后继由 $\sigma$ 确定，这一分解除了循环的书写顺序、各循环的起点选择以及是否写出 $1$-循环之外都是唯一的。
+设 $a_1,\dots,a_m$ 两两相异，记号 $(a_1\,a_2\,\dots\,a_m)$ 称为长度为 $m$ 的\textbf{循环}（$m$-cycle），表示将 $a_1\mapsto a_2\mapsto\cdots\mapsto a_m\mapsto a_1$ 并保持其余所有字母不动的置换；沿循环轮换起点并不改变置换本身，即 $(a_1\,a_2\,\dots\,a_m)=(a_2\,\dots\,a_m\,a_1)$。
+
+任意置换 $\sigma\in S_n$ 都可以写成若干不相交循环的乘积。上面的序列给出含 $a$ 的一个循环。再取一个尚未出现的字母，所得循环与原循环不交，否则沿逆置换回溯，新起点也在原循环内。如此继续，直到每个字母都出现。由于每个字母的后继由 $\sigma$ 确定，这一分解除了循环的书写顺序、各循环的起点选择以及是否写出 $1$-循环之外都是唯一的。
 
 例如对两行表给出的置换
 \[
@@ -174,7 +182,7 @@
 
 回到正 $n$ 边形（$n\ge3$）：给顶点编号后，每个对称变换都对应顶点集上的一个置换，且只有恒等变换固定全部顶点，这就给出了单射 $D_{2n}\hookrightarrow S_n$。当 $n=3$ 时两群同为 $6$ 阶，故 $D_6\cong S_3$。
 
-再看三阶魔方。固定六个中心块后，其余 $6\times8=48$ 个色块的位置随六个面的转动而重排。用 $F,B,U,D,L,R$ 表示各面顺时针旋转四分之一圈，由这六个置换及其逆作有限次复合，得到的仍是可达变换。它们组成 $S_{48}$ 的一个子群，已知其阶高达 $43\,252\,003\,274\,489\,856\,000$，即超过 $4.3\times10^{19}$ 种可达状态。这里引用状态计数和下面的最远步数结果，只用它们说明两个问题的区别。
+再看三阶魔方。固定六个中心块后，其余 $6\times8=48$ 个色块的位置随六个面的转动而重排。用 $F,B,U,D,L,R$ 表示各面顺时针旋转四分之一圈，由这六个置换及其逆作有限次复合，得到的仍是可达变换。它们组成 $S_{48}$ 的一个子群，已知其阶高达 $43\,252\,003\,274\,489\,856\,000$，即超过 $4.3\times10^{19}$ 种可达状态。这里引用状态计数和下面的最远步数结果（出处见本回延伸阅读），只用它们说明两个问题的区别。
 
 不过，知道状态总数并不能直接告诉我们复原魔方最少需要转几步。选定一组生成元后，用它们及它们的逆元写出一个群元所需的最少字母个数，称为该元素相对于这组生成元的\textbf{字长}。在魔方里，若规定顺、逆时针转四分之一圈各算一步（半圈算两步），因为逆元与原元素的字长相同，一个状态的字长恰好就是复原它所需的最少步数。2014 年最终确定该计步方式下的“上帝之数”为 $26$，即任意可达状态至多 $26$ 步即可复原，且确实存在需要整整 $26$ 步的状态。
 
@@ -182,11 +190,11 @@
 
 
 
-在 $\Q\setminus\{-1\}$ 上定义 $a*b=ab+a+b$。加上 $1$ 后，右端恰能分解为两个因子：
+两个群写在纸上可能面目全非，内在的运算规律却可能完全一样。比如在 $\Q\setminus\{-1\}$ 上规定运算 $a*b=ab+a+b$，乍看颇为怪异；但如果两边同时加上 $1$，右端恰能分解为
 \[
- 1+(a*b)=(1+a)(1+b).
+  1+(a*b)=(1+a)(1+b).
 \]
-令 $f(a)=1+a$，则 $f(a*b)=f(a)f(b)\ne0$，故 $a*b\ne-1$。又 $f$ 是到乘法群 $\Q^\times$ 的双射，逆映射为 $x\mapsto x-1$，于是 $a*b=f^{-1}(f(a)f(b))$。
+令 $f(a)=1+a$，则 $f(a*b)=f(a)f(b)\ne 0$，故 $a*b\ne -1$；又 $f$ 是到乘法群 $\Q^\times$ 的双射（逆映射为 $x\mapsto x-1$），于是 $a*b=f^{-1}(f(a)f(b))$——换言之，只要把每个元素平移 $1$，它就和熟悉的 $\Q^\times$ 毫无二致。
 
 由有理数乘法的结合律，\[ f((a*b)*c)=f(a)f(b)f(c)=f(a*(b*c)). \]由 $f$ 单射即得结合律。单位元为 $f^{-1}(1)=0$，$a$ 的逆元为 $f^{-1}((1+a)^{-1})=-a/(1+a)$。拓扑学用同胚、微分几何用微分同胚比较空间，群论则用保持运算的双射比较群。
 
@@ -276,7 +284,7 @@
 \end{tikzpicture}
 \end{center}
 
-上面讨论的范例大多是离散有限群；而在几何与分析中，另一大类同样基础的群来自保持某种线性或度量结构的连续变换族，即\textbf{经典矩阵群}（以下设 $F$ 为域）：
+前面讨论的范例大多是有限群；在几何与分析中，另一大类同样基础的群来自保持某种线性或度量结构的变换，即\textbf{经典矩阵群}（在实数域或复数域上它们常构成连续变化的矩阵族，以下仍允许 $F$ 取任意域，包括有限域）。
 \begin{itemize}
   \item \textbf{一般线性群与特殊线性群：} $\GL_n(F)=\{A\in M_n(F):\det A\ne 0\}$ 与 $\SL_n(F)=\{A\in\GL_n(F):\det A=1\}$；
   \item \textbf{正交群与酉群：} 保持标准实内积的 $\Orth_n(\R)=\{A\in\GL_n(\R):A^{\mathsf T}A=I\}$ 及其子群 $\SO_n(\R)=\Orth_n(\R)\cap\SL_n(\R)$，以及保持标准复 Hermite 内积的 $\Unit_n(\C)=\{A\in\GL_n(\C):A^*A=I\}$ 与 $\SU_n(\C)=\Unit_n(\C)\cap\SL_n(\C)$；
@@ -298,7 +306,9 @@
 
 \section{子群、陪集计数与 Lagrange 定理}
 
-在 $\Z$ 中，$7-2\in 5\Z$，故 $7+5\Z=2+5\Z$。类似地，若 $W$ 是向量空间 $V$ 的子空间，则 $v'=v+w$（$w\in W$）蕴含 $v'+W=v+(w+W)=v+W$。若 $x\in(v+W)\cap(v'+W)$，便有 $v+W=x+W=v'+W$。所有不同的平移 $v+W$ 构成商空间 $V/W$。
+上节末尾的对照表已经提示：群里的陪集就像线性代数中的仿射子空间。回到最熟悉的整数加法群 $\Z$，把相差 $5$ 的倍数的整数归为同一类（例如 $7-2\in 5\Z$ 故 $7+5\Z=2+5\Z$），$5\Z$ 的各个平移就把整数集划分为 $5$ 个互不相交、大小相等的余数类。
+
+向量空间里亦然：若 $v'=v+w$（$w\in W$），则 $v'+W=v+W$，两个平移只要有一个公共点就完全重合，所有平移的并是 $V$，把每个不同的平移看作一个元素，才得到商空间 $V/W$。把这一平移子空间来划分整个空间的思路搬到一般群 $G$ 上，便得到\textbf{陪集}。
 
 把加法换成一般群的乘法后，事情多了一层讲究：给定子群 $H\le G$，把 $H$ 中每个元素都左乘 $g$ 得到 $gH$，都右乘 $g$ 得到 $Hg$，两者未必相同。我们先只看左乘，弄清楚这种平移怎样把群 $G$ 划分成大小相等的若干块。
 
@@ -346,7 +356,7 @@
 \begin{enumerate}
   \item 取循环子群 $H=\langle x\rangle$，知任意元素的阶 $|x|$ 必整除 $|G|$，且恒有 $x^{|G|}=e$。
   \item 若 $|G|=p$ 为素数，任取非单位元 $x\ne e$ 都有 $|x|>1$ 且 $|x|\mid p$，迫使 $|x|=p$，故\textbf{素数阶群必为循环群} $C_p$。
-  \item 设 $n\ge 2$。模 $n$ 求 $\bar a$ 的逆，就是找整数 $u,v$ 使 $au+nv=1$。由前面整数加法群的子群分类，$a\Z+n\Z=d\Z$，其中 $d>0$。因 $d$ 整除 $a,n$，且二者的每个公因数都整除 $d$，故 $d=\gcd(a,n)$。这就证明了 Bézout 等式，也说明可逆恰好要求 $\gcd(a,n)=1$，此时逆元为 $\bar u$。记这类可逆剩余类的个数为 Euler 函数 $\varphi(n)$，即乘法群 $(\Z/n\Z)^\times$ 的阶。对其套用§1.2 Lagrange 定理的第一条推论便得 \textbf{Euler 定理}：若 $\gcd(a,n)=1$，则 $a^{\varphi(n)}\equiv 1\pmod n$（当 $n=p$ 为素数时即 Fermat 小定理 $a^{p-1}\equiv 1\pmod p$）。例如 $n=12$ 时，$(\Z/12\Z)^\times=\{\bar 1,\bar 5,\bar 7,\overline{11}\}$ 的阶为 $4$，所有元素的 $4$ 次方都是 $\bar 1$（事实上 $\bar 5,\bar 7,\overline{11}$ 的阶均为 $2$，$\bar 1$ 的阶为 $1$）。
+  \item 设 $n\ge 2$。模 $n$ 求 $\bar a$ 的逆，就是找整数 $u,v$ 使 $au+nv=1$。由前面整数加法群的子群分类，$a\Z+n\Z=d\Z$，其中 $d>0$。因 $d$ 整除 $a,n$，且二者的每个公因数都整除 $d$，故 $d=\gcd(a,n)$。这就证明了 Bézout 等式，也说明可逆恰好要求 $\gcd(a,n)=1$，此时逆元为 $\bar u$。记这类可逆剩余类的个数为 Euler 函数 $\varphi(n)$，即乘法群 $(\Z/n\Z)^\times$ 的阶。对其套用 §1.2 Lagrange 定理的第一条推论便得 \textbf{Euler 定理}：若 $\gcd(a,n)=1$，则 $a^{\varphi(n)}\equiv 1\pmod n$（当 $n=p$ 为素数时即 Fermat 小定理 $a^{p-1}\equiv 1\pmod p$）。例如 $n=12$ 时，$(\Z/12\Z)^\times=\{\bar 1,\bar 5,\bar 7,\overline{11}\}$ 的阶为 $4$，所有元素的 $4$ 次方都是 $\bar 1$（事实上 $\bar 5,\bar 7,\overline{11}$ 的阶均为 $2$，$\bar 1$ 的阶为 $1$）。
   \item \textbf{指数为 $2$ 的子群左右陪集重合：}若 $[G:H]=2$，则 $G$ 的左陪集只能是 $H$ 与补集 $G\setminus H$，右陪集同样只能是 $H$ 与 $G\setminus H$，因而对一切 $g\in G$ 必有 $gH=Hg$。
 \end{enumerate}
 
@@ -355,10 +365,11 @@
 有限阿贝尔群 $G$ 中存在一个阶为 $\exp(G)$ 的元素。特别地，域的乘法群中每个有限子群都循环。
 \end{courseboard}
 \begin{proof}
-\textbf{思路：}按素数幂分别构造元素，利用交换性把它们的阶相乘。再用多项式的根数上界判定循环性。\par
-\textbf{怎样合并周期？} 设 $x,y$ 交换，阶分别是互素的 $r,s$。若 $(xy)^k=1$，由交换性有 $x^ky^k=1$，因此 $x^k=y^{-k}$ 落在两个循环子群的交里。由§1.2 的 Lagrange 定理，交中元素的阶同时整除 $r,s$，故只能是单位元。于是 $r,s$ 都整除 $k$，而 $(xy)^{rs}=1$，所以 $|xy|=rs$。若去掉交换条件，$S_3$ 中的 $(12)$ 和 $(123)$ 分别有 $2,3$ 阶，乘积 $(23)$ 却只有 $2$ 阶。
+\textbf{思路：}按素数幂分别构造元素，利用交换性把它们的阶相乘。再用多项式的根数上界判定循环性。
 
-现在设 $G$ 是有限阿贝尔群，写 $d=\exp(G)$。对 $d$ 的每个素因子 $p$，设其中 $p$ 的最高幂为 $p^a$。按最小公倍数的定义，必有某个 $x$ 的阶为 $p^a b$，其中 $p\nmid b$。由§1.1 的幂的阶公式，$|x^b|=p^ab/\gcd(p^ab,b)=p^a$。对 $d$ 的每个素因子各取这样一个元素，依次相乘，便得到一个阶恰为 $d$ 的元素（$d=1$ 时取单位元）。
+\textbf{怎样合并周期？} 设 $x,y$ 交换，阶分别是互素的 $r,s$。若 $(xy)^k=1$，由交换性有 $x^ky^k=1$，因此 $x^k=y^{-k}$ 落在两个循环子群的交里。由 §1.2 的 Lagrange 定理，交中元素的阶同时整除 $r,s$，故只能是单位元。于是 $r,s$ 都整除 $k$，而 $(xy)^{rs}=1$，所以 $|xy|=rs$。若去掉交换条件，$S_3$ 中的 $(12)$ 和 $(123)$ 分别有 $2,3$ 阶，乘积 $(23)$ 却只有 $2$ 阶。
+
+现在设 $G$ 是有限阿贝尔群，写 $d=\exp(G)$。对 $d$ 的每个素因子 $p$，设其中 $p$ 的最高幂为 $p^a$。按最小公倍数的定义，必有某个 $x$ 的阶为 $p^a b$，其中 $p\nmid b$。由 §1.1 的幂的阶公式，$|x^b|=p^ab/\gcd(p^ab,b)=p^a$。对 $d$ 的每个素因子各取这样一个元素，依次相乘，便得到一个阶恰为 $d$ 的元素（$d=1$ 时取单位元）。
 
 \textbf{怎样判定循环性？} 若对每个正整数 $m$，$G$ 中方程 $x^m=1$ 的解至多有 $m$ 个，取 $m=d$ 就有 $|G|\le d$。刚构造的元素已生成 $d$ 个元素，故它生成全群。反过来，在 $n$ 阶循环群 $\langle g\rangle$ 中，$(g^k)^m=1$ 等价于 $n\mid km$，即 $k$ 是 $n/\gcd(m,n)$ 的倍数。因此模 $n$ 恰有 $\gcd(m,n)$ 个解，确实不超过 $m$。换个计数角度，对每个 $s\mid n$，阶恰为 $s$ 的元素正好是唯一的 $s$ 阶子群的生成元，按 §1.1 的幂的阶公式共有 $\varphi(s)$ 个（约定 $\varphi(1)=1$）。按阶分类便得 $\sum_{s\mid n}\varphi(s)=n$。
 
@@ -403,7 +414,7 @@
 
 设 $H,K\le G$，记 $HK=\{hk:h\in H,k\in K\}$。先计算有限情形下的 $|HK|$，再证明 $HK$ 是子群当且仅当 $HK=KH$。
 
-先作计数。固定 $h$ 得到一整块 $hK$。若直接按 $h$ 的个数计算，可能把同一块重复算入。要找出重复次数，只需用本节的左陪集判据判断两块何时相同。对任意 $h,h'\in H$，有等价链
+先作计数。固定 $h$ 得到一整块 $hK$。若直接按 $h$ 的个数计算，可能把同一块重复算入。要找出重复次数，只需看两块何时相同。由左陪集判据，对任意 $h,h'\in H$，有等价链
 \[
   hK = h'K \;\Longleftrightarrow\; h^{-1}h'\in K \;\Longleftrightarrow\; h^{-1}h'\in H\cap K \;\Longleftrightarrow\; h(H\cap K)=h'(H\cap K).
 \]
@@ -411,31 +422,31 @@
 \[
   |HK| = \frac{|H|\,|K|}{|H\cap K|}.
 \]
-这一公式也可以直接从重复计数来理解：两个乘积满足 $hk=h'k'$ 当且仅当存在 $t=h^{-1}h'=kk'^{-1}\in H\cap K$ 使 $h'=ht$、$k'=t^{-1}k$，即 $HK$ 中每个元素恰有 $|H\cap K|$ 种写法。须注意，该计数公式完全不要求 $HK$ 是子群：例如在 $D_6$ 中取 $H=\langle s\rangle$、$K=\langle rs\rangle$，两子群交平凡，故 $HK=\{1,s,rs,r^2\}$ 与 $KH=\{1,s,rs,r\}$ 各含 $4$ 个元素，由于 $4\nmid 6$，由§1.2 Lagrange 定理它们绝非子群（且 $HK\ne KH$，$(r^2)^2=r\notin HK$）。
+这一公式也可以直接从重复计数来理解：两个乘积满足 $hk=h'k'$ 当且仅当存在 $t=h^{-1}h'=kk'^{-1}\in H\cap K$ 使 $h'=ht$、$k'=t^{-1}k$，即 $HK$ 中每个元素恰有 $|H\cap K|$ 种写法。须注意，该计数公式完全不要求 $HK$ 是子群：例如在 $D_6$ 中取 $H=\langle s\rangle$、$K=\langle rs\rangle$，两子群交平凡，故 $HK=\{1,s,rs,r^2\}$ 与 $KH=\{1,s,rs,r\}$ 各含 $4$ 个元素，由于 $4\nmid 6$，由 §1.2 Lagrange 定理它们绝非子群（且 $HK\ne KH$，$(r^2)^2=r\notin HK$）。
 
 若 $HK\le G$，对整体取逆即得必要条件 $HK=(HK)^{-1}=K^{-1}H^{-1}=KH$；反过来，若 $HK=KH$，则对任意 $h_1k_1,h_2k_2\in HK$，可将中间的 $k_1k_2^{-1}h_2^{-1}\in KH=HK$ 改写成 $h'k'$，进而得到 $(h_1k_1)(h_2k_2)^{-1}=h_1(k_1k_2^{-1}h_2^{-1})=(h_1h')k'\in HK$。于是
 \[
   HK\le G \;\Longleftrightarrow\; HK=KH.
 \]
 特别地，只要 $H\le N_G(K)$（更强地，若 $K\trianglelefteq G$），每个 $h\in H$ 都满足 $hK=Kh$，故自动有 $HK=KH$ 从而 $HK\le G$；若 $H,K$ 两者皆正规于 $G$，则对一切 $g\in G$ 有 $g(HK)=(gH)K=(Hg)K=H(gK)=(HK)g$，因此 $HK\trianglelefteq G$。若进一步恰好有 $G=HK$，则自然满足 $KH=(HK)^{-1}=G$，有限时 $|G|\,|H\cap K|=|H|\,|K|$；但不要把 $HK=KH$ 误解为 $H$ 与 $K$ 的元素逐个交换，例如 $D_6=\langle r\rangle\langle s\rangle$ 中 $r$ 与 $s$ 并不交换。
-\par 若 $HK=G$，任取一个 $H$ 的左陪集和一个 $K$ 的左陪集，它们一定相交吗？
+
+
+若 $HK=G$，任取一个 $H$ 的左陪集和一个 $K$ 的左陪集，它们一定相交吗？
 \ReadFurther{1-7}{7}{两组陪集的相容条件与指数}
 
 \section{正规子群、商群与群同构定理}
 
 \coursetopic{群同态、核、像与由表现构造同态}
 
-在 $S_3$ 中取 $H=\{1,(1\,2)\}$ 和 $g=(2\,3)$。虽然 $1H=(1\,2)H$，但\[ g^{-1}(1\,2)g=(1\,3)\notin H,\qquad gH\ne(1\,2)gH. \]可见右乘 $g$ 所得的左陪集依赖于代表元的选取。
+§1.2 已经看到，并非任意子群的陪集都能良定义乘法；只有当 $N$ 是正规子群时，陪集集合 $G/N$ 才能继承母群的运算。这一现象背后其实藏着一条更基本的线索：怎样用映射把两个群的运算结构联系起来？比如整数取奇偶性满足 $\overline{a+b}=\bar a+\bar b$（模 $2$），类似地，自然投影 $\pi:G\to G/N$ 也满足 $\pi(ab)=\pi(a)\pi(b)$。
 
-相比之下，整数的奇偶性满足 $\overline{a+b}=\bar a+\bar b$（模 $2$）。对自然投影 $\pi:G\to G/N$，相应的要求是 $\pi(ab)=\pi(a)\pi(b)$。
-
-更一般地，若映射 $f:G\to L$ 对所有 $a,b\in G$ 都满足 $f(ab)=f(a)f(b)$，就称它为\textbf{群同态}（group homomorphism），例如取余映射 $\Z\to\Z/n\Z$。与同构不同，同态不必是双射；但依然可由 $f(e)=f(e)f(e)$ 消去一个 $f(e)$ 得到 $f(e)=e_L$，再由 $f(a)f(a^{-1})=f(e)$ 推出 $f(a^{-1})=f(a)^{-1}$。
+更一般地，若映射 $f:G\to L$ 对所有 $a,b\in G$ 都满足 $f(ab)=f(a)f(b)$，就称它为\textbf{群同态}（group homomorphism）。上面的奇偶映射便是取余同态 $\Z\to\Z/n\Z$ 在 $n=2$ 时的例子。与同构不同，同态不必是双射；但依然可由 $f(e)=f(e)f(e)$ 消去一个 $f(e)$ 得到 $f(e)=e_L$，再由 $f(a)f(a^{-1})=f(e)$ 推出 $f(a^{-1})=f(a)^{-1}$。
 
 群同态 $f:G\to L$ 的全部取值和单位元的全部原像分别构成子群，称为 $f$ 的\textbf{像}与\textbf{核}：
 \[
  \im f=f(G)\le L,\qquad \ker f=\{g\in G:f(g)=e_L\}\le G.
 \]
-用§1.1 的子群单步判据一并验证。由 $f(e_G)=e_L$，像含 $e_L$，核含 $e_G$。对像中任意 $f(a),f(b)$ 有 $f(a)f(b)^{-1}=f(ab^{-1})\in\im f$；当 $a,b\in\ker f$ 时，同一等式右边化为 $e_L$，故 $ab^{-1}\in\ker f$。
+用 §1.1 的子群单步判据一并验证。由 $f(e_G)=e_L$，像含 $e_L$，核含 $e_G$。对像中任意 $f(a),f(b)$ 有 $f(a)f(b)^{-1}=f(ab^{-1})\in\im f$；当 $a,b\in\ker f$ 时，同一等式右边化为 $e_L$，故 $ab^{-1}\in\ker f$。
 
 同一个判据还说明，对 $H\le G$ 和 $J\le L$，总有 $f(H)\le L$ 和 $f^{-1}(J)\le G$。后一式中 $f^{-1}(J)$ 表示所有满足 $f(g)\in J$ 的 $g$ 组成的集合；即使 $f$ 没有逆映射，原像也有意义。
 
@@ -462,7 +473,7 @@
 
 设 $N\trianglelefteq G$。在陪集 $gN$ 中把代表元 $g$ 换成 $gn$，则 $f(gn)=f(g)f(n)$。因此 $gN\mapsto f(g)$ 良定义的条件为 $\forall n\in N,\ f(n)=1$，即 $N\subseteq\ker f$。这里不要求 $N=\ker f$。
 
-\begin{courseboard}[第一同构定理与商群的泛性质]
+\Needspace{10\baselineskip}\begin{courseboard}[第一同构定理与商群的泛性质]
 设 $f:G\to L$ 为群同态，$K=\ker f\trianglelefteq G$。则
 \[
   \bar f: G/K \xrightarrow{\;\sim\;} f(G), \qquad gK \longmapsto f(g)
@@ -510,14 +521,14 @@
 \[
   \bar f((g_1N)(g_2N))=f(g_1g_2)=\bar f(g_1N)\bar f(g_2N)
 \]
-可知它是群同态；又因 $\pi$ 满射，每个陪集都形如 $\pi(g)$，等式 $\bar f(\pi(g))=f(g)$ 唯一确定了 $\bar f$。
+可知它是群同态。因 $\pi$ 满射，每个陪集都形如 $\pi(g)$，故 $\bar f(\pi(g))=f(g)$ 唯一确定了 $\bar f$。
 
 最后计算 $\bar f$ 的核：$\bar f(gN)=e_L$ 等价于 $g\in K=\ker f$，故 $\ker\bar f=K/N$。特别取 $N=K$ 时核变为平凡，再把目标群限制为像 $f(G)$，即得第一同构定理中的群同构。
 \end{proof}
 
 例如，行列式 $\det:\GL_n(F)\to F^\times$ 把矩阵乘法送成数的乘法。对任意 $a\ne0$，对角阵 $\operatorname{diag}(a,1,\ldots,1)$ 的行列式就是 $a$，故像是整个 $F^\times$。核是 $\SL_n(F)$，所以 $\GL_n(F)/\SL_n(F)\cong F^\times$。这里同一陪集内的矩阵恰有相同的行列式。
 
-再看自然投影 $G\to G/N$，其中 $N\trianglelefteq G$ 且 $[G:N]=s<\infty$，§1.2 的 Lagrange 定理给出 $(gN)^s=N$，即每个 $g\in G$ 都满足 $g^s\in N$。这里用的是商群的有限性，$G$ 本身可以无限。
+再看自然投影 $G\to G/N$，其中 $N\trianglelefteq G$ 且 $[G:N]=s<\infty$，§1.2 的 Lagrange 定理给出 $(gN)^s=N$，即每个 $g\in G$ 都满足 $g^s\in N$。这里只用到商群有限，$G$ 本身可以无限。
 
 反过来，商群的泛性质能把从商群出发的同态问题直接转回原群处理。比如要找出全部同态 $\Z/n\Z\to\C^\times$，只需注意到所有同态 $f:\Z\to\C^\times$ 都形如 $m\mapsto z^m$（其中 $z=f(1)\in\C^\times$），而它能经 $\Z/n\Z$ 分解当且仅当 $n\Z\subseteq\ker f$，即 $z^n=1$；于是这批同态恰好与 $n$ 次单位根群 $\mu_n$ 一一对应。
 
@@ -531,7 +542,7 @@
 \[
  (hk)K(hk)^{-1}=h(kKk^{-1})h^{-1}=hKh^{-1}
 \]
-可见，这两条要求合起来恰等价于 $H\le N_G(K)$。这比要求 $K\trianglelefteq G$ 更弱，因为只需检查 $H$ 中的元素即可（例如取 $H=K$ 时该条件恒成立，哪怕 $K$ 在 $G$ 中不正规）。但若退一步只要求 $HK=KH$，就不再够用：在 $S_3$ 中取 $H=\langle(1\,2\,3)\rangle$、$K=\langle(1\,2)\rangle$，虽然 $HK=KH=S_3$，但用 $(1\,2\,3)$ 共轭会把 $K$ 映成 $\langle(2\,3)\rangle$，$K$ 并不在 $HK$ 中正规，$HK/K$ 上也就无法定义陪集乘法。
+可见，这两条要求合起来恰等价于 $H\le N_G(K)$。这比要求 $K\trianglelefteq G$ 更弱，因为只需检查 $H$ 中的元素即可（例如取 $H=K$ 时该条件恒成立，哪怕 $K$ 在 $G$ 中不正规）。但若退一步只要求 $HK=KH$，就不再够用：在 $S_3$ 中取 $H=\langle(1\,2\,3)\rangle$、$K=\langle(1\,2)\rangle$，虽然 $HK=KH=S_3$，但用 $(1\,2\,3)$ 共轭会把 $K$ 映成 $\langle(2\,3)\rangle$，$K$ 并不在 $HK$ 中正规，$HK/K$ 上便无法定义陪集乘法。
 
 \Needspace{7\baselineskip}\begin{courseboard}[第二同构定理]
 设 $H,K\le G$ 且 $H$ 正规化 $K$（即 $H\le N_G(K)$）。则 $HK\le G$，$K\trianglelefteq HK$，$H\cap K\trianglelefteq H$，且
@@ -567,23 +578,23 @@
 
 连续取商的一个例子是 $a\equiv b\pmod{12}\Rightarrow a\equiv b\pmod3$，故 $a+12\Z\mapsto a+3\Z$ 良定义。一般地，若 $K,H\trianglelefteq G$ 且 $K\le H$，则 $aK=bK\Rightarrow a^{-1}b\in K\subseteq H\Rightarrow aH=bH$。
 
-\begin{courseboard}[第三同构定理]
+\Needspace{7\baselineskip}\begin{courseboard}[第三同构定理]
 设 $K,H\trianglelefteq G$ 且 $K\subseteq H$。则 $K\trianglelefteq H$，$H/K\trianglelefteq G/K$，且
 \[
   (G/K)/(H/K) \cong G/H, \qquad (gK)(H/K)\longmapsto gH.
 \]
 \end{courseboard}
 
-\begin{proof}
+\Needspace{6\baselineskip}\begin{proof}
 \textbf{思路：}对满射 $gK\mapsto gH$ 应用第一同构定理。
 
 若 $g_1K=g_2K$，则 $g_2^{-1}g_1\in K\subseteq H$，故 $g_1H=g_2H$，可见映射 $q(gK)=gH$ 不依赖代表元的选取。每个 $gH$ 都有原像 $gK$，且
 \[
  q((aK)(bK))=q(abK)=abH=q(aK)q(bK),
 \]
-因此 $q:G/K\to G/H$ 是满同态（也可以直接对自然投影 $G\to G/H$ 动用§1.3 商群泛性质，因其核 $H$ 包含 $K$）。
+因此 $q:G/K\to G/H$ 是满同态（也可以直接对自然投影 $G\to G/H$ 动用 §1.3 商群泛性质，因其核 $H$ 包含 $K$）。
 
-接着求核：$q(gK)=H$ 等价于 $g\in H$，所以 $\ker q=H/K$。这既证明了 $H/K\trianglelefteq G/K$，也由§1.3 第一同构定理给出 $(G/K)/(H/K)\cong G/H$。记 $\bar G=G/K,\ \bar H=H/K$，便有 $\bar G/\bar H\cong G/H$。先按 $K$ 归类，再把属于同一 $H$ 陪集的各类合并，所得的商群与直接按 $H$ 归类相同构。例如在 $(\Z/12\Z)/(3\Z/12\Z)\cong \Z/3\Z$ 中，$\bar1,\bar4,\bar7,\overline{10}$ 这四个类正好合并成模 $3$ 的同一个类 $\bar1$。
+接着求核：$q(gK)=H$ 等价于 $g\in H$，所以 $\ker q=H/K$。这既证明了 $H/K\trianglelefteq G/K$，也由 §1.3 第一同构定理给出 $(G/K)/(H/K)\cong G/H$。记 $\bar G=G/K,\ \bar H=H/K$，便有 $\bar G/\bar H\cong G/H$。先按 $K$ 归类，再把属于同一 $H$ 陪集的各类合并，所得的商群与直接按 $H$ 归类相同构。例如在 $(\Z/12\Z)/(3\Z/12\Z)\cong \Z/3\Z$ 中，$\bar1,\bar4,\bar7,\overline{10}$ 这四个类正好合并成模 $3$ 的同一个类 $\bar1$。
 \end{proof}
 
 第四同构定理把求 $G/N$ 的子群化为在 $G$ 中找包含 $N$ 的子群。
@@ -599,7 +610,7 @@
 \end{courseboard}
 
 \begin{proof}
-\textbf{思路：}先取像再取原像给出 $\pi^{-1}(\pi(H))=HN$，这解释了为何须有 $N\le H$。比较相应商群时用§1.3 第三同构定理。
+\textbf{思路：}先取像再取原像给出 $\pi^{-1}(\pi(H))=HN$，这解释了为何须有 $N\le H$。比较相应商群时用 §1.3 第三同构定理。
 
 若 $L\le G/N$，因 $\pi(N)=\{\bar 1\}\subseteq L$ 故 $N\subseteq\pi^{-1}(L)$，且对 $a,b\in\pi^{-1}(L)$ 有 $\pi(ab^{-1})=\pi(a)\pi(b)^{-1}\in L$，可见 $\pi^{-1}(L)$ 是包含 $N$ 的子群。反之，对任意子群 $H\le G$，元素 $g\in\pi^{-1}(\pi(H))$ 当且仅当存在 $h\in H$ 使 $\pi(g)=\pi(h)$，即 $g\in hN\subseteq HN$，因此一般地恒有 $\pi^{-1}(\pi(H))=HN$；它恢复为 $H$ 本身恰当且仅当 $N\subseteq H$。又由 $\pi$ 满射立得 $\pi(\pi^{-1}(L))=L$，双射得证。
 
@@ -609,7 +620,7 @@
   \item \textbf{指数：} 考察陪集映射 $J/H\to(J/N)/(H/N)$，$jH\mapsto\pi(j)\pi(H)$。由于 $\pi(j_2^{-1}j_1)\in\pi(H)$ 等价于 $j_2^{-1}j_1\in\pi^{-1}(\pi(H))=H$，该映射良定义且单射，且任意陪集 $\pi(j)\pi(H)$ 都有原像 $jH$，因而是双射，故两处指数相等（注意此步并不要求 $H$ 正规）。
   \item \textbf{交与生成：} 原像保持交，故 $\pi^{-1}(\pi(H)\cap\pi(J))=\pi^{-1}(\pi(H))\cap\pi^{-1}(\pi(J))=H\cap J$，两边取 $\pi$ 即得交的对应。这里“包含 $N$”的前提不可或缺：例如在 $C_2\times C_2$ 中取 $N=\langle(1,1)\rangle$、$H=\langle(1,0)\rangle$、$J=\langle(0,1)\rangle$，有 $H\cap J=\{(0,0)\}$ 而 $\pi(H)=\pi(J)=G/N$。对生成子群，因 $\langle H,J\rangle$ 是同时包含 $H,J$ 的最小含 $N$ 子群，保包含的双射便将它映成包含 $H/N$ 与 $J/N$ 的最小子群，即 $\langle H/N,J/N\rangle$。
 \par\Needspace{5\baselineskip}
-  \item \textbf{正规性与商：} 由 $N\trianglelefteq G$，对任意 $j\in J$ 均有 $N=jNj^{-1}\subseteq jHj^{-1}$，同时 $\pi(jHj^{-1})=\pi(j)\pi(H)\pi(j)^{-1}$；两个包含 $N$ 的子群相等当且仅当它们在商群中的像相等，故 $H\trianglelefteq J\iff H/N\trianglelefteq J/N$，商群同构则直接由§1.3 第三同构定理给出。 \qedhere
+  \item \textbf{正规性与商：} 由 $N\trianglelefteq G$，对任意 $j\in J$ 均有 $N=jNj^{-1}\subseteq jHj^{-1}$，同时 $\pi(jHj^{-1})=\pi(j)\pi(H)\pi(j)^{-1}$；两个包含 $N$ 的子群相等当且仅当它们在商群中的像相等，故 $H\trianglelefteq J\iff H/N\trianglelefteq J/N$，商群同构则直接由 §1.3 第三同构定理给出。 \qedhere
 \end{enumerate}
 \end{proof}
 
@@ -629,9 +640,9 @@
   \begin{pmatrix}a&b\\0&1\end{pmatrix}\begin{pmatrix}a'&b'\\0&1\end{pmatrix}=\begin{pmatrix}aa'&ab'+b\\0&1\end{pmatrix},\qquad
   \begin{pmatrix}a&b\\0&1\end{pmatrix}^{-1}=\begin{pmatrix}a^{-1}&-a^{-1}b\\0&1\end{pmatrix},
 \]
-可见其对乘法与取逆封闭。考察满群同态 $\varphi:\Aff(\R)\to\R^\times,\ \begin{psmallmatrix}a&b\\0&1\end{psmallmatrix}\mapsto a$，它的核恰好就是平移子群 $T$；故 $T\trianglelefteq\Aff(\R)$，且由§1.3 第一同构定理得 $\Aff(\R)/T\cong\R^\times$（当然也可直接算共轭核验：$\begin{psmallmatrix}a&b\\0&1\end{psmallmatrix}\begin{psmallmatrix}1&u\\0&1\end{psmallmatrix}\begin{psmallmatrix}a&b\\0&1\end{psmallmatrix}^{-1}=\begin{psmallmatrix}1&au\\0&1\end{psmallmatrix}\in T$）。
+可见其对乘法与取逆封闭。考察满群同态 $\varphi:\Aff(\R)\to\R^\times,\ \begin{psmallmatrix}a&b\\0&1\end{psmallmatrix}\mapsto a$，它的核恰好就是平移子群 $T$；故 $T\trianglelefteq\Aff(\R)$，且由 §1.3 第一同构定理得 $\Aff(\R)/T\cong\R^\times$（当然也可直接算共轭核验：$\begin{psmallmatrix}a&b\\0&1\end{psmallmatrix}\begin{psmallmatrix}1&u\\0&1\end{psmallmatrix}\begin{psmallmatrix}a&b\\0&1\end{psmallmatrix}^{-1}=\begin{psmallmatrix}1&au\\0&1\end{psmallmatrix}\in T$）。
 
-相反，伸缩子群 $D$ 并不正规：取 $g=\begin{psmallmatrix}1&1\\0&1\end{psmallmatrix}\in T$ 与 $d=\begin{psmallmatrix}2&0\\0&1\end{psmallmatrix}\in D$，算得 $gdg^{-1}=\begin{psmallmatrix}2&-1\\0&1\end{psmallmatrix}\notin D$。另外，由分解 $\begin{psmallmatrix}a&b\\0&1\end{psmallmatrix}=\begin{psmallmatrix}1&b\\0&1\end{psmallmatrix}\begin{psmallmatrix}a&0\\0&1\end{psmallmatrix}$ 看出 $\Aff(\R)=TD$ 且 $T\cap D=\{I\}$——这一结构正是 §3.3 半直积 $\R\rtimes\R^\times$ 的矩阵雏形。
+相反，伸缩子群 $D$ 并不正规：取 $g=\begin{psmallmatrix}1&1\\0&1\end{psmallmatrix}\in T$ 与 $d=\begin{psmallmatrix}2&0\\0&1\end{psmallmatrix}\in D$，算得 $gdg^{-1}=\begin{psmallmatrix}2&-1\\0&1\end{psmallmatrix}\notin D$。另外，由分解 $\begin{psmallmatrix}a&b\\0&1\end{psmallmatrix}=\begin{psmallmatrix}1&b\\0&1\end{psmallmatrix}\begin{psmallmatrix}a&0\\0&1\end{psmallmatrix}$ 看出 $\Aff(\R)=TD$ 且 $T\cap D=\{I\}$，这正是 §3.3 要讨论的半直积。上面的共轭计算说明，伸缩 $t$ 对平移量的作用是 $s\mapsto ts$。到时还会遇见另一个由 $\R$ 和 $\R^\times$ 拼成的群，那里的作用却是 $s\mapsto t^2s$。
 \end{example}
 
 同态与对应定理在具体群上有几类经典的练手题：先算清循环群之间的全部同态，再用对应定理把四元数群的子群格完整列出来，最后补一条仅凭指数就能判定正规性的实用判据。
@@ -656,7 +667,7 @@
 
 从左消去推出群公理，有限性和单位元都不能省。在无限幺半群 $(\N,+)$ 中，平移 $n\mapsto n+1$ 是单射却漏掉 $0$，$1$ 没有加法逆元；在至少有两个元素的有限集合 $S$ 上规定 $ab=b$，结合律与左消去律都成立，却不存在右单位元。
 
-再看无限集 $X=\{0,1,2,\ldots\}$ 上的自映射。令 $b(n)=n+1$、$a(n)=\max\{n-1,0\}$，则 $ab=\id$ 但 $ba(0)=1\ne0$。这里 $a$ 把 $0,1$ 都送到 $0$，而 $b$ 漏掉了 $0$。所以无限幺半群中，一对单侧逆未必互为双侧逆。
+再看 §1.1 的左移 $a$ 和右移 $b$。尽管 $ab=\id$，$a$ 却把 $0,1$ 都送到 $0$，而 $b$ 漏掉了 $0$。有限情形下从满射推出双射的那一步在这里失效了。
 
 \StudyFurther{1-2}{2}{1.1}{从右单位元和右逆推出群公理}
 设半群有公共右单位元 $e$，每个元素都有右逆。任取 $a$，选 $b,c$ 使 $ab=bc=e$。在还不能使用 $ec=c$ 时，由结合律和右单位律得\[ a=ae=a(bc)=(ab)c=ec,\qquad ba=b(ec)=(be)c=e. \]于是 $ea=(ab)a=a(ba)=ae=a$，故 $e$ 也是左单位元。若去掉结合律，在 $\{e,a\}$ 上规定 $xe=x,\ xa=e$，则两元各自是自己的右逆，却有 $ea=e\ne a$，且 $(aa)a=e\ne a=a(aa)$。
@@ -679,7 +690,7 @@
 对一个固定的群表现，著名的\textbf{字问题}追问：是否存在一套算法，能对任意输入的字 $w$ 在有限步内判定它是否代表单位元？在 $D_{2n}$ 中把 $w$ 化成标准形就能立刻作答；然而著名的 Novikov--Boone 定理（这里不证，文献见本回延伸阅读）指出，存在\emph{固定的有限表现群}，其字问题不可判定，因而也没有适用于一切有限表现群的统一算法。
 
 \StudyFurther{1-4}{4}{1.1}{三个位置只填两种颜色，有多少种填法能把两色都用上？}
-任意填有 $2^3=8$ 种。删掉全红和全蓝，剩下 $6$ 种。若有三种颜色，删掉所有缺红、缺黄、缺蓝的填法时，全红的那一种会被删两次，得加回来。这就用到了容斥。把每个位置送到它的颜色，用全所有颜色，恰好就是要求这个映射为满射。
+任意填有 $2^3=8$ 种。删掉全红和全蓝，剩下 $6$ 种。若有三种颜色，删掉所有缺红、缺黄、缺蓝的填法时，全红的那一种会被删两次，得加回来。这就用到了容斥。把每个位置送到它的颜色，要求把所有颜色都用上，恰好就是要求这个映射为满射。
 
 设 $|A|=m,\ |B|=n$，其中 $m,n\ge1$。任意指定每个元素的像得到 $n^m$ 个映射 $A\to B$。单射在 $m\le n$ 时共有 $n!/(n-m)!$ 个，$m>n$ 时不存在。要数满射，可以删去漏掉某个值的映射。只准用指定的 $j$ 个值，有 $j^m$ 种映射。按容斥原理，满射数是 $\sum_{j=0}^n(-1)^{n-j}\binom nj j^m$，因为漏掉 $k$ 个值的映射在和中权重恰为 $\sum_{i=0}^k(-1)^i\binom ki$，只有 $k=0$ 时权重为 $1$，其余全为 $0$。若 $m=n$，单射和满射都是双射，两种计数都得到 $n!$。
 
@@ -688,7 +699,7 @@
 \[
  u*v=f\bigl(f^{-1}(u)f^{-1}(v)\bigr).
 \]
-这就使 $f(x)*f(y)=f(xy)$，从而结合律、单位元和逆元都随 $f$ 一起转移；在 $H'$ 内部，$\eta$ 保乘法保证了 $*$ 恰好就是原来 $H'$ 的运算。这一换名办法称为\textbf{挖补定理}。 例如把正三角形对称群中旋转子群的生成元 $r$ 换为 $C_3$ 的生成元 $c$，反射 $s$ 保持原名。混合乘积便有 $s*c=f(sr)=sr=r^{-1}s$，结果是反射，仍用旧名。
+这就使 $f(x)*f(y)=f(xy)$，从而结合律、单位元和逆元都随 $f$ 一起转移；在 $H'$ 内部，$\eta$ 保乘法保证了 $*$ 恰好就是原来 $H'$ 的运算。这一换名办法称为\textbf{挖补定理}。例如把正三角形对称群中旋转子群的生成元 $r$ 换为 $C_3$ 的生成元 $c$，反射 $s$ 保持原名。混合乘积便有 $s*c=f(sr)=sr=r^{-1}s$，结果是反射，仍用旧名。
 
 \StudyFurther{1-6}{6}{1.2}{Wilson 定理与模素数幂的原根}
 \textbf{Wilson 定理：}对奇素数 $p$，在 $(\Z/p\Z)^\times$ 中把每个元素与其逆元配对，每对乘积都是 $1$，落单的只有 $x^2\equiv1\pmod p$ 的解 $1,-1$，故 $(p-1)!\equiv-1\pmod p$（$p=2$ 时直接成立）。反过来，若合数 $n>1$ 有真因子 $1<a<n$，则 $a\mid(n-1)!$，故 $(n-1)!$ 不可能模 $n$ 余 $-1$。
@@ -718,12 +729,12 @@
 \StudyFurther{1-8}{8}{1.3}{循环群的同态计数}
 设 $m,n\in\Z_+$，求群同态集合 $\Hom(\Z/m\Z,\Z/n\Z)$ 的元素个数与显式形式。
 
-\medskip\noindent\textbf{解}\quad 任意群同态 $f:\Z\to\Z/n\Z$ 完全由 $f(1)=\bar c\in\Z/n\Z$ 决定，即 $f(k)=k\bar c$。按§1.3 商群泛性质，$f$ 经 $\Z/m\Z$ 分解当且仅当 $m\Z\subseteq\ker f$，也就是在 $\Z/n\Z$ 中满足 $m\bar c=\bar 0$，即 $n\mid mc$。令 $d=\gcd(m,n)$，约去公因子 $d$ 后化为 $(n/d)\mid c$，在模 $n$ 下恰好有 $d$ 个解 $c=0,\,n/d,\,2n/d,\dots,(d-1)n/d$。因此 $|\Hom(\Z/m\Z,\Z/n\Z)|=\gcd(m,n)$。
+\medskip\noindent\textbf{解}\quad 任意群同态 $f:\Z\to\Z/n\Z$ 完全由 $f(1)=\bar c\in\Z/n\Z$ 决定，即 $f(k)=k\bar c$。按 §1.3 商群泛性质，$f$ 经 $\Z/m\Z$ 分解当且仅当 $m\Z\subseteq\ker f$，也就是在 $\Z/n\Z$ 中满足 $m\bar c=\bar 0$，即 $n\mid mc$。令 $d=\gcd(m,n)$，约去公因子 $d$ 后化为 $(n/d)\mid c$，在模 $n$ 下恰好有 $d$ 个解 $c=0,\,n/d,\,2n/d,\dots,(d-1)n/d$。因此 $|\Hom(\Z/m\Z,\Z/n\Z)|=\gcd(m,n)$。
 
 \StudyFurther{1-9}{9}{1.3}{用对应定理列出四元数群的子群}
 用第四同构定理求出 $Q_8$ 的全部子群，并说明为何 $Q_8$ 的每一个子群都正规。
 
-\textbf{解}\quad 在 $Q_8$ 中，$N=\{1,-1\}$ 中的元素都与全群交换，故 $N\trianglelefteq Q_8$。商群 $Q_8/N=\{\bar 1,\bar i,\bar j,\bar k\}$ 的阶为 $4$，且每个非单位元平方均为 $\bar 1$，由此得到两两交换（$\bar i\bar j=(\bar i\bar j)^{-1}=\bar j\bar i$），于是 $(u,v)\mapsto\bar i^u\bar j^v$ 是 $C_2\times C_2$ 到 $Q_8/N$ 的同构。它恰有三个 $2$ 阶真子群 $\langle\bar i\rangle,\langle\bar j\rangle,\langle\bar k\rangle$，且因商群交换而全数正规。由§1.3 第四同构定理，将它们拉回便得到 $Q_8$ 中包含 $N$ 的全部三个 $4$ 阶正规子群 $\langle i\rangle,\langle j\rangle,\langle k\rangle$。关键在于核实是否遗漏了不含 $N$ 的子群：事实上，任何非平凡子群 $H\le Q_8$ 若含 $4$ 阶元 $x$，必含 $x^2=-1$；而 $Q_8$ 的唯一 $2$ 阶元正是 $-1$，故\textbf{每个非平凡子群都必然包含 $N$}。综上，$Q_8$ 的全部子群仅有 $\{1\},N,\langle i\rangle,\langle j\rangle,\langle k\rangle,Q_8$，而且每一个都是正规子群——这与含有非正规反射子群的 $D_8$ 形成鲜明对照。
+\textbf{解}\quad 在 $Q_8$ 中，$N=\{1,-1\}$ 中的元素都与全群交换，故 $N\trianglelefteq Q_8$。商群 $Q_8/N=\{\bar 1,\bar i,\bar j,\bar k\}$ 的阶为 $4$，且每个非单位元平方均为 $\bar 1$，由此得到两两交换（$\bar i\bar j=(\bar i\bar j)^{-1}=\bar j\bar i$），于是 $(u,v)\mapsto\bar i^u\bar j^v$ 是 $C_2\times C_2$ 到 $Q_8/N$ 的同构。它恰有三个 $2$ 阶真子群 $\langle\bar i\rangle,\langle\bar j\rangle,\langle\bar k\rangle$，且因商群交换而全数正规。由 §1.3 第四同构定理，将它们拉回便得到 $Q_8$ 中包含 $N$ 的全部三个 $4$ 阶正规子群 $\langle i\rangle,\langle j\rangle,\langle k\rangle$。关键在于核实是否遗漏了不含 $N$ 的子群：事实上，任何非平凡子群 $H\le Q_8$ 若含 $4$ 阶元 $x$，必含 $x^2=-1$；而 $Q_8$ 的唯一 $2$ 阶元正是 $-1$，故\textbf{每个非平凡子群都必然包含 $N$}。综上，$Q_8$ 的全部子群仅有 $\{1\},N,\langle i\rangle,\langle j\rangle,\langle k\rangle,Q_8$，而且每一个都是正规子群——这与含有非正规反射子群的 $D_8$ 形成鲜明对照。
 
 \StudyFurther{1-10}{10}{1.3}{最小素因子指数的子群必正规}
 设 $G$ 为有限群，$p$ 是整除 $|G|$ 的\textbf{最小素因子}。若子群 $H\le G$ 满足指数 $[G:H]=p$，证明 $H\trianglelefteq G$（这把 §1.2 中指数为二的子群左右陪集重合的结论推广到最小素因子）。
@@ -736,7 +747,7 @@
 \[
   K=\bigcap_{a\in G}aHa^{-1}.
 \]
-取 $a=1$ 即见 $K\le H$；而任何含于 $H$ 的正规子群 $L\trianglelefteq G$ 都满足 $L=aLa^{-1}\subseteq aHa^{-1}$，故 $K$ 是包含在 $H$ 内的最大 $G$-正规子群（这一刻画对任意子群都有效）。回到 $[G:H]=p$ 的情形，由§1.3 第一同构定理得 $G/K\cong\im\phi\le S_p$，再结合 §1.2 Lagrange 定理知
+取 $a=1$ 即见 $K\le H$；而任何含于 $H$ 的正规子群 $L\trianglelefteq G$ 都满足 $L=aLa^{-1}\subseteq aHa^{-1}$，故 $K$ 是包含在 $H$ 内的最大 $G$-正规子群（这一刻画对任意子群都有效）。回到 $[G:H]=p$ 的情形，由 §1.3 第一同构定理得 $G/K\cong\im\phi\le S_p$，再结合 §1.2 Lagrange 定理知
 \[
   [G:K] = |G/K| \mid |S_p| = p!.
 \]
@@ -759,7 +770,7 @@
 
 \begin{itemize}
   \item \textbf{二面体群与四元数群：} 在 $D_{2n}=\langle r,s\mid r^n=s^2=1,\,srs=r^{-1}\rangle$ 中，利用 $sr^j=r^{-j}s$ 可将一切字化为标准形 $r^is^\epsilon$（$0\le i<n$，$\epsilon\in\{0,1\}$）；当 $n\ge 3$ 时正 $n$ 边形的旋转与反射恰好实现全部 $2n$ 个不同元素。对比 $8$ 阶群：$D_8$ 含五个 $2$ 阶元，而四元数群 $Q_8=\{\pm1,\pm i,\pm j,\pm k\}$ 由 $i^2=j^2=k^2=ijk=-1$ 决定，仅有 $-1$ 一个 $2$ 阶元，故 $D_8\not\cong Q_8$。
-  \item \textbf{对称群 $S_n$：} 由 $n$ 个字母的全部置换组成，阶为 $n!$，复合自右向左读。忽略循环的排列次序与起点，每个置换唯一地分解为不相交循环之积，其阶等于各循环长度的最小公倍数；共轭只重新命名字母，即 $\rho(a_1\,\dots\,a_m)\rho^{-1}=(\rho(a_1)\,\dots\,\rho(a_m))$；当 $n\ge2$ 时，全体换位、全体相邻换位，乃至单个换位 $(1\,2)$ 与长循环 $(1\,2\,\dots\,n)$ 均生成 $S_n$。每次相邻交换使逆序数增减 $1$，交换相距 $d$ 的两项可用 $2d-1$ 次相邻交换，故 $\sgn(\sigma)=(-1)^{\text{逆序数}}$ 在复合下相乘。符号为 $1$ 的偶置换组成交错群 $A_n$，乘固定换位即得全部奇置换，故 $n\ge2$ 时 $|A_n|=n!/2$。
+  \item \textbf{对称群 $S_n$：} 由 $n$ 个字母的全部置换组成，阶为 $n!$，复合自右向左读。统一写出所有 $1$-循环后，忽略循环的排列次序与起点，每个置换唯一地分解为不相交循环之积，其阶等于各循环长度的最小公倍数。共轭只重新命名字母，即 $\rho(a_1\,\dots\,a_m)\rho^{-1}=(\rho(a_1)\,\dots\,\rho(a_m))$；当 $n\ge2$ 时，全体换位、全体相邻换位，乃至单个换位 $(1\,2)$ 与长循环 $(1\,2\,\dots\,n)$ 均生成 $S_n$。每次相邻交换使逆序数增减 $1$，交换相距 $d$ 的两项可用 $2d-1$ 次相邻交换，故 $\sgn(\sigma)=(-1)^{\text{逆序数}}$ 在复合下相乘。符号为 $1$ 的偶置换组成交错群 $A_n$，乘固定换位即得全部奇置换，故 $n\ge2$ 时 $|A_n|=n!/2$。
   \item \textbf{经典矩阵群：} 域 $F$ 上可逆矩阵构成 $\GL_n(F)$，行列式为 $1$ 者构成 $\SL_n(F)$；保持实内积、复 Hermite 内积与标准非退化交替型的群分别为 $\Orth_n(\R)$、$\Unit_n(\C)$ 与 $\Sp_{2m}(F)$，前两者再附加 $\det=1$ 即得 $\SO_n(\R)$ 与 $\SU_n(\C)$。
 \end{itemize}
 
@@ -819,4 +830,6 @@
 循环性判据和 Wilson 定理见冯荣权等《代数学（三）》§2.3（印刷页 42--44）。§1.2 关于陪集交的论证也适用于无限群，可与该书 §2.5 推论 2.5.5（印刷页 54--55）的有限群计数法对读。
 
 十五数字华容道的可达性见 Keith Conrad《The 15-Puzzle (and Rubik's Cube)》§2 推论 2.9、定理 2.11（第 5--6 页）。字问题的不可判定性见 S. I. Adian 与 V. G. Durnev《Decision Problems for Groups and Semigroups》（2000）定理 6.5（印刷页 260）。
+
+三阶魔方的可达状态数与四分之一转计步的最远步数见 T.~Rokicki 与 M.~Davidson，\href{https://www.cube20.org/qtm/}{\emph{God's Number is 26 in the Quarter-Turn Metric}}，历史表的 2014 年 8 月一行和 How We Did It 一节。
 \end{furtherreading}

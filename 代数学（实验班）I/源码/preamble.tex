@@ -7,6 +7,15 @@
 
 \def\CourseName{代数学 I}
 \usepackage{course-notes-style}
+% 无编号章的锚点由 hyperref 放在题头，避免跳到题头下方。
+\patchcmd{\CourseFrontChapter}{\phantomsection}{}{}{}
+% 附表没有下属编号节，目录到此处只为题名留行。
+\makeatletter
+\newcommand{\CaseTableInToc}{\let\l@chapter\CourseSavedChapterLine}
+\makeatother
+\newcommand{\CaseTable}{%
+  \clearpage\addtocontents{toc}{\protect\CaseTableInToc}%
+  \CourseFrontChapter{用十二组反例检验定理的条件}}
 
 % 小节下的主题标题，不编号、不进目录。
 \newcommand{\coursetopic}[1]{\subsection*{#1}}
