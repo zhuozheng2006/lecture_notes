@@ -1,0 +1,23 @@
+\documentclass[UTF8,a4paper,oneside,openany,fontset=fandol,12pt]{ctexrep}
+\providecommand{\CourseName}{政治哲学}
+\usepackage{course-notes-style}
+\usepackage{unicode-math}
+\CourseMathFont
+% 避免一段文字的首行或末行单独落在另一页。
+\AtBeginDocument{\widowpenalty=10000\clubpenalty=10000}
+% 仅为本课长短不一的原著节引设置缩进。本课引句短，外文、中译和署名尽量同页。
+\newenvironment{Passage}{%
+  \par\addvspace{.36\baselineskip}\Needspace{3.4\baselineskip}%
+  \begingroup\CourseVoiceFont\small\color{CourseVoice}%
+  \interlinepenalty=10000\leftskip=1.65em\rightskip=1.05em\parindent=0pt%
+  \widowpenalty=10000\clubpenalty=10000\ignorespaces
+}{\par\endgroup\addvspace{.36\baselineskip}}
+\newcommand{\SourceLine}[1]{\par\nobreak\begingroup\footnotesize
+  \normalfont\color{CourseAside}\raggedleft\rightskip=1.05em%
+  \parskip=.12em\nobreak\noindent{——#1}\par\endgroup}
+% 多调希腊文仅在原典、术语及标题中局部使用，连同其基本希腊文字母一并排印。
+\newfontfamily\HellenicFace{LibertinusSerif-Regular.otf}[
+  BoldFont=LibertinusSerif-Bold.otf,ItalicFont=LibertinusSerif-Italic.otf,
+  BoldItalicFont=LibertinusSerif-BoldItalic.otf,Script=Greek]
+\DeclareRobustCommand{\Hell}[1]{{\HellenicFace #1}}
+\pdfstringdefDisableCommands{\def\Hell#1{#1}}
