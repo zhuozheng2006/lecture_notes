@@ -1,8 +1,8 @@
 \chapter{交换次序辨有向面积\quad 绕行闭路验有势条件}
 
-把两条切向量按相反次序送进有向面积，结果会翻一个负号；给曲面换一套参数，有向面积元会乘上换参的 Jacobi 行列式（连同符号，而不取绝对值）。另一方面，上一回末尾看到三维旋度依赖叉积，到四维及以上反对称矩阵 $D\vec f-(D\vec f)^{\mathsf T}$ 已不能再缩并为一个向量；即便是平面上局部满足 $Q_x=P_y$ 的无旋场，只要区域挖去一点，绕洞一周的环流仍可等于 $2\pi$。面对高维定向积分与整体拓扑障碍，需要一套不依赖维数与坐标轴选取的统一语言。
+上一回末尾我们撞上了一个尴尬：三维空间里的旋度全靠叉积撑着，一到四维以上就写不出来了；而即便留在平面上，一个局部看起来“无旋”的向量场，只要区域中间挖了个洞，绕洞一圈的环流照样可以不是零。想把 Green、Gauss 和 Stokes 真正统一成同一条公式，并且看清区域里的“洞”到底怎么捣乱，我们就得换一套不挑维数、不依赖坐标轴的记号——这就是外代数与微分形式。
 
-本章顺着“外代数—微分形式微积分—拓扑与向量场应用”的路径展开全篇内容：先在有限维线性空间上由对偶基、张量积与反对称化算子构造外积和外代数，并在欧氏空间开集上定义微分 $q$-形式（§19.1）；接着建立拉回、参数曲面上的定向积分与外微分算子 $\dd$，证明 $\dd^2=0$、$\dd\varphi^*=\varphi^*\dd$ 及高维 Gauss--Green 公式 $\int_\Omega\dd\eta=\int_{\partial\Omega}\eta$（§19.2）；随后借助保边界光滑逼近与去心空间的闭非恰当径向通量形式证明 Brouwer 不动点定理，并由闭形式与恰当形式之差引出 de Rham 上同调群（§19.3）；再聚焦向量场的有势性，证明保守场、有势场与闭路积分为零的等价性及单连通区域上的充分条件，给出求势函数的方法（§19.4）；最后回到欧氏空间中的经典微分算子，以散度与 Laplace 算子的不变性为核心证明调和函数的平均值公式、极值原理、$C^\infty$ 光滑性与 Liouville 定理，推导极、柱、球坐标下的 Laplace 算子并系统整理三维旋度恒等式与分部积分公式（§19.5）。下面先从刻画有向面积的多重线性规则出发。
+先别被这两个名字吓到。它们的出发点朴素得很：两条边换个顺序，有向面积就翻个负号。本回顺着这条小规则搭出外积、拉回与外微分 $\dd$，很快就能在高维里重新写出简洁得惊人的 $\int_\Omega\dd\eta=\int_{\partial\Omega}\eta$；接着我们还会用它去碰两个极具几何味道的问题——Brouwer 不动点定理与向量场什么时候有势函数，并在回末把经典算子（散度、旋度与 Laplace 算子）整理顺当。下面先从刻画有向面积的多重线性规则出发。
 
 \BookSection{19.1}{交替多重线性函数与外积}
 
@@ -69,7 +69,7 @@ $V$ 上 $q$ 重线性函数的全体记为 $\mathcal{L}_q(V)$。
   \[
     \forall u,v \in V, \qquad (\varphi \otimes \psi)(u,v) := \varphi(u)\, \psi(v).
   \]
-  （可验证 $\varphi \otimes \psi \in \mathcal{L}_2(V)$.）称 $\varphi \otimes \psi$ 为
+  （可验证 $\varphi \otimes \psi \in \mathcal{L}_2(V)$。）称 $\varphi \otimes \psi$ 为
   $\varphi$ 与 $\psi$ 的一个{\bfseries 张量积}。
 \end{definition}
 \end{courseconcept}
@@ -99,8 +99,11 @@ $V$ 上 $q$ 重线性函数的全体记为 $\mathcal{L}_q(V)$。
 \end{corollary}
 \end{courseboard}
 
+由此可以把双线性函数全体等同于对偶空间的张量积。
+
 \begin{courseconcept}
-\begin{definition}
+\begin{definition}[二阶张量空间]
+  称由全体 $\varphi\otimes\psi$（$\varphi,\psi\in V^*$）张成的线性空间为 $V^*$ 的二阶张量空间，记作
   \[
     V^* \otimes V^* := \operatorname{span}\{\varphi \otimes \psi \mid \varphi,\psi \in V^*\}
     = \mathcal{L}_2(V).
@@ -120,6 +123,8 @@ $V$ 上 $q$ 重线性函数的全体记为 $\mathcal{L}_q(V)$。
 \end{definition}
 \end{courseconcept}
 
+直接按定义展开即可验证，张量积满足结合律，因而多重张量积无需加括号。
+
 \begin{courseboard}
 \begin{proposition}
   张量积满足结合律，即对任意 $p,q,r \in \Z_+$ 及 $\varphi \in \mathcal{L}_p(V)$、$\psi \in \mathcal{L}_q(V)$、$\eta \in \mathcal{L}_r(V)$，恒有
@@ -128,6 +133,8 @@ $V$ 上 $q$ 重线性函数的全体记为 $\mathcal{L}_q(V)$。
   \]
 \end{proposition}
 \end{courseboard}
+
+借助结合律，对偶基的 $q$ 重张量积便给出了任意 $q$ 重线性函数的唯一展开。
 
 \begin{courseboard}
 \begin{proposition}
@@ -166,8 +173,7 @@ $V$ 上 $q$ 重线性函数的全体记为 $\mathcal{L}_q(V)$。
 \begin{definition}
   设 $\Phi \in \mathcal{L}_q(V)$。
   \begin{enumerate}[label=(\arabic*)]
-    \item 若 $\forall \sigma \in \Sigma_q$，$\sigma \Phi = \Phi$，则称 $\Phi$ 为一个
-          $q$ 阶{\bfseries 对称} $q$ 次型，
+    \item 若 $\forall \sigma \in \Sigma_q$，$\sigma \Phi = \Phi$，则称 $\Phi$ 为一个{\bfseries 对称} $q$ 次型；
     \item 若 $\forall \sigma \in \Sigma_q$，$\sigma \Phi = \sgn(\sigma)\, \Phi$，则称
           $\Phi$ 为一个{\bfseries 反对称} $q$ 次型，其中
           \[
@@ -207,13 +213,13 @@ $\Lambda_q V^*$。
   \[
     A_q(\Phi) := \frac{1}{q!} \sum_{\sigma \in \Sigma_q} \sgn(\sigma)\, \sigma \Phi .
   \]
-  （可记 $S_q(\Phi) \in P_q V^*$，$A_q(\Phi) \in \Lambda_q V^*$.）
+  （记号上，有 $S_q(\Phi) \in P_q V^*$，$A_q(\Phi) \in \Lambda_q V^*$。）
 \end{definition}
 \end{courseconcept}
 
 \begin{example}
-  \begin{enumerate}[label=\arabic*°,leftmargin=2.2em,labelwidth=1.2em]
-    \item $q = 2$，$\Phi = \varphi^i \otimes \varphi^j$，则 $\Phi \in \mathcal{L}_2(V)$，
+  \begin{enumerate}[label=(\arabic*)]
+    \item 取 $q = 2$、$\Phi = \varphi^i \otimes \varphi^j \in \mathcal{L}_2(V)$，
           且
           \[
             S_2(\Phi) := \frac{1}{2} \sum_{\sigma \in \Sigma_2} \sigma \Phi
@@ -315,6 +321,8 @@ $\Lambda_q V^*$。
   \]
 \end{remark}
 
+数出上述基向量的个数，立得反对称张量空间的维数：
+
 \begin{courseboard}
 \begin{corollary}
   $\dim \Lambda_q V^* = \dbinom{n}{q}$（特别地，当 $q>n$ 时 $\Lambda_q V^*=\{0\}$）。
@@ -415,6 +423,7 @@ $\Lambda_q V^*$。
 例如在 $\R^3$ 中，$\dd x\wedge\dd y$ 只量投影到 $xy$ 平面上的有向面积。它遇到竖直的一条边便给出零，遇到按顺序排好的 $e_1,e_2$ 则给出 $1$。这样就能通过逐个代入基向量，读出一个形式的全部系数。
 \begin{courseconcept}
 \begin{definition}
+  将各阶交错多线性形式空间作直和，
   \[
     \Lambda^* V^* = \bigoplus_{q=0}^{n} \Lambda^q V^*,
   \]
@@ -448,7 +457,7 @@ $\Lambda_q V^*$。
 
 下面把这套抽象代数放进欧氏空间的每一点，取一对最常用的具体空间 $V$ 与 $V^*$。
 
-固定 $p \in \R^n$。取 $V$ 为全体经过 $p$ 点的 $C^1$ 曲线在 $p$ 处的切向量之集，称之为 $p$ 处的\textbf{切空间}，记作 $T_p \R^n$；它作为线性空间与 $\R^n$ 相同，标准基为 $\{e_1,\dots,e_n\}$。在欧氏空间中，每个向量 $v$ 都是曲线 $t\mapsto p+tv$ 在零时刻的速度。为什么还要特意标出基点 $p$？若把运动限制在单位球面，曲线 $\gamma$ 满足 $\gamma(0)=p$，由 $|\gamma(t)|^2=1$ 得 $p\cdot\gamma'(0)=0$；反过来，对 $p\cdot v=0$，取 $\gamma(t)=(p+tv)/|p+tv|$，就有 $\gamma'(0)=v$。球面上各点的切空间都是平面 $p^\perp$，随 $p$ 改变，可见切空间里的向量与曲面上的点承担着不同角色。
+固定 $p \in \R^n$。取 $V$ 为全体经过 $p$ 点的 $C^1$ 曲线在 $p$ 处的切向量组成的集合，称之为 $p$ 处的\textbf{切空间}，记作 $T_p \R^n$；它作为线性空间与 $\R^n$ 相同，标准基为 $\{e_1,\dots,e_n\}$。在欧氏空间中，每个向量 $v$ 都是曲线 $t\mapsto p+tv$ 在零时刻的速度。为什么还要特意标出基点 $p$？若把运动限制在单位球面，曲线 $\gamma$ 满足 $\gamma(0)=p$，由 $|\gamma(t)|^2=1$ 得 $p\cdot\gamma'(0)=0$；反过来，对 $p\cdot v=0$，取 $\gamma(t)=(p+tv)/|p+tv|$，就有 $\gamma'(0)=v$。球面上各点的切空间都是平面 $p^\perp$，随 $p$ 改变，可见切空间里的向量与曲面上的点承担着不同角色。
 
 固定 $p$ 的一个开邻域，令 $D_p$ 为在该邻域上有定义且在 $p$ 处可微的所有实函数构成的线性空间。在
 $D_p$ 上定义等价关系 $\sim$：称 $f, g \in D_p$ 等价，记作 $f \sim g$，如果
@@ -502,7 +511,7 @@ $f \in D_p$ 所在的等价类为 $\dd f(p)$，称之为 $f$ 的\textbf{全微�
   = \operatorname{span}\bigl\{ \dd x_{i_1} \wedge \cdots \wedge \dd x_{i_q}
   \bigm| 1 \le i_1 < i_2 < \cdots < i_q \le n \bigr\},
 \]
-即 $p$ 处的 $q$ 重线性反对称函数之全体。特别地
+即 $p$ 处的全体 $q$ 重线性反对称函数。特别地
 \[
   \Lambda^0 (T_p \R^n)^* = \R, \qquad
   \Lambda^1 (T_p \R^n)^* = T_p^* \R^n
@@ -531,9 +540,9 @@ $f \in D_p$ 所在的等价类为 $\dd f(p)$，称之为 $f$ 的\textbf{全微�
 \end{courseconcept}
 
 设 $\omega$ 为 $D$ 上的 $q$-形式。
-\begin{enumerate}[label=\arabic*°,leftmargin=2.2em,labelwidth=1.2em]
-  \item $q = 0$：$\omega$ 为 $D$ 上的普通函数。
-  \item $q = 1$：则
+\begin{enumerate}[label=(\arabic*)]
+  \item 当 $q = 0$ 时，$\omega$ 为 $D$ 上的普通函数；
+  \item 当 $q = 1$ 时，
         \[
           \omega(x) = \sum_{j=1}^{n} \alpha_j(x)\, \dd x_j .
         \]
@@ -542,13 +551,13 @@ $f \in D_p$ 所在的等价类为 $\dd f(p)$，称之为 $f$ 的\textbf{全微�
         \[
           \dd f(p) = \sum_{j=1}^{n} \frac{\partial f}{\partial x_j}(p)\, \dd x_j .
         \]
-  \item $q = n$：
+  \item 当 $q = n$ 时，
         \[
           \omega(x) = f(x)\, \dd x_1 \wedge \dd x_2 \wedge \cdots \wedge \dd x_n ,
         \]
         特别地，$\omega = \dd x_1 \wedge \cdots \wedge \dd x_n$ 称为\textbf{体积形式}。
-  \item $q > n$：$\omega \equiv 0$。
-  \item 一般的 $q \in \{0,1,\dots,n\}$：
+  \item 当 $q > n$ 时，$\omega \equiv 0$；
+  \item 对一般的 $q \in \{0,1,\dots,n\}$，
         \[
           \omega(x) = \sum_{i_1 < \cdots < i_q}
           \omega_{i_1 \cdots i_q}(x)\, \dd x_{i_1} \wedge \cdots \wedge \dd x_{i_q} .
@@ -563,6 +572,8 @@ $f \in D_p$ 所在的等价类为 $\dd f(p)$，称之为 $f$ 的\textbf{全微�
 \end{example}
 
 \BookSection{19.2}{拉回、形式的积分与外微分}
+
+外代数准备好了“在每一点怎么量有向面积和体积”。要让这套语言真正做起微积分，还得学会三件事：换坐标时怎么把微分形式搬回来、怎么在参数曲面上对它积分，以及怎样用统一的外微分 $\dd$ 把梯度、旋度与散度收在一起。
 
 \subsection{微分形式的拉回}
 
@@ -873,7 +884,7 @@ $T_{\varphi(x)}\R^m$，而拉回 $\varphi^*$ 把 $\R^m$ 上的 $q$ 形式拉回�
     \frac{\partial(u_1,\dots,u_q)}{\partial(x_1,\dots,x_q)}\,
     \dd x_1\cdots\dd x_q.
   \]
-  将包含在 $D$ 内、中心与边长均为有理数的闭方块排成一列，记前 $m$ 个的并为 $K_m$。由于这些方块的内部覆盖 $D$，每个紧子集 $K\subseteq D$ 都落在某个 $K_m$ 内；同理，对 $U$ 中任意紧子集 $L$，$\phi^{-1}(L)\subseteq D$ 紧，故存在 $m$ 使 $\phi^{-1}(L)\subseteq K_m$，即 $L\subseteq\phi(K_m)$，且由换元定理 $\phi(K_m)$ 也是 Jordan 可测紧集。在每个 $K_m$ 上对 $f^+$ 与 $f^-$ 分别应用重积分换元公式（因 $\det D\phi>0$，正、负部不被互换，且 $|\det D\phi|=\det D\phi$），再令 $m\to\infty$，两列积分的极限恰分别为定义中的上确界，两式相减即得 $(*)$。
+  将包含在 $D$ 内、中心与边长均为有理数的闭方块排成一列，记前 $m$ 个的并为 $K_m$。由于这些方块的内部覆盖 $D$，每个紧子集 $K\subseteq D$ 都落在某个 $K_m$ 内；同理，对 $U$ 中任意紧子集 $L$，$\phi^{-1}(L)\subseteq D$ 紧，存在 $m$ 使 $\phi^{-1}(L)\subseteq K_m$，即 $L\subseteq\phi(K_m)$，且由换元定理 $\phi(K_m)$ 也是 Jordan 可测紧集。在每个 $K_m$ 上对 $f^+$ 与 $f^-$ 分别应用重积分换元公式（因 $\det D\phi>0$，正、负部不被互换，且 $|\det D\phi|=\det D\phi$），再令 $m\to\infty$，两列积分的极限恰分别为定义中的上确界，两式相减即得 $(*)$。
 
   当 $\det D\phi<0$ 时，$(f\circ\phi)\det D\phi = -(f\circ\phi)|\det D\phi|$，正、负部互换且多出一个负号，故积分变号。
 \end{proof}
@@ -1141,6 +1152,8 @@ $T_{\varphi(x)}\R^m$，而拉回 $\varphi^*$ 把 $\R^m$ 上的 $q$ 形式拉回�
 \end{proof}
 \BookSection{19.3}{Brouwer 不动点定理与闭形式}
 
+高维的 Gauss--Green 公式刚一到手，就可以立刻拿它来碰一个看似完全属于拓扑的经典结论：闭球到自身的连续映射必定有不动点。同时我们也会看清，为什么“$\dd\omega=0$”并不总能推回“$\omega=\dd\eta$”——区域中间有没有洞，全写在了这个差额里。
+
 \subsection{Brouwer 不动点定理与光滑逼近}
 
 在闭球内把每一点连续地搬到另一点，为什么必有一点留在原处？暂且相信每一点都移动了。沿移动的反方向画射线，就能把整个球连续地推向球面而不动球面上的点。要否定这种收缩，正可利用上节的边界积分。
@@ -1163,7 +1176,8 @@ $T_{\varphi(x)}\R^m$，而拉回 $\varphi^*$ 把 $\R^m$ 上的 $q$ 形式拉回�
 
 \begin{courseboard}
 \begin{lemma}[光滑逼近]\label{lem:smooth-approx}
-  设 $D$ 为单位闭球，$D\subseteq\R^n$。设 $\varphi:D\to\R^n$ 连续，且 $\varphi(x)=x$，$\forall x\in\mathbb{S}^{n-1}$。则对任意 $\eps>0$，存在 $C^\infty$ 函数 $\rho:\R^n\to\R^n$，使得   \begin{enumerate}
+  设 $D$ 为单位闭球，$D\subseteq\R^n$。设 $\varphi:D\to\R^n$ 连续，且 $\varphi(x)=x$，$\forall x\in\mathbb{S}^{n-1}$。则对任意 $\eps>0$，存在 $C^\infty$ 函数 $\rho:\R^n\to\R^n$，使得
+  \begin{enumerate}
     \item $\rho(x)=x$，$\forall |x|\ge1$，
     \item $|\rho(x)-\varphi(x)|\le\eps$，$\forall x\in D$。
   \end{enumerate}
@@ -1173,26 +1187,14 @@ $T_{\varphi(x)}\R^m$，而拉回 $\varphi^*$ 把 $\R^m$ 上的 $q$ 形式拉回�
 \begin{proof}
   \textbf{思路：}\enspace  在边界上要保持严格相等，通常的卷积会破坏这个条件。先减去恒等映射，让差在边界消失，再向内压缩支集，给后面的光滑单位分解留出余地。
 
-  令 $f(x):=\varphi(x)-x$，$x\in D$。则 $\forall x\in\mathbb{S}^{n-1}$，$f(x)=0$。
+  令 $f(x):=\varphi(x)-x$（$x\in D$），则对一切 $x\in\mathbb{S}^{n-1}$ 均有 $f(x)=0$。将 $f$ 在 $D$ 之外作零延拓：边界上的零值保证延拓连续，紧支集又保证全空间一致连续。因此对任意 $\eps>0$，存在 $\delta>0$，使得只要 $|x-y|\le\delta$，就有 $|f(x)-f(y)|\le\dfrac{\eps}{2}$。
 
-  将 $f$ 在 $D$ 之外作零延拓。边界上的零值保证延拓连续，紧支集又保证全空间一致连续。因此对任意 $\eps>0$，存在 $\delta>0$，使得只要 $|x-y|\le\delta$，就有
-  \[
-    |f(x)-f(y)|\le\frac{\eps}{2}.
-  \]
-
-  定义 $g(x):=f\big((1+\delta)x\big)$。则当 $x\in D$ 时，$|f(x)-g(x)|\le\dfrac{\eps}{2}$，且当 $|x-y|\le\dfrac{\delta}{1+\delta}$ 时，
-  \[
-    |g(x)-g(y)|\le\frac{\eps}{2}.
-  \]
-  此时
-  \[
-    \operatorname{supp}g\subseteq\overline{B_{1/(1+\delta)}(0)} .
-  \]
-  记 $\eta:=\dfrac{\delta}{1+\delta}$，则 $1-\eta=\dfrac{1}{1+\delta}$。
+  进一步定义 $g(x):=f\big((1+\delta)x\big)$ 并记 $\eta:=\dfrac{\delta}{1+\delta}$（于是 $1-\eta=\dfrac{1}{1+\delta}$），则 $\operatorname{supp}g\subseteq\overline{B_{1-\eta}(0)}$，在 $D$ 上有 $|f(x)-g(x)|\le\dfrac{\eps}{2}$，且只要 $|x-y|\le\eta$，就有 $|g(x)-g(y)|\le\dfrac{\eps}{2}$。
 
   取有限点集 $\{x_i\}_{i=1}^N\subseteq\overline{B_{1-\eta}(0)}$，使得 $\{B_\eta(x_i)\}_{i=1}^N$ 构成 $\overline{B_{1-\eta}(0)}$ 的一个覆盖。
 
-  由单位分解定理，存在 $\R^n$ 上的 $C^\infty$ 函数 $\{\phi_i\}_{i=1}^N$，使得   \begin{enumerate}
+  由单位分解定理，存在 $\R^n$ 上的 $C^\infty$ 函数 $\{\phi_i\}_{i=1}^N$，使得
+  \begin{enumerate}
     \item $\operatorname{supp}\phi_i\subseteq B_\eta(x_i)$，$\phi_i\ge0$，
     \item $0\le\sum_{i=1}^N\phi_i\le1$，$\forall x\in\R^n$，且 $\sum_{i=1}^N\phi_i=1$，$\forall x\in\overline{B_{1-\eta}(0)}$。
   \end{enumerate}
@@ -1252,7 +1254,7 @@ $T_{\varphi(x)}\R^m$，而拉回 $\varphi^*$ 把 $\R^m$ 上的 $q$ 形式拉回�
 
   在一维，$\rho(-1)=-1$ 且 $\rho(1)=1$，结论由介值定理即得。以下设 $n\ge2$。
 
-  反证，若不然，则 $\rho$ 在 $D$ 上处处不为零。于是在 $\R^n\setminus\{0\}$ 上考虑 $(n-1)$-形式
+  反证：若不然，则 $\rho$ 在 $D$ 上处处不为零。于是在 $\R^n\setminus\{0\}$ 上考虑 $(n-1)$-形式
   \[
     \omega_0=\sum_{i=1}^n(-1)^{i-1}\frac{x_i}{|x|^n}\,
     \dd x_1\wedge\cdots\wedge\widehat{\dd x_i}\wedge\cdots\wedge\dd x_n ,
@@ -1345,7 +1347,7 @@ $T_{\varphi(x)}\R^m$，而拉回 $\varphi^*$ 把 $\R^m$ 上的 $q$ 形式拉回�
   \[
     \omega=\frac{x}{x^2+y^2}\,\dd y-\frac{y}{x^2+y^2}\,\dd x ,
   \]
-  它在 $\R^2\setminus\{0\}$ 上有定义，且直接计算可得 $\dd\omega=0$，故 $\omega$ 是闭形式。下证 $\omega$ 不恰当：若不然，存在 $0$-形式 $\eta$ 使 $\omega=\dd\eta$，于是一方面
+  它在 $\R^2\setminus\{0\}$ 上有定义，且直接计算可得 $\dd\omega=0$，故 $\omega$ 是闭形式。欲证 $\omega$ 不恰当：若不然，存在 $0$-形式 $\eta$ 使 $\omega=\dd\eta$，于是一方面
   \[
     \int_{\partial B(0)}\omega=2\pi ;
   \]
@@ -1387,11 +1389,15 @@ $T_{\varphi(x)}\R^m$，而拉回 $\varphi^*$ 把 $\R^m$ 上的 $q$ 形式拉回�
 \end{definition}
 \end{courseconcept}
 
+在各类向量场中，由标量函数求导得到的梯度场结构最清晰，也最容易沿曲线积分。
+
 \begin{courseconcept}
 \begin{definition}[梯度场]
   若 $f:U\to\R$ 在 $U$ 上可微，则 $\nabla f:U\to\R^n$（也记作 $\operatorname{grad} f$）称为 $f$ 的{\bfseries 梯度场}。
 \end{definition}
 \end{courseconcept}
+
+梯度场在几何上始终垂直于原函数的等值面。
 
 \begin{courseboard}
 \begin{proposition}
@@ -1404,7 +1410,7 @@ $T_{\varphi(x)}\R^m$，而拉回 $\varphi^*$ 把 $\R^m$ 上的 $q$ 形式拉回�
 \end{courseboard}
 
 \begin{proof}
-  隐函数定理保证水平集在 $p$ 附近是光滑度为 $C^1$ 的超曲面。取其上任一过 $p$ 的可微曲线 $c$，设 $c(0)=p$。对 $f(c(t))=f(p)$ 求导得 $\nabla f(p)\cdot c'(0)=0$。由局部参数化，每个切向量都可这样取得。
+  隐函数定理保证水平集在 $p$ 附近是光滑度为 $C^1$ 的超曲面。取其上任一过 $p$ 的可微曲线 $c$，设 $c(0)=p$。对恒等式 $f(c(t))=f(p)$ 在 $t=0$ 处求导，得 $\nabla f(p)\cdot c'(0)=0$；再由局部参数化可知，水平集在 $p$ 处的每个切向量都可以这样由曲线速度取得，从而均与 $\nabla f(p)$ 正交。
 \end{proof}
 
 \begin{courseconcept}
@@ -1412,6 +1418,8 @@ $T_{\varphi(x)}\R^m$，而拉回 $\varphi^*$ 把 $\R^m$ 上的 $q$ 形式拉回�
   若存在可微函数 $\varphi:U\to\R$，使得 $X=\nabla\varphi$，则称 $X$ 为{\bfseries 有势场}，$\varphi$ 为 $X$ 的{\bfseries 势函数}。
 \end{definition}
 \end{courseconcept}
+
+有势场沿曲线的第二型积分可直接借势函数在端点处的取值算出。
 
 \begin{courseboard}
 \begin{proposition}
@@ -1440,6 +1448,8 @@ $T_{\varphi(x)}\R^m$，而拉回 $\varphi^*$ 把 $\R^m$ 上的 $q$ 形式拉回�
 \end{definition}
 \end{courseconcept}
 
+在连通区域上，保守性与有势性其实是一体两面。
+
 \Needspace{8\baselineskip}
 \begin{courseboard}
 \begin{proposition}[保守场、有势场与闭路积分为零的等价性]
@@ -1463,13 +1473,13 @@ $T_{\varphi(x)}\R^m$，而拉回 $\varphi^*$ 把 $\R^m$ 上的 $q$ 形式拉回�
 \begin{proof}[引理的证明]
   \textbf{思路：}\enspace  用折线代替连续道路，须保证弦不会穿出区域。道路的像紧，因而能沿整条道路留出相同宽度的余地。
 
-  开连通集道路连通，因为从固定点能沿道路到达的点集及其相对补集都开（在小球内可接上线段）。取连续曲线 $\sigma:[0,1]\to D$ 连接 $p_0$ 与 $p_1$。因 $\sigma([0,1])$ 紧且 $D$ 开，故存在 $\delta>0$，使得
+  开连通集道路连通，因为从固定点能沿道路到达的点集及其相对补集都开（在小球内可接上线段）。取连续曲线 $\sigma:[0,1]\to D$ 连接 $p_0$ 与 $p_1$。因 $\sigma([0,1])$ 紧且 $D$ 开，存在 $\delta>0$，使得
   \[
     B_\delta(x)\subseteq D,\quad \forall x\in\sigma([0,1]).
   \]
   取 $\sigma([0,1])$ 上的点 $\{x_i\}_{i=0}^N$，其中 $x_i=\sigma(t_i)$，$0=t_0<t_1<\cdots<t_N=1$，使得 $|x_i-x_{i-1}|<\delta$。由 $\sigma$ 的一致连续性，只需分割足够细即可做到。
 
-  用折线依次连接 $x_0,x_1,\dots,x_N$：因 $x_i\in B_\delta(x_{i-1})$，故线段 $[x_{i-1},x_i]\subseteq B_\delta(x_{i-1})\subseteq D$。所得折线即为 $D$ 中连接 $p_0$ 与 $p_1$ 的分段 $C^1$ 曲线。
+  用折线依次连接 $x_0,x_1,\dots,x_N$：因 $x_i\in B_\delta(x_{i-1})$，线段 $[x_{i-1},x_i]\subseteq B_\delta(x_{i-1})\subseteq D$。所得折线即为 $D$ 中连接 $p_0$ 与 $p_1$ 的分段 $C^1$ 曲线。
 \end{proof}
 
 \begin{proof}[等价命题的证明]
@@ -1481,7 +1491,7 @@ $T_{\varphi(x)}\R^m$，而拉回 $\varphi^*$ 把 $\R^m$ 上的 $q$ 形式拉回�
   \]
   由条件，$\varphi$ 的定义与 $\sigma$ 的选取无关。
 
-  下证 $X=\nabla\varphi$。对以上 $(x,y)$ 考虑 $(x+\Delta x,y)$。当 $|\Delta x|\ll1$ 时，连接以上两点的直线段 $l$ 落在 $D$ 中，故 $\sigma\cup l$ 为连接 $(x_0,y_0)$ 与 $(x+\Delta x,y)$ 的分段 $C^1$ 曲线。于是
+  欲证 $X=\nabla\varphi$。对以上 $(x,y)$ 考虑 $(x+\Delta x,y)$。当 $|\Delta x|\ll1$ 时，连接以上两点的直线段 $l$ 落在 $D$ 中，故 $\sigma\cup l$ 为连接 $(x_0,y_0)$ 与 $(x+\Delta x,y)$ 的分段 $C^1$ 曲线。于是
   \[
     \varphi(x+\Delta x,y)-\varphi(x,y)
     =\int_{\sigma\cup l}X\cdot\dd\vec s-\int_\sigma X\cdot\dd\vec s
@@ -1647,11 +1657,13 @@ $T_{\varphi(x)}\R^m$，而拉回 $\varphi^*$ 把 $\R^m$ 上的 $q$ 形式拉回�
     \oint_\gamma P\,\dd x+Q\,\dd y=0 .
   \]
 
-  \textbf{第一步（把闭曲线同伦成一点）：} 任取 $p\in D$。由单连通性，存在连续映射 $\Psi:[0,1]^2\to D$，使得   \[
+  \textbf{第一步（把闭曲线同伦成一点）：} 任取 $p\in D$。由单连通性，存在连续映射 $\Psi:[0,1]^2\to D$，使得
+  \[
     \Psi(s,0)=\gamma(s),\quad \Psi(s,1)=p,\quad \Psi(0,t)=\Psi(1,t),\quad \forall\,s,t\in[0,1] .
   \]
 
-  \textbf{第二步（网格与一致连续）：} 由于 $\Psi([0,1]^2)\subseteq D$ 为紧集而 $D$ 为开集，故 $\exists\delta>0$，使得   \[
+  \textbf{第二步（网格与一致连续）：} 由于 $\Psi([0,1]^2)\subseteq D$ 为紧集而 $D$ 为开集，因此 $\exists\delta>0$，使得
+  \[
     \bigl\{x\ \big|\ d\bigl(x,\Psi([0,1]^2)\bigr)\le\delta\bigr\}\subseteq D .
   \]
   对 $m\in\Z_+$，令
@@ -1659,7 +1671,8 @@ $T_{\varphi(x)}\R^m$，而拉回 $\varphi^*$ 把 $\R^m$ 上的 $q$ 形式拉回�
     I_{ij}:=\Bigl[\frac{i-1}{m},\frac{i}{m}\Bigr]\times
     \Bigl[\frac{j-1}{m},\frac{j}{m}\Bigr],\qquad i,j=1,\dots,m .
   \]
-  由于 $\Psi$ 在 $[0,1]^2$ 上一致连续，故可取 $m\in\Z_+$，使得   \[
+  由于 $\Psi$ 在 $[0,1]^2$ 上一致连续，可取 $m\in\Z_+$，使得
+  \[
     \operatorname{diam}\bigl(\Psi(I_{ij})\bigr)<\delta,\qquad \forall\,i,j .
   \]
   于是对任意 $x,y\in I_{ij}$ 有 $|\Psi(x)-\Psi(y)|<\delta$，进而对任意 $\theta\in[0,1]$，令
@@ -1755,12 +1768,12 @@ $T_{\varphi(x)}\R^m$，而拉回 $\varphi^*$ 把 $\R^m$ 上的 $q$ 形式拉回�
   \[
     \int_\Gamma\omega=2\pi(n_0-n_1),
   \]
-  其中 $n_0,n_1$ 分别为 $\Gamma$ 关于 $(0,0)$、$(1,0)$ 的绕数。绕数在曲线外随参考点连续变化且取整数值。因 $E$ 连通且与 $\Gamma$ 不交，故 $n_0=n_1$，从而
+  其中 $n_0,n_1$ 分别为 $\Gamma$ 关于 $(0,0)$、$(1,0)$ 的绕数。绕数在曲线外随参考点连续变化且取整数值。因 $E$ 连通且与 $\Gamma$ 不交，因此 $n_0=n_1$，从而
   \[
     \int_\Gamma\omega=0 .
   \]
   于是 $\omega$ 在 $\R^2\setminus E$ 上与路径无关。
-  也可直接取全局势 $\operatorname{Arg}(z/(z-1))$，其中 $z=x+\ii y$，辐角取 $(-\pi,\pi)$ 中的值。因为商的虚部是 $-y/|z-1|^2$，虚部为零时由 $x\notin[0,1]$ 知商为正，故永远避开负实轴与原点。局部它和 $\theta_0-\theta_1$ 只相差 $2\pi$ 的整数倍。
+  也可直接取全局势 $\operatorname{Arg}(z/(z-1))$，其中 $z=x+\ii y$，辐角取 $(-\pi,\pi)$ 中的值。因为商的虚部是 $-y/|z-1|^2$，虚部为零时由 $x\notin[0,1]$ 知商为正，所以永远避开负实轴与原点。局部它和 $\theta_0-\theta_1$ 只相差 $2\pi$ 的整数倍。
 \end{remark}
 
 \begin{remark}
@@ -1869,6 +1882,8 @@ $T_{\varphi(x)}\R^m$，而拉回 $\varphi^*$ 把 $\R^m$ 上的 $q$ 形式拉回�
   称 $\Delta$ 为 {\bfseries Laplace 算子}。
 \end{definition}
 \end{courseconcept}
+
+既然散度在正交变换下保持不变，复合梯度得到的 Laplace 算子同样具有正交不变性。
 
 \begin{courseboard}
 \begin{proposition}[Laplace 算子的正交不变性]
@@ -2131,16 +2146,15 @@ $T_{\varphi(x)}\R^m$，而拉回 $\varphi^*$ 把 $\R^m$ 上的 $q$ 形式拉回�
 \end{proof}
 
 \begin{example}[球对称函数的 Laplace 算子]
-  若 $u(\vec x)=\phi(|\vec x|)$（即 $u$ 球对称），记 $r=|\vec x|>0$，则
+  若 $u(\vec x)=\phi(|\vec x|)$（即 $u$ 球对称），记 $r=|\vec x|>0$，由链式法则 $\partial_i u=\phi'(r)x_i/r$ 再求一次导数并利用 $\sum_{i=1}^n x_i^2=r^2$，便得 $\Delta u=\phi''(r)+\dfrac{n-1}{r}\phi'(r)$，写作散度形式即
   \[
     \Delta u=\frac{1}{r^{n-1}}\frac{\partial}{\partial r}\Bigl(r^{n-1}\frac{\partial\phi}{\partial r}\Bigr).
   \]
-  特别地，当 $n=3$ 时 $\Delta u=\dfrac1{r^2}\bigl(r^2\phi'\bigr)'$。由 $\Delta u=0$ 得 $r^2\phi'=C_1$，故
+  特别地，当 $n=3$ 时有 $\Delta u=\dfrac1{r^2}\bigl(r^2\phi'\bigr)'$。令 $\Delta u=0$ 得 $r^2\phi'=C_1$，积分（利用 $\int r^{-2}\,\dd r=-1/r+C$）即得三维径向调和函数的一般形式
   \[
-    \phi(r)=-\frac{C_1}{r}+C_2 ,
+    \phi(r)=-\frac{C_1}{r}+C_2 ;
   \]
-  这是三维径向调和函数的一般形式。负号来自 $\int r^{-2}\,\dd r=-1/r+C$。若还要求在原点连续，就只能有 $C_1=0$。
-  具体地，$\partial_i u=\phi'(r)x_i/r$。再求一次导数并求和，利用 $\sum_i x_i^2=r^2$ 就得到 $\Delta u=\phi''(r)+(n-1)\phi'(r)/r$，这正是上面的散度写法。
+  若还要求解在原点连续，则只能取 $C_1=0$。
 \end{example}
 
 \subsection{旋度}
@@ -2209,7 +2223,7 @@ $T_{\varphi(x)}\R^m$，而拉回 $\varphi^*$ 把 $\R^m$ 上的 $q$ 形式拉回�
     \dd^2u=\sum_{i<j}\Bigl(\frac{\partial^2u}{\partial x_i\partial x_j}
     -\frac{\partial^2u}{\partial x_j\partial x_i}\Bigr)\dd x_i\wedge\dd x_j=0,
   \]
-  $n=3$ 时按 $\dd y\wedge\dd z,\dd z\wedge\dd x,\dd x\wedge\dd y$ 排列系数（第二项需换序），得到 $\operatorname{curl}(\nabla u)$ 的三个分量，同理，对 $1$-形式
+  $n=3$ 时按 $\dd y\wedge\dd z,\dd z\wedge\dd x,\dd x\wedge\dd y$ 排列系数（第二项需换序），得到 $\operatorname{curl}(\nabla u)$ 的三个分量。同理，对 $1$-形式
   $\omega=\sum\limits_{i=1}^3f_i\dd x_i$ 有 $\dd^2\omega=0$，其向量形式即
   $\operatorname{div}(\operatorname{curl}\vec f)=0$。
 
@@ -2299,26 +2313,34 @@ $\partial_x(f_2g_3-f_3g_2)$，再按 $x,y,z$ 循环补齐其余两项。把落�
 \[
   |(Tu)(t)-(Tu)(s)|=\Bigl|\int_s^t f\bigl(u(\tau),\tau\bigr)\,\dd\tau\Bigr|\le M|t-s|,
 \]
-所以 $T$ 把 $K$ 映回自身。集合 $K$ 非空、凸，在一致范数下闭，又一致有界且等度连续，由 Arzelà--Ascoli 定理知 $K$ 紧；由 $f$ 在闭柱体上的一致连续性易知 $T:K\to K$ 连续。应用 Schauder 不动点定理，便得 $T$ 在 $K$ 中有不动点，即初值问题存在局部解。这里仅证明了存在性。若再假设 $f$ 关于 $x$ 满足一致 Lipschitz 条件，就能另证唯一性。
+所以 $T$ 把 $K$ 映回自身。集合 $K$ 非空、凸，在一致范数下闭，又一致有界且等度连续，由 Arzelà--Ascoli 定理知 $K$ 紧；由 $f$ 在闭柱体上的一致连续性不难看出 $T:K\to K$ 连续。应用 Schauder 不动点定理，便得 $T$ 在 $K$ 中有不动点，即初值问题存在局部解。这里仅证明了存在性。若再假设 $f$ 关于 $x$ 满足一致 Lipschitz 条件，就能另证唯一性。
 
 选读 \hyperref[ma:12.4]{\S12.4} 也用过同一个积分算子，那里先只限制曲线的取值范围，用“像预列紧”的版本，随后再把定义域缩到紧凸集 $K_0$；这里直接把 $Tu$ 必有的变化率界加在 $u$ 上，使定义域 $K$ 本身就紧，而任何不动点都自动满足这一 Lipschitz 界，因而不会漏掉解。
 
 \begin{chapterreview}
 \ReviewSection{交替多重线性函数、外积与微分形式}
-为把有向面积“关于各边线性、交换两列变号”的规则推广到任意维数，本章先在 $n$ 维线性空间 $V$ 及其对偶空间 $V^*$ 上构造张量积 $\mathcal{L}_q(V)$ 与反对称化算子 $A_q$。借助合并恒等式 $A_{p+q}(A_p(\Phi_1)\otimes A_q(\Phi_2))=A_{p+q}(\Phi_1\otimes\Phi_2)$，在反对称张量空间 $\Lambda^q V^*$（维数为 $\binom{n}{q}$）上定义外积 $\omega\wedge\eta=\frac{(p+q)!}{p!\,q!}A_{p+q}(\omega\otimes\eta)$，它满足分配律、结合律与分次反对称性 $\omega\wedge\eta=(-1)^{kl}\eta\wedge\omega$（交换两组因子经过 $kl$ 次对换），且 $1$-形式外积求值恰为行列式 $\det(\psi^i(w_j))$。将 $V$ 取作欧氏空间各点的切空间 $T_p\R^n$、对偶基取作坐标全微分 $\{\dd x_j\}$，把逐点指定的交替 $q$-张量拼成开集上的微分 $q$-形式，便得到不依赖三维叉积的统一代数框架。
+为把有向面积“关于各边线性、交换两列变号”的规则推广到任意维数，本章先在 $n$ 维线性空间 $V$ 及其对偶空间 $V^*$ 上构造张量积 $\mathcal{L}_q(V)$ 与反对称化算子 $A_q$。借助合并恒等式 $A_{p+q}(A_p(\Phi_1)\otimes A_q(\Phi_2))=A_{p+q}(\Phi_1\otimes\Phi_2)$，在反对称张量空间 $\Lambda^q V^*$（维数为 $\binom{n}{q}$）上定义外积 $\omega\wedge\eta=\frac{(p+q)!}{p!\,q!}A_{p+q}(\omega\otimes\eta)$，它满足分配律、结合律与分次反对称性 $\omega\wedge\eta=(-1)^{kl}\eta\wedge\omega$（交换两组因子经过 $kl$ 次对换），且 $1$-形式外积求值恰为行列式 $\det(\psi^i(w_j))$。
+
+将 $V$ 取作欧氏空间各点的切空间 $T_p\R^n$、对偶基取作坐标全微分 $\{\dd x_j\}$，把逐点指定的交替 $q$-张量拼成开集上的微分 $q$-形式，便得到不依赖三维叉积的统一代数框架。
 
 \ReviewSection{拉回、定向积分、外微分与 Gauss--Green 公式}
-可微映射 $\varphi:D\to\R^m$ 通过导数矩阵 $D\varphi$ 将切向量前推，反向诱导微分形式的拉回 $\varphi^*$：它保持外积、反转复合次序 $(\psi\circ\varphi)^*=\varphi^*\circ\psi^*$，并把坐标微分拉回为 $\varphi^*(\dd x_i)=\dd\varphi_i$。在参数曲面 $\Sigma=\psi(U)$ 上按 $\int_\Sigma\eta:=\int_U\psi^*\eta$ 定义积分（一般开集经 Jordan 紧集穷竭分正负部定义）：换参时拉回带出有符号的 $\det D\phi$ 而非重积分中的 $|\det D\phi|$，故保向换参不改积分值、反向换参变号，整体曲面则借单位分解求和。外微分算子 $\dd$ 对非递增指标同样可直接求导，满足分次 Leibniz 法则 $\dd(\omega\wedge\eta)=\dd\omega\wedge\eta+(-1)^p\omega\wedge\dd\eta$、核心恒等式 $\dd^2=0$（来自混合偏导对称与外积反对称）以及与拉回的可交换性 $\dd(\varphi^*\omega)=\varphi^*(\dd\omega)$。在有界 $C^1$ 区域上取外法向诱导定向 $\det(\vec n\circ\psi,\partial_{u_1}\psi,\dots,\partial_{u_{n-1}}\psi)>0$，Green、Stokes 与 Gauss 公式全部统一为 $\int_\Omega\dd\eta=\int_{\partial\Omega}\eta$。
+可微映射 $\varphi:D\to\R^m$ 通过导数矩阵 $D\varphi$ 将切向量前推，反向诱导微分形式的拉回 $\varphi^*$：它保持外积、反转复合次序 $(\psi\circ\varphi)^*=\varphi^*\circ\psi^*$，并把坐标微分拉回为 $\varphi^*(\dd x_i)=\dd\varphi_i$。在参数曲面 $\Sigma=\psi(U)$ 上按 $\int_\Sigma\eta:=\int_U\psi^*\eta$ 定义积分（一般开集经 Jordan 紧集穷竭分正负部定义）：换参时拉回带出有符号的 $\det D\phi$ 而非重积分中的 $|\det D\phi|$，故保向换参不改积分值、反向换参变号，整体曲面则借单位分解求和。
+
+外微分算子 $\dd$ 对非递增指标同样可直接求导，满足分次 Leibniz 法则 $\dd(\omega\wedge\eta)=\dd\omega\wedge\eta+(-1)^p\omega\wedge\dd\eta$、核心恒等式 $\dd^2=0$（来自混合偏导对称与外积反对称）以及与拉回的可交换性 $\dd(\varphi^*\omega)=\varphi^*(\dd\omega)$。在有界 $C^1$ 区域上取外法向诱导定向 $\det(\vec n\circ\psi,\partial_{u_1}\psi,\dots,\partial_{u_{n-1}}\psi)>0$，Green、Stokes 与 Gauss 公式全部统一为 $\int_\Omega\dd\eta=\int_{\partial\Omega}\eta$。
 
 \ReviewSection{Brouwer 不动点定理与闭形式、恰当形式}
-Brouwer 不动点定理展示了外微分与边界积分在拓扑中的威力：若闭球连续自映射 $\varphi$ 无不动点，射线法给出保持球面不动的连续收缩 $\psi:D\to\mathbb{S}^{n-1}$；借“减去恒等映射—向内缩支集—光滑单位分解”的保边界逼近引理，得到在 $|x|\ge 1$ 上恒为 $x$ 且在 $D$ 上与 $\psi$ 相差不超过 $1/2$ 的光滑映射 $\rho:\R^n\to\R^n$；而零点引理指出这种 $\rho$ 必在 $D$ 内有零点——否则拉回去心空间的闭径向通量形式 $\omega_0$ 得 $D$ 上光滑闭形式 $\omega=\rho^*\omega_0$，它在 $\mathbb{S}^{n-1}$ 上沿任一参数化的拉回均与 $\omega_0$ 以及光滑形式 $\tilde\omega=\sum_i(-1)^{i-1}x_i\dd x_1\wedge\cdots\wedge\widehat{\dd x_i}\wedge\cdots\wedge\dd x_n$ 一致，由此推出 $0=\int_D\dd\omega=\int_{\mathbb{S}^{n-1}}\tilde\omega=nV(D)>0$ 的矛盾。这一矛盾也揭示了闭形式（$\dd\omega=0$）与恰当形式（$\omega=\dd\eta$）的本质差异：在去心平面上闭 $1$-形式 $\frac{x\,\dd y-y\,\dd x}{x^2+y^2}$ 沿单位圆积出 $2\pi$ 而不恰当，闭形式模去恰当形式便给出刻画区域“洞”的 de Rham 上同调群 $H_{\mathrm{dR}}^q(U)$。
+Brouwer 不动点定理展示了外微分与边界积分在拓扑中的威力：若闭球连续自映射 $\varphi$ 无不动点，射线法给出保持球面不动的连续收缩 $\psi:D\to\mathbb{S}^{n-1}$；借“减去恒等映射—向内缩支集—光滑单位分解”的保边界逼近引理，得到在 $|x|\ge 1$ 上恒为 $x$ 且在 $D$ 上与 $\psi$ 相差不超过 $1/2$ 的光滑映射 $\rho:\R^n\to\R^n$；而零点引理指出这种 $\rho$ 必在 $D$ 内有零点——否则拉回去心空间的闭径向通量形式 $\omega_0$ 得 $D$ 上光滑闭形式 $\omega=\rho^*\omega_0$，它在 $\mathbb{S}^{n-1}$ 上沿任一参数化的拉回均与 $\omega_0$ 以及光滑形式 $\tilde\omega=\sum_i(-1)^{i-1}x_i\dd x_1\wedge\cdots\wedge\widehat{\dd x_i}\wedge\cdots\wedge\dd x_n$ 一致，由此推出 $0=\int_D\dd\omega=\int_{\mathbb{S}^{n-1}}\tilde\omega=nV(D)>0$ 的矛盾。
+
+这一矛盾也揭示了闭形式（$\dd\omega=0$）与恰当形式（$\omega=\dd\eta$）的本质差异：在去心平面上闭 $1$-形式 $\frac{x\,\dd y-y\,\dd x}{x^2+y^2}$ 沿单位圆积出 $2\pi$ 而不恰当，闭形式模去恰当形式便给出刻画区域“洞”的 de Rham 上同调群 $H_{\mathrm{dR}}^q(U)$。
 
 \ReviewSection{保守场、单连通判据与势函数}
 在连通开集 $D\subseteq\R^n$ 上，连续向量场为保守场（积分路径无关）、为有势场（$X=\nabla\varphi$）与沿任意分段 $C^1$ 闭路积分为零三者完全等价。对 $C^1$ 场，有势必满足局部闭性条件 $\partial_{x_i}f_j=\partial_{x_j}f_i$（即 $\dd^2=0$）；但去心平面上的九宫格分解与方框验算表明，只要区域有洞，局部无旋并不能推出整体有势（反过来，挖去线段 $[0,1]\times\{0\}$ 的非单连通域上，绕数差为零的特定闭形式仍可有全局势 $\operatorname{Arg}(z/(z-1))$）。若 $D$ 单连通，则闭性也是充分条件：把闭路到一点的同伦（务必保持每个中间时刻闭合 $\Psi(0,t)=\Psi(1,t)$）细分为足够小的网格，用弦替弧、作双线性插值 $\widetilde\Psi$，对拉回闭形式 $\widetilde\Psi^*\omega$ 逐块用 Green 公式并使内边与左右竖边抵消，即得 $\oint_\gamma\omega=\int_{\partial[0,1]^2}\widetilde\Psi^*\omega=0$。实际求势可沿坐标折线积分，或在截线连通区域采用偏积分法。
 
 \ReviewSection{散度、调和函数与旋度算子}
-散度 $\operatorname{div}\vec f=\operatorname{tr}(D\vec f)$ 在任意可逆线性变换下借矩阵相似保持不变，而标量函数的 Laplace 算子 $\Delta u=\operatorname{div}(\nabla u)$ 则需正交变换 $A\in O(n)$ 才保持不变。对调和函数（$\Delta u=0$），把球面平均写到单位球面上并对半径求导，由散度定理立得导数为零，令半径趋零得球面平均值公式，沿半径积分即得球体平均值公式。由此一气呵成推出极值原理、径向光滑磨光核卷积表示与 $C^\infty$ 光滑性，以及全空间单侧有界调和函数必为常数的 Liouville 定理。在曲率坐标中，利用正交基转动或坐标盒通量可得极、柱、球坐标及球对称情形的 Laplace 算子。最后在三维空间中，外微分序列 $0\to 1\to 2\to 3$ 对应梯度、旋度、散度，$\dd^2=0$ 化为 $\operatorname{curl}(\nabla u)=\vec 0$ 与 $\operatorname{div}(\operatorname{curl}\vec f)=0$，而二次旋度满足 $\operatorname{curl}\operatorname{curl}\vec f=\nabla\operatorname{div}\vec f-\Delta\vec f$；借助 $\operatorname{div}(\vec f\times\vec g)=\vec g\cdot\operatorname{curl}\vec f-\vec f\cdot\operatorname{curl}\vec g$ 与散度定理，得到三维旋度与散度的分部积分公式（注意边界通量的正负号）。
+散度 $\operatorname{div}\vec f=\operatorname{tr}(D\vec f)$ 在任意可逆线性变换下借矩阵相似保持不变，而标量函数的 Laplace 算子 $\Delta u=\operatorname{div}(\nabla u)$ 则需正交变换 $A\in O(n)$ 才保持不变。对调和函数（$\Delta u=0$），把球面平均写到单位球面上并对半径求导，由散度定理立得导数为零，令半径趋零得球面平均值公式，沿半径积分即得球体平均值公式。由此一气呵成推出极值原理、径向光滑磨光核卷积表示与 $C^\infty$ 光滑性，以及全空间单侧有界调和函数必为常数的 Liouville 定理。在曲率坐标中，利用正交基转动或坐标盒通量可得极、柱、球坐标及球对称情形的 Laplace 算子。
+
+最后在三维空间中，外微分序列 $0\to 1\to 2\to 3$ 对应梯度、旋度、散度，$\dd^2=0$ 化为 $\operatorname{curl}(\nabla u)=\vec 0$ 与 $\operatorname{div}(\operatorname{curl}\vec f)=0$，而二次旋度满足 $\operatorname{curl}\operatorname{curl}\vec f=\nabla\operatorname{div}\vec f-\Delta\vec f$；借助 $\operatorname{div}(\vec f\times\vec g)=\vec g\cdot\operatorname{curl}\vec f-\vec f\cdot\operatorname{curl}\vec g$ 与散度定理，得到三维旋度与散度的分部积分公式（注意边界通量的正负号）。
 \end{chapterreview}
 \begin{furtherreading}
-《下册》第 81 至 82 页式（18.2.3）至（18.2.8）。先只看两条余向量，再将外积求和中的指标改为严格递增，核对为何系数不用再除以阶乘。
+楼红卫、杨家忠、梅加强《数学分析》下册第 81 至 82 页式（18.2.3）至（18.2.8）。先只看两条余向量，再将外积求和中的指标改为严格递增，核对为何系数不用再除以阶乘。
 \end{furtherreading}

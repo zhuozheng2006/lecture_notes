@@ -2,7 +2,7 @@
 
 上一回以流形上的一般 Stokes 公式收束了几何微积分的主线。从本回起，我们回到分析学的另一大核心问题——两种极限过程何时可以交换次序，考察带参变量的积分。许多难以直接计算的积分，添入参数后反而迎刃而解：例如 $\int_0^{+\infty}\frac{\sin x}{x}\,\dd x$ 中的分母令人无从下手，乘上衰减因子 $\ee^{-\alpha x}$ 后，对参数 $\alpha>0$ 求导即可消去分母 $x$；可一旦令 $\alpha=0$，求导后的积分 $-\int_0^{+\infty}\sin x\,\dd x$ 却发散。因此必须在远离端点处求导，再借助一致收敛从右侧连续退回 $\alpha=0$。
 
-本回先在有限闭区间上建立 Arzelà 有界收敛定理，由此给出含参常义积分的连续性、可微性与累次积分换序定理（§21.1）；再将这套框架推广到无穷区间与瑕点，引入一致收敛及其 Cauchy、Weierstrass、Dirichlet、Abel 判别法与控制收敛定理（§21.2），据此证明含参广义积分的三大运算定理，并严格算出 Dirichlet 积分、对数积分与 Fresnel 积分（§21.3）。随后，本回系统研究两类最重要的特殊含参积分：以对数凸性与 Bohr--Mollerup 定理唯一刻画 $\Gamma$ 函数，用 Laplace 渐近法导出 Stirling 公式 $\Gamma(s+1)\sim(s/\ee)^s\sqrt{2\pi s}$，并借正弦无穷乘积证得 Euler 余元公式 $\Gamma(s)\Gamma(1-s)=\pi/\sin(\pi s)$（§21.4）；最后引入 $\mathrm{B}$ 函数（Beta 函数），建立 $B(p,q)=\Gamma(p)\Gamma(q)/\Gamma(p+q)$，并由此算出 $n$ 维单位球体积 $V_n=\pi^{n/2}/\Gamma(1+n/2)$ 与余切函数的部分分式展开（§21.5）。
+因此，这一回又回到了分析学最拿手的追问：积分和极限、积分和求导，到底什么时候能安心交换次序？我们先在有限闭区间上把含参积分的连续、可微与换序规则理清，再推广到带无穷尾巴和奇点的情形，顺手把 Dirichlet 积分这类“硬算算不动”的经典积分一个个拿下。回末我们再专门认识两位最常见的“特殊函数”——$\Gamma$ 函数与 $\mathrm{B}$ 函数，看看阶乘怎么长成一条光滑曲线，以及它如何帮我们算出 $n$ 维单位球的体积。
 
 \BookSection{21.1}{含参常义积分与有界收敛}
 
@@ -50,11 +50,7 @@
   \underline{\int}_a^b(Mh+c)\,\dd x=M\underline{\int}_a^b h\,\dd x+c(b-a).
 \]
 
-对 $E\subseteq[a,b]$，记
-\[
-  |E|:=\underline{\int}_a^b\chi_E(x)\,\dd x ,
-\]
-即 $E$ 的\textbf{内 Jordan 容量}，它等于 $E$ 内部的有限个区间之并的容量之上确界。
+对 $E\subseteq[a,b]$，定义其\textbf{内 Jordan 容量}为 $|E|:=\underline{\int}_a^b\chi_E(x)\,\dd x$，它等于 $E$ 内部的有限个区间的并的容量之上确界。
 
 \begin{courseboard}
 \begin{lemma}
@@ -85,7 +81,7 @@
     \lim_{n\to\infty}g_n(x)=0,\qquad\forall x\in[a,b].
   \]
 
-  下证
+  欲证
   \begin{equation*}
     \lim_{n\to\infty}\underline{\int}_a^b g_n(x)\,\dd x=0 .\tag{$*$}
   \end{equation*}
@@ -97,20 +93,12 @@
   \]
   引理即得证。
 
-  设 $(*)$ 不成立。由于 $g_n$ 关于 $n$ 单调递减，$\bigl\{\underline{\int}_a^b g_n\bigr\}_{n=1}^\infty$ 也单调递减，故其极限 $L\ge0$ 存在且 $L>0$。取
+  设 $(*)$ 不成立。由于 $g_n$ 关于 $n$ 单调递减，$\bigl\{\underline{\int}_a^b g_n\bigr\}_{n=1}^\infty$ 也单调递减，其极限 $L\ge0$ 存在且 $L>0$。取 $\delta:=\dfrac{L}{2(b-a)}>0$，则对一切 $n\in\Z_+$ 都有
   \[
-    \delta:=\frac{L}{2(b-a)}>0,
+    \underline{\int}_a^b g_n(x)\,\dd x\ge L=2(b-a)\delta .
   \]
-  则
-  \[
-    \underline{\int}_a^b g_n(x)\,\dd x\ge L=2(b-a)\delta,\qquad\forall n\in\Z_+ .
-  \]
-  设
-  \[
-    E_n:=\{x\in[a,b]\mid g_n(x)\ge\delta\},\qquad
-    \gamma_n:=|E_n|=\underline{\int}_a^b\chi_{E_n}(x)\,\dd x .
-  \]
-  由于在 $E_n$ 之外 $g_n<\delta$，有 $g_n\le M\chi_{E_n}+\delta$，故由下积分的单调性与上述公式，
+  记 $E_n:=\{x\in[a,b]\mid g_n(x)\ge\delta\}$，并令 $\gamma_n:=|E_n|=\underline{\int}_a^b\chi_{E_n}(x)\,\dd x$。
+  由于在 $E_n$ 之外 $g_n<\delta$，有 $g_n\le M\chi_{E_n}+\delta$，由下积分的单调性与上述公式，
   \[
     \underline{\int}_a^b g_n(x)\,\dd x
     \le M\gamma_n+\delta(b-a)
@@ -122,18 +110,18 @@
     \ge\frac{(b-a)\delta}{M}=:\gamma>0,\qquad\forall n\in\Z_+ .
   \]
 
-  由于 $g_n$ 关于 $n$ 单调递减，$\{E_n\}_{n=1}^\infty$ 单调递减，又 $\lim_{n\to\infty}g_n(x)=0$，故
+  由于 $g_n$ 关于 $n$ 单调递减，$\{E_n\}_{n=1}^\infty$ 单调递减，又 $\lim_{n\to\infty}g_n(x)=0$，
   \[
     \bigcap_{n=1}^\infty E_n=\varnothing .
   \]
   不能直接对 $E_n$ 用紧性，因为它未必闭。在这里真正需要的是，递减的有界集合列若交为空，内长度就趋于零。由下积分定义出来的内长度并非任意集合上的可加测度。例如把 $[0,1]$ 分成有理点和无理点，两部分的内长度都为零，合起来却长为 $1$。因此不能把下面的容斥计算直接写给任意集合。改用内部闭区间近似时，每一步都可能损失一点长度。将允许损失的总量定为 $\gamma/2$，再按几何级数分给各步。
 
-  由 $|E_n|$ 的定义（内容量可由 $E_n$ 内部的有限个闭区间之并逼近），对每个 $n$ 存在有限个闭区间之并 $F_n\subseteq E_n$，使得
+  由 $|E_n|$ 的定义（内容量可由 $E_n$ 内部的有限个闭区间的并逼近），对每个 $n$ 存在有限个闭区间的并 $F_n\subseteq E_n$，使得
   \[
     \gamma_n\ge|F_n|\ge\gamma_n-\frac{\gamma}{2^{n+1}} .
   \]
 
-先算前两步以核对系数。因为 $F_1\cup F_2\subseteq E_1$，
+  先算前两步以核对系数。因为 $F_1\cup F_2\subseteq E_1$，
   \[
     |F_1\cap F_2|
     \ge \left(\gamma_1-\frac{\gamma}{4}\right)
@@ -142,7 +130,7 @@
   \]
   为给交集估计下界，需要从两段长度之和中扣去并集长度的一个上界。并集是 $E_1$ 内有限个闭区间的并，故可用 $E_1$ 的内长度 $\gamma_1$ 作这个上界。若一开始就把 $|F_1|$ 的下界换成 $\gamma-\gamma/4$，便无法消去较大的 $\gamma_1$。保留各步的 $\gamma_n$，到最后一步才用共同下界 $\gamma$。
 
-下证：对一切 $n\in\Z_+$，
+  欲证：对一切 $n\in\Z_+$，
   \begin{equation*}
     \Bigl|\bigcap_{k=1}^n F_k\Bigr|\ge\gamma_n-\sum_{k=1}^n\frac{\gamma}{2^{k+1}} .\tag{$**$}
   \end{equation*}
@@ -157,7 +145,7 @@
     =\gamma_{n+1}-\sum_{k=1}^{n+1}\frac{\gamma}{2^{k+1}},
   \end{align*}
   其中用到了 $\bigl(\bigcap_{k\le n}F_k\bigr)\cup F_{n+1}\subseteq E_n$（故其容量不超过 $\gamma_n$），以及 $\gamma_n\ge\gamma_{n+1}$。
-  此处容斥只用于有限个闭区间之并，因而可以按长度计算。对未必可测长的 $E_n$，这里只用了内 Jordan 容量的单调性。
+  此处容斥只用于有限个闭区间的并，因而可以按长度计算。对未必可测长的 $E_n$，这里只用了内 Jordan 容量的单调性。
 
   于是由 $\gamma_n\ge\gamma$ 得
   \[
@@ -165,7 +153,7 @@
     \ge\gamma-\sum_{k=1}^\infty\frac{\gamma}{2^{k+1}}
     =\gamma-\frac{\gamma}{2}=\frac{\gamma}{2}>0,\qquad\forall n\in\Z_+ ,
   \]
-  特别地 $\bigcap_{k=1}^n F_k\neq\varnothing$。由于每个 $F_n$ 是有限个闭区间之并，因而是紧集，$\{F_n\}_{n=1}^\infty$ 具有有限交性质，故
+  特别地 $\bigcap_{k=1}^n F_k\neq\varnothing$。由于每个 $F_n$ 是有限个闭区间的并，因而是紧集，$\{F_n\}_{n=1}^\infty$ 具有有限交性质，
   \[
     \bigcap_{n=1}^\infty F_n\neq\varnothing .
   \]
@@ -179,7 +167,7 @@
   \[
     \lim_{n\to\infty}\underline{\int}_a^b|f_n(x)-f(x)|\,\dd x=0 .
   \]
-  另一方面，由于 $f_n,f\in R[a,b]$，故 $|f_n-f|\in R[a,b]$，此时上、下积分相等，都等于通常的积分，即
+  另一方面，由于 $f_n,f\in R[a,b]$，因此 $|f_n-f|\in R[a,b]$，此时上、下积分相等，都等于通常的积分，即
   $\displaystyle\int_a^b|f_n-f|\,\dd x=\underline{\int}_a^b|f_n-f|\,\dd x$。于是
   \[
     \lim_{n\to\infty}\int_a^b|f_n(x)-f(x)|\,\dd x
@@ -277,17 +265,12 @@
 \begin{proof}
   \textbf{思路：}\enspace  条件 (3) 两边同除 $|y-y_0|$，所得常数同时约束所有差商。对任意趋零的非零步长列，便可应用有界收敛定理。
 
-  要证
-  \[
-    \lim_{y\to y_0}\frac{F(y)-F(y_0)}{y-y_0}
-    =\int_a^b\frac{\partial f}{\partial y}(x,y_0)\,\dd x,
-  \]
-  即
+  我们要证 $\displaystyle\lim_{y\to y_0}\frac{F(y)-F(y_0)}{y-y_0}=\int_a^b\frac{\partial f}{\partial y}(x,y_0)\,\dd x$，改写为积分形式，即证
   \[
     \lim_{y\to y_0}\int_a^b\frac{f(x,y)-f(x,y_0)}{y-y_0}\,\dd x
     =\int_a^b\frac{\partial f}{\partial y}(x,y_0)\,\dd x .
   \]
-  只要证：对任意 $\{y_n\}_{n=1}^\infty\subseteq(c,d)$，$y_n\to y_0$，$y_n\neq y_0$，都有
+  由 Heine 归结定理，只需对任意满足 $y_n\to y_0$ 且 $y_n\neq y_0$ 的数列 $\{y_n\}_{n=1}^\infty\subseteq(c,d)$ 证明
   \[
     \lim_{n\to\infty}\int_a^b\frac{f(x,y_n)-f(x,y_0)}{y_n-y_0}\,\dd x
     =\int_a^b\frac{\partial f}{\partial y}(x,y_0)\,\dd x .
@@ -302,7 +285,7 @@
     \lim_{n\to\infty}\frac{f(x,y_n)-f(x,y_0)}{y_n-y_0}
     =\frac{\partial f}{\partial y}(x,y_0),\qquad\forall x\in[a,b];
   \]
-  由 (1) 知 $f(\cdot,y_n)$ 与 $f(\cdot,y_0)$ 皆可积，故每个差商也可积，由 (2) 知 $\dfrac{\partial f}{\partial y}(\cdot,y_0)\in R[a,b]$。故由 Arzelà 有界收敛定理，上式成立。
+  由 (1) 知 $f(\cdot,y_n)$ 与 $f(\cdot,y_0)$ 皆可积，于是每个差商都可积；又由 (2) 知 $\dfrac{\partial f}{\partial y}(\cdot,y_0)\in R[a,b]$。再结合 Arzelà 有界收敛定理，即得上式。
 \end{proof}
 
 \begin{courseboard}
@@ -402,15 +385,13 @@
       \bigl(f(\xi_k,y)-f(\eta_k,y)\bigr)\dd y\\
     &\le\underline{\int}_c^d h_n(y)\,\dd y,
   \end{align*}
-  注意左边写进积分号的有限和可积，而右边的上确界函数未必可积。此处只比较下积分，正可避开这个困难。
-
   其中 $h_n$ 是各段振幅的加权和，即
   \[
     h_n(y):=\frac{b-a}{n}\sum_{k=0}^{n-1}
     \Bigl(\sup_{x\in I_{n,k}}f(x,y)-\inf_{x\in I_{n,k}}f(x,y)\Bigr),
     \qquad y\in[c,d]
   \]
-  （这里不要求 $h_n$ 可积）。对各段取样点取上确界，左端即为 $U_n-V_n$。由于 $f$ 有界，$\{h_n\}$ 一致有界，而由 (1)，对每个 $y\in[c,d]$，$f(\cdot,y)\in R[a,b]$，故 $\lim_{n\to\infty}h_n(y)=0$。于是由本节关于下积分的引理，
+  （这里不要求 $h_n$ 可积）。对各段取样点取上确界，左端即为 $U_n-V_n$。由于 $f$ 有界，$\{h_n\}$ 一致有界，而由 (1)，对每个 $y\in[c,d]$，$f(\cdot,y)\in R[a,b]$，因此 $\lim_{n\to\infty}h_n(y)=0$。于是由本节关于下积分的引理，
   \[
     0\le U_n-V_n\le\underline{\int}_c^d h_n(y)\,\dd y\longrightarrow0 .
   \]
@@ -420,7 +401,7 @@
   \]
   上积分不小于下积分。因此两者相等，$g$ 在 $[a,b]$ 上可积。先对 $y$ 积分再对 $x$ 积分的累次积分已经存在。交换 $x$ 和 $y$ 的角色，就得到另一种顺序下的存在性。
 
-  下证二者相等。由 $g$ 可积，取左端点作出的 Riemann 和，
+  欲证二者相等。由 $g$ 可积，取左端点作出的 Riemann 和，
   \[
     \int_a^b\dd x\int_c^d f(x,y)\,\dd y
     =\lim_{n\to\infty}\frac{b-a}{n}\sum_{k=0}^{n-1}
@@ -473,8 +454,8 @@
     \int_{\ee-1}^{2\ee-1}x^y\,\dd y
     =\frac{x^{2\ee-1}-x^{\ee-1}}{\ln x}.
   \]
-  两个端点看起来都有困难，原因却不同。$x\to0^+$ 时分母趋于负无穷，分子趋零。$x\to1$ 时分子和分母同时趋零，用左边的积分直接得到区间长度 $\ee$。所以商在两端分别连续补为 $0,\ee$。
-  令 $f(x,y):=x^y$，它在 $[0,1]\times[\ee-1,2\ee-1]$ 上连续（因 $y\ge\ee-1>0$），故可用上面的可积性定理交换积分次序：
+  两个端点看似都有困难，但原因不同：$x\to0^+$ 时分子趋零而分母趋于 $-\infty$；$x\to1$ 时分子分母同时趋零，而由左端积分立知其极限为区间长度 $\ee$。因此被积函数在两端分别可连续补充定义为 $0$ 与 $\ee$。
+  令 $f(x,y):=x^y$，它在 $[0,1]\times[\ee-1,2\ee-1]$ 上连续（因 $y\ge\ee-1>0$），可用上面的可积性定理交换积分次序：
   \begin{align*}
     \int_0^1\frac{x^{2\ee-1}-x^{\ee-1}}{\ln x}\,\dd x
     &=\int_0^1\int_{\ee-1}^{2\ee-1}x^y\,\dd y\dd x
@@ -688,7 +669,7 @@ Dirichlet 情形有 $H\le2M$，括号一致趋零。Abel 情形括号一致有�
   \]
   故由 Weierstrass 判别法，$\displaystyle\int_0^{+\infty}\ee^{-\alpha x}\sin x\,\dd x$ 关于 $\alpha\in[\delta,+\infty)$ 一致收敛。
 
-  下证它在 $(0,+\infty)$ 上不一致收敛。
+  欲证它在 $(0,+\infty)$ 上不一致收敛。
 
   \textit{法一（直接计算）}：由分部积分，
   \[
@@ -696,7 +677,8 @@ Dirichlet 情形有 $H\le2M$，括号一致趋零。Abel 情形括号一致有�
     =\frac{1-\ee^{-\alpha A}(\cos A+\alpha\sin A)}{1+\alpha^2}.
   \]
   固定 $\alpha>0$ 令 $A\to\infty$，得 $I(\alpha)=1/(1+\alpha^2)$。但取 $A=2n\pi$、$\alpha=1/A$，截断误差为 $\ee^{-1}/(1+A^{-2})$，不趋于零。
-  \textit{法二（用 Cauchy 准则）}：对 $n\in\Z_+$，
+
+  \textbf{法二（用 Cauchy 准则）：}对 $n\in\Z_+$，
   \[
     \int_{2n\pi}^{(2n+1)\pi}\ee^{-\alpha x}\sin x\,\dd x
     =\int_0^{\pi}\ee^{-\alpha(x+2n\pi)}\sin x\,\dd x
@@ -1002,7 +984,7 @@ Dirichlet 情形有 $H\le2M$，括号一致趋零。Abel 情形括号一致有�
 \end{remark}
 
 \begin{classroomqa}[把微分算子写进行列式后能随意换序吗？]
-形式记号能帮助记住展开的符号，具体的乘积还要看谁先作用。令 $D=\partial_x$，令 $M_a$ 表示乘以系数函数 $a$。对光滑的 $a,u$，
+本节讨论的本质是积分与极限运算能否换序；把眼光放宽到更一般的算子（例如旋度行列式中的微分算子），同样不能仅凭形式记号随意调换次序。形式记号能帮助记住展开的符号，具体的乘积还要看谁先作用。令 $D=\partial_x$，令 $M_a$ 表示乘以系数函数 $a$。对光滑的 $a,u$，
 \[
  D(M_a u)-M_a(Du)=\partial_x(au)-a\partial_x u=(\partial_x a)u .
 \]
@@ -1109,7 +1091,7 @@ Dirichlet 情形有 $H\le2M$，括号一致趋零。Abel 情形括号一致有�
     \le\bigl|F_C(y_0)-F_B(y_0)\bigr|+\eps|y-y_0|
     \le\eps\bigl(1+d-c\bigr),
   \]
-  即 $\{F_A\}$ 关于 $y\in[c,d]$ 是\textbf{一致 Cauchy 列}，从而一致收敛。记其极限函数为 $\widetilde F$。由于对每个 $y$，$F_A(y)\to\displaystyle\int_a^{+\infty}f(x,y)\,\dd x$，故
+  即 $\{F_A\}$ 关于 $y\in[c,d]$ 是\textbf{一致 Cauchy 列}，从而一致收敛。记其极限函数为 $\widetilde F$。由于对每个 $y$，$F_A(y)\to\displaystyle\int_a^{+\infty}f(x,y)\,\dd x$，
   \[
     \widetilde F(y)=\int_a^{+\infty}f(x,y)\,\dd x=:F(y),\qquad\forall y\in[c,d],
   \]
@@ -1220,7 +1202,7 @@ Dirichlet 情形有 $H\le2M$，括号一致趋零。Abel 情形括号一致有�
     \frac{\ln\bigl(1+\frac yn\bigr)}{\frac yn}\,\dd y .
   \]
 
-  由于 $\bigl|\cos\bigr|\le1$，且当 $t>0$ 时 $\dfrac{\ln(1+t)}{t}\le1$，故
+  由于 $\bigl|\cos\bigr|\le1$，且当 $t>0$ 时 $\dfrac{\ln(1+t)}{t}\le1$，
   \[
     \Bigl|\frac{y}{\bigl(1+\frac yn+\frac{2y^2}{n^2}\bigr)^n}
     \cos\frac{y^2}{n^2}\cdot\frac{\ln\bigl(1+\frac yn\bigr)}{\frac yn}\Bigr|
@@ -1228,13 +1210,7 @@ Dirichlet 情形有 $H\le2M$，括号一致趋零。Abel 情形括号一致有�
     \le\frac{y}{\bigl(1+\frac yn\bigr)^n} .
   \]
 
-最简便的可积上界需要把二项式展开保留到哪一项？分子还有 $y$。若分母只保留一次项，所得上界 $y/(1+y)$ 甚至不趋零。即使多保留二次项，$y/(1+y+cy^2)$ 也只按 $1/y$ 的量级衰减，尾积分仍发散。保留三次项才得到可积的二次衰减。对 $n\ge3$，系数
-  \[
-    \frac16\left(1-\frac1n\right)\left(1-\frac2n\right)
-  \]
-  随 $n$ 增大而增大，故只需代入 $n=3$ 求它的共同下界。
-
-当 $n\ge3$ 时，由二项式展开，
+  为构造最简便的可积上界，只需看二项式展开应保留到哪一项：由于分子含有一阶因子 $y$，分母若仅保留一次项，上界 $y/(1+y)$ 甚至不趋于零；即使保留到二次项，$y/(1+y+cy^2)$ 也只按 $1/y$ 衰减，尾积分仍发散；只有保留到三次项，才得到可积的 $O(y^{-2})$ 衰减。对 $n\ge3$，三次项系数 $\frac16(1-\frac1n)(1-\frac2n)$ 随 $n$ 增大而递增，故只需代入 $n=3$ 取共同下界。由此，当 $n\ge3$ 时，由二项式展开有
   \[
     \Bigl(1+\frac yn\Bigr)^n
     \ge1+n\cdot\frac yn+\binom n2\Bigl(\frac yn\Bigr)^2
@@ -1313,11 +1289,11 @@ Dirichlet 情形有 $H\le2M$，括号一致趋零。Abel 情形括号一致有�
   故
   \[
     \lim_{\alpha\to+\infty}\bigl(-\arctan\alpha+C\bigr)=0,
-    \quad\text{即}\quad C=\frac{\pi}{2},
-    \quad\text{即}\quad F(\alpha)=\frac{\pi}{2}-\arctan\alpha,\quad\forall\alpha>0 .
+    \quad\text{得}\quad C=\frac{\pi}{2},
+    \quad\text{从而}\quad F(\alpha)=\frac{\pi}{2}-\arctan\alpha,\quad\forall\alpha>0 .
   \]
 
-  \noindent（iv）由于 $F(\alpha)$ 的积分关于 $\alpha\ge0$ 一致收敛，故 $F\in C[0,+\infty)$，特别地在 $\alpha=0$ 处连续。于是
+  \noindent（iv）由于 $F(\alpha)$ 的积分关于 $\alpha\ge0$ 一致收敛，因此 $F\in C[0,+\infty)$，特别地在 $\alpha=0$ 处连续。于是
   \[
     F(0)=\lim_{\alpha\to0^+}\Bigl(\frac{\pi}{2}-\arctan\alpha\Bigr)=\frac{\pi}{2},
   \]
@@ -1468,9 +1444,9 @@ Dirichlet 情形有 $H\le2M$，括号一致趋零。Abel 情形括号一致有�
   \]
   把这些下界相加会发散。若先把两重积分里的正弦换成绝对值，再积掉 $t$，得到的正是这个发散的积分。因而必须留住正弦的振荡。
 
-下文先对 $y$ 积分时只取 $t>0$，外层在零端按右极限理解，因为 $t=0$ 时 $\int_0^\infty\sin y\,\dd y$ 发散。若可交换积分次序，则上式
+下文先对 $y$ 积分时只取 $t>0$，外层在零端按右极限理解，因为 $t=0$ 时 $\int_0^\infty\sin y\,\dd y$ 发散。若可交换积分次序，则上述积分等于
   \[
-    =\frac{1}{\sqrt\pi}\int_0^{+\infty}
+    \frac{1}{\sqrt\pi}\int_0^{+\infty}
     \Bigl(\int_0^{+\infty}\ee^{-t^2y}\sin y\,\dd y\Bigr)\dd t
     =\frac{1}{\sqrt\pi}\int_0^{+\infty}\frac{\dd t}{1+t^4}
     =\frac{1}{\sqrt\pi}\cdot\frac{\pi}{2\sqrt2}
@@ -1483,7 +1459,7 @@ Dirichlet 情形有 $H\le2M$，括号一致趋零。Abel 情形括号一致有�
        =\int_{-\infty}^\infty\frac{\dd u}{u^2+2}=\frac{\pi}{\sqrt2}.
   \]
 
-  下证交换是合法的。固定 $0<\delta<A$。首先，由 $\ee^{-t^2y}\le\ee^{-\delta t^2}$（$y\ge\delta$）及 Weierstrass 判别法，
+  欲证交换是合法的。固定 $0<\delta<A$。首先，由 $\ee^{-t^2y}\le\ee^{-\delta t^2}$（$y\ge\delta$）及 Weierstrass 判别法，
   \[
     \int_0^{+\infty}\ee^{-t^2y}\,\dd t
   \]
@@ -1497,7 +1473,7 @@ Dirichlet 情形有 $H\le2M$，括号一致趋零。Abel 情形括号一致有�
     =\int_0^{+\infty}\Bigl(\int_\delta^A\ee^{-t^2y}\sin y\,\dd y\Bigr)\dd t .
   \]
 
-  下证
+  欲证
   \[
     \lim_{\substack{A\to+\infty\\ \delta\to0^+}}
     \int_0^{+\infty}\Bigl(\int_\delta^A\ee^{-t^2y}\sin y\,\dd y\Bigr)\dd t
@@ -1586,6 +1562,8 @@ Dirichlet 情形有 $H\le2M$，括号一致趋零。Abel 情形括号一致有�
 
 \begin{proof}
   \textbf{思路：}\enspace  希望把幂次降低一阶，就对幂函数求导，保持指数因子不变。因 $s>0$，$x^s\ee^{-x}$ 在两个端点都趋于零。
+
+  对积分直接作分部积分，得
   \begin{align*}
     \Gamma(s+1)
     &=\int_0^{+\infty}x^{s}\ee^{-x}\,\dd x
@@ -1666,7 +1644,7 @@ Dirichlet 情形有 $H\le2M$，括号一致趋零。Abel 情形括号一致有�
 \begin{proof}
   \textbf{思路：}\enspace  递推给出了所有整数点的值。把待求的 $x$ 平移到很远的 $n+x$，两侧已知割线斜率 $\ln(n-1)$ 与 $\ln n$ 越来越近，凸性便能把中间值夹住。
 
-  存在性可由性质 (2)、(3) 以及 $\Gamma(1)=1$ 得到。下证唯一性。设 $f:(0,+\infty)\to(0,+\infty)$ 满足 (i)$\sim$(iii)，记 $\varphi:=\ln f$，则 $\varphi$ 为凸函数，且
+  存在性可由性质 (2)、(3) 以及 $\Gamma(1)=1$ 得到。欲证唯一性。设 $f:(0,+\infty)\to(0,+\infty)$ 满足 (i)$\sim$(iii)，记 $\varphi:=\ln f$，则 $\varphi$ 为凸函数，且
   \[
     \varphi(x+1)-\varphi(x)=\ln x,\qquad \varphi(1)=0,\qquad
     \varphi(n)=\ln\bigl((n-1)!\bigr)\quad(n\in\Z_+).
@@ -1686,7 +1664,7 @@ Dirichlet 情形有 $H\le2M$，括号一致趋零。Abel 情形括号一致有�
     \le f(x)
     \le\frac{(n-1)!\,n^x}{x(x+1)\cdots(x+n-1)}.
   \]
-  由于 $\Gamma$ 也满足 (i)$\sim$(iii)，同一估计对 $\Gamma$ 也成立，故
+  由于 $\Gamma$ 也满足 (i)$\sim$(iii)，同一估计对 $\Gamma$ 也成立，
   \[
     |f(x)-\Gamma(x)|
     \le\frac{(n-1)!\bigl(n^x-(n-1)^x\bigr)}{x(x+1)\cdots(x+n-1)}
@@ -1748,7 +1726,7 @@ Dirichlet 情形有 $H\le2M$，括号一致趋零。Abel 情形括号一致有�
 \begin{proof}
   \textbf{思路：}\enspace  先在峰顶的固定邻域外利用紧性取得严格的高度差。邻域内按二次项给出的宽度放大，同时用一个稍宽的高斯函数控制整个变动区间。
 
-  \textbf{第一步（局部化）：} 取 $\delta>0$ 待定。当 $\delta\ll1$ 时，$[a,b]\setminus(x_0-\delta,x_0+\delta)$ 是紧集，故 $\varphi$ 在其上取到最大值，又 $\varphi$ 只在 $x_0$ 处取到 $[a,b]$ 上的最大值，故存在 $C_\delta>0$，使得
+  \textbf{第一步（局部化）：} 取 $\delta>0$ 待定。当 $\delta\ll1$ 时，$[a,b]\setminus(x_0-\delta,x_0+\delta)$ 是紧集，因此 $\varphi$ 在其上取到最大值；又 $\varphi$ 只在 $x_0$ 处取到 $[a,b]$ 上的最大值，故存在 $C_\delta>0$，使得
   \[
     \varphi(x)\le\varphi(x_0)-C_\delta,\qquad
     \forall x\in[a,b]\setminus(x_0-\delta,x_0+\delta).
@@ -1828,7 +1806,7 @@ Dirichlet 情形有 $H\le2M$，括号一致趋零。Abel 情形括号一致有�
 例如 $|x-x_0|<\delta$ 经 $y=\sqrt\lambda(x-x_0)$ 换元后成为 $|y|<\delta\sqrt\lambda$。可以把这个条件乘回被积函数，区间外直接定义为零。现在每次都在 $\R$ 上积分。固定 $y$，当 $\lambda>(|y|/\delta)^2$ 时，示性函数就恒等于 $1$。先前的高斯上界在外面仍然有效，因为那里已经补成了零。这样既有一个固定的积分域，又有一个与 $\lambda$ 无关的控制函数。
 \end{classroomqa}
 
-为什么一定试 $\sqrt\lambda$？设 $\varphi(x)=\varphi(x_0)-a(x-x_0)^2+o((x-x_0)^2)$，$a>0$。若一开始不知道尺度，先写 $x-x_0=y/\lambda^\rho$，$\rho>0$。扣除峰高后，主指数为 $-ay^2\lambda^{1-2\rho}$。对于固定的非零 $y$，$\rho<1/2$ 时，放大后的峰在该点已经降到零附近。$\rho>1/2$ 时，看到的又几乎全是峰顶。只有 $\rho=1/2$ 才能同时看清高度和下降的形状。
+为什么恰好取 $\sqrt\lambda$ 作为缩放尺度？设 $\varphi(x)=\varphi(x_0)-a(x-x_0)^2+o((x-x_0)^2)$（$a>0$），若事先不知道尺度而试写 $x-x_0=y/\lambda^\rho$（$\rho>0$），扣除峰高后的主指数就是 $-ay^2\lambda^{1-2\rho}$。固定任意非零 $y$：若 $\rho<1/2$，放大后的峰在该点已经塌缩到零附近；若 $\rho>1/2$，看到的又几乎全是平坦的峰顶；唯有 $\rho=1/2$ 才能同时保住峰高与两侧衰减的轮廓。
 
 \subsection*{Laplace 渐近的若干推广}
 
@@ -1875,13 +1853,13 @@ Dirichlet 情形有 $H\le2M$，括号一致趋零。Abel 情形括号一致有�
 \]
 最后一步由递推式和 $\Gamma(1/2)=\sqrt\pi$ 得到。后一个值只须在定义中令 $t=u^2$，便回到 §21.3 的高斯积分。这一次，左右两侧的微小不对称决定了第一项不为零的贡献。
 
-\noindent\textbf{（3） $[a,b]$ 换为 $(0,+\infty)$？} 保留定理中的光滑性和唯一非退化内点最大值等条件，另设 $\varphi$ 在 $0^+$ 与 $+\infty$ 处的上极限均小于 $\varphi(x_0)$，且对某个 $\lambda_0>0$ 有
+\noindent\textbf{（3）$[a,b]$ 换为 $(0,+\infty)$：} 保留定理中的光滑性和唯一非退化内点最大值等条件，另设 $\varphi$ 在 $0^+$ 与 $+\infty$ 处的上极限均小于 $\varphi(x_0)$，且对某个 $\lambda_0>0$ 有
 \[
   \int_0^{+\infty}|f(x)|\,\ee^{\lambda_0\varphi(x)}\,\dd x<+\infty .
 \]
 则在 $x_0$ 的固定小邻域外，存在 $\eta>0$ 使 $\varphi(x)\le\varphi(x_0)-\eta$。当 $\lambda>\lambda_0$ 时，该部分积分的绝对值不超过上式积分乘以 $\ee^{(\lambda-\lambda_0)(\varphi(x_0)-\eta)}$，故仍可局部化。
 
-\noindent\textbf{（4） $x_0$ 在边界上？} 分两种情形：
+\noindent\textbf{（4）$x_0$ 在边界上：} 分两种情形：
 \begin{enumerate}[label=\arabic*$^\circ$]
   \item 若 $\varphi'(x_0)=0$且 $\varphi''(x_0)<0$，则只有半个 Gauss 峰落在区间内，主项为内部情形的一半：
     \[
@@ -1975,7 +1953,7 @@ Dirichlet 情形有 $H\le2M$，括号一致趋零。Abel 情形括号一致有�
     =\prod_{k=1}^{N}\bigl(1-b_{k,N}\bigr),\qquad
     b_{k,N}:=\frac{\sin^2(\pi s/L)}{\sin^2(k\pi/L)}.
   \]
-  因 $0<s<1\le k\le N$，有 $0<\pi s/L<k\pi/L<\pi/2$，故 $0<b_{k,N}<1$。又由 $\sin v\le v$（$v>0$）与 $\sin v\ge2v/\pi$（$0\le v\le\pi/2$），得一致上界
+  因 $0<s<1\le k\le N$，有 $0<\pi s/L<k\pi/L<\pi/2$，因此 $0<b_{k,N}<1$。又由 $\sin v\le v$（$v>0$）与 $\sin v\ge2v/\pi$（$0\le v\le\pi/2$），得一致上界
   \[
     0<b_{k,N}\le\frac{(\pi s/L)^2}{(2k/L)^2}=\frac{\pi^2s^2}{4k^2}.
   \]
@@ -2195,7 +2173,7 @@ $x^{a-1}(1-x)^{a-1}|\ln x|^i|\ln(1-x)|^j$ 控制。在 $1/2$ 处分开，靠近�
   \]
 \end{example}
 
-先留意求和次序。题目把正、负两端同时截断。分别取极限会得到两个发散级数，不能直接相减。
+这里必须留意求和次序：题目采用的是正、负两端对称截断；若把正负两支分别求和，将得到两个发散级数，不能拆开相减。
 
 \begin{solution}[解法 1]
   \textbf{思路：}\enspace  两侧分别求和都会遇到调和级数，题目指定的对称截断却允许正负配对。相消后每对只有 $O(n^{-2})$，再把分母写成幂函数的积分。
@@ -2317,18 +2295,26 @@ $x^{a-1}(1-x)^{a-1}|\ln x|^i|\ln(1-x)|^j$ 控制。在 $1/2$ 处分开，靠近�
 
 \begin{chapterreview}
 \ReviewSection{常义含参积分与 Arzelà 有界收敛}
-在有限闭区间 $[a,b]$ 上，Arzelà 有界收敛定理把积分与逐点极限交换的充分条件从一致收敛放宽为“一致有界且极限函数 Riemann 可积”（将区间内的有理点依次编号，前 $n$ 个点组成的集合的示性函数逐点趋于 Dirichlet 函数，表明极限可积性不可缺）。其证明绕开尾上确界 $g_n=\sup_{k\ge n}|f_k-f|$ 未必可积的障碍，改用下积分与内 Jordan 容量，在递减集合 $E_n=\{g_n\ge\delta\}$ 内用有限闭区间之并 $F_n$ 逼近，保留各步容量 $\gamma_n$ 作容斥归纳并借助紧集有限交性质导出矛盾。由此立刻推得常义含参积分的三条运算定理：整体有界、每条截线可积且关于参数在 $y_0$ 逐点连续保证 $F(y)$ 在 $y_0$ 连续；差商逐点趋于可积的偏导函数，且有与步长无关的一致界（例如偏导有界配中值定理），便可在积分号下求导，而 $y^2/(x^2+y^2)$ 说明仅控制原函数挡不住差商在零点爆破；两个方向截线均可积且整体有界便足以推出两累次积分存在且相等，即便稠密单点截线反例表明二重 Riemann 积分本身未必存在。变上下限求导则将上限与参数分离为二元函数后用链式法则处理。
+在有限闭区间 $[a,b]$ 上，Arzelà 有界收敛定理把积分与逐点极限交换的充分条件从一致收敛放宽为“一致有界且极限函数 Riemann 可积”（将区间内的有理点依次编号，前 $n$ 个点组成的集合的示性函数逐点趋于 Dirichlet 函数，表明极限可积性不可缺）。其证明绕开尾上确界 $g_n=\sup_{k\ge n}|f_k-f|$ 未必可积的障碍，改用下积分与内 Jordan 容量，在递减集合 $E_n=\{g_n\ge\delta\}$ 内用有限闭区间的并 $F_n$ 逼近，保留各步容量 $\gamma_n$ 作容斥归纳并借助紧集有限交性质导出矛盾。
+
+由此立刻推得常义含参积分的三条运算定理：整体有界、每条截线可积且关于参数在 $y_0$ 逐点连续保证 $F(y)$ 在 $y_0$ 连续；差商逐点趋于可积的偏导函数，且有与步长无关的一致界（例如偏导有界配中值定理），便可在积分号下求导，而 $y^2/(x^2+y^2)$ 说明仅控制原函数挡不住差商在零点爆破；两个方向截线均可积且整体有界便足以推出两累次积分存在且相等，即便稠密单点截线反例表明二重 Riemann 积分本身未必存在。变上下限求导则将上限与参数分离为二元函数后用链式法则处理。
 
 \ReviewSection{广义积分的一致收敛与三大经典积分}
-当积分区间变为无穷或含瑕点时，除在每个有限截断上满足常义条件外，还须控制尾段关于参数的一致收敛性（注意量词次序：先定精度、再选共同截断、最后任取参数）。判别工具按绝对与条件收敛分层：大 $M$（Weierstrass）判别法用与参数无关的可积上界控制；振荡积分则依赖基于积分第二中值定理的 Dirichlet 判别法（原函数联合有界、单调因子一致趋零）与 Abel 判别法（原积分一致收敛、单调因子联合有界）。交换极限时，既可用控制收敛定理（DCT），也可仅用局部一致有界（界可依赖 $A$）与一致尾估计；“变窄峰”与“压低峰”两个反例表明后者严格更弱。求导定理除要求偏导积分一致收敛外，还须在至少一个基点 $y_0$ 保证原积分收敛以固定积分常数。综合运用时常须分段施策：Dirichlet 积分 $\int_0^{+\infty}\frac{\sin x}{x}\ee^{-\alpha x}\,\dd x$ 在 $\alpha\ge\delta>0$ 上求导消去分母 $x$，再凭 $\alpha\ge0$ 上的一致收敛连续退回 $\alpha=0$（在 $\alpha=0$ 直接对积分号内求导会发散）；对数积分借偶性与倒数变换化归到 $[0,1]$，端点用 $\ln4+|\ln\sin^2x|$ 控制；Fresnel 积分先换元并写为高斯积分，在 $[\delta,A]$ 上换序，再经分部积分补回因子 $t^2$ 得到 $2\ee^{-At^2}$ 直接控制无穷尾段。
+当积分区间变为无穷或含瑕点时，除在每个有限截断上满足常义条件外，还须控制尾段关于参数的一致收敛性（注意量词次序：先定精度、再选共同截断、最后任取参数）。判别工具按绝对与条件收敛分层：大 $M$（Weierstrass）判别法用与参数无关的可积上界控制；振荡积分则依赖基于积分第二中值定理的 Dirichlet 判别法（原函数联合有界、单调因子一致趋零）与 Abel 判别法（原积分一致收敛、单调因子联合有界）。交换极限时，既可用控制收敛定理（DCT），也可仅用局部一致有界（界可依赖 $A$）与一致尾估计；“变窄峰”与“压低峰”两个反例表明后者严格更弱。求导定理除要求偏导积分一致收敛外，还须在至少一个基点 $y_0$ 保证原积分收敛以固定积分常数。
+
+综合运用时常须分段施策：Dirichlet 积分 $\int_0^{+\infty}\frac{\sin x}{x}\ee^{-\alpha x}\,\dd x$ 在 $\alpha\ge\delta>0$ 上求导消去分母 $x$，再凭 $\alpha\ge0$ 上的一致收敛连续退回 $\alpha=0$（在 $\alpha=0$ 直接对积分号内求导会发散）；对数积分借偶性与倒数变换化归到 $[0,1]$，端点用 $\ln4+|\ln\sin^2x|$ 控制；Fresnel 积分先换元并写为高斯积分，在 $[\delta,A]$ 上换序，再经分部积分补回因子 $t^2$ 得到 $2\ee^{-At^2}$ 直接控制无穷尾段。
 
 \ReviewSection{Gamma 函数、余元公式与 Laplace 渐近}
-$\Gamma(s)=\int_0^{+\infty}x^{s-1}\ee^{-x}\,\dd x$（$s>0$）是阶乘向正实半轴的光滑延拓，满足 $\Gamma\in C^\infty(0,+\infty)$、$\Gamma(s+1)=s\Gamma(s)$、$\Gamma(1)=1$、$s\to0^+$ 时 $\Gamma(s)\sim1/s$。由 $\Gamma''(s)>0$ 和 $\Gamma(1)=\Gamma(2)$ 知 $\Gamma$ 在 $(1,2)$ 内有唯一极小点。由 Hölder 不等式得 $\ln\Gamma$ 为凸函数；Bohr--Mollerup 定理断言，正值性、递推、归一与对数凸性唯一确定了 $\Gamma$。把 Bohr--Mollerup 夹逼式同时用于 $s$ 与 $1-s$，结合三角多项式分解及 $M<N$ 双侧夹逼推出的 Euler 正弦乘积，便得余元公式 $\Gamma(s)\Gamma(1-s)=\pi/\sin(\pi s)$ 与 $\Gamma(\tfrac12)=\sqrt\pi$。对大参数积分 $\int f(x)\ee^{\lambda\varphi(x)}\,\dd x$，Laplace 渐近法先借紧性把积分局部化到唯一最大值点 $x_0$（无界域上还需由两端的上极限保证严格高度差，再用 $\lambda_0$ 可积条件控制远段），再按非退化二次下降宽度 $\lambda^{-1/2}$ 缩放并补零应用控制收敛；将 $\Gamma(s+1)$ 作代换 $x=sy$ 把随参数移动的峰固定于 $y=1$，即得 Stirling 公式 $\Gamma(s+1)\sim(s/\ee)^s\sqrt{2\pi s}$。遇到高阶驻点（如四次峰的宽度为 $\lambda^{-1/4}$）、振幅在峰顶消失（需再看 $f$ 的低阶导数）或双峰竞争（如 $x^4(1-x)^2$）时，则须调整缩放尺度并排查奇偶抵消与相位不对称项。
+$\Gamma(s)=\int_0^{+\infty}x^{s-1}\ee^{-x}\,\dd x$（$s>0$）是阶乘向正实半轴的光滑延拓，满足 $\Gamma\in C^\infty(0,+\infty)$、$\Gamma(s+1)=s\Gamma(s)$、$\Gamma(1)=1$、$s\to0^+$ 时 $\Gamma(s)\sim1/s$。由 $\Gamma''(s)>0$ 和 $\Gamma(1)=\Gamma(2)$ 知 $\Gamma$ 在 $(1,2)$ 内有唯一极小点。由 Hölder 不等式得 $\ln\Gamma$ 为凸函数；Bohr--Mollerup 定理断言，正值性、递推、归一与对数凸性唯一确定了 $\Gamma$。把 Bohr--Mollerup 夹逼式同时用于 $s$ 与 $1-s$，结合三角多项式分解及 $M<N$ 双侧夹逼推出的 Euler 正弦乘积，便得余元公式 $\Gamma(s)\Gamma(1-s)=\pi/\sin(\pi s)$ 与 $\Gamma(\tfrac12)=\sqrt\pi$。
+
+对大参数积分 $\int f(x)\ee^{\lambda\varphi(x)}\,\dd x$，Laplace 渐近法先借紧性把积分局部化到唯一最大值点 $x_0$（无界域上还需由两端的上极限保证严格高度差，再用 $\lambda_0$ 可积条件控制远段），再按非退化二次下降宽度 $\lambda^{-1/2}$ 缩放并补零应用控制收敛；将 $\Gamma(s+1)$ 作代换 $x=sy$ 把随参数移动的峰固定于 $y=1$，即得 Stirling 公式 $\Gamma(s+1)\sim(s/\ee)^s\sqrt{2\pi s}$。遇到高阶驻点（如四次峰的宽度为 $\lambda^{-1/4}$）、振幅在峰顶消失（需再看 $f$ 的低阶导数）或双峰竞争（如 $x^4(1-x)^2$）时，则须调整缩放尺度并排查奇偶抵消与相位不对称项。
 
 \Needspace{16\baselineskip}
 \ReviewSection{Beta 函数、高维球体积与余切展开}
-$\mathrm{B}$ 函数（Beta 函数）$B(p,q)=\int_0^1 x^{p-1}(1-x)^{q-1}\,\dd x$（$p,q>0$）对称且光滑，经 $x=\cos^2\theta$ 化为三角积分；将两个 $\Gamma$ 积分的乘积转成极坐标（或分离总量与比例），即得基本关系 $B(p,q)=\Gamma(p)\Gamma(q)/\Gamma(p+q)$。沿末坐标对 $n$ 维单位球切片，体积递推直接归结为 $B(\frac{n+1}{2},\frac12)$，解得统一公式 $V_n=\pi^{n/2}/\Gamma(1+n/2)$ 以及奇偶双阶乘表达。最后，借 $\mathrm{B}$ 函数极限算得 $\int_0^1\frac{x^\alpha-1}{1-x}\,\dd x=\Gamma'(1)-\Gamma'(\alpha+1)/\Gamma(\alpha+1)$，再配余元公式（或 Euler 正弦乘积）的对数导数，便推出对称截断的余切部分分式展开 $\lim_{N\to\infty}\sum_{n=-N}^{N}\frac{1}{n-\alpha}=-\pi\cot(\alpha\pi)$。
+$\mathrm{B}$ 函数（Beta 函数）$B(p,q)=\int_0^1 x^{p-1}(1-x)^{q-1}\,\dd x$（$p,q>0$）对称且光滑，经 $x=\cos^2\theta$ 化为三角积分；将两个 $\Gamma$ 积分的乘积转成极坐标（或分离总量与比例），即得基本关系 $B(p,q)=\Gamma(p)\Gamma(q)/\Gamma(p+q)$。沿末坐标对 $n$ 维单位球切片，体积递推直接归结为 $B(\frac{n+1}{2},\frac12)$，解得统一公式 $V_n=\pi^{n/2}/\Gamma(1+n/2)$ 以及奇偶双阶乘表达。
+
+最后，借 $\mathrm{B}$ 函数极限算得 $\int_0^1\frac{x^\alpha-1}{1-x}\,\dd x=\Gamma'(1)-\Gamma'(\alpha+1)/\Gamma(\alpha+1)$，再配余元公式（或 Euler 正弦乘积）的对数导数，便推出对称截断的余切部分分式展开 $\lim_{N\to\infty}\sum_{n=-N}^{N}\frac{1}{n-\alpha}=-\pi\cot(\alpha\pi)$。
 \end{chapterreview}
 \begin{furtherreading}
-《101 数分教材勘误表》（2026 年 11 月 28 日）第 11 页第 4 至 9 条对应 §21.1 至 §21.3，尤其要同时控制截断点和参数。《下册》第 112 至 113 页引理 20.1.1 和定理 20.1.2，注意尾上确界用的是下积分。第 123 页定理 20.3.1 把两端小段的积分单独估计。这里的 §21.2 已把该论证放在含参广义积分的判别法之后。
+数学“101 计划”《数学分析》教材勘误表（2026 年 11 月 28 日）第 11 页第 4 至 9 条对应 §21.1 至 §21.3，尤其要同时控制截断点和参数。楼红卫、杨家忠、梅加强《数学分析》下册第 112 至 113 页引理 20.1.1 和定理 20.1.2，注意尾上确界用的是下积分。第 123 页定理 20.3.1 把两端小段的积分单独估计。这里的 §21.2 已把该论证放在含参广义积分的判别法之后。
 \end{furtherreading}

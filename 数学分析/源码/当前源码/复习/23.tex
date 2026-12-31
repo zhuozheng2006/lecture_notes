@@ -2,9 +2,11 @@
 \Topic{23.1}{更换范数后的收敛}
 \Fact{内积}{在 $\mathcal R^2[0,2\pi]$（除有限个普通间断点或无界瑕点外连续且平方可积）上按几乎处处相等（即去掉有限个点后相等）取商，取 $\langle f,g\rangle=\int f\overline g$，$\|f\|_2^2=\langle f,f\rangle$。有限区间长 $L$ 时，Cauchy--Schwarz 给出 $\|f\|_1\le\sqrt L\|f\|_2$。}
 \Reason{当两范数非零，先把两函数归一化，再积 $2|fg|\le|f|^2+|g|^2$，得 $|\langle f,g\rangle|\le\|f\|_2\|g\|_2$。取第二个函数为常数 $1$、第一个为 $|f|$ 即可。}
-\Fact{两种极限}{将 $[0,1)$ 逐次二等分，逐层从左到右取各个左闭右开小区间的示性函数，每层恰好一次取值 $1$，其余都为零。区间长度趋零，故这列函数均方趋零，却在 $[0,1)$ 上处处振荡。$\sqrt n\,\mathbf1_{(0,1/n)}$ 逐点趋零却有二范数 $1$。若 $f_n\to f$ 逐点收敛且存在 $g\in\mathcal R^2$ 使 $|f_n|,|f|\le g$，则 $\|f_n-f\|_2\to0$。}
+\Fact{逐点与均方互不蕴涵}{将 $[0,1)$ 逐次二等分，逐层从左到右取各小区间的示性函数，区间长趋零故均方趋零，却在 $[0,1)$ 上处处振荡；反之 $\sqrt n\,\mathbf1_{(0,1/n)}$ 逐点趋零却恒有 $\|f_n\|_2=1$。}
+\Fact{$L^2$ 控制收敛}{若 $f_n\to f$ 逐点收敛且存在 $g\in\mathcal R^2$ 使 $|f_n|,|f|\le g$，则 $\|f_n-f\|_2\to0$。}
 \Reason{挖去 $g$ 的有限个例外点的小邻域 $E$ 使 $\int_E 4g^2$ 任意小，在余下的有限个闭区间上 $g$ 连续有界，对 $|f_n-f|^2\le4g^2$ 用 \See{12.3} Arzelà 有界收敛定理即可。}
-\Fact{完备性与紧性}{$C[a,b]$ 在一致范数下完备，一致有界且等度连续的函数列可抽出一致收敛子列（Arzelà--Ascoli 定理，见 \See{12.4}）。在 $L^2[0,2\pi]$ 中，标准正交列 $\{\frac1{\sqrt\pi}\sin nx\}$ 有界但任意两不同项相距 $\sqrt2$，无收敛子列；$L^2[0,2\pi]$ 中有界族相对紧当且仅当高频尾部能量一致趋零。一个方向用有限个小球覆盖，统一截断各球心的级数；另一方向对有限维低频投影逐次抽取收敛子列，再取对角列。}
+\Fact{完备性与紧性}{$C[a,b]$ 在一致范数下完备，一致有界且等度连续的函数列可抽出一致收敛子列（Arzelà--Ascoli 定理，见 \See{12.4}）。在 $L^2[0,2\pi]$ 中，标准正交列 $\{\frac1{\sqrt\pi}\sin nx\}$ 有界但任意两不同项相距 $\sqrt2$，无收敛子列；$L^2[0,2\pi]$ 中有界族相对紧当且仅当高频尾部能量一致趋零。}
+\Reason{紧性判据中，必要性用有限个小球覆盖并统一截断各球心的级数；充分性则对有限维低频投影逐次抽取收敛子列，再取对角列。}
 \Pitfall{连续函数空间以 $L^2$ 范数度量则不完备。将 $nx$ 在 $[-1,1]$ 上截到 $[-1,1]$ 得连续函数，均方趋于符号函数。连续极限若存在，在零点两侧须分别恒为 $-1$ 和 $1$，矛盾。}
 \end{RefUnit}
 \begin{RefUnit}{23.2}
@@ -45,7 +47,8 @@
  \sum_{k=0}^{N-1}|\hat x_k|^2=N\sum_{j=0}^{N-1}|x_j|^2 .
 \]
 循环卷积 $(x*y)_l=\sum_{j=0}^{N-1}x_jy_{l-j}$ 满足 $\widehat{(x*y)}_k=\hat x_k\hat y_k$（无 $2\pi$ 因子）。}
-\Reason{由正交和 $\sum_{k=0}^{N-1}\omega_N^{(j-l)k}=N\delta_{jl}$ 直接推出逆变换与 Parseval 等式；令 $m=l-j\pmod N$，由 $\omega_N^{-lk}=\omega_N^{-jk}\omega_N^{-mk}$ 得卷积定理。直接计算要 $O(N^2)$ 次运算。当 $N=2^m$（$m\ge1$）时，快速 Fourier 变换（FFT）按偶下标 $E_k=\sum_{r=0}^{N/2-1}x_{2r}(\omega_N^2)^{-rk}$ 与奇下标 $O_k=\sum_{r=0}^{N/2-1}x_{2r+1}(\omega_N^2)^{-rk}$ 二分，因 $\omega_N^{-N/2}=-1$ 得 $\hat x_k=E_k+\omega_N^{-k}O_k$、$\hat x_{k+N/2}=E_k-\omega_N^{-k}O_k$（$0\le k<N/2$）。每层合计 $O(N)$ 次运算，共 $\log_2 N$ 层，正逆变换与循环卷积合计 $O(N\log_2 N)$。}
+\Reason{正交性与卷积：由正交和 $\sum_{k=0}^{N-1}\omega_N^{(j-l)k}=N\delta_{jl}$ 直接推出逆变换与 Parseval 等式；令 $m=l-j\pmod N$，由 $\omega_N^{-lk}=\omega_N^{-jk}\omega_N^{-mk}$ 得循环卷积定理。}
+\Reason{FFT 蝶形二分：直接计算需 $O(N^2)$ 次运算；当 $N=2^m$（$m\ge1$）时按偶下标 $E_k=\sum_{r=0}^{N/2-1}x_{2r}(\omega_N^2)^{-rk}$ 与奇下标 $O_k=\sum_{r=0}^{N/2-1}x_{2r+1}(\omega_N^2)^{-rk}$ 二分，由 $\omega_N^{-N/2}=-1$ 得 $\hat x_k=E_k+\omega_N^{-k}O_k$、$\hat x_{k+N/2}=E_k-\omega_N^{-k}O_k$（$0\le k<N/2$）。每层 $O(N)$、共 $\log_2 N$ 层，正逆变换与循环卷积合计 $O(N\log_2 N)$。}
 \end{RefUnit}
 \Needspace{12\baselineskip}
 \begin{RefUnit}{23.4}
@@ -60,7 +63,8 @@
 \Fact{Gaussian 自对偶与全实轴热核}{$\widehat{\ee^{-\pi x^2}}(\xi)=\ee^{-\pi\xi^2}$，伸缩后得 $\widehat{\ee^{-\pi ax^2}}(\xi)=a^{-1/2}\ee^{-\pi\xi^2/a}$（$a>0$）。全实轴热方程 $\partial_tu=\partial_x^2u$（$u|_{t=0}=u_0\in\mathcal S(\R)$）的解为 $u(x,t)=(k_t*u_0)(x)$，热核 $k_t(x)=(4\pi t)^{-1/2}\ee^{-x^2/(4t)}$ 满足 $\widehat{k_t}(\xi)=\ee^{-4\pi^2\xi^2t}$；$t\downarrow0$ 时对 $u_0\in\mathcal S(\R)$ 一致趋于初值，对 $u_0\in L^2(\R)$ 均方趋于初值。}
 \Reason{对 $\hat f(\xi)=\int_{\R}\ee^{-\pi x^2}\ee^{-2\pi\ii x\xi}\,\dd x$ 求导并分部积分，得常微分方程 $\hat f'=-2\pi\xi\hat f$，配合 $\hat f(0)=1$ 解出 $\ee^{-\pi\xi^2}$。热方程在频域化为 $\partial_t\hat u=-4\pi^2\xi^2\hat u$，取 $a=1/(4\pi t)$ 即认出热核；令 $\lambda=\sqrt t$ 则 $k_{\lambda^2}$ 构成 \See{22.3} 的到恒同元的逼近，故对速降初值有一致逼近。一般 $L^2$ 初值的均方逼近见下文的等距延拓。}
 \Fact{反演与 Plancherel 等式}{对 $f,g\in\mathcal S(\R)$，有 $(\hat f)^\vee=f$，且保持内积与 $2$-范数：$\int_{\R}f\overline g=\int_{\R}\hat f\overline{\hat g}$，$\|\hat f\|_2=\|f\|_2$。}
-\Reason{先把反演积分截在 $[-A,A]$，由 \See{21.3} 换序出现核 $\sin(2\pi Ay)/(\pi y)$。从零起的原函数一致有界，对固定 $y\ne0$ 由 \See{21.3} 趋于 $\sgn(y)/2$。分部积分把导数转给 $f$，由 $f'\in\mathcal S$ 及 \See{21.2} 控制收敛取极限，两半各得 $f(x)/2$。取 $h(x)=\overline{g(-x)}$ 则 $\hat h=\overline{\hat g}$，故 $\int f\overline g=(f*h)(0)=(\hat f\hat h)^\vee(0)=\int\hat f\overline{\hat g}$。}
+\Reason{反演公式：将反演积分截在 $[-A,A]$ 并由 \See{21.3} 换序，得核 $\sin(2\pi Ay)/(\pi y)$；其从零起的原函数一致有界且对 $y\ne0$ 趋于 $\sgn(y)/2$，分部积分将导数转给 $f\in\mathcal S$ 并由 \See{21.2} 控制收敛取极限，正负两半各得 $f(x)/2$。}
+\Reason{Plancherel 等式：令 $h(x)=\overline{g(-x)}$ 则 $\hat h=\overline{\hat g}$，从而 $\int f\overline g=(f*h)(0)=(\hat f\hat h)^\vee(0)=\int\hat f\overline{\hat g}$。}
 \Fact{Heisenberg 不确定性原理}{对单位 $L^2$ 范数的 $f\in\mathcal S(\R)$，记 $\bar x=\int_{\R}x|f|^2$、$\bar\xi=\int_{\R}\xi|\hat f|^2$ 及标准差 $(\Delta x)^2=\int_{\R}(x-\bar x)^2|f|^2$、$(\Delta\xi)^2=\int_{\R}(\xi-\bar\xi)^2|\hat f|^2$，则 $\Delta x\,\Delta\xi\ge\frac1{4\pi}$；等号当且仅当 $f(x)=c\,\ee^{-a(x-\bar x)^2+2\pi\ii\bar\xi x}$（$a>0$）时达到。}
 \Reason{用平移与调制 $g(x)=\ee^{-2\pi\ii\bar\xi x}f(x+\bar x)$ 归约到 $\bar x=\bar\xi=0$。由 Plancherel 等式得 $(\Delta\xi)^2=\|f'\|_2^2/(4\pi^2)$，对 $xf$ 与 $f'$ 用 Cauchy--Schwarz，再由分部积分 $\Re\int_{\R}xf\overline{f'}=\frac12\int_{\R}x(|f|^2)'=-\frac12$ 得下界 $\frac1{4\pi}$；等号要求 $f'=-2axf$（$a>0$），恰对应高斯函数。}
 \Fact{频率截断与 $L^2$ 延拓}{等距性使速降逼近列的变换仍为 Cauchy 列，由完备性、稠密性唯一延拓为 $L^2(\R)$ 上的等距同构；逆变换同理且互逆。频率截断 $S_Rf(x)=\int_{-R}^R\hat f(\xi)\ee^{2\pi\ii x\xi}\,\dd\xi$ 的均方误差平方恰为 $\int_{|\xi|>R}|\hat f(\xi)|^2\,\dd\xi\to0$。}
@@ -70,8 +74,9 @@
 \]
 先取 $v$ 压小首项。末项的平方为 $\int_{\R}|1-\ee^{-4\pi^2\xi^2t}|^2|\hat v(\xi)|^2\,\dd\xi$，由 $|\hat v|^2$ 控制，故随 $t\downarrow0$ 趋于零。}
 \Fact{插值}{在 $L^1\to C_0(\R)$ 的积分估计与 $L^2$ 等距之间，外引 Riesz--Thorin 定理得到 $\|\hat f\|_q\le\|f\|_p$，$1\le p\le2$、$1/p+1/q=1$。两端定义在交集 $L^1\cap L^2$ 上相容，可同时截断并作光滑逼近。}
-\Reason{为何不能取任何 $p\in(2,+\infty]$？取非零函数 $h\in C_c^\infty(-1/4,1/4)$（由 Plancherel 知 $\|\hat h\|_q>0$）。给 $N$ 个互不重叠的整数平移各配独立等概符号 $\eps_j=\pm1$，和的 $p$ 范数是 $N^{1/p}\|h\|_p$（$p=+\infty$ 时为 $\|h\|_\infty$）。其变换为 $\hat h(\xi) Z$，其中 $Z=\sum_{j=1}^N\eps_j\ee^{-2\pi\ii j\xi}$。展开矩时仅成对指标留下，故 $E|Z|^2=N$、$E|Z|^4\le3N^2$，由 Hölder 不等式得 $E|Z|\ge\sqrt{N/3}$。对 $q\ge1$ 用凸性（$q=1$ 直接成立）再积分，至少一组符号使 $\|\hat f_N\|_q\ge\sqrt{N/3}\,\|\hat h\|_q$。两范数之比至少按 $N^{1/2-1/p}$ 增长，故无统一上界。}
+\Reason{随机符号反例构造：为何不能取 $p\in(2,+\infty]$？取非零 $h\in C_c^\infty(-1/4,1/4)$（由 Plancherel 知 $\|\hat h\|_q>0$），给 $N$ 个互不重叠的整数平移各配独立等概符号 $\eps_j=\pm1$，其和的 $p$ 范数为 $N^{1/p}\|h\|_p$（$p=+\infty$ 时为 $\|h\|_\infty$），变换为 $\hat h(\xi)Z$，其中 $Z=\sum_{j=1}^N\eps_j\ee^{-2\pi\ii j\xi}$。}
+\Reason{矩估计与下界：展开矩时仅成对指标留下，故 $E|Z|^2=N$、$E|Z|^4\le3N^2$，由 Hölder 不等式得 $E|Z|\ge\sqrt{N/3}$。对 $q\ge1$ 用凸性再积分，至少存在一组符号使 $\|\hat f_N\|_q\ge\sqrt{N/3}\,\|\hat h\|_q$；两范数之比至少按 $N^{1/2-1/p}$ 增长，故无统一上界。}
 \Fact{端点}{$p=1$ 时可取 $\hat f\in C_0(\R)$。用速降函数在 $L^1$ 中逼近，变换后由端点估计得一致收敛，故极限仍连续且在无穷远处趋于零。}
-\Fact{卷积与乘子}{设 $1\le p,q,r\le\infty$，$1/p+1/p'=1$。固定 $f\in L^p$，由 Hölder 与 Minkowski 得到 $g\mapsto f*g$ 在 $L^{p'}\to L^\infty$、$L^1\to L^p$ 上的界均为 $\|f\|_p$。插值得 $\|f*g\|_r\le\|f\|_p\|g\|_q$，$1+1/r=1/p+1/q$。在 $L^2$ 上，$T_m f=(m\hat f)^\vee$ 的算子范数至多为 $\|m\|_\infty$。}
+\Fact{卷积与乘子}{设 $1\le p,q,r\le\infty$ 且 $1/p+1/p'=1$。固定 $f\in L^p$，由 Hölder 与 Minkowski 不等式知算子 $g\mapsto f*g$ 在 $L^{p'}\to L^\infty$ 与 $L^1\to L^p$ 上的范数界均为 $\|f\|_p$；插值即得 $\|f*g\|_r\le\|f\|_p\|g\|_q$（$1+1/r=1/p+1/q$）。在 $L^2$ 上，乘子 $T_m f=(m\hat f)^\vee$ 的算子范数至多为 $\|m\|_\infty$。}
 \Pitfall{均方反演只确定等价类。对一般 $1<p<\infty$，用稠密性把截断算子的范数估计归约到速降函数后，仍须证明上界与截断频率无关。}
 \end{RefUnit}

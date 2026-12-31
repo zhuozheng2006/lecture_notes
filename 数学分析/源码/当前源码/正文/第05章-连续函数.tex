@@ -1,6 +1,8 @@
 \chapter{循区间追寻中间值\quad 借紧性共用误差界}
 
-给 $\sin(1/x)$ 和 $x\sin(1/x)$ 都在零点补上函数值 $0$。两者在任意小的 $(0,\delta)$ 上都变号无数次，前者因振幅不缩而在零点间断，后者被 $|x|$ 压住振幅而连续；但即便把函数换成处处连续的 $\sin(x^2)$，在全实轴上固定输入误差，输出误差仍可在远处跳变到 $2$，无法共用同一个误差界。为了系统刻画“输入小变如何控制输出小变”，本回先从单点连续、间断点分类与初等函数的连续性运算规则出发（§5.1–5.2），再借助闭区间的紧性与连通性建立连续函数的核心整体定理：\textbf{有界性与 Weierstrass 最值定理}、\textbf{Cantor 一致连续性定理}以及\textbf{介值定理与不动点存在性}（§5.3–5.5）；随后引入\textbf{连续模} $\omega_f(r)$、\textbf{Lipschitz 条件}与\textbf{Hölder 条件}，定量刻画误差随步长衰减的阶数，并将 $x\sin(1/x)$ 的最佳 Hölder 指数精确锁定为 $1/2$（§5.6）；最后彻底摆脱对几何直观的循环依赖，仅从整数次幂与极限出发重新构造指数函数 $\ee^z$、自然对数与三角函数（§5.7）。
+给 $\sin(1/x)$ 和 $x\sin(1/x)$ 都在零点补上函数值 $0$。两者在任意小的 $(0,\delta)$ 上都变号无数次，前者因振幅不缩而在零点间断，后者被 $|x|$ 压住振幅而连续；但即便把函数换成处处连续的 $\sin(x^2)$，在全实轴上固定输入误差，输出误差仍可在远处跳变到 $2$，无法共用同一个误差界。
+
+“输入改一点，输出就只改一点”，这句话听起来很简单，放到整个区间上却藏着不少层次。本回先弄清一点处的连续与各类间断点，再回到最可靠的闭区间上，看看连续函数为什么一定取得到最值、为什么能共用同一个误差界，以及为什么不会跳过任何中间值。有了这些整体性质后，我们还会用更精细的尺度去量误差衰减得有多快，并在回末仅凭整数次幂和极限，重新把指数、对数与三角函数严密地搭起来。
 
 \BookSection{5.1}{连续性、间断点与相对定义域}
 
@@ -110,7 +112,7 @@
   \begin{proof}
     \textbf{思路：}单调性一方面在内点两侧给出局部有界性以保证单侧极限存在，另一方面把点值夹在两个单侧极限之间，从而连可去间断也一并排除。
 
-    任取 $x_0\in(a,b)$，设 $x_0$ 为 $f$ 的间断点。存在 $\delta>0$，使得 $[x_0-\delta,x_0+\delta]\subseteq(a,b)$。由于 $f$ 在 $[x_0-\delta,x_0)$ 上单调有界，故 $\lim\limits_{x\to x_0^-}f(x)$ 存在（单调有极限）；同理 $\lim\limits_{x\to x_0^+}f(x)$ 存在。
+    任取 $x_0\in(a,b)$，设 $x_0$ 为 $f$ 的间断点。存在 $\delta>0$，使得 $[x_0-\delta,x_0+\delta]\subseteq(a,b)$。由于 $f$ 在 $[x_0-\delta,x_0)$ 上单调有界，因此 $\lim\limits_{x\to x_0^-}f(x)$ 存在（单调有极限）；同理 $\lim\limits_{x\to x_0^+}f(x)$ 存在。
 
     不妨设 $f$ 在 $(a,b)$ 上单调增。对 $x\le x_0$ 有 $f(x)\le f(x_0)$，故
     \[
@@ -145,6 +147,8 @@
   \end{enumerate}
 \end{definition}
 \end{courseconcept}
+
+结合内部点的连续性与端点的单侧连续性，便得到区间上连续函数的定义。
 
 \begin{courseconcept}
 \begin{definition}
@@ -194,6 +198,8 @@
 \end{theorem}
 \end{courseboard}
 
+四则运算保持连续性可由函数极限的四则运算法则直接推出；类似地，连续函数的复合也保持连续性。
+
 \begin{courseboard}
 \begin{theorem}
   设 $E,F\subseteq\R$，$g:E\to F$ 在 $x_0\in E$ 处连续，$f:F\to\R$ 在 $y_0=g(x_0)\in F$ 处连续。则复合函数 $f\circ g:E\to\R$ 在 $x_0$ 处连续。
@@ -202,12 +208,14 @@
 \begin{proof}
   \textbf{思路：}从外层函数要求的输出误差往回推，外层允许的输入误差正好作为目标输出误差交给内层函数保证。
 
-  任取 $\eps>0$。由 $f$ 在 $y_0\in F$ 处连续，存在 $\delta>0$，使得对一切 $y\in F$，当 $|y-y_0|\le\delta$ 时，$|f(y)-f(y_0)|\le\eps$。又由 $g$ 在 $x_0\in E$ 处连续且 $g(x_0)=y_0$，存在 $\tilde\delta>0$，使得对一切 $x\in E$，当 $|x-x_0|\le\tilde\delta$ 时，$|g(x)-g(x_0)|\le\delta$。因 $g(x)\in F$，故只要 $x\in E$ 且 $|x-x_0|\le\tilde\delta$，便有
+  任取 $\eps>0$。由 $f$ 在 $y_0\in F$ 处连续，存在 $\delta>0$，使得对一切 $y\in F$，当 $|y-y_0|\le\delta$ 时，$|f(y)-f(y_0)|\le\eps$。又由 $g$ 在 $x_0\in E$ 处连续且 $g(x_0)=y_0$，存在 $\tilde\delta>0$，使得对一切 $x\in E$，当 $|x-x_0|\le\tilde\delta$ 时，$|g(x)-g(x_0)|\le\delta$。因 $g(x)\in F$，因此只要 $x\in E$ 且 $|x-x_0|\le\tilde\delta$，便有
   \[
     \bigl|(f\circ g)(x)-(f\circ g)(x_0)\bigr|\le\eps,
   \]
   即 $f\circ g$ 在 $x_0$ 处连续。
 \end{proof}
+
+除了四则运算与复合，严格单调函数的反函数也自动保持连续性：
 
 \begin{courseboard}
 \begin{theorem}
@@ -251,11 +259,15 @@
 \end{definition}
 \end{courseconcept}
 
+由这些基本模块出发，经有限次四则运算与复合便构成常用的初等函数。
+
 \begin{courseconcept}
 \begin{definition}
   由基本初等函数经过有限次四则运算与复合得到的函数，称为{\bfseries 初等函数}。
 \end{definition}
 \end{courseconcept}
+
+将前面建立的四则运算、复合与反函数连续性定理合起来，立得：
 
 \begin{courseboard}
 \begin{proposition}
@@ -415,7 +427,7 @@
   \[
     M_0-\frac{1}{n_k}\le f(x_{n_k})\le M_0,
   \]
-  故 $f(x^*)=\lim\limits_{k\to+\infty}f(x_{n_k})=M_0$。对 $-f$ 应用最大值结论，即得 $f$ 在 $[a,b]$ 上亦可取到最小值。
+  故 $f(x^*)=\lim\limits_{k\to+\infty}f(x_{n_k})=M_0$。对 $-f$ 应用最大值结论，即得 $f$ 在 $[a,b]$ 上也可取到最小值。
 \end{proof}
 
 \begin{example}
@@ -580,13 +592,13 @@
 \end{theorem}
 \end{courseboard}
 \begin{proof}
-  \textbf{思路：}若 $f(a)>f(b)$，对 $-f$ 和 $-\eta$ 使用同一结论即可。函数可能反复穿过目标高度 $\eta$，不宜假定它单调；考察所有满足 $f(x)\le\eta$ 的点能向右延伸到的最远位置 $\xi=\sup E$，再从左右两侧逼近即可夹出 $f(\xi)=\eta$。
+  \textbf{思路：}函数可能反复穿过目标高度 $\eta$，不宜假定它单调；先设 $f(a)<f(b)$（若 $f(a)>f(b)$ 则对 $-f$ 与 $-\eta$ 应用同一结论），考察满足 $f(x)\le\eta$ 的点向右延伸到的最远位置 $\xi=\sup E$，再从左右两侧逼近即可夹出 $f(\xi)=\eta$。
 
   令
   \[
     E:=\bigl\{x\in[a,b]:f(x)\le\eta\bigr\}.
   \]
-  由 $a\in E$ 知 $E$ 非空且有上界 $b$，故可定义 $\xi:=\sup E\in[a,b]$。由 $f(a)<\eta$ 及在 $a$ 处的右连续性，$a$ 右侧有一小段属于 $E$；同理，由 $f(b)>\eta$ 及在 $b$ 处的左连续性，$b$ 左侧有一小段连同 $b$ 均不在 $E$ 中。因而 $\xi\in(a,b)$。下证 $f(\xi)=\eta$：
+  由 $a\in E$ 知 $E$ 非空且有上界 $b$，故可定义 $\xi:=\sup E\in[a,b]$。由 $f(a)<\eta$ 及在 $a$ 处的右连续性，$a$ 右侧有一小段属于 $E$；同理，由 $f(b)>\eta$ 及在 $b$ 处的左连续性，$b$ 左侧有一小段连同 $b$ 均不在 $E$ 中。因而 $\xi\in(a,b)$。欲证 $f(\xi)=\eta$：
 
   (1) 由上确界定义，对任意 $n\in\Z_+$，存在 $x_n\in E$ 使 $\xi-\frac1n\le x_n\le\xi$，故 $x_n\to\xi$。因 $f(x_n)\le\eta$ 且 $f$ 在 $\xi$ 处连续，有
   \[
@@ -600,6 +612,8 @@
   综上，$f(\xi)=\eta$。
 \end{proof}
 
+在介值定理中取 $\eta=0$，立得常用的零点存在推论：
+
 \begin{courseboard}
 \begin{corollary}
   若 $f\in C[a,b]$，且 $f(a)f(b)<0$，则存在 $\xi\in(a,b)$，使得 $f(\xi)=0$。
@@ -607,7 +621,7 @@
 \end{courseboard}
 
 \begin{classroomqa}[定义域紧，能否直接推出介值性？]
-不能。最极端的反例是两点紧集 $K=\{a,b\}$（$a<b$）：任意函数 $f:\{a,b\}\to\R$ 都自动连续且取到最值，却显然取不到 $f(a)$ 与 $f(b)$ 之间的任何中间值。即使把定义域换成两个非退化闭区间之并 $K=[0,1]\cup[2,3]$，在第一段上令 $f=0$、第二段上令 $f=1$，函数在紧集 $K$ 上连续并取到最值，仍取不到 $1/2$。对照上面的证明，集合 $\{x\in K:f(x)\le1/2\}$ 以 $1$ 为上确界，但 $1$ 的右侧在 $K$ 中留出缺口，无法从右端取点列逼近它。由此可见，紧性负责留住极限点（从而保证最值与一致连续），介值定理还关键依赖区间“中间无缺口”的连通性。此外，若闭区间退化为单点 $[a,a]=\{a\}$，则不存在严格介于 $f(a)$ 与 $f(b)$ 之间的值，定理条件空虚成立。
+不能。最极端的反例是两点紧集 $K=\{a,b\}$（$a<b$）：任意函数 $f:\{a,b\}\to\R$ 都自动连续且取到最值，却显然取不到 $f(a)$ 与 $f(b)$ 之间的任何中间值。即使把定义域换成两个非退化闭区间的并 $K=[0,1]\cup[2,3]$，在第一段上令 $f=0$、第二段上令 $f=1$，函数在紧集 $K$ 上连续并取到最值，仍取不到 $1/2$。对照上面的证明，集合 $\{x\in K:f(x)\le1/2\}$ 以 $1$ 为上确界，但 $1$ 的右侧在 $K$ 中留出缺口，无法从右端取点列逼近它。可见，紧性负责留住极限点（从而保证最值与一致连续），介值定理还关键依赖区间“中间无缺口”的连通性。此外，若闭区间退化为单点 $[a,a]=\{a\}$，则不存在严格介于 $f(a)$ 与 $f(b)$ 之间的值，定理条件空虚成立。
 \end{classroomqa}
 
 \begin{remark}
@@ -726,7 +740,7 @@
 
 任给 $r>0$，在 $(0,r)$ 内总能找到一对波峰和波谷，函数值分别为 $1$ 和 $-1$。由 $|f|\le1$，这已是两点间可能达到的最大振幅。
 
-若将函数换成前面讨论过的 $g(x)=\sin(x^2)$，全实轴上的连续模仍然相同。对任意 $r>0$，取 $n$ 足够大，使那里的波峰、波谷相距 $\pi/(x_n+y_n)<r$，就有 $\omega_g(r)\ge2$。又因 $|g|\le1$，故等号成立。区别在于 $g$ 处处连续，每个固定点的局部连续模都趋于零。这里取得差值 $2$ 的点对一路移向了无穷远。事实上，固定 $x$ 后，由 $|y-x|\le r$ 得
+若将函数换成前面讨论过的 $g(x)=\sin(x^2)$，全实轴上的连续模仍然相同。对任意 $r>0$，取 $n$ 足够大，使那里的波峰、波谷相距 $\pi/(x_n+y_n)<r$，就有 $\omega_g(r)\ge2$。又因 $|g|\le1$，因此等号成立。区别在于 $g$ 处处连续，每个固定点的局部连续模都趋于零。这里取得差值 $2$ 的点对一路移向了无穷远。事实上，固定 $x$ 后，由 $|y-x|\le r$ 得
 \[
  |g(y)-g(x)|\le |y^2-x^2|\le r(2|x|+r).
 \]
@@ -744,7 +758,7 @@
 \begin{proof}
   \textbf{思路：}要把容许距离 $t+s$ 拆成不超过 $t$ 与 $s$ 的两段，只需在两点之间插入一个分点；区间条件保证所添分点仍在定义域中，最后对所有满足条件的点对取上确界即可。
 
-  若 $\omega_f(t)=+\infty$ 或 $\omega_f(s)=+\infty$，不等式显然成立。下设两者均有限。任取 $x,y\in I$ 满足 $|x-y|\le t+s$，不妨设 $x\le y$。令 $z:=\min\{x+t,y\}$。因 $x\le z\le y$ 且 $I$ 为区间，故 $z\in I$，并且 $|x-z|\le t$、$|z-y|\le s$（若 $x+t\le y$，则 $z-x=t$ 且 $y-z=y-x-t\le s$；若 $x+t>y$，则 $z=y$，故 $z-x=y-x<t$ 且 $y-z=0\le s$）。此时
+  若 $\omega_f(t)=+\infty$ 或 $\omega_f(s)=+\infty$，不等式显然成立。下设两者均有限。任取 $x,y\in I$ 满足 $|x-y|\le t+s$，不妨设 $x\le y$。令 $z:=\min\{x+t,y\}$。因 $x\le z\le y$ 且 $I$ 为区间，所以 $z\in I$，并且 $|x-z|\le t$、$|z-y|\le s$（若 $x+t\le y$，则 $z-x=t$ 且 $y-z=y-x-t\le s$；若 $x+t>y$，则 $z=y$，此时 $z-x=y-x<t$ 且 $y-z=0\le s$）。此时
   \[
     |f(x)-f(y)|\le|f(x)-f(z)|+|f(z)-f(y)|\le\omega_f(t)+\omega_f(s).
   \]
@@ -851,7 +865,7 @@
   \begin{proof}
     \textbf{思路：}将差拆为振幅差与相位振荡两部分；振荡项同时有振幅上界和由相位差给出的上界，两者的较小者不超过其几何平均，正好产生所需的平方根。
 
-    目标：寻找常数 $M>0$，使对任意 $x,y\in\R$ 均有 $|f(x)-f(y)|\le M|x-y|^{\frac12}$。因 $f$ 为偶函数且 $\bigl||x|-|y|\bigr|\le|x-y|$，只需考虑 $x\ge y\ge0$。若 $y=0$，由 $|\sin(1/x)|\le\min\{1,1/x\}$（$x>0$）知 $|f(x)-f(0)|\le\min\{x,1\}\le\sqrt x$。下设 $x>y>0$，有
+    为此只需寻找常数 $M>0$，使对任意 $x,y\in\R$ 均有 $|f(x)-f(y)|\le M|x-y|^{\frac12}$。因 $f$ 为偶函数且 $\bigl||x|-|y|\bigr|\le|x-y|$，只需考虑 $x\ge y\ge0$。若 $y=0$，由 $|\sin(1/x)|\le\min\{1,1/x\}$（$x>0$）知 $|f(x)-f(0)|\le\min\{x,1\}\le\sqrt x$。下设 $x>y>0$，有
     \begin{align*}
       |f(x)-f(y)|
       &=\left|(x-y)\sin\frac1x+y\Bigl(\sin\frac1x-\sin\frac1y\Bigr)\right|\\
@@ -977,7 +991,7 @@
       \le\sum_{k=1}^nM|x_k-x_{k-1}|^\alpha
       =M|x-y|^\alpha n^{1-\alpha}.
     \]
-    因 $\alpha>1$ 且 $n$ 任意，令 $n\to+\infty$ 得 $f(x)=f(y)$，故 $f$ 为常函数。
+    因 $\alpha>1$ 且 $n$ 任意，令 $n\to+\infty$ 得 $f(x)=f(y)$，因此 $f$ 为常函数。
   \end{proof}
 \end{example}
 
@@ -1088,7 +1102,7 @@
     &\le\frac1k\sum_{j=1}^k\frac{(2|zw|)^j}{j!}
     \le\frac{\ee^{2|zw|}}{k}\longrightarrow0\quad(k\to+\infty).
   \end{align*}
-  于是令 $k\to+\infty$ 即得 $\ee^z\ee^w=\ee^{z+w}$。又因复共轭保持加乘与模长，故
+  于是令 $k\to+\infty$ 即得 $\ee^z\ee^w=\ee^{z+w}$。又因复共轭保持加乘与模长，因此
   \[
     \overline{\ee^z}=\overline{\lim_{n\to+\infty}\Bigl(1+\frac zn\Bigr)^n}
     =\lim_{n\to+\infty}\Bigl(1+\frac{\bar z}{n}\Bigr)^n=\ee^{\bar z}.\qedhere
@@ -1120,6 +1134,8 @@
   $\ee^x$ 的逆映射定义为{\bfseries 自然对数} $\ln x$，$x\in(0,+\infty)$。
 \end{definition}
 \end{courseconcept}
+
+有了指数函数与自然对数，就可以严格定义任意正底数的实数次幂。
 
 \begin{courseconcept}
 \begin{definition}
@@ -1157,6 +1173,8 @@
   即 $\ee^{\ii x}=\cos x+\ii\sin x$。
 \end{definition}
 \end{courseconcept}
+
+由上述复指数定义与 $\ee^{\ii x}$ 的加法律，即可直接推出三角函数的基本解析性质：
 
 \begin{courseboard}
 \begin{proposition}[三角函数的解析性质]

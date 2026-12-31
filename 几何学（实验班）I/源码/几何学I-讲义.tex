@@ -1,9 +1,9 @@
 % !TeX program = xelatex
 % 几何学 · 讲义（详版）。复习册按相同节号独立编排。
-% 本文件只放元信息、卷首和逐章 \input；正文一章一文件，放在 chapters/ 下。
-% 完整讲义：latexmk -xelatex 几何学I-讲义.tex
+% 本文件只放元信息、卷首和逐章 \input；正文一章一文件，放在 正文/ 下。
+% 完整讲义：latexmk -xelatex
 % 复习讲义：latexmk -xelatex 几何学I-复习讲义.tex
-% 详版编好后，可运行 python3 重排索引.py 同步复习讲义的节名和页码。
+% 排版细节、写作要求与验收清单见同目录 README.md 和项目顶层《课程笔记整理准则》。
 \ifdefined\ReviewEdition
   \PassOptionsToClass{11pt}{ctexrep}
 \else
@@ -23,11 +23,14 @@
 
 \CourseCover
 
-% 详版卷首为“前言与阅读说明”，复习版为“知识框架”，由宏自动选择。
-\CoursePreface
+% 详版卷首为连贯前言，复习版为“知识框架”。
+\ifreviewonly
+  \CourseFrontChapter{知识框架}
+\else
+  \input{前言.tex}
+  \clearpage
+\fi
 % 两版共用的核心记号约定；改符号只改这一个文件。
-\paragraph{对照阅读。} 向量、二次曲线和仿射变换可查尤承业《解析几何》（北京大学出版社，2004 年第 1 版）。群作用、射影与拓扑沿用刘毅的课程活页。反演与双曲几何还可对读王长平《几何学讲义》预印本和 Alan F. Beardon 的 \emph{The Geometry of Discrete Groups}（Springer，1983）。点集拓扑可读尤承业《基础拓扑学讲义》（北京大学出版社，1997 年第 1 版）第二章。比较交比公式时，先检查四个点的顺序。
-
 \input{记号约定.tex}
 
 % 一章一文件，按知识脉络顺序排列（章序可与讲授顺序不同）。

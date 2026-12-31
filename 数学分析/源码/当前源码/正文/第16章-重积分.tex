@@ -1,6 +1,8 @@
 \chapter{细分网格量体积\quad 改换坐标求积分}
 
-想象半径为 $R$ 的圆盘，每点的高度恰好等于它到圆心的距离 $r$。要求所得立体的体积，既可以把底面切成小方块，也可以分成细圆环。为什么两种截然不同的切法都给出同一个数 $2\pi R^3/3$？回答这一问题，先要给一般有界集定义不依赖分法的体积，再刻画多重积分的存在与计算法则。本回首先以有限长方体覆盖建立 Jordan 测度（集合可求体积当且仅当边界为零测集）与重积分理论，并证明 Darboux 振幅判据与 Lebesgue 间断集零测判据（§16.1–16.2）；接着证明 Fubini 型累次积分定理，将多重积分化为一元积分的逐次计算，同时以反例澄清每条截线可积的必要性（§16.3）；随后通过四条局部与线性引理严格建立重积分换元公式 $\int_{\varphi(S)}f=\int_S(f\circ\varphi)|\det D\varphi|$，解释极坐标与球坐标伸缩因子的几何由来（§16.4）；最后借助 Jordan 穷竭与挖去奇点集把重积分推广到无界区域与无界函数，并辨析绝对收敛广义积分与依赖截断形状的 Cauchy 主值（§16.5）。
+想象半径为 $R$ 的圆盘，每点的高度恰好等于它到圆心的距离 $r$。要求所得立体的体积，既可以把底面切成小方块，也可以分成细圆环。为什么两种截然不同的切法都给出同一个数 $2\pi R^3/3$？回答这一问题，先要给一般有界集定义不依赖分法的体积，再刻画多重积分的存在与计算法则。
+
+这一回先把“边界不算太野的集合”的体积和多重积分严格定义下来，再弄清什么时候能把重积分拆成熟悉的一元累次积分，以及换用极坐标、球坐标这类弯曲网格时，那个额外的伸缩因子究竟从何而来。最后我们再照着一元广义积分的思路，把重积分推广到无界区域和有界区域里的奇点附近。
 
 \BookSection{16.1}{Jordan 测度与二重积分}
 
@@ -63,12 +65,7 @@ A:=[a_1,b_1]\times[a_2,b_2]\times\cdots\times[a_n,b_n]\qquad (a_j\le b_j)
 \]
 的体积规定为 $\prod_{j=1}^{n}(b_j-a_j)$。这里允许 $a_j=b_j$，例如三维空间中一片平放的矩形也算闭长方体，只要有一条棱长为零，其三维体积便为零。
 
-一般集合用有限闭长方体族逼近。给定 $E\subseteq\R^n$ 非空有界，考虑由 $\R^n$ 中有限个闭长方体
-构成的长方体族
-\[
-\{A_k\}_{k=1}^{K}=:A_E,
-\]
-并假定它满足
+一般集合则通过有限闭长方体族来逼近。给定非空有界集 $E\subseteq\R^n$，考虑由 $\R^n$ 中有限个闭长方体构成的长方体族 $A_E:=\{A_k\}_{k=1}^{K}$，并假定它满足
 \begin{enumerate}[label=(\arabic*)]
   \item $A_k^\circ\cap A_l^\circ=\varnothing$，$\forall k,l=1,\dots,K$，$k\ne l$，
   \item $\Bigl(\bigcup\nolimits_{k=1}^{K}A_k\Bigr)^\circ\supseteq\overline E$。
@@ -117,7 +114,7 @@ M(A_E):=\sum_{A_i\in A_E,\ A_i\cap\overline E\ne\varnothing}V(A_i).
 \end{definition}
 \end{courseconcept}
 
-仍取 $E=(0,1)$，把上例的三块改成 $[-h,0],[0,1],[1,1+h]$，其中 $h>0$。若上和只数碰到 $E$ 的块，便只得中间一块的长度 $1$。按这里的定义，两端也算，上和为 $1+2h$。但无论哪种算法，计入的有限个闭区间之并都含 $[0,1]$，总长至少为 $1$。令 $h\downarrow0$，两种上和的下确界都是 $1$。这说明固定一族盒子时，不能把取下确界以后的结论提前使用。
+仍取 $E=(0,1)$，把上例的三块改成 $[-h,0],[0,1],[1,1+h]$，其中 $h>0$。若上和只数碰到 $E$ 的块，便只得中间一块的长度 $1$。按这里的定义，两端也算，上和为 $1+2h$。但无论哪种算法，计入的有限个闭区间的并都含 $[0,1]$，总长至少为 $1$。令 $h\downarrow0$，两种上和的下确界都是 $1$。这说明固定一族盒子时，不能把取下确界以后的结论提前使用。
 
 \begin{courseconcept}
 \begin{definition}
@@ -127,6 +124,8 @@ M(A_E):=\sum_{A_i\in A_E,\ A_i\cap\overline E\ne\varnothing}V(A_i).
 \]
 \end{definition}
 \end{courseconcept}
+
+加细网格时，内部方块只增不减，外部覆盖只减不增，因此内、外体积近似会向中间收拢：
 
 \begin{courseboard}
 \begin{proposition}
@@ -149,6 +148,8 @@ m(E):=\sup_{A_E}m(A_E),\qquad M(E):=\inf_{A_E}M(A_E).
 \end{definition}
 \end{courseconcept}
 
+当内外逼近的极限重合时，集合便有了确切的体积。
+
 \begin{courseconcept}
 \begin{definition}
 设 $E\subseteq\R^n$ 有界。若 $m(E)=M(E)$，则称 $E$ 为 Jordan 可测的，或称 $E$ 可求体积，称公共值
@@ -156,14 +157,15 @@ $m(E)=M(E)$ 为 $E$ 的测度（体积），记为 $V(E)$。
 \end{definition}
 \end{courseconcept}
 
-约定空集的体积为零。先检验新定义能否算回原有的长方体体积。取 $E=\prod_j[a_j,b_j]$，在每个方向各向外伸长 $h>0$，这样一个大盒就是合格的覆盖。它的体积在 $h\downarrow0$ 时趋于原来的乘积。若各边长均正，在各方向向内缩去 $h$，并沿内盒各面把大盒切开，便有一个体积同样趋于原乘积的内块。若一条边长为零，外估计已趋于零。因此 Jordan 体积与起初的规定相符。
+按习惯约定空集的体积为零。下面先检验新定义能否算回原有的长方体体积：取 $E=\prod_j[a_j,b_j]$，在每个方向各向外伸长 $h>0$，这样一个大盒就是合格的覆盖。它的体积在 $h\downarrow0$ 时趋于原来的乘积。若各边长均正，在各方向向内缩去 $h$，并沿内盒各面把大盒切开，便有一个体积同样趋于原乘积的内块。若一条边长为零，外估计已趋于零。因此 Jordan 体积与起初的规定相符。
 
-再试一个不规则的例子。取 $E=\Q\cap[0,1]$ 内部为空，而覆盖它的有限个闭区间之并必含 $[0,1]$。反过来用 $[-\delta,1+\delta]$ 覆盖并令 $\delta\downarrow0$，故 $m(E)=0$、$M(E)=1$。若准许可数覆盖，给第 $j$ 个有理点分配长度 $\eps/2^{j+1}$ 的小区间，所需总长度能任意小，这里的有限覆盖却不能省略“有限”二字。
+再看一个不规则的例子：取 $E=\Q\cap[0,1]$，其内部为空，而覆盖它的任何有限个闭区间的并都必含整个 $[0,1]$；反过来又可用 $[-\delta,1+\delta]$ 覆盖并令 $\delta\downarrow0$，故 $m(E)=0$ 而 $M(E)=1$。若准许可数覆盖，给第 $j$ 个有理点分配长度 $\eps/2^{j+1}$ 的小区间，所需总长度能任意小，这里的有限覆盖却不能省略“有限”二字。
 
 \begin{classroomqa}[加细时，旧长方体一定要全部切完吗？]
 在一元区间上，细分保留原分点，然后再添点。这里同样可以把原来每块分成几块，但细分的定义只要求每个新块有所归属。比如某个原块离 $E$ 很远，丢掉它也不影响覆盖，整个新并集便可能缩小。无论采用哪种细分，仍必须满足前两条覆盖条件。
 
-外围的长方体必须覆盖同一个大盒子吗？
+\textbf{追问：}外围的长方体必须覆盖同一个大盒子吗？
+
 不必。两套网格若铺满不同的大盒子，只保留相交产生的非空小盒子，仍能覆盖 $\overline E$ 的一个开邻域。设 $A$ 是第一套网格中完整落在 $E^\circ$ 内的盒子。它的每一点都属于 $E$，必落在第二套网格的某个盒子中。因此在公共细分里，$A$ 的体积一分也不会丢。这个说明也解释了为何这里只需对内部盒子检查覆盖，而外部盒子可以缩去一部分。
 \end{classroomqa}
 
@@ -187,7 +189,7 @@ $m(E)=M(E)$ 为 $E$ 的测度（体积），记为 $V(E)$。
 \end{courseboard}
 
 \begin{proof}
-\textbf{思路：}\enspace  上下和的差恰好计入所有接触边界的长方体。每个这样的块都接触闭包且不含于内部。反过来，一个闭长方体若遇到闭包又不完全落在内部，则或已有边界点，或从内部一点连到集合外一点，沿线段必经过边界。先用这些块盖住边界，反向再用边界的小邻域约束这些块。
+\textbf{思路：}\enspace 上下和的差恰好计入所有接触边界的长方体。每个这样的块都接触闭包且不含于内部。反过来，一个闭长方体若遇到闭包又不完全落在内部，则或已有边界点，或从内部一点连到集合外一点，沿线段必经过边界。先用这些块盖住边界，反向再用边界的小邻域约束这些块。
 
 “$\Rightarrow$” 设 $E$ 可求体积，则对任意 $\eps>0$，分别选取逼近上、下体积的两族长方体，再作公共细分，便存在长方体族 $A_E$，使得
 \[
@@ -203,7 +205,7 @@ M(A_E)-m(A_E)\le\eps .
 \[
 M\bigl(A_{\partial E}^{(2)}\bigr)\le\eps .
 \]
-记该族中与 $\partial E$ 相交的长方体之并为 $U$。由于该族有限，去掉不与 $\partial E$ 相交的闭长方体后，仍有 $\partial E\subseteq U^\circ$。由 $\partial E$ 紧且与 $U^\circ$ 的补集相距正距离，取足够细的长方体网格覆盖 $\overline E$，使 $\overline E$ 位于网格所覆盖区域的内部，且每个碰到 $\partial E$ 的小块都含于 $U$。记此网格为 $A_E$。凡与 $\overline E$ 相交而不含于 $E^\circ$ 的小块，由连通性必碰到 $\partial E$，故
+记该族中与 $\partial E$ 相交的长方体的并为 $U$。由于该族有限，去掉不与 $\partial E$ 相交的闭长方体后，仍有 $\partial E\subseteq U^\circ$。由 $\partial E$ 紧且与 $U^\circ$ 的补集相距正距离，取足够细的长方体网格覆盖 $\overline E$，使 $\overline E$ 位于网格所覆盖区域的内部，且每个碰到 $\partial E$ 的小块都含于 $U$。记此网格为 $A_E$。凡与 $\overline E$ 相交而不含于 $E^\circ$ 的小块，由连通性必碰到 $\partial E$，故
 \[
 M(A_E)-m(A_E)\le M\bigl(A_{\partial E}^{(2)}\bigr)\le\eps,
 \]
@@ -255,7 +257,7 @@ M(A_E)-m(A_E)\le M\bigl(A_{\partial E}^{(2)}\bigr)\le\eps,
 \end{courseboard}
 
 \begin{proof}
-\textbf{思路：}\enspace  在两个集合的边界之外，集合运算不会产生新的边界。对不交并，在同一网格内比较两套内外块即可。
+\textbf{思路：}\enspace 在两个集合的边界之外，集合运算不会产生新的边界。对不交并，在同一网格内比较两套内外块即可。
 
 (1) 若一点不在 $\partial A\cup\partial B$ 上，则在某一小球中，属于 $A$ 和属于 $B$ 这两件事各自的真假都不变。因此
 \[
@@ -304,7 +306,7 @@ $\overline{A}=A^\circ\cup\partial A$（不交），故 $V(A)=V(A^\circ)=V(\overl
 \end{example}
 
 \begin{proof}
-\textbf{思路：}\enspace  要说明一维曲线的二维面积为零，只需用 $O(k)$ 个边长为 $O(1/k)$ 的正方形将其盖住，使总面积按 $O(1/k)$ 趋于零。无须预先依赖弧长参数，仅从“所有内接折线长有共同上界”即可沿曲线按步距 $1/k$ 顺序选点。
+\textbf{思路：}\enspace 要说明一维曲线的二维面积为零，只需用 $O(k)$ 个边长为 $O(1/k)$ 的正方形将其盖住，使总面积按 $O(1/k)$ 趋于零。无须预先依赖弧长参数，仅从“所有内接折线长有共同上界”即可沿曲线按步距 $1/k$ 顺序选点。
 
 这里曲线可求长指其所有内接折线的长度有有限上确界（第十七回将系统讨论可求长曲线与弧长）。设组成 $\partial D$ 的 $m$ 条连续曲线对应的折线长上确界分别为 $L_1,\dots,L_m<+\infty$。对第 $j$ 条曲线，从起点 $p_0$ 出发：只要余下曲线上存在距上次选点 $p_i$ 达到 $1/k$ 的点，由连续性及介值定理便取首次达到距离 $1/k$ 的点作为 $p_{i+1}$，直到余段全部落在最后一点半径 $1/k$ 的范围内为止。
 
@@ -404,6 +406,7 @@ m_k:=\inf_{x\in\Delta D_k}f(x),\qquad M_k:=\sup_{x\in\Delta D_k}f(x),\qquad
 
 \begin{courseconcept}
 \begin{definition}
+记
 \[
 \overline{S}(\Delta):=\sum_{k=1}^{K}M_kV(\Delta D_k),\qquad
 \underline{S}(\Delta):=\sum_{k=1}^{K}m_kV(\Delta D_k),
@@ -443,12 +446,15 @@ m_k:=\inf_{x\in\Delta D_k}f(x),\qquad M_k:=\sup_{x\in\Delta D_k}f(x),\qquad
 
 \begin{courseconcept}
 \begin{definition}
+记
 \[
 I^*:=\inf_{\Delta}\overline{S}(\Delta),\qquad I_*:=\sup_{\Delta}\underline{S}(\Delta),
 \]
 分别称为 $f$ 在 $D$ 上的上积分与下积分。
 \end{definition}
 \end{courseconcept}
+
+与一元情形完全类似，只要分割的最大直径趋于零，上下和就会分别逼近上、下积分：
 
 \begin{courseboard}
 \begin{theorem}[Darboux]
@@ -540,14 +546,14 @@ I^*:=\inf_{\Delta}\overline{S}(\Delta),\qquad I_*:=\sup_{\Delta}\underline{S}(\D
 \end{courseboard}
 
 \begin{proof}
-\textbf{思路：}\enspace  把可能产生大振幅的地方单独圈出。留下的紧集上一致连续，就能统一选取网格宽度。
+\textbf{思路：}\enspace 把可能产生大振幅的地方单独圈出。留下的紧集上一致连续，就能统一选取网格宽度。
 
 (1) 给定 $\eta>0$，由紧集上的一致连续性，只要分割直径充分小，每一块的振幅都小于 $\eta$，故可用第五条判据。
 
 (2) 将间断点集所在的 Jordan 零测集用总体积小于 $\eps$ 的有限个开长方体覆盖，记其并为 $U$。将 $D$ 沿这些长方体的面切开，在 $D\setminus U$ 这个紧集上 $f$ 一致连续。再用细网格分割，便可使除 $\overline U$ 中各块外的振幅都小于 $\eta$。而 $\overline U$ 中各块总体积小于 $\eps$。
 \end{proof}
 
-下面把有限覆盖换成可数覆盖，得到精确判据。这里把以可数覆盖定义的零测集称为 Lebesgue 零测集。可把第 $i$ 个闭长方体略微放大成开长方体，使体积增加不超过 $\eps/2^i$，所以也可用开覆盖。同样地，给第 $i$ 个零测集分配 $\eps/2^i$ 的覆盖体积，就知可数个零测集之并仍是零测集。对 $x\in D$，定义点振幅
+下面把有限覆盖换成可数覆盖，得到精确判据。这里把以可数覆盖定义的零测集称为 Lebesgue 零测集。可把第 $i$ 个闭长方体略微放大成开长方体，使体积增加不超过 $\eps/2^i$，所以也可用开覆盖。同样地，给第 $i$ 个零测集分配 $\eps/2^i$ 的覆盖体积，就知可数个零测集的并仍是零测集。对 $x\in D$，定义点振幅
 \[
   \omega(x)=\inf_{r>0}\left(\sup_{D\cap B_r(x)}f-\inf_{D\cap B_r(x)}f\right).
 \]
@@ -563,7 +569,7 @@ f\in R(D)\iff f\ \text{在}\ D\ \text{中的间断集为 Lebesgue 零测集}.
 \end{courseboard}
 
 \begin{proof}[证明（概要）]
-\textbf{思路：}\enspace  间断点的振幅虽各不相同，却都落在某一层 $E_{1/j}$ 中。按固定的振幅门槛逐层处理，便能在可数覆盖与有限分割之间转换。
+\textbf{思路：}\enspace 间断点的振幅虽各不相同，却都落在某一层 $E_{1/j}$ 中。按固定的振幅门槛逐层处理，便能在可数覆盖与有限分割之间转换。
 
 “$\Rightarrow$” 固定 $\eta>0$，选分割使振幅不小于 $\eta$ 的块总体积小于 $\eps$。任一点若在某块内部，其点振幅不超过该块振幅。故 $E_\eta$ 只可能落在这些大振幅块或各块边界上。大振幅块的并可用总体积小于 $\eps$ 的有限个长方体覆盖，各块边界的并又是 Jordan 零测集，故 $E_\eta$ 为零测集。间断集为 $\bigcup_{j\ge1} E_{1/j}$，从而为 Lebesgue 零测集。
 
@@ -585,7 +591,7 @@ f\in R(D)\iff f\ \text{在}\ D\ \text{中的间断集为 Lebesgue 零测集}.
 则 $E_f$ 可求面积当且仅当 $f$ Riemann 可积，此时 $V(E_f)=\int_a^b f$。
 \end{example}
 \begin{proof}
-\textbf{思路：}\enspace  一维上下和恰好对应包夹曲边梯形的阶梯矩形面积；反过来，将曲边梯形的示性函数在竖线上积分即还原出原函数值，借二维上下和即可夹住一维选点和。
+\textbf{思路：}\enspace 一维上下和恰好对应包夹曲边梯形的阶梯矩形面积；反过来，将曲边梯形的示性函数在竖线上积分即还原出原函数值，借二维上下和即可夹住一维选点和。
 
 若 $f$ 可积，在一维分割的每一段上，用下确界与上确界各作一座矩形。两组矩形的并夹住 $E_f$，面积差正是 $f$ 的上下和之差。上下和可以任意接近，故 $E_f$ 可求面积且面积等于积分。
 
@@ -651,7 +657,7 @@ I(x)=\int_c^d f(x,y)\,\dd y
 左边是一次分割求和取极限所定义的\textbf{重积分}，右边则是先后两次取极限的\textbf{累次积分}。连续函数在矩形上两种次序都能用，是因为每条截线上的限制仍连续。这样把两种累次积分都还原成同一个重积分，就证明了可以换序。反过来，碰到一个积不出的累次积分，也可以先看它来自什么平面区域，借这条路换一个次序。这类把重积分化为累次积分及换序的结论常合称为 Fubini 型定理。
 
 \begin{proof}[定理的证明]
-\textbf{思路：}\enspace  固定每条横向小区间中的选点，把该竖线上的积分夹在一列矩形的上下和之间。再沿横向求和，两边恰是同一二重积分的上下和。
+\textbf{思路：}\enspace 固定每条横向小区间中的选点，把该竖线上的积分夹在一列矩形的上下和之间。再沿横向求和，两边恰是同一二重积分的上下和。
 
 作分割
 \[
@@ -830,7 +836,7 @@ I(x)=\int_{\varphi_1(x)}^{\varphi_2(x)}f(x,y)\,\dd y
 \]
 
 \begin{proof}[证明（延拓）]
-\textbf{思路：}\enspace  在区域外补零，使每条竖线的积分区间都一样长。新增的间断点只可能落在边界上。
+\textbf{思路：}\enspace 在区域外补零，使每条竖线的积分区间都一样长。新增的间断点只可能落在边界上。
 
 取
 \[
@@ -1191,15 +1197,15 @@ V(\varphi(S))=\int_S|\det D\varphi(x)|\dd x.
 \end{courseboard}
 
 \begin{proof}
-\textbf{思路：}\enspace  找出像集边界的原像可能落在哪里。内点有开邻域映成开集，故只需估计原边界的像，而小正方体的像由导数上界控制。
+\textbf{思路：}\enspace 找出像集边界的原像可能落在哪里。内点有开邻域映成开集，故只需估计原边界的像，而小正方体的像由导数上界控制。
 
-由于 $\varphi\in C^1(\overline S)$，故 $\varphi(S)$ 有界。往证 $\varphi(S)$ Jordan 可测，只需证明 $\partial(\varphi(S))$ 为 Jordan 零集。
+由于 $\varphi\in C^1(\overline S)$，因此 $\varphi(S)$ 有界。往证 $\varphi(S)$ Jordan 可测，只需证明 $\partial(\varphi(S))$ 为 Jordan 零集。
 
 先证
 \[
 \partial(\varphi(S))\subseteq\varphi(\partial S).
 \]
-任取 $x\in S^\circ$。由于 $D\varphi$ 在 $x$ 处非退化，由逆映射定理，$\varphi$ 在 $x$ 的某邻域内是开映射，故 $\varphi(x)\in(\varphi(S))^\circ$，从而
+任取 $x\in S^\circ$。由于 $D\varphi$ 在 $x$ 处非退化，由逆映射定理，$\varphi$ 在 $x$ 的某邻域内是开映射，因此 $\varphi(x)\in(\varphi(S))^\circ$，从而
 \[
 \varphi(S^\circ)\subseteq(\varphi(S))^\circ.
 \]
@@ -1238,7 +1244,7 @@ V(\varphi(S))=\int_S|\det D\varphi(x)|\dd x.
 \le\|D\varphi(\xi)\|\,|x-x_k|
 \le C\sqrt n\,\frac{\delta}{2},
 \]
-这里线段整个留在 $A_k$ 内，半条对角线长为 $\sqrt{n}\,\delta/2$。若只在随 $\eps$ 改变的那一批方块上取导数上界，还须说明上界不会随之发散。先固定紧邻域正是为此。故 $\varphi(A_k)$ 可被以 $\varphi(x_k)$ 为中心、边长不超过 $C\sqrt n\,\delta$ 的正方体覆盖。有限个集合之并的外体积不超过各自外体积之和，因为可各取接近其外体积的有限覆盖再合并、沿面切分，重叠部分只计一次。因此
+这里线段整个留在 $A_k$ 内，半条对角线长为 $\sqrt{n}\,\delta/2$。若只在随 $\eps$ 改变的那一批方块上取导数上界，还须说明上界不会随之发散。先固定紧邻域正是为此。故 $\varphi(A_k)$ 可被以 $\varphi(x_k)$ 为中心、边长不超过 $C\sqrt n\,\delta$ 的正方体覆盖。有限个集合的并的外体积不超过各自外体积之和，因为可各取接近其外体积的有限覆盖再合并、沿面切分，重叠部分只计一次。因此
 \begin{align*}
 M(\varphi(\partial S))
 &\le M\Bigl(\varphi\Bigl(\bigcup_{k=1}^K A_k\Bigr)\Bigr)
@@ -1260,7 +1266,7 @@ V(QS)=|\det Q|\,V(S).
 \end{courseboard}
 
 \begin{proof}
-\textbf{思路：}\enspace  行列式与体积倍率在复合下都相乘。只需弄清交换、伸缩和剪切三个基本动作，剪切可沿不变坐标切片计算。
+\textbf{思路：}\enspace 行列式与体积倍率在复合下都相乘。只需弄清交换、伸缩和剪切三个基本动作，剪切可沿不变坐标切片计算。
 
 设 $Q=AB$，其中 $A,B$ 均为非退化方阵。若上述结论对 $A,B$ 成立，则对 $Q$ 也成立：
 \[
@@ -1348,7 +1354,7 @@ QS\subseteq\Bigl(\bigcup_{k=1}^K\bigcup_{j=1}^{J_k}B_{kj}\Bigr)^\circ,
 \end{courseboard}
 
 \begin{proof}
-\textbf{思路：}\enspace  先从映射中减掉在 $x$ 处的一阶近似。对余项用中值估计，出现的正是两个相邻点的导数之差。
+\textbf{思路：}\enspace 先从映射中减掉在 $x$ 处的一阶近似。对余项用中值估计，出现的正是两个相邻点的导数之差。
 
 由条件，$D\varphi$ 在 $K$ 上一致连续，故对任意 $\eps>0$，存在 $\delta>0$，使得只要 $x,\xi\in K$、$|x-\xi|\le\delta$，就有
 \[
@@ -1397,7 +1403,7 @@ V(\varphi(I_r(x)))\ge\bigl(|\det D\varphi(x)|-\eps\bigr)V(I_r(x)).
 \end{courseboard}
 
 \begin{proof}
-\textbf{思路：}\enspace  先用中心处导数的逆变换把预期的平行多面体还原成方块。只须证还原后的像介于稍小和稍大的同心方块之间，内侧包含关系从边界无法进入小方块推出。
+\textbf{思路：}\enspace 先用中心处导数的逆变换把预期的平行多面体还原成方块。只须证还原后的像介于稍小和稍大的同心方块之间，内侧包含关系从边界无法进入小方块推出。
 
 由行列式连续，$\det D\varphi\ne0$ 的点组成包含 $K$ 的开集。在这个开集上可用前面的引理，所以 $I_r(x)\subseteq K$ 时其像可求体积。一边希望借用球上的一阶余项估计，一边又要把像放入方体。为此同时使用两种范数，记 $|v|_\infty=\max_i|v_i|$，则
 \[
@@ -1484,7 +1490,7 @@ V(\varphi(I_r(x)))\ge(1-c)^n|\det D\varphi(x)|\,V(I_r(x))
 \end{proof}
 
 \begin{proof}[定理的证明]
-\textbf{思路：}\enspace  取小块的上确界，将像上的积分估计为原区域上的加权上和。一个方向的不等式已经够用，因为逆映射给出另一方向，两个行列式恰好相消。
+\textbf{思路：}\enspace 取小块的上确界，将像上的积分估计为原区域上的加权上和。一个方向的不等式已经够用，因为逆映射给出另一方向，两个行列式恰好相消。
 
 将 $f$ 分解为正负部分分别证明，故不妨设 $f\ge0$，并将 $f$ 在 $\varphi(S)$ 之外补充定义为 $0$。
 
@@ -1511,7 +1517,13 @@ V(\varphi(I_r(x)))\ge(1-c)^n|\det D\varphi(x)|\,V(I_r(x))
 \le\sum_k\Bigl(\sup_{\varphi(I_k)}f\Bigr)
 \bigl(|\det D\varphi(\xi_k)|+\eps\bigr)V(I_k),
 \]
-其中 $\xi_k$ 先取为 $I_k$ 的中心。若希望在 $I_k$ 内任意选点，可把上界中的误差先换成 $\eps/2$，再由行列式的一致连续性使任意两点的倍率相差不超过 $\eps/2$。这里要区分取值的区域。$f$ 在 $\varphi(I_k)$ 上求上确界，$D\varphi$ 却在 $I_k$ 中取值。零延拓后，$f$ 在 $\varphi(I)$ 上仍可积，因为新增的间断点至多落在 $\partial\varphi(S)$ 上。由单射性和逆映射定理，各局部逆在重叠处一致，故 $\varphi^{-1}$ 在开集 $\varphi(D)$ 上是 $C^1$ 映射，在紧集 $\varphi(I)$ 上可用有限个开球覆盖，每个球内它都是 Lipschitz 的（在闭球上控制导数），故将 Lebesgue 零测集映为零测集。具体地，固定一个球，设逆映射在其中的 Lipschitz 常数为 $C$。用可数个方体覆盖球内的零测集，总体积小于 $\eta$。边长为 $h$ 的方体里，只要有该集合的点，就选一点作参照。同块其余点和参照点的像相距至多 $C\sqrt n\,h$，故可用边长 $2C\sqrt n\,h$ 的方体覆盖这些像。新覆盖总体积不超过 $(2C\sqrt n)^n\eta$。先令 $\eta$ 趋零，再对有限个球取并，即得所需结论。于是 $f\circ\varphi$ 在 $I$ 上的间断点集为零测集，从而它及其与 $|\det D\varphi|$ 的乘积均可积。因此
+其中 $\xi_k$ 先取为 $I_k$ 的中心。若希望在 $I_k$ 内任意选点，可把上界中的误差先换成 $\eps/2$，再由行列式的一致连续性使任意两点的倍率相差不超过 $\eps/2$。这里要区分取值的区域：$f$ 在 $\varphi(I_k)$ 上求上确界，$D\varphi$ 却在 $I_k$ 中取值。
+
+零延拓后，$f$ 在 $\varphi(I)$ 上仍可积，因为新增的间断点至多落在 $\partial\varphi(S)$ 上。由单射性和逆映射定理，各局部逆在重叠处一致，所以 $\varphi^{-1}$ 在开集 $\varphi(D)$ 上是 $C^1$ 映射；又在紧集 $\varphi(I)$ 上可用有限个开球覆盖，且每个球内它都是 Lipschitz 的（在闭球上控制导数），故将 Lebesgue 零测集映为零测集。
+
+具体地，固定一个球，设逆映射在其中的 Lipschitz 常数为 $C$。用可数个方体覆盖球内的零测集，总体积小于 $\eta$。边长为 $h$ 的方体里，只要有该集合的点，就选一点作参照。同块其余点和参照点的像相距至多 $C\sqrt n\,h$，故可用边长 $2C\sqrt n\,h$ 的方体覆盖这些像。新覆盖总体积不超过 $(2C\sqrt n)^n\eta$。先令 $\eta$ 趋零，再对有限个球取并，即得所需结论。
+
+于是 $f\circ\varphi$ 在 $I$ 上的间断点集为零测集，从而它及其与 $|\det D\varphi|$ 的乘积均可积。因此
 \begin{align*}
 \int_{\varphi(I)}f
 &\le\sum_k f\circ\varphi(\xi_k)|\det D\varphi(\xi_k)|V(I_k)\\
@@ -1576,7 +1588,7 @@ D:=\{(u,v)\mid u\in[p,q],\ v\in[a,b]\}.
 \]
 \end{solution}
 
-\noindent\textbf{极坐标变换：}
+最常用的变量替换首推平面极坐标变换：
 \[
 x=r\cos\theta,\qquad y=r\sin\theta,\qquad r\ge0,\quad\theta\in[0,2\pi].
 \]
@@ -1603,26 +1615,19 @@ x=r\cos\theta,\qquad y=r\sin\theta,\qquad r\ge0,\quad\theta\in[0,2\pi].
 \]
 只用细圆环求和，为什么也得到这个值？外缘一圈即使很薄，直径仍接近 $2R$，不能直接说分割的最大直径趋零。但在半径为 $r_{i-1}$ 和 $r_i$ 的两圆之间，高度的振幅恰为 $r_i-r_{i-1}$。用这两个高度分别乘圆环面积 $\pi(r_i^2-r_{i-1}^2)$ 再相加，所得两数夹住体积，差至多为 $\pi R^2\max_i(r_i-r_{i-1})$。只要环宽一致趋零，夹在中间的任何选点和就都趋于上述体积。
 
-\noindent\textbf{柱坐标变换：} 映射 $(r,\theta,z)\mapsto(x,y,z)$ 为
+\noindent\textbf{柱坐标变换：} 映射 $(r,\theta,z)\mapsto(x,y,z)$ 定义为
 \[
 x=r\cos\theta,\qquad y=r\sin\theta,\qquad z=z,
 \]
-且
-\[
-\frac{\partial(x,y,z)}{\partial(r,\theta,z)}=r.
-\]
+其 Jacobi 行列式为 $\dfrac{\partial(x,y,z)}{\partial(r,\theta,z)}=r$，相应的体积元为 $\dd x\dd y\dd z=r\,\dd r\dd\theta\dd z$。
 
-\noindent\textbf{球坐标变换：}
+\noindent\textbf{球坐标变换：} 映射 $(r,\theta,\varphi)\mapsto(x,y,z)$（其中 $r\ge0$，$\theta\in[0,\pi]$，$\varphi\in[0,2\pi]$）定义为
 \[
 x=r\sin\theta\cos\varphi,\qquad
 y=r\sin\theta\sin\varphi,\qquad
 z=r\cos\theta,
 \]
-其中 $r\ge0$，$\theta\in[0,\pi]$，$\varphi\in[0,2\pi]$。其 Jacobi 行列式为
-\[
-\frac{\partial(x,y,z)}{\partial(r,\theta,\varphi)}=r^2\sin\theta,
-\]
-故
+其 Jacobi 行列式为 $\dfrac{\partial(x,y,z)}{\partial(r,\theta,\varphi)}=r^2\sin\theta$，相应的体积元为
 \[
 \dd x\dd y\dd z=r^2\sin\theta\,\dd r\dd\theta\dd\varphi.
 \]
@@ -1664,6 +1669,7 @@ z=r\cos\theta,
 \end{example}
 
 \begin{solution}
+改用极坐标变换，直接计算得
 \[
 \iint_D \ee^{-(x^2+y^2)}\dd x\dd y
 =\int_0^{2\pi}\int_0^1 \ee^{-r^2}r\dd r\dd\theta
@@ -1757,6 +1763,8 @@ x^2+y^2=3,\qquad z=1.
 \end{definition}
 \end{courseconcept}
 
+用递增方体截断可容许集，所得每个有界块都保持 Jordan 可测：
+
 \begin{courseboard}
 \begin{proposition}
 若 $A\subseteq\R^n$ 为一个可容许集，则对任意 $k\in\Z_+$，$A\cap[-k,k]^n$ 为 Jordan 可测集。
@@ -1764,13 +1772,13 @@ x^2+y^2=3,\qquad z=1.
 \end{courseboard}
 
 \begin{proof}
-\textbf{思路：}\enspace  截断添上的边界只有方体的面。新边界又是紧集，所以可以把零测集的可数开覆盖缩减为有限覆盖。
+\textbf{思路：}\enspace 截断添上的边界只有方体的面。新边界又是紧集，所以可以把零测集的可数开覆盖缩减为有限覆盖。
 
 由
 \[
 \partial(A\cap[-k,k]^n)\subseteq\partial A\cup\partial([-k,k]^n)
 \]
-知 $\partial(A\cap[-k,k]^n)$ 为 Lebesgue 零测集。由于紧的 Lebesgue 零测集也是 Jordan 零测的，故 $\partial(A\cap[-k,k]^n)$ 为 Jordan 零测集，从而 $A\cap[-k,k]^n$ 可求体积。
+知 $\partial(A\cap[-k,k]^n)$ 为 Lebesgue 零测集。由于紧的 Lebesgue 零测集也是 Jordan 零测的，因此 $\partial(A\cap[-k,k]^n)$ 为 Jordan 零测集，从而 $A\cap[-k,k]^n$ 可求体积。
 \end{proof}
 
 \begin{courseconcept}
@@ -1812,7 +1820,7 @@ V(A):=\lim_{k\to\infty}V(A\cap[-k,k]^n).
 \end{courseboard}
 
 \begin{proof}
-\textbf{思路：}\enspace  穷竭本身未必由开集组成。先把每一项放进下一项的内部，就能用紧性抽取有限子覆盖。
+\textbf{思路：}\enspace 穷竭本身未必由开集组成。先把每一项放进下一项的内部，就能用紧性抽取有限子覆盖。
 
 由条件 (1)(2)，
 \[
@@ -1836,9 +1844,11 @@ V(A)=\lim_{i\to\infty}V(A\cap D_i).
 \end{proposition}
 \end{courseboard}
 
-\noindent 对固定的 $D_i$，紧集 $\overline D_i$ 包含于某个方体中。而每个方体也包含于某个 $D_i$。两种截断的体积序列因而有相同的上确界，且各自递增，故极限相等。
+\noindent 对固定的 $D_i$，紧集 $\overline D_i$ 包含于某个方体中，反之每个方体也包含于某个 $D_i$。两种截断的体积序列因而有相同的上确界，且各自递增，故极限相等。
 
 \subsection{非负函数的广义积分}
+
+在无界可容许集上，最容易先处理的是非负函数：随着截断方体不断扩大，积分值单调递增，其极限自然存在（有限或为 $+\infty$）。
 
 \begin{courseconcept}
 \begin{definition}[非负函数的广义积分]
@@ -1968,7 +1978,7 @@ f=f^+-f^-,\qquad |f|=f^++f^-.
 临界指数 $2$ 来自圆环面积中的 $r$。若改在原点附近积分，要考察 $\int_0^1r^{1-p}\dd r$，收敛条件变成 $p<2$。
 \end{solution}
 
-一般地，$n$ 维里只须把临界值 $2$ 换为 $n$。即使不写出所有角变量也能证明。记单位球体积为 $c_n$，线性伸缩说明半径 $R$ 的球体积是 $c_nR^n$。取第 $j$ 个环带 $2^j\le |x|\le 2^{j+1}$。其中 $|x|^{-p}$ 介于 $2^{-jp}$ 与 $2^{-(j+1)p}$ 之间，环带体积为 $c_n(2^n-1)2^{jn}$，故环带积分上下都可用 $2^{j(n-p)}$ 的正常数倍控制。向外把 $j$ 从 $0$ 加到正无穷，要求 $p>n$。向内从 $-1$ 加到负无穷，要求 $p<n$。在临界值上，每一带都贡献同样多。若在 $|x|\ge2$ 再除以 $(\ln|x|)^q$，就要看级数 $\sum_{j\ge1}j^{-q}$，从而要求 $q>1$。
+一般地，$n$ 维情形只须把临界值 $2$ 换为 $n$，且不必写出角变量即可证明：记单位球体积为 $c_n$，由线性伸缩知半径 $R$ 的球体积为 $c_nR^n$。将空间划分为二进环带 $2^j\le|x|\le 2^{j+1}$，其上 $|x|^{-p}$ 介于 $2^{-jp}$ 与 $2^{-(j+1)p}$ 之间，而环带体积为 $c_n(2^n-1)2^{jn}$，故每条环带上的积分上下均受 $2^{j(n-p)}$ 的正常数倍控制。由此立见：向外将 $j$ 从 $0$ 累加至 $+\infty$ 要求 $p>n$，向内从 $-1$ 累加至 $-\infty$ 要求 $p<n$，而在临界值 $p=n$ 处每条环带贡献同量级而发散。若在 $|x|\ge2$ 上再除以 $(\ln|x|)^q$，则对应于级数 $\sum_{j\ge1}j^{-q}$，故收敛当且仅当 $q>1$。
 
 \begin{example}
 设
@@ -2015,6 +2025,7 @@ f=f^+-f^-,\qquad |f|=f^++f^-.
 \]
 在 $p=2$ 出现对数发散，$p>2$ 时发散得更快。
 
+若广义积分或瑕积分的正负部分各自发散、不能按上述绝对收敛意义定义，但按对称方式截断时正负恰好抵消，便引出如下主值概念：
 
 \begin{courseconcept}
 \begin{definition}[Cauchy 主值积分]
@@ -2124,7 +2135,7 @@ f(x,y)=\frac{xy}{(x^2+y^2)^2},
 
 \begin{chapterreview}
 \ReviewSection{圆盘问题与 Jordan 测度}
-回到回首的圆盘问题：底面是半径为 $R$ 的圆盘，高度为 $r=\sqrt{x^2+y^2}$。圆周可求长，故圆盘可求面积；高度函数连续，故曲顶柱体的重积分存在。极坐标换元给出体积 $\int_0^{2\pi}\int_0^R r\cdot r\,\dd r\,\dd\theta=2\pi R^3/3$；改用细圆环分割时，尽管外圈圆环的直径接近 $2R$ 不趋于零，每个圆环上高度的振幅恰为环宽 $r_i-r_{i-1}$，上下和之差不超过 $\pi R^2\max_i(r_i-r_{i-1})\to 0$，因此方格分法与圆环分法必然汇于同一数值。
+回到回首的圆盘问题：底面是半径为 $R$ 的圆盘，高度为 $r=\sqrt{x^2+y^2}$。圆周可求长，因此圆盘可求面积；高度函数连续，故曲顶柱体的重积分存在。极坐标换元给出体积 $\int_0^{2\pi}\int_0^R r\cdot r\,\dd r\,\dd\theta=2\pi R^3/3$；改用细圆环分割时，尽管外圈圆环的直径接近 $2R$ 不趋于零，每个圆环上高度的振幅恰为环宽 $r_i-r_{i-1}$，上下和之差不超过 $\pi R^2\max_i(r_i-r_{i-1})\to 0$，因此方格分法与圆环分法必然汇于同一数值。
 
 为避免“用积分定义面积”的循环，本回先以有限闭长方体族的内外体积定义 Jordan 测度。核心判据是：有界集 $E\subseteq\R^n$ 可求体积当且仅当 $V(\partial E)=0$。由此立得有限并、交、差保持可测性，且 $V(E^\circ)=V(E)=V(\overline E)$。对边界为有限条可求长曲线的平面有界区域，仅凭内接折线长上界按步距 $1/k$ 选点，便可用 $O(k)$ 个边长 $4/k$ 的正方形盖住边界，证得面积存在；而 $\Q\cap[0,1]$ 则表明有限覆盖不可随意放宽为可数覆盖。
 
@@ -2139,11 +2150,15 @@ f(x,y)=\frac{xy}{(x^2+y^2)^2},
 化重积分为累次积分（Fubini 型定理）的思路，是把固定横坐标的一列样点夹在二重积分的 Darboux 上下和之间，或利用两层极限中辅助纵向分割可后于横向选点选取的特点，将多元极限拆成两次一元极限。对 X 型、Y 型区域及三维的投影法（先一后二）与切片法（先二后一），只需向外补零化归到长方体情形。反例 $f(1/k,y)=1/k$（$y\in\Q$）乃至仅在一条竖线 $x=1$ 上取 Dirichlet 函数的例子说明：Riemann 框架下必须逐条核验内层截线可积；Lebesgue 积分的 Fubini 定理则允许忽略零测集上的例外截线。
 
 \ReviewSection{重积分换元的四步证明链}
-设 $\varphi:D\to\R^n$ 为开集上的 $C^1$ 单射且 $D\varphi$ 处处非退化，$S\Subset D$ Jordan 可测，$f$ 在 $\varphi(S)$ 上 Riemann 可积，则 $\int_{\varphi(S)}f(y)\,\dd y=\int_S f(\varphi(x))|\det D\varphi(x)|\,\dd x$。证明由四条引理严密衔接而成：先由 $\partial\varphi(S)\subseteq\varphi(\partial S)$ 与导数有界证像集仍 Jordan 可测；再将非退化线性变换拆为交换、伸缩、剪切三类初等变换证 $V(QS)=|\det Q|V(S)$；继而借助紧凸集上 $D\varphi$ 一致连续得一致一阶余项估计；最后用中心导数逆映射 $L$ 把小方体像夹在两同心方体之间，得局部体积上下界。利用 $\varphi^{-1}$ 局部 Lipschitz 保持零测集，先确认 $(f\circ\varphi)|\det D\varphi|$ 可积，再用上和估计得单向不等式，对 $\varphi^{-1}$ 重用同一不等式即完成证明。极坐标（$r$）、柱坐标（$r$）与球坐标（$r^2\sin\theta$，其中 $\theta$ 为余纬、$\varphi$ 为经度）均先避开零测接缝与轴线再取极限，应用时务必核查覆盖重数（单射性）。
+设 $\varphi:D\to\R^n$ 为开集上的 $C^1$ 单射且 $D\varphi$ 处处非退化，$S\Subset D$ Jordan 可测，$f$ 在 $\varphi(S)$ 上 Riemann 可积，则 $\int_{\varphi(S)}f(y)\,\dd y=\int_S f(\varphi(x))|\det D\varphi(x)|\,\dd x$。证明由四条引理严密衔接而成：先由 $\partial\varphi(S)\subseteq\varphi(\partial S)$ 与导数有界证像集仍 Jordan 可测；再将非退化线性变换拆为交换、伸缩、剪切三类初等变换证 $V(QS)=|\det Q|V(S)$；继而借助紧凸集上 $D\varphi$ 一致连续得一致一阶余项估计；最后用中心导数逆映射 $L$ 把小方体像夹在两同心方体之间，得局部体积上下界。
+
+利用 $\varphi^{-1}$ 局部 Lipschitz 保持零测集，先确认 $(f\circ\varphi)|\det D\varphi|$ 可积，再用上和估计得单向不等式，对 $\varphi^{-1}$ 重用同一不等式即完成证明。极坐标（$r$）、柱坐标（$r$）与球坐标（$r^2\sin\theta$，其中 $\theta$ 为余纬、$\varphi$ 为经度）均先避开零测接缝与轴线再取极限，应用时务必核查覆盖重数（单射性）。
 
 \ReviewSection{无界区域、奇点集与主值}
-对边界为 Lebesgue 零测集的可容许集 $A$，任意两个 Jordan 穷竭相互包含，即一列中的每个固定项都包含在另一列的某一项中。设 $f$ 在每个有界截断 $A\cap[-k,k]^n$ 上 Riemann 可积。若 $f\ge0$，则沿任一 Jordan 穷竭 $\{D_i\}$，广义积分 $\int_A f=\lim_{i\to\infty}\int_{A\cap D_i}f$ 收敛当且仅当截断积分有上界，且极限与穷竭选取无关（例如借方形与圆形穷竭便可算出 $\int_{\R}\ee^{-x^2}\dd x=\sqrt\pi$）；变号函数按 $f^\pm$ 分别定义，故广义可积等价于绝对可积。若 $A$ 为 Jordan 可测集，对一般奇点集 $S\subseteq A$，只要存在体积趋零的 Jordan 可测集 $\Delta_i\supseteq S$ 使 $f\in R(A\setminus\Delta_i)$，非负积分仍与挖法无关；在 $\R^n$ 中 $|x|^{-p}$ 近原点可积当且仅当 $p<n$，无穷远可积当且仅当 $p>n$。相反，Cauchy 主值允许正负部分对称抵消，但依赖截断形状：$xy/(x^2+y^2)^2$ 在单位圆盘挖圆孔得 $0$，改挖变形孔 $r=\eps\exp(c\sin 2\theta)$ 却得 $-\pi c/2$，不可混同于普通广义积分。
+对边界为 Lebesgue 零测集的可容许集 $A$，任意两个 Jordan 穷竭相互包含，即一列中的每个固定项都包含在另一列的某一项中。设 $f$ 在每个有界截断 $A\cap[-k,k]^n$ 上 Riemann 可积。若 $f\ge0$，则沿任一 Jordan 穷竭 $\{D_i\}$，广义积分 $\int_A f=\lim_{i\to\infty}\int_{A\cap D_i}f$ 收敛当且仅当截断积分有上界，且极限与穷竭选取无关（例如借方形与圆形穷竭便可算出 $\int_{\R}\ee^{-x^2}\dd x=\sqrt\pi$）；变号函数按 $f^\pm$ 分别定义，故广义可积等价于绝对可积。
+
+若 $A$ 为 Jordan 可测集，对一般奇点集 $S\subseteq A$，只要存在体积趋零的 Jordan 可测集 $\Delta_i\supseteq S$ 使 $f\in R(A\setminus\Delta_i)$，非负积分仍与挖法无关；在 $\R^n$ 中 $|x|^{-p}$ 近原点可积当且仅当 $p<n$，无穷远可积当且仅当 $p>n$。相反，Cauchy 主值允许正负部分对称抵消，但依赖截断形状：$xy/(x^2+y^2)^2$ 在单位圆盘挖圆孔得 $0$，改挖变形孔 $r=\eps\exp(c\sin 2\theta)$ 却得 $-\pi c/2$，不可混同于普通广义积分。
 \end{chapterreview}
 \begin{furtherreading}
-《伍书》下册第十五章第 132 至 134 页图 15.1.1 和定理 15.1.1 给出曲顶柱体与边界判据，第 144 至 145 页性质 15.2.5 至 15.2.10 可与 §16.2 的基本运算对读，后续各节系统展开重积分化累次积分、变量替换与广义重积分。请把原书第 133 页覆盖条件与《关于 Jordan 测度定义的进一步说明》（2026 年 9 月 15 日）第 1 至 3 页作比较，重点核对 §16.1 的三个取值范围和本回选读。《下册》第 2 至 5 页，从定义 16.1.1 读到定理 16.1.5；图 16.3 将旧矩形逐个内缩，留下覆盖旧边界的一圈窄带，可对照 §16.2 用开集盖住全部旧块边界的一步，辨别哪一部分估计只需有界性。关于 §16.4 换元公式与 §16.5 广义重积分、奇异积分主值的进一步讨论，也可参看《下册》第十六章相应节次。
+伍胜健《数学分析》下册第十五章第 132 至 134 页图 15.1.1 和定理 15.1.1 给出曲顶柱体与边界判据，第 144 至 145 页性质 15.2.5 至 15.2.10 可与 §16.2 的基本运算对读，后续各节系统展开重积分化累次积分、变量替换与广义重积分。请把原书第 133 页覆盖条件与《关于 Jordan 测度定义的进一步说明》（2026 年 9 月 15 日）第 1 至 3 页作比较，重点核对 §16.1 的三个取值范围和本回选读。楼红卫、杨家忠、梅加强《数学分析》下册第 2 至 5 页，从定义 16.1.1 读到定理 16.1.5；图 16.3 将旧矩形逐个内缩，留下覆盖旧边界的一圈窄带，可对照 §16.2 用开集盖住全部旧块边界的一步，辨别哪一部分估计只需有界性。关于 §16.4 换元公式与 §16.5 广义重积分、奇异积分主值的进一步讨论，也可参看该书下册第十六章相应节次。
 \end{furtherreading}

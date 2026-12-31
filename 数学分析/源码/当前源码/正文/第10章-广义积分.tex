@@ -2,7 +2,7 @@
 
 一块图形可以无限延伸却面积有限，也可以在某点附近无界却面积有限：例如 $\int_0^{+\infty}\ee^{-x^2}\dd x$ 的积分区间没有有限右端点，而 $\int_0^1\ln x\,\dd x$ 的被积函数在零点附近无界，闭区间上有界函数的普通 Riemann 积分无法直接套用。
 
-处理这两类困难的统一办法是先截去困难端点，在闭子区间上作普通 Riemann 积分，再让截点逼近无穷远或无界奇点（先令分割细度趋零，再移动截点）。本回先建立\textbf{无穷积分}（§10.1）与\textbf{瑕积分}（§10.2）的收敛定义、Cauchy 准则及对称 \textbf{Cauchy 主值}的区别；进而在 §10.3 系统建立不依赖求原函数的判别工具——面向非负函数的\textbf{比较判别法与极限比较判别法}，以及面向变号振荡积分的\textbf{绝对/条件收敛}与 \textbf{Dirichlet、Abel 判别法}；最后在 §10.4 借逐点极限与条件收敛剖析 Riemann 积分的局限，为后续 \textbf{Lebesgue 积分}埋下引线。
+对付这两类麻烦，最自然的办法都是“先退一步”：先把无穷远或无界奇点截掉，在安全的闭子区间上照常算 Riemann 积分，再放手让截点逼近那个困难端点。顺着这个定义，我们会看到哪些积分靠“尾巴衰减得够快”就能收敛，哪些积分哪怕面积绝对值加起来无穷大，却仍能靠正负振荡相互抵消而勉强收敛；最后我们也会借这些例子回望一眼 Riemann 积分本身的局限，为日后更强大的积分理论留个引子。
 
 \BookSection{10.1}{无穷积分}
 
@@ -204,7 +204,7 @@ Riemann 积分只定义在有限闭区间上；要把积分延伸到无穷远，
   \]
 \end{solution}
 
-\noindent \textbf{性质}
+\noindent \textbf{基本性质：}广义积分继承了定积分的若干基本运算法则，但须以各相关积分收敛为前提。
 \begin{enumerate}[label=(\arabic*)]
   
   \item （N--L 公式）设 $f:[a,+\infty)\to\R$，且对任意 $B>a$，$f\in R[a,B]$。若 $f$ 在 $[a,+\infty)$ 上有原函数 $F(x)$（即 $F'=f$），且 $\displaystyle\lim_{x\to+\infty}F(x)$ 存在且有限，那么 $\displaystyle\int_a^{+\infty}f(x)\dd x$ 收敛，且
@@ -295,6 +295,8 @@ Riemann 积分只定义在有限闭区间上；要把积分延伸到无穷远，
 
 \subsection{例题}
 
+下面通过几道典型例题，辨析普通广义积分收敛与 Cauchy 主值收敛的差别。
+
 \begin{example}
   $\displaystyle\int_{-1}^1\frac{1}{x}\dd x$ 发散，但 $\displaystyle\mathrm{p.v.}\int_{-1}^1\frac{1}{x}\dd x$ 收敛且等于 $0$。
   左右分别截去长 $\eps_1,\eps_2$ 的部分，两段积分的和是 $\ln(\eps_1/\eps_2)$。令两者相等只能得到主值，若让比值等于 $2$，结果就变为 $\ln2$。
@@ -327,7 +329,8 @@ Riemann 积分只定义在有限闭区间上；要把积分延伸到无穷远，
 \end{solution}
 
 同一个 $x^{-p}$，在无穷远收敛要求 $p>1$，在零点收敛却要求 $p<1$。两处都要检查时，不能只凭其中一端的估计下结论。
-\noindent \textbf{练习}\quad $\displaystyle\int_0^1\frac{(\ln x)^p}{x}\dd x$。
+
+\noindent \textbf{练习：}\quad $\displaystyle\int_0^1\frac{(\ln x)^p}{x}\dd x$。
 
 \noindent \textbf{提示：}原式在实数范围内只考虑负底数的 $p$ 次幂有意义的情形。若要讨论任意实数 $p$，可将分子改为 $|\ln x|^p$。令 $t=-\ln x$，绝对值积分化为 $\int_0^\infty t^p\dd t$，两端的收敛条件相反。原式有实数意义时符号固定，故也发散。
 
@@ -449,7 +452,8 @@ $\ee^{-x^2}$ 的原函数难写，尾部却比 $\ee^{-x}$ 更小。若把同样�
 
   1) 若 $\alpha\ge0$，则 $x=0$ 不是瑕点，只需考虑无穷积分。
 
-  想证明 $\exists M>0$，使得   \[
+  为了控制无穷远端，我们想证存在 $M>0$，使得
+  \[
     x^\alpha\ee^{-x}\le\frac{M}{x^2},\qquad\forall x\ge1.
   \]
   这是因为
@@ -463,7 +467,8 @@ $\ee^{-x^2}$ 的原函数难写，尾部却比 $\ee^{-x}$ 更小。若把同样�
     \frac{x^\alpha\ee^{-x}}{1/x^2}\le1.
   \]
   又在 $[1,X]$ 上，$x\mapsto\dfrac{x^\alpha\ee^{-x}}{1/x^2}$ 是连续函数，故有界。综上，
-  $x\mapsto\dfrac{x^\alpha\ee^{-x}}{1/x^2}$ 在 $[1,+\infty)$ 上有界，即 $\exists M>0$，使得   \[
+  $x\mapsto\dfrac{x^\alpha\ee^{-x}}{1/x^2}$ 在 $[1,+\infty)$ 上有界，即 $\exists M>0$，使得
+  \[
     x^\alpha\ee^{-x}\le\frac{M}{x^2}.
   \]
   由比较判别法及 $\displaystyle\int_1^{+\infty}\frac{\dd x}{x^2}$ 收敛，得 $\displaystyle\int_1^{+\infty}x^\alpha\ee^{-x}\dd x$ 收敛。
@@ -521,7 +526,7 @@ $\ee^{-x^2}$ 的原函数难写，尾部却比 $\ee^{-x}$ 更小。若把同样�
   (2) 取 $\eps=1$，存在 $X\ge a$ 使当 $x\ge X$ 时 $0\le f(x)\le g(x)$，由比较判别法即得单向推论。
 \end{proof}
 
-若比值趋于 $+\infty$，互换 $f,g$ 的角色即化归为情形 (2)；有限瑕点附近亦有完全平行的极限比较判别法。
+若比值趋于 $+\infty$，互换 $f,g$ 的角色即化归为情形 (2)；有限瑕点附近也有完全平行的极限比较判别法。
 
 若被积函数变号，截断积分有界就不够了。例如 $\int_0^B\cos x\dd x=\sin B$ 有界却没有极限。可以先试着抛开符号估计，再判断正负抵消是否必不可少。
 
@@ -590,9 +595,9 @@ $\ee^{-x^2}$ 的原函数难写，尾部却比 $\ee^{-x}$ 更小。若把同样�
   \]
   由 Cauchy 收敛准则，$\displaystyle\int_1^{+\infty}\frac{\cos x}{x^p}\dd x$ 对 $p\in(0,1]$ 收敛。
 
-  下证 $\displaystyle\int_1^{+\infty}\Bigl|\frac{\cos x}{x^p}\Bigr|\dd x$ 发散。
+  欲证 $\displaystyle\int_1^{+\infty}\Bigl|\frac{\cos x}{x^p}\Bigr|\dd x$ 发散。
 
-  法一。取 $J_k=[k\pi-\pi/3,k\pi+\pi/3]$（$k\ge1$），$E=\bigcup_{k\ge1}J_k$。在这些互不相交的区间上 $|\cos x|\ge1/2$，故
+  \textbf{法一：}取 $J_k=[k\pi-\pi/3,k\pi+\pi/3]$（$k\ge1$），$E=\bigcup_{k\ge1}J_k$。在这些互不相交的区间上 $|\cos x|\ge1/2$，故
   \[
     \Bigl|\frac{\cos x}{x^p}\Bigr|\ge
     \begin{cases}
@@ -603,7 +608,7 @@ $\ee^{-x^2}$ 的原函数难写，尾部却比 $\ee^{-x}$ 更小。若把同样�
   \]
   在 $J_k$ 上有 $x\le 2k\pi$，故该段 $g$ 的积分至少为 $(\pi/3)(2k\pi)^{-p}$。由于 $\sum_{k=1}^N k^{-p}\ge\int_1^{N+1}x^{-p}\dd x\to+\infty$，各段累加可知 $\int_1^{+\infty}g(x)\dd x$ 发散。
 
-  法二。希望从绝对值中分离出一个不振荡的正项。平方既给出下界，又可用倍角公式：
+  \textbf{法二：}希望从绝对值中分离出一个不振荡的正项。平方既给出下界，又可用倍角公式：
   \[
     \Bigl|\frac{\cos x}{x^p}\Bigr|
     \ge\frac{\cos^2x}{x^p}
@@ -611,7 +616,7 @@ $\ee^{-x^2}$ 的原函数难写，尾部却比 $\ee^{-x}$ 更小。若把同样�
   \]
   令 $t=2x$，下限变成 $2$，积分化为已证收敛的余弦积分乘以 $2^{p-1}$，故 $\displaystyle\int_1^{+\infty}\frac{\cos2x}{x^p}\dd x$ 收敛；而当 $p\in(0,1]$ 时，$\displaystyle\int_1^{+\infty}\frac{\dd x}{x^p}$ 发散。故 $\displaystyle\int_1^{+\infty}\frac{\cos^2x}{x^p}\dd x$ 发散，由比较判别法，$\displaystyle\int_1^{+\infty}\Bigl|\frac{\cos x}{x^p}\Bigr|\dd x$ 发散。
 
-  情形 3：若 $p\le0$，对每个 $n\in\Z_+$ 取 $A_n=2n\pi$、$B_n=2n\pi+\pi/3$。在此区间上 $\cos x\ge1/2$ 且 $x^{-p}\ge1$（因 $x\ge2\pi>1$、$-p\ge0$），故
+  情形 3：若 $p\le0$，对每个 $n\in\Z_+$ 取 $A_n=2n\pi$、$B_n=2n\pi+\pi/3$。在此区间上 $\cos x\ge1/2$ 且 $x^{-p}\ge1$（因 $x\ge2\pi>1$、$-p\ge0$），
   \[
     \int_{A_n}^{B_n}\frac{\cos x}{x^p}\dd x\ge\frac12\cdot\frac\pi3=\frac\pi6,
   \]
@@ -658,7 +663,8 @@ $\ee^{-x^2}$ 的原函数难写，尾部却比 $\ee^{-x}$ 更小。若把同样�
 
   对任意的 $a\le A<B$，考虑 $\displaystyle\Bigl|\int_A^B f(x)g(x)\dd x\Bigr|$。
 
-  由 $g$ 单调，由积分第二中值定理，$\exists\xi\in[A,B]$，使得   \[
+  由于 $g$ 单调，应用积分第二中值定理知存在 $\xi\in[A,B]$，使得
+  \[
     \int_A^B f(x)g(x)\dd x
     =g(A)\int_A^\xi f(x)\dd x+g(B)\int_\xi^B f(x)\dd x.
   \]
@@ -722,13 +728,13 @@ $\ee^{-x^2}$ 的原函数难写，尾部却比 $\ee^{-x}$ 更小。若把同样�
 \end{courseboard}
 
 \begin{proof}
-  \textbf{思路：}单调有界函数 $g$ 必有有限极限 $L$，将 $g$ 拆为 $L+(g-L)$；常数项由原积分收敛处理，而 $F(x)=\int_a^x f$ 因收敛且局部连续必全局有界，故余项满足 Dirichlet 判别法。
+  \textbf{思路：}单调有界函数 $g$ 必有有限极限 $L$，将 $g$ 拆为 $L+(g-L)$；常数项由原积分收敛处理，而 $F(x)=\int_a^x f$ 因收敛且局部连续必全局有界，因此余项满足 Dirichlet 判别法。
 
   由条件，$\displaystyle\lim_{x\to+\infty}g(x)=L\in\R$，故 $g(x)-L$ 在 $[a,+\infty)$ 上单调，且
   \[
     \lim_{x\to+\infty}[g(x)-L]=0.
   \]
-  因 $F(x)=\int_a^xf$ 在无穷远有有限极限，且在每个有限闭区间连续，故在整个半轴有界。由 Dirichlet 判别法，$\displaystyle\int_a^{+\infty}f(x)[g(x)-L]\dd x$ 收敛。又 $\displaystyle\int_a^{+\infty}f(x)\dd x$ 收敛，由线性性，
+  因 $F(x)=\int_a^xf$ 在无穷远有有限极限，且在每个有限闭区间连续，在整个半轴有界。由 Dirichlet 判别法，$\displaystyle\int_a^{+\infty}f(x)[g(x)-L]\dd x$ 收敛。又 $\displaystyle\int_a^{+\infty}f(x)\dd x$ 收敛，由线性性，
   \[
     \int_a^{+\infty}f(x)g(x)\dd x
   \]
@@ -782,11 +788,7 @@ $\ee^{-x^2}$ 的原函数难写，尾部却比 $\ee^{-x}$ 更小。若把同样�
   \item 即使可积函数列有共同的界，逐点极限也可能不再可积。
 \end{enumerate}
 
-具体而言，设 $\{f_n\}_{n=1}^\infty$，$f_n:[0,1]\to\R$，$f_n\in R[0,1]$，
-\[
-  f(x):=\lim_{n\to\infty}f_n(x),\qquad x\in[0,1]
-\]
-为逐点极限，但可能 $f\notin R[0,1]$。
+具体而言，即使每个 $f_n\in R[0,1]$ 且逐点极限 $f(x):=\lim_{n\to\infty}f_n(x)$ 在 $[0,1]$ 上处处存在，极限函数 $f$ 仍可能不属于 $R[0,1]$。
 
 例如 §9.2 中已经构造过这样的函数列：将 $[0,1]$ 上的有理数排成 $q_1,q_2,\dots$，令
 \[
@@ -798,9 +800,7 @@ $\ee^{-x^2}$ 的原函数难写，尾部却比 $\ee^{-x}$ 更小。若把同样�
 \]
 每个 $D_n$ 只有有限个非零点，故 $D_n\in R[0,1]$ 且积分为零；但任给有理点 $q_j$，从 $n=j$ 起函数值恒为 $1$，所有无理点处始终为零，因而逐点极限恰为不可 Riemann 积的 Dirichlet 函数 $D$。
 
-\noindent \textbf{Lebesgue 积分}
-
-前例中的有理点集虽稠密，仍是零测集。若按函数值把定义域分成几块，允许每一块是可测集，就可直接让这个集合的贡献为零。以下只介绍构造的起点。取非负简单函数
+\noindent \textbf{Lebesgue 积分：}前例中的有理点集虽稠密，仍是零测集。若按函数值把定义域分成几块，允许每一块是可测集，就可直接让这个集合的贡献为零。以下只介绍构造的起点。取非负简单函数
 \[
   \varphi(x)=\sum_{k=1}^N c_k\mathbf{1}_{E_k}(x),
 \]
@@ -844,7 +844,7 @@ $\ee^{-x^2}$ 的原函数难写，尾部却比 $\ee^{-x}$ 更小。若把同样�
  \int_1^\infty x^{-p}\dd x\ \text{收敛}\iff p>1,\qquad
  \int_0^1 x^{-p}\dd x\ \text{收敛}\iff p<1.
 \]
-在 $[2,\infty)$ 上，令 $t=\ln x$，$\dd x/[x(\ln x)^p]$ 就变成 $\dd t/t^p$。对 $x^\alpha\ee^{-x}$，无穷远处因 $x^{\alpha+2}\ee^{-x}\to0$ 可与 $x^{-2}$ 比较，零点附近 $\ee^{-x}$ 夹在两个正常数之间，故在 $(0,\infty)$ 上积分收敛当且仅当 $\alpha>-1$。类似地，$\ee^{-x^2}\le\ee^{-x}$（$x\ge1$）保证无穷远收敛。对 $\ln x$，由 $x\ln x\to0$（$x\to0^+$），截断后分部积分得 $\int_0^1\ln x\dd x=-1$。
+在 $[2,\infty)$ 上，令 $t=\ln x$，$\dd x/[x(\ln x)^p]$ 就变成 $\dd t/t^p$。对 $x^\alpha\ee^{-x}$，无穷远处因 $x^{\alpha+2}\ee^{-x}\to0$ 可与 $x^{-2}$ 比较，零点附近 $\ee^{-x}$ 夹在两个正常数之间，在 $(0,\infty)$ 上积分收敛当且仅当 $\alpha>-1$。类似地，$\ee^{-x^2}\le\ee^{-x}$（$x\ge1$）保证无穷远收敛。对 $\ln x$，由 $x\ln x\to0$（$x\to0^+$），截断后分部积分得 $\int_0^1\ln x\dd x=-1$。
 
 \ReviewSection{保留振荡产生的抵消}
 设 $f$ 在每个 $[a,B]$ 上可积。若 $\int_a^\infty|f|$ 收敛，就称绝对收敛。由 $|\int_A^Bf|\le\int_A^B|f|$ 和 Cauchy 准则，原积分也收敛。原积分收敛而绝对值积分发散，称条件收敛。
@@ -857,7 +857,7 @@ $\ee^{-x^2}$ 的原函数难写，尾部却比 $\ee^{-x}$ 更小。若把同样�
 
 例如 $\int_1^\infty x^{-p}\cos x\dd x$ 在 $p>0$ 时由 Dirichlet 判别法收敛。$p>1$ 时绝对收敛。当 $0<p\le1$，用 $|\cos x|\ge\cos^2x=(1+\cos2x)/2$，右侧除以 $x^p$ 后，常数项积分发散，振荡项积分收敛，故原积分条件收敛。
 
-若相位为 $x^2$，先在 $[1,\infty)$ 上考察尾部。换 $t=x^2$，则 $x^\alpha\cos(x^2)\dd x$ 变为 $\tfrac12t^{(\alpha-1)/2}\cos t\dd t$。$\alpha<1$ 时尾部收敛。其中绝对收敛恰要求 $(1-\alpha)/2>1$，即 $\alpha<-1$。$\alpha\ge1$ 时在 $t$ 轴取 $[2n\pi,2n\pi+\pi/3]$，余弦始终不小于 $1/2$，尾段积分不能趋于零。特别地，$\alpha=1/2$ 时被积函数 $x^{1/2}\cos(x^2)$ 无界，积分却收敛。若把下端移到 $0$，还要单独检验零点。因 $\cos(x^2)\to1$，这一端要求 $\alpha>-1$。合在一起，$\int_0^\infty x^\alpha\cos(x^2)\dd x$ 恰在 $-1<\alpha<1$ 时收敛，而且全是条件收敛。
+若相位为 $x^2$，先在 $[1,\infty)$ 上考察尾部：作代换 $t=x^2$ 将 $x^\alpha\cos(x^2)\dd x$ 化为 $\tfrac12t^{(\alpha-1)/2}\cos t\dd t$，于是 $\alpha<1$ 时尾部收敛，而绝对收敛进一步要求 $(1-\alpha)/2>1$（即 $\alpha<-1$）；反之当 $\alpha\ge1$ 时，在 $t$ 轴取 $[2n\pi,2n\pi+\pi/3]$ 上余弦恒不小于 $1/2$，尾段积分无法趋于零。特别地，$\alpha=1/2$ 时被积函数 $x^{1/2}\cos(x^2)$ 无界，积分却收敛。若把下端移到 $0$，还要单独检验零点。因 $\cos(x^2)\to1$，这一端要求 $\alpha>-1$。合在一起，$\int_0^\infty x^\alpha\cos(x^2)\dd x$ 恰在 $-1<\alpha<1$ 时收敛，而且全是条件收敛。
 
 \ReviewSection{截断等式与逐点极限}
 在无穷区间上分部积分，若 $u,v$ 在各 $[a,B]$ 上可导且导数可积，先在该区间应用普通公式，两个积分与边界项任意两项有有限极限，才可由等式推出第三项也有有限极限。函数列的逐点极限也未必保留可积性。依次列出 $[0,1]$ 内有理数，前 $n$ 个点组成的有限集的示性函数积分都为零，其逐点极限却是不可 Riemann 积的 Dirichlet 函数。在 Lebesgue 积分中，可测集的示性函数的积分等于该集的测度，故这个极限函数积分为零。
@@ -867,5 +867,5 @@ $\ee^{-x^2}$ 的原函数难写，尾部却比 $\ee^{-x}$ 更小。若把同样�
 
 \Needspace{5\baselineskip}
 \begin{furtherreading}
-《中册》§10.2 第 57--58 页，定理 10.2.1、10.2.2 及注 10.2.1。先看非负性怎样把截断积分的有界性变成收敛性，再追问去掉非负性以后为什么仅有上界不够。
+楼红卫、杨家忠、梅加强《数学分析》中册 §10.2 第 57--58 页，定理 10.2.1、10.2.2 及注 10.2.1。先看非负性怎样把截断积分的有界性变成收敛性，再追问去掉非负性以后为什么仅有上界不够。
 \end{furtherreading}

@@ -2,9 +2,11 @@
 
 在 $[0,1]$ 上，直线 $y=x$ 下的三角形面积为 $1/2$。若用 $n$ 个等宽矩形去铺，取左端点高度得 $(n-1)/(2n)$，取右端点得 $(n+1)/(2n)$，两者相差 $1/n\to0$，夹在其间的近似都给出同一极限。但换成一般有界函数 $f:[a,b]\to\R$ 且允许不等宽分割与任意选点时，矩形和未必趋于同一实数（例如 Dirichlet 函数在每段都可取到 $0$ 和 $1$）。
 
-为回答“何时面积有唯一定义、如何计算、怎样估计并应用到几何量”，本回按四步展开：首先建立\textbf{Riemann 积分}与 \textbf{Darboux 上下和}理论，用振幅和 $\sum_i\omega_i\Delta x_i$ 证明连续函数、单调函数均可积，并给出精确的 \textbf{Lebesgue 判据}（有界函数可积当且仅当间断点集为零测集，§9.1--9.2）；其次通过\textbf{微积分基本定理}（变上限积分求导与 Newton--Leibniz 公式）把“分割求和”与“求导逆运算”合流，建立定积分换元法、分部积分法与带积分余项的 Taylor 公式（§9.3--9.4）；接着借积分意义下的阶梯、折线与光滑逼近推出 \textbf{Riemann--Lebesgue 引理}与\textbf{积分第一、第二中值定理}，再用插值导出中点、梯形与 Simpson 复合求积公式及其误差阶（§9.5--9.6）；最后回到几何应用，用折线长上确界与\textbf{有界变差函数}刻画曲线可求长性，推出弧长、平面面积、旋转体侧面积与切片体积公式（§9.7）。
+围绕“什么时候面积有唯一的值、算出来了怎么求、又怎么拿去估计和解决几何问题”，这一回先用上下夹逼的方式把 Riemann 积分定义严密，再看清哪些函数保证可积；紧接着，微积分基本定理会把上一回的“求导逆运算”与这里的“分割求和”正式接通，让绝大多数积分都能顺畅地算出来。此后我们还会讨论积分与中值、高频振荡及数值求积的关系，最后回到熟悉的几何问题：曲线到底什么时候算有长度，旋转体的面积和体积又该怎么严格写出来。
 
 \BookSection{9.1}{Riemann 积分的定义与可积性}
+
+从回首的 $y=x$ 入手，先通过左右端点矩形和的几何对比，看清分割逼近面积的基本思路。
 
 \begin{center}
 \begin{tikzpicture}[x=4.0cm,y=3.0cm,>=Stealth]
@@ -34,22 +36,13 @@
 
 若上边界的高度恒为 $c$，面积就是 $c(b-a)$。若高度分段为常数，按跳跃处分开，将各段的高乘以宽再相加就行。于是对于一般的曲线，也先试着用分段常数函数逼近它。为此要确定每一段的底和高，然后再问近似值能否趋于同一个数。这三步是分割、求和、取极限。
 
-分割：在 $[a,b]$ 中取 $n+1$ 个点，记为
+第一步是\textbf{分割}：在 $[a,b]$ 中任取 $n+1$ 个分点构成有限点集
 \[
   P:\ a=x_0<x_1<\cdots<x_n=b \qquad (\text{Partition}),
 \]
-这是有限点集。记
-\[
-  \Delta_i:=[x_{i-1},x_i],\quad i=1,2,\dots,n,
-  \qquad
-  \Delta x_i:=x_i-x_{i-1}.
-\]
+并记第 $i$ 个小区间为 $\Delta_i:=[x_{i-1},x_i]$，其长度为 $\Delta x_i:=x_i-x_{i-1}$（$i=1,2,\dots,n$）。
 
-求和：任取 $\xi_i\in[x_{i-1},x_i]$，$i=1,\dots,n$。以 $\Delta_i$ 为底、$f(\xi_i)$ 为高的矩形面积为 $f(\xi_i)\Delta x_i$，其和
-\[
-  \sum_{i=1}^n f(\xi_i)\Delta x_i
-\]
-称为矩形面积和。
+第二步是\textbf{求和}：在每个小区间内任取采样点 $\xi_i\in[x_{i-1},x_i]$，以 $\Delta_i$ 为底、$f(\xi_i)$ 为高的有向矩形面积为 $f(\xi_i)\Delta x_i$，将各段相加即得矩形面积和 $\displaystyle\sum_{i=1}^n f(\xi_i)\Delta x_i$。
 
 下图刻意把各段分得不一样宽。每个 $\xi_i$ 只在自己的小段里取，竖直虚线标出的高度 $f(\xi_i)$ 要代表这一整段。矩形的上边有时高于曲线，有时低于曲线。足够窄的段上，能否放心地用一点的值代表全段？
 
@@ -82,6 +75,8 @@
 \end{definition}
 \end{courseconcept}
 
+借助分割的细度，便可以严格刻画第三步“取极限”，从而给出 Riemann 积分的定义。
+
 \begin{courseconcept}
 \begin{definition}[Riemann 可积与定积分]
   设 $f:[a,b]\to\R$。若存在 $I\in\R$，使得对任意 $\eps>0$，存在 $\delta>0$，只要分割 $P$ 满足 $\|P\|<\delta$，就有
@@ -96,11 +91,11 @@
 \end{definition}
 \end{courseconcept}
 
-有时把 $\|P\|<\delta$ 写成 $\|P\|\le\delta$。把原来的 $\delta$ 减半即可从前一种写法推出后一种。对误差界同样可以先用 $\eps/2$。这里的两重任意性更值得注意。已给定一组分点，仍可独立改变各段上的采样点。即使固定了最长段的长度，也还可以改变其余各段的宽度。所谓 $\|P\|\to0$，并没有事先指定一列分割。
+定义中把 $\|P\|<\delta$ 写成 $\|P\|\le\delta$（或把误差界改写为 $\le\eps$）都是等价的，只需将原来的 $\delta$ 或 $\eps$ 减半即可互推。更值得留意的是定义里的两重任意性：不仅给定分点后各段上的采样点 $\xi_i$ 仍可独立选取，即便固定了最长子区间的长度，其余各段的宽度也可以自由调整——所谓 $\|P\|\to0$，并不是沿着事先指定的一列分割取极限。
 
 给定精度后，$\delta$ 要对所有分割和所有取点同时有效。若两个数都能作积分值，取一个同时满足二者细度要求的和，它们之差的绝对值至多为 $2\eps$，故积分值唯一。
 
-这里 $[a,b]$ 称为积分区间，$a,b$ 分别称为积分下限与上限，$f$ 称为被积函数，$x$ 称为积分变量。积分变量是“哑变量”，即
+定义中的和式 $\sum_{i=1}^n f(\xi_i)\Delta x_i$ 称为 \emph{Riemann 和}，$[a,b]$ 称为积分区间，$a,b$ 分别称为积分下限与上限，$f$ 称为被积函数，$x$ 称为积分变量。积分变量是“哑变量”，即
 \[
   I=\int_a^b f(x)\dd x
   =\int_a^b f(t)\dd t
@@ -110,7 +105,6 @@
 \begin{classroomqa}[只把微分符号里的字母换掉，结果会怎样？]
 若 $x$ 是固定参数，$\int_a^b f(x)\dd t$ 中关于 $t$ 的被积函数是常数，故这个积分等于 $(b-a)f(x)$，一般还依赖 $x$。例如在 $[0,1]$ 上，$\int_0^1 t\dd t=1/2$，而 $\int_0^1 x\dd t=x$。哑变量可以改名，所有由它代表的取值必须一起改名。
 \end{classroomqa}
-$\displaystyle\sum_{i=1}^n f(\xi_i)\Delta x_i$ 称为 \emph{Riemann 和}。
 
 \begin{remark}
   区间 $[a,b]$ 上全体 Riemann 可积函数所成的集合记为 $R[a,b]$。
@@ -242,10 +236,7 @@ $\displaystyle\sum_{i=1}^n f(\xi_i)\Delta x_i$ 称为 \emph{Riemann 和}。
 分别称为 \emph{Darboux 上和}（大和）与 \emph{Darboux 下和}（小和）。
 
 \begin{remark}
-  \[
-    \overline{S}(P)\ge\underline{S}(P).
-  \]
-  并且
+  由定义显然有 $\overline{S}(P)\ge\underline{S}(P)$，并且
   \[
     \overline{S}(P)
     =\sup_{\substack{\xi_i\in[x_{i-1},x_i]\\ i=1,\dots,n}}
@@ -257,8 +248,7 @@ $\displaystyle\sum_{i=1}^n f(\xi_i)\Delta x_i$ 称为 \emph{Riemann 和}。
   \]
   这一步利用了各段可以独立选点。若两项共用同一个变量，逐项取上确界就可能放大结果。例如在 $[0,1]$ 上，$x+(1-x)$ 恒为 $1$，两项的上确界之和却为 $2$。
 
-  即使上确界取不到，在每一段选取函数值离 $M_i$ 小于 $\eps/(b-a)$ 的点，所成的和离上和也不到 $\eps$。下确界同理。
-  从而
+  即使上确界取不到，在每一段选取函数值离 $M_i$ 小于 $\eps/(b-a)$ 的点，所成的和离上和也不到 $\eps$，下确界同理。从而
   \[
     \overline{S}(P)-\underline{S}(P)=\sum_{i=1}^n\omega_i\Delta x_i.
   \]
@@ -480,14 +470,10 @@ Dirichlet 函数的每个分割都留下同样大的上下和之差。与之相�
   \[
     I-\eps\le\sum_{i=1}^n f(\xi_i)\Delta x_i\le I+\eps.
   \]
-  对所有 $\xi_i$ 的取法取下、上确界，得
+  对所有 $\xi_i$ 的取法取下、上确界，即得
   \[
-    I-\eps\le\sum_{i=1}^n m_i\Delta x_i
-    \le\sum_{i=1}^n M_i\Delta x_i\le I+\eps.
-  \]
-  即
-  \[
-    I-\eps\le\underline{S}(P)\le\overline{S}(P)\le I+\eps.
+    I-\eps\le\underline{S}(P)=\sum_{i=1}^n m_i\Delta x_i
+    \le\sum_{i=1}^n M_i\Delta x_i=\overline{S}(P)\le I+\eps.
   \]
   取这样一个细分割，下积分不小于其下和，上积分不大于其上和，故
   \[
@@ -566,7 +552,7 @@ Dirichlet 函数的每个分割都留下同样大的上下和之差。与之相�
 \begin{proof}
   \textbf{思路：}各段长度之和恒为 $b-a$，利用闭区间上的一致连续性把每段振幅同时压到 $\eps/(b-a)$ 以下即可。
 
-  由于 $f$ 在 $[a,b]$ 上一致连续，故对任意 $\eps>0$，存在 $\delta>0$，只要 $x,x'\in[a,b]$ 满足 $|x-x'|\le\delta$，就有
+  由于 $f$ 在 $[a,b]$ 上一致连续，对任意 $\eps>0$，存在 $\delta>0$，只要 $x,x'\in[a,b]$ 满足 $|x-x'|\le\delta$，就有
   \[
     |f(x)-f(x')|\le\frac{\eps}{b-a}.
   \]
@@ -644,7 +630,7 @@ Dirichlet 函数的每个分割都留下同样大的上下和之差。与之相�
   \]
   因此 $f\in R[\alpha,\beta]$。
 
-  (2) 由 $f\in R[a,c]$ 且 $f\in R[c,b]$，故对任意 $\eps>0$，存在 $[a,c]$ 的分割 $P_1$，使得
+  (2) 因为 $f\in R[a,c]$ 且 $f\in R[c,b]$，所以对任意 $\eps>0$，存在 $[a,c]$ 的分割 $P_1$，使得
   \[
     \overline{S}(P_1)-\underline{S}(P_1)\le\frac\eps2;
   \]
@@ -701,7 +687,7 @@ Dirichlet 函数的每个分割都留下同样大的上下和之差。与之相�
   \]
   故 $\lambda f\in R[a,b]$。
 
-  (2) 由 $f,g\in R[a,b]$，故 $f,g$ 有界，即存在 $K>0$，使得
+  (2) 由 $f,g\in R[a,b]$ 知 $f,g$ 有界，即存在 $K>0$，使得
   \[
     |f(x)|\le K,\qquad |g(x)|\le K,\qquad \forall\,x\in[a,b].
   \]
@@ -786,7 +772,7 @@ Dirichlet 函数的每个分割都留下同样大的上下和之差。与之相�
   令 $\|P\|\to0$，由 $f,g,\lambda_1f+\lambda_2g\in R[a,b]$，即得所要的等式。
 \end{proof}
 
-换言之，$f\mapsto\int_a^b f(x)\dd x$ 是一个从 $R[a,b]$ 到 $\R$ 的线性映射。
+也就是说，$f\mapsto\int_a^b f(x)\dd x$ 是一个从 $R[a,b]$ 到 $\R$ 的线性映射。
 
 \begin{classroomqa}[能否只用 Riemann 和，一次证明线性组合可积并算出它的积分？]
 设两积分分别为 $A,B$。把同一分割、同一组取点对应的和记作 $S(h)$。令 $r=\eps/(1+|\lambda_1|+|\lambda_2|)$，把 $f,g$ 为误差 $r$ 各自要求的细度取小者。于是
@@ -922,7 +908,7 @@ Dirichlet 函数的每个分割都留下同样大的上下和之差。与之相�
   称为 \emph{Riemann 函数}。则 $R\in R[0,1]$。
 \end{example}
 
-与 Dirichlet 函数相比，Riemann 函数在有理点的高度会随分母增大而下降，不妨把这些点想成一片草的草尖。要让多数小段上的振幅小于 $\eta$，只需画一条高度为 $\eta$ 的水平线，把高于该线的有限多个草尖用窄区间罩住。
+与 Dirichlet 函数相比，Riemann 函数在有理点的高度会随分母增大而下降，呈高低错落的离散尖峰。要让多数小段上的振幅小于 $\eta$，只需画一条高度为 $\eta$ 的水平线，把高于该线的有限多个尖峰用窄区间罩住。
 \begin{center}
 \begin{tikzpicture}[x=9.2cm,y=2.55cm,>=Stealth,font=\small]
   \draw[->] (-.035,0)--(1.08,0) node[right] {$x$};
@@ -945,7 +931,7 @@ Dirichlet 函数的每个分割都留下同样大的上下和之差。与之相�
   \node[left] at (0,1) {$1$};
 \end{tikzpicture}
 
-{\small 图中只画既约分母不超过 $12$ 的草尖。虚线上的两个点也要计入。}
+{\small 图中只画既约分母不超过 $12$ 的尖峰。虚线上的两个点也要计入。}
 \end{center}
 
 \begin{proof}
@@ -974,6 +960,7 @@ Dirichlet 函数的每个分割都留下同样大的上下和之差。与之相�
 \end{courseboard}
 
 给定振幅阈值 $\eta>0$，用总长任意小的有限个相对开区间围住间断点。这些段以外只剩有限个闭区间，函数在每个上都一致连续。将它们分别细分到振幅小于 $\eta$，则大振幅段的总长不超过最初围出的长度。
+
 \subsection{Lebesgue 定理与零测集}
 
 Riemann 函数的间断点甚至稠密。有限个小区间不能用很小的总长盖住所有有理点，若允许可数个就可以做到。先定义这类“总长可任意小”的点集，再给出刻画 Riemann 可积性的 Lebesgue 定理。
@@ -1123,7 +1110,7 @@ Riemann 函数的间断点甚至稠密。有限个小区间不能用很小的总
 \begin{proof}
   \textbf{思路：}用外层函数 $f$ 的一致连续性把输出振幅阈值 $\eta$ 换算为输入阈值 $\delta$，于是 $f\circ\varphi$ 的大振幅段必含于 $\varphi$ 的大振幅段之中。
 
-  任取 $\eps>0$、$\eta>0$。由于 $f$ 在 $[a,b]$ 上一致连续，故存在 $\delta>0$，只要 $|x-x'|\le\delta$，就有
+  任取 $\eps>0$、$\eta>0$。由于 $f$ 在 $[a,b]$ 上一致连续，存在 $\delta>0$，只要 $|x-x'|\le\delta$，就有
   \[
     |f(x)-f(x')|\le\frac\eta2. \tag{$*$}
   \]
@@ -1312,7 +1299,7 @@ Riemann 函数的间断点甚至稠密。有限个小区间不能用很小的总
     =\int_a^y f(t)\dd t-\int_a^x f(t)\dd t
     =\int_x^y f(t)\dd t.
   \]
-  由 $f\in R[a,b]$，故 $f$ 有界，即存在 $M$，使得
+  由 $f\in R[a,b]$ 知 $f$ 有界，即存在 $M$，使得
   \[
     |f(x)|\le M,\qquad \forall\,x\in[a,b].
   \]
@@ -1335,7 +1322,7 @@ Riemann 函数的间断点甚至稠密。有限个小区间不能用很小的总
       -\frac1{x-x_0}f(x_0)(x-x_0)\\
     &=\frac1{x-x_0}\int_{x_0}^x\bigl(f(t)-f(x_0)\bigr)\dd t.
   \end{align*}
-  由于 $f$ 在 $x_0$ 连续，故对任意 $\eps>0$，存在 $\delta>0$，只要 $|t-x_0|\le\delta$，就有
+  由于 $f$ 在 $x_0$ 连续，对任意 $\eps>0$，存在 $\delta>0$，只要 $|t-x_0|\le\delta$，就有
   \[
     |f(t)-f(x_0)|\le\eps.
   \]
@@ -1418,8 +1405,10 @@ Riemann 函数的间断点甚至稠密。有限个小区间不能用很小的总
   这个估计说清了正负振荡抵消到什么程度。即使 $f$ 本身反复取到 $\pm1$，从零到 $x$ 的平均值却趋于 $0=f(0)$。
 \end{remark}
 
+上述例子说明可导函数的导函数未必连续；更进一步，导函数甚至可以无界而不再 Riemann 可积。
+
 \begin{remark}
-  还得留心另一个方向。把正弦里的 $1/x$ 换成 $1/x^2$，零点差商仍被 $|x|$ 控制，求导时内层却多贡献一个 $1/x$ 量级的因子。具体地，
+  若把上例正弦里的 $1/x$ 换成 $1/x^2$，零点差商仍被 $|x|$ 控制，求导时内层却多贡献一个 $1/x$ 量级的因子。具体地，
   \[
     G(x)=
     \begin{cases}
@@ -1460,7 +1449,7 @@ Riemann 函数的间断点甚至稠密。有限个小区间不能用很小的总
 \begin{proof}
   \textbf{思路：}将变上下限积分写成两个固定下限的变上限积分之差，再分别应用链式法则。
 
-  令 $F(x)=\displaystyle\int_a^x f(t)\dd t$。由 $f\in C[a,b]$，故 $F'=f$。则
+  令 $F(x)=\displaystyle\int_a^x f(t)\dd t$。因 $f\in C[a,b]$，因此 $F'=f$。则
   \[
     G(x)=F(u(x))-F(v(x)),
   \]
@@ -1497,7 +1486,7 @@ Riemann 函数的间断点甚至稠密。有限个小区间不能用很小的总
 \]
 这里可以把 $a$ 提到积分号外。若要换掉 $x$，积分上下限也须随着换。
 
-\textbf{换元法}
+\subsection*{换元法}
 
 \begin{courseboard}
 \begin{theorem}[换元法]
@@ -1530,7 +1519,7 @@ Riemann 函数的间断点甚至稠密。有限个小区间不能用很小的总
     =f(\varphi(t))\varphi'(t).
   \]
   （若 $\varphi(t)$ 落在 $I$ 的端点或 $t$ 取端点 $\alpha,\beta$，因 $\varphi([\alpha,\beta])\subseteq I$ 且 $F$ 在 $I$ 的端点处单侧可微、导数为 $f$，链式法则按单侧导数同样成立。）
-  由于 $f\circ\varphi$ 连续且 $\varphi'$ 可积，二者乘积可积，故由 Newton--Leibniz 公式，
+  由于 $f\circ\varphi$ 连续且 $\varphi'$ 可积，二者乘积可积，由 Newton--Leibniz 公式，
   \begin{align*}
     \int_\alpha^\beta f(\varphi(t))\varphi'(t)\dd t
     &=F(\varphi(t))\Big|_\alpha^\beta\\
@@ -1546,7 +1535,7 @@ Riemann 函数的间断点甚至稠密。有限个小区间不能用很小的总
 \]
 若左边改写成从 $0$ 到 $1$ 积分，负号也要随之消去。两端一经配好，在新变量里把数值算出即可，不必再将原函数换回旧变量。
 
-\textbf{分部积分}
+\textbf{分部积分：}将不定积分中的分部积分公式结合 Newton--Leibniz 公式，便得到定积分的分部积分法则。
 
 \begin{courseboard}
 \begin{theorem}[分部积分]
@@ -1626,7 +1615,7 @@ Riemann 函数的间断点甚至稠密。有限个小区间不能用很小的总
   \[
     I_m=\frac{m-1}{m}I_{m-2},\qquad I_0=\frac{\pi}{2},\quad I_1=1,
   \]
-  亦即
+  也就是
   \[
     mI_m=(m-1)I_{m-2}.
   \]
@@ -1639,7 +1628,7 @@ Riemann 函数的间断点甚至稠密。有限个小区间不能用很小的总
   \[
     I_{2n+1}=\frac{(2n)!!}{(2n+1)!!}.
   \]
-  由于在 $(0,\pi/2)$ 上 $0<\sin x<1$，故 $n\ge1$ 时有 $I_{2n+1}<I_{2n}<I_{2n-1}$。将相邻奇数幂的积分夹在偶数幂积分两侧，便能比较两种双阶乘，整理得
+  由于在 $(0,\pi/2)$ 上 $0<\sin x<1$，因此 $n\ge1$ 时有 $I_{2n+1}<I_{2n}<I_{2n-1}$。将相邻奇数幂的积分夹在偶数幂积分两侧，便能比较两种双阶乘，整理得
   \[
     \frac{n\pi}{2n+1}
     <\frac{1}{2n+1}\Bigl(\frac{(2n)!!}{(2n-1)!!}\Bigr)^2
@@ -1735,12 +1724,14 @@ Riemann 函数的间断点甚至稠密。有限个小区间不能用很小的总
 	\le\sum_{i=1}^n|f(\varphi(\xi_i))|\,|\varphi'(\xi_i)-\varphi'(\eta_i)|\Delta t_i
 	\le\sup|f|\cdot\sum_{i=1}^n\omega_i(\varphi')\Delta t_i.
 	\]
-	由 $\varphi'$ 有界知 $\varphi$ 一致连续。特别地，$\|P\|\to0$ 时 $\|\varphi(P)\|\to0$。由 $\varphi'\in R[\alpha,\beta]$，令 $\|P\|\to0$ 时 $\displaystyle\sum_{i=1}^n\omega_i(\varphi')\Delta t_i\to0$。又由 $S_{\varphi(P)}\to\displaystyle\int_{\varphi(\alpha)}^{\varphi(\beta)}f$，故
+	由 $\varphi'$ 有界知 $\varphi$ 一致连续，特别地当 $\|P\|\to0$ 时有 $\|\varphi(P)\|\to0$；又因 $\varphi'\in R[\alpha,\beta]$，当 $\|P\|\to0$ 时 $\displaystyle\sum_{i=1}^n\omega_i(\varphi')\Delta t_i\to0$。再结合 $S_{\varphi(P)}\to\displaystyle\int_{\varphi(\alpha)}^{\varphi(\beta)}f$，即得
 	\[
 	\sigma_P\to\int_{\varphi(\alpha)}^{\varphi(\beta)}f
 	=\int_\alpha^\beta f(\varphi(t))\varphi'(t)\,\dd t.
 	\]
 \end{proof}
+
+下面继续证明情形 (b)。
 
 \begin{proof}[证明 (b)]
 	\textbf{思路：}此时不再假设 $\varphi'$ 可积，但已知整个乘积 $(f\circ\varphi)\varphi'$ 可积；让像区间上的和也取同一个中值点 $\eta_i$，便可把两和之差归入乘积的振幅和。
@@ -1759,7 +1750,8 @@ Riemann 函数的间断点甚至稠密。有限个小区间不能用很小的总
 \begin{proof}[证明 (c)]
 	\textbf{思路：}取使 $\varphi'$ 振幅和小于 $\eps^2$ 的分割，按 $\omega_i(\varphi')$ 与 $\sup|\varphi'|$ 将小区间分为三类：大振幅段总长小于 $\eps$，小导数段乘上界后贡献极小，而其余段上 $\varphi'$ 严格定号，可逐段套用 (a)。
 
-	$\forall\eps>0$，$\exists P:\alpha=t_0<t_1<\cdots<t_n=\beta$，使得 	\[
+	$\forall\eps>0$，$\exists P:\alpha=t_0<t_1<\cdots<t_n=\beta$，使得
+  \[
 	\sum_{i=1}^n\omega_i(\varphi')\Delta t_i<\eps^2.
 	\]
 	记 $I_i:=[t_{i-1},t_i]$。将 $\{I_i\}$ 分为 $A,B,C$ 三类，其中
@@ -1859,14 +1851,17 @@ Riemann 函数的间断点甚至稠密。有限个小区间不能用很小的总
 \begin{proposition}
   设 $f\in R[a,b]$，则对任意 $\eps>0$：
   \begin{enumerate}[label=(\arabic*)]
-    \item 存在 $[a,b]$ 上的分段常数函数（阶梯函数）$g=g(x)$，使得       \[
+    \item 存在 $[a,b]$ 上的分段常数函数（阶梯函数）$g=g(x)$，使得
+  \[
         \int_a^b|f(x)-g(x)|\dd x\le\eps;
       \]
       即存在分割 $P:a=x_0<x_1<\cdots<x_n=b$，使得 $g(x)$ 在每个 $(x_{i-1},x_i)$ 上为常数，分点处另行赋值。
-    \item 存在 $[a,b]$ 上的连续的、分段线性函数 $g=g(x)$，使得       \[
+    \item 存在 $[a,b]$ 上的连续的、分段线性函数 $g=g(x)$，使得
+  \[
         \int_a^b|f(x)-g(x)|\dd x\le\eps.
       \]
-    \item 存在 $[a,b]$ 上光滑的（$C^\infty$）$g=g(x)$，使得       \[
+    \item 存在 $[a,b]$ 上光滑的（$C^\infty$）$g=g(x)$，使得
+  \[
         \int_a^b|f(x)-g(x)|\dd x\le\eps.
       \]
   \end{enumerate}
@@ -1884,7 +1879,8 @@ Riemann 函数的间断点甚至稠密。有限个小区间不能用很小的总
 \begin{proof}
   \textbf{思路：}取使振幅和至多为 $\eps$ 的分割 $P$，在各小段内用下、上确界造出夹住 $f$ 的阶梯函数 $g_1\le f\le g_2$；随后让折线和光滑过渡函数均停留在 $[g_1,g_2]$ 的灰色带内，其绝对误差的积分便统统由 $\int(g_2-g_1)\le\eps$ 控制。
 
-  由于 $f\in R[a,b]$，对任意 $\eps>0$，存在分割 $P:a=x_0<x_1<\cdots<x_n=b$，使得   \[
+  由于 $f\in R[a,b]$，对任意 $\eps>0$，存在分割 $P:a=x_0<x_1<\cdots<x_n=b$，使得
+  \[
     \sum_{i=1}^{n}\omega_i\Delta x_i\le\eps.
   \]
   记 $M_i$ 与 $m_i$ 为 $f$ 在 $[x_{i-1},x_i]$ 上的上、下确界。定义
@@ -1947,7 +1943,7 @@ Riemann 函数的间断点甚至稠密。有限个小区间不能用很小的总
     g(x)=\frac{x_i-x}{x_i-x_{i-1}}f(x_{i-1})
           +\frac{x-x_{i-1}}{x_i-x_{i-1}}f(x_i).
   \]
-  则 $g(x)$ 穿过 $\bigl(x_{i-1},f(x_{i-1})\bigr)$ 与 $\bigl(x_i,f(x_i)\bigr)$。由于线段上的高度在两个端点值之间，故对任意 $x\in[a,b]$，
+  则 $g(x)$ 穿过 $\bigl(x_{i-1},f(x_{i-1})\bigr)$ 与 $\bigl(x_i,f(x_i)\bigr)$。由于线段上的高度在两个端点值之间，对任意 $x\in[a,b]$，
   \[
     |f(x)-g(x)|\le g_2(x)-g_1(x),
   \]
@@ -2052,7 +2048,8 @@ Riemann 函数的间断点甚至稠密。有限个小区间不能用很小的总
 \begin{proof}
   \textbf{思路：}一般可积函数 $f$ 可能有跳跃，不宜逐点近似常数；改先在 $L^1$ 意义下用固定的 $n$ 阶阶梯函数 $g$ 以 $\eps/2$ 精度逼近 $f$，再对每一阶直接求原函数，得到 $2Mn/\lambda$ 的界，最后取充分大的 $\lambda$ 即可。
 
-  对任意 $\eps>0$，由上述命题，存在阶梯函数 $g=g(x)$，使得   \[
+  对任意 $\eps>0$，由上述命题，存在阶梯函数 $g=g(x)$，使得
+  \[
     \int_a^b|f(x)-g(x)|\dd x\le\frac\eps2.
   \]
   设 $g$ 在 $(x_{i-1},x_i)$ 上取值为 $C_i$。有限个分点处的值不影响积分。令
@@ -2124,10 +2121,12 @@ Riemann 函数的间断点甚至稠密。有限个小区间不能用很小的总
   \[
     m:=\inf_{x\in[a,b]}f(x),\qquad M:=\sup_{x\in[a,b]}f(x).
   \]
-  则存在 $\mu\in[m,M]$，使得   \[
+  则存在 $\mu\in[m,M]$，使得
+  \[
     \int_a^b f(x)g(x)\dd x=\mu\int_a^b g(x)\dd x.
   \]
-  特别地，如果 $f\in C[a,b]$，则存在 $\xi\in[a,b]$，使得   \[
+  特别地，如果 $f\in C[a,b]$，则存在 $\xi\in[a,b]$，使得
+  \[
     \int_a^b f(x)g(x)\dd x=f(\xi)\int_a^b g(x)\dd x.
   \]
   更特别地，
@@ -2155,7 +2154,7 @@ Riemann 函数的间断点甚至稠密。有限个小区间不能用很小的总
     \mu=\Bigl(\int_a^b g(x)\dd x\Bigr)^{-1}\int_a^b f(x)g(x)\dd x\in[m,M].
   \]
 
-  若 $f\in C[a,b]$，由于 $f$ 在 $[a,b]$ 上有介值性，故可取到 $m,M$ 之间的一切值，于是存在 $\xi\in[a,b]$，使得 $f(\xi)=\mu$。
+  若 $f\in C[a,b]$，由于 $f$ 在 $[a,b]$ 上有介值性，可取到 $m,M$ 之间的一切值，于是存在 $\xi\in[a,b]$，使得 $f(\xi)=\mu$。
 \end{proof}
 
 这两个结论的条件不能混用。取 $g=1$，$f$ 在 $[0,1/2)$ 取 $0$，在 $[1/2,1]$ 取 $1$。平均值是 $1/2$，在上下确界之间，却没有一点取到这个值。
@@ -2166,12 +2165,13 @@ Riemann 函数的间断点甚至稠密。有限个小区间不能用很小的总
   在第一中值定理的连续情形中，能否取 $\xi\in(a,b)$？是否需要加强条件？
 \end{example}
 
-$a<b$ 时无需增加条件就能取 $\xi\in(a,b)$。仍设 $g\ge0$，若 $\int_a^b g=0$，任选内点即可。设 $\int_a^b g>0$。若内点都取不到 $\mu$，则 $f-\mu$ 在开区间上严格同号。取 $\delta>0$ 充分小，使 $\int_{a+\delta}^{b-\delta}g>0$。在这个闭区间上 $|f-\mu|$ 有正下界，故 $\int_a^b(f-\mu)g\ne0$，矛盾。
+$a<b$ 时无需增加条件就能取到内点 $\xi\in(a,b)$：仍设 $g\ge0$，若 $\int_a^b g=0$，任选内点即可；若 $\int_a^b g>0$ 而内点都取不到 $\mu$，则 $f-\mu$ 在开区间上严格同号。此时取充分小的 $\delta>0$ 使 $\int_{a+\delta}^{b-\delta}g>0$，由于闭区间 $[a+\delta,b-\delta]$ 上 $|f-\mu|$ 有正下界，便得 $\int_a^b(f-\mu)g\ne0$，矛盾。
 
 第二中值定理允许振荡因子变号。例如 $\sin(\lambda x)$ 的绝对值积分未必小，它在任一子区间上的有向积分的绝对值却不超过 $2/|\lambda|$（$\lambda\ne0$）。若另一个因子单调，能否只用它的两个端点值和这些有向积分来估计乘积的积分？
 \begin{courseboard}
 \begin{theorem}[积分第二中值定理]
-  设 $f\in R[a,b]$，$g$ 在 $[a,b]$ 上单调。则存在 $\xi\in[a,b]$，使得   \[
+  设 $f\in R[a,b]$，$g$ 在 $[a,b]$ 上单调。则存在 $\xi\in[a,b]$，使得
+  \[
     \int_a^b f(x)g(x)\dd x
     =g(a)\int_a^\xi f(t)\dd t+g(b)\int_\xi^b f(t)\dd t.
   \]
@@ -2202,7 +2202,8 @@ $a<b$ 时无需增加条件就能取 $\xi\in(a,b)$。仍设 $g\ge0$，若 $\int_
 
   若 $f,g\in C[a,b]$，则 $F'=f$，$G'=g$，即经典的分部积分公式。
 
-  一般地，对 $f,g\in R[a,b]$，对任意 $\eps>0$，取前面用分点函数值插值得到的连续分段线性函数 $f_\eps(x),g_\eps(x)$，使得   \[
+  一般地，对 $f,g\in R[a,b]$，对任意 $\eps>0$，取前面用分点函数值插值得到的连续分段线性函数 $f_\eps(x),g_\eps(x)$，使得
+  \[
     \int_a^b|f(x)-f_\eps(x)|\dd x\le\eps,\qquad
     \int_a^b|g(x)-g_\eps(x)|\dd x\le\eps.
   \]
@@ -2259,17 +2260,15 @@ $a<b$ 时无需增加条件就能取 $\xi\in(a,b)$。仍设 $g\ge0$，若 $\int_
 \begin{remark}
   若用阶梯函数代替折线，变上限积分在跳跃点可能有折角。把所有跳跃点并入一个分割后，仍可在每一段内部按通常的分部积分计算，再把各段相加。相邻两段共用的端点项因变上限积分连续而抵消。连续折线逼近免去了逐段拼接的手续。
 
-  分部积分的离散版本即 Abel 变换，两个积分分别对应下面两种和。
-  \[
+  分部积分的离散版本即 Abel 变换，两个积分分别对应如下两种离散和：
+  \begin{align*}
     \int_a^b F(x)g(x)\dd x
-    \ \longleftrightarrow\
-    \sum_{k=1}^{n}F(x_k)\bigl[G(x_k)-G(x_{k-1})\bigr],
-  \]
-  \[
+    &\longleftrightarrow
+    \sum_{k=1}^{n}F(x_k)\bigl[G(x_k)-G(x_{k-1})\bigr],\\
     \int_a^b f(x)G(x)\dd x
-    \ \longleftrightarrow\
+    &\longleftrightarrow
     \sum_{k=1}^{n}\bigl[F(x_k)-F(x_{k-1})\bigr]G(x_{k-1}).
-  \]
+  \end{align*}
 \end{remark}
 
 \begin{proof}[证明（积分第二中值定理）]
@@ -2293,7 +2292,8 @@ $a<b$ 时无需增加条件就能取 $\xi\in(a,b)$。仍设 $g\ge0$，若 $\int_
     \int_a^b f(x)g(x)\dd x
     =(Fg)\Big|_{x=a}^{b}-\int_a^b F(x)h(x)\dd x.
   \]
-  由于 $g$ 是单调的，故 $h$ 不变号。故由积分第一中值定理及 $F\in C[a,b]$，知存在 $\xi\in[a,b]$，使得   \[
+  由于 $g$ 单调，$h$ 不变号；再由积分第一中值定理及 $F\in C[a,b]$，存在 $\xi\in[a,b]$，使得
+  \[
     \int_a^b F(x)h(x)\dd x
     =F(\xi)\int_a^b h(x)\dd x=F(\xi)\bigl(g(b)-g(a)\bigr).
   \]
@@ -2334,12 +2334,13 @@ $a<b$ 时无需增加条件就能取 $\xi\in(a,b)$。仍设 $g\ge0$，若 $\int_
     \Bigl|\int_a^b f(x)g(x)\dd x-\int_a^b f(x)g_n(x)\dd x\Bigr|
     \le\int_a^b M|g(x)-g_n(x)|\dd x\le\frac Mn.
   \]
-  由刚证的折线情形，存在 $\xi_n\in[a,b]$，使得   \[
+  由刚证的折线情形，存在 $\xi_n\in[a,b]$，使得
+  \[
     \int_a^b f(x)g_n(x)\dd x
     =g_n(a)\int_a^{\xi_n}f(t)\dd t+g_n(b)\int_{\xi_n}^{b}f(t)\dd t.
   \]
   左边已经有极限，右边却不能指望任取的中值点列都收敛。好在只要找到一个合用的分界点即可。由于 $\{\xi_n\}_{n\ge1}\subseteq[a,b]$ 有界，可取子列 $\{\xi_{n_k}\}$ 及 $\xi\in[a,b]$，使得 $\xi_{n_k}\to\xi$（$k\to+\infty$）。
-  由于 $F\in C[a,b]$，故
+  由于 $F\in C[a,b]$，因此
   \[
     \int_a^{\xi_{n_k}}f(t)\dd t\to\int_a^\xi f(t)\dd t,
     \qquad
@@ -2421,7 +2422,7 @@ $a<b$ 时无需增加条件就能取 $\xi\in(a,b)$。仍设 $g\ge0$，若 $\int_
     I_1=f(\xi_n)\int_0^{r_n}\frac{n}{1+n^2x^2}\dd x
     =f(\xi_n)\arctan(nr_n)=f(\xi_n)\arctan(n^{2/3}).
   \]
-  因 $0\le\xi_n\le r_n\to0$ 且 $f$ 在 $0$ 处连续，故 $I_1\to\dfrac{\pi}{2}f(0)$。在 $[r_n,1]$ 上 $g_n$ 单调递减，记 $M=\max_{[0,1]}|f|$，则
+  因 $0\le\xi_n\le r_n\to0$ 且 $f$ 在 $0$ 处连续，因此 $I_1\to\dfrac{\pi}{2}f(0)$。在 $[r_n,1]$ 上 $g_n$ 单调递减，记 $M=\max_{[0,1]}|f|$，则
   \[
     |I_2|\le M\int_{r_n}^1 g_n(x)\dd x\le M(1-r_n)g_n(r_n)\le\frac{Mn}{1+n^{4/3}}\longrightarrow0.
   \]
@@ -2485,7 +2486,7 @@ $a<b$ 时无需增加条件就能取 $\xi\in(a,b)$。仍设 $g\ge0$，若 $\int_
 \begin{proof}
   \textbf{思路：}为利用高频振荡的正负相消，在 $[\delta,x]$ 上作换元 $u=1/t$ 使正弦周期拉直、产生单调权重 $u^{-2}$，再用积分第二中值定理得 $O(x^2+\delta^2)$ 上界，令 $\delta\to0^+$ 即有 $|f(x)|\le2x^2$。
 
-  因 $\sin(1/t)$ 是 $t$ 的奇函数，同时反转积分方向可得 $f(-x)=f(x)$，只需考虑 $x>0$。因为 $|\int_0^\delta\sin(1/t)\dd t|\le\delta$，故
+  因 $\sin(1/t)$ 是 $t$ 的奇函数，同时反转积分方向可得 $f(-x)=f(x)$，只需考虑 $x>0$。因为 $|\int_0^\delta\sin(1/t)\dd t|\le\delta$，所以
   \[
     \int_0^x\sin\frac1t\dd t
     =\lim_{\delta\to0^+}\int_\delta^x\sin\frac1t\dd t.
@@ -2495,7 +2496,8 @@ $a<b$ 时无需增加条件就能取 $\xi\in(a,b)$。仍设 $g\ge0$，若 $\int_
     \int_\delta^x\sin\frac1t\dd t
     \overset{u=1/t}{=}\int_{1/x}^{1/\delta}\frac{\sin u}{u^2}\dd u.
   \]
-  由于 $\dfrac1{u^2}$ 在 $\Bigl[\dfrac1x,\dfrac1\delta\Bigr]$ 上单调，故由第二中值定理，存在 $\xi\in\Bigl[\dfrac1x,\dfrac1\delta\Bigr]$，使得   \[
+  由于 $\dfrac1{u^2}$ 在 $\Bigl[\dfrac1x,\dfrac1\delta\Bigr]$ 上单调，由第二中值定理，存在 $\xi\in\Bigl[\dfrac1x,\dfrac1\delta\Bigr]$，使得
+  \[
     \begin{aligned}
       \Bigl|\int_{1/x}^{1/\delta}\frac{\sin u}{u^2}\dd u\Bigr|
       &=\Bigl|\frac{1}{(1/x)^2}\int_{1/x}^{\xi}\sin u\dd u
@@ -2782,7 +2784,7 @@ $a<b$ 时无需增加条件就能取 $\xi\in(a,b)$。仍设 $g\ge0$，若 $\int_
 
 \subsection{平面区域的面积与曲线的弧长}
 
-如果一辆车沿同一条道路开过去又折回，里程表会把两段路程都计入。要知道这辆车走了多远，单看纸上画出的一条线还不够，还要说清它是怎样走过这条线的。
+要定义曲线的弧长，单看点集在平面上留下的轨迹还不够——例如沿同一条路往返一次，几何图形重合，走过的总路程却翻了一倍。因此必须先用参数刻画动点如何走过曲线。
 
 \noindent \textbf{1.\ 曲线长度}
 
@@ -2802,6 +2804,7 @@ $a<b$ 时无需增加条件就能取 $\xi\in(a,b)$。仍设 $g\ge0$，若 $\int_
 \end{courseconcept}
 
 \begin{example}
+  考虑参数曲线
   \[
     x(t)=t^3,\quad t\in[-1,1],
     \qquad
@@ -3102,13 +3105,9 @@ $a<b$ 时无需增加条件就能取 $\xi\in(a,b)$。仍设 $g\ge0$，若 $\int_
     &\approx\sqrt{x'(t_0)^2+y'(t_0)^2}\,\Delta t.
   \end{aligned}
 \]
-于是弧长微分形式为
+于是弧长微元可写为 $\dd l=\sqrt{x'(t)^2+y'(t)^2}\,\dd t$，将各段贡献积分起来，便猜出总弧长公式为
 \[
-  \dd l=\sqrt{x'(t)^2+y'(t)^2}\dd t,
-\]
-从而弧长
-\[
-  L=\int_\alpha^\beta\sqrt{x'(t)^2+y'(t)^2}\dd t.
+  L=\int_\alpha^\beta\sqrt{x'(t)^2+y'(t)^2}\,\dd t.
 \]
 
 \begin{proof}
@@ -3155,11 +3154,7 @@ $a<b$ 时无需增加条件就能取 $\xi\in(a,b)$。仍设 $g\ge0$，若 $\int_
 
 先看下边界为 $x$ 轴的情形。对每小段取截线长的上、下确界作矩形的高，所得上下估计的差就是截线长函数的振幅和。
 
-$y=f(x)\ge0$ 时，面积
-\[
-  \int_a^b f(x)\dd x\ge0
-\]
-这里通常面积与带符号面积恰好相同。
+当 $y=f(x)\ge0$ 时，曲边梯形的面积就是 $\displaystyle\int_a^b f(x)\,\dd x\ge0$，此时通常面积与带符号面积恰好一致。
 
 若 $f$ 可变号，则 $\int_a^b f(x)\dd x$ 给出带符号面积，而通常面积为
 \[
@@ -3288,11 +3283,11 @@ $x(t)$ 在 $[\alpha,t_1]$ 上严格增，在 $[t_1,t_2]$ 上严格减，在 $[t_
   \foreach \i/\u in {.6/a,2.6/x,4.6/b} \node[below] at (\i,0) {$\u$};
 \end{tikzpicture}
 \end{center}
-这里把两段边界画成直线，只用到横坐标的单调性。由于 $x(t)$ 在 $[\alpha,t_1]$ 上严格增，故存在反函数 $t=t(x)$（$x\in[a,b]$）。于是 $\gamma([\alpha,t_1])$ 为 $y=f_1(x)$ 的图像，其中
+这里把两段边界画成直线，只用到横坐标的单调性。由于 $x(t)$ 在 $[\alpha,t_1]$ 上严格增，存在反函数 $t=t(x)$（$x\in[a,b]$）。于是 $\gamma([\alpha,t_1])$ 为 $y=f_1(x)$ 的图像，其中
 \[
   f_1(x)=y\bigl(t(x)\bigr),\qquad x\in[a,b].
 \]
-由于 $x(t)$ 在 $[t_1,t_2]$ 上严格减，故存在反函数 $t=\tilde t(x)$（$x\in[a,b]$）。故上半边界为 $y=f_2(x)$ 的图像，其中
+由于 $x(t)$ 在 $[t_1,t_2]$ 上严格减，存在反函数 $t=\tilde t(x)$（$x\in[a,b]$）。故上半边界为 $y=f_2(x)$ 的图像，其中
 \[
   f_2(x):=y\bigl(\tilde t(x)\bigr).
 \]
@@ -3336,7 +3331,7 @@ $x(t)$ 在 $[\alpha,t_1]$ 上严格增，在 $[t_1,t_2]$ 上严格减，在 $[t_
 
 \noindent \textbf{旋转体的侧面积}\quad（$f\in C^1[a,b]$，$f\ge0$，绕 $x$ 轴）
 
-微元法。设 $x,x+\Delta x\in[a,b]$，$0<\Delta x\ll1$。考察对应于 $[x,x+\Delta x]$ 这部分侧面积。用圆台面近似
+先用微元法直观估算：设 $x,x+\Delta x\in[a,b]$ 且 $0<\Delta x\ll1$，将对应于 $[x,x+\Delta x]$ 的那一小段侧面积用圆台面近似
 \[
   \begin{aligned}
     \Delta S&\approx2\pi\cdot\frac12\bigl(f(x)+f(x+\Delta x)\bigr)
@@ -3448,7 +3443,7 @@ $x(t)$ 在 $[\alpha,t_1]$ 上严格增，在 $[t_1,t_2]$ 上严格减，在 $[t_
 \[
   C(x):=\sup_{\substack{y\in\mathcal C\\ y\le x}}C(y).
 \]
-换言之，在每次删去的中间区间上，$C$ 取常值，其值等于该区间左端点处的值。
+也就是说，在每次删去的中间区间上，$C$ 取常值，其值等于该区间左端点处的值。
 例如 $1/3$ 的三进制表示可取 $0.0222\cdots$，$2/3$ 则是 $0.2000\cdots$。把数字 $2$ 改成 $1$ 后，两端对应的二进制小数同为 $1/2$。其余被删区间的端点只多一个共同前缀，故连接两端不产生跳跃。
 
 \begin{courseboard}
@@ -3466,7 +3461,7 @@ $x(t)$ 在 $[\alpha,t_1]$ 上严格增，在 $[t_1,t_2]$ 上严格减，在 $[t_
   三进制数字只取 $0,2$ 时，两个不同点的次序由首个不同位决定，换成二进制后大小次序不会颠倒。故 $C$ 单调不减，且 $C(0)=0$，$C(1)=1$。在第 $n$ 步各剩余段上连接端点的函数值，在已删区间上取相应常值，得到连续折线 $C_n$。由上述估计 $|C_n(x)-C(x)|\le2^{-n}$ 对所有 $x$ 成立。给定 $\eps$，先固定 $n$ 使 $2^{-n}<\eps/3$，再由 $C_n$ 的连续性把中间的差控制到 $\eps/3$ 内，便得 $C$ 连续。在每一级删去的开区间上 $C$ 为常值，故在这些点处 $C'=0$。
 \end{proof}
 
-由于 $C$ 连续，故 $C$ 在 $[0,1]$ 上 Riemann 可积。又 $C$ 几乎处处可导，且 $C'=0$ 几乎处处成立。令 $g(x):=0$，则 $g$ 在 $[0,1]$ 上 Riemann 可积，且 $g=C'$ 几乎处处成立。但是
+由于 $C$ 连续，因此 $C$ 在 $[0,1]$ 上 Riemann 可积。又 $C$ 几乎处处可导，且 $C'=0$ 几乎处处成立。令 $g(x):=0$，则 $g$ 在 $[0,1]$ 上 Riemann 可积，且 $g=C'$ 几乎处处成立。但是
 \[
   \int_0^1 g(x)\,\dd x=0,
   \qquad
@@ -3521,7 +3516,7 @@ $x(t)$ 在 $[\alpha,t_1]$ 上严格增，在 $[t_1,t_2]$ 上严格减，在 $[t_
     &\le\frac{\eps}{2(V+1)}\sum_j|\Delta g_j|
     =\frac{\eps V}{2(V+1)}<\frac\eps2.
   \end{align*}
-  同理，$Q$ 上任意选点所得的和与 $S(T,\eta)$ 之差的绝对值也小于 $\eps/2$。故两个和之差的绝对值小于 $\eps$，故任选一列细度趋零的分割及标记点，相应的和构成 Cauchy 列，设其极限为 $I$。固定任一细度小于 $\delta$ 的带标记分割，与这列和逐项比较再取极限，它的和与 $I$ 相差至多 $\eps$。由 $\eps$ 的任意性，积分存在。
+  同理，$Q$ 上任意选点所得的和与 $S(T,\eta)$ 之差的绝对值也小于 $\eps/2$。故两个和之差的绝对值小于 $\eps$。因此，任选一列细度趋零的分割及标记点，相应的和构成 Cauchy 列，设其极限为 $I$。固定任一细度小于 $\delta$ 的带标记分割，与这列和逐项比较再取极限，它的和与 $I$ 相差至多 $\eps$。由 $\eps$ 的任意性，积分存在。
 \end{proof}
 
 以下仍设 $f$ 连续，$g$ 单调。Riemann--Stieltjes 积分有如下常用计算性质。
@@ -3622,7 +3617,7 @@ $x(t)$ 在 $[\alpha,t_1]$ 上严格增，在 $[t_1,t_2]$ 上严格减，在 $[t_
     B&:=\bigl\{I_i\mid\omega_i(h)\le\eps,\ \sup_{I_i}|h|>\eps\bigr\},\\
     C&:=\bigl\{I_i\mid\omega_i(h)\le\eps,\ \sup_{I_i}|h|\le\eps\bigr\}.
   \end{align*}
-  $A$ 中各段总长小于 $\eps$，故引理给出左边各段积分绝对值之和至多为 $M\eps$，右边亦然。对 $B$ 中每段，$|h|$ 在某点大于 $\eps$ 而振幅至多为 $\eps$，故整段上 $h$ 不取零，于是 $\varphi'$ 在段内不取零；由导数的 Darboux 介值定理（§7.2），$\varphi'$ 必在段内严格定号从而 $\varphi$ 单调，故由 §9.4 补充习题 1(b) 知两边积分相等。对 $C$ 中各段，引理中上界系数可用 $\eps$，两边积分绝对值之和各不超过 $(\beta-\alpha)\eps$。合并得
+  $A$ 中各段总长小于 $\eps$，引理给出左边各段积分绝对值之和至多为 $M\eps$，右边也是如此。对 $B$ 中每段，$|h|$ 在某点大于 $\eps$ 而振幅至多为 $\eps$，所以整段上 $h$ 不取零，于是 $\varphi'$ 在段内不取零；由导数的 Darboux 介值定理（§7.2），$\varphi'$ 必在段内严格定号从而 $\varphi$ 单调，故由 §9.4 补充习题 1(b) 知两边积分相等。对 $C$ 中各段，引理中上界系数可用 $\eps$，两边积分绝对值之和各不超过 $(\beta-\alpha)\eps$。合并得
   \begin{align*}
     \Bigl|\int_{\varphi(\alpha)}^{\varphi(\beta)}f(x)\,\dd x-\int_\alpha^\beta f(\varphi(t))\varphi'(t)\,\dd t\Bigr|
     &\le M\eps+M\eps+0+(\beta-\alpha)\eps+(\beta-\alpha)\eps\\
@@ -3689,7 +3684,7 @@ $x(t)$ 在 $[\alpha,t_1]$ 上严格增，在 $[t_1,t_2]$ 上严格减，在 $[t_
     &\le\sum_{i=1}^n\int_{x_{i-1}}^{x_i}\Bigl|F(x)-\frac{F(x_{i-1})+F(x_i)}{2}\Bigr|f(x)\,\dd x\\
     &\le\omega_F(\|P\|)\,F(b)\xrightarrow{\|P\|\to0}0,
   \end{align*}
-  于是 $\displaystyle\int_a^b F(x)f(x)\,\dd x=\frac12 F(b)^2$（此式亦可直接由 §9.5 推广的分部积分公式得出）。代入前式并约去 $F(b)>0$，即得
+  于是 $\displaystyle\int_a^b F(x)f(x)\,\dd x=\frac12 F(b)^2$（此式也可直接由 §9.5 推广的分部积分公式得出）。代入前式并约去 $F(b)>0$，即得
   \[
     F(\bar x)\le\frac12 F(b)
     \iff F(\bar x)\le F(b)-F(\bar x)
@@ -3813,7 +3808,7 @@ $x(t)$ 在 $[\alpha,t_1]$ 上严格增，在 $[t_1,t_2]$ 上严格减，在 $[t_
 \[
  \int_a^b fg=g(a)\int_a^\xi f+g(b)\int_\xi^b f .
 \]
-主证先以保留端点的单调折线逼近 $g$，用推广分部积分把折线斜率作为不变号权重施于 $F(x)=\int_a^x f$，再用第一中值定理并抽中值点收敛子列；选读亦给出不依赖逼近的 Abel 变换证法。
+主证先以保留端点的单调折线逼近 $g$，用推广分部积分把折线斜率作为不变号权重施于 $F(x)=\int_a^x f$，再用第一中值定理并抽中值点收敛子列；选读也给出不依赖逼近的 Abel 变换证法。
 
 \Needspace{19\baselineskip}
 \ReviewSection{求积误差和弧长}
@@ -3824,5 +3819,5 @@ $x(t)$ 在 $[\alpha,t_1]$ 上严格增，在 $[t_1,t_2]$ 上严格减，在 $[t_
 
 \Needspace{5\baselineskip}
 \begin{furtherreading}
-《中册》§9.1 第 9 页以单调函数为例。把每一段的振幅写成两个端点函数值的差，再将宽度统一换成最长段长。试对照习题 9.1 第 2 题，说明等分和在整个定义中只占哪一种情形。
+楼红卫、杨家忠、梅加强《数学分析》中册 §9.1 第 9 页以单调函数为例。把每一段的振幅写成两个端点函数值的差，再将宽度统一换成最长段长。试对照习题 9.1 第 2 题，说明等分和在整个定义中只占哪一种情形。
 \end{furtherreading}

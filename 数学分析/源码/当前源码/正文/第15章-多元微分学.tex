@@ -4,7 +4,9 @@
 \[
   (1+h)(1+k)^2-1=h+2k+2hk+k^2+hk^2.
 \]
-只沿坐标轴移动就能读出一次项 $h+2k$，但要把 $h+2k$ 当作任意小位移的一阶近似，还须要求余项在欧氏长度 $\sqrt{h^2+k^2}$ 下成为高阶无穷小——各偏导数存在本身甚至不能保证连续。本回围绕“局部线性近似”系统建立多元微分学：前半回（§15.1--§15.5）依次引入偏导数、方向导数、全微分与 Jacobi 矩阵 $D\vec f$，证明链式法则、多元中值定理与带 Hesse 矩阵的 Taylor 公式，并由此得到凸性判据与无约束极值的一、二阶判别法；后半回（§15.6--§15.9）通过逐次消元证明隐函数与隐映射定理并推出逆映射定理，借助局部参数化建立等式约束的 Lagrange 乘子法与不等式约束的 KKT 条件，再将微分工具用于曲线与曲面的切线、法平面与切平面；回末的选读节（§15.10）则将有限维极值推广到无穷维变分问题，介绍 Euler--Lagrange 方程、$H^1$ 弱导数与变分法直接法。
+只沿坐标轴移动就能读出一次项 $h+2k$，但要把 $h+2k$ 当作任意小位移的一阶近似，还须要求余项在欧氏长度 $\sqrt{h^2+k^2}$ 下成为高阶无穷小——各偏导数存在本身甚至不能保证连续。
+
+这一回围绕“用线性映射做局部近似”搭起整套多元微分学：前半先理清偏导、方向导数与全微分的关系，补齐链式法则、中值定理和二阶 Taylor 展开，用来判别无约束极值与凹凸性；后半则把这套近似拿去解方程组和带约束的优化问题——看看什么时候能从隐式方程里局部解出函数，以及等式、不等式约束下的极值该怎么找。最后的选读还会带你向外看一眼：如果自变量本身不再是一个数，而是一整条曲线，求极值又该怎么办？
 
 \BookSection{15.1}{偏导数、方向导数与微分}
 
@@ -105,7 +107,7 @@
 \end{example}
 
 \begin{example}
-  处处可求偏导，但在 $(0,0)$ 处不连续：
+  下面的函数处处存在偏导数，但在 $(0,0)$ 处不连续：
   \[
     f(x,y)=
     \begin{cases}
@@ -113,9 +115,10 @@
       0,&(x,y)=(0,0).
     \end{cases}
   \]
-  在射线 $x=r\cos\theta$，$y=r\sin\theta$ 上，$f(x,y)=2\cos\theta\sin\theta=\sin2\theta$。
-  因而沿 $x$ 轴极限为零，沿 $y=x$ 却为 $1$。既然只看坐标轴会漏掉斜线，就把坐标方向换成任意给定的方向来试。
+  在射线 $x=r\cos\theta$，$y=r\sin\theta$ 上，$f(x,y)=2\cos\theta\sin\theta=\sin2\theta$，因而沿 $x$ 轴极限为零，沿 $y=x$ 却为 $1$。
 \end{example}
+
+既然只看坐标轴方向会漏掉斜线上的行为，自然要把坐标方向换成任意给定的方向来考察。
 
 \begin{courseconcept}
 \begin{definition}
@@ -130,7 +133,7 @@
 \end{definition}
 \end{courseconcept}
 
-这里取 $t\to0^+$ 的单侧极限。单位向量使 $t$ 正好等于位移长度。沿相反方向是另一条射线，需要另算一次。若把 $t$ 换成 $-s$，$s>0$，就能看出两条射线怎样合成一条直线：
+这里取 $t\to0^+$ 的单侧极限，而要求 $\vec u$ 为单位向量，正好使参数 $t$ 等于沿射线移动的距离。由于相反方向 $-\vec u$ 对应另一条射线，其方向导数须另行计算；把 $t$ 换成 $-s$（$s>0$），就能看出两条相反射线如何拼接成一条直线：
 \[
   \frac{f(\vec{x_0}-s\vec u)-f(\vec{x_0})}{-s}
   =-\frac{f(\vec{x_0}+s(-\vec u))-f(\vec{x_0})}{s}.
@@ -181,6 +184,7 @@
 \end{example}
 
 \begin{example}
+  考虑二元函数
   \[
     f(x,y)=
     \begin{cases}
@@ -212,7 +216,8 @@
 
 \begin{courseconcept}
 \begin{definition}
-  设 $D\subseteq\R^n$ 为开集，$f:D\to\R$，$\vec{x_0}\in D$。如果存在 $\vec A=(A_1,\dots,A_n)\in\R^n$，使得   \[
+  设 $D\subseteq\R^n$ 为开集，$f:D\to\R$，$\vec{x_0}\in D$。如果存在 $\vec A=(A_1,\dots,A_n)\in\R^n$，使得
+  \[
     f(\vec{x_0}+\Delta\vec x)-f(\vec{x_0})
     =\langle\vec A,\Delta\vec x\rangle+o(|\Delta\vec x|)
     \qquad(\Delta\vec x\to0),
@@ -326,7 +331,7 @@
 
 \begin{courseconcept}
 \begin{definition}
-  设 $D\subseteq\R^n$ 为开集，$f:D\to\R$。若 $f$ 在 $D$ 中各点之各个偏导数均存在，且各个偏导数在 $D$ 上连续，则称 $f$ 在 $D$ 上为 $C^1$ 的，记为 $f\in C^1(D)$。
+  设 $D\subseteq\R^n$ 为开集，$f:D\to\R$。若 $f$ 在 $D$ 中各点的各个偏导数均存在，且各个偏导数在 $D$ 上连续，则称 $f$ 在 $D$ 上为 $C^1$ 的，记为 $f\in C^1(D)$。
 \end{definition}
 \end{courseconcept}
 
@@ -339,7 +344,8 @@
 \begin{proof}
   \textbf{思路：}\enspace 先沿坐标折线把总增量拆成一元增量，再用偏导数的连续性把各个中值点处的斜率换回出发点处的斜率。
 
-  以二元函数为例。设 $(x_0,y_0)\in D$。由 $D$ 为开集，$\exists r>0$，使得   \[
+  以二元函数为例。设 $(x_0,y_0)\in D$。由 $D$ 为开集，$\exists r>0$，使得
+  \[
     (x_0-r,x_0+r)\times(y_0-r,y_0+r)\subseteq D.
   \]
   又
@@ -347,10 +353,12 @@
     f(x,y)-f(x_0,y_0)
     =\bigl[f(x,y)-f(x,y_0)\bigr]+\bigl[f(x,y_0)-f(x_0,y_0)\bigr].
   \]
-  若某一坐标没有改变，对应增量为零，在下式中直接取该坐标本身作为中值点即可。坐标改变时用 Lagrange 微分中值定理。于是存在 $\eta$ 介于 $y$ 与 $y_0$ 之间，使得   \[
+  若某一坐标没有改变，对应增量为零，在下式中直接取该坐标本身作为中值点即可。坐标改变时用 Lagrange 微分中值定理。于是存在 $\eta$ 介于 $y$ 与 $y_0$ 之间，使得
+  \[
     f(x,y)-f(x,y_0)=\frac{\partial f}{\partial y}(x,\eta)(y-y_0);
   \]
-  还存在 $\xi$ 介于 $x$ 与 $x_0$ 之间，使得   \[
+  还存在 $\xi$ 介于 $x$ 与 $x_0$ 之间，使得
+  \[
     f(x,y_0)-f(x_0,y_0)=\frac{\partial f}{\partial x}(\xi,y_0)(x-x_0).
   \]
   于是
@@ -378,6 +386,7 @@
 \end{proof}
 
 \begin{example}
+  再次考察二元函数
   \[
     f(x,y)=
     \begin{cases}
@@ -395,7 +404,7 @@
 \end{example}
 
 \begin{example}
-  可微但不 $C^1$：
+  下面的函数处处可微，但不属于 $C^1$ 类：
   \[
     f(x,y)=
     \begin{cases}
@@ -439,6 +448,7 @@
 读 $f_{xy}$ 时按下标从左到右，先求 $f_x$ 再对 $y$ 求导。若用分式记号，则 $\partial^2 f/(\partial y\,\partial x)$ 从右向左读，表示同一运算。
 
 \begin{example}
+  考虑经典反例
   \[
     f(x,y)=
     \begin{cases}
@@ -778,6 +788,7 @@
 \end{proof}
 
 \begin{remark}[链式法则（chain rule）]
+  按矩阵乘法逐项展开，上述结论即多元链式法则：
   \[
     \frac{\partial h_i}{\partial x_j}(\vec{x_0})
     =\sum_{k=1}^m\frac{\partial g_i}{\partial y_k}(\vec y_0)\cdot
@@ -1047,7 +1058,7 @@ $k=0$ 时用复合映射的连续性。$k\ge1$ 时对一阶链式法则逐次求
   \[
     \sigma(t)=tx+(1-t)y,\qquad t\in[0,1].
   \]
-  由 $D$ 凸，故 $\sigma(t)\in D$，$\forall t\in[0,1]$，且 $\sigma(0)=y$，$\sigma(1)=x$，则
+  因 $D$ 凸，因此 $\sigma(t)\in D$，$\forall t\in[0,1]$，且 $\sigma(0)=y$，$\sigma(1)=x$，则
   \[
     \sigma'(t)=x-y.
   \]
@@ -1055,7 +1066,8 @@ $k=0$ 时用复合映射的连续性。$k\ge1$ 时对一阶链式法则逐次求
   \[
     f(x)-f(y)=f(\sigma(1))-f(\sigma(0))=f\circ\sigma(1)-f\circ\sigma(0),
   \]
-  其中 $t\mapsto f\circ\sigma(t)$ 在 $[0,1]$ 上可微。由 Lagrange 中值定理，$\exists\theta\in(0,1)$，使得   \begin{align*}
+  其中 $t\mapsto f\circ\sigma(t)$ 在 $[0,1]$ 上可微。由 Lagrange 中值定理，$\exists\theta\in(0,1)$，使得
+  \begin{align*}
     f\circ\sigma(1)-f\circ\sigma(0)
     &=(f\circ\sigma)'(\theta)\\
     &=\nabla f(\sigma(\theta))\cdot\sigma'(\theta)
@@ -1073,6 +1085,7 @@ $k=0$ 时用复合映射的连续性。$k\ge1$ 时对一阶链式法则逐次求
 \end{remark}
 
 \begin{example}
+  在挖去正半轴的圆环区域
   \[
     D=\{(r\cos\theta,r\sin\theta)\mid r\in(1,2),\ \theta\in(0,2\pi)\},
   \]
@@ -1558,6 +1571,7 @@ $k=0$ 时用复合映射的连续性。$k\ge1$ 时对一阶链式法则逐次求
 \end{example}
 
 \begin{solution}
+  先计算梯度：
   \[
     \nabla f(x,y)=\bigl(2x+3y^2(x+1)^2,\ 2y(x+1)^3\bigr)^{\mathsf{T}}.
   \]
@@ -1673,7 +1687,7 @@ $k=0$ 时用复合映射的连续性。$k\ge1$ 时对一阶链式法则逐次求
   函数的介值定理，存在唯一的 $y\in(y_0-\eta,y_0+\eta)$ 使 $F(x,y)=0$。
   记 $y=\varphi(x)$。
 
-  下证 $\varphi$ 在 $B_\delta(x_0)$ 上连续。任取 $x\in B_\delta(x_0)$，
+  欲证 $\varphi$ 在 $B_\delta(x_0)$ 上连续。任取 $x\in B_\delta(x_0)$，
   任给 $\eps>0$。取 $0<\eta'<\eps$，使 $[\varphi(x)-\eta',\varphi(x)+\eta']$ 留在原来的纵向区间内。对这两个端点重复上述异号论证，
   可知存在 $\delta'>0$，使 $|x'-x|<\delta'$ 时，$x'\in B_\delta(x_0)$ 且
   $|\varphi(x')-\varphi(x)|\le\eps$。故 $\varphi$ 连续。
@@ -1696,7 +1710,7 @@ $k=0$ 时用复合映射的连续性。$k\ge1$ 时对一阶链式法则逐次求
   \]
   这一步只用了 $F$ 的导数，还没有对 $\varphi$ 求导。
 
-  下证 $\varphi$ 在 $B_\delta(x_0)$ 上可微。任取 $x\in B_\delta(x_0)$，
+  欲证 $\varphi$ 在 $B_\delta(x_0)$ 上可微。任取 $x\in B_\delta(x_0)$，
   记 $\Delta y:=\varphi(x+\Delta x)-\varphi(x)$。由 $F$ 的中值定理，
   \begin{align*}
     0&=F(x+\Delta x,\varphi(x+\Delta x))-F(x,\varphi(x))\\
@@ -1801,7 +1815,7 @@ $k=0$ 时用复合映射的连续性。$k\ge1$ 时对一阶链式法则逐次求
   \[
     f(x,y)=ax+by+Ax^2+Bxy+Cy^2+o(x^2+y^2).
   \]
-  因为 $f(0,0)=0$ 且 $f$ 可微，有 $z=f(x,y)=O(\sqrt{x^2+y^2})$，故 $\sin z$ 的余项 $O(|z|^3)$ 代回后是 $O((x^2+y^2)^{3/2})=o(x^2+y^2)$。
+  因为 $f(0,0)=0$ 且 $f$ 可微，有 $z=f(x,y)=O(\sqrt{x^2+y^2})$，所以 $\sin z$ 的余项 $O(|z|^3)$ 代回后是 $O((x^2+y^2)^{3/2})=o(x^2+y^2)$。
   由 $\sin z=z+O(|z|^3)$，代入 $F(x,y,f(x,y))=0$，得
   \[
     0=-2x+y-x^2+y^2+2(ax+by+Ax^2+Bxy+Cy^2)+o(x^2+y^2).
@@ -2014,7 +2028,7 @@ $k=0$ 时用复合映射的连续性。$k\ge1$ 时对一阶链式法则逐次求
   \[
     0=\nabla_yF_i\bigl(x_k,y_k+\theta_{k,i}(\tilde y_k-y_k)\bigr)\cdot\eta_k.
   \]
-  由于 $\{\eta_k\}_{k=1}^\infty$ 在 $\R^m$ 中有界，故存在收敛子列
+  由于 $\{\eta_k\}_{k=1}^\infty$ 在 $\R^m$ 中有界，存在收敛子列
   $\{\eta_{k_j}\}_{j=1}^\infty$ 及 $\eta_*\in\R^m$，使得
   \[
     \lim_{j\to\infty}\eta_{k_j}=\eta_*,
@@ -2039,7 +2053,7 @@ $k=0$ 时用复合映射的连续性。$k\ge1$ 时对一阶链式法则逐次求
     \frac{\partial(F_1,\dots,F_m)}{\partial(y_1,\dots,y_m)}(x_0,y_0)\ne0,
   \]
   该方程组只有零解，故 $\eta_*=0$，与 $|\eta_*|=1$ 矛盾。这证明了 $f$ 与
-  $\tilde f$ 必须在 $x_0$ 的某个邻域上相等。还可把相等性推广到选定的连通邻域 $V$。由连续性，两支相等的点构成相对闭集。由于所构造的解支取值在 $W_0$ 内，在任一相等点附近另一支也取值在 $W_0$ 内，故由逐点唯一性两支仍相等。于是此集又相对开，且含 $x_0$，只能是 $V$。
+  $\tilde f$ 必须在 $x_0$ 的某个邻域上相等。还可把相等性推广到选定的连通邻域 $V$。由连续性，两支相等的点构成相对闭集。由于所构造的解支取值在 $W_0$ 内，在任一相等点附近另一支也取值在 $W_0$ 内，由逐点唯一性两支仍相等。于是此集又相对开，且含 $x_0$，只能是 $V$。
 \end{proof}
 
 \begin{remark}[微分不等式能用在哪里]
@@ -2141,7 +2155,7 @@ $k=0$ 时用复合映射的连续性。$k\ge1$ 时对一阶链式法则逐次求
   \]
   即 $\vec g=\vec f$ 在 $B_\delta(\vec x_0)$ 上成立。取
   $U=B_\delta(\vec x_0)$，$V=\vec f(B_\delta(\vec x_0))$，则 $\vec f$ 与
-  $\vec h$ 在 $U$ 与 $V$ 之间互逆。最后还需验证 $V$ 为开集：若 $\vec y\in V$，由互逆关系即得 $\vec h(\vec y)\in U$；反之，若 $\vec y\in V_0$ 且 $\vec h(\vec y)\in U$，则 $\vec y=\vec f(\vec h(\vec y))\in V$。由此可见
+  $\vec h$ 在 $U$ 与 $V$ 之间互逆。最后还需验证 $V$ 为开集：若 $\vec y\in V$，由互逆关系即得 $\vec h(\vec y)\in U$；反之，若 $\vec y\in V_0$ 且 $\vec h(\vec y)\in U$，则 $\vec y=\vec f(\vec h(\vec y))\in V$。因此
   \[
     V=\{\vec y\in V_0:\vec h(\vec y)\in U\}.
   \]
@@ -2182,7 +2196,7 @@ $k=0$ 时用复合映射的连续性。$k\ge1$ 时对一阶链式法则逐次求
   \[
     x^2+(x^2-1)^2=\Bigl(x^2-\frac12\Bigr)^2+\frac34.
   \]
-  由此可见，$(\pm1/\sqrt2,-1/2)$ 为最小值点，$(0,-1)$ 为严格局部极大值点。
+  因此，$(\pm1/\sqrt2,-1/2)$ 为最小值点，$(0,-1)$ 为严格局部极大值点。
 \end{solution}
 
 更一般地，设 $\vec\Phi=(\Phi_1,\dots,\Phi_m)^{\mathsf{T}}:U\to\R^m$，约束集合可由多个等式共同给出：
@@ -2199,11 +2213,7 @@ $k=0$ 时用复合映射的连续性。$k\ge1$ 时对一阶链式法则逐次求
 
 问题 (A) 已在 §15.5 讨论；本节先处理等式约束的问题 (B)，不等式约束的问题 (C) 将在下一节 §15.8 中借助 KKT 条件解决。当约束方程难以显式消元时，我们希望直接在原变量中写出筛选极值点的必要条件。
 
-启发性的推导：设 $f(x,y)\in C^1$，$\Phi(x,y)\in C^1$，
-\[
-  \{\Phi(x,y)=0\}=:\Sigma,
-  \qquad (x_0,y_0)\in\Sigma.
-\]
+下面先做一段启发性的推导。设 $f,\Phi\in C^1$，记约束曲线为 $\Sigma:=\{(x,y)\mid\Phi(x,y)=0\}$，并取 $(x_0,y_0)\in\Sigma$。
 假设 $\dfrac{\partial\Phi}{\partial y}(x_0,y_0)\ne0$。由隐函数定理，
 $\Phi(x,y)=0$ 在 $(x_0,y_0)$ 的一个邻域中唯一确定一个
 $\varphi=\varphi(x)$，使得
@@ -2221,7 +2231,7 @@ $\varphi=\varphi(x)$，使得
 \[
   x\mapsto H(x):=f(x,\varphi(x)).
 \]
-由 $(x_0,y_0)$ 为 $f$ 的条件极值点，故 $x_0$ 为 $H$ 的普通极值点，从而
+因 $(x_0,y_0)$ 为 $f$ 的条件极值点，因此 $x_0$ 为 $H$ 的普通极值点，从而
 \[
   \frac{\dd}{\dd x}H(x)\Big|_{x=x_0}=0.
 \]
@@ -2307,7 +2317,7 @@ $\lambda\in\R$，使得
   \[
     H(\vec z):=f(\vec\psi(\vec z),\vec z).
   \]
-  由于 $\vec x_0$ 为 $f$ 在 $\Sigma$ 上的条件极值点，故 $\vec z_0$ 为 $H$
+  由于 $\vec x_0$ 为 $f$ 在 $\Sigma$ 上的条件极值点，因此 $\vec z_0$ 为 $H$
   的无约束极值点，于是
   \[
     \nabla_{\vec z}H(\vec z_0)=\vec 0.
@@ -2418,7 +2428,7 @@ $\lambda\in\R$，使得
   \[
     f(x,y)=2x^2=\lambda^2=(1\pm\sqrt2)^2.
   \]
-  由于 $f$ 在圆周 $\Sigma$ 上必取最大值与最小值，故 $f$ 的最大、最小值分别
+  由于 $f$ 在圆周 $\Sigma$ 上必取最大值与最小值，因此 $f$ 的最大、最小值分别
   为 $(1+\sqrt2)^2$ 与 $(1-\sqrt2)^2$。从而最小距离为
   \[
     \sqrt2-1.
@@ -2442,13 +2452,9 @@ $\lambda\in\R$，使得
 \end{solution}
 
 \begin{classroomqa}[乘子等于零，能把这个约束去掉吗？]
-在斜坡上停一辆车，用挡块阻住它下滑。车轮压着挡块，表明沿坡向本来有运动的趋势。若把车停在坡顶，车轮对挡块可以没有压力。能由此断定撤掉挡块后，车仍能在附近稳定停住吗？
+这可以借斜坡上挡块阻车的直觉来理解：车轮压着挡块，说明沿坡向本来有下滑趋势；若车恰好停在坡顶，车轮对挡块并无压力，此时乘子为零。但仅凭“没有压力”，并不能断定撤掉挡块后车仍能在附近稳住——因为乘子只反映一阶平衡，看不出高阶曲率。
 
-要看清这个比喻的限度，仍取 $f(x,y,z)=x^2+y^2$。只加约束 $\Phi_1=z=0$ 时，在原点取最小值，$\nabla f=0$，故 $\lambda_1=0$。再加 $\Phi_2=y-x^2+1=0$，极小值点就是前面抛物线上离原点最近的两点
-\[
-  (\pm 1/\sqrt 2,-1/2,0).
-\]
-在这两点有
+要看清这一点，不妨回到 $f(x,y,z)=x^2+y^2$。只加约束 $\Phi_1=z=0$ 时，原点取最小值且 $\nabla f=0$，故 $\lambda_1=0$；再添上 $\Phi_2=y-x^2+1=0$，极小值点便是前面抛物线上离原点最近的两点 $(\pm 1/\sqrt 2,-1/2,0)$，在这两点有
 \[
   (2x,-1,0)=\lambda_1(0,0,1)+\lambda_2(-2x,1,0),
   \qquad \lambda_1=0,\quad\lambda_2=-1 .
@@ -2460,21 +2466,11 @@ $\lambda\in\R$，使得
 
 \BookSection{15.8}{不等式约束与 KKT 条件}
 
-一顿饭既有费用预算，又有时间限制。若吃饱时还剩一半预算，略增开销仍然可行。若刚好花完，想多点一道菜就要先取消别的菜。这两种情形的差别在于，可行的微小变动有哪些？
+与等式约束把点固定在曲面上不同，不等式约束只划出一条边界：当极值点落在区域内部时，约束并未真正“顶住”自变量，各方向的微小扰动仍都可行；只有当极值点贴在边界上时，扰动才受到单侧限制。一维情形立刻暴露出这种差异：在 $x\ge0$ 上求 $f(x)=x$ 的最小值，解在边界 $x=0$ 处取到，但此时 $f'(0)=1\ne0$，原因正是只有向右的扰动可行，向左越界则被禁止。对等式约束，沿切向的双向运动给出梯度间的线性关系；换成不等式约束，还须借助朝可行域内部指去的单侧扰动，才能定出乘子的符号。
 
-在 $x\ge0$ 上使 $f(x)=x$ 最小，解为 $0$，但 $f'(0)=1$。原因在于只有向右的扰动可行。对等式约束，切向运动给出梯度之间的线性关系。换成不等式约束，还要用朝内的扰动来判断系数的符号。
-
-按惯例，先把可行侧写成非正的形式。设
-\[
-  f:\R^n\to\R,\qquad \varphi:\R^n\to\R
-\]
-均为 $C^1$ 函数，考虑
+按惯例把可行侧写成非正的形式。设 $f,\varphi:\R^n\to\R$ 均为 $C^1$ 函数，记可行域为 $K:=\{x\in\R^n\mid \varphi(x)\le0\}$，我们考虑不等式约束极小化问题
 \[
   \min f(x)\qquad\text{满足}\quad \varphi(x)\le0.
-\]
-记可行域
-\[
-  K:=\{x\in\R^n\mid \varphi(x)\le0\}.
 \]
 
 \begin{courseconcept}
@@ -2575,7 +2571,7 @@ $\lambda\in\R$，使得
 \end{courseboard}
 
 \begin{proof}
-  \textbf{思路：}\enspace 借助逆映射定理把所有等式约束与取等号的不等式约束拉直成新坐标的一部分。新坐标下可行域变成标准半空间之交，沿自由坐标和单侧坐标的偏导数符号直接给出乘子及其符号。
+  \textbf{思路：}\enspace 借助逆映射定理把所有等式约束与取等号的不等式约束拉直成新坐标的一部分。新坐标下可行域变成标准半空间的交，沿自由坐标和单侧坐标的偏导数符号直接给出乘子及其符号。
 
   重排不等式约束的编号，不妨设 $I=\{1,\dots,r\}$（$0\le r\le l$）。对所有 $j>r$，有 $\psi_j(x_*)<0$，由连续性存在开邻域 $U_0\subseteq U$ 使 $\psi_j(x)<0$ 在 $U_0$ 上恒成立，故这些非积极约束在 $x_*$ 附近不起限制作用，令 $\mu_j:=0$（$j=r+1,\dots,l$）。
 
@@ -2614,7 +2610,7 @@ $\lambda\in\R$，使得
     F(x,y,\lambda,\mu)
     :=xy+\lambda(x^2+y^2-1)+\mu\Bigl(\frac12-x\Bigr).
   \]
-  圆周上等式约束的梯度 $(2x,2y)$ 非零。当 $x=1/2$ 时 $y\ne0$，故它与 $(-1,0)$ 线性无关。因求极大值，故 $\mu\le0$。此时 KKT 条件为
+  圆周上等式约束的梯度 $(2x,2y)$ 处处非零，且当 $x=1/2$ 时 $y\ne0$，所以它与 $(-1,0)$ 线性无关。由于这里求的是极大值，乘子满足 $\mu\le0$，此时的 KKT 条件为
   \[
     y+2\lambda x-\mu=0,\qquad
     x+2\lambda y=0,\qquad
@@ -2959,7 +2955,7 @@ $\lambda\in\R$，使得
   \[
     \frac{u'(1)}{\sqrt{1+u'(1)^2}}\eta(1)=0.
   \]
-  因 $\eta(1)$ 任意，故 $u'(1)=0$。由前一式，$u'/\sqrt{1+u'^2}$ 为常数，故 $u'$ 为常数；再由 $u'(1)=0$ 得 $u'\equiv0$，因此 $u(x)\equiv c$。这里 $u'(1)=0$ 不是预先给定的，而是由极小性自动推出的，称为\emph{自然边界条件}。
+  因 $\eta(1)$ 任意，因此 $u'(1)=0$。由前一式，$u'/\sqrt{1+u'^2}$ 为常数，故 $u'$ 为常数；再由 $u'(1)=0$ 得 $u'\equiv0$，因此 $u(x)\equiv c$。这里 $u'(1)=0$ 不是预先给定的，而是由极小性自动推出的，称为\emph{自然边界条件}。
 \end{solution}
 
 \begin{example}[悬链线问题]
@@ -3015,7 +3011,7 @@ $\lambda\in\R$，使得
     =\int_{-1}^1\cosh(Cx)\dd x
     =\frac{2\sinh C}{C}
   \]
-  确定 $C>0$。函数 $2\sinh C/C$ 的导数与 $C\cosh C-\sinh C$ 同号，后者从零起严格增加（因其导数为 $C\sinh C>0$）；又 $2\sinh C/C$ 在 $0$ 处的右极限为 $2$，在 $+\infty$ 处趋于 $+\infty$，故对 $l>2$ 存在唯一正解 $C$。
+  确定 $C>0$。函数 $2\sinh C/C$ 的导数与 $C\cosh C-\sinh C$ 同号，后者从零起严格增加（因其导数为 $C\sinh C>0$）；又 $2\sinh C/C$ 在 $0$ 处的右极限为 $2$，在 $+\infty$ 处趋于 $+\infty$，对 $l>2$ 存在唯一正解 $C$。
 
   驻点未必是最小值点，还需进一步验证。为比较所有可行曲线的势能，从左端量弧长 $s$，把曲线参数化为 $(x(s),y(s))$，记对 $s$ 的导数为 $\dot x,\dot y$。由两端高度为零、水平距离为 $2$ 以及 $\dot x^2+\dot y^2=1$，先对 $\int_0^l y\,\dd s$ 分部积分再用 Cauchy--Schwarz 不等式，得
   \[
@@ -3403,7 +3399,9 @@ $H^1(a,b)$ 与 $H_0^1(a,b)$ 都是 Banach 空间，且 $C^1[a,b]$、$C_c^\infty(
 \begin{proof}[Hilbert 空间情形的直接证明]
   \textbf{思路：}\enspace 把序列张成的闭子空间用可数标准正交系描述，用对角线法使所有坐标同时收敛；对空间中任意测试向量 $y$，先将其正交分解为子空间内分量与正交补分量，后者与序列及极限都正交，前者则受 Bessel 不等式控制尾项。
 
-  设 $H$ 为实 Hilbert 空间，$\{x_n\}\subseteq B_1$。对序列 $\{x_n\}$ 逐个作 Gram--Schmidt 正交化（略去线性相关的项），得到有限或可数的标准正交系 $\{e_j\}$，记其张成的闭子空间为 $M:=\overline{\operatorname{span}\{x_n\}}=\overline{\operatorname{span}\{e_j\}}$。每个 $x_n$ 都是 $\{e_j\}$ 的有限线性组合。对每个指标 $j$，数列 $\{\langle x_n,e_j\rangle\}$ 落在 $[-1,1]$ 内；逐坐标抽子列（坐标无穷多时取对角子列），得子列 $\{x_{n_k}\}$ 使每个 $\langle x_{n_k},e_j\rangle\to a_j$。因对任意有限个指标 $j\le m$ 都有 $\sum_{j\le m}|\langle x_{n_k},e_j\rangle|^2\le\|x_{n_k}\|^2\le1$，令 $k\to\infty$ 再令 $m\to\infty$ 得 $\sum_j|a_j|^2\le1$，故 $x_*:=\sum_j a_je_j$ 在 $M$ 中收敛且 $\|x_*\|\le1$。
+  设 $H$ 为实 Hilbert 空间，$\{x_n\}\subseteq B_1$。对序列 $\{x_n\}$ 逐个作 Gram--Schmidt 正交化（略去线性相关的项），得到有限或可数的标准正交系 $\{e_j\}$，记其张成的闭子空间为 $M:=\overline{\operatorname{span}\{x_n\}}=\overline{\operatorname{span}\{e_j\}}$。每个 $x_n$ 都是 $\{e_j\}$ 的有限线性组合。
+
+  对每个指标 $j$，数列 $\{\langle x_n,e_j\rangle\}$ 落在 $[-1,1]$ 内；逐坐标抽子列（坐标无穷多时取对角子列），得子列 $\{x_{n_k}\}$ 使每个 $\langle x_{n_k},e_j\rangle\to a_j$。因对任意有限个指标 $j\le m$ 都有 $\sum_{j\le m}|\langle x_{n_k},e_j\rangle|^2\le\|x_{n_k}\|^2\le1$，令 $k\to\infty$ 再令 $m\to\infty$ 得 $\sum_j|a_j|^2\le1$，因此 $x_*:=\sum_j a_je_j$ 在 $M$ 中收敛且 $\|x_*\|\le1$。
 
   任取 $y\in H$。对任意 $m$，由勾股定理得 $\|y\|^2-\sum_{j\le m}|\langle y,e_j\rangle|^2=\|y-\sum_{j\le m}\langle y,e_j\rangle e_j\|^2\ge0$，故 $\sum_j|\langle y,e_j\rangle|^2\le\|y\|^2<\infty$，从而级数 $y_\parallel:=\sum_j\langle y,e_j\rangle e_j$ 在 $M$ 中收敛。令 $y_\perp:=y-y_\parallel$，则对每个 $j$ 均有 $\langle y_\perp,e_j\rangle=0$，因此 $y_\perp\perp M$。由于 $x_{n_k}-x_*\in M$，有 $\langle x_{n_k}-x_*,y_\perp\rangle=0$，于是
   \[
@@ -3472,7 +3470,7 @@ $H^1(a,b)$ 与 $H_0^1(a,b)$ 都是 Banach 空间，且 $C^1[a,b]$、$C_c^\infty(
 \begin{proof}
   \textbf{思路：}\enspace 二次项只含导数，需要先用零边值条件控制函数本身（Poincaré 不等式）以验证强制性；然后将能量拆成弱下半连续的导数平方范数与弱连续的线性项。
 
-  前面取的范数是 $\|v\|_{L^2}+\|v'\|_{L^2}$，它与 $\bigl(\|v\|_{L^2}^2+\|v'\|_{L^2}^2\bigr)^{1/2}$ 等价，两者相差至多 $\sqrt2$ 倍。后者来自内积 $\int_0^1(vw+v'w')\dd x$。因等价范数给出同样的有界线性泛函和弱收敛，可用这一 Hilbert 空间结构，故 $H_0^1(0,1)$ 自反。
+  前面取的范数是 $\|v\|_{L^2}+\|v'\|_{L^2}$，它与 $\bigl(\|v\|_{L^2}^2+\|v'\|_{L^2}^2\bigr)^{1/2}$ 等价，两者相差至多 $\sqrt2$ 倍。后者来自内积 $\int_0^1(vw+v'w')\dd x$。因等价范数给出同样的有界线性泛函和弱收敛，可用这一 Hilbert 空间结构，因此 $H_0^1(0,1)$ 自反。
 
   先证明 Poincaré 不等式。对 $v\in C_c^1(0,1)$，由微积分基本定理，
   \[
@@ -3489,7 +3487,7 @@ $H^1(a,b)$ 与 $H_0^1(a,b)$ 都是 Banach 空间，且 $C^1[a,b]$、$C_c^\infty(
     &\ge\frac12\|v'\|_{L^2}^2-\|f\|_{L^2}\|v'\|_{L^2}\\
     &\ge\frac14\|v'\|_{L^2}^2-\|f\|_{L^2}^2.
   \end{align*}
-  又因 $\|v\|_{H^1}=\|v\|_{L^2}+\|v'\|_{L^2}\le2\|v'\|_{L^2}$，当 $\|v\|_{H^1}\to+\infty$ 时必有 $\|v'\|_{L^2}\to+\infty$，从而 $\mathcal F(v)\to+\infty$，故 $\mathcal F$ 强制。
+  又因 $\|v\|_{H^1}=\|v\|_{L^2}+\|v'\|_{L^2}\le2\|v'\|_{L^2}$，当 $\|v\|_{H^1}\to+\infty$ 时必有 $\|v'\|_{L^2}\to+\infty$，从而 $\mathcal F(v)\to+\infty$，因此 $\mathcal F$ 强制。
 
   若 $v_n\rightharpoonup v$ 于 $H_0^1$，对每个 $g\in L^2$，映射 $w\mapsto\int_0^1gw\dd x$ 和 $w\mapsto\int_0^1gw'\dd x$ 都是 $H_0^1$ 上的有界线性泛函，因此 $v_n\rightharpoonup v$ 且 $v_n'\rightharpoonup v'$ 于 $L^2$。由 $L^2$ 范数的弱下半连续性，
   \[
@@ -3518,7 +3516,7 @@ $H^1(a,b)$ 与 $H_0^1(a,b)$ 都是 Banach 空间，且 $C^1[a,b]$、$C_c^\infty(
 各方向分别可导仍不足以保证可微。把 $x^3/(x^2+y^2)$ 在原点补为零，沿直线 $t\mapsto(tu,tv)$ 在 $t=0$ 的导数（$(u,v)\ne0$）是 $u^3/(u^2+v^2)$，它不可能由一个线性映射给出。实用的充分条件是偏导在邻域存在且在该点连续。逐个改变坐标，每一步用一元中值定理，把偏导的取值点移回 $a$ 时，总误差由 $o(1)\sum_j|h_j|=o(|h|)$ 控制。
 
 \ReviewSection{沿一条线使用一元定理}
- 把 $F$ 的增量代入 $G$ 的线性近似，由于 $F(a+h)-F(a)=O(|h|)$，两层余项都为 $o(|h|)$，故 $D(G\circ F)(a)=DG(F(a))DF(a)$，矩阵顺序由作用次序确定。在包含线段的开集上，取 $g(t)=f(a+th)$，有 $g'(t)=Df(a+th)h$。标量函数可直接应用中值定理。向量值时各分量的中间点可能不同，总增量非零时可投影到它的单位方向再估计其长度。
+ 把 $F$ 的增量代入 $G$ 的线性近似，由于 $F(a+h)-F(a)=O(|h|)$，两层余项都为 $o(|h|)$，因此 $D(G\circ F)(a)=DG(F(a))DF(a)$，矩阵顺序由作用次序确定。在包含线段的开集上，取 $g(t)=f(a+th)$，有 $g'(t)=Df(a+th)h$。标量函数可直接应用中值定理。向量值时各分量的中间点可能不同，总增量非零时可投影到它的单位方向再估计其长度。
 
 若 $f$ 为 $C^2$ 函数，混合偏导相等，沿线段的二阶导数为 $h^{\mathsf{T}}H_f(a+th)h$，其中 $H_f$ 是二阶偏导矩阵。在凸开集上，这个量对所有线段非负恰好说明 $f$ 凸。在内点极小处梯度为零，二阶型半正定。反过来，若驻点处正定，则单位球面上的二阶型有正下界，故 Taylor 展开中二次项压过 $o(|h|^2)$，得到严格极小。若只有半正定，$x^2+y^4$ 与 $x^2-y^4$ 在原点的二阶型相同，后者沿两坐标轴却异号。
 
@@ -3544,5 +3542,5 @@ $H^1(a,b)$ 与 $H_0^1(a,b)$ 都是 Banach 空间，且 $C^1[a,b]$、$C_c^\infty(
 
 \Needspace{5\baselineskip}
 \begin{furtherreading}
-本班《隐映射唯一性的说明》（6 月 8 日）与《带有不等式约束的多元函数极值问题简介》（6 月 10 日）分别对应 §15.6 和 §15.8。《中册》§15.6 第 291--293 页，定理 15.6.2。对照 §15.6 的两支解，逐一标出导数的取值点，再用线段上的平均矩阵核对唯一性。第 294--295 页定理 15.6.3 另从恒等映射的小扰动出发，用压缩映射原理直接构造逆。§15.10 中一般自反 Banach 空间闭单位球的弱列紧性证明，可参看 L.~C.~Evans 的 \emph{Partial Differential Equations}（第 2 版）附录 D.4 第 678 页定理 3。
+课程补充材料《隐映射唯一性的说明》（6 月 8 日）与《带有不等式约束的多元函数极值问题简介》（6 月 10 日）分别对应 §15.6 和 §15.8。楼红卫、杨家忠、梅加强《数学分析》中册 §15.6 第 291--293 页，定理 15.6.2。对照 §15.6 的两支解，逐一标出导数的取值点，再用线段上的平均矩阵核对唯一性。第 294--295 页定理 15.6.3 另从恒等映射的小扰动出发，用压缩映射原理直接构造逆。§15.10 中一般自反 Banach 空间闭单位球的弱列紧性证明，可参看 L.~C.~Evans 的 \emph{Partial Differential Equations}（第 2 版）附录 D.4 第 678 页定理 3。
 \end{furtherreading}

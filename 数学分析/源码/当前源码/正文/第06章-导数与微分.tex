@@ -1,8 +1,12 @@
 \chapter{缩短时差求瞬时速度\quad 分清主次得线性近似}
 
-汽车在时刻 $t$ 的位置若为 $s(t)=t^2$，从 $t$ 到 $t+h$ 的平均速度为 $\frac{s(t+h)-s(t)}{h}=2t+h$。求瞬时速度不能直接取 $h=0$，但令 $h\to0$ 便得瞬时速度 $2t$，同时位置改变量自然拆成线性主部 $2th$ 与高阶误差 $h^2=o(h)$。本回将这一思想严格化为{\bfseries 导数}与{\bfseries 微分}：§6.1–6.2 建立导数、单侧导数、Dini 导数与对称导数，证明可导必连续，并借助 $|x|^\alpha\sin(1/x)$ 厘清可导、导函数连续与局部 Lipschitz 的精确界限；§6.3–6.4 证明四则运算、链式法则（重点处理内层增量反复为零的陷阱）与反函数求导法则，进而处理隐函数与参数方程的一阶求导；§6.5 证明一元情形下可微等价于可导，导出线性近似与一阶微分的形式不变性；§6.6–6.7 建立高阶导数、光滑函数类 $C^k/C^\infty$ 与 Leibniz 公式，补齐反函数与参数方程的二阶求导，并阐明高阶微分在变量代换下为何失去形式不变性。
+汽车在时刻 $t$ 的位置若为 $s(t)=t^2$，从 $t$ 到 $t+h$ 的平均速度为 $\frac{s(t+h)-s(t)}{h}=2t+h$。求瞬时速度不能直接取 $h=0$，但令 $h\to0$ 便得瞬时速度 $2t$，同时位置改变量自然拆成线性主部 $2th$ 与高阶误差 $h^2=o(h)$。
+
+本回就把这个想法严格写成\textbf{导数}与\textbf{微分}：先看懂局部的变化率什么时候存在、它和连续性之间隔着多远（遇到折角或剧烈振荡又该怎么办）；再把求导规则配齐，好让我们能处理复合、反函数、隐函数和参数方程；最后把视线再往前推一步，看看“用一次线性近似”和“反复求高阶导数”各自能抓住函数多少局部信息，以及高阶微分为什么不再像一阶那样随便换变量都保持原样。
 
 \BookSection{6.1}{导数、差商与连续性}
+
+把刚才平均速度取极限的想法搬到任意函数上，看差商 $\frac{f(x+h)-f(x)}{h}$ 在 $h\to0$ 时会不会停在一个确定的数上，就得到了导数。我们先把它定义清楚，再马上追问一个自然的问题：在某一点能算出变化率，是不是一定意味着函数在那一点连着不断？
 
 \begin{courseconcept}
 \begin{definition}[导数]
@@ -160,7 +164,7 @@
 \end{proof}
 
 \begin{example}
-  计算 $f(x)=x^2\sin\dfrac1x$（$x\ne0$）的导函数，并补充定义 $f(0)=0$。
+  设 $f(x)=x^2\sin\dfrac1x$（$x\ne0$），并补充定义 $f(0)=0$，求 $f'(x)$。
 \end{example}
 
 \begin{solution}
@@ -193,7 +197,7 @@
 这些导数随 $n$ 增大趋于负无穷。倘若 $g$ 在零点的某个邻域内满足 Lipschitz 条件，所有差商的绝对值就有同一个上界，取极限后导数也不能超过这个界，矛盾。以原点为一端的差商很小，并不能控制附近任意两点之间的斜率。
 
 \begin{example}
-  $f(x)=|x|$。对 $x=0$，
+  考察 $f(x)=|x|$。在 $x=0$ 处，
   \[
     \frac{f(\Delta x)-f(0)}{\Delta x}
     =\frac{|\Delta x|}{\Delta x}
@@ -207,7 +211,7 @@
 
 \BookSection{6.2}{单侧导数、Dini 导数与对称导数}
 
-在区间端点或折角处，双侧差商的极限未必存在；把增量 $\Delta x$ 限制在 $0$ 的一侧，从左、右分别逼近仍能读出有用的局部变化信息。
+在区间端点，我们本来就只能从一侧靠近；在折角或尖点处，从左边和从右边逼近的斜率也往往各说各话。与其直接宣布“不可导”了事，不如把增量 $\Delta x$ 限制在 $0$ 的一侧，分别看看左右两边各自能读出多少局部变化信息。
 
 \begin{courseconcept}
 \begin{definition}[单侧导数]
@@ -308,7 +312,7 @@
 
 \BookSection{6.3}{四则运算、链式法则与反函数}
 
-基本初等函数的导数已由定义算出；把简单函数组合成更一般的函数，还须建立四则运算、复合与反函数的求导法则。
+基本初等函数的导数可以直接用定义算出来，但真要算 $\sin(x^2)$ 或 $\arcsin x$ 时，难道每次都要重算一遍差商极限吗？显然不必。只要弄清导数怎样穿过加减乘除、复合与反函数，就能把简单函数的导数像积木一样拼出千变万化的结果。
 
 \begin{courseboard}
 \begin{theorem}[函数的四则运算]
@@ -362,6 +366,7 @@
 \end{proof}
 
 \begin{remark}
+  反复使用线性性与乘积求导法则，可得多项求和与乘积的求导公式：
   \[
     \left(\sum_{k=1}^n\alpha_kf_k\right)'=\sum_{k=1}^n\alpha_kf_k',
     \qquad
@@ -403,7 +408,7 @@
     ={}&\frac{f\circ\varphi(t_0+\Delta t)-f\circ\varphi(t_0)}{\varphi(t_0+\Delta t)-\varphi(t_0)}\\
     &\cdot\frac{\varphi(t_0+\Delta t)-\varphi(t_0)}{\Delta t}.
   \end{align*}
-  由 $\varphi$ 在 $t_0$ 处可导，故 $\varphi$ 在 $t_0$ 处连续，即
+  因 $\varphi$ 在 $t_0$ 处可导，因此 $\varphi$ 在 $t_0$ 处连续，即
   \[
     \lim_{\Delta t\to0}\bigl(\varphi(t_0+\Delta t)-\varphi(t_0)\bigr)=0.
   \]
@@ -520,7 +525,7 @@
 \begin{remark}
   (1) 几何直观：$y=f(x)$ 与 $y=f^{-1}(x)$ 的图像关于直线 $y=x$ 对称，两条切线的倾角 $\alpha,\beta$ 满足 $\alpha+\beta\equiv\dfrac\pi2\pmod\pi$。
 
-  (2) 假设已知 $f^{-1}$ 在 $y_0=f(x_0)$ 处可导。由于在 $I$ 上 $f^{-1}\bigl(f(x)\bigr)=x$，故
+  (2) 假设已知 $f^{-1}$ 在 $y_0=f(x_0)$ 处可导。由于在 $I$ 上 $f^{-1}\bigl(f(x)\bigr)=x$，
   \[
     1=\frac{\dd}{\dd x}\Big|_{x=x_0}\bigl(f^{-1}\circ f(x)\bigr)
     =\frac{\dd(f^{-1})}{\dd y}\bigl(f(x_0)\bigr)f'(x_0),
@@ -568,7 +573,7 @@
         =\frac{1}{\dfrac{\dd(\sin x)}{\dd x}\Big|_{x=\arcsin y}}
         =\frac{1}{\cos x\big|_{x=\arcsin y}}.
       \]
-      由于 $\arcsin y\in\left(-\dfrac\pi2,\dfrac\pi2\right)$，在此区间内 $\cos x>0$，故 $\cos x=\sqrt{1-\sin^2x}$，从而
+      由于 $\arcsin y\in\left(-\dfrac\pi2,\dfrac\pi2\right)$，在此区间内 $\cos x>0$，因此 $\cos x=\sqrt{1-\sin^2x}$，从而
       \[
         \cos x\big|_{x=\arcsin y}
         =\sqrt{1-\sin^2(\arcsin y)}=\sqrt{1-y^2},
@@ -597,7 +602,7 @@
 \end{courseconcept}
 
 \begin{example}
-  $x^2+y^2=1$，$F(x,y)=x^2+y^2-1$。则 $f_\pm(x)=\pm\sqrt{1-x^2}$ 为 $[-1,1]$ 上由 $F(x,y)=0$ 确定的两个隐函数。
+  对圆方程 $x^2+y^2=1$，取 $F(x,y)=x^2+y^2-1$，则 $f_\pm(x)=\pm\sqrt{1-x^2}$ 为 $[-1,1]$ 上由 $F(x,y)=0$ 确定的两个隐函数。
 \end{example}
 
 若已知方程在一个开区间上给出可导的分支 $y=f(x)$，怎样求出 $f'$？在圆的例子里，可以把两支分别写出来检查。遇到难以解出 $y$ 的方程，仍可直接对等式求导。至于何种条件保证这样的分支局部存在而且可导，留到 §15.6 的隐函数定理再回答。
@@ -737,6 +742,7 @@
 \end{example}
 
 \begin{solution}
+  先对横坐标求导，得
   \[
     x'(\theta)=r'(\theta)\cos\theta-r(\theta)\sin\theta.
   \]
@@ -750,7 +756,7 @@
 \end{solution}
 
 \begin{example}
-  $r(\theta)=\dfrac{\theta}{2\pi}$（Archimedes 螺线），则
+  对 Archimedes 螺线 $r(\theta)=\dfrac{\theta}{2\pi}$，有
   \[
     x(\theta)=r(\theta)\cos\theta,\quad y(\theta)=r(\theta)\sin\theta,
     \qquad
@@ -761,7 +767,7 @@
     \frac{\dd y}{\dd x}(x)=\frac{y'(\theta)}{x'(\theta)}
     =\frac{\sin\theta+\theta\cos\theta}{\cos\theta-\theta\sin\theta}.
   \]
-  类似地，对数螺线 $r(\theta)=\ee^{k\theta}$ 亦可按上述方法求导。
+  类似地，对数螺线 $r(\theta)=\ee^{k\theta}$ 也可按上述方法求导。
 \end{example}
 
 \begin{center}
@@ -780,7 +786,7 @@
 \[
   \vec\gamma'(\theta)=r'(\theta)\vec e_r(\theta)+r(\theta)\vec e_\theta(\theta).
 \]
-由此可见，速度沿 $\vec e_r$ 与 $\vec e_\theta$ 方向的分量依次为 $r'(\theta)$ 和 $r(\theta)$，故当 $r(\theta)>0$ 时，从向径逆时针转到切向的角 $\beta$ 满足
+这说明速度沿 $\vec e_r$ 与 $\vec e_\theta$ 方向的分量依次为 $r'(\theta)$ 和 $r(\theta)$，因此当 $r(\theta)>0$ 时，从向径逆时针转到切向的角 $\beta$ 满足
 \[
   \cot\beta=\frac{r'(\theta)}{r(\theta)}
   \qquad (r(\theta)>0).
@@ -805,7 +811,8 @@
 
 \begin{courseconcept}
 \begin{definition}[可微与微分]
-  设 $f$ 在 $x_0$ 的一个邻域内有定义。若 $\exists A\in\R$，使得   \[
+  设 $f$ 在 $x_0$ 的一个邻域内有定义。若 $\exists A\in\R$，使得
+  \[
     f(x_0+\Delta x)-f(x_0)=A\cdot\Delta x+o(\Delta x)\qquad(\Delta x\to0),
   \]
   则称 $f$ 在 $x_0$ 处{\bfseries 可微}，称 $A\Delta x$ 为 $\Delta f$ 的（线性）主部，并称之为 $f$ 在 $x_0$ 处的{\bfseries 微分}（differential），记为
@@ -814,6 +821,8 @@
   \]
 \end{definition}
 \end{courseconcept}
+
+若这一局部线性逼近在区间内每一点都成立，便得到区间上可微函数的概念。
 
 \begin{courseconcept}
 \begin{definition}[可微函数]
@@ -825,6 +834,8 @@
 \end{definition}
 \end{courseconcept}
 
+在讨论可微与可导的等价性之前，先记下微分的几何意义与经典记号。
+
 \begin{remark}
   一个函数在 $x_0$ 处可微，则它可在 $x_0$ 附近被线性逼近：
   \[
@@ -834,11 +845,13 @@
 \end{remark}
 
 \begin{remark}
-  对 $f(x)=x$，$f(x_0+\Delta x)-f(x_0)=\Delta x$，其微分为 $\dd f(x_0)=\Delta x$，亦可写成 $\dd x(x_0)=\Delta x$。从此，可将微分记号写成
+  对 $f(x)=x$，$f(x_0+\Delta x)-f(x_0)=\Delta x$，其微分为 $\dd f(x_0)=\Delta x$，也可写成 $\dd x(x_0)=\Delta x$。从此，可将微分记号写成
   \[
     \dd f(x_0)=A\,\dd x.
   \]
 \end{remark}
+
+一元函数的情形下，上述线性主部的系数 $A$ 实际上就是导数，可微与可导完全等价。
 
 \begin{courseboard}
 \begin{theorem}
@@ -920,7 +933,7 @@
 \end{courseboard}
 
 \begin{proof}
-  一方面，把 $y=(f\circ g)(x)$ 视为 $x$ 的函数，由链式法则得 $\dd y=(f\circ g)'(x_0)\,\dd x=f'(u_0)g'(x_0)\,\dd x$。另一方面，因 $u=g(x)$ 的微分为 $\dd u=g'(x_0)\,\dd x$，故将 $\dd u$ 代入 $f'(u_0)\,\dd u$ 得到完全相同的结果 $f'(u_0)g'(x_0)\,\dd x$。
+  一方面，把 $y=(f\circ g)(x)$ 视为 $x$ 的函数，由链式法则得 $\dd y=(f\circ g)'(x_0)\,\dd x=f'(u_0)g'(x_0)\,\dd x$。另一方面，因 $u=g(x)$ 的微分为 $\dd u=g'(x_0)\,\dd x$，将 $\dd u$ 代入 $f'(u_0)\,\dd u$ 得到完全相同的结果 $f'(u_0)g'(x_0)\,\dd x$。
 \end{proof}
 
 例如 $y=u^2$，无论 $u$ 是自变量还是另一变量的函数，$\dd y=2u\,\dd u$ 都成立，变化的只是 $\dd u$ 如何用独立变量的增量表示。
@@ -966,7 +979,7 @@
 \end{remark}
 
 \begin{example}[乘积近似中舍掉的那一项]
-一块矩形板长 $a$、宽 $b$。长、宽的改变量分别是 $u,v$，则
+一块长 $a$、宽 $b$ 的矩形板，当长、宽分别改变 $u,v$ 时，
 \[
  (a+u)(b+v)-ab=bu+av+uv .
 \]
@@ -1000,7 +1013,7 @@ $f=f(t)$ 表示位置，$f'=f'(t)$ 表示速度。若要由速度的变化计算
 \end{definition}
 \end{courseconcept}
 
-若 $f$ 在开区间 $I$ 上每点均二阶可导，则得到二阶导函数 $f''(x)$，亦记作 $f^{(2)}(x)$ 或 $\dfrac{\dd^2 f}{\dd x^2}(x)$。
+若 $f$ 在开区间 $I$ 上每点均二阶可导，则得到二阶导函数 $f''(x)$，也记作 $f^{(2)}(x)$ 或 $\dfrac{\dd^2 f}{\dd x^2}(x)$。
 
 \begin{courseconcept}
 \begin{definition}[高阶导数]
@@ -1214,11 +1227,12 @@ $f=f(t)$ 表示位置，$f'=f'(t)$ 表示速度。若要由速度的变化计算
     \end{cases}
   \]
 
-  下面证明：$\forall k\in\Z_+$，存在$2k$ 阶多项式
+  欲证：对任意 $k\in\Z_+$，存在 $2k$ 阶多项式
   \[
     P_k(z)=a_{2k}z^{2k}+a_{2k-1}z^{2k-1}+\cdots+a_0\qquad(a_{2k}\ne0),
   \]
-使得   \[
+使得
+  \[
     f^{(k)}(x)=
     \begin{cases}
       P_k(1/x)\ee^{-1/x},&x>0,\\
@@ -1227,7 +1241,8 @@ $f=f(t)$ 表示位置，$f'=f'(t)$ 表示速度。若要由速度的变化计算
     \tag{$*$}
   \]
 
-  用归纳法。$k=1$ 时已证。假设 $(*)$ 对 $k$ 成立，往证 $(k+1)$ 的情形。由归纳假设，$\exists$ $2k$ 阶多项式 $P_k(z)$，使得   \[
+  下面用归纳法证明。$k=1$ 的情形已经证得；假设 $(*)$ 对 $k$ 成立，我们来证 $k+1$ 的情形。由归纳假设，存在 $2k$ 阶多项式 $P_k(z)$，使得
+  \[
     f^{(k)}(x)=
     \begin{cases}
       P_k\left(\dfrac1x\right)\ee^{-\frac1x},&x>0,\\
@@ -1367,7 +1382,7 @@ $f=f(t)$ 表示位置，$f'=f'(t)$ 表示速度。若要由速度的变化计算
          =\bigl(f'(g(x))g'(x)\bigr)'\\
         &=f''(g(x))[g'(x)]^2+f'(g(x))g''(x).
       \end{align*}
-    \item 反函数 $f^{-1}$：设 $f$ 在 $x_0$ 处二阶可导且 $f'(x_0)\ne0$。因为 $f$ 二阶可导蕴含 $f'$ 在 $x_0$ 处可导从而连续，故在 $x_0$ 的某个开邻域内 $f'(x)$ 恒不为零，从而 $\bigl[f^{-1}(y)\bigr]'=\dfrac{1}{f'(x)}$（$x=f^{-1}(y)$）在 $y_0=f(x_0)$ 的邻域内成立。于是再对 $y$ 求导得
+    \item 反函数 $f^{-1}$：设 $f$ 在 $x_0$ 处二阶可导且 $f'(x_0)\ne0$。由于 $f$ 二阶可导蕴含 $f'$ 在 $x_0$ 处可导并连续，所以在 $x_0$ 的某个开邻域内 $f'(x)$ 恒不为零，从而 $\bigl[f^{-1}(y)\bigr]'=\dfrac{1}{f'(x)}$（$x=f^{-1}(y)$）在 $y_0=f(x_0)$ 的邻域内成立。于是再对 $y$ 求导得
       \begin{align*}
         \bigl(f^{-1}(y_0)\bigr)''
         &=\frac{\dd}{\dd y}\Big|_{y=y_0}\left(\frac{1}{f'(x)}\right)

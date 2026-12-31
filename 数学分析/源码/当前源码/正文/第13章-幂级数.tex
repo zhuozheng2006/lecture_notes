@@ -2,7 +2,7 @@
 
 把 $\dfrac{1}{1+x}$ 写成 $1-x+x^2-\cdots$，在 $|x|<1$ 内逐项积分可得 $\ln(1+x)=\sum_{n=0}^{\infty}\frac{(-1)^n}{n+1}x^{n+1}$；若把上限推到 $x=1$，便会得到 $\ln2=1-\frac12+\frac13-\cdots$，然而在右端点处原来的几何级数连通项都不趋于零。为什么积分后的等式仍能走到端点？答案在于把收敛区间内部与端点分开处理：先让积分上限留在内部，再借端点处的单侧连续性把恒等式延拓过去。
 
-本回系统研究幂级数及其逼近与求和理论：首先说明收敛域的内部关于展开中心对称，给出 Cauchy--Hadamard 收敛半径公式，并在半径有限且为正时分别检验两个端点；继而证明幂级数在内部内闭绝对一致收敛，可任意次逐项微积分，并在收敛端点处满足 Abel 第二定理；随后讨论函数的 Taylor 展开与实解析性，借换心公式、零点刚性及 Bernstein 定理刻画解析函数与一般 $C^\infty$ 函数的分野，导出初等函数展开并建立幂级数的代数运算与复合定理；最后证明闭区间连续函数的 Weierstrass 多项式一致逼近定理，并用 Cesàro、Abel 广义求和及 Tauber 定理回答发散端点处的求和问题。
+幂级数是函数项级数里最规整、也最像多项式的一类。本回先找出它的收敛区间与半径，再看为什么在区间内部可以放心地逐项求导、逐项积分，甚至在收敛端点处也能把恒等式延拓过去。有了这些性质，我们就可以反过来问：一个光滑函数什么时候能写成 Taylor 幂级数，什么时候不能？回末还会把视线稍稍放宽，看看连普通幂级数都未必能展开的连续函数，怎样用有限多项式一致逼近，以及发散端点处还能不能谈“广义求和”。
 
 \BookSection{13.1}{收敛域与收敛半径}
 
@@ -18,17 +18,17 @@
 
 \begin{example}
   \begin{enumerate}[label=(\arabic*)]
-    \item $\displaystyle\sum_{n=0}^{\infty}\frac{x^n}{n!}$。$x=0$ 时直接收敛。当 $x\ne0$ 时令 $u_n:=\frac{x^n}{n!}$，
+    \item 考察 $\displaystyle\sum_{n=0}^{\infty}\frac{x^n}{n!}$：在 $x=0$ 处显然收敛；当 $x\ne0$ 时令 $u_n:=\frac{x^n}{n!}$，
       \[
         \lim_{n\to\infty}\Bigl|\frac{u_{n+1}}{u_n}\Bigr|=\lim_{n\to\infty}\frac{|x|}{n+1}=0<1,
       \]
       由比值判别法知级数对任意 $x\in\R$ 绝对收敛，故收敛域为 $\R$。
-    \item $\displaystyle\sum_{n=0}^{\infty}n!\,x^n$。$x=0$ 时直接收敛。当 $x\ne0$ 时令 $u_n:=n!\,x^n$，
+    \item 考察 $\displaystyle\sum_{n=0}^{\infty}n!\,x^n$：在 $x=0$ 处显然收敛；当 $x\ne0$ 时令 $u_n:=n!\,x^n$，
       \[
         \Bigl|\frac{u_{n+1}}{u_n}\Bigr|=(n+1)|x|\to+\infty\qquad(n\to\infty),
       \]
       通项不趋于零，级数发散，故收敛域为 $\{0\}$。
-    \item $\displaystyle\sum_{n=1}^{\infty}\frac{x^n}{n}$。$x=0$ 时直接收敛。当 $x\ne0$ 时令 $u_n:=\frac{x^n}{n}$，
+    \item 考察 $\displaystyle\sum_{n=1}^{\infty}\frac{x^n}{n}$：在 $x=0$ 处显然收敛；当 $x\ne0$ 时令 $u_n:=\frac{x^n}{n}$，
       \[
         \Bigl|\frac{u_{n+1}}{u_n}\Bigr|=\frac{n}{n+1}|x|\to|x|\qquad(n\to\infty).
       \]
@@ -51,7 +51,7 @@
 
   先证 (1)。任取 $\delta\in(0,1)$，证明级数在 $[-\delta|x_0|,\delta|x_0|]$ 上绝对一致收敛。
 
-  由于 $\sum\limits_{n=0}^{\infty}a_nx_0^n$ 收敛，其通项趋于零，故 $\{|a_n||x_0|^n\}_{n=0}^{\infty}$ 有界，从而存在 $M>0$，使得
+  由于 $\sum\limits_{n=0}^{\infty}a_nx_0^n$ 收敛，其通项趋于零，因此 $\{|a_n||x_0|^n\}_{n=0}^{\infty}$ 有界，从而存在 $M>0$，使得
   \[
     |a_n||x_0|^n\le M,\qquad\forall n\in\N .
   \]
@@ -131,7 +131,7 @@
 
 \begin{example}
   \begin{enumerate}[label=(\arabic*)]
-    \item $\displaystyle\sum_{n=1}^{\infty}\frac{x^n}{n^2}$，$a_n=\frac{1}{n^2}$，
+    \item 对级数 $\displaystyle\sum_{n=1}^{\infty}\frac{x^n}{n^2}$，系数 $a_n=\frac{1}{n^2}$，故
       \[
         \rho=\limsup_{n\to\infty}\Bigl(\frac{1}{n^2}\Bigr)^{1/n}=1.
       \]
@@ -157,7 +157,7 @@
       \[
         \rho=\limsup_{n\to\infty}\Bigl|\Bigl(\frac{n+1}{n}\Bigr)^n\Bigr|^{1/n}=1.
       \]
-      而当 $x=3+1=4$ 时，级数为 $\sum\limits_{n=1}^{\infty}\Bigl(\dfrac{n+1}{n}\Bigr)^n$，通项趋于 $\ee\ne0$，故发散；当 $x=3-1=2$ 时，级数为 $\sum\limits_{n=1}^{\infty}(-1)^n\Bigl(\dfrac{n+1}{n}\Bigr)^n$，通项亦不趋于 $0$，故发散。综上，收敛域为 $(2,4)$。
+      而当 $x=3+1=4$ 时，级数为 $\sum\limits_{n=1}^{\infty}\Bigl(\dfrac{n+1}{n}\Bigr)^n$，通项趋于 $\ee\ne0$，因此发散；当 $x=3-1=2$ 时，级数为 $\sum\limits_{n=1}^{\infty}(-1)^n\Bigl(\dfrac{n+1}{n}\Bigr)^n$，通项也不趋于 $0$，同样发散。综上，收敛域为 $(2,4)$。
   \end{enumerate}
 \end{example}
 
@@ -194,7 +194,7 @@
 
 \BookSection{13.2}{幂级数的连续性、微分与积分}
 
-再看 §12.3 的“三观”。幂级数的部分和都是多项式。要把连续性传给和函数，或把积分移进求和号，在所考察的闭区间上有一致收敛就够了。若要逐项求导，还得另查导级数。好在收敛区间内部可以用几何级数控制。靠近有限端点时，公比却会趋于 $1$，这时就要看端点级数本身了。
+回到 §12.3 建立的一致收敛三大分析性质：由于幂级数的部分和都是多项式，只要在所考察的闭区间上一致收敛，就能直接把连续性传给和函数并允许逐项积分；若要逐项求导，则还须检验导级数的一致收敛性。好在收敛区间内部都可以用几何级数统一控制，只有靠近有限端点时公比趋于 $1$，才必须考察端点处的数项级数本身。
 
 \begin{courseboard}
 \begin{theorem}
@@ -305,7 +305,7 @@
   \[
     \ln(1+x)=\sum_{n=0}^{\infty}\frac{(-1)^n}{n+1}x^{n+1},\qquad \forall x\in(-1,1).
   \]
-  右边收敛域为 $(-1,1]$。又因为 $\lim\limits_{x\to1^-}\ln(1+x)=\ln2$，且 $\sum\limits_{n=0}^{\infty}\frac{(-1)^n}{n+1}1^{n+1}$ 收敛，故
+  右边收敛域为 $(-1,1]$。又因为 $\lim\limits_{x\to1^-}\ln(1+x)=\ln2$，且 $\sum\limits_{n=0}^{\infty}\frac{(-1)^n}{n+1}1^{n+1}$ 收敛，所以
   \[
     \ln2=\sum_{n=0}^{\infty}\frac{(-1)^n}{n+1}.
   \]
@@ -346,13 +346,13 @@
   \[
     \sum_{n=0}^{\infty}(a_nx^n)'=\sum_{n=1}^{\infty}na_nx^{n-1}.
   \]
-  由
+  因为
   \[
     \limsup_{n\to\infty}|na_n|^{1/n}
     =\limsup_{n\to\infty}n^{1/n}|a_n|^{1/n}
     =\limsup_{n\to\infty}|a_n|^{1/n},
   \]
-  故 $\sum_{n\ge1}na_nx^n$ 半径仍为 $R$。对 $x\ne0$，除以 $x$ 不改变收敛性，$x=0$ 时导级数只余 $a_1$。
+  级数 $\sum_{n\ge1}na_nx^n$ 的收敛半径仍为 $R$。对 $x\ne0$，除以 $x$ 不改变收敛性，$x=0$ 时导级数只余 $a_1$。
   因此 $\sum_{n\ge1}na_nx^{n-1}$ 也有半径 $R$，在任一有限的 $[-r,r]$（$0<r<R$）上一致收敛。
   原级数在 $0$ 处收敛，由逐项求导定理得
   \[
@@ -460,6 +460,8 @@
   \]
 \end{remark}
 
+反过来，对任意无穷次可导函数，也可以直接按上述系数公式形式地写出对应的幂级数。
+
 \begin{courseconcept}
 \begin{definition}[Taylor 级数]
   设 $f$ 在 $x_0$ 处任意次可导，称幂级数 $\sum\limits_{n=0}^{\infty}\frac{f^{(n)}(x_0)}{n!}(x-x_0)^n$ 为 $f$ 在 $x_0$ 处诱导的 {\bfseries Taylor 级数}，记为
@@ -537,16 +539,15 @@
       0,&x\le0.
     \end{cases}
   \]
-  可证明 $f\in C^\infty(\R)$，且对任意 $k\in\N$ 有
+  可证明 $f\in C^\infty(\R)$，且对任意 $k\in\N$，存在多项式 $P_k$ 使
   \[
     f^{(k)}(x)=
     \begin{cases}
       P_k\bigl(\tfrac1x\bigr)\ee^{-\frac1x},&x>0,\\
-      0,&x\le0,
+      0,&x\le0.
     \end{cases}
   \]
-  令 $u=1/x$，则 $P_0=1$，求导一次得到 $P_{k+1}(u)=u^2(P_k(u)-P'_k(u))$。在零点取右差商时还须多乘一个 $u$，但任意多项式乘 $\ee^{-u}$ 都在 $u\to+\infty$ 时趋于零。左差商恒为零，这就完成了逐阶归纳。
-  此时 $P_k$ 为一个多项式，从而可写下 $f$ 的 Maclaurin 级数。由 $f^{(k)}(0)=0$（$\forall k\in\N$），其 Maclaurin 级数 $f\sim0$，在 $0$ 的任意开邻域上都不等于 $f$。类似地，考虑双侧非零的偶函数
+  事实上，令 $u=1/x$，则 $P_0=1$，逐次求导给出递推多项式 $P_{k+1}(u)=u^2(P_k(u)-P'_k(u))$；在零点取右差商虽多乘一个 $u$，但任意多项式乘 $\ee^{-u}$ 在 $u\to+\infty$ 时均趋于零，而左差商恒为零，这就完成了逐阶归纳。由 $f^{(k)}(0)=0$（$\forall k\in\N$），其 Maclaurin 级数 $f\sim0$，在 $0$ 的任意开邻域上都不等于 $f$。类似地，考虑双侧非零的偶函数
   \[
     g(x):=
     \begin{cases}
@@ -630,12 +631,11 @@
       &=\sum_{m=0}^{\infty}a_m(x-x_0)^m=f(x).
     \end{aligned}
   \]
-  另一方面，上式
+  另一方面，由绝对收敛性交换求和次序，上式又等于
   \[
-    =\sum_{n=0}^{\infty}\Bigl(\sum_{m=n}^{\infty}\binom{m}{n}a_m(\tilde x-x_0)^{m-n}\Bigr)(x-\tilde x)^n
+    \sum_{n=0}^{\infty}\Bigl(\sum_{m=n}^{\infty}\binom{m}{n}a_m(\tilde x-x_0)^{m-n}\Bigr)(x-\tilde x)^n
     =\sum_{n=0}^{\infty}b_n(x-\tilde x)^n .
   \]
-  绝对收敛性保证可合法交换求和次序。
 \end{proof}
 
 与一般 $C^\infty$ 函数不同，实解析函数在每一点都由局部幂级数唯一决定，由此产生极强的全局刚性：只要在开区间内某一点的各阶导数（含零阶）全为零，函数就在整个区间上恒为零。
@@ -683,7 +683,7 @@
 \end{solution}
 
 \begin{remark}
-  由此可见，即使 $f\in C^\omega(a,b)$，在中点 $x_0=(a+b)/2$ 处的 Taylor 级数收敛半径也未必不小于 $(b-a)/2$：例如 $\ee^x$ 的收敛半径为 $+\infty$，而 $1/(1+x^2)$ 在 $(-2,2)$ 上实解析，在原点处的收敛半径却只有 $1$。
+  可见，即使 $f\in C^\omega(a,b)$，在中点 $x_0=(a+b)/2$ 处的 Taylor 级数收敛半径也未必不小于 $(b-a)/2$：例如 $\ee^x$ 的收敛半径为 $+\infty$，而 $1/(1+x^2)$ 在 $(-2,2)$ 上实解析，在原点处的收敛半径却只有 $1$。
 \end{remark}
 
 设 $f:I\to\R$ 在 $x_0\in I$ 处任意阶可导，要判断 $f$ 能否在 $x_0$ 附近 Taylor 展开，须检验余项
@@ -796,7 +796,7 @@
   \[
     g(x):=\lim_{n\to\infty}P_n(x)=\sum_{n=0}^{\infty}\frac{f^{(n)}(0)}{n!}x^n.
   \]
-  由于系数非负，$x=b$ 处的收敛级数逐项控制 $[0,b]$ 上的各项，故上述收敛在 $[0,b]$ 上为一致收敛，即
+  由于系数非负，$x=b$ 处的收敛级数逐项控制 $[0,b]$ 上的各项，上述收敛在 $[0,b]$ 上为一致收敛，即
   \[
     P_n(x)\rightrightarrows g(x),\qquad x\in[0,b].
   \]
@@ -807,7 +807,7 @@
     =\sum_{k=0}^{n-m}\frac{f^{(k+m)}(0)}{k!}x^k
     \le\sum_{k=0}^{\infty}\frac{f^{(k+m)}(0)}{k!}x^k .
   \]
-  上式右端收敛，是因为对 $f^{(m)}$ 在 $0$ 处作 Taylor 展开时余项仍非负，故 $P_n^{(m)}(x)\le f^{(m)}(x)$，且 $\{P_n^{(m)}\}$ 关于 $n$ 单调不减。于是对每个 $x\in[0,b]$ 极限 $g_m(x):=\lim_{n\to\infty}P_n^{(m)}(x)$ 存在，且
+  上式右端收敛，是因为对 $f^{(m)}$ 在 $0$ 处作 Taylor 展开时余项仍非负，所以 $P_n^{(m)}(x)\le f^{(m)}(x)$，且 $\{P_n^{(m)}\}$ 关于 $n$ 单调不减。于是对每个 $x\in[0,b]$ 极限 $g_m(x):=\lim_{n\to\infty}P_n^{(m)}(x)$ 存在，且
   \[
     P_n^{(m)}(x)\rightrightarrows g_m(x)\quad(x\in[0,b]),\qquad n\to\infty.
   \]
@@ -823,7 +823,7 @@
   \]
   由上述刚性引理，$h\equiv0$，故 $f=g$。
 
-  \textbf{(2)} 下证
+  \textbf{(2)} 欲证
   \[
     f(x)=\sum_{n=0}^{\infty}\frac{f^{(n)}(0)}{n!}x^n\quad \text{对 }x\in[-c,0]\text{ 成立},
   \]
@@ -834,7 +834,7 @@
     \tilde f(x):=f(-x),\qquad x\in[0,c],
     \qquad \tilde f^{(n)}(x)=f^{(n)}(-x)(-1)^n .
   \]
-  奇阶导数会变号。好在 $f^{(n)}$ 单调不减，$f^{(n)}(x)\ge f^{(n)}(-x)$。把正向的导数也加进来，便能同时控制两种符号。定义
+  奇阶导数会变号，不过由于 $f^{(n)}$ 单调不减，仍有 $f^{(n)}(x)\ge f^{(n)}(-x)$；只要把正向的导数也加进来，便能同时控制两种符号。为此定义
   \[
     f_e(x)=f(x)+f(-x),\qquad f_o(x)=f(x)-f(-x),\qquad x\in[0,c].
   \]
@@ -927,6 +927,7 @@
     \]
     在端点，记各项绝对值为 $u_n$。由 $u_n/u_{n+1}=(2n+2)(2n+3)/(2n+1)^2$ 得 $n(u_n/u_{n+1}-1)\to3/2$。Raabe 判别法给出绝对收敛，再由端点连续性补入 $x=\pm1$。
 
+    同理，对反正切函数有
     \[
       (\arctan x)'=\frac{1}{1+x^2}=\sum_{n=0}^{\infty}(-1)^nx^{2n},
       \qquad \forall x\in(-1,1).
@@ -1075,7 +1076,7 @@
     b_n:=-\frac{1}{a_0}(a_1b_{n-1}+a_2b_{n-2}+\cdots+a_nb_0)
     =-a_1b_{n-1}-a_2b_{n-2}-\cdots-a_nb_0 .
   \]
-  下证 $\sum b_nx^n$ 的收敛半径为正。由于 $\sum a_nx^n$ 在 $(-R,R)$ 中收敛，对任意 $\tilde r\in(0,R)$ 有 $a_n\tilde r^n\to0$（$n\to\infty$），因而数列 $\{a_n\tilde r^n\}$ 有界：存在 $M>0$，使得对任意 $n\in\N$ 均有 $|a_n\tilde r^n|\le M$。于是
+  欲证 $\sum b_nx^n$ 的收敛半径为正。由于 $\sum a_nx^n$ 在 $(-R,R)$ 中收敛，对任意 $\tilde r\in(0,R)$ 有 $a_n\tilde r^n\to0$（$n\to\infty$），因而数列 $\{a_n\tilde r^n\}$ 有界：存在 $M>0$，使得对任意 $n\in\N$ 均有 $|a_n\tilde r^n|\le M$。于是
   \[
     |b_n\tilde r^n|
     =\Bigl|\sum_{k=1}^{n}a_kb_{n-k}\tilde r^n\Bigr|
@@ -1115,7 +1116,7 @@
     \sum_{n=0}^{\infty}\sum_{k=0}^{\infty}|a_n d_{n,k}|\,r^k
     \le\sum_{n=0}^{\infty}|a_n|B^n<\infty.
   \]
-  由此对每个固定的 $k\in\N$，级数 $c_k:=\sum_{n=0}^{\infty}a_n d_{n,k}$ 均绝对收敛（即使 $b_0\ne0$ 亦如此），且 $\sum_{k=0}^{\infty}|c_k|\,r^k\le\sum_{n=0}^{\infty}|a_n|B^n<\infty$，故 $\sum_{k=0}^{\infty}c_k(x-x_0)^k$ 在 $|x-x_0|\le r$ 上绝对收敛。
+  由此对每个固定的 $k\in\N$，级数 $c_k:=\sum_{n=0}^{\infty}a_n d_{n,k}$ 均绝对收敛（即使 $b_0\ne0$ 也如此），且 $\sum_{k=0}^{\infty}|c_k|\,r^k\le\sum_{n=0}^{\infty}|a_n|B^n<\infty$，故 $\sum_{k=0}^{\infty}c_k(x-x_0)^k$ 在 $|x-x_0|\le r$ 上绝对收敛。
 
   固定 $|x-x_0|\le r$，记 $u_{n,k}:=a_n d_{n,k}(x-x_0)^k$，则 $|u_{n,k}|\le|a_n d_{n,k}|\,r^k$。对任意 $M\in\N$，在有限正方形 $0\le n,k\le M$ 内求和次序可自由交换，故
   \begin{align*}
@@ -1128,7 +1129,7 @@
     \sum_{n=0}^{M}\sum_{k>M}|u_{n,k}|
     \le\sum_{n=0}^{N_0}\sum_{k>M}|a_n d_{n,k}|\,r^k+\sum_{n>N_0}|a_n|B^n,
   \]
-  右端第一项是有限个收敛级数的尾部之和，当 $M$ 充分大时亦小于 $\eps/2$。令 $M\to\infty$ 即得
+  右端第一项是有限个收敛级数的尾部之和，当 $M$ 充分大时也小于 $\eps/2$。令 $M\to\infty$ 即得
   \[
     f(g(x))=\sum_{n=0}^{\infty}a_n g(x)^n=\sum_{k=0}^{\infty}c_k(x-x_0)^k,
     \qquad |x-x_0|\le r.
@@ -1140,7 +1141,7 @@
 \end{example}
 
 \begin{solution}
-  分母是有限等比和，乘上 $1-x$ 后只余两项，便可直接展开倒数。
+  分母是有限等比和，分子分母同乘 $1-x$ 后分母只余两项，于是可直接展开：
   \begin{align*}
     \frac{1}{1+x+\cdots+x^m}
     &=\frac{1-x}{1-x^{m+1}}
@@ -1175,16 +1176,12 @@
 \end{example}
 
 \begin{solution}
-  把 $\cos nx$ 看成 $\ee^{\ii nx}$ 的实部，每项就来自公比为 $r\ee^{\ii x}$ 的等比级数。由于 $|r|<1$，可在求和后取实部。
-  上式
+  把 $\cos nx$ 看作 $\ee^{\ii nx}$ 的实部，级数各项便对应公比为 $r\ee^{\ii x}$ 的等比级数。由于 $|r|<1$，该复等比级数绝对收敛，可将取实部提到求和号之外，从而
   \[
+    \sum_{n=0}^{\infty}r^n\cos nx
+    =\operatorname{Re}\Bigl(\sum_{n=0}^{\infty}(r\ee^{\ii x})^n\Bigr)
     =\operatorname{Re}\frac{1}{1-r\ee^{\ii x}}
-    =\frac{1-r\cos x}{1-2r\cos x+r^2},
-  \]
-  其中
-  \[
-    \sum_{n=0}^{\infty}\operatorname{Re}\bigl((r\ee^{\ii x})^n\bigr)
-    =\operatorname{Re}\Bigl(\sum_{n=0}^{\infty}(r\ee^{\ii x})^n\Bigr).
+    =\frac{1-r\cos x}{1-2r\cos x+r^2}.
   \]
 \end{solution}
 
@@ -1207,11 +1204,13 @@
   \[
     \int_0^{2\pi}\ln(1-2r\cos x+r^2)\dd x=0,\qquad |r|<1.
   \]
-  此外
+  此外，类似地可算得
   \[
     \int_0^{2\pi}\frac{1-r\cos x}{1+r^2-2r\cos x}\dd x=2\pi,\qquad |r|<1.
   \]
-  若改为 $r>1$，令 $s=1/r\in(0,1)$ 并从分母提出 $r^2$，则第一个积分增加 $4\pi\ln r$；第二个被积函数等于 $1$ 减去参数为 $s$ 的对应函数，故积分为零。回到 $0\le r<1$，
+  若改为 $r>1$，令 $s=1/r\in(0,1)$ 并从分母提出 $r^2$，则第一个积分增加 $4\pi\ln r$，而第二个被积函数等于 $1$ 减去参数为 $s$ 的对应函数，故积分为零。
+
+  回到 $0\le r<1$，
   \[
     P_r(\theta)=\frac{1}{2\pi}\frac{1-r^2}{1+r^2-2r\cos\theta}
   \]
@@ -1284,16 +1283,17 @@
   \]
   即零阶第一类 Bessel 函数。对固定的 $x\ne0$，相邻非零项绝对值之比为 $x^2/\bigl(4(n+1)^2\bigr)\to0$，故收敛半径为 $+\infty$，逐项求导和代回方程均合法。
 
-  还需说明没有其他二阶可导解。若两个解之差为 $w$，则 $(xw')'=-xw$，且 $w(0)=w'(0)=0$。取包含在两个解公共定义区间中的 $[-r,r]$，设 $M=\max|w|$。从 $0$ 积到 $x$，得 $|xw'(x)|\le Mx^2/2$，再积一次得 $|w(x)|\le Mx^2/4$。取最大值得 $M\le Mr^2/4$，故 $0<r<2$ 时 $M=0$。在远离原点的区间上，令 $E=w^2+(w')^2$，则 $E'=-2(w')^2/x$。往正、负两个方向离开原点时 $E$ 都不会增大，所以始终为零。
+  \textbf{唯一性说明：}还需说明方程没有其他二阶可导解。设两个解之差为 $w$，则 $(xw')'=-xw$，且 $w(0)=w'(0)=0$。取包含在两个解公共定义区间中的 $[-r,r]$，设 $M=\max|w|$。从 $0$ 积到 $x$，得 $|xw'(x)|\le Mx^2/2$，再积一次得 $|w(x)|\le Mx^2/4$。取最大值得 $M\le Mr^2/4$，故 $0<r<2$ 时 $M=0$。在远离原点的区间上，令 $E=w^2+(w')^2$，则 $E'=-2(w')^2/x$。往正、负两个方向离开原点时 $E$ 都不会增大，所以始终为零。
 \end{solution}
 
 \begin{remark}
+  把例中方程改写为
   \[
     \frac1x\frac{\dd}{\dd x}\Bigl(x\frac{\dd y}{\dd x}\Bigr)+y=0,
     \qquad\text{即}\qquad
     \frac1r\frac{\dd}{\dd r}\Bigl(r\frac{\dd y}{\dd r}\Bigr)+y=0,
   \]
-  这是 $\Delta u+u=0$ 在 $r>0$ 时的径向形式。令 $u(x,y)=Y(r)$，$r=\sqrt{x^2+y^2}$，则 $\Delta u=u_{xx}+u_{yy}=Y''(r)+Y'(r)/r$。在 $r=0$ 处不能除以 $r$。对上面的解，代入 $r^2=x^2+y^2$ 得 $u=1-(x^2+y^2)/4+\cdots$，故原点处两个纯二阶偏导数都为 $-1/2$，也满足方程。
+  可见它正是二维 Helmholtz 方程 $\Delta u+u=0$ 在 $r>0$ 时的径向形式。令 $u(x,y)=Y(r)$，$r=\sqrt{x^2+y^2}$，则 $\Delta u=u_{xx}+u_{yy}=Y''(r)+Y'(r)/r$。在 $r=0$ 处不能除以 $r$。对上面的解，代入 $r^2=x^2+y^2$ 得 $u=1-(x^2+y^2)/4+\cdots$，故原点处两个纯二阶偏导数都为 $-1/2$，也满足方程。
 \end{remark}
 
 \BookSection{13.6}{Weierstrass 多项式逼近定理}
@@ -1358,7 +1358,7 @@ $|x|$ 在原点没有一阶导数，当然谈不上在原点作 Taylor 展开。
     (1+t)^\alpha=\sum_{k=0}^{\infty}\binom{\alpha}{k}t^k,\qquad t\in[-1,1],
     \qquad \binom{\alpha}{k}=\frac{\alpha(\alpha-1)\cdots(\alpha-k+1)}{k!}.
   \]
-  端点不能仅靠开区间内的展开得到。正整数 $\alpha$ 时和式有限。其余情形记 $u_k=\bigl|\binom{\alpha}{k}\bigr|$，则 $k>\alpha$ 时 $u_k/u_{k+1}=(k+1)/(k-\alpha)$，故 $k(u_k/u_{k+1}-1)\to1+\alpha>1$。由 Raabe 判别法，$\sum u_k$ 收敛，再由一致收敛和连续性补入两端。
+  端点处的收敛性不能仅靠开区间内的展开得到：当 $\alpha$ 为正整数时和式有限；对其余情形，记 $u_k=\bigl|\binom{\alpha}{k}\bigr|$，则 $k>\alpha$ 时 $u_k/u_{k+1}=(k+1)/(k-\alpha)$，故 $k(u_k/u_{k+1}-1)\to1+\alpha>1$。由 Raabe 判别法，$\sum u_k$ 收敛，再由一致收敛和连续性补入两端。
   故其部分和序列 $S_n(t)=\sum\limits_{k=0}^{n}\binom{\alpha}{k}t^k$ 在 $[-1,1]$ 上一致收敛到 $(1+t)^\alpha$。
 
   令 $\alpha=\dfrac12$，$t=x^2-1\in[-1,0]$，故
@@ -1394,6 +1394,8 @@ $|x|$ 在原点没有一阶导数，当然谈不上在原点作 Taylor 展开。
 \end{lemma}
 \end{courseboard}
 
+进一步，多项式一致逼近的性质在一致极限下也保持封闭：
+
 \begin{courseboard}
 \begin{lemma}
   设 $f_n\rightrightarrows f$（$x\in[a,b]$，$n\to\infty$）。若对任意 $n\in\Z_+$，$f_n$ 可被多项式一致逼近，则 $f$ 也可以。
@@ -1419,6 +1421,7 @@ $|x|$ 在原点没有一阶导数，当然谈不上在原点作 Taylor 展开。
 \end{courseboard}
 
 \begin{remark}
+  用绝对值可将上式写成闭形式
   \[
     H(y)=\frac12(y+|y|).
   \]
@@ -1427,7 +1430,7 @@ $|x|$ 在原点没有一阶导数，当然谈不上在原点作 Taylor 展开。
 \begin{proof}[引理的证明]
    函数 $H(x-x_j)$ 只在经过 $x_j$ 后增加单位斜率，所以它的系数取相邻斜率之差。
 
-  设 $g$ 在第 $j$ 段上的斜率为 $m_j$。取 $\beta_0=m_1$，$\beta_j=m_{j+1}-m_j$（$1\le j<J$）。则右端在第 $j$ 段上的斜率为 $\sum_{i=0}^{j-1}\beta_i=m_j$。两边连续且在 $a$ 处相等，故处处相等。
+  设 $g$ 在第 $j$ 段上的斜率为 $m_j$，取 $\beta_0=m_1$、$\beta_j=m_{j+1}-m_j$（$1\le j<J$），则右端在第 $j$ 段上的斜率恰为 $\sum_{i=0}^{j-1}\beta_i=m_j$。由于两边连续且在 $a$ 处取值相等，它们处处相等。
 \end{proof}
 
 \begin{proof}[Weierstrass 定理的证明]
@@ -1579,7 +1582,7 @@ Cesàro 求和首先满足正则性：对通常意义下收敛的级数，它不
     \frac1n\sum_{k=n+1}^{\infty}x_n^k
     =\frac{x_n^{n+1}}{n(1-x_n)}=x_n^{n+1}<1,
   \]
-  故第二项亦趋于 $0$。由于 $x_n\to1^-$ 且级数的 Abel 和为 $s$，有 $\sum_{k=1}^{\infty}a_kx_n^k\to s$，从而 $S_n\to s$。
+  故第二项也趋于 $0$。由于 $x_n\to1^-$ 且级数的 Abel 和为 $s$，有 $\sum_{k=1}^{\infty}a_kx_n^k\to s$，从而 $S_n\to s$。
 \end{proof}
 
 前面提到的 $1-1+1-\cdots$ 虽有 Abel 和 $1/2$，但通项不满足 $ka_k\to0$，因此不能由此反推普通收敛。回到回首 $\ln2$ 的计算，积分后每项多出一个分母，端点变成交错调和级数，才可借 Abel 第二定理把内部等式延至 $x=1$；原来的 $1-1+1-\cdots$ 在普通意义下仍发散，但部分和的 Cesàro 平均与从区间内取得的 Abel 极限都等于 $1/2$。
@@ -1610,7 +1613,11 @@ Cesàro 求和首先满足正则性：对通常意义下收敛的级数，它不
 每点附近都能如此展开称为实解析。设原展开式在 $|x-t|<R$ 内成立。把中心从 $t$ 移到 $s$，将 $x-t=(s-t)+(x-s)$ 代入二项式。当 $|s-t|+|x-s|<R$ 时绝对值和有限，故能按 $(x-s)$ 的次数重排。若实解析函数在一点的函数值和所有阶导数都为零，最初一段必为零。若这一段在原区间内部遇到端点，各阶导数靠连续性仍为零，可继续展开，故零值延至整个区间。进一步地，Bernstein 定理表明只要 $[a,b]$ 上光滑函数的各正阶导数非负，其在 $x_0\in[a,b]$ 处的 Taylor 级数必在 $|x-x_0|\le b-x_0$ 上收敛于原函数：先独立证明非负高阶导数的刚性引理以完成右侧展开，再借偶、奇组合 $f(x)\pm f(-x)$ 恢复导数非负性完成左侧展开。
 
 \ReviewSection{由系数反求函数与幂级数运算}
- 对 $c_n=\binom{\alpha}{n}$，有递推式 $(n+1)c_{n+1}=(\alpha-n)c_n$。先由比值判别法保证 $F(x)=\sum_{n\ge0} c_nx^n$ 在 $|x|<1$ 内收敛（非负整数次时是有限和），再逐项比较系数，得到 $F$ 在 $|x|<1$ 上满足 $(1+x)F'=\alpha F$。因 $F(0)=1$，求导验证 $(1+x)^{-\alpha}F$ 恒为 $1$。这也给出反正弦展开的入口，把导数 $(1-x^2)^{-1/2}$ 先展开再积分。乘法按总次数合并。若要求倒数，先除以非零常数项，把原级数化为 $1+\sum_{k\ge1}a_kx^k$。令 $b_0=1$，$b_n=-\sum_{k=1}^na_kb_{n-k}$。取正数 $r$ 小于原半径，若 $|a_kr^k|\le M$，归纳得 $|b_nr^n|\le(1+M)^n$，故 $\sum b_nx^n$ 在 $|x|<r/(1+M)$ 内收敛，乘回去得 $1$。最后再除以原常数项即可。对复合 $f\circ g$，只要 $|g(x_0)|<R_f$，可取 $r\in(0,R_g)$ 使 $B=\sum|b_m|r^m<R_f$；$g^n$ 的系数满足 $\sum_k|d_{n,k}|r^k\le B^n$，从而 $\sum_n\sum_k|a_nd_{n,k}|r^k\le\sum|a_n|B^n<\infty$，借有限截断即可合法交换双重求和并展成幂级数。
+ 对 $c_n=\binom{\alpha}{n}$，有递推式 $(n+1)c_{n+1}=(\alpha-n)c_n$。先由比值判别法保证 $F(x)=\sum_{n\ge0} c_nx^n$ 在 $|x|<1$ 内收敛（非负整数次时是有限和），再逐项比较系数，得到 $F$ 在 $|x|<1$ 上满足 $(1+x)F'=\alpha F$。因 $F(0)=1$，求导验证 $(1+x)^{-\alpha}F$ 恒为 $1$。这也给出反正弦展开的入口：把导数 $(1-x^2)^{-1/2}$ 先展开再逐项积分。
+
+幂级数的乘法按总次数合并。若要求倒数，先除以非零常数项，把原级数化为 $1+\sum_{k\ge1}a_kx^k$。令 $b_0=1$，$b_n=-\sum_{k=1}^na_kb_{n-k}$。取正数 $r$ 小于原半径，若 $|a_kr^k|\le M$，归纳得 $|b_nr^n|\le(1+M)^n$，故 $\sum b_nx^n$ 在 $|x|<r/(1+M)$ 内收敛，乘回去得 $1$。最后再除以原常数项即可。
+
+对复合 $f\circ g$，只要 $|g(x_0)|<R_f$，可取 $r\in(0,R_g)$ 使 $B=\sum|b_m|r^m<R_f$；$g^n$ 的系数满足 $\sum_k|d_{n,k}|r^k\le B^n$，从而 $\sum_n\sum_k|a_nd_{n,k}|r^k\le\sum|a_n|B^n<\infty$，借有限截断即可合法交换双重求和并展成幂级数。
 
 \ReviewSection{没有导数也能逼近}
  闭区间上的连续函数一致连续，网格上连成的折线与原函数相差不超过各小段振幅的最大值。每个折点 $c$ 处的斜率变化可用相应倍数的 $(x-c+|x-c|)/2$ 实现。在 $[-1,1]$ 上把 $|x|$ 写成 $(1+(x^2-1))^{1/2}$，二项式级数在 $x^2-1=-1$ 处也绝对收敛（系数绝对值 $u_k$ 满足 $k(u_k/u_{k+1}-1)\to3/2$，可用 Raabe 判别法），所以能一致逼近。平移缩放后处理有限个折点，再把两次误差各控在 $\eps/2$ 内，即得 Weierstrass 逼近定理。
@@ -1630,5 +1637,5 @@ Cesàro 求和首先满足正则性：对通常意义下收敛的级数，它不
 
 \Needspace{5\baselineskip}
 \begin{furtherreading}
-《中册》§13.2.1 第 174--175 页，定理 13.2.1 与例 13.2.1。对比交错调和级数和公比为 $-x$ 的等比级数，先在纸上标出哪一次取端点前已知端点级数收敛。
+楼红卫、杨家忠、梅加强《数学分析》中册 §13.2.1 第 174--175 页，定理 13.2.1 与例 13.2.1。对比交错调和级数和公比为 $-x$ 的等比级数，先在纸上标出哪一次取端点前已知端点级数收敛。
 \end{furtherreading}

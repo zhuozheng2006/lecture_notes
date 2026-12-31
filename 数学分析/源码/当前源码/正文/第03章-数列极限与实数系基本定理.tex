@@ -1,6 +1,8 @@
 \chapter{逐项逼近求极限\quad 层层二分取子列}
 
-从 $x_0>0$ 出发反复取 $x_{n+1}=\sqrt{2+x_n}$，算几步后数值便向 $2$ 靠拢。可有限步算得再准，也无法保证整个尾部一直靠近；若连候选极限都猜不出，又该如何先断定极限存在？本回前半把“无限逼近”落实为 $\eps$–$N$ 语言，建立数列极限的唯一性、保号保序、夹逼、四则运算与 Stolz 差商定理，再由单调有界原理确立自然常数 $\ee=\lim_{n\to\infty}(1+1/n)^n=\sum_{k=0}^\infty 1/k!$（§3.1–3.3）；后半则将第二回的确界定理转化为刻画实数完备性与紧性的一整套基本定理——闭区间套定理、聚点定理、Bolzano--Weierstrass 定理、Cauchy 收敛准则与 Heine--Borel 有限覆盖定理（它们在阿基米德性下彼此等价），最后引入无条件存在的上下极限来刻画尾部振荡（§3.4–3.8）。
+从 $x_0>0$ 出发反复取 $x_{n+1}=\sqrt{2+x_n}$，算几步后数值便向 $2$ 靠拢。可有限步算得再准，也无法保证整个尾部一直靠近；若连候选极限都猜不出，又该如何先断定极限存在？
+
+这一回前半把“无限逼近”落实为精确的 $\eps$--$N$ 语言，理清极限的基本运算规律，并用“单调有界”稳稳接住像 $\ee=\lim_{n\to\infty}(1+1/n)^n$ 这样的经典常数。后半则把上一回造好的实数完备性翻译成一组更好用的工具——无论是层层缩小的闭区间、越挤越密的聚点，还是只要尾部自己彼此靠近就一定有归宿的判据，它们本质上都在刻画同一件事。最后我们还会引入无条件存在的上下极限，好让那些永远来回震荡的数列也有东西可量。
 
 \BookSection{3.1}{数列的极限、夹逼与四则运算}
 
@@ -32,7 +34,7 @@
 \end{definition}
 \end{courseconcept}
 
-也写作 $a_n\to A\ (n\to+\infty)$。若未指定目标，说数列收敛，意思是存在一个实数 $A$ 满足上述条件。如果找不到这样的 $A$，就说数列发散。排除某一个候选极限，还不足以证明发散。
+也写作 $a_n\to A\ (n\to+\infty)$。若未指定目标，称数列收敛是指存在某个实数 $A$ 满足上述条件；若找不到这样的 $A$，则称数列发散——注意排除某一个候选极限并不足以证明发散。
 
 \begin{center}
 \begin{tikzpicture}[x=.84cm,y=.83cm,>=Stealth]
@@ -78,7 +80,7 @@
 \begin{remark}
   \begin{enumerate}[label=(\arabic*)]
     \item 只需对充分小的 $\eps$ 验证条件即可，比如可设 $\eps<\frac12$，$\eps<1$，$\dots$
-    \item 可限定 $N_\eps$ 大于等于某个常数 $\iff$ $\{a_n\}$ 的敛散性不依赖于 $\{a_n\}$ 的开头有限多项。
+    \item 因为 $\{a_n\}$ 的敛散性与极限值不依赖于开头有限多项，所以总可限定 $N_\eps$ 大于等于任意给定的常数。
     \item 条件 $|a_n-A|\le C\eps$ 也够用，其中 $C>0$ 不依赖于 $n,\eps$。若有人要求误差小于 $\delta$，把 $\eps$ 取为 $\delta/(2C)$ 即可。倘若允许 $C$ 依赖 $\eps$，就可能取成 $1/\eps$，这样只要求误差不超过 $1$，连常数列 $a_n=1$ 对 $A=0$ 都满足。
   \end{enumerate}
 \end{remark}
@@ -320,7 +322,7 @@
 \begin{proof}
   \textbf{思路：}用下方的数列保证不低于 $A-\eps$，上方的数列保证不高于 $A+\eps$，再把三个起始下标合并。
 
-  任取 $\eps>0$。由定义，存在 $N_1>0$，使得当 $n\ge N_1$ 时 $|y_n-A|\le\eps$；存在 $N_2>0$，使得当 $n\ge N_2$ 时 $|z_n-A|\le\eps$。由于 $y_n\le x_n\le z_n$，故当 $n\ge\max\{N,N_1,N_2\}$ 时
+  任取 $\eps>0$。由定义，存在 $N_1>0$，使得当 $n\ge N_1$ 时 $|y_n-A|\le\eps$；存在 $N_2>0$，使得当 $n\ge N_2$ 时 $|z_n-A|\le\eps$。由于 $y_n\le x_n\le z_n$，当 $n\ge\max\{N,N_1,N_2\}$ 时
   \[
     A-\eps\le y_n\le x_n\le z_n\le A+\eps
     \Longrightarrow|x_n-A|\le\eps,
@@ -387,7 +389,7 @@
 
   (2) 把 $a_n b_n$ 变到 $AB$，中间经过 $Ab_n$。这回 $|a_n-A|$ 前的系数成了 $|b_n|$。倘若按上一步照抄，要求误差小于 $\eps/(1+|b_n|+|A|)$，右边还随着 $n$ 变。定义允许我们事先给定一个正数，哪里去找这样一个数？
 
-  由于 $\{b_n\}$ 收敛，故有界，即存在 $M>0$，使得 $\forall n\ge1$ 有 $|b_n|\le M$。任取 $\eps>0$，由极限定义，存在 $N_\eps>0$，使得当 $n\ge N_\eps$ 时有
+  由于 $\{b_n\}$ 收敛，它必有界，即存在 $M>0$，使得 $\forall n\ge1$ 有 $|b_n|\le M$。任取 $\eps>0$，由极限定义，存在 $N_\eps>0$，使得当 $n\ge N_\eps$ 时有
   \[
     |a_n-A|\le\frac{\eps}{1+M+|A|},
     \qquad
@@ -508,7 +510,7 @@
 \end{definition}
 \end{courseconcept}
 
-读这种记号，可以像展开程序中的宏一样，把整串符号换回定义。把 $a_n\to+\infty$ 展开，得到
+理解这类记号时，只需直接把整串符号还原回严格定义。把 $a_n\to+\infty$ 展开，得到
 \[
   \forall M>0,\quad \exists N\in\Z_+,\quad \forall n\ge N,\quad a_n\ge M.
 \]
@@ -601,7 +603,7 @@
   \[
     z_n=z_N+\sum_{k=N}^{n-1}\frac{z_{k+1}-z_k}{y_{k+1}-y_k}\,(y_{k+1}-y_k).
   \]
-  由于 $\{y_n\}$ 严格递增（即 $y_{k+1}-y_k>0$）且 $y_n>y_N>0$，故
+  由于 $\{y_n\}$ 严格递增（即 $y_{k+1}-y_k>0$）且 $y_n>y_N>0$，
   \begin{align*}
     \Bigl|\frac{z_n}{y_n}\Bigr|
     &\le\frac{|z_N|}{y_n}+\frac{\eps}{y_n}\sum_{k=N}^{n-1}(y_{k+1}-y_k)\\
@@ -618,7 +620,7 @@
   \[
     \frac{x_n}{y_n}\ge 2M+\frac{x_N-2My_N}{y_n}.
   \]
-  因 $y_n\to+\infty$，右端趋于 $2M>M$，故当 $n$ 充分大时 $\dfrac{x_n}{y_n}>M$，即 $\lim\limits_{n\to+\infty}\dfrac{x_n}{y_n}=+\infty$。若 $l=-\infty$，对 $\{-x_n\}$ 应用 $l=+\infty$ 的情形即得。
+  因 $y_n\to+\infty$，右端趋于 $2M>M$，当 $n$ 充分大时 $\dfrac{x_n}{y_n}>M$，即 $\lim\limits_{n\to+\infty}\dfrac{x_n}{y_n}=+\infty$。若 $l=-\infty$，对 $\{-x_n\}$ 应用 $l=+\infty$ 的情形即得。
 \end{proof}
 
 特别地，取 $x_n=a_1+\cdots+a_n$、$y_n=n$，由于 $\frac{x_{n+1}-x_n}{y_{n+1}-y_n}=a_{n+1}$，由 Stolz 定理立刻重得 §3.1 中的 Cesàro 平均结论，并且将其自然推广到 $a_n\to\pm\infty$ 的情形。
@@ -631,7 +633,7 @@
 \end{example}
 
 \begin{solution}
-  令 $x_n:=1^k+2^k+\cdots+n^k$，$y_n:=n^{k+1}$（因 $k+1\ge1$，故 $\{y_n\}$ 严格递增且趋于 $+\infty$）。则
+  令 $x_n:=1^k+2^k+\cdots+n^k$，$y_n:=n^{k+1}$（因 $k+1\ge1$，因此 $\{y_n\}$ 严格递增且趋于 $+\infty$）。则
   \begin{align*}
     \lim_{n\to+\infty}\frac{x_{n+1}-x_n}{y_{n+1}-y_n}
     &=\lim_{n\to+\infty}\frac{(n+1)^k}{(n+1)^{k+1}-n^{k+1}}\\
@@ -769,7 +771,7 @@
   \]
   因 $\{a_n\}$ 有上界，$S$ 非空且有上界，由第二回的确界定理，$A:=\sup S\in\R$ 存在。
 
-  下证 $\lim\limits_{n\to\infty}a_n=A$。首先 $A$ 为上界，故对任意 $n\in\Z_+$ 有 $a_n\le A$。又因 $A$ 为上确界，对任意 $\eps>0$，$A-\eps$ 不是上界，即存在 $N_\eps\ge1$，使得
+  欲证 $\lim\limits_{n\to\infty}a_n=A$。首先 $A$ 为上界，故对任意 $n\in\Z_+$ 有 $a_n\le A$。又因 $A$ 为上确界，对任意 $\eps>0$，$A-\eps$ 不是上界，即存在 $N_\eps\ge1$，使得
   \[
     a_{N_\eps}>A-\eps.
   \]
@@ -858,6 +860,7 @@
 
 \begin{courseconcept}
 \begin{definition}[自然常数]
+  将上述极限定义为自然常数：
   \[
     \ee:=\lim_{n\to+\infty}\Bigl(1+\frac1n\Bigr)^n\approx2.71828\cdots
   \]
@@ -1024,7 +1027,7 @@
 
   任取 $\delta_0>0$，由假设存在 $x_1\ne x_0$，$x_1\in(x_0-\delta_0,x_0+\delta_0)\cap E$。
 
-  令 $\delta_1:=\frac12|x_1-x_0|>0$，由假设存在 $x_2\ne x_0$，使得 $x_2\in(x_0-\delta_1,x_0+\delta_1)\cap E$。因 $|x_2-x_0|<\delta_1=\frac12|x_1-x_0|$，故 $x_2\ne x_1$。令 $\delta_2:=\frac12|x_2-x_0|>0$。
+  令 $\delta_1:=\frac12|x_1-x_0|>0$，由假设存在 $x_2\ne x_0$，使得 $x_2\in(x_0-\delta_1,x_0+\delta_1)\cap E$。因 $|x_2-x_0|<\delta_1=\frac12|x_1-x_0|$，因此 $x_2\ne x_1$。令 $\delta_2:=\frac12|x_2-x_0|>0$。
 
   按此递推（每步取 $\delta_n:=\frac12|x_n-x_0|>0$ 并在 $(x_0-\delta_n,x_0+\delta_n)\cap E$ 中任取异于 $x_0$ 的点 $x_{n+1}$），即可归纳构造数列 $\{x_n\}_{n=1}^{\infty}\subseteq E$ 与 $\{\delta_n\}$。则对任意 $n\in\Z_+$，
   \[
@@ -1086,6 +1089,12 @@
   \end{enumerate}
 \end{example}
 
+\begin{solution}
+  (1) $(E^\circ)'\subseteq E'$ 为真：因 $E^\circ\subseteq E$，若点 $x$ 的每个去心邻域都含 $E^\circ$ 中的点，则也必含 $E$ 中的点，便有 $x\in E'$。其逆包含不成立：取 $E=\Q$，则 $E'=\R$，而 $E^\circ=\varnothing$，从而 $(E^\circ)'=\varnothing$。
+
+  (2) 命题为假：取 $E=[0,1]$，则 $(E^\circ)^\circ=(0,1)$ 且 $E'=[0,1]$，两者的交为 $(0,1)\ne\varnothing$。
+\end{solution}
+
 若对集合 $E_1\subseteq\R$ 反复取导集，令 $E_{k+1}=E_k'$，能否构造出永远严格递降的导集链 $E_1\supsetneq E_2\supsetneq E_3\supsetneq\cdots$？
 \ReadFurther{3-1}{1}{能否构造严格递降的无穷导集链}
 
@@ -1132,7 +1141,7 @@
 
   (2)$\Rightarrow$(3) 设 $x_0\in E'$，反设 $x_0\notin E$。由聚点的定义知 $x_0\in\partial E$，而 $\partial E\subseteq E$，故 $x_0\in E$，矛盾。故 $E'\subseteq E$。
 
-  (3)$\Rightarrow$(4) 设 $\{x_k\}_{k\ge1}\subseteq E$ 为一个在 $\R$ 中收敛的序列，设其极限为 $x_*$，下证 $x_*\in E$。令 $S:=\{x_k\mid k\ge1\}$。
+  (3)$\Rightarrow$(4) 设 $\{x_k\}_{k\ge1}\subseteq E$ 为一个在 $\R$ 中收敛的序列，设其极限为 $x_*$，欲证 $x_*\in E$。令 $S:=\{x_k\mid k\ge1\}$。
 
   情形 1：若 $S$ 为有限集，可取 $x_*$ 的一个邻域避开 $S$ 中所有异于 $x_*$ 的点。收敛性要求尾项都在这个邻域内，故尾项只能等于 $x_*$，从而 $x_*\in E$。
 
@@ -1196,6 +1205,8 @@
   设 $E\subseteq\R$。称包含 $E$ 的最小闭集为 $E$ 的闭包（closure），记作 $\overline E$。
 \end{definition}
 \end{courseconcept}
+
+从几何上看，闭包恰好就是原集合补上所有边界点或聚点：
 
 \begin{courseboard}
 \begin{proposition}[闭包的刻画]
@@ -1268,7 +1279,7 @@ $\Z$ 和 $\Q$ 的内部都为空，前者的导集为空，后者的导集却是
   \end{enumerate}
   由闭区间套定理，$\bigcap\limits_{n=1}^{\infty}[a_n,b_n]=\{\xi\}$，且 $\lim\limits_{n\to\infty}a_n=\lim\limits_{n\to\infty}b_n=\xi$。
 
-  下证 $\xi$ 为 $E$ 的一个聚点。对任意 $\delta>0$，由 $\lim\limits_{n\to\infty}a_n=\lim\limits_{n\to\infty}b_n=\xi$ 知，存在 $N\in\Z_+$，使得
+  欲证 $\xi$ 为 $E$ 的一个聚点。对任意 $\delta>0$，由 $\lim\limits_{n\to\infty}a_n=\lim\limits_{n\to\infty}b_n=\xi$ 知，存在 $N\in\Z_+$，使得
   \[
     [a_N,b_N]\subseteq(\xi-\delta,\xi+\delta),
   \]
@@ -1300,7 +1311,7 @@ $\Z$ 和 $\Q$ 的内部都为空，前者的导集为空，后者的导集却是
 
   情形 2：若 $E$ 为无限集（则为有界无限集），由聚点定理，存在 $\xi\in\R$ 为 $E$ 的聚点。
 
-  由聚点定义，对任意 $k\in\Z_+$，$\bigl(\xi-\frac1k,\xi+\frac1k\bigr)\cap E$ 均为无限集。先任取 $n_1\in\Z_+$ 使 $a_{n_1}\in(\xi-1,\xi+1)\cap E$。若已选出 $n_1<\cdots<n_k$，因集合 $\{a_1,\dots,a_{n_k}\}$ 只有有限个元素，而 $\bigl(\xi-\frac1{k+1},\xi+\frac1{k+1}\bigr)\cap E$ 为无限集，故其中必存在不属于 $\{a_1,\dots,a_{n_k}\}$ 的元素；取其对应的某个下标 $n_{k+1}$，必有 $n_{k+1}>n_k$ 且
+  由聚点定义，对任意 $k\in\Z_+$，$\bigl(\xi-\frac1k,\xi+\frac1k\bigr)\cap E$ 均为无限集。先任取 $n_1\in\Z_+$ 使 $a_{n_1}\in(\xi-1,\xi+1)\cap E$。若已选出 $n_1<\cdots<n_k$，因集合 $\{a_1,\dots,a_{n_k}\}$ 只有有限个元素，而 $\bigl(\xi-\frac1{k+1},\xi+\frac1{k+1}\bigr)\cap E$ 为无限集，其中必存在不属于 $\{a_1,\dots,a_{n_k}\}$ 的元素；取其对应的某个下标 $n_{k+1}$，必有 $n_{k+1}>n_k$ 且
   \[
     a_{n_{k+1}}\in\Bigl(\xi-\frac1{k+1},\xi+\frac1{k+1}\Bigr)\cap E.
   \]
@@ -1416,7 +1427,9 @@ $\Z$ 和 $\Q$ 的内部都为空，前者的导集为空，后者的导集却是
   设 $b_n:=\sum\limits_{k=1}^{n}\dfrac{(-1)^k}{\sqrt k}$，证明 $\{b_n\}$ 收敛（即 $\sum\limits_{n=1}^{\infty}\dfrac{(-1)^n}{\sqrt n}$ 收敛）。
 \end{example}
 
- 逐项增加时正负交替，隔一项比较则可以看出单调性。因 $1/\sqrt k$ 严格递减，有 $b_{2n+2}<b_{2n}$、$b_{2n+3}>b_{2n+1}$，并且 $b_{2n+1}<b_{2n}$。所以奇数项与偶数项都夹在 $b_1$ 与 $b_2$ 之间，各有极限。又 $b_{2n}-b_{2n+1}=1/\sqrt{2n+1}\to0$，两个极限相等，从而全列收敛。
+\begin{proof}
+  逐项增加时正负交替，隔一项比较即可看出单调性：因 $1/\sqrt k$ 严格递减，有 $b_{2n+2}<b_{2n}$、$b_{2n+3}>b_{2n+1}$，并且 $b_{2n+1}<b_{2n}$。于是奇数项与偶数项子列都单调且夹在 $b_1$ 与 $b_2$ 之间，从而各自收敛；又 $b_{2n}-b_{2n+1}=1/\sqrt{2n+1}\to0$，两极限相等，故全列收敛。
+\end{proof}
 
 给定实数列 $\{s_n\}$，记 $d_N=\sup_{m,n\ge N}|s_m-s_n|$，允许它取 $+\infty$。对一般实数列，Cauchy 条件正是 $d_N\to0$。若只控制相邻两项，检查的不过是这张距离表中挨着对角线的一条斜边。
 
@@ -1438,7 +1451,8 @@ $\Z$ 和 $\Q$ 的内部都为空，前者的导集为空，后者的导集却是
 
 \begin{courseboard}
 \begin{theorem}[有限覆盖定理]
-  $\R$ 中有界闭集的任意开覆盖都有有限子覆盖。空集取空子覆盖即可。具体地，设非空集 $E\subseteq\R$ 为有界闭集，$\{V_\alpha\}_{\alpha\in I}$ 为 $E$ 的任一开覆盖，则存在 $\alpha_1,\dots,\alpha_n\in I$，使得   \[
+  $\R$ 中有界闭集的任意开覆盖都有有限子覆盖。空集取空子覆盖即可。具体地，设非空集 $E\subseteq\R$ 为有界闭集，$\{V_\alpha\}_{\alpha\in I}$ 为 $E$ 的任一开覆盖，则存在 $\alpha_1,\dots,\alpha_n\in I$，使得
+  \[
     E\subseteq\bigcup_{i=1}^{n}V_{\alpha_i}.
   \]
 \end{theorem}
@@ -1484,6 +1498,8 @@ $\Z$ 和 $\Q$ 的内部都为空，前者的导集为空，后者的导集却是
 \end{definition}
 \end{courseconcept}
 
+在实数轴上，紧集可以完全用有界性和闭性来刻画：
+
 \begin{courseboard}
 \begin{theorem}[Heine--Borel 定理]
   设 $E\subseteq\R$，则
@@ -1500,7 +1516,7 @@ $\Z$ 和 $\Q$ 的内部都为空，前者的导集为空，后者的导集却是
 
   “$\Leftarrow$” 若 $E=\varnothing$，它显然有界且闭；下设 $E\ne\varnothing$。因 $\bigcup_{n=1}^{\infty}(-n,n)=\R\supseteq E$，$\{(-n,n)\}_{n=1}^{\infty}$ 为 $E$ 的一个开覆盖。由 $E$ 紧，存在有限子覆盖 $\{(-n_i,n_i)\}_{i=1}^{k}$（$k\ge1$）；令 $M:=\max\{n_1,\dots,n_k\}$，则 $E\subseteq(-M,M)$，故 $E$ 有界。
 
-  下证 $E$ 闭，即 $E^c$ 开。任取 $\xi\in E^c$，对每个 $x\in E$ 有 $|x-\xi|>0$，由阿基米德性存在 $n\in\Z_+$ 使 $|x-\xi|>\frac1n$，故
+  欲证 $E$ 闭，即 $E^c$ 开。任取 $\xi\in E^c$，对每个 $x\in E$ 有 $|x-\xi|>0$，由阿基米德性存在 $n\in\Z_+$ 使 $|x-\xi|>\frac1n$，故
   \[
     \Bigl\{\Bigl(-\infty,\xi-\frac1n\Bigr)\cup\Bigl(\xi+\frac1n,+\infty\Bigr)\Bigr\}_{n=1}^{\infty}
   \]
@@ -1538,17 +1554,13 @@ $\Z$ 和 $\Q$ 的内部都为空，前者的导集为空，后者的导集却是
 
 \BookSection{3.8}{上下极限与尾部振荡}
 
-例如 $a_n=(-1)^n+1/n$，偶数项靠近 $1$，奇数项靠近 $-1$。开头的几个大值无关紧要，故从第 $n$ 项开始观察尚能达到的高度和深度。
+并非所有有界数列都收敛，但即使发散，数列的尾部仍会落在某个上下振荡区间内。例如 $a_n=(-1)^n+1/n$ 的偶数项靠近 $1$、奇数项靠近 $-1$；由于开头的有限项不影响极限行为，我们从第 $n$ 项起考察尾部尚能达到的高度与深度。
 
-设 $\{a_n\}_{n=1}^{\infty}$，$a_n\in\R\cup\{\pm\infty\}$。考虑
+设 $\{a_n\}_{n=1}^{\infty}$ 为广义实数列（$a_n\in\R\cup\{\pm\infty\}$），记第 $n$ 项之后的尾部上、下确界分别为
 \[
-  A_n:=\sup_{k\ge n}a_k,
+  A_n:=\sup_{k\ge n}a_k,\qquad B_n:=\inf_{k\ge n}a_k.
 \]
-则 $\{A_n\}$ 递减；又考虑
-\[
-  B_n:=\inf_{k\ge n}a_k,
-\]
-则 $\{B_n\}$ 递增。故 $\{A_n\},\{B_n\}$ 在 $\R\cup\{\pm\infty\}$ 中有极限。
+随着 $n$ 增大，参与取确界的集合越来越小，因此 $\{A_n\}$ 单调递减、$\{B_n\}$ 单调递增，两者在 $\R\cup\{\pm\infty\}$ 中都必有极限。
 
 例如对递减的 $A_n$，若每项都是 $+\infty$，极限也是 $+\infty$。若出现过 $-\infty$，以后各项都等于 $-\infty$。其余情形从某项起都有限，有下界时用单调收敛定理，没有下界时便趋于 $-\infty$。$B_n$ 的情形类似。
 
@@ -1563,7 +1575,7 @@ $\Z$ 和 $\Q$ 的内部都为空，前者的导集为空，后者的导集却是
     \liminf_{n\to\infty}a_n:=\lim_{n\to+\infty}B_n
     \qquad(\{a_n\}\ \text{的下极限}),
   \]
-  亦常记作 $\varlimsup\limits_{n\to\infty}a_n$ 与 $\varliminf\limits_{n\to\infty}a_n$。
+  也常记作 $\varlimsup\limits_{n\to\infty}a_n$ 与 $\varliminf\limits_{n\to\infty}a_n$。
 \end{definition}
 \end{courseconcept}
 
@@ -1674,7 +1686,7 @@ $\Z$ 和 $\Q$ 的内部都为空，前者的导集为空，后者的导集却是
   结合 $\liminf x_n\le\limsup x_n$，即知 $\lim\limits_{n\to\infty}x_n=\inf_{k\ge1}x_k\ge0$。
 \end{proof}
 
-开头的根式迭代依靠单调有界先确定极限存在，再由递推式定值。最后一题虽然没有单调性，却可用固定长度的分组把上极限压到下极限。两者都避开了尚未证明收敛便直接代入极限的困难。
+回看本回开头的两道引子：根式迭代依靠单调有界先确定极限存在，再由递推式定值。最后一题虽然没有单调性，却可用固定长度的分组把上极限压到下极限。两者都避开了尚未证明收敛便直接代入极限的困难。
 
 \section*{本回拓展与选读}
 
@@ -1689,7 +1701,7 @@ $\Z$ 和 $\Q$ 的内部都为空，前者的导集为空，后者的导集却是
   K_{j+1}:=\{0\}\cup\bigcup_{r=1}^{\infty}
     \{2^{-r}+2^{-r-2}t\mid t\in K_j\}\qquad(j\in\N).
 \]
-归纳易见 $K_j\subseteq[0,1]$：若 $K_j\subseteq[0,1]$，则第 $r$ 个副本落在闭区间 $I_r:=\bigl[2^{-r},\frac54\cdot 2^{-r}\bigr]\subseteq[0,1]$ 内。因 $\frac54\cdot 2^{-(r+1)}=\frac58\cdot 2^{-r}<2^{-r}$，各区间 $I_r$ 两两不交且彼此留有正间距，跨越无穷多个副本只能向 $0$ 聚集。因此取一次导集，各副本内部换为各自的导集，外面还留下 $0$。
+由归纳法不难看出 $K_j\subseteq[0,1]$：若 $K_j\subseteq[0,1]$，则第 $r$ 个副本落在闭区间 $I_r:=\bigl[2^{-r},\frac54\cdot 2^{-r}\bigr]\subseteq[0,1]$ 内。因 $\frac54\cdot 2^{-(r+1)}=\frac58\cdot 2^{-r}<2^{-r}$，各区间 $I_r$ 两两不交且彼此留有正间距，跨越无穷多个副本只能向 $0$ 聚集。因此取一次导集，各副本内部换为各自的导集，外面还留下 $0$。
 
 由此对 $j\in\N$ 归纳可知 $K_j'\subseteq K_j$ 且 $K_j^{(j)}=\{0\}$：对 $j=0$ 显然成立；设对 $j$ 成立，则当 $0\le m\le j$ 时，$K_{j+1}^{(m)}$ 恰由 $0$ 及各个 $K_j^{(m)}$ 的对应副本组成。特别地，$K_{j+1}^{(j)}=\{0\}\cup\{2^{-r}\mid r\ge1\}$，再取一次导集便有 $K_{j+1}^{(j+1)}=\{0\}$，且 $K_{j+1}^{(j+2)}=\varnothing$。
 
@@ -1708,7 +1720,7 @@ $a_n\to A\in\R$ 表示每给 $\eps>0$，存在 $N$ 使所有 $n\ge N$ 都满足 
 趋于 $+\infty$ 要求任意门槛 $M$ 最终被越过，仅无界并不足够（如 $(-1)^nn$）。在分母最终非零时，$a_n=o(b_n)$、$a_n=O(b_n)$ 与 $a_n\sim b_n$ 分别刻画比值趋零、有界与趋于 $1$。
 
 \ReviewSection{项数在增长时怎样求极限？}
-对 Cesàro 平均 $(a_1+\cdots+a_n)/n$，减去 $A$ 后分为前 $N$ 项与每项误差不超过 $\eps/2$ 的尾部：首段常数和除以 $n$ 趋零，尾段平均不超过 $\eps/2$；反之不成立（如 $(-1)^n$）。Stolz 定理将其推广到差商：若 $y_n$ 严格递增至 $+\infty$ 且 $(x_{n+1}-x_n)/(y_{n+1}-y_n)\to l\in\R\cup\{\pm\infty\}$，则 $x_n/y_n\to l$；若 $x_n,y_n\to0$ 且 $y_n$ 严格递减（从而 $y_n>0$），亦得同样结论。两类情形均借裂项求和并依赖分母增量不变号。
+对 Cesàro 平均 $(a_1+\cdots+a_n)/n$，减去 $A$ 后分为前 $N$ 项与每项误差不超过 $\eps/2$ 的尾部：首段常数和除以 $n$ 趋零，尾段平均不超过 $\eps/2$；反之不成立（如 $(-1)^n$）。Stolz 定理将其推广到差商：若 $y_n$ 严格递增至 $+\infty$ 且 $(x_{n+1}-x_n)/(y_{n+1}-y_n)\to l\in\R\cup\{\pm\infty\}$，则 $x_n/y_n\to l$；若 $x_n,y_n\to0$ 且 $y_n$ 严格递减（从而 $y_n>0$），也得同样结论。两类情形均借裂项求和并依赖分母增量不变号。
 
 \ReviewSection{没有候选极限时}
 递增有上界的实数列收敛到上确界 $L$，因 $L-\eps$ 不是上界，一旦越过便不再退回；递减有下界同理。如回首的 $x_{n+1}=\sqrt{2+x_n}$（$x_0>0$），由归纳知迭代留在 $2$ 的同侧，分子有理化得单调性，从而先证收敛，再由 $L^2=2+L$ 与 $L\ge0$ 得 $L=2$。对 $(1+1/n)^n$，二项展开逐项单调递增且被 $2+\sum_{k=2}^n\frac1{k(k-1)}<3$ 界住，极限记为 $\ee$；截留前 $m+1$ 项双边夹逼得 $\ee=\sum_{k=0}^\infty1/k!$；再配以递减列 $(1+1/n)^{n+1}\downarrow\ee$，夹出 $\frac1{n+1}<\ln(1+\frac1n)<\frac1n$。

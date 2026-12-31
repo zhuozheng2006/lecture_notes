@@ -1,6 +1,8 @@
 \chapter{移割线觅相同斜率\quad 添余项量逼近误差}
 
-物体沿直线运动，位置 $s(t)$ 在时间区间 $[a,b]$ 上连续、在 $(a,b)$ 内可导。若整段平均速度为每秒 $3$ 米，是否必有某一刻瞬时速度恰为每秒 $3$ 米？若各时刻速度的绝对值均不超过 $M$，整段位移能否被 $M(b-a)$ 控制？本回将给出肯定回答，并围绕“由局部导数反推整体性态”建立一整套分析工具：§7.1–7.2 从 Fermat 内点极值条件出发，依次证明 {\bfseries Rolle、Lagrange 与 Cauchy 微分中值定理}，并揭示导函数虽未必连续却总满足 {\bfseries Darboux 介值性}；§7.3 借 Cauchy 定理导出计算未定式的{\bfseries 洛必达法则}；§7.4–7.5 将线性近似推向高阶，建立带 {\bfseries Peano、Lagrange 与 Cauchy 余项的 Taylor 公式}，精确刻画局部与区间上的多项式逼近误差；§7.6 从单点高阶匹配转向多点匹配，导出 {\bfseries Lagrange 插值}与误差公式，并以 {\bfseries Runge 现象}警示等距高次插值的发散风险；§7.7–7.10 回归函数几何形态，系统建立高阶极值判别、严格单调刻画、{\bfseries 凸函数、Jensen 不等式、支撑线、拐点}以及渐近线与函数作图方法。
+物体沿直线运动，位置 $s(t)$ 在时间区间 $[a,b]$ 上连续、在 $(a,b)$ 内可导。若整段平均速度为每秒 $3$ 米，是否必有某一刻瞬时速度恰为每秒 $3$ 米？若各时刻速度的绝对值均不超过 $M$，整段位移能否被 $M(b-a)$ 控制？
+
+上一回我们学会了在一点附近求导数，这一回反过来问：知道了每一点的局部变化率，能反推出整段区间上多少整体性态？答案就藏在一组层层递进的中值定理里——从它们出发，未定式的洛必达法则、用高次多项式逼近函数的 Taylor 公式、单调与凹凸性的几何判据，都会顺着同一根主线长出来。顺手我们还会看看另一种常用的多项式匹配（多点插值），以及为什么点取多了反而可能把曲线拉飞。
 
 \BookSection{7.1}{从极值到 Rolle 与 Lagrange 定理}
 
@@ -8,7 +10,7 @@
 
 \begin{courseconcept}
 \begin{definition}[极值点、极值]
-  设 $I$ 为一个区间，设 $f:I\to\R$，$x_0\in I$。
+  设 $I$ 为一个区间，$f:I\to\R$，$x_0\in I$。
   \begin{enumerate}[label=(\arabic*)]
     \item 若存在 $\delta>0$，使得 $\forall x\in(x_0-\delta,x_0+\delta)\cap I$，都有 $f(x)\ge f(x_0)$，则称 $x_0$ 为 $f$ 的{\bfseries 极小值点}，$f(x_0)$ 为 $f$ 在 $I$ 上的一个{\bfseries 极小值}。
     \item 同理可定义{\bfseries 极大值点}、{\bfseries 极大值}。
@@ -17,7 +19,7 @@
 \end{courseconcept}
 
 \begin{remark}
-  极值看局部，最值看全局。最值点必为极值点，反之未必，例如 $x=0$ 是 $x^2-x^4$ 的极小值点，却不是它在 $\R$ 上的最小值点。例如 $f(x)=x$ 在 $[0,1]$ 上的两个端点都是极值点，但端点处只能比较一侧，两个单侧导数都是 $1$。因而以下关于极值处导数的断言要在内点使用。
+  极值看局部，最值看全局。最值点必为极值点，反之未必，例如 $x=0$ 是 $x^2-x^4$ 的极小值点，却不是它在 $\R$ 上的最小值点；此外，端点处只能比较一侧（如 $f(x)=x$ 在 $[0,1]$ 的两个端点都是极值点，但单侧导数均为 $1$）。因而以下关于极值处导数的断言要在内点使用。
 \end{remark}
 
 \begin{courseboard}
@@ -47,9 +49,7 @@
   （1）Dirichlet 函数每个有理点均为极大值点，每个无理点均为极小值点。（2）$f'(x_0)=0$ 并不意味着 $x_0$ 为极值点，例如 $f(x)=x^3$ 在 $x_0=0$ 处导数为零却严格递增。
 \end{remark}
 
-本回把使 $f'(x)=0$ 的点称为 $f$ 的\emph{临界点}（critical point）。
-
-以下各中值定理均约定 $a<b$。
+本回把使 $f'(x)=0$ 的点称为 $f$ 的\emph{临界点}（critical point）；以下讨论各中值定理时均约定 $a<b$。
 
 \subsection{Rolle 中值定理}
 
@@ -57,7 +57,8 @@
 
 \begin{courseboard}
 \begin{theorem}[Rolle]
-  设 $[a,b]$ 为有界闭区间，设 $f\in C[a,b]$，在 $(a,b)$ 上可导，且 $f(a)=f(b)$，则 $\exists\xi\in(a,b)$使得   \[
+  设 $[a,b]$ 为有界闭区间，$f\in C[a,b]$，在 $(a,b)$ 上可导，且 $f(a)=f(b)$，则 $\exists\xi\in(a,b)$ 使得
+  \[
     f'(\xi)=0.
   \]
 \end{theorem}
@@ -68,13 +69,13 @@
 
   \begin{enumerate}[label=(\arabic*)]
     \item 若 $f$ 在 $[a,b]$ 上是常函数，则对任意 $\xi\in(a,b)$ 均有 $f'(\xi)=0$。
-    \item 假如 $f$ 在 $[a,b]$ 上不是常函数。由 $f\in C[a,b]$，故可取到最大值 $M$ 与最小值 $m$，且 $M\ne m$。故其中至少有一个与 $f(a)=f(b)$ 不同。
+    \item 假如 $f$ 在 $[a,b]$ 上不是常函数。因 $f\in C[a,b]$，可取到最大值 $M$ 与最小值 $m$，且 $M\ne m$。故其中至少有一个与 $f(a)=f(b)$ 不同。
   \end{enumerate}
-  不妨设为 $M$，且设 $x_0\in[a,b]$，使得 $f(x_0)=M$。由
+  不妨设为 $M$，取 $x_0\in[a,b]$ 使得 $f(x_0)=M$。因
   \[
     f(x_0)=M\ne f(a)=f(b),
   \]
-  故 $x_0\in(a,b)$。$x_0$ 为 $f$ 的最大值点，也是极大值点。由 Fermat 定理，$f'(x_0)=0$。
+  必有 $x_0\in(a,b)$。$x_0$ 为 $f$ 的最大值点，也是极大值点。由 Fermat 定理，$f'(x_0)=0$。
 \end{proof}
 
 \begin{example}
@@ -88,7 +89,7 @@
   \[
     x_1<x_2<\cdots<x_{n+2}.
   \]
-  由于 $f$ 在 $\R$ 上可导，且 $f(x_1)=\cdots=f(x_{n+2})=0$，故由 Rolle 定理，存在 $\xi_i\in(x_i,x_{i+1})$，$i=1,\dots,n+1$，使 $f'(\xi_i)=0$。因此 $f'$ 至少有 $(n+1)$ 个不同的实根。对求导次数 $k=1,\dots,n+1$ 重复应用 Rolle 定理归纳可得：$f^{(k)}$ 至少有 $(n+2-k)$ 个不同的实根；特别地，取 $k=n+1$ 知 $f^{(n+1)}$ 至少有 $1$ 个实根。而
+  由于 $f$ 在 $\R$ 上可导，且 $f(x_1)=\cdots=f(x_{n+2})=0$，由 Rolle 定理，存在 $\xi_i\in(x_i,x_{i+1})$，$i=1,\dots,n+1$，使 $f'(\xi_i)=0$。因此 $f'$ 至少有 $(n+1)$ 个不同的实根。对求导次数 $k=1,\dots,n+1$ 重复应用 Rolle 定理归纳可得：$f^{(k)}$ 至少有 $(n+2-k)$ 个不同的实根；特别地，取 $k=n+1$ 知 $f^{(n+1)}$ 至少有 $1$ 个实根。而
   \[
     f^{(n+1)}(x)=\ee^x-0=\ee^x
   \]
@@ -127,7 +128,7 @@
 \end{proof}
 
 \begin{remark}
-  （1）上式亦常写作：存在 $\theta\in(0,1)$ 使得 $f(a)-f(b)=f'\bigl(a+\theta(b-a)\bigr)(a-b)$。
+  （1）上式也常写作：存在 $\theta\in(0,1)$ 使得 $f(a)-f(b)=f'\bigl(a+\theta(b-a)\bigr)(a-b)$。
 
   （2）Rolle 定理与 Lagrange 定理不要求 $f'$ 连续，但闭区间上的连续性不能随意省略：例如在 $[0,1)$ 上取 $f(x)=x$、另取 $f(1)=0$，两端等值而内部导数恒为 $1$。
 \end{remark}
@@ -141,7 +142,8 @@
 \begin{proof}
   任意两点间的平均变化率都等于某个内点的导数，因而只能为零。
 
-  任取 $x_1,x_2\in[a,b]$，不妨设 $x_1<x_2$。由 Lagrange 中值定理知 $\exists\xi\in(x_1,x_2)\subseteq(a,b)$使得   \[
+  任取 $x_1,x_2\in[a,b]$，不妨设 $x_1<x_2$。由 Lagrange 中值定理知 $\exists\xi\in(x_1,x_2)\subseteq(a,b)$ 使得
+  \[
     f(x_1)-f(x_2)=f'(\xi)(x_1-x_2)=0,
   \]
   故 $f(x_1)=f(x_2)$。因此 $f$ 为常数。
@@ -149,7 +151,8 @@
 
 \begin{courseboard}
 \begin{corollary}
-  设 $f,g\in C[a,b]$，在 $(a,b)$ 上可导，且 $f'(x)=g'(x)$，$\forall x\in(a,b)$，则 $\exists c\in\R$使得   \[
+  设 $f,g\in C[a,b]$，在 $(a,b)$ 上可导，且 $f'(x)=g'(x)$，$\forall x\in(a,b)$，则 $\exists c\in\R$ 使得
+  \[
     f(x)=g(x)+c.
   \]
 \end{corollary}
@@ -172,7 +175,8 @@
 \begin{proof}
   \textbf{思路：}对任意两点之间的割线用中值定理，割线斜率便继承导数的符号。以下写出严格递增的情形，其余情形改用相应的不等号。
 
-  (2) 如不成立，则 $\exists x_1,x_2\in[a,b]$使得 $x_1<x_2$ 但 $f(x_1)\ge f(x_2)$。由 Lagrange 中值定理，$\exists\xi\in(x_1,x_2)$使得   \[
+  (2) 如不成立，则 $\exists x_1,x_2\in[a,b]$ 使得 $x_1<x_2$ 但 $f(x_1)\ge f(x_2)$。由 Lagrange 中值定理，$\exists\xi\in(x_1,x_2)$ 使得
+  \[
     f(x_1)-f(x_2)
     =\underbrace{f'(\xi)}_{>0}\underbrace{(x_1-x_2)}_{<0}<0,
   \]
@@ -188,25 +192,26 @@
 \end{proposition}
 \end{courseboard}
 
-\begin{remark}
-  该结论不只对 $[a,b]$ 成立，对一般的无界区间也对。
-\end{remark}
-
 \begin{proof}
   \textbf{思路：}中间点依赖于所选两点，但导数的界与中间点无关，正可作为所有点对共用的 Lipschitz 常数。
 
-  任取 $x_1,x_2\in[a,b]$，不妨设 $x_1<x_2$。由 Lagrange 中值定理，$\exists\xi\in(x_1,x_2)$使得   \[
+  任取 $x_1,x_2\in[a,b]$，不妨设 $x_1<x_2$。由 Lagrange 中值定理，$\exists\xi\in(x_1,x_2)$ 使得
+  \[
     |f(x_1)-f(x_2)|=|f'(\xi)(x_1-x_2)|=|f'(\xi)|\,|x_1-x_2|.
   \]
-  由于 $f'$ 在 $(a,b)$ 上有界，故
+  由于 $f'$ 在 $(a,b)$ 上有界，取
   \[
     L:=1+\sup_{x\in(a,b)}|f'(x)|<+\infty,
   \]
-  故 $|f(x_1)-f(x_2)|\le L|x_1-x_2|$，即 $f$ 在 $[a,b]$ 上 Lipschitz 连续。
+  即得 $|f(x_1)-f(x_2)|\le L|x_1-x_2|$，即 $f$ 在 $[a,b]$ 上 Lipschitz 连续。
 \end{proof}
 
+\begin{remark}
+  该结论不只对闭区间 $[a,b]$ 成立，对一般的（含无界）区间也同样成立。
+\end{remark}
+
 \begin{example}
-  $f(x)=\arctan x$，$f'(x)=\dfrac{1}{1+x^2}\in(0,1]$，故 $f$ 在 $\R$ 上 Lipschitz 连续。
+  对 $f(x)=\arctan x$，其导数满足 $f'(x)=\dfrac{1}{1+x^2}\in(0,1]$，故 $f$ 在 $\R$ 上 Lipschitz 连续。
 \end{example}
 
 \begin{remark}
@@ -219,7 +224,8 @@
 \end{remark}
 
 \begin{example}
-  设 $f\in C[0,1]$，在 $(0,1)$ 上可导，且 $f(0)=0$，$f(1)=1$。证明：$\exists\xi_1,\xi_2\in(0,1)$，$\xi_1\ne\xi_2$，使得   \[
+  设 $f\in C[0,1]$，在 $(0,1)$ 上可导，且 $f(0)=0$，$f(1)=1$。证明：$\exists\xi_1,\xi_2\in(0,1)$，$\xi_1\ne\xi_2$，使得
+  \[
     \frac{4}{f'(\xi_1)}+\frac{3}{f'(\xi_2)}=7.
   \]
 \end{example}
@@ -279,7 +285,8 @@
 
 \begin{courseboard}
 \begin{theorem}[Cauchy 中值定理]
-  设 $f,g\in C[a,b]$，在 $(a,b)$ 中可导，则 $\exists\xi\in(a,b)$使得   \[
+  设 $f,g\in C[a,b]$，在 $(a,b)$ 中可导，则 $\exists\xi\in(a,b)$ 使得
+  \[
     \bigl(f(b)-f(a)\bigr)g'(\xi)=\bigl(g(b)-g(a)\bigr)f'(\xi).
   \]
 \end{theorem}
@@ -307,7 +314,7 @@
 \end{proof}
 
 \begin{remark}[$g'(x)\ne0$ 时的证明]
-  设 $g'(x)\ne0$，$\forall x\in(a,b)$。由于 $g'(x)\ne0$，由本节稍后独立证明的 Darboux 定理知 $g'$ 不变号，故 $g$ 在 $[a,b]$ 上严格单调。若递减就将 $g$ 换成 $-g$，故先按递增情形写出反函数
+  设 $g'(x)\ne0$，$\forall x\in(a,b)$。由于 $g'(x)\ne0$，由本节稍后独立证明的 Darboux 定理知 $g'$ 不变号，因此 $g$ 在 $[a,b]$ 上严格单调。若递减就将 $g$ 换成 $-g$，故先按递增情形写出反函数
   \[
     g^{-1}:[g(a),g(b)]\to[a,b],
   \]
@@ -327,7 +334,8 @@
   \[
     h'(x)=f'\bigl(g^{-1}(x)\bigr)\bigl(g^{-1}(x)\bigr)'=\frac{f'(t)}{g'(t)}.
   \]
-  由 Lagrange 中值定理，$\exists\eta\in(g(a),g(b))$使得   \[
+  由 Lagrange 中值定理，$\exists\eta\in(g(a),g(b))$ 使得
+  \[
     h'(\eta)=\frac{f(b)-f(a)}{g(b)-g(a)}.
   \]
   令 $\xi=g^{-1}(\eta)\in(a,b)$，则
@@ -343,7 +351,8 @@
 
 \begin{courseboard}
 \begin{theorem}[Darboux，导函数的介值性]
-  设 $f$ 在 $[a,b]$ 上可导，$f'(a)\ne f'(b)$，则对任意 $f'(a)$ 与 $f'(b)$ 之间（不含两端）的 $\lambda\in\R$，$\exists\xi\in(a,b)$使得   \[
+  设 $f$ 在 $[a,b]$ 上可导，$f'(a)\ne f'(b)$，则对任意 $f'(a)$ 与 $f'(b)$ 之间（不含两端）的 $\lambda\in\R$，$\exists\xi\in(a,b)$ 使得
+  \[
     f'(\xi)=\lambda.
   \]
 \end{theorem}
@@ -360,9 +369,9 @@
   \[
     F'(a)=f'(a)-\lambda<0,\qquad F'(b)=f'(b)-\lambda>0.
   \]
-  欲证存在 $\xi\in(a,b)$ 使得 $F'(\xi)=0$。由于 $F\in C[a,b]$，$F$ 在 $[a,b]$ 上取到最小值，设其在 $x_0\in[a,b]$ 处取到。下证 $x_0\in(a,b)$。
+  欲证存在 $\xi\in(a,b)$ 使得 $F'(\xi)=0$。由于 $F\in C[a,b]$，$F$ 在 $[a,b]$ 上取到最小值，设其在 $x_0\in[a,b]$ 处取到。要证 $x_0\in(a,b)$。
 
-  由于 $F'(a)<0$，故由定义，存在 $\delta_1>0$，使得 $\forall x\in(a,a+\delta_1)$ 都有
+  由于 $F'(a)<0$，因此由定义，存在 $\delta_1>0$，使得 $\forall x\in(a,a+\delta_1)$ 都有
   \[
     \frac{F(x)-F(a)}{x-a}<0,
   \]
@@ -372,7 +381,7 @@
   \]
   故 $x_0\ne a$。
 
-  同理，由 $F'(b)>0$ 知存在 $\delta_2>0$使得对任意 $x\in(b-\delta_2,b)$ 都有
+  同理，由 $F'(b)>0$ 知存在 $\delta_2>0$ 使得对任意 $x\in(b-\delta_2,b)$ 都有
   \[
     \frac{F(x)-F(b)}{x-b}>0,
   \]
@@ -386,7 +395,7 @@
 \end{proof}
 
 \begin{remark}
-  介值性 $\not\Rightarrow$ 连续性。例如
+  导数具有介值性并不蕴含连续性。例如
   \[
     f(x)=
     \begin{cases}
@@ -418,10 +427,12 @@
 
   只需证明存在 $\delta>0$，使得 $f$ 在 $(0,\delta]$ 上一致连续，因为 $f$ 在 $[\delta/2,1]$ 上一致连续。把两段各自的容许距离与 $\delta/2$ 取最小值，即可保证距离足够近的两点同属其中一段。
 
-  由于 $\lim_{x\to0+}\sqrt{x}f'(x)=c\in\R$，故 $\exists M>0$，$\delta>0$，使得   \[
+  由于 $\lim_{x\to0+}\sqrt{x}f'(x)=c\in\R$，因此 $\exists M>0$，$\delta>0$，使得
+  \[
     |\sqrt{x}f'(x)|\le M,\qquad\forall x\in(0,\delta].
   \]
-  故对任意 $x_1,x_2\in(0,\delta]$（$x_1<x_2$），考虑 $|f(x_1)-f(x_2)|$。令 $g(x)=\sqrt{x}$，对 $f,g$ 用 Cauchy 中值定理，$\exists\xi\in(x_1,x_2)$使得   \[
+  故对任意 $x_1,x_2\in(0,\delta]$（$x_1<x_2$），考虑 $|f(x_1)-f(x_2)|$。令 $g(x)=\sqrt{x}$，对 $f,g$ 用 Cauchy 中值定理，$\exists\xi\in(x_1,x_2)$ 使得
+  \[
     \frac{f(x_1)-f(x_2)}{\sqrt{x_1}-\sqrt{x_2}}
     =\frac{f'(\xi)}{\frac1{2\sqrt{\xi}}},
   \]
@@ -658,7 +669,8 @@
 \begin{proof}
   \textbf{思路：}分母的绝对值趋于正无穷，无法在端点补值。改在端点附近固定一个参照点，比较两函数的增量。除以 $g(x)$ 后，固定点给出的两个常数项都会变得可忽略。
 
-  先证 $l\in\R$，$x\to a+$ 的情况。任取 $\varepsilon\in(0,1)$，则由 $\lim_{x\to a+}\dfrac{f'(x)}{g'(x)}=l$ 知，$\exists\eta\in(0,\delta)$使得   \[
+  先证 $l\in\R$，$x\to a+$ 的情况。任取 $\varepsilon\in(0,1)$，则由 $\lim_{x\to a+}\dfrac{f'(x)}{g'(x)}=l$ 知，$\exists\eta\in(0,\delta)$ 使得
+  \[
     \left|\frac{f'(x)}{g'(x)}-l\right|<\varepsilon,\qquad\forall x\in(a,a+\eta).
   \]
   固定这样的 $\eta$。取 $a<x<a+\eta$，由 Rolle 定理及 $g'$ 处处非零知 $g(x)\ne g(a+\eta)$。考虑
@@ -681,7 +693,7 @@
     \le\left|\frac{f(x)-f(a+\eta)}{g(x)-g(a+\eta)}\right|\cdot\left|\frac{g(a+\eta)}{g(x)}\right|
     +\left|\frac{f(a+\eta)}{g(x)}\right|.
   \]
-  又 $\lim_{x\to a+}g(x)=\infty$，知存在 $\eta'\in(0,\eta)$使得当 $x\in(a,a+\eta')$ 时
+  又 $\lim_{x\to a+}g(x)=\infty$，知存在 $\eta'\in(0,\eta)$ 使得当 $x\in(a,a+\eta')$ 时
   \[
     \left|\frac{g(a+\eta)}{g(x)}\right|\le\varepsilon,\qquad
     \left|\frac{f(a+\eta)}{g(x)}\right|\le\varepsilon.
@@ -801,7 +813,7 @@
   \[
     R_n(x):=f(x)-T_n(x)
   \]
-  为相应的{\bfseries 余项}。若 $x_0=0$，亦称 $T_n(x)$ 为 $f$ 的 $n$ 阶{\bfseries Maclaurin 多项式}。
+  为相应的{\bfseries 余项}。若 $x_0=0$，也称 $T_n(x)$ 为 $f$ 的 $n$ 阶{\bfseries Maclaurin 多项式}。
 \end{definition}
 \end{courseconcept}
 
@@ -823,7 +835,7 @@
   \[
     R_n^{(k)}(x_0)=0,\qquad k=0,1,\dots,n.
   \]
-  下证 $\displaystyle\lim_{x\to x_0}\frac{R_n(x)}{(x-x_0)^n}=0$。对 $\dfrac{R_n(x)}{(x-x_0)^n}$，前 $n-1$ 次求导所需的导数在 $x_0$ 的邻域内存在，且各阶分子在 $x_0$ 处连续并取值 $0$。因此，只要最后的差商极限存在，就可从最后一步逐次用洛必达法则推回，得
+  欲证 $\displaystyle\lim_{x\to x_0}\frac{R_n(x)}{(x-x_0)^n}=0$。对 $\dfrac{R_n(x)}{(x-x_0)^n}$，前 $n-1$ 次求导所需的导数在 $x_0$ 的邻域内存在，且各阶分子在 $x_0$ 处连续并取值 $0$。因此，只要最后的差商极限存在，就可从最后一步逐次用洛必达法则推回，得
   \[
     \lim_{x\to x_0}\frac{R_n(x)}{(x-x_0)^n}
     =\lim_{x\to x_0}\frac{R_n^{(n-1)}(x)}{n!\,(x-x_0)}.
@@ -937,7 +949,7 @@
     f'(x)=(n+1)x^n\sin\frac1{x^n}+x^{n+1}\cos\frac1{x^n}\Bigl(-\frac{n}{x^{n+1}}\Bigr)
     =(n+1)x^n\sin\frac1{x^n}-n\cos\frac1{x^n},
   \]
-  由于 $f'(0)=\lim_{x\to0}x^n\sin(1/x^n)=0$，而上式在 $x\to0$ 时没有极限，故 $f'$ 在零点不连续，不可能在那里可导，$f''(0)$ 不存在。
+  由于 $f'(0)=\lim_{x\to0}x^n\sin(1/x^n)=0$，而上式在 $x\to0$ 时没有极限，因此 $f'$ 在零点不连续，不可能在那里可导，$f''(0)$ 不存在。
 \end{example}
 
 \begin{example}
@@ -1091,7 +1103,8 @@ Peano 余项说明靠近中心时误差有多小，但若指定一个固定点�
 \Needspace{9\baselineskip}
 \begin{courseboard}
 \begin{theorem}[带 Lagrange 余项的 Taylor 公式]
-  设 $f$ 在 $(a,b)$ 上 $(n+1)$ 阶可导，$x_0,x\in(a,b)$ 且 $x\ne x_0$，则 $\exists\xi$ 介于 $x_0$ 与 $x$ 之间使得   \[
+  设 $f$ 在 $(a,b)$ 上 $(n+1)$ 阶可导，$x_0,x\in(a,b)$ 且 $x\ne x_0$，则 $\exists\xi$ 介于 $x_0$ 与 $x$ 之间使得
+  \[
     f(x)=\sum_{k=0}^n\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k
     +\frac{f^{(n+1)}(\xi)}{(n+1)!}(x-x_0)^{n+1}.
   \]
@@ -1125,6 +1138,7 @@ Peano 余项说明靠近中心时误差有多小，但若指定一个固定点�
 \end{proof}
 
 \begin{example}
+  对 $\ee^x$ 作 $n$ 阶 Maclaurin 展开，得
   \[
     \ee^x=1+x+\frac{x^2}{2!}+\cdots+\frac{x^n}{n!}+\frac{\ee^\xi}{(n+1)!}x^{n+1},
   \]
@@ -1132,7 +1146,8 @@ Peano 余项说明靠近中心时误差有多小，但若指定一个固定点�
 \end{example}
 
 \begin{remark}
-  余项可写成以下等价的形式：$\exists\theta\in(0,1)$使得   \[
+  余项可写成以下等价的形式：$\exists\theta\in(0,1)$ 使得
+  \[
     \text{余项}=\frac{f^{(n+1)}\bigl(x_0+\theta(x-x_0)\bigr)}{(n+1)!}(x-x_0)^{n+1}.
   \]
   例如对 $\ee^x$，余项为 $\dfrac{\ee^{\theta x}}{(n+1)!}x^{n+1}$。
@@ -1149,7 +1164,7 @@ Peano 余项说明靠近中心时误差有多小，但若指定一个固定点�
   \[
     \ln(1+x)=x+\frac{f''(\xi)}{2!}x^2.
   \]
-  因 $f''(\xi)=\Bigl(\dfrac1{1+\xi}\Bigr)'=-\dfrac1{(1+\xi)^2}$，故
+  因 $f''(\xi)=\Bigl(\dfrac1{1+\xi}\Bigr)'=-\dfrac1{(1+\xi)^2}$，
   \[
     \ln(1+x)=x-\frac{x^2}{2(1+\xi)^2}\le x.
   \]
@@ -1261,7 +1276,7 @@ Peano 余项说明靠近中心时误差有多小，但若指定一个固定点�
     |R_n(x)|=\frac{n!}{n!}\,\frac{|x-\eta|^n|x|}{(1+\eta)^{n+1}}
     =\frac{|x|}{1+\theta x}\Bigl(\frac{1-\theta}{1+\theta x}\Bigr)^n|x|^n.
   \]
-  因 $-1<x<0$ 且 $0<\theta<1$，有 $1+\theta x>1-\theta>0$ 与 $1+\theta x>1+x>0$，故 $\dfrac{1-\theta}{1+\theta x}<1$，从而
+  因 $-1<x<0$ 且 $0<\theta<1$，有 $1+\theta x>1-\theta>0$ 与 $1+\theta x>1+x>0$，因此 $\dfrac{1-\theta}{1+\theta x}<1$，从而
   \[
     |R_n(x)|\le\frac{|x|}{1+x}|x|^n\longrightarrow0\qquad(n\to\infty).
   \]
@@ -1303,7 +1318,8 @@ Taylor 多项式在同一点匹配多阶导数；若手中掌握的是函数在�
 \]
 故系数矩阵非奇异，存在唯一解 $(a_0,a_1,\dots,a_n)^{\mathsf{T}}$。
 
-更显式的插值多项式的表示：观察若对 $i\in\{0,1,\dots,n\}$ 可找到至多 $n$ 次的多项式 $L_i(x)$使得 \[
+为给出插值多项式更显式的表达式，观察若对每个 $i\in\{0,1,\dots,n\}$ 都能构造至多 $n$ 次的多项式 $L_i(x)$，使得
+\[
   L_i(x_j)=
   \begin{cases}
     0,&i\ne j,\\
@@ -1407,6 +1423,7 @@ Taylor 多项式在同一点匹配多阶导数；若手中掌握的是函数在�
 次数越高，分母里的阶乘增长越快，误差就一定越小吗？
 
 \begin{example}[Runge 现象]
+  考虑光滑函数
   \[
     f(x)=\frac{1}{1+x^2}\in C^\infty(\R).
   \]
@@ -1423,12 +1440,12 @@ Taylor 多项式在同一点匹配多阶导数；若手中掌握的是函数在�
 \]
 例如 $n=2$ 时，插值点是 $-5,0,5$，由对称性得 $P_2(x)=1-x^2/26$，故 $P_2(9/2)=23/104$，原函数值仅为 $4/85$。在固定点上观察有限次误差，可以提示应当考察靠近端点的区域。要判定整段上的最大误差是否趋于零，还需下面的估计。
 
-为什么这里的误差确实会变大？只看偶数次 $n=2m$。置 $h=5/m$，节点为 $jh$（$-m\le j\le m$）。插值多项式 $P$ 由对称性及唯一性可知是偶函数。因 $1-(1+x^2)P(x)$ 是次数至多 $2m+2$ 的偶多项式，在节点上都为零，故
+为什么这里的误差确实会变大？只看偶数次 $n=2m$。置 $h=5/m$，节点为 $jh$（$-m\le j\le m$）。插值多项式 $P$ 由对称性及唯一性可知是偶函数。因 $1-(1+x^2)P(x)$ 是次数至多 $2m+2$ 的偶多项式，在节点上都为零，
 \[
   1-(1+x^2)P(x)=C_m x\omega(x),\qquad
   \omega(x)=x\prod_{j=1}^m(x^2-j^2h^2).
 \]
-在这个多项式恒等式中代入 $x=\ii$，可得 $|C_m|^{-1}=\prod_{j=1}^m(1+j^2h^2)$。当 $m\ge10$ 时，由算术平均不小于几何平均，
+将上述多项式恒等式两边视为复系数多项式并代入 $x=\ii$，可得 $|C_m|^{-1}=\prod_{j=1}^m(1+j^2h^2)$。当 $m\ge10$ 时，由算术平均不小于几何平均，
 \[
   |C_m|^{-1/m}\le 1+\frac{25(m+1)(2m+1)}{6m^2}<11 .
 \]
@@ -1437,7 +1454,7 @@ Taylor 多项式在同一点匹配多阶导数；若手中掌握的是函数在�
   |\omega(t)|\ge\frac{h^{2m+1}}4{(2m-1)!}
   \ge\frac{5}{8m^2}\left(\frac{10}{\ee}\right)^{2m}.
 \]
-最后用了 §7.5 中 $\ee^u$ 的带 Lagrange 余项的 Taylor 展开（对 $u=2m>0$ 各项及余项皆正）给出的 $\ee^{2m}>\frac{(2m)^{2m}}{(2m)!}$。由 $t/(1+t^2)\ge1/11$ 及第三回的估计 $\ee\le3$，有
+最后一步用到 §7.5 中 $\ee^u$ 带 Lagrange 余项的 Taylor 展开：对 $u=2m>0$，各项与余项皆正，从而 $\ee^{2m}>\frac{(2m)^{2m}}{(2m)!}$。由 $t/(1+t^2)\ge1/11$ 及第三回的估计 $\ee\le3$，有
 \[
   |f(t)-P(t)|\ge\frac{5}{88m^2}\left(\frac{100}{99}\right)^m\longrightarrow+\infty.
 \]
@@ -1507,7 +1524,7 @@ Taylor 多项式在同一点匹配多阶导数；若手中掌握的是函数在�
 \begin{proof}
   \textbf{思路：}若知道整个邻域中二阶导数的符号，便能先判断一阶导数的单调性，再利用它在中心的零值确定两侧的符号。
 
-  由 $f''\ge0$，故 $f'$ 在 $(x_0-\delta,x_0+\delta)$ 上单调增，于是
+  因 $f''\ge0$，因此 $f'$ 在 $(x_0-\delta,x_0+\delta)$ 上单调增，于是
   \[
     f'(x)
     \begin{cases}
@@ -1528,7 +1545,9 @@ Taylor 多项式在同一点匹配多阶导数；若手中掌握的是函数在�
 \end{proposition}
 \end{courseboard}
 
-后一命题中，即使没有规定 $f''(x_0)$ 的符号，也能在 $x_0$ 与任意邻点之间对 $f'$ 用中值定理。中间点不等于 $x_0$，所以 $f'(x)-f'(x_0)$ 与 $x-x_0$ 严格同号。
+\begin{proof}
+  即使未规定 $f''(x_0)$ 的符号，也可在 $x_0$ 与任意邻点 $x\ne x_0$ 之间对 $f'$ 应用 Lagrange 中值定理。由于中值点落在 $(x_0,x)$ 或 $(x,x_0)$ 内而不等于 $x_0$，因此 $f'(x)-f'(x_0)$ 与 $x-x_0$ 严格同号，从而 $f$ 在 $x_0$ 左侧严格递减、右侧严格递增，即 $x_0$ 为严格极小值点。
+\end{proof}
 
 \begin{example}
   考察下列函数在原点的极值和原点附近二阶导数的符号。
@@ -1679,7 +1698,7 @@ Taylor 多项式在同一点匹配多阶导数；若手中掌握的是函数在�
 
   情形 1：$m=2$ 时，两权重都正时由凸性定义即得，某个权重为零时两边相等。
 
-  情形 2：假设对 $m=n-1$ 情形成立，下证对 $m=n$ 情形成立。设
+  情形 2：假设对 $m=n-1$ 情形成立，欲证对 $m=n$ 情形成立。设
   \[
     \sum_{k=1}^{n}t_k=1,\qquad t_k\ge0.
   \]
@@ -1765,7 +1784,7 @@ Taylor 多项式在同一点匹配多阶导数；若手中掌握的是函数在�
   \[
     f\bigl(tx_1+(1-t)x_3\bigr)\le tf(x_1)+(1-t)f(x_3).
   \]
-  由 $x_2\in(x_1,x_3)$ 任意，故上式对任意 $t\in(0,1)$ 成立，从而 $f$ 为凸函数。
+  因 $x_2\in(x_1,x_3)$ 任意，上式对任意 $t\in(0,1)$ 成立，从而 $f$ 为凸函数。
 \end{proof}
 
 \begin{remark}
@@ -1829,7 +1848,7 @@ Taylor 多项式在同一点匹配多阶导数；若手中掌握的是函数在�
 至于凸函数的可导性，可以先看最经典的折线例子。
 
 \begin{example}
-  $f(x)=|x|$。它是凸函数，原点的左右导数分别为 $-1$ 和 $1$。凸性允许折角，却不允许割线斜率随端点向右移动而减小。
+  考察 $f(x)=|x|$。它是凸函数，在原点的左右导数分别为 $-1$ 和 $1$。凸性允许折角，却不允许割线斜率随端点向右移动而减小。
 \end{example}
 
 \begin{courseboard}
@@ -1907,7 +1926,7 @@ Taylor 多项式在同一点匹配多阶导数；若手中掌握的是函数在�
     f'_+(x)\le\frac{f(y)-f(x)}{y-x}\le f'_-(y).
   \]
 
-  （4）由于 $f'_+$ 单调增，故 $\lim_{x\to x_0^+}f'_+(x)$ 存在。下面证明它等于 $f'_+(x_0)$。
+  （4）由于 $f'_+$ 单调增，因此 $\lim_{x\to x_0^+}f'_+(x)$ 存在。欲证它等于 $f'_+(x_0)$。
 
   首先，对任意 $x>x_0$，由第（3）步及同一点处左右导数的大小关系，有 $f'_+(x)\ge f'_+(x_0)$，故
   \[
@@ -1999,6 +2018,8 @@ Taylor 多项式在同一点匹配多阶导数；若手中掌握的是函数在�
   为 $f$ 在 $x_0$ 处的一条{\bfseries 支撑线}。
 \end{definition}
 \end{courseconcept}
+
+几何上，凸函数恰好等价于在每一点都存在这样一条从下方托住图像的支撑线。
 
 \begin{courseboard}
 \begin{theorem}[凸函数的支撑线刻画]
@@ -2098,7 +2119,7 @@ Taylor 多项式在同一点匹配多阶导数；若手中掌握的是函数在�
 \begin{proof}
   \textbf{思路：}在可导点，左右导数相同，支撑线只可能是切线。若导数单调，比较任一割线的中间斜率和切点处的斜率即可验证切线在下方。
 
-  情形 1：若 $f$ 为凸函数，则由前面关于单侧导数的定理，$f'_+$ 与 $f'_-$ 均单调，从而 $f'$ 单调增。
+  (1) 若 $f$ 为凸函数，则由前面关于单侧导数的定理，$f'_+$ 与 $f'_-$ 均单调，从而 $f'$ 单调增。
 
   反之，若 $f'$ 单调增，则对任意 $x_0\in(a,b)$，考虑
   \[
@@ -2108,7 +2129,7 @@ Taylor 多项式在同一点匹配多阶导数；若手中掌握的是函数在�
   \[
     \frac{f(x)-f(x_0)}{x-x_0}=f'(\xi)\le f'(x_0).
   \]
-  由于 $x-x_0<0$，故
+  由于 $x-x_0<0$，因此
   \[
     f(x)\ge f(x_0)+f'(x_0)(x-x_0).
   \]
@@ -2122,7 +2143,7 @@ Taylor 多项式在同一点匹配多阶导数；若手中掌握的是函数在�
   \]
   因此 $l$ 为 $f$ 在 $x_0$ 处的支撑线。由上述定理，$f$ 为凸函数。
 
-  情形 2：若 $f$ 为凸函数，则由支撑线定理，取 $k=f'(x_0)$ 即得所需不等式。反之，若该不等式成立，则 $l$ 为支撑线，故 $f$ 为凸函数。
+  (2) 若 $f$ 为凸函数，则由支撑线定理，取 $k=f'(x_0)$ 即得所需不等式。反之，若该不等式成立，则 $l$ 为支撑线，故 $f$ 为凸函数。
 \end{proof}
 
 \begin{remark}
@@ -2159,14 +2180,14 @@ Taylor 多项式在同一点匹配多阶导数；若手中掌握的是函数在�
 \end{proof}
 
 \begin{example}
-  $f(x)=x^4$。$f$ 的导数 $4x^3$ 严格递增，故 $f$ 为严格凸函数，但
+  考察 $f(x)=x^4$。其导数 $4x^3$ 严格递增，故 $f$ 为严格凸函数，但
   \[
     f''(x)=12x^2,\qquad f''(0)=0.
   \]
 \end{example}
 
 \begin{example}
-  $f(x)=\ln x$。则
+  对 $f(x)=\ln x$，有
   \[
     f''(x)=\Bigl(\frac1x\Bigr)'=-\frac1{x^2}<0,
   \]
@@ -2268,7 +2289,7 @@ Taylor 多项式在同一点匹配多阶导数；若手中掌握的是函数在�
 
 \begin{courseboard}
 \begin{proposition}
-  设 $f:\R\to\R$ 为凸函数。若 $f$ 不是常数，则 $f$ 无界。换言之，若 $f$ 有界，则 $f$ 为常数。
+  设 $f:\R\to\R$ 为凸函数。若 $f$ 不是常数，则 $f$ 无界。也就是说，若 $f$ 有界，则 $f$ 为常数。
 \end{proposition}
 \end{courseboard}
 
@@ -2310,14 +2331,14 @@ Taylor 多项式在同一点匹配多阶导数；若手中掌握的是函数在�
 \begin{proof}
   \textbf{思路：}把凹凸性的改变转成导函数单调方向的改变，并借 $f''(x_0)$ 存在保证 $f'$ 在 $x_0$ 连续，使原函数的拐点成为 $f'$ 的极值点，再用 Fermat 定理。
 
-  由于 $f''(x_0)$ 存在，$f'$ 在 $x_0$ 的某个邻域 $[x_0-\delta,x_0+\delta]$ 内有定义，且 $f'$ 在 $x_0$ 处可导从而连续。因 $x_0$ 为拐点，存在 $\delta_0\in(0,\delta]$ 使 $f$ 在 $[x_0-\delta_0,x_0]$ 与 $[x_0,x_0+\delta_0]$ 上的凹凸性相反，故 $f'$ 在开区间 $(x_0-\delta_0,x_0)$ 与 $(x_0,x_0+\delta_0)$ 上的单调性相反；结合 $f'$ 在 $x_0$ 处的连续性，即可推出 $f'$ 在 $[x_0-\delta_0,x_0]$ 与 $[x_0,x_0+\delta_0]$ 上单调性相反，因此 $x_0$ 为 $f'$ 的一个极值点。由 Fermat 定理得
+  由于 $f''(x_0)$ 存在，$f'$ 在 $x_0$ 的某个邻域 $[x_0-\delta,x_0+\delta]$ 内有定义，且 $f'$ 在 $x_0$ 处可导从而连续。因 $x_0$ 为拐点，存在 $\delta_0\in(0,\delta]$ 使 $f$ 在 $[x_0-\delta_0,x_0]$ 与 $[x_0,x_0+\delta_0]$ 上的凹凸性相反，所以 $f'$ 在开区间 $(x_0-\delta_0,x_0)$ 与 $(x_0,x_0+\delta_0)$ 上的单调性相反；结合 $f'$ 在 $x_0$ 处的连续性，即可推出 $f'$ 在 $[x_0-\delta_0,x_0]$ 与 $[x_0,x_0+\delta_0]$ 上单调性相反，因此 $x_0$ 为 $f'$ 的一个极值点。由 Fermat 定理得
   \[
     f''(x_0)=0.
   \]
 \end{proof}
 
 \begin{example}
-  $f(x)=\arctan x$。则
+  对 $f(x)=\arctan x$，有
   \[
     f'(x)=\frac1{1+x^2},
     \qquad
@@ -2327,7 +2348,7 @@ Taylor 多项式在同一点匹配多阶导数；若手中掌握的是函数在�
 \end{example}
 
 \begin{example}
-  $f(x)=x^4$。则
+  对 $f(x)=x^4$，有
   \[
     f''(x)=12x^2\ge0,\qquad f''(0)=0.
   \]
@@ -2359,7 +2380,7 @@ Taylor 多项式在同一点匹配多阶导数；若手中掌握的是函数在�
   \[
     f''(x)=(x-x_0)\bigl(f'''(x_0)+o(1)\bigr)\qquad(x\to x_0).
   \]
-  由于 $f'''(x_0)\ne0$，括号内的量在 $x_0$ 附近保持同号，故 $f''$ 在 $x_0$ 左右两侧分别保持相反的符号。因此两侧凹凸性相反，$x_0$ 为 $f$ 的拐点。
+  由于 $f'''(x_0)\ne0$，括号内的量在 $x_0$ 附近保持同号，因此 $f''$ 在 $x_0$ 左右两侧分别保持相反的符号。因此两侧凹凸性相反，$x_0$ 为 $f$ 的拐点。
 \end{proof}
 
 \BookSection{7.10}{渐近线与函数作图}
@@ -2375,9 +2396,11 @@ Taylor 多项式在同一点匹配多阶导数；若手中掌握的是函数在�
 
 斜渐近线 $y=kx+b$ 要求 $f(x)-(kx+b)\to0$。先除以 $x$ 读出斜率，再减去 $kx$ 检验截距。只检验第一步会误判，例如 $x+\sqrt x$ 与 $x$ 之比趋于 $1$，两者之差却无界。
 
+要刻画曲线与直线的距离如何趋于零，先按自变量的趋近方向区分三类渐近线。
+
 \begin{courseconcept}
 \begin{definition}[渐近线]
-  要量出曲线和直线的距离怎样趋于零，先分清趋近的方向。
+  设 $f$ 为实值函数：
   \begin{enumerate}[label=(\arabic*)]
     \item 若
     \[
@@ -2405,15 +2428,15 @@ Taylor 多项式在同一点匹配多阶导数；若手中掌握的是函数在�
 \end{courseconcept}
 
 \begin{example}
-  $f(x)=\arctan x$。在正、负无穷两端的水平渐近线分别为 $y=\pi/2$ 与 $y=-\pi/2$。
+  对 $f(x)=\arctan x$，其在正、负无穷两端的水平渐近线分别为 $y=\pi/2$ 与 $y=-\pi/2$。
 \end{example}
 
 \begin{example}
-  $f(x)=\dfrac1{x-1}$。在 $x=1$ 两侧函数值的绝对值趋于无穷，故有垂直渐近线 $x=1$。在无穷远处还有水平渐近线 $y=0$。
+  对 $f(x)=\dfrac1{x-1}$，在 $x=1$ 两侧函数值的绝对值趋于无穷，故有垂直渐近线 $x=1$。在无穷远处还有水平渐近线 $y=0$。
 \end{example}
 
 \begin{example}
-  $y=\sqrt{x^2+1}$。由于
+  考察曲线 $y=\sqrt{x^2+1}$。由于
   \[
     \lim_{x\to+\infty}\frac{\sqrt{x^2+1}}x=1,
   \]
@@ -2438,23 +2461,11 @@ Taylor 多项式在同一点匹配多阶导数；若手中掌握的是函数在�
       <0,&x<0.
     \end{cases}
   \]
-  又
+  在无穷远处有 $\lim_{x\to\pm\infty}f(x)=0$。求一阶与二阶导数得
   \[
-    \lim_{x\to\pm\infty}f(x)=0.
+    f'(x)=\frac{2(1-x^2)}{(1+x^2)^2},\qquad f''(x)=\frac{4x(x^2-3)}{(x^2+1)^3}.
   \]
-  求导得
-  \[
-    f'(x)=\frac{2(1-x^2)}{(1+x^2)^2}.
-  \]
-  故 $f$ 在 $[-1,1]$ 上单调增，在 $(-\infty,-1]$ 及 $[1,+\infty)$ 上单调减，且
-  \[
-    f(1)=1,\qquad f(-1)=-1.
-  \]
-  再求导得
-  \[
-    f''(x)=\frac{4x(x^2-3)}{(x^2+1)^3}.
-  \]
-  故 $f$ 在 $(-\infty,-\sqrt3)$ 与 $(0,\sqrt3)$ 上为凹函数，在 $(-\sqrt3,0)$ 与 $(\sqrt3,+\infty)$ 上为凸函数。因此 $-\sqrt3,0,\sqrt3$ 均为拐点的横坐标，图像两端靠近水平渐近线 $y=0$。
+  由 $f'$ 的符号可知，$f$ 在 $[-1,1]$ 上单调增，在 $(-\infty,-1]$ 及 $[1,+\infty)$ 上单调减，且极值满足 $f(1)=1$、$f(-1)=-1$。由 $f''$ 的符号可知，$f$ 在 $(-\infty,-\sqrt3)$ 与 $(0,\sqrt3)$ 上为凹函数，在 $(-\sqrt3,0)$ 与 $(\sqrt3,+\infty)$ 上为凸函数。因此 $-\sqrt3,0,\sqrt3$ 均为拐点的横坐标，图像两端靠近水平渐近线 $y=0$。
 \end{solution}
 
 \begin{example}

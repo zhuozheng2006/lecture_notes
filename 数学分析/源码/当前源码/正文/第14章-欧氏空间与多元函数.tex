@@ -6,9 +6,11 @@
 \]
 都趋于零，能否保证在原点附近 $|T(x,y)|<1/4$？答案是否定的：沿抛物线 $y=x^2$ 趋近原点时，$T(x,y)$ 恒等于 $1/2$。直线检验会漏掉弯曲的来路；要使一个估计同时管住所有方向，必须先用距离与小球刻画“充分靠近”。
 
-本回建立多元分析的几何与拓扑基础：首先在 $\R^n$ 上引入内积、Cauchy--Schwarz 不等式、范数、度量及三维外积与混合积；继而研究开集、闭集、内部、闭包、聚点与点列收敛，证明欧氏空间的完备性、压缩映射原理、Bolzano--Weierstrass 定理与闭集套定理；随后定义多元重极限与累次极限并辨析二者的关系；在此基础上建立连续映射的拓扑刻画（开集原像相对开）、Heine--Borel 有限覆盖定理、紧集上连续函数的最值与一致连续性，以及连通性、道路连通性与介值定理；最后引入 Lipschitz 映射与零测集，证明同维（及升维）Lipschitz 映射保持零测集。
+从这一回起，我们正式从一元实轴迈进高维空间 $\R^n$。在一元里“靠近”只有左右两条路，高维里却有数不清的直线和曲线方向，于是很多看起来理所当然的结论都得重新安放。这一回先用内积、长度和角度把几何搭起来，再把开集、闭集、收敛、紧性与连通这些拓扑概念搬进 $\R^n$，弄清多元极限和连续映射该怎么刻画。回末还会顺手介绍一类几乎不放大体积的“零测集”，为后面判断哪些函数可积做好准备。
 
 \BookSection{14.1}{欧氏空间}
+
+到了高维空间 $\R^n$，“靠近”不再只是数轴上两个数的差的绝对值。我们先借助内积把长度、角度和 Cauchy--Schwarz 不等式立起来，再把距离的概念推广出去。
 
 \subsection{内积、范数与 Cauchy--Schwarz 不等式}
 
@@ -185,11 +187,7 @@
   称为 \emph{Frobenius 范数}（F-范数）。
 \end{example}
 
-\begin{remark}
-  $M_{m\times n}$ 可与 $\R^{mn}$ 等同。
-\end{remark}
-
-设 $A\in M_{m\times n}$，$\vec{x}\in\R^n$，则有范数不等式
+注意到 $M_{m\times n}$ 作为线性空间可与 $\R^{mn}$ 自然等同。设 $A\in M_{m\times n}$、$\vec{x}\in\R^n$，则有范数不等式
 \[
   \|A\vec{x}\|\le\|A\|_F\|\vec{x}\|.
 \]
@@ -219,7 +217,8 @@
   定义距离并不需要先规定点的加法。在有限连通无向图上给每条边指定正长度，令两点的距离为连接它们的最短路长。把从 $x$ 到 $y$、从 $y$ 到 $z$ 的两条最短路接起来，就得到一条从 $x$ 到 $z$ 的路线，它的长度不会小于最短路长。这正是三角不等式。
 
   在单位球面上若只允许沿球面走，可用较短的大圆弧长衡量两点的距离。两个对径点相距 $\pi$，而在周围三维空间内直接量出的弦长为 $2$。
-  例如在任意集合上可以规定不同点间距离恒为 $1$，相同点间距离为 $0$。三角不等式仍成立，半径小于 $1$ 的球却只能装下球心。
+
+  更极端地，在任意集合上都可以规定不同点间距离恒为 $1$，相同点间距离为 $0$。三角不等式仍成立，半径小于 $1$ 的球却只能装下球心。
 \end{remark}
 
 \subsection{\texorpdfstring{$\R^3$ 上的外积与混合积}{三维实空间上的外积与混合积}}
@@ -281,6 +280,8 @@
 
 \BookSection{14.2}{欧氏空间的拓扑}
 
+有了距离，就能用“以某点为中心的小球”代替一元里的开区间。这一节把点列收敛、开集与闭集搬进 $\R^n$，看看实数完备性的几条核心定理在高维空间里怎样继续站稳脚跟。
+
 \subsection{收敛、开集与闭集}
 
 把点列的末尾限制在越来越小的球内，就把“趋近”写成了集合的包含关系。下文若无特别说明，$\|x\|$ 与 $|x|$ 均表示欧氏长度。
@@ -323,7 +324,7 @@
 
 \begin{example}
   \begin{enumerate}[label=(\arabic*)]
-    \item 开球 $B_r(x)$ 为一个开集。任取 $y\in B_r(x)$，定义 $r'=r-d(x,y)$，要证 $B_{r'}(y)\subseteq B_r(x)$。这是因为 $\forall z\in B_{r'}(y)$，均有 $d(y,z)<r'$，故
+    \item 开球 $B_r(x)$ 为一个开集。任取 $y\in B_r(x)$，定义 $r'=r-d(x,y)$，要证 $B_{r'}(y)\subseteq B_r(x)$。这是因为 $\forall z\in B_{r'}(y)$，均有 $d(y,z)<r'$，所以
     \[
       d(x,z)\le d(x,y)+d(y,z)<d(x,y)+r-d(x,y)=r.
     \]
@@ -348,9 +349,11 @@
 
 \subsection{内部、外部与边界}
 
+为刻画点与集合的相对位置，下面按充分小邻域是否完全落入集合或其补集，将全空间中的点分为三类。
+
 \begin{courseconcept}
 \begin{definition}
-  设 $U\subseteq\R^n$，$x$ 称为 $U$ 之{\bfseries 内点}，如果存在 $r>0$，使得 $B_r(x)\subseteq U$。$U$ 的全体内点之集合称为 $U$ 之{\bfseries 内部}，记为 $U^\circ$。
+  设 $U\subseteq\R^n$，$x$ 称为 $U$ 的{\bfseries 内点}，如果存在 $r>0$，使得 $B_r(x)\subseteq U$。$U$ 的全体内点组成的集合称为 $U$ 的{\bfseries 内部}，记为 $U^\circ$。
 
   $U^c$ 之内点称为{\bfseries 外点}，$(U^c)^\circ$ 称为 $U$ 的{\bfseries 外部}。
 
@@ -358,25 +361,26 @@
 \end{definition}
 \end{courseconcept}
 
+由此，整个 $\R^n$ 被自然划分为互不相交的三部分：
 \[
-  \R^n=U^\circ\cup\partial U\cup(U^c)^\circ\quad(\text{不交之并}),
+  \R^n=U^\circ\cup\partial U\cup(U^c)^\circ\quad(\text{不交的并}),
   \qquad
   U\subseteq U^\circ\cup\partial U.
 \]
 
 \begin{courseboard}
 \begin{proposition}
-  $U^\circ$ 是包含于 $U$ 的最大开集（即 $U^\circ$ 为 $U$ 所包含的所有开集之并）。
+  $U^\circ$ 是包含于 $U$ 的最大开集（即 $U^\circ$ 为 $U$ 所包含的所有开集的并）。
 \end{proposition}
 \end{courseboard}
 
 \begin{proof}
-  任取 $x\in U^\circ$，存在 $r>0$ 使 $B_r(x)\subseteq U$；因开球 $B_r(x)$ 为开集，其中每一点都是 $U$ 的内点，故 $B_r(x)\subseteq U^\circ$，从而 $U^\circ$ 是包含于 $U$ 的开集。反之，若 $V\subseteq U$ 为开集，则对任意 $x\in V$ 存在 $r>0$ 使 $B_r(x)\subseteq V\subseteq U$，故 $x\in U^\circ$，即 $V\subseteq U^\circ$。
+  任取 $x\in U^\circ$，存在 $r>0$ 使 $B_r(x)\subseteq U$；因开球 $B_r(x)$ 为开集，其中每一点都是 $U$ 的内点，因此 $B_r(x)\subseteq U^\circ$，从而 $U^\circ$ 是包含于 $U$ 的开集。反之，若 $V\subseteq U$ 为开集，则对任意 $x\in V$ 存在 $r>0$ 使 $B_r(x)\subseteq V\subseteq U$，故 $x\in U^\circ$，即 $V\subseteq U^\circ$。
 \end{proof}
 
 \begin{courseconcept}
 \begin{definition}[闭包]
-  包含 $U$ 之最小的闭集称为 $U$ 的{\bfseries 闭包}（包含 $U$ 的所有闭集之交），记为 $\overline{U}$。
+  包含 $U$ 的最小闭集称为 $U$ 的{\bfseries 闭包}（包含 $U$ 的所有闭集的交），记为 $\overline{U}$。
 \end{definition}
 \end{courseconcept}
 
@@ -415,7 +419,7 @@
 
   (1) 由 $x_*\in U$，$U$ 开知存在 $r>0$，使得 $B_r(x_*)\subseteq U$。由 $x_k\to x_*$ 知 $d(x_k,x_*)\to0$，故存在 $N>0$，使得当 $k\ge N$ 时，$d(x_k,x_*)<r$，即 $x_k\in B_r(x_*)\subseteq U$。
 
-  (2) “$\Rightarrow$” 若 $x_*\notin C$，由 $C$ 为闭集，故 $C^c$ 为开集，故存在 $r>0$，使得 $B_r(x_*)\subseteq C^c$。利用 (1) 中论证知存在 $N>0$，使得当 $k\ge N$ 时，$x_k\in B_r(x_*)\subseteq C^c$，矛盾。
+  (2) “$\Rightarrow$” 若 $x_*\notin C$，因 $C$ 为闭集，$C^c$ 为开集，存在 $r>0$，使得 $B_r(x_*)\subseteq C^c$。利用 (1) 中论证知存在 $N>0$，使得当 $k\ge N$ 时，$x_k\in B_r(x_*)\subseteq C^c$，矛盾。
 
   “$\Leftarrow$” 任取 $x_0\in C^c$。若任何以 $x_0$ 为中心的球都不能包含在 $C^c$ 内，则对每个 $k\ge1$，可取 $x_k\in C\cap B_{1/k}(x_0)$。于是 $x_k\to x_0$，按假设必有 $x_0\in C$，矛盾。
 \end{proof}
@@ -425,6 +429,8 @@
 \end{remark}
 
 \subsection{完备性与压缩映射原理}
+
+只知道点列彼此无限靠拢，何时能保证它确有极限？为此把一维的 Cauchy 准则推广到一般度量空间。
 
 \begin{courseconcept}
 \begin{definition}[Cauchy 列与完备性]
@@ -509,6 +515,8 @@
 
 \BookSection{14.3}{多元极限与累次极限}
 
+本章开头那道 $T(x,y)=\frac{x^2y}{x^4+y^2}$ 已经提醒我们：从不同方向分别求极限，哪怕结果一样，也不代表真正意义下的多元极限存在。下面把同时逼近与逐次逼近严格分开，弄清它们各自管什么。
+
 \subsection{多元函数的极限}
 
 设 $S\subseteq\R^n$ 非空。映射 $f:S\to\R$ 称为 $n$ 元数量值函数，映射 $f:S\to\R^m$（$m>1$）称为 $n$ 元向量值函数。以下记
@@ -521,6 +529,8 @@
   $B_r(x_0)\setminus\{x_0\}$ 称为 $x_0$ 的{\bfseries 去心邻域}，记为 $\mathring{B}_r(x_0)$。
 \end{definition}
 \end{courseconcept}
+
+有了去心邻域，就可以用与一元情形完全平行的语言来定义多元映射的极限。
 
 \begin{courseconcept}
 \begin{definition}[极限]
@@ -584,7 +594,7 @@
   \[
     f(x,\lambda x)=\frac{\lambda x^2}{(1+\lambda^2)x^2}=\frac{\lambda}{1+\lambda^2}.
   \]
-  取 $x_k=(1/k,0)$，$y_k=(1/k,1/k)$，$x_k,y_k\to(0,0)$（$k\to+\infty$），则 $f(x_k)=0$，$f(y_k)=\dfrac12$。故 $\lim\limits_{(x,y)\to(0,0)}f(x,y)$ 不存在。
+  取 $x_k=(1/k,0)$ 与 $y_k=(1/k,1/k)$，当 $k\to+\infty$ 时二者均趋于 $(0,0)$，则 $f(x_k)=0$，$f(y_k)=\dfrac12$。故 $\lim\limits_{(x,y)\to(0,0)}f(x,y)$ 不存在。
 \end{solution}
 
 \begin{remark}[齐次函数]
@@ -681,7 +691,7 @@
   \[
     |\varphi(y)-A|\le\eps.
   \]
-  因 $y$ 只要满足 $0<|y-y_0|<\delta$ 即有上式成立，故 $\lim\limits_{y\to y_0}\varphi(y)=A$。若另一内层极限 $\psi(x)=\lim_{y\to y_0}f(x,y)$ 也存在，互换 $(x,y)$ 的角色重复上述论证即得 $\lim_{x\to x_0}\psi(x)=A$。
+  因 $y$ 只要满足 $0<|y-y_0|<\delta$ 即有上式成立，因此 $\lim\limits_{y\to y_0}\varphi(y)=A$。若另一内层极限 $\psi(x)=\lim_{y\to y_0}f(x,y)$ 也存在，互换 $(x,y)$ 的角色重复上述论证即得 $\lim_{x\to x_0}\psi(x)=A$。
 \end{proof}
 
 \begin{remark}
@@ -689,6 +699,8 @@
 \end{remark}
 
 \BookSection{14.4}{连续映射与紧集}
+
+一元连续函数之所以在闭区间 $[a,b]$ 上格外听话，靠的是紧性和连通性。把这两把尺子带进 $\R^n$，连续映射的最值、一致连续与介值性质就能原样复活。
 
 \subsection{连续映射的定义与拓扑刻画}
 
@@ -718,6 +730,8 @@
 \end{proposition}
 \end{courseboard}
 
+结合 $\R^m$ 中点列收敛的逐坐标刻画，立即得到向量值映射连续性的逐分量判别法。
+
 \begin{courseboard}
 \begin{corollary}[逐分量连续]
   设 $f=(f_1,\dots,f_m):S\to\R^m$，则 $f$ 在 $x_0\in S$ 处连续当且仅当每个分量函数 $f_i:S\to\R$（$i=1,\dots,m$）都在 $x_0$ 处连续。
@@ -737,17 +751,13 @@
 \end{courseboard}
 
 \begin{proof}
-  “$\Rightarrow$” 设 $V\subseteq\R^m$ 为开集，任取 $x_0\in f^{-1}(V)$，则 $f(x_0)\in V$。因 $V$ 开，存在 $\eps>0$ 使 $B_\eps(f(x_0))\subseteq V$；由 $f$ 在 $x_0$ 处连续，存在 $\delta>0$ 使 $f(B_\delta(x_0)\cap S)\subseteq B_\eps(f(x_0))\subseteq V$，即 $B_\delta(x_0)\cap S\subseteq f^{-1}(V)$，故 $f^{-1}(V)$ 在 $S$ 中相对开。
+  “$\Rightarrow$” 设 $V\subseteq\R^m$ 为开集，任取 $x_0\in f^{-1}(V)$，则 $f(x_0)\in V$。因 $V$ 开，存在 $\eps>0$ 使 $B_\eps(f(x_0))\subseteq V$；由 $f$ 在 $x_0$ 处连续，存在 $\delta>0$ 使 $f(B_\delta(x_0)\cap S)\subseteq B_\eps(f(x_0))\subseteq V$，即 $B_\delta(x_0)\cap S\subseteq f^{-1}(V)$，因此 $f^{-1}(V)$ 在 $S$ 中相对开。
 
   “$\Leftarrow$” 任取 $x_0\in S$ 与 $\eps>0$。开球 $V:=B_\eps(f(x_0))$ 在 $\R^m$ 中开，故 $f^{-1}(V)$ 在 $S$ 中相对开且含 $x_0$。于是存在 $\delta>0$ 使 $B_\delta(x_0)\cap S\subseteq f^{-1}(V)$，即 $f(B_\delta(x_0)\cap S)\subseteq B_\eps(f(x_0))$，故 $f$ 在 $x_0$ 处连续。
 \end{proof}
 
 \begin{example}
-  $x_*\in\R^n$，函数 $f:\R^n\to\R$ 定义为
-  \[
-    f(x):=|x-x_*|,
-  \]
-  则 $f\in C(\R^n)$。
+  固定 $x_*\in\R^n$，定义函数 $f:\R^n\to\R$ 为 $f(x):=|x-x_*|$，则 $f\in C(\R^n)$。
 \end{example}
 
 \begin{proof}
@@ -765,6 +775,8 @@
 \end{proposition}
 \end{courseboard}
 
+除四则运算外，连续映射在复合运算下同样保持连续。
+
 \begin{courseboard}
 \begin{proposition}
   设 $f:S\to\R^m$，$g:T\to\R^k$，$T\subseteq\R^m$ 且 $f(S)\subseteq T$。设 $f$ 在 $x_0$ 处连续，且 $g$ 在 $f(x_0)$ 处连续，则 $g\circ f$ 在 $x_0$ 处连续。
@@ -774,6 +786,7 @@
 例如商法则中 $g(x_0)\ne0$ 的作用，是由连续性在一个相对邻域内得到 $|g(x)|\ge|g(x_0)|/2$。复合时则先从 $g$ 取得输入的允许误差，再把它交给 $f$ 作为输出的允许误差。
 
 \begin{example}
+  设函数 $f:\R^2\to\R$ 定义为
   \[
     f(x,y)=
     \begin{cases}
@@ -847,7 +860,7 @@
   \]
   但由 $x_k$ 的取法，$|f(x_{k_j})|\ge k_j\to+\infty$，矛盾。
 
-  下证 $f(S)$ 闭。任取 $\{y_k\}_{k=1}^\infty\subseteq f(S)$ 且 $y_k\to y_*\in\R^m$，要证 $y_*\in f(S)$。
+  欲证 $f(S)$ 闭。任取 $\{y_k\}_{k=1}^\infty\subseteq f(S)$ 且 $y_k\to y_*\in\R^m$，要证 $y_*\in f(S)$。
 
   由像集定义，对每个 $k$ 存在 $x_k\in S$ 使 $y_k=f(x_k)$。在有界闭集 $S$ 中可抽出收敛子列 $x_{k_j}\to x_*\in S$，由连续性得
   \[
@@ -898,7 +911,7 @@
   \[
     S^{n-1}:=\{y\in\R^n\mid |y|=1\},
   \]
-  它是有界闭集。定义 $f:S^{n-1}\to\R$ 为 $f(y)=|Ay|$。由 $\bigl||Ay|-|Az|\bigr|\le|A(y-z)|\le\|A\|_F|y-z|$ 知 $f$ 在 $S^{n-1}$ 上连续，因而必取到最小值 $\lambda\ge0$。若 $\lambda=0$，则存在 $y_*\in S^{n-1}$ 使 $|Ay_*|=0$，即 $Ay_*=0$，由 $A$ 列满秩推出 $y_*=0$，与 $|y_*|=1$ 矛盾。故 $\lambda>0$。
+  单位球面 $S^{n-1}$ 是有界闭集；在其上定义函数 $f:S^{n-1}\to\R$，$f(y)=|Ay|$。由 $\bigl||Ay|-|Az|\bigr|\le|A(y-z)|\le\|A\|_F|y-z|$ 知 $f$ 在 $S^{n-1}$ 上连续，因而必取到最小值 $\lambda\ge0$。若 $\lambda=0$，则存在 $y_*\in S^{n-1}$ 使 $|Ay_*|=0$，即 $Ay_*=0$，由 $A$ 列满秩推出 $y_*=0$，与 $|y_*|=1$ 矛盾。故 $\lambda>0$。
 
   对任意 $x\in\R^n\setminus\{0\}$，取 $y:=x/|x|\in S^{n-1}$，则 $\bigl|A(x/|x|)\bigr|\ge\lambda>0$，两边同乘 $|x|$ 即得 $|Ax|\ge\lambda|x|$。
 \end{proof}
@@ -919,6 +932,8 @@
 \end{definition}
 \end{courseconcept}
 
+道路连通直观易用，但拓扑学中更基本的概念是不依赖曲线、仅通过开集分离来刻画的连通性。
+
 \begin{courseconcept}
 \begin{definition}[连通集]
   称 $S\subseteq\R^n$ 是{\bfseries 连通}的，如果不存在两个非空、不交的 $S$ 的相对开子集 $A,B$ 使得 $S=A\cup B$（等价地，不存在 $\R^n$ 中不交的开集 $U,V$ 使 $U\cap S\ne\varnothing$，$V\cap S\ne\varnothing$ 且 $S\subseteq U\cup V$）。
@@ -926,7 +941,7 @@
 \end{courseconcept}
 
 \begin{remark}
-  两种表述确为等价：由不交开集 $U,V$ 与 $S$ 相交即得两个不交相对开集；反之，若 $S=A\cup B$ 为两个非空不交的相对开集之并，对每个 $x\in A$ 取不碰 $B$ 的开球 $B_{r_x}(x)$，对每个 $y\in B$ 取不碰 $A$ 的开球 $B_{s_y}(y)$，将半径缩至三分之一后各自取并，由三角不等式即得不交开集 $U,V$ 分离 $A$ 与 $B$。
+  两种表述确为等价：由不交开集 $U,V$ 与 $S$ 相交即得两个不交相对开集；反之，若 $S=A\cup B$ 为两个非空不交的相对开集的并，对每个 $x\in A$ 取不碰 $B$ 的开球 $B_{r_x}(x)$，对每个 $y\in B$ 取不碰 $A$ 的开球 $B_{s_y}(y)$，将半径缩至三分之一后各自取并，由三角不等式即得不交开集 $U,V$ 分离 $A$ 与 $B$。
 \end{remark}
 
 \begin{courseboard}
@@ -936,7 +951,7 @@
 \end{courseboard}
 
 \begin{proof}
-  设 $S$ 道路连通。若 $S=A\cup B$ 是两个非空不交的相对开集之并，任取 $x_0\in A$、$x_1\in B$ 及连接它们的连续道路 $\sigma:[0,1]\to S$。由连续映射的拓扑刻画（开集原像相对开），$\sigma^{-1}(A)$ 与 $\sigma^{-1}(B)$ 将 $[0,1]$ 分成两个非空、不交的相对开集；在这两个集合上分别赋值 $0$ 和 $1$，所得函数在 $[0,1]$ 上连续却取不到 $1/2$，与一元介值定理矛盾。“反之未必成立”由下面的经典反例给出。
+  设 $S$ 道路连通。若 $S=A\cup B$ 是两个非空不交的相对开集的并，任取 $x_0\in A$、$x_1\in B$ 及连接它们的连续道路 $\sigma:[0,1]\to S$。由连续映射的拓扑刻画（开集原像相对开），$\sigma^{-1}(A)$ 与 $\sigma^{-1}(B)$ 将 $[0,1]$ 分成两个非空、不交的相对开集；在这两个集合上分别赋值 $0$ 和 $1$，所得函数在 $[0,1]$ 上连续却取不到 $1/2$，与一元介值定理矛盾。“反之未必成立”由下面的经典反例给出。
 \end{proof}
 
 \begin{example}[拓扑学家正弦曲线]
@@ -946,7 +961,7 @@
 \begin{proof}
   \textbf{思路：} 连通性来自 $G$ 自身连通且在 $\overline{G}$ 中稠密，任何分离 $\overline{G}$ 的开集都会把 $G$ 也分开；非道路连通性则通过考察道路最后离开纵轴的时刻，利用介值定理迫使纵坐标在该时刻附近剧烈振荡而破坏连续性。
 
-  $G$ 是 $(0,1]$ 在连续映射 $x\mapsto(x,\sin(1/x))$ 下的像，故道路连通从而连通。若 $\overline{G}$ 可分成两个非空不交的相对开集 $A,B$，因 $G$ 在 $\overline{G}$ 中稠密，$A,B$ 必都与 $G$ 相交，于是 $A\cap G$ 与 $B\cap G$ 也分离了 $G$，矛盾；故 $\overline{G}$ 连通。
+  $G$ 是 $(0,1]$ 在连续映射 $x\mapsto(x,\sin(1/x))$ 下的像，故道路连通从而连通。若 $\overline{G}$ 可分成两个非空不交的相对开集 $A,B$，因 $G$ 在 $\overline{G}$ 中稠密，$A,B$ 必都与 $G$ 相交，于是 $A\cap G$ 与 $B\cap G$ 也分离了 $G$，矛盾；因此 $\overline{G}$ 连通。
 
   另一方面，假设存在连续道路 $\sigma(t)=(x(t),y(t)):[0,1]\to\overline{G}$ 从纵轴 $\{0\}\times[-1,1]$ 连接到 $G$，记它最后接触纵轴的时刻为 $t_0:=\sup\{t\in[0,1]\mid x(t)=0\}<1$。由连续性 $x(t_0)=0$，且在任意短的区间 $[t_0,t_0+\delta]$ 上 $x(t)$ 从 $0$ 变到某个正数；由介值定理，$x(t)$ 必经过使 $\sin(1/x)$ 分别等于 $1$ 和 $-1$ 的无穷多处位置，故 $y(t)$ 在 $t_0$ 处不可能连续，矛盾。
 \end{proof}
@@ -979,14 +994,14 @@
 
 \begin{remark}
   \begin{enumerate}[label=(\arabic*)]
-    \item 介值定理只对数量值函数成立。对向量值映射 $f:S\subseteq\R^2\to\R^2$，即使 $(u,v)$ 位于两像点的连线上，也未必存在原像：例如 $f(x,y)=(\cos x,\sin x)$ 的像含 $(1,0)$ 和 $(-1,0)$，却不含中点 $(0,0)$；又如 $F(x,y)=(x,x^2)$ 在 $[0,1]^2$ 上把 $(0,0)$ 与 $(1,1)$ 映到自身，取到中点 $(1/2,1/2)$ 却在两个分量上分别要求 $x=1/2$ 与 $x=1/\sqrt2$。
+    \item 介值定理只对数量值函数成立。对向量值映射 $f:S\subseteq\R^2\to\R^2$，即使 $(u,v)$ 位于两像点的连线上，也未必存在原像：例如 $f(x,y)=(\cos x,\sin x)$ 的像含 $(1,0)$ 和 $(-1,0)$，却不含中点 $(0,0)$；又如 $F(x,y)=(x,x^2)$ 在 $[0,1]^2$ 上把 $(0,0)$ 与 $(1,1)$ 映到自身，若要取到中点 $(1/2,1/2)$，则两个分量分别要求 $x=1/2$ 与 $x=1/\sqrt2$，二者矛盾。
     \item 介值定理也不保证原像唯一：例如 $f(x)=x^2$ 在 $[-1,2]$ 上取值 $1/4$ 有 $-1/2$ 与 $1/2$ 两个原像。
   \end{enumerate}
 \end{remark}
 
 \begin{courseconcept}
 \begin{definition}[区域]
-  $\R^n$ 中道路连通之开集称为{\bfseries 区域}，区域的闭包称为{\bfseries 闭区域}。
+  $\R^n$ 中道路连通的开集称为{\bfseries 区域}，区域的闭包称为{\bfseries 闭区域}。
 \end{definition}
 \end{courseconcept}
 
@@ -1015,7 +1030,7 @@
 \begin{proof}
   \textbf{思路：} 固定一点 $x_0\in U$，把能用折线到达的点与不能到达的点分成两类；因开集每点周围都有开球、球内任一点皆可用线段连到球心，这两类点都是开集，连通性便迫使后一类为空。
 
-  道路连通推连通已证，空集平凡成立。设非空开集 $U$ 连通，固定 $x_0\in U$，记 $A$ 为 $U$ 中能用完全落于 $U$ 内的折线与 $x_0$ 相连的全体点，$B:=U\setminus A$。显然 $x_0\in A$。对任意 $x\in A$，因 $U$ 开，存在 $r>0$ 使 $B_r(x)\subseteq U$；球内任一点 $y$ 可用线段与 $x$ 相连并接在原有折线之后，故 $B_r(x)\subseteq A$，即 $A$ 为开集。同理，对任意 $z\in B$，取 $B_r(z)\subseteq U$；若该球中存在某点 $w\in A$，则连接 $w$ 与 $z$ 的线段会把 $z$ 归入 $A$，矛盾，故 $B_r(z)\subseteq B$，即 $B$ 亦为开集。由 $U=A\cup B$ 连通且 $A\ne\varnothing$，必有 $B=\varnothing$，即 $A=U$。
+  道路连通推连通已证，空集平凡成立。设非空开集 $U$ 连通，固定 $x_0\in U$，记 $A$ 为 $U$ 中能用完全落于 $U$ 内的折线与 $x_0$ 相连的全体点，$B:=U\setminus A$。显然 $x_0\in A$。对任意 $x\in A$，因 $U$ 开，存在 $r>0$ 使 $B_r(x)\subseteq U$；球内任一点 $y$ 可用线段与 $x$ 相连并接在原有折线之后，因此 $B_r(x)\subseteq A$，即 $A$ 为开集。同理，对任意 $z\in B$，取 $B_r(z)\subseteq U$；若该球中存在某点 $w\in A$，则连接 $w$ 与 $z$ 的线段会把 $z$ 归入 $A$，矛盾，故 $B_r(z)\subseteq B$，即 $B$ 也为开集。由 $U=A\cup B$ 连通且 $A\ne\varnothing$，必有 $B=\varnothing$，即 $A=U$。
 \end{proof}
 
 \BookSection{14.6}{Lipschitz 映射与零测集}
@@ -1123,5 +1138,5 @@
 
 \Needspace{5\baselineskip}
 \begin{furtherreading}
-《中册》§14.3 第 227--228 页，命题 14.3.4 与例 14.3.5。把矩阵各个元素排成向量，再把可逆矩阵全体看作行列式函数下一个开集的原像。这个观察在下一回能保证导数矩阵在一小块区域里一直可逆。
+楼红卫、杨家忠、梅加强《数学分析》中册 §14.3 第 227--228 页，命题 14.3.4 与例 14.3.5。把矩阵各个元素排成向量，再把可逆矩阵全体看作行列式函数下一个开集的原像。这个观察在下一回能保证导数矩阵在一小块区域里一直可逆。
 \end{furtherreading}

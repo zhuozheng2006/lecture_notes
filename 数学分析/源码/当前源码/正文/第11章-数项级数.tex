@@ -2,9 +2,11 @@
 
 给一张纸，先涂它的一半，再涂剩下的一半，如此反复。涂了 $n$ 次后还剩 $2^{-n}$，于是 $\frac12+\frac14+\cdots$ 顺理成章地等于 $1$。可若把第 $n$ 项改为 $\frac1n$，通项依然趋于零，从第 $n+1$ 项到第 $2n$ 项的和却总不小于 $\frac12$，部分和随之趋于 $+\infty$；若再让符号正负交替，得到 $1-\frac12+\frac13-\cdots$，它虽能凭借正负相消而收敛，调换相加的次序却能把总和改成任意指定的实数。无穷求和并不自动继承有限加法的结合律、交换律与分配律。
 
-本回用部分和数列的极限严格界定数项级数的敛散性，并围绕“如何判别收敛”与“无穷运算保留多少代数律”展开全回主线：先建立级数的 Cauchy 收敛准则与非负项级数的系统比较工具——包括 Cauchy 积分判别法、d'Alembert 比值法、Cauchy 根式法、更精细的 Raabe 与 Bertrand 判别法，以及以级数自身余和或部分和为尺度的 Abel--Dini 判别法（§11.1--11.2）；接着处理任意项级数，区分绝对收敛与条件收敛，并借助离散分部求和（Abel 变换）证明 Leibniz、Dirichlet 与 Abel 判别法（§11.3）；随后阐明加括号、重排（含 Riemann 重排定理）与 Cauchy 乘积（含 Mertens 定理）成立的精确条件（§11.4）；最后将加法转为乘法，借对数建立无穷乘积的判别法则，并证明 Riemann $\zeta$ 函数的 Euler 乘积公式及素数倒数和的发散性（§11.5）。
+广义积分刚把连续区间上的“无限延伸”收拾利落，现在换成离散的一串数相加，其实面对的是同一类问题。这一回先用部分和的极限把无穷求和说清楚，再准备两套判别收敛的工具：一套专门给正项级数比大小、看衰减，另一套用来处理正负交错的相消。随后我们会认真算清一笔账——有限加法里理所当然的加括号、换次序和乘积展开，到了无穷级数里到底哪些能保住、哪些会悄悄出错。回末再把加法换成乘法，看看无穷乘积怎样和素数联系起来。
 
 \BookSection{11.1}{数项级数}
+
+要把无穷多项相加变成严格的分析对象，最自然的办法是考察前 $n$ 项有限和的极限。下面正式引入数项级数与敛散性的定义。
 
 \begin{courseconcept}
 \begin{definition}[级数与敛散性]
@@ -158,6 +160,8 @@
 
 \subsection{正项级数的基本判别法}
 
+当级数各项均非负时，部分和数列单调不减，敛散性问题立刻简化为判断部分和是否有上界。
+
 \begin{courseconcept}
 \begin{definition}
   若 $a_n\ge0$（$\forall n\in\Z_+$），则称 $\displaystyle\sum_{n=1}^\infty a_n$ 为{\bfseries 正项级数}。
@@ -251,7 +255,7 @@
   第一式在 $p\le0$ 时通项不趋于零，故发散；在 $p>0$ 时 $x^{-p}$ 在 $[1,+\infty)$ 上非负递减，由积分判别法与 $\int_1^{+\infty}x^{-p}\,\dd x$ 同敛散，恰于 $p>1$ 收敛。对第二式，分母 $x(\ln x)^p$ 的导数为 $(\ln x)^{p-1}(\ln x+p)$，当 $x>\max\{3,\ee^{-p}\}$ 时恒为正，故通项最终正且递减。自此起应用积分判别法，令 $u=\ln x$ 即化为 $\int u^{-p}\,\dd u$，同样恰在 $p>1$ 时收敛。
 \end{proof}
 
-\paragraph{比较判别法}
+有了 $p$-级数等参照基准后，就能通过逐项比较来判定一般正项级数的敛散性：
 
 \begin{courseboard}
 \begin{theorem}
@@ -592,7 +596,7 @@
   \[
     \frac{a_n}{a_{n+1}}\ge1+\frac qn.
   \]
-  令 $b_n=\dfrac1{n^p}$。下证存在 $N'\ge N$，使得当 $n\ge N'$ 时
+  令 $b_n=\dfrac1{n^p}$。欲证存在 $N'\ge N$，使得当 $n\ge N'$ 时
   \[
     \frac{b_n}{b_{n+1}}\le\frac{a_n}{a_{n+1}}
     \quad\Bigl(\text{即}\ \frac{a_{n+1}}{a_n}\le\frac{b_{n+1}}{b_n}\Bigr).
@@ -757,7 +761,7 @@
 \begin{proof}
   \textbf{思路：}对收敛级数看余和、对发散级数看部分和，开平方后取相邻差既保持望远镜可求和性，又借平方根在零附近放大、在无穷远压低增量的性质改变衰减速度。
 
-  (1) 设 $\sum_{n=1}^\infty a_n$ 为正项收敛级数。若它最终为零，取 $b_n=2^{-n}$ 即可。否则每个余和均为正。令
+  (1) 设 $\sum_{n=1}^\infty a_n$ 为正项收敛级数。若它从某项起全为零，取 $b_n=2^{-n}$ 即可；否则每个余和均为正，此时令
   \[
     T_n:=\sum_{k=n}^{+\infty}a_k,
   \]
@@ -821,7 +825,7 @@
 
   (1) 设 $\displaystyle\sum_{n=1}^\infty a_n$ 正项收敛，则 $\{T_n\}_{n=1}^\infty$ 非负递减，$\lim\limits_{n\to\infty}T_n=0$。
 
-  情形 1：若 $\beta\in(0,1)$，想证 $\displaystyle\sum_{n=1}^\infty\frac{a_n}{T_n^\beta}$ 收敛。注意到
+  情形 1：若 $\beta\in(0,1)$，欲证 $\displaystyle\sum_{n=1}^\infty\frac{a_n}{T_n^\beta}$ 收敛。注意到
   \[
     \frac{a_n}{T_n^\beta}=\frac{T_n-T_{n+1}}{T_n^\beta}
     \le\int_{T_{n+1}}^{T_n}\frac{\dd x}{x^\beta},
@@ -918,6 +922,7 @@
 \end{example}
 
 \begin{solution}
+  对通项取绝对值并放大分子，有
   \[
     \Bigl|\frac{\sin^3 n}{n^{3/2}}\Bigr|\le n^{-3/2}.
   \]
@@ -993,6 +998,7 @@
 若 $a_n\downarrow0$，极限 $S$ 夹在任意相邻两个部分和 $S_n,S_{n+1}$（$n\ge1$）之间，故 $|S-S_n|\le a_{n+1}$，并且余项非零时与首个未取项同号。
 
 \begin{example}
+  由 Leibniz 判别法立得以下两类交错级数均收敛：
   \[
     \sum_{n=1}^\infty\frac{(-1)^{n+1}}{n^p}\ (p>0)\ \text{收敛},\qquad
     \sum_{n=2}^\infty\frac{(-1)^n}{(\ln n)^p}\ (p>0)\ \text{收敛}.
@@ -1108,7 +1114,7 @@
     &\le |S_m-S_n|\cdot|b_m|+\sum_{k=n+1}^{m-1}|S_k-S_n||b_k-b_{k+1}|\\
     &\le \sup_{k\ge n}|S_k-S_n|\left(|b_m|+\sum_{k=n+1}^{m-1}|b_k-b_{k+1}|\right).
   \end{align*}
-  由于 $\{b_n\}$ 单调，故 $b_k-b_{k+1}$ 同号，从而
+  由于 $\{b_n\}$ 单调，因此 $b_k-b_{k+1}$ 同号，从而
   \[
     \sum_{k=n+1}^{m-1}|b_k-b_{k+1}|
     =\left|\sum_{k=n+1}^{m-1}(b_k-b_{k+1})\right|
@@ -1304,7 +1310,7 @@ $\sum_{n=1}^\infty a_n$ 与 $\sum_{k=1}^\infty b_k$ 的敛散性有何关系？
 
   情形 2：反过来，设 $\sum b_n=L$ 收敛。令 $T_n:=\sum_{k=1}^n b_k$，$S_m:=\sum_{k=1}^m a_k$。记 $l_0=0$，$l_n$ 为第 $n$ 个括号结束时的指标，则 $\{l_n\}$ 严格递增且 $T_n=S_{l_n}$。
 
-  对任意 $\eps>0$，存在 $N_\eps\ge1$，使得当 $n\ge N_\eps$ 时 $|S_{l_n}-L|=|T_n-L|\le\eps$。对任意 $m\ge l_{N_\eps}$，存在 $n\ge N_\eps$ 使得 $l_n\le m\le l_{n+1}$。因 $a_{l_n+1},\dots,a_{l_{n+1}}$ 同号，故 $S_m$ 介于 $S_{l_n}$ 与 $S_{l_{n+1}}$ 之间。由 $|S_{l_n}-L|\le\eps$ 及 $|S_{l_{n+1}}-L|\le\eps$ 即得 $|S_m-L|\le\eps$，从而 $\lim_{m\to\infty}S_m=L$。
+  对任意 $\eps>0$，存在 $N_\eps\ge1$，使得当 $n\ge N_\eps$ 时 $|S_{l_n}-L|=|T_n-L|\le\eps$。对任意 $m\ge l_{N_\eps}$，存在 $n\ge N_\eps$ 使得 $l_n\le m\le l_{n+1}$。因 $a_{l_n+1},\dots,a_{l_{n+1}}$ 同号，因此 $S_m$ 介于 $S_{l_n}$ 与 $S_{l_{n+1}}$ 之间。由 $|S_{l_n}-L|\le\eps$ 及 $|S_{l_{n+1}}-L|\le\eps$ 即得 $|S_m-L|\le\eps$，从而 $\lim_{m\to\infty}S_m=L$。
 \end{proof}
 
 例如，按同号分组
@@ -1341,7 +1347,7 @@ $\sum_{n=1}^\infty a_n$ 与 $\sum_{k=1}^\infty b_k$ 的敛散性有何关系？
 
   设 $\sum_{n=1}^\infty a_n$ 收敛，则 $\lim_{n\to\infty}a_n=0$，故对任意 $\eps>0$，存在 $N_\eps>0$，使得 $n\ge N_\eps$ 时都有 $|a_n|\le\eps$。
 
-  由于 $|\varphi(n)-n|\le M$，故
+  由于 $|\varphi(n)-n|\le M$，
   \[
     \{\varphi(1),\dots,\varphi(n)\}\supseteq\{1,\dots,n-M\}.
   \]
@@ -1356,7 +1362,7 @@ $\sum_{n=1}^\infty a_n$ 与 $\sum_{k=1}^\infty b_k$ 的敛散性有何关系？
   \[
     |T_n-S_n|\le|T_n-S_{n-M}|+|S_{n-M}-S_n|\le 2M\eps,
   \]
-  故 $\lim_{n\to\infty}(T_n-S_n)=0$。由于 $\{S_n\}$ 收敛，故 $\{T_n\}$ 也收敛且与 $\{S_n\}$ 极限相同，即 $\sum_{n=1}^\infty b_n$ 收敛且和不变。
+  故 $\lim_{n\to\infty}(T_n-S_n)=0$。由于 $\{S_n\}$ 收敛，因此 $\{T_n\}$ 也收敛且与 $\{S_n\}$ 极限相同，即 $\sum_{n=1}^\infty b_n$ 收敛且和不变。
 \end{proof}
 
 反过来，若 $\sum b_n$ 收敛，则 $\sum a_n$ 也收敛（注意 $\varphi^{-1}$ 同样满足 $|n-\varphi^{-1}(n)|\le M$），即若 $\sum a_n$ 发散，则 $\sum b_n$ 发散。
@@ -1377,7 +1383,7 @@ $\sum_{n=1}^\infty a_n$ 与 $\sum_{k=1}^\infty b_k$ 的敛散性有何关系？
   \]
   故 $\sum_{n=1}^\infty b_n$ 绝对收敛。
 
-  下证重排后的和与原级数相同。记 $S_m=\sum_{j=1}^m a_j$（约定 $S_0=0$），并令 $N_n$ 为使 $\{1,\dots,N\}\subseteq E_n$ 成立的最大自然数 $N$（若第 $1$ 项尚未出现，则取 $N_n=0$）。对任意给定的 $K$，只要 $n\ge\max_{1\le j\le K}\varphi^{-1}(j)$，就有 $N_n\ge K$，因而
+  欲证重排后的和与原级数相同。记 $S_m=\sum_{j=1}^m a_j$（约定 $S_0=0$），并令 $N_n$ 为使 $\{1,\dots,N\}\subseteq E_n$ 成立的最大自然数 $N$（若第 $1$ 项尚未出现，则取 $N_n=0$）。对任意给定的 $K$，只要 $n\ge\max_{1\le j\le K}\varphi^{-1}(j)$，就有 $N_n\ge K$，因而
   \[
     \lim_{n\to\infty}N_n=+\infty.
   \]
@@ -1485,13 +1491,9 @@ $\sum_{n=1}^\infty a_n$ 与 $\sum_{k=1}^\infty b_k$ 的敛散性有何关系？
     \item 重复 (2)。
   \end{enumerate}
 
-  下证这一级数 $\sum_{m=1}^\infty\tilde a_m=\mu$。首先，由于 $\sum_{k=1}^\infty b_k=+\infty$，$\sum_{j=1}^\infty(-c_j)=-\infty$，故以上过程在 $\{b_k\}$ 与 $\{-c_j\}$ 中都取了无穷多次，所以以上 $\sum_{m=1}^\infty\tilde a_m$ 为 $\sum_{n=1}^\infty a_n$ 的一个重排。
+  欲证这一级数 $\sum_{m=1}^\infty\tilde a_m=\mu$。首先，由于 $\sum_{k=1}^\infty b_k=+\infty$，$\sum_{j=1}^\infty(-c_j)=-\infty$，以上过程在 $\{b_k\}$ 与 $\{-c_j\}$ 中都取了无穷多次，所以以上 $\sum_{m=1}^\infty\tilde a_m$ 为 $\sum_{n=1}^\infty a_n$ 的一个重排。
 
-  下证明 $\lim_{m\to\infty}\tilde S_m=\mu$。由 $\{\tilde a_n\}$ 的定义方式，知存在单调增的
-  \[
-    l_0,l_1,l_2,\dots\in\N,\qquad m_0,m_1,m_2,\dots\in\N,
-  \]
-使得 $l_0=m_0=0$，且 $\{\tilde a_m\}$ 恰为
+  要证 $\lim_{m\to\infty}\tilde S_m=\mu$。由 $\{\tilde a_n\}$ 的定义方式，存在单调增的整数列 $l_0,l_1,l_2,\dots\in\N$ 与 $m_0,m_1,m_2,\dots\in\N$，使得 $l_0=m_0=0$，且 $\{\tilde a_m\}$ 恰为
   \[
     b_1,b_2,\dots,b_{l_1};\ -c_1,\dots,-c_{m_1};\ b_{l_1+1},\dots,b_{l_2};\ -c_{m_1+1},\dots,-c_{m_2};\ \dots
   \]
@@ -1624,7 +1626,7 @@ $\sum_{n=1}^\infty a_n$ 与 $\sum_{k=1}^\infty b_k$ 的敛散性有何关系？
   \[
     C_n=\sum_{i=0}^na_i B_{n-i}=A_n B-\sum_{i=0}^na_i\beta_{n-i}.
   \]
-  由引理末项趋零，故 $C_n\to AB$。
+  因引理末项趋零，因此 $C_n\to AB$。
 \end{proof}
 
 \begin{example}[两个条件收敛级数相乘]
@@ -1773,6 +1775,7 @@ $\sum_{n=1}^\infty a_n$ 与 $\sum_{k=1}^\infty b_k$ 的敛散性有何关系？
 \end{remark}
 
 \begin{example}
+  取两个变号数列
   \[
     a_n=\frac{(-1)^n}{\sqrt n},\qquad b_n=\frac{(-1)^n}{\sqrt n}+\frac1n\qquad(n\ge2).
   \]
@@ -1801,7 +1804,7 @@ $\sum_{n=1}^\infty a_n$ 与 $\sum_{k=1}^\infty b_k$ 的敛散性有何关系？
 
 \begin{solution}
   若改成 $(-1)^n$ 并从 $n=1$ 起算，首因子为 $0$，部分积恒为 $0$，不满足本节的收敛条件。原式首因子为 $2$。令 $a_n=\dfrac{(-1)^{n-1}}{n^s}$，则 $1+a_n>0$。由 Leibniz 交错判别法知 $\sum_{n=1}^\infty a_n$ 收敛。由刚证的充要条件，只须检查平方和。
-  由于 $a_n^2=1/n^{2s}$，故当 $s>\frac12$ 时 $\prod_{n=1}^\infty(1+a_n)$ 收敛，当 $0<s\le\frac12$ 时 $\prod_{n=1}^\infty(1+a_n)$ 发散。
+  由于 $a_n^2=1/n^{2s}$，当 $s>\frac12$ 时 $\prod_{n=1}^\infty(1+a_n)$ 收敛，当 $0<s\le\frac12$ 时 $\prod_{n=1}^\infty(1+a_n)$ 发散。
 
   再把交错符号反过来，避开零因子，考察
   \[
@@ -1821,7 +1824,7 @@ $\sum_{n=1}^\infty a_n$ 与 $\sum_{k=1}^\infty b_k$ 的敛散性有何关系？
 \begin{proof}
   \textbf{思路：}令 $u_n=1-x_n/x_{n+1}\in[0,1)$，由非正增量判据把级数转化为部分积可望远镜约去的无穷乘积 $\prod(x_n/x_{n+1})$。
 
-  由 $\{x_n\}$ 单调有界，故收敛，不妨设 $\lim_{n\to\infty}x_n=L>0$。由于
+  由 $\{x_n\}$ 单调有界可知它收敛，不妨设 $\lim_{n\to\infty}x_n=L>0$。由于
   \[
     1-\frac{x_n}{x_{n+1}}\in[0,1),
   \]
@@ -1872,7 +1875,7 @@ $\sum_{n=1}^\infty a_n$ 与 $\sum_{k=1}^\infty b_k$ 的敛散性有何关系？
     =\frac{(2n-1)(2n+1)}{(2n)^2}
     =1-\frac{1}{4n^2}.
   \]
-  由于 $0<1/(4n^2)<1$，且 $\sum_{n=1}^\infty\dfrac{1}{4n^2}$ 收敛，故由非正增量情形的推论，
+  由于 $0<1/(4n^2)<1$，且 $\sum_{n=1}^\infty\dfrac{1}{4n^2}$ 收敛，由非正增量情形的推论，
   \[
     \prod_{n=1}^\infty\left(1-\frac{1}{4n^2}\right)
   \]
@@ -1880,6 +1883,7 @@ $\sum_{n=1}^\infty a_n$ 与 $\sum_{k=1}^\infty b_k$ 的敛散性有何关系？
 \end{proof}
 
 \begin{remark}
+  事实上，该极限的精确值为
   \[
     \lim_{n\to\infty}b_n=\left(\frac{\pi}{2}\right)^{-1},
   \]
@@ -1949,7 +1953,7 @@ $\sum_{n=1}^\infty a_n$ 与 $\sum_{k=1}^\infty b_k$ 的敛散性有何关系？
 
   若 $\sum_n1/p_n$ 收敛，则由非正增量情形的推论知 $\prod_n(1-1/p_n)$ 有正极限，其倒数乘积也收敛。因此只需证明倒数的部分积无界。
 
-  任取整数 $N\ge2$，设 $p_1,\dots,p_k$ 为不超过 $N$ 的全体素数，下证
+  任取整数 $N\ge2$，设 $p_1,\dots,p_k$ 为不超过 $N$ 的全体素数，欲证
   \[
     \left(1-\frac{1}{p_1}\right)^{-1}\left(1-\frac{1}{p_2}\right)^{-1}\cdots\left(1-\frac{1}{p_k}\right)^{-1}
     \ge\sum_{n=1}^N\frac1n.
@@ -2026,5 +2030,5 @@ Raabe 判别比较 $b_n=n^{-p}$ 的相邻比值。因 $n(b_n/b_{n+1}-1)\to p$，
 
 \Needspace{5\baselineskip}
 \begin{furtherreading}
-《中册》§11.2.6 第 94 页，定义 11.2.2 与定理 11.2.19。书中分母的指数是 $1+\alpha$。令它等于本回回顾中的 $\beta$，再比较余和趋零和部分和趋于无穷时各自的临界指数。
+楼红卫、杨家忠、梅加强《数学分析》中册 §11.2.6 第 94 页，定义 11.2.2 与定理 11.2.19。书中分母的指数是 $1+\alpha$。令它等于本回回顾中的 $\beta$，再比较余和趋零和部分和趋于无穷时各自的临界指数。
 \end{furtherreading}
