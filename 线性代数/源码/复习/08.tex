@@ -1,0 +1,120 @@
+\begin{RefUnit}{8.1}
+\Topic{8.1}{怎样找不变直线}
+\Fact{特征值与特征子空间}{对域 $F$ 上的有限维算子 $T$，直线 $Fv$ 不变等价于 $Tv=\lambda v$，其中 $v\ne0,\lambda\in F$，这样的 $\lambda$ 称为特征值，$E_\lambda=\ker(T-\lambda I)$ 的非零元均为对应的特征向量。给定任一表示矩阵 $A$，$\lambda$ 是特征值当且仅当 $\chi_A(\lambda)=0$，其中 $\chi_A(t)=\det(tI-A)$。}
+\Reason{有非零解等价于 $\lambda I-A$ 不可逆。换基把 $tI-A$ 变成 $P^{-1}(tI-A)P$，不改行列式。若 $\dim V=n$，在 $tI-A$ 中选 $n-k$ 列取自 $tI$，其余取自 $-A$。沿前者展开时，删去的行号与列号相同，展开符号为正；因此，$t^{n-k}$ 的系数就是 $(-1)^k$ 乘全部 $k$ 阶主子式之和，故首项为 $t^n$，次高项系数为 $-\tr A$，常数项为 $(-1)^n\det A$。}
+\Fact{先估计再求解}{复矩阵的每个特征值都在某一个圆盘 $|z-a_{ii}|\le\sum_{j\ne i}|a_{ij}|$ 内。取特征向量中模最大的分量 $x_i$，由
+\[
+ |\lambda-a_{ii}|\,|x_i|\le\sum_{j\ne i}|a_{ij}|\,|x_j|
+\]
+并用 $0<|x_i|=\max_j|x_j|$ 即得。转置不改特征多项式，按列作同样估计可再缩小范围。严格按行对角占优的方阵因而可逆。}
+\Fact{乘积换序}{对 $A\in F^{m\times n},B\in F^{n\times m}$，有 $\tr(AB)=\tr(BA)$ 及 $t^n\chi_{AB}=t^m\chi_{BA}$。前者由 $\sum_{ij}a_{ij}b_{ji}$ 交换求和次序，后者在 $F(t)$ 中对 $-t^{-1}A,B$ 用 \See{7.4} 再清分母。若 $ABx=\lambda x$，则 $BA(Bx)=\lambda Bx$。当 $\lambda\ne0$ 时 $\lambda^{-1}A$ 把 $Bx$ 还原成 $x$，交换两矩阵同理，所以两特征子空间一一对应。}
+\Pitfall{零根对应的核维数可变。取二阶 $A=E_{11},B=E_{12}$，则 $AB=E_{12}$ 而 $BA=0$，两核维数分别为 $1,2$。还要先说明域，转直角的实矩阵有特征多项式 $t^2+1$，实数域内没有特征值。行变换只用来求 $\ker(\lambda I-A)$，直接简化 $A$ 可能改变特征值。}
+\end{RefUnit}
+
+\begin{RefUnit}{8.2}
+\Topic{8.2}{限制算子、商算子与不变补空间}
+\Fact{不变的含义}{设 $T$ 是有限维 $V$ 上的算子，$W\le V$。若 $T(W)\subseteq W$，就可定义 $T|_W:W\to W$ 和 $\bar T:V/W\to V/W,\ \bar T(v+W)=Tv+W$；若先取 $W$ 的基再扩充，表示矩阵与特征多项式满足
+\[
+ [T]=\begin{pmatrix}B&C\\0&D\end{pmatrix},\qquad
+ \chi_T=\chi_B\chi_D,\quad B=[T|_W],\quad D=[\bar T].
+\]}
+\Reason{给代表元加上 $w\in W$，像只相差 $Tw\in W$，故商算子良定义。前面各基向量的像全在 $W$ 内，所以左下块为零。后面各基向量的像模去 $W$ 后只剩 $D$ 所记录的坐标，分块三角阵的行列式给出乘积。}
+\Fact{能否将商空间的特征向量提回去}{设 $\bar v=v+W\ne0$ 且 $\bar T\bar v=\mu\bar v$，添 $w\in W$ 使 $v+w$ 成为特征向量，须解 $(T|_W-\mu I)w=-(T-\mu I)v$。当 $\mu$ 不是限制算子的特征值时可唯一解出。}
+\Reason{同时改动所有代表元，以 $\left(\begin{smallmatrix}I&X\\0&I\end{smallmatrix}\right)$ 换基，右上块成为 $C+BX-XD$，其他块不变，故存在不变补空间等价于方程 $BX-XD=-C$ 有解。每个补空间在商映射下同构地映到 $V/W$，所以这样改动已包括所有可能。}
+\Pitfall{取 $T=\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right), W=Fe_1$。商算子为恒等，但任一代表元 $e_2+ce_1$ 作用 $T-I$ 后总为 $e_1$，该陪集没有特征向量。}
+\end{RefUnit}
+
+\begin{RefUnit}{8.3}
+\Topic{8.3}{上三角化与特征值的代入}
+\Fact{上三角化判据}{$T$ 有上三角表示当且仅当 $\chi_T$ 在 $F$ 上分裂成一次因子的积。这也等价于存在不变子空间列 $0=V_0\subset V_1\subset\cdots\subset V_n=V$，其中 $\dim V_k=k$。}
+\Reason{已有上三角阵时，对角元给出全部根，前 $k$ 个基向量的张成空间不变；反向在正维空间先取一根及对应的特征直线。由 \See{8.2} 商算子的特征多项式少一个一次因子，仍分裂。对维数归纳，将商空间的上三角基提回并放在特征向量之后，第 $j$ 个向量的像模掉首条直线后只涉及第 $2$ 至第 $j$ 个方向，还原时只须加回第一方向的分量。反过来若已有不变子空间列，则逐次扩基即可。}
+\Fact{多项式的特征值}{在分裂域中，若 $A$ 的特征值计重数为 $\lambda_1,\ldots,\lambda_n$，则 $f(A)$ 的特征值计重数为 $f(\lambda_1),\ldots,f(\lambda_n)$。特别地，$\tr(A^k)=\sum_i\lambda_i^k$，$\det A=\prod_i\lambda_i$。}
+\Reason{上三角阵相乘，对角元逐项相乘，且换基与代入可交换。将 $s_k=\tr(A^k)$ 代入 \See{6.8} 的 Newton 恒等式，只要 $1,\ldots,n$ 在域中都非零，前 $n$ 个迹就能依次恢复 $\chi_A$ 的系数。例如前三个幂和为 $5,9,17$ 时，$e_1=5,\ e_2=(25-9)/2=8,\ e_3=(17-45+40)/3=4$，三阶时得到 $(t-1)(t-2)^2$。}
+\Pitfall{即使在实数域不能上三角化，也可在复数域算出根再用实系数配对。若 $A(x+iy)=(a+bi)(x+iy)$，$A$ 为实矩阵、$b\ne0$ 且 $x+iy\ne0$，则 $Ax=ax-by, Ay=bx+ay$；若 $x,y$ 相关，特征向量就是实向量的复数倍，与特征值非实矛盾，故二者张成一个实不变平面。}
+\end{RefUnit}
+
+\begin{RefUnit}{8.4}
+\Topic{8.4}{对角化和共同特征向量基}
+\Fact{两种重数}{令 $a_\lambda$ 为 $\lambda$ 在 $\chi_T$ 中的重数，$g_\lambda=\dim E_\lambda$。对每个特征值有 $1\le g_\lambda\le a_\lambda$。可对角化等价于空间为各 $E_\lambda$ 的直和，亦即 $\chi_T$ 分裂且每个 $g_\lambda=a_\lambda$。矩阵形式为 $AP=P\diag(\lambda_i)$，其中 $P$ 的列为一组特征向量基。}
+\Reason{限制到 $E_\lambda$，由 \See{8.2} 知 $(t-\lambda)^{g_\lambda}\mid\chi_T$。对互异特征值 $\lambda_i$，令
+\[
+ L_i=\prod_{j\ne i}\frac{T-\lambda_jI}{\lambda_i-\lambda_j}.
+\]
+对 $v_j\in E_{\lambda_j}$ 的关系 $\sum v_j=0$ 作用 $L_i$，只剩 $v_i=0$，故和为直和。这里只分离了已有的特征分量，$L_i$ 未必在全空间上幂等。例如 $T$ 取实上三角阵，对角为 $1,1,2$，对角外只有 $(1,2)$ 元为 $1$。分离 $2$ 的 $L=T-I$ 把 $e_2$ 送到 $e_1$，再作用一次得零。最后比较 $\sum g_\lambda$ 与总维数。}
+\Fact{重根检验}{实三阶矩阵若 $\chi_A=(t-1)(t-2)^2$，只须检查 $\rank(A-2I)$。秩为一时有两个对应特征值 $2$ 的独立向量，且 $2I-A$ 与 $A-I$ 分别是到两个特征子空间的投影，故 $A^k=(2I-A)+2^k(A-I)$。秩为二时该式在 $k=2$ 即失败，否则 $(A-I)(A-2I)=0$ 会使两投影的像仍在相应特征子空间内，维数不够。}
+\Fact{同时对角化}{在有限维空间上，一族在 $F$ 上各自可对角化的算子有共同特征向量基当且仅当两两交换。不变子空间上的限制也可对角化。}
+\Reason{若插值点集非空，由常数 $1$ 的插值公式总有 $\sum_i L_i=I$。对可对角化的 $T$，再由特征向量张成全空间知 $L_i$ 的像恰为 $E_{\lambda_i}$。任意不变子空间 $W$ 对每个 $L_i$ 不变，故 $W=\bigoplus(W\cap E_{\lambda_i})$。若族中有非标量成员，它至少有两个不同特征值。由交换性，其余成员保持它的各个特征空间，限制后仍可对角化。在这些维数严格较小的空间里按归纳假设取共同特征向量基，再合并即可。全为标量时任意基均可；逆向由对角阵交换即得。}
+\Fact{两个交换的投影}{$P^2=P,\ Q^2=Q,\ PQ=QP$ 时，按特征值对 $(1,1),(1,0),(0,1),(0,0)$ 分块。因 $Q$ 保持 $\im P$ 和 $\ker P$，可在两者内各按 $Q$ 的像与核分解。记 $r=\rank P,s=\rank Q,d=\rank(PQ)$，第一块正是 $\im(PQ)$，故四块维数为 $d,r-d,s-d,n-r-s+d$。}
+\Fact{同时上三角化}{在有限维空间上，两两交换且各自特征多项式分裂即足够。零维时结论成立。若空间非零，逐次取某个非标量限制的非零特征子空间，维数严格下降，直至所有限制都为标量，便有共同特征直线。限制和取商都保留分裂性和交换性，再对商空间归纳。}
+\Pitfall{同时上三角化并不推出交换，例如 $\diag(1,0)$ 与 $E_{12}$。投影 $P^2=P$ 总可按像与核分解，$\tr P=\rank P\cdot1_F$。若域的特征为 $p$，秩相差 $p$ 的两个投影也可有相同的迹。}
+\end{RefUnit}
+
+\begin{RefUnit}{8.5}
+\Topic{8.5}{把递推拆成几个方向}
+\Fact{齐次递推}{若 $A=P\diag(\lambda_i)P^{-1}$ 且 $c=P^{-1}u_0$，则 $u_{k+1}=Au_k$ 的解为 $u_k=\sum_i c_i\lambda_i^kv_i$，其中 $v_i$ 是 $P$ 的第 $i$ 列。一个 $c_i$ 为零只能去掉一项。同一特征值 $\lambda$ 的分量为 $\sum_{\lambda_i=\lambda}c_iv_i$，它为零才能在初值中略去整个特征空间。例如 $A=\diag(2,2,1),\ u_0=e_2$ 时首坐标为零，仍有 $u_k=2^ke_2$。二阶递推 $x_{k+2}=ax_{k+1}+bx_k$ 可从状态列 $(x_{k+1},x_k)^{\mathsf{T}}$ 与矩阵 $\left(\begin{smallmatrix}a&b\\1&0\end{smallmatrix}\right)$ 入手。}
+\Reason{根 $\lambda,\mu$ 互异时，$(\lambda,1)^{\mathsf{T}},(\mu,1)^{\mathsf{T}}$ 构成一组基；从 $c+d=x_0,\lambda c+\mu d=x_1$ 解得 $c=(x_1-\mu x_0)/(\lambda-\mu),\ d=x_0-c$，故 $x_k=c\lambda^k+d\mu^k$；根为零时零次幂仍记作一。在 $\R$ 上取 $a=b=1,\ x_0=0,\ x_1=1$，根为 $(1\pm\sqrt5)/2$，故 $F_k=(\lambda^k-\mu^k)/\sqrt5$，这里 $\lambda>\mu$。}
+\Fact{重根}{若 $t^2-at-b=(t-\lambda)^2$ 且 $\lambda\ne0$，令 $y_k=x_k/\lambda^k$，得 $y_{k+2}-y_{k+1}=y_{k+1}-y_k$，故 $x_k=(c+dk)\lambda^k$；若重根为零，则 $a=b=0$，从 $x_2$ 起全为零。}
+\Fact{常量输入}{对 $u_{k+1}=Au_k+b$，逐步代入得
+\[
+ u_k=A^ku_0+\sum_{j=0}^{k-1}A^jb.
+\]
+若 $(I-A)u_*=b$ 有解，则 $u_k-u_*=A^k(u_0-u_*)$。可对角化时把 $b$ 按特征空间分解，在 $\lambda\ne1$ 方向累积系数为 $(1-\lambda^k)/(1-\lambda)$，在 $1$ 方向为 $k$。此时 $(I-A)u_*=b$ 在前一类方向总可解，在后一方向要求 $b$ 的这部分为零，因此可对角化时这就是有不动点的充要条件。}
+\Pitfall{即使 $|\lambda|>|\mu|$，也须 $c\ne0$ 才能断言 $x_{k+1}/x_k\to\lambda$，这时除以 $\lambda^k$ 后分母趋于非零的 $c$，所以从某项起比值确有定义。例如 $x_{k+2}=x_{k+1}+2x_k$ 的根为 $2,-1$，但初值 $1,-1$ 给 $c=0$，只剩小根的幂 $(-1)^k$。}
+\end{RefUnit}
+
+\begin{RefUnit}{8.6}
+\Topic{8.6}{平稳分布的存在、唯一和收敛}
+\Fact{列随机矩阵}{设 $n$ 阶实方阵 $M\ge0$（逐项非负，$n\ge1$）且 $\mathbf1^{\mathsf{T}}M=\mathbf1^{\mathsf{T}}$。第 $j$ 列表示从状态 $j$ 出发的转移概率；概率列满足 $x\ge0,\ \mathbf1^{\mathsf{T}}x=1$，一步后为 $Mx$；总存在平稳分布 $\pi$，即满足 $M\pi=\pi$ 的概率列。}
+\Reason{任取概率列 $u$，平均值 $b_m=m^{-1}\sum_{j=0}^{m-1}M^ju$ 留在闭有界的概率单纯形内，故有子列收敛于概率列。因 $Mb_m-b_m=(M^mu-u)/m\to0$，极限平稳，这里并未假设 $M^mu$ 本身收敛。}
+\Fact{两状态算例}{记第 $k$ 步处于第一状态的概率为 $p_k$，离开第一状态的概率为 $a$，从第二状态转入第一状态的概率为 $b$，则 $p_{k+1}=b+(1-a-b)p_k$。若 $a+b>0$，则 $p_*=b/(a+b)$，偏差 $p_k-p_*=(1-a-b)^k(p_0-p_*)$；取 $a=0.2,b=0.05,p_0=0.02$，得 $p_k=0.2-0.18(3/4)^k$；误差首次不超过 $0.01$ 在第 $11$ 步。}
+\Fact{统一收缩}{若某个正整数幂 $M^m$ 的最小元素为 $\delta>0$，则平稳分布唯一，且对所有初值 $z$ 有 $M^k z\to\pi\mathbf1^{\mathsf{T}}z$。}
+\Reason{非负矩阵 $B$ 若各列和为 $q$，则 $\|Bx\|_1=\sum_i|(Bx)_i|\le\sum_{ij}b_{ij}|x_j|=q\|x\|_1$。在 $H=\ker\mathbf1^{\mathsf{T}}$ 上，$M^m$ 与 $M^m-\delta\mathbf1\mathbf1^{\mathsf{T}}$ 作用相同，后者非负，列和 $1-n\delta<1$，故每 $m$ 步压缩一次，余下几步不增大范数；将 $z$ 减去 $(\mathbf1^{\mathsf{T}}z)\pi$ 即落入 $H$。}
+\Fact{三角形随机游走}{每步等可能走向另外两点之一，故 $M=(\mathbf1\mathbf1^{\mathsf T}-I_3)/2$，它固定 $\mathbf1$，在 $H$ 上等于 $-I/2$。任意概率列减去 $\pi=\mathbf1/3$ 便在 $H$ 中，故 $M^kx=\pi+(-1/2)^k(x-\pi)$。振荡仍在，幅度却每步减半。}
+\Pitfall{若 $a=b=0$，每个概率列都平稳；若 $a=b=1$，平稳分布唯一，但一般初值每两步回到初始分布。平稳分布存在、唯一和所有初值收敛须分别检验。}
+\end{RefUnit}
+
+\begin{RefUnit}{8.7}
+\Topic{8.7}{随机跳转与排名误差}
+\Fact{PageRank}{令 $P$ 为列随机链接矩阵，遇到没有出链的网页先用概率列补齐该列。取 $0<\alpha<1$ 和概率列 $v$，记 $G=\alpha P+(1-\alpha)v\mathbf1^{\mathsf{T}}$。对分量和为一的列，解 $G\pi=\pi$ 等价于
+\[
+ (I-\alpha P)\pi=(1-\alpha)v,\qquad
+ \pi=(1-\alpha)\sum_{j\ge0}\alpha^jP^jv .
+\]}
+\Reason{各项 $P^jv$ 都是概率列，权重和为一，故级数收敛到概率列。将前 $m+1$ 项左乘 $I-\alpha P$，结果是 $(1-\alpha)(v-\alpha^{m+1}P^{m+1}v)$，括号内末项的一范数等于 $\alpha^{m+1}$，故极限解出方程。任意两个分量和为一的列之差 $w$ 满足 $Gw=\alpha Pw$，由 \See{8.6} 得 $\|Gw\|_1\le\alpha\|w\|_1$，故解唯一且迭代误差按几何级数衰减。}
+\Fact{停止准则}{若 $\mathbf1^{\mathsf{T}}x=1$，则 $\|x-\pi\|_1\le\|Gx-x\|_1/(1-\alpha)$。在 $x-\pi=(x-Gx)+G(x-\pi)$ 中估计第二项并移项即可。若两项分差大于此界，当前次序就与极限一致，因为两项误差的绝对值之和也受该界控制。同一估计还可保证以后的次序，因 $G^m x-x=\sum_{j=0}^{m-1}G^j(Gx-x)$，各项的一范数至多为 $\alpha^j\|Gx-x\|_1$，总和也不超过此界。若省去分量和为一的要求，$x=0$ 残差为零，距 $\pi$ 却为一。}
+\Fact{三页算例}{第一张网页等可能跳到第二、三张，第二张只到第一张，第三张只到第二张，于是 $P(x,y,z)^{\mathsf{T}}=(y,x/2+z,x/2)^{\mathsf{T}}$。取 $\alpha=4/5$ 与均匀跳转，解 $x=4y/5+1/15,\ z=2x/5+1/15,\ x+y+z=1$ 得 $(61,63,35)^{\mathsf{T}}/159$。}
+\Pitfall{改变 $v$ 可能改变名次。取 $v=e_3$，则 $x=4y/5,\ z=2x/5+1/5$，得到 $(16,20,17)^{\mathsf{T}}/53$。固定 $P$，把 $v$ 换成 $v^\prime$，对概率列的更新多出 $(1-\alpha)(v^\prime-v)$，对零和列的更新却不变，故平稳点改变，差向量的收缩估计仍成立。}
+\end{RefUnit}
+
+\begin{RefUnit}{8.8}
+\Topic{8.8}{特征值怎样控制离散和连续演化}
+\Quick{矩阵幂的极限}
+\Fact{幂趋于零}{实或复正阶方阵 $A$ 的谱半径 $\rho(A)$ 为所有复特征值的模的最大值。$A^k\to0$ 当且仅当 $\rho(A)<1$，无须假定可对角化。}
+\Reason{用特征向量作初值即见必要性；反向先在复数域上三角化，再以 $\diag(1,\varepsilon,\ldots,\varepsilon^{n-1})$ 换基。严格上方第 $(i,j)$ 项乘 $\varepsilon^{j-i}$，对角项不动。取充分小的 $\varepsilon>0$，使各行绝对值和都小于某个 $q<1$。每乘一次，列向量的最大分量模至多变为原来的 $q$ 倍。逐列应用后换回原基。}
+\Fact{幂收敛}{记 $E=\ker(A-I),W=\im(A-I)$。$A^k$ 收敛当且仅当除 $1$ 以外的特征值的模均小于一，且 $E\cap W=0$，此时极限为沿 $W$ 投到 $E$ 的投影。}
+\Reason{若 $0\ne v=(A-I)u\in E$，则 $A^ku=u+kv$；若 $\lambda^k$ 收敛到 $a$，由 $\lambda^{k+1}=\lambda\lambda^k$ 得 $a=\lambda a$，故 $\lambda\ne1$ 时只能有 $a=0$，即 $|\lambda|<1$；反向由核与像的维数和知 $V=E\oplus W$，两者均不变。$W$ 上的限制不再有特征值 $1$，幂趋于零。}
+\Quick{非负矩阵与增长倍数}
+\Fact{已知一个严格正的特征向量}{若 $A$ 逐项非负，$Av=rv$ 且 $v>0$，则 $r$ 就是谱半径。令 $D=\diag(v_i)$，则 $B=D^{-1}AD$ 逐项非负且行和为 $r$。若 $Bz=\lambda z$，取 $|z_i|=\max_j|z_j|>0$，由 $|\lambda|\,|z_i|\le\sum_j b_{ij}|z_j|\le r|z_i|$ 即得。这个估计允许取等，不能排除其他同模的根。}
+\Fact{Perron 定理}{若 $A\ge0$ 且某个正整数幂逐项严格正，则 $r=\rho(A)>0$ 是单根，存在正列 $v,w$ 使 $Av=rv,\ w^{\mathsf{T}}A=rw^{\mathsf{T}}$。其余根的模严格小于 $r$，并且
+\[
+ r^{-k}A^k\longrightarrow vw^{\mathsf{T}}/(w^{\mathsf{T}}v).
+\]
+于是非零非负初值的长期比例趋于 $v/(\mathbf1^{\mathsf{T}}v)$，相邻两期的总量之比趋于 $r$。}
+\Reason{先设 $A>0$，在概率列 $x$ 中求使 $Ax\ge tx$ 的最大 $t$，列和给上界，紧性保证取到。若 $d=Ax-tx\ge0$ 非零，取 $y=Ax>0$，则 $Ay-ty=Ad>0$，故可把 $t$ 提高 $\min_i(Ad)_i/y_i>0$，再归一化 $y$ 就与最大性矛盾。取均匀概率列可知最大值为正，故取到等号的 $x$ 逐项为正。又 $Az=\lambda z$ 给 $A|z|\ge|\lambda||z|$，所以最大值即谱半径。对转置同样找 $w$。以 $D=\diag(w_i)$ 将 $A/r$ 化为正列随机矩阵 $DAD^{-1}/r$，因 $D$ 将 $\ker w^{\mathsf{T}}$ 送到零和空间，由 \See{8.6} 知 $A/r$ 在此核上幂趋于零，余下一维 $\R v$ 上作用为恒等。两块特征多项式相乘，故 $r$ 为单根；按 $x=v(w^{\mathsf T}x)/(w^{\mathsf T}v)+z$ 分解，$w^{\mathsf T}z=0$，取极限只余第一项。}
+\Reason{若只有 $A^m>0$，则 $A$ 与 $A^m$ 交换，故保持 $A^m$ 的一维主特征空间。写 $Av=rv$，由 $A\ge0$ 和 $r^m=\rho(A^m)>0$ 得 $r>0$。由上三角化，所有根按重数逐一取 $m$ 次幂，故该正根为单根，其他根的模严格较小。对转置同理，再用 $\R v\oplus\ker w^{\mathsf{T}}$ 及幂趋于零判据得到极限。}
+\Pitfall{只要求任意点对间存在某个正长度的有向游走时，$I+A$ 可用自环补足统一长度，仍能得 $A$ 的正左右特征向量。由 $|\lambda|w^{\mathsf{T}}|z|\le w^{\mathsf{T}}A|z|$ 验证正根就是谱半径，但互换两个状态时还有根 $-1$，故不保证归一化后的幂收敛。}
+\Fact{三年龄组}{总量只计模型中的三个年龄组。设首行为正出生系数 $F_1,F_2,F_3$，下副对角为正存活率 $P_1,P_2$，其余为零。任一组可一步回第一组，再经至多两步到达任一组，缺的步数可在第一组补齐。取主向量第一项为一，下两项依次为 $P_1/r,P_1P_2/r^2$，故
+\[
+ 1=F_1/r+F_2P_1/r^2+F_3P_1P_2/r^3.
+\]
+右边对 $r>0$ 严格递减，代入一若大于一，主根就大于一。若参数变化且 $r,v$ 可微，对 $Av=rv$ 求导再左乘 $w^{\mathsf{T}}$ 消去 $v'$，得 $r'=w^{\mathsf{T}}A'v/(w^{\mathsf{T}}v)$。}
+\Fact{投入产出}{设 $C\ge0$，对每个需求 $d\ge0$，方程 $p=Cp+d$ 都有非负解当且仅当 $\rho(C)<1$。必要性只需取 $d=\mathbf1$，得 $p\ge\mathbf1$，$D=\diag(p_i)$ 使 $D^{-1}CD$ 各行和为 $1-1/p_i<1$；充分性由几何和 $(I-C)\sum_{j=0}^k C^j=I-C^{k+1}$ 得 $(I-C)^{-1}=\sum_{j\ge0}C^j\ge0$。}
+\Needspace{18\baselineskip}
+\Quick{迭代求解与连续时间}
+\Fact{固定点迭代}{解 $Ax=b$ 时取可逆 $S$，令 $Sx_{k+1}=(S-A)x_k+b$。对任意初值收敛到同一解，当且仅当 $B=I-S^{-1}A$ 满足 $\rho(B)<1$。相减得误差每次乘 $B$，反之 $\rho(B)<1$ 还保证 $I-B=S^{-1}A$ 可逆。}
+\Reason{等热导串联时平衡要求 $4-u=u-v=v+2$，即 $2u-v=4,\ -u+2v=-2$；同时用旧值算 $u'=(4+v)/2,\ v'=(u-2)/2$，误差矩阵的根是 $\pm1/2$。若第二式立即用 $u'$，误差映射改为 $(e_u,e_v)\mapsto(e_v/2,e_v/4)$，根为 $0,1/4$。比较的是长期衰减率。}
+\Fact{幂法和反幂法}{有特征向量基且 $\lambda_1\ne0$ 为单根、模严格大于其他所有根的模时，若初值在此方向的坐标非零，将 $A^kx$ 除以 $\lambda_1^k$，其余分量按 $(\lambda_i/\lambda_1)^k$ 消失。最大模比给几何衰减的上界，对应坐标为零时可能更快。实际计算逐步归一化，可保留方向。改为每步解 $(A-\sigma I)y=x$，特征值变为 $(\lambda_i-\sigma)^{-1}$，可找离 $\sigma$ 最近的根，须排除奇异、并列及初值遗漏该方向。}
+\Fact{矩阵指数}{实或复常系数方程 $u'=Au$ 的唯一解为 $u(s)=e^{sA}u(0)$。级数 $\sum_{j\ge0}s^j A^j/j!$ 及其导数级数在有界区间一致收敛。取 $M$ 为各行绝对值和的最大值，则 $A^j$ 的每个元素的模至多为 $M^j$。在 $|s|\le R$ 上分别以 $e^{RM}$ 和 $Me^{RM}$ 的展开逐项控制，逐项求导得 $(e^{sA})'=Ae^{sA}=e^{sA}A$，故 $e^{-sA}u(s)$ 为常向量，同理 $e^{-sA}e^{sA}=I$。由解的唯一性，$e^{(s+t)A}=e^{sA}e^{tA}$，两边对 $s$ 求导都等于左乘 $A$，且在 $s=0$ 同为 $e^{tA}$。}
+\Reason{写 $s=k+\theta$，$k$ 为非负整数，$0\le\theta<1$，则 $e^{sA}=e^{\theta A}(e^A)^k$。第一因子逐项有统一的模上界 $e^M$，所以 $s\to+\infty$ 时 $e^{sA}\to0$ 等价于 $(e^A)^k\to0$，必要性只取整数时刻。对 $A$ 作上三角化，指数级数给出 $e^A$ 在同一基下的对角元 $e^{\lambda_i}$，由幂判据知应有每个 $\operatorname{Re}\lambda_i<0$。}
+\Pitfall{连续模式衰减看 $\operatorname{Re}\lambda<0$，离散则看 $|\lambda|<1$。若 $R$ 表示实平面转直角，$R^2=-I$，则 $e^{sR}=I\cos s+R\sin s$ 保半径。固定步长 $h>0$，前向 Euler 迭代 $I+hR$ 每步将半径放大 $\sqrt{1+h^2}$，后向迭代 $(I-hR)^{-1}$ 缩小同样倍数。}
+\end{RefUnit}

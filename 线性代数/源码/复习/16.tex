@@ -1,0 +1,123 @@
+\begin{RefUnit}{16.1}
+\Topic{16.1}{张量积的定义与构造}
+\Fact{泛性质}{要把任意双线性运算化为一次线性运算，须先把输入配成一个向量。域 $F$ 上的张量积由向量空间 $U\otimes_F V$ 和双线性配对 $(u,v)\mapsto u\otimes v$ 组成。对任意双线性映射 $B:U\times V\to W$，有唯一线性映射 $\widetilde B:U\otimes V\to W$ 满足 $\widetilde B(u\otimes v)=B(u,v)$。}
+\Reason{取两组基 $e_i,f_j$，另建以 $g_{ij}$ 为基的空间；若 $u=\sum x_ie_i,v=\sum y_jf_j$，规定 $u\otimes v=\sum x_iy_jg_{ij}$；称这样得到的 $u\otimes v$ 为纯张量。这使 $e_i\otimes f_j=g_{ij}$，故唯一可能的线性延拓把 $g_{ij}$ 送到 $B(e_i,f_j)$，双线性保证结果正确。任意两份构造都用对方的配对作目标，得到两条保持纯张量的线性映射。复合由唯一性必为恒等，故构造与选基无关。}
+\Fact{张成与维数}{纯张量张成整个张量积，否则商去它们的张成空间，商映射与零映射在纯张量上一致却不相同，违背唯一性。由上述基，有限维时 $\dim(U\otimes V)=\dim U\dim V$。}
+\Fact{同一个纯张量}{若 $u,v\ne0$，各自扩为基可知 $u\otimes v\ne0$；若 $u\otimes v=u'\otimes v'\ne0$，选 $\varphi(u)=1$，用配对 $(x,y)\mapsto\varphi(x)y$ 得 $v=av'$，$a=\varphi(u')\ne0$。代回得 $(u'-au)\otimes v'=0$；因 $v'\ne0$，必有 $u'=au$，故只差一对互逆倍数。}
+\Fact{两项之和未必是纯张量}{在 $F^2\otimes F^2$ 中，纯张量的四个坐标依次为 $x_1y_1,x_1y_2,x_2y_1,x_2y_2$，故 $z_1z_4=z_2z_3$。两项之和 $e_1\otimes e_1+e_2\otimes e_2$ 不满足此式。复内积第一元共轭线性，不能直接当作复双线性映射。}
+\Pitfall{在纯张量上给规则时须先证右侧对原变量分别线性。要比较两条已经定义的线性映射，才只需逐个检验纯张量。例如 $u\otimes v\mapsto v\otimes u$ 给出到 $V\otimes U$ 的同构，不能由此将 $u\otimes v$ 与 $v\otimes u$ 直接等同，即使 $U=V$，取同一组基中的两个不同向量 $u,v$，这两个张量还线性无关。}
+\end{RefUnit}
+
+\begin{RefUnit}{16.2}
+\Topic{16.2}{张量积上的映射与标量扩张}
+\Fact{分别作用}{对 $S:U\to U',T:V\to V'$，$(S\otimes T)(u\otimes v)=Su\otimes Tv$，由双线性得唯一延拓。先变动第二下标排序，若 $[S]=A,[T]=B$，则 $[S\otimes T]$ 是第 $(i,j)$ 块为 $a_{ij}B$ 的 Kronecker 积。复合在各位置分别进行，因两边在纯张量上相同。}
+\Fact{像、核和商}{在有限维时，
+\[
+ \begin{aligned}
+ \im(S\otimes T)&=\im S\otimes\im T,\quad
+ \rank(S\otimes T)=\rank S\cdot\rank T,\\
+ \ker(S\otimes T)&=(\ker S\otimes V)+(U\otimes\ker T).
+ \end{aligned}
+\]
+核中两项的交为 $\ker S\otimes\ker T$。}
+\Reason{先确认子空间可以嵌入。包含映射 $\iota:U_0\to U$ 有左逆 $p$，只需沿补空间投影，于是 $(p\otimes I)(\iota\otimes I)=I$，故 $\iota\otimes I$ 单射。现在分别给两个核选基并扩为定义域的基。新增向量的像构成各自的像空间的基，再把它们扩为陪域的基，这样子空间的张量积也可按基的对应嵌入。定义域的两组基配成四块，含任一核因子的三块全部消失。余下一块映到两个像的基向量两两配成的基，因此无其他核向量。取 $S$ 为到 $U/U_0$ 的商映射，$T=I$，由同构定理得 $(U\otimes V)/(U_0\otimes V)\simeq(U/U_0)\otimes V$。}
+\Fact{标量扩张}{设 $F\subseteq E$ 为域扩张，$V_E=E\otimes_F V$，$E$ 的数乘作用在第一因子。$V$ 的 $F$ 基 $v_i$ 给出 $V_E$ 的 $E$ 基 $1\otimes v_i$。若 $W$ 为 $E$ 空间，则每个 $F$ 线性映射 $L:V\to W$ 有唯一 $E$ 线性延拓，规则为 $a\otimes v\mapsto aL(v)$。}
+\Reason{写 $v=\sum c_iv_i$，则 $a\otimes v=\sum(ac_i)(1\otimes v_i)$。记 $v^j$ 为原基第 $j$ 个坐标泛函，用 $a\otimes v\mapsto a\,v^j(v)$ 抽取第 $j$ 坐标得无关性。延拓公式在 $F$ 上双线性，并与第一因子的 $E$ 数乘相容。对有限维空间之间的 $T$，$I_E\otimes T$ 在新基下仍为原矩阵，非零子式不变，秩不变。若 $T$ 为有限维空间上的算子，特征多项式可能有更多根落在新域内。}
+\Pitfall{只有下标域里的标量可以在两个因子间移动。$\C\otimes_{\R}\C$ 以 $1\otimes1,1\otimes i$ 为复基，$z\otimes w\mapsto(zw,z\bar w)$ 的两列为 $(1,1)^{\mathsf{T}},(i,-i)^{\mathsf{T}}$，故为同构。改成 $\C\otimes_{\C}\C$ 时 $i\otimes1=1\otimes i$，第二坐标的两种算法给出相反结果，此时仅取第一坐标便给出到 $\C$ 的同构。}
+\end{RefUnit}
+
+\begin{RefUnit}{16.3}
+\Topic{16.3}{从对偶张量到矩阵方程}
+\Fact{有限秩映射}{自然映射 $V^\vee\otimes W\to\Hom(V,W)$ 将 $\varphi\otimes w$ 送到 $v\mapsto\varphi(v)w$，它单射，像为所有有限秩映射。表示一个有限秩映射所需的纯张量最少项数等于它的秩。若要保证这个自然映射满射，只要 $V,W$ 中至少一个有限维，所有映射都有限秩，故为同构。}
+\Reason{在有限和中先给出现的 $w_i$ 的张成空间选基再合并同类项。若这个张量所定义的映射为零，作用于每个 $v$ 都得到无关向量的零组合，故各泛函均为零。反过来，用像的一组基 $w_i$ 展开 $Tv$，系数为线性泛函 $\varphi_i(v)$，得到与秩同样多项。任何 $k$ 项表示又将像限制在至多 $k$ 维空间中。这里仅需像有有限基。例如 $F[t]$ 上的 $f\mapsto f(0)\cdot1$ 恰需一项，恒等映射的像却含全部单项式，不能有限表示。}
+\Fact{缩并与换基}{$W=V$ 且有限维时 $\varphi\otimes v\mapsto\varphi(v)$ 对应迹，因秩一矩阵 $xa^{\mathsf{T}}$ 的迹为 $a^{\mathsf{T}}x$。连续施行 $\varphi\otimes v$ 与 $\psi\otimes w$ 得 $\psi(v)\varphi\otimes w$。新基列组成 $P$ 时向量坐标改为 $P^{-1}x$，泛函坐标改为 $P^{\mathsf{T}}a$，故算子矩阵按相似变换，双线性型的两个因子都是泛函，按合同变换。}
+\Fact{恒等映射}{设 $\dim V=n<\infty$，$e^i$ 为基 $e_i$ 的对偶基。在 $V^\vee\otimes V$ 中，$\sum_i e^i\otimes e_i$ 对应 $x\mapsto\sum_i e^i(x)e_i=x$，故与基无关。缩并得到 $n\cdot1_F$，正特征时这个迹为零也未必表示张量为零。}
+\Fact{多重线性形式}{有限维 $V$ 的基为 $e_i$，对偶基为 $e^i$。各 $E_J(x_1,\ldots,x_r)=\prod_{k=1}^r e^{j_k}(x_k)$ 构成 $r$ 重线性形式的一组基。逐个输入按基展开得到张成性，而代入 $e_{j_1},\ldots,e_{j_r}$ 直接读出对应系数。}
+\Pitfall{在 $V=F[t]$ 上，$B(\sum a_it^i,\sum b_it^i)=\sum a_i b_i$ 每次只涉及有限项，却不能全局写成有限个 $\varphi(f)\psi(g)$ 的和。固定第一个输入为各 $t^k$，会得到无穷多个无关的系数泛函。若有上述有限表示，这些泛函就都落在有限个 $\psi$ 的张成空间里。}
+\Fact{Sylvester 方程}{设 $A,B$ 分别为 $m,n$ 阶方阵，按列摞起 $X$，有 $\operatorname{vec}(AXB)=(B^{\mathsf{T}}\otimes A)\operatorname{vec}(X)$，故 $X\mapsto AX-XB$ 的矩阵为 $I_n\otimes A-B^{\mathsf{T}}\otimes I_m$。于是 $AX-XB=C$ 对每个 $C$ 都有唯一解，当且仅当 $\chi_A,\chi_B$ 在分裂域中没有公共根。}
+\Reason{第 $j$ 个输出列为 $\sum_k b_{kj}A X_{:,k}$，解释了转置。分别上三角化 $A,B^{\mathsf{T}}$，用两组基的张量积换基，系数矩阵的对角是所有 $\lambda_i-\mu_j$。上三角阵的行列式为 $\prod_{i,j}(\lambda_i-\mu_j)$，即按此顺序取两特征多项式的结式，扩域不改它是否为零。若有共同根，取 $Au=\lambda u,\ B^{\mathsf{T}}v=\lambda v$ 的非零解，$uv^{\mathsf{T}}$ 就是扩域中的非零齐次解。原域上系数矩阵也奇异，消元可得原域上的非零齐次解，秩却未必为一。若 $A=B$ 为实平面转直角，秩一解的像将是实不变直线，不可能。}
+\Fact{不变补空间}{对 $\left(\begin{smallmatrix}B&C\\0&D\end{smallmatrix}\right)$，补空间写成 $(Xv,v)$ 的全体，不变性要求 $BX+C=XD$。因此两对角块的特征多项式互素时，不变补空间存在且唯一。另见\hyperref[laextra:block]{\textcolor{CourseRecall}{册末专题三}}。}
+\end{RefUnit}
+
+\begin{RefUnit}{16.4}
+\Topic{16.4}{对称幂、外幂与交错形式}
+\Fact{两种商空间}{设 $n=\dim V\ge1$，$r\ge1$。将 $V^{\otimes r}$ 商去相邻两因子交换前后的差所张成的空间，得到 $\operatorname{Sym}^rV$。弱递增指标的积是基。用 $n-1$ 个隔板把 $r$ 个因子按指标分组，故维数为 $\binom{n+r-1}r$。若改为商去有重复因子的纯张量的张成空间，得到 $\bigwedge^rV$。严格递增的楔积 $e_I$ 为基，维数 $\binom nr$。两种零次幂均为 $F$，特别地，各次外幂组成的直和的维数为 $\sum_{r=0}^n\binom nr=2^n$。}
+\Reason{对称积可重排，取 $V$ 的基 $e_i$，按 $e_i\mapsto X_i$ 作线性代换，再将 $r$ 个结果相乘。乘积不随换序改变，故给出商空间上的线性映射。已排好序的不同积映成不同形式单项式，故无关。楔积中，将两个重复位置同时填 $u+v$ 再展开，得换序变号。对递增 $I$ 取交错形式 $D_I(x_1,\ldots,x_r)=\det(e^{i_a}(x_b))$，它在有重复输入时为零，故也能通过相应的商空间。在 $e_J$ 上恰得 $\delta_{IJ}$，故递增楔积无关。}
+\Fact{子式坐标}{把 $v_1,\ldots,v_r$ 的坐标排成矩阵 $X$，有
+\[
+ v_1\wedge\cdots\wedge v_r=\sum_{|I|=r}\det X_{I,:}\, e_I.
+\]
+因而楔积非零等价于各列无关。$D_I$ 又构成交错 $r$ 重形式的基，这给出 $\bigwedge^r(V^\vee)\simeq(\bigwedge^r V)^\vee$。}
+\Fact{从一次部分延拓}{张量代数为各次张量幂的直和，乘法为首尾相接。给定到有单位结合代数的线性映射 $L$，在纯张量上依次相乘 $L(v_i)$，得唯一保单位代数同态。它通过对称代数分解须且只须像中元素两两交换，通过外代数分解则须且只须 $L(v)^2=0$ 对每个 $v$ 成立。代入 $x+y$ 得 $L(x)L(y)=-L(y)L(x)$，所以相隔的重复因子也能移到相邻处，相乘得零。只查基向量不够，$E_{12}$ 与 $E_{21}$ 各自平方为零而和的平方为二阶单位阵。}
+\Pitfall{交错化 $\operatorname{Alt}_r$ 是对所有输入排列按符号求和。对已交错的 $L$，$\operatorname{Alt}_r L=r!L$。除以 $r!$ 得投影要求 $r!$ 可逆，正特征 $p$ 时即 $r<p$。对有重复输入的项，将重复的两个位置互换便能两两消去，故交错性本身不靠除法。即使不能除，仍有 $D_I=\operatorname{Alt}_r E_I$。在特征二中，重复消失须单独要求，换序变号不能代替。}
+\end{RefUnit}
+
+\begin{RefUnit}{16.5}
+\Topic{16.5}{外乘法与同阶子式}
+\Fact{交错形式的外积}{若 $\alpha,\beta$ 的次数为 $p,q$，令 $I=(i_1<\cdots<i_p)$，$J$ 为补集按递增排列，则
+\[
+ (\alpha\wedge\beta)(x_1,\ldots,x_{p+q})=
+ \sum_{|I|=p}(-1)^{\sum_a(i_a-a)}\alpha(x_I)\beta(x_J).
+\]
+每种分组只算一次；若交换两组，须移动 $pq$ 次，故 $\alpha\wedge\beta=(-1)^{pq}\beta\wedge\alpha$。}
+\Reason{相同输入若在一组内则该项为零，分在两组时先交换这两个位置的编号，符号反转。再分别排回递增次序，每次组内换位都使排列符号和形式值同时变号，故两项相消。三次相乘时两种括号都将每个有序三分组恰计算一次，符号均为总排列的符号，故满足结合律。将两组坐标子式代入并计入行集重排的符号，即得 \See{7.6} 的多列展开。}
+\Pitfall{若直接用 $\operatorname{Alt}_{p+q}(\alpha\otimes\beta)$，每种分组会出现 $p!q!$ 次。对四个坐标泛函在 $\Q$ 上先两两相乘再合并，末次多算 $2!2!$ 倍，得到 $4D_{1234}$。从左到右依次相乘则多算 $2!3!$ 倍，得 $12D_{1234}$。}
+\Fact{可分解的楔积}{非零 $\omega=u_1\wedge\cdots\wedge u_r$ 记录了张成空间，因为 $\omega\wedge v=0$ 当且仅当 $v\in\operatorname{span}(u_1,\ldots,u_r)$。在四维空间中，$\sum_{i<j}p_{ij}e_i\wedge e_j$ 能写成 $u\wedge v$ 的充要条件是 $p_{12}p_{34}-p_{13}p_{24}+p_{14}p_{23}=0$。}
+\Reason{必要性由 $p_{ij}=u_iv_j-u_jv_i$ 展开；非零时重排坐标使 $p_{12}\ne0$，关系式至多变号；取
+\[
+ u=(1,0,-p_{23}/p_{12},-p_{24}/p_{12})^{\mathsf{T}},\quad
+ v=(0,p_{12},p_{13},p_{14})^{\mathsf{T}}.
+\]
+前五个子式直接符合，末项为 $(p_{13}p_{24}-p_{14}p_{23})/p_{12}$，正由关系式保证。零元显然可分解；特征二时仍可用本式，单检验 $\omega\wedge\omega=0$ 却无效。}
+\Fact{映射的外幂}{在楔积的每个位置作用 $T$ 定义 $\bigwedge^r T$。若 $[T]=A$，则其第 $(I,J)$ 元为 $\det A_{I,J}$，像为 $\bigwedge^r(\im T)$，秩为 $\binom{\rank T}r$。每个位置先后作用两次与一次作用复合映射相同，故外幂保持复合。在递增楔积基上逐项比较，就是 Cauchy--Binet 公式。}
+\end{RefUnit}
+
+\begin{RefUnit}{16.6}
+\Topic{16.6}{最高次、余子式与各维体积}
+\Fact{行列式与特征多项式}{设 $\dim V=n\ge1$，最高外幂一维，$\bigwedge^n T$ 在其上乘 $\det T$。对 $1\le r\le n$，
+\[
+ \begin{aligned}
+ \chi_T(t)&=\sum_{r=0}^n(-1)^r\tr(\bigwedge\nolimits^r T)t^{n-r},\\
+ \det(\bigwedge\nolimits^r T)&=(\det T)^{\binom{n-1}{r-1}}\quad(1\le r\le n).
+ \end{aligned}
+\]}
+\Reason{外幂矩阵的对角元为各主子式，而 $\det(tI-A)$ 中从 $r$ 列取 $-A$、其余取 $tI$ 时，只剩相同行列指标的子式，故迹给出相应的系数。另在分裂域取上三角基，则递增楔积按字典序排列时外幂仍上三角。对角元为每个 $r$ 元指标集所给的根的乘积，所有乘积中每个指标共出现 $\binom{n-1}{r-1}$ 次。}
+\Fact{少一次时}{置 $g_i=(-1)^{i-1}e_1\wedge\cdots\wedge\widehat e_i\wedge\cdots\wedge e_n$，由子式公式，$\bigwedge^{n-1}A$ 在此基下第 $(i,j)$ 项为代数余子式 $C_{ij}$，故矩阵为 $(\adj A)^{\mathsf{T}}$。也可由 $e_i\wedge g_j=\delta_{ij}e_1\wedge\cdots\wedge e_n$ 检查 $A^{\mathsf{T}}C=(\det A)I$。}
+\Fact{交错矩阵的平方公式}{将 $2r$ 个指标两两配对，每对递增，各对按首项递增排列。对每种配对取矩阵元之积乘总排列符号，求和得 $\operatorname{Pf}(A)$。四阶时为 $a_{12}a_{34}-a_{13}a_{24}+a_{14}a_{23}$；交错矩阵满足 $a_{ii}=0,\ a_{ji}=-a_{ij}$，两条都须检查；对这样的矩阵有
+\[
+ \operatorname{Pf}(P^{\mathsf{T}}AP)=(\det P)\operatorname{Pf}(A),\qquad
+ \det A=\operatorname{Pf}(A)^2.
+\]}
+\Reason{在特征零的域上，将 $\sum_{i<j}a_{ij}e^i\wedge e^j$ 外乘 $r$ 次。每个配对以同号出现 $r!$ 次。把两个输入都预先作用 $P$，交错型的矩阵变为 $P^{\mathsf T}AP$。这种替换与外乘相容，又使最高次形式乘 $\det P$，消去 $r!$ 得第一式。合同化为标准交错块与零块。若有零行，行列式与配对和都为零；否则标准块的上三角元取一，只剩相邻配对，两者均为一。换回时两边同乘行列式的平方。用独立不定元证明整系数恒等式，然后可在任意含幺交换环代入。}
+\Needspace{13\baselineskip}
+\Fact{矩阵乘积的交错和}{对含幺交换环上 $2n$ 个 $n$ 阶矩阵（$n\ge1$），所有排列乘积按符号求和为零。先在特征零的域上令 $X=\sum A_je_j$，$e_j$ 是外代数一次基。$X^{2n}$ 的最高次系数就是所求交错和，$Y=X^2$ 的元素属于可交换的偶次子代数。}
+\Reason{在 $X^{2s}$ 的每个外积系数里，循环移动普通矩阵因子保迹却使排列变号，故 $2\tr(Y^s)=0$。偶次子代数含有底域，能除以 $2$，也能除以 $1,\ldots,n$。例如 $n=2$ 时，$\tr Y=\tr(Y^2)=0$ 一起给出 $2\det Y=(\tr Y)^2-\tr(Y^2)=0$，故 $\chi_Y=t^2$。一般地，在 Newton 恒等式 $kb_k=-\sum_{j=1}^kb_{k-j}\tr(Y^j)$ 中取 $b_0=1$，逐次得 $b_1=\cdots=b_n=0$，故 $\chi_Y=t^n$，Cayley--Hamilton 定理给出 $X^{2n}=Y^n=0$。所用两条矩阵恒等式均可由不定元矩阵在域上验证后向交换环代入。最后对原矩阵作同样代入，结论不受特征限制。}
+\Fact{体积伸缩}{在实内积空间中规定标准正交基的递增楔积正交归一。由 Cauchy--Binet，列矩阵 $X,Y$ 给出的两个 $r$ 重楔积的内积是 $\det(X^{\mathsf{T}}Y)$，故体积平方为 $\det(X^{\mathsf{T}}X)$。对 $A=U\Sigma V^{\mathsf{T}}$，正交因子保持上述 Gram 矩阵，因而保持外幂长度，中间各坐标乘对应奇异值的乘积。故 $1\le r\le\rank A$ 时，最大体积倍率为 $\sigma_1\cdots\sigma_r$，在前 $r$ 个右奇异向量上达到，$r$ 超过秩时体积全为零。}
+\Pitfall{最大倍率一般不是每个平面的倍率。取 $A=\diag(4,2,1)$，$u=e_1+e_3,\ v=e_2+e_3$。面积坐标由 $(1,1,-1)$ 变为 $(8,4,-2)$，故倍率为 $\sqrt{84/3}=\sqrt{28}$，低于最大值八。}
+\end{RefUnit}
+
+\Needspace{35\baselineskip}
+\begin{RefUnit}{16.7}
+\Topic{16.7}{用楔积复核相容、残差与最短解}
+\Fact{相容条件}{取 $a_1=(1,2,-1)^{\mathsf{T}},\ a_3=(-1,-1,2)^{\mathsf{T}}$，$A=[a_1\ 2a_1\ a_3\ 2a_1+a_3]$，$b=(1,4,c)^{\mathsf{T}}$。按 $12,13,23$ 排列，$a_1\wedge a_3$ 的坐标为 $(1,1,3)^{\mathsf{T}}$，所以 $\rank A=2$，$a_1\wedge a_3\wedge b$ 的系数为 $3-4+c$。恰在 $c=1$ 时相容。}
+\Reason{将第三列换作任意 $y$ 展开，三重楔积的系数为 $3y_1-y_2+y_3$，故像平面的法向量可取 $n=(3,-1,1)^{\mathsf{T}}$。三维体积除以底面积给出距离 $|c-1|/\sqrt{11}$。亦可用正交投影，最近的相容右端为 $b'=b-(c-1)n/11$。若只允许改变第三个数，则改动长度为 $|c-1|$。}
+\Fact{最大面积倍率}{取 $A=[a_1\ a_3]R$，$R$ 的两行为 $(1,2,0,2)$ 与 $(0,0,1,1)$。由复合公式，
+\[
+ \bigwedge\nolimits^2 A=(1,1,3)^{\mathsf{T}}(0,1,1,2,2,-2).
+\]
+这是秩一矩阵，唯一正奇异值为两因子长度的积 $\sqrt{11}\sqrt{14}=\sqrt{154}$，亦即 $A$ 两个正奇异值之积。}
+\Fact{最短的最小二乘解}{写 $b'=p a_1+q a_3$，比较前两项得
+\[
+ p-q=1-3(c-1)/11,\qquad 2p-q=4+(c-1)/11.
+\]
+相减得到 $p=(29+4c)/11$，回代得 $q=(15+7c)/11$；第三式自动满足，因为 $b'$ 已在像平面上；全部最小二乘解满足 $x_1+2x_2+2x_4=p,\ x_3+x_4=q$。要使解最短，再要求 $x$ 垂直于核的两基向量 $(-2,1,0,0)^{\mathsf{T}}$ 与 $(-2,0,-1,1)^{\mathsf{T}}$。}
+\Reason{正交条件给出 $x_2=2x_1,\ x_4=2x_1+x_3$，于是 $x_3=q/2-x_1,\ x_4=q/2+x_1$，代入第一式得 $x_1=(p-q)/7$。当 $c=1$ 时 $p=3,q=2$，所得 $x=(1,2,6,8)^{\mathsf{T}}/7$，再添任意非零核向量，长度平方严格增大。}
+\Fact{改一个数以后}{把右端第三项从 $1$ 改成 $2$，第三行仍等于第二行减第一行的三倍，右端却不再满足这个关系。此时
+\[
+ b'=\tfrac1{11}(8,45,21)^{\mathsf{T}},\quad
+ (p,q)=\tfrac1{11}(37,29),\qquad
+ x=\tfrac1{154}(16,32,187,219)^{\mathsf{T}}.
+\]
+验算时先看 $8\cdot 3-45+21=0$，再看 $Ax=b'$；同样映到 $b'$ 的向量 $(p,0,q,0)^{\mathsf{T}}$ 与第一个核向量的内积为 $-2p\ne0$，因而还能缩短。}
+\Pitfall{两次垂直发生在不同空间。最小残差要求 $b-Ax$ 在 $\R^3$ 中垂直于像，最短解要求 $x$ 在 $\R^4$ 中垂直于核。前者即使残差已经为零，也不能代替后者。}
+\end{RefUnit}

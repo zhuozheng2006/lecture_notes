@@ -1,0 +1,21 @@
+% 两册共用的线性代数称、字体和记号命令。复习版独立撰写，开关只选择版式。
+\ifdefined\ReviewEdition
+  \PassOptionsToClass{11pt}{ctexrep}
+\else
+  \PassOptionsToClass{12pt}{ctexrep}
+\fi
+\documentclass[UTF8,a4paper,oneside,openany,fontset=fandol]{ctexrep}
+\providecommand{\CourseName}{线性代数}
+\usepackage{course-notes-style}
+\usepackage{unicode-math}
+\CourseMathFont
+% 本课额外的数学命令写在此处。两册共用的记号说明见记号约定.tex。
+
+\usetikzlibrary{decorations.pathmorphing,angles,quotes}
+\input{记号约定.tex}
+\makeatletter
+\newcommand{\AddReviewBookmark}[1]{\bookmark[level=subsection,dest=\@currentHref]{#1}}
+\newcommand{\LocalSection}[1]{\section*{#1}\bookmark[level=section,dest=\@currentHref]{#1}}
+\renewcommand{\CourseReviewHeading}{\Needspace{7\baselineskip}\LocalSection{本回回顾}}
+\renewcommand{\ReviewSection}[1]{\Needspace{5\baselineskip}\subsection*{#1}\AddReviewBookmark{#1}}
+\makeatother

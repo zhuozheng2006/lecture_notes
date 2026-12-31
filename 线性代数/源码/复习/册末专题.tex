@@ -1,0 +1,124 @@
+% 册末专题。以不编号的标题和本册链接连接各节。
+\CourseFrontChapter{册末专题}
+\label{laextra:index}
+\LocalSection{专题一\quad 怎样选矩阵分解}
+拿到矩阵 $A$，先确定想求什么。同一矩阵，解方程时可以换行，算 $A^k$ 时却要保证中间的换基能消去，比较长度时还要保留内积。记 $r=\rank A$，$A^*$ 表示共轭转置，实数时即转置。
+
+\Quick{要解哪一类方程}
+\Fact{同一个可逆方阵，许多右端（\See{2.4}、\See{7.4}）}{$PA=LU$。$P$ 记录换行，$L$ 是单位下三角，$U$ 是上三角。每来一个 $b$，先解 $Ly=Pb$，再解 $Ux=y$。可逆方阵可不换行消完，当且仅当各阶顺序主子式非零。固定可行的 $P$ 后分解唯一，因为两种分解给出的 $L_2^{-1}L_1=U_2U_1^{-1}$ 既是单位下三角又是上三角。}
+\Fact{对称结构也要保留（\See{12.6}）}{实对称阵各顺序主子式 $\Delta_j\ne0$ 时，同步消行列得 $A=LDL^{\mathsf T}$，$L$ 单位下三角，$d_j=\Delta_j/\Delta_{j-1}$，$\Delta_0=1$。正定时每个 $d_j>0$，于是 $R=D^{1/2}L^{\mathsf T}$ 给出唯一正对角上三角 Cholesky 因子，$A=R^{\mathsf T}R$。复 Hermite 正定情形用 $R^*R$。}
+\Fact{最小二乘拟合（\See{13.2}、\See{13.4}）}{满列秩时作薄 QR 分解 $A=QR$，$Q^*Q=I$，$R$ 上三角且正对角。先把 $b$ 投到列空间，再解 $Rx=Q^*b$。若列相关而又要最短解，可由下面的 SVD 求伪逆。}
+\Reason{为什么薄 QR 与 Cholesky 都要求正对角？由 $A=QR$ 得 $A^*A=R^*R$。若另一个正对角上三角阵 $S$ 满足 $S^*S=R^*R$，则 $SR^{-1}$ 既酉又上三角，逆与共轭转置相等，故为对角阵。对角元模为 $1$ 且为正，只能全是 $1$，于是 $S=R$，进而 $Q=AR^{-1}$ 也唯一。}
+
+\Quick{要知道留下了几个方向，还是每个方向伸长多少}
+\Fact{秩分解（\See{4.5}--\See{4.6}）}{$A=CH$。从原阵取 $r$ 个主元列为 $C$，把每一列关于它们的坐标排成 $H$。这也解释了为什么不能再少取一列。若中间维数是 $s$，乘积的秩至多为 $s$。任取可逆 $r$ 阶阵 $P$，中间换基 $C\mapsto CP,\ H\mapsto P^{-1}H$ 不改乘积。}
+\Fact{奇异值分解（\See{15.1}--\See{15.5}）}{任意实或复 $m\times n$ 阵都有 $A=U\Sigma V^*$，其中 $U,V$ 为酉矩阵（实数时为正交矩阵）。列出 $\min(m,n)$ 个降序奇异值，恰有 $r$ 个为正。紧致式 $U_r\Sigma_r V_r^*$ 仍精确，只取前 $k<r$ 项才会损失信息，谱误差为 $\sigma_{k+1}$。奇异值由 $A^*A$ 的谱确定。同一正奇异值的左右两组基可同步作酉变换，两个核的标准正交基可分别选。}
+\Fact{极分解（\See{15.2}）}{$A=WH$，$H=(A^*A)^{1/2}$ 在输入空间伸缩，$W=U_rV_r^*$ 把有效方向保长地送到像，规定在核上为零便唯一。方阵时还能把 $W$ 在核上的作用换成到 $\ker A^*$ 的等距同构，补成酉矩阵，奇异时补法不唯一。}
+\Pitfall{正定与可逆有别；$\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$ 可逆，首主元却为零；换行可以解方程，不能据此判正定。薄 QR 的 $QQ^*$ 投到列空间，通常也不等于单位阵。}
+
+\noindent\textcolor{CourseRecall}{\hyperref[laextra:case]{同一组数据的四种分解}\quad
+\hyperref[laextra:forms]{怎样选标准形}\quad
+\hyperref[laextra:block]{分块与解耦}\quad
+\hyperref[laextra:noise]{小奇异值与噪声}}
+
+\clearpage
+\LocalSection{在同一组数据上比较四种分解}
+\label{laextra:case}
+给定两列 $a_1,a_2$ 和右端 $b$，记 $G$ 为两列的 Gram 矩阵。
+\[
+ A=(a_1\ a_2)=\begin{pmatrix}2&1\\2&2\\1&2\end{pmatrix},
+ \qquad b=e_1,\qquad
+ G=A^{\mathsf T}A=\begin{pmatrix}9&8\\8&9\end{pmatrix}.
+\]
+哪个单位输入的像最短？两列长都为 $3$，又很接近，同号相加时大部分坐标会加强，反号相减时却会抵消。这个猜想可以和求最小二乘解的计算相互检验。
+\Quick{先问最近的点在哪里}
+\Fact{薄 QR}{取 $q_1=a_1/3$，第二列沿它的分量系数为 $8/3$，余量为 $(-7,2,10)^{\mathsf T}/9$。归一化得
+\[
+ q_2=\frac{(-7,2,10)^{\mathsf T}}{3\sqrt{17}},\qquad
+ R=\begin{pmatrix}3&8/3\\0&\sqrt{17}/3\end{pmatrix},\qquad A=(q_1\ q_2)R .
+\]
+从 $Rx=Q^{\mathsf T}b=(2/3,-7/(3\sqrt{17}))^{\mathsf T}$ 往上解，得 $x=(10,-7)^{\mathsf T}/17$。}
+\Reason{残差 $b-Ax=(4,-6,4)^{\mathsf T}/17$ 与两列点积都为零；改动任意 $h$ 后，误差平方多出 $\|Ah\|^2$；两列无关，所以只有 $h=0$ 时不增加。这一步同时检验了最优性与唯一性。}
+\Fact{Cholesky}{把 $A=QR$ 代入 $G$，中间 $Q^{\mathsf T}Q=I$ 消掉，恰好得到 $G=R^{\mathsf T}R$。例如右下角为 $(8/3)^2+17/9=9$。同一个 $R$ 出现了两次：前面分解的是三行两列的 $A$，这里分解的是二阶正定阵 $G$。}
+\Quick{再问伸缩发生在哪里}
+\Fact{SVD}{$G$ 的和、差方向 $v_\pm=(1,\pm1)^{\mathsf T}/\sqrt2$ 对应特征值 $17,1$。从 $Av_\pm$ 读出
+\[
+ u_+=\frac{(3,4,3)^{\mathsf T}}{\sqrt{34}},\quad
+ u_-=\frac{(1,0,-1)^{\mathsf T}}{\sqrt2},\quad
+ A=\sqrt{17}\,u_+v_+^{\mathsf T}+u_-v_-^{\mathsf T}.
+\]
+把 $b$ 在两条输出轴上的坐标分别除以 $\sqrt{17},1$，得 $x=(3/(\sqrt{34}\sqrt{17}))v_++v_-/\sqrt2$。展开又是 $(10,-7)^{\mathsf T}/17$。}
+\Fact{极分解}{把长度全部留在右边，得
+\[
+ H=\sqrt{17}\,v_+v_+^{\mathsf T}+v_-v_-^{\mathsf T},
+ \qquad W=u_+v_+^{\mathsf T}+u_-v_-^{\mathsf T}.
+\]
+记 $\sigma_+=\sqrt{17},\ \sigma_-=1$，因为 $Hv_\pm=\sigma_\pm v_\pm$，$Wv_\pm=u_\pm$，在一组基上已验证 $WH=A$。}
+\Pitfall{$Q$ 和 $W$ 都把平面等距送到同一列空间，但 $Qe_1=a_1/3$，而 $We_1=(u_++u_-)/\sqrt2$。前者保留第一列的方向，后者按奇异方向配对。}
+
+\clearpage
+\LocalSection{专题二\quad 同一个算子能化到哪一步}
+\label{laextra:forms}
+给定 $n$ 阶方阵 $A$，算 $A^{100}$ 时，若 $B=P^{-1}AP$，中间相邻的 $PP^{-1}$ 两两消掉，故 $A^{100}=PB^{100}P^{-1}$。一般的左右独立换基没有这个性质。接下来须决定两件事：底域能否扩大，换基能否改变长度。
+\Quick{允许一般相似变换}
+\Fact{上三角与对角（\See{8.3}--\See{8.4}、\See{9.8}）}{矩阵在底域上可三角化，当且仅当特征多项式在底域上分裂。还要对角化，则不同特征值的特征空间维数之和须达到 $n$，等价于最小多项式分裂且没有重根。单位阵有重特征值也已对角，须查看的是最小多项式。}
+\Fact{Jordan 形（\See{10.1}--\See{10.5}）}{特征多项式分裂时，对每个根 $\lambda$ 置 $d_j=\dim\ker\bigl((A-\lambda I)^j\bigr)$，$d_0=0$。一条长度为 $s$ 的链给 $d_j$ 贡献 $\min(j,s)$，故 $d_j-d_{j-1}$ 就是长度至少为 $j$ 的块数。除了排列次序，块的大小与个数唯一，链基通常不唯一。}
+\Fact{Smith 形与有理标准形（\See{11.4}--\See{11.8}）}{不拆根时，在 $F[t]$ 上对 $tI-A$ 作可逆行列变换，令 $D_k$ 为所有 $k$ 阶子式的首一最大公因式，$D_0=1$。Smith 对角项 $d_k=D_k/D_{k-1}$ 依次整除。去掉单位项，将剩下的 $d_k$ 换成友矩阵块，得到 $A$ 在原域上的有理标准形。}
+\Reason{可逆行列变换把新子式写成旧子式的多项式线性组合，逆变换给出反向整除。对整除链对角阵，前 $k$ 项之积本身是子式，又整除所有同阶子式，故为 $D_k$。在商模中每个非单位项给出 $F[t]/(d_k)$，乘 $t$ 在幂基下就是友矩阵。}
+\Fact{重根如何分块}{比较 $A=I_2$ 与 $B=\left(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\right)$，两者特征多项式同为 $(t-1)^2$。$tI-A$ 的一阶子式最大公因式为 $t-1$，$tI-B$ 却有一项为 $-1$，于是两组 Smith 项分别是 $(t-1,t-1)$ 与 $(1,(t-1)^2)$。前者有两条长度为 $1$ 的链，后者只有一条长度为 $2$ 的链，也可直接比较 $A-I$ 与 $B-I$ 的核维数。}
+\Quick{换基还得保长}
+\Fact{Schur 三角化与谱分解（\See{14.3}、\See{14.6}）}{复方阵总能写成 $A=QTQ^*$，其中 $Q$ 为酉矩阵、$T$ 为上三角矩阵。沿三角基原次序正交化，前 $j$ 个向量张成的空间不变，故仍上三角。若 $A$ 正规，$T$ 的第一行和第一列等长，第一行除首项全零。对余块递推得到对角形，合并相同特征值得 $A=\sum_\lambda\lambda E_\lambda$，$E_\lambda$ 是到特征空间的正交投影。}
+\Fact{换到实数域}{实方阵可正交对角化当且仅当它对称。例如 $J=\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$ 虽然正交，却没有实特征向量。$tI-J$ 含单位元，行列式为 $t^2+1$，故 Smith 项为 $1,t^2+1$。实域保留一个二阶友矩阵，复域则能酉对角化，特征值为 $i,-i$。}
+\Pitfall{若问题是二次型 $x^{\mathsf T}Ax$ 的正负，应令 $x=Py$，看合同 $P^{\mathsf T}AP$。实对称阵在可逆合同下保留惯性。取 $A=I,P=\diag(2,1)$，变成 $\diag(4,1)$，特征值已经改变。配方时选到关于型正交的基，也未必是通常的标准正交基。}
+
+\clearpage
+\LocalSection{专题三\quad 右上角的块能不能消掉}
+\label{laextra:block}
+设 $A,D$ 分别为 $m,n$ 阶方阵，用 $M=\left(\begin{smallmatrix}A&C\\0&D\end{smallmatrix}\right)$ 作用于 $(u,v)$，得到 $(Au+Cv,Dv)$。第二项与 $u$ 无关，第一项却可能受 $v$ 影响。能否换一组坐标消去 $Cv$？先看允许怎样换基。
+\Quick{解一次方程，输入和输出可以分别换基}
+\Fact{只做列运算（\See{2.5}、\See{4.5}）}{若 $A$ 可逆，从右边一组列减去左边一组列的合适组合，
+\[
+ M\begin{pmatrix}I&-A^{-1}C\\0&I\end{pmatrix}
+ =\begin{pmatrix}A&0\\0&D\end{pmatrix}.
+\]
+这里没有要求 $D$ 可逆。若 $A$ 奇异，仍可问 $AX=-C$ 是否可解。对这种形式的列运算，准确条件是 $C$ 的每一列都在 $\im A$ 中。}
+\Fact{若左下角还有 $B$}{设 $A$ 可逆，从 $Ax+Cy=f$ 解出 $x=A^{-1}(f-Cy)$，代入 $Bx+Dy=g$，得 $(D-BA^{-1}C)y=g-BA^{-1}f$。消元后右下角的系数 $D-BA^{-1}C$ 就是 Schur 补。下面若改为同步换基，消去右上块的条件也会改变。}
+\Quick{反复作用，输入和输出要同步换基}
+\Fact{找不变补空间（\See{8.2}、\See{16.3}）}{回到左下块为零的 $M$。保持第一部分的基不动，把第二部分换成 $(Xv,v)$ 组成的图。令 $P=\left(\begin{smallmatrix}I&X\\0&I\end{smallmatrix}\right)$，则
+\[
+ P^{-1}MP=\begin{pmatrix}A&AX+C-XD\\0&D\end{pmatrix}.
+\]
+现在要解的是 $AX-XD=-C$，其中 $-XD$ 来自输出端的逆变换。}
+\Reason{任一补空间投到第二部分都是同构，故都可写成某个 $X$ 的图。$M(Xv,v)=(AXv+Cv,Dv)$ 仍在图上，当且仅当第一分量等于 $XDv$。在分裂域里分别上三角化 $A,D^{\mathsf T}$，按列摞起未知矩阵后，系数阵 $I_n\otimes A-D^{\mathsf T}\otimes I_m$ 的三角形对角元为全部 $\lambda_i(A)-\lambda_j(D)$。故对每个 $C$ 恰有一解，当且仅当两特征多项式互素。扩域不改变这个行列式是否为零。}
+\Quick{遇到共同特征值怎么办}
+\Fact{先看一个数}{在实数上取 $A=D=(1)$，$C=(c)$；第二列减去第一列的 $c$ 倍就能消去右上角；若还要给输出同步换基，方程就变成 $x-x=-c$。若 $c=0$，每条补直线都不变；若 $c\ne0$，只有一条特征直线，连任意相似变换也不能把矩阵对角化。}
+\Fact{再看一列}{取 $A=\diag(1,2)$，$D=(1)$，$C=(c_1,c_2)^{\mathsf T}$；方程化成 $0=-c_1,\ x_2=-c_2$，故 $c_1=0$ 时 $x_1$ 任取，$c_1\ne0$ 时无解。例如 $C=(0,3)^{\mathsf T}$ 时，$(0,-3,1)^{\mathsf T}$ 正是一个可用的补方向，直接乘 $M$ 便可核对。}
+\Pitfall{有共同根只能断定系数阵奇异。给定右端可能无解，也可能有解而不唯一。若本域不是代数闭域，要查特征多项式有没有共同非常数因子，不能只查本域内的根。}
+
+\clearpage
+\LocalSection{专题四\quad 很小的奇异值可以当成零吗}
+\label{laextra:noise}
+取实数 $0<\varepsilon<1$，把两个几乎重合的列排成矩阵。先问精确数据能否确定两个系数，再问有限精度下能否可靠地求出它们。用一组已知的正交方向可以把两个问题完全算清。
+\[
+ A_\varepsilon=\frac1{\sqrt2}
+ \begin{pmatrix}1&1\\\varepsilon&-\varepsilon\end{pmatrix},
+ \qquad v_\pm=\frac1{\sqrt2}(1,\pm1)^{\mathsf T},
+ \qquad b=(1,\delta)^{\mathsf T}.
+\]
+\Fact{精确秩与近似秩（\See{15.1}、\See{15.5}）}{$A_\varepsilon v_+=e_1$，$A_\varepsilon v_-=\varepsilon e_2$，两条输出轴正交，奇异值恰为 $1,\varepsilon$。所以精确秩为二。若只要求谱误差至多 $\tau$，其中 $0\le\tau<1$，则 $\tau\ge\varepsilon$ 时最低秩为一，否则为二。}
+\Reason{任取秩至多一的 $B$，在其核内取单位向量 $z$，则 $\|A_\varepsilon-B\|_2\ge\|A_\varepsilon z\|\ge\varepsilon$；保留 $e_1v_+^{\mathsf T}$ 恰好达到下界；零阵的误差为 $1$，超过容差。}
+\Fact{矩阵近，不代表解近（\See{13.4}、\See{15.3}--\See{15.4}）}{写 $x=sv_++tv_-$，最小二乘问题就是
+\[
+ \min_{s,t}\ (s-1)^2+(\varepsilon t-\delta)^2 .
+\]
+只要 $\varepsilon>0$，解为 $v_++(\delta/\varepsilon)v_-$。若再考察边界 $\varepsilon=0$，第二项恒为 $\delta^2$，最短解才取 $t=0$。固定 $\delta\ne0$ 让 $\varepsilon$ 趋近于零，原解的长度却趋于无穷。}
+\Quick{同一次观测，两种解释}
+取 $\varepsilon=\delta=10^{-4}$，数据可以来自真解 $v_+$ 和输出噪声 $10^{-4}e_2$，也可以来自真解 $v_++v_-$ 且没有噪声。第一种解释希望去掉差方向，第二种却希望完整保留它。
+\Fact{截断}{若只保留第一项，取秩一矩阵的最短最小二乘解得到 $v_+$。代回原矩阵，残差仅长 $10^{-4}$，但与原方程精确解的距离是 $1$。}
+\Fact{连续地减弱小方向}{加上 $\alpha\|x\|^2$，$\alpha>0$，分别给 $s,t$ 配方，得到
+\[
+ s=\frac1{1+\alpha},\qquad t=\frac{\varepsilon\delta}{\varepsilon^2+\alpha}.
+\]
+取 $\alpha=\varepsilon^2$，差方向的系数恰为 $1/2$；正则化也稍微缩小了和方向。}
+\Pitfall{当 $\varepsilon>0$ 时，$A_\varepsilon$ 的谱条件数是 $1/\varepsilon$，正规方程的系数阵则为 $1/\varepsilon^2$。用 QR 或 SVD 能避免显式形成正规方程带来的额外误差。测得的 $\delta$ 中究竟有多少是真信号，仍须由误差范围或其他先验信息判断。}
+\noindent\hyperref[laextra:index]{\textcolor{CourseRecall}{返回矩阵分解速查}}

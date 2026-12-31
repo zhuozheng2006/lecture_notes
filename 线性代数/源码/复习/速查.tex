@@ -1,0 +1,72 @@
+拿到一个矩阵，先确定行、列各代表什么量，再看题目允许什么变换。
+把两个方程连同右端一起交换，解集不变；可是在实数域上把 $I_2$ 的两行交换，原来的两个特征值 $1,1$ 却会变成 $1,-1$。
+同一种操作在一个问题中合法，换了问题就可能把要找的信息丢掉。若只想速查某条结论，可从目录直接进入对应章节；各节右侧的页码从讲义封面起算，两册放在同一目录时，支持跨文件跳转的阅读器可直接打开所标的页。
+\par\noindent 想把几回的做法放在一起比较，可到\hyperref[laextra:index]{\textcolor{CourseRecall}{册末专题}}查看矩阵分解、标准形、分块消元与小奇异值的取舍。
+
+
+\LocalSection{阅读路线}
+\begin{center}
+\begin{tikzpicture}[stage/.style={draw=CourseResult,fill=CourseResult!4,rounded corners=2pt,
+ text width=5.4cm,align=center,minimum height=1.32cm,font=\small},
+ pathline/.style={-{Stealth[length=2.2mm]},thick,CourseResult}]
+\node[stage] (a) at (0,0) {\textbf{第 1--4 回}\\消元、空间、秩与映射};
+\node[stage] (b) at (7.3,0) {\textbf{第 5--7 回}\\商与对偶、多项式、行列式};
+\node[stage] (c) at (7.3,-2.05) {\textbf{第 8 回}\\特征值与对角化};
+\node[stage] (d) at (0,-2.05) {\textbf{第 9--11 回}\\主分解与相似分类};
+\node[stage] (e) at (7.3,-4.1) {\textbf{第 12--13 回}\\型、内积与正交投影};
+\node[stage] (f) at (0,-4.1) {\textbf{第 14--15 回}\\谱定理与奇异值分解};
+\node[stage,draw=CourseAside,fill=CourseAside!4] (g) at (7.3,-6.15) {\textbf{第 16 回（选读）}\\张量积、外幂与行列式};
+\draw[pathline](a)--(b);\draw[pathline](b)--(c);\draw[pathline](c)--(d);
+\draw[pathline](c)--(e);\draw[pathline](e)--(f);\draw[pathline,dashed](e)--(g);
+\node[align=center,text width=5.4cm,font=\small,text=CourseAside] at (0,-6.15)
+ {实线给出顺读次序\\虚线通向多重线性代数};
+\end{tikzpicture}
+\end{center}
+前八回打好共同基础；若关心相似分类，可沿第九至十一回往下读。
+复习拟合与降维，可以先在 \See{13.4} 从残差的正交条件推出正规方程，在 \See{14.3} 和 \See{14.8} 重建谱定理与极值原理后，再用 \See{15.1} 的奇异值分解分别解释 \See{15.3} 的最短解与 \See{15.5} 的最佳逼近；若对正定性的判断没有把握，先查 \See{12.6}。
+第十六回在前八回和第十二回的基础上引入张量积与外幂，体积伸缩的应用可留到第十五回之后。
+
+
+\clearpage
+\BookNotation
+
+
+\Quick{一个零究竟说明了什么}
+\Fact{右核与左核}{
+若 $A\in F^{m\times n}$，先看乘法发生在哪一个空间。$Ax=0$ 问输入方向，$y^{\mathsf{T}}A=0$ 问输出须满足的方程。若在复数域上写 $A^*u=0$，则对应的行是 $u^*$，即 $y=\bar u$。在复空间中把泛函写回列向量时，必须保留这个共轭。见 \See{5.5} 和 \See{14.1}。}
+
+\Pitfall{对方阵 $A$，$\det A=0$ 说明至少丢失一个输入方向。$\tr A=0$ 却只说明对角元相加为零，不能由此断言 $A$ 不可逆，例如 $\diag(1,-1)$；反过来 $\diag(1,0)$ 的行列式为零，迹却非零。}
+
+\Fact{二次型的零点}{还有一种经常用到的零是 $x^*Hx=0$。在 $H$ 为实对称或复 Hermite 半正定矩阵的条件下，它推出 $Hx=0$，因为 $x^*Hx=\|H^{1/2}x\|^2$。若 $H=\diag(1,-1)$，取 $x=(1,1)^{\mathsf{T}}$，两项刚好抵消，$Hx$ 却不为零。}
+
+\clearpage
+\LocalSection{从问题挑选分解}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}p{3.05cm}p{4.15cm}X@{}}
+\toprule
+想求什么 & 先作哪一步 & 哪个条件不能省\\
+\midrule
+相容性与通解 & 行化简 $[A\mid b]$ & 右端跟着变；要找列空间的基还得回到原矩阵。\\
+重复解方程 & $PA=LU$ & 若 $A$ 为可逆方阵，先解 $Ly=Pb$，再解 $Ux=y$。\\
+矩阵幂与递推 & 求 $\ker(A-\lambda I)$ & 在指定域内，不同特征值的特征空间维数之和等于阶数，恰好能对角化。\\
+相似分类 & $tI-A$ 的不变因子 & 在原域不分裂时仍可用友矩阵。\\
+实对称阵的正性 & 配方或合同消元 & 顺序主子式全正判正定，改为非负不足以判半正定。\\
+最佳拟合 & $A^*(b-Ax)=0$ & 拟合值总唯一，系数唯一当且仅当满列秩。\\
+谱分解 & 检查 $T^*T=TT^*$ & 复正规可酉对角化，实正交对角化则要求实对称。\\
+低秩近似 & $A=U\Sigma V^*$ & 给定秩上界，截断对谱范数和 Frobenius 范数均最优。\\
+\bottomrule
+\end{tabularx}
+\end{center}
+\Fact{三种换基的检验}{
+$A$ 表示从一个空间到另一个空间的映射时，换基给出 $Q^{-1}AP$，秩保持不变。
+若要保留同一个算子的作用规律，输入和输出须换成同一组基，得到 $P^{-1}AP$，特征多项式也保持不变。
+而 $x^{\mathsf{T}}Ay$ 中两个向量都以 $P$ 表示时，新矩阵为 $P^{\mathsf{T}}AP$。
+例如在实数域上取 $A=I$、$P=2I$，相似后仍为 $I$，合同后变为 $4I$。}
+
+\Quick{合上书重做}
+每回先找出证明中改变问题的那一步。例如要算 Jordan 块的大小，
+先问 $\ker\bigl((A-\lambda I)^j\bigr)$ 比上一层多了几维，一条长为 $r$ 的链在哪几层各添一个维数。要证明截断矩阵最优，
+设 $0\le k<\rank A$，先问秩至多为 $k$ 的竞争者在前 $k+1$ 个右奇异方向张成的空间中为何必有非零核向量。
+能给出这一步，再用反例检验条件，通常就能独立重建证明。
+\Quick{重根与接近奇异是一回事吗}
+$\det(A-\lambda I)=0$ 只保证有非零特征向量。遇到重特征值，可以比较 $\ker(A-\lambda I)$ 和 $\ker\bigl((A-\lambda I)^2\bigr)$。第二个核严格较大时，取其中不属于第一个核的 $v$，则 $(A-\lambda I)v$ 是非零特征向量，这样就找到了一条长度至少为 $2$ 的链。重根本身能说明求逆时误差会被放大吗？$I_2$ 的特征值是二重根，它却原样传递右端的误差。要看求逆的稳定性，就得比较不同方向上的伸缩；对可逆方阵，固定 $A$，令 $Ax=b\ne0$；右端改动 $\Delta b\ne0$ 时，解的改动满足 $A\Delta x=\Delta b$。由 $\|\Delta x\|\le\|A^{-1}\|_2\|\Delta b\|$ 和 $\|b\|\le\|A\|_2\|x\|$，右端相对误差的放大倍数至多为 $\sigma_{\max}/\sigma_{\min}$。取 $x$ 为最大奇异值的右奇异向量、$\Delta b$ 为最小奇异值的左奇异向量，两步都取等号。例如 $\diag(10^6,10^{-6})$ 的行列式为一，条件数却是 $10^{12}$。

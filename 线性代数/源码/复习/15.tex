@@ -1,0 +1,115 @@
+\begin{RefUnit}{15.1}
+\Topic{15.1}{矩形矩阵的两组方向}
+\Fact{奇异值与配对}{本回除另有说明外，$A\in F^{m\times n}$，$m,n\ge1$，$F=\R$ 或 $\C$，两侧取标准内积。令 $p=\min(m,n)$，$r=\rank A$。存在酉矩阵 $U=(u_i)_{1\le i\le m}$、$V=(v_i)_{1\le i\le n}$ 和 $m\times n$ 矩形对角阵 $\Sigma$，使
+\[
+ A=U\Sigma V^*=\sum_{i=1}^r\sigma_i u_i v_i^*,\qquad
+ \sigma_1\ge\cdots\ge\sigma_p\ge0 .
+\]
+实数域取正交矩阵；对角线上只列 $p$ 项，正的恰有 $r$ 项。}
+\Reason{单位向量的输出长度平方为 $x^*A^*Ax$。按 \See{14.8}，在半正定阵 $A^*A$ 的标准正交特征基上，依特征值从大到小排列，取前 $p$ 项的非负平方根。由 $\|Ax\|^2=x^*A^*Ax$ 知 $\ker(A^*A)=\ker A$，故 $A^*A$ 只有 $r\le p$ 个正特征值，宽矩阵多出的 $n-p$ 项全是零。若 $\sigma_i>0$，取 $u_i=Av_i/\sigma_i$，则 $A^*u_i=\sigma_i v_i$，且
+对 $1\le i,j\le r$ 有 $\langle Av_i,Av_j\rangle=\sigma_j^2\langle v_i,v_j\rangle$，故已得像的一组标准正交基，补入 $\ker A^*$ 的标准正交基即得 $AV=U\Sigma$；反过来 $\Sigma^*\Sigma$ 与 $A^*A$ 酉相似，故列表唯一。}
+\Fact{手算次序}{对 $A=\left(\begin{smallmatrix}1&1&0\\0&1&1\end{smallmatrix}\right)$，先算 $AA^*$，对角元为 $2$，非对角元为 $1$。和、差方向给出 $\sigma_1=\sqrt3,\sigma_2=1$。由 $v_i=A^*u_i/\sigma_i$ 得 $(1,2,1)^{\mathsf{T}}/\sqrt6$ 与 $(1,0,-1)^{\mathsf{T}}/\sqrt2$，再补核向量 $(1,-1,1)^{\mathsf{T}}/\sqrt3$。}
+\Fact{两面消元}{对实矩阵 $m\ge n$，左反射把第一列收在首项，右反射只动第 $2$ 至第 $n$ 列，把第一行余段收在第二项。对右下块重复，得到双对角阵 $B=Q^{\mathsf T}AP$；因 $B^{\mathsf T}B=P^{\mathsf T}A^{\mathsf T}AP$，奇异值不变；相隔至少两列的支撑不交，故 $B^{\mathsf T}B$ 为三对角阵。}
+\Pitfall{同型矩阵的奇异值相同当且仅当它们能由左右两个酉变换互相得到，正向把两组分解相接，反向看 $A^*A$ 的酉相似。同一正奇异值对应的子空间内，两组基须同步换；零方向无须配对；尤其在复数域上不能用普通转置代替共轭转置。}
+\end{RefUnit}
+
+\begin{RefUnit}{15.2}
+\Topic{15.2}{四个子空间与极分解}
+\Fact{两次分解}{用下标 $r$ 只取正奇异值的列。$V_r$ 张成 $\im A^*=(\ker A)^\perp$，$U_r$ 张成 $\im A=(\ker A^*)^\perp$，还没取的两组列分别张成两个核。令
+\[
+ H=(A^*A)^{1/2}=V_r\Sigma_r V_r^*,\qquad W=U_rV_r^* .
+\]
+则 $A=WH$，$W$ 在 $\im H$ 上等距，在 $\ker A$ 上为零。}
+\Reason{由 $\langle Hx,Hy\rangle=\langle Ax,Ay\rangle$ 知 $\ker H=\ker A$，故 $Hx\mapsto Ax$ 不依赖原像且保持内积。$\im H=(\ker H)^\perp$，在正交补上补零即唯一确定 $W$。方阵时两侧核维数相同，改用它们之间的酉同构即可扩为 $Q$，于是 $A=QH=(QHQ^*)Q$，左侧半正定因子为 $(AA^*)^{1/2}$。}
+\Fact{最近的酉矩阵}{方阵在 Frobenius 范数下到酉群的距离平方为 $\sum_i(\sigma_i-1)^2$。对任意酉阵 $Z$，逐项有 $\|(A-Z)v_i\|\ge|\sigma_i-1|$。平方相加就是列误差平方和，因为换标准正交基不改迹。$Q=UV^*$ 同时达到下界，展开平方，超出下界的部分是 $2\sigma_i(1-\Re(u_i^*Zv_i))$。两单位向量之差的模平方为括号内量的两倍，故正奇异值处取等必有 $Zv_i=u_i$，故恰在 $A$ 可逆时解唯一。}
+\Fact{链接矩阵的两种分数}{用 $A_{ij}=1$ 表示第 $i$ 页指向第 $j$ 页，其余为零。HITS 先将资料列 $x$ 送到目录列 $Ax$，再以 $A^{\mathsf T}$ 送回，各步按长度归一化。若 $\sigma_1>0$ 单重且 $v_1^{\mathsf T}x\ne0$，暂略归一化，沿 $v_1$ 的分量每轮乘 $\sigma_1^2$，其余倍数较小。归一化只改变长度；由 \See{8.8} 的幂法得到配对方向 $v_1,u_1$；若 $Ax=0$，第一步就不能归一化。}
+\Pitfall{$A=\left(\begin{smallmatrix}0&-3\\2&0\end{smallmatrix}\right)$ 先用 $\diag(2,3)$ 伸缩再转直角。若先转，伸缩须改成 $\diag(3,2)$。次序可交换恰要求方阵的两个半正定因子相同，即 $A$ 正规。}
+\end{RefUnit}
+
+\begin{RefUnit}{15.3}
+\Topic{15.3}{最小残差与最小范数}
+\Fact{广义逆与伪逆}{任意域上 $ASA=A$ 保证 $ASb=b$ 对所有 $b\in\im A$ 成立，取 $b=Ax$ 也得逆命题。要对每个 $b$ 唯一选出最短的最小二乘解，回到实或复内积空间。
+\[
+ A^+=\sum_{i=1}^r\sigma_i^{-1}v_i u_i^*,\qquad
+ x_*=A^+b,\qquad \text{全部最小二乘解为 }x_*+\ker A .
+\]}
+\Reason{记 $\beta_i=u_i^*b,\alpha_i=v_i^*x$，残差平方分为
+\[
+ \sum_{i=1}^r|\sigma_i\alpha_i-\beta_i|^2+\sum_{i=r+1}^m|\beta_i|^2 .
+\]
+首项逐个置零后得到相同的拟合值 $AA^+b$。其余输入坐标任意，只能增大或保持长度，全部置零恰得 $x_*$，故 $AA^+$ 和 $A^+A$ 分别投影到 $\im A$ 和 $\im A^*$，均为正交投影。}
+\Fact{四条件}{若 $X$ 满足 $AXA=A,\ XAX=X$，且 $AX,XA$ 都自伴，则 $(AX)^2=AX$、$(XA)^2=XA$。由 $AXA=A$ 知 $AX$ 固定整个像，且 $XAx=0$ 蕴含 $Ax=0$，所以 $AX$ 是到 $\im A$ 的正交投影，$XA$ 是核为 $\ker A$ 的正交投影。$Xb=XAXb$ 处于 $(\ker A)^\perp$，而 $A(Xb)$ 又是最近点，故 $X=A^+$；反向直接用分解核验。}
+\Pitfall{满列秩时 $A^+=(A^*A)^{-1}A^*$，满行秩时 $A^+=A^*(AA^*)^{-1}$；缺秩时可取正奇异项之和，零矩阵按空和处理；非零 $a,b$ 给出 $(ab^*)^+=ba^*/(\|a\|^2\|b\|^2)$。}
+\end{RefUnit}
+
+\begin{RefUnit}{15.4}
+\Topic{15.4}{条件数、扰动与正则化}
+\Fact{两种误差}{$\|A\|_2=\max_{\|x\|=1}\|Ax\|=\sigma_1$，$\|A\|_{\mathrm F}^2=\tr(A^*A)=\sum_i\sigma_i^2$。第一式可对 $x=\sum_i c_i v_i$ 比较 $\sum_{i\le r}\sigma_i^2|c_i|^2$ 与 $\sigma_1^2\|x\|^2$，取 $v_1$ 达界。输入、输出都用分量绝对值之和时，诱导 $1$ 范数是最大绝对列和。都用分量绝对值的最大值时，诱导无穷范数是最大绝对行和。前者取相应坐标向量，后者取使一行各项同相的输入，达到三角不等式给出的上界。}
+\Fact{最小奇异值}{设 $A$ 为可逆方阵，$Ax=b\ne0$。仅将右端改为 $b+\delta b$，$\delta b\ne0$，则相对误差至多放大 $\kappa_2=\sigma_1/\sigma_n$ 倍。由 $\|\delta x\|\le\|\delta b\|/\sigma_n$ 和 $\|b\|\le\sigma_1\|x\|$ 即得；取 $x=v_1$、$\delta b$ 沿 $u_n$ 达到上界。}
+\Fact{离奇异还有多远}{可逆方阵 $A$ 到奇异矩阵的谱范数距离为 $\sigma_n$。}
+\Reason{若 $(A+E)x=0$ 且 $\|x\|=1$，则 $\|E\|_2\ge\|Ax\|\ge\sigma_n$；取 $E=-\sigma_n u_n v_n^*$，则 $(A+E)v_n=0$ 且 $\|E\|_2=\sigma_n$，达到下界。}
+\Needspace{6\baselineskip}
+\Fact{奇异值的变动}{对任意 $A,E\in F^{m\times n}$ 及 $1\le j\le\min(m,n)$，有 $|\sigma_j(A+E)-\sigma_j(A)|\le\|E\|_2$。}
+\Reason{对 $A^*A$ 用 \See{14.8} 的极小极大式并开方，$\sigma_j$ 就是各 $n-j+1$ 维子空间上最大伸长率的最小值。在每个这样的子空间中，对单位向量用三角不等式，先取最大，再按极小极大式遍历子空间取最小，交换两矩阵即得。}
+\Fact{压住噪声}{求 $\|Ax-b\|^2+\alpha\|x\|^2$ 的最小点，$\alpha>0$。在奇异基下，对 $i\le r$ 的输入坐标配方得系数 $\sigma_i(u_i^*b)/(\sigma_i^2+\alpha)$，核方向为零。因 $\sigma_i^2+\alpha\ge2\sqrt\alpha\,\sigma_i$，放大倍数至多 $1/(2\sqrt\alpha)$；若改为只对 $\sigma_i>\tau>0$ 取倒数，放大倍数至多 $1/\tau$。}
+\Fact{扰动的方向}{对 $\diag(1,10^{-6})$，右端各沿 $e_1,e_2$ 增加 $10^{-6}$，解的变化长度分别为 $10^{-6},1$。条件数只反映最坏情形。}
+\Pitfall{满列秩时也记 $\kappa_2(A)=\sigma_1/\sigma_n$。因特征值变成各奇异值的平方，$\kappa_2(A^*A)=\kappa_2(A)^2$。实参数矩阵 $\diag(1,t)$ 的奇异值随 $t$ 连续，但 $t\to0$ 时伪逆的第二项 $1/t$ 无界。}
+\end{RefUnit}
+
+\begin{RefUnit}{15.5}
+\Topic{15.5}{截断的两种最优性}
+\Fact{Eckart--Young 定理}{对 $0\le k<r$，$A_k=\sum_{i\le k}\sigma_i u_i v_i^*$ 同时使 $\rank B\le k$ 时的 $\|A-B\|_2$ 和 $\|A-B\|_{\mathrm F}^2$ 最小，分别为 $\sigma_{k+1}$ 与 $\sum_{i>k}\sigma_i^2$。$k\ge r$ 时取 $A$。}
+\Reason{上界直接看余项。要消去 $B$ 又不让 $A$ 的输出太小，在前 $k+1$ 个 $v_i$ 张成的空间中取 $B$ 的单位核向量。因维数大于秩，必能取到，且 $\|(A-B)x\|=\|Ax\|\ge\sigma_{k+1}$。
+
+总误差须另证。取到 $\im B$ 的正交投影 $P$，分解 $A-B=(I-P)A+(PA-B)$，两项的对应列互相正交，故下式中的不等号取等恰在 $B=PA$ 时，
+\[
+ \|A-B\|_{\mathrm F}^2\ge\|(I-P)A\|_{\mathrm F}^2
+ =\sum_i\sigma_i^2(1-a_i),\qquad a_i=\|Pu_i\|^2 .
+\]
+这一步只在给定的子空间内取最优，还要选子空间；各 $a_i\in[0,1]$，总和至多 $\sum_{i=1}^m\|Pu_i\|^2=\tr P\le k$；用分界处的系数比较两边，
+\[
+\sum_{i>k}\sigma_i^2 a_i\le \sigma_{k+1}^2\sum_{i>k}a_i
+\le \sigma_{k+1}^2\sum_{i\le k}(1-a_i)
+\le\sum_{i\le k}\sigma_i^2(1-a_i).
+\]
+可见后面各项保留的能量补不回前面损失的部分。}
+\Fact{容差给出的最低秩}{当 $\delta\ge0$ 时，$\|A-B\|_2\le\delta$ 允许的最低秩是严格大于 $\delta$ 的奇异值个数。由 \See{15.4} 这些项不可能消失，截断说明其余项可以同时舍去。若 $1\le k<r$，恰留 $k$ 项当且仅当 $\sigma_{k+1}\le\delta<\sigma_k$。矩阵乘 $c>0$，容差也乘 $c$ 可保持相对标准。若只要求留下同一批方向，取缩放后区间中的任一容差即可。}
+\Pitfall{若 $1\le k<r$ 且 $\sigma_k>\sigma_{k+1}$，总误差取等必须把全部权重用于前 $k$ 项且 $B=PA$，故唯一。即便有此间隔，谱范数下 $\diag(3,1)$ 的秩一最佳逼近仍可取 $\diag(t,0)$，$2\le t\le4$。}
+\end{RefUnit}
+
+\begin{RefUnit}{15.6}
+\Topic{15.6}{压缩时比较什么}
+\Fact{存储与失真}{对实灰度矩阵，将每项的奇异值并入一侧向量，$m\times n$ 矩阵的 $k$ 个秩一项通常用 $k(m+n)$ 个实数记录。用谱误差控制最坏方向，用 Frobenius 范数平方控制逐格误差和。}
+\Reason{把 $B=\left(\begin{smallmatrix}1&0\\1&1\end{smallmatrix}\right)$ 的每一格扩大成 $h\times h$ 方块。将上下两段的指示列各除以 $\sqrt h$ 排成 $P$，便有 $P^{\mathsf{T}}P=I$，大图为 $hPBP^{\mathsf{T}}$。把 $P$ 作用到 $B$ 的两组奇异向量，正交性保持。由 $B^{\mathsf{T}}B$ 的迹为三、行列式为一，得奇异值 $(\sqrt5\pm1)/2$。大图的正奇异值扩大 $h$ 倍，秩仍是二，故最佳秩一逼近的 Frobenius 误差为 $h(\sqrt5-1)/2$，比直接涂黑白窗的总误差范数 $h$ 小。}
+\Fact{累加矩阵}{若 $T$ 为对角线及以下全一的下三角阵，$(TT^{\mathsf T})_{ij}=\min(i,j)$。$T$ 可逆，所以这是正定阵。把各段长度放在两因子之间作对角权，所得矩阵正定当且仅当每段长度都为正。首段长为零时首行全零，以后某段长为零时有相邻两行相同。}
+\Fact{满秩的斜边}{回到各段长度均为 $1$ 的情形。主对角线及以下全为 $1$、上方全为零的 $n$ 阶阵 $T$ 行列式为 $1$。求逆即一阶差分，故 $(TT^{\mathsf{T}})^{-1}$ 是一端固定、一端自由的差分阵，即 $(T^{-1})^{\mathsf T}T^{-1}$ 作用于 $x$ 得 $2x_j-x_{j-1}-x_{j+1}$，约定 $x_0=0,\ x_{n+1}=x_n$。取第 $j$ 个分量为 $\sin(j\theta)$，末端条件 $\sin((n+1)\theta)=\sin(n\theta)$ 给出 $\theta=(2i-1)\pi/(2n+1)$，$1\le i\le n$。特征值 $2-2\cos\theta$ 取倒数再开方，得 $\sigma_i=1/(2\sin(\theta/2))$。}
+\Pitfall{保留的实数变少，不保证比原来的二值文件更小；截断后为显示而裁剪灰度，可能改变秩；用尾项公式时比较的是裁剪以前的矩阵。}
+\end{RefUnit}
+
+\begin{RefUnit}{15.7}
+\Topic{15.7}{中心化、主轴与重建}
+\Fact{主成分分析}{设实矩阵 $Y$ 的 $N\ge2$ 列为样本，减去每行均值便得 $X=Y(I-\mathbf1\mathbf1^{\mathsf{T}}/N)$，从而 $X\mathbf1=0$。样本协方差 $S=XX^{\mathsf{T}}/(N-1)$ 的特征值是 $\sigma_i(X)^2/(N-1)$，不足的补零。第 $i$ 主轴为左奇异向量 $u_i$，得分为 $u_i^{\mathsf{T}}X$。沿单位方向 $u$ 的得分方差为 $u^{\mathsf T}Su$，故最大方差方向为首轴，限制到其正交补便得到第二轴。}
+\Reason{用平移后的子空间 $a+L$ 近似数据，记 $P$ 为到 $L$ 的正交投影，$\bar y$ 为均值。将偏差分成 $y_j-\bar y$ 与 $\bar y-a$，前者求和为零，故
+\[
+ \sum_j\|(I-P)(y_j-a)\|^2=\|(I-P)X\|_{\mathrm F}^2+N\|(I-P)(\bar y-a)\|^2 .
+\]
+最优仿射空间必过均值。若 $\dim L=k$，则 $PX$ 的秩至多为 $k$，取前 $k$ 条主轴便有 $PX=X_k$。由 \See{15.5}，此时首项取到最小值，即尾部奇异值的平方和。若总方差非零，解释比例为前 $k$ 个特征值之和除以迹。}
+\Fact{如何少算}{变量远多于样本时，先求 $X^{\mathsf{T}}Xv=\rho v$，$\|v\|=1$ 且 $\rho>0$，则 $Xv/\sqrt\rho$ 为单位主轴。改用行样本时，先从左边乘 $I-\mathbf1\mathbf1^{\mathsf T}/N$ 得 $Z=X^{\mathsf T}$。此时 $ZZ^{\mathsf T}=X^{\mathsf T}X$，仍在样本空间中求特征向量，且 $ZZ^{\mathsf T}\mathbf1=0$。}
+\Fact{重建与得分}{设 $r=\rank X$，$0\le k\le d$，$d$ 为变量数。由 $u_i^{\mathsf T}X=\sigma_i v_i^{\mathsf T}$（$i\le r$）及 $u_i^{\mathsf T}X=0$（$i>r$），第 $j$ 个训练样本重建为 $\bar y+\sum_{i=1}^{\min(k,r)}\sigma_i(v_i)_j u_i$。对新样本 $y$，各轴得分须重算为 $u_i^{\mathsf T}(y-\bar y)$。}
+\Fact{主轴与回归}{两科成绩的协方差阵为 $\left(\begin{smallmatrix}20&25\\25&40\end{smallmatrix}\right)$ 时，最大特征值为 $30+5\sqrt{29}$，主轴斜率为 $(2+\sqrt{29})/5$。按横坐标预测纵坐标却得 $25/20$，因回归只量纵向误差。}
+\Pitfall{有意要求子空间过原点时用原表。变量换单位会改变距离与主轴。若先作差再中心化，须另存首值 $z_0$ 和平均差 $b$，由中心化差分 $c_i$ 恢复 $z_j=z_0+jb+\sum_{i\le j}c_i$。差分误差会累积。}
+\end{RefUnit}
+
+\begin{RefUnit}{15.8}
+\Topic{15.8}{约束主轴、异常监测与判别}
+\Fact{分组的代价}{同一批数据和尺度下，分别在各组变量中选择固定数目的方向，只会缩小允许的子空间集合。例如两组互不相关，各组协方差特征值为 $9,5$ 和 $3,1$。总共保留两轴，最优保留方差为 $14$，每组各一轴则为 $12$。八个样本按 $N-1$ 计方差，两种重建误差平方和分别为 $7(18-14)=28$、$7(18-12)=42$。}
+\Fact{两个偏离量}{将新样本减去训练均值，写成 $\xi=\sum_{i=1}^k a_i u_i+e$，其中 $e$ 垂直于所留主轴，$\lambda_i>0$。$T^2=\sum_i a_i^2/\lambda_i$ 量沿主轴偏离多少，$\mathrm{SPE}=\|e\|^2$ 量偏离子空间多远。沿首轴走得再远，后者仍为零。}
+\Fact{判别方向}{设第 $s$ 类有 $n_s>0$ 个样本 $x_{sj}$，均值为 $\mu_s$，总均值为 $\mu$。类内、类间散布矩阵分别是
+\[
+ S_W=\sum_{s,j}(x_{sj}-\mu_s)(x_{sj}-\mu_s)^{\mathsf T},
+ \qquad S_B=\sum_s n_s(\mu_s-\mu)(\mu_s-\mu)^{\mathsf T}.
+\]把 $x_{sj}-\mu$ 拆成 $(x_{sj}-\mu_s)+(\mu_s-\mu)$，展开外积。各类内偏差和为零，两个交叉项都消失，故总散布为 $S_W+S_B$。若 $S_W>0$，最大化 $w^{\mathsf{T}}S_Bw/(w^{\mathsf{T}}S_Ww)$ 可取广义特征方程 $S_Bw=\lambda S_Ww$ 的最大特征值方向。}
+\Reason{令 $z=S_W^{1/2}w$，即得对称阵 $S_W^{-1/2}S_BS_W^{-1/2}$ 的 Rayleigh 商。两类时记 $N=n_1+n_2$。若 $\Delta=\mu_1-\mu_2\ne0$，$S_B=(n_1n_2/N)\Delta\Delta^{\mathsf{T}}$，变换后的像为 $S_W^{-1/2}\Delta$ 张成的直线，换回得 $w$ 与 $S_W^{-1}\Delta$ 成比例。}
+\Fact{降维后能否求逆}{每一类内的偏差和为零，故 $\rank S_W\le N-c$，$N$ 为样本数，$c$ 为类别数。取 $k$ 个正交单位方向为列组成 $U$，则 $U^{\mathsf T}S_WU>0$ 当且仅当 $\im U\cap\ker S_W=0$，因二次型等于 $\|S_W^{1/2}Uz\|^2$。仅 $k\le N-c$ 不够。}
+\Pitfall{若 $S_W\ne0$，且 $v\in\ker S_W$ 而 $v^{\mathsf{T}}S_Bv>0$，取有正类内散布的 $z$，沿 $v+tz$ 令 $t\to0$，分母 $t^2z^{\mathsf T}S_Wz$ 为正且趋于零，比值无上界。若 $S_W=0$，没有合法分母；若 $S_W\ne0$ 且 $\ker S_W\subseteq\ker S_B$，去掉公共核分量不改变比值。}
+\end{RefUnit}
