@@ -1,0 +1,1297 @@
+\chapter{循区间追寻中间值\quad 借紧性共用误差界}
+
+给 $\sin(1/x)$ 和 $x\sin(1/x)$ 都在零点补上函数值 $0$。两者在任意小的 $(0,\delta)$ 上都变号无数次，前者因振幅不缩而在零点间断，后者被 $|x|$ 压住振幅而连续；但即便把函数换成处处连续的 $\sin(x^2)$，在全实轴上固定输入误差，输出误差仍可在远处跳变到 $2$，无法共用同一个误差界。为了系统刻画“输入小变如何控制输出小变”，本回先从单点连续、间断点分类与初等函数的连续性运算规则出发（§5.1–5.2），再借助闭区间的紧性与连通性建立连续函数的核心整体定理：\textbf{有界性与 Weierstrass 最值定理}、\textbf{Cantor 一致连续性定理}以及\textbf{介值定理与不动点存在性}（§5.3–5.5）；随后引入\textbf{连续模} $\omega_f(r)$、\textbf{Lipschitz 条件}与\textbf{Hölder 条件}，定量刻画误差随步长衰减的阶数，并将 $x\sin(1/x)$ 的最佳 Hölder 指数精确锁定为 $1/2$（§5.6）；最后彻底摆脱对几何直观的循环依赖，仅从整数次幂与极限出发重新构造指数函数 $\ee^z$、自然对数与三角函数（§5.7）。
+
+\BookSection{5.1}{连续性、间断点与相对定义域}
+
+当函数在一点附近的极限恰好等于它在该点的取值时，图像便不会在这里断开或跳变，这就是连续性的出发点。
+
+\begin{courseconcept}
+\begin{definition}
+  设 $\delta>0$，$f:(x_0-\delta,x_0+\delta)\to\R$。若
+  \[
+    \lim_{x\to x_0}f(x)=f(x_0),
+  \]
+  则称 $f$ 在 $x_0$ 处{\bfseries 连续}（continuous）；否则称 $f$ 在 $x_0$ 处{\bfseries 间断}。此时必为下列两种情形之一：
+  \begin{itemize}
+    \item $\lim\limits_{x\to x_0}f(x)$ 不存在；
+    \item $\lim\limits_{x\to x_0}f(x)$ 存在，但不等于 $f(x_0)$。
+  \end{itemize}
+\end{definition}
+\end{courseconcept}
+
+\begin{remark}
+  连续性的等价刻画为
+  \[
+    \lim_{x\to x_0^+}f(x)=\lim_{x\to x_0^-}f(x)=f(x_0)
+    \iff \lim_{x\to x_0}f(x)=f(x_0),
+  \]
+  也等价于
+  \[
+    \forall\eps>0,\ \exists\delta>0,\ \text{使得}\ \forall x\in\dom f,\quad |x-x_0|\le\delta\ \Longrightarrow\ |f(x)-f(x_0)|\le\eps.
+  \]
+  写成 $\lim\limits_{x\to x_0}f(x)=f\Bigl(\lim\limits_{x\to x_0}x\Bigr)$，便可见连续性本质上等价于取极限与函数求值可交换。
+\end{remark}
+
+\begin{example}
+  \begin{enumerate}[label=(\arabic*)]
+    \item 设 $P(x)=a_0+a_1x+\cdots+a_nx^n$。任取 $x_0\in\R$，由 $\lim\limits_{x\to x_0}x=x_0$ 知 $\forall k\in\Z_+$，
+      \[
+        \lim_{x\to x_0}x^k=x_0^k,
+      \]
+      从而
+      \[
+        \lim_{x\to x_0}(a_0+a_1x+\cdots+a_nx^n)=a_0+a_1x_0+\cdots+a_nx_0^n,
+      \]
+      即 $\lim\limits_{x\to x_0}P(x)=P(x_0)$，故 $P$ 在 $x_0$ 处连续。由 $x_0$ 任意，$P$ 在 $\R$ 上连续。
+    \item 设 $R(x)$ 为 Riemann 函数，已知 $\lim\limits_{x\to x_0}R(x)=0$。若 $x_0\in\Q$，则 $R(x)$ 在 $x_0$ 处间断（$R(x_0)\ne0$）；若 $x_0\in\R\setminus\Q$，则 $R(x)$ 在 $x_0$ 处连续（$R(x_0)=0$）。
+    \item 设 $D(x)$ 为 Dirichlet 函数。$\forall x_0$，$\lim\limits_{x\to x_0}D(x)$ 不存在，故 $D(x)$ 在 $\R$ 上处处间断。
+    \item 设
+      \[
+        f(x)=
+        \begin{cases}
+          \sin\dfrac1x,&x\ne0,\\[6pt]
+          0,&x=0.
+        \end{cases}
+      \]
+      要把振荡的幅度显出来，让 $1/x$ 分别取正弦的波峰和波谷位置，考虑
+      \[
+        x_n=\frac{1}{2n\pi+\frac\pi2},\qquad
+        y_n=\frac{1}{2n\pi-\frac\pi2},\qquad n\in\Z_+,
+      \]
+      则 $\sin\dfrac1{x_n}=1$，$\sin\dfrac1{y_n}=-1$。而 $x_n\to0$，$y_n\to0$，故 $\lim\limits_{x\to0}f(x)$ 不存在，即 $x=0$ 为间断点。
+    \item 设
+      \[
+        g(x)=
+        \begin{cases}
+          x\sin\dfrac1x,&x\ne0,\\[6pt]
+          0,&x=0.
+        \end{cases}
+      \]
+      当 $x\ne0$ 时 $|g(x)|\le|x|$，故
+      \[
+        \lim_{x\to0}g(x)=0=g(0),
+      \]
+      即 $g$ 在 $0$ 点连续。
+  \end{enumerate}
+\end{example}
+
+\begin{courseboard}
+\begin{theorem}
+  设 $f:(a,b)\to\R$，$x_0\in(a,b)$。则 $f$ 在 $x_0$ 处连续，当且仅当对 $(a,b)$ 中任意趋于 $x_0$ 的序列 $\{x_n\}$，都有
+  \[
+    \lim_{n\to\infty}f(x_n)=f(x_0).
+  \]
+\end{theorem}
+\end{courseboard}
+\begin{proof}
+  这里允许 $x_n=x_0$。若 $f$ 连续，对取到 $x_0$ 的下标误差恒为零，其余各项若有无穷多项可组成避开 $x_0$ 的子列用 Heine 定理，若只有有限项则不影响极限，故均有 $f(x_n)\to f(x_0)$。反过来，只考虑所有避开 $x_0$ 且趋于 $x_0$ 的点列，由 Heine 定理即得 $\lim\limits_{x\to x_0}f(x)=f(x_0)$。
+\end{proof}
+
+上述点列刻画即 $\lim\limits_{n\to\infty}f(x_n)=f\Bigl(\lim\limits_{n\to\infty}x_n\Bigr)$。
+
+若左右两侧都趋于同一个有限数，修改中心点的值即可恢复连续性。若左右两侧本来就不一致，任何只改一点的办法都无效。下文以单侧极限取有限值为“存在”。
+
+\begin{courseconcept}
+\begin{definition}
+  设 $\delta>0$，$f:(x_0-\delta,x_0+\delta)\to\R$，且 $x_0$ 为 $f$ 的间断点。
+  \begin{enumerate}[label=(\arabic*)]
+    \item 若 $\lim\limits_{x\to x_0^+}f(x)=\lim\limits_{x\to x_0^-}f(x)$，但与 $f(x_0)$ 不同，则称 $x_0$ 为{\bfseries 可去间断点}。
+    \item 若 $\lim\limits_{x\to x_0^+}f(x)$ 与 $\lim\limits_{x\to x_0^-}f(x)$ 均存在但不相等，则称 $x_0$ 为 $f$ 的一个{\bfseries 跳跃间断点}，本讲义也称之为{\bfseries 第一类间断点}。
+    \item 若 $\lim\limits_{x\to x_0^+}f(x)$ 或 $\lim\limits_{x\to x_0^-}f(x)$ 不存在，则称 $x_0$ 为 $f$ 的{\bfseries 第二类间断点}。此时又分两种情形：1$^\circ$ $f$ 在 $x_0$ 的一个邻域中有界，称为{\bfseries 有界振荡}（如 $f(x)=\sin\dfrac1x$，$x=0$）；2$^\circ$ $f$ 在 $x_0$ 的任意邻域中无界，称为{\bfseries 无界}（如 $f(x)=\dfrac1x$，$x=0$）。两个例子都可在 $0$ 处任意补值。
+  \end{enumerate}
+\end{definition}
+\end{courseconcept}
+
+可去间断与跳跃间断都具有有限的左右极限。也有教材把这两种情形合称为第一类间断，按单侧极限判断即可避免术语差异。
+
+\begin{example}
+  $f$ 在 $(a,b)$ 上单调，则 $f$ 在 $(a,b)$ 上只能有第一类间断点。
+  \begin{proof}
+    \textbf{思路：}单调性一方面在内点两侧给出局部有界性以保证单侧极限存在，另一方面把点值夹在两个单侧极限之间，从而连可去间断也一并排除。
+
+    任取 $x_0\in(a,b)$，设 $x_0$ 为 $f$ 的间断点。存在 $\delta>0$，使得 $[x_0-\delta,x_0+\delta]\subseteq(a,b)$。由于 $f$ 在 $[x_0-\delta,x_0)$ 上单调有界，故 $\lim\limits_{x\to x_0^-}f(x)$ 存在（单调有极限）；同理 $\lim\limits_{x\to x_0^+}f(x)$ 存在。
+
+    不妨设 $f$ 在 $(a,b)$ 上单调增。对 $x\le x_0$ 有 $f(x)\le f(x_0)$，故
+    \[
+      \lim_{x\to x_0^-}f(x)\le f(x_0);
+    \]
+    同理
+    \[
+      \lim_{x\to x_0^+}f(x)\ge f(x_0).
+    \]
+    故若 $\lim\limits_{x\to x_0^+}f(x)=\lim\limits_{x\to x_0^-}f(x)$，则必有它们等于 $f(x_0)$，从而 $x_0$ 为连续点，矛盾。因此
+    \[
+      \lim_{x\to x_0^+}f(x)\ne\lim_{x\to x_0^-}f(x),
+    \]
+    即 $x_0$ 为第一类间断点。
+  \end{proof}
+\end{example}
+
+\begin{courseconcept}
+\begin{definition}
+  设 $\delta>0$。
+  \begin{enumerate}[label=(\arabic*)]
+    \item 若 $f$ 在 $[x_0,x_0+\delta)$ 上有定义，且
+      \[
+        \lim_{x\to x_0^+}f(x)=f(x_0),
+      \]
+      则称 $f$ 在 $x_0$ 处{\bfseries 右连续}。
+    \item 若 $f$ 在 $(x_0-\delta,x_0]$ 上有定义，且
+      \[
+        \lim_{x\to x_0^-}f(x)=f(x_0),
+      \]
+      则称 $f$ 在 $x_0$ 处{\bfseries 左连续}。
+  \end{enumerate}
+\end{definition}
+\end{courseconcept}
+
+\begin{courseconcept}
+\begin{definition}
+  在区间上逐点检验连续性时，端点只取区间内的一侧：
+  \begin{enumerate}[label=(\arabic*)]
+    \item 设 $f:(a,b)\to\R$。若 $f$ 在 $(a,b)$ 上任意点连续，则称 $f$ 在 $(a,b)$ 上连续。
+    \item 设 $f:[a,b]\to\R$。若 $f$ 在 $(a,b)$ 上连续，且 $f$ 在 $a$ 处右连续、在 $b$ 处左连续，则称 $f$ 在 $[a,b]$ 上连续。
+  \end{enumerate}
+  将 $[a,b]$ 上全体连续函数构成的集合记为 $C[a,b]$。
+\end{definition}
+\end{courseconcept}
+
+后续讨论反函数的值域或离散点集时，定义域未必是区间，因此有必要把连续性定义到一般子集 $E\subseteq\R$。
+
+\begin{courseconcept}
+\begin{definition}
+  设 $E\subseteq\R$，$f:E\to\R$，$x_0\in E$。若
+  \[
+    \forall\eps>0,\ \exists\delta>0,\ \text{使得}\ \forall x\in E,\quad |x-x_0|\le\delta\ \Rightarrow\ |f(x)-f(x_0)|\le\eps,
+  \]
+  则称 $x_0$ 为 $f$ 的{\bfseries 连续点}。当 $x_0\in E'$ 时，这等价于
+  \[
+    \lim_{\substack{x\to x_0\\ x\in E}}f(x)=f(x_0).
+  \]
+\end{definition}
+\end{courseconcept}
+
+\begin{remark}
+  若 $x_0\in E$ 为 $E$ 的一个孤立点，则 $f:E\to\R$ 在 $x_0$ 处连续。取小到只剩这个定义域内的点的邻域，函数值的误差恒为零。
+  上面的点列刻画对任意 $E$ 也适用。若 $x_0$ 是聚点，只需将所有取点限制在 $E$ 内，若它是孤立点，$E$ 中趋于 $x_0$ 的序列最终恒等于 $x_0$。
+\end{remark}
+
+例如任意 $f:\Z\to\R$ 都连续。固定整数 $m$，取半径 $1/2$，落入其中的整数只有 $m$。甚至让 $f(m)$ 在奇数上取 $0$、偶数上取 $1$，也不改变这个结论。
+
+\BookSection{5.2}{初等函数、复合与反函数}
+
+直接按定义逐一验证复杂函数的连续性并不现实；像极限运算一样，先建立连续性对四则运算与复合的保持规则。
+
+\begin{courseboard}
+\begin{theorem}
+  设 $E\subseteq\R$，$f,g:E\to\R$ 在 $x_0\in E$ 处连续。则
+  \begin{enumerate}[label=(\arabic*)]
+    \item 对任意 $\alpha,\beta\in\R$，$\alpha f+\beta g$ 在 $x_0$ 处连续；
+    \item $fg$ 在 $x_0$ 处连续；
+    \item 若 $g(x_0)\ne0$，则 $\dfrac fg$ 在 $E_0:=\{x\in E:g(x)\ne0\}$ 上于 $x_0$ 处连续。
+  \end{enumerate}
+\end{theorem}
+\end{courseboard}
+
+\begin{courseboard}
+\begin{theorem}
+  设 $E,F\subseteq\R$，$g:E\to F$ 在 $x_0\in E$ 处连续，$f:F\to\R$ 在 $y_0=g(x_0)\in F$ 处连续。则复合函数 $f\circ g:E\to\R$ 在 $x_0$ 处连续。
+\end{theorem}
+\end{courseboard}
+\begin{proof}
+  \textbf{思路：}从外层函数要求的输出误差往回推，外层允许的输入误差正好作为目标输出误差交给内层函数保证。
+
+  任取 $\eps>0$。由 $f$ 在 $y_0\in F$ 处连续，存在 $\delta>0$，使得对一切 $y\in F$，当 $|y-y_0|\le\delta$ 时，$|f(y)-f(y_0)|\le\eps$。又由 $g$ 在 $x_0\in E$ 处连续且 $g(x_0)=y_0$，存在 $\tilde\delta>0$，使得对一切 $x\in E$，当 $|x-x_0|\le\tilde\delta$ 时，$|g(x)-g(x_0)|\le\delta$。因 $g(x)\in F$，故只要 $x\in E$ 且 $|x-x_0|\le\tilde\delta$，便有
+  \[
+    \bigl|(f\circ g)(x)-(f\circ g)(x_0)\bigr|\le\eps,
+  \]
+  即 $f\circ g$ 在 $x_0$ 处连续。
+\end{proof}
+
+\begin{courseboard}
+\begin{theorem}
+  设 $I\subseteq\R$ 为非空区间，$f:I\to\R$ 严格单调，记 $S:=f(I)$。则 $f$ 在 $S$ 上存在反函数 $f^{-1}:S\to I$，且 $f^{-1}$ 在 $S$ 上连续。
+\end{theorem}
+\end{courseboard}
+\begin{proof}
+  \textbf{思路：}反函数的自变量仅取自原函数的值域 $S$。要把原像限制在 $x_0$ 两侧 $\eps$ 范围内，只需用 $x_0\pm\eps$ 的函数值夹住 $y_0=f(x_0)$，严格单调性保证这两道界与 $y_0$ 均有正距离。
+
+  由 $f$ 严格单调知 $f$ 为单射，故反函数 $f^{-1}:S\to I$ 存在。不妨设 $f$ 在 $I$ 上严格递增（若严格递减，考察 $-f$ 即可）。若 $I$ 退化为单点集，结论平凡；下设 $I$ 不退化。
+
+  任取 $y_0\in S$，记 $x_0:=f^{-1}(y_0)\in I$。
+  \begin{enumerate}[label=(\arabic*)]
+    \item 若 $x_0$ 是 $I$ 的内点，对任意 $\eps>0$，取 $\eps'\in(0,\eps]$ 足够小，使 $[x_0-\eps',x_0+\eps']\subseteq I$，并令
+      \[
+        \delta:=\min\bigl\{y_0-f(x_0-\eps'),\ f(x_0+\eps')-y_0\bigr\}>0.
+      \]
+      当 $y\in S$ 且 $|y-y_0|\le\delta$ 时，有 $f(x_0-\eps')\le y\le f(x_0+\eps')$。由 $f$ 严格递增（从而 $f^{-1}$ 也严格递增），得
+      \[
+        x_0-\eps'\le f^{-1}(y)\le x_0+\eps',
+      \]
+      即 $|f^{-1}(y)-f^{-1}(y_0)|\le\eps'\le\eps$。
+    \item 若 $x_0$ 是 $I$ 的左端点，对任意 $\eps>0$，取 $\eps'\in(0,\eps]$ 使 $x_0+\eps'\in I$，并令 $\delta:=f(x_0+\eps')-y_0>0$。对一切 $y\in S$ 均有 $y\ge y_0$，故 $|y-y_0|\le\delta$ 推出 $y_0\le y\le f(x_0+\eps')$，从而 $x_0\le f^{-1}(y)\le x_0+\eps'$，即 $|f^{-1}(y)-f^{-1}(y_0)|\le\eps$。若 $x_0$ 是 $I$ 的右端点，对称地取 $\delta:=y_0-f(x_0-\eps')>0$ 即可。
+  \end{enumerate}
+  综上，$f^{-1}$ 在 $S$ 上连续。
+\end{proof}
+
+注意上述定理并未假定原函数 $f$ 连续：即使 $f$ 有跳跃，反函数在实际值域 $S=f(I)$ 上依然连续。例如在 $[-1,1]$ 上规定 $x<0$ 时 $f(x)=x$、$x\ge0$ 时 $f(x)=x+1$，其反函数的定义域为 $[-1,0)\cup[1,2]$；在值域内趋近 $1$ 的点最终只能落在 $[1,2]$ 中，反函数值因而趋于 $0=f^{-1}(1)$。若再附加上 $f$ 连续，§5.5 的介值定理将保证值域 $S$ 本身也是一个区间。
+
+\begin{courseconcept}
+\begin{definition}
+  以下几类函数被称为{\bfseries 基本初等函数}：
+  \begin{enumerate}[label=(\arabic*)]
+    \item 常函数 $C$；
+    \item 幂函数 $x^\alpha$；
+    \item 指数函数 $a^x$（$a>0$）；
+    \item 对数函数 $\log_ax$（$a>0$，$a\ne1$，$x>0$）；
+    \item 三角函数；
+    \item 反三角函数 $\arcsin x$，$\arccos x$，$\arctan x$。
+  \end{enumerate}
+\end{definition}
+\end{courseconcept}
+
+\begin{courseconcept}
+\begin{definition}
+  由基本初等函数经过有限次四则运算与复合得到的函数，称为{\bfseries 初等函数}。
+\end{definition}
+\end{courseconcept}
+
+\begin{courseboard}
+\begin{proposition}
+  初等函数在其自然定义域上连续。
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}四则运算和复合保持连续性，故只需逐一验证六类基本初等函数。对幂函数与指数函数用比值把考察点移到 $1$ 或 $0$，对对数与反三角函数则用反函数连续性定理。
+
+  由基本初等函数开始（指数、对数与三角函数的非循环解析构造见 §5.7）。
+
+  (1) 常函数 $f(x)\equiv c$ 对任意 $x,x_0$ 均有 $|f(x)-f(x_0)|=0<\eps$，故处处连续。
+
+  (2) 幂函数 $x^\alpha$。先证 $x_0>0$ 处的连续性。考虑
+  \[
+    |x^\alpha-x_0^\alpha|
+    =x_0^\alpha\left|\Bigl(\frac{x}{x_0}\Bigr)^\alpha-1\right|.
+  \]
+  令 $n=\lfloor|\alpha|\rfloor+1$，则 $-n<\alpha<n$。当 $x>0$ 时，$\bigl(\frac{x}{x_0}\bigr)^\alpha$ 介于 $\bigl(\frac{x}{x_0}\bigr)^n$ 与 $\bigl(\frac{x}{x_0}\bigr)^{-n}$ 之间，故
+  \[
+    |x^\alpha-x_0^\alpha|
+    \le x_0^\alpha\left[\left|\Bigl(\frac{x}{x_0}\Bigr)^{n}-1\right|
+    +\left|\Bigl(\frac{x}{x_0}\Bigr)^{-n}-1\right|\right].
+  \]
+  由 $\lim\limits_{x\to x_0}\Bigl(\dfrac{x}{x_0}\Bigr)^{\pm n}=1$ 及夹逼定理，
+  \[
+    \lim_{x\to x_0}x^\alpha=x_0^\alpha,
+  \]
+  即 $x^\alpha$ 在 $x_0$ 处连续。若 $\alpha>0$，零点处由 $|x^\alpha|=|x|^\alpha\to0$ 得到连续性。对允许负底数的整数幂及既约分母为奇数的有理幂，负半轴上写成 $\pm|x|^\alpha$ 即归入正底数情形。
+
+  (3) 指数函数 $a^x$（$a>0$）。任取 $x_0\in\R$，
+  \[
+    |a^x-a^{x_0}|=a^{x_0}|a^{x-x_0}-1|.
+  \]
+  由 $\lim\limits_{x\to0}a^x=1$ 知 $\lim\limits_{x\to x_0}a^{x-x_0}=1$，再由夹逼得 $\lim\limits_{x\to x_0}a^x=a^{x_0}$，即在 $x_0$ 处连续。
+
+  (4) 对数函数。它是指数函数在 $\R$ 上的反函数，由反函数连续性定理即得。
+
+  (5) 三角函数。由第四回的结论，对任意 $x\in\R$ 有 $|\sin x|\le|x|$。于是对任意 $x,x_0\in\R$，
+  \begin{equation}
+    |\sin x-\sin x_0|
+    =2\left|\sin\frac{x-x_0}{2}\cos\frac{x+x_0}{2}\right|
+    \le 2\left|\sin\frac{x-x_0}{2}\right|
+    \le |x-x_0|,
+    \label{eq:sin-lipschitz}
+  \end{equation}
+  由夹逼得 $\lim\limits_{x\to x_0}\sin x=\sin x_0$。又 $\cos x=\sin\bigl(\frac\pi2-x\bigr)$、$\tan x=\frac{\sin x}{\cos x}$，由复合与商的连续性知它们在各自自然定义域上也连续。
+
+  (6) 反三角函数。它们分别是正弦、余弦与正切在严格单调区间 $[-\pi/2,\pi/2]$、$[0,\pi]$ 与 $(-\pi/2,\pi/2)$ 上的反函数，由反函数连续性定理即得连续。
+\end{proof}
+
+留意估计式 \eqref{eq:sin-lipschitz}：和差化积把自变量的差单独放进 $\sin\frac{x-x_0}{2}$，而和角因子 $\bigl|\cos\frac{x+x_0}{2}\bigr|\le1$ 吸收了位置信息，由此得到不依赖中心点 $x_0$ 的界 $|\sin x-\sin x_0|\le|x-x_0|$。取 $\delta=\eps$ 便对全实轴上一切 $x_0$ 同时有效——这种比逐点连续更强的性质正是 §5.3 将引入的一致连续性。
+
+\begin{example}
+  设 $\lim\limits_{x\to x_0}u(x)=a>0$，$\lim\limits_{x\to x_0}v(x)=b$，则
+  \[
+    \lim_{x\to x_0}u(x)^{v(x)}=a^b.
+  \]
+  \begin{proof}
+    \textbf{思路：}底数和指数同时变化时，先取对数把幂化成乘积；极限 $a>0$ 保证在 $x_0$ 附近可安全取对数。
+
+    不妨补充定义 $u(x_0)=a$，$v(x_0)=b$，使 $u,v$ 在 $x_0$ 处连续。由于 $a>0$，$u(x)$ 在 $x_0$ 的某邻域内为正。由 $u(x)^{v(x)}=\ee^{v(x)\ln u(x)}$ 及连续函数的复合与乘法运算得
+    \begin{align*}
+      \lim_{x\to x_0}u(x)^{v(x)}
+      &=\lim_{x\to x_0}\ee^{v(x)\ln u(x)}
+      =\ee^{\lim\limits_{x\to x_0}v(x)\ln u(x)}\\
+      &=\ee^{\lim\limits_{x\to x_0}v(x)\cdot\lim\limits_{x\to x_0}\ln u(x)}
+      =\ee^{b\ln a}=a^b.\qedhere
+    \end{align*}
+  \end{proof}
+\end{example}
+
+\begin{classroomqa}[写成分段的函数还能直接用初等函数的连续性吗？]
+分段指定本身不在定义所列的运算中。若能把各段合成一个在整个定义域上成立的初等表达式，就能用上面的定理。例如 $|x|$ 虽然常按正负分两段写，却也等于 $\sqrt{x^2}$，在整个实轴连续。相反，取整函数 $\lfloor x\rfloor$ 在整数 $m$ 处左极限为 $m-1$、右极限为 $m$，不可能在整个实轴上用一个处处有定义的初等表达式表示。分别验证各个开区间内的公式，只能得到各段内部的连续性。
+\end{classroomqa}
+
+\BookSection{5.3}{有界性、最值与连续模}
+
+连续性先只在每一点附近给出界。要让整个区间共用一个界，必须防止函数值沿某列点越长越大，点列却逃出定义域。
+
+\begin{courseboard}
+\begin{theorem}[有界性]
+  设 $f$ 在 $[a,b]$ 上连续，则 $f$ 在 $[a,b]$ 上有界，即
+  \[
+    \exists M>0,\ \text{使得}\ |f(x)|\le M,\quad\forall x\in[a,b].
+  \]
+\end{theorem}
+\end{courseboard}
+\begin{proof}
+  \textbf{思路：}若没有统一的界，就逐次选出函数值绝对值超过 $n$ 的点；闭区间的列紧性把其中一列拉回到某个有局部界的点附近，从而导出矛盾。
+
+  反证。假设 $f$ 在 $[a,b]$ 上无界，则对任意 $n\in\Z_+$，存在 $x_n\in[a,b]$ 使得
+  \[
+    |f(x_n)|\ge n.
+  \]
+  $\{x_n\}_{n=1}^\infty$ 为 $[a,b]$ 中的序列。由列紧性，存在在 $[a,b]$ 中收敛的子列 $\{x_{n_k}\}_{k=1}^\infty$ 及 $x^*\in[a,b]$，使得
+  \[
+    x_{n_k}\to x^*\quad(k\to+\infty).
+  \]
+  注意到
+  \begin{equation*}
+    |f(x_{n_k})|\ge n_k\ge k\qquad(\forall k\in\Z_+).
+    \tag{$*$}
+  \end{equation*}
+  另一方面，由 $f$ 在 $x^*$ 处连续，存在 $\delta>0$，使得只要 $x\in[x^*-\delta,x^*+\delta]\cap[a,b]$，就有 $|f(x)-f(x^*)|\le1$，从而
+  \begin{equation*}
+    |f(x)|\le|f(x^*)|+1
+    \tag{$**$}
+  \end{equation*}
+  （局部有界性）。当 $k$ 充分大时，$x_{n_k}\in[x^*-\delta,x^*+\delta]\cap[a,b]$，故 $(*)$ 与 $(**)$ 矛盾。
+\end{proof}
+
+\begin{proof}[另证]
+  \textbf{思路：}每个点附近都能给出一个局部上界；只要从这些开邻域中抽出有限个仍覆盖全区间，取对应局部上界的最大值便得整体上界。
+
+  由 $f\in C[a,b]$，对任意 $x\in[a,b]$，存在 $\delta_x>0$，使得只要 $y\in(x-\delta_x,x+\delta_x)\cap[a,b]$，就有 $|f(y)|\le|f(x)|+1$。
+
+  开区间族 $\bigl\{(x-\delta_x,x+\delta_x)\bigr\}_{x\in[a,b]}$ 构成 $[a,b]$ 的一个开覆盖。由 $[a,b]$ 的有限覆盖性，存在 $x_1,\dots,x_n\in[a,b]$，使得
+  \[
+    [a,b]\subseteq\bigcup_{i=1}^n(x_i-\delta_{x_i},x_i+\delta_{x_i}).
+  \]
+  于是对任意 $y\in[a,b]$，存在 $i\in\{1,\dots,n\}$ 使 $y\in(x_i-\delta_{x_i},x_i+\delta_{x_i})$，从而 $|f(y)|\le|f(x_i)|+1$。因此
+  \[
+    \forall y\in[a,b],\quad |f(y)|\le\max\bigl\{|f(x_1)|,\dots,|f(x_n)|\bigr\}+1,
+  \]
+  即 $f$ 在 $[a,b]$ 上有界。
+\end{proof}
+
+\begin{remark}
+  \begin{enumerate}[label=(\arabic*)]
+    \item 定理中的 $[a,b]$ 不可换为无界区间、半开半闭区间或开区间。例如 $f(x)=\dfrac1x$ 在 $(0,1]$ 上连续但无界。
+    \item 上述两种证明均仅用到有界闭集的紧性，故对任意非空紧集 $K\subseteq\R$ 及 $f\in C(K)$，均有 $f$ 在 $K$ 上有界。
+  \end{enumerate}
+\end{remark}
+
+\begin{courseboard}
+\begin{theorem}[Weierstrass 最值定理]
+  设 $f\in C[a,b]$，则 $f$ 在 $[a,b]$ 上可取到最大值与最小值，即存在 $x_1,x_2\in[a,b]$，使得
+  \[
+    f(x_1)\le f(x)\le f(x_2),\qquad\forall x\in[a,b].
+  \]
+\end{theorem}
+\end{courseboard}
+\begin{proof}
+  \textbf{思路：}上确界未必直接显现为某个函数值；先选取函数值逼近上确界的点列，再借闭区间的列紧性抽出收敛子列，由连续性把“逼近”转化为“取到”。
+
+  只需证最大值。由有界性定理，$f$ 在 $[a,b]$ 上有界，故可定义
+  \[
+    M_0:=\sup_{x\in[a,b]}f(x)<+\infty.
+  \]
+  由上确界定义，对任意 $n\in\Z_+$，存在 $x_n\in[a,b]$ 使得
+  \[
+    f(x_n)\ge M_0-\frac1n.
+  \]
+  由 $[a,b]$ 的列紧性，存在子列 $\{x_{n_k}\}_{k=1}^\infty$ 及 $x^*\in[a,b]$，使得 $x_{n_k}\to x^*$（$k\to+\infty$）。因 $f$ 在 $x^*$ 处连续，且
+  \[
+    M_0-\frac{1}{n_k}\le f(x_{n_k})\le M_0,
+  \]
+  故 $f(x^*)=\lim\limits_{k\to+\infty}f(x_{n_k})=M_0$。对 $-f$ 应用最大值结论，即得 $f$ 在 $[a,b]$ 上亦可取到最小值。
+\end{proof}
+
+\begin{example}
+  函数 $f(x)=\arctan x$（$x\in\R$）的值域恰为 $(-\pi/2,\pi/2)$，所以有界却既无最大值也无最小值。$g(x)=\ee^x$ 的值域为 $(0,+\infty)$，它无上界，有下界而没有最小值。
+\end{example}
+
+\begin{example}
+  设 $f\in C[a,b]$，且 $\forall x\in[a,b]$，$f(x)>0$。试证：存在 $\eta>0$，使得
+  \[
+    f(x)\ge\eta>0,\qquad\forall x\in[a,b].
+  \]
+  \begin{proof}
+    逐点为正并不排除下确界为零（例如 $(0,1]$ 上的 $x$），但闭区间上的连续函数必取到最小值。由最值定理，存在 $x^*\in[a,b]$ 使 $f(x)\ge f(x^*)$ 对一切 $x\in[a,b]$ 成立，令 $\eta:=f(x^*)>0$ 即得所证。
+  \end{proof}
+\end{example}
+
+\begin{courseboard}
+\begin{proposition}[紧集的连续像]
+  设 $K\subseteq\R$ 为紧集，$f:K\to\R$ 连续，则像集 $f(K)$ 也是紧集。
+\end{proposition}
+\end{courseboard}
+\begin{proof}
+  从 $f(K)$ 中任取一列 $\{y_n\}$，逐项选 $x_n\in K$ 使 $f(x_n)=y_n$。由 $K$ 紧，存在子列 $\{x_{n_k}\}$ 收敛到 $x^*\in K$。连续性给出 $y_{n_k}=f(x_{n_k})\to f(x^*)\in f(K)$。故 $f(K)$ 列紧，在 $\R$ 中即等价于紧集。
+\end{proof}
+
+若准许的输出误差固定，连续性在每个点都能给出一段可用的输入范围。这些范围可能随位置越缩越小，能否用一个整体函数衡量给定步长内的最大振幅，从而判断是否存在对所有点同时有效的正半径？
+
+\begin{courseconcept}
+\begin{definition}
+  设 $I\subseteq\R$ 为非空区间（或一般非空子集），$f:I\to\R$。对 $r\ge0$，定义
+  \[
+    \omega_f(r):=\sup_{\substack{x,y\in I\\ |x-y|\le r}}|f(x)-f(y)|
+  \]
+  （允许取 $+\infty$），称 $\omega_f(r)$ 为 $f$ 在 $I$ 上的{\bfseries 连续模}（modulus of continuity）。若
+  \[
+    \lim_{r\to0^+}\omega_f(r)=0,
+  \]
+  则称 $f$ 在 $I$ 上{\bfseries 一致连续}（uniformly continuous）。
+\end{definition}
+\end{courseconcept}
+
+等价地，$f$ 在 $I$ 上一致连续，当且仅当对任意 $\eps>0$，存在仅依赖于 $\eps$（而不依赖于点 $x$）的 $\delta>0$，使得只要 $x,y\in I$ 且 $|x-y|\le\delta$，就有 $|f(x)-f(y)|\le\eps$。与逐点连续所允许的 $\delta=\delta(\eps,x)$ 相比，一致连续要求同一把“尺子” $\delta$ 对整个 $I$ 同时有效。特别地，一致连续必推出连续，反之未必成立。
+
+\begin{classroomqa}[把所有点对取上确界，半径到底是变量还是已经定好的数？]
+在连续模
+\[
+  \omega_f(r)=\sup\bigl\{|f(x)-f(y)|:x,y\in I,\ |x-y|\le r\bigr\}
+\]
+中，固定 $r\ge0$ 后参与比较的点对已经确定，$\omega_f(r)$ 是它们函数值之差绝对值的最小上界（允许取 $+\infty$）。改变 $r$，就得到一个关于 $r$ 单调不减的函数。给定 $\eps>0$ 后，要找的是一个阈值 $\delta>0$，使 $0<r\le\delta$ 时均有 $\omega_f(r)\le\eps$；由单调性，只需检查 $\omega_f(\delta)\le\eps$ 就够了。
+
+此外，逐对满足严格不等式 $|f(x)-f(y)|<\eps$，取上确界后一般只能保留 $\omega_f(\delta)\le\eps$；若希望在上确界处也保持严格不等式，起先用 $\eps/2$ 作误差界即可。
+\end{classroomqa}
+
+\begin{example}
+  函数 $f(x)=\sin x$ 在 $\R$ 上一致连续。事实上，由 §5.2 的不等式 \eqref{eq:sin-lipschitz}，对任意 $r\ge0$ 均有 $\omega_{\sin}(r)\le r$，从而 $\lim\limits_{r\to0^+}\omega_{\sin}(r)=0$（等价地，任给 $\eps>0$ 取 $\delta=\eps$ 即可）。
+\end{example}
+
+\begin{example}
+  $f(x)=\sin(x^2)$（$x\in\R$）在 $\R$ 上不一致连续。
+  \begin{proof}
+    \textbf{思路：}让两个平方分别落在相邻的波峰和波谷，相位恒差 $\pi$，开方后两点的间距却是 $\pi$ 除以两根之和，可任意小。
+
+    取
+    \[
+      x_n=\sqrt{2n\pi+\frac\pi2},\qquad
+      y_n=\sqrt{2n\pi+\frac{3\pi}{2}},\qquad n\in\Z_+,
+    \]
+    则 $|f(x_n)-f(y_n)|=2$，而
+    \[
+      |x_n-y_n|=\frac{\pi}{x_n+y_n}\le\frac{\pi}{2\sqrt{2n\pi}}\longrightarrow0\quad(n\to+\infty),
+    \]
+    故对任意 $r>0$ 均有 $\omega_f(r)=2$，因此 $f$ 在 $\R$ 上不一致连续。
+  \end{proof}
+\end{example}
+
+\BookSection{5.4}{闭区间上的一致连续性}
+
+在开区间或无穷区间上，连续函数的控制步长 $\delta$ 往往随位置而变；但在闭区间上，紧性保证了统一的步长。
+
+\begin{courseboard}
+\begin{theorem}[Cantor]
+  设 $f\in C[a,b]$，则 $f$ 在 $[a,b]$ 上一致连续。
+\end{theorem}
+\end{courseboard}
+\begin{proof}
+  \textbf{思路：}若一致连续性失效，就能选出间距趋零、函数值之差却恒大于正数的点对序列；保留同一批下标抽取收敛子列，两列点被迫趋于同一点，与连续性矛盾。
+
+  反证。假设 $f$ 在 $[a,b]$ 上不一致连续，则存在 $\eps_0>0$，使得对任意 $n\in\Z_+$，存在 $x_n,y_n\in[a,b]$ 满足 $|x_n-y_n|\le\frac1n$，但 $|f(x_n)-f(y_n)|>\eps_0$。
+
+  由 $[a,b]$ 的列紧性，存在子列 $\{x_{n_k}\}_{k=1}^\infty$ 及 $x^*\in[a,b]$ 使得 $x_{n_k}\to x^*$（$k\to+\infty$）；再从 $\{y_{n_k}\}_{k=1}^\infty$ 中抽取子列 $\{y_{n_{k_j}}\}_{j=1}^\infty$ 收敛于某 $y^*\in[a,b]$。此时 $\{x_{n_{k_j}}\}_{j=1}^\infty$ 仍收敛于 $x^*$，并且
+  \[
+    1^\circ\ |x_{n_{k_j}}-y_{n_{k_j}}|\le\frac{1}{n_{k_j}}\le\frac1{k_j}\le\frac1j;
+    \qquad
+    2^\circ\ |f(x_{n_{k_j}})-f(y_{n_{k_j}})|>\eps_0.
+  \]
+  由 $1^\circ$ 得 $x^*=y^*$。由于 $f$ 在 $x^*$ 处连续，存在 $\delta>0$，使得只要 $y\in[a,b]$ 且 $|y-x^*|<\delta$，就有 $|f(y)-f(x^*)|\le\frac{\eps_0}{4}$。于是对任意 $y_1,y_2\in(x^*-\delta,x^*+\delta)\cap[a,b]$，
+  \[
+    |f(y_1)-f(y_2)|\le|f(y_1)-f(x^*)|+|f(y_2)-f(x^*)|\le\frac{\eps_0}{2}.
+  \]
+  当 $j$ 充分大时，$x_{n_{k_j}}$ 与 $y_{n_{k_j}}$ 均落入 $(x^*-\delta,x^*+\delta)\cap[a,b]$，与 $2^\circ$ 矛盾。
+\end{proof}
+
+上面的点对也可以少抽一次子列：由 $|y_{n_k}-x^*|\le 1/n_k+|x_{n_k}-x^*|$，第二列自动趋于 $x^*$。若希望从逐点给出的半径中直接构造出统一的步长 $\delta$，下面的有限覆盖证法更为直接。
+
+\begin{proof}[有限覆盖证法]
+  \textbf{思路：}直接用连续性给出的邻域覆盖区间时，某点 $x$ 可能紧贴邻域边缘，稍挪动便出界；先把每个邻域的半径缩半再取有限子覆盖，就给邻近点 $y$ 留出了余地。
+
+  给定 $\eps>0$，对每个 $c\in[a,b]$ 取 $r_c>0$，使区间内距 $c$ 不到 $r_c$ 的点其函数值离 $f(c)$ 不到 $\eps/2$。
+\begin{center}
+\begin{tikzpicture}[x=1.36cm,y=.65cm,>=Stealth]
+\draw[->](-3.65,0)--(3.65,0);
+\draw[CourseResult,line width=1.2pt](-3,.5)--(3,.5);
+\draw[CourseRecall,line width=2pt](-1.5,.5)--(1.5,.5);
+\foreach \p/\t in {-3/{c-r_c},-1.5/{c-r_c/2},0/c,1.5/{c+r_c/2},3/{c+r_c}}{\draw (\p,.15)--(\p,-.14) node[below]{$\t$};}
+\foreach \p/\t in {1.08/x,2.17/y}{\fill (\p,.5) circle (1.7pt) node[above]{$\t$};}
+\draw[<->] (1.08,1.55)--node[above]{$<r_c/2$}(2.17,1.55);
+\end{tikzpicture}
+\end{center}
+  由有限覆盖定理，半径为 $r_c/2$ 的开邻域族 $\bigl\{(c-r_c/2,c+r_c/2)\bigr\}_{c\in[a,b]}$ 有有限子覆盖，记对应中心与半径为 $c_1,\dots,c_m$ 与 $r_{c_1}/2,\dots,r_{c_m}/2$，取 $\delta:=\min\{r_{c_1}/2,\dots,r_{c_m}/2\}>0$。若 $x,y\in[a,b]$ 且 $|x-y|<\delta$，先选一个含 $x$ 的小邻域 $(c_i-r_{c_i}/2,c_i+r_{c_i}/2)$，则 $|y-c_i|\le|y-x|+|x-c_i|<\delta+r_{c_i}/2\le r_{c_i}$。两点均落在大邻域 $(c_i-r_{c_i},c_i+r_{c_i})$ 内，于是
+  \[
+    |f(x)-f(y)|\le |f(x)-f(c_i)|+|f(c_i)-f(y)|<\eps.\qedhere
+  \]
+\end{proof}
+
+\begin{classroomqa}[两列都能抽出收敛子列，为什么还要盯着下标？]
+若原来只知 $|x_n-y_n|\le 1/n$，把 $x_{n_k}$ 配给 $y_{m_k}$ 就失去了这个保证。即使 $x_n=y_n=(-1)^n$，从第一列抽偶数项、第二列抽奇数项，也会得到两个不同的极限。
+
+稳妥的办法是先挑 $x_{n_k}\to\xi$，只留下第二列的 $y_{n_k}$。再从中抽子列 $y_{n_{k_j}}\to\eta$，对应的第一列仍趋于 $\xi$，而 $|x_{n_{k_j}}-y_{n_{k_j}}|\to0$，故 $\xi=\eta$。其实由 $|y_{n_k}-\xi|\le1/n_k+|x_{n_k}-\xi|$ 可直接省去第二次抽取。
+\end{classroomqa}
+
+在无界区间上，若函数在无穷远处趋于有限极限，仍可用 Cantor 定理与尾部极限拼接出整体一致连续性。
+
+\begin{example}
+  设 $f\in C[0,+\infty)$，且 $\lim\limits_{x\to+\infty}f(x)=A\in\R$。证明：$f$ 在 $[0,+\infty)$ 上一致连续。
+  \begin{proof}
+    \textbf{思路：}尾部用共同极限 $A$ 控制振幅，有限段闭区间用 Cantor 定理；将两段重叠一段正长度，便不会漏掉分界点两侧彼此接近的点对。
+
+    任取 $\eps>0$。由 $\lim\limits_{x\to+\infty}f(x)=A$，存在 $M>0$，使得当 $x\ge M$ 时
+    \[
+      |f(x)-A|\le\frac\eps2.
+    \]
+    在闭区间 $[0,M+1]$ 上，由 Cantor 定理，$f$ 一致连续，故存在 $\delta>0$，使得当 $x,y\in[0,M+1]$ 且 $|x-y|\le\delta$ 时，$|f(x)-f(y)|\le\eps$。
+
+    令 $\tilde\delta:=\min\{\delta,1\}$。若 $x,y\in[0,+\infty)$ 且 $|x-y|\le\tilde\delta$，因 $\tilde\delta\le1$，$x,y$ 必同属于 $[0,M+1]$，或同属于 $[M,+\infty)$。前者由 $\tilde\delta\le\delta$ 得 $|f(x)-f(y)|\le\eps$；后者由三角不等式得
+    \[
+      |f(x)-f(y)|\le|f(x)-A|+|f(y)-A|\le\eps.
+    \]
+    故 $f$ 在 $[0,+\infty)$ 上一致连续。
+  \end{proof}
+\end{example}
+
+\BookSection{5.5}{介值定理与不动点}
+
+最值定理保证了闭区间上的连续函数能取到最高点与最低点，却还没有说明两者之间的每个中间值都能取到。这一性质依赖的不再只是紧性，而是区间“中间没有缺口”的连通结构。
+
+\begin{courseboard}
+\begin{theorem}[介值定理]
+  设 $f\in C[a,b]$ 且 $f(a)<f(b)$，则对任意 $\eta\in\bigl(f(a),f(b)\bigr)$，存在 $\xi\in(a,b)$，使得
+  \[
+    f(\xi)=\eta.
+  \]
+\end{theorem}
+\end{courseboard}
+\begin{proof}
+  \textbf{思路：}若 $f(a)>f(b)$，对 $-f$ 和 $-\eta$ 使用同一结论即可。函数可能反复穿过目标高度 $\eta$，不宜假定它单调；考察所有满足 $f(x)\le\eta$ 的点能向右延伸到的最远位置 $\xi=\sup E$，再从左右两侧逼近即可夹出 $f(\xi)=\eta$。
+
+  令
+  \[
+    E:=\bigl\{x\in[a,b]:f(x)\le\eta\bigr\}.
+  \]
+  由 $a\in E$ 知 $E$ 非空且有上界 $b$，故可定义 $\xi:=\sup E\in[a,b]$。由 $f(a)<\eta$ 及在 $a$ 处的右连续性，$a$ 右侧有一小段属于 $E$；同理，由 $f(b)>\eta$ 及在 $b$ 处的左连续性，$b$ 左侧有一小段连同 $b$ 均不在 $E$ 中。因而 $\xi\in(a,b)$。下证 $f(\xi)=\eta$：
+
+  (1) 由上确界定义，对任意 $n\in\Z_+$，存在 $x_n\in E$ 使 $\xi-\frac1n\le x_n\le\xi$，故 $x_n\to\xi$。因 $f(x_n)\le\eta$ 且 $f$ 在 $\xi$ 处连续，有
+  \[
+    f(\xi)=\lim_{n\to+\infty}f(x_n)\le\eta.
+  \]
+
+  (2) 对充分大的 $n\in\Z_+$，有 $\xi+\frac1n\in[a,b]$ 且 $\xi+\frac1n\notin E$，故 $f\bigl(\xi+\frac1n\bigr)>\eta$，从而
+  \[
+    f(\xi)=\lim_{n\to+\infty}f\Bigl(\xi+\frac1n\Bigr)\ge\eta.
+  \]
+  综上，$f(\xi)=\eta$。
+\end{proof}
+
+\begin{courseboard}
+\begin{corollary}
+  若 $f\in C[a,b]$，且 $f(a)f(b)<0$，则存在 $\xi\in(a,b)$，使得 $f(\xi)=0$。
+\end{corollary}
+\end{courseboard}
+
+\begin{classroomqa}[定义域紧，能否直接推出介值性？]
+不能。最极端的反例是两点紧集 $K=\{a,b\}$（$a<b$）：任意函数 $f:\{a,b\}\to\R$ 都自动连续且取到最值，却显然取不到 $f(a)$ 与 $f(b)$ 之间的任何中间值。即使把定义域换成两个非退化闭区间之并 $K=[0,1]\cup[2,3]$，在第一段上令 $f=0$、第二段上令 $f=1$，函数在紧集 $K$ 上连续并取到最值，仍取不到 $1/2$。对照上面的证明，集合 $\{x\in K:f(x)\le1/2\}$ 以 $1$ 为上确界，但 $1$ 的右侧在 $K$ 中留出缺口，无法从右端取点列逼近它。由此可见，紧性负责留住极限点（从而保证最值与一致连续），介值定理还关键依赖区间“中间无缺口”的连通性。此外，若闭区间退化为单点 $[a,a]=\{a\}$，则不存在严格介于 $f(a)$ 与 $f(b)$ 之间的值，定理条件空虚成立。
+\end{classroomqa}
+
+\begin{remark}
+  设 $I$ 为区间，$f:I\to\R$。若 $\forall a,b\in I$，$a<b$，都有：对严格介于 $f(a)$ 与 $f(b)$ 之间的任意 $\eta$，存在 $\xi\in(a,b)$，使得 $f(\xi)=\eta$，则称 $f$ 具有\emph{介值性}。
+
+  连续性必推出介值性，反之不然。例如
+  \[
+    f(x)=
+    \begin{cases}
+      \sin\dfrac1x,&x\ne0,\\[6pt]
+      0,&x=0
+    \end{cases}
+  \]
+  具有介值性，但在 $x=0$ 处不连续。在不含零的区间上直接用连续性；只要区间含零且不退化，零点至少有一侧包含完整的正弦振荡，便能取遍 $[-1,1]$。
+\end{remark}
+
+\begin{example}
+  证明 $x^4+2\sin x-1=0$ 在 $\R$ 上至少有两根。
+  \begin{proof}
+    \textbf{思路：}找两根需要两个互不重叠的变号区间；函数在零点取负值，而在正负两端四次项最终压过有界的正弦项，从而在两端取正值。
+
+    令 $f(x):=x^4+2\sin x-1$，则 $f(x)\ge x^4-3$，故
+    \[
+      \lim_{x\to+\infty}f(x)=+\infty,\qquad \lim_{x\to-\infty}f(x)=+\infty.
+    \]
+    于是存在 $M>0$，使得 $f(\pm M)\ge1$；又 $f(0)=-1<0$。由介值定理，存在 $\xi_1\in(-M,0)$ 与 $\xi_2\in(0,M)$，使得 $f(\xi_1)=f(\xi_2)=0$。
+  \end{proof}
+\end{example}
+
+\begin{example}
+  任何实系数奇次多项式在 $\R$ 上必有实根。因为在正负两端，最高次项决定符号，次数为奇数使两端的符号相反。
+\end{example}
+
+\begin{example}
+  若 $f$ 把 $[a,b]$ 连续地映到自身，图像一定会碰到直线 $y=x$ 吗？令 $h(x)=f(x)-x$。两端有 $h(a)\ge0$、$h(b)\le0$。等号成立时端点就是所求的\emph{不动点}，否则用介值定理可在内部找到一个。恒等映射说明不动点未必唯一。
+\end{example}
+
+\begin{example}
+  若把区间换成整条实轴，平移 $x\mapsto x+1$ 就没有不动点。再加上距离缩小的条件会怎样？
+
+  设 $f:\R\to\R$，且存在 $\alpha\in[0,1)$，使得
+  \[
+    \forall x,y\in\R,\quad |f(x)-f(y)|\le\alpha|x-y|. \tag{$*$}
+  \]
+  试证：$f(x)=x$ 在 $\R$ 上必有唯一解。
+  \begin{proof}
+    \textbf{思路：}考察高度差 $g(x)=x-f(x)$。以 $f(0)$ 作参照，压缩条件使 $f(x)$ 的增长至多为 $|x|$ 的 $\alpha$ 倍（$\alpha<1$），故 $g(x)$ 在正负两端分别趋于 $+\infty$ 与 $-\infty$，由介值定理得存在性；唯一性则直接由压缩系数 $\alpha<1$ 导出。
+
+    令 $g(x):=x-f(x)$。当 $x>0$ 时，
+    \[
+      g(x)=x-\bigl[f(x)-f(0)\bigr]-f(0)
+      \ge x-\alpha|x|-f(0)=(1-\alpha)x-f(0),
+    \]
+    由 $\alpha<1$ 得 $\lim\limits_{x\to+\infty}g(x)=+\infty$。当 $x<0$ 时，因 $|x|=-x$，同理
+    \[
+      g(x)\le x+\alpha|x|-f(0)=(1-\alpha)x-f(0),
+    \]
+    故 $\lim\limits_{x\to-\infty}g(x)=-\infty$。又由 $(*)$ 知 $f$ 在 $\R$ 上一致连续，故 $g$ 在 $\R$ 上连续。于是可取 $M>0$，使得 $g(M)>0$ 且 $g(-M)<0$。由介值定理，存在 $\xi\in(-M,M)$ 使得 $g(\xi)=0$，即 $f(\xi)=\xi$。
+
+    唯一性：若 $f(\xi_1)=\xi_1$ 且 $f(\xi_2)=\xi_2$，则
+    \[
+      |\xi_1-\xi_2|=|f(\xi_1)-f(\xi_2)|\le\alpha|\xi_1-\xi_2|,
+    \]
+    由 $\alpha<1$ 得 $\xi_1=\xi_2$。
+  \end{proof}
+\end{example}
+
+\BookSection{5.6}{Lipschitz 条件与 Hölder 条件}
+
+连续性的（局部）刻画是 $\lim\limits_{x\to x_0}|f(x)-f(x_0)|=0$；下面结合 §5.3 的连续模 $\omega_f(r)$ 与局部连续模，对连续性作更精细的定量刻画。
+
+\begin{courseconcept}
+\begin{definition}
+  设 $I$ 为区间，$f:I\to\R$。以下上确界允许取 $+\infty$（例如 $f(x)=x^2$ 在 $\R$ 上固定任意正步长，函数值之差仍无界）。
+  \begin{enumerate}[label=(\arabic*)]
+    \item 任取 $x\in I$，对 $r\ge0$ 定义
+      \[
+        \omega_{f,x}(r):=\sup_{\substack{y\in I\\ |y-x|\le r}}|f(y)-f(x)|,
+      \]
+      称 $\omega_{f,x}(r)$ 为 $f$ 在 $x$ 处的{\bfseries 局部连续模}。
+    \item §5.3 引入的连续模 $\omega_f(r)$ 恰为局部连续模关于 $x\in I$ 的上确界：
+      \[
+        \omega_f(r)=\sup_{x\in I}\omega_{f,x}(r)
+        =\sup_{\substack{x,y\in I\\ |x-y|\le r}}|f(x)-f(y)|,\qquad r\ge0.
+      \]
+  \end{enumerate}
+\end{definition}
+\end{courseconcept}
+
+\begin{remark}
+  \begin{enumerate}[label=(\arabic*)]
+    \item $\omega_{f,x}(r)$ 与 $\omega_f(r)$ 均关于 $r$ 单调不减，且 $\omega_{f,x}(0)=\omega_f(0)=0$。
+    \item $f$ 在 $x$ 处连续，当且仅当 $\lim\limits_{r\to0^+}\omega_{f,x}(r)=0$。
+    \item $f$ 在 $I$ 上一致连续，当且仅当 $\lim\limits_{r\to0^+}\omega_f(r)=0$。
+  \end{enumerate}
+\end{remark}
+
+\begin{example}
+  对
+  \[
+    f(x)=
+    \begin{cases}
+      \sin\dfrac1x,&x\ne0,\\[6pt]
+      0,&x=0,
+    \end{cases}
+  \]
+  有
+  \[
+    \omega_f(r)=
+    \begin{cases}
+      0,&r=0,\\
+      2,&r>0.
+    \end{cases}
+  \]
+\end{example}
+
+任给 $r>0$，在 $(0,r)$ 内总能找到一对波峰和波谷，函数值分别为 $1$ 和 $-1$。由 $|f|\le1$，这已是两点间可能达到的最大振幅。
+
+若将函数换成前面讨论过的 $g(x)=\sin(x^2)$，全实轴上的连续模仍然相同。对任意 $r>0$，取 $n$ 足够大，使那里的波峰、波谷相距 $\pi/(x_n+y_n)<r$，就有 $\omega_g(r)\ge2$。又因 $|g|\le1$，故等号成立。区别在于 $g$ 处处连续，每个固定点的局部连续模都趋于零。这里取得差值 $2$ 的点对一路移向了无穷远。事实上，固定 $x$ 后，由 $|y-x|\le r$ 得
+\[
+ |g(y)-g(x)|\le |y^2-x^2|\le r(2|x|+r).
+\]
+右端随 $r\downarrow0$ 趋于零，却依赖于 $x$。若先取 $\sup_{x\in\R}\omega_{g,x}(r)$ 再让 $r$ 趋零，得到的就是刚才算出的 $2$。
+
+\begin{courseboard}
+\begin{proposition}[连续模的次可加性]
+  设 $I\subseteq\R$ 为区间，$f:I\to\R$。则其连续模满足
+  \[
+    \omega_f(t+s)\le\omega_f(t)+\omega_f(s),\qquad\forall t,s\ge0
+  \]
+  （允许两端取 $+\infty$）。特别地，若 $f$ 在 $I$ 上一致连续，则对一切 $r\ge0$ 有 $\omega_f(r)<+\infty$。
+\end{proposition}
+\end{courseboard}
+\begin{proof}
+  \textbf{思路：}要把容许距离 $t+s$ 拆成不超过 $t$ 与 $s$ 的两段，只需在两点之间插入一个分点；区间条件保证所添分点仍在定义域中，最后对所有满足条件的点对取上确界即可。
+
+  若 $\omega_f(t)=+\infty$ 或 $\omega_f(s)=+\infty$，不等式显然成立。下设两者均有限。任取 $x,y\in I$ 满足 $|x-y|\le t+s$，不妨设 $x\le y$。令 $z:=\min\{x+t,y\}$。因 $x\le z\le y$ 且 $I$ 为区间，故 $z\in I$，并且 $|x-z|\le t$、$|z-y|\le s$（若 $x+t\le y$，则 $z-x=t$ 且 $y-z=y-x-t\le s$；若 $x+t>y$，则 $z=y$，故 $z-x=y-x<t$ 且 $y-z=0\le s$）。此时
+  \[
+    |f(x)-f(y)|\le|f(x)-f(z)|+|f(z)-f(y)|\le\omega_f(t)+\omega_f(s).
+  \]
+  由于右端与 $x,y$ 的选取无关，对所有满足 $x,y\in I$ 且 $|x-y|\le t+s$ 的点对取上确界，即得
+  \[
+    \omega_f(t+s)=\sup_{\substack{x,y\in I\\ |x-y|\le t+s}}|f(x)-f(y)|\le\omega_f(t)+\omega_f(s).
+  \]
+  特别地，若 $f$ 在 $I$ 上一致连续，则存在 $r_0>0$ 使 $\omega_f(r_0)\le1$。对任意 $r>0$，取正整数 $n\ge r/r_0$，由单调性与次可加性迭代得 $\omega_f(r)\le\omega_f(nr_0)\le n\omega_f(r_0)\le n<+\infty$。
+\end{proof}
+
+\begin{remark}
+  $f:I\to\R$ 一致连续，当且仅当存在 $\omega:[0,+\infty)\to[0,+\infty)$，满足
+  \begin{enumerate}[label=(\arabic*)]
+    \item $\omega(0^+)=\omega(0)=0$；
+    \item $\omega$ 单调增；
+    \item $|f(x)-f(y)|\le\omega\bigl(|x-y|\bigr)$。
+  \end{enumerate}
+  此时可称 $\omega$ 为 $f$ 的一个\emph{连续模}。
+\end{remark}
+
+\begin{courseconcept}
+\begin{definition}
+  设 $I$ 为区间，$f:I\to\R$。
+  \begin{enumerate}[label=(\arabic*)]
+    \item 若存在 $M>0$，使得
+      \[
+        \forall x,y\in I,\quad |f(x)-f(y)|\le M|x-y|,
+      \]
+      则称 $f$ 在 $I$ 上 {\bfseries Lipschitz 连续}，并称 $M$ 为 $f$ 的一个 {\bfseries Lipschitz 常数}。
+    \item 若存在 $\alpha\in(0,1)$ 与 $M>0$，使得
+      \[
+        \forall x,y\in I,\quad |f(x)-f(y)|\le M|x-y|^\alpha,
+      \]
+      则称 $f$ 在 $I$ 上 {\bfseries Hölder 连续}，称 $\alpha$ 为 $f$ 的 {\bfseries Hölder 指数}，也称 $f$ 为 $\alpha$-Hölder 连续。
+  \end{enumerate}
+  两种条件均立刻蕴含 $\omega_f(r)\le Mr^\alpha\to0$（$\alpha=1$ 或 $\alpha\in(0,1)$），从而自动推出 $f$ 在 $I$ 上一致连续。
+\end{definition}
+\end{courseconcept}
+
+\begin{example}
+  $f(x)=|x|$ 满足
+  \[
+    \bigl||x|-|y|\bigr|\le|x-y|,
+  \]
+  故 $f$ 在 $\R$ 上 Lipschitz 连续。
+\end{example}
+
+\begin{example}
+  $f(x)=\sqrt x$ 在 $[0,+\infty)$ 上 $\frac12$-Hölder 连续。
+  \begin{proof}
+    \textbf{思路：}把根号之差有理化；分母 $\sqrt x+\sqrt y$ 在两点都靠近零时虽小，却始终不小于两点距离的平方根。
+
+    $x=y$ 时显然成立。对任意 $x,y\ge0$ 且 $x\ne y$，有
+    \[
+      |f(x)-f(y)|=|\sqrt x-\sqrt y|=\frac{|x-y|}{\sqrt x+\sqrt y}.
+    \]
+    由 $|x-y|\le x+y\le\bigl(\sqrt x+\sqrt y\bigr)^2$ 得 $\sqrt{|x-y|}\le\sqrt x+\sqrt y$，故
+    \[
+      |\sqrt x-\sqrt y|\le\sqrt{|x-y|}.
+    \]
+    因此 $f$ 在 $[0,+\infty)$ 上 $\frac12$-Hölder 连续。它却不满足 Lipschitz 条件：取 $x=4t,y=t$（$t>0$），差商为 $1/(3\sqrt t)$，在 $t\to0^+$ 时无界。
+  \end{proof}
+\end{example}
+
+\begin{example}
+  设
+  \[
+    f(x)=
+    \begin{cases}
+      x\sin\dfrac1x,&x\ne0,\\[6pt]
+      0,&x=0.
+    \end{cases}
+  \]
+  \begin{enumerate}[label=(\arabic*)]
+    \item $f$ 在 $\R$ 上连续。特别地，$|f(x)|\le|x|$，故 $\lim\limits_{x\to0}f(x)=0=f(0)$，即在 $0$ 处连续。
+    \item $f$ 在 $\R$ 上不 Lipschitz 连续。
+  \end{enumerate}
+  \begin{proof}
+    \textbf{思路：}只与零点比较会得到线性上界 $|f(x)-f(0)|\le|x|$，无法反驳 Lipschitz 条件；改取相邻的正弦波峰与波谷，函数值之差与到原点的距离同阶，两点间距却小一个量级。
+
+    取
+    \[
+      x_n=\frac{1}{2n\pi+\frac\pi2},\qquad
+      y_n=\frac{1}{2n\pi-\frac\pi2},\qquad n\in\Z_+,
+    \]
+    则
+    \[
+      |x_n-y_n|=\frac{1}{\bigl(4n^2-\frac14\bigr)\pi},
+      \qquad
+      |f(x_n)-f(y_n)|
+      =\frac{1}{2n\pi+\frac\pi2}+\frac{1}{2n\pi-\frac\pi2}
+      =\frac{4n}{\bigl(4n^2-\frac14\bigr)\pi}.
+    \]
+    对任意拟定的 $M>0$，取 $N_M=\lfloor M/4\rfloor+1$，则当 $n\ge N_M$ 时有
+    \[
+      \frac{|f(x_n)-f(y_n)|}{|x_n-y_n|}=4n>M,
+    \]
+    故 $f$ 在 $\R$ 上不 Lipschitz 连续。
+  \end{proof}
+\end{example}
+
+\begin{example}
+  上面的 $f(x)=x\sin\dfrac1x$（$x\ne0$），$f(0)=0$，在 $\R$ 上 $\frac12$-Hölder 连续。
+  \begin{proof}
+    \textbf{思路：}将差拆为振幅差与相位振荡两部分；振荡项同时有振幅上界和由相位差给出的上界，两者的较小者不超过其几何平均，正好产生所需的平方根。
+
+    目标：寻找常数 $M>0$，使对任意 $x,y\in\R$ 均有 $|f(x)-f(y)|\le M|x-y|^{\frac12}$。因 $f$ 为偶函数且 $\bigl||x|-|y|\bigr|\le|x-y|$，只需考虑 $x\ge y\ge0$。若 $y=0$，由 $|\sin(1/x)|\le\min\{1,1/x\}$（$x>0$）知 $|f(x)-f(0)|\le\min\{x,1\}\le\sqrt x$。下设 $x>y>0$，有
+    \begin{align*}
+      |f(x)-f(y)|
+      &=\left|(x-y)\sin\frac1x+y\Bigl(\sin\frac1x-\sin\frac1y\Bigr)\right|\\
+      &\le|x-y|\cdot\left|\sin\frac1x\right|+y\cdot2\left|\sin\frac{x-y}{2xy}\right|\\
+      &\le|x-y|\min\Bigl\{\frac1x,1\Bigr\}+2y\min\Bigl\{\frac{|x-y|}{2xy},1\Bigr\}.
+    \end{align*}
+
+    1$^\circ$ 若 $x\ge1$，则
+    \[
+      |f(x)-f(y)|\le|x-y|\cdot\frac1x+2y\cdot\frac{|x-y|}{2xy}=\frac{2|x-y|}{x}.
+    \]
+    由 $x\ge1$ 且 $x>y>0$，知 $\dfrac{|x-y|}{x}\le1$ 且 $\dfrac{|x-y|}{x}\le|x-y|$，从而 $\dfrac{|x-y|}{x}\le\sqrt{|x-y|}$，故
+    \[
+      |f(x)-f(y)|\le2\sqrt{|x-y|}\le(1+\sqrt2)\sqrt{|x-y|}.
+    \]
+
+    2$^\circ$ 若 $0<y<x<1$，则 $|x-y|<1$，故 $|x-y|\le\sqrt{|x-y|}$，且
+    \begin{align*}
+      |f(x)-f(y)|
+      &\le|x-y|+2y\sqrt{1\cdot\frac{|x-y|}{2xy}}\\
+      &=|x-y|+\sqrt2\sqrt{|x-y|}\sqrt{\frac yx}\\
+      &\le(1+\sqrt2)\sqrt{|x-y|}.
+    \end{align*}
+    综合上述全部情形，取常数 $M:=1+\sqrt2$，对一切 $x,y\in\R$ 均有 $|f(x)-f(y)|\le(1+\sqrt2)|x-y|^{\frac12}$，故 $f$ 在 $\R$ 上 $\frac12$-Hölder 连续。
+  \end{proof}
+\end{example}
+
+\begin{classroomqa}[半阶这个指数还能提高吗？]
+取 $x_n=(2n\pi+\pi/2)^{-1}$、$y_n=(2n\pi+3\pi/2)^{-1}$（$n\in\Z_+$）。函数 $f(x)=x\sin(1/x)$ 在这两点分别取 $x_n$ 和 $-y_n$，而 $x_n-y_n=\pi x_n y_n$。因此
+\[
+ \frac{|f(x_n)-f(y_n)|}{|x_n-y_n|^\alpha}
+ =\frac{x_n+y_n}{(\pi x_ny_n)^\alpha}
+ \ge\frac{2}{\pi^\alpha}(x_ny_n)^{1/2-\alpha}.
+\]
+只要 $\alpha>1/2$，右端就趋于无穷。即便只在零点附近要求，也不能提高指数。另一方面，若 $0<\alpha<1/2$，距离不超过 $1$ 时直接使用半阶估计，距离大于 $1$ 时利用 $|f|\le1$ 即可。故全轴上能取的正指数恰为 $(0,1/2]$。
+\end{classroomqa}
+
+\begin{example}
+  存在连续函数不是 Hölder 连续的。设
+  \[
+    f(x)=
+    \begin{cases}
+      \dfrac{1}{|\ln x|},&x\in\bigl(0,\frac12\bigr],\\[8pt]
+      0,&x=0.
+    \end{cases}
+  \]
+  则 $f$ 在 $\bigl[0,\frac12\bigr]$ 上一致连续，但不 Hölder 连续。
+  \begin{proof}
+    \textbf{思路：}在零点附近，若有正的 Hölder 指数 $\alpha$，便要求 $x^\alpha|\ln x|$ 有正下界；作换元 $t=-\ln x$ 将其转化为 $t\ee^{-\alpha t}$，用指数增长压倒线性增长即得矛盾。
+
+    由 $|\ln x|\to+\infty$（$x\to0^+$）知 $\lim\limits_{x\to0^+}f(x)=0=f(0)$，故 $f$ 在 $\bigl[0,\frac12\bigr]$ 上连续，从而一致连续。
+
+    若 $f$ 为 Hölder 连续，则存在 $M>0$ 与 $\alpha\in(0,1)$，使得对一切 $x\in\bigl(0,\frac12\bigr]$ 有 $|f(x)-f(0)|\le Mx^\alpha$，即
+    \[
+      \frac{1}{|\ln x|}\le Mx^\alpha
+      \iff x^\alpha|\ln x|\ge\frac1M.
+    \]
+    令 $t:=-\ln x$，则 $x=\ee^{-t}$，且当 $x\to0^+$ 时 $t\to+\infty$。记 $n:=\lfloor t\rfloor$，当 $t\ge1$ 时有 $n\in\Z_+$ 且 $n\le t<n+1$，于是
+    \[
+      0\le x^\alpha|\ln x|=t\ee^{-\alpha t}\le\frac{n+1}{(\ee^\alpha)^n}.
+    \]
+    因 $\ee^\alpha>1$，当 $t\to+\infty$（即 $n\to+\infty$）时右端趋于 $0$，从而 $\lim\limits_{x\to0^+}x^\alpha|\ln x|=0$，与 $x^\alpha|\ln x|\ge1/M$ 矛盾。因此 $f$ 不 Hölder 连续。
+  \end{proof}
+\end{example}
+
+\begin{courseboard}
+\begin{proposition}
+  设 $I\subseteq\R$ 为有界区间，$f:I\to\R$ Lipschitz 连续，则 $f$ 在 $I$ 上为 $\alpha$-Hölder 连续，$\forall\alpha\in(0,1)$。
+\end{proposition}
+\end{courseboard}
+\begin{proof}
+  \textbf{思路：}从一次幂 $|x-y|$ 中拆出所需的 $|x-y|^\alpha$，多出的 $|x-y|^{1-\alpha}$ 直接用区间直径控制。
+
+  设 $M$ 为 $f$ 的 Lipschitz 常数。由 $I$ 有界，记 $d:=\sup\limits_{z,w\in I}|z-w|<+\infty$。则对任意 $x,y\in I$，
+  \[
+    |f(x)-f(y)|
+    \le M|x-y|
+    =M|x-y|^{1-\alpha}|x-y|^{\alpha}
+    \le Md^{1-\alpha}|x-y|^{\alpha},
+  \]
+  故 $f$ 在 $I$ 上 $\alpha$-Hölder 连续。
+\end{proof}
+
+\begin{example}
+  $f(x)=x$ 在 $\R$ 上是 Lipschitz 连续的，对任意 $0<\alpha<1$ 却都不满足全实轴上的 $\alpha$-Hölder 条件。取 $y=0$，就会要求 $x^{1-\alpha}$ 在整个正半轴有界。这里的障碍来自远距离。若只比较 $|x-y|\le1$ 的点对，则 $|x-y|\le |x-y|^\alpha$，甚至在全轴上也能用同一个常数控制。这与 $1/|\ln x|$ 的例子不同，后者在原点的任意小邻域内都找不到一个正的 Hölder 指数。
+\end{example}
+
+\begin{courseboard}
+\begin{proposition}
+  设 $I\subseteq\R$ 为区间，$f:I\to\R$ 有界且 Lipschitz 连续，则 $f$ 是 $\alpha$-Hölder 连续的，$\forall\alpha\in(0,1)$。
+\end{proposition}
+\end{courseboard}
+\begin{proof}
+  \textbf{思路：}区间无界时不能再用区间直径，可把函数值之差拆成 $1-\alpha$ 与 $\alpha$ 两个幂次，分别用有界性与 Lipschitz 条件估计。
+
+  设 $M$ 为 $f$ 的一个 Lipschitz 常数。对任意 $x,y\in I$，有
+  \begin{align*}
+    |f(x)-f(y)|
+    &=|f(x)-f(y)|^{1-\alpha}|f(x)-f(y)|^{\alpha}\\
+    &\le\Bigl(2\sup_{w\in I}|f(w)|\Bigr)^{1-\alpha}\bigl(M|x-y|\bigr)^{\alpha}
+    =\Bigl(2\sup_{w\in I}|f(w)|\Bigr)^{1-\alpha}M^{\alpha}|x-y|^{\alpha},
+  \end{align*}
+  故 $f$ 为 $\alpha$-Hölder 连续。
+\end{proof}
+
+\begin{example}
+  因 $f(x)=\sin x$ 在 $\R$ 上有界且 Lipschitz 连续，由上述命题即知它在 $\R$ 上对任意 $\alpha\in(0,1)$ 均 $\alpha$-Hölder 连续。
+\end{example}
+
+\begin{example}
+  设 $f:(a,b)\to\R$，且存在 $\alpha>1$ 与 $M>0$，使得
+  \[
+    |f(x)-f(y)|\le M|x-y|^\alpha,\qquad\forall x,y\in(a,b),
+  \]
+  则 $f$ 为 $(a,b)$ 上的常函数。
+  \begin{proof}
+    \textbf{思路：}将任意两点间距 $n$ 等分，每小段的振幅上界缩小到 $n^{-\alpha}$ 倍；当 $\alpha>1$ 时，累加 $n$ 段的总误差仍按 $n^{1-\alpha}$ 趋于零。
+
+    任取 $x,y\in(a,b)$ 及 $n\in\Z_+$，令 $x_k:=x+\frac kn(y-x)$（$k=0,1,\dots,n$），则
+    \[
+      |f(x)-f(y)|
+      \le\sum_{k=1}^n|f(x_k)-f(x_{k-1})|
+      \le\sum_{k=1}^nM|x_k-x_{k-1}|^\alpha
+      =M|x-y|^\alpha n^{1-\alpha}.
+    \]
+    因 $\alpha>1$ 且 $n$ 任意，令 $n\to+\infty$ 得 $f(x)=f(y)$，故 $f$ 为常函数。
+  \end{proof}
+\end{example}
+
+\BookSection{5.7}{指数、对数和三角函数的构造}
+
+前面的计算一直沿用熟悉的初等函数性质；若要彻底摆脱循环依赖，就必须仅从有限次四则运算与极限出发重新构造指数、对数与三角函数，先确立极限存在性再核验运算法则，从而无需预先假定它们的连续性或依赖几何直观。为此，先借用实数与复数级数的记号：对复数列 $\{w_n\}$，$w_n\to w$ 是指 $|w_n-w|\to0$（等价于其实部与虚部分别收敛）；称 $\{w_n\}$ 为复 Cauchy 列，是指对任意 $\eps>0$，当 $m,n$ 充分大时 $|w_m-w_n|<\eps$，这等价于实部与虚部均为实 Cauchy 列，从而复 Cauchy 列必收敛。
+
+\begin{courseconcept}
+\begin{definition}
+  设 $\{a_n\}_{n=0}^\infty$ 为实数列或复数列。令
+  \[
+    S_N:=\sum_{n=0}^N a_n,
+  \]
+  称为{\bfseries 部分和}。如果 $\lim\limits_{N\to+\infty}S_N$ 存在，记为 $L\in\C$（若 $a_n\in\R$ 则 $L\in\R$），则称级数 $\displaystyle\sum_{n=0}^\infty a_n$ {\bfseries 收敛}，并记
+  \[
+    \sum_{n=0}^\infty a_n=L.
+  \]
+\end{definition}
+\end{courseconcept}
+
+下面仅用自然数次幂的极限在整个复平面（特别地，在实轴）上定义指数函数，再借上述级数记号一并证明该极限的存在性。
+
+\begin{courseconcept}
+\begin{definition}
+  对任意 $z\in\C$，定义
+  \[
+    \ee^z:=\lim_{n\to+\infty}\Bigl(1+\frac zn\Bigr)^n
+  \]
+  （有时也记为 $\exp z$）。
+\end{definition}
+\end{courseconcept}
+
+\begin{remark}
+  当 $z=1$ 时，直接由第三回常数 $\ee$ 的定义知 $\lim\limits_{n\to+\infty}\bigl(1+\frac1n\bigr)^n=\ee$。这里仅用到整数次幂，没有借用第四回涉及实数次幂的极限。对任意 $z\in\C$，定义中极限的存在性将在下一命题中同时证出。
+\end{remark}
+
+\begin{courseboard}
+\begin{proposition}
+  对任意 $z\in\C$，极限 $\lim\limits_{n\to+\infty}\bigl(1+\frac zn\bigr)^n$ 存在，且
+  \[
+    \ee^z=\sum_{k=0}^\infty\frac{z^k}{k!}=\lim_{N\to+\infty}\sum_{k=0}^N\frac{z^k}{k!}.
+  \]
+\end{proposition}
+\end{courseboard}
+\begin{proof}
+  \textbf{思路：}二项展开中固定阶数的项逐项趋于 $z^k/k!$，但总项数随 $n$ 增长。先证明正项级数 $\sum|z|^k/k!$ 收敛以确立级数 $\sum z^k/k!$ 的和 $s$，再用前者的尾和同时压住二项展开余项与级数余项。
+
+  先证正项级数 $\displaystyle\sum_{k=0}^\infty\frac{|z|^k}{k!}$ 收敛。记 $a_k:=\dfrac{|z|^k}{k!}$，则
+  \[
+    a_{k+1}=a_k\cdot\frac{|z|}{k+1}.
+  \]
+  取 $K:=\lfloor2|z|\rfloor+1$，则对一切 $k\ge K$ 有 $a_{k+1}\le\frac12 a_k$，递推得 $a_k\le 2^{-(k-K)}a_K$。由此对任意 $N\ge K$，
+  \[
+    \sum_{k=0}^N a_k\le\sum_{k=0}^{K-1}a_k+a_K\sum_{j=0}^{N-K}2^{-j}\le\sum_{k=0}^{K-1}a_k+2a_K.
+  \]
+  部分和单调不减且有上界，故 $\displaystyle\sum_{k=0}^\infty a_k$ 收敛。设 $S_N:=\displaystyle\sum_{k=0}^N\frac{z^k}{k!}$，对任意 $M>N\ge0$ 有
+  \[
+    |S_M-S_N|=\left|\sum_{k=N+1}^M\frac{z^k}{k!}\right|\le\sum_{k=N+1}^M a_k\longrightarrow0\quad(M,N\to+\infty),
+  \]
+  故 $\{S_N\}$ 为复 Cauchy 列，从而收敛于某 $s\in\C$，即 $s=\displaystyle\sum_{k=0}^\infty\frac{z^k}{k!}$；且在不等式两端令 $M\to+\infty$ 得
+  \[
+    |s-S_N|\le\sum_{k=N+1}^\infty a_k.
+  \]
+
+  下考察二项展开（$k=0$ 项约定为 $1$）：
+  \[
+    \Bigl(1+\frac zn\Bigr)^n
+    =1+\sum_{k=1}^n\frac{z^k}{k!}\prod_{j=0}^{k-1}\Bigl(1-\frac jn\Bigr).
+  \]
+  固定 $N\in\Z_+$，对任意 $n\ge N$，将差拆为前 $N$ 项与尾部两段，利用 $0\le\prod\limits_{j=0}^{k-1}\bigl(1-\frac jn\bigr)\le1$ 得
+  \begin{align*}
+    \left|\Bigl(1+\frac zn\Bigr)^n-s\right|
+    &\le\sum_{k=1}^N\frac{|z|^k}{k!}\left|1-\prod_{j=0}^{k-1}\Bigl(1-\frac jn\Bigr)\right|
+      +\sum_{k=N+1}^n\frac{|z|^k}{k!}+|s-S_N|\\
+    &\le\sum_{k=1}^N\frac{|z|^k}{k!}\left|1-\prod_{j=0}^{k-1}\Bigl(1-\frac jn\Bigr)\right|
+      +2\sum_{k=N+1}^\infty\frac{|z|^k}{k!}.
+  \end{align*}
+  固定 $N$ 并令 $n\to+\infty$，首段有限和趋于 $0$，于是
+  \[
+    \varlimsup_{n\to+\infty}\left|\Bigl(1+\frac zn\Bigr)^n-s\right|
+    \le 2\sum_{k=N+1}^\infty\frac{|z|^k}{k!}.
+  \]
+  再令 $N\to+\infty$，右端趋于 $0$，故定义中的极限存在且 $\ee^z=s=\displaystyle\sum_{k=0}^\infty\frac{z^k}{k!}$。
+\end{proof}
+
+\begin{courseboard}
+\begin{proposition}
+  对任意 $z,w\in\C$，
+  \[
+    \ee^z\ee^w=\ee^{z+w},\qquad \overline{\ee^z}=\ee^{\bar z}.
+  \]
+\end{proposition}
+\end{courseboard}
+\begin{proof}
+  \textbf{思路：}两底数相乘后比 $1+(z+w)/k$ 多出二阶小项 $zw/k^2$；提出预期的主因子，再用二项展开估计余因子的 $k$ 次幂与 $1$ 之差，表明其为 $O(1/k)$。
+
+  取充分大的 $k\in\Z_+$ 使 $\left|1+\dfrac{z+w}{k}\right|\ge\dfrac12$，记 $\eta_k:=\dfrac{zw/k^2}{1+(z+w)/k}$，则 $|\eta_k|\le\dfrac{2|zw|}{k^2}$，且
+  \[
+    \Bigl(1+\frac zk\Bigr)^k\Bigl(1+\frac wk\Bigr)^k
+    =\Bigl(1+\frac{z+w}{k}+\frac{zw}{k^2}\Bigr)^k
+    =\Bigl(1+\frac{z+w}{k}\Bigr)^k(1+\eta_k)^k.
+  \]
+  由二项展开与上一命题（用于非负实数 $2|zw|$），
+  \begin{align*}
+    \bigl|(1+\eta_k)^k-1\bigr|
+    &=\left|\sum_{j=1}^k\binom kj\eta_k^j\right|
+    \le\sum_{j=1}^k\frac{k^j}{j!}\left(\frac{2|zw|}{k^2}\right)^j\\
+    &\le\frac1k\sum_{j=1}^k\frac{(2|zw|)^j}{j!}
+    \le\frac{\ee^{2|zw|}}{k}\longrightarrow0\quad(k\to+\infty).
+  \end{align*}
+  于是令 $k\to+\infty$ 即得 $\ee^z\ee^w=\ee^{z+w}$。又因复共轭保持加乘与模长，故
+  \[
+    \overline{\ee^z}=\overline{\lim_{n\to+\infty}\Bigl(1+\frac zn\Bigr)^n}
+    =\lim_{n\to+\infty}\Bigl(1+\frac{\bar z}{n}\Bigr)^n=\ee^{\bar z}.\qedhere
+  \]
+\end{proof}
+
+下面先回到实轴，建立实指数函数、自然对数与一般实数次幂。
+
+\begin{courseboard}
+\begin{proposition}
+  $f(x)=\ee^x$ 在 $\R$ 上恒正、严格递增、连续，其值域为 $(0,+\infty)$。
+\end{proposition}
+\end{courseboard}
+\begin{proof}
+  \textbf{思路：}由加法律与平方表达得恒正性，由正参数的级数下界 $\ee^h\ge1+h$ 推出严格单调性与两端极限，再借 $|h|\le1$ 时的级数估计导出连续性，最后由介值定理确定值域。
+
+  由 $\ee^0=1$ 及加法律知 $\ee^x\ee^{-x}=1$，故 $\ee^x\ne0$；又 $\ee^x=(\ee^{x/2})^2$ 且 $\ee^{x/2}\in\R$，从而 $\ee^x>0$。对 $h>0$，级数各项非负，故 $\ee^h\ge1+h>1$；因而当 $x<y$ 时 $\ee^y=\ee^x\ee^{y-x}>\ee^x$（严格递增），且 $\lim\limits_{x\to+\infty}\ee^x=+\infty$、$\lim\limits_{x\to-\infty}\ee^x=\lim\limits_{x\to+\infty}\ee^{-x}=0$。
+
+  对任意满足 $|h|\le1$ 的实数（乃至复数）$h$，由级数部分和的三角不等式并取极限得
+  \begin{equation}
+    |\ee^h-1|\le|h|\sum_{k=1}^\infty\frac{|h|^{k-1}}{k!}\le|h|\sum_{k=1}^\infty\frac{1}{k!}=(\ee-1)|h|.
+    \label{eq:exp-h-est}
+  \end{equation}
+  于是 $|\ee^{x+h}-\ee^x|=\ee^x|\ee^h-1|\to0$（$h\to0$），故 $\ee^x$ 在 $\R$ 上连续。结合两端极限 $0$ 与 $+\infty$，由介值定理知其值域恰为 $(0,+\infty)$。
+\end{proof}
+
+\begin{courseconcept}
+\begin{definition}
+  $\ee^x$ 的逆映射定义为{\bfseries 自然对数} $\ln x$，$x\in(0,+\infty)$。
+\end{definition}
+\end{courseconcept}
+
+\begin{courseconcept}
+\begin{definition}
+  设 $a>0$，$b\in\R$，定义
+  \[
+    a^b:=\ee^{b\ln a}.
+  \]
+\end{definition}
+\end{courseconcept}
+
+\begin{classroomqa}[用幂级数说明指数函数递增，会不会先用到了实数幂的单调性？]
+级数中的 $x^k$ 只用整数 $k\ge0$。若 $0\le x<y$，则 $k\ge1$ 时 $x^k<y^k$，这是连续乘 $k$ 个非负因子得到的。对于 $N\ge1$，还有
+\[
+ \sum_{k=0}^N\frac{y^k}{k!}-\sum_{k=0}^N\frac{x^k}{k!}
+ \ge y-x>0 .
+\]
+保留一次项给出的正下界，取极限后严格不等号仍在。一般实数 $x<y$ 时再用 $\ee^y=\ee^x\ee^{y-x}$ 和正性。整个次序是先用整数次幂构造指数，得到严格单调性后取反函数定义对数，最后才定义任意实数次幂。
+\end{classroomqa}
+
+这些定义确实给出前面使用的运算法则。设 $u,v>0$，由 $\ee^{\ln u+\ln v}=uv$ 及指数函数的单射性，得 $\ln(uv)=\ln u+\ln v$。因而
+\[
+  a^{b+c}=a^ba^c,\qquad (a^b)^c=a^{bc},\qquad a^1=a.
+\]
+特别地，新定义与正数的整数次幂、正的有理次根相容。又 $\ln a$ 在 $a>1$ 时为正，在 $0<a<1$ 时为负，故 $b\mapsto a^b$ 分别严格递增、严格递减。此时解 $a^b=u$ 得 $\log_a u=\ln u/\ln a$，而 $a=1$ 时函数恒为 $1$，不存在反函数。
+
+现在转向三角函数：不再借用单位圆弧长或面积的几何直观，而是直接取纯虚指数 $\ee^{\ii x}$ 的实部与虚部作出纯解析定义，再验证其全部基本性质并与几何定义重合。
+
+\begin{courseconcept}
+\begin{definition}
+  对任意 $x\in\R$，取复指数 $\ee^{\ii x}$ 的实部与虚部，定义
+  \[
+    \cos x:=\operatorname{Re}(\ee^{\ii x}),\qquad
+    \sin x:=\operatorname{Im}(\ee^{\ii x}),
+  \]
+  即 $\ee^{\ii x}=\cos x+\ii\sin x$。
+\end{definition}
+\end{courseconcept}
+
+\begin{courseboard}
+\begin{proposition}[三角函数的解析性质]
+  按上述定义，对任意 $x,y\in\R$，有
+  \begin{enumerate}[label=(\arabic*)]
+    \item 级数表示：
+      \begin{align*}
+        \cos x&=\sum_{m=0}^{\infty}\frac{(-1)^m}{(2m)!}x^{2m}
+          =1-\frac{x^2}{2!}+\frac{x^4}{4!}-\cdots,\\
+        \sin x&=\sum_{m=0}^{\infty}\frac{(-1)^m}{(2m+1)!}x^{2m+1}
+          =x-\frac{x^3}{3!}+\frac{x^5}{5!}-\cdots.
+      \end{align*}
+    \item 偶奇性与平方和：$\cos(-x)=\cos x$，$\sin(-x)=-\sin x$，且 $\cos^2 x+\sin^2 x=1$。
+    \item 两角和公式：
+      \[
+        \cos(x+y)=\cos x\cos y-\sin x\sin y,\qquad
+        \sin(x+y)=\sin x\cos y+\cos x\sin y.
+      \]
+    \item 基本估计与极限：$|\ee^{\ii x}-1|\le|x|$，从而 $|\sin x|\le|x|$ 且 $0\le1-\cos x\le\dfrac{x^2}{2}$；$\cos x,\sin x$ 在 $\R$ 上一致连续，且
+      \[
+        \lim_{x\to0}\frac{\sin x}{x}=1,\qquad \lim_{x\to0}\frac{1-\cos x}{x^2}=\frac12.
+      \]
+  \end{enumerate}
+\end{proposition}
+\end{courseboard}
+\begin{proof}
+  \textbf{思路：}将复指数级数的有限部分和按偶奇下标分拆再取极限，即可避开重排理论直接得到 $\cos x,\sin x$ 的级数；平方和与两角和公式均由复指数的共轭律与加法律直接读出；$|\ee^{\ii x}-1|\le|x|$ 则把 $\ee^{\ii x}$ 写成 $(\ee^{\ii x/n})^n$ 后借三角不等式与级数余项导出。
+
+  (1) 考察 $\ee^{\ii x}=\sum_{k=0}^\infty\frac{(\ii x)^k}{k!}$ 的有限部分和 $S_{2N+1}(\ii x)$，按偶奇项分组（仅用有限加法）得
+  \[
+    S_{2N+1}(\ii x)
+    =\sum_{m=0}^{N}\frac{(-1)^m x^{2m}}{(2m)!}
+     +\ii\sum_{m=0}^{N}\frac{(-1)^m x^{2m+1}}{(2m+1)!}.
+  \]
+  因 $\{S_{2N+1}(\ii x)\}$ 为收敛数列 $\{S_M(\ii x)\}$ 的子列，当 $N\to+\infty$ 时它收敛于 $\ee^{\ii x}=\cos x+\ii\sin x$；比较实部与虚部的极限即得两式。
+
+  (2) 由 $\overline{\ee^{\ii x}}=\ee^{-\ii x}$ 得 $\cos x-\ii\sin x=\cos(-x)+\ii\sin(-x)$，故 $\cos$ 为偶函数、$\sin$ 为奇函数，且
+  \[
+    \cos^2 x+\sin^2 x=|\ee^{\ii x}|^2=\ee^{\ii x}\overline{\ee^{\ii x}}=\ee^{\ii x}\ee^{-\ii x}=\ee^0=1.
+  \]
+
+  (3) 由加法律，
+  \[
+    \cos(x+y)+\ii\sin(x+y)=\ee^{\ii(x+y)}=\ee^{\ii x}\ee^{\ii y}=(\cos x+\ii\sin x)(\cos y+\ii\sin y),
+  \]
+  展开右端并比较实部与虚部即得两角和公式。
+
+  (4) 对任意 $h\in\R$ 且 $|h|\le1$，由级数部分和的三角不等式并令项数趋于无穷得
+  \[
+    |\ee^{\ii h}-1|=\left|\ii h+\sum_{k=2}^\infty\frac{(\ii h)^k}{k!}\right|
+    \le|h|+|h|^2\sum_{k=2}^\infty\frac{1}{k!}=|h|+(\ee-2)|h|^2.
+  \]
+  固定 $x\in\R$，对任意整数 $n>|x|$ 令 $u:=\ee^{\ii x/n}$。因 $|u|=1$，有
+  \[
+    |\ee^{\ii x}-1|=|u^n-1|=|u-1|\left|\sum_{j=0}^{n-1}u^j\right|\le n|u-1|
+    \le n\left(\frac{|x|}{n}+(\ee-2)\frac{|x|^2}{n^2}\right)=|x|+(\ee-2)\frac{|x|^2}{n}.
+  \]
+  令 $n\to+\infty$ 得 $|\ee^{\ii x}-1|\le|x|$。由此立即推出
+  \[
+    |\sin x|\le|\ee^{\ii x}-1|\le|x|,\qquad
+    0\le 1-\cos x=\frac12\bigl[(1-\cos x)^2+\sin^2 x\bigr]=\frac12|\ee^{\ii x}-1|^2\le\frac{x^2}{2},
+  \]
+  且对任意 $x,y\in\R$ 有 $|\ee^{\ii x}-\ee^{\ii y}|=|\ee^{\ii y}||\ee^{\ii(x-y)}-1|\le|x-y|$，故 $\cos x,\sin x$ 均在 $\R$ 上 Lipschitz 连续（从而一致连续）。最后，对 $0<|x|\le1$，由 (1) 的级数部分和三角不等式并取极限得
+  \begin{align*}
+    \left|\frac{\sin x}{x}-1\right|
+    &\le x^2\sum_{m=1}^\infty\frac{1}{(2m+1)!}\le(\ee-2)x^2\longrightarrow0,\\
+    \left|\frac{1-\cos x}{x^2}-\frac12\right|
+    &\le x^2\sum_{m=2}^\infty\frac{1}{(2m)!}\le(\ee-2)x^2\longrightarrow0,
+  \end{align*}
+  从而 $\lim\limits_{x\to0}\dfrac{\sin x}{x}=1$ 与 $\lim\limits_{x\to0}\dfrac{1-\cos x}{x^2}=\dfrac12$。
+\end{proof}
+
+至此，甚至常数 $\pi$ 也可以完全解析地定义：由级数可见 $\cos0=1>0$，而对 $x=2$ 将余项逐对合并有 $\sum_{m=0}^{2r}\frac{(-1)^m 2^{2m}}{(2m)!}=\bigl(1-2+\frac23\bigr)-\sum_{j=1}^{r-1}\bigl(\frac{2^{4j+2}}{(4j+2)!}-\frac{2^{4j+4}}{(4j+4)!}\bigr)\le-\frac13$（因 $(4j+3)(4j+4)>4$），令 $r\to+\infty$ 得 $\cos2\le-\frac13<0$。由连续性与介值定理，$\cos x$ 在 $(0,2)$ 内必有零点。它在 $[0,2]$ 上的零点集非空、闭且不含 $0$，故有最小元且为正。这个最小正零点即定义为 $\pi/2$。
+
+最后确认，上述纯解析构造的 $\cos x,\sin x$ 与第四回及 §5.2 所用的单位圆几何定义完全一致。
+
+\begin{courseboard}
+\begin{proposition}[解析定义与几何定义的重合]
+  暂以 $\cos_{\mathrm{g}}x,\sin_{\mathrm{g}}x$ 记单位圆几何定义的余弦与正弦函数。则对任意 $x\in\R$，均有
+  \[
+    \cos x=\cos_{\mathrm{g}}x,\qquad \sin x=\sin_{\mathrm{g}}x.
+  \]
+\end{proposition}
+\end{courseboard}
+\begin{proof}
+  \textbf{思路：}将角 $x$ 等分为 $n$ 份，几何加法公式把 $\cos_{\mathrm{g}}x+\ii\sin_{\mathrm{g}}x$ 写成 $u^n$，与复指数逼近序列 $v^n=(1+\ii x/n)^n$ 作幂差分解，再用第四回的几何小角估计说明差趋于零。
+
+  当 $x=0$ 时，两种定义都给出余弦为 $1$、正弦为 $0$。固定 $x\ne0$，对 $n\in\Z_+$ 令 $t:=x/n$，$u:=\cos_{\mathrm{g}}t+\ii\sin_{\mathrm{g}}t$，$v:=1+\ii t$。由几何两角和公式反复相乘得 $u^n=\cos_{\mathrm{g}}x+\ii\sin_{\mathrm{g}}x$。另一方面，第四回的几何估计 $0\le1-\cos_{\mathrm{g}}t\le t^2/2$ 与 $\sin_{\mathrm{g}}t-t=o(t)$ 给出
+  \[
+    n|u-v|\le n|1-\cos_{\mathrm{g}}t|+n|\sin_{\mathrm{g}}t-t|
+    \le\frac{x^2}{2n}+|x|\left|\frac{\sin_{\mathrm{g}}t}{t}-1\right|\longrightarrow0\quad(n\to+\infty).
+  \]
+  因 $|u|=1$ 且 $|v|=\sqrt{1+t^2}\le1+|x|/n$，将两幂之差分解得
+  \[
+    |u^n-v^n|=|u-v|\left|\sum_{j=0}^{n-1}u^jv^{n-1-j}\right|
+    \le n|u-v|\left(1+\frac{|x|}{n}\right)^{n-1}\longrightarrow0\quad(n\to+\infty).
+  \]
+  因 $v^n\to\ee^{\ii x}=\cos x+\ii\sin x$，立知 $\cos_{\mathrm{g}}x+\ii\sin_{\mathrm{g}}x=\cos x+\ii\sin x$，比较实部与虚部即得所证。
+\end{proof}
+
+回到零点附近的两个函数，连续性由振幅是否缩向零决定。$x\sin(1/x)$ 的振幅已经足以保证连续，相邻峰谷却能使差商无界。连续模进一步说明，输入误差为 $r$ 时，这个函数在全实轴上的输出误差仍可统一控制在 $(1+\sqrt2)\sqrt r$ 以内。
+
+\begin{chapterreview}
+\ReviewSection{改一点能否补成连续函数？}
+在定义域 $E$ 中，连续性要求 $x_n\in E$、$x_n\to x_0\in E$ 时 $f(x_n)\to f(x_0)$。孤立点自动连续。在区间的内点，左右极限均为同一有限数而与点值不等时是可去间断，改成这个数即可。若两侧有不同的有限极限，则是跳跃，至少一侧没有有限极限时为第二类间断。单调函数在内点两侧局部有界，单侧极限都存在，点值又夹在两者之间，因而只能发生跳跃间断。
+
+$\sin(1/x)$ 在零点任意补值都不连续，可取倒数分别为 $2n\pi+\pi/2$ 与 $2n\pi-\pi/2$ 的两列点，函数值分别为 $1,-1$。改成 $x\sin(1/x)$ 并补零，由绝对值不超过 $|x|$ 得连续。
+
+\ReviewSection{复合和反函数}
+要使 $f(g(x))$ 的误差小于 $\eps$，先由 $f$ 在 $g(x_0)$ 的连续性找出允许的输入误差，再用 $g$ 在 $x_0$ 的连续性使内层的输出满足它。若 $f$ 在区间 $I$ 上严格递增，则反函数在实际值域 $S=f(I)$ 上连续。对内点 $x_0$，给定小的 $\eps'>0$，用 $f(x_0-\eps')$、$f(x_0+\eps')$ 夹住 $f(x_0)$。值域中足够靠近 $f(x_0)$ 的点必夹在这两值之间，原像因而离 $x_0$ 不超过 $\eps'$。端点只需一侧。严格单调使反函数存在，原函数的连续性还会保证值域本身是区间。
+
+\ReviewSection{闭区间和区间各起什么作用？}
+设 $f$ 在 $[a,b]$ 上连续。若无界，可选 $|f(x_n)|\ge n$，而 $x_n$ 有收敛到区间内一点的子列，其函数值必收敛，矛盾。设 $M_0=\sup f([a,b])$，再取 $f(x_n)\ge M_0-1/n$，抽取收敛子列，极限点的函数值就是 $M_0$。对 $-f$ 同理。$(0,1]$ 上的 $1/x$ 无界，$x$ 有界却取不到最小值。
+
+同理，紧集的连续像仍紧。从像集中任取一列，为每一项选原像，抽出原像列收敛到紧集内一点的子列，再由连续性得到像集内的子列极限。这里不要求定义域是整个区间。
+
+若 $f(a)<\eta<f(b)$，取 $\xi=\sup\{x\in[a,b]:f(x)\le\eta\}$。端点连续保证 $\xi$ 在内部。用集合中的点逼近 $\xi$ 得 $f(\xi)\le\eta$，从右逼近得 $f(\xi)\ge\eta$。这就是介值定理。任意区间中取两点都能应用此论证，而两点集 $\{a,b\}$ 或 $[0,1]\cup[2,3]$ 等不连通紧集未必有介值性。
+
+\ReviewSection{能否给全区间一个共同误差？}
+一致连续要求对每个 $\eps>0$ 有同一个 $\delta>0$，使任意两点距离不超过 $\delta$ 时函数值相差不超过 $\eps$。若有界闭区间上的连续函数不满足它，就能选出 $|x_n-y_n|\le1/n$ 而 $|f(x_n)-f(y_n)|>\eps_0>0$ 的点对。抽取 $x_n$ 的收敛子列，相同下标的 $y_n$ 必趋于同一点，连续性要求两列函数值之差趋零，矛盾。在全实轴上 $\sin(x^2)$ 却可取平方分别为 $2n\pi+\pi/2$ 和 $2n\pi+3\pi/2$ 的正数，两点距离趋零，函数值相差 $2$；但若 $f\in C[0,+\infty)$ 且在 $+\infty$ 处有有限极限，将有限闭区间上的 Cantor 定理与尾部极限重叠拼接，仍可得半轴上一致连续。
+
+令 $\omega_f(r)=\sup_{|x-y|\le r}|f(x)-f(y)|$，两点限于定义域。$\omega_f(r)\to0$（$r\to0^+$）即一致连续，在区间上 $\omega_f$ 满足次可加性 $\omega_f(t+s)\le\omega_f(t)+\omega_f(s)$。若 $\omega_f(r)\le Mr^\alpha$，$0<\alpha<1$ 时是 Hölder 条件，$\alpha=1$ 时是 Lipschitz 条件。$\sqrt x$ 在 $[0,+\infty)$ 满足 $|\sqrt x-\sqrt y|\le\sqrt{|x-y|}$，零点附近却没有统一的差商界。对 $\alpha>1$，把区间中的任意一段等分为 $n$ 份，累加得 $|f(x)-f(y)|\le M|x-y|^\alpha n^{1-\alpha}\to0$，故只能是常数。
+
+对 $f(x)=x\sin(1/x)$ 补 $f(0)=0$，取倒数分别为 $2n\pi+\pi/2$ 与 $2n\pi-\pi/2$ 的两点，正弦值分别为 $1$ 与 $-1$，差商的绝对值为 $4n$，故不满足 Lipschitz 条件。它仍满足半阶 Hölder 条件。由偶性和 $\bigl||x|-|y|\bigr|\le |x-y|$，先看 $x>y>0$，记 $h=x-y$。将差拆成 $h\sin(1/x)$ 与 $y(\sin(1/x)-\sin(1/y))$，分别估计得
+\[
+ |f(x)-f(y)|\le\min\{h,1\}+\min\{2y,h/x\}\le(1+\sqrt2)\sqrt h .
+\]
+最后一步取两数的几何平均；若 $y=0$，直接用 $|f(x)|\le\min\{x,1\}\le\sqrt x$。反向取 $x_n=(2n\pi+\pi/2)^{-1},y_n=(2n\pi+3\pi/2)^{-1}$ 可知 $\alpha>1/2$ 不成立，故最佳指数恰为 $1/2$。
+
+\ReviewSection{从极限定义指数与三角函数}
+对任意 $z\in\C$，以 $\ee^z=\lim_{n\to\infty}(1+z/n)^n$ 定义复指数。展开 $(1+z/n)^n$，固定 $k$ 时第 $k$ 次项趋于 $z^k/k!$，模不超过 $|z|^k/k!$；后一正项级数从 $k\ge2|z|$ 起每项至多为前项的一半，故级数收敛且部分和为复 Cauchy 列，统一压小尾和即得 $\ee^z=\sum_{k=0}^\infty z^k/k!$。相乘时底数比 $1+(z+w)/k$ 多出 $zw/k^2$，提出主因子后二项展开表明余因子与 $1$ 之差不超过 $\ee^{2|zw|}/k\to0$，故 $\ee^{z+w}=\ee^z\ee^w$ 且 $\overline{\ee^z}=\ee^{\bar z}$。在实轴上，由 $\ee^x=(\ee^{x/2})^2>0$（因 $\ee^x\ee^{-x}=1$）、$\ee^h\ge1+h$（$h>0$）、$\ee^{-x}=1/\ee^x$ 及 $|\ee^h-1|\le(\ee-1)|h|$（$|h|\le1$）可知指数严格递增、连续且值域为 $(0,+\infty)$；其反函数为 $\ln x$，再由 $a^b=\ee^{b\ln a}$ 定义一般实数次幂。
+
+对实数 $x$，直接解析定义 $\cos x:=\operatorname{Re}(\ee^{\ii x})$、$\sin x:=\operatorname{Im}(\ee^{\ii x})$（即 $\ee^{\ii x}=\cos x+\ii\sin x$）。将有限部分和 $S_{2N+1}(\ii x)$ 按偶奇项拆分再取极限即得两者的幂级数；由共轭律与加法律立即导出 $\cos^2 x+\sin^2 x=1$ 与两角和公式；借 $|\ee^{\ii x}-1|\le n|\ee^{\ii x/n}-1|\to|x|$ 得 $|\sin x|\le|x|$ 与 $1-\cos x\le x^2/2$，再由级数余项得 $\sin x/x\to1$。最后对比 $(\cos_{\mathrm{g}}(x/n)+\ii\sin_{\mathrm{g}}(x/n))^n$ 与 $(1+\ii x/n)^n$，确认纯解析定义与几何单位圆定义完全重合。
+\end{chapterreview}
+
+\begin{furtherreading}
+楼红卫、杨家忠、梅加强《数学分析》上册，§5.3.3，印刷第 109 页，定理 5.3.3 证法一。区分覆盖所用的半径与连续性给出的半径，前者只取后者的一半。例 5.3.3 中的倒数函数还说明连续模可能为无穷大。
+\end{furtherreading}

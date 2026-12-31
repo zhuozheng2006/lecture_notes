@@ -1,0 +1,974 @@
+\chapter{列分数斜行穷有理\quad 改数位对角破无穷}
+
+一元微积分是分析学的入门课。\emph{Analysis} 一词的本义是“分而析之”：把复杂对象拆成简单部分，再问能否从这些部分复原原对象。譬如用折线逼近曲线，有限条线段通常拼不出曲线，不断加密分点后，偏差能否小到任意程度？这就引出了分析学的核心操作——取极限，以及贯穿全书的三个问题：极限怎样定义、何时有权取极限、取极限时哪些性质得以保留。进一步地，把正分数 $m/n$ 排成一张无穷表，能否一个不漏地读完？若把表中的对象换成所有实数，还能照样列举吗？
+
+本回先建立全书共用的集合运算、量词否定与映射语言（§1.1–1.3），再以\textbf{双射}为尺子比较无限集的大小（§1.4–1.6），得到三项核心结论：其一，斜线枚举法说明全体有理数乃至全体代数数都是\textbf{可数}的（基数为 $\aleph_0$）；其二，Cantor 对角线论证表明任意集合的幂集势都严格增大（$\card{E}<\card{2^E}$），且实数集\textbf{不可数}，由此直接推出超越实数的存在；其三，借助只需双向单射即可拼出双射的 \textbf{Bernstein 定理}，证明实数集、全体零一序列乃至全体自然数列与实数列都具有相同的\textbf{连续统势} $2^{\aleph_0}$。以下先从集合及其基本运算谈起。
+
+\BookSection{1.1}{集合运算与补集}
+
+数学推理从公理出发。集合和元素的隶属关系是这里的基本概念，公理约束哪些对象存在、允许对它们做什么。若想用更简单的词给每个基本概念下定义，反而会碰到这些词又该怎样定义的问题。
+
+用大写字母 $A,B,\Omega$ 表示集合，小写字母 $x,y,\xi$ 表示元素。给定 $a$ 与 $A$，$a\in A$ 和 $a\notin A$ 恰有一个成立。要留意，“还判断不出哪一个成立”只说我们不知道答案。这一点不改变命题本身的真假。
+
+高中所学的朴素集合论将集合描述为“一些具有特定性质的对象的总称”。它依赖以下两条原则：
+\begin{itemize}
+  \item \textbf{外延原则}：集合由它的元素唯一确定。
+  \item \textbf{概括原则}：对于任一性质 $P(x)$，存在集合 $S$，使得 $S$ 的元素恰为具有性质 $P$ 的对象 $x$。这是朴素的说法，若不限定对象的范围就会产生矛盾，后面将看到 Russell 悖论。
+\end{itemize}
+
+集合通常有两种表示法：描述法
+\[
+  \{x\mid x\text{ 满足性质 }P\},
+\]
+以及枚举法
+\[
+  \{x,y,z,\dots\}.
+\]
+
+在描述法中，把具体的对象代入 $P(x)$ 才能检验它是否满足条件。在枚举法中，省略号须能让人确定余下的元素，如 $\{1,2,3,\ldots\}$ 表示全体正整数。若先写 $\{x,y,z\}$ 后发现 $x=y$，同一元素仍只计一次。改变排列次序也不会改变集合。
+例如
+\[
+  \N,\quad \Z,\quad \Z_+,\quad \Q,\quad \R,\quad \C
+\]
+分别表示自然数集、整数集、正整数集、有理数集、实数集与复数集。本书取 $\N=\{0,1,2,\dots\}$，$\Z_+=\{1,2,\dots\}$。
+
+为什么照这个次序列数集？从 $\N$ 出发，为了能作减法引进负数，为了解除以非零整数的问题引进分数。再往后，即使只研究有理数的逼近，也会需要有理数集以外的极限。把这些空隙填好得到 $\R$，再为方程 $x^2+1=0$ 引进虚数单位，便走向 $\C$。
+
+若 $B$ 的每个元素都属于 $A$，则称 $B$ 是 $A$ 的\emph{子集}，记作 $B\subseteq A$。若 $B\subseteq A$ 且 $B\ne A$，则称 $B$ 是 $A$ 的\emph{真子集}，记作 $B\subsetneq A$，即
+\[
+  B\subsetneq A \iff B\subseteq A\ \text{且}\ B\ne A.
+\]
+
+例如 $2\in\{1,2\}$，而 $\{2\}\subseteq\{1,2\}$。前者检验一个对象是否在集合中，后者要逐个检验左边的元素。两个集合相等，只须证明它们相互包含。
+
+单写 $B\subset A$ 则要先看作者的约定。有的书用它表示真包含，有的书允许相等。这里分用 $\subseteq$ 与 $\subsetneq$，不靠读者猜。
+
+在数学中，常用以下逻辑记号：
+\[
+  \begin{aligned}
+    &\forall\ \text{任意 (Any)},\qquad
+    \exists\ \text{存在 (Exist)},\\
+    &\exists!\ \text{存在唯一},\qquad
+    \text{s.t.}\ \text{使得，满足条件 (such that)}.
+  \end{aligned}
+\]
+
+把 \emph{any} 的首字母倒过来，容易记住全称量词。存在量词可联想 \emph{exist} 的首字母。写“存在 $x$，使得……”时，s.t. 读作 \emph{such that}。在优化问题中，求某个函数的最小值时也会看到 s.t.，这里常读作 \emph{subject to}，随后列出变量须满足的约束。
+
+设 $\{A_\alpha\}_{\alpha\in I}$ 是同一全集 $X$ 中的一族集合，其中 $\alpha$ 称为\emph{指标}，$I$ 称为\emph{指标集}。指标起的是标记作用，可以取正整数、实数，也可取别的对象。像这样编上指标的还可以是一族数或一族函数。若 $I=\{1,\ldots,n\}$，并、交可分别写成 $\bigcup_{\alpha=1}^n A_\alpha$ 和 $\bigcap_{\alpha=1}^n A_\alpha$。不论能否逐个列出所有指标，定义都一样。
+\begin{align*}
+  \bigcup_{\alpha\in I}A_\alpha
+  &:=\{x\in X\mid \exists\alpha\in I,\ \text{使得}\ x\in A_\alpha\},\\
+  \bigcap_{\alpha\in I}A_\alpha
+  &:=\{x\in X\mid \forall\alpha\in I,\ x\in A_\alpha\}.
+\end{align*}
+若指标集为空，并集就是空集，而相对于 $X$ 的交集是 $X$，因为这时没有任何条件会排除 $x\in X$。
+此外，称
+\[
+  A\setminus B:=\{x\mid x\in A\ \text{且}\ x\notin B\}
+\]
+为 $A$ 与 $B$ 的\emph{差集}。即使 $B$ 中有些元素不在 $A$ 中也无妨。再称
+\[
+  A\triangle B:=(A\setminus B)\cup(B\setminus A)
+\]
+为 $A$ 与 $B$ 的\emph{对称差}。若 $A$ 为全集，$B\subseteq A$，则称
+\[
+  B^c:=A\setminus B
+\]
+为 $B$ 在 $A$ 中的\emph{补集}。
+
+右上角的 $c$ 取自 \emph{complement}，换了全集，补集也会跟着变。式中的 $U:=V$ 表示用右边已知的 $V$ 定义左边的新记号 $U$，也可写成 $V=:U$。有的书用 $\overset{\triangle}{=}$，这时要从上下文辨认哪一边是新记号。
+
+\begin{center}
+\begin{tikzpicture}[x=1.1cm,y=1.1cm]
+  \path[even odd rule,pattern=north east lines,pattern color=CourseRecall] (-.62,0) circle (1.12) (.62,0) circle (1.12);
+  \draw[CourseRecall,thick] (-.62,0) circle (1.12) (.62,0) circle (1.12);
+  \node at (-1.2,-1.28) {$A$};
+  \node at (1.2,-1.28) {$B$};
+  \node[right,align=left] at (2.2,0) {斜线部分恰在两集合之一中。\\两边都有的元素留在中央空白处。};
+\end{tikzpicture}
+\end{center}
+
+例如 $A_n=\{1,\dots,n\}$，$n$ 取遍正整数。每个正整数总会出现在某个 $A_n$ 里，故并为 $\Z_+$。只有 $1$ 从第一次起就一直在，故交为 $\{1\}$。$A_2\triangle A_3=\{3\}$ 恰好记录了从第二次到第三次的变动。
+
+\begin{courseboard}
+\begin{theorem}[De Morgan 律]
+  设 $\{A_\alpha\}_{\alpha\in I}$ 是一族集合，且对每个 $\alpha\in I$ 都有 $A_\alpha\subseteq X$，其中 $X$ 为全集。则
+  \[
+    \Bigl(\bigcup_{\alpha\in I}A_\alpha\Bigr)^c
+    =\bigcap_{\alpha\in I}A_\alpha^c,
+    \qquad
+    \Bigl(\bigcap_{\alpha\in I}A_\alpha\Bigr)^c
+    =\bigcup_{\alpha\in I}A_\alpha^c.
+  \]
+\end{theorem}
+\end{courseboard}
+
+固定 $x\in X$，说它不在并中，就是说没有一个 $A_\alpha$ 含它。说它不在交中，只需找出一个漏掉它的 $A_\alpha$。这样逐点检验，正好给出两式。
+
+\begin{classroomqa}[理发师该给谁理发？]
+镇上有位理发师，声称要给镇上所有不自己理发的人理发，而且只给这些人理发。他能遵守自己的规定吗？若他给自己理发，就不该给自己理发。若他不给自己理发，按规定他又必须给自己理发。这里两步各用了一半条件，“所有”和“只给”缺一不可。
+\end{classroomqa}
+
+\begin{remark}
+  集合也能作为元素。$\varnothing$ 不含元素，$\{\varnothing\}$ 却含有一个元素。既然如此，能否把所有不以自身为元素的集合收在一起？若按不受限制的概括原则设
+  \[
+    A=\{B\mid B\notin B\},
+  \]
+  则 $A\in A$ 意味着 $A$ 满足筛选条件，因而 $A\notin A$。若 $A\notin A$，它又恰好满足筛选条件，故 $A\in A$。这就是 Russell 悖论。问题出在开头假定这样的 $A$ 必然是集合。公理化集合论中仍可在一个已有的集合 $E$ 中按性质筛选。此时 $A=\{B\in E\mid B\notin B\}$ 是集合，倘若 $A\in E$，才会像刚才那样推出 $A\in A\iff A\notin A$。所以 $A\notin E$，这与 $A\subseteq E$ 毫不冲突。能用一个条件描述的对象全体有时称为类，只有证明它是集合，才能把它作为另一个集合的元素。
+\end{remark}
+
+\BookSection{1.2}{命题、量词与否定}
+
+所谓\emph{命题}，是可以判断真假的陈述。譬如 $2>3$ 是一个假命题。单写 $|x-1|>3$ 时还有一个自由变量，它给出的是条件 $P(x)$。代入 $2$ 得到假命题，代入 $5$ 得到真命题。设 $p,q$ 为命题，常用的逻辑联结词有
+\[
+  p\land q\ \text{（$p$ 且 $q$，交）},\qquad
+  p\lor q\ \text{（$p$ 或 $q$，并）},\qquad
+  \neg p\ \text{（非 $p$，补）}.
+\]
+“且”要求两个命题都真，“或”只要求至少一个真，允许两者同时为真。“非”把真假互换。于是，要使“$p$ 且 $q$”不成立，只消其中一个为假。要使“$p$ 或 $q$”不成立，两者就必须都假。写成式子就是
+\[
+  \neg(p\land q)\iff(\neg p)\lor(\neg q),\qquad
+  \neg(p\lor q)\iff(\neg p)\land(\neg q).
+\]
+把 $p,q$ 分别取成 $x\in A,x\in B$，就读出了集合的 De Morgan 律。
+
+在整数中，对每个 $x$ 都能找到 $y>x$，取 $y=x+1$ 即可。若要求先选定一个 $y$ 再让 $x$ 任取，只要取 $x=y$ 就会失败。
+
+全称量词与存在量词分别记作 $\forall$ 与 $\exists$。含量词的命题的否定遵循如下逻辑等价规则：
+\[
+  \neg\bigl(\forall x\,P(x)\bigr)\iff\exists x\,\neg P(x),
+  \qquad
+  \neg\bigl(\exists x\,P(x)\bigr)\iff\forall x\,\neg P(x).
+\]
+常把 $x$ 的取值范围留给上下文。若不确定范围，就连 $\exists x,\ x^2=2$ 的真假都不能判定，因为把 $\Q$ 换成 $\R$ 就会改变答案。
+
+对多个量词则分层处理。先把内层的 $\exists y\,P(x,y)$ 看成关于 $x$ 的一个条件 $Q(x)$，否定 $\forall x\,Q(x)$，再打开 $Q(x)$ 的定义，便得到
+\[
+  \neg\bigl(\forall x\,\exists y\,P(x,y)\bigr)
+  \iff\exists x\,\neg\bigl(\exists y\,P(x,y)\bigr)
+  \iff\exists x\,\forall y\,\neg P(x,y).
+\]
+这里各量词都放在命题的最前面。从外到内逐个将全称量词换为存在量词、存在量词换为全称量词，保留变量的范围和先后次序，最后否定它们后面的整个条件。
+
+\begin{example}
+  设 $E\subseteq\R$。命题“对一切 $x\in E$，存在 $y\in E$ 使得 $y>x$”（即 $E$ 没有最大数）可写作
+  \[
+    \forall x\in E,\ \exists y\in E,\ \text{使得}\ y>x.
+  \]
+  逐层否定即得
+  \[
+    \exists x\in E,\ \forall y\in E,\ \text{都有}\ y\le x,
+  \]
+  即 $E$ 存在最大数。
+
+  再看一条分析中常见的三层量词条件：给定实数列 $x_1,x_2,\dots$，考察命题
+  \[
+    \forall\eps>0,\ \exists N\in\Z_+,\ \text{使得}\ \forall m,n\ge N,\ 
+    \text{都有}\ |x_m-x_n|<\eps
+  \]
+  （含义是走得足够远后，任意两项都彼此接近；第二回与第三回将称之为 Cauchy 条件）。这里 $m,n$ 均取正整数，给定容许误差 $\eps$ 后，$N$ 可以依 $\eps$ 而定，但一旦选定就要管住后面任意两项。其否定为
+  \[
+    \exists\eps>0,\ \forall N\in\Z_+,\ \exists m,n\ge N,\ 
+    \text{使得}\ |x_m-x_n|\ge\eps.
+  \]
+\end{example}
+
+\begin{classroomqa}[哪些不等号要变向？]
+$\eps>0$ 限定误差从正实数中取，$m,n\ge N$ 限定两项从第 $N$ 项起取。它们都属于量词的范围。末尾真正要检验的是 $|x_m-x_n|<\eps$，所以只有这一处改成 $\ge$。用直观的话说，原条件要求走得足够远后任意两项都靠得近。反面则说有一把固定的尺子，无论把数列的开头截去多长，剩下的项里总有两项的距离至少达到这把尺子的长度。
+\end{classroomqa}
+
+例如 $x_n=(-1)^n$，固定 $\eps=1$，无论从哪一项开始，都有相邻两项相差 $2$。这就为否定命题找到了始终有效的误差。
+
+设 $p,q$ 为命题。“若 $p$ 则 $q$”记作 $p\Rightarrow q$。若 $p\Rightarrow q$ 为真，则称 $p$ 是 $q$ 的\emph{充分条件}，$q$ 是 $p$ 的\emph{必要条件}。若
+\[
+  p\Rightarrow q\quad\text{且}\quad q\Rightarrow p,
+\]
+则称 $p$ 与 $q$ 等价，记作 $p\iff q$。
+
+对于命题 $p\Rightarrow q$，分别称
+\[
+  q\Rightarrow p,\qquad \neg p\Rightarrow\neg q,\qquad \neg q\Rightarrow\neg p
+\]
+为它的逆命题、否命题与逆否命题。原命题与逆否命题等价。
+
+可以把这一点画成集合的包含关系。设 $p(x),q(x)$ 在同一范围 $X$ 中讨论，记它们分别为真时 $x$ 组成的集合为 $B,A$。原命题说 $B\subseteq A$，逆否命题说 $A^c\subseteq B^c$。若一个点连大集合都没进，它当然也没进小集合。反过来，对补集再取一次补集即可。 
+\[
+\begin{array}{ccc}
+p\Rightarrow q &\longleftrightarrow &B\subseteq A\\
+\Updownarrow &&\Updownarrow\\
+\neg q\Rightarrow\neg p&\longleftrightarrow&A^c\subseteq B^c .
+\end{array}
+\]
+这解释了为什么有时证明逆否命题更顺手。逆命题与否命题互为逆否，彼此等价，却未必和原命题同真同假。例如一个整数能被 $4$ 整除必能被 $2$ 整除，反过来就有反例 $2$。特别要分清，“否命题”与“原命题的否定”不同，后者是 $p$ 真而 $q$ 假。
+
+\begin{classroomqa}[命题推理和集合包含是同一回事吗？]
+给定一个讨论范围，就能把条件译成集合。证明 $B\subseteq A$ 要对任一 $x$ 由 $x\in B$ 推出 $x\in A$，验证这一步本身已经在用逻辑推理。这是两种表述之间的对应，不能只靠把命题写成集合就证明推理规则本身。
+\end{classroomqa}
+
+证明等价时不必强求每一步都可逆。要证 $p\iff q$，可分别证充分性与必要性，两边完全可以走不同的路（例如证明一个整数是偶数当且仅当其平方为偶数，后面实数列收敛与 Cauchy 条件的等价也将分两方向证明）。类似地，实数相等可以拆成两个反向的不等式，集合相等可以拆成两个反向的包含关系。
+
+\Needspace{8\baselineskip}
+\BookSection{1.3}{关系、映射与陪域}
+
+为了用集合语言描述两个集合元素之间的对应，先用有序对把两个集合配成乘积。
+
+\begin{courseconcept}
+\begin{definition}[Descartes 积]
+  设 $E,F$ 为集合。称
+  \[
+    E\times F:=\{(x,y)\mid x\in E,\ y\in F\}
+  \]
+  为 $E$ 与 $F$ 的 {\bfseries Descartes 积}（笛卡尔积），其中 $(x,y)$ 为有序二元组。特别地，
+  \[
+    \R\times\R=\R^2.
+  \]
+  更一般地，
+  \[
+    E_1\times E_2\times\cdots\times E_n
+    :=\{(x_1,x_2,\dots,x_n)\mid x_i\in E_i,\ i=1,\dots,n\}.
+  \]
+\end{definition}
+\end{courseconcept}
+
+“有序”说的是两个位置各有分工。平面上 $(1,2)$ 与 $(2,1)$ 是两点，$(x,y)=(y,x)$ 只会在 $x=y$ 时发生。若 $n$ 个因子全是 $E$，简记为 $E^n$。多次作积时省略括号，约定把 $((x,y),z)$ 与 $(x,(y,z))$ 都对应到 $(x,y,z)$。这两个对应都可逆，所以换一种分组不影响使用。
+
+\begin{courseconcept}
+\begin{definition}[关系]
+  设 $E,F$ 为集合。$E\times F$ 的一个子集 $R$ 称为 $E$ 与 $F$ 之间的一个{\bfseries 关系}或{\bfseries 对应}。若 $(x,y)\in R$，则称 $x$ 与 $y$ 为 $R$-相关，记作 $xRy$。
+\end{definition}
+\end{courseconcept}
+
+对关系 $R\subseteq E\times F$，定义其\emph{定义域}与\emph{值域}分别为
+\[
+  \dom R:=\{x\mid \exists y\in F,\ \text{使得}\ xRy\},
+  \qquad
+  \ran R:=\{y\mid \exists x\in E,\ \text{使得}\ xRy\}.
+\]
+
+把 $E=\{x_1,x_2,x_3\}$ 中的元素作行号，$F=\{y_1,y_2,y_3\}$ 中的元素作列号，每个空格就对应一个有序对。把属于 $R$ 的位置打上勾，便画出了这个关系。
+\[
+ \begin{array}{c|ccc}
+ R & y_1&y_2&y_3\\\hline
+ x_1 & \checkmark && \checkmark \\
+ x_2 & \checkmark &\checkmark & \\
+ x_3 & & &
+ \end{array}
+ \qquad
+ \begin{aligned}
+ \dom R&=\{x_1,x_2\},\\
+ \ran R&=\{y_1,y_2,y_3\}.
+ \end{aligned}
+\]
+按行读，$x_3$ 没有和任何元素配对，故不在定义域中。按列读，三列都有勾，故值域已经是 $F$。现在若规定输入一个 $x$ 就必须有一个确定的输出，哪些行有问题？前两行各有两个勾，最后一行一个也没有。
+
+\begin{courseconcept}
+\begin{definition}[映射]
+  设 $E,F$ 为集合。若关系 $R\subseteq E\times F$ 满足
+  \[
+    \forall x\in E,\ \exists!\,y\in F\ \text{与之对应},
+  \]
+  则称 $R$ 为 $E$ 到 $F$ 的一个{\bfseries 映射}（mapping）或{\bfseries 函数}（function）。此时记
+  \[
+    R:E\to F,\qquad y=R(x),\qquad x\mapsto R(x),
+  \]
+  其中 $\dom R=E$，称 $F$ 为陪域，实际的值域为 $\ran R\subseteq F$。
+\end{definition}
+\end{courseconcept}
+
+因此映射要求表中每一行恰有一个勾。给定自变量 $x$，应变量 $y=R(x)$ 就是 $x$ 的像，反过来称 $x$ 是 $y$ 的一个原像。集合之间写 $\to$，元素之间写带短竖的 $\mapsto$。若只想指映射本身，写 $R$ 或 $R(\cdot)$，中间的点给输入留了位置。
+
+设 $R:E\to F$ 为映射。
+\begin{itemize}
+  \item 若对任意 $x_1,x_2\in E$，$x_1\ne x_2$ 都有 $R(x_1)\ne R(x_2)$，则称 $R$ 为\emph{单射}（injective）。
+  \item 若 $\ran R=F$，则称 $R$ 为\emph{满射}，或称 $R$ 是“到上的”（onto, surjective）。
+  \item 若 $R$ 既是单射又是满射，则称 $R$ 为\emph{双射}（bijective），也称一一对应。
+\end{itemize}
+
+回到表格，已经知道每一行恰有一个勾。此后看列，单射要求每列至多一个勾，满射要求每列至少一个勾，双射则恰有一个。英文中的 \emph{one-to-one mapping} 通常只要求单射。
+
+例如 $y^2=x$ 给出实数之间的关系，在 $x=1$ 时有两个选择，在 $x=-1$ 时没有选择。限制 $x,y\ge0$ 才得到这里要的平方根函数。再看平方映射，$\R\to\R$ 时它既不单射也不满射。把陪域改成 $[0,+\infty)$ 就满射了，定义域也改成该集合便成为双射。
+
+变换、泛函与算子都是映射。把向量送到向量的线性变换是一个例子。把函数送到另一个函数的映射常称为算子，如微分算子把可导函数 $f$ 送到导函数 $f'$。若输入是函数，输出是一个数，则常称为泛函。例如给每个实函数指定它在 $0$ 处的值（设这些函数均在 $0$ 处有定义），便得到一个实值泛函。如果每个输入对应的是集合 $Y$ 的一个子集，就得到集值函数（set-valued function）。它的陪域是 $Y$ 的所有子集组成的集合，称为 $Y$ 的幂集。
+
+\begin{example}[把多项式送到它的复根集]
+给定复系数多项式 $p$，按
+\[
+ p\longmapsto Z(p):=\{z\in\C:p(z)=0\}
+\]
+规定输出。$Z(z^2-1)=\{-1,1\}$，$Z((z-1)^2)=\{1\}$。重数在列出集合时不再重复记录。非零常数多项式的根集为空，零多项式的根集是 $\C$。根的个数虽不固定，指定的集合却总是唯一的。
+\end{example}
+
+设 $f:E\to F$。对任意 $A\subseteq E$ 与 $U\subseteq F$，分别称
+\[
+  f(A):=\{f(x)\mid x\in A\},\qquad
+  f^{-1}(U):=\{x\in E\mid f(x)\in U\}
+\]
+为 $A$ 在 $f$ 下的\emph{像}与 $U$ 在 $f$ 下的\emph{原像}。特别地，$f(E)$ 即为 $f$ 的值域。
+
+对任意 $A,B\subseteq E$，容易逐点检验
+\[
+  f(A\cup B)=f(A)\cup f(B),\qquad f(A\cap B)\subseteq f(A)\cap f(B).
+\]
+确实，若 $y=f(x)$ 且 $x\in A\cap B$，则 $y$ 同时属于 $f(A)$ 与 $f(B)$；然而反方向的包含未必成立。
+
+\begin{classroomqa}[交集的像能不能拆开算？]
+取 $f(x)=x^2$，$A=\{-1\}$，$B=\{1\}$。两个像集都含有 $1$，但 $A\cap B$ 为空，因而 $f(A\cap B)=\varnothing\subsetneq\{1\}=f(A)\cap f(B)$。问题出在产生 $1$ 的两个输入不同。若 $f$ 是单射，两个输入就必须相同，此时反向包含也成立，从而 $f(A\cap B)=f(A)\cap f(B)$。
+\end{classroomqa}
+
+原像则对并、交、补全部保持等号。给定 $U,V\subseteq F$，由于每个输入 $x\in E$ 恰有一个输出 $f(x)$，检验 $f(x)\in U\cap V$ 等价于同时检验 $f(x)\in U$ 与 $f(x)\in V$，因而
+\begin{gather*}
+  f^{-1}(U\cap V)=f^{-1}(U)\cap f^{-1}(V),\qquad
+  f^{-1}(U\cup V)=f^{-1}(U)\cup f^{-1}(V),\\
+  f^{-1}(U^c)=\bigl(f^{-1}(U)\bigr)^c,
+\end{gather*}
+即便 $f$ 没有反函数也成立。
+
+\subsection{限制、延拓与逆映射}
+
+同一个平方公式，放在实轴上时不能从输出确定输入，放在非负半轴上就可以。只保留一部分输入，这个动作叫作限制。
+
+设 $f:E\to F$，$W\subseteq E$。在 $W$ 上按原规则定义
+\[
+  g:W\to F,\qquad g(x)=f(x)\quad (x\in W).
+\]
+称 $g$ 为 $f$ 在 $W$ 上的\emph{限制}，记作 $f|_W$。反过来，$f$ 是 $g$ 在 $E$ 上的一个\emph{延拓}。当 $W$ 是真子集时，$g$ 与 $f$ 的定义域不同，虽然在 $W$ 内算出的值完全一样。给定 $f$ 和 $W$，限制已经确定。给定 $g$，在 $W$ 以外怎样定义却可能有多种选择。例如取陪域为 $\R$，非负半轴上的 $x^2$ 可延拓为全实轴上的 $x^2$，也可延拓为 $x|x|$。
+
+\begin{courseconcept}
+\begin{definition}[单射的逆映射]
+设 $f:E\to F$ 是单射。对每个 $y\in f(E)$，取唯一使 $f(x)=y$ 的 $x\in E$。由此定义的
+\[
+  f^{-1}:f(E)\longrightarrow E,\qquad y\longmapsto x
+\]
+称为 $f$ 的\emph{逆映射}。
+\end{definition}
+\end{courseconcept}
+
+为什么特意把定义域写成 $f(E)$？解方程 $f(x)=y$ 要过两关。$y$ 在值域中保证至少有一个解，单射性保证至多有一个解。若还要对 $F$ 中每一个 $y$ 都能这样反解，便还须 $f$ 满射。于是
+\[
+ f^{-1}(f(x))=x\quad(x\in E),\qquad
+ f(f^{-1}(y))=y\quad(y\in f(E)).
+\]
+
+\begin{classroomqa}[平方有两个原像，怎样把反解写成函数？]
+对 $y>0$，方程 $x^2=y$ 有两个解。可以约定只取较大的根，这相当于先把平方函数限制在 $[0,+\infty)$，再取逆映射。也可以把所有解作为一个整体交出来。后者把 $y$ 送到集合 $\{x\in\R:x^2=y\}$，当 $y>0$、$y=0$、$y<0$ 时，依次得到 $\{-\sqrt y,\sqrt y\}$、$\{0\}$、$\varnothing$。每个输入仍只对应一个集合。这也解释了为什么不要求单射就能讨论集合的原像。
+\end{classroomqa}
+
+\subsection{两步映射怎样合成一步}
+
+已知 $f:E\to F$ 和 $g:F\to G$，从 $E$ 出发，先用 $f$ 再用 $g$，得到\emph{复合映射}
+\[
+  g\circ f:E\to G,\qquad (g\circ f)(x)=g(f(x)).
+\]
+即使 $f$ 没有取遍 $F$，第二步仍然做得下去，因为 $f(x)$ 总落在 $g$ 的定义域中。由此也看到，两步能够衔接的确切要求只是 $f(E)\subseteq\dom g$。
+
+把次序反过来会怎样？首先要检查 $g$ 的值能否交给 $f$。即使能，两种次序也可能给出不同的结果。试在 $\R$ 上取 $f(x)=x+1$ 和 $g(x)=x^2$，先代入 $x=1$ 比较，再写出两个公式。先平移再平方得到 $(x+1)^2$，先平方再平移得到 $x^2+1$。
+
+\subsection{把哪些对象看成同一类}
+
+整数 $4$ 和 $1$ 大小不同，但若只问除以 $3$ 的余数，它们给出同一个答案。要按这种相同性分类，可以先想等号有哪些性质值得保留。
+
+\begin{courseconcept}
+\begin{definition}[等价关系]
+设 $R\subseteq E\times E$。把 $(x,y)\in R$ 写作 $xRy$。若对任意 $x,y,z\in E$ 有
+\begin{enumerate}[label=(\roman*)]
+ \item $xRx$，称为自反性；
+ \item 由 $xRy$ 能推出 $yRx$，称为对称性；
+ \item 由 $xRy$ 与 $yRz$ 能推出 $xRz$，称为传递性，
+\end{enumerate}
+则称 $R$ 为 $E$ 上的\emph{等价关系}，也常把 $xRy$ 写成 $x\sim y$。
+\end{definition}
+\end{courseconcept}
+
+写在两个元素中间的 $R$ 是关系的名字。例如 $xRx$ 只要求 $(x,x)\in R$。一般的关系未必对称，实数中 $1<4$ 就不能倒过来读。
+
+\begin{example}[模三的同余类]
+在 $\Z$ 中规定 $xRy$ 当且仅当 $x-y$ 是 $3$ 的倍数。于是 $4R1$、$1R4$、$5R5$。这三次检验用到的差分别是 $3,-3,0$。一般地，$x-x=0$ 给出自反性，$y-x=-(x-y)$ 给出对称性，而
+\[
+ x-z=(x-y)+(y-z)
+\]
+给出传递性。这样，整数按余数分为 $3\Z$、$3\Z+1$、$3\Z+2$ 三个互不相交的类，每一类中的任意两个数都等价。
+\end{example}
+
+\begin{example}[按能否配成双射给子集分类]
+固定集合 $E$，令 $F$ 为其全体子集组成的幂集。在 $F$ 上规定 $ARB$ 当且仅当存在双射 $A\to B$（注意这里的 $A,B$ 是 $F$ 的元素，各自又是 $E$ 的子集）。证明 $R$ 是 $F$ 上的等价关系。
+\end{example}
+
+\begin{proof}
+按等价关系的三条定义依次寻找双射：
+\begin{enumerate}[label=(\roman*)]
+ \item \textbf{自反性}：恒同映射 $\mathrm{id}_A:A\to A$ 把 $x$ 送回 $x$，自然是双射，故 $ARA$。
+ \item \textbf{对称性}：若已有双射 $T:A\to B$，由满射性其逆映射在整个 $B$ 上有定义，由单射性每个 $b\in B$ 只配回唯一一个 $a\in A$，故 $T^{-1}:B\to A$ 也是双射，即 $BRA$。
+ \item \textbf{传递性}：若已有双射 $T:A\to B$ 和 $S:B\to C$，取复合 $S\circ T:A\to C$。对任一 $c\in C$，先唯一得 $b=S^{-1}(c)$，再唯一得 $a=T^{-1}(b)$，每个 $c$ 恰有一个原像，故 $S\circ T$ 是双射，即 $ARC$。
+\end{enumerate}
+\end{proof}
+
+三个问题分别由恒同、取逆和复合解决。这样的分类不必先数出每个集合有多少个元素，因而有希望用来比较无限集。
+
+\BookSection{1.4}{等势、幂集与可数性}
+
+两袋石子逐个配对，若两边都不剩，就知道一样多，无须先数出各有几颗。这种配对对无限集仍有意义。例如 $n\mapsto2n$ 把自然数与全体非负偶数一一配对，尽管后者是真子集。
+
+\begin{courseconcept}
+\begin{definition}[等势与基数]
+  设 $E,F$ 为集合。
+  \begin{enumerate}[label=(\roman*)]
+    \item 若存在 $E$ 到 $F$ 的双射，则称 $E$ 与 $F$ {\bfseries 等势}，记作 $E\sim F$。
+    \item 若 $E=\varnothing$ 或存在 $n\in\Z_+$ 使得 $E\sim\{1,2,\dots,n\}$，则称 $E$ 为{\bfseries 有限集}，其元素个数分别记为 $0$ 或 $n$。
+    \item 若 $E\sim\N$，则称 $E$ 为{\bfseries 可数集}或{\bfseries 可列集}（countably infinite set）。
+    \item 若 $E\sim\R$，则称 $E$ 具有{\bfseries 连续统势}。
+    \item 若存在 $E$ 到 $F$ 的单射，则记 $\card{E}\le\card{F}$；若 $\card{E}\le\card{F}$ 且 $E$ 与 $F$ 不等势，则记 $\card{E}<\card{F}$。
+    \item 若 $\card{E}\le\aleph_0:=\card{\N}$，则称 $E$ 为{\bfseries 至多可数集}或{\bfseries 至多可列集}。
+  \end{enumerate}
+  称 $\card{E}$ 为集合 $E$ 的{\bfseries 基数}（cardinality）。也可在 $E$ 上加双横线，写作 $\overline{\overline E}$。自然数集的势为 $\aleph_0$，实数集的势常写作 $\mathfrak c$，也会简记为不带下标的 $\aleph$。本书中，“可数”和“可列”同义。要把有限集也包括进来，就说“至多可数”。
+\end{definition}
+\end{courseconcept}
+
+给出单射 $A\to\N$，就给 $A$ 中每个元素分配了一个不重复的号码。从 $0$ 起依次检查号码，跳过空号，每个元素在有限步内都会出现。若 $A$ 无限，这样便得到一列不重复也不遗漏的元素。因此无限集只要能单射到自然数集，便能和它建立双射。有限集也可以编号，却不能占满全部自然数。
+
+还有一种约定把有限集也算作“可数集”，只把与 $\N$ 等势的集合称为“可列集”。按这种约定，“$\N$ 的每个子集都可数”也包括 $\{0,1\}$。换成本书的用语，就是“$\N$ 的每个子集都至多可数”。
+
+\subsection{Cantor 定理与可数集}
+
+在 Zermelo--Fraenkel 公理体系（ZF）中加入选择公理（Axiom of Choice），得到通常所用的 ZFC 体系。对集合 $E$，其幂集为
+\[
+  2^E:=\{A\mid A\subseteq E\}.
+\]
+由幂集公理可知 $2^E$ 确实是集合。有限集的每个元素都可以选入或不选入子集，这是记号中底数 $2$ 的来历。
+
+\begin{courseboard}
+\begin{proposition}[选择公理的表述]
+给定一族集合 $\mathcal X$，可以选到一个函数 $F$，使得
+\[
+ \forall X\in\mathcal X\setminus\{\varnothing\},\qquad F(X)\in X .
+\]
+这里取非空成员组成的集合为定义域。一旦选好 $F$，就同时为每个非空成员指定了其中一个元素。
+\end{proposition}
+\end{courseboard}
+
+把这族集合取为一个幂集，可得另一种表述。对任意集合 $E$，存在一个函数 $F:2^E\setminus\{\varnothing\}\to E$，使得对每个非空子集 $X\subseteq E$，都有 $F(X)\in X$。若 $E=\N$，可规定每次取最小元。对没有给定次序的一般集合，这条公理允许为所有非空子集同时指定一个代表。
+
+反过来，令 $E=\bigcup_{X\in\mathcal X}X$，在 $E$ 的所有非空子集上选好代表，限制到原来那些非空成员上就行。这样两种表述彼此等价。采用一条公理时，也要接受由它推出的结论，即便那些结论看起来出人意料。
+
+\begin{example}[Banach--Tarski 定理]
+  三维空间中的一个实心单位球可以分成五块，经过平移与旋转后可以重新拼成两个单位球体。通常的证明使用了选择公理。这些块不能全都具有通常意义下的体积，否则刚体运动不改变体积，有限相加后就会得到矛盾。
+\end{example}
+
+\begin{courseboard}
+\begin{theorem}[Cantor]
+  对任意集合 $E$，都有
+  \[
+    \card{E}<\card{2^E}.
+  \]
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}若把全部子集排成一张表，第 $x$ 行记为 $T(x)$，只须让新集合在元素 $x$ 的取舍上与第 $x$ 行相反，就能同时避开每一行。
+
+  由单射 $x\mapsto\{x\}$ 知 $E$ 与 $2^E$ 中的单点集族等势，故 $\card{E}\le\card{2^E}$。下面证明 $E$ 与 $2^E$ 不可能等势。
+
+  反设存在双射 $T:E\to 2^E$。定义
+  \[
+    A:=\{x\in E\mid x\notin T(x)\}\in 2^E.
+  \]
+  由 $T$ 为满射，存在 $y\in E$ 使得 $T(y)=A$。若 $y\in A$，则由 $A$ 的定义 $y\notin T(y)=A$，矛盾；若 $y\notin A$，则 $y\notin T(y)$，从而由 $A$ 的定义 $y\in A$，仍矛盾。因此 $T$ 不可能存在，故 $\card{E}<\card{2^E}$。
+\end{proof}
+
+\begin{classroomqa}[只排除了一个配法，会不会还有别的配法？]
+把 $x$ 看作行号，把 $T(x)$ 看作这一行登记的子集。给定一个候选映射 $T:E\to 2^E$，才有
+\[
+ A_T=\{x\in E:x\notin T(x)\}.
+\]
+对任意行号 $y$，$A_T$ 与 $T(y)$ 对元素 $y$ 的取舍恰好相反，所以没有一行登记了 $A_T$。换一张表，按新表再做一次。漏掉的集合可以随表而变，结论是每张表都有遗漏。这里甚至没有用到各行内容互异。
+
+在假设 $T$ 是双射的那一步，也可写 $y=T^{-1}(A_T)$。$A_T$ 既是 $E$ 的子集，又是 $2^E$ 中的一个元素，因而整个 $A_T$ 是逆映射的一次输入。$T^{-1}$ 把这一行的内容送回行号，$y$ 是 $E$ 的一个元素。若要收集所有内容落在某个集合族中的行号，那才是在取这个集合族的原像。
+\end{classroomqa}
+
+上述构造与 §1.1 的“理发师悖论”同构，只是这里把矛盾转化成了不存在满射的证明。另一方面，$2^E$ 与从 $E$ 到 $\{0,1\}$ 的全体映射等势：给每个 $A\subseteq E$ 配上其特征函数
+\[
+  \chi_A(x)=
+  \begin{cases}
+    1,&x\in A,\\
+    0,&x\notin A,
+  \end{cases}
+\]
+反之对任意 $f:E\to\{0,1\}$ 令 $A=\{x\in E\mid f(x)=1\}$ 即有 $f=\chi_A$，这两步互逆。
+
+一个 $n$ 元集有 $2^n$ 个子集，因为每个元素各有取和不取两种选择。更一般地，把 $E$ 的每个元素各送到 $F$ 中的一个元素，就指定了一个映射。记全体这样的映射为 $F^E$，定义
+\[
+  (\card{F})^{\card{E}}=\card{F^E}.
+\]
+当 $E,F$ 分别有 $n,m$ 个元素时，这正是排出 $n$ 个位置、每处有 $m$ 种选择所得的 $m^n$。空定义域上只有一个空映射。若用双射 $u:E\to E'$ 和 $v:F\to F'$ 分别给位置与取值重新编号，函数 $f:E\to F$ 就变为 $v\circ f\circ u^{-1}:E'\to F'$。反过来，把 $g:E'\to F'$ 换成 $v^{-1}\circ g\circ u$ 即可还原。因而乘方只依赖两边的基数。
+
+\begin{courseboard}
+\begin{lemma}
+  任一无限集 $E$ 都包含一个可列子集，即存在单射 $T:\N\to E$。因此
+  \[
+    \aleph_0\le\card{E}.
+  \]
+\end{lemma}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}事先用选择公理固定 $E$ 上的选择函数 $F$，逐次从尚未取过的元素中选一个；每一步只去掉有限个元素，余集始终非空，递归即可一直进行。
+
+  由选择公理，固定一个选择函数 $F:2^E\setminus\{\varnothing\}\to E$，使对每个非空子集 $X\subseteq E$ 都有 $F(X)\in X$。令 $x_0:=F(E)$。若已依次取定互不相同的 $x_0,x_1,\dots,x_{n-1}\in E$，由于 $E$ 无限，剩余集合 $E\setminus\{x_0,x_1,\dots,x_{n-1}\}$ 非空，故可定义
+  \[
+    x_n:=F\bigl(E\setminus\{x_0,x_1,\dots,x_{n-1}\}\bigr).
+  \]
+  如此递归地得到映射 $T:\N\to E$，$T(k)=x_k$（$k\in\N$）。对任意 $i<j$，由定义 $x_j\in E\setminus\{x_0,\dots,x_{j-1}\}$，故 $x_j\ne x_i$，从而 $T$ 为单射。
+\end{proof}
+
+\begin{remark}
+  前一节用恒同映射、逆映射和复合映射证明了等势的自反性、对称性与传递性。上面的引理又说明 $\aleph_0$ 是最小的无限基数。
+\end{remark}
+
+\begin{classroomqa}[每次只取一个元素，选择公理用在了哪里？]
+对事先指定的有限步数，逐个取出互异元素就行。现在要一次得到以所有自然数为下标的一列，且第 $n$ 次面对的剩余集合还依赖前面的选取。上面的选择函数给了统一规则。
+
+若只允许对预先给定的可数多个非空集各选一次，也能做到。对每个正整数 $n$，考虑由 $E$ 中 $n$ 个不同元素组成的所有有序组。这个集合非空，因为有限次选取总能完成。对这些集合使用一次可数选择，每种长度取一个组。按长度从小到大逐组读下去，略去以前见过的元素。若只读出 $m$ 个不同元素，就容不下长度为 $m+1$ 的那一组。因此保留下来的元素正好组成一列互不相同的元素。
+\end{classroomqa}
+
+若 $E$ 单射到 $F$，$F$ 又单射到 $G$，复合仍单射，因而势的不等式可传递。还要分清两个问题。任意两集合能否至少向一个方向建立单射，是基数可比性，在通常的 ZF 体系中它与选择公理等价。若两个方向的单射都已给出，能否构造双射，则是后面的 Bernstein 定理要解决的问题。
+
+\begin{courseboard}
+\begin{theorem}
+  可列个至多可数集的并仍至多可数。若其中有一个可数集，则并集可数。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}横着读完一行才换行会漏掉余下各行；把所有网格位置 $(n,k)\in\Z_+\times\Z_+$ 按下标和 $n+k$ 分斜线统一编号，再给并集的每个元素赋上它首次出现的格号，即可避开空行与有限行带来的空位。
+
+  设 $\{E_n\}_{n\ge1}$ 为一列至多可数集。借助选择公理，对每个 $E_n$ 同时选定一个单射 $f_n:E_n\to\Z_+$（当 $E_n$ 非空且有限时其像只占有限格，空集则无任何元素填入第 $n$ 行）。于是每个元素 $x\in E_n$ 都在第 $n$ 行占有一个位置 $k=f_n(x)$，记该格元素为 $a_{nk}=x$。
+  \[
+    \begin{matrix}
+      a_{11} & \to & a_{12} & & a_{13} & \to & \cdots\\
+             & \swarrow &        & \nearrow &        & \swarrow &\\
+      a_{21} & & a_{22} & & a_{23} & & \cdots\\
+      \downarrow & \nearrow & & \swarrow & & &\\
+      a_{31} & & a_{32} & & a_{33} & & \cdots\\
+      \vdots & & \vdots & & \vdots & & \ddots
+    \end{matrix}
+  \]
+  先不问格中是否为空，沿图中蛇形次序（按 $n+k=2,3,4,\dots$ 逐条斜线推进）给全体网格位置 $(n,k)\in\Z_+\times\Z_+$ 赋予互不相同的格号 $N(n,k)\in\N$（从 $0$ 起编；每条斜线恰有 $n+k-1$ 格，故每个位置都在有限步内得到唯一编号）。对 $E=\bigcup_{n\ge1}E_n$ 中的每个元素 $x$，令 $\Phi(x)$ 为所有满足 $x=a_{nk}$ 的格号 $N(n,k)$ 中的最小者。不同的元素不可能占据同一格，故 $\Phi:E\to\N$ 是单射，从而 $E$ 至多可数。
+
+  若其中至少有一个 $E_{n_0}$ 可数，则 $E$ 是无限集，于是像集 $S=\Phi(E)\subseteq\N$ 是 $\N$ 的无限子集。依次取 $S$ 的最小元 $k_0$、$S\setminus\{k_0\}$ 的最小元 $k_1$、……，得到严格递增的双射 $\N\to S$，再与 $\Phi^{-1}:S\to E$ 复合即得 $\N$ 到 $E$ 的双射，故 $E$ 可数。
+\end{proof}
+
+\begin{remark}
+  在前面定义的映射集 $F^E$ 中，取 $F=\N$，用 $E$ 标记各个位置。先用斜线法枚举有序对，再把已有的元组与新添的一项看成一对，归纳得到
+  \[
+    \aleph_0\times\aleph_0=\aleph_0,\qquad
+    \aleph_0^n=\aleph_0\quad(n\in\Z_+).
+  \]
+对固定正整数 $n$，每一项取自然数的 $n$ 元组只有可数多个。现在把长度也放宽。若只收集所有有限长度的组，可按长度分行，仍能逐一列出。若允许每个自然数位置都填一个数，就得到无穷数列，情况随即改变。单看由 $0,1$ 组成的无穷数列，便已经和 $\N$ 的幂集等势，因而
+\[
+  \aleph_0^{\aleph_0}\ge 2^{\aleph_0}>\aleph_0.
+\]
+取一列集合的并时，每次只要指出行号和该行的一项。选出一个无穷数列则要对每一行都作出选择。这是斜线枚举不能直接搬过去的原因。
+\end{remark}
+
+\begin{example}
+  有理数集
+  \[
+    \Q=\Bigl\{\frac mn\ \Bigm|\ m\in\Z,\ n\in\Z_+\Bigr\}
+  \]
+  是可数集。
+\end{example}
+
+\begin{proof}
+  固定分母 $n$，让整数分子变化，就得到表中的一列。下图只画出分子为正的部分。
+
+  将 $\Q$ 分解为
+  \[
+    \Q=\Bigl(\bigcup_{n\in\Z_+}\Bigl\{\frac mn\ \Bigm|\ m\in\N\Bigr\}\Bigr)
+    \cup\Bigl(\bigcup_{n\in\Z_+}\Bigl\{-\frac mn\ \Bigm|\ m\in\Z_+\Bigr\}\Bigr).
+  \]
+  右端是可列个可数集的并，故由上述定理，$\Q$ 可数。
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[x=1.36cm,y=-.77cm,>=Stealth]
+\foreach \i in {1,2,3,4}{
+  \node[left] at (.4,\i) {$m=\i$};
+  \node[above] at (\i,.38) {$n=\i$};
+  \foreach \j in {1,2,3,4}{\node[fill=white] (p\i\j) at (\j,\i) {$\i/\j$};}}
+\foreach \a/\b in {12/21,13/22,22/31,14/23,23/32,32/41}
+  \draw[CourseResult,thick,->] (p\a)--(p\b);
+\node[text width=5.8cm,align=left,anchor=west] at (5,2.5) {每过一条斜线，$m+n$ 增加 $1$。第三条斜线依次经过 $1/3,2/2,3/1$，其中 $2/2$ 的值在第一条就已出现；第四条斜线从 $1/4$ 读到 $4/1$。};
+\end{tikzpicture}
+\end{center}
+斜着读使每个格子都能轮到，略去重复的值使每个分数只出现一次。
+
+\subsection{先数方程，再数根}
+
+有理数 $m/n$ 是整系数一次多项式 $nx-m$ 的根。反过来，$ax+b$ 若有整数系数且 $a\ne0$，它的根 $-b/a$ 必是有理数。把一次换成任意次数，能得到哪些数？
+
+设 $n\ge0$ 为整数。形如 $a_nx^n+\cdots+a_1x+a_0$ 的式子称为多项式，若 $a_n\ne0$，便称它为 $n$ 次多项式。把某个非零整系数多项式在复数域中的根称为\emph{代数数}，其余复数称为\emph{超越数}。零多项式必须排除，否则每个复数都是它的根。
+
+\begin{center}
+\begin{tikzpicture}[x=0.88cm,y=0.62cm]
+\foreach \u/\d/\t in {0/-1/两个不同实根,4.7/0/一个二重实根,9.4/1/没有实根}{
+ \begin{scope}[shift={(\u,0)}]
+  \draw[->] (-1.8,0)--(1.8,0) node[right] {$x$};
+  \draw[->] (0,-1.4)--(0,3.9);
+  \draw[CourseRecall,thick,domain=-1.55:1.55,samples=55] plot (\x,{\x*\x+\d});
+  \node at (0,-2.05) {\small \t};
+ \end{scope}
+}
+\fill (-1,0) circle (1.45pt) node[below left] {$x_1$};
+\fill (1,0) circle (1.45pt) node[below right] {$x_2$};
+\fill (4.7,0) circle (1.45pt);
+\end{tikzpicture}
+\end{center}
+
+看 $x^2-1$、$x^2$、$x^2+1$ 的图像。抛物线逐渐升高，与实轴的交点从两个变到一个，再变到零个。若允许复根，最后一幅对应的多项式仍可写成 $(z-\ii)(z+\ii)$。一般地，$a\ne0$ 时有
+\[
+ az^2+bz+c=a(z-z_1)(z-z_2).
+\]
+两个根可以重合，这时同一个一次因式要写两次。代数基本定理把这样的分解推广到任意正次数的复系数多项式。要数不同的根时，把重根只算一次，个数便至多等于次数。
+
+\begin{example}[代数数]
+  所有代数数构成的集合是可数集。
+\end{example}
+
+\begin{proof}
+  \textbf{思路：}根的写法可能很复杂，给出根的方程却只需要有限个整数；因此先列举全部整系数多项式，再从每个方程取出有限个根。
+
+  非零常数多项式没有零点。对任意 $n\in\Z_+$，$n$ 次整系数多项式具有形式
+  \[
+    a_nx^n+a_{n-1}x^{n-1}+\cdots+a_0,\qquad a_n\ne0,\ a_i\in\Z.
+  \]
+  每个这样的多项式由有序 $(n+1)$ 元组 $(a_n,a_{n-1},\dots,a_0)\in(\Z\setminus\{0\})\times\Z^n$ 唯一确定，由 $\aleph_0^{n+1}=\aleph_0$ 知全体 $n$ 次整系数多项式构成可数集。只求根数的上界，直接做多项式除法即可：若 $p(a)=0$，则 $p(z)=(z-a)q(z)$，次数降了一次，其余根仍是 $q$ 的根，因而每个 $n$ 次多项式至多有 $n$ 个不同的复根（有限集）。由可列个至多可数集的并仍至多可数，全体 $n$ 次整系数多项式的根之并至多可数；再对所有 $n\in\Z_+$ 取并，全体代数数构成的集合仍至多可数。又每个有理数都是代数数，故所有代数数构成的集合为可数集，其基数为 $\aleph_0$。
+\end{proof}
+
+回到那张分数表。若把分数换成实数，能否照样列完？接下来仍用一张无穷表。这次沿对角线每行只改一个数字，就能造出整张表里没有的数。
+
+\Needspace{9\baselineskip}
+\BookSection{1.5}{实数为何不可数}
+
+有理数虽然稠密，却仍然可以排成一列；实数是否也能如此编号？Cantor 的对角线论证给出了否定的回答。
+
+\begin{courseboard}
+\begin{theorem}
+  实数集 $\R$ 不可数。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}先用正切函数把 $\R$ 压缩成开区间 $(0,1)$，再把假想能列出 $(0,1)$ 的小数表沿对角线逐行改掉一位，就能造出漏在表外的数。
+
+  这里先用熟悉的正切函数及小数表示。第二回将严格证明十进制小数的存在性与唯一表示的约定。
+
+  首先，映射
+  \[
+    f:(0,1)\to\R,\qquad x\mapsto\tan\Bigl(\pi\Bigl(x-\frac12\Bigr)\Bigr)
+  \]
+  是双射，故 $\card{(0,1)}=\card{\R}$。
+
+为什么会想到正切？它在 $(-\pi/2,\pi/2)$ 上严格递增，取遍实数。先把 $0$ 和 $1$ 两端对准正切的两条竖直渐近线，再让中点 $1/2$ 对准 $0$，就得到了上面的线性变换。
+\begin{center}
+\begin{tikzpicture}[x=5cm,y=0.62cm]
+  \draw[->] (-0.23,0)--(1.26,0) node[right] {$x$};
+  \draw[->] (0,-3.1)--(0,3.4) node[above] {$y$};
+  \draw[dashed] (1,-3.1)--(1,3.1);
+  \draw[CourseRecall,thick,domain=.10:.90,samples=75] plot (\x,{tan(180*(\x-.5))});
+  \node[below left] at (0,0) {$0$};
+  \node[below right] at (.5,0) {$1/2$};
+  \node[below right] at (1,0) {$1$};
+\end{tikzpicture}
+\end{center}
+要证势严格大于 $\aleph_0$，先给出一个单射 $\Z_+\to(0,1)$。试用 $k\mapsto1/k$，第一项 $1$ 恰好落在开区间之外。把下标往后移一格，改成 $k\mapsto1/(k+1)$ 就可以了。也可直接用无限集中必有可列子集这一结论。现在只需证明不存在双射。
+
+  其次，$(0,1)$ 不可能可数。反设 $(0,1)$ 可数，则其中的元素可排成一列
+  \[
+    x_1,x_2,x_3,\dots.
+  \]
+  将每个 $x_k$ 写成十进制小数
+  \[
+    x_k=0.a_{k1}a_{k2}a_{k3}\cdots,
+  \]
+  并约定不使用从某一位起全为 $9$ 的表示，这样每个 $x_k\in(0,1)$ 的展开唯一确定。定义
+  \[
+    y=0.b_1b_2b_3\cdots,\qquad
+    b_k=
+    \begin{cases}
+      1,&a_{kk}\ne1,\\
+      2,&a_{kk}=1.
+    \end{cases}
+  \]
+  因为 $b_k$ 只取 $1$ 或 $2$，小数 $y$ 既不会从某位起全为 $0$，也不会从某位起全为 $9$，从而一方面满足 $0<y<1$，另一方面它只有这一种十进制表示（彻底避开了 $0.5000\dots=0.4999\dots$ 一类的双重表示歧义）。于是对每个 $k\in\Z_+$，由第 $k$ 位满足 $b_k\ne a_{kk}$ 即得 $y\ne x_k$，这与 $\{x_k\}$ 列举了 $(0,1)$ 的全部元素矛盾。因此 $(0,1)$ 不可数，从而 $\R$ 不可数。
+\end{proof}
+
+结合前一节“全体代数数可数”的结论，立即可知实数中必存在超越数——甚至连具体构造出一个超越数都无须动手。不过对角线法只说明了 $\card{\R}>\aleph_0$，尚未指出 $\card{\R}$ 究竟等于哪个基数；下面先建立比较基数的核心工具，随即算出 $\card{\R}=2^{\aleph_0}$。
+
+\Needspace{9\baselineskip}
+\BookSection{1.6}{Bernstein 定理与连续统势}
+
+直接构造两个无限集之间的双射往往很费力，而分别构造两个方向上的单射通常容易得多。下面的定理说明这已经足够。
+
+\begin{courseboard}
+\begin{theorem}[Bernstein 定理]
+  设 $A,B$ 为集合。若
+  \[
+    \card{A}\le\card{B},\qquad \card{B}\le\card{A},
+  \]
+  则 $\card{A}=\card{B}$。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}只需把 $A$ 双射到 $B$ 在 $A$ 中的像 $A_1$。多出来的是 $D_0=A\setminus A_1$，不妨仿照无穷旅馆的挪房办法，让偶数差层沿两次单射的复合向里顺移两层，奇数差层与无穷交则留在原地。
+
+  由条件，存在单射 $\varphi:A\to B$ 与单射 $\psi:B\to A$。记 $A_0:=A$，$B_0:=B$，并迭代定义
+  \[
+    B_{n+1}:=\varphi(A_n),\qquad A_{n+1}:=\psi(B_n)\qquad(n\ge0).
+  \]
+  于是
+  \[
+    A=A_0\supseteq A_1\supseteq A_2\supseteq\cdots,\qquad
+    B=B_0\supseteq B_1\supseteq B_2\supseteq\cdots.
+  \]
+若 $B_1=B$，那么 $\varphi$ 已经是满射，证明可以到此为止。若有一部分 $B$ 没有被用到，就要看下一步这些空出来的位置会怎样影响 $A$。
+
+\begin{center}
+\begin{tikzpicture}[x=1.45cm,y=1cm,>=Stealth]
+ \draw (0,0)--(5.12,0);
+ \draw (0,-1.67)--(5.12,-1.67);
+ \foreach \j in {0,...,4}{
+  \node[above] at (\j,0) {$A_{\j}$};
+  \node[below] at (\j,-1.67) {$B_{\j}$};
+  \draw (\j,.055)--(\j,-.055) (\j,-1.615)--(\j,-1.725);
+ }
+ \foreach \j in {0,...,3}{
+  \draw[StepOutline,thick,->] (\j,-.06)--(\j+1,-1.61);
+  \draw[CourseDefinition,thick,->] (\j,-1.61)--(\j+1,-.06);
+ }
+ \node[above] at (4.87,0) {$\cdots$};
+ \node[below] at (4.87,-1.67) {$\cdots$};
+ \draw[StepOutline,thick,->] (-.82,-.06)--node[left] {$\varphi$}(-.82,-1.61);
+ \draw[CourseDefinition,thick,->] (5.95,-1.61)--node[right] {$\psi$}(5.95,-.06);
+\end{tikzpicture}
+\end{center}
+
+把上排从 $A_n$ 的刻度起向右的整段看成 $A_n$，下排同理。也可以把它们画成一圈套一圈的集合图。横线只表示包含关系，画在最左边的刻度没有指定集合的第一个元素。每根向下的箭头都把一个集合送到它在 $\varphi$ 下的像，每根向上的箭头都取 $\psi$ 下的像。沿箭头走两步，便从 $A_n$ 回到了上排的 $A_{n+2}$。
+现在 $\card{A_0}=\card{B_1}=\card{A_2}$，而 $\card B=\card{A_1}$。要找的是 $A_0$ 与 $A_1$ 间的双射。虽然 $A_2\subseteq A_1\subseteq A_0$，最外和最内的两层也已经等势，仍不能用势的两个不等式把中间一层夹出来。这样做恰好用到了正在证明的结论。
+
+有一家有无穷多个房间的旅馆，每个房间都住了人。现在又来了一位客人。让第 $j$ 间的客人搬到第 $j+1$ 间，就能把第一间空出来。没有人需要搬进最后一个房间的下一间，因为这里根本没有最后一间。
+
+记 $D_n:=A_n\setminus A_{n+1}$（$n\ge0$）。把这家旅馆的做法用到集合上，需要空出的是 $D_0$。若把它送进 $D_2$，住在 $D_2$ 的元素又该怎样办？让它们去 $D_4$，依次类推。
+\begin{center}
+\begin{tikzpicture}[x=1.45cm,y=1cm,>=Stealth]
+ \foreach \j in {0,...,5}{
+   \pgfmathtruncatemacro{\oddnum}{mod(\j,2)}
+   \ifnum\oddnum=0
+     \fill[StepShade] (\j-.45,-.19) rectangle (\j+.45,.2);
+   \else
+     \draw[gray,->] (\j,-.25)--(\j,-.71);
+     \node[below,font=\small] at (\j,-.72) {不动};
+   \fi
+   \node at (\j,0) {$D_{\j}$};
+ }
+ \node at (6,0) {$\cdots$};
+ \foreach \j in {0,2,4}{\draw[StepOutline,thick,->] (\j,.25) to[bend left=30] (\j+2,.25);}
+\end{tikzpicture}
+\end{center}
+于是只须移动偶数层。奇数层和始终没有被分出去的元素都留在原地。要让每一步都确实恰好填满下一间，先证明复合映射在相应差层之间是双射。
+
+  由定义，$\varphi$ 是 $A_n$ 到 $B_{n+1}$ 的双射，$\psi$ 是 $B_n$ 到 $A_{n+1}$ 的双射，故 $\psi\circ\varphi$ 是 $A_n$ 到 $A_{n+2}$ 的双射，从而是 $D_n=A_n\setminus A_{n+1}$ 到 $D_{n+2}=A_{n+2}\setminus A_{n+3}$ 的双射。
+
+这一步用到了单射对差集的保持性质：如果 $T$ 是单射而 $Y\subseteq X$，则
+\[
+ T(X\setminus Y)=T(X)\setminus T(Y).
+\]
+确实，$x\in X\setminus Y$ 时，$T(x)$ 若落在 $T(Y)$ 里，就有 $y\in Y$ 满足 $T(x)=T(y)$，由单射得 $x=y$，矛盾。反过来，$T(X)\setminus T(Y)$ 中每一点都能写成 $T(x)$，其中 $x\in X$，而 $x\in Y$ 的可能性已被排除。对 $T=\psi\circ\varphi$ 使用这个等式，就知道两层之间没有一个位置会被占用两次，也没有空位。
+
+  记 $C:=\bigcap_{n\ge0}A_n$。有的元素可能无论取多少次像都还留在里面（譬如在 $\N$ 上两次都用恒等映射，各层差集全为空集，而交集仍是整个 $\N$）。对不在 $C$ 里的元素 $x\in A$，取使 $x\notin A_m$ 的最小正整数 $m$，它恰好落在 $D_{m-1}$ 中。因此 $A$ 与 $A_1$ 分别有两两不相交的分解：
+  \[
+    A=\Bigl(\bigcup_{k\ge0}D_{2k}\Bigr)
+    \cup\Bigl(\bigcup_{k\ge0}D_{2k+1}\Bigr)\cup C,
+  \]
+  以及
+  \[
+    A_1=\Bigl(\bigcup_{k\ge1}D_{2k}\Bigr)
+    \cup\Bigl(\bigcup_{k\ge0}D_{2k+1}\Bigr)\cup C.
+  \]
+  定义 $f:A\to A_1$ 如下：
+  \[
+    f(x)=
+    \begin{cases}
+      \psi\circ\varphi(x),&x\in D_{2k}\ (k\ge0),\\[2pt]
+      x,&x\in D_{2k+1}\ (k\ge0)\ \text{或}\ x\in C.
+    \end{cases}
+  \]
+  则 $f$ 将每个 $D_{2k}$ 双射地映到 $D_{2k+2}$，并在各奇数层 $D_{2k+1}$ 及 $C$ 上为恒等映射。因此 $f$ 是 $A$ 到 $A_1$ 的双射，从而
+  \[
+    \card{A}=\card{A_1}=\card{B}.
+  \]
+  （若想直接写出 $A\to B$ 的双射，只需再复合 $\psi^{-1}:A_1\to B$：在偶数层并 $\bigcup_{k\ge0}D_{2k}$ 上取 $\varphi$，在其余处取 $\psi^{-1}$。）
+\end{proof}
+
+有了 Bernstein 定理，只需在两个方向分别构造单射，就能立刻算出实数集的基数。
+
+\begin{courseboard}
+\begin{theorem}
+  实数集 $\R$ 的基数为
+  \[
+    \card{\R}=2^{\aleph_0}.
+  \]
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}将 $[0,1)$ 与 $(0,1)$ 配成双射后，把二进制展开的每一位数字当作是否取入某个正整数的选择，即可建立 $[0,1)$ 到 $2^{\Z_+}$ 的单射；反向构造单射时在奇数位插零（或改用十进制数字 $0,1$）以避开进位重合，最后由 Bernstein 定理收尾。
+
+  第二回将说明十进制小数的存在和唯一表示的约定，把其中的底数 $10$ 换成 $2$ 即得二进制的相应结论。
+
+  先取 $[0,1)$ 作为实数集的代表，以便给空集也留出一个位置。它与 $(0,1)$ 等势：令
+  \[
+   0\mapsto\tfrac12,\qquad
+   \frac1n\mapsto\frac1{n+1}\quad(n\ge2),
+  \]
+  其余各点保持不动。被移动的点恰好填满 $1/2,1/3,\dots$，没有冲突，也没有遗漏，故 $\card{[0,1)}=\card{(0,1)}=\card{\R}$。
+
+  对 $x\in[0,1)$，将其写成二进制小数 $x=(0.a_1a_2\cdots)_2$，并约定不用从某位起全为 $1$ 的写法。记
+  \[
+   F(x)=\{n\in\Z_+:a_n=1\}.
+  \]
+  看这个集合便能读回每一位，所以 $F$ 是从 $[0,1)$ 到 $2^{\Z_+}$ 的单射。
+
+  \begin{classroomqa}[把这条规则倒过来就行吗？]
+  若 $A=\{2,3,4,\ldots\}$，按原位置填 $1$ 得到 $(0.01111\cdots)_2$。它恰等于 $(0.10000\cdots)_2$，与集合 $\{1\}$ 撞在了一起。若取全部正整数，得到的数甚至等于 $1$。反向构造需要保证不出现全为 $1$ 的尾巴。
+  \end{classroomqa}
+
+  每写一位信息，就在它前面放一个 $0$。具体地，对 $A\subseteq\Z_+$，令
+  \[
+   b_{2m-1}=0,\qquad b_{2m}=\chi_A(m)\quad(m\ge1),\qquad
+   G(A)=(0.b_1b_2b_3b_4\cdots)_2 .
+  \]
+  所有奇数位都是 $0$，故这个小数已满足约定，且属于 $[0,1)$。从偶数位可以逐一读回 $A$ 的成员，故 $G:2^{\Z_+}\to[0,1)$ 是单射。两个单射的方向相反，并不要求它们互为逆映射。由 Bernstein 定理得到 $\card{\R}=\card{[0,1)}=\card{2^{\Z_+}}=2^{\aleph_0}$。
+
+  反向单射的另一种做法是换成十进制，仍只写 $0$ 和 $1$：令 $H(A)=(0.\chi_A(1)\chi_A(2)\cdots)_{10}\in[0,1)$。若两个集合的示性数列首次在第 $k$ 位不同，这一位相差 $10^{-k}$，其后所能抵消的量至多为 $10^{-k}/9$，因此仍然得到单射。
+\end{proof}
+
+\begin{courseboard}
+\begin{theorem}
+  记
+  \[
+    \N^\infty:=\{(x_k)_{k\ge1}\mid x_k\in\N,\ k\in\Z_+\},
+    \qquad
+    \R^\infty:=\{(x_k)_{k\ge1}\mid x_k\in\R,\ k\in\Z_+\}.
+  \]
+  则
+  \[
+    \card{\N^\infty}=\card{\R^\infty}=2^{\aleph_0}.
+  \]
+\end{theorem}
+\end{courseboard}
+
+先想一想为什么会有这样的结论。写 $\mathfrak c=\card{\R}$，在一个数列中，每个位置都有 $\mathfrak c$ 种选择，位置有可数多个。若暂且仿照实数乘方的规则，就会猜到
+\[
+ \mathfrak c^{\aleph_0}=(2^{\aleph_0})^{\aleph_0}
+ \stackrel{?}{=}2^{\aleph_0\cdot\aleph_0}=2^{\aleph_0}.
+\]
+这里的问号提醒我们，普通乘方的法则还没有对集合的势证明过。不过，这行式子已经告诉我们该怎样排列数字。底数 $2$ 表示每个位置可以填 $0$ 或 $1$，指数中的两个 $\aleph_0$ 则分别表示行号和列号。我们需要把一张可数行、可数列的表排成一行。
+
+\begin{proof}
+\textbf{思路：}先把每一项实数映入 $(0,1)$ 并取唯一约定下的二进制展开，于是整列实数化为一张无穷 $0,1$ 表格；沿斜线读成单个二进制小数时，第一行自带的无穷多个 $0$ 与至少一个 $1$ 一举消除了全 $1$ 尾与端点问题，再辅以常数列与 Bernstein 定理即可收尾。
+
+先算实数列的势。取一个从 $\R$ 到 $(0,1)$ 的双射，逐项应用它，问题便化为给 $(0,1)$ 中的每一列数编一个不同的号码，号码本身也是 $(0,1)$ 中的数。
+
+把各项写成二进制小数，遇到两种表示时一律舍去最终全为 $1$ 的那一种。例如 $\tfrac12$ 取 $0.1000\ldots$，舍去 $0.0111\ldots$。下表格子中的小号数字标出读数的次序。
+\[
+ \begin{array}{r@{\quad}cccccl}
+ x_1=0.&\overset{\scriptscriptstyle 1}{a_{11}}&\overset{\scriptscriptstyle 2}{a_{12}}&\overset{\scriptscriptstyle 4}{a_{13}}&\overset{\scriptscriptstyle 7}{a_{14}}&\cdots\\[3pt]
+ x_2=0.&\overset{\scriptscriptstyle 3}{a_{21}}&\overset{\scriptscriptstyle 5}{a_{22}}&\overset{\scriptscriptstyle 8}{a_{23}}&\cdots\\[3pt]
+ x_3=0.&\overset{\scriptscriptstyle 6}{a_{31}}&\overset{\scriptscriptstyle 9}{a_{32}}&\cdots\\[3pt]
+ x_4=0.&\overset{\scriptscriptstyle 10}{a_{41}}&\cdots\\[-2pt]
+ \vdots&\vdots
+ \end{array}
+ \qquad
+ \begin{aligned}
+ y&=0.b_1b_2b_3b_4\ldots\\
+  &=0.a_{11}a_{12}a_{21}a_{13}\ldots
+ \end{aligned}
+\]
+具体说，先按 $i+j$ 由小到大排，同一条斜线上按 $i$ 递增排。每条斜线只有有限格，所以每格都在有限步内被读到，且恰好被读一次。
+
+重排以后，$y$ 有没有可能从某一位起全是 $1$？只看第一行就知道不会。第一行有无穷多个 $0$，它们在重排后仍占据无穷多个不同的位置。同时 $x_1>0$，这一行至少有一个 $1$，于是 $0<y<1$。从 $y$ 按约定取出的二进制小数恰好就是刚才写下的那一列数字。把它们依次填回原格，便能恢复每一个 $x_i$。这证明了单射性。
+
+这里不必证明每个 $y$ 都能这样得到。例如只在第一位为 $1$ 的小数，填回后从第二行起全为零，便不合要求。反向只要把 $y$ 送到常数列 $(y,y,\ldots)$，再用 Bernstein 定理，便得 $\card{\R^\infty}=\mathfrak c$。
+
+再看自然数列。把每项原样看成实数，就有单射 $\N^\infty\hookrightarrow\R^\infty$。换一个方向，先把实数映到 $(0,1)$，再按上面的约定写出二进制小数，最后把零、一看成自然数，得到一串单射
+\[
+ \R\longrightarrow(0,1)\longrightarrow\{0,1\}^{\Z_+}
+       \longrightarrow\N^\infty.
+\]
+由 Bernstein 定理即得 $\card{\N^\infty}=\mathfrak c$。
+\end{proof}
+
+这也解释了开头带问号的一步。把行号取在 $Z$ 中，列号取在 $Y$ 中，每格填一个 $X$ 中的元素。按行读和按格读给出双射
+\[
+ (X^Y)^Z\longleftrightarrow X^{Z\times Y},\qquad
+ H\longmapsto G,\quad G(i,j)=H(i)(j).
+\]
+反过来，固定 $i$ 就能从 $G$ 读出整行 $H(i)$。取 $X=\{0,1\}$、$Y=Z=\Z_+$，再把格子按斜线排成一列，便得到 $(2^{\aleph_0})^{\aleph_0}=2^{\aleph_0\times\aleph_0}=2^{\aleph_0}$。
+
+
+把实数换成整数、正整数或复数，结论仍然成立。譬如每项是复数时，把实部、虚部交替排成实数列，就得到一个双射。每项是正整数时，先把每项减去一就回到了自然数列。
+\begin{classroomqa}[一列数与这些数组成的集合，能用同一种办法编码吗？]
+数列记住位置，也容许重复。把一列数换成它的值域，就丢掉了这些信息。如果只问一个集合 $A$ 有多少个至多可数子集，可以先试两个例子。
+
+当 $A=\N$ 时，每个子集都至多可数，因而这样的子集一共有 $2^{\aleph_0}$ 个，已经比原集合多。若只许可数无穷的子集，给每个 $S\subseteq\N$ 配上
+\[
+  \{2n\mid n\in S\}\cup\{2n+1\mid n\in\N\}.
+\]
+从偶数部分能读回 $S$，奇数部分保证新集合无穷，故仍有同样多的选择。
+
+当 $A=\R$ 时，各单点集已经给出连续统势的下界。反过来，每个非空至多可数子集都能排成一个数列，有限集允许重复末项。借助选择公理给每个这样的集合选定一种排列，不同集合的排列必然不同，因为值域不同。由刚证的定理，这些子集的势不超过连续统势。加上空集也不改变结论，可以仿照旅馆的办法把可数多个单点集依次挪一位。可见把 $A$ 换掉，答案与 $\card{A}$ 的关系也会改变。
+\end{classroomqa}
+
+\subsection{基数比较与连续统假设}
+
+\paragraph{基数的三歧性} 给定两个集合 $E,F$，三个关系
+\[
+ \card{E}<\card{F},\qquad \card{E}=\card{F},\qquad \card{E}>\card{F}
+\]
+是否有且仅有一个成立？“至多一个”已经有了根据：若两个方向的单射都存在，Bernstein 定理就给出双射，严格不等便不可能成立。困难在“至少一个”——给定任意两个集合，凭什么一定能在某个方向找到单射？在 ZF 中，所有基数都可比较这一命题等价于选择公理。本书采用选择公理，因而可以使用三歧性。
+
+\paragraph{连续统问题} 取幂集总能得到严格更大的势，它会一下跳过某些势吗？从自然数集出发，问题就是能否找到一个集合 $E$，使得
+\[
+ \aleph_0<\card{E}<2^{\aleph_0}.
+\]
+记紧接在 $\aleph_0$ 之后的基数为 $\aleph_1$。Cantor 提出的\emph{连续统假设}断言不存在这样的 $E$，即 $2^{\aleph_0}=\aleph_1$。注意 $\aleph_1$ 的定义只用了基数的次序，等式右边的这个下标不能靠计算幂集得到。如果 ZFC 一致，那么在 ZFC 上添加连续统假设或添加它的否定，各自得到的体系仍然一致。可以把两种情形想成两个都服从原有公理的世界；回头检查刚才重排小数的证明，无论处在哪一个世界，沿斜线读表的对应都一样有效。
+
+回到开头的分数表，沿斜线读并略去重复项便能列出所有正有理数，添上零和负数仍可列。对实数，逐行改动一位却总能造出表外的小数。这还说明实数中有超越数，因为所有代数数放在一起也只占可数多个位置。
+
+\begin{chapterreview}
+\ReviewSection{分数可以列完吗？}
+所谓列完，是让每个元素都出现在某个有限位置。约定 $\N=\{0,1,\dots\}$，$\Z_+=\{1,2,\dots\}$。映射 $f:A\to B$ 给每个 $x\in A$ 指定唯一的 $f(x)\in B$，称 $B$ 为陪域。集合 $A$ 能单射到 $\N$ 时称为至多可数，若与 $\N$ 有双射则称为可数或可列。单射要求不同输入有不同输出，满射要求陪域中的元素都有原像，双射兼有两者。$n\mapsto 2n$ 是从 $\N$ 到非负偶数集的双射，说明真子集也可能与全集等势。
+
+判断映射是否满射时要说明陪域：$x\mapsto x^2$ 从 $\R$ 到 $\R$ 既不单也不满，陪域改为 $[0,+\infty)$ 后满射，定义域也限到 $[0,+\infty)$ 才双射。像集只保 $f(A\cap B)\subseteq f(A)\cap f(B)$（单射时取等号），而原像 $f^{-1}$ 无需反函数即对并、交、补全部保等号。若无限集 $A$ 单射到 $\N$，按像集在 $\N$ 中的递增次序依次取出最小元，即得 $\N$ 到 $A$ 的双射。
+
+把正分数 $m/n$ 放在第 $m$ 行第 $n$ 列，按 $m+n$ 从小到大沿斜线遍历，跳过重复值再添入零和负数，便列出 $\Q$。一般地，用选择公理同时为各行取到 $\Z_+$ 的单射，按网格斜线号取首次出现的最小格号，即证可列个至多可数集之并仍至多可数。对固定次数 $n$，整系数多项式由 $(n+1)$ 个整数决定而可数，每个非零多项式至多 $n$ 个复根，对 $n\in\Z_+$ 取并即得全体代数数可数。
+
+\ReviewSection{怎样否定一张表列出了所有对象？}
+$x$ 属于一族集合的并意味着至少一个集合含 $x$，属于交则要求每一个都含 $x$。否定时逐层交换 $\forall$ 与 $\exists$，保留变量范围与先后次序，最后否定具体条件；这就是 De Morgan 律中取补使并与交互换的根源。例如“对一切 $x\in E$ 存在 $y\in E$ 使 $y>x$”的否定是“$E$ 有最大元”；而“任给 $\eps>0$，存在 $N\in\Z_+$，使所有 $m,n\ge N$ 满足 $|x_m-x_n|<\eps$”的否定，是存在固定的 $\eps>0$，使每段尾部都找得到相差至少 $\eps$ 的两项（$x_n=(-1)^n$ 可取 $\eps=1$）。
+
+若任意性质都能构成集合，便可令 $A=\{B\mid B\notin B\}$ 得 Russell 悖论；在给定集合内按性质筛选则安全。把这种自检思路用于候选表 $T:E\to2^E$，取
+\[
+  A_T=\{x\in E\mid x\notin T(x)\}.
+\]
+对每个 $x$，$A_T$ 与 $T(x)$ 在是否含 $x$ 上恰好相反，故 $T$ 不满射，从而 $\card{E}<\card{2^E}$。同理，若把 $(0,1)$ 列成不以循环 $9$ 结尾的十进制小数表，新数第 $k$ 位从 $1,2$ 中挑一个异于 $a_{kk}$ 的数字，既保值在 $(0,1)$ 又避开 $0.999\dots$ 双重表示歧义，必漏在表外。故 $\R$ 不可数，从而必有超越实数。
+
+\ReviewSection{两边各有单射，怎样拼成双射？}
+给定单射 $\varphi:A\to B$、$\psi:B\to A$，置 $A_0=A$，$B_0=B$，递推 $B_{n+1}=\varphi(A_n)$，$A_{n+1}=\psi(B_n)$，再记 $D_n=A_n\setminus A_{n+1}$ 与 $C=\bigcap_{n\ge0}A_n$。因 $\psi\circ\varphi$ 将每个偶数层 $D_{2k}$ 双射到 $D_{2k+2}$，在偶数层上用 $\psi\circ\varphi$、在奇数层 $D_{2k+1}$ 与 $C$ 上取恒等映射，即得 $A\to A_1=\psi(B)$ 的双射（等价地，在 $\bigcup_{k\ge0}D_{2k}$ 上用 $\varphi$、其余处用 $\psi^{-1}$ 得 $A\to B$ 的双射）。这就证明了 Bernstein 定理。
+
+由 $x\mapsto\tan(\pi(x-1/2))$ 与挪移 $0\mapsto\frac12,\frac1n\mapsto\frac1{n+1}$ 得 $\R\sim(0,1)\sim[0,1)$。把 $[0,1)$ 中的数写成不以循环 $1$ 结尾的二进制小数，记录取 $1$ 的位号即得 $[0,1)\to2^{\Z_+}$ 的单射；反向将子集示性数列写在二进制偶数位（奇数位填 $0$），或写成十进制 $0,1$ 小数，均得 $2^{\Z_+}\to[0,1)$ 的单射，由 Bernstein 定理即有 $\card{\R}=2^{\aleph_0}$。进一步，一列 $(0,1)$ 中的实数对应一张二进制 $0,1$ 表，沿斜线读成单个小数时，第一行的无穷多个 $0$ 与至少一个 $1$ 排除了全 $1$ 尾与端点，配合常数列即证 $\card{\R^\infty}=2^{\aleph_0}$；自然数列夹在 $\{0,1\}^{\Z_+}$ 与 $\R^\infty$ 之间，同样具有连续统势。
+\end{chapterreview}
+
+\begin{furtherreading}
+楼红卫、杨家忠、梅加强《数学分析》上册，§1.4，印刷第 9 至 11 页。定义 1.4.1 中的“可数”和“可列”与本书同义。定理 1.4.3、推论 1.4.4 和定理 1.4.5 把两种对角线读法排在一起。留意一处沿对角线读遍表格，另一处沿对角线修改数字。
+\end{furtherreading}

@@ -1,0 +1,53 @@
+\begin{RefUnit}{17.1}
+\Topic{17.1}{弧长、变差和换参}
+\Fact{可求长性}{连续曲线 $\sigma:[a,b]\to\R^n$ 的长度是所有内接折线长的上确界。各坐标增量的绝对值不超过弦长，弦长又不超过它们的和，故可求长等价于每个坐标有界变差。}
+\Pitfall{最长的弦趋零不保证逼近弧长。把走完的一圈当作一段，这一段弦长始终为零。要用参数步长趋零，先插入一个逼近上确界的固定分割，再用一致连续性控制插点增加的总长度。}
+\Fact{单调分解}{实函数 $f$ 在 $[a,x]$ 上的全变差记为 $V(x)$。若 $V(b)<\infty$，则 $(V+f)/2$ 和 $(V-f)/2$ 不减，二者之差为 $f$。}
+\Reason{用变差可加性得 $V(y)-V(x)\ge|f(y)-f(x)|$，$y>x$。反向用两个不减函数的端点增量之和控制任意分割上的变差和。连续性本身不够，$x\sin(1/x)$ 在零点补零后，沿 $x_k=(\pi/2+k\pi)^{-1}$ 取相邻差，绝对值为 $x_k+x_{k+1}$，总和发散。}
+\Fact{弧长函数连续}{设连续曲线可求长。近似总长的折线若只少 $\eps$，加细后每一小段的弧长都至多比弦长多 $\eps$，因为各段差非负而总差至多 $\eps$。插入 $t$ 和邻近的 $u$ 作相邻分点，令 $u\to t$，弦长趋零，再令 $\eps\to0$。}
+\Reason{记从起点到参数 $t$ 处的累计弧长为 $s(t)$。若 $s(t)=s(u)$，这段弧长为零，故曲线在两点间恒定。于是 $\widetilde\sigma(s(t))=\sigma(t)$ 给出 $[0,L]$ 上的单值参数化，$L$ 为总长。因弦长不超过弧长，$\widetilde\sigma$ 是 $1$-Lipschitz 的。对连续密度，即使没有正则参数，也能用 $\int_0^L f(\widetilde\sigma(s))\,\dd s$ 定义第一型积分。}
+\Fact{第一型积分}{对分段 $C^1$ 曲线与连续密度 $f$，$\int_\sigma f\,\dd s=\int_a^b f(\sigma(t))|\sigma'(t)|\,\dd t$。反向时不变。}
+\Reason{各小段位移为速度积分，弦长不超过速率积分。反向比较时用起点速度近似整段速度，误差之和不超过速度的最大局部振幅乘 $b-a$。先把分段点添入分割，再在各光滑段上用速度的一致连续性，细分后误差便趋零。再加权时，密度振幅乘总长控制误差。连续密度允许曲线短暂停留。反过来若要从弧长步长推出参数步长小，可要求每段速率有正下界。}
+\end{RefUnit}
+
+\begin{RefUnit}{17.2}
+\Topic{17.2}{位移与做功}
+\Fact{平面截球}{从正 $z$ 轴看，单位球面与平面 $x+y+z=0$ 相交的大圆取逆时针方向。取 $e_3=(1,1,1)/\sqrt3$、$e_1=(1,-1,0)/\sqrt2$、$e_2=e_3\times e_1$。参数化为 $e_1\cos t+e_2\sin t$。$\int x\dd x+y\dd y+z\dd z$ 在任意闭路上为零，因为是半径平方一半的端点差。在球面上每一点径向与切向正交，故任意弧段上也为零。}
+\Fact{第二型积分}{对分段 $C^1$ 的有向曲线和连续向量场 $X$，
+\[
+ \int_\sigma X\cdot\dd x=\int_a^b X(\sigma(t))\cdot\sigma'(t)\,\dd t.
+\]
+不需假定速率处处为正。若各段正则，积分也等于 $\int_\sigma X\cdot\tau\,\dd s$，$\tau$ 是正向单位切向量。这里 $X\cdot\tau$ 随行进方向变号，沿原路折返时同一点上两次所用的密度恰好相反。}
+\Reason{将同一段上的力固定成一个取样值，细分后各小位移相加仍得原位移。改用各自取样值的总误差至多为场在各小段的最大振幅乘曲线总长。将两个分割分别与公共细分比较，也能为连续可求长曲线定义做功积分。}
+\Pitfall{单位圆上 $X=(-y,x)$ 与逆时针单位切向量相同，正绕一周得 $2\pi$。反向返回使总功归零，同向再绕一周则总功为 $4\pi$。}
+\end{RefUnit}
+
+\begin{RefUnit}{17.3}
+\Topic{17.3}{切平面与面积}
+\Fact{Gram 行列式与面积公式}{正则 $C^1$ 参数曲面 $\vec\varphi:\Omega\to\R^n$（$\Omega\subseteq\R^m$ 为 Jordan 可测紧集），记 $J=D\vec\varphi$，则 $m$ 维面积倍率为 $\sqrt{\det(J^{\mathsf T}J)}$；在三维二维曲面 $\vec\varphi(u,v)$ 上等于 $|\partial_u\vec\varphi\times\partial_v\vec\varphi|=\sqrt{EG-F^2}$。引用测度论中的 Lipschitz 单射面积公式：若 $A\subseteq\R^m$ Lebesgue 可测、$f:A\to\R^n$ 为 Lipschitz 单射，则 $H^m(f(A))=\int_A\sqrt{\det((Df)^{\mathsf T}Df)}\,\dd x_1\cdots\dd x_m$。当 $\vec\varphi$ 延拓为邻域上的 $C^1$ 满秩映射、除 $H^m$ 零测集外仅覆盖一次、$f$ 在曲面上连续时，第一型曲面积分 $\int_\Sigma f\,\dd\sigma=\int_\Omega f(\vec\varphi)\sqrt{\det(J^{\mathsf T}J)}\,\dd u_1\cdots\dd u_m$。}
+\Reason{正交变换能把满秩的切向量组送进同维的坐标子空间，内积矩阵不变，面积倍率退化为方阵行列式的绝对值。换参数 $\vec\psi=\vec\varphi\circ T$ 时 $D\vec\psi=(J\circ T)DT$，Gram 行列式乘 $(\det DT)^2$，开方后恰补足重积分换元因子 $|\det DT|$。对满秩 $C^1$ 映射，每点可选可逆 $m$ 阶子式并由逆映射定理得局部单射，取闭包仍在单射邻域内的有限个开球覆盖紧集 $\Omega$；球内导数有界故映射为 Lipschitz 单射，依次扣去前面各球后逐块套用上述 Lipschitz 单射面积公式再相加。若有正面积重叠则会重复计数，例如 $\vec\varphi(u,v)=(\cos u,\sin u,v)$ 在 $[0,4\pi]\times[0,1]$ 上倍率恒为 $1$，参数积分得 $4\pi$，点集面积只有 $2\pi$。}
+\Fact{图像与对称性}{对 $z=g(x,y)$，$\dd\sigma=\sqrt{1+|\nabla g|^2}\,\dd x\dd y$。以原点为心、半径 $R>0$ 的球面上，球冠 $z\ge h$（$0\le h\le R$）面积为 $2\pi R(R-h)$。在整球面上 $x^2z$ 的第一型积分为零，反射使密度变号而面积不变。在 $z=2-x^2-y^2\ge0$ 上可将 $x^2$ 换成 $(x^2+y^2)/2$，理由是交换 $x,y$ 后积分相等。}
+\Fact{Hausdorff 维数}{用直径不超过 $\delta$ 的可数覆盖。$s>0$ 时直径 $d$ 的非空块计 $\pi^{s/2}(d/2)^s/\Gamma(1+s/2)$，$s=0$ 时每块计 $1$。其中 $\Gamma(t)=\int_0^\infty x^{t-1}\ee^{-x}\,\dd x$（$t>0$）。取总和的下确界，再令 $\delta\downarrow0$，得到 $H^s$。测度从无穷降为零的临界指数为维数，临界处可有限、为零或为无穷。}
+\Reason{允许覆盖块为任意集合，故把每块与被盖集取交不会增加费用。将覆盖块投影到正方形所在的平面，横、纵跨度都不超过原直径，故每块的投影都能装入以原直径为边长的方块。把第 $j$ 个方块扩大成开方块，增加面积小于 $\eps/2^j$（$j\ge1$）。取有限子覆盖再令 $\eps\downarrow0$，得到单位正方形的任一覆盖都满足 $1\le\sum d_j^2$，其中 $d_j$ 为各块直径。$k^2$ 个等分小方块给出 $\sum d_j^2=2$。若 $0<s<2$，则 $\sum d_j^s\ge\delta^{s-2}$。若 $s>2$，等分覆盖给出 $k^2(\sqrt2/k)^s\to0$。故临界指数为 $2$。}
+\Fact{Koch 曲线}{从有向单位线段出发，每次把各段的中间三分之一换成左侧正三角形的另两边。四条新线段各为原长的三分之一。各次参数化按段均分时间，相邻两次的最大位移至多为 $3^{-k}$，故一致收敛。第 $k$ 层副本的直径 $s$ 次幂之和含因子 $(4/3^s)^k$，给出维数上界 $\ln4/\ln3$。下界须另证。}
+\Pitfall{单位圆柱按高度分 $K$ 层、圆周等分 $L$ 段并相邻层错开半格，令 $\theta=\pi/L$。每片等腰三角形底长 $2\sin\theta$，高 $h=\sqrt{K^{-2}+(1-\cos\theta)^2}$，两腰长 $\sqrt{4\sin^2(\theta/2)+K^{-2}}$，故只要 $K,L\to\infty$ 所有片的最大直径均趋于零。全部 $2KL$ 片总面积将 $K$ 乘入根号得
+\[
+  S(K,L)=2KL\sin\theta\sqrt{K^{-2}+(1-\cos\theta)^2}=2L\sin\theta\sqrt{1+K^2(1-\cos\theta)^2}.
+\]
+因 $1-\cos\theta\sim\pi^2/(2L^2)$，取 $K=L$ 趋于 $2\pi$，$K=L^2$ 趋于 $2\pi\sqrt{1+\pi^4/4}$，$K=L^3$ 时三角形近乎平躺而面积和发散。直接连四边形也须小心：在 $z=xy$ 上，$[0,1]^2$ 四个顶点的像不共面，沿不同对角线剖分面积不等。}
+\end{RefUnit}
+
+\Needspace{8\baselineskip}
+\begin{RefUnit}{17.4}
+\Topic{17.4}{法向与通量}
+\Fact{可定向性}{选取一个连续单位法向量场 $n$ 就选定曲面的一侧。连通且可定向时恰有两种选择，两个单位法向场的内积只能取 $1,-1$，由连续性只能取其一。Möbius 带沿中线一周法向反转，无法如此选定。}
+\Fact{第二型积分与换参符号}{正则曲面 $\vec\varphi(u,v)$ 取向使 $\partial_u\vec\varphi\times\partial_v\vec\varphi$ 朝向选定侧，除零面积集外只覆盖一次。对连续场 $\vec V$，通量为 $\int_\Omega \vec V(\vec\varphi)\cdot(\partial_u\vec\varphi\times\partial_v\vec\varphi)\,\dd u\dd v$。换参 $\vec\psi=\vec\varphi\circ T$ 时满足 $\partial_s\vec\psi\times\partial_t\vec\psi=\det(DT)(\partial_u\vec\varphi\times\partial_v\vec\varphi)\circ T$，连通参数域上反定向换参（$\det DT<0$）使通量积分变号。}
+\Reason{把单位法向量 $\vec n=(\partial_u\vec\varphi\times\partial_v\vec\varphi)/|\partial_u\vec\varphi\times\partial_v\vec\varphi|$ 代入 $\int_\Sigma \vec V\cdot\vec n\,\dd\sigma$，分母与面积倍率相消。图像 $z=g(x,y)$ 取上侧时用 $(-g_x,-g_y,1)$，取下侧整体变号。换参时链式法则与叉积反对称性提出带符号的 $\det(DT)$，与重积分换元因子 $|\det(DT)|$ 相比多出 $\operatorname{sgn}(\det DT)$。}
+\Pitfall{在单位球面 $x,y\ge0$ 的部分取外侧。$\int xyz\,\dd x\wedge\dd y=\int xyz^2\,\dd\sigma=2/15$，而 $\int xyz\,\dd y\wedge\dd z=\int x^2yz\,\dd\sigma=0$。前者下半球上坐标与投影两个负号相消，后者关于 $z$ 为奇。省写楔号仍要保持次序。}
+\Fact{高维超曲面通量}{在 $\R^n$ 中，$(n-1)$ 维可定向正则超曲面 $\Sigma=\vec r(\Omega)$ 的广义叉积 $N$ 由 $w\cdot N=\det(\vec r_{u_1},\dots,\vec r_{u_{n-1}},w)$（$w\in\R^n$）确定，它垂直于切空间且 $|N|$ 恰为面积倍率。当 $N$ 与定向 $\vec n$ 相容、除零面积集外只覆盖一次时，连续场 $\vec v$ 的通量为
+\[
+  \int_\Sigma\vec v\cdot\vec n\,\dd\sigma
+  =\int_\Omega\det\bigl(\vec r_{u_1},\dots,\vec r_{u_{n-1}},\vec v\circ\vec r\bigr)\,\dd u_1\cdots\dd u_{n-1}.
+\]}
+\Fact{验算}{第一卦限内平面 $x+y+z=1$ 的上侧，场 $(x,y,z)$ 与 $(1,1,1)$ 的内积为 $1$，通量等于投影三角形面积 $1/2$。曲面面积则为 $\sqrt3/2$。}
+\end{RefUnit}

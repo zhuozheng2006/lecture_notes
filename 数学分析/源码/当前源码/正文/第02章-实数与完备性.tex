@@ -1,0 +1,1406 @@
+\chapter{添分割补平方之缺\quad 取并集寻最小上界}
+
+边长为 $1$ 的正方形，对角线长应满足 $x^2=2$。用十进制小数可以把它夹得任意准，但简单奇偶分析说明没有分数能满足 $x^2=2$——有理数尽管稠密，仍留有空隙。
+
+要把这类空隙严格填平，须先从最底层的自然数、整数与有理数搭起运算与序的骨架（§2.1），再由实数系公理刻画“不能再填新数”的完备性（§2.2）。本回将用 \textbf{Dedekind 分割}（把所有平方小于 $2$ 的非负有理数连同负有理数收成一个集合）与\textbf{有理柯西列}两种方法实际构造出实数（§2.3、§2.6），证明核心的\textbf{确界存在定理}（非空有上界子集必有上确界，且它在同构意义下唯一决定实数系），进而建立十进制唯一表示以及 Cauchy、平均值、Young 等常用估计不等式（§2.4–2.5）。以下先从自然数公理出发。
+
+\BookSection{2.1}{自然数、归纳法与有理数}
+
+集合和映射给了我们描述数系的语言。分析关心的是取极限时会发生什么，后面构造实数就要回答这个问题。眼下先弄清楚，连加法都还没有定义时，怎样表达“从零开始，接着往下数”。
+
+\begin{courseconcept}
+\begin{definition}[Peano 公理]
+取一个集合 $\N$，指定其中的一个元素和一个取后继的运算，要求它们满足下列五条公理。这个集合称为自然数集，其中的元素称为自然数。
+\begin{enumerate}[label=\arabic*)]
+  \item $0\in\N$。
+  \item 每个自然数 $n$ 都有唯一的后继 $n^+\in\N$。
+  \item 没有自然数的后继是 $0$。
+  \item 不同自然数的后继不同。
+  \item 若 $E\subseteq\N$，$0\in E$，且对每个 $n\in E$ 都有 $n^+\in E$，则 $E=\N$。
+\end{enumerate}
+\end{definition}
+\end{courseconcept}
+
+正在定义自然数，第一条里的 $0$ 是从哪里来的？这里仅给指定的那个元素取一个名字。暂时叫它“苹果”也无妨，等到定义加法时，才会看出它为什么值得叫作零。第二条给出一个映射 $f:\N\to\N$，$f(n)=n^+$。右上角的加号是一个记号，此时“加一”还没有意义。
+
+把每个元素画成一个点，由 $n$ 向 $f(n)$ 画一支箭头。我们期待的是下面这幅图。
+\[
+  0\longrightarrow 0^+\longrightarrow(0^+)^+
+  \longrightarrow\bigl((0^+)^+\bigr)^+\longrightarrow\cdots
+\]
+前两条只保证有一个指定的点，每点恰有一支箭头出去。下面每一次去掉一条公理，看看余下的四条还会容许什么样的图。
+
+\begin{center}
+\begin{tikzpicture}[>=stealth,every node/.style={font=\small},dot/.style={draw=StepOutline,fill=StepShade,circle,minimum size=6mm,inner sep=1pt}]
+ \node[dot] (o) at (0,0) {$0$};
+ \node[dot] (a) at (1.5,0) {$a$};
+ \node[dot] (b) at (3,0) {$b$};
+ \draw[->] (o)--(a); \draw[->] (a)--(b); \draw[->] (b) to[bend left=38] (o);
+ \node at (1.5,-1.35) {去掉第 3 条};
+ \node[dot] (p) at (6,0) {$0$}; \node[dot] (q) at (7.5,0) {$a$};
+ \draw[->] (p)--(q); \draw[->] (q) to[out=55,in=-55,looseness=6] (q);
+ \node at (7,-1.35) {去掉第 4 条};
+\end{tikzpicture}
+\end{center}
+左图中三个点的后继各不相同，含 $0$ 且对后继封闭的集合也一定包含 $a,b$，但 $b$ 的后继又回到了 $0$。第 3 条要求 $0\notin f(\N)$，恰好排除这种情形。右图没有箭头指向 $0$，从 $0$ 出发也确实能到达所有点，可是 $0$ 和 $a$ 的后继都是 $a$。第 4 条要求 $f$ 为单射，这就不允许两支箭头落在同一点。
+
+只改变一支箭头，也能把这两条公理的作用分清。取同一个二元集 $\{0,a\}$，固定 $0^+=a$。若 $a^+=0$，两个点互换，后继映射是双射，却违反第 3 条。若 $a^+=a$，就回到了右图，只违反第 4 条。两种情形都满足第 5 条，因为含 $0$ 且对后继封闭的子集已经含有 $a$。
+
+还有一种可能。保留上面期待的那条链，在旁边另放一条与它不相交的链。新链可以有自己的起点，也可以像整数那样向两端无限延伸。
+\[
+ \begin{array}{ccccc}
+  0&\longrightarrow&a&\longrightarrow&\cdots\\
+  u&\longrightarrow&v&\longrightarrow&\cdots
+ \end{array}
+ \qquad\qquad
+ \begin{array}{ccccccc}
+   & &0&\longrightarrow&a&\longrightarrow&\cdots\\
+  \cdots&\longrightarrow&u&\longrightarrow&v&\longrightarrow&\cdots
+ \end{array}
+\]
+两幅图都满足前四条。右图甚至只有 $0$ 这一个点没有前驱。可是每幅图单取上面一行就已经含有 $0$，而且沿任何箭头走一步也不会走出这一行。第 5 条要求这个子集就是全体，因此两幅图都被排除了。只添一个点也够了。把这个新点记作 $\infty$，规定 $\infty^+=\infty$。新旧两部分的后继互不相撞，原链却已是含 $0$ 且对后继封闭的真子集。
+
+第 5 条叫作\emph{归纳法公理}。直观上说，从 $0$ 出发接连取后继，应当能够走遍整个集合。在尚未定义自然数时，拿“走有限多步”来解释自然数，反而得先说明什么叫有限。公理直接对所有子集提出要求，避开了这个困难。
+
+\begin{courseboard}
+\begin{proposition}
+  每个非零自然数都是唯一一个自然数的后继。
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}若一个非零自然数永远不会作为后继出现，去掉它后余集仍含 $0$ 且对后继封闭，与归纳公理矛盾。
+
+  反证。如不然，存在 $n\in\N$，$n\ne0$，使得 $\forall m\in\N$，$m^+\ne n$。令
+  \[
+    E:=\N\setminus\{n\}.
+  \]
+  则 $0\in E$；且若 $m\in E$，则 $m^+\ne n$，故 $m^+\in E$。由公理 5，$E=\N$，与 $E=\N\setminus\{n\}$ 矛盾。若 $m^+=k^+=n$，由第 4 条又有 $m=k$，所以前驱唯一。
+\end{proof}
+
+\begin{courseconcept}
+\begin{definition}
+  \[
+    1:=0^+,\qquad 2:=1^+,\qquad 3:=2^+,\qquad\dots
+  \]
+\end{definition}
+\end{courseconcept}
+
+\begin{remark}
+  上面是先提出五条要求。能不能从已经有的集合造出符合这些要求的对象呢？von Neumann 的办法是让每个自然数收集它前面所有的自然数。从空集出发，令 $S(x)=x\cup\{x\}$。最初几项是
+  \[
+    0:=\varnothing,\qquad
+    1:=\{\varnothing\},\qquad
+    2:=\{\varnothing,\{\varnothing\}\},\qquad
+    3:=\{\varnothing,\{\varnothing\},\{\varnothing,\{\varnothing\}\}\},\dots
+  \]
+\end{remark}
+
+例如 $S(1)=1\cup\{1\}=\{0,1\}$。若只给 $1$ 套上花括号，所得的 $\{1\}$ 就漏掉了 $0$。
+
+能够一个个写出上面的集合，还没有说明它们能同时放进一个集合。无穷公理给出一个包含空集且对 $S$ 封闭的集合 $I$。在 $I$ 的所有子集中，把含空集且对 $S$ 封闭的子集取交，记所得为 $\omega$。这一族至少有 $I$ 本身，交集含空集且仍对 $S$ 封闭。若 $\omega$ 的子集也有这两条性质，它就参加了刚才取交，必包含 $\omega$，这正是第 5 条。又因 $x\in S(x)$，后继不可能是空集。为了检验单射性，对任意集合族 $A$ 定义其\emph{广义并}为 $\bigcup A:=\{z\mid \exists y\in A,\ z\in y\}$，注意每个 $x\in\omega$ 都满足 $\bigcup x\subseteq x$。空集有这一性质；若 $x$ 有，则
+\[
+ \bigcup S(x)=\bigcup(x\cup\{x\})=(\bigcup x)\cup x=x\subseteq S(x).
+\]
+由刚验证的第 5 条，所有 $x\in\omega$ 都有这一性质。上式还说明取广义并能从 $S(x)$ 唯一恢复 $x$，所以 $S$ 是单射。这样五条要求就都有了着落。
+
+$\N$ 上的加法 $+$ 是二元运算
+\[
+  +:\N\times\N\to\N.
+\]
+
+要给每个 $m$ 规定怎样加 $n$，可先规定加零，再把“多加一个”解释为再取一次后继。例如 $m+2=(m+1)^+$。
+
+\begin{courseconcept}
+\begin{definition}
+  对 $m,n\in\N$，定义
+  \begin{enumerate}[label=\arabic*)]
+    \item $n+0=n$；
+    \item $m+n^+=(m+n)^+$。
+  \end{enumerate}
+\end{definition}
+\end{courseconcept}
+
+\begin{remark}
+  \[
+    m+1=m+0^+=(m+0)^+=m^+.
+  \]
+  特别地，$1+1=1^+=2$，再算一步便有 $1+2=(1+1)^+=3$。这里只用了后继的定义和加法的两条递归规则。加法的交换律、结合律与\emph{加法消去律}（若 $m+k=n+k$，则 $m=n$）均可按同样的归纳思路逐一推导：例如对 $k$ 归纳证消去律时，$k=0$ 显然成立；若 $m+k^+=n+k^+$，则 $(m+k)^+=(n+k)^+$，由公理 4（后继单射）得 $m+k=n+k$，再由归纳假设即得 $m=n$。
+\end{remark}
+
+\begin{courseconcept}
+\begin{definition}[自然数的序]
+  称 $m\le n$（或 $n\ge m$），若存在 $a\in\N$，使得 $m+a=n$。称 $m<n$（或 $n>m$），若 $m\le n$ 且 $m\ne n$。
+\end{definition}
+\end{courseconcept}
+
+可证明：
+\begin{enumerate}[label=(\arabic*)]
+  \item 自反性：$n\le n$；
+  \item 传递性：$a\le b$，$b\le c$ $\Rightarrow$ $a\le c$；
+  \item 反对称性：$a\le b$，$b\le a$ $\Rightarrow$ $a=b$；
+  \item 三歧性：$a<b$、$a=b$、$a>b$ 有且仅有一个成立。
+\end{enumerate}
+
+自反性只需在定义里取 $a=0$。这正说明定义中允许加零有多重要。传递性要把前后两次增加的量合在一起。若 $b=a+u$，$c=b+v$，用结合律便有 $c=a+(u+v)$。
+
+\begin{classroomqa}[整数和自然数已经有了双射，为什么还要把它们分开？]
+等势只比较元素能否一一配对。若还要求配对保持通常的大小关系，$\N$ 的最小元 $0$ 就必须配到 $\Z$ 的最小元。可是无论它配到哪个整数 $k$，都有 $k-1<k$，而 $k-1$ 也应当配到一个自然数。这就矛盾了。若试着只按绝对值比较，$1$ 与 $-1$ 的绝对值相等，却是不同的整数，这样定义的“$\le$”连反对称性也不满足。
+\end{classroomqa}
+
+下面从第 5 条公理导出数学归纳法。先讲加法，是为了能用熟悉的 $n+1$ 表示 $n^+$。即便把 $n+1$ 处处写回 $n^+$，证明仍然成立。
+
+\begin{courseboard}
+\begin{theorem}
+  设 $P_0,P_1,P_2,\dots$ 是一列命题，满足：
+  \begin{enumerate}[label=\arabic*)]
+    \item $P_0$ 成立；
+    \item 对每个 $n\in\N$，若$P_n$ 成立，则可推出 $P_{n+1}$ 成立。
+  \end{enumerate}
+  则对任意 $n\in\N$，$P_n$ 都成立。
+\end{theorem}
+\end{courseboard}
+
+设想一排多米诺骨牌：第一块倒下，每一块倒下都能推倒下一块，为什么不会剩下一块站着？前面画过的两条互不相连的链正好说明了危险所在——第一排全部倒下，对第二排却毫无影响。要排除还有另一排的可能，就要用到第 5 条。
+
+\begin{proof}
+  \textbf{思路：}归纳公理谈的是集合；把命题成立的下标收成一个子集 $E$，起点与递推步恰好对应归纳公理的两个前提。
+
+  令
+  \[
+    E:=\{n\in\N\mid P_n\ \text{成立}\}.
+  \]
+  由 $P_0$ 成立知 $0\in E$；且若 $n\in E$，则 $P_n$ 成立，由 2) 知 $P_{n+1}$ 成立，即 $n^+\in E$。由公理 5，$E=\N$。
+\end{proof}
+
+\begin{courseboard}
+\begin{theorem}
+  设 $m\in\N$，$P_m,P_{m+1},\dots$ 是一列命题，满足：
+  \begin{enumerate}[label=\arabic*)]
+    \item $P_m$ 成立；
+    \item 对每个整数 $n\ge m$，若$P_n$ 成立，则可推出 $P_{n+1}$ 也成立。
+  \end{enumerate}
+  则对任意 $n\ge m$，$P_n$ 都成立。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+令 $Q_k$ 表示 $P_{m+k}$。起点改写为 $Q_0$，递推步改写为 $Q_k$ 推出 $Q_{k+1}$。从零开始归纳即可。这里用到了序的定义，凡 $n\ge m$ 都能写成 $m+k$。
+\end{proof}
+
+若只知道前一项还不够，可把第二个条件换成下面的形式。
+
+2$'$) 对每个整数 $n\ge m$，若$P_m,P_{m+1},\dots,P_n$ 都成立，则可推出 $P_{n+1}$ 也成立，
+
+则结论仍成立。对 $Q_j$ 表示的命题“$P_m,\dots,P_{m+j}$ 全部成立”作从零开始的归纳即可。例如证明每个大于 $1$ 的整数可写成素数之积，若该数是合数，就要同时调用两个较小因数的结论。
+
+$\N$ 上的乘法 $\cdot$ 为二元运算
+\[
+  \cdot:\N\times\N\to\N.
+\]
+
+\begin{courseconcept}
+\begin{definition}
+  $\N$ 上乘法定义如下：
+  \begin{enumerate}[label=\arabic*)]
+    \item $m\cdot0=0$；
+    \item $m\cdot(n^+)=mn+m$。
+  \end{enumerate}
+\end{definition}
+\end{courseconcept}
+
+写出 $m\cdot0$，再从 $m\cdot n$ 算 $m\cdot n^+$，右端只需要已定义的加法。例如
+\[
+ m\cdot 1=0+m=m,\qquad m\cdot 2=m+m.
+\]
+若在 $m\cdot n$ 的基础上多加一次 $m$，所得便是 $m\cdot(n+1)$。加法和乘法都这样逐项规定，叫作\emph{递归定义}。以后要证明分配律等恒等式，也可以循着同一个变量作归纳。
+
+\begin{classroomqa}[要不要先证明，从任意给定的数往回退，总能退到零？]
+假如有两个函数都满足上面的乘法规则，固定 $m$，它们在 $0$ 处相等，在 $n$ 处相等就会在 $n^+$ 处相等。归纳法已经说明它们在每一点都相等。整个证明从零出发，无须从某个很大的数退回来。
+\end{classroomqa}
+
+归纳法能保证满足递归规则的函数至多有一个。这样的函数一定存在吗？试着把它的图像造出来。更一般地，给定集合 $X$、元素 $a\in X$ 和映射 $T:X\to X$，要找 $u:\N\to X$，使
+\[
+ u(0)=a,\qquad u(n^+)=T(u(n)).
+\]
+把 $\N\times X$ 中所有满足下面两个要求的子集取交，记为 $H$。要求是含 $(0,a)$，并且只要含 $(n,x)$ 就含 $(n^+,T(x))$。整个 $\N\times X$ 就符合要求，交集仍符合要求，而且是其中最小的一个。
+
+若只保留起点和由 $H$ 中某一对走一步得到的点，会怎样？令
+\[
+ H'=\{(0,a)\}\cup\{(n^+,T(x))\mid(n,x)\in H\}.
+\]
+由封闭性 $H'\subseteq H$，于是从 $H'$ 中一点走一步一定也在 $H'$ 中。由最小性又有 $H\subseteq H'$，故 $H=H'$。
+
+现在按 $n$ 归纳，证明 $H$ 中第一坐标为 $n$ 的点恰有一个。因为 $0$ 不是后继，起点只有 $(0,a)$。若第一坐标为 $n$ 的点只有 $(n,x)$，由 $H=H'$ 及后继映射的单射性，第一坐标为 $n^+$ 的点就只有 $(n^+,T(x))$。由此 $H$ 确实是一张函数的图像。取 $X=\N$、$a=0$、$T(x)=x+m$，就得到所需的乘法。若改用 $a=m$、$T(x)=x^+$，同一个证明给出加法。
+
+\subsection*{从加法的逆运算到整数}
+
+在 $\N$ 中解 $3+x=5$，答案是 $2$。交换题中两个已知数，变成 $5+x=3$，原来的数系就不够用了。希望总能作减法，便要同时造出新的数和新的运算。
+
+\begin{enumerate}[label=(\arabic*)]
+  \item 在 $a$ 和 $b$ 中间画一横，先用 $a-b$ 记录有序对 $(a,b)$。此处还不能把横线当成已经算过的减法。若希望 $3-5$ 与 $4-6$ 表示同一个数，怎样只用自然数的加法检验这一点？注意到 $3+6=5+4$。照此规定，整数集写作
+  \[
+    \Z:=\{a-b\mid a,b\in\N\},
+  \]
+  规则：$a-b=c-d$ 当且仅当 $a+d=b+c$。满足同一规则的数对归为一类，一个整数就是这样一个等价类。例如 $0-0$、$1-1$、$2-2$ 代表同一个整数。用消去律可验证传递性。若 $a+d=b+c$ 且 $c+f=d+e$，两式相加后消去 $c+d$，便得 $a+f=b+e$。按 $(a-b)+(c-d)=(a+c)-(b+d)$ 相加，换用等价数对时两边相应的交叉和仍相等，故结果与代表的选法无关。
+  \item 做减法时先把减数 $c-d$ 的两个位置互换，再按加法处理。乘法由展开得到
+  \[
+    (a-b)(c-d)=(ac+bd)-(ad+bc).
+  \]
+  若 $a+b'=a'+b$，用这个等式乘 $c$，再把等式左右交换后乘 $d$，将所得两式相加，就能验证把 $a-b$ 换成 $a'-b'$ 不改变所得整数。另一因子同理。整数的次序也可只用自然数的次序刻画，规定 $a-b\le c-d$ 当且仅当 $a+d\le b+c$。若 $a+b'=a'+b$，在后一不等式两边加上 $b'$，代入这个等式再消去 $b$，就得到等价的 $a'+d\le b'+c$。换第二个数的代表也一样。自然数 $n$ 对应 $n-0$。但在 $\Z$ 中，$2x=1$ 仍无解。
+\end{enumerate}
+\begin{courseconcept}
+\begin{definition}[交换群]
+给定集合 $G$ 及二元运算 $+:G\times G\to G$。若满足下面四条，称 $(G,+)$ 为\emph{交换群}，也称 Abel 群。
+\begin{enumerate}[label=G\arabic*),leftmargin=3.2em]
+\item 对所有 $a,b,c\in G$，有 $(a+b)+c=a+(b+c)$。
+\item 对所有 $a,b\in G$，有 $a+b=b+a$。
+\item 存在 $0\in G$，使对每个 $a\in G$ 都有 $a+0=a$。
+\item 对每个 $a\in G$，都存在 $b\in G$，使 $a+b=0$。
+\end{enumerate}
+\end{definition}
+\end{courseconcept}
+在 G3 中，必须由同一个零元为所有 $a$ 服务。G4 中的逆元却可以随 $a$ 改变。比如整数群里，$a-b$ 的逆元就是 $b-a$，它们的和由 $(a+b)-(b+a)$ 表示，等于 $0-0$。加法的结合律、交换律逐个位置用自然数的加法验证即可，所以 $(\Z,+)$ 是交换群。
+
+写成加号只是为了方便。换成正实数的乘法，这四条依次成为乘法的结合律、交换律、$a\cdot1=a$ 和 $a\cdot(1/a)=1$。原来零元的位置现在由 $1$ 占据，逆元就是倒数。
+
+如果不要求 G2，只要求结合律、双侧单位元及每个元素都有双侧逆元，就得到一般的\emph{群}。例如可逆的 $n$ 阶实矩阵在矩阵乘法下组成一般线性群 $\mathrm{GL}_n(\R)$。两个可逆矩阵之积仍然可逆，因为 $(AB)^{-1}=B^{-1}A^{-1}$。单位元是单位矩阵。交换律却未必成立，请比较
+\[
+ A=\begin{pmatrix}1&1\\0&1\end{pmatrix},\qquad
+ B=\begin{pmatrix}2&0\\0&1\end{pmatrix}.
+\]
+$AB$ 的右上角是 $1$，$BA$ 的右上角是 $2$。两者的对角元相同，只看对角元就看不出这个差别。
+
+\subsection*{从乘法的逆运算到有理数}
+
+换一个要求。给定整数 $b\ne0$，想让 $bx=a$ 总有解。我们可以模仿上面构造差的做法，先把问题记录为一个数对 $(a,b)$。若 $(c,d)$ 也记录同一个解，那么把两式分别乘 $d$ 和 $b$ 就会得到 $ad=bc$。这个等式只用了整数乘法，于是可以直接用它规定等价关系。它有传递性，因为 $ad=bc$、$cf=de$ 蕴含 $adf=bde$，可以消去非零的 $d$。
+
+把 $(a,b)$ 所在的类记为 $a/b$。有理数集
+  \[
+    \Q:=\Bigl\{\frac ab\ \Bigm|\ a,b\in\Z,\ b\ne0\Bigr\},
+  \]
+  其中 $\dfrac ab=\dfrac cd$ 当且仅当 $ad=bc$。
+  把整数 $a$ 对应于 $a/1$。分数的和与积依次取 $(ad+bc)/(bd)$ 与 $ac/(bd)$，交叉相乘即可验证等价分数给出相同结果。具体地，若 $ab'=a'b$，则
+\[
+ (ad+bc)b'd=(a'd+b'c)bd,\qquad (ac)b'd=(a'c)bd.
+\]
+两式分别保证和、积在替换第一个代表时不变。交换两个分数，就能同样替换第二个代表。此外，$\Q$ 中每个元素都可表为\emph{既约分数}：先把分母的符号化为正，再将分子与分母同除以最大公因数，即得 $q=a/b$（$a,b\in\Z$，$b>0$ 且 $a,b$ 互素）；例如 $3/6$ 与 $2/4$ 都化为 $1/2$，$0$ 的既约写法是 $0/1$。
+
+从 $\Z$ 到 $\Q$，乘法运算多出了对所有非零元求逆的能力。顺势抽象出这两种常见的代数结构。
+
+\begin{courseconcept}
+\begin{definition}[含幺交换环]
+  设 $G$ 为集合，$+,\times$ 为 $G$ 上的两种二元运算。若满足
+  \begin{enumerate}[label=R\arabic*),leftmargin=3.2em,start=0]
+    \item $(G,+)$ 是一个 Abel 群，即加法满足结合律、交换律，有零元，每个元素都有加法逆元；
+    \item $\times$ 满足结合律；
+    \item $\times$ 满足交换律：$a\times b=b\times a$；
+    \item $G$ 中存在乘法幺元：$\exists1\in G$，使得 $\forall a\in G$，$a\times1=a$；
+    \item $\times$ 与 $+$ 满足分配律：$a\times(b+c)=a\times b+a\times c$，
+  \end{enumerate}
+  则称 $(G,+,\times)$ 为一个{\bfseries 含幺交换环}（commutative ring with unity）。
+\end{definition}
+\end{courseconcept}
+
+例如 $(\Z,+,\cdot)$ 与整系数多项式环都是含幺交换环，两者的乘法幺元都是 $1$。这些条件不要求乘法逆元存在，例如整数中找不到 $2$ 的倒数。
+
+\begin{courseconcept}
+\begin{definition}[域]
+  若含幺交换环 $(G,+,\times)$ 满足 $0\ne1$，且
+  \begin{enumerate}[label=F\arabic*),leftmargin=3.2em]
+    \item 对任意非零元 $a\in G$，都存在 $b\in G$，使得 $a\times b=1$，
+  \end{enumerate}
+  则称 $(G,+,\times)$ 是一个{\bfseries 域}（field）。
+\end{definition}
+\end{courseconcept}
+
+对非零有理数 $a/b$，有 $a\ne0$，故 $b/a\in\Q$ 且两者乘积为 $1$，从而 $(\Q,+,\cdot)$ 是一个域。四则运算中的除法就是乘以乘法逆元，这也是除数必须非零的原因。
+
+在 $\Q$ 上定义序时，先把分母化为正数。对 $b,d>0$，规定 $a/b\le c/d$ 当且仅当 $ad\le bc$，这与分数的代表元无关。
+
+\begin{courseboard}
+\begin{proposition}[稠密性]
+  对任意满足 $p<q$ 的 $p,q\in\Q$，都存在 $r\in\Q$，使得 $p<r<q$。
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+  取 $r=\dfrac{p+q}{2}$。因 $\Q$ 是域，$2\ne0$，所以 $r\in\Q$。又因
+  \[
+     r-p=q-r=\frac{q-p}{2}>0,
+  \]
+  故 $p<r<q$。
+\end{proof}
+
+站在有理数 $p$ 上向右看，能不能指定紧挨着它的下一个有理数？任何候选 $q$ 都会被刚才的中点抢先。这与第一回把有理数排成一列并不矛盾。那一列按分子、分母排列，并没有按大小递增排列。
+
+另一个问题是，若每次只许向右移动同一个正有理数 $p$，无论步子多小，能否用若干步超过指定的有理数 $q$？
+
+\begin{courseboard}
+\begin{proposition}[Archimedes 性质]
+  对任意正有理数 $p$ 和有理数 $q$，都存在 $n\in\Z_+$，使得 $np>q$。
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}正分数 $a/b$ 至少为 $1/b$，走 $b$ 步至少前进一个单位，故只需再乘以一个严格大于 $q$ 的正整数。
+
+  不妨设 $q>0$（否则取 $n=1$）。则存在 $a,b,c,d\in\Z_+$，使得 $p=\dfrac ab$，$q=\dfrac cd$。取 $n=bc+1\in\Z_+$，则 $np=ac+a/b>c\ge q$。
+\end{proof}
+
+\BookSection{2.2}{实数系公理与复数}
+
+\[
+  \N\hookrightarrow\Z\hookrightarrow\Q\hookrightarrow\R
+\]
+
+有理数已经允许我们做四则运算，除数不为零即可。接下来缺的是什么？
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\draw[CourseRecall,thick] (0,0)--node[below]{$1$}(2,0)--node[right]{$1$}(2,2)--node[above left]{$x$}cycle;
+\draw (1.8,0)--(1.8,.2)--(2,.2);
+\node[text width=7.5cm,anchor=west,align=left] at (3,1) {两个直角边各为一个单位，斜边满足 $x^2=2$。若能找到某个共同的长度单位，使直角边与斜边分别为它的 $n$ 倍与 $m$ 倍，那么 $x=m/n$。};
+\end{tikzpicture}
+\end{center}
+
+方程 $x^2=2$ 在 $\Q$ 中无解。假设有解 $x>0$，$x\in\Q$，则 $x=\dfrac mn$，$m,n\in\Z_+$，$m,n$ 互素。$x^2=2$ 即 $m^2=2n^2$，故存在 $k\in\Z_+$ 使得 $m=2k$，代入得 $2k^2=n^2$，从而 $n$ 为偶数，与 $m,n$ 互素矛盾。
+
+回到图上，直角边和斜边找不到共同的长度单位，我们说这两条线段{\bfseries 不可公度}。这一发现曾引发古希腊的“第一次数学危机”：只用整数之比，连单位正方形的对角线长也写不出。
+
+若只从解方程来看，即使添入了全部实数，$x^2+2=0$ 仍没有实根。若希望所有非常数多项式都能分解为一次因式，还须走到复数。
+
+分析中还有一个独立的要求。逐步写出 $1,1.4,1.41,1.414,\ldots$，希望这些越来越细的有理近似能在原来的数系内找到归宿。怎样说明它们确实在逼近同一个位置，又不预先借用 $\sqrt2$ 的存在？
+
+对每个 $n\ge0$，在非负整数中取最大的 $m_n$ 使 $m_n^2<2\cdot10^{2n}$。这样的数存在，$0$ 合格，而 $2\cdot10^n$ 以及更大的整数都不合格。记 $r_n=m_n/10^n$。由最大性及前面已经证明的无有理解，有
+\[
+ r_n^2<2<(r_n+10^{-n})^2.
+\]
+下一位选定后仍有 $r_n\le r_{n+1}<r_n+10^{-n}$，因为 $10m_n$ 合格而 $10(m_n+1)$ 不合格。同样，对任何 $k\ge n$，$r_n\le r_k<r_n+10^{-n}$。因此从第 $n$ 项起任意两项相差小于 $10^{-n}$。若这些数趋于某个有理数 $r$，两边取极限就得到 $r^2=2$，与刚才的证明矛盾。这里用到了后面将证明的极限运算法则。稠密性只让我们在已有的两点之间再找到点，无法保证每个这样的逼近过程都取得极限。
+
+实数系公理：$\R$ 作为一个集合，其上有两个二元运算 $+,\cdot$ 和一个关系 $\le$，满足以下条件：
+
+\begin{enumerate}[label=(\arabic*)]
+  \item $(\R,+,\cdot)$ 是一个域 (F)。
+  \item 序公理 (O)：$\le$ 为 $\R$ 上的一个全序关系：
+  \begin{enumerate}[label=O\arabic*),start=0,leftmargin=3.4em]
+    \item 自反性：$\forall x\in\R$，$x\le x$。
+    \item 反对称性：$\forall x,y\in\R$，若 $x\le y$，$y\le x$，则 $x=y$。
+    \item 传递性：若 $x\le y$，$y\le z$，则 $x\le z$。
+    \item 全序性：$\forall x,y\in\R$，$x\le y$ 与 $y\le x$ 至少有一个成立。
+  \end{enumerate}
+  并且
+  \begin{enumerate}[label=,leftmargin=3.4em]
+    \item AO) 加法保序性：若 $y\le z$，则 $x+y\le x+z$。
+    \item MO) 乘法保序性：若 $x,y\ge0$，则 $xy\ge0$。
+  \end{enumerate}
+  \item 连续公理：
+  \begin{enumerate}[label=,leftmargin=3.4em]
+    \item C1) Archimedes 公理：对任意正实数 $x$ 与实数 $y$，都存在 $n\in\Z_+$，使得 $nx>y$。
+    \item C2) 完备公理：设 $\widetilde{\R}\supseteq\R$，$(\widetilde{\R},+,\cdot,\le)$ 的运算和序在 $\R$ 上保持原义，且满足以上的所有公理 (F)、(O)、(C1)，则必有 $\widetilde{\R}=\R$。
+  \end{enumerate}
+\end{enumerate}
+
+域公理可分成三组记忆。加法满足交换律和结合律，有零元，每个元素都有加法逆元。乘法满足交换律和结合律，有单位元 $1\ne0$，每个非零元都有乘法逆元。两种运算由分配律联系起来。全序只说明怎样比较元素。运算是否保持这种比较，还须另外检查。
+
+不要把 $nx$ 的两种读法混在一起。最初它表示把 $x$ 相加 $n$ 次。在域中把 $n$ 解释成 $n$ 个 $1$ 的和以后，分配律给出
+\[
+ (\underbrace{1+\cdots+1}_{n\text{ 个}})x
+ =\underbrace{x+\cdots+x}_{n\text{ 个}}.
+\]
+因此这两种写法才可以通用。完备公理中“不能再扩大”也有范围，扩大的结构须保持原运算和原序，还要是满足 Archimedes 公理的有序域。允许舍去序时当然可以继续扩大，复数便是例子。
+
+\begin{remark}
+  $(\Q,+,\cdot,\le)$ 满足 (F)、(O)、(C1)，但不满足 (C2)。稠密性只说两个有理数之间还能插入一个有理数。它并不保证一切逐渐缩小的有理区间都能在 $\Q$ 中夹住一个数。
+\end{remark}
+
+\begin{courseconcept}
+\begin{definition}[绝对值]
+  \[
+    |x|:=
+    \begin{cases}
+      x,&x\ge0,\\
+      -x,&x<0.
+    \end{cases}
+  \]
+\end{definition}
+\end{courseconcept}
+
+绝对值满足如下三角不等式，它是后续几乎所有极限估计的出发点。
+
+\begin{courseboard}
+\begin{proposition}[绝对值不等式]
+  \[
+    \bigl|\,|x|-|y|\,\bigr|\le|x+y|\le|x|+|y|.
+  \]
+\end{proposition}
+\end{courseboard}
+
+由 $-|x|\le x\le |x|$ 及 $y$ 的同类不等式相加，得到右边的不等式。再写 $x=(x+y)-y$，便有 $|x|-|y|\le |x+y|$，交换 $x,y$ 即得左边的不等式。
+
+为什么乘法的第一分量出现减号？先设想能添进一个满足 $\ii^2=-1$ 的元素。分配律将迫使我们写出
+\[
+ (x_1+\ii y_1)(x_2+\ii y_2)
+   =(x_1x_2-y_1y_2)+\ii(x_1y_2+x_2y_1).
+\]
+这个试算只用来找规则。定义时可以直接在实数对上规定运算，等规则定好后再找出哪个有序对的平方为 $-1$。
+
+复数域 $(\C,+,\cdot)$：$\R^2$ 中的加法 $+$ 和乘法 $\times$ 如下：
+\begin{align*}
+  (x_1,y_1)+(x_2,y_2)&=(x_1+x_2,\ y_1+y_2),\\
+  (x_1,y_1)\cdot(x_2,y_2)&=(x_1x_2-y_1y_2,\ x_1y_2+x_2y_1).
+\end{align*}
+
+\begin{courseboard}
+\begin{proposition}
+  $(\R^2,+,\cdot)$ 构成了一个域，记为 $\C$。
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+\textbf{思路：}直接按分量展开验证结合律与分配律虽可行，但把复数 $u=(x,y)$ 嵌入二阶实矩阵 $M(u)$，便可直接借用矩阵加法与乘法的运算律一次完成。
+
+写 $u=(x,y)$。逐分量加法的零元为 $(0,0)$，负元为 $(-x,-y)$。为核对乘法，把 $u$ 记成矩阵
+\[
+ M(u)=\begin{pmatrix}x&-y\\y&x\end{pmatrix}.
+\]
+看第一列即可读回 $u$。直接相乘得到 $M(uv)=M(u)M(v)$，又有 $M(u+v)=M(u)+M(v)$，因此结合律和分配律随矩阵的运算律成立。乘法交换律可从两分量的公式直接读出。乘法单位元是 $(1,0)$。当 $(x,y)\ne(0,0)$ 时，令
+\[
+ v=\left(\frac{x}{x^2+y^2},\frac{-y}{x^2+y^2}\right).
+\]
+代入乘法公式得到 $uv=(1,0)$，故每个非零元皆可逆。
+\end{proof}
+
+\begin{remark}
+  可记 $\ii:=(0,1)$，则 $\ii^2=(-1,0)$。并记
+  \[
+    z=x+\ii y:=(x,y),\qquad x=\operatorname{Re}(x+\ii y),\quad y=\operatorname{Im}(x+\ii y).
+  \]
+\end{remark}
+
+试着给复数排个次序。若按 $x+y$ 的大小比较 $x+\ii y$，那么 $1$ 和 $\ii$ 各自都不大于对方，却是两个不同的数，反对称性出了问题。改成先比较实部、实部相同时再比较虚部，就得到一个全序。能不能使全序还与域的运算相容？
+
+在任何有序域中，非零元 $u$ 与 $-u$ 中必有一个为正。它的平方非负，又因域中没有零因子而不为零，于是 $u^2>0$。特别地 $1=1^2>0$，故 $-1<0$。若复数域能有这样的序，代入 $u=\ii$ 却得到 $-1=\ii^2>0$，矛盾。这个障碍在讨论完备性之前就已经出现了。
+
+\begin{courseconcept}
+\begin{definition}[复共轭与模]
+  对复数 $z=x+\ii y$（$x,y\in\R$），定义其{\bfseries 复共轭}与{\bfseries 模}（模长）分别为
+  \[
+    \bar z:=x-\ii y,\qquad |z|:=\sqrt{x^2+y^2}.
+  \]
+\end{definition}
+\end{courseconcept}
+
+把实数 $x$ 送到 $(x,0)$，加法和乘法都保持不变，模长也恰为 $\sqrt{x^2}=|x|$。把一般的 $(x,y)$ 看成平面向量，模长就是它的欧氏长度，共轭则是关于实轴的反射。
+
+\begin{courseboard}
+\begin{proposition}[复数模的乘积与三角不等式]
+  对任意 $z,w\in\C$，都有
+  \[
+    |zw|=|z||w|,\qquad
+    \bigl|\,|z|-|w|\,\bigr|\le |z\pm w|\le |z|+|w|.
+  \]
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}利用 $z\bar z=|z|^2$ 以及共轭对加法、乘法的保持性，把模长平方展开，即可借助实部的界 $\operatorname{Re}(z\bar w)\le|z\bar w|$ 推出所有结论。
+
+  由定义直接按分量验算得 $z\bar z=x^2+y^2=|z|^2$，$\overline{z+w}=\bar z+\bar w$，$\overline{zw}=\bar z\,\bar w$，且对任意复数 $u$ 有 $\operatorname{Re}u\le|u|$。因此
+  \[
+    |zw|^2=(zw)\overline{(zw)}=(z\bar z)(w\bar w)=|z|^2|w|^2,
+  \]
+  取非负平方根即得 $|zw|=|z||w|$。又由 $z\bar w+\bar zw=2\operatorname{Re}(z\bar w)$，
+  \[
+    |z+w|^2=(z+w)(\bar z+\bar w)=|z|^2+2\operatorname{Re}(z\bar w)+|w|^2
+    \le|z|^2+2|z\bar w|+|w|^2=(|z|+|w|)^2,
+  \]
+  开方得 $|z+w|\le|z|+|w|$；将 $w$ 换为 $-w$ 知 $|z-w|\le|z|+|w|$。再写 $z=(z-w)+w$ 与 $w=(w-z)+z$，得 $|z|-|w|\le|z-w|$ 且 $|w|-|z|\le|z-w|$，故 $\bigl||z|-|w|\bigr|\le|z-w|$；同样以 $-w$ 代 $w$ 即得 $\bigl||z|-|w|\bigr|\le|z+w|$。
+\end{proof}
+
+以后在泛函分析中还会把量长度的方法推广为线性空间上的范数。
+
+\begin{remark}
+  广义实数系为 $\R\cup\{+\infty,-\infty\}$。注意 $\pm\infty$ 不是实数。
+\end{remark}
+
+正无穷和负无穷与上一回用来比较集合大小的基数有何关系？两个集合等势，要看能否在它们之间建立双射。这里要做的事简单得多，在实数的两端各添一个符号，规定对每个实数 $a$ 都有
+\[
+  -\infty<a<+\infty .
+\]
+这就给出了扩大后的全序，完全用不着给这两个符号指定集合的势。
+
+部分加法的约定来自极限。譬如 $a_n=n$，$b_n=1+1/n$。第一项趋于正无穷，第二项趋于 $1$，它们的和仍趋于正无穷。一般地，若 $a_n\to+\infty$，$b_n\to b\in\R$，则给定实数 $M$，当 $n$ 足够大时，同时有
+\[
+ a_n>M-b+1,\qquad b_n>b-1.
+\]
+两式相加给出 $a_n+b_n>M$。以后遇到这样的极限，可以用 $(+\infty)+b=+\infty$ 统一记下结论。
+
+同样可以规定 $(+\infty)+(+\infty)=+\infty$。若把上例第二项依次换成 $-n$、$-n^3$ 和 $-n/2$ 呢？这三组数列的第二项都趋于负无穷，和依次为 $0$、$n-n^3$ 和 $n/2$，分别趋于 $0$、$-\infty$ 和 $+\infty$。单凭两项的极限无法给 $(+\infty)+(-\infty)$ 规定一个与极限相容的值。
+
+有了实数的全序与加法结构，顺带记下后文最常用的两类实函数性质——由序刻画的单调性与由平移刻画的周期性，以便随时调用。
+
+\begin{courseconcept}
+\begin{definition}[单调]
+  设 $E\subseteq\R$，$f:E\to\R$。若 $\forall x,y\in E$，$x\le y$，都有 $f(x)\le f(y)$，则称 $f$ 在 $E$ 上{\bfseries 单调递增}；若 $\forall x,y\in E$，$x<y$，都有 $f(x)<f(y)$，则称 $f$ 在 $E$ 上{\bfseries 严格单调递增}。
+\end{definition}
+\end{courseconcept}
+
+把函数值之间的不等号反向，就得到单调递减与严格单调递减。常函数既单调递增又单调递减。只要定义域至少含两点，它就不满足任一严格单调条件。
+
+\begin{courseconcept}
+\begin{definition}[周期函数]
+  设 $f:\R\to\R$。若存在 $T>0$，使得 $\forall x\in\R$，$f(x+T)=f(x)$，则称 $f$ 为以 $T$ 为周期的函数，$T$ 称为{\bfseries 周期}。
+\end{definition}
+\end{courseconcept}
+
+把图像沿横轴平移 $T$，它与自身重合。再移一次仍重合，所以 $2T$ 也是周期。由归纳法，任意正整数倍 $nT$ 都是周期。正弦、余弦各有最小正周期，能否由周期的定义推出这个性质？
+
+\begin{remark}
+  最小正周期不一定存在。例如 Dirichlet 函数
+  \[
+    D(x):=\chi_{\Q}(x)=
+    \begin{cases}
+      1,&x\in\Q,\\
+      0,&x\in\R\setminus\Q.
+    \end{cases}
+  \]
+\end{remark}
+
+加任意有理数不改变一个数的有理性，故每个正有理数都是上述函数的周期。假若有最小正周期 $T$，由 $D(T)=D(0)$ 知 $T$ 有理，于是 $T/2$ 也是周期，矛盾。
+
+\BookSection{2.3}{Dedekind 分割与确界定理}
+
+只标出分母为 $3$ 的有理数，每一对相邻刻度之间还留有长 $1/3$ 的空段。把分母依次放开，刻度就会越来越密。即便如此，前面的斜边问题已经告诉我们，找不到正长的空段与没有遗漏任何位置仍是两件事。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth]
+\foreach \y/\x/\a/\b in {1.25/4/L/U,0/6/{\widetilde L}/{\widetilde U}}{
+ \draw[->] (0,\y)--(10,\y);
+ \foreach \k in {0,...,28} \draw ({.25+.3333*\k},\y-.055)--({.25+.3333*\k},\y+.055);
+ \draw[CourseRecall,very thick,->] (\x,\y+.57)--(\x,\y+.04);
+ \draw[CourseRecall,thick,<-] (.7,\y+.22)--(\x-.25,\y+.22) node[midway,above] {$\a$};
+ \draw[CourseRecall,thick,->] (\x+.25,\y+.22)--(9.3,\y+.22) node[midway,above] {$\b$};
+}
+\fill (5,1.25) circle(1.6pt) node[below] {$q$};
+\fill (5,0) circle(1.6pt) node[below] {$q$};
+\draw[densely dashed] (5,.09)--(5,.83);
+\end{tikzpicture}
+\end{center}
+
+想象在一处切开，把左、右两边的有理数分别记作 $L,U$。若恰好切在有理数上，约定把它放进右边。只记下 $L$ 就够了，因为 $U=\Q\setminus L$。图中改换分界后，有理数 $q$ 从右边到了左边，两个左集便能区分这两次切法。这幅图用来寻找定义。真正构造时，只谈有理数之间的大小，不能预先假定已经有一条填满实数的直线。
+
+实数系的构造采用 Dedekind 分割。设想用一个数左边的全部有理数来指定它。这批数对向左移动封闭，向右却总还能再走一点。在有理端点处规定不含端点，就避免了同一个位置被表示两次。
+
+\begin{courseconcept}
+\begin{definition}[Dedekind 分割]
+  设 $\alpha\subseteq\Q$。称 $\alpha$ 为一个 {\bfseries Dedekind 分割}，若
+  \begin{enumerate}[label=(\arabic*)]
+    \item $\alpha\ne\varnothing$，$\alpha\ne\Q$；
+    \item 对 $p,q\in\Q$，若 $q\in\alpha$，$p<q$，则 $p\in\alpha$；
+    \item $\alpha$ 中无最大元。
+  \end{enumerate}
+\end{definition}
+\end{courseconcept}
+
+若 $\Q\setminus\alpha$ 无最小元，称 $\alpha$ 为一个\emph{无理分割}；若 $\Q\setminus\alpha$ 有最小元，称 $\alpha$ 为一个\emph{有理分割}。称一个 Dedekind 分割为一个实数，全体实数构成的集合为 $\R$。
+
+\begin{remark}
+  设 $p\in\Q$，令
+  \[
+    p^*:=\{q\in\Q\mid q<p\}.
+  \]
+  这是一个 Dedekind 分割，即 $p^*\in\R$。又
+  \[
+    \Q\setminus p^*=\{q\in\Q\mid q\ge p\}
+  \]
+  存在最小元 $p$，故 $p^*$ 为有理分割。
+\end{remark}
+
+有理数 $p$ 是一个数，分割 $p^*$ 却是一个集合。将来要写 $\Q\subseteq\R$，两者怎样联系起来？先逐条核对。$p-1\in p^*$ 而 $p\notin p^*$。小于 $p$ 的数再往左走，仍小于 $p$。给定 $q<p$，还有 $q<(q+p)/2<p$，故 $p^*$ 没有最大元。
+
+反过来，设 $\Q\setminus\alpha$ 有最小元 $p$。所有小于 $p$ 的有理数都必须在 $\alpha$ 内。若 $q\ge p$ 且 $q\in\alpha$，则由相等或向下封闭可知 $p\in\alpha$，矛盾。因此 $\alpha=p^*$。从有理数得到有理分割，再取其补集的最小元，恰好回到原来的数。这两步互逆，给出两类对象之间的双射。
+
+在构造的这几步里，$k,m,n$ 通常表示整数，$p,q,r,s$ 表示有理数，$\alpha,\beta,\gamma$ 表示分割。写 $p\in\alpha$ 是在判断一个有理数是否在某个集合中，写 $p^*\subseteq\alpha$ 才是在比较两个集合。后面还要核实这种对应保持大小和运算。
+
+\begin{courseboard}
+\begin{lemma}
+  存在无理分割。
+\end{lemma}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}若所有分割都有理，则构造毫无新意；借用 $x^2=2$ 无有理解的缺口，将负有理数与平方小于 $2$ 的非负有理数合为下集 $\alpha$，再纯用有理运算构造左右小步移动以证 $\alpha$ 无最大元且补集无最小元。
+
+  只收进满足 $p^2<2$ 的数是不够的，譬如 $0$ 入选，$-2$ 却落选，破坏了向下封闭。于是先在非负有理数中作平方比较，再把全体负有理数添进去，考虑
+  \[
+    \alpha:=\{p\in\Q\mid p\ge0,\ p^2<2\}\cup0^*.
+  \]
+  (1) $0\in\alpha$，$2\notin\alpha$，故 $\alpha\ne\varnothing$，$\alpha\ne\Q$。
+
+  (2) 若 $p<q$ 且 $q\in\alpha$：当 $p<0$ 时 $p\in0^*\subseteq\alpha$；当 $0\le p<q$ 时，由 $q\in\alpha$ 得 $q^2<2$，故 $p^2<q^2<2$，即 $p\in\alpha$。
+
+  (3) $\alpha$ 中无最大元。任取 $p\in\alpha$，找 $r\in\Q$，$r>0$，使得 $p+r\in\alpha$。若 $p\le0$，取 $r=1-p$ 即可。
+
+对 $p>0$，从目标倒推，所求的 $r>0$ 应当满足
+\[
+ (p+r)^2<2\quad\Longleftrightarrow\quad r(2p+r)<2-p^2 .
+\]
+右边是已知的正有理数。难处只在左边两处都有 $r$。先把括号里的 $r$ 放宽到 $2$，按 $r(2p+2)=2-p^2$ 来取，取完再验 $r$ 确实小于 $2$。事实上
+\[
+ 0<r=\frac{2-p^2}{2p+2}<\frac{2}{2p+2}<1 .
+\]
+于是 $r(2p+r)<r(2p+2)=2-p^2$。实际上，刚验出的 $r<1$ 还给出了更紧的上界
+\[
+ (p+r)^2<p^2+(2p+1)r=p^2+(2p+2)r-r=2-r<2 .
+\]
+只用有理数的运算，我们已经把 $p$ 向右移动了一小步。
+
+  最后证 $\Q\setminus\alpha$ 无最小元。注意到
+  \[
+    \Q\setminus\alpha=\{q\in\Q\mid q>0,\ q^2>2\}.
+  \]
+这一次要从右边往左移。展开 $(p-r)^2=p^2-2pr+r^2$，末项是个有利的正数。只需让前两项之和恰好等于 $2$，不用再解二次方程。还要检查 $p-r>0$，否则仅由平方大于 $2$ 不能断定它在补集里。
+
+  任取 $p\in\Q\setminus\alpha$，取 $r=\dfrac{p^2-2}{2p}$。注意到 $r<\dfrac p2<p$，则
+  \[
+    (p-r)^2=p^2-2pr+r^2>p^2-2pr=2,
+  \]
+  故 $p-r\in\Q\setminus\alpha$，且 $p-r<p$。因此 $\Q\setminus\alpha$ 无最小元，$\alpha$ 为无理分割。
+\end{proof}
+
+如果把分母里的 $2$ 改成 $200$，还行吗？试令
+\[
+  r_C=\frac{2-p^2}{2p+C},\qquad C\in\Q,\quad C\ge2,\quad 0<p,\ p^2<2.
+\]
+有 $0<r_C<1\le C$，所以 $r_C(2p+r_C)<r_C(2p+C)=2-p^2$。每个这样的 $C$ 都给出一种取法。向右移时要压住展开式中的正项 $r^2$，向左移时则刚好能利用这个正项。两边要解决的问题不同，不必强求两次移动使用同一公式。
+
+\begin{center}
+\begin{tikzpicture}[x=2.9cm,y=.87cm,>=Stealth]
+ \draw[->] (0,0)--(2.58,0) node[right] {$x$};
+ \draw[->] (0,-2.3)--(0,4.05) node[above] {$y$};
+ \draw[domain=0:2.4,samples=70,thick,CourseRecall] plot(\x,{\x*\x-2}) node[right] {$y=x^2-2$};
+ \draw[thick] (1.22,-1.472)--(2.32,3.368);
+ \draw[densely dashed] (2.2,0)--(2.2,2.84);
+ \fill (2.2,2.84) circle (1.4pt) node[above left] {$(p,p^2-2)$};
+ \fill (2.2,0) circle (1pt) node[below] {$p$};
+ \fill ({sqrt(2)},0) circle (1pt) node[above left] {$\sqrt2$};
+ \fill ({6.84/4.4},0) circle (1pt) node[below right] {$p-r$};
+\end{tikzpicture}
+\end{center}
+
+刚才把 $p$ 换成 $p-r$，在数值计算中正是牛顿法的一步。暂借后面的切线知识看这幅图。在 $(p,p^2-2)$ 处作切线，
+\[
+ y=(p^2-2)+2p(x-p).
+\]
+横轴交点的横坐标恰为
+\[
+ p-\frac{p^2-2}{2p}=p-r.
+\]
+例如从 $2$ 出发，依次得到 $3/2$、$17/12$、$577/408$。若把图中的正根记作 $a$，代入 $a^2=2$ 后还有
+\[
+ (p-r)-a=\frac{(p-a)^2}{2p}.
+\]
+每走一步，误差的分子就变成原误差的平方。图里的根和切线是为了解释计算方法，前面证明分割存在时只用到了有理数运算。
+
+\begin{example}[用同一个分式检查分界的两侧]
+对正有理数 $q$，想把它向 $\sqrt2$ 推近一点，又不想预先借用这个实数。写出
+\[
+ T(q)=q+\frac{2-q^2}{q+2}=\frac{2q+2}{q+2},\qquad
+ T(q)^2-2=\frac{2(q^2-2)}{(q+2)^2}.
+\]
+第一式说明怎样移动，第二式说明走完仍在原来的一侧。于是 $q^2<2$ 时有更大的有理数仍在分割里，$q^2>2$ 时有更小的有理数仍在补集里。负数和零的右边还有 $1$。这同时解释了为什么这个下集没有最大元、它的补集没有最小元。前者是分割的要求，有理数对应的分割同样满足；真正排除有理数的是后者。
+\end{example}
+
+在 $\R$ 上定义序。
+
+\begin{courseconcept}
+\begin{definition}
+  设 $\alpha,\beta\in\R$。称 $\alpha\le\beta$，当且仅当 $\alpha\subseteq\beta$。
+\end{definition}
+\end{courseconcept}
+
+\begin{remark}
+  设 $p^*,q^*\in\R$，则
+  \[
+    p^*\le q^*\iff p^*\subseteq q^*
+    \iff\{r\in\Q\mid r<p\}\subseteq\{r\in\Q\mid r<q\}
+    \iff p\le q.
+  \]
+\end{remark}
+
+最后一步怎样倒着读？若 $p>q$，那么 $q\in p^*$ 而 $q\notin q^*$，包含关系立刻失败。这就证明原有的大小关系在换成分割后仍然不变。
+
+下面验证 $\le$ 满足序公理。
+
+\begin{proof}
+  一般的两个集合未必可以比较包含关系，分割却都向左封闭。找到一个只属于其中一边的点，就能判定另一边的所有点都在它左侧。
+
+  自反性、传递性与反对称性均直接继承自集合包含关系 $\subseteq$。下面证全序性：设 $\alpha\le\beta$ 不成立，则 $\alpha\not\subseteq\beta$，即存在 $p\in\Q$，使得 $p\in\alpha$，$p\notin\beta$。对任意 $q\in\beta$，必有 $q<p$；否则若 $q\ge p$，由 $\beta$ 为 Dedekind 分割得 $p\in\beta$，矛盾。故 $\beta\subseteq\alpha$，即 $\beta\le\alpha$。
+\end{proof}
+
+这里两次用了向下封闭。第一次对 $\beta$ 使用，由 $p\notin\beta$ 推出其中每个 $q$ 都比 $p$ 小。第二次对 $\alpha$ 使用，由 $p\in\alpha$ 把这些 $q$ 全部收进 $\alpha$。若去掉这个条件，$\{0\}$ 和 $\{1\}$ 已经不能按包含关系比较。
+
+若每个 $x\in E$ 都满足 $x\le u$，便称 $u$ 为上界。最小的上界称为上确界，记为 $\sup E$。反向比较，最大的下界称为下确界，记为 $\inf E$。
+
+一个上界常常容易找到。若 $\beta$ 是上界，每个大于 $\beta$ 的数也是上界。要从这些选择里挑出最紧的一个，需同时验证
+\[
+ \forall\alpha\in E,\quad\alpha\le\gamma,\qquad
+ \forall\sigma\in\R,\quad
+   \bigl[(\forall\alpha\in E,\ \alpha\le\sigma)\Longrightarrow\gamma\le\sigma\bigr].
+\]
+前一句说 $\gamma$ 是上界，后一句说任何上界都不小于它。若有两个数符合要求，把对方当作第二句中的 $\sigma$ 就得到两个方向的不等式，反对称性迫使两数相等。上确界（supremum）的唯一性已经清楚，存在性仍待证明。将序反向，就得到下确界（infimum）。
+
+最大元还必须属于原集合本身。例如对开区间 $E=(0,1)$，虽然 $1,2,3$ 都是它的上界，而对任意 $b<1$ 取 $c=\max\{0,b\}$ 后总有 $(1+c)/2\in E$ 且大于 $b$，从而 $1$ 是 $E$ 的最小上界；但 $1\notin E$，因此不能记作 $\max E=1$。此处暂借熟悉的实数运算作直观说明，随后的构造证明只用到分割的序结构。
+
+上确界是否存在，还要看允许在哪个数系内取上界。刚才由平方与 $2$ 的比较构造的无理分割 $\alpha$，看成 $\Q$ 的子集时，它的有理上界恰好组成 $\Q\setminus\alpha$。因为分割内的每一点都能往右移，分割外的每一点却都在整个分割的右侧。补集没有最小元，故 $\alpha$ 在 $\Q$ 内没有上确界。
+
+再看 \S2.2 里由小数截断得到的集合
+\[
+ A=\{1,1.4,1.41,1.414,\ldots\}=\{r_n:n\ge0\}\subseteq\Q .
+\]
+它有有理上界 $2$。若 $b\in\Q$ 是它的上界，则 $b\ge1$，而且 $b^2>2$。因为 $b^2=2$ 已经排除，若 $b^2<2$，可选 $n$ 使 $10^{-n}<\min\{1,(2-b^2)/(2b+1)\}$，于是 $(b+10^{-n})^2<2$。这同 $r_n\le b$ 和 $(r_n+10^{-n})^2>2$ 矛盾。现在照前面向左移动的办法，取
+\[
+ b'=b-\frac{b^2-2}{2b}.
+\]
+便有 $0<b'<b$ 且 $(b')^2>2$。所以 $b'$ 仍比每个 $r_n$ 大。无论怎样挑选一个有理上界，都能再降低一点，所缺的是一个最小的\emph{有理}上界。
+
+\begin{courseboard}
+\begin{theorem}
+  $\R$ 中非空有上界的集合 $E$ 都在 $\R$ 中有上确界。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}分割按包含关系排序，任何上界都必须包含族中每个分割，因而必包含它们的并 $\beta$；只需检验 $\beta$ 本身仍是分割，它便自动是最小上界。
+
+  设 $E\subseteq\R$，$E\ne\varnothing$，设 $\gamma\in\R$ 为 $E$ 的一个上界。令
+  \[
+    \beta:=\bigcup_{\alpha\in E}\alpha .
+  \]
+  先证 $\beta$ 为一个 Dedekind 分割。
+
+  (1) 由 $E\ne\varnothing$ 且每个分割非空，得 $\beta\ne\varnothing$。由于 $\gamma$ 为 $E$ 的上界，每个 $\alpha\in E$ 都满足 $\alpha\subseteq \gamma$，故 $\beta\subseteq\gamma$。又 $\gamma\ne\Q$，故 $\beta\ne\Q$。
+
+也可以明确指出哪个有理数被排除了。设 $\gamma$ 是给定的上界，取 $p\in\Q\setminus\gamma$。对任意 $\alpha\in E$ 和 $q\in\alpha$，由 $\alpha\subseteq\gamma$ 得 $q\in\gamma$，故 $q<p$。否则 $\gamma$ 的向下封闭性会迫使 $p\in\gamma$。同一个 $p$ 不属于任何一个 $\alpha$，因而不属于它们的并。若各个分割只各自漏掉某个点，这些点可以互不相同，取并后就未必还能漏掉点。例如 $\bigcup_{p\in\Q}p^*=\Q$，因为任一 $q\in\Q$ 都属于 $(q+1)^*$。
+
+  (2) 若 $q\in\beta$，则存在 $\alpha\in E$，使得 $q\in\alpha$。故对任意 $p<q$，必有 $p\in\alpha$，从而 $p\in\beta$。
+
+  (3) $\forall p\in\beta$，存在 $\alpha\in E$，使得 $p\in\alpha$。由于 $\alpha$ 中无最大元，存在 $q\in\alpha$，使得 $q>p$，从而存在 $q\in\beta$，使得 $q>p$，即 $\beta$ 中无最大元。
+
+  综上，$\beta$ 是一个分割。
+
+  再证 $\beta$ 为 $E$ 的上确界。
+
+  1) 对任意 $\alpha\in E$，$\alpha\subseteq\beta$，即 $\alpha\le\beta$，故 $\beta$ 为 $E$ 的上界。
+
+  2) 若 $\sigma$ 也是 $E$ 的上界，则对任意 $\alpha\in E$ 都有 $\alpha\le\sigma$，即 $\alpha\subseteq\sigma$，故
+  \[
+    \bigcup_{\alpha\in E}\alpha\subseteq\sigma,
+  \]
+  即 $\beta\le\sigma$。
+\end{proof}
+
+\begin{remark}
+  对非空有下界的集合，取全体下界的上确界即得下确界。这个上确界不超过原集合的每个元素，故本身也是下界。若直接把所有分割取交，会出什么问题？例如
+\[
+ \bigcap_{n\ge1}(1/n)^*=\{q\in\Q:q\le0\}.
+\]
+右边包含 $0$ 却不含任何正有理数，因而有最大元，不是分割。先找出所有下界再取上确界，就避开了这个障碍。
+\end{remark}
+
+为什么空集的上确界约定为负无穷？在广义实数的范围内，每个数都是空集的上界，因为找不到一个属于空集的元素来违反上界条件。这些上界中最小的是 $-\infty$。相反，若非空的 $E\subseteq\R$ 没有实数上界，那么广义实数中只剩 $+\infty$ 能作上界。把序反过来，便得到下确界的相应约定。
+\[
+\begin{array}{ll}
+ \sup\varnothing=-\infty,&\inf\varnothing=+\infty,\\
+ \sup E=+\infty\quad(E\text{ 无实数上界}),&
+ \inf E=-\infty\quad(E\text{ 无实数下界}).
+\end{array}
+\]
+
+\begin{courseboard}
+\begin{lemma}[有理分割的稠密性]
+  若 $\alpha,\beta\in\R$，$\alpha<\beta$，则存在 $p\in\Q$，使得 $\alpha<p^*<\beta$。
+\end{lemma}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}从差集 $\beta\setminus\alpha$ 中取出的 $p_0$ 可能恰是较小分割的端点；利用 $\beta$ 无最大元向右多走一步，即可使两端不等号都严格成立。
+
+  由于 $\alpha<\beta$，故存在 $p_0\in\beta\setminus\alpha$（$\alpha\ne\beta$）。由于 $\beta$ 中无最大元，存在 $p\in\beta$，使得 $p>p_0$。于是
+  \[
+    \alpha\le p_0^*<p^*<\beta .
+  \]
+\end{proof}
+
+回想两次切割的图。两处分界若不同，确实能找到一个有理点，把它留在一个分割里而排除在另一个之外。为什么还要从 $p_0$ 向右多走一步？若 $\alpha=1^*$，$\beta=2^*$，那么 $p_0=1$ 已属于 $\beta\setminus\alpha$，可 $p_0^*=\alpha$。要严格落在两界之间，须在 $\beta$ 里另取比 $p_0$ 大的 $p$。这时 $p_0\in p^*\setminus\alpha$，而 $p\in\beta\setminus p^*$，两处严格不等号各有一个见证。
+
+给定一个实数 $\alpha$ 和一个正的有理数 $r$。能否用两个有理端点把 $\alpha$ 夹在中间，还指定两端的距离恰好为 $r$？
+\begin{center}
+\begin{tikzpicture}[x=1.15cm,y=1cm,>=Stealth]
+\draw[->] (0,0)--(8.1,0);
+\foreach \x/\a in {1/{p^*},3.2/{\alpha},7/{(p+r)^*}}{
+\draw (\x,.08)--(\x,-.08) node[below] {$\a$};}
+\draw[<->,CourseRecall] (1,.38)--node[above] {$r$}(7,.38);
+\end{tikzpicture}
+\end{center}
+两处分界能否用有理点分开，两端距离能否预先指定，这是两种不同的要求。第二个问题还需要控制步长。
+
+\begin{courseboard}
+\begin{lemma}[有理数集在实数中的稠密性]
+  设 $\alpha\in\R$，$r\in\Q$，$r>0$，则存在 $p\in\Q$，使得 $p^*<\alpha<(p+r)^*$。
+\end{lemma}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}从分割内部以步长 $r/2$ 等距前进，由 $\Q$ 的 Archimedes 性必在有限步内走出分割；取首次离开前的位置 $p$，右端多留出半个步长即可保证严格不等式。
+
+  取 $p_0\in\alpha$，$\tilde p\notin\alpha$，$p_0<\tilde p$。令
+  \[
+    p_k:=p_0+k\cdot\frac r2\qquad(k\in\N).
+  \]
+  由 $\Q$ 的 Archimedes 性，存在 $n\in\Z_+$，使得 $p_n>\tilde p$。设 $m$ 为使 $p_m\notin\alpha$ 的最小正整数，令 $p=p_{m-1}$。由于 $p_{m-1}\in\alpha$，而 $p_m=p+\dfrac r2\notin\alpha$，故
+  \[
+    p^*<\alpha\le\Bigl(p+\frac r2\Bigr)^*<(p+r)^*.
+  \]
+\end{proof}
+
+\begin{remark}
+  此外，对任意 $q\in\Q$ 满足 $q^*<\alpha$，还可以取到上述 $p$，使得 $p\ge q$。
+
+为什么能兼顾这项额外要求？若 $q\notin\alpha$，则 $\alpha$ 的每个成员都小于 $q$，于是 $\alpha\subseteq q^*$，与 $q^*<\alpha$ 矛盾。所以从 $p_0=q$ 出发即可。
+\end{remark}
+
+\begin{courseboard}
+\begin{corollary}
+  \[
+    \alpha=\sup\{p^*\mid p^*<\alpha\}=\sup\{p^*\mid p^*\le\alpha\}.
+  \]
+\end{corollary}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}若所有小于 $\alpha$ 的有理分割取上确界后仍严格小于 $\alpha$，稠密性便会在间隙中再插进一个有理分割，导出矛盾。
+
+  由定义，$\alpha$ 为 $\{p^*\mid p^*<\alpha\}$ 的上界，故
+  \[
+    \alpha\ge\sup\{p^*\mid p^*<\alpha\}.
+  \]
+  若“$=$”不成立，则
+  \[
+    \alpha>\sup\{p^*\mid p^*<\alpha\},
+  \]
+  由稠密性，存在 $q\in\Q$，使得 $\sup\{p^*\mid p^*<\alpha\}<q^*<\alpha$，这与 $\sup$ 为上界矛盾。另一等式同理可得。
+\end{proof}
+
+\begin{classroomqa}[有理数是一个数，分割是一堆数，为什么还能说有理数是实数？]
+先把有理数 $p$ 送到 $p^*$。由有理分割与有理数的双射，$p^*$ 代表的恰是 $p$。不过，作为一个在旧数系上做过加法的人，很自然会追问，能否先把两个数送进新数系，在那里相加，再得到原来和的代表？要让这一点成立，就要核对 $p^*+q^*=(p+q)^*$。乘法也一样。完成这些核对后，就可以把这个对应当作嵌入来用。
+\end{classroomqa}
+
+怎样定义两个分割的和？在它们各自左边选有理数，在有理数中求和，再对所有这些和所代表的分割取上确界。整个过程无须事先知道两个实数如何相加。
+
+\begin{courseconcept}
+\begin{definition}
+  设 $\alpha,\beta\in\R$，定义
+  \[
+    \alpha+\beta:=\sup E_{\alpha,\beta},\qquad
+    E_{\alpha,\beta}:=\{(p+q)^*\mid p^*\le\alpha,\ q^*\le\beta\}.
+  \]
+\end{definition}
+\end{courseconcept}
+
+\begin{remark}
+  取有理数 $p_1,p_2,q_1,q_2$，使 $p_1^*<\alpha<p_2^*$、$q_1^*<\beta<q_2^*$。则 $(p_1+q_1)^*$ 属于 $E_{\alpha,\beta}$，而 $(p_2+q_2)^*$ 是它的上界，故上确界存在。
+\end{remark}
+
+\begin{remark}
+  \[
+    p^*+q^*=(p+q)^*.
+  \]
+  加法满足交换律、有零元 $0^*$，并保持序关系。事实上，两个下近似的次序可以互换。加 $0^*$ 时 $q\le0$，故 $(p+q)^*\le p^*\le\alpha$。取 $q=0$ 又可得到全部 $p^*\le\alpha$，由上一推论知上确界正是 $\alpha$。若把一个加数换成更大的分割，允许的下近似只会增加，因此和不会减小。
+\end{remark}
+
+还有一种加法，直接把两个分割中的数两两相加，得到
+\[
+  S=\{u+v\mid u\in\alpha,\ v\in\beta\}.
+\]
+要看它与上确界的定义是否一致，只须比较 $S$ 和 $\bigcup E_{\alpha,\beta}$。给定 $u\in\alpha$、$v\in\beta$，因分割没有最大元，可在各自分割中取更大的 $p,q$，于是 $u+v\in(p+q)^*$。反过来，若 $w<p+q$ 且 $p^*\le\alpha$、$q^*\le\beta$，把余量一分为二，令 $d=(p+q-w)/2>0$。便有 $p-d\in\alpha$、$q-d\in\beta$，两者之和正是 $w$。所以 $S$ 就是所定义的和。以后验证运算律，写成上确界更便于把误差单独估计出来。
+
+先证一个消去误差的引理。这里还没有证明加法结合律，也没有定义减法，因而不能直接把两个分割相减来量出间距。
+
+\begin{courseboard}
+\begin{lemma}
+若每个正有理数 $s$ 都满足 $\alpha\le\beta+s^*$，则 $\alpha\le\beta$。
+\end{lemma}
+\end{courseboard}
+\begin{proof}
+若 $\beta<\alpha$，两次应用稠密性得 $\beta<q^*<p^*<\alpha$。令 $s=p-q$，则
+\[
+ \beta+s^*\le q^*+(p-q)^*=p^*<\alpha,
+\]
+与假设矛盾。这次减法只在有理数域中进行。
+\end{proof}
+
+加法的结合律证明如下。
+
+\begin{proof}[结合律的证明]
+  \textbf{思路：}用宽度为 $s$ 的有理分割区间夹住三个加数，则两种加括号的和都夹在相差 $3s$ 的同一对有理和之间；借用上一消误差引理即可消除差距。
+
+  设 $\alpha,\beta,\gamma\in\R$。任取 $s\in\Q$，$s>0$。由稠密性，$\exists p,q,r\in\Q$，使得   \[
+    p^*<\alpha<(p+s)^*,\qquad
+    q^*<\beta<(q+s)^*,\qquad
+    r^*<\gamma<(r+s)^*.
+  \]
+  则
+  \begin{align*}
+    \alpha+(\beta+\gamma)
+    &\le(p+s)^*+\bigl((q+s)^*+(r+s)^*\bigr)\\
+    &=(p+q+r+3s)^* .
+  \end{align*}
+  有理数的结合律允许我们把右边重排成
+  \[
+    \bigl((p^*+q^*)+r^*\bigr)+(3s)^*
+    \le \bigl((\alpha+\beta)+\gamma\bigr)+(3s)^* .
+  \]
+  给定任意正有理误差 $t$，取 $s=t/3$，上面的引理便给出
+  \[
+    \alpha+(\beta+\gamma)\le(\alpha+\beta)+\gamma .
+  \]
+  同理 $(\alpha+\beta)+\gamma\le\alpha+(\beta+\gamma)$。由反对称性，
+  \[
+    (\alpha+\beta)+\gamma=\alpha+(\beta+\gamma).
+  \]
+\end{proof}
+
+正分割 $\alpha$ 大于某个正有理分割，任意分割 $\gamma$ 小于某个有理分割。因此有理数的 Archimedes 性及加法保序性给出 $n\alpha>\gamma$（某个 $n\in\Z_+$）。为构造加法逆元，设 $\alpha\in\R$，令
+\[
+  E:=\{\gamma\in\R\mid\gamma+\alpha\le0^*\}.
+\]
+
+\begin{courseconcept}
+\begin{definition}[加法逆元]
+  定义 $\beta:=\sup E$。可证明 $\alpha+\beta=0^*$，故可记 $\beta=-\alpha$。
+\end{definition}
+\end{courseconcept}
+
+ 验证逆元时，先用有理分割把 $\alpha$ 夹住，再把上下界反向。给定正有理数 $s$，取 $p^*<\alpha<q^*$ 且 $q-p<s$。则 $(-q)^*\in E$，而 $\gamma>(-p)^*$ 时，取 $r^*,t^*$ 分别严格介于 $(-p)^*,\gamma$ 与 $p^*,\alpha$ 之间，便有 $\gamma+\alpha\ge(r+t)^*>0^*$。所以 $E$ 非空且有上界，$(-q)^*\le\beta\le(-p)^*$。于是
+\[
+  (p-q)^*\le\alpha+\beta\le(q-p)^* .
+\]
+两端离零的有理距离都小于任给的 $s$，由稠密性即得 $\alpha+\beta=0^*$。现在若 $\alpha<\beta$，两边加 $\gamma$ 后也必为严格不等式，因为若相等，加回 $-\gamma$ 会得到 $\alpha=\beta$。特别地，取负号会反向，正分割的相反数是负分割。
+
+在 $\R$ 上定义乘法。在正数范围内，把任一因子换成较小的正有理数，乘积只会变小。因而可以仿照加法取上确界，先规定有理分割的乘积为 $(pq)^*$。
+
+\begin{courseconcept}
+\begin{definition}
+  对 $\alpha,\beta>0^*$，定义
+  \[
+    M_{\alpha,\beta}:=\{(pq)^*\mid 0^*<p^*\le\alpha,\ 0^*<q^*\le\beta\},
+    \qquad
+    \alpha\beta:=\sup M_{\alpha,\beta}.
+  \]
+\end{definition}
+\end{courseconcept}
+
+取两因子的正有理下近似，便得到集合中的一个元素，取正有理上近似则得到一个上界。因此乘积有定义，且交换两因子不改变它，增大任一因子不会使它减小。对正有理分割，$(pq)^*$ 本身就是相应集合的最大元，故 $p^*q^*=(pq)^*$。对一般正分割 $\alpha$，乘 $1^*$ 时仍可取遍所有正有理下近似，故 $\alpha 1^*=\alpha$。
+
+\Needspace{7\baselineskip}
+\begin{courseconcept}
+\begin{definition}[乘法的补充定义]
+  一般地，
+  \[
+    \alpha\beta:=
+    \begin{cases}
+      0^*, & \alpha=0^*\ \text{或}\ \beta=0^*,\\[2pt]
+      -((-\alpha)\beta), & \alpha<0^*,\ \beta>0^*,\\[2pt]
+      -(\alpha(-\beta)), & \alpha>0^*,\ \beta<0^*,\\[2pt]
+      (-\alpha)(-\beta), & \alpha<0^*,\ \beta<0^*.
+    \end{cases}
+  \]
+\end{definition}
+\end{courseconcept}
+
+为什么乘法结合律和分配律也能从有理数传到分割？先取正的 $\alpha,\beta,\gamma$，并\emph{先}固定正有理数 $M$ 使得 $\alpha,\beta,\gamma<(M-1)^*$（例如取分别大于三者的有理上界中最大者加 $1$）。随后任取满足 $0<s<1$ 的有理数 $s$，由稠密性及前文注记分别用宽度小于 $s$ 的正有理分割区间 $p_1^*<\alpha<p_2^*$、$q_1^*<\beta<q_2^*$、$r_1^*<\gamma<r_2^*$ 夹住三者；因 $s<1$，所有右端点 $p_2,q_2,r_2$ 均严格小于固定的 $M$。对 $(\alpha\beta)\gamma$ 与 $\alpha(\beta\gamma)$，代入三个左端点得到同一下界 $(p_1q_1r_1)^*$，代入三个右端点也得到同一上界 $(p_2q_2r_2)^*$。比较端点的有理数时逐个替换因子：
+\[
+  p_2q_2r_2-p_1q_1r_1=(p_2-p_1)q_2r_2+p_1(q_2-q_1)r_2+p_1q_1(r_2-r_1)<3M^2s.
+\]
+同样，$\alpha(\beta+\gamma)$ 与 $\alpha\beta+\alpha\gamma$ 的公共上下界 $(p_1(q_1+r_1))^*$ 与 $(p_2(q_2+r_2))^*$ 之差满足
+\[
+  p_2(q_2+r_2)-p_1(q_1+r_1)=(p_2-p_1)(q_2+r_2)+p_1\bigl((q_2-q_1)+(r_2-r_1)\bigr)<4Ms.
+\]
+由于 $M$ 已在选 $s$ 之前固定，让 $0<s<1$ 任意小，由消误差引理便得各自相等。
+
+含零时由定义即可核对，乘法结合律在有负因子时只须分别比较符号与绝对值。分配律中若两加数异号，可先设 $\alpha>0^*$，并写两加数为 $\beta,-\gamma$，其中 $\beta\ge\gamma>0^*$。对 $\beta=(\beta-\gamma)+\gamma$ 用已证的非负情形，再移项即得。若 $\beta<\gamma$，先算 $\gamma-\beta$ 再变号。其余符号由提取负号化到这些情形。
+
+构造乘法逆元时，先设 $\alpha>0^*$。考虑
+\[
+  E:=\{\gamma\in\R\mid 0^*<\alpha\gamma\le1^*\},\qquad \beta:=\sup E .
+\]
+可证 $\alpha\beta=1^*$，于是可记 $\beta=\dfrac1\alpha$。补充定义：若 $\alpha<0^*$，则 $\beta=-\dfrac{1}{(-\alpha)}$。
+
+ 固定一个正有理数 $c$ 使 $c^*<\alpha$，任给有理数 $s>0$，取 $c\le p<q$ 使 $p^*<\alpha<q^*$ 且 $q-p<s$。这时 $(1/q)^*\in E$，而 $\gamma>(1/p)^*$ 时，取正有理下近似分别超过 $1/p$ 与 $p$，即知 $\alpha\gamma>1^*$。由正数乘法的定义可见增大因子不会减小乘积，故
+\[
+  (1/q)^*\le\beta\le(1/p)^*,\qquad
+  (p/q)^*\le\alpha\beta\le(q/p)^*.
+\]
+两端与 $1$ 的差的绝对值均小于 $s/c$，故 $\alpha\beta=1^*$。
+
+\begin{remark}
+  除 Dedekind 分割外，构造实数系还有另外两种常见途径：
+  \begin{enumerate}[label=(\arabic*)]
+    \item 十进制小数类（见 §2.4）；
+    \item 有理数 Cauchy 列的等价类（见 §2.6）。
+  \end{enumerate}
+\end{remark}
+
+\begin{courseboard}
+\begin{theorem}[实数系的同构唯一性]
+  由 Dedekind 分割构造出的 $(\R,+,\cdot,\le)$ 满足全部实数系公理 (F)、(O)、(C1)、(C2)。而且，任意两个满足这组公理的实数系 $(\R,+,\cdot,\le)$ 与 $(\widetilde{\R},\oplus,\otimes,\le)$ 之间都存在唯一的保序域同构（同时保持加法、乘法与次序）。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}关键在于任何满足 Archimedes 公理 (C1) 的有序域中，任意两不同元素之间都夹着有理数；利用这层稠密性，一方面确界存在定理排除了 (C2) 中的真扩张，另一方面任意满足 (F)、(O)、(C1) 的有序域都可自然嵌入 Dedekind 分割域，(C2) 便迫使该嵌入为满同构。
+
+  先证引理：在任意满足 (F)、(O)、(C1) 的有序域 $K$ 中，对任意 $x<y$ 都存在有理数 $r\in\Q$ 使 $x<r<y$。事实上，由 (C1) 取正整数 $n$ 使 $n(y-x)>1$，再用 (C1) 将 $nx$ 夹在两个整数之间，在有限个候选中取刚好大于 $nx$ 的最小整数 $m$，便有 $m-1\le nx<m$，从而 $x<m/n\le x+1/n<y$。
+
+  由此先验分割域 $\R$ 满足 (C2)。设 $\widetilde{\R}\supseteq\R$ 是满足 (F)、(O)、(C1) 的保序域扩张。任取 $z\in\widetilde{\R}$，在 $\R$ 中令 $u:=\sup\{q\in\Q\mid q<z\}$，该集合非空且有整数上界（由 (C1)），故 $u\in\R$ 存在。若 $u<z$，在两者之间取有理数 $r\in\Q$ 便与 $u$ 是上界矛盾；若 $z<u$，两者之间的有理数 $r\in\Q$ 又是更小的上界。故 $z=u\in\R$，即 $\widetilde{\R}=\R$。
+
+  再设 $K$ 是任意满足 (F)、(O)、(C1)、(C2) 的有序域。定义映射 $\Phi:K\to\R$ 为 $\Phi(x):=\{q\in\Q\mid q<x\}$。由 (C1) 及上述稠密性易验 $\Phi(x)$ 是 Dedekind 分割，且 $x<y$ 时中间的有理数属于 $\Phi(y)\setminus\Phi(x)$，故 $\Phi$ 严格保序（从而为单射），且把有理数 $q$ 送到 $q^*$。用同一对宽度为 $s$ 的有理上下界估计加法与正数乘法（完全仿照前文结合律的论证），可见 $\Phi$ 保持加法与正数乘法；结合 $\Phi(-x)=-\Phi(x)$ 即知 $\Phi$ 保持全部乘法。因此 $\Phi(K)$ 是 $\R$ 中与 $K$ 同构的有序子域；将 $K$ 与 $\Phi(K)$ 认同后，由 $K$ 满足 (C2) 知 $\R$ 不可能真大于 $\Phi(K)$，故 $\Phi(K)=\R$，即 $\Phi$ 是保序域同构。
+
+  最后验证同构的唯一性：任何保序域同构必将 $0,1$ 映为 $0,1$，从而逐个固定所有整数与有理数；对任意元素 $x$，由保序性与有理数稠密性，其像必须恰为所有小于 $x$ 的有理数构成集合的上确界，故同构唯一。
+\end{proof}
+
+至此，开篇的正方形对角线问题终于有了确切着落：无理分割 $\alpha=\{p\in\Q\mid p\ge0,\ p^2<2\}\cup0^*$ 满足 $\alpha^2=2^*$。事实上，每个非负有理下近似的乘积都不超过 $2$，故 $\alpha^2\le2^*$；反之任取 $0<s<1/2$，用有理数 $0<p<q<2$ 夹住 $\alpha$ 且 $q-p<s$（因 $\alpha<(3/2)^*$，可确保 $q<2$），则 $0<2-p^2<q^2-p^2=(q+p)(q-p)<4s$，故 $(2-4s)^*<(p^2)^*\le\alpha^2$，由消误差引理即得 $\alpha^2=2^*$。由此可见，有理数能逼近到任意精度，与分界本身是否是有理数，完全是两回事。
+
+\BookSection{2.4}{十进制表示与唯一性}
+
+抽象的 Dedekind 分割建立了实数的完备性，而日常计算更习惯用无限小数来写实数。下面从取整运算出发，把实数与十进制展开严格对应起来。
+
+\begin{courseconcept}
+\begin{definition}[整数部分与小数部分]
+  设 $x\in\R$，令
+  \[
+    \lfloor x\rfloor:=\max\{n\in\Z\mid n\le x\},\qquad \{x\}:=x-\lfloor x\rfloor.
+  \]
+\end{definition}
+\end{courseconcept}
+
+例如 $\lfloor-2.4\rfloor=-3$，故 $\{-2.4\}=0.6$。向下取整 $\lfloor x\rfloor$ 有时也记作 $[x]$，本书统一采用 $\lfloor x\rfloor$。舍去小数点右边的数字会得到 $-2$，那是向零截断。对非负数，把小数点右移 $k$ 位再取整，减去前一步整数的十倍，就只剩新露出的一位。
+
+\begin{courseconcept}
+\begin{definition}[十进制小数表示]
+  设 $x\in\R$，$x\ge0$。令 $m:=\lfloor x\rfloor$，及对任意 $k\in\Z_+$，令
+  \[
+    a_k=\lfloor 10^kx\rfloor-10\lfloor 10^{k-1}x\rfloor.
+  \]
+  则可记
+  \[
+    x=m.a_1a_2a_3\cdots,
+  \]
+  称为 $x$ 的{\bfseries 十进制小数表示}。
+\end{definition}
+\end{courseconcept}
+
+令 $b_k=\lfloor 10^kx\rfloor$。把 $b_{k-1}\le10^{k-1}x<b_{k-1}+1$ 乘以 $10$，便知 $10b_{k-1}\le b_k\le 10b_{k-1}+9$，故 $a_k$ 确为 $\{0,1,\dots,9\}$ 中的数字。若 $x>0$，则 $-x$ 的表示就是在 $x$ 的表示前添负号。
+
+从某位起各位全是零，可把后面的零省略，得到有限小数。若从某位起有一串固定的数字反复出现，且不最终全为零，就得到无限循环小数。
+
+有限小数与无限循环小数都是有理数；反之，每个有理数都可表为有限小数或无限循环小数。长除法中余数只有有限种，非零余数一旦重复，以后的数字就循环。反之，将循环小数乘以循环节长度对应的十的幂后减去原数，即可消去循环尾部。
+
+反过来，给定 $m\in\N$，$a_1,a_2,\dots\in\{0,1,\dots,9\}$，记第 $k$ 位截断和为 $s_k:=m+\sum_{j=1}^k a_j 10^{-j}$（$s_0:=m$），令
+\[
+  x:=\sup_{k\in\Z_+} s_k.
+\]
+定义
+\[
+  T:x\mapsto(m,a_1,a_2,\dots),\qquad
+  S:(m,a_1,a_2,\dots)\mapsto x .
+\]
+可证以下两条结论：
+\begin{enumerate}[label=(\arabic*)]
+  \item $S\circ T$ 是 $[0,+\infty)$ 上的恒等映射，即 $\forall x\ge0$，$S\circ T(x)=x$；
+  \item 若 $a_1,a_2,\dots$ 中有无穷多个数字不等于 $9$，则 $T\circ S(m,a_1,a_2,\dots)=(m,a_1,a_2,\dots)$。
+\end{enumerate}
+简证如下：对于 (1)，由定义递推相加得 $s_k=\lfloor 10^k x\rfloor/10^k$，故 $x-10^{-k}<s_k\le x$ 对一切 $k\ge0$ 成立，从而 $\sup_{k\ge1}s_k\le x$；若 $\sup s_k<x$，由 Archimedes 性取 $k$ 使 $10^k>(x-\sup s_k)^{-1}$ 即与 $x-10^{-k}<s_k$ 矛盾，故 $S(T(x))=x$。对于 (2)，对任意 $n>k\ge0$，利用有限等比求和公式得
+\[
+  s_n-s_k=\sum_{j=k+1}^n\frac{a_j}{10^j}
+  \le\sum_{j=k+1}^n\frac{9}{10^j}=\frac{1}{10^k}-\frac{1}{10^n}<\frac{1}{10^k}.
+\]
+又因题设存在某个 $j>k$ 使 $a_j\le8$，故对一切 $n\ge j$ 还有更紧的估计
+\[
+  s_n-s_k\le\frac{1}{10^k}-\frac{1}{10^j}-\frac{1}{10^n}<\frac{1}{10^k}-\frac{1}{10^j}.
+\]
+对 $n$ 取上确界即得 $s_k\le x\le s_k+10^{-k}-10^{-j}<s_k+10^{-k}$。两边同乘 $10^k$ 知 $10^k s_k\le 10^k x<10^k s_k+1$，而 $10^k s_k$ 是整数，故 $\lfloor 10^k x\rfloor=10^k s_k$ 对所有 $k\ge0$ 成立，逐位做差即完全恢复 $m$ 与每个 $a_k$。
+
+例如 $0.999\cdots=1$，而 $T(1)=(1,0,0,\dots)$。因此，去掉从某一位起全为 $9$ 的小数表示后，$S$ 与 $T$ 互逆。换用二进制，同一理由排除最终全为 $1$ 的写法。
+
+一般地，把 $10$ 换成整数 $b\ge2$，每位允许的数字为 $0,\ldots,b-1$。截断到第 $k$ 位的值为 $\lfloor b^kx\rfloor/b^k$，要使表示唯一，应排除从某位起全为 $b-1$ 的尾巴。整数部分也可以通过不断除以 $b$ 取余来改写。
+
+\BookSection{2.5}{平均值不等式与加权估计}
+
+建立实数的完备性之后，分析中紧接着要频繁比较乘积与和的大小，其中最基本的是 Cauchy、平均值与 Young 三个不等式。写下平均值不等式之前，先由确界存在性保证非负实数的 $n$ 次根存在且唯一。对 $a>0$、$n\in\Z_+$，令 $u=\sup\{x\ge0:x^n\le a\}$。集合含 $\min\{1,a\}>0$，且有上界 $\max\{1,a\}$。对 $0\le x<y\le u+1$，由幂差公式，
+\[
+  0<y^n-x^n\le n(u+1)^{n-1}(y-x).
+\]
+若 $u^n<a$，取 $0<h\le1$ 且 $h<(a-u^n)/\bigl(n(u+1)^{n-1}\bigr)$，就有 $(u+h)^n-u^n\le n(u+1)^{n-1}h<a-u^n$，即 $(u+h)^n<a$，与 $u$ 为上界矛盾。若 $u^n>a$，取 $0<h<\min\bigl\{u,(u^n-a)/\bigl(n(u+1)^{n-1}\bigr)\bigr\}$ 便有 $(u-h)^n>a$，则 $u-h$ 已是上界，也不可能。因而 $u^n=a$，严格递增性保证非负根唯一。$a=0$ 的非负根就是零。
+
+\begin{courseboard}
+\begin{proposition}[三个基本不等式]
+\leavevmode
+\begin{enumerate}[label=(\arabic*)]
+	\item \textbf{Cauchy 不等式}：设 $a_i,b_i\in\R$，$i=1,\dots,n$，则
+	\[
+	\Bigl(\sum_{i=1}^n a_ib_i\Bigr)^2
+	\le\Bigl(\sum_{i=1}^n a_i^2\Bigr)\Bigl(\sum_{i=1}^n b_i^2\Bigr),
+	\]
+	等号成立当且仅当向量 $(a_1,\dots,a_n)$ 与 $(b_1,\dots,b_n)$ 线性相关。
+	\item \textbf{平均值不等式}：设 $n\ge2$，$a_1,a_2,\dots,a_n\ge0$，则
+	\[
+	(a_1a_2\cdots a_n)^{\frac1n}\le\frac1n\sum_{i=1}^n a_i,
+	\]
+	等号成立当且仅当 $a_1=\cdots=a_n$。
+	\item \textbf{Young 不等式}：设 $p,q\in(1,+\infty)$ 满足 $\frac1p+\frac1q=1$，则对任意 $a,b\ge0$ 有
+	\[
+	ab\le\frac1p a^p+\frac1q b^q,
+	\]
+	等号成立当且仅当 $a^p=b^q$。
+\end{enumerate}
+\end{proposition}
+\end{courseboard}
+
+把 Cauchy 不等式看作内积的估计，为什么会想到二次式的判别式？两个实向量 $a,b$ 之间每个坐标的差都可以平方后相加。让其中一个向量沿自身方向伸缩，就得到对每个实数 $t$ 都成立的
+\[
+ 0\le\sum_i(a_it-b_i)^2
+ =t^2\sum_i a_i^2-2t\sum_i a_ib_i+\sum_i b_i^2 .
+\]
+若 $a$ 非零，二次项系数为正，判别式必不大于零，展开正是所求。判别式为零恰在存在 $t$ 使每个 $a_it=b_i$ 时成立。若 $a$ 是零向量，两边都为零。合在一起看，等号恰在两个向量线性相关时成立。
+
+另一种证明是把右边减左边，展开后恰得 $\sum_{i<j}(a_i b_j-a_j b_i)^2$。平均值不等式先对两个数用 $(\sqrt a-\sqrt b)^2\ge0$。对 $2^k$ 个数分成等大的两组，先对每组用归纳假设，再对两个组的算术平均数用二元情形。一般的 $n$ 个数可补上若干个它们的算术平均数 $A$，使总个数为 $2^k\ge n$。若 $A>0$，由
+\[
+  a_1\cdots a_n A^{2^k-n}\le A^{2^k}
+\]
+约去公共因子即可。若有零项，等号只能在所有项均为零时成立。对全正的数，等号要求每组内部的数相等，且两个组的平均数相等，故所有数相等。
+
+下面证明 Young 不等式。这里暂用正数的实数次幂的运算法则和单调性，第五回将由指数函数给出严格定义。对正数 $a,b$，令 $X=a^p$、$Y=b^q$、$\theta=1/p\in(0,1)$（从而 $1-\theta=1/q$），Young 不等式化为如下加权平均值形式：
+\[
+  ab\le\frac1p a^p+\frac1q b^q
+  \iff X^\theta Y^{1-\theta}\le\theta X+(1-\theta)Y.
+\]
+
+\begin{proof}[Young 不等式的证明]
+  \textbf{思路：}等权的算术平均允许把两个数分别重复 $k$ 次与 $m-k$ 次，从而直接实现有理权重 $k/m$；对一般实权重 $\theta\in(0,1)$，不妨先使 $X\ge Y$，再用略大于 $\theta$ 的有理数 $k/m$ 从上方逼近，借助 $(X/Y)^t$ 的单调性即可让左端只增不减、右端误差以 $1/m$ 趋零。
+
+  若 $a=0$ 或 $b=0$，左边为零，右边非负，且等号成立当且仅当 $a=b=0$（即 $a^p=b^q$）。下设 $a,b>0$，记 $X=a^p>0$、$Y=b^q>0$、$\theta=1/p\in(0,1)$。
+
+  不妨设 $X\ge Y$（否则交换 $X,Y$ 并将 $\theta$ 换为 $1-\theta$）。任取满足 $m>\frac{1}{1-\theta}$ 的正整数 $m$，令 $k:=\lfloor m\theta\rfloor+1$。由 $0<m\theta<m-1$ 知 $1\le k<m$，且
+  \[
+    \theta<\frac km\le\theta+\frac1m<1.
+  \]
+  对 $k$ 个 $X$ 与 $m-k$ 个 $Y$ 应用等权平均值不等式，得
+  \[
+    X^{\frac km}Y^{1-\frac km}\le\frac km X+\Bigl(1-\frac km\Bigr)Y.
+  \]
+  因 $X/Y\ge1$ 且 $k/m>\theta$，由正底数幂的单调性有 $(X/Y)^\theta\le(X/Y)^{k/m}$；又因 $X-Y\ge0$ 且 $k/m-\theta\le1/m$，故
+  \[
+    X^\theta Y^{1-\theta}=Y\Bigl(\frac XY\Bigr)^\theta
+    \le X^{\frac km}Y^{1-\frac km}
+    \le\theta X+(1-\theta)Y+\Bigl(\frac km-\theta\Bigr)(X-Y)
+    \le\theta X+(1-\theta)Y+\frac{X-Y}{m}.
+  \]
+  由 Archimedes 性令 $m$ 充分大（若左端超过 $\theta X+(1-\theta)Y$ 达 $\delta>0$，取 $m>\max\{(1-\theta)^{-1},(X-Y)/\delta\}$ 即矛盾），便得
+  \[
+    X^\theta Y^{1-\theta}\le\theta X+(1-\theta)Y,
+  \]
+  即 $ab\le\frac1p a^p+\frac1q b^q$。
+
+  最后检验等号条件。若 $X=Y$，原式显然取等号。若 $X,Y>0$ 且 $X\ne Y$，不妨再交换两项及相应权重使 $\theta\le1/2$。先把权重相同的两份合起来，用二元平均值不等式的严格情形，再用刚证的加权不等式（$2\theta=1$ 时直接取等号），即得
+  \[
+    X^\theta Y^{1-\theta}
+    =(\sqrt{XY})^{2\theta}Y^{1-2\theta}
+    <\Bigl(\frac{X+Y}{2}\Bigr)^{2\theta}Y^{1-2\theta}
+    \le2\theta\cdot\frac{X+Y}{2}+(1-2\theta)Y
+    =\theta X+(1-\theta)Y.
+  \]
+  故严格不等式成立。综上，等号成立当且仅当 $X=Y$，即 $a^p=b^q$。
+\end{proof}
+
+
+\BookSection{2.6}{有理柯西列与实数的另一种构造}
+
+把一把只能读到小数点后两位的尺换成能读到三位的尺，原来的读数未必恰好保留。量到 $1.41$ 和 $1.414$ 并没有冲突。换一套仪器，它可能一直从上面估计，得到 $1.42$ 和 $1.415$。如果暂时只有有理数可用，怎样认定两列读数说的是同一个数？更早一步，怎样辨认一列读数究竟有没有稳定下来的趋势？
+
+以下先在 $\Q$ 内工作，暂时放下分割构成的实数。所有误差都取正有理数。写 $a_n\to0$ 只表示对每个这样的误差 $\eps$，从某项起都有 $|a_n|\le\eps$。这句约定只比较有理数，不需要预先知道实数的极限理论。
+
+\begin{courseconcept}
+\begin{definition}[有理柯西列与等价]
+有理数列 $a=(a_n)$ 称为柯西列，又称基本列，如果对每个正有理数 $\eps$，存在正整数 $N$，使
+\[
+ m,n\ge N\quad\Longrightarrow\quad |a_m-a_n|\le\eps .
+\]
+对两列有理数 $a,b$，若 $a_n-b_n\to0$，记作 $a\sim b$。
+\end{definition}
+\end{courseconcept}
+
+第一条在同一列里任取两个足够靠后的下标，第二条在两列里比较同一个下标。图中用 $a_n=1/n$ 试验第一条。要容下从第 $3$ 项起的所有值，高度 $1/3$ 的条带够用。若改为 $1/6$，便可以从第 $6$ 项开始。
+
+\begin{center}
+\begin{tikzpicture}[x=.83cm,y=3.5cm,>=Stealth]
+\fill[CourseRecall,fill opacity=.11] (3,0) rectangle (11.6,{1/3});
+\fill[CourseResult,fill opacity=.20] (6,0) rectangle (11.6,{1/6});
+\draw[->](0,0)--(12.1,0) node[right]{$n$};
+\draw[->](0,0)--(0,1.08) node[above]{$a_n$};
+\foreach \p in {1,2,3,4,5,6,7,8,9,10,11}{
+ \fill(\p,{1/\p}) circle(1.7pt);
+ \node[below] at (\p,0){$\p$};}
+\draw[dashed,CourseRecall](3,0)--(3,{1/3})--(11.6,{1/3})node[right]{$1/3$};
+\draw[dashed,CourseResult](6,0)--(6,{1/6})--(11.6,{1/6})node[right]{$1/6$};
+\end{tikzpicture}
+\end{center}
+
+每个柯西列都有界。只要固定误差 $1$，从 $N$ 起各项的绝对值至多为 $|a_N|+1$，再把前面有限项算进去。因而 $(n)$ 不可能是柯西列。反过来，$((-1)^n)$ 有界，可它的每一段尾部都有相差 $2$ 的两项。即使两列等价，也不能保证有这样的稳定性。例如 $(-1)^n$ 与 $(-1)^n+1/n$ 的差趋于零，两者却都不是柯西列。
+
+\begin{courseconcept}
+\begin{definition}[形式极限]
+记 $X$ 为全体有理柯西列构成的集合。把与 $a$ 等价的列收成一类，记为
+\[
+ [a]=\{b\in X:b\sim a\},\qquad \widehat{\Q}=X/{\sim}=\{[a]:a\in X\}.
+\]
+这里的 $[a]$ 也叫 $a$ 的形式极限。将有理数 $r$ 对应到常数列 $(r,r,\ldots)$ 的类，以后仍把这个类写作 $r$。
+\end{definition}
+\end{courseconcept}
+
+为什么能这样分组？每列都与自身等价，两列交换位置也不影响等价性。若 $a\sim b$ 且 $b\sim c$，对后面两个差各用 $\eps/2$，便有
+\[
+ |a_n-c_n|\le |a_n-b_n|+|b_n-c_n|\le\eps .
+\]
+所以 $\sim$ 有自反性、对称性和传递性。两类只要有一个共同成员，便完全相同。这和把整数按除以 $m$ 的余数分类一样，换一个代表，所指的类并不变。两个不同的有理数对应的常数列永远相差同一个正距离，故不会被误合并。
+
+用开头的读数做一次检验。取不超过 $2\cdot10^{2n}$ 的最大完全平方数 $k_n^2$，令 $p_n=k_n/10^n$，$q_n=p_n+10^{-n}$。只要比较整数的平方，就得到
+\[
+ p_n^2<2<q_n^2,\qquad [p_{n+1},q_{n+1}]\subseteq[p_n,q_n].
+\]
+左端的严格不等式来自有理数的平方不等于 $2$。嵌套性来自更细的网格保留了原来的网格点。因而两列各自都是柯西列，且差趋于零。一个是从下往上读，一个是从上往下读，二者给出的类却相同。
+
+\subsection{怎样让运算只依赖这个数}
+
+用等价类定义实数后，必须检验代表元的逐项相加与相乘仍然产生 Cauchy 列，且结果不随代表元的选取而改变。
+
+\begin{courseboard}
+\begin{proposition}[逐项相加和相乘]
+若 $a,b\in X$，则
+\[
+ [a]+[b]=[(a_n+b_n)],\qquad [a][b]=[(a_nb_n)]
+\]
+定义了 $\widehat{\Q}$ 上的运算。它们不依赖于所选的代表。
+\end{proposition}
+\end{courseboard}
+\begin{proof}
+\textbf{思路：}良定性要查两件事——逐项运算所得仍是柯西列，且换等价代表不改变等价类；加法直接用三角不等式，乘法则借柯西列的有界性先用公共界 $M$ 控住因子，再拆项估计。
+
+先要保证算出的列仍是柯西列。加法把两列各自的误差限制到 $\eps/2$ 即可。乘法把一个因子暂时固定，取有理数 $M\ge1$ 同时界住两列各项的绝对值，就有
+\[
+ |a_mb_m-a_nb_n|\le M|b_m-b_n|+M|a_m-a_n|.
+\]
+因此把两个差分别限制到 $\eps/(2M)$ 即可。再看换代表。若 $a\sim c$、$b\sim d$，将 $M$ 增大到能界住这四列。和的差不超过 $|a_n-c_n|+|b_n-d_n|$，积的差不超过这个量乘 $M$。两种差都趋于零。
+\end{proof}
+
+于是 $[p]^2=2$ 也就能直接算出来了。因为 $0<2-p_n^2<q_n^2-p_n^2=(q_n-p_n)(q_n+p_n)$，右端是趋于零的量乘一个有界量。更熟悉的例子是 $1-10^{-n}$ 与常数列 $1$，它们代表同一个数，正是 $0.999\ldots=1$。
+
+\begin{classroomqa}[为什么除法还需要单独检查？]
+数 $[a]\ne0$ 只说明 $a_n$ 没有趋于零。这与每一项都不为零是两回事。首项为零、以后全为 $1$ 的列也代表 $1$。反过来，$1/n$ 每一项都不为零，它却代表零。
+\end{classroomqa}
+
+若 $[a]\ne0$，存在正有理数 $\eta$，每段尾部都能取到 $|a_j|>\eta$。先让尾部任意两项相差至多 $\eta/2$，再选其中这样一个 $j$，整段尾部就都与 $a_j$ 同号且绝对值至少为 $\eta/2$。这个推理同时解决了序和除法两个问题。
+
+\begin{courseconcept}
+\begin{definition}[正数与序]
+若存在一个代表 $a$ 和一个正有理数 $c$，使每个 $a_n\ge c$，就称 $[a]$ 为正。负数是正数的相反数。规定 $x<y$ 当且仅当 $y-x$ 为正。
+\end{definition}
+\end{courseconcept}
+
+有限项的改变不影响等价类，因此只要求从某项起有同一个正下界也可以。若换一列等价代表，充分靠后的项至少为 $c/2$。这既说明正负不会混淆，也说明每个非零数恰好有一种符号。正数之和、积仍为正，故这个序与加法、正数乘法相容。交换、结合、分配诸律都可逐项由有理数的相应法则验证。
+
+对非零类改掉有限个首项，便可使每一项都满足 $|a_n|\ge c>0$。这时
+\[
+ \left|\frac1{a_m}-\frac1{a_n}\right|\le\frac{|a_m-a_n|}{c^2}.
+\]
+所以倒数列是柯西列，它与原列相乘逐项为 $1$。若两个代表等价，给两列取共同的绝对值下界，同一估计说明倒数也等价。
+
+\subsection{把有理读数还原到分割，再检验完备性}
+
+把 $\widehat{\Q}$ 中的数与先前分割中的实数区分开来。对 $x=[a]$，令
+\[
+ D(x)=\{r\in\Q:\text{存在正有理数 }c,\text{使充分大的 }n\text{ 都有 }a_n\ge r+c\}.
+\]
+这里 $c$ 不能省去。若仅要求最终 $a_n>r$，用 $a_n=1/n$ 会把 $0$ 也装进零的分割，而常数列 $0$ 不会。现在换代表只需把 $c$ 减半。由有界性，$D(x)$ 非空且不等于 $\Q$。它向左封闭，若含 $r$ 就还含 $r+c/2$，所以是分割。
+
+若 $x<y$，两个代表的尾项之间有固定正间隔。取小于间隔四分之一的尾部振荡界，就能在两段尾部之间插入同一个有理数。它属于 $D(y)$ 而不属于 $D(x)$，故 $D(x)\subsetneq D(y)$。反过来，对任意分割 $\alpha$，按步长 $10^{-n}$ 在网格上取 $\alpha$ 中最右的点 $p_n$。由于 $\alpha$ 非空且有上界，这个点存在。它与右邻点夹出的区间逐层嵌套，所以 $(p_n)$ 是柯西列。任取 $r\in\alpha$，再在 $\alpha$ 中取 $s>r$。因 $p_n>s-10^{-n}$，从某项起 $p_n\ge r+(s-r)/2$。而 $r\notin\alpha$ 时，每个 $p_n<r$。这就证明 $D([p])=\alpha$，从而 $D:\widehat{\Q}\to\R$ 是保序双射，且对有理数 $r$ 满足 $D(r)=r^*$。
+
+还须核对 $D$ 保持加法与乘法。对任意 $x,y\in\widehat{\Q}$ 与正有理数 $s$，利用 $D$ 的保序性与有理分割稠密性，取有理数 $p,q$ 使 $p<x<p+s$ 且 $q<y<q+s$。由保序性即有 $p^*<D(x)<(p+s)^*$、$q^*<D(y)<(q+s)^*$，且 $(p+q)^*<D(x+y)<(p+q+2s)^*$，故 $D(x+y)$ 与 $D(x)+D(y)$ 同夹在 $(p+q)^*$ 与 $(p+q+2s)^*$ 之间；令 $s$ 任意小即得 $D(x+y)=D(x)+D(y)$。类似地，对 $x,y>0$ 用正有理数夹逼得 $D(xy)=D(x)D(y)$，再结合 $D(-x)=-D(x)$ 即得一般情形的乘法保持性。因此 $D$ 是保序域同构。
+
+在有序域 $\widehat{\Q}$ 上，按常规定义绝对值：$|x|:=x$（若 $x\ge0$）或 $-x$（若 $x<0$），同样满足三角不等式 $|x+y|\le|x|+|y|$（且与逐项取绝对值 $[|a_n|]$ 一致）。下面直接检验 $\widehat{\Q}$ 的完备性。
+
+\begin{courseboard}
+\begin{theorem}[柯西列构造给出完备性]
+在 $\widehat{\Q}$ 中，任一柯西列都收敛。也就是说，若 $(x_n)$ 的任意两项在足够靠后时能任意接近，就有 $x\in\widehat{\Q}$ 使 $|x_n-x|$ 趋于零。
+\end{theorem}
+\end{courseboard}
+\begin{proof}
+\textbf{思路：}每个 $x_n$ 本身已是一类有理数列，要给一列等价类造极限，只需从每个 $x_n$ 中挑出一个足够贴近它的有理数 $r_n$，让这些对角线式的有理数拼成新的有理柯西列，它的等价类便是所求极限。
+
+先把每个 $x_n$ 用一个有理数 $r_n$ 代替，要求 $|x_n-r_n|<2^{-n}$。怎样找到它？取 $x_n$ 的任一代表，使尾部直径至多 $2^{-n-1}$，从这段尾部拿一个数作 $r_n$ 即可。按刚才的序，这个常数列与 $x_n$ 的距离小于 $2^{-n}$。
+
+给定正有理误差 $\eps$，由
+\[
+ |r_m-r_n|\le 2^{-m}+|x_m-x_n|+2^{-n}
+\]
+可将三项各限制在 $\eps/3$ 以内，故 $(r_n)$ 是有理柯西列。把它的类记为 $x$。当 $n$ 大到使后面的 $r_j$ 都离 $r_n$ 不超过 $\eps/4$ 时，由序的定义 $|x-r_n|<\eps/2$。再令 $2^{-n}<\eps/2$，便有 $|x-x_n|<\eps$。检验正有理误差已经足够，因为每个正的类都有正有理下界。
+\end{proof}
+
+分割构造先给出上确界，柯西列构造则让完备性直接来自选取有理近似。谈论柯西列和收敛只要能量距离。若空间带有距离 $d$，把条件里的绝对值改成 $d$，并要求每个柯西列都在本空间内收敛，便得到完备度量空间的定义。这样，即使没有实轴那样的先后次序，仍可问一个空间中有没有缺失的极限。
+
+
+
+\begin{chapterreview}
+\ReviewSection{对角线的长度在哪里？}
+单位正方形的对角线长应满足 $x^2=2$。若正有理数 $m/n$ 是解，取 $m,n$ 互素。由 $m^2=2n^2$ 知 $m$ 偶，写成 $2k$ 后得 $n^2=2k^2$，又迫使 $n$ 偶。有理数虽稠密，任意两个不同的有理数之间都能再取中点，却没有包含所有这样的分界。
+
+从 $0$ 和取后继得到自然数。Peano 归纳公理说，含 $0$ 且对后继封闭的自然数子集必是全体自然数。将成立的命题下标组成集合，就得到数学归纳法。若推到下一项需要前面所有结论，便对“截至这一项全部成立”作普通归纳。为了能作减法，将数对 $(a,b)$ 解释为形式差，规定 $(a,b)$ 与 $(c,d)$ 等价当且仅当 $a+d=b+c$。对整数再作类似扩张，以 $ad=bc$ 判定两个分数 $a/b,c/d$ 相等，分母必须非零。由此得到有序域 $\Q$，其中每个非零元素都有乘法逆元。
+
+\ReviewSection{用有理数确定一个分界}
+Dedekind 分割是 $\Q$ 的非空真子集，向左封闭且无最大元。有理数 $r$ 对应 $r^*=\{q\in\Q\mid q<r\}$。若补集有最小元 $r$，原分割必是 $r^*$。令
+\[
+  A=\{p\in\Q\mid p<0\text{ 或 }p^2<2\}.
+\]
+直接检验可知 $0\in A$、$2\notin A$，且 $A$ 向左封闭。非正元素上方还有 $1\in A$。对 $A$ 中的正数 $p$，向右走 $(2-p^2)/(2p+2)$，平方仍小于 $2$。对补集中的 $p$，向左走 $(p^2-2)/(2p)$，所得数仍为正且平方大于 $2$。所以 $A$ 和补集都没有贴着分界的端点。
+
+分割按包含关系排序。若 $p\in A\setminus B$，则 $B$ 中每个数都小于 $p$，故 $B\subsetneq A$。上界必须包含每个成员，因而非空有上界的分割族的并就是上确界。上界保证并不会填满 $\Q$，无最大元与向左封闭则由各成员直接继承。下确界等于全体下界的上确界。对 $(0,1)$，上确界是 $1$，最大元却不存在。
+
+\ReviewSection{误差怎样传到运算中？}
+按任意正有理步长，从分割内部走到第一次离开的位置，便从两侧夹住分界。能走出去靠的是 Archimedes 性，即正量的正整数倍能超过任何给定数。两个分割之和取有理下近似之和的上确界，两个正分割之积用正有理下近似同样定义。若 $0<p<q<2$ 从两侧夹住上述 $A$，则 $0<2-p^2<4(q-p)$，故 $A^2=2^*$。对三个加数各用宽度 $s$ 的有理区间夹住，两种加括号得到的和都在宽度 $3s$ 的同一区间中，因而相等。
+
+同一估计还指明怎样求逆元。若 $p^*<\alpha<q^*$，加法逆元应在 $(-q)^*$ 和 $(-p)^*$ 之间。取 $\beta=\sup\{\gamma:\gamma+\alpha\le0^*\}$，由加法保序与有理数稠密知 $\beta$ 满足这两个界，故 $\alpha+\beta$ 夹在 $(p-q)^*$ 与 $(q-p)^*$ 之间，只能为 $0^*$。若 $\alpha>0^*$，取 $p$ 不小于一个固定正数，以同样的方法对 $0^*<\alpha\gamma\le1^*$ 的 $\gamma$ 取上确界。它与 $\alpha$ 的乘积在 $(p/q)^*$ 与 $(q/p)^*$ 之间，令 $q-p$ 任意小便得 $1^*$。
+
+确界存在也解释了何以实数不能继续扩张成更大的 Archimedes 有序域。若有新数 $z$，在实数中取所有小于它的有理数的上确界 $u$。对扩张域中的 $x<y$，取正整数 $n$ 使 $n(y-x)>1$，再取大于 $nx$ 的最小整数 $m$，则 $x<m/n<y$。所以若 $u$ 与 $z$ 不同，两者间必有有理数，此数或突破上界，或给出更小上界，都不可能。
+
+\Needspace{11\baselineskip}
+第 $k$ 位数字为 $\lfloor 10^kx\rfloor-10\lfloor 10^{k-1}x\rfloor$。第 $k$ 位十进制截断值 $\lfloor 10^kx\rfloor/10^k$ 与非负实数 $x$ 相差小于 $10^{-k}$，其中 $\lfloor t\rfloor$ 表示不超过 $t$ 的最大整数。有限等比和表明尾数最多补足 $10^{-k}$，恰能补足时必从某位起全为 $9$，故约定排除这种写法。有理数的长除法只有有限种余数，必终止或循环，反之乘十的适当幂再相减就能消去循环尾部。
+
+\ReviewSection{从等权到加权}
+对正数 $X,Y$ 与 $0<\theta<1$，不妨设 $X\ge Y$，对充分大的 $m>1/(1-\theta)$ 取 $k=\lfloor m\theta\rfloor+1$，则 $\theta<k/m\le\theta+1/m<1$。对 $k$ 个 $X$ 与 $m-k$ 个 $Y$ 用等权平均值不等式，由 $(X/Y)^t$ 不减知 $X^\theta Y^{1-\theta}\le X^{k/m}Y^{1-k/m}\le\theta X+(1-\theta)Y+(X-Y)/m$，令 $m$ 任意大即得加权平均值不等式。取 $X=a^p$、$Y=b^q$、$\theta=1/p$（$1/p+1/q=1$）便得 Young 不等式 $ab\le a^p/p+b^q/q$，等号当且仅当 $a^p=b^q$。
+
+\Needspace{15\baselineskip}
+\ReviewSection{怎样认出两种读数代表同一个数}
+柯西条件在一列中比较两个任意靠后的下标，等价条件在两列中比较相同下标。先证代表列有界，便能验证乘积仍是柯西列。非零类的代表最终与零保持固定距离，因而能够取倒数。映射 $D$ 在 $\widehat{\Q}$ 与 Dedekind 分割域之间给出保序域同构。对 $\widehat{\Q}$ 中的柯西列 $(x_n)$，第 $n$ 项用误差小于 $2^{-n}$ 的有理数 $r_n$ 代替，即由 $(r_n)$ 的等价类直接构造出极限。
+\end{chapterreview}
+
+\begin{furtherreading}
+Terence Tao, \emph{Analysis I}（第 4 版），第 4–5 章。第 4 章系统展开从自然数到整数与有理数的等价类构造，第 5 章以有理柯西列构造实数系。
+
+楼红卫、杨家忠、梅加强《数学分析》上册，§2.3，印刷第 27 至 31 页。从“第一次数学危机”一段读到例 2.3.1，分别检查下集无最大元和补集无最小元，第一步只说明它是分割，第二步才排除了有理数。定理 2.3.3 对一族有理数的分割取并，得到上确界。
+
+伍胜健《数学分析》第一册（北京大学出版社，2009 年第 1 版），§1.1，印刷第 5 至 7 页。定理 1.1.2 另从实数的分割定理出发证明确界存在。非空有上界的实数集 $E$ 若没有最大元，把它的全体上界放在右边，其余实数放在左边。左边每个数都小于 $E$ 中的某个元素，而这个元素也在左边，故左边没有最大元。由分割定理，右边有最小元，恰是 $\sup E$。
+
+数学分析（I）《关于实数的另一种构造》（2025 年 9 月 24 日），第 1 至 5 页。第 3 页提出良定性要查哪两件事，第 4 至 5 页说明等价类和度量完备性。§2.6 把运算、与分割的对应和完备性的论证补全。
+\end{furtherreading}

@@ -1,0 +1,1300 @@
+\chapter{局部换图传速度\quad 边界定向合积分}
+
+地球仪上的经纬度在两极失效，一条穿过北极的光滑曲线却不应在那里失去速度；同样，Möbius 带在任意一小块上都能定义面积元，绕行一周却会反转符号。脱离外围欧氏空间后，怎样在弯曲空间上谈论速度、微分与积分？关键在于局部铺设坐标图，并要求每个几何对象与运算在交叠换图时保持不变。
+
+本回先把“局部像 $\R^n$”严格表述为拓扑流形与光滑流形（§20.1），再以过一点的曲线等价类与对偶泛函内蕴地构造切空间 $T_pM$、余切空间 $T_p^*M$，并定义光滑映射的切映射 $Df_p$ 与微分形式的拉回 $f^*$（§20.2）。随后将各点纤维拼成切丛与外形式丛，建立不依赖坐标的外微分 $\dd$（满足 $\dd^2=0$，§20.3）；最后借助定向与光滑单位分解定义流形上顶次形式的积分，证明带边定向光滑流形上的一般 Stokes 公式 $\int_M\dd\omega=\int_{\partial M}\iota^*\omega$，将前面各回的 Newton--Leibniz、Green、曲面 Stokes 与 Gauss 公式统一于同一框架（§20.4）。
+
+\BookSection{20.1}{拓扑流形与微分流形}
+
+\subsection{拓扑空间}
+
+回忆 $\R^n$ 中的情形：欧氏空间上有欧氏度量，由此得到距离 $d$，进而得到开球、开集，从而可以讨论收敛性与连续性。把这些概念抽象出来，便得到拓扑空间。
+
+\begin{courseconcept}
+\begin{definition}[拓扑空间]
+  设 $X$ 为非空集合，$\mathcal O=\{U_\alpha\}_{\alpha\in\Lambda}$ 为 $X$ 的一个子集族（即 $\forall\alpha\in\Lambda$，$U_\alpha\subseteq X$）。若 $\mathcal O$ 满足以下条件：
+  \begin{enumerate}[label=(\arabic*)]
+    \item $\varnothing\in\mathcal O$，$X\in\mathcal O$，
+    \item $\mathcal O$ 中任意多个元素的并仍在 $\mathcal O$ 中，
+    \item $\mathcal O$ 中有限多个元素的交仍在 $\mathcal O$ 中，
+  \end{enumerate}
+  则称集合 $X$ 与 $\mathcal O$ 一起构成一个{\bfseries 拓扑空间}，记为 $(X,\mathcal O)$，$\mathcal O$ 中的元素称为 $X$ 中的{\bfseries 开集}。
+\end{definition}
+\end{courseconcept}
+
+\begin{example}
+  \begin{enumerate}[label=(\arabic*)]
+    \item 设 $X$ 非空，令 $\mathcal O=\{\varnothing,X\}$，则 $(X,\mathcal O)$ 为拓扑空间，称之为 $X$ 上的\textbf{平凡拓扑}，
+    \item 令 $\mathcal O=\{X\ \text{的所有子集}\}$，则 $(X,\mathcal O)$ 为拓扑空间，称之为 $X$ 上的\textbf{离散拓扑}，
+    \item （度量拓扑）设 $(X,d)$ 为度量空间。$\forall x\in X$，$\forall r>0$，定义开球
+      \[
+        B_r(x):=\{y\in X\mid d(x,y)<r\} .
+      \]
+      称 $U\subseteq X$ 为开集，若 $\forall x\in U$，存在 $r>0$，使得 $B_r(x)\subseteq U$。全体开集构成 $X$ 上的一个拓扑，称为由 $d$ 诱导的\textbf{度量拓扑}，
+    \item 设 $X=\R^2$。称 $U\subseteq X$ 为开集，若
+      \[
+        \forall(x,y)\in U,\quad \exists r>0,\quad \text{使得 }(x-r,x+r)\times\{y\}\subseteq U .
+      \]
+      这样定义的全体开集也构成 $\R^2$ 上的一个拓扑，它与欧氏拓扑不同：这里“不同的 $y$ 各管各的”。
+  \end{enumerate}
+\end{example}
+
+\begin{classroomqa}[同一张平面上，开集可以重新指定吗？]
+检验开集公理就能回答。度量空间中取任意多个开集的并，一点只要落在其中一个开集里，就已有一个小球包含在并中。对有限交，取该点处有限多个半径的最小值，它仍为正。若有无限多个集合，这个办法会失效。例如 $\bigcap_{m\ge1}(-1/m,1/m)=\{0\}$。
+
+第 (4) 个例子把球换成水平小线段，同一段论证仍然适用。因此这种指定真的构成拓扑。它包含每个欧氏开集，还把整条水平直线也当作开集。下面比较原点的两种基本邻域。
+\begin{center}
+\begin{tikzpicture}[x=1.05cm,y=.9cm,>=Stealth]
+ \begin{scope}
+  \draw[->](-1.65,0)--(1.65,0);
+  \draw[->](0,-1.35)--(0,1.35);
+  \draw[CourseRecall,dashed,fill=CourseRecall,fill opacity=.09](0,0) circle [x radius=1cm,y radius=1cm];
+  \fill(0,0) circle (1.3pt);
+  \node[below] at (0,-1.38){欧氏拓扑};
+ \end{scope}
+ \begin{scope}[xshift=5.3cm]
+  \draw[->](-1.65,0)--(1.65,0);
+  \draw[->](0,-1.35)--(0,1.35);
+  \draw[CourseRecall,very thick](-1,0)--(1,0);
+  \foreach \i in {-1,1}{\draw[CourseRecall,fill=white](\i,0) circle (1.6pt);}
+  \fill(0,0) circle (1.3pt);
+  \node[below] at (0,-1.38){水平线段生成的拓扑};
+ \end{scope}
+\end{tikzpicture}
+\end{center}
+序列 $(0,1/n)$ 在通常的平面里趋于原点，却从未进入右图的水平线段。它在新拓扑里不趋于原点。判断极限时，先要说清允许拿哪些集合充当邻域。
+\end{classroomqa}
+
+\begin{courseconcept}
+\begin{definition}[闭集]
+  设 $X$ 为拓扑空间。称 $A\subseteq X$ 为{\bfseries 闭集}，若 $A^{\mathrm c}:=X\setminus A$ 为 $X$ 中的开集。
+\end{definition}
+\end{courseconcept}
+
+\begin{courseconcept}
+\begin{definition}[内点与邻域]
+  设 $X$ 为拓扑空间，$A\subseteq X$，$x\in A$。若存在开集 $U$，使得 $x\in U\subseteq A$，则称 $x$ 为 $A$ 的{\bfseries 内点}，并称 $A$ 为 $x$ 的一个{\bfseries 邻域}。
+\end{definition}
+\end{courseconcept}
+
+\begin{courseconcept}
+\begin{definition}[序列的收敛性]
+  设 $X$ 为拓扑空间，$\{x_n\}_{n=1}^\infty\subseteq X$，$x\in X$。若对 $x$ 的任意邻域 $A$，均存在 $N>0$，使得当 $n\ge N$ 时均有 $x_n\in A$，则称
+  \[
+    x_n\longrightarrow x\qquad(n\to+\infty).
+  \]
+\end{definition}
+\end{courseconcept}
+
+\begin{example}
+  \begin{enumerate}[label=(\arabic*)]
+    \item 若在 $X$ 上取平凡拓扑 $\mathcal O=\{\varnothing,X\}$，则对任意序列 $\{x_n\}\subseteq X$ 与任意 $x\in X$，都有 $x_n\to x$ $(n\to+\infty)$（极限可以不唯一），
+    \item 若在 $X$ 上取离散拓扑，且 $x_n\to x$ $(n\to+\infty)$，则存在 $N>0$，使得当 $n\ge N$ 时 $x_n=x$，
+    \item 若在 $X=\R^2$ 上取上例 (4) 的拓扑，则
+      \[
+        (x_n,y_n)\longrightarrow(x,y)\quad(n\to+\infty)
+      \]
+      当且仅当“$x_n\to x$（欧氏意义）且存在 $N>0$，当 $n\ge N$ 时 $y_n=y$”。
+  \end{enumerate}
+\end{example}
+
+\begin{courseconcept}
+\begin{definition}[连续]
+  设 $X,Y$ 为拓扑空间，$f:X\to Y$。对于任意 $x\in X$，若对 $Y$ 中任意 $f(x)$ 的邻域 $V$，$f^{-1}(V)$ 都是 $x$ 的邻域，则称 $f$ 在 $x$ 处{\bfseries 连续}。若 $f$ 在每一点处连续，则称 $f$ 为{\bfseries 连续映射}。
+\end{definition}
+\end{courseconcept}
+
+即“$f$ 把 $x$ 附近的东西映到 $f(x)$ 附近”。
+
+\begin{remark}[原像与逆映射]
+写 $f^{-1}(V)$ 时，可以只指集合 $\{x:f(x)\in V\}$，无需 $f$ 可逆。上面的连续性定义等价于每个开集的原像均开。若 $V$ 开且 $x\in f^{-1}(V)$，由连续性知 $f^{-1}(V)$ 是 $x$ 的邻域，对其中每一点都这样，就知它是开集。反过来，把任意邻域缩成包含该点的开邻域，再取原像即可。
+\end{remark}
+
+\begin{courseconcept}
+\begin{definition}[同胚]
+  设 $X,Y$ 为拓扑空间。若 $f:X\to Y$ 为双射，且 $f$ 与 $f^{-1}$ 均连续，则称 $f$ 为 $X$ 与 $Y$ 之间的{\bfseries 同胚}（同胚映射），并称 $X$ 与 $Y$ {\bfseries 同胚}。
+\end{definition}
+\end{courseconcept}
+
+\subsection{分离性与拓扑基}
+
+平面上用两个不相交的小球就能分开两点，收敛序列的极限唯一正源于此。在一般拓扑空间中（例如至少有两点的平凡拓扑），不同点未必能分开，收敛序列的极限也未必唯一，为此需要附加分离性公理；同时，为了能用至多可数族基本邻域描述全空间的开集，还须引入拓扑基与第二可数性。
+
+\begin{courseconcept}
+\begin{definition}[Hausdorff 空间]
+  设 $X$ 为拓扑空间。若 $X$ 中任意两个不同点都有不相交的邻域，即
+  \[
+    \forall x,y\in X,\quad x\neq y,\quad
+    \exists\ \text{开集 }\ U_1,U_2\subseteq X,\quad
+    \text{使得 }x\in U_1,\ y\in U_2,\ U_1\cap U_2=\varnothing,
+  \]
+  则称 $X$ 为一个 {\bfseries Hausdorff 空间}。
+\end{definition}
+\end{courseconcept}
+
+\begin{courseboard}
+\begin{proposition}[Hausdorff 空间中极限的唯一性]
+  若 $X$ 为 Hausdorff 空间，则 $X$ 中收敛序列的极限唯一。
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+  若同一序列 $\{x_n\}$ 同时趋于两个不同的点 $x\neq y$，则由 Hausdorff 性存在不相交的开邻域 $U_1\ni x$ 与 $U_2\ni y$。分别取对应的起始下标 $N_1,N_2$，则当 $n\ge\max\{N_1,N_2\}$ 时 $x_n\in U_1\cap U_2=\varnothing$，矛盾。Hausdorff 条件亦称 $T_2$ 分离公理。
+\end{proof}
+
+\begin{courseconcept}
+\begin{definition}[拓扑基]
+  设 $(X,\mathcal O)$ 为拓扑空间，$\mathcal A$ 为 $X$ 的一个子集族。若
+  \[
+    \mathcal T_{\mathcal A}
+    :=\bigl\{U\subseteq X\ \big|\ \forall x\in U,\ \exists A\in\mathcal A
+    \ \text{使得}\ x\in A\subseteq U\bigr\}=\mathcal O,
+  \]
+  则称 $\mathcal A$ 为此拓扑空间的一个{\bfseries 拓扑基}。
+\end{definition}
+\end{courseconcept}
+
+按定义，$\mathcal T_{\mathcal A}$ 就是由 $\mathcal A$ 中的集合取任意并所得的集合族。因为若 $U$ 满足定义，给每个 $x\in U$ 选一个 $x\in A_x\subseteq U$ 的基元素，则 $U=\bigcup_{x\in U}A_x$。反过来，每个这样的并也满足定义。特别地，$\mathcal A\subseteq\mathcal T_{\mathcal A}$。检验 $x_j\to x$ 时只需检查含有 $x$ 的每个基元素，因为每个 $x$ 的邻域都包含至少一个这样的基元素。
+
+\begin{example}
+  设 $X=\R^n$ 取欧氏拓扑 $\mathcal E$。
+  \begin{enumerate}[label=(\arabic*)]
+    \item 取 $\mathcal A:=\{B_r(x)\mid r>0,\ x\in\R^n\}$（全体开球），则 $\mathcal T_{\mathcal A}=\mathcal E$，
+    \item 取 $\mathcal B:=\Bigl\{\prod\limits_{i=1}^n(a_i,b_i)\ \Big|\ a_i<b_i\Bigr\}$（全体开长方体），则 $\mathcal T_{\mathcal B}=\mathcal E$。
+  \end{enumerate}
+  即开球与开长方体都是 $\R^n$ 欧氏拓扑的拓扑基。
+\end{example}
+
+\begin{courseconcept}
+\begin{definition}[第二可数空间]
+  若拓扑空间 $(X,\mathcal O)$ 具有至多可数的拓扑基，则称 $(X,\mathcal O)$ 为一个{\bfseries 第二可数空间}。
+\end{definition}
+\end{courseconcept}
+
+\begin{classroomqa}[第一可数与第二可数差在哪里？]
+固定一点 $p$。若能列出至多可数个 $p$ 的邻域，使任何 $p$ 的邻域都包含其中一个，就称这一族为 $p$ 的可数邻域基。空间中每一点都能这样做，称为\textbf{第一可数}。若全空间有一族至多可数的拓扑基，逐点挑出其中含有 $p$ 的成员，就得到该点的邻域基。因此第二可数推出第一可数。
+
+反过来看平面上由水平线段生成的拓扑。在 $(x,y)$ 处取半长为 $1/m$ 的水平线段，$m=1,2,\ldots$，已经给出可数邻域基。任意两个异点也能分开：在不同水平线上便取各自所在的整条直线，在同一线上就取足够短的不交开线段。所以它是第一可数的 Hausdorff 空间，且局部同胚于实线。可是每条水平线都是非空开集，必须包含一个非空基元素。不同水平线不能共用任何非空基元素，故拓扑基至少有实数那么多个成员。它缺的恰是第二可数性。
+\end{classroomqa}
+
+\subsection{拓扑流形与坐标卡}
+
+在 $\R^n$ 中只取有理中心、有理半径的球，已经足以构成可数基。若 $x\in B_r(x)\subset U$，选有理点 $q$ 使 $|x-q|<r/3$，再选有理数 $s$ 介于 $|x-q|$ 与 $r-|x-q|$ 之间，便有 $x\in B_s(q)\subset U$。稍后构造切丛的拓扑基以及在流形上建立用于整体积分的光滑单位分解时，都会本质地用到第二可数性。
+
+\begin{courseconcept}
+\begin{definition}[拓扑流形]
+  设 $M$ 为第二可数的 Hausdorff 空间。若对任意 $p\in M$，均存在 $p$ 的一个开邻域 $U$，使得 $U$ 与 $\R^n$ 中某个开集同胚，则称 $M$ 为一个 $n$ 维{\bfseries 拓扑流形}（manifold）。
+\end{definition}
+\end{courseconcept}
+
+\begin{remark}
+  拓扑流形的定义要求“局部同胚于 $\R^n$”，这正是“局部像欧氏空间”的严格表述，第二可数与 Hausdorff 的要求则用来排除过于病态的例子（例如“长直线”、带两个原点的直线等）。
+\end{remark}
+
+把两条实线除原点外的同名点一一粘合，保留两个原点。每个原点附近各看见一段普通区间，可是它们的任意两个邻域都会在非零点处相交，序列 $1/j$ 同时收敛到这两个原点。这个例子说明局部欧氏性本身不能保证 Hausdorff 性。
+
+\begin{courseconcept}
+\begin{definition}[坐标图卡]
+  给定 $n$ 维拓扑流形 $M$ 与 $p\in M$。若 $U$ 是 $p$ 的开邻域，$\varphi:U\to\varphi(U)$ 是 $U$ 到 $\R^n$ 中某个开集 $\varphi(U)$ 的同胚，则称 $(U,\varphi)$ 为 $M$ 的一个{\bfseries 坐标图卡}（简称{\bfseries 坐标卡}）。对任意 $q\in U$，称
+  \[
+    x^i:=(\varphi(q))^i,\qquad i=1,\dots,n
+  \]
+  为 $q$ 在 $(U,\varphi)$ 下的{\bfseries 局部坐标}。
+\end{definition}
+\end{courseconcept}
+
+一张地图画东亚，另一张画东南亚。两张图也许使用不同的投影、比例尺或坐标原点，交叠部分却应能互相换算。给出左图上的坐标 $x$，先由 $\varphi^{-1}$ 找回那个点，再用 $\psi$ 读出它在右图上的坐标。只有在交叠处才需要这一步。
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth]
+ \draw(-.67,2.75) ellipse (1.32 and .81);
+ \draw(.67,2.75) ellipse (1.32 and .81);
+ \node at (-1.14,2.86){$U$};
+ \node at (1.14,2.86){$V$};
+ \fill(0,2.75) circle (1.3pt) node[above]{$p$};
+ \node (L) at (-3,0){$\varphi(U\cap V)$};
+ \node (R) at (3,0){$\psi(U\cap V)$};
+ \draw[->,thick](-.10,2.70)--(L) node[midway,above left]{$\varphi$};
+ \draw[->,thick](.10,2.70)--(R) node[midway,above right]{$\psi$};
+ \draw[->,CourseRecall,thick](L) to[bend left=18] node[above]{$\psi\circ\varphi^{-1}$}(R);
+ \draw[->,CourseRecall,thick](R) to[bend left=18] node[below]{$\varphi\circ\psi^{-1}$}(L);
+\end{tikzpicture}
+\end{center}
+下方两块区域都是欧氏空间里的开集。此时才能用熟悉的偏导数讨论换图是否光滑。不能要求两套坐标逐点相等，也不能只检查单向的可微性。
+
+\begin{courseconcept}
+\begin{definition}[\texorpdfstring{$C^r$ 相容}{Cʳ 相容}]
+  设 $r\in\Z_+\cup\{\infty\}$。称图卡 $(U,\varphi)$ 与 $(V,\psi)$ 是 $C^r$ {\bfseries 相容}的，若
+  \begin{enumerate}[label=(\arabic*)]
+    \item $U\cap V=\varnothing$，或
+    \item $U\cap V\neq\varnothing$，且 $\psi\circ\varphi^{-1}$ 为 $\varphi(U\cap V)$ 到 $\psi(U\cap V)$ 的 $C^r$ 微分同胚。
+  \end{enumerate}
+\end{definition}
+\end{courseconcept}
+
+\begin{courseconcept}
+\begin{definition}[\texorpdfstring{$C^r$ 图集与微分结构}{Cʳ 图集与微分结构}]
+  设 $M$ 为 $n$ 维流形，$\mathcal A=\{(U_\alpha,\varphi_\alpha)\}_{\alpha\in\Lambda}$ 为 $M$ 上的一族图卡。若
+  \begin{enumerate}[label=(\arabic*)]
+    \item $\bigcup\limits_{\alpha\in\Lambda}U_\alpha=M$，
+    \item $\forall\alpha,\beta\in\Lambda$，$(U_\alpha,\varphi_\alpha)$ 与 $(U_\beta,\varphi_\beta)$ 是 $C^r$ 相容的，
+  \end{enumerate}
+  则称 $\mathcal A$ 为 $M$ 的一个 $C^r$ {\bfseries 图集}。一个极大的 $C^r$ 图集 $\mathcal A$ 被称为 $M$ 上的一个 $C^r$ {\bfseries 结构}（微分结构）。
+\end{definition}
+\end{courseconcept}
+
+给定覆盖全体的相容图集，把所有与它的每张图都相容的图加入，就得到唯一包含它的极大图集。事实上两张新增图在交叠处任取一点，总能插入一张覆盖该点的原图，把两图间的过渡写成两个光滑过渡的复合（有限阶时均取 $C^r$）。
+
+\begin{classroomqa}[只给一张图卡，怎样得到极大图集？]
+若一张图的定义域已是整个 $M$，它单独就构成图集。例如 $\R^n$ 的恒等坐标已覆盖全空间，自己到自己的过渡也是恒等映射。这一步只给了一个出发的图集。再把与这张图相容的所有图卡加入，才得到它确定的微分结构。
+
+这里容易误用传递性。取实轴上的三张图，第一张用全轴上的 $x$，中间一张只在 $(1,2)$ 上用 $x$，第三张在全轴上用 $x^3$。前两张相容，后两张也相容，第一张与第三张却在零点附近不相容。前面的论证之所以可行，是因为对每个待考察的交点，都能找到一张覆盖该点的旧图，在这里确实可以把过渡映射分成两步。
+\end{classroomqa}
+
+\begin{courseconcept}
+\begin{definition}[微分流形]
+  设 $M$ 为 $n$ 维拓扑流形，其上赋予了一个 $C^r$ 微分结构，则称 $M$ 为一个 $C^r$ {\bfseries 微分流形}，其中 $r\in\Z_+\cup\{\infty\}$。当 $r=\infty$ 时，称之为{\bfseries 光滑流形}。
+\end{definition}
+\end{courseconcept}
+
+\begin{example}
+  \begin{enumerate}[label=(\arabic*)]
+    \item $M=\R^n$，取欧氏拓扑。图卡取 $(\R^n,\operatorname{id})$，则 $M$ 为光滑流形。
+    \item $M=\R$，取欧氏拓扑，取图卡 $(U,\varphi)$ 如下：
+      \[
+        U=M=\R,\qquad \varphi(x)=x^3 .
+      \]
+      则 $(\R,\varphi)$ 使 $M$ 成为一个光滑流形。与 (1) 比较：$(\R,\operatorname{id})$ 与 $(\R,\varphi)$ 并不 $C^r$ 相容（因为 $x\mapsto x^{1/3}$ 仅为 $C^0$），故这两个图卡给出了 $\R$ 上两个\textbf{不同}的微分结构（尽管作为拓扑空间它们都还是 $\R$）。
+
+      不相容说的是恒等映射换坐标时出了问题。从通常坐标的直线到取 $x^3$ 为坐标的直线，另取映射 $x\mapsto\sqrt[3]{x}$，其坐标表达恰为恒等映射，因而两条直线作为光滑流形仍然微分同胚。
+    \item 设 $\Omega\subseteq\R^n$ 为开集，$f:\Omega\to\R$ 为光滑函数。令
+      \[
+        M:=\bigl\{(x,f(x))\mid x\in\Omega\bigr\}
+      \]
+      为 $f$ 的图像。取
+      \[
+        U=M,\qquad \varphi:M\longrightarrow\R^n,\qquad
+        \varphi(p):=x,\quad \text{若 }p=(x,f(x))\in M .
+      \]
+      则 $(U,\varphi)$ 使 $M$ 成为一个光滑流形（沿最后一根坐标轴把图像投影到 $\Omega$）。
+    \item （续 (3)）取 $\Omega=(a,b)$，$f\in BV_{\mathrm{loc}}(a,b)\cap C(a,b)$，$M$ 为 $f$ 的图像。固定 $x_0\in(a,b)$，记 $L(u,v)$ 为 $u\le v$ 时图像在 $[u,v]$ 上的弧长。取 $V=M$，对 $p=(x,f(x))\in M$，令
+      \[
+        \psi(p):=\begin{cases}
+          L(x_0,x),&x\ge x_0,\\
+          -L(x,x_0),&x<x_0 .
+        \end{cases}
+      \]
+      此有向弧长关于 $x$ 连续且严格递增，故 $\psi$ 是 $M$ 到某个开区间的同胚，$(V,\psi)$ 是一个图卡。例如取 $(a,b)=(-1,1)$，$x_0=0$，$f(x)=\max\{0,x\}$，则 $\psi\circ\varphi^{-1}$ 在 $0$ 处的左右导数分别为 $1$ 和 $\sqrt{2}$，故 $(U,\varphi)$ 与 $(V,\psi)$ \textbf{不}相容。这说明光滑结构需要额外指定。
+    \item （多个图卡）以单位球面 $\mathbb S^n\subseteq\R^{n+1}$ 为例。若用各坐标方向的开放半球 $\{x_i>0\}$ 与 $\{x_i<0\}$（$i=1,\dots,n+1$）向对应坐标超平面投影，共需 $2(n+1)$ 张图卡；若改用球极投影，则只需南北两张图卡即可覆盖整个球面。记北极 $N:=(0,\dots,0,1)$、南极 $S:=(0,\dots,0,-1)$，在 $U_N:=\mathbb S^n\setminus\{N\}$ 与 $U_S:=\mathbb S^n\setminus\{S\}$ 上分别定义
+      \[
+        \varphi_N(x',x_{n+1}):=\frac{x'}{1-x_{n+1}},\qquad
+        \varphi_S(x',x_{n+1}):=\frac{x'}{1+x_{n+1}},
+      \]
+      其中 $x=(x',x_{n+1})\in\mathbb S^n$，$x'=(x_1,\dots,x_n)\in\R^n$。令 $u=\varphi_N(x)$，由 $|x'|^2+x_{n+1}^2=1$ 解出
+      \[
+        x=\Bigl(\frac{2u}{1+|u|^2},\,\frac{|u|^2-1}{1+|u|^2}\Bigr),\qquad
+        \varphi_S\circ\varphi_N^{-1}(u)=\frac{u}{|u|^2}\qquad(u\neq0).
+      \]
+      右式在重叠域 $\R^n\setminus\{0\}$ 上光滑，且复合自身得到恒等映射（零点对应南极，原本就不在重叠域内）。故这两张图卡 $C^\infty$ 相容，使 $\mathbb S^n$ 成为 $n$ 维光滑流形。
+    \item 设 $\Omega\subseteq\R^n$ 为开集，$f:\Omega\to\R^m$ 为 $C^\infty$ 映射，$m\le n$，$c\in\R^m$。若 $f^{-1}(c)\ne\varnothing$ 且 $\forall x\in f^{-1}(c)$，$Df(x)$ 都满秩（即 $\operatorname{rank}Df(x)=m$），则由隐函数定理可以证明 $f^{-1}(c)$ 是一个 $(n-m)$ 维光滑流形（它是 $\R^n$ 的\textbf{子流形}）。
+    \item （不是流形的例子）两个圆外切于一点所成的“$\infty$ 字形”图形，在切点附近不与 $\R$ 的任何开集同胚（若有这样的图卡，可缩成落在足够小圆盘内的开区间图。去掉切点后至少分成四支，而开区间去掉一点只分成两支），故它不是 $1$ 维拓扑流形。
+  \end{enumerate}
+\end{example}
+
+\begin{remark}
+  流形不必“置于更高维空间之中”：上述定义完全是内蕴的，不需要事先有一个外围的欧氏空间。把流形嵌入到 $\R^N$ 中（嵌入定理）是另一回事，它告诉我们“流形总可以看成某个 $\R^N$ 中的子集”，但这不是定义的一部分。
+\end{remark}
+
+此外，微分结构本身\textbf{不}包含度量信息：在光滑流形上，长度、面积、体积、内积与夹角都尚未定义（它们需要额外的结构，例如 Riemann 度量）；流形上能谈的只是“可微性”以及由此导出的切向量与微分形式。下面借助开圆盘对照“邻近”“可微”与“度量”三层结构。
+
+\begin{classroomqa}[一个开圆盘是否只有一种几何？]
+平面上的开单位圆盘 $D$ 已有拓扑。它告诉我们点是否接近、映射是否连续。给它选定光滑坐标，就能讨论可微性。若还要量长度、面积或夹角，须另指定内积随基点怎样变化，这就引入了 Riemann 度量。
+
+用同一对坐标 $x,y$，在这个圆盘上比较两种长度元
+\[
+  \dd s_1^2=\dd x^2+\dd y^2,\qquad
+  \dd s_2^2=\frac{4(\dd x^2+\dd y^2)}{(1-x^2-y^2)^2}.
+\]
+第二个给出 Poincaré 圆盘。在每个固定内点附近，两种长度元的比值有正的下界和有限的上界，因而给出相同的局部拓扑。可是沿正横轴走到 $(a,0)$，$0<a<1$，两种长度分别是
+\[
+  a,\qquad \int_0^a\frac{2\,\dd x}{1-x^2}=\ln\frac{1+a}{1-a}.
+\]
+当 $a\uparrow1$，前一个趋于 $1$，后一个趋于无穷。这里确实换了度量。若只是把第一个长度元改写成 $\dd r^2+r^2\dd\theta^2$，任何一条给定曲线的长度都不会改变。
+\end{classroomqa}
+
+\begin{example}[在环境坐标中看见子流形]
+设 $N\subset M$，$\dim M=n$。说 $N$ 是 $k$ 维嵌入子流形，要求每个 $p\in N$ 附近都能选到一张 $M$ 的光滑图卡，使
+\[
+  \varphi(U\cap N)=\varphi(U)\cap(\R^k\times\{0\}^{n-k}).
+\]
+等号的右边取整个坐标片中的截面。只要求左边包含于某个低维平面还不够，例如平面内一条直线上的一个孤立点也满足这种包含，却没有一维邻域。
+
+以 $N=\{(s,s^2):s\in\R\}$ 为例，令
+\[
+  \varphi(x,y)=(x,y-x^2),\qquad \varphi^{-1}(u,v)=(u,v+u^2).
+\]
+两个方向都光滑，整条抛物线在新坐标中恰为 $v=0$。限制到抛物线上，再略去恒为零的末坐标，就得到它自己的图卡。这解释了为什么定义抽象流形时可以先不指定外部空间。
+\end{example}
+
+\BookSection{20.2}{切空间与余切空间}
+
+\subsection{光滑函数与光滑映射}
+
+赋予光滑结构后，就可以脱离外围欧氏空间来谈流形上的可微性：利用图卡把点送入欧氏坐标域，再把问题交回熟悉的多元微积分。
+
+\begin{courseconcept}
+\begin{definition}[光滑函数]
+  设 $M$ 为光滑流形，$f:M\to\R^d$。若对任意 $p\in M$，都存在含 $p$ 的图卡 $(U,\varphi)$，使得 $f\circ\varphi^{-1}$ 为 $\varphi(U)$ 上的光滑映射，则称 $f$ 为 $M$ 到 $\R^d$ 的{\bfseries 光滑映射}（当 $d=1$ 时称为 $M$ 上的{\bfseries 光滑函数}）。
+\end{definition}
+\end{courseconcept}
+
+\begin{remark}
+  上述定义与图卡的选取无关：若 $(V,\psi)$ 是另一个含 $p$ 的图卡，则在重叠部分
+  \[
+    f\circ\psi^{-1}=\bigl(f\circ\varphi^{-1}\bigr)\circ\bigl(\varphi\circ\psi^{-1}\bigr),
+  \]
+  而 $\varphi\circ\psi^{-1}$ 为 $C^\infty$ 微分同胚，故 $f\circ\psi^{-1}$ 与 $f\circ\varphi^{-1}$ 的光滑性相同。$M$ 上全体光滑函数的集合记为 $C^\infty(M)$。
+\end{remark}
+
+对两个光滑流形之间的映射 $f:M\to N$，要在 $p\in M$ 附近用欧氏坐标检验光滑性，须先用源图卡的逆 $\varphi^{-1}$ 把坐标还原成点，经 $f$ 映到 $N$ 中，再用目标图卡 $\psi$ 读出像点的坐标；为使复合 $\psi\circ f\circ\varphi^{-1}$ 有意义，需要选取足够小的源邻域 $U$ 使 $f(U)$ 落在目标图卡 $V$ 内。
+
+\Needspace{10\baselineskip}
+\begin{courseconcept}
+\begin{definition}[流形间的光滑映射]
+  设 $M,N$ 为光滑流形，$f:M\to N$。取 $p\in M$，若存在 $M$ 的图卡 $(U,\varphi)$ 与 $N$ 的图卡 $(V,\psi)$，使得
+  \[
+    p\in U,\qquad f(U)\subseteq V,\qquad
+    \psi\circ f\circ\varphi^{-1}:\varphi(U)\to\psi(V)\ \text{光滑},
+  \]
+  则称 $f$ 在 $p$ 处{\bfseries 光滑}。若 $f$ 在每一点 $p\in M$ 处光滑，则称 $f:M\to N$ 为{\bfseries 光滑映射}。
+\end{definition}
+\end{courseconcept}
+
+\begin{remark}
+  在每一点只需验证一对图卡即可：既然坐标表示 $\psi\circ f\circ\varphi^{-1}$ 光滑，复合两端的同胚 $\varphi$ 与 $\psi^{-1}$ 便知 $f$ 在 $U$ 上连续。换用另一对图卡 $(U',\varphi')$、$(V',\psi')$ 时，令 $U_0:=U\cap U'\cap f^{-1}(V')$，它仍是 $p$ 的开邻域；在 $U_0$ 上，换图只是在 $\psi\circ f\circ\varphi^{-1}$ 两侧分别复合 $C^\infty$ 微分同胚，光滑性不变。特别地，图卡 $\varphi:U\to\R^n$ 本身是光滑映射。
+\end{remark}
+
+\subsection{切空间与切向量}
+
+在 $\R^n$ 中，一点 $p$ 处的切向量就是过 $p$ 的曲线在该点的速度 $\lim_{t\to0}(c(t)-c(0))/t$。但在抽象流形上，两点之间没有减法，不能直接作差商。解决的办法是借助实值光滑函数 $f$ 给出可以相减的读数：如果两条在 $t=0$ 时经过 $p$ 的曲线对一切局部光滑函数都产生相同的初始变化率，那么在任何一阶微分观测下它们都无法区分，便可视为在 $p$ 处具有相同的速度。
+
+\begin{courseconcept}
+\begin{definition}[光滑参数曲线]
+  称 $c:(a,b)\to M$ 为 $M$ 上的{\bfseries 光滑参数曲线}，若对 $M$ 的任意图卡 $(U,\varphi)$，$c^{-1}(U)$ 是开集且 $\varphi\circ c$ 在 $c^{-1}(U)$ 上光滑。
+\end{definition}
+\end{courseconcept}
+
+\begin{courseconcept}
+\begin{definition}[\texorpdfstring{过 $p$ 的曲线族 $T_p$ 与相切}{过 p 的曲线族 T(p) 与相切}]
+  给定 $p\in M$，记
+  \[
+    T_p:=\bigl\{c\ \big|\ \exists\delta>0,\ c:(-\delta,\delta)\to M\ \text{光滑},\ c(0)=p\bigr\}
+  \]
+  为所有过 $p$ 的光滑参数曲线的全体。设 $c_1,c_2\in T_p$，若对任意在 $p$ 的某个邻域上定义的光滑函数 $f$，都有
+  \[
+    (f\circ c_1)'(0)=(f\circ c_2)'(0),
+  \]
+  则称 $c_1$ 与 $c_2$ 在 $p$ 处{\bfseries 相切}，记作 $c_1\sim c_2$。
+\end{definition}
+\end{courseconcept}
+
+\begin{example}[$\R^n$ 中的情形]
+  设 $c_1,c_2:(a,b)\to\R^n$ 光滑，$c_1(0)=c_2(0)=p\in\R^n$。对任意光滑函数 $f$，
+  \[
+    (f\circ c_i)'(0)=\nabla f(p)\cdot c_i'(0),\qquad i=1,2 .
+  \]
+  故 $c_1$ 与 $c_2$ 在 $p$ 处相切当且仅当 $c_1'(0)=c_2'(0)$：充分性由上式即得，必要性取 $f=x^j$（$j=1,\dots,n$）即得。于是 $T_p/\!\sim$ 与 $\R^n$ 一一对应，这正是通常的“切向量”概念。
+\end{example}
+
+\begin{courseboard}
+\begin{proposition}
+  “在 $p$ 处相切”是 $T_p$ 上的一个等价关系（自反、对称、传递）。记 $c$ 所在的等价类为 $[c]$。
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+  自反性（$(f\circ c)'(0)=(f\circ c)'(0)$）与对称性（等号对称）由定义直接得到。传递性：若 $c_1\sim c_2$，$c_2\sim c_3$，则对任意 $f$ 有 $(f\circ c_1)'(0)=(f\circ c_2)'(0)=(f\circ c_3)'(0)$，故 $c_1\sim c_3$。
+\end{proof}
+
+\begin{courseconcept}
+\begin{definition}[切空间与切向量]
+  商集 $T_p/\!\sim$ 称为 $M$ 在 $p$ 处的{\bfseries 切空间}，记为 $T_pM$；其中的元素（曲线的等价类）称为 $p$ 处的{\bfseries 切向量}，常记为 $v_p$ 或 $v$。
+\end{definition}
+\end{courseconcept}
+
+$T_pM$ 目前只是一个集合，如何赋予它与图卡无关的线性空间结构？先用一张图卡建立 $\R^n$ 到 $T_pM$ 的双射，再检验换图时线性运算保持不变。
+
+\begin{courseboard}
+\begin{lemma}
+  设 $(U_\alpha,\varphi_\alpha)$ 为含 $p$ 的图卡。任取 $w\in\R^n$，定义
+  \[
+    \gamma_w:t\longmapsto\varphi_\alpha^{-1}\bigl(\varphi_\alpha(p)+tw\bigr),
+  \]
+  则 $\gamma_w\in T_p$（当 $|t|$ 充分小时 $\varphi_\alpha(p)+tw\in\varphi_\alpha(U_\alpha)$）。再定义
+  \[
+    \iota_\alpha:\R^n\longrightarrow T_pM,\qquad \iota_\alpha(w):=[\gamma_w],
+  \]
+  则 $\iota_\alpha$ 为 $\R^n$ 到 $T_pM$ 的双射。
+\end{lemma}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace  坐标函数本身就是一组足以读出全部速度分量的测试函数。反过来，给定这些分量，在坐标域中取直线，再经逆图卡送回流形即可。
+
+  \textbf{单射：} 设 $w_1,w_2\in\R^n$，$[\gamma_{w_1}]=[\gamma_{w_2}]$。由相切的定义，对任意在 $p$ 的某邻域上定义的光滑函数 $f$，有
+  \[
+    (f\circ\gamma_{w_1})'(0)=(f\circ\gamma_{w_2})'(0),
+  \]
+  即
+  \[
+    \frac{\dd}{\dd t}\Big|_{t=0}f\circ\varphi_\alpha^{-1}\bigl(\varphi_\alpha(p)+tw_1\bigr)
+    =\frac{\dd}{\dd t}\Big|_{t=0}f\circ\varphi_\alpha^{-1}\bigl(\varphi_\alpha(p)+tw_2\bigr),
+  \]
+  从而
+  \[
+    \nabla\bigl(f\circ\varphi_\alpha^{-1}\bigr)\bigl(\varphi_\alpha(p)\bigr)\cdot w_1
+    =\nabla\bigl(f\circ\varphi_\alpha^{-1}\bigr)\bigl(\varphi_\alpha(p)\bigr)\cdot w_2 .
+  \]
+  由于 $f$ 任意，取 $f=\varphi_\alpha^j$，则 $f\circ\varphi_\alpha^{-1}$ 即欧氏空间中取第 $j$ 个分量的映射，其梯度为 $\vec e_j$，于是
+  \[
+    w_1^j=w_2^j,\qquad j=1,\dots,n,
+  \]
+  故 $w_1=w_2$。
+
+  \textbf{满射：} 任取 $[c]\in T_pM$，其中 $c:(-\delta,\delta)\to M$ 光滑。令
+  \[
+    w:=(\varphi_\alpha\circ c)'(0)\in\R^n .
+  \]
+  下证 $[\gamma_w]=[c]$。任取在 $p$ 的邻域中定义的光滑函数 $f$，由链式法则，
+  \begin{align*}
+    (f\circ\gamma_w)'(0)
+    &=\frac{\dd}{\dd t}\Big|_{t=0}f\circ\varphi_\alpha^{-1}\bigl(\varphi_\alpha(p)+tw\bigr)
+    =\nabla\bigl(f\circ\varphi_\alpha^{-1}\bigr)\bigl(\varphi_\alpha(p)\bigr)\cdot w\\
+    &=\nabla\bigl(f\circ\varphi_\alpha^{-1}\bigr)\bigl(\varphi_\alpha(p)\bigr)\cdot(\varphi_\alpha\circ c)'(0)\\
+    &=\frac{\dd}{\dd t}\Big|_{t=0}\bigl(f\circ\varphi_\alpha^{-1}\circ\varphi_\alpha\circ c\bigr)(t)
+    =(f\circ c)'(0),
+  \end{align*}
+  故 $[\gamma_w]=[c]$。
+\end{proof}
+
+\begin{courseconcept}
+\begin{definition}[切空间的线性结构]
+  $T_pM$ 上的加法与数乘定义如下：固定含 $p$ 的图卡 $(U_\alpha,\varphi_\alpha)$，取 $\iota_\alpha$ 如上，对任意 $v,v_1,v_2\in T_pM$ 与 $\lambda\in\R$，令
+  \[
+    v_1+v_2:=\iota_\alpha\bigl(\iota_\alpha^{-1}(v_1)+\iota_\alpha^{-1}(v_2)\bigr),
+    \qquad
+    \lambda v:=\iota_\alpha\bigl(\lambda\,\iota_\alpha^{-1}(v)\bigr).
+  \]
+\end{definition}
+\end{courseconcept}
+
+固定一张图卡时，用 $\iota_\alpha^{-1}$ 把运算搬到 $\R^n$ 就能立刻验明线性空间的全部公理（零向量为 $\iota_\alpha(0)$）。但任意两个双射搬回的运算未必一致，例如在实线上用 $x\mapsto x^3$ 读坐标，把两个 $1$ 相加再送回会得到 $\sqrt[3]{2}$。这里之所以与图卡无关，是因为切向量换图时遵循坐标变换在固定点处的导数，它是一个线性同构。
+
+\begin{courseboard}
+\begin{lemma}[线性结构的相容性]
+  对任意两个含 $p$ 的图卡 $(U_\alpha,\varphi_\alpha)$、$(U_\beta,\varphi_\beta)$ 与任意 $w\in\R^n$，
+  \[
+    \bigl(\iota_\beta^{-1}\circ\iota_\alpha\bigr)(w)
+    =D\bigl(\varphi_\beta\circ\varphi_\alpha^{-1}\bigr)\bigl(\varphi_\alpha(p)\bigr)\,w,
+  \]
+  即先用 $\iota_\alpha$ 还原切向量、再用 $\iota_\beta^{-1}$ 读出分量，这一复合由过渡映射的 Jacobi 矩阵给出。因此上述加法与数乘的定义与图卡的选取无关。
+\end{lemma}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace  两张图里的曲线由过渡映射联系。对这个关系求一次导数，非线性的换坐标在同一基点化成了一个固定的可逆线性变换。
+
+  由给出双射的引理的证明，对 $[c]\in T_pM$ 有 $\iota_\beta^{-1}([c])=(\varphi_\beta\circ c)'(0)$。而 $[c]=\iota_\alpha(w)$ 对应 $c=\gamma_w$，$\gamma_w(t)=\varphi_\alpha^{-1}\bigl(\varphi_\alpha(p)+tw\bigr)$，故
+  \begin{align*}
+    \bigl(\iota_\beta^{-1}\circ\iota_\alpha\bigr)(w)
+    &=\frac{\dd}{\dd t}\Big|_{t=0}\Bigl(\varphi_\beta\circ\varphi_\alpha^{-1}
+      \bigl(\varphi_\alpha(p)+tw\bigr)\Bigr)\\
+    &=D\bigl(\varphi_\beta\circ\varphi_\alpha^{-1}\bigr)\bigl(\varphi_\alpha(p)\bigr)\,w .
+  \end{align*}
+  于是对 $v_1,v_2\in T_pM$，记 $\iota_\alpha^{-1}(v_i)=w_i$，$\iota_\beta^{-1}(v_i)=w_i'$，则 $w_i'=Aw_i$（$A$ 为上述 Jacobi 矩阵），故
+  \[
+    \iota_\beta\bigl(w_1'+w_2'\bigr)=\iota_\beta\bigl(A(w_1+w_2)\bigr)
+    =\iota_\alpha(w_1+w_2),
+  \]
+  数乘同理，即加法与数乘不依赖于图卡。
+\end{proof}
+
+\begin{courseboard}
+\begin{theorem}
+  $T_pM$（赋以上述加法与数乘）为一个 $n$ 维线性空间。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  由双射 $\iota_\alpha:\R^n\to T_pM$ 及上一引理，$T_pM$ 上的加法与数乘是良定义的，且 $\iota_\alpha$ 为线性同构，故 $\dim T_pM=n$。
+\end{proof}
+
+给定含 $p$ 的图卡 $(U_\alpha,\varphi_\alpha)$，由于 $\iota_\alpha$ 为线性同构，$\{\iota_\alpha(\vec e_j)\}_{j=1}^n$ 构成 $T_pM$ 的一组基。引入记号
+\[
+  \frac{\partial}{\partial x^j}\Big|_p:=\iota_\alpha(\vec e_j),\qquad j=1,\dots,n,
+\]
+称之为 $T_pM$ 在局部坐标 $(U_\alpha,\varphi_\alpha)$ 下的\textbf{自然基底}（坐标基底）。这一记号并非随意借用，因为每个切向量都自然地充当局部光滑函数的方向导数。
+
+\begin{remark}[切向量作为方向导数]
+  取 $v_p\in T_pM$，任选代表 $c\in T_p$ 使得 $[c]=v_p$。对在 $p$ 的某邻域上定义的光滑函数 $f$，定义
+  \[
+    v_p(f):=(f\circ c)'(0).
+  \]
+  由相切的定义，此值仅依赖等价类 $[c]$ 而与 $c$ 的选取无关。在局部图卡 $(U_\alpha,\varphi_\alpha)$ 下，若
+  \[
+    v_p=\sum_{j=1}^n a^j\frac{\partial}{\partial x^j}\Big|_p,\qquad a^j\in\R,
+  \]
+  则 $w:=\iota_\alpha^{-1}(v_p)=\sum_{j=1}^n a^j\vec e_j$，从而 $v_p=\iota_\alpha(w)=[\gamma_w]$。于是
+  \begin{align*}
+    v_p(f)&=(f\circ\gamma_w)'(0)
+    =\frac{\dd}{\dd t}\Big|_{t=0}f\circ\varphi_\alpha^{-1}\bigl(\varphi_\alpha(p)+tw\bigr)\\
+    &=\nabla\bigl(f\circ\varphi_\alpha^{-1}\bigr)\bigl(\varphi_\alpha(p)\bigr)\cdot w
+    =\sum_{j=1}^n\frac{\partial\bigl(f\circ\varphi_\alpha^{-1}\bigr)}{\partial x^j}\Big|_{\varphi_\alpha(p)}a^j .
+  \end{align*}
+  特别地，当 $v_p=\dfrac{\partial}{\partial x^j}\Big|_p$ 时，$v_p(f)=\dfrac{\partial(f\circ\varphi_\alpha^{-1})}{\partial x^j}\Big|_{\varphi_\alpha(p)}$，说明坐标基向量恰好对第 $j$ 个坐标求偏导。反之，取 $f=\varphi_\alpha^j$ 得 $v_p(\varphi_\alpha^j)=a^j$，故每个切向量都可写成
+  \[
+    v_p=\sum_{j=1}^n v_p\bigl(\varphi_\alpha^j\bigr)\frac{\partial}{\partial x^j}\Big|_p .
+  \]
+\end{remark}
+
+\subsection{余切向量与余切空间}
+
+切向量记录一点处的运动，余切向量则是作用在切向量上的线性读数——输入一条运动速度，输出相应的变化率。函数微分 $\dd f$ 在任何光滑流形上都有内蕴定义，并不依赖内积；只有另行指定切空间的内积（Riemann 度量）后，才能把 $\dd f$ 改写成与某个梯度向量的内积。
+
+\begin{courseconcept}
+\begin{definition}[余切空间]
+  $T_pM$ 的对偶空间称为 $M$ 在 $p$ 处的{\bfseries 余切空间}，记为 $T_p^*M$，其中的元素称为{\bfseries 余切向量}。
+\end{definition}
+\end{courseconcept}
+
+给定含 $p$ 的图卡 $(U_\alpha,\varphi_\alpha)$ 与 $f\in C^\infty(U_\alpha)$，考虑 $T_pM$ 上的实值函数
+\[
+  [c]\longmapsto(f\circ c)'(0).
+\]
+它仅依赖等价类 $[c]$，并且是线性的：若 $v_p=\iota_\alpha(w)$，则
+\[
+  (f\circ c)'(0)=(f\circ\gamma_w)'(0)
+  =\nabla\bigl(f\circ\varphi_\alpha^{-1}\bigr)\bigl(\varphi_\alpha(p)\bigr)\cdot w .
+\]
+故这定义了 $T_p^*M$ 中的一个元素，记为 $(\dd f)|_p$（或 $\dd f|_p$）。不同的 $f$ 可能定义出同一个 $\dd f|_p$，它本质上是函数在 $p$ 处一阶微分的等价类，对应等价关系为
+\[
+  f\sim g\quad\Longleftrightarrow\quad
+  (f\circ c)'(0)=(g\circ c)'(0),\quad\forall c\in T_p .
+\]
+
+\begin{remark}
+  在图卡 $(U_\alpha,\varphi_\alpha)$ 下，
+  \[
+    \Bigl\langle \dd x^j|_p,\ \frac{\partial}{\partial x^k}\Big|_p\Bigr\rangle
+    =\frac{\partial}{\partial x^k}\Big|_p\bigl(x^j\bigr)
+    =\frac{\partial\bigl(x^j\circ\varphi_\alpha^{-1}\bigr)}{\partial x^k}\Big|_{\varphi_\alpha(p)}
+    =\delta^j_k
+    =\begin{cases}1, & j=k,\\ 0, & j\neq k.\end{cases}
+  \]
+  故 $\{\dd x^j|_p\}_{j=1}^n$ 为 $T_p^*M$ 中与自然基底 $\bigl\{\frac{\partial}{\partial x^j}\big|_p\bigr\}$ 对偶的基，称为\textbf{对偶基}。
+\end{remark}
+
+这也回答了每个余切向量是否真能由某个函数给出的问题。若 $\omega_p=\sum_j a_j\dd x^j|_p$，在图内取 $f=\sum_j a_j x^j$，就有 $\dd f|_p=\omega_p$。这里只匹配一个点，不能据此断言任意一次形式在整个图内都恰当。
+
+\begin{courseboard}
+\begin{proposition}
+  给定图卡 $(U_\alpha,\varphi_\alpha)$ 与 $f\in C^\infty(U_\alpha)$，则
+  \[
+    \dd f|_p=\sum_{j=1}^n\frac{\partial\bigl(f\circ\varphi_\alpha^{-1}\bigr)}{\partial x^j}
+    \Big|_{\varphi_\alpha(p)}\dd x^j|_p .
+  \]
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+  两边与 $\dfrac{\partial}{\partial x^k}\Big|_p$ 作用：左边为 $\dfrac{\partial(f\circ\varphi_\alpha^{-1})}{\partial x^k}\Big|_{\varphi_\alpha(p)}$，右边由对偶基的性质也为同一值。由于 $\bigl\{\partial/\partial x^k|_p\bigr\}$ 构成 $T_pM$ 的基，两边作为 $T_p^*M$ 中的元素相等。
+\end{proof}
+
+\begin{courseboard}
+\begin{proposition}[切向量与余切向量的坐标变换]
+  设两个局部图卡 $(U,\varphi)$、$(V,\psi)$ 均含 $p$ 点，记
+  \[
+    x=(x^1,\dots,x^n)=\varphi(q),\qquad y=(y^1,\dots,y^n)=\psi(q),\qquad q\in U\cap V
+  \]
+  为同一点的两种局部坐标。
+  \begin{enumerate}[label=(\arabic*)]
+    \item （{\bfseries 切向量：反变}）设 $v_p\in T_pM$，
+      \[
+        v_p=\sum_{j=1}^n a^j\frac{\partial}{\partial x^j}\Big|_p
+        =\sum_{j=1}^n b^j\frac{\partial}{\partial y^j}\Big|_p ,
+      \]
+      则
+      \[
+        b^j=\sum_{k=1}^n\frac{\partial y^j}{\partial x^k}\,a^k,
+        \qquad j=1,\dots,n .
+      \]
+    \item （{\bfseries 余切向量：协变}）设 $\omega_p\in T_p^*M$，
+      \[
+        \omega_p=\sum_{k=1}^n a_k\,\dd x^k|_p
+        =\sum_{j=1}^n b_j\,\dd y^j|_p ,
+      \]
+      则
+      \[
+        a_k=\sum_{j=1}^n b_j\,\frac{\partial y^j}{\partial x^k},
+        \qquad k=1,\dots,n .
+      \]
+  \end{enumerate}
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace  切向量分量由过渡映射的 Jacobi 矩阵直接给出；余切向量既可以把 $\dd y^j|_p$ 展成 $\dd x^k|_p$ 的线性组合后比较系数，也可以由配对值 $\langle\omega_p,v_p\rangle$ 与坐标无关直接推得。
+
+  (1) 由线性结构的相容性引理，$\iota_y^{-1}\circ\iota_x$ 即左乘 Jacobi 矩阵 $A=\Bigl(\dfrac{\partial y^j}{\partial x^k}\Bigr)$，故 $b=Aa$，即 $b^j=\sum_{k=1}^n\dfrac{\partial y^j}{\partial x^k}\,a^k$。
+
+  (2) 对光滑函数 $y^j=\psi^j$ 应用上一命题，在 $(U,\varphi)$ 下展开得
+  \[
+    \dd y^j|_p=\sum_{k=1}^n\frac{\partial y^j}{\partial x^k}\,\dd x^k|_p .
+  \]
+  代入 $\omega_p=\sum_{j=1}^n b_j\,\dd y^j|_p=\sum_{k=1}^n a_k\,\dd x^k|_p$，整理求和顺序得
+  \[
+    \sum_{k=1}^n a_k\,\dd x^k|_p
+    =\sum_{j=1}^n b_j\sum_{k=1}^n\frac{\partial y^j}{\partial x^k}\,\dd x^k|_p
+    =\sum_{k=1}^n\Bigl(\sum_{j=1}^n b_j\frac{\partial y^j}{\partial x^k}\Bigr)\dd x^k|_p .
+  \]
+  由对偶基 $\{\dd x^k|_p\}_{k=1}^n$ 线性无关，比较系数即得 $a_k=\sum_{j=1}^n b_j\dfrac{\partial y^j}{\partial x^k}$。
+
+  等价地，(2) 也是 (1) 的对偶形式：由于配对 $\langle\omega_p,v_p\rangle$ 与坐标无关，把 $b^j=\sum_k\frac{\partial y^j}{\partial x^k}a^k$ 代入得
+  \[
+    \sum_{k=1}^n a_k a^k
+    =\sum_{j=1}^n b_j b^j
+    =\sum_{k=1}^n\Bigl(\sum_{j=1}^n b_j\frac{\partial y^j}{\partial x^k}\Bigr)a^k,
+  \]
+  由 $a^k$ 的任意性同样推出 $a_k=\sum_{j=1}^n b_j\dfrac{\partial y^j}{\partial x^k}$。
+\end{proof}
+
+若把两种分量都写成列向量，记 $A=\bigl(\partial y^j/\partial x^k\bigr)$，则沿同一方向 $x\mapsto y$ 换坐标时，切向量分量满足 $b=Aa$，余切向量分量满足 $a=A^{\mathsf T}b$，即 $b=A^{-\mathsf T}a$。例如一维换坐标 $y=2x$ 时，同一条曲线的坐标速度加倍，而 $\dd x=\frac12\dd y$，配对读数相乘后恰好不变。这个一维检验能很快查出换坐标时是否漏了一次求逆或转置。
+\begin{example}[同一个速度在球面内外的写法]
+在单位球面北极 $p=(0,0,1)$ 附近，用 $(x,y)$ 作坐标，逆图为 $r(x,y)=(x,y,\sqrt{1-x^2-y^2})$。坐标直线 $(at,bt)$ 给出过北极的曲线，求导得到 $(a,b,0)$。反过来任意球面曲线 $c$ 满足 $c\cdot c=1$，求导知 $p\cdot c'(0)=0$。故所有这样的速度恰好填满平面 $z=0$。
+
+把图改为 $(u,v)=(2x,y)$，速度分量变成 $(2a,b)$。函数 $f=x$ 的微分写成 $\dd u/2$，作用在新分量上仍给出 $a$。无需把两套分量认作同一个数列，只须检验它们作用在每个函数上给出的导数一致。
+\end{example}
+
+\begin{example}[换坐标时检验一次配对]
+在平面上换到 $u=x+y,\ v=y$。取曲线 $c(t)=(2t,t)$，它在原点的速度分量由 $(2,1)$ 变成 $(3,1)$。又取 $f=x-2y$。在新坐标中 $f=u-3v$，所以
+\[
+ \dd f=\dd x-2\dd y=\dd u-3\dd v,\qquad
+ \dd f(c'(0))=2-2\cdot1=3-3\cdot1=0 .
+\]
+这里雅可比矩阵是
+\[
+ A=\begin{pmatrix}1&1\\0&1\end{pmatrix},\qquad
+ A^{-\mathsf T}=\begin{pmatrix}1&0\\-1&1\end{pmatrix}.
+\]
+后一个矩阵把余切分量 $(1,-2)^{\mathsf T}$ 送到 $(1,-3)^{\mathsf T}$。若用前一个矩阵去变换余切分量，就会把恒等于零的 $f\circ c$ 算出非零的导数。
+\end{example}
+
+\subsection{光滑映射的切映射}
+
+在欧氏空间中，可微映射 $F:\R^m\to\R^n$ 在一点 $p$ 的导数 $DF(p)$ 是切向量之间的线性映射，它把过 $p$ 的曲线速度 $c'(0)$ 映到像曲线的速度 $(F\circ c)'(0)$。在光滑流形之间，同样的复合 $c\mapsto f\circ c$ 不依赖任何坐标，直接把切向量从源流形推到目标流形。
+
+\begin{courseconcept}
+\begin{definition}[切映射（微分）]
+  设 $M,N$ 为光滑流形，$f:M\to N$ 为光滑映射，$p\in M$。定义 $f$ 在 $p$ 处的{\bfseries 切映射}（或{\bfseries 微分}）
+  \[
+    Df_p:T_pM\longrightarrow T_{f(p)}N,\qquad Df_p([c]):=[f\circ c],
+  \]
+  其中 $c\in T_p$ 为表示切向量 $[c]$ 的光滑曲线。
+\end{definition}
+\end{courseconcept}
+
+\begin{courseboard}
+\begin{proposition}[切映射的良定义性与坐标表示]
+  设 $f:M\to N$ 为光滑映射，$p\in M$。则
+  \begin{enumerate}[label=(\arabic*)]
+    \item $Df_p:T_pM\to T_{f(p)}N$ 是良定义的线性映射，且对任意在 $f(p)$ 附近定义的光滑函数 $g$ 与任意 $v\in T_pM$，有
+      \[
+        \bigl(Df_p(v)\bigr)(g)=v(g\circ f);
+      \]
+    \item 设 $(U,\varphi)$ 为含 $p$ 的图卡（局部坐标 $x^1,\dots,x^m$），$(V,\psi)$ 为含 $f(p)$ 的图卡（局部坐标 $y^1,\dots,y^n$）且 $f(U)\subseteq V$。记坐标表示为 $\widetilde f:=\psi\circ f\circ\varphi^{-1}=(\widetilde f^1,\dots,\widetilde f^n)$，则
+      \[
+        Df_p\Bigl(\frac{\partial}{\partial x^k}\Big|_p\Bigr)
+        =\sum_{j=1}^n\frac{\partial\widetilde f^j}{\partial x^k}\bigl(\varphi(p)\bigr)\frac{\partial}{\partial y^j}\Big|_{f(p)},
+        \qquad k=1,\dots,m,
+      \]
+      即 $Df_p$ 在坐标基底下的矩阵正是 Jacobi 矩阵 $D\widetilde f(\varphi(p))$；
+    \item （链式法则）若 $g:N\to P$ 也是光滑映射，则 $D(g\circ f)_p=Dg_{f(p)}\circ Df_p$。
+  \end{enumerate}
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace  用测试函数检验相切关系可立刻验证良定义性与方向导数公式；借助坐标同构 $\iota_\varphi,\iota_\psi$ 将 $Df_p$ 拉回欧氏空间，它就化为 $\widetilde f$ 的普通导数矩阵，从而同时得到线性性与矩阵表达。
+
+  (1) 若 $c_1\sim c_2$，则对任意在 $f(p)$ 附近定义的光滑函数 $g$，复合 $g\circ f$ 在 $p$ 的某邻域上光滑，故
+  \[
+    \bigl(g\circ(f\circ c_1)\bigr)'(0)=\bigl((g\circ f)\circ c_1\bigr)'(0)
+    =\bigl((g\circ f)\circ c_2\bigr)'(0)=\bigl(g\circ(f\circ c_2)\bigr)'(0),
+  \]
+  从而 $[f\circ c_1]=[f\circ c_2]$，且 $\bigl(Df_p([c])\bigr)(g)=(g\circ f\circ c)'(0)=[c](g\circ f)$。
+
+  (2) 在上述图卡下，对任意 $w\in\R^m$，由 $\iota_\psi^{-1}([d])=(\psi\circ d)'(0)$ 与链式法则得
+  \begin{align*}
+    \bigl(\iota_\psi^{-1}\circ Df_p\circ\iota_\varphi\bigr)(w)
+    &=\frac{\dd}{\dd t}\Big|_{t=0}\bigl(\psi\circ f\circ\varphi^{-1}\bigr)\bigl(\varphi(p)+tw\bigr)
+     =D\widetilde f\bigl(\varphi(p)\bigr)\,w .
+  \end{align*}
+  由于 $\iota_\varphi,\iota_\psi$ 为线性同构而 $D\widetilde f(\varphi(p))$ 是线性映射，这既证明了 $Df_p$ 的线性性，又在取 $w=\vec e_k$ 时直接给出 $Df_p\bigl(\partial/\partial x^k|_p\bigr)$ 的展开式。
+
+  (3) 对任意 $[c]\in T_pM$，直接由复合的结合律即得
+  \[
+    D(g\circ f)_p([c])=[(g\circ f)\circ c]=[g\circ(f\circ c)]=Dg_{f(p)}\bigl(Df_p([c])\bigr).
+  \]
+\end{proof}
+
+特别地，当 $N=\R$ 且用自然同构将 $T_{f(p)}\R$ 认同为 $\R$（把 $\dd/\dd t|_{f(p)}$ 对应到 $1$）时，上式中的 $Df_p(v)$ 恰好就是 $v(f)=\dd f|_p(v)$，因而流形上光滑函数的切映射与余切向量 $\dd f|_p$ 完全一致。
+
+\BookSection{20.3}{切丛、微分形式与外微分}
+
+\subsection{切丛}
+
+在 $\R^n$ 中，向量场是映射到同一个固定空间 $\R^n$ 的函数 $X:p\mapsto X_p\in\R^n$，因而可以直接讨论连续性与光滑性。但在一般流形 $M$ 上，不同点 $p\neq q$ 的切空间 $T_pM$ 与 $T_qM$ 是彼此分离的线性空间，曲线速度随时间变化时连所在的切空间也在变。为了把“光滑向量场”纳入流形间光滑映射的框架，需要把基点与该点处的切向量合在一起，将所有 $T_pM$ 拼成一个 $2n$ 维光滑流形。
+
+\begin{courseconcept}
+\begin{definition}[切丛]
+  设 $M$ 为一个 $n$ 维光滑流形。其上各点切空间的不交并
+  \[
+    TM:=\bigsqcup_{p\in M}T_pM
+  \]
+  称为 $M$ 的{\bfseries 切丛}。
+\end{definition}
+\end{courseconcept}
+
+与切丛相伴的是把每个切向量映回其基点的自然投影映射。
+
+\begin{courseconcept}
+\begin{definition}[投影映射]
+  定义映射
+  \[
+    \pi_{TM}:TM\longrightarrow M,\qquad
+    \pi_{TM}(v):=p,\quad \text{若 }v\in T_pM\subseteq TM,
+  \]
+  称之为{\bfseries 切丛的投影映射}。
+\end{definition}
+\end{courseconcept}
+
+\begin{remark}
+  $\pi_{TM}^{-1}(p)=T_pM$，称为 $TM$ 在 $p$ 处的\textbf{纤维}（fiber）。于是 $TM$ 可以看成“以 $M$ 为底、以 $\R^n$ 为纤维”的空间：每点上方挂着一个 $n$ 维线性空间。
+\end{remark}
+
+利用 $M$ 上的图卡可以定义 $TM$ 上的图卡。取 $M$ 的图卡 $(U,\varphi)$，令
+\[
+  \widetilde U:=\pi_{TM}^{-1}(U)=TU\subseteq TM .
+\]
+定义 $\widetilde U$ 上的映射 $\widetilde\varphi:\widetilde U\to\R^{2n}$ 如下：任取 $v_p\in\widetilde U$，设在局部坐标下
+\[
+  v_p=\sum_{j=1}^n v^j\frac{\partial}{\partial x^j}\Big|_p,\qquad v^j\in\R,
+\]
+则令
+\[
+  \widetilde\varphi(v_p):=\bigl(x^1(p),\dots,x^n(p),\,v^1,\dots,v^n\bigr)\in\R^{2n},
+\]
+其中 $\bigl(x^1(p),\dots,x^n(p)\bigr)=\varphi\circ\pi_{TM}(v_p)=\varphi(p)$。
+
+\begin{remark}
+  由于 $v^j=\bigl\langle\dd x^j|_p,v_p\bigr\rangle=v_p\bigl(\varphi^j\bigr)$，上述映射可写成
+  \[
+    \widetilde\varphi=\bigl(\varphi\circ\pi_{TM},\ \dd x^1,\ \dd x^2,\ \dots,\ \dd x^n\bigr).
+  \]
+  先在 $TM$ 上约定开集，要求它同每个 $\widetilde U$ 的交经 $\widetilde\varphi$ 映成开集。下文的过渡公式保证各图相容，这就使 $\widetilde\varphi$ 成为到 $\varphi(U)\times\R^n$ 的同胚，其逆为
+  \[
+    \widetilde\varphi^{-1}\bigl(x^1,\dots,x^n,v^1,\dots,v^n\bigr)
+    =\sum_{j=1}^n v^j\frac{\partial}{\partial x^j}\Big|_{\varphi^{-1}(x^1,\dots,x^n)} .
+  \]
+  这样构造出的 $(\widetilde U,\widetilde\varphi)$ 称为 $TM$ 上的一个\textbf{自然图卡}。
+\end{remark}
+
+\begin{courseboard}
+\begin{proposition}
+  设 $M$ 为一个 $n$ 维光滑流形，则由上述自然图卡构成的图集使 $TM$ 成为一个 $2n$ 维光滑流形，此时 $TM$ 为 Hausdorff 空间与第二可数空间，且 $\pi_{TM}:TM\to M$ 为光滑映射。
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace  过渡映射先改变基点坐标，再用它在该点的导数改变速度分量。验证分离性时，基点不同和基点相同要分开看。
+
+  $C^\infty$ 相容性：设 $(\widetilde U,\widetilde\varphi)$、$(\widetilde V,\widetilde\psi)$ 分别由 $(U,\varphi)$、$(V,\psi)$ 给出，且 $\widetilde U\cap\widetilde V\neq\varnothing$。由引理（线性结构的相容性），
+  \[
+    \widetilde\psi\circ\widetilde\varphi^{-1}(x,v)
+    =\Bigl(\bigl(\psi\circ\varphi^{-1}\bigr)(x),\ \
+    D\bigl(\psi\circ\varphi^{-1}\bigr)(x)\,v\Bigr),
+  \]
+  其中 $x\mapsto\psi\circ\varphi^{-1}(x)$ 为 $C^\infty$ 微分同胚，而 $v\mapsto D(\psi\circ\varphi^{-1})(x)\,v$ 关于 $(x,v)$ 光滑，故 $\widetilde\psi\circ\widetilde\varphi^{-1}$ 为 $C^\infty$ 的。
+
+  在自然坐标中投影就是 $(x,v)\mapsto x$，所以光滑。基点不同的两个向量可用底空间不交邻域的逆像分开，同一基点上的两个不同向量则在一张自然图卡内就能分开。从 $M$ 的一组至多可数的拓扑基中挑出所有落在某一张图内的基开集，每个这样的开集只选一张包含它的图，便得到至多可数张图，覆盖 $M$。对应的自然图各取欧氏空间中一组至多可数的基开集的逆像，合起来仍至多可数，并构成 $TM$ 的拓扑基。
+\end{proof}
+
+\begin{courseconcept}
+\begin{definition}[截面]
+  设 $s:M\to TM$ 满足 $\pi_{TM}\circ s=\operatorname{id}_M$（即 $\forall p\in M$，$s(p)\in T_pM$），则称 $s$ 为切丛的一个{\bfseries 截面}。若 $s$ 作为 $M\to TM$ 的映射还是光滑的，则称 $s$ 为{\bfseries 光滑截面}。
+\end{definition}
+\end{courseconcept}
+
+于是，$M$ 上的\textbf{光滑切向量场}就定义为 $TM$ 的光滑截面：
+\[
+  X:M\longrightarrow TM,\qquad p\longmapsto X_p\in T_pM,\qquad X\ \text{光滑}.
+\]
+
+\begin{remark}
+  在局部图卡 $(U,\varphi)$ 下，
+  \[
+    X|_U=\sum_{j=1}^n X^j\frac{\partial}{\partial x^j},
+    \qquad X^j:=X\bigl(\varphi^j\bigr)\in C^\infty(U),
+  \]
+  且 $X$ 光滑当且仅当各分量 $X^j$ 光滑。这与 $\R^n$ 中向量场的讨论完全一致。$M$ 上全体光滑切向量场的集合记为 $\mathfrak X(M)$。
+\end{remark}
+
+\subsection{微分形式}
+
+一次只测一条速度得到一次形式，同时测 $k$ 条速度张成的有向平行体得到 $k$ 次形式。光滑性是对基点的要求，交替多重线性则在每一个固定的切空间里检验。
+
+在每一点 $p$，考虑 $\Lambda^k(T_p^*M)$，即 $T_pM$ 上的 $k$ 重反对称多重线性函数（$k$ 次外形式）构成的空间。给定图卡 $(U,\varphi)$，它的一组基为
+\[
+  \bigl\{\dd x^{i_1}\wedge\cdots\wedge\dd x^{i_k}\ \big|\ 1\le i_1<\cdots<i_k\le n\bigr\}.
+\]
+
+\begin{courseconcept}
+\begin{definition}[外形式丛与微分形式]
+  令
+  \[
+    \Lambda^k(M^*):=\bigsqcup_{p\in M}\Lambda^k\bigl(T_p^*M\bigr),
+  \]
+  并像切丛那样赋予其丛结构，则 $\Lambda^k(M^*)$ 称为 $M$ 上的 $k$ 次{\bfseries 外形式丛}。$\Lambda^k(M^*)$ 的一个光滑截面称为 $M$ 上的一个 $k$ 次{\bfseries 微分形式}（简称 $k$-形式）。$M$ 上全体 $k$-形式的集合记为 $\Omega^k(M)$，特别地，约定
+  \[
+    \Omega^0(M)=C^\infty(M).
+  \]
+\end{definition}
+\end{courseconcept}
+
+给定图卡 $(U,\varphi)$，$\omega\in\Omega^k(M)$ 在 $U$ 上可唯一地表示为
+\[
+  \omega|_U=\sum_{1\le i_1<\cdots<i_k\le n}a_{i_1\cdots i_k}\,
+  \dd x^{i_1}\wedge\cdots\wedge\dd x^{i_k},
+\]
+其中系数 $a_{i_1\cdots i_k}:U\to\R$ 为 $C^\infty$ 函数，且由严格递增指标的基底配对规则读出：
+\[
+  a_{i_1\cdots i_k}(p)=\omega_p\left(
+    \frac{\partial}{\partial x^{i_1}}\Big|_p,\dots,
+    \frac{\partial}{\partial x^{i_k}}\Big|_p\right).
+\]
+这里只对严格递增指标求和，把对应有序坐标基代入时恰好只有一项行列式为 $1$、其余全为零。若改用未归一化的切向量外积与交替张量配对，每个置换项都会贡献相同的符号，从而 $\langle\omega_p,v_1\wedge\cdots\wedge v_k\rangle=k!\,\omega_p(v_1,\dots,v_k)$；因此只有在对全部有序指标求和或采用该张量配对约定时才须乘 $1/k!$，切勿重复相除。
+
+\begin{classroomqa}[局部系数的自变量是点还是坐标？]
+写 $x=\varphi(p)$。坐标微分在 $p$ 处形成一组余切基，它的外积把 $\omega_p$ 展成一列数 $a_I(p)$。因此 $a_I:U\to\R$ 的自变量是流形上的点 $p$，只有换到欧氏坐标域后才写 $\widetilde a_I(x)=a_I(\varphi^{-1}(x))$。例如在正半轴 $(0,+\infty)$ 上取坐标 $x=\ln p$，若 $\omega=p\,\dd x$，则 $a(p)=p$，而坐标函数为 $\widetilde a(x)=\ee^x$。把坐标值直接代入 $a$ 甚至可能越出它的定义域。
+\end{classroomqa}
+
+光滑映射 $f:M\to N$ 用切映射 $Df_p$ 把切向量从 $M$ 向前推到 $N$，于是自然可以把 $N$ 上的微分形式向后拉回 $M$。
+
+\begin{courseconcept}
+\begin{definition}[微分形式的拉回]
+  设 $f:M\to N$ 为光滑流形间的光滑映射。对 $0$-形式 $g\in\Omega^0(N)=C^\infty(N)$，定义拉回 $f^*g:=g\circ f\in\Omega^0(M)$；对 $k\ge1$ 与 $\omega\in\Omega^k(N)$，定义 $M$ 上的 $k$-形式 $f^*\omega$ 为
+  \[
+    (f^*\omega)_p(v_1,\dots,v_k)
+    :=\omega_{f(p)}\bigl(Df_p(v_1),\dots,Df_p(v_k)\bigr),
+    \qquad \forall p\in M,\ \forall v_1,\dots,v_k\in T_pM .
+  \]
+\end{definition}
+\end{courseconcept}
+
+\begin{courseboard}
+\begin{proposition}[拉回的基本性质与局部表示]
+  设 $f:M\to N$ 为光滑映射。则
+  \begin{enumerate}[label=(\arabic*)]
+    \item 对任意 $\omega\in\Omega^k(N)$，有 $f^*\omega\in\Omega^k(M)$，且 $f^*:\Omega^k(N)\to\Omega^k(M)$ 为线性映射；
+    \item $f^*(\omega\wedge\eta)=(f^*\omega)\wedge(f^*\eta)$，且对光滑映射 $g:N\to P$ 有 $(g\circ f)^*=f^*\circ g^*$；
+    \item 对任意 $h\in C^\infty(N)$，有 $f^*(\dd h)=\dd(f^*h)=\dd(h\circ f)$；
+    \item 在图卡 $(U,\varphi)$（坐标 $x^1,\dots,x^m$）与 $(V,\psi)$（坐标 $y^1,\dots,y^n$）且 $f(U)\subseteq V$ 下，记 $f^j:=\psi^j\circ f\in C^\infty(U)$，若 $\omega|_V=\sum_{i_1<\cdots<i_k}b_{i_1\cdots i_k}\,\dd y^{i_1}\wedge\cdots\wedge\dd y^{i_k}$，则
+      \[
+        (f^*\omega)|_U=\sum_{i_1<\cdots<i_k}(b_{i_1\cdots i_k}\circ f)\,
+        \dd f^{i_1}\wedge\cdots\wedge\dd f^{i_k},
+      \]
+      它与 §19.2 中欧氏空间微分形式的拉回完全一致。
+  \end{enumerate}
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace  逐点代数的线性性、保外积与反变复合直接继承自线性映射 $Df_p$ 的对偶；先验证 $f^*(\dd h)=\dd(h\circ f)$，再借此把局部坐标式写出来，便同时看出 $f^*\omega$ 的系数光滑。
+
+  (1) 中的线性性以及 (2) 中保外积与 $(g\circ f)^*=f^*\circ g^*$，均可由 $Df_p$ 的线性性、链式法则 $D(g\circ f)_p=Dg_{f(p)}\circ Df_p$ 与 §19.1 外积的交替定义逐点验证。对 (3)，任取 $p\in M$ 与 $v\in T_pM$，由切映射的方向导数公式得
+  \[
+    \bigl(f^*(\dd h)\bigr)_p(v)=\dd h|_{f(p)}\bigl(Df_p(v)\bigr)
+    =\bigl(Df_p(v)\bigr)(h)=v(h\circ f)=\dd(h\circ f)|_p(v),
+  \]
+  故 $f^*(\dd h)=\dd(h\circ f)$。
+
+  对 (4)，将 $f^*$ 按线性与保外积性质逐项作用在 $\omega|_V$ 上，结合 (3) 得 $f^*(\dd y^j)=\dd(\psi^j\circ f)=\dd f^j$，立即得到上述局部公式。再将 $\dd f^j=\sum_{r=1}^m\frac{\partial(f^j\circ\varphi^{-1})}{\partial x^r}\,\dd x^r$ 代入展开，可见 $(f^*\omega)|_U$ 在基底 $\dd x^{r_1}\wedge\cdots\wedge\dd x^{r_k}$ 下的系数皆为光滑函数，从而 $f^*\omega\in\Omega^k(M)$。
+\end{proof}
+
+特别地，若 $S\subseteq M$ 是嵌入子流形（或下文带边流形的边界 $\partial M$），包含映射记为 $\iota:S\hookrightarrow M$，则切映射 $D\iota_p:T_pS\hookrightarrow T_pM$ 就是子空间的自然包含，于是拉回 $\iota^*\omega$ 仅仅把 $\omega$ 限制在切于 $S$ 的切向量上求值。
+
+\subsection{外微分}
+
+借助拉回与 §19.2 欧氏空间中的外微分，可以把外微分唯一地延拓到一般光滑流形上。
+
+\begin{courseboard}
+\begin{theorem}[外微分]
+  设 $M$ 为 $n$ 维光滑流形。则存在唯一的映射族
+  \[
+    \dd:\Omega^k(M)\longrightarrow\Omega^{k+1}(M),\qquad k=0,1,\dots,n,
+  \]
+  满足
+  \begin{enumerate}[label=(\arabic*)]
+    \item （线性）对任意 $a,b\in\R$，$k\in\{0,1,\dots,n\}$ 与 $\omega_1,\omega_2\in\Omega^k(M)$，
+      \[
+        \dd(a\omega_1+b\omega_2)=a\,\dd\omega_1+b\,\dd\omega_2 ;
+      \]
+    \item （Leibniz 定律）设 $\omega_1\in\Omega^k(M)$，$\omega_2\in\Omega^l(M)$，则
+      \[
+        \dd(\omega_1\wedge\omega_2)=\dd\omega_1\wedge\omega_2+(-1)^k\omega_1\wedge\dd\omega_2 ;
+      \]
+    \item （与微分相容）若 $f\in\Omega^0(M)=C^\infty(M)$，则 $\dd f$ 恰为 $f$ 的微分，即在每一点 $p$，$\dd f|_p$ 为 §20.2 中定义的余切向量；
+    \item （$\dd^2=0$）若 $f\in C^\infty(M)$，则 $\dd(\dd f)=0$。
+  \end{enumerate}
+  此映射族称为 $M$ 上的\textbf{外微分}。在任意图卡 $(U,\varphi)$ 下，若 $\omega|_U=\sum_{I}a_I\,\dd x^{i_1}\wedge\cdots\wedge\dd x^{i_k}$（$I=(i_1<\cdots<i_k)$），则
+  \[
+    (\dd\omega)|_U=\sum_{I}\dd a_I\wedge\dd x^{i_1}\wedge\cdots\wedge\dd x^{i_k}.
+  \]
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace  外微分虽然定义在整体形式 $\Omega^k(M)$ 上，但满足 (1)--(4) 的算子必具局部性：先用光滑截断函数证明 $(D\omega)_p$ 只依赖 $\omega$ 在 $p$ 附近的取值，再把局部系数与坐标函数乘截断延拓为整体光滑函数，便由四条公理迫出唯一的局部公式；存在性则由该局部公式在图卡交叠处与欧氏拉回交换得到保证。
+
+  \textbf{唯一性：} 设 $D:\Omega^k(M)\to\Omega^{k+1}(M)$ 满足 (1)--(4)。先证\textbf{局部性}：若 $\omega\in\Omega^k(M)$ 在点 $p$ 的某个开邻域 $W$ 上恒为零，则 $(D\omega)_p=0$。事实上，在含 $p$ 且包含于 $W$ 的坐标球内可构造光滑截断函数 $\chi\in C^\infty(M)$，使 $\chi$ 在 $p$ 的更小邻域上恒为 $1$ 且 $\operatorname{supp}\chi\subseteq W$（坐标球外延拓为零）。则 $\chi\omega\equiv0$ 在整个 $M$ 上成立。由性质 (2)，
+  \[
+    0=D(\chi\omega)=D\chi\wedge\omega+\chi\,D\omega .
+  \]
+  在 $p$ 点取值，因 $\omega_p=0$ 且 $\chi(p)=1$，立刻得 $(D\omega)_p=0$。由线性性即知：若两整体形式 $\omega,\widetilde\omega\in\Omega^k(M)$ 在 $p$ 的某开邻域上相等，则 $(D\omega)_p=(D\widetilde\omega)_p$。
+
+  现在任取含 $p$ 的图卡 $(U,\varphi)$，记局部坐标为 $x^1,\dots,x^n$，并在 $U$ 上展开
+  \[
+    \omega|_U=\sum_I a_I\,\dd x^{i_1}\wedge\cdots\wedge\dd x^{i_k}.
+  \]
+  注意 $a_I$ 与 $x^j$ 只定义在 $U$ 上，不能直接将整体算子 $D$ 作用其上。为此再取光滑截断函数 $\chi\in C^\infty(M)$，使 $\chi\equiv1$ 在含 $p$ 的开邻域 $W\subseteq U$ 上成立且 $\operatorname{supp}\chi\subseteq U$。令
+  \[
+    \widetilde a_I:=\chi a_I,\qquad \widetilde x^j:=\chi x^j\qquad(\text{在 }U\text{ 外延拓为 }0),
+  \]
+  则 $\widetilde a_I,\widetilde x^j\in C^\infty(M)$ 都是整体光滑函数，由此拼成的整体形式
+  \[
+    \widetilde\omega:=\sum_I \widetilde a_I\,\dd\widetilde x^{i_1}\wedge\cdots\wedge\dd\widetilde x^{i_k}\in\Omega^k(M)
+  \]
+  在邻域 $W$ 上与 $\omega$ 完全重合（因 $\chi\equiv1$ 于 $W$）。对 $\widetilde\omega$ 依次应用 (1)--(4)，由 $D\widetilde a_I=\dd\widetilde a_I$、$D\widetilde x^j=\dd\widetilde x^j$ 与 $D(\dd\widetilde x^j)=D(D\widetilde x^j)=0$ 得
+  \[
+    D\widetilde\omega=\sum_I \dd\widetilde a_I\wedge\dd\widetilde x^{i_1}\wedge\cdots\wedge\dd\widetilde x^{i_k}.
+  \]
+  在 $p$ 处取值并应用局部性 $(D\omega)_p=(D\widetilde\omega)_p$，同时注意到在 $W$ 上 $\dd\widetilde a_I=\dd a_I$、$\dd\widetilde x^j=\dd x^j$，即得
+  \[
+    (D\omega)_p=\sum_I (\dd a_I)_p\wedge(\dd x^{i_1})_p\wedge\cdots\wedge(\dd x^{i_k})_p .
+  \]
+  这说明 $D$ 是唯一确定的。
+
+  \textbf{存在性：} 在每张图卡 $(U,\varphi)$ 上用上述局部公式定义 $\dd_U(\omega|_U)$。等价地，把 $\omega|_U$ 经 $\varphi^{-1}$ 拉回为欧氏开集 $\varphi(U)$ 上的形式 $(\varphi^{-1})^*\omega$，作 §19.2 的欧氏外微分后再经 $\varphi^*$ 拉回 $U$：
+  \[
+    \dd_U(\omega|_U)=\varphi^*\Bigl(\dd_{\R^n}\bigl((\varphi^{-1})^*\omega\bigr)\Bigr).
+  \]
+  若 $(V,\psi)$ 是另一张与 $U$ 相交的图卡，记过渡映射为 $\Phi:=\psi\circ\varphi^{-1}:\varphi(U\cap V)\to\psi(U\cap V)$，则 $(\varphi^{-1})^*\omega=\Phi^*\bigl((\psi^{-1})^*\omega\bigr)$。由 §19.2 已证的“欧氏拉回与外微分可交换”$\Phi^*\circ\dd_{\R^n}=\dd_{\R^n}\circ\Phi^*$，在 $U\cap V$ 上有
+  \begin{align*}
+    \varphi^*\Bigl(\dd_{\R^n}\bigl((\varphi^{-1})^*\omega\bigr)\Bigr)
+    &=\varphi^*\Bigl(\dd_{\R^n}\Phi^*\bigl((\psi^{-1})^*\omega\bigr)\Bigr)
+     =\varphi^*\Phi^*\Bigl(\dd_{\R^n}\bigl((\psi^{-1})^*\omega\bigr)\Bigr)\\
+    &=\psi^*\Bigl(\dd_{\R^n}\bigl((\psi^{-1})^*\omega\bigr)\Bigr),
+  \end{align*}
+  故各图卡上的定义在交叠处完全一致，拼成一个整体光滑形式 $\dd\omega\in\Omega^{k+1}(M)$。性质 (1)--(4) 均可在单张图卡中直接验证。
+\end{proof}
+
+\begin{courseboard}
+\begin{corollary}
+  \leavevmode
+  \begin{enumerate}[label=(\arabic*)]
+    \item 对任意 $k\ge0$ 与 $\omega\in\Omega^k(M)$，恒有 $\dd(\dd\omega)=0$；
+    \item 对任意光滑映射 $f:M\to N$ 与 $\omega\in\Omega^k(N)$，拉回与外微分可交换：
+      \[
+        f^*(\dd\omega)=\dd(f^*\omega).
+      \]
+  \end{enumerate}
+\end{corollary}
+\end{courseboard}
+
+\begin{proof}
+  (1) 在局部图卡下，对 $(\dd\omega)|_U=\sum_I \dd a_I\wedge\dd x^{i_1}\wedge\cdots\wedge\dd x^{i_k}$ 再作一次外微分，由 Leibniz 法则与性质 (4) 得 $\dd(\dd a_I)=0$ 且 $\dd(\dd x^{i_r})=0$，每一项均为零。由此推知一切恰当形式必闭；反之闭形式何时恰当取决于流形的整体拓扑，见 §19.3 的讨论。
+
+  (2) 取 $p\in M$ 及含 $p$、$f(p)$ 的图卡 $(U,\varphi)$、$(V,\psi)$ 满足 $f(U)\subseteq V$。由局部表示，$\dd(f^*\omega)|_U$ 与 $f^*(\dd\omega)|_U$ 归结为欧氏光滑映射 $\widetilde f=\psi\circ f\circ\varphi^{-1}$ 的拉回与欧氏外微分的交换，而这已在 §19.2 中证毕。
+\end{proof}
+
+\BookSection{20.4}{流形的定向、积分与 Stokes 公式}
+
+要在流形上对顶次微分形式作积分，必须先在重叠图卡之间统一坐标变换的符号，这正是定向的作用；随后再通过光滑单位分解把单张图卡上的积分拼成整体，并推广到带边流形与一般 Stokes 公式。
+
+\subsection{流形的定向与单位分解}
+
+\begin{courseconcept}
+\begin{definition}[流形的定向]
+  设 $M$ 为 $n$ 维光滑流形。若 $M$ 上存在处处非零的光滑 $n$-形式 $\mu$，则称 $M$ {\bfseries 可定向}。指定 $\mu$ 后，称满足 $\mu_p(v_1,\ldots,v_n)>0$ 的 $T_pM$ 有序基为{\bfseries 正向基}。若图卡 $(U,\varphi)$ 在 $U$ 上满足
+  \[
+    \mu|_U=a\,\dd x^1\wedge\cdots\wedge\dd x^n,\qquad a(p)>0\ (\forall p\in U),
+  \]
+  则称 $(U,\varphi)$ 为{\bfseries 正向图卡}；若 $a(p)<0$ 处处成立，则称其为{\bfseries 反向图卡}。
+\end{definition}
+\end{courseconcept}
+
+指定定向用的 $\mu$ 要求处处非零，但一般待积分的顶次形式 $\omega\in\Omega^n(M)$ 可以变号，也可以有零点。
+
+回看球面 $\mathbb S^n$（$n\ge1$）的两张球极投影图，它们光滑相容，能否直接都当作正向图卡？在重叠域内记 $T(u)=u/|u|^2$、$e=u/|u|$，计算导数矩阵得
+\[
+  DT(u)=|u|^{-2}(I-2ee^{\mathsf T}),\qquad \det DT(u)=-|u|^{-2n}<0 .
+\]
+括号中的矩阵反转径向并保持一切垂直于径向的向量不变，因此两套坐标的定向恰好相反。只要把其中一张图卡的第一个坐标反号，过渡行列式便处处为正，两张图卡就给出一致的定向。
+
+反过来，若流形有一个图集使一切过渡映射的 Jacobi 行列式处处为正，便可以拼出处处非零的整体 $n$-形式 $\mu$：在每张图卡上取局部坐标体积形式 $\dd x^1\wedge\cdots\wedge\dd x^n$，它们在交叠处彼此只差一个正因子，只要用一族非负光滑权重加权求和（图外延拓为零），同号各项便不会相消。这套把局部对象光滑粘贴成整体的工具就是光滑单位分解。
+
+\begin{courseboard}
+\begin{theorem}[光滑单位分解的存在性（外引）]
+  设 $M$ 为光滑流形（按定义满足 Hausdorff 性与第二可数性；对下文带边光滑流形同样成立），$\{U_\alpha\}_{\alpha\in\Lambda}$ 为 $M$ 的任意一个开覆盖。则存在从属于 $\{U_\alpha\}_{\alpha\in\Lambda}$ 的{\bfseries 光滑单位分解} $\{\eta_\alpha\}_{\alpha\in\Lambda}$，即一族函数 $\eta_\alpha\in C^\infty(M)$，满足：
+  \begin{enumerate}[label=(\arabic*)]
+    \item 对每个 $\alpha\in\Lambda$，有 $0\le\eta_\alpha\le1$ 且 $\operatorname{supp}\eta_\alpha\subseteq U_\alpha$；
+    \item 支集族 $\{\operatorname{supp}\eta_\alpha\}_{\alpha\in\Lambda}$ 在 $M$ 上局部有限（每一点 $p\in M$ 都有一个邻域至多与有限个 $\operatorname{supp}\eta_\alpha$ 相交）；
+    \item 对一切 $p\in M$，有 $\displaystyle\sum_{\alpha\in\Lambda}\eta_\alpha(p)=1$（由局部有限性，每点附近实际只有有限项非零）。
+  \end{enumerate}
+\end{theorem}
+\end{courseboard}
+
+一般光滑单位分解的构造本质地依赖流形的 Hausdorff 性与第二可数性（它们保证流形可由可数个紧集穷竭并具有仿紧性），完整证明可参看 John M. Lee, \emph{Introduction to Smooth Manifolds}（第 2 版）定理 2.23 或 Loring W. Tu, \emph{An Introduction to Manifolds}（第 2 版）定理 13.7。不过，当待积微分形式具有\textbf{紧支集} $K$ 时，只需用到有限组局部权重，它可以直接构造：在覆盖 $K$ 的每个图卡 $U_i$ 内取光滑函数 $0\le b_i\le1$，使其支集紧含于 $U_i$ 且在较小的坐标球上恒为 $1$（图外延拓为零）；用有限个这样的小球盖住 $K$，令 $\eta_i:=b_i\prod_{j<i}(1-b_j)$，则 $\operatorname{supp}\eta_i\subseteq U_i$，且
+\[
+  \sum_{i=1}^m\eta_i=1-\prod_{i=1}^m(1-b_i)
+\]
+在 $K$ 的一个邻域上恒为 $1$，已足以完成紧支形式的整体积分与 Stokes 公式的证明。
+
+\begin{example}[Möbius 带绕一周会发生什么]
+取长条 $0\le s\le1,\ -1<t<1$，将 $(1,t)$ 与 $(0,-t)$ 粘合。假设其上存在处处非零的光滑 $2$-形式 $\mu$，将它拉回长条写成
+\[
+  \mu=a(s,t)\,\dd s\wedge\dd t .
+\]
+沿接缝换图时，纵向坐标反号而横向坐标只作平移，故 $\dd s\wedge\dd t$ 变号。为使两端表示同一个形式，必须有 $a(1,t)=-a(0,-t)$。取 $t=0$，沿中线连续变化的 $a(s,0)$ 在两端异号，由介值定理必在某处为零，矛盾。
+\begin{center}
+\begin{tikzpicture}[x=6.3cm,y=.91cm,>=Stealth]
+ \draw (0,-1) rectangle (1,1);
+ \draw[CourseRecall,very thick,->](0,-1)--(0,1);
+ \draw[CourseRecall,very thick,->](1,1)--(1,-1);
+ \draw[dashed,->](0,0)--(.76,0) node[midway,above]{$t=0$};
+ \draw[dashed](.76,0)--(1,0);
+ \node[left] at (0,.75){$A$};\node[left] at (0,-.75){$B$};
+ \node[right] at (1,.75){$B$};\node[right] at (1,-.75){$A$};
+ \node[below] at (0,-1){$s=0$};\node[below] at (1,-1){$s=1$};
+\end{tikzpicture}
+\end{center}
+两端同名字母相接。矛盾来自沿中线绕行一周后的整体符号反转；单在任意一张小图卡内总可以选取非零的面积形式，故 Möbius 带是不可定向的。
+\end{example}
+
+\subsection{带边流形与边界诱导定向}
+
+为了把重积分区域及其边界（例如闭区间 $[a,b]$、闭圆盘与闭球体）纳入流形框架，需要允许图卡把流形的边缘映到欧氏半空间
+\[
+  \mathbb H^n:=\bigl\{(x^1,\dots,x^n)\in\R^n\ \big|\ x^n\ge0\bigr\}
+\]
+的相对开集中。对相对开集 $W\subseteq\mathbb H^n$ 上的映射 $F:W\to\R^m$，称 $F$ \textbf{光滑}，是指对每一点 $x\in W$，都存在 $\R^n$ 中含 $x$ 的开邻域 $\widetilde W$ 与光滑映射 $\widetilde F:\widetilde W\to\R^m$，使 $\widetilde F$ 在 $\widetilde W\cap W$ 上与 $F$ 重合。
+
+\begin{courseconcept}
+\begin{definition}[带边光滑流形]
+  设 $M$ 为第二可数的 Hausdorff 空间。若 $M$ 赋予了一个极大的 $C^\infty$ 相容图集 $\mathcal A=\{(U_\alpha,\varphi_\alpha)\}$，其中每个图卡 $\varphi_\alpha:U_\alpha\to\varphi_\alpha(U_\alpha)$ 都是 $U_\alpha$ 到 $\mathbb H^n$ 中某个相对开集的同胚（特别地，内点附近可先把图卡的像缩小到一个有界开球，再将它平移至 $\{x^n>0\}$ 内），则称 $M$ 为 $n$ 维{\bfseries 带边光滑流形}。在某个（从而任意）图卡下像落在 $\partial\mathbb H^n=\{x^n=0\}$ 上的点全体称为 $M$ 的{\bfseries 边界}，记作 $\partial M$；其余点构成 $M$ 的{\bfseries 内部} $\operatorname{int}M:=M\setminus\partial M$。
+\end{definition}
+\end{courseconcept}
+
+边界的定义与图卡无关：若两张半空间图卡在 $p$ 处交叠，其光滑过渡映射的局部延拓在 $\varphi(p)$ 处是 $\R^n$ 中的局部微分同胚，必把 $\R^n$ 中的开邻域映到开邻域，因而不会把内点映成边界点。将半空间图卡限制到 $U\cap\partial M$ 并略去恒为零的末坐标 $x^n$，便使 $\partial M$ 成为 $(n-1)$ 维无边光滑流形。
+
+在边界点 $p\in\partial M$ 处，切空间 $T_pM$ 按延拓坐标仍取整个 $n$ 维空间 $\R^n$（也可等价地由从 $p$ 出发的单侧光滑曲线之速度张成），其中末分量为零的向量组成 $(n-1)$ 维子空间 $T_p(\partial M)$。此处不能只用落在 $M$ 内的双侧曲线定义速度：若曲线在 $t=0$ 处触及边界，其末坐标 $x^n$ 在 $t=0$ 取到最小值，导数必为零，就会漏掉所有横截边界的方向。一个不在 $T_p(\partial M)$ 中的向量 $\nu\in T_pM$ 称为\textbf{外指向量}，是指在半空间坐标 $x^n\ge0$ 下其末分量 $\dd x^n|_p(\nu)<0$（例如 $-\partial/\partial x^n|_p$，直观上指向流形外部）。
+
+\begin{courseconcept}
+\begin{definition}[边界诱导定向（外法向先行）]
+  设 $M$ 为 $n$ 维已定向的带边光滑流形（定向由处处非零的 $n$-形式 $\mu$ 给出）。
+  \begin{enumerate}[label=(\arabic*)]
+    \item 当 $n\ge2$ 时，在边界点 $p\in\partial M$ 处，称 $T_p(\partial M)$ 的有序基 $(v_1,\dots,v_{n-1})$ 为 $\partial M$ 的{\bfseries 正向基}，若任取外指向量 $\nu\in T_pM$，有序基 $(\nu,v_1,\dots,v_{n-1})$ 是 $T_pM$ 的正向基，即
+      \[
+        \mu_p(\nu,v_1,\dots,v_{n-1})>0 .
+      \]
+    \item 当 $n=1$ 时，称边界点 $p\in\partial M$ 的定向符号 $\eps(p)=+1$，若外指向量是 $T_pM$ 的正向基；否则记 $\eps(p)=-1$。此时紧支 $0$-形式 $f\in C^\infty(M)$ 的支集只与离散的闭集 $\partial M$ 交于有限个点，故其在零维边界上的积分可定义为带符号求和 $\displaystyle\int_{\partial M}\iota^*f:=\sum_{p\in\partial M}\eps(p)f(p)$。
+  \end{enumerate}
+\end{definition}
+\end{courseconcept}
+
+上述约定既不依赖外指向量的选取，也不依赖半空间图卡的选取。首先，任意两个外指向量 $\nu,\widetilde\nu$ 满足 $\widetilde\nu=c\nu+w$（$c>0$，$w\in T_p(\partial M)$），因 $\mu_p$ 交替且 $w$ 是 $v_1,\dots,v_{n-1}$ 的线性组合，有 $\mu_p(\widetilde\nu,v_1,\dots,v_{n-1})=c\,\mu_p(\nu,v_1,\dots,v_{n-1})$，符号不变。其次，设两张重叠的半空间图卡分别给出坐标 $x=(x',x^n)$ 与 $y=(y',y^n)$（$x^n,y^n\ge0$）。在边界 $x^n=0$ 上恒有 $y^n(x',0)\equiv0$，故 $\partial y^n/\partial x^i=0$（$1\le i\le n-1$）；又当 $x^n\ge0$ 时 $y^n\ge0$ 且过渡映射为微分同胚，故 $\partial y^n/\partial x^n>0$。由此过渡 Jacobi 矩阵在边界点处分块上三角：
+\[
+  \frac{\partial(y^1,\dots,y^{n-1},y^n)}{\partial(x^1,\dots,x^{n-1},x^n)}
+  =\begin{pmatrix}
+    \dfrac{\partial y'}{\partial x'} & * \\[6pt]
+    0 & \dfrac{\partial y^n}{\partial x^n}
+  \end{pmatrix},
+  \qquad
+  \det\frac{\partial y}{\partial x}
+  =\frac{\partial y^n}{\partial x^n}\cdot\det\frac{\partial y'}{\partial x'} .
+\]
+因为 $\partial y^n/\partial x^n>0$，边界坐标变换的行列式 $\det(\partial y'/\partial x')$ 与流形过渡行列式 $\det(\partial y/\partial x)$ 处处同号，从而边界诱导定向在全边界 $\partial M$ 上良定义。
+
+\subsection{顶次形式的积分与 Stokes 公式}
+
+下面定义已定向（可带边）流形上紧支顶次形式的积分。对一维带边流形（例如 $[a,b]$ 按从左向右定向），在右端点 $b$ 处映入半轴 $[0,+\infty)$ 的半空间图卡（如 $s=b-x$）必然与原定向相反；因此允许在单张图卡积分中引入定向符号 $\eps_\varphi\in\{+1,-1\}$，便能把内部图卡与正向、反向半空间图卡统一处理。
+
+\begin{courseconcept}
+\begin{definition}[\texorpdfstring{$n$-形式的积分}{n-形式的积分}]
+  设 $M$ 为 $n$ 维已定向的（可带边）光滑流形。
+  \begin{enumerate}[label=(\arabic*)]
+    \item （单张图卡上）设 $\omega\in\Omega^n(M)$ 的支集为图卡 $(U,\varphi)$ 内的紧集（$\varphi(U)$ 为 $\R^n$ 或 $\mathbb H^n$ 中的相对开集），且
+      \[
+        \omega_p=a(p)\,(\dd x^1)_p\wedge\cdots\wedge(\dd x^n)_p,\qquad p\in U .
+      \]
+      若 $(U,\varphi)$ 为正向图卡记 $\eps_\varphi=+1$，若为反向图卡记 $\eps_\varphi=-1$（对连通的 $U$ 必属其一），定义
+      \[
+        \int_U\omega:=\eps_\varphi\int_{\varphi(U)}(a\circ\varphi^{-1})(x)\,\dd x^1\dd x^2\cdots\dd x^n .
+      \]
+    \item （整体积分）对任意具有紧支集的 $\omega\in\Omega^n(M)$，取图卡覆盖 $\{U_\alpha\}$（每张图卡连通，从而有确定的定向符号）及从属于它的光滑单位分解 $\{\eta_\alpha\}$，定义
+      \[
+        \int_M\omega:=\sum_\alpha\int_{U_\alpha}\eta_\alpha\,\omega .
+      \]
+  \end{enumerate}
+\end{definition}
+\end{courseconcept}
+
+上述定义既不依赖图卡的选取，也不依赖单位分解的选取。若 $\operatorname{supp}\omega$ 落在两张图卡 $(U,\varphi)$（坐标 $x$）与 $(V,\psi)$（坐标 $y$）的交叠内，则系数满足 $a_x=a_y\det(\partial y/\partial x)$；另一方面，定向符号满足 $\eps_\varphi=\eps_\psi\sgn\det(\partial y/\partial x)$。过渡映射只在交叠处有定义，故先将积分限于 $W=U\cap V$，再由重积分变量替换公式得
+\[
+  \begin{aligned}
+    \int_U\omega
+    &=\eps_\varphi\int_{\varphi(W)}(a_x\circ\varphi^{-1})(x)\,\dd x\\
+    &=\eps_\varphi\int_{\psi(W)}(a_y\circ\psi^{-1})(y)
+       \det\Bigl(\frac{\partial y}{\partial x}\Bigr)
+       \Bigl|\det\frac{\partial x}{\partial y}\Bigr|\,\dd y\\
+    &=\eps_\psi\int_{\psi(V)}(a_y\circ\psi^{-1})(y)\,\dd y
+      =\int_V\omega .
+  \end{aligned}
+\]
+第二行中两个行列式取在同一点 $p=\psi^{-1}(y)$ 对应的坐标处。最后一步用到 $a_y$ 在 $V\setminus W$ 上为零。若另取一套图卡覆盖 $\{V_\beta\}$ 与单位分解 $\{\rho_\beta\}$，则在每一项中插入 $1=\sum_\beta\rho_\beta$：每个乘积 $\eta_\alpha\rho_\beta\omega$ 的支集都紧含于 $U_\alpha\cap V_\beta$，在两张图上积分相同；紧支集与局部有限性保证仅有有限项非零，交换有限求和次序便恢复 $\sum_\beta\int_{V_\beta}\rho_\beta\omega$。
+
+这里同样要留意 §20.3 的自变量约定。例如在 $(0,+\infty)$ 上取坐标 $x=\ln p$，则区间 $[1,\ee]$ 对应于 $[0,1]$，有
+\[
+  \int_{[1,\ee]} p\,\dd(\ln p)
+  =\int_0^1 \ee^x\,\dd x=\ee-1 ;
+\]
+沿原坐标计算，$\dd(\ln p)=\dd p/p$，同样得到 $\ee-1$。两种写法相合，正是因为转到坐标域时系数已复合了逆图卡 $\varphi^{-1}(x)=\ee^x$。
+
+现在可以陈述并证明流形上的核心积分定理。
+
+\begin{courseboard}
+\begin{theorem}[流形上的 Stokes 公式]
+  设 $M$ 为 $n$ 维已定向的带边光滑流形，$\partial M$ 按“外法向先行”赋予诱导定向，记边界的包含映射为 $\iota:\partial M\hookrightarrow M$。则对任意具有紧支集的 $(n-1)$-形式 $\omega\in\Omega^{n-1}(M)$，有
+  \[
+    \int_M\dd\omega=\int_{\partial M}\iota^*\omega .
+  \]
+\end{theorem}
+\end{courseboard}
+
+右端常简写作 $\int_{\partial M}\omega$。按 §20.3 对拉回的定义，$\iota^*\omega$ 仅仅把切于 $\partial M$ 的切向量代入 $\omega$；在半空间坐标中 $x^n|_{\partial M}\equiv0$，故 $\iota^*(\dd x^n)=\dd(x^n\circ\iota)=0$，凡含 $\dd x^n$ 的项都对边界积分没有贡献。
+
+\begin{proof}
+  \textbf{思路：}\enspace  先用光滑单位分解把 $\omega$ 拆成有限片支集分别紧含于单张图卡的形式；由于 $\sum_\alpha\dd\eta_\alpha=\dd 1=0$，各片求外微分时多出的 $\dd\eta_\alpha\wedge\omega$ 在求和后完全抵消，从而把问题化归到单张内点图卡或半空间图卡。在单张图卡内，沿切向坐标积分因紧支集而全部为零，唯有半空间图卡的法向坐标 $x^n$ 在 $0$ 处留下边界项，其符号恰好与“外法向先行”吻合。
+
+  \textbf{第一步（利用单位分解化归到单张图卡）：} 选取由连通图卡构成的覆盖 $\{U_\alpha\}$（每张图卡为内点图卡或半空间图卡）及从属于它的光滑单位分解 $\{\eta_\alpha\}$。记 $\omega_\alpha:=\eta_\alpha\omega$。因为 $\operatorname{supp}\omega$ 紧且 $\{\operatorname{supp}\eta_\alpha\}$ 局部有限，仅有有限个 $\omega_\alpha$ 不恒为零，且 $\omega=\sum_\alpha\omega_\alpha$、$\iota^*\omega=\sum_\alpha\iota^*\omega_\alpha$。又在每一点附近 $\sum_\alpha\eta_\alpha\equiv1$ 是有限和，故 $\sum_\alpha\dd\eta_\alpha=\dd 1=0$，从而
+  \[
+    \sum_\alpha\dd\omega_\alpha
+    =\sum_\alpha\dd\eta_\alpha\wedge\omega+\sum_\alpha\eta_\alpha\,\dd\omega
+    =\Bigl(\sum_\alpha\dd\eta_\alpha\Bigr)\wedge\omega+\Bigl(\sum_\alpha\eta_\alpha\Bigr)\dd\omega
+    =\dd\omega .
+  \]
+  由积分的线性性，只需对支集紧含于单张图卡 $(U,\varphi)$ 内的 $(n-1)$-形式 $\omega$ 证明 $\int_M\dd\omega=\int_{\partial M}\iota^*\omega$。
+
+  \textbf{第二步（内点图卡情形 $\varphi(U)\subseteq\R^n$）：} 此时 $U\cap\partial M=\varnothing$，故 $\int_{\partial M}\iota^*\omega=0$。若 $n=1$，则 $\omega=f\in C^\infty(M)$ 紧支于 $U$，将 $\widetilde f:=f\circ\varphi^{-1}$ 在 $\varphi(U)$ 外延拓为零得 $\R$ 上的紧支光滑函数，于是
+  \[
+    \int_M\dd f=\eps_\varphi\int_{-\infty}^{+\infty}\widetilde f'(x)\,\dd x=0=\int_{\partial M}\iota^*f .
+  \]
+  若 $n\ge2$，将 $\omega|_U$ 写作
+  \[
+    \omega|_U=\sum_{i=1}^n(-1)^{i-1}a_i\,\dd x^1\wedge\cdots\wedge\widehat{\dd x^i}\wedge\cdots\wedge\dd x^n,
+  \]
+  其中 $\widehat{\dd x^i}$ 表示略去该因子。记 $\widetilde a_i:=a_i\circ\varphi^{-1}$ 并在 $\varphi(U)$ 外延拓为零，则 $\widetilde a_i\in C_c^\infty(\R^n)$，且
+  \[
+    (\dd\omega)|_U=\Bigl(\sum_{i=1}^n\frac{\partial\widetilde a_i}{\partial x^i}\circ\varphi\Bigr)\dd x^1\wedge\cdots\wedge\dd x^n .
+  \]
+  由 Fubini 定理，每个第 $i$ 项先沿整条 $x^i$ 轴积分，因 $\widetilde a_i$ 紧支而在 $\pm\infty$ 两端皆为零，故 $\int_M\dd\omega=0=\int_{\partial M}\iota^*\omega$。
+
+  \textbf{第三步（半空间图卡情形 $\varphi(U)\subseteq\mathbb H^n$）：} 记 $(U,\varphi)$ 的定向符号为 $\eps_\varphi\in\{+1,-1\}$，将 $\omega$ 的各个紧支系数写成坐标的函数后，在 $\varphi(U)$ 外延拓为零至整个 $\mathbb H^n$。
+
+  先看 $n\ge2$ 的情形。仍将 $\omega|_U$ 按上式展开，则对 $i<n$，沿整条 $x^i$ 轴积分仍因紧支集而为零；只剩 $i=n$ 一项沿 $x^n\in[0,+\infty)$ 积分，给出
+  \[
+    \int_M\dd\omega
+    =\eps_\varphi\int_{\R^{n-1}}\Bigl(\int_0^{+\infty}\frac{\partial\widetilde a_n}{\partial x^n}(x',x^n)\,\dd x^n\Bigr)\dd x'
+    =-\eps_\varphi\int_{\R^{n-1}}\widetilde a_n(x',0)\,\dd x',
+  \]
+  其中 $x'=(x^1,\dots,x^{n-1})$。再算右端的边界积分：在 $U\cap\partial M$ 上 $\iota^*(\dd x^n)=0$，仅有 $i=n$ 一项留存，即
+  \[
+    (\iota^*\omega)|_{U\cap\partial M}=(-1)^{n-1}(a_n|_{U\cap\partial M})\,\dd x^1\wedge\cdots\wedge\dd x^{n-1}.
+  \]
+  在边界点处，外指向量可取 $\nu=-\partial/\partial x^n$。将有序基 $\bigl(-\partial/\partial x^n,\partial/\partial x^1,\dots,\partial/\partial x^{n-1}\bigr)$ 调回 $\bigl(\partial/\partial x^1,\dots,\partial/\partial x^n\bigr)$ 需要 $n-1$ 次相邻对换并消去一个负号，总符号为 $(-1)^n$。因此边界图卡 $(U\cap\partial M,x')$ 相对于 $\partial M$ 诱导定向的符号恰为 $(-1)^n\eps_\varphi$，从而
+  \[
+    \int_{\partial M}\iota^*\omega
+    =(-1)^n\eps_\varphi\int_{\R^{n-1}}(-1)^{n-1}\widetilde a_n(x',0)\,\dd x'
+    =-\eps_\varphi\int_{\R^{n-1}}\widetilde a_n(x',0)\,\dd x'
+    =\int_M\dd\omega .
+  \]
+
+  最后看 $n=1$ 的情形。此时 $\omega=f\in C^\infty(M)$ 紧支于含边界点 $p_0=\varphi^{-1}(0)$ 的半轴图卡 $U$。记 $f\circ\varphi^{-1}$ 在半轴上的零延拓为 $\widetilde f$，则
+  \[
+    \int_M\dd f=\eps_\varphi\int_0^{+\infty}\widetilde f'(x^1)\,\dd x^1
+    =-\eps_\varphi\,f(p_0).
+  \]
+  而 $p_0$ 处的外指向量为 $-\partial/\partial x^1|_{p_0}$，其相对于 $M$ 的定向符号为 $-\eps_\varphi$，故 $\int_{\partial M}\iota^*f=(-\eps_\varphi)f(p_0)=\int_M\dd f$。综合全部情形，定理得证。
+\end{proof}
+
+\begin{example}[一维核验：闭区间上的 Newton--Leibniz 公式]
+  取 $M=[a,b]$，赋予从左向右的标准定向 $\mu=\dd x$，并取光滑函数 $f\in C^\infty([a,b])$。用两张半空间图卡覆盖 $[a,b]$：
+  \begin{itemize}
+    \item 左端图卡 $U_1=[a,b)$，$\varphi_1(x)=x-a\in[0,b-a)$，因 $\dd(x-a)=\dd x$ 而是正向图卡（$\eps_{\varphi_1}=+1$）；左端点 $a$ 处的外指向量 $-\partial/\partial x$ 与正向相反，故 $\eps(a)=-1$。
+    \item 右端图卡 $U_2=(a,b]$，$\varphi_2(x)=b-x\in[0,b-a)$，因 $\dd(b-x)=-\dd x$ 而是反向图卡（$\eps_{\varphi_2}=-1$）；右端点 $b$ 处的外指向量 $+\partial/\partial x$ 与正向一致，故 $\eps(b)=+1$。
+  \end{itemize}
+  按流形上的 Stokes 公式，$\int_{[a,b]}\dd f=\int_a^b f'(x)\,\dd x$，而零维边界积分为 $\int_{\partial[a,b]}\iota^*f=(+1)f(b)+(-1)f(a)=f(b)-f(a)$，精确恢复了一元微积分基本定理。若将 $[a,b]$ 的定向反转为 $-\dd x$，则两端符号与左端积分同时反号，等式仍然成立。
+\end{example}
+
+\begin{remark}
+  流形上的 Stokes 公式统一了前面各回出现的所有“内部积分 $=$ 边界积分”公式：
+  \begin{enumerate}[label=(\arabic*)]
+    \item $n=1$：Newton--Leibniz 公式 $\displaystyle\int_a^bf'(x)\,\dd x=f(b)-f(a)$；
+    \item $n=2$：平面区域上的 Green 公式 $\displaystyle\oint_{\partial\Omega}P\,\dd x+Q\,\dd y
+      =\iint_\Omega\Bigl(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\Bigr)\dd x\dd y$，以及 $\R^3$ 中定向曲面上的经典 Stokes 公式；
+    \item $n=3$：三维区域上对通量 $2$-形式应用定理得到的 Gauss 散度公式。
+  \end{enumerate}
+  这里的 $n$ 是积分流形自身的维数，而非外围欧氏空间的维数。做功 $1$-形式的外微分对应旋度，通量 $2$-形式的外微分对应散度。
+\end{remark}
+
+\begin{example}[同一个场的环流与通量]
+在 $\R^3$ 中取向量场 $X=(-y,x,z)$。先看 $xy$ 平面上朝上的单位圆盘 $D$：做功的 $1$-形式为 $\alpha=-y\,\dd x+x\,\dd y+z\,\dd z$，其外微分为 $\dd\alpha=2\,\dd x\wedge\dd y$。此时 $n=2$，故
+\[
+  \int_{\partial D}\iota^*\alpha=\int_D 2\,\dd x\wedge\dd y=2\pi .
+\]
+再看三维单位闭球 $B$：通量的 $2$-形式为
+\[
+  \beta=-y\,\dd y\wedge\dd z+x\,\dd z\wedge\dd x+z\,\dd x\wedge\dd y .
+\]
+前两项求外微分均因出现重复因子而为零，故 $\dd\beta=\dd x\wedge\dd y\wedge\dd z$。此时 $n=3$，穿过球面的外通量为 $4\pi/3$。也可直接核对：单位球面上 $X\cdot(x,y,z)=z^2$，由轮换对称性其球面积分恰为球面积 $4\pi$ 的三分之一。
+\end{example}
+
+至此可以回答回首提出的问题。曲线穿过球面北极时，用南极球极投影图卡就能无奇异地读出速度；在两张图卡交叠处，过渡映射的导数把切向量线性地联系起来，余切向量按逆转置补偿，顶次形式按 Jacobi 行列式补偿，因而一切内蕴读数与定向积分都不依赖于地图的选择。而 Möbius 带沿中线绕行一周时过渡行列式必然反号，导致不存在处处非零的整体 $2$-形式，这就是它无法整体定向的根源。
+
+\begin{chapterreview}
+\ReviewSection{拓扑底盘与微分结构}
+脱离外围欧氏空间定义弯曲空间，先要以拓扑流形把“局部像 $\R^n$”严格表述为每点均有同胚于 $\R^n$ 开集的邻域，再附加两条整体拓扑条件：Hausdorff 性排除“双原点直线”等病态空间，确保收敛序列极限唯一；第二可数性排除“水平线段平面”这类第一可数却不可分出可数图覆盖的空间，它也是构造切丛可数拓扑基与建立整体光滑单位分解的必备前提。在拓扑流形上指定极大 $C^\infty$ 相容图集，便得到光滑流形；图卡相容性不可借未覆盖交点的第三张图随意传递。实轴上 $x\mapsto x^3$ 与恒等图卡不相容（逆映射在零点不可微）、折线图像的弧长图卡与投影图卡亦不相容，可见光滑结构并非由拓扑唯一决定；而球面 $\mathbb S^n$ 用南北两极球极投影只需两张图卡（相较 $2(n+1)$ 张半球投影更简），重叠过渡 $u\mapsto u/|u|^2$ 光滑自逆。微分结构只管可微性，长度、面积与夹角还需另赋 Riemann 度量——开单位圆盘上的欧氏度量与 Poincaré 度量诱导相同拓扑，沿半径趋近边界时前者有限而后者发散。
+
+\ReviewSection{切空间、余切空间与切映射}
+流形上没有点间减法，因此过 $p$ 的光滑曲线以对一切局部光滑函数给出相同一阶导数为相切等价关系，商集 $T_pM$ 借图卡双射 $\iota_\alpha(w)=[\gamma_w]$ 获得 $n$ 维线性结构，换图相容性由过渡映射的导数矩阵 $A=D(\varphi_\beta\circ\varphi_\alpha^{-1})(\varphi_\alpha(p))$ 保证。这直接回答了章首的北极速度问题：经纬度在北极失效，但用南极球极投影或图像坐标即可无奇异地读出速度，交叠处由 $A$ 衔接。切向量分量按 $b=Aa$（反变）变换，对偶空间 $T_p^*M$ 中的余切分量按 $a=A^{\mathsf T}b$（即 $b=A^{-\mathsf T}a$，协变）变换，由 $\dd y^j|_p=\sum_k\frac{\partial y^j}{\partial x^k}\dd x^k|_p$ 或配对不变性 $\langle\omega_p,v_p\rangle$ 即可互推，一维换图 $y=2x$ 与平面换图 $u=x+y,v=y$ 是检验矩阵方向最快的试金石。光滑映射 $f:M\to N$ 用复合曲线前推切向量，得到切映射 $Df_p([c])=[f\circ c]$（满足 $(Df_p(v))(g)=v(g\circ f)$、链式法则，坐标基底下即 Jacobi 矩阵）；对偶地，把 $N$ 上的 $k$-形式拉回为 $M$ 上的 $k$-形式 $(f^*\omega)_p(v_1,\dots,v_k)=\omega_{f(p)}(Df_p(v_1),\dots,Df_p(v_k))$，满足线性、保外积与 $(g\circ f)^*=f^*\circ g^*$。
+
+\ReviewSection{丛结构与外微分的局部唯一性}
+不同点的切空间彼此分离，将各点纤维不交并成 $2n$ 维切丛 $TM$ 与外形式丛 $\Lambda^k(M^*)$，光滑向量场与 $k$-形式便统一为丛的光滑截面。局部坐标展开 $\omega|_U=\sum_{i_1<\cdots<i_k}a_I\,\dd x^I$ 中，系数 $a_I$ 的自变量是流形上的点 $p$，换到欧氏坐标域才复合逆图卡写成 $(a_I\circ\varphi^{-1})(x)$；严格递增指标直接读出系数，无需再除 $k!$。流形上的外微分 $\dd:\Omega^k(M)\to\Omega^{k+1}(M)$ 由线性、分次 Leibniz 法则、$\dd f$ 与一阶微分相容及 $\dd(\dd f)=0$ 四条公理唯一确定：先借光滑截断函数证明其局部性，再将局部系数与坐标延拓为整体光滑函数 $\widetilde a_I=\chi a_I$、$\widetilde x^j=\chi x^j$ 即可严格迫出局部公式；交叠相容则依赖 §19.2 欧氏拉回与外微分的交换。由此自动推出一切次数上的 $\dd^2=0$ 以及拉回与外微分的交换 $f^*(\dd\omega)=\dd(f^*\omega)$。
+
+\ReviewSection{定向、单位分解与流形微积分总汇}
+定向由处处非零的光滑 $n$-形式 $\mu$（等价于过渡行列式处处为正的图集）给出：球面两张球极投影图的过渡行列式为 $-|u|^{-2n}<0$，反号一个坐标即可定向；Möbius 带沿中线绕行一周系数必反号，因介值定理必有零点而不可定向。单张图卡上的顶次积分引入定向符号 $\eps_\varphi\in\{+1,-1\}$（一并涵盖带边一维流形右端的反向半轴图卡 $s=b-x$），借光滑单位分解（外引 Lee / Tu，紧支情形可由有限个截断函数 $\eta_i=b_i\prod_{j<i}(1-b_j)$ 直接构造）合成整体积分。对带边流形引入半空间图卡与“外法向先行”的边界诱导定向——重叠边界图卡的过渡 Jacobi 矩阵分块上三角且 $\partial y^n/\partial x^n>0$，保证边界定向良定义——再以 $\sum_\alpha\dd\eta_\alpha=\dd 1=0$ 消去拼片附加项，便证得一般 Stokes 公式 $\int_M\dd\omega=\int_{\partial M}\iota^*\omega$。回望多元微积分主线（第 14 至 20 回），从欧氏拓扑与多元微分（§14--15）、重积分与曲面积分（§16--17），到经典四大积分定理（§18）与外代数（§19），最终全部收束于流形上外微分与边界定向之间的这一条对偶公式。
+\end{chapterreview}
+\begin{furtherreading}
+童嘉骏《微分流形初步》（2026 年 11 月 10 日）第 15 至 18 页，从定义 2.19、注记 2.15 到例 2.3，对读张量配对中的 $1/k!$ 约定、局部系数的定义域与顶次积分。《于讲义》第 395 至 397 页定义 209 和命题 210 将切向量看作环境空间里的速度，第 410 页定义 215 把它们按基点分开；用 §20.2 的北极例核对两种定义时，经过一般点 $p$ 的坐标直线须从 $\varphi(p)$ 出发。
+
+延伸对读 §20.1 与 §20.4，可参看 John M. Lee, \emph{Introduction to Smooth Manifolds}（第 2 版）第 13 页命题 1.17（图集相容与极大微分结构）及第 43 页定理 2.23（光滑单位分解），或 Loring W. Tu, \emph{An Introduction to Manifolds}（第 2 版）定理 13.7；对读 §20.4 亦可参看《微分流形初步》第 18 页推荐的陈省身、陈维桓《微分几何讲义》第 2 版第 3 节。
+\end{furtherreading}

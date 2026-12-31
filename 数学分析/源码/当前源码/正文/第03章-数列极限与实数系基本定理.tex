@@ -1,0 +1,1729 @@
+\chapter{逐项逼近求极限\quad 层层二分取子列}
+
+从 $x_0>0$ 出发反复取 $x_{n+1}=\sqrt{2+x_n}$，算几步后数值便向 $2$ 靠拢。可有限步算得再准，也无法保证整个尾部一直靠近；若连候选极限都猜不出，又该如何先断定极限存在？本回前半把“无限逼近”落实为 $\eps$–$N$ 语言，建立数列极限的唯一性、保号保序、夹逼、四则运算与 Stolz 差商定理，再由单调有界原理确立自然常数 $\ee=\lim_{n\to\infty}(1+1/n)^n=\sum_{k=0}^\infty 1/k!$（§3.1–3.3）；后半则将第二回的确界定理转化为刻画实数完备性与紧性的一整套基本定理——闭区间套定理、聚点定理、Bolzano--Weierstrass 定理、Cauchy 收敛准则与 Heine--Borel 有限覆盖定理（它们在阿基米德性下彼此等价），最后引入无条件存在的上下极限来刻画尾部振荡（§3.4–3.8）。
+
+\BookSection{3.1}{数列的极限、夹逼与四则运算}
+
+要严格刻画“无限逼近”，最简单的舞台便是按自然顺序排成一列的实数。
+
+\begin{courseconcept}
+\begin{definition}[数列]
+  称映射
+  \[
+    a:\Z_+\to\R,\qquad k\mapsto a_k
+  \]
+  为一个数列。$a_k$ 叫作第 $k$ 项，按 $k$ 写出的公式称为通项公式。数列常写作 $\{a_n\}_{n\ge1}$ 或 $\{a_n\}$。
+  若给定初值 $a_0$，也可把下标从 $0$ 开始，这只改变编号。
+\end{definition}
+\end{courseconcept}
+
+数列记录了次序和重复次数。例如 $(-1)^n$ 和先取一次 $-1$ 而以后恒为 $1$ 的数列，值域相同，尾部行为却不同。描述尾部时，先让读者任意指定误差，再给出从哪一项起全部合格。
+
+\begin{courseconcept}
+\begin{definition}[数列极限]
+  设 $\{a_n\}$ 为一个数列，给定 $A\in\R$。若对任意 $\eps>0$，存在 $N_\eps>0$，使得当 $n\ge N_\eps$ 时恒有
+  \[
+    |a_n-A|\le\eps,
+  \]
+  则称 $\{a_n\}$ 趋于 $A$（或称 $\{a_n\}$ 收敛于 $A$），以 $A$ 为极限，并称 $A$ 为 $\{a_n\}$ 的极限，记作
+  \[
+    \lim_{n\to\infty}a_n=A\qquad(\text{limit}).
+  \]
+\end{definition}
+\end{courseconcept}
+
+也写作 $a_n\to A\ (n\to+\infty)$。若未指定目标，说数列收敛，意思是存在一个实数 $A$ 满足上述条件。如果找不到这样的 $A$，就说数列发散。排除某一个候选极限，还不足以证明发散。
+
+\begin{center}
+\begin{tikzpicture}[x=.84cm,y=.83cm,>=Stealth]
+ \fill[CourseRecall,opacity=.09] (0,1.24) rectangle (11,2.76);
+ \draw[->] (0,0)--(11.55,0) node[right] {$n$};
+ \draw[->] (0,0)--(0,3.82) node[above] {$a_n$};
+ \draw[dashed] (0,1.24) node[left] {$A-\eps$}--(11,1.24);
+ \draw[dashed] (0,2.76) node[left] {$A+\eps$}--(11,2.76);
+ \draw[CourseRecall] (0,2) node[left] {$A$}--(11,2);
+ \foreach \x/\y in {1/3.5,2/2.5,3/.9,4/2.5,5/1.57,6/1.7,7/2.32,8/1.78,9/2.16,10/2.1,11/1.9}
+   {\fill[CourseRecall] (\x,\y) circle (2pt);}
+ \draw[dashed] (4,2.76)--(4,0) node[below] {$N_\eps$};
+ \foreach \x in {1,2,3,5,6,7,8,9,10,11} \draw (\x,.08)--(\x,-.08) node[below] {\small $\x$};
+\end{tikzpicture}
+\end{center}
+
+图中第二项已经在带内，第三项却又跑了出去。对图示误差，若从第四项开始以后始终都在带内，就可取 $N_\eps=4$。把带缩窄后，允许另选一个更靠后的起点。有限张图只能帮助读懂定义，要保证无限多个下标都合格，还须拿出对整个尾部有效的估计。
+
+\begin{remark}
+  $N_\eps$ 的选取不必是最优的。例如 $1/n$ 趋于 $0$，只要 $N_\eps>1/\eps$ 就够了。若把定义中的 $\le$ 改为 $<$，只要先按 $\eps/2$ 选择下标，结论就不变。下标中的 $\eps$ 表示先给误差，后定起点。一旦给定，计算中就把这个误差当作固定的正数。
+\end{remark}
+
+\begin{example}
+  证明 $\displaystyle\lim_{n\to\infty}\frac{n}{2n+1}=\frac12$。
+\end{example}
+
+\begin{proof}
+  \textbf{思路：}从目标数减去通项，把误差放大到更易估计的 $1/n$。
+
+  任取 $\eps>0$，要使
+  \[
+    \Bigl|\frac{n}{2n+1}-\frac12\Bigr|<\eps
+    \iff\frac{1}{2(2n+1)}<\eps.
+  \]
+  可取 $N_\eps:=\bigl\lfloor\frac1\eps\bigr\rfloor+1$。此时对任意 $n\ge N_\eps$ 均有
+  \[
+    \Bigl|\frac{n}{2n+1}-\frac12\Bigr|
+    =\frac{1}{2(2n+1)}<\frac1{N_\eps}\le\eps.
+  \]
+  故由定义 $\displaystyle\lim_{n\to\infty}\frac{n}{2n+1}=\frac12$。
+\end{proof}
+
+\begin{remark}
+  \begin{enumerate}[label=(\arabic*)]
+    \item 只需对充分小的 $\eps$ 验证条件即可，比如可设 $\eps<\frac12$，$\eps<1$，$\dots$
+    \item 可限定 $N_\eps$ 大于等于某个常数 $\iff$ $\{a_n\}$ 的敛散性不依赖于 $\{a_n\}$ 的开头有限多项。
+    \item 条件 $|a_n-A|\le C\eps$ 也够用，其中 $C>0$ 不依赖于 $n,\eps$。若有人要求误差小于 $\delta$，把 $\eps$ 取为 $\delta/(2C)$ 即可。倘若允许 $C$ 依赖 $\eps$，就可能取成 $1/\eps$，这样只要求误差不超过 $1$，连常数列 $a_n=1$ 对 $A=0$ 都满足。
+  \end{enumerate}
+\end{remark}
+
+\begin{example}
+  设 $q\in(-1,1)$，证明 $\displaystyle\lim_{n\to+\infty}q^n=0$。
+\end{example}
+
+\begin{proof}
+  \textbf{思路：}$q=0$ 时各项恒为零；当 $0<|q|<1$ 时取倒数写为 $1/|q|=1+h>1$，借 Bernoulli 不等式即可把幂次压到 $1/(nh)$，全程只用到实数运算与阿基米德性，无需依赖尚未定义的对数函数。
+
+  当 $q=0$ 时，对任意 $n\in\Z_+$ 有 $q^n=0$，结论显然成立。
+
+  当 $0<|q|<1$ 时，令 $h:=\dfrac{1}{|q|}-1>0$，则 $\dfrac{1}{|q|}=1+h$。由 Bernoulli 不等式（$(1+h)^n\ge 1+nh$，$\forall n\in\Z_+$），有
+  \[
+    |q|^n=\frac{1}{(1+h)^n}\le\frac{1}{1+nh}<\frac{1}{nh}.
+  \]
+  任取 $\eps>0$，令 $N_\eps:=\Bigl\lfloor\dfrac{1}{h\eps}\Bigr\rfloor+1$。则当 $n\ge N_\eps$ 时，有 $nh\ge N_\eps h>\dfrac{1}{\eps}$，从而
+  \[
+    |q^n-0|=|q|^n<\frac{1}{nh}<\eps.
+  \]
+  故 $\lim\limits_{n\to+\infty}q^n=0$。
+\end{proof}
+
+\begin{example}
+  设 $a>1$，证明
+  \[
+    \lim_{n\to+\infty}\frac{n}{a^n}=0,
+    \qquad\text{从而}\quad
+    \forall k\in\Z_+,\ \lim_{n\to+\infty}\frac{n^k}{a^n}=0.
+  \]
+\end{example}
+
+\begin{proof}
+  \textbf{思路：}写 $a=1+h$（$h>0$）。若只留一次项 $nh$，约去 $n$ 后只得常数上界 $1/h$，无法趋零；多保留非负的二次项 $\binom{n}{2}h^2$，约去 $n$ 后仍有随 $n$ 增长的因子。
+
+  注意到
+  \[
+    a^n\ge\frac n\eps
+    \iff\Bigl|\frac{n}{a^n}-0\Bigr|\le\eps.
+  \]
+  令 $h=a-1>0$，当 $n\ge2$ 时，由二项展开式，
+  \begin{align*}
+    a^n=(1+h)^n
+    &=1+\binom{n}{1}h+\binom{n}{2}h^2+\cdots+\binom{n}{n}h^n\\
+    &=1+nh+\frac{n(n-1)}{2}h^2+\cdots+h^n
+    >\frac{n(n-1)}{2}h^2.
+  \end{align*}
+  故对 $n\ge2$ 有
+  \[
+    \frac{a^n}{n}>\frac{n-1}{2}h^2.
+  \]
+  任取 $\eps>0$，令 $N_\eps:=\Bigl\lfloor\dfrac{2}{\eps h^2}\Bigr\rfloor+2$，则当 $n\ge N_\eps$ 时有 $n\ge2$ 且 $n-1>\dfrac{2}{\eps h^2}$，从而
+  \[
+    a^n>\frac{n(n-1)}{2}h^2>\frac n\eps,
+  \]
+  即 $\dfrac{n}{a^n}<\eps$。这证明了 $n/a^n\to0$。对固定的正整数 $k$，将底数换为 $a^{1/k}$ 再取 $k$ 次幂即可，详见下文四则运算后的例题。
+\end{proof}
+
+\begin{example}
+  证明 $\displaystyle\lim_{n\to\infty}\sqrt[n]{n}=1$。
+\end{example}
+
+\begin{proof}
+  \textbf{思路：}把要证的上界 $\sqrt[n]n\le1+\eps$ 两边取 $n$ 次幂，恰好化为刚刚比较过的多项式与指数。
+
+  任取 $\eps>0$，先固定底数 $a=1+\eps>1$。由上例 $\displaystyle\lim_{n\to+\infty}\frac{n}{(1+\eps)^n}=0$，故当 $n$ 充分大时
+  \[
+    \frac{n}{(1+\eps)^n}\le1,
+  \]
+  即 $1\le\sqrt[n]{n}\le1+\eps$。
+\end{proof}
+
+这里同时用了两次极限的定义。外面的问题给定 $\eps$，要控制 $\sqrt[n]n-1$。里面的问题以 $1+\eps$ 为底，要求 $n/(1+\eps)^n$ 离零有多近呢？只须不超过 $1$。因此内层的容许误差取 $1$ 即可，而底数仍依赖外层的 $\eps$。把上例的下标公式直接代入，取 $N_\eps=\lfloor 2/\eps^2\rfloor+2$ 便能保证所需估计。
+同样的估计可以看出，不管 $a>1$ 离 $1$ 多么近，$a^n$ 最终都比分子中任何固定次幂增长得快。若把 $n$ 换成 $n^k$，除以 $n^k$ 后仍需留一个随 $n$ 增长的因子，故保留含 $h^{k+1}$ 的项。对固定的正整数 $k$，当 $n\ge2k$ 时（此时 $n\ge k+1$ 且 $n-k\ge n/2$），
+\[
+ a^n\ge\binom n{k+1}h^{k+1}
+ =\frac{n(n-1)\cdots(n-k)}{(k+1)!}h^{k+1}
+ \ge \frac{(nh/2)^{k+1}}{(k+1)!}.
+\]
+于是 $n^k/a^n$ 不超过 $2^{k+1}(k+1)!/(nh^{k+1})$。固定 $k$ 和 $h$ 以后，右边只有分母中的 $n$ 在变，因而趋于零。
+
+\begin{classroomqa}[还没有数列极限，怎样知道开方有意义？]
+在 §2.5 中已经直接利用确界定理（不涉及任何极限）证明了：对任意 $a\ge0$ 与 $m\in\Z_+$，存在唯一的非负实数 $s=\sqrt[m]a$ 满足 $s^m=a$。
+
+这也提醒我们，谈极限时所用的数系有时不能省略。把 $\sqrt 2$ 截到小数点后 $n$ 位，得到有理数 $1.4,1.41,1.414,\ldots$，每项与 $\sqrt 2$ 的差都小于 $10^{-n}$，它在 $\R$ 中收敛。要说它在 $\Q$ 中收敛，还得找一个有理数充当极限；若找得到，沿用同一组误差估计，在 $\R$ 中也以该有理数为极限，这与下一条命题的唯一性矛盾。
+\end{classroomqa}
+
+回到实数系 $\R$ 中，收敛数列首先具备两条最基本的性质：极限唯一，且数列必有界。
+
+\begin{courseboard}
+\begin{proposition}[极限的唯一性与收敛数列的有界性]
+  设 $\{a_n\}$ 收敛，则有：
+  \begin{enumerate}[label=(\arabic*)]
+    \item 极限是唯一的；
+    \item $\{a_n\}$ 有界，即存在 $M>0$，使得对任意 $n\in\Z_+$，$|a_n|\le M$。
+  \end{enumerate}
+\end{proposition}
+\end{courseboard}
+
+极限的定义只告诉我们，给定一个数，怎样检验它能不能充当极限。有没有这样的数，能否有两个不同的数同时通过检验，都是还要回答的问题。
+
+\begin{center}
+\begin{tikzpicture}[>=stealth,x=0.87cm,y=1cm,font=\small]
+ \fill[StepShade] (0,2.5) rectangle (9,3.5);
+ \fill[StepShade] (0,1) rectangle (9,2);
+ \foreach \h in {1,2,2.5,3.5}{\draw[StepOutline,thin] (0,\h)--(9,\h);}
+ \draw[->] (0,0)--(9.5,0) node[right] {$n$};
+ \draw[->] (0,0)--(0,3.9) node[left] {$a_n$};
+ \foreach \x in {1,...,8}{\draw (\x,0)--(\x,-.07) node[below]{\x};}
+ \foreach \h/\l in {3/A,1.5/B}{\draw[dashed] (0,\h) node[left] {$\l$}--(9,\h);}
+ \draw[<->,StepOutline] (8,3)--(8,3.5) node[midway,right] {$\eps$};
+ \draw[<->,StepOutline] (8,1)--(8,1.5) node[midway,right] {$\eps$};
+ \foreach \x/\y in {1/.55,2/2.18,3/2.92,4/1.11,5/1.57,6/1.42}{\fill (\x,\y) circle(1.4pt);}
+\end{tikzpicture}
+\end{center}
+图中只点了开头几项，单看它们还猜不出极限。若 $A$ 和 $B$ 都是极限，往右走得足够远，每一个点都得同时落在两条窄带内。取半宽为两条中心线间距的三分之一，两带中间还有空隙。为什么不取一半？定义里允许误差等于 $\eps$，半宽若恰取一半，两带就会共用一条边界。
+
+\begin{proof}
+  \textbf{思路：}(1) 把两段竖直距离写成绝对值，用三角不等式与两中心线间距比较；(2) 先用 $\eps=1$ 控制尾部，再合并开头有限项。
+
+  (1) 反设 $A,B\in\R$ 均为 $\{a_n\}$ 的极限且 $A\ne B$。令 $\eps:=\frac{|A-B|}{3}$，则
+  \[
+    \exists N_1>0,\ \text{使得}\ \forall n\ge N_1,\ |a_n-A|\le\eps;
+    \qquad
+    \exists N_2>0,\ \text{使得}\ \forall n\ge N_2,\ |a_n-B|\le\eps.
+  \]
+  令 $N=\max\{N_1,N_2\}$，则对 $n\ge N$ 有
+  \[
+    |A-B|\le|a_n-A|+|a_n-B|\le2\eps=\frac23|A-B|,
+  \]
+  矛盾，故极限唯一。
+
+  (2) 设 $\{a_n\}$ 的极限为 $A\in\R$。取 $\eps=1$，由定义，存在正整数 $N\ge1$，使得 $\forall n\ge N$ 有 $|a_n-A|\le1$，从而 $|a_n|\le|A|+1$。令
+  \[
+    M:=\max\{|a_1|,\dots,|a_N|,|A|+1\},
+  \]
+  则对任意 $n\in\Z_+$ 有 $|a_n|\le M$。
+\end{proof}
+
+\begin{courseboard}
+\begin{theorem}[收敛列必为 Cauchy 列]
+  若 $\{a_n\}$ 收敛，则对任意 $\eps>0$，存在 $N_\eps>0$，使得 $\forall m,n\ge N_\eps$ 都有
+  \[
+    |a_m-a_n|\le\eps.
+  \]
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  设极限为 $A\in\R$。任取 $\eps>0$，存在 $N_\eps>0$，使得 $\forall n\ge N_\eps$ 都有 $|a_n-A|\le\frac\eps2$。此时对任意 $m,n\ge N_\eps$ 有
+  \[
+    |a_m-a_n|=|(a_m-A)-(a_n-A)|
+    \le|a_m-A|+|a_n-A|\le\frac\eps2+\frac\eps2=\eps.
+  \]
+\end{proof}
+
+\begin{remark}
+  满足框中结论的数列称为 Cauchy 列，也叫基本列。定义时只要求尾项彼此靠近，不预先要求数列收敛。证明中拿已知极限作中间点，最后的条件却完全没有提到它。逆过来，能否仅凭各项之间的关系保证一个极限存在？这要用到实数的完备性，留到 §3.6 证明。这里必须比较尾部的任意两项。例如调和级数的部分和 $H_n=\sum_{k=1}^n1/k$ 的相邻差趋于零，但从第 $n$ 项到第 $2n$ 项的差至少有 $1/2$，下文还要用到这一点。
+\end{remark}
+
+\begin{courseboard}
+\begin{theorem}[保号性]
+  设 $\{a_n\}$ 收敛到 $A$，则
+  \begin{enumerate}[label=(\arabic*)]
+    \item 若 $B<A$，则存在 $N\ge1$，使得当 $n\ge N$ 时 $a_n>B$；
+    \item 若 $B>A$，则同理，当 $n$ 充分大时 $a_n<B$。
+  \end{enumerate}
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}把误差选得比 $A$ 到分界 $B$ 的距离小，误差区间就不会跨过 $B$。
+
+  取 $\eps:=\frac{|A-B|}{2}$，由定义存在 $N_\eps\ge1$，使得 $\forall n\ge N_\eps$ 有
+  \[
+    |a_n-A|\le\frac{|A-B|}{2}.
+  \]
+  此处只需用 $A-a_n\le |a_n-A|$，这直接来自绝对值的定义。故当 $A>B$ 时
+  \[
+    a_n\ge A-\frac{A-B}{2}=\frac{A+B}{2}>B.
+  \]
+  同理，若 $A<B$，就有 $a_n\le A+(B-A)/2=(A+B)/2<B$。特别地，取 $B=0$，就得到非零极限的\emph{保号性}：收敛到正数的数列从某一项起全为正，收敛到负数的数列从某一项起全为负。极限为零时，$(-1)^n/n$ 的符号则可以一直交替。
+\end{proof}
+
+\begin{courseboard}
+\begin{theorem}[保序性]
+  设 $\{a_n\}$ 收敛到 $A$，$\{b_n\}$ 收敛于 $B$。则
+  \begin{enumerate}[label=(\arabic*)]
+    \item 若 $A>B$，则存在 $N\ge1$，使得 $\forall n\ge N$ 有 $a_n>b_n$；
+    \item 若存在 $N\ge1$，使得 $\forall n\ge N$ 有 $a_n\ge b_n$，则 $A\ge B$。
+  \end{enumerate}
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}两列都在变，先在两个极限之间插入中点 $\frac{A+B}{2}$，就能分别使用上一定理。
+
+  (1) 由于 $B<\frac{A+B}{2}<A$，由上一定理，存在 $N_1>0$，使得当 $n\ge N_1$ 时 $a_n>\frac{A+B}{2}$；又存在 $N_2>0$，使得当 $n\ge N_2$ 时 $b_n<\frac{A+B}{2}$。令 $N:=\max\{N_1,N_2\}$，则对任意 $n\ge N$ 有
+  \[
+    a_n>\frac{A+B}{2}>b_n.
+  \]
+
+  (2) 反证：若不然，则 $A<B$，由 (1)，存在 $\tilde N\ge1$，使得对任意 $n\ge\tilde N$ 均有 $a_n<b_n$，矛盾。
+\end{proof}
+
+\begin{remark}
+  若 $a_n\ge b_n$ 且 $\{a_n\},\{b_n\}$ 收敛，则 $\lim\limits_{n\to\infty}a_n\ge\lim\limits_{n\to\infty}b_n$。但若 $a_n<b_n$（严格小于）且 $\{a_n\},\{b_n\}$ 收敛，则依然只有 $\lim\limits_{n\to\infty}a_n\le\lim\limits_{n\to\infty}b_n$。例如 $a_n=0$，$b_n=\frac1n$，两列极限相等。
+\end{remark}
+
+若要让严格不等号保留下来，应该寻找一个不随 $n$ 缩小的正间距。假设两列分别收敛到 $A,B$，且有固定的 $d>0$，从某项起 $a_n+d\le b_n$。因为
+\[
+ |(a_n+d)-(A+d)|=|a_n-A|,
+\]
+第一列平移后趋于 $A+d$，由保序性得 $A+d\le B$，于是 $A<B$。刚才的例子中差为 $1/n$，找不到这样的 $d$。
+
+只有一边的控制，还不能把收敛性传给另一列。例如 $a_n=0$，$b_n=n$，虽然 $a_n\le b_n$ 且 $a_n$ 收敛，$b_n$ 却无界。再从另一边添一个控制会怎样？
+
+\subsection{夹逼定理}
+
+在直接用定义估计误差较繁琐时，把目标数列夹在两个已知同极限的数列之间，往往是最干脆的求极限办法。
+
+\begin{courseboard}
+\begin{theorem}[夹逼定理]
+  设 $\{x_n\},\{y_n\},\{z_n\}$ 为三个数列，且存在正整数 $N$，使得当 $n\ge N$ 时均有 $y_n\le x_n\le z_n$。若
+  \[
+    \lim_{n\to\infty}y_n=\lim_{n\to\infty}z_n=A,
+  \]
+  则 $\{x_n\}$ 收敛，且 $\lim\limits_{n\to\infty}x_n=A$。
+\end{theorem}
+\end{courseboard}
+
+英文中常说 $x_n$ 被上下两列夹住（\emph{is sandwiched by}），这条定理也称 squeeze theorem。直观上看两列挤向同一处似乎直接说明 $x_n$ 趋于 $A$，但若直接在 $y_n\le x_n\le z_n$ 中取极限，写成
+\[
+ A\le\lim_{n\to\infty}x_n\le A,
+\]
+哪一步没有根据？保序性要求参与比较的两列都收敛，而眼下恰恰不知道中间一列有没有极限。上述推算只说明如果极限存在，它就只能是 $A$；要同时证明存在性并定值，必须回到定义。
+
+\begin{proof}
+  \textbf{思路：}用下方的数列保证不低于 $A-\eps$，上方的数列保证不高于 $A+\eps$，再把三个起始下标合并。
+
+  任取 $\eps>0$。由定义，存在 $N_1>0$，使得当 $n\ge N_1$ 时 $|y_n-A|\le\eps$；存在 $N_2>0$，使得当 $n\ge N_2$ 时 $|z_n-A|\le\eps$。由于 $y_n\le x_n\le z_n$，故当 $n\ge\max\{N,N_1,N_2\}$ 时
+  \[
+    A-\eps\le y_n\le x_n\le z_n\le A+\eps
+    \Longrightarrow|x_n-A|\le\eps,
+  \]
+  从而 $\lim\limits_{n\to\infty}x_n=A$。
+\end{proof}
+
+\begin{example}
+  求 $\dfrac{\sin(2^n+n)}{\sqrt n}$ 的极限。
+\end{example}
+
+\begin{solution}
+  正弦的值总落在 $[-1,1]$ 内，除以 $\sqrt n$ 即得两个趋于零的界：
+  \[
+    \Bigl|\frac{\sin(2^n+n)}{\sqrt n}\Bigr|\le\frac1{\sqrt n},
+    \qquad
+    \lim_{n\to\infty}\frac1{\sqrt n}=0.
+  \]
+  故由夹逼定理 $\lim\limits_{n\to\infty}\dfrac{\sin(2^n+n)}{\sqrt n}=0$。
+\end{solution}
+
+\subsection{极限的四则运算}
+
+极限运算与加、减、乘、除完全相容，这使得复杂数列的极限可以拆解为若干简单极限的组合。
+
+\begin{courseboard}
+\begin{theorem}[极限的四则运算]
+  设 $\lim\limits_{n\to\infty}a_n=A$，$\lim\limits_{n\to\infty}b_n=B$。则
+  \begin{enumerate}[label=(\arabic*)]
+    \item 对任意 $\alpha,\beta\in\R$，
+    \[
+      \lim_{n\to\infty}(\alpha a_n+\beta b_n)=\alpha A+\beta B
+      =\alpha\lim_{n\to\infty}a_n+\beta\lim_{n\to\infty}b_n;
+    \]
+    \item $\lim\limits_{n\to\infty}(a_nb_n)=AB=\lim\limits_{n\to\infty}a_n\cdot\lim\limits_{n\to\infty}b_n$；
+    \item 若 $B\ne0$，则 $\lim\limits_{n\to\infty}\dfrac{a_n}{b_n}=\dfrac AB$。
+  \end{enumerate}
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}乘积中插入中间项 $Ab_n$，将误差拆成两项并利用 $\{b_n\}$ 有界控制系数；商则先由 $B\ne0$ 借保号性把分母与零隔开固定距离。
+
+  (1) 取 $(\alpha,\beta)=(1,1)$ 或 $(1,-1)$，便得到和或差。先在草稿上从目标出发：
+  \[
+    |\alpha(a_n-A)+\beta(b_n-B)|\le|\alpha|\,|a_n-A|+|\beta|\,|b_n-B|.
+  \]
+  如果两项误差都控制在 $\delta$ 以内，右端至多是 $(|\alpha|+|\beta|)\delta$。取 $\delta=\eps/(1+|\alpha|+|\beta|)$ 就够了。分母多放一个 $1$，连两个系数都为零的情形也能一起写。
+
+  任取 $\eps>0$，由极限定义分别得到两个下标，取其中较大者，便得到 $N_\eps>0$，使得当 $n\ge N_\eps$ 时
+  \[
+    \begin{cases}
+      |a_n-A|\le\dfrac{\eps}{1+|\alpha|+|\beta|},\\[6pt]
+      |b_n-B|\le\dfrac{\eps}{1+|\alpha|+|\beta|}.
+    \end{cases}
+  \]
+  于是
+  \[
+    |(\alpha a_n+\beta b_n)-(\alpha A+\beta B)|
+    \le|\alpha||a_n-A|+|\beta||b_n-B|
+    \le\frac{\eps|\alpha|}{1+|\alpha|+|\beta|}+\frac{\eps|\beta|}{1+|\alpha|+|\beta|}
+    \le\eps.
+  \]
+
+  (2) 把 $a_n b_n$ 变到 $AB$，中间经过 $Ab_n$。这回 $|a_n-A|$ 前的系数成了 $|b_n|$。倘若按上一步照抄，要求误差小于 $\eps/(1+|b_n|+|A|)$，右边还随着 $n$ 变。定义允许我们事先给定一个正数，哪里去找这样一个数？
+
+  由于 $\{b_n\}$ 收敛，故有界，即存在 $M>0$，使得 $\forall n\ge1$ 有 $|b_n|\le M$。任取 $\eps>0$，由极限定义，存在 $N_\eps>0$，使得当 $n\ge N_\eps$ 时有
+  \[
+    |a_n-A|\le\frac{\eps}{1+M+|A|},
+    \qquad
+    |b_n-B|\le\frac{\eps}{1+M+|A|}.
+  \]
+  于是
+  \begin{align*}
+    |a_nb_n-AB|
+    &=|a_nb_n-Ab_n+Ab_n-AB|
+    \le|b_n||a_n-A|+|A||b_n-B|\\
+    &\le M|a_n-A|+|A||b_n-B|
+    \le M\frac{\eps}{1+M+|A|}+|A|\frac{\eps}{1+M+|A|}
+    \le\eps,
+  \end{align*}
+  故 $\lim\limits_{n\to\infty}a_nb_n=AB$。
+
+  (3) 先考虑 $a_n\equiv1$，即每一项都等于 $1$ 的情形，此时 $A=1$，要证 $\lim\limits_{n\to\infty}\dfrac1{b_n}=\dfrac1B$。不妨设 $B>0$（若 $B<0$，改看 $-b_n$），由保号性存在正整数 $N\ge1$，使得当 $n\ge N$ 时 $b_n>\frac B2>0$。由定义，存在 $N_\eps>0$，使得当 $n\ge N_\eps$ 时 $|b_n-B|\le\frac{B^2}{2}\eps$。故当 $n\ge\max\{N,N_\eps\}$ 时，有
+  \[
+    \Bigl|\frac1{b_n}-\frac1B\Bigr|
+    =\frac{|b_n-B|}{|b_n|\cdot|B|}
+    \le\frac{|b_n-B|}{B^2/2}\le\eps,
+  \]
+  即 $\lim\limits_{n\to\infty}\dfrac1{b_n}=\dfrac1B$。一般情形再把 $a_n$ 与 $1/b_n$ 相乘即可。若开头几项曾有 $b_n=0$，原式在那里没有定义。只看刚才截出的尾部，或把缺项任意补成实数，所得极限相同。
+\end{proof}
+
+\begin{example}
+  设 $k\in\Z_+$，$a>1$，则 $\displaystyle\lim_{n\to\infty}\frac{n^k}{a^n}=0$。
+\end{example}
+
+\begin{proof}
+  利用乘法法则，将固定次幂 $k$ 移到分式之外：
+  \[
+    \frac{n^k}{a^n}=\Bigl(\frac{n}{(a^{1/k})^n}\Bigr)^k .
+  \]
+  由 $a>1$ 知 $a^{1/k}>1$，故 $\lim\limits_{n\to\infty}\dfrac{n}{(a^{1/k})^n}=0$，由乘法法则取 $k$ 次幂即得所证。
+\end{proof}
+
+\begin{example}
+  求 $\displaystyle\lim_{n\to\infty}\frac{5n^2+6n+7}{8n^2-3n+4}$。
+\end{example}
+
+\begin{solution}
+  分子与分母均发散，不能直接套用商法则。将分子、分母同除以最高次幂 $n^2$，得
+  \[
+    \frac{5n^2+6n+7}{8n^2-3n+4}
+      =\frac{5+6/n+7/n^2}{8-3/n+4/n^2}\longrightarrow\frac58.
+  \]
+  此处由 $1/n\to0$ 与乘法法则得 $1/n^2\to0$，再由线性组合与商法则（分母极限 $8\ne0$）即得极限为 $5/8$。
+\end{solution}
+
+\subsection{每次只有有限项就够了吗}
+
+一百个收敛数列相加，可以把加法法则用九十九次。下面的和在每个 $n$ 处也只有有限项。能把极限号移进求和号吗？
+\[
+  S_n=\sum_{k=1}^{n}\frac{1}{n+k}.
+\]
+若把 $k$ 固定，每一项确实都趋于零。可一旦对 $n$ 取完极限，求和上限的 $n$ 又该取几？刚才重复使用加法法则，次数可以很大，却须预先固定。这里的项数随 $n$ 一起增长。
+
+不用算出极限就能看出，答零一定错了。把每一项都换成最小的一项，仍留下
+\[
+   \frac12=n\frac1{2n}\le S_n\le n\frac1{n+1}<1.
+\]
+至于究竟趋向哪个数，把和改写成 $\frac1n\sum_{k=1}^n(1+k/n)^{-1}$，待第九回学过定积分，就能认出这是 $\int_0^1(1+x)^{-1}\,\dd x=\ln 2$ 的右端点和。
+
+再看一个容易算对、也容易证错的例子。
+
+\begin{example}
+  设 $\lim\limits_{n\to\infty}a_n=A$，证明
+  \[
+    \lim_{n\to\infty}\frac{a_1+\cdots+a_n}{n}=A.
+  \]
+\end{example}
+
+\begin{proof}
+  \textbf{思路：}将 $A$ 写成 $n$ 个 $A$ 的平均，把误差拆成两段——固定前 $N_\eps$ 项的总误差虽可能较大，但会被增长的 $n$ 摊薄；后段每项本身不超过 $\eps/2$，平均后也不超过 $\eps/2$。
+
+  对每个固定的 $n$，有
+  \[
+    \Bigl|\frac{a_1+\cdots+a_n}{n}-A\Bigr|
+    =\Bigl|\frac1n\sum_{k=1}^n(a_k-A)\Bigr|
+    \le\frac1n\sum_{k=1}^n|a_k-A|.
+  \]
+  任取 $\eps>0$，由极限定义，存在正整数 $N_\eps\ge1$，使得当 $k\ge N_\eps$ 时均有 $|a_k-A|\le\frac\eps2$。此时 $\sum\limits_{k=1}^{N_\eps}|a_k-A|$ 为一个固定常数，故存在 $\tilde N>0$，使得当 $n\ge\tilde N$ 时
+  \[
+    \frac1n\sum_{k=1}^{N_\eps}|a_k-A|\le\frac\eps2.
+  \]
+  于是当 $n\ge\max\{N_\eps,\tilde N\}$ 时
+  \begin{align*}
+    \Bigl|\frac{a_1+\cdots+a_n}{n}-A\Bigr|
+    &\le\frac1n\sum_{k=1}^{N_\eps}|a_k-A|+\frac1n\sum_{k=N_\eps+1}^{n}|a_k-A|\\
+    &\le\frac\eps2+\frac1n\sum_{k=N_\eps+1}^{n}\frac\eps2
+    \le\frac\eps2+\frac\eps2=\eps.
+  \end{align*}
+  故 $\lim\limits_{n\to\infty}\dfrac{a_1+\cdots+a_n}{n}=A$。此时 $b_n:=\dfrac{a_1+\cdots+a_n}{n}$ 称为 $\{a_n\}$ 的（Cesàro）平均。
+\end{proof}
+
+平均收敛能否反推出原列收敛？取 $1,-1,1,-1,\ldots$，偶数项处的平均为零，奇数项处的平均为 $1/n$。平均趋于零，原列仍在两个值之间来回跳。
+
+若再要求每一项都为正呢？把刚才的每一项加 $2$，得到 $3,1,3,1,\ldots$。平均也只加了 $2$，所以趋于 $2$，而原列依然发散。正数也能在平均值的两侧振荡。到 §22.3 研究 Fourier 级数时，我们还会把一串部分和拿来作平均。
+
+\BookSection{3.2}{无穷小量、无穷大量与 Stolz 定理}
+
+取数列 $1,2,3,\ldots$。它的哪一项是无穷大？每一项都是一个有限的实数。我们要说的事情是，无论先给多高的一道门槛，整个尾部最终都能越过它。
+
+\begin{courseconcept}
+\begin{definition}
+  设 $\{a_n\}$ 为一数列。
+  \begin{enumerate}[label=(\arabic*)]
+    \item 若 $\lim\limits_{n\to\infty}a_n=0$，则称 $\{a_n\}$ 为无穷小量。
+    \item 若对任意 $M>0$，存在 $N>0$，使得 $\forall n\ge N$ 有 $a_n\ge M$，则可记
+    \[
+      \lim_{n\to\infty}a_n=+\infty,
+    \]
+    此时称 $\{a_n\}$ 为正无穷大量。
+    \item 若对任意 $M>0$ 都存在 $N$，使得 $n\ge N$ 时 $a_n\le -M$，则称 $\{a_n\}$ 为负无穷大量，记作 $\lim\limits_{n\to\infty}a_n=-\infty$。
+    \item 若 $\lim\limits_{n\to\infty}|a_n|=+\infty$，则可记 $\lim\limits_{n\to\infty}a_n=\infty$，此时也称 $\{a_n\}$ 为一个无穷大量（注意这并不表示 $\{a_n\}$ 收敛）。
+  \end{enumerate}
+\end{definition}
+\end{courseconcept}
+
+读这种记号，可以像展开程序中的宏一样，把整串符号换回定义。把 $a_n\to+\infty$ 展开，得到
+\[
+  \forall M>0,\quad \exists N\in\Z_+,\quad \forall n\ge N,\quad a_n\ge M.
+\]
+展开后连一个无穷符号都没有。这里没有把 $\infty$ 当成数代入 $a_n$。第一回的 $\aleph_0$ 表示可数无穷集的基数，眼前的无穷大量说的是一列数的变化，两者无从比较大小。
+
+试给以下四列填上相应的记号。
+\[
+ n\to+\infty,\qquad -2^n\to-\infty,\qquad
+ 2^{-n}\to0,\qquad (-1)^n n!\to\infty.
+\]
+最后一列的绝对值至少是 $n$，符号却不断改变。把它的偶数项换成零，所得数列仍无界，但任一尾部都还有零，绝对值便不再趋于正无穷。
+
+\begin{courseboard}
+\begin{proposition}
+  若 $\{a_n\}$ 为无穷小量，$\{b_n\}$ 有界，则 $\{a_nb_n\}$ 也是无穷小量。
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+  $\{b_n\}$ 有界，存在 $M>0$，使得对一切 $n\in\Z_+$ 有 $|b_n|\le M$。任取 $\eps>0$，存在 $N_\eps>0$，使得当 $n\ge N_\eps$ 时 $|a_n|\le\frac\eps M$，于是
+  \[
+    |a_nb_n|\le M\cdot|a_n|\le\eps,
+  \]
+  故 $\lim\limits_{n\to\infty}a_nb_n=0$。注意上述结论不可由乘法法则 $\lim\limits_{n\to\infty}a_nb_n=\lim\limits_{n\to\infty}a_n\cdot\lim\limits_{n\to\infty}b_n$ 得到，因为 $\{b_n\}$ 的极限不一定存在。
+\end{proof}
+
+比较增长速度时，以下分式都在充分大的 $n$ 上讨论，并约定分母在这段尾部非零。例如 $n^{-2}=o(n^{-1})$，而 $2/n=O(1/n)$ 却不是 $o(1/n)$。
+
+\begin{courseconcept}
+\begin{definition}[渐近阶数记号]
+  设 $\{a_n\},\{b_n\}$ 为数列，且 $\{b_n\}$ 最终非零。
+  \begin{enumerate}[label=(\arabic*)]
+    \item 若 $\lim\limits_{n\to\infty}\dfrac{a_n}{b_n}=0$，则记
+    \[
+      a_n=o(b_n)\qquad(n\to+\infty).
+    \]
+    当 $\{a_n\},\{b_n\}$ 同为无穷小时，称 $\{a_n\}$ 是比 $\{b_n\}$ 高阶的无穷小；当二者同为无穷大时，称 $\{a_n\}$ 是比 $\{b_n\}$ 低阶的无穷大。
+    \item 若 $\Bigl|\dfrac{a_n}{b_n}\Bigr|$ 最终有界，则记
+    \[
+      a_n=O(b_n)\qquad(n\to+\infty).
+    \]
+    \item 若 $\{a_n\},\{b_n\}$ 同为无穷小（或同为无穷大），且 $\lim\limits_{n\to\infty}\dfrac{a_n}{b_n}$ 存在且属于 $(0,+\infty)$，则称 $\{a_n\}$ 与 $\{b_n\}$ 为同阶无穷小（或同阶无穷大）。特别地，若
+    \[
+      \lim_{n\to\infty}\frac{a_n}{b_n}=1,
+    \]
+    则称 $\{a_n\}$ 与 $\{b_n\}$ 等价，记为 $a_n\sim b_n$。
+  \end{enumerate}
+\end{definition}
+\end{courseconcept}
+
+\begin{remark}
+  写 $a_n=o(b_n)$ 是说 $\{a_n\}$ 满足上面的阶数条件，并未由 $\{b_n\}$ 指定唯一的数列。$O(b_n)$ 也一样。例如
+  \[
+    a_n=o(b_n),\quad c_n=o(b_n)\not\Rightarrow a_n=c_n.
+  \]
+\end{remark}
+
+\subsection{\texorpdfstring{$\dfrac00$ 型与 $\dfrac{\infty}{\infty}$ 型的极限}{0/0 型与无穷比无穷型的极限}}
+
+若分子是累加得来的，直接算和可能很难，而相邻两项相减往往只剩一个新加数。怎样由每次增加的量判断总量之比？
+
+\begin{courseboard}
+\begin{theorem}[Stolz 定理，无穷比无穷型]
+  设 $\{x_n\},\{y_n\}$ 满足
+  \begin{enumerate}[label=(\arabic*)]
+    \item $\{y_n\}$ 严格递增，且 $\lim\limits_{n\to\infty}y_n=+\infty$；
+    \item $\lim\limits_{n\to+\infty}\dfrac{x_{n+1}-x_n}{y_{n+1}-y_n}=l$，其中 $l\in\R\cup\{\pm\infty\}$。
+  \end{enumerate}
+  则
+  \[
+    \lim_{n\to+\infty}\frac{x_n}{y_n}=l.
+  \]
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}差商接近 $l$ 意味着每次增加的 $x$ 约为对应 $y$ 增量的 $l$ 倍。扣除 $ly_n$ 后将余量写成裂项求和，利用分母严格递增（每份权重为正）与 $y_n\to+\infty$ 消去首段常数误差。
+
+  先证明 $l\in\R$ 的情形。令 $z_n:=x_n-ly_n$，则
+  \[
+    \lim_{n\to\infty}\frac{z_{n+1}-z_n}{y_{n+1}-y_n}=0,
+  \]
+  只需证 $\lim\limits_{n\to\infty}\dfrac{z_n}{y_n}=0$。
+
+  任取 $\eps>0$，由 $y_n\to+\infty$ 与差商趋零，存在 $N\in\Z_+$，使得当 $n\ge N$ 时有 $y_n>0$ 且
+  \[
+    \Bigl|\frac{z_{n+1}-z_n}{y_{n+1}-y_n}\Bigr|\le\eps.
+  \]
+  当 $n>N$ 时，将 $z_n$ 写成裂项和（telescoping sum），得
+  \[
+    z_n=z_N+\sum_{k=N}^{n-1}\frac{z_{k+1}-z_k}{y_{k+1}-y_k}\,(y_{k+1}-y_k).
+  \]
+  由于 $\{y_n\}$ 严格递增（即 $y_{k+1}-y_k>0$）且 $y_n>y_N>0$，故
+  \begin{align*}
+    \Bigl|\frac{z_n}{y_n}\Bigr|
+    &\le\frac{|z_N|}{y_n}+\frac{\eps}{y_n}\sum_{k=N}^{n-1}(y_{k+1}-y_k)\\
+    &=\frac{|z_N|}{y_n}+\eps\frac{y_n-y_N}{y_n}
+    \le\frac{|z_N|}{y_n}+\eps.
+  \end{align*}
+  由 $\lim\limits_{n\to\infty}y_n=+\infty$ 知，存在 $\tilde N_\eps>N$，使得当 $n\ge\tilde N_\eps$ 时
+  \[
+    \frac{|z_N|}{y_n}\le\eps,
+  \]
+  故当 $n\ge\tilde N_\eps$ 时 $\Bigl|\dfrac{z_n}{y_n}\Bigr|\le2\eps$，即 $\lim\limits_{n\to+\infty}\dfrac{z_n}{y_n}=0$。
+
+  若 $l=+\infty$，任取 $M>0$，存在 $N\in\Z_+$，使得当 $k\ge N$ 时有 $y_k>0$ 且 $x_{k+1}-x_k\ge 2M(y_{k+1}-y_k)$。对 $k=N,\dots,n-1$ 求和并除以 $y_n>0$，得
+  \[
+    \frac{x_n}{y_n}\ge 2M+\frac{x_N-2My_N}{y_n}.
+  \]
+  因 $y_n\to+\infty$，右端趋于 $2M>M$，故当 $n$ 充分大时 $\dfrac{x_n}{y_n}>M$，即 $\lim\limits_{n\to+\infty}\dfrac{x_n}{y_n}=+\infty$。若 $l=-\infty$，对 $\{-x_n\}$ 应用 $l=+\infty$ 的情形即得。
+\end{proof}
+
+特别地，取 $x_n=a_1+\cdots+a_n$、$y_n=n$，由于 $\frac{x_{n+1}-x_n}{y_{n+1}-y_n}=a_{n+1}$，由 Stolz 定理立刻重得 §3.1 中的 Cesàro 平均结论，并且将其自然推广到 $a_n\to\pm\infty$ 的情形。
+
+\begin{example}
+  设 $k\in\N$，求
+  \[
+    \lim_{n\to\infty}\frac{1^k+2^k+\cdots+n^k}{n^{k+1}}.
+  \]
+\end{example}
+
+\begin{solution}
+  令 $x_n:=1^k+2^k+\cdots+n^k$，$y_n:=n^{k+1}$（因 $k+1\ge1$，故 $\{y_n\}$ 严格递增且趋于 $+\infty$）。则
+  \begin{align*}
+    \lim_{n\to+\infty}\frac{x_{n+1}-x_n}{y_{n+1}-y_n}
+    &=\lim_{n\to+\infty}\frac{(n+1)^k}{(n+1)^{k+1}-n^{k+1}}\\
+    &=\lim_{n\to+\infty}\frac{(n+1)^k}{\sum_{j=0}^{k}\binom{k+1}{j} n^j}
+    =\lim_{n\to+\infty}\frac{(1+1/n)^k}{\sum_{j=0}^{k}\binom{k+1}{j}n^{j-k}}
+    =\frac{1}{\binom{k+1}{k}}=\frac{1}{k+1}.
+  \end{align*}
+  这里分子、分母同除以 $n^k$；因 $k$ 固定，分子趋于 $1$，分母只有 $j=k$ 的一项不趋于零。由 Stolz 定理，所求极限为 $\dfrac{1}{k+1}$。
+\end{solution}
+
+\begin{example}
+  固定 $k\in\N$，设 $\lim\limits_{n\to\infty}a_n=a$，证明
+  \[
+    \lim_{n\to\infty}\frac{n^ka_1+(n-1)^ka_2+\cdots+1^ka_n}{n^{k+1}}
+    =\frac{a}{k+1}.
+  \]
+\end{example}
+
+\begin{proof}
+  \textbf{思路：}减去常数 $a$，原和拆成常数乘幂和与一个误差和；误差和中的每个权重都不超过 $n^k$，故可用普通 Cesàro 平均控制。
+
+  不妨先设 $a=0$。此时
+  \[
+    \Bigl|\frac{n^ka_1+(n-1)^ka_2+\cdots+1^ka_n}{n^{k+1}}\Bigr|
+    \le\frac{n^k(|a_1|+\cdots+|a_n|)}{n^{k+1}}
+    =\frac{|a_1|+\cdots+|a_n|}{n}.
+  \]
+  由 $\lim\limits_{n\to\infty}|a_n|=0$ 与 Stolz 定理，
+  \[
+    \lim_{n\to+\infty}\frac1n(|a_1|+\cdots+|a_n|)=0.
+  \]
+  故由夹逼定理
+  \[
+    \lim_{n\to+\infty}\frac{n^ka_1+\cdots+1^ka_n}{n^{k+1}}=0.
+  \]
+  对一般情形令 $b_n:=a_n-a\to0$，由上证与前一例题分别得
+  \[
+    \lim_{n\to+\infty}\frac{n^kb_1+\cdots+1^kb_n}{n^{k+1}}=0,
+    \qquad
+    \lim_{n\to+\infty}\frac{n^ka+\cdots+1^ka}{n^{k+1}}=\frac{a}{k+1},
+  \]
+  两式相加即得所证。
+\end{proof}
+
+\begin{courseboard}
+\begin{theorem}[Stolz 定理，零比零型]
+  设 $\{x_n\},\{y_n\}$ 满足
+  \begin{enumerate}[label=(\arabic*)]
+    \item $\{y_n\}$ 严格递减，且 $\lim\limits_{n\to\infty}x_n=\lim\limits_{n\to\infty}y_n=0$；
+    \item $\lim\limits_{n\to\infty}\dfrac{x_n-x_{n+1}}{y_n-y_{n+1}}=l$，其中 $l\in\R\cup\{\pm\infty\}$。
+  \end{enumerate}
+  则
+  \[
+    \lim_{n\to+\infty}\frac{x_n}{y_n}=l.
+  \]
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}分子分母都趋于零，故改为从第 $n$ 项向后裂项累加至第 $n+m$ 项，再固定 $n$ 令 $m\to\infty$ 消去远端余项。
+
+  首先说明对一切 $n\in\Z_+$ 均有 $y_n>0$：若存在 $n_0$ 使 $y_{n_0}\le0$，则由 $\{y_n\}$ 严格递减知，对一切 $n>n_0+1$ 有 $y_n<y_{n_0+1}<y_{n_0}\le0$，这与 $\lim\limits_{n\to\infty}y_n=0$ 矛盾。
+
+  利用裂项求和，对任意正整数 $n,m$ 有
+  \[
+    x_n-x_{n+m}=\sum_{j=n}^{n+m-1}(x_j-x_{j+1}),
+    \qquad
+    y_n-y_{n+m}=\sum_{j=n}^{n+m-1}(y_j-y_{j+1}).
+  \]
+  对有限的 $l\in\R$，任取 $\eps>0$，存在 $N\in\Z_+$，使得对一切 $j\ge N$ 有
+  \[
+    l-\eps\le\frac{x_j-x_{j+1}}{y_j-y_{j+1}}\le l+\eps.
+  \]
+  因 $y_j-y_{j+1}>0$，同乘 $y_j-y_{j+1}$ 并对 $j=n,\dots,n+m-1$（$n\ge N$）求和，得
+  \[
+    (l-\eps)(y_n-y_{n+m})\le x_n-x_{n+m}\le(l+\eps)(y_n-y_{n+m}).
+  \]
+  固定 $n\ge N$ 令 $m\to\infty$，由 $x_{n+m}\to0$ 与 $y_{n+m}\to0$ 得 $(l-\eps)y_n\le x_n\le(l+\eps)y_n$，除以 $y_n>0$ 即有 $\bigl|\frac{x_n}{y_n}-l\bigr|\le\eps$，故 $\lim\limits_{n\to+\infty}\frac{x_n}{y_n}=l$。
+
+  若 $l=+\infty$，任取 $M>0$，存在 $N\in\Z_+$ 使 $j\ge N$ 时 $x_j-x_{j+1}\ge M(y_j-y_{j+1})$；同理求和得 $x_n-x_{n+m}\ge M(y_n-y_{n+m})$，固定 $n\ge N$ 令 $m\to\infty$ 并除以 $y_n>0$ 即得 $\frac{x_n}{y_n}\ge M$。若 $l=-\infty$，对 $\{-x_n\}$ 应用 $l=+\infty$ 的情形即得。
+\end{proof}
+
+\begin{example}
+  已知 $\lim\limits_{n\to\infty}(2x_n-x_{n+1})=l\in\R$，且 $\lim\limits_{n\to\infty}\dfrac{x_n}{2^n}=0$，证明 $\lim\limits_{n\to\infty}x_n=l$。
+\end{example}
+
+\begin{proof}
+  \textbf{思路：}将 $2x_n-x_{n+1}$ 除以 $2^{n+1}$ 即可化为相邻两项之差 $\frac{x_n}{2^n}-\frac{x_{n+1}}{2^{n+1}}$，第二个条件恰好保证裂项后远端余项消失。
+
+  先考虑 $l=0$ 的情形（一般情形令 $y_n=x_n-l$，仍满足 $2y_n-y_{n+1}\to0$ 与 $y_n/2^n\to0$）。由裂项求和，对任意正整数 $n$ 与 $k\in\N$，
+  \[
+    x_n=\frac12(2x_n-x_{n+1})+\frac1{2^2}(2x_{n+1}-x_{n+2})
+    +\cdots+\frac1{2^{k+1}}(2x_{n+k}-x_{n+k+1})+\frac{x_{n+k+1}}{2^{k+1}}.
+  \]
+  任取 $\eps>0$，存在 $N_\eps\in\Z_+$，使得当 $j\ge N_\eps$ 时 $|2x_j-x_{j+1}|\le\eps$。故对任意 $n\ge N_\eps$ 及任意 $k\in\N$，
+  \[
+    |x_n|\le\Bigl(\frac12+\frac1{2^2}+\cdots+\frac1{2^{k+1}}\Bigr)\eps
+    +\frac{|x_{n+k+1}|}{2^{k+1}}
+    <\eps+2^n\cdot\frac{|x_{n+k+1}|}{2^{n+k+1}}.
+  \]
+  固定 $n\ge N_\eps$。由 $\lim\limits_{m\to\infty}\dfrac{x_m}{2^m}=0$，存在 $\tilde N_{\eps,n}\in\Z_+$，使得当 $k\ge\tilde N_{\eps,n}$ 时
+  \[
+    \Bigl|\frac{x_{n+k+1}}{2^{n+k+1}}\Bigr|\le2^{-n}\eps,
+  \]
+  从而 $|x_n|\le\eps+2^n\cdot2^{-n}\eps=2\eps$。此式对任意 $n\ge N_\eps$ 成立，故 $\lim\limits_{n\to+\infty}x_n=0$。
+\end{proof}
+
+\begin{classroomqa}[为什么不能丢掉第二个条件？]
+试取 $x_n=2^n$。这时 $2x_n-x_{n+1}$ 恒为零，$x_n$ 却不趋于零。一次差分把整条几何数列的贡献都消去了，裂项最后一项正好能检出这种情况。
+
+也可以用刚才的零比零型直接作答。令 $u_n=x_n/2^n$、$v_n=1/2^n$。两者都趋于零，$v_n$ 严格递减，且
+\[
+ \frac{u_n-u_{n+1}}{v_n-v_{n+1}}=2x_n-x_{n+1}\longrightarrow l.
+\]
+至此只算出了差商。再由 Stolz 定理回到原比值，才得到 $x_n=u_n/v_n\to l$。幂和一例的最后一步也是如此。
+\end{classroomqa}
+
+\Needspace{8\baselineskip}
+\BookSection{3.3}{单调收敛与自然常数}
+
+前面计算极限时总是先猜出候选值再作验证；若连极限值都不知道，怎样断定极限存在？回到第二回确立的实数完备性（确界定理），对单调有界数列可以直接取全体项的上（下）确界作为候选极限。
+
+\begin{courseboard}
+\begin{theorem}[单调收敛定理]
+  $\R$ 中单调有界序列都有极限。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}递增意味着一旦越过某个高度便不再退回；把全体项的上确界取为候选极限，只需找到一项越过比它稍低的高度即可控制整个尾部。
+
+  设 $\{a_n\}$ 单调有界，先设其单调递增。考虑值集
+  \[
+    S:=\{a_1,a_2,a_3,\dots\}.
+  \]
+  因 $\{a_n\}$ 有上界，$S$ 非空且有上界，由第二回的确界定理，$A:=\sup S\in\R$ 存在。
+
+  下证 $\lim\limits_{n\to\infty}a_n=A$。首先 $A$ 为上界，故对任意 $n\in\Z_+$ 有 $a_n\le A$。又因 $A$ 为上确界，对任意 $\eps>0$，$A-\eps$ 不是上界，即存在 $N_\eps\ge1$，使得
+  \[
+    a_{N_\eps}>A-\eps.
+  \]
+  由 $\{a_n\}$ 单调递增，对任意 $n\ge N_\eps$ 都有 $A-\eps<a_{N_\eps}\le a_n\le A$，从而 $|a_n-A|\le\eps$，故 $\lim\limits_{n\to+\infty}a_n=A$。
+
+  若 $\{a_n\}$ 单调递减且有下界，改取 $B:=\inf S$（或对 $\{-a_n\}$ 应用递增情形），同理可得 $\lim\limits_{n\to+\infty}a_n=B$。
+\end{proof}
+
+\begin{example}
+  设 $x_0>0$，对任意 $n\in\N$ 定义 $x_{n+1}=\sqrt{2+x_n}$，证明 $\{x_n\}$ 收敛，并求其极限。
+\end{example}
+
+先用图找候选值。将 $y=\sqrt{2+x}$ 和 $y=x$ 画在一起，从横轴上的初值竖直到曲线，再水平移到直线。第二步正好把这次的函数值变成下一次的输入。两次转向怎样靠近交点，可以帮助猜测单调性，却不能替代下面对所有 $n$ 的论证。
+\begin{center}
+\begin{tikzpicture}[scale=1.38,>=Stealth]
+\draw[->] (0,0)--(3.6,0) node[right] {$x$};
+\draw[->] (0,0)--(0,3.4) node[above] {$y$};
+\draw[CourseRecall,thick,domain=0:3.45,samples=60] plot(\x,{sqrt(2+\x)}) node[right] {$y=\sqrt{2+x}$};
+\draw (0,0)--(3.15,3.15) node[above] {$y=x$};
+\draw[CourseDefinition,thick,->] (.36,0)--(.36,1.536)--(1.536,1.536)--(1.536,1.88)--(1.88,1.88)--(1.88,1.97)--(1.97,1.97);
+\draw[dashed] (2,0) node[below] {$2$}--(2,2);
+\fill (2,2) circle(1.4pt);
+\node[below] at (.36,0) {$x_0$};
+\end{tikzpicture}
+\end{center}
+
+\begin{proof}
+  \textbf{思路：}暂把相邻两项看作相等得正候选值 $2$。先用归纳法验证迭代不会跨过 $2$，再通过分子有理化由 $2-x_n$ 的符号判定单调性。
+
+  由 $x_0>0$ 及递推式归纳知 $x_n>0$ 对一切 $n\in\N$ 成立。作分子有理化：
+  \[
+    x_{n+1}-x_n=\sqrt{2+x_n}-x_n
+    =\frac{(2-x_n)(x_n+1)}{\sqrt{2+x_n}+x_n}.
+  \]
+  \begin{enumerate}[label=(\arabic*)]
+    \item 若 $0<x_0\le2$：设 $x_n\le2$，则 $x_{n+1}=\sqrt{2+x_n}\le\sqrt{4}=2$，故由归纳法 $0<x_n\le2$（$\forall n\in\N$），从而由上式 $x_{n+1}\ge x_n$，即 $\{x_n\}$ 单调递增且有上界 $2$。
+    \item 若 $x_0>2$：设 $x_n>2$，则 $x_{n+1}=\sqrt{2+x_n}>\sqrt{4}=2$，故由归纳法 $x_n>2$（$\forall n\in\N$），从而由上式 $x_{n+1}<x_n$，即 $\{x_n\}$ 单调递减且有下界 $2$。
+  \end{enumerate}
+  综上，$\{x_n\}$ 为单调有界序列，由单调收敛定理在 $\R$ 中有极限，记为 $L$。
+
+  为求 $L$，在 $x_{n+1}^2=2+x_n$ 两端令 $n\to+\infty$，得
+  \[
+    L^2=2+L\ \Rightarrow\ L=2\ \text{或}\ L=-1.
+  \]
+  由各项均为正及保序性知 $L\ge0$，排除 $-1$ 后得到 $L=2$。
+\end{proof}
+
+作为单调收敛定理的重要应用，我们来定义自然常数 $\ee$，并建立它的基本估计与级数表示。
+
+\begin{courseboard}
+\begin{proposition}
+  $\Bigl\{\Bigl(1+\dfrac1n\Bigr)^n\Bigr\}$ 单调递增且有界。
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}二项展开后把每项中的 $n$ 约入括号，便露出随 $n$ 递增的因子 $1-k/n$；将这些因子放大为 $1$ 再把 $k!$ 放缩为 $k(k-1)$ 即可裂项得统一上界 $3$。
+
+  由二项展开，
+  \begin{align*}
+    \Bigl(1+\frac1n\Bigr)^n
+    &=1+\frac n{1!}\cdot\frac1n+\frac{n(n-1)}{2!}\cdot\frac1{n^2}
+      +\cdots+\frac{n(n-1)\cdots1}{n!}\cdot\frac1{n^n}\\
+    &=1+1+\frac1{2!}\Bigl(1-\frac1n\Bigr)
+      +\frac1{3!}\Bigl(1-\frac1n\Bigr)\Bigl(1-\frac2n\Bigr)
+      +\cdots+\frac1{n!}\prod_{k=1}^{n-1}\Bigl(1-\frac kn\Bigr),
+  \end{align*}
+  同理
+  \begin{align*}
+    \Bigl(1+\frac1{n+1}\Bigr)^{n+1}
+    &=1+1+\frac1{2!}\Bigl(1-\frac1{n+1}\Bigr)
+    +\frac1{3!}\Bigl(1-\frac1{n+1}\Bigr)\Bigl(1-\frac2{n+1}\Bigr)\\
+    &\quad+\cdots+\frac1{(n+1)!}\prod_{k=1}^{n}\Bigl(1-\frac k{n+1}\Bigr).
+  \end{align*}
+  逐项比较（后式各项不小于前式对应项，且末项严格为正）得
+  \[
+    \Bigl(1+\frac1n\Bigr)^n<\Bigl(1+\frac1{n+1}\Bigr)^{n+1}.
+  \]
+  另一方面，当 $n=1$ 时 $\bigl(1+\frac11\bigr)^1=2<3$；当 $n\ge2$ 时，由以上展开式，
+  \begin{align*}
+    \Bigl(1+\frac1n\Bigr)^n
+    &\le 2+\sum_{k=2}^n\frac1{k!}\le 2+\sum_{k=2}^n\frac1{k(k-1)}\\
+    &=2+\sum_{k=2}^n\left(\frac1{k-1}-\frac1k\right)=3-\frac1n<3.
+  \end{align*}
+\end{proof}
+
+\begin{courseconcept}
+\begin{definition}[自然常数]
+  \[
+    \ee:=\lim_{n\to+\infty}\Bigl(1+\frac1n\Bigr)^n\approx2.71828\cdots
+  \]
+\end{definition}
+\end{courseconcept}
+
+再证 $\Bigl\{\Bigl(1+\dfrac1n\Bigr)^{n+1}\Bigr\}$ 严格单调递减。对 $n+1$ 个 $\dfrac{n}{n+1}$ 与一个 $1$（不全相等）应用算术--几何平均不等式（§2.5），得
+\[
+  \frac{n+1}{n+2}
+  =\frac1{n+2}\Bigl(\underbrace{\frac n{n+1}+\cdots+\frac n{n+1}}_{n+1\ \text{项}}+1\Bigr)
+  >\Bigl[\Bigl(\frac n{n+1}\Bigr)^{n+1}\cdot 1\Bigr]^{\frac1{n+2}},
+\]
+两边取 $(n+2)$ 次幂得
+\[
+  \Bigl(\frac{n+1}{n+2}\Bigr)^{n+2}>\Bigl(\frac n{n+1}\Bigr)^{n+1},
+\]
+取倒数即
+\[
+  \Bigl(1+\frac1{n+1}\Bigr)^{n+2}<\Bigl(1+\frac1n\Bigr)^{n+1}.
+\]
+
+两列的比值为 $1+1/n\to1$，故有同一极限。一列严格递增，另一列严格递减，便从两侧夹住这个极限。下面取对数时沿用自然对数的单调性及 $\ln\ee=1$，这些性质也可由第五回的定义得到。
+\begin{enumerate}[label=(\arabic*)]
+  \item $\lim\limits_{n\to+\infty}\Bigl(1+\dfrac1n\Bigr)^{n+1}=\ee$。
+  \item $\Bigl(1+\dfrac1n\Bigr)^n<\ee<\Bigl(1+\dfrac1n\Bigr)^{n+1}$，故
+  \[
+    \frac1{n+1}<\ln\Bigl(1+\frac1n\Bigr)<\frac1n,
+  \]
+  从而
+  \[
+    \lim_{n\to+\infty}n\ln\Bigl(1+\frac1n\Bigr)=1.
+  \]
+\end{enumerate}
+
+\Needspace{7\baselineskip}
+\begin{courseboard}
+\begin{proposition}[自然常数的级数表示]
+  记 $s_n:=\sum_{k=0}^{n}\frac1{k!}$（约定 $0!=1$），则部分和数列 $\{s_n\}$ 收敛，将其极限记为 $\sum_{k=0}^{\infty}\frac1{k!}$，有
+  \[
+    \ee=\sum_{k=0}^{\infty}\frac1{k!}.
+  \]
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}二项展开的项数随 $n$ 增长，不能直接逐项取极限；先截留固定的前 $m+1$ 项作下界令 $n\to+\infty$，再令 $m\to+\infty$ 完成双边夹逼。
+
+  因 $k!\ge 2^{k-1}$（$k\ge1$），对任意 $n\ge1$ 有
+  \[
+    s_n=1+\sum_{k=1}^n\frac1{k!}\le 1+\sum_{k=1}^n\frac1{2^{k-1}}=3-\frac1{2^{n-1}}<3,
+  \]
+  故 $\{s_n\}$ 单调递增且有上界，由单调收敛定理存在极限，记作 $\sum_{k=0}^{\infty}\frac1{k!}$。由 $\bigl(1+\frac1n\bigr)^n$ 的二项展开式，第 $j$ 项不超过 $\frac{1}{j!}$，因而对任意固定的 $m\ge1$，当 $n\ge m$ 时均有
+  \[
+    1+1+\frac1{2!}\Bigl(1-\frac1n\Bigr)+\cdots
+    +\frac1{m!}\prod_{k=1}^{m-1}\Bigl(1-\frac kn\Bigr)
+    \le\Bigl(1+\frac1n\Bigr)^n\le s_n\le\sum_{k=0}^{\infty}\frac1{k!}.
+  \]
+  固定 $m$ 令 $n\to+\infty$，得
+  \[
+    \sum_{k=0}^{m}\frac1{k!}\le\ee\le\sum_{k=0}^{\infty}\frac1{k!}.
+  \]
+  再令 $m\to+\infty$，即得 $\ee=\sum_{k=0}^{\infty}\dfrac1{k!}$。
+\end{proof}
+
+\BookSection{3.4}{闭区间套、聚点和闭集}
+
+二分法每次把目标锁进长度减半的闭区间，直觉上最终会缩到唯一一点。下面从单调有界原理出发，把这一过程写成严格的定理。
+
+\begin{courseboard}
+\begin{theorem}[闭区间套定理]
+  设 $\{[a_n,b_n]\}_{n=1}^{\infty}$ 为一列闭区间，满足
+  \begin{enumerate}[label=(\arabic*)]
+    \item $\forall n\ge1$，$a_n\le b_n$；
+    \item $\forall n\ge1$，$[a_{n+1},b_{n+1}]\subseteq[a_n,b_n]$；
+    \item $\lim\limits_{n\to+\infty}(b_n-a_n)=0$。
+  \end{enumerate}
+  则存在唯一的 $\xi\in\R$，使得
+  \[
+    \bigcap_{n=1}^{\infty}[a_n,b_n]=\{\xi\},
+    \qquad\text{且}\qquad
+    \lim_{n\to+\infty}a_n=\lim_{n\to+\infty}b_n=\xi.
+  \]
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}嵌套性给出两列方向相反的单调有界端点，由单调收敛定理各有极限；长度趋于零把两个极限合并为同一点，闭性保证它落在每个区间内。
+
+  由 $[a_{n+1},b_{n+1}]\subseteq[a_n,b_n]$ 知 $\{a_n\}$ 单调递增，$\{b_n\}$ 单调递减。又由
+  \[
+    a_1\le a_n\le b_n\le b_1\qquad(\forall n\ge1),
+  \]
+  知 $\{a_n\}$ 单调递增有上界，$\{b_n\}$ 单调递减有下界。由单调收敛定理，$\lim\limits_{n\to\infty}a_n$ 与 $\lim\limits_{n\to\infty}b_n$ 均存在；再由 $\lim\limits_{n\to\infty}(b_n-a_n)=0$ 得
+  \[
+    \lim_{n\to\infty}b_n=\lim_{n\to\infty}a_n=:\xi\in\R.
+  \]
+  因 $\{a_n\}$ 单调递增、$\{b_n\}$ 单调递减，对一切 $n\in\Z_+$ 有 $a_n\le\xi\le b_n$，从而 $\xi\in\bigcap\limits_{n=1}^{\infty}[a_n,b_n]$。
+
+  若另有 $\eta\in\bigcap\limits_{n=1}^{\infty}[a_n,b_n]$，则对一切 $n\ge1$ 有 $a_n\le\eta\le b_n$；令 $n\to\infty$，由保序性得 $\xi\le\eta\le\xi$，即 $\eta=\xi$。综上，$\bigcap\limits_{n=1}^{\infty}[a_n,b_n]=\{\xi\}$。
+\end{proof}
+
+\begin{remark}
+  无界区间套的交集可能为 $\varnothing$，例如 $\bigcap_{m=1}^{\infty}[m,+\infty)=\varnothing$。
+\end{remark}
+
+若换成开区间 $(0,1/n)$，两端仍趋于零，交却为空。因而研究一列点的极限是否留在给定集合中，需要辨认集合在哪些位置漏掉了端点。
+
+\subsection{内部、边界与聚点}
+
+\begin{courseconcept}
+\begin{definition}[内点、外点与边界点]
+  设 $E\subseteq\R$。
+  \begin{enumerate}[label=(\arabic*)]
+    \item 对 $x_0\in\R$，若存在 $\delta>0$，使得 $(x_0-\delta,x_0+\delta)\subseteq E$，则称 $x_0$ 为 $E$ 的一个内点（此时 $(x_0-\delta,x_0+\delta)$ 称为 $x_0$ 的一个邻域）。$E$ 的全体内点构成的集合称为 $E$ 的内部，记作 $E^\circ$。
+    \item 对 $x_0\in\R$，若 $x_0$ 为 $E^c$ 的内点，则称 $x_0$ 为 $E$ 的外点。$E$ 的全体外点构成的集合称为 $E$ 的外部，即 $(E^c)^\circ$。
+    \item 若 $x_0\in\R$，且对任意 $\delta>0$ 都有
+    \[
+      (x_0-\delta,x_0+\delta)\cap E\ne\varnothing,
+      \qquad
+      (x_0-\delta,x_0+\delta)\cap E^c\ne\varnothing,
+    \]
+    则称 $x_0$ 为 $E$ 的边界点。$E$ 的边界点的全体称为 $E$ 的边界，记作 $\partial E$。
+  \end{enumerate}
+\end{definition}
+\end{courseconcept}
+
+\begin{remark}
+  由定义直接可见，对任意 $E\subseteq\R$，实轴分解为两两不交的三部分：
+  \[
+    \R=E^\circ\cup\partial E\cup(E^c)^\circ,
+  \]
+  即 $E$ 的内部、边界与外部。
+\end{remark}
+
+\begin{example}
+  \begin{enumerate}[label=(\arabic*)]
+    \item $E=\Z$：$E^\circ=\varnothing$，$\partial E=\Z$。
+    \item $E=\Q$：$E^\circ=\varnothing$，$\partial E=\R$，因为每个开区间都有有理数和无理数。
+  \end{enumerate}
+\end{example}
+
+具体说，给定 $a<b$，在 $(a-\sqrt2,b-\sqrt2)$ 中取有理数 $r$，便有无理数 $r+\sqrt2\in(a,b)$。
+
+\begin{courseconcept}
+\begin{definition}
+  设 $E\subseteq\R$，$x_0\in\R$。
+  \begin{enumerate}[label=(\arabic*)]
+    \item 若 $\forall\delta>0$，$(x_0-\delta,x_0+\delta)\cap E$ 为无限集，则称 $x_0$ 为 $E$ 的一个聚点（或极限点，此时 $x_0$ 不必属于 $E$）。$E$ 的极限点的全体称为 $E$ 的导集，记为 $E'$。
+    \item 若 $x_0\in E$，且存在 $\delta>0$，使得 $(x_0-\delta,x_0+\delta)\cap E=\{x_0\}$，则称 $x_0$ 为 $E$ 的一个孤立点。
+  \end{enumerate}
+\end{definition}
+\end{courseconcept}
+
+例如 $E=\{1/n\mid n\in\Z_+\}$ 的每个元素都孤立，却都是边界点。$0$ 虽然不属于 $E$，任意小邻域内却有无穷多个元素。判断聚点时，其实每次只要求能找到另一个点就够了。
+
+\begin{courseboard}
+\begin{theorem}[聚点的去心邻域刻画]
+  若 $\forall\delta>0$，$(x_0-\delta,x_0+\delta)\cap E$ 中含有异于 $x_0$ 的点（即 $\bigl((x_0-\delta,x_0+\delta)\cap E\bigr)\setminus\{x_0\}$ 非空），则 $x_0$ 为 $E$ 的聚点。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}每次把半径缩到上一个点离中心距离的一半，下一个点便自动避开所有已取过的点，从而构造出趋于 $x_0$ 的互异点列。
+
+  任取 $\delta_0>0$，由假设存在 $x_1\ne x_0$，$x_1\in(x_0-\delta_0,x_0+\delta_0)\cap E$。
+
+  令 $\delta_1:=\frac12|x_1-x_0|>0$，由假设存在 $x_2\ne x_0$，使得 $x_2\in(x_0-\delta_1,x_0+\delta_1)\cap E$。因 $|x_2-x_0|<\delta_1=\frac12|x_1-x_0|$，故 $x_2\ne x_1$。令 $\delta_2:=\frac12|x_2-x_0|>0$。
+
+  按此递推（每步取 $\delta_n:=\frac12|x_n-x_0|>0$ 并在 $(x_0-\delta_n,x_0+\delta_n)\cap E$ 中任取异于 $x_0$ 的点 $x_{n+1}$），即可归纳构造数列 $\{x_n\}_{n=1}^{\infty}\subseteq E$ 与 $\{\delta_n\}$。则对任意 $n\in\Z_+$，
+  \[
+    |x_{n+1}-x_0|<\delta_n=\frac12|x_n-x_0|,
+  \]
+  故 $\lim\limits_{n\to\infty}x_n=x_0$，且 $x_0,x_1,\dots,x_n$ 互异。
+
+  于是对任意 $\delta>0$，存在 $N_\delta>0$，当 $n\ge N_\delta$ 时 $|x_n-x_0|<\delta$，即
+  \[
+    x_n\in(x_0-\delta,x_0+\delta)\cap E\quad(\text{且 }x_n\ne x_0),
+  \]
+  故 $(x_0-\delta,x_0+\delta)\cap E$ 为无限集，即 $x_0$ 为 $E$ 的聚点。
+\end{proof}
+
+\begin{example}
+  \begin{enumerate}[label=(\arabic*)]
+    \item $E=(3,5]$：$E'=[3,5]$，$E$ 无孤立点。
+    \item $E=\Bigl\{0,1,\dfrac12,\dfrac13,\dots\Bigr\}$：$E'=\{0\}$，$(E')'=\varnothing$，孤立点为 $1,\dfrac12,\dfrac13,\dots$。
+  \end{enumerate}
+\end{example}
+
+\begin{classroomqa}[证明聚点，须先造出一个收敛列吗？]
+不必。已知每个去心邻域都含有 $E$ 中的点，任给半径 $\delta>0$。若 $0<|x-x_0|<\delta$ 中只有有限个属于 $E$ 的点，这些点到 $x_0$ 的距离就有正的最小值。再把半径缩到比它更小，去心邻域就会与 $E$ 不交，矛盾。这样对每个给定的邻域分别论证，已经够了。
+
+前面逐次缩小半径的作法多给了一个结论：同一列互不相同的点可以同时应付所有邻域，每个邻域都含有它的一个完整尾部。
+
+还可以据此检查实轴的分解：$x$ 在 $E$ 的外部要求它的整个小邻域都在 $E^c$ 里，故外部是 $(E^c)^\circ$。若写成 $(E^\circ)^c$，就会把边界也收进去，比如 $E=(3,5]$ 的右端点 $5$ 既不在内部，也不在外部。
+\end{classroomqa}
+
+下面整理内部、边界、聚点与孤立点之间的基本关系，后续刻画闭集与闭包时会直接用到。
+
+\begin{courseboard}
+\begin{proposition}[内部、边界、聚点与孤立点的关系]
+  设 $E\subseteq\R$，记 $I(E)$ 为 $E$ 的全体孤立点构成的集合，则：
+  \begin{enumerate}[label=(\arabic*)]
+    \item $E^\circ\subseteq E'$，且 $(E^c)^\circ\cap E'=\varnothing$；
+    \item $I(E)\subseteq\partial E$；反之，若 $x_0\in\partial E$ 且 $x_0\notin E'$，则 $x_0\in I(E)$。从而
+    \[
+      \partial E=(E'\cap\partial E)\cup I(E);
+    \]
+    \item $\R=E'\cup I(E)\cup(E^c)^\circ$，且三者两两不交。
+  \end{enumerate}
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+  (1) 若 $x_0\in E^\circ$，则存在 $\delta_0>0$ 使 $(x_0-\delta_0,x_0+\delta_0)\subseteq E$；对任意 $\delta>0$，$(x_0-\min\{\delta,\delta_0\},x_0+\min\{\delta,\delta_0\})$ 是包含在 $(x_0-\delta,x_0+\delta)\cap E$ 中的无限集，故 $x_0\in E'$。若 $x_0\in(E^c)^\circ$，则存在 $\delta>0$ 使 $(x_0-\delta,x_0+\delta)\cap E=\varnothing$，故 $x_0\notin E'$。
+
+  (2) 若 $x_0\in I(E)$，则 $x_0\in E$ 且存在 $\delta_0>0$ 使 $(x_0-\delta_0,x_0+\delta_0)\cap E=\{x_0\}$；于是对任意 $\delta>0$，$(x_0-\delta,x_0+\delta)$ 既含 $x_0\in E$，又含与 $x_0$ 不同且落在 $(x_0-\delta_0,x_0+\delta_0)\setminus\{x_0\}\subseteq E^c$ 中的点，故 $x_0\in\partial E$。反之，若 $x_0\in\partial E$ 且 $x_0\notin E'$，由聚点的去心邻域刻画，存在 $\delta>0$ 使 $\bigl((x_0-\delta,x_0+\delta)\cap E\bigr)\setminus\{x_0\}=\varnothing$；又由 $x_0\in\partial E$ 知 $(x_0-\delta,x_0+\delta)\cap E\ne\varnothing$，故只能有 $(x_0-\delta,x_0+\delta)\cap E=\{x_0\}$，即 $x_0\in I(E)$。由此立刻得 $\partial E=(E'\cap\partial E)\cup I(E)$。
+
+  (3) 任取 $x_0\in\R$，若 $x_0\notin(E^c)^\circ$，则 $x_0$ 的每个邻域都与 $E$ 相交。若存在邻域与 $E$ 仅交于 $\{x_0\}$，则 $x_0\in I(E)$；否则每个去心邻域都含 $E$ 中的点，从而 $x_0\in E'$。再结合 $I(E)\subseteq E$ 与定义，即知 $E',I(E),(E^c)^\circ$ 两两不交。
+\end{proof}
+
+\begin{example}[导集与内部运算的真假辨析]
+  设 $E\subseteq\R$，试判断下列各命题的真假（真者给出证明，假者举出反例）：
+  \begin{enumerate}[label=(\arabic*)]
+    \item $(E^\circ)'\subseteq E'$，其逆包含 $E'\subseteq(E^\circ)'$ 是否成立？
+    \item $(E^\circ)^\circ\cap E'=\varnothing$（与上条命题中的 $(E^c)^\circ\cap E'=\varnothing$ 对比）。
+  \end{enumerate}
+\end{example}
+
+若对集合 $E_1\subseteq\R$ 反复取导集，令 $E_{k+1}=E_k'$，能否构造出永远严格递降的导集链 $E_1\supsetneq E_2\supsetneq E_3\supsetneq\cdots$？
+\ReadFurther{3-1}{1}{能否构造严格递降的无穷导集链}
+
+\subsection{开集、闭集与稠密性}
+
+若一个集合不包含任何边界点（所有点都是内点），则称为开集；若将其全部边界点都收入集合内部，它的补集便是开集。
+
+\begin{courseconcept}
+\begin{definition}[开集与闭集]
+  设 $E\subseteq\R$。
+  \begin{enumerate}[label=(\arabic*)]
+    \item 若 $E=E^\circ$（即 $E$ 的所有点都是内点），则称 $E$ 为开集（open set）。
+    \item 若 $E^c$ 为开集，则称 $E$ 为闭集（closed set）。
+  \end{enumerate}
+\end{definition}
+\end{courseconcept}
+
+\begin{example}
+  若 $E=\varnothing$，则 $E^\circ=\varnothing$，$E^c=\R$，$(E^c)^\circ=\R$，故 $\varnothing$ 与 $\R$ 既是开集，也是闭集。
+\end{example}
+
+反之，也有许多集合既不开也不闭（例如半开区间 $(0,1]$ 或有理数集 $\Q$）。此外，对任意 $E\subseteq\R$，内部 $E^\circ$ 本身总是开集，即 $(E^\circ)^\circ=E^\circ$。
+
+\begin{courseboard}
+\begin{theorem}[闭集的等价刻画]
+  设 $E\subseteq\R$，则以下命题等价：
+  \begin{enumerate}[label=(\arabic*)]
+    \item $E$ 为闭集（$E^c$ 为开集）；
+    \item $\partial E\subseteq E$；
+    \item $E'\subseteq E$；
+    \item $E$ 中任意在 $\R$ 中收敛的序列，其极限都属于 $E$。
+  \end{enumerate}
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}补集开意味着集外点与原集隔开正距离；反之若不能隔开，在半径 $1/n$ 的邻域中逐个取点便得收敛到集外的反例序列。
+
+  (1)$\Rightarrow$(2) 设 $x_0\in\partial E$，要证 $x_0\in E$，即 $x_0\notin E^c$。假如 $x_0\in E^c$，由 $E^c$ 开，$\exists\delta>0$，使得
+  \[
+    (x_0-\delta,x_0+\delta)\cap E=\varnothing,
+  \]
+  这与 $x_0\in\partial E$ 矛盾。故 $\partial E\subseteq E$。
+
+  (2)$\Rightarrow$(3) 设 $x_0\in E'$，反设 $x_0\notin E$。由聚点的定义知 $x_0\in\partial E$，而 $\partial E\subseteq E$，故 $x_0\in E$，矛盾。故 $E'\subseteq E$。
+
+  (3)$\Rightarrow$(4) 设 $\{x_k\}_{k\ge1}\subseteq E$ 为一个在 $\R$ 中收敛的序列，设其极限为 $x_*$，下证 $x_*\in E$。令 $S:=\{x_k\mid k\ge1\}$。
+
+  情形 1：若 $S$ 为有限集，可取 $x_*$ 的一个邻域避开 $S$ 中所有异于 $x_*$ 的点。收敛性要求尾项都在这个邻域内，故尾项只能等于 $x_*$，从而 $x_*\in E$。
+
+  情形 2：若 $S$ 为无限集，由 $x_k\to x_*$ 知，对任意 $\delta>0$，存在 $N_\delta>0$，使得对任意 $n\ge N_\delta$ 有
+  \[
+    x_n\in(x_*-\delta,x_*+\delta)\cap E.
+  \]
+  删去有限个首项后，剩余各项仍取到无穷多个不同的值。由 $\delta>0$ 的任意性，$x_*\in E'\subseteq E$，故 $x_*\in E$。
+
+  (4)$\Rightarrow$(1) 任取 $x_0\in E^c$，要证 $x_0$ 为 $E^c$ 的内点。若不然，则对每个 $n\ge1$ 均有 $(x_0-\frac1n,x_0+\frac1n)\cap E\neq\varnothing$，于是可取 $x_n\in E$ 使 $|x_n-x_0|<\frac1n$，得到 $E$ 中收敛于 $x_0$ 的序列 $\{x_n\}$。由 (4) 即得 $x_0\in E$，与 $x_0\in E^c$ 矛盾，因此 $E^c$ 为开集，即 $E$ 为闭集。
+\end{proof}
+
+\begin{courseboard}
+\begin{proposition}[开集的并与交]
+  \leavevmode
+  \begin{enumerate}[label=(\arabic*)]
+    \item 任意多个开集的并为开集（不限有限个或可数个）；
+    \item 有限个开集的交为开集。
+  \end{enumerate}
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}并集中每个点只需借用其中一个开集的邻域；交集中则需让同一邻域同时适合所有集合，有限性保证各半径有正的最小值。
+
+  (1) 设 $\{V_\alpha\}_{\alpha\in I}$ 为一族开集，令 $V:=\bigcup\limits_{\alpha\in I}V_\alpha$。任取 $x_0\in V$，存在 $\alpha\in I$ 使得 $x_0\in V_\alpha$；由 $V_\alpha$ 开，存在 $\delta>0$ 使得
+  \[
+    (x_0-\delta,x_0+\delta)\subseteq V_\alpha\subseteq V,
+  \]
+  即 $x_0$ 为 $V$ 的内点，故 $V$ 开。
+
+  (2) 设 $V_1,\dots,V_k$ 开，令 $V:=\bigcap\limits_{i=1}^{k}V_i$。任取 $x_0\in V$，对每个 $i\in\{1,\dots,k\}$ 有 $x_0\in V_i$，由 $V_i$ 开存在 $\delta_i>0$ 使得
+  \[
+    (x_0-\delta_i,x_0+\delta_i)\subseteq V_i .
+  \]
+  令 $\delta:=\min\{\delta_1,\dots,\delta_k\}>0$，则对一切 $i\in\{1,\dots,k\}$ 有 $(x_0-\delta,x_0+\delta)\subseteq V_i$，故
+  \[
+    (x_0-\delta,x_0+\delta)\subseteq V,
+  \]
+  即 $x_0$ 为 $V$ 的内点，故 $V$ 开。
+\end{proof}
+
+\begin{remark}
+  无限个开集的交不一定是开集，例如 $\bigcap_{n=1}^{\infty}\bigl(-\frac1n,\frac1n\bigr)=\{0\}$ 不是开集。
+\end{remark}
+
+\begin{courseboard}
+\begin{proposition}[闭集的交与并]
+  \leavevmode
+  \begin{enumerate}[label=(\arabic*)]
+    \item 任意多个闭集的交是闭集；
+    \item 有限个闭集的并是闭集。
+  \end{enumerate}
+\end{proposition}
+\end{courseboard}
+
+对开集的两条结论取补，用 De Morgan 律便得到上述闭集的两条结论。特别地，把所有包含 $E$ 的闭集取交，仍是包含 $E$ 的闭集，由此可良定义 $E$ 的闭包。
+
+\begin{courseconcept}
+\begin{definition}[闭包]
+  设 $E\subseteq\R$。称包含 $E$ 的最小闭集为 $E$ 的闭包（closure），记作 $\overline E$。
+\end{definition}
+\end{courseconcept}
+
+\begin{courseboard}
+\begin{proposition}[闭包的刻画]
+  对任意 $E\subseteq\R$，有
+  \[
+    \overline E=E\cup\partial E=E\cup E'.
+  \]
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+  首先由 $E\subseteq\overline E$ 及闭集等价刻画（$\partial\overline E\subseteq\overline E$ 与 $(\overline E)'\subseteq\overline E$）可得 $E\cup\partial E\subseteq\overline E$ 与 $E\cup E'\subseteq\overline E$。另一方面，由前文命题知 $\partial E=(E'\cap\partial E)\cup I(E)$ 且 $I(E)\subseteq E$，又 $E'\subseteq E\cup\partial E$，故 $E\cup\partial E=E\cup E'$。只需证 $E\cup\partial E$ 为闭集：若 $x_0\notin E\cup\partial E$，则 $x_0\in(E^c)^\circ$，故存在 $\delta>0$ 使 $(x_0-\delta,x_0+\delta)\subseteq E^c$，从而该邻域内无 $E$ 的点也无 $E$ 的边界点，即 $(x_0-\delta,x_0+\delta)\subseteq(E\cup\partial E)^c$。因此 $(E\cup\partial E)^c$ 是开集，$E\cup\partial E$ 是包含 $E$ 的闭集，故 $\overline E\subseteq E\cup\partial E$。
+\end{proof}
+
+\begin{classroomqa}[知道内部，能否确定导集？]
+$\Z$ 和 $\Q$ 的内部都为空，前者的导集为空，后者的导集却是 $\R$。若改知外部呢？实际上，只知道外部就够了：外部的补集是闭包 $\overline E=\bigl((E^c)^\circ\bigr)^c$，而 $E'=(\overline E)'$。
+
+后一等式的一边由 $E\subseteq\overline E$ 立刻得到。反过来，若 $x\notin E'$，可取一个去心开邻域使它不与 $E$ 相交。这个去心邻域本身是开集，其中每一点都有更小的邻域不碰到 $E$，因而它也不与 $\overline E$ 相交，这就说明 $x\notin(\overline E)'$。
+\end{classroomqa}
+
+\begin{courseconcept}
+\begin{definition}[稠密]
+  若 $E\subseteq F\subseteq\overline E$，则称 $E$ 在 $F$ 中稠密。
+\end{definition}
+\end{courseconcept}
+
+\begin{example}
+  \begin{enumerate}[label=(\arabic*)]
+    \item $\Q$ 在 $\R$ 中稠密；
+    \item $\R\setminus\Q$ 在 $\R$ 中稠密。
+  \end{enumerate}
+\end{example}
+
+\BookSection{3.5}{聚点定理与收敛子列}
+
+把无限多个点放进一段有限区间，它们不可能彼此隔开太远，必然在某处聚集起来。闭区间套定理正好把这种聚集精确化。
+
+\begin{courseboard}
+\begin{theorem}[聚点定理]
+  $\R$ 中任何有界无限集均在 $\R$ 中有聚点。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}不断把包含 $E$ 的闭区间平分，每次只保留仍含无穷多个点的一半，构造出长度趋零的闭区间套，其唯一公共点便是聚点。
+
+  设 $E\subseteq\R$ 有界、无限。由有界性，存在 $[a_1,b_1]$，$E\subseteq[a_1,b_1]$。
+
+  考察
+  \[
+    E\cap\Bigl[a_1,\frac{a_1+b_1}{2}\Bigr],
+    \qquad
+    E\cap\Bigl[\frac{a_1+b_1}{2},b_1\Bigr],
+  \]
+  其中必有一个为无限集。若 $E\cap\bigl[a_1,\frac{a_1+b_1}{2}\bigr]$ 为无限集，令
+  \[
+    [a_2,b_2]:=\Bigl[a_1,\frac{a_1+b_1}{2}\Bigr];
+  \]
+  否则取
+  \[
+    [a_2,b_2]:=\Bigl[\frac{a_1+b_1}{2},b_1\Bigr].
+  \]
+  则 $E\cap[a_2,b_2]$ 为无限集，且 $b_2-a_2=\frac12(b_1-a_1)$。
+
+  以此可得闭区间列 $\{[a_n,b_n]\}_{n=1}^{\infty}$，使得
+  \begin{enumerate}[label=(\arabic*)]
+    \item $E\cap[a_n,b_n]$ 恒为无穷集；
+    \item $[a_{n+1},b_{n+1}]\subseteq[a_n,b_n]$；
+    \item $b_{n+1}-a_{n+1}=\frac12(b_n-a_n)$，从而 $\lim\limits_{n\to\infty}(b_n-a_n)=0$。
+  \end{enumerate}
+  由闭区间套定理，$\bigcap\limits_{n=1}^{\infty}[a_n,b_n]=\{\xi\}$，且 $\lim\limits_{n\to\infty}a_n=\lim\limits_{n\to\infty}b_n=\xi$。
+
+  下证 $\xi$ 为 $E$ 的一个聚点。对任意 $\delta>0$，由 $\lim\limits_{n\to\infty}a_n=\lim\limits_{n\to\infty}b_n=\xi$ 知，存在 $N\in\Z_+$，使得
+  \[
+    [a_N,b_N]\subseteq(\xi-\delta,\xi+\delta),
+  \]
+  从而 $E\cap(\xi-\delta,\xi+\delta)\supseteq E\cap[a_N,b_N]$ 为无穷集。
+\end{proof}
+
+\begin{courseconcept}
+\begin{definition}[子序列]
+  设 $\{a_n\}_{n=1}^{\infty}$。若 $\{n_k\}_{k=1}^{\infty}$ 为一个严格递增的正整数列，则称 $\{a_{n_k}\}_{k=1}^{\infty}$ 为 $\{a_n\}_{n=1}^{\infty}$ 的一个子序列。
+\end{definition}
+\end{courseconcept}
+
+\begin{example}
+  对 $a_1,a_2,a_3,\dots$，$a_1,a_3,a_5,\dots$ 为其一个子序列。
+\end{example}
+
+\begin{courseboard}
+\begin{theorem}[Bolzano--Weierstrass]
+  $\R$ 中任意有界序列都有收敛的子列。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}按值集有限或无限分两种情形：有限时必有某值出现无穷多次；无限时由聚点定理找到聚点，再逐次从半径 $1/k$ 的邻域中选取下标严格递增的项。
+
+  设 $\{a_n\}_{n=1}^{\infty}$ 有界，令 $E:=\{a_n\mid n\ge1\}$。
+
+  情形 1：若 $E$ 为有限集，则存在 $a\in E$，使得在 $\{a_n\}_{n=1}^{\infty}$ 中 $a$ 出现无限多次，故可取 $\{a_n\}$ 的一个恒为 $a$ 的子列。
+
+  情形 2：若 $E$ 为无限集（则为有界无限集），由聚点定理，存在 $\xi\in\R$ 为 $E$ 的聚点。
+
+  由聚点定义，对任意 $k\in\Z_+$，$\bigl(\xi-\frac1k,\xi+\frac1k\bigr)\cap E$ 均为无限集。先任取 $n_1\in\Z_+$ 使 $a_{n_1}\in(\xi-1,\xi+1)\cap E$。若已选出 $n_1<\cdots<n_k$，因集合 $\{a_1,\dots,a_{n_k}\}$ 只有有限个元素，而 $\bigl(\xi-\frac1{k+1},\xi+\frac1{k+1}\bigr)\cap E$ 为无限集，故其中必存在不属于 $\{a_1,\dots,a_{n_k}\}$ 的元素；取其对应的某个下标 $n_{k+1}$，必有 $n_{k+1}>n_k$ 且
+  \[
+    a_{n_{k+1}}\in\Bigl(\xi-\frac1{k+1},\xi+\frac1{k+1}\Bigr)\cap E.
+  \]
+  由此归纳得到严格递增的正整数列 $\{n_k\}_{k=1}^{\infty}$，满足 $|a_{n_k}-\xi|<\frac1k$（$\forall k\in\Z_+$），故 $\lim\limits_{k\to+\infty}a_{n_k}=\xi$。
+\end{proof}
+
+\begin{courseconcept}
+\begin{definition}[列紧集]
+  设 $E\subseteq\R$。若 $E$ 中任意序列都能抽出一个收敛到 $E$ 中某点的子列，就称 $E$ 为一个列紧集（sequentially compact）。
+\end{definition}
+\end{courseconcept}
+
+\begin{courseboard}
+\begin{theorem}[实轴上的列紧集]
+  设 $E\subseteq\R$，则
+  \[
+    E\ \text{为有界闭集}\iff E\ \text{为列紧集}.
+  \]
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  “$\Rightarrow$” 由 $E$ 有界，任取 $E$ 中序列 $\{x_n\}$ 均由 Bolzano--Weierstrass 定理有收敛子列；再由 $E$ 闭（定理“闭集的等价刻画”），该子列的极限仍属于 $E$，故 $E$ 列紧。
+
+  “$\Leftarrow$” 反证：若 $E$ 无界，对每个 $n\in\Z_+$ 可在 $E$ 中取 $x_n$ 使 $|x_n|>n$，其任意子列都无界，不可能收敛；若 $E$ 不闭，则存在 $E$ 中序列 $\{x_n\}$ 收敛于某点 $\xi\notin E$，其任意子列仍收敛于 $\xi\notin E$。两种情形均与 $E$ 列紧矛盾。
+\end{proof}
+
+\BookSection{3.6}{Cauchy 收敛准则}
+
+单调收敛定理只适用于单调数列；对来回振荡的数列，若不想预先猜出极限值，可以直接比较数列尾部任意两项之间的距离。
+
+\begin{courseconcept}
+\begin{definition}[Cauchy 列]
+  称 $\{a_n\}_{n=1}^{\infty}$ 为一个 Cauchy 列（或基本列），若对任意 $\eps>0$，存在 $N_\eps>0$，使得当 $m,n\ge N_\eps$ 时有
+  \[
+    |a_m-a_n|\le\eps.
+  \]
+\end{definition}
+\end{courseconcept}
+
+在完备的实数系中，Cauchy 列恰好刻画了收敛数列，从而无需预先知道极限值即可判定收敛。
+
+\begin{courseboard}
+\begin{theorem}[Cauchy 收敛准则]
+  $\{a_n\}_{n=1}^{\infty}$ 在 $\R$ 中收敛 $\iff$ $\{a_n\}_{n=1}^{\infty}$ 是一个 Cauchy 列。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}充分性中尚未指定极限值，先借 $\eps=1$ 证得全列有界，再由 Bolzano--Weierstrass 定理抽出一个收敛子列，最后通过三角不等式把任一尾项与子列中足够靠后的一项比较。
+
+  “$\Rightarrow$”已在 §3.1 证明。
+
+  “$\Leftarrow$” 取 $\eps=1$，由 Cauchy 列定义存在正整数 $N\ge1$，当 $m,n\ge N$ 时 $|a_m-a_n|\le1$。取定 $n=N$，则对任意 $m\ge N$ 有 $|a_m|\le|a_N|+1$；于是对一切 $m\in\Z_+$ 有 $|a_m|\le\max\{|a_1|,\dots,|a_N|,|a_N|+1\}$，故 $\{a_n\}_{n=1}^{\infty}$ 有界。
+
+  由 Bolzano--Weierstrass 定理，存在收敛子列 $\{a_{n_k}\}_{k=1}^{\infty}$，设其极限为 $\xi$。任取 $\eps>0$，由 Cauchy 条件存在 $N_\eps\in\Z_+$，使得当 $m,n\ge N_\eps$ 时
+  \[
+    |a_m-a_n|\le\frac\eps2.
+  \]
+  又因 $a_{n_k}\to\xi$，可取正整数 $k\ge N_\eps$ 使得 $|a_{n_k}-\xi|\le\frac\eps2$。由于下标严格递增，有 $n_k\ge k\ge N_\eps$。于是对任意 $n\ge N_\eps$ 均有 $|a_n-a_{n_k}|\le\frac\eps2$，从而
+  \[
+    |a_n-\xi|\le|a_n-a_{n_k}|+|a_{n_k}-\xi|
+    \le\frac\eps2+\frac\eps2=\eps.
+  \]
+  故 $\lim\limits_{n\to\infty}a_n=\xi$。
+\end{proof}
+
+\begin{example}
+  令 $a_n:=\sum\limits_{k=1}^{n}\dfrac1k$。相邻两项之差趋于零，是否说明尾部任意两项都足够近？证明 $\{a_n\}$ 发散。
+\end{example}
+
+\begin{proof}
+  \textbf{思路：}相邻差 $1/(n+1)\to0$ 无法否定收敛，须把下标从 $n$ 推至 $2n$，使这段和的下界保持为不随 $n$ 缩小的常数 $1/2$。
+
+  取 $m>n$，有
+  \[
+    |a_m-a_n|=\sum_{k=n+1}^{m}\frac1k
+    \ge\sum_{k=n+1}^{m}\frac1m=\frac{m-n}{m}.
+  \]
+  令 $m=2n$，得 $|a_{2n}-a_n|\ge\frac12$。取误差 $1/4$，每一段尾部都能找出满足 $|a_{2n}-a_n|>1/4$ 的两项，因此 $\{a_n\}_{n=1}^{\infty}$ 不是 Cauchy 列，故不收敛。
+\end{proof}
+
+\begin{example}
+  令 $a_n:=\sum\limits_{k=1}^{n}\dfrac1{k^p}$（$p>1$），证明 $\{a_n\}$ 收敛。
+\end{example}
+
+\begin{proof}
+  \textbf{思路：}仍按下标加倍分组，但当 $p>1$ 时第 $j$ 组的和由等比公比 $r=2^{1-p}<1$ 的幂 $r^j$ 控制，有限等比求和即得与 $k$ 无关的一致上界。
+
+  $\{a_n\}$ 单调递增，只需证 $\{a_n\}$ 有上界。当 $m>n$ 时，
+  \[
+    a_m-a_n=\sum_{j=n+1}^{m}\frac1{j^p}<\frac{m-n}{n^p}.
+  \]
+  对每个 $j\in\N$ 取 $n=2^j$、$m=2^{j+1}$，记 $r:=2^{1-p}\in(0,1)$，则
+  \[
+    a_{2^{j+1}}-a_{2^j}<\frac{2^{j+1}-2^j}{(2^j)^p}=\frac{1}{(2^j)^{p-1}}=r^j.
+  \]
+  对 $j=0,1,\dots,k-1$ 裂项相加，得
+  \[
+    a_{2^k}=a_1+\sum_{j=0}^{k-1}(a_{2^{j+1}}-a_{2^j})
+    <1+\sum_{j=0}^{k-1}r^j
+    =1+\frac{1-r^k}{1-r}
+    <1+\frac{1}{1-2^{1-p}}.
+  \]
+  右端与 $k$ 无关。对任意 $n\in\Z_+$ 取 $2^k\ge n$，由单调性 $a_n\le a_{2^k}$，故全列有上界，从而收敛。
+\end{proof}
+
+\begin{remark}
+  上两例说明：调和级数 $\sum\limits_{n=1}^{\infty}\dfrac1n$ 发散，而 $\sum\limits_{n=1}^{\infty}\dfrac1{n^p}$（$p>1$）收敛。
+\end{remark}
+
+\begin{example}[交错部分和的收敛性]
+  设 $b_n:=\sum\limits_{k=1}^{n}\dfrac{(-1)^k}{\sqrt k}$，证明 $\{b_n\}$ 收敛（即 $\sum\limits_{n=1}^{\infty}\dfrac{(-1)^n}{\sqrt n}$ 收敛）。
+\end{example}
+
+ 逐项增加时正负交替，隔一项比较则可以看出单调性。因 $1/\sqrt k$ 严格递减，有 $b_{2n+2}<b_{2n}$、$b_{2n+3}>b_{2n+1}$，并且 $b_{2n+1}<b_{2n}$。所以奇数项与偶数项都夹在 $b_1$ 与 $b_2$ 之间，各有极限。又 $b_{2n}-b_{2n+1}=1/\sqrt{2n+1}\to0$，两个极限相等，从而全列收敛。
+
+给定实数列 $\{s_n\}$，记 $d_N=\sup_{m,n\ge N}|s_m-s_n|$，允许它取 $+\infty$。对一般实数列，Cauchy 条件正是 $d_N\to0$。若只控制相邻两项，检查的不过是这张距离表中挨着对角线的一条斜边。
+
+\BookSection{3.7}{有限覆盖与紧集}
+
+在闭区间上，许多局部成立的性质可以拼成整体性质，背后的拓扑工具就是把无限个开区间压缩为有限个。
+
+\begin{courseconcept}
+\begin{definition}[开覆盖]
+  任取 $E\subseteq\R$ 及一族开集 $\mathcal F:=\{V_\alpha\}_{\alpha\in I}$。若
+  \[
+    E\subseteq\bigcup_{\alpha\in I}V_\alpha,
+  \]
+  则称 $\mathcal F$ 为 $E$ 的一个开覆盖（open covering）。若 $I_0\subseteq I$ 且 $\{V_\alpha\}_{\alpha\in I_0}$ 仍覆盖 $E$，则称它为一个子覆盖。
+\end{definition}
+\end{courseconcept}
+
+例如 $(1/n,2)$（$n\ge2$）覆盖 $(0,1]$，任取有限个却总漏掉靠近 $0$ 的一段。在实轴上，把集合限制为有界闭集，就能从任意开覆盖中保留有限个。
+
+\begin{courseboard}
+\begin{theorem}[有限覆盖定理]
+  $\R$ 中有界闭集的任意开覆盖都有有限子覆盖。空集取空子覆盖即可。具体地，设非空集 $E\subseteq\R$ 为有界闭集，$\{V_\alpha\}_{\alpha\in I}$ 为 $E$ 的任一开覆盖，则存在 $\alpha_1,\dots,\alpha_n\in I$，使得   \[
+    E\subseteq\bigcup_{i=1}^{n}V_{\alpha_i}.
+  \]
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}反证法。若不能有限覆盖，平分后至少一半仍不能有限覆盖（否则合并两半的有限子覆盖即可）；不断保留这样的一半得到闭区间套，利用 $E$ 的闭性得公共点属于 $E$，再让覆盖该点的一个开集吞下足够小的闭区间即生矛盾。
+
+  若 $E=\varnothing$，取空子覆盖即可；下设 $E\ne\varnothing$ 且有界闭，取它的一个开覆盖 $\mathcal F:=\{V_\alpha\}_{\alpha\in I}$。反设 $\mathcal F$ 中不存在 $E$ 的有限子覆盖。由 $E$ 有界，存在闭区间 $[a_1,b_1]$ 使 $E\subseteq[a_1,b_1]$。
+
+  考虑
+  \[
+    E\cap\Bigl[a_1,\frac{a_1+b_1}{2}\Bigr],
+    \qquad
+    E\cap\Bigl[\frac{a_1+b_1}{2},b_1\Bigr],
+  \]
+  由假设，二者至少其一不能由 $\mathcal F$ 中有限多个开集覆盖。若前者不能，令 $[a_2,b_2]:=\bigl[a_1,\frac{a_1+b_1}{2}\bigr]$；否则令 $[a_2,b_2]:=\bigl[\frac{a_1+b_1}{2},b_1\bigr]$。则 $E\cap[a_2,b_2]$ 不能被 $\mathcal F$ 有限覆盖。
+
+  类似地可归纳定义闭区间列 $\{[a_n,b_n]\}_{n=1}^{\infty}$，使得
+  \begin{enumerate}[label=(\arabic*)]
+    \item $E\cap[a_n,b_n]$ 不能被 $\mathcal F$ 有限覆盖；
+    \item $[a_{n+1},b_{n+1}]\subseteq[a_n,b_n]$，且 $b_{n+1}-a_{n+1}=\frac12(b_n-a_n)$（$\forall n\in\Z_+$）。
+  \end{enumerate}
+  故 $\{[a_n,b_n]\}_{n=1}^{\infty}$ 为闭区间套，由闭区间套定理存在唯一的 $\xi\in\R$，使得
+  \[
+    \bigcap_{n=1}^{\infty}[a_n,b_n]=\{\xi\},
+    \qquad
+    \lim_{n\to\infty}a_n=\lim_{n\to\infty}b_n=\xi.
+  \]
+
+  断言 $\xi\in E$。否则，由 $E$ 闭知 $E^c$ 开，存在 $\delta>0$ 使得 $(\xi-\delta,\xi+\delta)\cap E=\varnothing$。由 $\lim\limits_{n\to\infty}a_n=\lim\limits_{n\to\infty}b_n=\xi$，存在 $N\in\Z_+$ 使 $[a_N,b_N]\subseteq(\xi-\delta,\xi+\delta)$；此时 $E\cap[a_N,b_N]=\varnothing$，与 $E\cap[a_N,b_N]$ 不可被有限覆盖矛盾。故 $\xi\in E$。
+
+  由 $\mathcal F$ 覆盖 $E$，存在 $\alpha\in I$ 使 $\xi\in V_\alpha$；由 $V_\alpha$ 开，存在 $\delta'>0$ 使 $(\xi-\delta',\xi+\delta')\subseteq V_\alpha$。再取 $N'\in\Z_+$ 使得
+  \[
+    [a_{N'},b_{N'}]\subseteq(\xi-\delta',\xi+\delta')\subseteq V_\alpha,
+  \]
+  于是 $E\cap[a_{N'},b_{N'}]$ 被单个开集 $V_\alpha$ 覆盖，与 (1) 矛盾。
+\end{proof}
+
+\begin{courseconcept}
+\begin{definition}[紧集]
+  设 $E\subseteq\R$。如果 $E$ 的任何一个开覆盖都有有限子覆盖，则称 $E$ 为一个紧集（compact set）。
+\end{definition}
+\end{courseconcept}
+
+\begin{courseboard}
+\begin{theorem}[Heine--Borel 定理]
+  设 $E\subseteq\R$，则
+  \[
+    E\ \text{有界闭}\iff E\ \text{紧}.
+  \]
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}反向用递增开区间 $(-n,n)$ 检验有界性；检验闭性时，对任一集外点 $\xi$ 构造避开其 $1/n$ 闭邻域的开覆盖，有限子覆盖即留下一个含于 $E^c$ 的正半径邻域。
+
+  “$\Rightarrow$”已由有限覆盖定理证毕。
+
+  “$\Leftarrow$” 若 $E=\varnothing$，它显然有界且闭；下设 $E\ne\varnothing$。因 $\bigcup_{n=1}^{\infty}(-n,n)=\R\supseteq E$，$\{(-n,n)\}_{n=1}^{\infty}$ 为 $E$ 的一个开覆盖。由 $E$ 紧，存在有限子覆盖 $\{(-n_i,n_i)\}_{i=1}^{k}$（$k\ge1$）；令 $M:=\max\{n_1,\dots,n_k\}$，则 $E\subseteq(-M,M)$，故 $E$ 有界。
+
+  下证 $E$ 闭，即 $E^c$ 开。任取 $\xi\in E^c$，对每个 $x\in E$ 有 $|x-\xi|>0$，由阿基米德性存在 $n\in\Z_+$ 使 $|x-\xi|>\frac1n$，故
+  \[
+    \Bigl\{\Bigl(-\infty,\xi-\frac1n\Bigr)\cup\Bigl(\xi+\frac1n,+\infty\Bigr)\Bigr\}_{n=1}^{\infty}
+  \]
+  是 $E$ 的一个开覆盖。由 $E$ 紧，存在有限子覆盖对应正整数 $n_1,\dots,n_k$；令 $N:=\max\{n_1,\dots,n_k\}$ 及 $\delta:=\dfrac1N>0$，则
+  \[
+    E\subseteq\Bigl(-\infty,\xi-\frac1N\Bigr)\cup\Bigl(\xi+\frac1N,+\infty\Bigr),
+  \]
+  即 $(\xi-\delta,\xi+\delta)\subseteq E^c$，故 $\xi$ 为 $E^c$ 的内点。由此 $E^c$ 开，$E$ 闭。
+\end{proof}
+
+\begin{remark}
+  结合 §3.5 与本节结论，在 $\R$ 中有：紧集 $\iff$ 有界闭集 $\iff$ 列紧集。
+\end{remark}
+
+这两次二分保留的条件容易混淆。证明聚点定理时，条件是区间内有无穷多个点。证明有限覆盖定理时，条件是指定的覆盖无法有限地盖住所考察的那一部分。后一个条件推出前一个，因为有限多个点可以逐点选开集覆盖。反向却不成立，单个开区间就能覆盖无穷多个点。
+
+\begin{example}[同一集合，两种覆盖]
+取 $E=(0,1]$。单个开集 $(-1,2)$ 已经盖住 $E$，可这只考验了一个覆盖。若给定的是 $V_n=(1/n,2)$，从中选出的有限多项有最大下标 $N$，并起来也只等于 $V_N$。点 $1/N$ 仍然没有被盖住。要否定紧性，只用这后一族就够了。
+\end{example}
+
+至此，我们从第二回的确界定理出发，沿着如下链条逐一证明了刻画实数完备性的全部核心定理：
+\begin{align*}
+  \text{确界定理}
+  &\Longrightarrow\text{单调收敛定理}
+  \Longrightarrow\text{闭区间套定理}\\
+  &\Longrightarrow
+  \begin{cases}
+    \text{聚点定理}\Longrightarrow\text{Bolzano--Weierstrass 定理}\Longrightarrow\text{Cauchy 收敛准则},\\
+    \text{Heine--Borel 有限覆盖定理}.
+  \end{cases}
+\end{align*}
+反向推导时需特别注意\textbf{阿基米德性}的不可替代地位：在任意有序域中，确界定理、单调收敛定理、Bolzano--Weierstrass 定理与 Heine--Borel 定理各自都隐含阿基米德性；然而闭区间套定理与 Cauchy 收敛准则若不附加阿基米德性，则在非阿基米德有序域中可能退化，无法单独反推出确界定理。因此，严格地说，这组实数系完备性基本定理是在\textbf{阿基米德有序域}中彼此等价的。
+
+例如从 Cauchy 收敛准则反推确界定理时，对非空有上界的集合 $E$，先取一个不是上界的 $a_0$ 和一个上界 $b_0$。每次二分，若中点是上界就换掉右端点，否则换掉左端点。由阿基米德性，$b_n-a_n=(b_0-a_0)/2^n\to0$。两列端点从第 $n$ 项起都落在 $[a_n,b_n]$ 中，故都是 Cauchy 列，且收敛到同一点 $s$。每个 $x\in E$ 都满足 $x\le b_n$，故 $x\le s$。又任取 $t<s$，总有 $a_n>t$，而 $a_n$ 不是上界，故 $t$ 也不是上界。于是 $s=\sup E$。
+
+\BookSection{3.8}{上下极限与尾部振荡}
+
+例如 $a_n=(-1)^n+1/n$，偶数项靠近 $1$，奇数项靠近 $-1$。开头的几个大值无关紧要，故从第 $n$ 项开始观察尚能达到的高度和深度。
+
+设 $\{a_n\}_{n=1}^{\infty}$，$a_n\in\R\cup\{\pm\infty\}$。考虑
+\[
+  A_n:=\sup_{k\ge n}a_k,
+\]
+则 $\{A_n\}$ 递减；又考虑
+\[
+  B_n:=\inf_{k\ge n}a_k,
+\]
+则 $\{B_n\}$ 递增。故 $\{A_n\},\{B_n\}$ 在 $\R\cup\{\pm\infty\}$ 中有极限。
+
+例如对递减的 $A_n$，若每项都是 $+\infty$，极限也是 $+\infty$。若出现过 $-\infty$，以后各项都等于 $-\infty$。其余情形从某项起都有限，有下界时用单调收敛定理，没有下界时便趋于 $-\infty$。$B_n$ 的情形类似。
+
+\begin{courseconcept}
+\begin{definition}[上极限与下极限]
+  设 $\{a_n\}_{n=1}^{\infty}$，$a_n\in\R\cup\{\pm\infty\}$。定义
+  \[
+    \limsup_{n\to\infty}a_n:=\lim_{n\to+\infty}A_n
+    \qquad(\{a_n\}\ \text{的上极限}),
+  \]
+  \[
+    \liminf_{n\to\infty}a_n:=\lim_{n\to+\infty}B_n
+    \qquad(\{a_n\}\ \text{的下极限}),
+  \]
+  亦常记作 $\varlimsup\limits_{n\to\infty}a_n$ 与 $\varliminf\limits_{n\to\infty}a_n$。
+\end{definition}
+\end{courseconcept}
+
+\begin{remark}
+  对任意 $\{a_n\}_{n=1}^{\infty}$（$a_n\in\R\cup\{\pm\infty\}$），$\limsup\limits_{n\to\infty}a_n$ 与 $\liminf\limits_{n\to\infty}a_n$ 在 $\R\cup\{\pm\infty\}$ 中无条件存在。
+\end{remark}
+
+\begin{courseboard}
+\begin{theorem}[极限与上下极限的关系]
+  设 $\{a_n\}_{n=1}^{\infty}$，$a_n\in\R\cup\{\pm\infty\}$。对 $l\in\R\cup\{\pm\infty\}$，有
+  \[
+    \lim_{n\to\infty}a_n=l
+    \iff
+    \limsup_{n\to\infty}a_n=\liminf_{n\to\infty}a_n=l.
+  \]
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}每项都夹在所在尾部的下确界 $B_n$ 与上确界 $A_n$ 之间，故充分性直接由夹逼得到；反之若尾部落在目标的误差范围内，该尾部的上下确界也无法越出此范围。
+
+  “$\Leftarrow$” 对任意 $n\in\Z_+$ 有 $B_n\le a_n\le A_n$。若 $l=+\infty$，只看下界 $B_n\to+\infty$ 即可；若 $l=-\infty$，只看上界 $A_n\to-\infty$ 即可；若 $l\in\R$，则从某项起 $A_n,B_n$ 及 $a_n$ 都有限，由夹逼定理即得 $\lim\limits_{n\to\infty}a_n=l$。
+
+  “$\Rightarrow$” 设 $\lim\limits_{n\to+\infty}a_n=l$。若 $l\in\R$，则对任意 $\eps>0$，存在 $N_\eps>0$，使得当 $k\ge N_\eps$ 时 $|a_k-l|\le\eps$，即 $l-\eps\le a_k\le l+\eps$。故对一切 $n\ge N_\eps$ 有
+  \[
+    l-\eps\le B_n\le A_n\le l+\eps,
+  \]
+  从而 $|A_n-l|\le\eps$，$|B_n-l|\le\eps$，即 $\limsup\limits_{n\to\infty}a_n=\liminf\limits_{n\to\infty}a_n=l$。
+
+  若 $l=+\infty$，则对任意 $M>0$，存在 $N>0$，使得对任意 $k\ge N$ 都有 $a_k\ge M$。故当 $n\ge N$ 时，$A_n\ge B_n\ge M$，从而 $A_n,B_n$ 均趋于 $+\infty$。若 $l=-\infty$，则当 $n$ 充分大时 $B_n\le A_n\le-M$，同理可得结论。
+\end{proof}
+
+\begin{courseboard}
+\begin{proposition}[上下极限的基本性质]
+  设 $\{a_n\}_{n=1}^{\infty}$，$a_n\in\R\cup\{\pm\infty\}$，则
+  \begin{enumerate}[label=(\arabic*)]
+    \item $\limsup\limits_{n\to\infty}a_n\ge\liminf\limits_{n\to\infty}a_n$；
+    \item 对 $\{a_n\}$ 的任一子列 $\{a_{n_k}\}$，
+    \[
+      \liminf_{n\to\infty}a_n
+      \le\liminf_{k\to\infty}a_{n_k}
+      \le\limsup_{k\to\infty}a_{n_k}
+      \le\limsup_{n\to\infty}a_n;
+    \]
+    \item （上下极限可由子列取得）存在子列 $\{a_{n_k}\}_{k=1}^{\infty}$，使得
+    \[
+      \lim_{k\to\infty}a_{n_k}=\limsup_{n\to\infty}a_n;
+    \]
+    又存在子列 $\{a_{m_k}\}_{k=1}^{\infty}$，使得
+    \[
+      \lim_{k\to\infty}a_{m_k}=\liminf_{n\to\infty}a_n;
+    \]
+    \item 若 $a_n\le b_n$，则
+    \[
+      \limsup_{n\to\infty}a_n\le\limsup_{n\to\infty}b_n,
+      \qquad
+      \liminf_{n\to\infty}a_n\le\liminf_{n\to\infty}b_n.
+    \]
+  \end{enumerate}
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}(1)(2)(4) 均直接源于尾部上下确界的包含与单调关系；(3) 只需按上确界定义在逐次靠后的尾部中归纳挑选离上极限不超过 $1/k$ 的项。
+
+  (1) 对一切 $n$ 有 $B_n\le A_n$，令 $n\to\infty$ 即得。
+
+  (2) 对任意 $N\in\Z_+$，由 $n_k\to\infty$ 存在 $K$ 使 $k\ge K$ 时 $n_k\ge N$，从而 $B_N\le a_{n_k}\le A_N$。于是对一切 $m\ge K$ 有 $B_N\le\inf_{k\ge m}a_{n_k}\le\sup_{k\ge m}a_{n_k}\le A_N$。先令 $m\to\infty$，再令 $N\to\infty$ 即得所证。
+
+  (3) 记 $L:=\limsup\limits_{n\to\infty}a_n$。若 $L\in\R$，约定 $n_0=0$ 并归纳选取 $n_1<n_2<\cdots$：给定 $n_{k-1}$，由 $A_n\downarrow L$，存在 $N_k>n_{k-1}$ 使得 $A_{N_k}<L+\frac1k$。又 $A_{N_k}=\sup_{j\ge N_k}a_j\ge L>L-\frac1k$，由上确界定义存在 $n_k\ge N_k>n_{k-1}$ 使得 $a_{n_k}>L-\frac1k$；同时 $a_{n_k}\le A_{N_k}<L+\frac1k$，故 $|a_{n_k}-L|<\frac1k$。由此得 $\lim\limits_{k\to\infty}a_{n_k}=L$。若 $L=+\infty$，则每个尾部均无上界，故可归纳取 $n_k>n_{k-1}$ 使 $a_{n_k}>k$，即 $a_{n_k}\to+\infty$。若 $L=-\infty$，则 $A_n\to-\infty$，由 $a_n\le A_n$ 知全列趋于 $-\infty$，任取子列皆可。下极限的情形对 $\{-a_n\}$ 应用上极限结果即得。
+
+  (4) 对一切 $n$ 有 $\sup_{k\ge n}a_k\le\sup_{k\ge n}b_k$ 及 $\inf_{k\ge n}a_k\le\inf_{k\ge n}b_k$，令 $n\to\infty$ 即得。
+\end{proof}
+
+\begin{remark}
+  由 (2)(3) 知：对 $\{a_n\}$ 的所有在广义实数系中有极限的子列，其极限最大为 $\limsup\limits_{n\to\infty}a_n$，最小为 $\liminf\limits_{n\to\infty}a_n$，且二者均可取到。
+\end{remark}
+
+上极限能像普通极限那样逐项相加吗？对两个有界实数列，同一尾部内总有
+\[
+ \sup_{k\ge n}(a_k+b_k)\le\sup_{k\ge n}a_k+\sup_{k\ge n}b_k .
+\]
+令 $n\to\infty$，得到 $\limsup(a_n+b_n)\le\limsup a_n+\limsup b_n$。两个上界可能要靠不同的下标逼近。例如 $a_n=(-1)^n$、$b_n=-a_n$，一个在偶数项取到 $1$，另一个在奇数项取到 $1$，而它们的和恒为零。
+
+\begin{example}[Fekete 次可加引理]
+  设 $\{x_n\}$ 满足 $x_n>0$ 且对一切 $m,n\in\Z_+$ 有
+  \[
+    x_{m+n}\le\frac{mx_m+nx_n}{m+n}
+  \]
+  （次可加性）。证明 $\lim\limits_{n\to\infty}x_n$ 存在，且等于 $\inf_{k\ge1}x_k$。
+\end{example}
+
+\begin{proof}
+  \textbf{思路：}令 $a_n=nx_n$ 消去权重化为 $a_{m+n}\le a_m+a_n$。固定步长 $k$ 对任意 $n$ 作带余除法 $n=qk+r$，重复用次可加性把 $x_n$ 压到 $x_k+O(1/n)$，从而将 $\limsup x_n$ 压到 $\inf x_k\le\liminf x_n$。
+
+  令 $a_n:=nx_n>0$（并约定 $a_0=0$），则题设等价于 $a_{m+n}\le a_m+a_n$。由归纳法，对任意 $k\in\Z_+$ 与 $q\in\N$ 有 $a_{qk}\le qa_k$。
+
+  固定 $k\ge1$，记 $M_k:=\max_{0\le j<k}a_j$。对任意 $n\ge k$，作带余除法写 $n=qk+r$，其中 $q\in\Z_+$，$0\le r<k$。由 $qk\le n$ 及 $x_k>0$，得
+  \[
+    x_n=\frac{a_n}{n}\le\frac{qa_k+a_r}{n}
+    =\frac{qk}{n}\,x_k+\frac{a_r}{n}
+    \le x_k+\frac{M_k}{n}.
+  \]
+  固定 $k$ 令 $n\to\infty$，得 $\limsup\limits_{n\to\infty}x_n\le x_k$。再让 $k$ 取遍正整数，便有
+  \[
+    \limsup_{n\to\infty}x_n\le\inf_{k\ge1}x_k\le\liminf_{n\to\infty}x_n.
+  \]
+  结合 $\liminf x_n\le\limsup x_n$，即知 $\lim\limits_{n\to\infty}x_n=\inf_{k\ge1}x_k\ge0$。
+\end{proof}
+
+开头的根式迭代依靠单调有界先确定极限存在，再由递推式定值。最后一题虽然没有单调性，却可用固定长度的分组把上极限压到下极限。两者都避开了尚未证明收敛便直接代入极限的困难。
+
+\section*{本回拓展与选读}
+
+\StudyFurther{3-1}{1}{3.4}{能否构造严格递降的无穷导集链}
+
+设 $E_1\subseteq\R$，依次令 $E_2=E_1'$，$E_3=E_2'$，$\dots$，能否构造 $E_1$ 使得
+\[
+  E_1\supsetneq E_2\supsetneq E_3\supsetneq\cdots\ ?
+\]
+要让每取一次导集都恰好有一些点消失，可先造出能留存指定次数的点。记 $K^{(0)}=K$，$K^{(m+1)}=(K^{(m)})'$。从 $K_0=\{0\}$ 起，在趋向零的各个位置放上上一层的缩小副本，递归定义
+\[
+  K_{j+1}:=\{0\}\cup\bigcup_{r=1}^{\infty}
+    \{2^{-r}+2^{-r-2}t\mid t\in K_j\}\qquad(j\in\N).
+\]
+归纳易见 $K_j\subseteq[0,1]$：若 $K_j\subseteq[0,1]$，则第 $r$ 个副本落在闭区间 $I_r:=\bigl[2^{-r},\frac54\cdot 2^{-r}\bigr]\subseteq[0,1]$ 内。因 $\frac54\cdot 2^{-(r+1)}=\frac58\cdot 2^{-r}<2^{-r}$，各区间 $I_r$ 两两不交且彼此留有正间距，跨越无穷多个副本只能向 $0$ 聚集。因此取一次导集，各副本内部换为各自的导集，外面还留下 $0$。
+
+由此对 $j\in\N$ 归纳可知 $K_j'\subseteq K_j$ 且 $K_j^{(j)}=\{0\}$：对 $j=0$ 显然成立；设对 $j$ 成立，则当 $0\le m\le j$ 时，$K_{j+1}^{(m)}$ 恰由 $0$ 及各个 $K_j^{(m)}$ 的对应副本组成。特别地，$K_{j+1}^{(j)}=\{0\}\cup\{2^{-r}\mid r\ge1\}$，再取一次导集便有 $K_{j+1}^{(j+1)}=\{0\}$，且 $K_{j+1}^{(j+2)}=\varnothing$。
+
+最后令 $E_1:=\bigcup_{j=0}^{\infty}\{3j+t\mid t\in K_j\}$。各块分别落在互不相交且间距为 $2$ 的区间 $[3j,3j+1]$ 内，不在任何有限点处跨块聚集，故可逐块取导集：
+\[
+  E_{m+1}=E_1^{(m)}=\bigcup_{j=m}^{\infty}\{3j+t\mid t\in K_j^{(m)}\}\qquad(m\in\N).
+\]
+由 $K_j'\subseteq K_j$ 知 $E_{m+1}\subseteq E_m$；又因 $K_m^{(m)}=\{0\}$ 而 $K_m^{(m+1)}=\varnothing$，点 $3m$ 恰好在 $E_{m+1}\setminus E_{m+2}$ 中，即在第 $m+1$ 次取导集时消失。于是所求严格递降的无穷导集链 $E_1\supsetneq E_2\supsetneq E_3\supsetneq\cdots$ 成立。
+
+\begin{chapterreview}
+\ReviewSection{怎样保证从某项起一直足够近？}
+$a_n\to A\in\R$ 表示每给 $\eps>0$，存在 $N$ 使所有 $n\ge N$ 都满足 $|a_n-A|\le\eps$。要否定它，须先固定误差，再在任意靠后的尾部找越界项。若有两个不同极限，取间距的三分之一作误差，两带不交生矛盾；取 $\eps=1$ 控制尾部并计入前 $N$ 项即得收敛列有界。极限还具保号性与保序性，但严格不等号过极限可退化为等号（如 $0<1/n$）。
+
+若 $a_n\to A,b_n\to B$，乘积误差写成 $b_n(a_n-A)+A(b_n-B)$，借 $\{b_n\}$ 有界控制第一项；$B\ne0$ 时由保号性最终 $|b_n|>|B|/2$，得倒数误差至多 $2|b_n-B|/|B|^2$。若上下两列趋于同值，夹逼定理给出中间列的收敛性与极限。对于 $0<|q|<1$，写 $1/|q|=1+h$ 并用 Bernoulli 不等式得 $|q|^n<1/(nh)\to0$；对 $a=1+h>1$，由二项展开保留二次项得 $n/a^n\to0$，取 $a=1+\eps$ 即得 $\sqrt[n]{n}\to1$。
+
+趋于 $+\infty$ 要求任意门槛 $M$ 最终被越过，仅无界并不足够（如 $(-1)^nn$）。在分母最终非零时，$a_n=o(b_n)$、$a_n=O(b_n)$ 与 $a_n\sim b_n$ 分别刻画比值趋零、有界与趋于 $1$。
+
+\ReviewSection{项数在增长时怎样求极限？}
+对 Cesàro 平均 $(a_1+\cdots+a_n)/n$，减去 $A$ 后分为前 $N$ 项与每项误差不超过 $\eps/2$ 的尾部：首段常数和除以 $n$ 趋零，尾段平均不超过 $\eps/2$；反之不成立（如 $(-1)^n$）。Stolz 定理将其推广到差商：若 $y_n$ 严格递增至 $+\infty$ 且 $(x_{n+1}-x_n)/(y_{n+1}-y_n)\to l\in\R\cup\{\pm\infty\}$，则 $x_n/y_n\to l$；若 $x_n,y_n\to0$ 且 $y_n$ 严格递减（从而 $y_n>0$），亦得同样结论。两类情形均借裂项求和并依赖分母增量不变号。
+
+\ReviewSection{没有候选极限时}
+递增有上界的实数列收敛到上确界 $L$，因 $L-\eps$ 不是上界，一旦越过便不再退回；递减有下界同理。如回首的 $x_{n+1}=\sqrt{2+x_n}$（$x_0>0$），由归纳知迭代留在 $2$ 的同侧，分子有理化得单调性，从而先证收敛，再由 $L^2=2+L$ 与 $L\ge0$ 得 $L=2$。对 $(1+1/n)^n$，二项展开逐项单调递增且被 $2+\sum_{k=2}^n\frac1{k(k-1)}<3$ 界住，极限记为 $\ee$；截留前 $m+1$ 项双边夹逼得 $\ee=\sum_{k=0}^\infty1/k!$；再配以递减列 $(1+1/n)^{n+1}\downarrow\ee$，夹出 $\frac1{n+1}<\ln(1+\frac1n)<\frac1n$。
+
+\ReviewSection{完备性定理链与实轴紧集}
+聚点的每个去心邻域都含集合中的点，孤立点则有邻域仅含自身；闭集等价于包含全部边界点、全部聚点或全部本集收敛列的极限；任意多个开集的并、有限个开集的交仍开，闭集取补对偶。
+
+从第二回的确界定理出发，依次推出单调收敛定理、闭区间套定理（附结论 $\lim a_n=\lim b_n=\xi$）、聚点定理、Bolzano--Weierstrass 定理与 Cauchy 收敛准则，同时由闭区间套推出 Heine--Borel 有限覆盖定理，确立实轴上“紧集 $\iff$ 有界闭集 $\iff$ 列紧集”。这组实数系完备性基本定理在阿基米德有序域中彼此等价（反向从闭区间套或 Cauchy 准则推回确界定理时，阿基米德性不可或缺）。调和部分和因 $|a_{2n}-a_n|\ge1/2$ 非 Cauchy 列而发散，区间 $(0,1]$ 对开覆盖 $\{(1/n,2)\}$ 无有限子覆盖因而不紧。
+
+\Needspace{10\baselineskip}
+\ReviewSection{尾部还剩多大振荡？}
+尾部上确界 $A_n=\sup_{k\ge n}a_k$ 递减、下确界 $B_n=\inf_{k\ge n}a_k$ 递增，其广义极限 $\limsup a_n$ 与 $\liminf a_n$ 无条件存在。原列有极限 $l$ 当且仅当上下极限同为 $l$；上下极限分别是所有子列极限的最大值与最小值，且均可由子列取到。Fekete 次可加引理通过固定步长 $k$ 作带余除法分组，将 $\limsup x_n$ 压至 $\inf x_k\le\liminf x_n$，从而无需单调性便能确立极限存在。
+
+\end{chapterreview}
+
+\begin{furtherreading}
+楼红卫、杨家忠、梅加强《数学分析》上册，§3.3.6，印刷第 71 页，定理 3.3.12。对照式（3.3.14），把基本列的条件读成尾部直径趋于零。充分性证明先从中找出收敛子列。
+\end{furtherreading}

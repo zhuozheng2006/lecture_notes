@@ -1,0 +1,1532 @@
+\chapter{正交分解求系数\quad 平均求和辨跳跃}
+
+一根均匀的圆环上，简单驻波 $\cos nx$ 与 $\sin nx$ 在热传导 $u_t=u_{xx}$ 下各自按指数 $\ee^{-n^2 t}$ 独立衰减；把它们两两相乘，不同频率的乘积在 $[0,2\pi]$ 上的积分为零，这就让我们能用积分从周期函数 $f$ 中逐个提取各频率的振幅。然而，只要改动 $f$ 在单个点处的取值，所有积分值都纹丝不动——单凭这些系数根本读不出个别点上人为改写的值；而面对锯齿波、方波那样的跳跃间断，甚至一般连续周期函数，把各频率重新加回来的部分和究竟能否收敛回 $f$，又在何种意义下收敛？
+
+为回答这些问题，本回围绕周期函数的三角展开建立一套从“求系数”到“判收敛”的分析框架。§22.1 借助三角函数的正交性，在绝对可积周期函数类 $\mathcal R^1[0,2\pi]$ 上引入 Fourier 系数与 Fourier 级数，并讨论半周期奇偶延拓与一般周期 $L$ 的展开；§22.2 把部分和 $S_N$ 写成与振荡的 Dirichlet 核 $D_N$ 的卷积，证明 Riemann--Lebesgue 引理、局部性原理以及 Dini 条件与分段单调、有界变差函数的逐点收敛定理，同时通过 $\|D_N\|_1\asymp\ln N$ 构造 Du Bois-Reymond 反例，揭示仅靠连续性不足以保证逐点收敛；§22.3 转向部分和的算术平均（Cesàro 平均）$\sigma_N$ 与非负的 Fejér 核 $F_N$，借“到恒同元的逼近”统一框架证明连续周期函数的 Fejér 一致收敛定理与 Weierstrass 第二逼近定理，并精确计算跳跃点附近的 Gibbs 过冲现象。随后，§22.4 考察光滑性（$C^k$、$C^{k,\alpha}$ 与 Hölder 连续函数）带来的系数衰减与普通部分和的一致收敛；§22.5 证明 $\mathcal R^1[0,2\pi]$ 上无条件成立的逐项积分定理以及逐项求导的系数与平均收敛规律。至于脱离单点、改按整周期平方误差衡量的均方逼近与实线上的连续频率变换，将留待最后一回展开。
+
+\BookSection{22.1}{三角函数的正交性与 Fourier 系数}
+
+\subsection{从一根均匀的圆环说起}
+
+在圆环上取角度 $x$，设温度 $u(x,t)$ 满足 $u_t=u_{xx}$。先试一种形状不变、只改变高低的温度分布 $u(x,t)=a(t)\sin nx$。代回去，$a'(t)=-n^2a(t)$，故
+\[
+ u(x,t)=a(0)\ee^{-n^2t}\sin nx .
+\]
+把正弦换成余弦，算式一样。热方程两边都是线性的，于是初温若是有限多个这样的波之和，只要让每个波独自演化，再把结果相加就行。如果初温是一条任给的以 $2\pi$ 为周期的曲线 $f:\R\to\R$，我们希望把它表示成三角级数
+\begin{equation}\label{eq:trig-series-intro}
+  \frac{a_0}{2}+\sum_{n=1}^{\infty}\bigl(a_n\cos nx+b_n\sin nx\bigr),
+  \qquad a_n,b_n\in\R .
+\end{equation}
+这里的首要问题是：系数 $a_n,b_n$ 应当怎样由 $f$ 计算出来，得到的级数又在什么意义下收敛于 $f$？（至于拆成无穷多个波以后能否逐项求导并解热方程，将在 §22.5 与下一回进一步处理。）
+
+先假定 \eqref{eq:trig-series-intro} 在 $[0,2\pi]$ 上一致收敛于 $f$，看看系数应当等于什么。关键工具是三角函数的正交性。
+
+\begin{courseboard}
+\begin{lemma}[三角函数的正交性]
+  对 $m,n\in\N$，有
+  \[
+    \int_0^{2\pi}\cos mx\cos nx\,\dd x
+    =\begin{cases}
+      2\pi,&m=n=0,\\
+      \pi,&m=n\ge1,\\
+      0,&m\ne n;
+    \end{cases}
+  \]
+  对 $m,n\in\Z_+$，有
+  \[
+    \int_0^{2\pi}\sin mx\sin nx\,\dd x
+    =\begin{cases}
+      \pi,&m=n,\\
+      0,&m\ne n;
+    \end{cases}
+  \]
+  并且对任意 $m,n\in\N$，
+  \[
+    \int_0^{2\pi}\cos mx\sin nx\,\dd x=0.
+  \]
+\end{lemma}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace  把两个频率相乘，积化和差后只剩和频与差频。跨越一整周期积分，只有频率为零的常数项能够留下来。
+
+  由积化和差公式，
+  \[
+    \cos mx\cos nx
+    =\frac12\bigl[\cos((m+n)x)+\cos((m-n)x)\bigr].
+  \]
+  当 $m\ne n$ 时，右端两个余弦函数在 $[0,2\pi]$ 上的积分都为 $0$，故积分为 $0$。当 $m=n\ge1$ 时，
+  \[
+    \int_0^{2\pi}\cos^2 mx\,\dd x
+    =\int_0^{2\pi}\frac{1+\cos 2mx}{2}\,\dd x=\pi.
+  \]
+  当 $m=n=0$ 时积分为 $2\pi$。正弦函数的正交性同理。最后，
+  \[
+    \cos mx\sin nx
+    =\frac12\bigl[\sin((n+m)x)+\sin((n-m)x)\bigr],
+  \]
+  而正弦函数在 $[0,2\pi]$ 上的积分为 $0$，故混合积分为 $0$。
+\end{proof}
+
+若在 $[0,2\pi]$ 上定义 $L^2$ 内积
+\[
+  \langle f,g\rangle_{L^2}:=\int_0^{2\pi}f(x)g(x)\,\dd x,
+\]
+则上述引理说明函数族
+\[
+  \left\{\frac1{\sqrt{2\pi}},\ \frac{\cos x}{\sqrt{\pi}},\ \frac{\sin x}{\sqrt{\pi}},\
+  \frac{\cos 2x}{\sqrt{\pi}},\ \frac{\sin 2x}{\sqrt{\pi}},\ \dots\right\}
+\]
+是一个单位正交集。
+
+现在回到系数计算。设 \eqref{eq:trig-series-intro} 在 $[0,2\pi]$ 上一致收敛于 $f$。对固定的 $m\ge1$，两边乘以 $\cos mx$ 后逐项积分，由正交性，除 $a_m\cos mx$ 一项外其余积分全为 $0$，于是
+\[
+  \int_0^{2\pi}f(x)\cos mx\,\dd x=a_m\pi.
+\]
+同理，乘以 $\sin mx$ 得
+\[
+  \int_0^{2\pi}f(x)\sin mx\,\dd x=b_m\pi.
+\]
+对常数项，直接积分得
+\[
+  \int_0^{2\pi}f(x)\,\dd x=a_0\pi.
+\]
+因此系数由 $f$ 唯一确定：
+\begin{equation}\label{eq:fourier-coeff}
+  a_n=\frac1{\pi}\int_0^{2\pi}f(x)\cos nx\,\dd x\quad(n\in\N),
+  \qquad
+  b_n=\frac1{\pi}\int_0^{2\pi}f(x)\sin nx\,\dd x\quad(n\in\Z_+).
+\end{equation}
+
+记 $\mathcal R^1[0,2\pi]$ 表示 $[0,2\pi]$ 上除有限个点（可以是普通间断点或无界瑕点）外连续、且广义积分绝对收敛的函数类。对 $f\in \mathcal R^1[0,2\pi]$，\eqref{eq:fourier-coeff} 中的积分仍有意义。
+
+绝对收敛在这里有实在的用处。若 $f=f_+-f_-$，正负两部分的积分都有限，则无论拿哪个正弦或余弦去乘，乘积的绝对值都不超过 $f_++f_-$。把这些间断点与无界瑕点附近挖去时，同一个误差估计对所有频率都有效。只知道正负振荡恰能抵消，就没有这层保证。例如 $\sin(1/x)/x$ 在 $(0,1]$ 的积分换元后是 $\int_1^\infty(\sin t)/t\,\dd t$，它收敛，绝对积分却发散。
+
+例外点只有有限个是本回常用的方便假设。若例外点集中在有限个聚点附近，例如 $1,1/2,1/3,\ldots$，还可以先挖掉聚点附近的一小段，剩下的例外点再逐个处理。要把这种做法用于具体估计，仍须核实挖去部分上 $|f|$ 的积分可以任意小，单凭小区间长度还不够。
+
+\begin{courseconcept}
+\begin{definition}[Fourier 系数与 Fourier 级数]
+  设 $f\in \mathcal R^1[0,2\pi]$ 且以 $2\pi$ 为周期。由 \eqref{eq:fourier-coeff} 定义的 $a_n,b_n$ 称为 $f$ 的
+  {\bfseries Fourier 系数}，三角级数
+  \[
+    \frac{a_0}{2}+\sum_{n=1}^{\infty}\bigl(a_n\cos nx+b_n\sin nx\bigr)
+  \]
+  称为 $f$ 的 {\bfseries Fourier 级数}，记作
+  \[
+    f(x)\sim\frac{a_0}{2}+\sum_{n=1}^{\infty}
+    \bigl(a_n\cos nx+b_n\sin nx\bigr).
+  \]
+  这里“$\sim$”只表示右端是由 $f$ 生成的 Fourier 级数，尚不表示它收敛于 $f$。
+\end{definition}
+\end{courseconcept}
+
+\begin{remark}
+  \begin{enumerate}[label=(\arabic*)]
+    \item 改变 $f$ 在有限个点处的值，不改变任何 Fourier 系数，也不改变 $f$ 的 Fourier 级数。
+    \item 若 $f$ 为偶函数，则 $b_n=0$，其 Fourier 级数为余弦级数
+      \[
+        f(x)\sim\frac{a_0}{2}+\sum_{n=1}^{\infty}a_n\cos nx.
+      \]
+    \item 若 $f$ 为奇函数，则 $a_n=0$，其 Fourier 级数为正弦级数
+      \[
+        f(x)\sim\sum_{n=1}^{\infty}b_n\sin nx.
+      \]
+    \item Fourier 系数只依赖于 $f$ 在 $[0,2\pi]$ 上的值，由于周期性，也可把积分区间换成 $[-\pi,\pi]$。
+  \end{enumerate}
+\end{remark}
+
+\begin{example}
+  设 $f(x)=\dfrac{\pi-x}{2}$，$x\in[0,2\pi)$，并将 $f$ 以 $2\pi$ 为周期延拓。求其 Fourier 级数。
+\end{example}
+
+\begin{solution}
+  首先
+  \[
+    a_0=\frac1{\pi}\int_0^{2\pi}\frac{\pi-x}{2}\,\dd x
+    =\frac1{2\pi}\left[\pi x-\frac{x^2}{2}\right]_0^{2\pi}=0.
+  \]
+  对 $n\ge1$，
+  \[
+    a_n=\frac1{2\pi}\int_0^{2\pi}(\pi-x)\cos nx\,\dd x.
+  \]
+  由于 $\displaystyle\int_0^{2\pi}\cos nx\,\dd x=0$，且
+  \[
+    \int_0^{2\pi}x\cos nx\,\dd x
+    =\left[\frac{x\sin nx}{n}+\frac{\cos nx}{n^2}\right]_0^{2\pi}=0,
+  \]
+  故 $a_n=0$。另一方面，
+  \[
+    b_n=\frac1{2\pi}\int_0^{2\pi}(\pi-x)\sin nx\,\dd x,
+  \]
+  而
+  \[
+    \int_0^{2\pi}x\sin nx\,\dd x
+    =\left[-\frac{x\cos nx}{n}+\frac{\sin nx}{n^2}\right]_0^{2\pi}
+    =-\frac{2\pi}{n},
+  \]
+  故
+  \[
+    b_n=\frac1{2\pi}\cdot\frac{2\pi}{n}=\frac1n.
+  \]
+  于是
+  \[
+    f(x)\sim\sum_{n=1}^{\infty}\frac{\sin nx}{n}.
+  \]
+\end{solution}
+
+\subsection{偶延拓、奇延拓与正弦、余弦级数}
+
+只给出半个周期的数据，另半段如何延拓会改变系数。要让余弦项消失，就让被积函数的奇偶性替我们完成抵消。还须看看两端能否平滑接合，因为接缝处的跳跃会影响高频系数。
+
+设 $f\in \mathcal R^1[0,\pi]$。有时只给出 $f$ 在 $[0,\pi]$ 上的值，而希望把它展开成只含余弦或只含正弦的级数。这可以通过偶延拓或奇延拓来实现。
+
+\begin{courseconcept}
+\begin{definition}[偶延拓与奇延拓]
+  设 $f$ 定义在 $[0,\pi]$ 上。
+  \begin{enumerate}[label=(\arabic*)]
+    \item 称
+      \[
+        f_e(x):=
+        \begin{cases}
+          f(x),&x\in[0,\pi],\\
+          f(-x),&x\in[-\pi,0)
+        \end{cases}
+      \]
+      为 $f$ 的{\bfseries 偶延拓}。
+    \item 称
+      \[
+        f_o(x):=
+        \begin{cases}
+          f(x),&x\in(0,\pi),\\
+          0,&x=0,\pm\pi,\\
+          -f(-x),&x\in(-\pi,0)
+        \end{cases}
+      \]
+      为 $f$ 的{\bfseries 奇延拓}。
+  \end{enumerate}
+  再把 $f_e$ 或 $f_o$ 以 $2\pi$ 为周期延拓。奇延拓时端点按上式重新赋值，这不影响 Fourier 系数。
+\end{definition}
+\end{courseconcept}
+
+由偶函数、奇函数的 Fourier 系数公式，立即得到：
+
+\begin{courseboard}
+\begin{proposition}[余弦级数与正弦级数]
+  设 $f\in \mathcal R^1[0,\pi]$。
+  \begin{enumerate}[label=(\arabic*)]
+    \item $f$ 的偶延拓的 Fourier 级数为
+      \[
+        f(x)\sim\frac{a_0}{2}+\sum_{n=1}^{\infty}a_n\cos nx,
+        \qquad
+        a_n=\frac2{\pi}\int_0^{\pi}f(x)\cos nx\,\dd x\quad(n\in\N),
+      \]
+      称为 $f$ 的\textbf{余弦级数}。
+    \item $f$ 的奇延拓的 Fourier 级数为
+      \[
+        f(x)\sim\sum_{n=1}^{\infty}b_n\sin nx,
+        \qquad
+        b_n=\frac2{\pi}\int_0^{\pi}f(x)\sin nx\,\dd x\quad(n\in\Z_+),
+      \]
+      称为 $f$ 的\textbf{正弦级数}。
+  \end{enumerate}
+\end{proposition}
+\end{courseboard}
+
+若函数的周期不是 $2\pi$ 而是一般正数 $L$，只需作一次线性伸缩变换即可写出对应的 Fourier 级数。
+
+\begin{courseboard}
+\begin{proposition}[一般周期的 Fourier 级数]
+
+设 $f\in \mathcal R^1[0,L]$ 且以 $L$ 为周期。作变量替换 $t=\dfrac{2\pi x}{L}$，则 $g(t):=f\left(\dfrac{Lt}{2\pi}\right)$ 以 $2\pi$ 为周期。由 $g$ 的 Fourier 展开可得
+\[
+  f(x)\sim\frac{a_0}{2}+\sum_{n=1}^{\infty}
+  \left(a_n\cos\frac{2\pi nx}{L}+b_n\sin\frac{2\pi nx}{L}\right),
+\]
+其中
+\[
+  a_n=\frac2L\int_0^L f(x)\cos\frac{2\pi nx}{L}\,\dd x\quad(n\in\N),
+  \qquad
+  b_n=\frac2L\int_0^L f(x)\sin\frac{2\pi nx}{L}\,\dd x\quad(n\in\Z_+).
+\]
+这是以后处理非 $2\pi$ 周期函数时的基本公式。
+\end{proposition}
+\end{courseboard}
+
+\begin{example}[延拓方式怎样改变系数的大小]
+对 $0<x<\pi$ 上的 $f(x)=x$，奇延拓只需积分一次便得 $b_n=2(-1)^{n+1}/n$（$n\ge1$）。偶延拓得到 $|x|$，先算常数项系数 $a_0=\frac2\pi\int_0^\pi x\,\dd x=\pi$（对应常数项 $a_0/2=\pi/2$），再分部积分得
+\[
+ a_n=\frac2\pi\int_0^\pi x\cos(nx)\,\dd x
+ =\frac{2((-1)^n-1)}{\pi n^2}\qquad(n\ge1).
+\]
+前者在周期接缝两侧的极限相差 $2\pi$，后者在接缝处连续。后者的级数已由系数绝对可和而一致收敛。要证明和函数就是 $|x|$，还要看下一节的收敛判据。
+\end{example}
+
+\BookSection{22.2}{Dirichlet 核与逐点收敛}
+
+写下 Fourier 系数只是形式展开的第一步，接下来要检验部分和究竟能否收敛回原函数。设 $f\in \mathcal R^1[0,2\pi]$ 且以 $2\pi$ 为周期，其 Fourier 级数的第 $N$ 阶部分和记为
+\[
+  S_N(x):=\frac{a_0}{2}+\sum_{n=1}^{N}
+  \bigl(a_n\cos nx+b_n\sin nx\bigr),\qquad N\in\N.
+\]
+本节把 $S_N(x)$ 改写成积分卷积，由此分析当 $N\to+\infty$ 时它何时逐点收敛，又在何种情况下会发散。
+
+\subsection{Dirichlet 核与部分和的卷积表示}
+
+把求系数的积分代回有限和，便能把所有频率放进同一个权函数里。看这个权在零点附近有多高、离开零点后如何振荡，往往比逐个估计系数更有用。
+
+把 Fourier 系数的定义代入 $S_N(x)$，得
+\[
+\begin{aligned}
+  S_N(x)
+  &=\frac1{2\pi}\int_0^{2\pi}f(y)\,\dd y
+    +\sum_{n=1}^{N}\frac{\cos nx}{\pi}\int_0^{2\pi}f(y)\cos ny\,\dd y\\
+  &\quad+\sum_{n=1}^{N}\frac{\sin nx}{\pi}\int_0^{2\pi}f(y)\sin ny\,\dd y\\
+  &=\frac1{\pi}\int_0^{2\pi}f(y)
+    \left[\frac12+\sum_{n=1}^{N}\cos n(x-y)\right]\dd y.
+\end{aligned}
+\]
+由恒等式
+\[
+  \frac12+\sum_{n=1}^{N}\cos n\theta
+  =\frac{\sin\bigl((N+\tfrac12)\theta\bigr)}{2\sin\frac\theta2}
+  \qquad(\theta\notin2\pi\Z),
+\]
+并约定右端在 $\theta\in2\pi\Z$ 时取连续延拓，得
+\[
+  S_N(x)=\int_0^{2\pi}f(y)D_N(x-y)\,\dd y,
+\]
+其中
+\begin{equation}\label{eq:dirichlet-kernel}
+  D_N(x):=\frac{\sin\bigl((N+\tfrac12)x\bigr)}{2\pi\sin\frac x2}.
+\end{equation}
+
+\begin{courseconcept}
+\begin{definition}[Dirichlet 核]
+  由 \eqref{eq:dirichlet-kernel} 定义的 $D_N$ 称为 $N$ 阶 {\bfseries Dirichlet 核}。
+\end{definition}
+\end{courseconcept}
+
+由于 $f$ 和 $D_N$ 都以 $2\pi$ 为周期，
+\begin{equation}\label{eq:SN-convolution}
+  S_N(x)=\int_{-\pi}^{\pi}f(x-y)D_N(y)\,\dd y
+  =(f*D_N)(x).
+\end{equation}
+因此，$S_N$ 是 $f$ 与 Dirichlet 核的卷积。研究 $S_N$ 的收敛性，本质上就是研究 $D_N$ 作为“积分核”的性质。
+
+\begin{courseboard}
+\begin{proposition}[Dirichlet 核的基本性质]
+  对 $N\in\N$，核 $D_N$ 满足下列估计。
+  \begin{enumerate}[label=(\arabic*)]
+    \item $D_N$ 是以 $2\pi$ 为周期的 $C^\infty$ 偶函数（在 $2\pi\Z$ 处用连续延拓），且
+      \[
+        \int_{-\pi}^{\pi}D_N(x)\,\dd x=1.
+      \]
+    \item 在 $x\notin2\pi\Z$ 处用正弦商，在原点用极限，分别有
+      \[
+        |D_N(x)|\le\frac1{2\pi\left|\sin\frac x2\right|},
+        \qquad
+        D_N(0)=\frac{N+\frac12}{\pi}.
+      \]
+    \item 存在与 $N$ 无关的常数 $C>0$，使得
+      \[
+        \int_{-\pi}^{\pi}|D_N(x)|\,\dd x\le C\ln N\qquad(N\ge2).
+      \]
+  \end{enumerate}
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace  两种写法各有好处。用有限和读出总积分与峰高，用正弦商估计离开零点后的大小。在两种估计相接的 $1/N$ 附近分段，就能看出对数从何而来。
+
+  (1) 由定义可直接看出 $D_N$ 为偶函数且以 $2\pi$ 为周期。在 $x=0$ 附近，
+  \[
+    \frac{\sin\bigl((N+\tfrac12)x\bigr)}{2\pi\sin\frac x2}
+    \longrightarrow\frac{N+\frac12}{\pi},
+  \]
+  故奇点可去。补上极限值后，$D_N$ 处处等于下面的有限和，因而属于 $C^\infty(\R)$。由
+  \[
+    D_N(x)=\frac1{2\pi}+\frac1{\pi}\sum_{n=1}^{N}\cos nx,
+  \]
+  逐项积分即得
+  \[
+    \int_{-\pi}^{\pi}D_N(x)\,\dd x
+    =\frac1{2\pi}\cdot2\pi=1.
+  \]
+
+  (2) 第一个估计由 $|\sin\bigl((N+\tfrac12)x\bigr)|\le1$ 直接得到，第二个由
+  $\sin\bigl((N+\tfrac12)x\bigr)\sim\left(N+\frac12\right)x$ 及
+  $\sin\frac x2\sim\frac x2$ 得到。
+
+  (3) 由偶性及 $0<x\le\pi$ 上 $\sin\frac x2\ge\frac x\pi$，有
+  \[
+    \int_{-\pi}^{\pi}|D_N(x)|\,\dd x
+    =2\int_0^\pi\frac{\left|\sin\bigl((N+\tfrac12)x\bigr)\right|}{2\pi\sin\frac x2}\,\dd x
+    \le\int_0^{\pi}\frac{\left|\sin\bigl((N+\tfrac12)x\bigr)\right|}{x}\,\dd x.
+  \]
+  在 $1/N$ 处分段（$N\ge2$）：在 $(0,1/N)$ 上用 $\left|\sin\bigl((N+\tfrac12)x\bigr)\right|\le\bigl(N+\frac12\bigr)x$，在 $[1/N,\pi]$ 上用 $\left|\sin\bigl((N+\tfrac12)x\bigr)\right|\le1$，于是
+  \[
+    \int_{-\pi}^{\pi}|D_N(x)|\,\dd x
+    \le\int_0^{1/N}\Bigl(N+\frac12\Bigr)\dd x+\int_{1/N}^{\pi}\frac{\dd x}{x}
+    =1+\frac1{2N}+\ln(\pi N)\le C\ln N.
+  \]
+\end{proof}
+
+\begin{remark}
+  性质 (3) 给出了 $\|D_N\|_{L^1}$ 的上界。反过来，在 $0<x\le\pi$ 上用 $2\sin(x/2)\le x$，再令 $u=(N+\tfrac12)x$，注意到 $(N+\tfrac12)\pi>N\pi$ 且每个半波上 $\int_{(k-1)\pi}^{k\pi}|\sin u|\,\dd u=2$，得
+  \[
+    \int_{-\pi}^{\pi}|D_N(x)|\,\dd x
+    \ge\frac2\pi\sum_{k=1}^N\int_{(k-1)\pi}^{k\pi}\frac{|\sin u|}{u}\,\dd u
+    \ge\frac2\pi\sum_{k=1}^N\frac1{k\pi}\int_{(k-1)\pi}^{k\pi}|\sin u|\,\dd u
+    =\frac4{\pi^2}\sum_{k=1}^N\frac1k .
+  \]
+  故 $\|D_N\|_{L^1}$ 与 $\ln N$ 同阶。这正是后文“连续周期函数的 Fourier 级数仍可能在一点发散”的根源。
+\end{remark}
+
+\begin{courseboard}
+\begin{lemma}[Riemann--Lebesgue]
+  设 $g\in R[a,b]$。则
+  \[
+    \lim_{\lambda\to+\infty}\int_a^b g(x)\cos\lambda x\,\dd x
+    =\lim_{\lambda\to+\infty}\int_a^b g(x)\sin\lambda x\,\dd x=0.
+  \]
+  若 $g\in\mathcal R^1[a,b]$（允许有限个间断点或无界瑕点且广义积分绝对收敛），结论仍成立。
+\end{lemma}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace  阶梯函数在每个小区间上是常数，振荡积分可以直接算出一个频率倒数。先固定逼近精度和分段，再增大频率，才能避免区间数跟着增长。
+
+  只证余弦情形。任取 $\eps>0$。由 $g$ Riemann 可积，存在阶梯函数
+  $\varphi=\sum_{j=1}^{k}c_j\chi_{I_j}$，使得
+  \[
+    \int_a^b|g(x)-\varphi(x)|\,\dd x<\eps.
+  \]
+  对阶梯函数，
+  \[
+    \left|\int_a^b\varphi(x)\cos\lambda x\,\dd x\right|
+    \le\sum_{j=1}^{k}|c_j|
+    \left|\int_{I_j}\cos\lambda x\,\dd x\right|
+    \le\frac{2}{\lambda}\sum_{j=1}^{k}|c_j|\longrightarrow0
+    \qquad(\lambda\to+\infty).
+  \]
+  于是
+  \[
+    \limsup_{\lambda\to+\infty}
+    \left|\int_a^b g(x)\cos\lambda x\,\dd x\right|
+    \le\eps.
+  \]
+  由 $\eps>0$ 任意，结论成立。正弦情形同理。对 $g\in\mathcal R^1[a,b]$，由广义积分绝对收敛，可先挖去有限个例外点的充分小邻域 $E$，使 $\int_E|g(x)|\,\dd x<\eps$，再在剩余的有限个闭区间（$g$ 在其上连续，从而 Riemann 可积）上应用上述结论，最后令 $\eps\to0^+$ 即可。
+\end{proof}
+
+\begin{courseboard}
+\begin{theorem}[Dini]
+  设 $f$ 以 $2\pi$ 为周期，$f\in \mathcal R^1[0,2\pi]$。设 $x_0\in\R$，单侧极限
+  \[
+    f(x_0+):=\lim_{x\to x_0+}f(x),\qquad
+    f(x_0-):=\lim_{x\to x_0-}f(x)
+  \]
+  存在且有限。若存在 $\delta>0$，使得
+  \begin{equation}\label{eq:dini-condition}
+    \int_0^{\delta}\frac{|f(x_0+t)-f(x_0+)|}{t}\,\dd t<+\infty,
+    \qquad
+    \int_0^{\delta}\frac{|f(x_0-t)-f(x_0-)|}{t}\,\dd t<+\infty,
+  \end{equation}
+  则
+  \[
+    \lim_{N\to+\infty}S_N(x_0)
+    =\frac{f(x_0+)+f(x_0-)}2.
+  \]
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace  偶核把左右两侧等量纳入，先减去相应的单侧极限。余下的分母在零点附近相当于 $t/2$，Dini 条件恰好使除完以后的振幅仍可积。
+
+  由 \eqref{eq:SN-convolution} 及 $D_N$ 为偶函数，
+  \[
+    S_N(x_0)=\int_0^{\pi}
+    \bigl[f(x_0+t)+f(x_0-t)\bigr]D_N(t)\,\dd t.
+  \]
+  又因为 $2\displaystyle\int_0^{\pi}D_N(t)\,\dd t=1$，
+  \[
+    \frac{f(x_0+)+f(x_0-)}2
+    =\int_0^{\pi}\bigl[f(x_0+)+f(x_0-)\bigr]D_N(t)\,\dd t.
+  \]
+  两式相减，得
+  \[
+    S_N(x_0)-\frac{f(x_0+)+f(x_0-)}2
+    =\frac1{2\pi}\int_0^{\pi}
+    \frac{G(t)}{\sin\frac t2}\sin\bigl((N+\tfrac12)t\bigr)\,\dd t,
+  \]
+  其中
+  \[
+    G(t):=f(x_0+t)+f(x_0-t)-f(x_0+)-f(x_0-).
+  \]
+  由条件 \eqref{eq:dini-condition} 及 $\sin\frac t2\sim\frac t2$，函数
+  $G(t)/\sin\frac t2$ 在 $(0,\pi)$ 上绝对可积。由 Riemann--Lebesgue 引理，
+  上式右端当 $N\to+\infty$ 时趋于 $0$。定理得证。
+\end{proof}
+
+\begin{courseboard}
+\begin{corollary}[Hölder 条件]
+  若存在 $\delta>0$、$\alpha\in(0,1]$ 及 $M>0$，使得
+  \[
+    |f(x_0+t)-f(x_0+)|\le M t^\alpha,
+    \qquad
+    |f(x_0-t)-f(x_0-)|\le M t^\alpha
+    \qquad(0<t<\delta),
+  \]
+  则
+  \[
+    S_N(x_0)\longrightarrow\frac{f(x_0+)+f(x_0-)}2.
+  \]
+\end{corollary}
+\end{courseboard}
+
+\begin{proof}
+  由 $t^{\alpha-1}$ 在 $(0,\delta)$ 上可积，Dini 条件 \eqref{eq:dini-condition} 成立。
+\end{proof}
+
+\begin{courseboard}
+\begin{theorem}[局部性原理]
+  设 $f$ 以 $2\pi$ 为周期，$f\in \mathcal R^1[0,2\pi]$。固定 $x_0\in\R$。则对任意
+  $\delta\in(0,\pi)$，
+  \[
+    \int_{\delta\le|t|\le\pi}f(x_0-t)D_N(t)\,\dd t\longrightarrow0
+    \qquad(N\to+\infty).
+  \]
+  特别地，两个这样的函数只要在 $x_0$ 的某个去心邻域内相同，它们在 $x_0$ 处的部分和之差就趋于零。因而两者同时收敛或同时发散，在收敛时极限相同。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace  在远离原点的部分，正弦商的分母与零保持距离，剩下的高频振荡便可交给 Riemann--Lebesgue 引理。
+
+  在 $\delta\le|t|\le\pi$ 上，$1/\sin\frac t2$ 有界，且
+  $f(x_0-t)/\sin\frac t2$ 可积。由 Riemann--Lebesgue 引理，
+  \[
+    \int_{\delta\le|t|\le\pi}f(x_0-t)D_N(t)\,\dd t
+    =\frac1{2\pi}\int_{\delta\le|t|\le\pi}
+    \frac{f(x_0-t)}{\sin\frac t2}
+    \sin\bigl((N+\tfrac12)t\bigr)\,\dd t\longrightarrow0.
+  \]
+\end{proof}
+
+\begin{example}[先把跳点两侧的高度算准]
+  §22.1 的锯齿函数 $f(x)=(\pi-x)/2$ 在 $[0,2\pi)$ 上给出，再作周期延拓。我们算出了系数，留下的波浪号何时能换成等号？
+\end{example}
+
+\begin{solution}
+  在 $(0,2\pi)$ 内，每一点附近的斜率都是 $-1/2$，局部 Lipschitz 条件已经足够。零点处要分两边。若 $0<t<\pi$，则
+  \[
+    f(t)=\frac{\pi-t}2,\qquad f(-t)=f(2\pi-t)=\frac{-\pi+t}2.
+  \]
+  所以 $f(0+)=\pi/2$，$f(0-)=-\pi/2$。若写成 $\pi$ 和 $-\pi$，那就是把整条图像纵向放大了一倍，连正弦系数也该变成 $2/n$。这里每侧离开单侧极限的误差都是 $t/2$，相加后差恰好为零。由 Dini 条件，
+  \[
+    \sum_{n=1}^{\infty}\frac{\sin nx}{n}=
+    \begin{cases}
+       (\pi-x)/2,&0<x<2\pi,\\
+       0,&x=0\text{ 或 }x=2\pi .
+    \end{cases}
+  \]
+  跳点处还可以直接检查，每一个正弦都取零。右边恢复了两侧极限的平均，不能指望它顺带恢复人为指定的 $f(0)$。
+\end{solution}
+
+\subsection{连续性与逐点收敛}
+
+Dini 条件和 Hölder 条件都在 $x_0$ 附近施加了比连续稍强的定量控制。如果只假定 $f$ 连续，还能保证 $S_N(x)\to f(x)$ 吗？答案是否定的，症结恰在于 Dirichlet 核的 $L^1$ 范数随 $N$ 无界增长。
+
+\begin{courseboard}
+\begin{theorem}[Du Bois-Reymond]
+  存在以 $2\pi$ 为周期的连续函数 $f$，使得它的 Fourier 级数在某一点发散。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace  $\int|D_N|$ 无界，说明总能找到一个连续函数，让某个部分和很大。现在要把“每次换一个函数”变成“同一个函数有无穷多个大值”。逐步缩小允许改动的范围，使后一次选择保住前一次的结果。
+
+  在连续的 $2\pi$ 周期实函数空间中，用一致范数，记 $T_N f=S_N(f)(0)$。由卷积式 $|T_N f|\le\|D_N\|_1\|f\|_\infty$。对
+  \[
+    h(t)=\frac{D_N(t)}{|D_N(t)|+1}
+  \]
+  有 $\|h\|_\infty\le1$，由偶性得
+  \[
+    T_Nh=\int_{-\pi}^{\pi}\frac{|D_N|^2}{1+|D_N|}
+    =\|D_N\|_1-\int_{-\pi}^{\pi}\frac{|D_N|}{1+|D_N|}\ge\|D_N\|_1-2\pi .
+  \]
+  因前面已证 $\|D_N\|_1\to\infty$，在任意开球 $B(g,r)$ 内，两个函数 $g\pm(r/2)h$ 经 $T_N$ 作用后的两数相差 $rT_Nh$，故至少有一个使 $|T_N f|\ge(r/2)T_Nh$，可超过任意给定的 $j$。
+
+  从单位开球 $B(0,1)$ 开始归纳构造。设第 $j-1$ 步已得到开球 $B(g_{j-1},r_{j-1})$ 与下标 $N_{j-1}$（初取 $N_0=0$）；第 $j$ 步在该开球内部按上法选取 $N_j>N_{j-1}$ 及新球心 $g_j\in B(g_{j-1},r_{j-1})$ 使 $|T_{N_j}g_j|>j$，再由 $T_{N_j}$ 的连续性取充分小的半径 $r_j\in(0,2^{-j})$，使闭球 $\overline B(g_j,r_j)\subset B(g_{j-1},r_{j-1})$ 且球上处处满足 $|T_{N_j}f|>j$。这样得到的闭球逐层嵌套，球心列是一致 Cauchy 列，其一致极限仍是连续周期函数且落在每个闭球内，因而在零点的部分和无界。
+\end{proof}
+
+这里的“某一点”只说明至少有一个发散点。把构造出的函数平移，能让发散点落在预先指定的位置。至于同一个函数还有多少个发散点，这个论证并未回答。
+
+振荡本来有利于积分变小。若在每个半波上乘一个随之变号的函数，原来该抵消的部分就可能同号相加。上面的 $h$ 正起了这样的作用。想保住抵消，有两种做法。前面用 Dini 条件让振幅绝对可积。下面限制振幅在零点一侧的变化，使它不能随着正弦一再变号。
+
+先从单调函数说起。
+
+\begin{courseboard}
+\begin{lemma}\label{lem:monotone-fourier}
+  设 $h$ 在 $[0,a]$ 上单调，且 $h(0+)=0$。则
+  \[
+    \lim_{p\to+\infty}\int_0^a h(x)\frac{\sin px}{x}\,\dd x=0.
+  \]
+  若 $h$ 是有限个单调函数之和且 $h(0+)=0$，结论仍成立。
+\end{lemma}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace  在很短的一段上直接对正弦取绝对值会丢掉抵消。用第二积分中值定理把单调因子换成端点值，留下的振荡积分才有与频率无关的界。
+
+  由 Dirichlet 积分收敛，存在 $M_0>0$，使得
+  \[
+    \left|\int_0^A\frac{\sin u}{u}\,\dd u\right|\le M_0,
+    \qquad\forall A>0.
+  \]
+  不妨设 $h(0)=h(0+)=0$。任取 $\eps>0$，取 $\delta\in(0,a)$，使得
+  $|h(x)|<\eps$ 对 $0<x\le\delta$ 成立。由第二积分中值定理，存在
+  $\xi\in[0,\delta]$，使得
+  \[
+    \int_0^{\delta}h(x)\frac{\sin px}{x}\,\dd x
+    =h(0)\int_0^{\xi}\frac{\sin px}{x}\,\dd x
+    +h(\delta)\int_{\xi}^{\delta}\frac{\sin px}{x}\,\dd x.
+  \]
+  第一项为 $0$，第二项中，令 $u=px$，得
+  \[
+    \left|\int_{\xi}^{\delta}\frac{\sin px}{x}\,\dd x\right|
+    =\left|\int_{p\xi}^{p\delta}\frac{\sin u}{u}\,\dd u\right|
+    \le2M_0,
+  \]
+  故
+  \[
+    \left|\int_0^{\delta}h(x)\frac{\sin px}{x}\,\dd x\right|
+    \le2M_0|h(\delta)|\le2M_0\eps.
+  \]
+  在 $[\delta,a]$ 上，$h(x)/x$ Riemann 可积，由 Riemann--Lebesgue 引理，
+  \[
+    \int_{\delta}^{a}h(x)\frac{\sin px}{x}\,\dd x\longrightarrow0
+    \qquad(p\to+\infty).
+  \]
+  于是
+  \[
+    \limsup_{p\to+\infty}
+    \left|\int_0^a h(x)\frac{\sin px}{x}\,\dd x\right|
+    \le2M_0\eps.
+  \]
+  由 $\eps>0$ 任意，结论成立。有限个单调函数之和的情形可先从每个分量减去它在 $0$ 处的右极限，再用线性性得到。
+\end{proof}
+
+\begin{courseboard}
+\begin{theorem}[Dirichlet]
+  设 $f\in\mathcal R^1[0,2\pi]$ 以 $2\pi$ 为周期，$x_0\in\R$，且单侧极限 $f(x_0\pm)$ 存在且有限。
+  若存在 $\delta>0$，使得 $f$ 在 $(x_0-\delta,x_0)$ 与 $(x_0,x_0+\delta)$ 上
+  分别为两个有界单调函数之和，则
+  \[
+    \lim_{N\to+\infty}S_N(x_0)
+    =\frac{f(x_0+)+f(x_0-)}2.
+  \]
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace  去掉两侧的极限后，最强的奇性来自 $2/t$。将它从 $1/\sin(t/2)$ 中分出，主项用单调性引理，余项用通常的振荡估计。
+
+  仍记
+  \[
+    G(t)=f(x_0+t)+f(x_0-t)-f(x_0+)-f(x_0-).
+  \]
+  对充分小的 $\delta_0\in(0,\delta)$，由局部性原理，
+  \[
+    S_N(x_0)-\frac{f(x_0+)+f(x_0-)}2
+    =\frac1{2\pi}\int_0^{\delta_0}
+    \frac{G(t)}{\sin\frac t2}\sin\bigl((N+\tfrac12)t\bigr)\,\dd t
+    +o(1).
+  \]
+  在 $[0,\delta_0]$ 上，
+  \[
+    \frac1{\sin\frac t2}-\frac2t
+  \]
+  在零点附近是 $O(t)$，补上零值后连续有界。它乘上相应的函数增量后仍可积，由 Riemann--Lebesgue 引理，这一项的振荡积分趋于零。因此只需证明
+  \[
+    \int_0^{\delta_0}
+    \bigl[f(x_0+t)-f(x_0+)\bigr]
+    \frac{\sin\bigl((N+\tfrac12)t\bigr)}{t}\,\dd t\longrightarrow0
+  \]
+  以及
+  \[
+    \int_0^{\delta_0}
+    \bigl[f(x_0-t)-f(x_0-)\bigr]
+    \frac{\sin\bigl((N+\tfrac12)t\bigr)}{t}\,\dd t\longrightarrow0.
+  \]
+  各单调分量均有有限的单侧极限，可据此补定义端点值。这两个结论分别由引理 \ref{lem:monotone-fourier} 应用于
+  $h_+(t)=f(x_0+t)-f(x_0+)$ 与
+  $h_-(t)=f(x_0-t)-f(x_0-)$ 得到。定理得证。
+\end{proof}
+
+单调函数可以有无穷多个跳跃点，未必属于本回约定的 $\mathcal R^1$。不过，对一周期上通常的 Riemann 可积函数，保留上述局部假设，证明仍成立。远段的被积因子仍可用阶梯函数在积分平均意义下逼近，故 Riemann--Lebesgue 引理照用，近段的单调估计不变。
+
+\begin{courseboard}
+\begin{corollary}
+  若 $f$ 在 $[0,2\pi]$ 上有界且分段单调，且 $f(0)=f(2\pi)$，则其 Fourier 级数在
+  每一点 $x\in[0,2\pi]$ 收敛于
+  \[
+    \frac{f(x+)+f(x-)}2.
+  \]
+  端点的单侧极限按周期延拓理解。特别地，在 $f$ 的连续点处收敛于 $f(x)$。
+\end{corollary}
+\end{courseboard}
+
+\begin{remark}
+  有界变差函数可写成两个单调函数之差，因此在每个点的局部都是两个单调函数之和。
+  所以 Dirichlet 定理对有界变差函数也适用。
+\end{remark}
+
+\BookSection{22.3}{Fejér 核与平均收敛}
+
+上面的反例利用了 $D_N$ 变号后绝对积分越积越大。能否保留常数项，又让正负振荡彼此抵消？试把不同阶的部分和再平均一次。低频项会一再出现，最高频项只出现一次，所以高频的权会逐渐减到零。
+
+固定 $x$，便可把 $S_0(x),S_1(x),\ldots$ 当作一个数列来看。若它已经收敛，算术平均仍趋于同一个值。反过来，$1,-1,1,-1,\ldots$ 不收敛，前 $N$ 项的平均却趋于零。平均也许能在普通部分和失效时给出答案。
+
+\begin{courseconcept}
+\begin{definition}[Cesàro 平均]
+  称
+  \[
+    \sigma_N(x):=\frac1N\sum_{n=0}^{N-1}S_n(x),\qquad N\in\Z_+,
+  \]
+  为 $f$ 的 Fourier 级数的 {\bfseries Cesàro 平均}。
+\end{definition}
+\end{courseconcept}
+
+用一个频率试算。取 $f(x)=\cos(mx)$，$m\in\Z_+$。前 $m$ 个部分和 $S_0,\ldots,S_{m-1}$ 都是零，从 $S_m$ 起才等于 $f$。故
+\[
+ \sigma_N(x)=\max\{1-m/N,0\}\cos(mx).
+\]
+固定 $m$，平均值一致趋于 $f$。若对每个 $N$ 都另选 $m=N$，这一项就完全消失，最大误差仍是 $1$。这说明即使只考虑振幅为一的余弦波，要求对所有频率共用同一个近似精度，也比要求对一个给定的函数在所有点上一致逼近更强。
+
+由卷积表示，
+\[
+  \sigma_N(x)=\frac1N\sum_{n=0}^{N-1}\int_{-\pi}^{\pi}f(x-y)D_n(y)\,\dd y
+  =\int_{-\pi}^{\pi}f(x-y)F_N(y)\,\dd y,
+\]
+其中
+\[
+  F_N(y):=\frac1N\sum_{n=0}^{N-1}D_n(y).
+\]
+利用恒等式
+\[
+  2\sin\frac y2\sum_{n=0}^{N-1}\sin\bigl((n+\tfrac12)y\bigr)
+  =\sum_{n=0}^{N-1}\bigl[\cos ny-\cos((n+1)y)\bigr]
+  =1-\cos Ny
+  =2\sin^2\frac{Ny}{2},
+\]
+可得
+\begin{equation}\label{eq:fejer-kernel}
+  F_N(y)=\frac1{2\pi N}
+  \left(\frac{\sin\frac{Ny}{2}}{\sin\frac y2}\right)^2.
+\end{equation}
+在 $y\in2\pi\Z$ 处取连续延拓值 $N/(2\pi)$。
+
+为什么平均后会出现一个平方？在 $0,\ldots,N-1$ 之间选 $j,l$，差 $j-l=k$ 的配对有 $N-|k|$ 个（$|k|<N$）。因而
+\[
+  F_N(t)=\frac{1}{2\pi N}\left|\sum_{j=0}^{N-1}\ee^{\ii jt}\right|^2
+  =\frac1{2\pi}\sum_{|k|<N}\left(1-\frac{|k|}{N}\right)\ee^{\ii kt}.
+\]
+左式说明非负，右式说明积分为 $1$。
+
+\begin{courseconcept}
+\begin{definition}[Fejér 核]
+  由 \eqref{eq:fejer-kernel} 定义的 $F_N$ 称为 {\bfseries Fejér 核}（或费叶核）。
+\end{definition}
+\end{courseconcept}
+
+与可能取负值的 Dirichlet 核不同，Fejér 核处处非负且满足恒等逼近的全部条件。
+
+\begin{courseboard}
+\begin{proposition}[Fejér 核的基本性质]
+  对 $N\ge1$，平均核 $F_N$ 有下列性质。
+  \begin{enumerate}[label=(\arabic*)]
+    \item $F_N\ge0$，$F_N$ 为偶函数、以 $2\pi$ 为周期，且
+      \[
+        \int_{-\pi}^{\pi}F_N(y)\,\dd y=1.
+      \]
+    \item $F_N(0)=\dfrac{N}{2\pi}$，且存在常数 $C>0$，使得对
+      $0<|y|\le\pi$，
+      \[
+        0\le F_N(y)\le\frac{C}{Ny^2}.
+      \]
+    \item 对任意 $\delta\in(0,\pi)$，
+      \[
+        \sup_{\delta\le|y|\le\pi}F_N(y)\longrightarrow0
+        \qquad(N\to+\infty).
+      \]
+  \end{enumerate}
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace  平方表示保证非负，总量由常数项决定。离开原点后分母有正下界，分子的有界振荡抵不过前面的 $1/N$。
+
+  (1) 由 \eqref{eq:fejer-kernel} 立即看出非负性、偶性与周期性。又
+  \[
+    \int_{-\pi}^{\pi}F_N(y)\,\dd y
+    =\frac1N\sum_{n=0}^{N-1}\int_{-\pi}^{\pi}D_n(y)\,\dd y=1.
+  \]
+
+  (2) 当 $y\to0$ 时，
+  \[
+    F_N(y)\longrightarrow\frac1{2\pi N}\cdot N^2=\frac{N}{2\pi}.
+  \]
+  当 $0<|y|\le\pi$ 时，由 $\left|\sin\frac y2\right|\ge\frac{|y|}{\pi}$，得
+  \[
+    F_N(y)\le\frac1{2\pi N}\cdot\frac{1}{(|y|/\pi)^2}
+    =\frac{\pi}{2Ny^2}.
+  \]
+  故可取 $C=\pi/2$。
+
+  (3) 由 (2)，
+  \[
+    \sup_{\delta\le|y|\le\pi}F_N(y)
+    \le\frac{C}{N\delta^2}\longrightarrow0.
+  \]
+\end{proof}
+
+\begin{courseboard}
+\begin{theorem}[Fejér]
+  设 $f$ 是以 $2\pi$ 为周期的连续函数。则
+  \[
+    \sigma_N(f)\rightrightarrows f\qquad(N\to+\infty).
+  \]
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace  把 $f(x)$ 乘上核的总积分再相减。近处用一致连续性使函数差小，远处用核在那里的积分小，两个估计都不依赖 $x$。
+
+  由 $\displaystyle\int_{-\pi}^{\pi}F_N=1$，
+  \[
+    \sigma_N(x)-f(x)
+    =\int_{-\pi}^{\pi}\bigl[f(x-y)-f(x)\bigr]F_N(y)\,\dd y.
+  \]
+  任取 $\eps>0$。由 $f$ 在 $\R$ 上连续且以 $2\pi$ 为周期，$f$ 在 $\R$ 上一致连续，
+  故存在 $\delta\in(0,\pi)$，使得当 $|y|<\delta$ 时，
+  \[
+    |f(x-y)-f(x)|<\eps,\qquad\forall x\in\R.
+  \]
+  于是
+  \[
+  \begin{aligned}
+    |\sigma_N(x)-f(x)|
+    &\le\int_{|y|<\delta}\eps F_N(y)\,\dd y
+      +2\|f\|_\infty\int_{\delta\le|y|\le\pi}F_N(y)\,\dd y\\
+    &\le\eps+2\|f\|_\infty\cdot 2\pi
+      \sup_{\delta\le|y|\le\pi}F_N(y)
+    \le\eps+\frac{C'}{N\delta^2}.
+  \end{aligned}
+  \]
+  其中 $C'>0$ 与 $N$ 无关。令 $N\to+\infty$，再令 $\eps\to0$，即得 $\sigma_N(f)\rightrightarrows f$。
+\end{proof}
+
+\subsection{到恒同元的逼近与 Weierstrass 第二逼近定理}
+
+Fejér 证明中并没有处处用到三角恒等式。真正需要的是保持常数、绝对积分一致有界、质量向零点集中。“恒同”指经过卷积后，极限作用是把每个适当的函数送回它自己。
+
+把 $F_N$ 限制在 $[-\pi,\pi]$，在区间外补零，取 $\lambda=1/N$，就得到下面定义的一个序列版本。若直接把周期核放在整条实线上，总积分将是无穷大。
+
+\begin{courseconcept}
+\begin{definition}[到恒同元的逼近]
+  设 $\{K_\lambda\}_{\lambda>0}$ 是 $\R$ 上的一族绝对可积的实值函数，满足
+  \begin{enumerate}[label=(\arabic*)]
+    \item
+      \[
+        \int_{\R} K_\lambda(x)\,\dd x=1,\qquad\forall\lambda>0;
+      \]
+    \item 存在常数 $C>0$，使得对一切 $\lambda>0$ 及 $x\in\R$，
+      \[
+        |K_\lambda(x)|\le\frac C\lambda,
+        \qquad
+        |K_\lambda(x)|\le\frac{C\lambda}{x^2}\quad(x\ne0).
+      \]
+  \end{enumerate}
+  则称 $\{K_\lambda\}_{\lambda>0}$ 为 $\R$ 上的一族{\bfseries 到恒同元的逼近}
+  （approximation to the identity）。
+\end{definition}
+\end{courseconcept}
+
+对 $\R$ 上有界连续函数 $f$ 与绝对可积核 $K_\lambda$，定义实线上的卷积
+\[
+  (K_\lambda*f)(x):=\int_{\R}K_\lambda(y)f(x-y)\,\dd y,
+\]
+该广义积分因 $|K_\lambda(y)f(x-y)|\le\|f\|_\infty|K_\lambda(y)|$ 而绝对收敛。只要积分核族构成到恒同元的逼近，这种卷积就能把有界一致连续函数一致逼近回自身。
+
+\begin{courseboard}
+\begin{theorem}
+  设 $f$ 在 $\R$ 上有界且一致连续，$\{K_\lambda\}_{\lambda>0}$ 为 $\R$ 上的一族
+  到恒同元的逼近。则当 $\lambda\to0^+$ 时，
+  \[
+    K_\lambda*f\rightrightarrows f\qquad(x\in\R).
+  \]
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace  先用两个上界在 $|x|=\lambda$ 处分段，估出绝对积分的一致界。再在由连续性选定的固定距离处分段，把远端误差交给衰减估计。
+
+  记 $M:=\sup_{x\in\R}|f(x)|<+\infty$。由定义中的条件 (2)，
+  \[
+    \int_{\R}|K_\lambda(x)|\,\dd x
+    \le\int_{|x|\le\lambda}\frac C\lambda\,\dd x
+    +\int_{|x|>\lambda}\frac{C\lambda}{x^2}\,\dd x
+    \le2C+2C=4C.
+  \]
+  任取 $\eps>0$。由 $f$ 在 $\R$ 上一致连续，存在 $\delta>0$，使得当
+  $|y|<\delta$ 时，
+  \[
+    |f(x-y)-f(x)|<\eps,\qquad\forall x\in\R.
+  \]
+  于是
+  \[
+  \begin{aligned}
+    |(K_\lambda*f)(x)-f(x)|
+    &\le\int_{\R}|f(x-y)-f(x)|\,|K_\lambda(y)|\,\dd y\\
+    &\le\eps\int_{|y|<\delta}|K_\lambda(y)|\,\dd y
+      +2M\int_{|y|\ge\delta}|K_\lambda(y)|\,\dd y\\
+    &\le4C\eps+2M\cdot\frac{2C\lambda}{\delta}.
+  \end{aligned}
+  \]
+  先取 $\eps$ 充分小，再令 $\lambda\to0^+$，右端可任意小，且估计与 $x$ 无关。
+  故 $K_\lambda*f\rightrightarrows f$。
+
+  两次拆积分的分界点为什么不一样？估绝对积分时要让 $C/\lambda$ 与 $C\lambda/y^2$ 交接，两者恰在 $|y|=\lambda$ 相等。若把同一分界点用在远段误差上，得到的只是 $4M C\lambda/\lambda=4MC$。试取
+  \[
+    K_\lambda(y)=\frac{1}{\pi}\frac{\lambda}{\lambda^2+y^2}.
+  \]
+  它满足上面的两个界，积分也等于 $1$。但作代换 $y=\lambda u$，得 $\int_{|y|\ge\lambda} K_\lambda(y)\,\dd y=1/2$，这部分质量确实没有趋于零。换成由连续性选好、保持不动的 $\delta$，才有 $\lambda/\delta\to0$。
+\end{proof}
+
+\begin{remark}
+  回顾上述证明可见，定理真正用到的只是定义中的条件 (1) 以及条件 (2) 所蕴含的两条性质：
+  \begin{equation}\label{eq:approx-identity-consequence}
+    \sup_{\lambda>0}\int_{\R}|K_\lambda(x)|\,\dd x<+\infty,
+    \qquad
+    \lim_{\lambda\to0^+}\int_{|x|\ge\delta}|K_\lambda(x)|\,\dd x=0
+    \qquad(\forall\delta>0).
+  \end{equation}
+  因此，凡满足条件 (1) 与 \eqref{eq:approx-identity-consequence} 的绝对可积核族，同样有 $K_\lambda*f\rightrightarrows f$。
+\end{remark}
+
+现在用“到恒同元的逼近”这一工具重新证明 Fejér 定理。
+
+\begin{proof}[Fejér 定理的另证]
+  \textbf{思路：}\enspace  周期核在整条实线上重复出现，不能直接对全轴积分。只保留一个周期，令尺度为 $1/N$，卷积值不变且可用实线上的估计。
+
+  只需验证以下截取的核满足到恒同元的逼近所需的估计。令
+  \[
+    \widetilde F_N(x):=
+    \begin{cases}
+      F_N(x),&x\in[-\pi,\pi],\\
+      0,&\text{其他}.
+    \end{cases}
+  \]
+  由于 $f$ 以 $2\pi$ 为周期，
+  \[
+    \sigma_N(x)=\widetilde F_N*f(x)
+    =\int_{\R}\widetilde F_N(y)f(x-y)\,\dd y.
+  \]
+  (1) 由 Fejér 核的基本性质，
+  \[
+    \int_{\R}\widetilde F_N(x)\,\dd x
+    =\int_{-\pi}^{\pi}F_N(x)\,\dd x=1.
+  \]
+  (2) $F_N$ 在 $(-\pi,\pi)$ 上连续，且 $F_N(0)=\dfrac{N}{2\pi}$。由
+  \eqref{eq:fejer-kernel} 及 $|\sin(Nx/2)|\le N|\sin(x/2)|$，对 $0<|x|\le\pi$ 有
+  \[
+    |\widetilde F_N(x)|
+    \le\frac1{2\pi N}\cdot\frac1{\sin^2\frac x2}
+    \le\frac{C_1}{Nx^2},
+    \qquad
+    |\widetilde F_N(x)|\le\frac1{2\pi N}\cdot N^2\le C_2N;
+  \]
+  而在 $|x|>\pi$ 时 $\widetilde F_N(x)=0$，估计左端为零而自动成立。故 $\{\widetilde F_N\}$ 满足
+  定义中的条件 (2)（取 $\lambda=1/N$）。于是由定理，当 $N\to+\infty$ 时
+  $\widetilde F_N*f\rightrightarrows f$，即 $\sigma_N\rightrightarrows f$。这正是
+  Fejér 定理的结论。
+\end{proof}
+
+\begin{remark}[磨光算子]
+  设 $\varphi\in C_c^\infty(\R)$（紧支集无穷次可微函数）且 $\displaystyle\int_{\R}\varphi(x)\,\dd x=1$。对
+  $\eps>0$ 定义
+  \[
+    \varphi_\eps(x):=\frac1\eps\varphi\Bigl(\frac x\eps\Bigr),
+    \qquad
+    \int_{\R}\varphi_\eps(x)\,\dd x=1.
+  \]
+  取 $C=\sup_t(1+t^2)|\varphi(t)|<\infty$，代入 $t=x/\eps$ 就同时得到定义中的两个估计。故 $\{\varphi_\eps\}_{\eps>0}$ 是一族到恒同元的逼近，于是对任意有界且一致连续的
+  $f\in C(\R)$，有 $\varphi_\eps*f\rightrightarrows f$（$\eps\to0^+$）。此外
+  \[
+    (\varphi_\eps*f)(x)=\int_{\R}\varphi_\eps(x-y)f(y)\,\dd y\in C^\infty(\R),
+  \]
+  即卷积把 $f$ 磨光。$\varphi_\eps$ 因此称为\textbf{磨光算子}（或\textbf{光滑化算子}，
+  mollifier）。
+\end{remark}
+
+\begin{courseboard}
+\begin{corollary}\label{cor:sn-limit}
+  设 $f\in C(\R)$ 以 $2\pi$ 为周期，$x_0\in\R$。若
+  $\displaystyle\lim_{N\to+\infty}S_N(x_0)$ 存在，则
+  \[
+    \lim_{N\to+\infty}S_N(x_0)=f(x_0).
+  \]
+\end{corollary}
+\end{courseboard}
+
+\begin{proof}
+  记 $L:=\displaystyle\lim_{N\to+\infty}S_N(x_0)$。由 Fejér 定理，
+  $\sigma_N(x_0)\to f(x_0)$。另一方面，收敛数列的 Cesàro 平均收敛到同一极限，即
+  \[
+    \sigma_N(x_0)=\frac1N\sum_{n=0}^{N-1}S_n(x_0)\longrightarrow L
+    \qquad(N\to+\infty).
+  \]
+  故 $f(x_0)=L$。
+\end{proof}
+
+\begin{courseboard}
+\begin{theorem}[Weierstrass 第二逼近定理]
+  设 $f\in C(\R)$ 以 $2\pi$ 为周期。则 $f$ 可用三角多项式一致逼近，即对任意
+  $\eps>0$，存在三角多项式 $P_\eps$，使得
+  \[
+    \sup_{x\in\R}|f(x)-P_\eps(x)|\le\eps.
+  \]
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  取 $P_\eps=\sigma_N$ 即可，$N$ 充分大。事实上 $\sigma_N$ 是三角多项式，且由
+  Fejér 定理 $\sigma_N\rightrightarrows f$。
+\end{proof}
+
+\subsection{Cesàro 平均的收敛性}
+
+平均部分和在跳跃处也有确定的极限。这次不用假定单调性，只需两侧各有有限极限，原因就在于核非负且左右对称。
+
+\begin{courseboard}
+\begin{theorem}\label{thm:cesaro-convergence}
+  设 $f:\R\to\R$ 以 $2\pi$ 为周期，$f\in \mathcal R^1[0,2\pi]$，且单侧极限
+  $f(x_0+),f(x_0-)$ 存在且有限。则
+  \[
+    \sigma_N(x_0)\longrightarrow\frac{f(x_0+)+f(x_0-)}2
+    \qquad(N\to+\infty).
+  \]
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace  左右半个核各有质量 $1/2$，可分别减去单侧极限。靠近跳点直接用极限定义，远处则把小量放在核上。
+
+  记 $G(t)=f(x_0+t)+f(x_0-t)-f(x_0+)-f(x_0-)$。误差为 $\int_0^\pi G(t)F_N(t)\,\dd t$。取 $0<\delta<\pi$ 使 $0<t<\delta$ 时 $|G(t)|<\eps$，则近段积分绝对值至多 $\eps/2$。远段绝对值至多
+  \[
+    \frac{1}{2\pi N\sin^2(\delta/2)}\int_\delta^\pi |G(t)|\,\dd t\longrightarrow0 .
+  \]
+  因而结论成立，即使函数在远处不一定有界。
+\end{proof}
+
+\begin{courseboard}
+\begin{proposition}\label{prop:cesaro-properties}
+  设 $f:\R\to\R$ 以 $2\pi$ 为周期，$f\in \mathcal R^1[0,2\pi]$，$\sigma_N$ 为其 Fourier
+  级数的 Cesàro 平均。
+  \begin{enumerate}[label=(\arabic*)]
+    \item 若 $f$ 有界，则对一切 $N\in\Z_+$，
+      \begin{equation}\label{eq:cesaro-bounded}
+        \inf_{x\in\R}f(x)\le\inf_{x\in\R}\sigma_N(x)
+        \le\sup_{x\in\R}\sigma_N(x)\le\sup_{x\in\R}f(x).
+      \end{equation}
+    \item 若 $f$ 有一个连续模 $\omega$，即
+      \[
+        |f(x_1)-f(x_2)|\le\omega(|x_1-x_2|),
+        \qquad\forall x_1,x_2\in\R,
+      \]
+      则每个 $\sigma_N$ 也以 $\omega$ 为连续模：
+      \[
+        |\sigma_N(x_1)-\sigma_N(x_2)|\le\omega(|x_1-x_2|),
+        \qquad\forall x_1,x_2\in\R.
+      \]
+  \end{enumerate}
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace  非负、积分为一的权能保留上下界。再把同样的事实用于两个平移的差，就能保留连续模。
+
+  (1) 由 $F_N\ge0$ 及 $\displaystyle\int_{-\pi}^{\pi}F_N(y)\,\dd y=1$，
+  \[
+    \sigma_N(x)=\int_{-\pi}^{\pi}F_N(y)f(x-y)\,\dd y
+    \le\int_{-\pi}^{\pi}F_N(y)\sup_{x\in\R}f(x)\,\dd y
+    =\sup_{x\in\R}f(x).
+  \]
+  对 $-f$ 重复上述估计，得 $\sigma_N(x)\ge\inf f$，故 \eqref{eq:cesaro-bounded} 成立。
+
+  (2) 由 $F_N\ge0$、$\displaystyle\int_{-\pi}^{\pi}F_N=1$ 及 $\omega$ 的定义，
+  \[
+  \begin{aligned}
+    |\sigma_N(x_1)-\sigma_N(x_2)|
+    &=\left|\int_{-\pi}^{\pi}F_N(y)
+      \bigl(f(x_1-y)-f(x_2-y)\bigr)\dd y\right|\\
+    &\le\int_{-\pi}^{\pi}F_N(y)\,
+      \bigl|f(x_1-y)-f(x_2-y)\bigr|\,\dd y
+    \le\omega(|x_1-x_2|).
+  \end{aligned}
+  \]
+\end{proof}
+
+\begin{remark}
+  $S_N$ 一般不满足 \eqref{eq:cesaro-bounded}。下面的例子说明，即使在跳跃点附近，$S_N$
+  的极值也会越出 $[0,1]$，且越出量不随 $N\to\infty$ 消失。
+\end{remark}
+
+下面要区分两种取极限的方式。固定一个远离跳点的位置看，函数值会趋于平台高度。若每次移到最靠近跳点的峰顶，所看到的超出量却不会消失。
+
+\begin{example}[Gibbs 现象]
+  设
+  \[
+    f(x)=
+    \begin{cases}
+      1,&x\in[0,\pi),\\
+      0,&x\in[-\pi,0),
+    \end{cases}
+  \]
+  并将 $f$ 以 $2\pi$ 为周期延拓。考察 $S_N(x)$ 的渐近表现，并求 $\sup S_N$ 与 $\inf S_N$ 当 $N\to+\infty$ 时的极限。
+\end{example}
+
+\begin{solution}
+  由卷积表示，
+  \[
+    S_N(x)=\int_{-\pi}^{\pi}f(y)D_N(x-y)\,\dd y
+    =\int_0^{\pi}D_N(x-y)\,\dd y
+    =\int_{x-\pi}^{x}D_N(z)\,\dd z.
+  \]
+  想让这段积分尽量大，先把右端移到 $D_N$ 在原点右侧的第一个零点 $x_N=\pi/(N+1/2)$，把中央高峰的右半也收进来。
+
+  \begin{center}
+  \begin{tikzpicture}[x=1.38cm,y=1.34cm,>=stealth]
+    \draw[->] (-3.55,0)--(3.58,0) node[right] {$y$};
+    \draw[->] (0,-.52)--(0,1.83) node[above] {$D_N(y)$};
+    \fill[StepShade] (-2.77199,0)--plot[domain=-2.77199:.3696,samples=230]
+        (\x,{(1+2*(cos(deg(\x))+cos(deg(2*\x))+cos(deg(3*\x))+cos(deg(4*\x))+cos(deg(5*\x))+cos(deg(6*\x))+cos(deg(7*\x))+cos(deg(8*\x))))/(2*pi) * .55})--(.3696,0)--cycle;
+    \draw[StepOutline,thick] plot[domain=-3.14159:3.14159,samples=300]
+        (\x,{(1+2*(cos(deg(\x))+cos(deg(2*\x))+cos(deg(3*\x))+cos(deg(4*\x))+cos(deg(5*\x))+cos(deg(6*\x))+cos(deg(7*\x))+cos(deg(8*\x))))/(2*pi) * .55});
+    \draw[<->] (-2.77199,-.55)--node[below] {长为 $\pi$} (.3696,-.55);
+    \draw[densely dashed] (-2.77199,-.55)--(-2.77199,.18) node[above] {$x_N-\pi$};
+    \draw[densely dashed] (.3696,-.55)--(.3696,.4) node[right] {$x_N$};
+    \draw (-3.14159,.05)--(-3.14159,0) node[below] {$-\pi$};
+  \end{tikzpicture}
+
+  {\small $N=8$ 时的核，纵向按比例缩放。移动右端，左端也要跟着移动。}
+  \end{center}
+
+  若只关心极限，左端可暂时补到 $-\pi$。补上的一小段长 $x_N$，上面的 $|\sin(y/2)|$ 一致远离零，误差只有 $O(1/N)$。利用偶性和归一化，再令 $z=(N+1/2)y$，得
+  \[
+    S_N(x_N)=\frac12+
+      \frac1\pi\int_0^\pi\frac{\sin z}{(2N+1)\sin(z/(2N+1))}\,\dd z
+      +O(1/N).
+  \]
+  这已经能看见过冲。可是右端碰巧落在核的零点，左端也落在零点吗？求导得
+  $S_N'(x_N)=D_N(x_N)-D_N(x_N-\pi)$，第二项通常不为零。所取的位置只帮助估计峰高。下面换用方波的系数，把真正的峰顶也找出来。
+
+  设 $N\ge1$，$m=\lceil N/2\rceil$。由方波的 Fourier 系数，
+  \[
+    S_N(x)=\frac12+\frac2\pi\sum_{j=1}^m\frac{\sin(2j-1)x}{2j-1},
+    \qquad S_N'(x)=\frac{\sin(2mx)}{\pi\sin x}\quad(0<x<\pi).
+  \]
+  在 $(0,\pi/2]$ 上，$1/\sin x$ 递减，故 $S_N'$ 在相邻半波上的积分正负交替，绝对值递减。因此 $S_N$ 在该区间不低于 $S_N(0)=1/2$，且第一峰最高。又 $S_N(\pi-x)=S_N(x)$，$S_N(x+\pi)=1-S_N(x)$，故全局最大值可在 $x=\pi/(2m)$ 取到。令 $z=2mx$，得
+  \[
+  \begin{aligned}
+    S_N\Bigl(\frac{\pi}{2m}\Bigr)
+    &=\frac12+\frac1\pi\int_0^{\pi/(2m)}\frac{\sin(2mx)}{\sin x}\,\dd x\\
+    &=\frac12+\frac1\pi\int_0^\pi\frac{\sin z}{2m\sin(z/(2m))}\,\dd z\\
+    &\longrightarrow\frac12+\frac1\pi\int_0^\pi\frac{\sin z}{z}\,\dd z
+      =C_*>1\qquad(N\to+\infty),
+  \end{aligned}
+  \]
+  其中 $2m\sin(z/(2m))\ge2z/\pi$，故可用 §12.3 的 Arzelà 有界收敛定理。要看出 $C_*>1$，回忆 $\int_0^\infty(\sin z)/z\,\dd z=\pi/2$。从 $\pi$ 起的尾积分首个半波为负，以后正负交替且绝对值严格递减，故尾积分为负。这说明第一峰确实高于 $1$。于是
+  \[
+    \sup_{x\in[-\pi,\pi]}S_N(x)\longrightarrow C_*\approx1.08949>1.
+  \]
+  又由 $f(x)+f(x+\pi)=1$ 可得 $\inf S_N=1-\sup S_N\to1-C_*<0$。这就是
+  \textbf{Gibbs 现象}：$S_N$ 在跳跃点附近出现过冲，且过冲量当 $N\to+\infty$ 时
+  不趋于 $0$。
+\end{solution}
+
+\begin{classroomqa}[改动一个点，核的峰值越来越高，会不会把改动读出来？]
+令 $f$ 在 $2\pi\Z$ 上为 $1$，在其余点为 $0$。每个系数、每个部分和及每个平均都恒为零。在 $x=0$，左右极限都是 $0$，却与 $f(0)$ 不同。即使 $F_N(0)$ 越来越大，对每个固定的 $N$，在单点改动被积函数仍不改变积分。
+\end{classroomqa}
+
+\BookSection{22.4}{普通部分和的一致收敛}
+
+控制每个点的误差还不够，一致收敛要求控制最坏的位置。可先从系数衰减入手，再看当系数估计不足以保证绝对可和时，怎样利用振荡取得一致性。
+
+先作一个粗略的分析：
+\[
+  S_N(x)=\frac{a_0}{2}+\sum_{n=1}^{N}\bigl(a_n\cos nx+b_n\sin nx\bigr).
+\]
+若 $\sum_{n=1}^\infty(|a_n|+|b_n|)<+\infty$，则 $S_N$ 一致收敛。若 $f$ 还连续，则由 Fejér 定理，部分和的 Cesàro 平均收敛于 $f$，故 $S_N\rightrightarrows f$。下面的结果说明，
+$f$ 的光滑性恰好能保证这种衰减。
+
+\begin{courseboard}
+\begin{proposition}\label{prop:ck-decay}
+  设 $f\in C^k(\R)$ 以 $2\pi$ 为周期，$k\in\N$。则其 Fourier 系数满足
+  \[
+    a_n,\,b_n=O(n^{-k})\qquad(n\to+\infty).
+  \]
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace  正弦和余弦每积分一次便多一个 $1/n$。把导数转到 $f$ 上，周期性恰好保证边界没有额外贡献。
+
+  反复分部积分，并利用 $f,f',\dots,f^{(k-1)}$ 的周期性消去边界项，得
+  \[
+    a_n=\frac{(-1)^k}{n^k\pi}\int_{-\pi}^{\pi}f^{(k)}(x)
+    \cos\Bigl(nx-\frac{k\pi}{2}\Bigr)\dd x,
+    \qquad
+    b_n=\frac{(-1)^k}{n^k\pi}\int_{-\pi}^{\pi}f^{(k)}(x)
+    \sin\Bigl(nx-\frac{k\pi}{2}\Bigr)\dd x.
+  \]
+  于是
+  \[
+    |a_n|,\,|b_n|\le\frac{2}{n^k}\max_{x\in\R}\bigl|f^{(k)}(x)\bigr|
+    =O(n^{-k}).
+  \]
+  进一步，由 Riemann--Lebesgue 引理，上述积分当 $n\to+\infty$ 时趋于 $0$，故实际上
+  \[
+    a_n,\,b_n=o(n^{-k}).
+  \]
+\end{proof}
+
+\begin{courseboard}
+\begin{proposition}[平移半个波长]\label{rem:ckalpha-decay}
+  若 $f\in C^{k,\alpha}(\R)$（即 $f^{(k)}$ 满足 $\alpha$ 阶 Hölder 条件）且以
+  $2\pi$ 为周期，其中 $k\in\N$、$\alpha\in(0,1]$，则
+  \[
+    a_n,\,b_n=O\bigl(n^{-k-\alpha}\bigr).
+  \]
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+  令 $g=f^{(k)}$，考察 $g$ 与 $\cos nx$ 或 $\sin nx$ 的积分。将自变量平移半个波长 $\pi/n$，三角因子变号，积分区间因周期性可平移回来。把新旧两个积分相加，左端是原积分的两倍，右端的振幅化为 $g(x)-g(x+\pi/n)$，其绝对值一致不超过 $C(\pi/n)^\alpha$。结合命题 \ref{prop:ck-decay} 中 $k$ 次分部积分给出的 $n^{-k}$，即得 $a_n,b_n=O(n^{-k-\alpha})$。
+\end{proof}
+
+特别地，当 $f\in C^{1,\alpha}$ 时，Fourier 系数衰减得足够快以致级数绝对且一致收敛。
+
+\begin{courseboard}
+\begin{corollary}\label{cor:c1alpha-uniform}
+  设 $f\in C^{1,\alpha}(\R)$ 以 $2\pi$ 为周期，$\alpha\in(0,1]$。则 $f$ 的
+  Fourier 级数一致收敛到 $f$。
+\end{corollary}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace  系数绝对可和给出一致收敛，至于和函数的身份，还要用已知的点态或平均收敛结论确认。
+
+  由命题 \ref{prop:ck-decay} 与命题 \ref{rem:ckalpha-decay}，
+  $|a_n|+|b_n|=O(n^{-1-\alpha})$，而
+  \[
+    \sum_{n=1}^{\infty}n^{-1-\alpha}<+\infty,
+  \]
+  故由比较判别法，$\displaystyle\sum_{n=1}^{\infty}\bigl(|a_n|+|b_n|\bigr)$
+  收敛，从而 $f$ 的 Fourier 级数一致收敛。又 $f\in C^{1,\alpha}$ 满足 $\alpha$ 阶
+  Hölder 条件，由 Dini 定理的推论，其和函数处处等于 $f$。
+\end{proof}
+
+\begin{courseboard}
+\begin{theorem}\label{thm:calpha-uniform}
+  设 $f\in C^\alpha(\R)$ 以 $2\pi$ 为周期，$0<\alpha\le1$（指满足 $\alpha$ 阶 Hölder 条件）。则 $f$ 的 Fourier 级数
+  一致收敛到 $f$。
+\end{theorem}
+\end{courseboard}
+
+若按高阶光滑空间的记号取 $\alpha>1$，则周期函数已有有界的一阶导数，归入上述 Lipschitz 情形即可。
+
+证明需要下面的“带一致性的 Riemann--Lebesgue 引理”。
+
+\begin{courseboard}
+\begin{lemma}[带一致性的 Riemann--Lebesgue 引理]\label{lem:uniform-rl}
+  设 $g\in C([a,b]\times[c,d])$。则
+  \[
+    \lim_{p\to+\infty}\sup_{x\in[a,b]}
+    \left|\int_c^d g(x,y)\sin py\,\dd y\right|=0.
+  \]
+\end{lemma}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace  先在参数轴上取有限网格，用一致连续性控制网格之间的误差；剩下有限个参数节点，各自的振荡积分趋零，频率下界可以取共同的最大值。
+
+  记 $g$ 关于第一变量的连续模为
+  \[
+    \omega(h):=\sup_{\substack{|x-x'|\le h\\ y\in[c,d]}}
+                    |g(x,y)-g(x',y)|,
+  \]
+  其中 $x,x'\in[a,b]$。由 $g$ 在紧矩形 $[a,b]\times[c,d]$ 上一致连续，当 $h\to0^+$ 时有 $\omega(h)\to0$。任取 $x\in[a,b]$ 与 $m\in\Z_+$，把 $[a,b]$ 分成
+  $m$ 等份，节点为 $a+\dfrac{k(b-a)}{m}$（$k=0,1,\dots,m$）。设 $x_*$ 是离 $x$
+  最近的节点，则 $|x-x_*|\le\dfrac{b-a}{m}$，且
+  \[
+  \begin{aligned}
+    \left|\int_c^d g(x,y)\sin py\,\dd y\right|
+    &\le\left|\int_c^d g(x_*,y)\sin py\,\dd y\right|
+      +\int_c^d\bigl|g(x,y)-g(x_*,y)\bigr|\,\dd y\\
+    &\le\left|\int_c^d g(x_*,y)\sin py\,\dd y\right|
+      +(d-c)\,\omega\Bigl(\frac{b-a}{m}\Bigr).
+  \end{aligned}
+  \]
+  于是
+  \[
+    \sup_{x\in[a,b]}\left|\int_c^d g(x,y)\sin py\,\dd y\right|
+    \le\sum_{k=0}^{m}
+    \left|\int_c^d g\Bigl(a+\frac{k(b-a)}{m},y\Bigr)\sin py\,\dd y\right|
+    +(d-c)\,\omega\Bigl(\frac{b-a}{m}\Bigr).
+  \]
+  令 $p\to+\infty$。每个节点处的积分由 Riemann--Lebesgue 引理趋于 $0$，故
+  \[
+    \limsup_{p\to+\infty}\sup_{x\in[a,b]}
+    \left|\int_c^d g(x,y)\sin py\,\dd y\right|
+    \le(d-c)\,\omega\Bigl(\frac{b-a}{m}\Bigr).
+  \]
+  由 $m$ 任意，令 $m\to+\infty$，右端趋于 $0$，即得结论。
+\end{proof}
+
+\begin{proof}[定理 \ref{thm:calpha-uniform} 的证明]
+  \textbf{思路：}\enspace  近段的奇因子是 $1/|y|$，Hölder 增量把它削弱为可积的 $|y|^{\alpha-1}$。远段则可以直接对整个参数区间使用刚证的一致估计。
+
+  由 $f\in C^\alpha(\R)$，存在 $M>0$，使得
+  \[
+    |f(x)-f(y)|\le M|x-y|^\alpha,\qquad\forall x,y\in\R.
+  \]
+  由卷积表示及 $\displaystyle\int_{-\pi}^{\pi}D_N(y)\,\dd y=1$，
+  \[
+    S_N(x)-f(x)
+    =\int_{-\pi}^{\pi}D_N(y)\bigl(f(x-y)-f(x)\bigr)\dd y.
+  \]
+  任取 $\delta\in(0,\pi)$。由 $|D_N(y)|\le\dfrac1{2\pi\left|\sin\frac y2\right|}$，
+  \[
+    \left|\int_{-\delta}^{\delta}D_N(y)\bigl(f(x-y)-f(x)\bigr)\dd y\right|
+    \le\int_{-\delta}^{\delta}
+    \frac{M|y|^\alpha}{2\pi\left|\sin\frac y2\right|}\,\dd y,
+  \]
+  右端与 $x$ 无关。在 $\delta\le|y|\le\pi$ 上，$\sin\dfrac y2$ 有界且远离 $0$，
+  且函数
+  \[
+    g(x,y):=\frac{f(x-y)-f(x)}{2\pi\sin\frac y2}
+  \]
+  在 $[0,2\pi]\times\bigl([-\pi,-\delta]\cup[\delta,\pi]\bigr)$ 上连续。由引理
+  \ref{lem:uniform-rl}，
+  \[
+    \sup_{x\in[0,2\pi]}\left|\int_{\delta\le|y|\le\pi}
+    g(x,y)\sin\Bigl(N+\frac12\Bigr)y\,\dd y\right|\longrightarrow0
+    \qquad(N\to+\infty).
+  \]
+  故
+  \[
+    \limsup_{N\to+\infty}\sup_{x\in[0,2\pi]}|S_N(x)-f(x)|
+    \le\int_{-\delta}^{\delta}
+    \frac{M|y|^\alpha}{2\pi\left|\sin\frac y2\right|}\,\dd y
+    \le CM\int_0^{\delta}|y|^{\alpha-1}\,\dd y
+    =\frac{CM}{\alpha}\delta^\alpha.
+  \]
+  由 $\delta\in(0,\pi)$ 任意，右端当 $\delta\to0^+$ 时趋于 $0$，故
+  \[
+    \lim_{N\to+\infty}\sup_{x\in[0,2\pi]}|S_N(x)-f(x)|=0,
+  \]
+  即 $S_N\rightrightarrows f$。
+\end{proof}
+
+\begin{example}[连续周期函数的 Fourier 系数]
+设 $f$ 连续且以 $2\pi$ 为周期，在 $[0,2\pi]$ 上可表示成两个有限凸函数之差。证明 $na_n\to0$ 且 $nb_n\to0$。
+\end{example}
+
+\ReadFurther{convex}{1}{凸函数端点的斜率可能无界，怎样分部积分}
+
+\BookSection{22.5}{逐项积分与逐项求导}
+
+逐项积分会把非零频率的系数除以频率，但常数项会产生一个线性函数。所以应先分离平均值，再问剩下的原函数能否周期延拓。
+
+下面特意先写 $\sim$，再写等号。前者只说这些系数由 $f$ 算出。例如把零函数在每个周期的第一个点改成 $1$，算出的系数仍全为零，级数在改动处与函数值不同。两者从零到任意终点的积分却仍相等。一般情形也能得到积分等式，但要证明它，不能预先假定原级数逐点收敛于 $f$。
+
+\begin{courseboard}
+\begin{theorem}\label{thm:termwise-integration}
+  设 $f:\R\to\R$ 以 $2\pi$ 为周期，$f\in \mathcal R^1[0,2\pi]$，其 Fourier 级数为
+  \[
+    f(x)\sim\frac{a_0}{2}+\sum_{n=1}^{\infty}
+    \bigl(a_n\cos nx+b_n\sin nx\bigr).
+  \]
+  则 $\displaystyle\sum_{n=1}^{\infty}\frac{b_n}{n}$ 收敛，且对任意 $x\in\R$，
+  \begin{equation}\label{eq:termwise-integration}
+    \int_0^x f(t)\,\dd t
+    =\frac{a_0x}{2}+\sum_{n=1}^{\infty}\frac{b_n}{n}
+    +\sum_{n=1}^{\infty}
+    \Bigl(-\frac{b_n}{n}\cos nx+\frac{a_n}{n}\sin nx\Bigr).
+  \end{equation}
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace  即使原级数未必逐点收敛，变上限积分却连续且局部有界变差。先展开这个更规整的函数，再用交换积分次序认出系数，最后由它在零点的值找回常数。
+
+  不妨仅考虑 $a_0=0$ 的情形（一般情形对 $g=f-\dfrac{a_0}{2}$ 讨论，再补上
+  $\dfrac{a_0x}{2}$）。
+
+  设 $f=f_+-f_-$ 为正部与负部之差，令
+  \[
+    F(x):=\int_0^x f(t)\,\dd t
+    =\int_0^x f_+(t)\,\dd t-\int_0^x f_-(t)\,\dd t.
+  \]
+  在普通点，$f$ 局部有界，在瑕点，左右两侧 $|f|$ 在短区间上的积分都趋于零。因而 $F\in C(\R)$，且上式已将 $F$ 写成两个单调函数之差。又由 $a_0=0$，
+  \[
+    F(x+2\pi)-F(x)=\int_x^{x+2\pi}f(t)\,\dd t=a_0\pi=0,
+  \]
+  故 $F$ 也以 $2\pi$ 为周期。由 Dirichlet 定理，$F$ 的 Fourier 级数收敛到 $F$：
+  \[
+    F(x)=\frac{A_0}{2}+\sum_{n=1}^{\infty}
+    \bigl(A_n\cos nx+B_n\sin nx\bigr),
+  \]
+  其中
+  \[
+    A_n=\frac1\pi\int_0^{2\pi}F(x)\cos nx\,\dd x,
+    \qquad
+    B_n=\frac1\pi\int_0^{2\pi}F(x)\sin nx\,\dd x.
+  \]
+  下面为交换积分次序作准备。任取 $\eps>0$，由 $f\in\mathcal R^1[0,2\pi]$，可用有限个小开区间之并 $E$ 覆盖 $f$ 在 $[0,2\pi]$ 中的全部有限个例外点，使得 $\int_E|f(t)|\,\dd t<\eps$。令 $g(t)$ 在 $E$ 上取 $0$、在 $[0,2\pi]\setminus E$ 上取 $f(t)$，则 $g$ 在 $[0,2\pi]$ 上有界且仅有有限个间断点，故 $(t,x)\mapsto g(t)\mathbf 1_{\{t\le x\}}\cos nx$ 在 $[0,2\pi]^2$ 上 Riemann 可积，由 §21.1（或 §16.2）可交换累次积分次序：
+  \[
+    \int_0^{2\pi}\Bigl(\int_0^x g(t)\,\dd t\Bigr)\cos nx\,\dd x
+    =\int_0^{2\pi}\Bigl(\int_t^{2\pi}\cos nx\,\dd x\Bigr)g(t)\,\dd t .
+  \]
+  将 $g$ 换回 $f$ 时，左端的误差不超过 $\int_0^{2\pi}\bigl(\int_E|f(t)|\,\dd t\bigr)\,\dd x<2\pi\eps$，右端的误差不超过 $2\pi\int_E|f(t)|\,\dd t<2\pi\eps$。令 $\eps\to0^+$，即知原累次积分也可换序。于是对 $n\in\Z_+$，
+  \[
+  \begin{aligned}
+    A_n
+    &=\frac1\pi\int_0^{2\pi}
+      \Bigl(\int_0^x f(t)\,\dd t\Bigr)\cos nx\,\dd x\\
+    &=\frac1\pi\int_0^{2\pi}\Bigl(\int_t^{2\pi}\cos nx\,\dd x\Bigr)f(t)\,\dd t
+     =-\frac1{n\pi}\int_0^{2\pi}f(t)\sin nt\,\dd t
+     =-\frac{b_n}{n}.
+  \end{aligned}
+  \]
+  同理（利用 $\int_0^{2\pi}f(t)\,\dd t=a_0\pi=0$），
+  \[
+    B_n=\frac1\pi\int_0^{2\pi}\Bigl(\int_t^{2\pi}\sin nx\,\dd x\Bigr)f(t)\,\dd t
+    =\frac1{n\pi}\int_0^{2\pi}f(t)\bigl(\cos nt-1\bigr)\dd t=\frac{a_n}{n}.
+  \]
+  因此
+  \[
+    \int_0^x f(t)\,\dd t=\frac{A_0}{2}
+    +\sum_{n=1}^{\infty}
+    \Bigl(-\frac{b_n}{n}\cos nx+\frac{a_n}{n}\sin nx\Bigr).
+  \]
+  令 $x=0$，得
+  \[
+    0=\frac{A_0}{2}-\sum_{n=1}^{\infty}\frac{b_n}{n}
+    \quad\Longrightarrow\quad
+    A_0=2\sum_{n=1}^{\infty}\frac{b_n}{n},
+  \]
+  这同时说明 $\displaystyle\sum_{n=1}^{\infty}\frac{b_n}{n}$ 收敛。综上即得
+  \eqref{eq:termwise-integration}。
+\end{proof}
+
+\begin{remark}
+  级数 $\sum_{n\ge1}b_n/n$ 收敛是必要条件。例如 $a_n=1$、$b_n=0$（$n\ge1$）时这个条件成立，但余弦系数不趋于零，违反 Riemann--Lebesgue 引理，故它并不充分。
+\end{remark}
+
+\subsection*{Fourier 级数的逐项可微性}
+
+求导使第 $n$ 次谐波的振幅变成原来的 $n$ 倍。由分部积分得到的首先是系数关系，若要把得到的级数写成等式，还须另证它以所需方式收敛。
+
+\begin{courseboard}
+\begin{theorem}\label{thm:termwise-diff}
+  设 $f\in C(\R)$ 以 $2\pi$ 为周期，$f$ 可导，且 $f'\in \mathcal R^1[0,2\pi]$。设
+  \[
+    f(x)\sim\frac{a_0}{2}+\sum_{n=1}^{\infty}
+    \bigl(a_n\cos nx+b_n\sin nx\bigr),
+  \]
+  则
+  \[
+    f'(x)\sim\sum_{n=1}^{\infty}
+    \bigl(nb_n\cos nx-na_n\sin nx\bigr).
+  \]
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace  从 $f'$ 的系数倒推，便无须先假定原级数可以逐项求导。若有有限个瑕点，在各连续段上分部积分后取端点极限，内边界项因 $f$ 连续而抵消。
+
+  周期性给出 $a_0(f')=(f(2\pi)-f(0))/\pi=0$。其余系数由 Fourier 系数的定义与分部积分（利用 $f$ 的周期性消去边界项），
+  \[
+    a_n(f')=\frac1\pi\int_{-\pi}^{\pi}f'(x)\cos nx\,\dd x
+    =\frac{n}{\pi}\int_{-\pi}^{\pi}f(x)\sin nx\,\dd x=nb_n,
+  \]
+  \[
+    b_n(f')=\frac1\pi\int_{-\pi}^{\pi}f'(x)\sin nx\,\dd x
+    =-\frac{n}{\pi}\int_{-\pi}^{\pi}f(x)\cos nx\,\dd x=-na_n,
+  \]
+  故 $f'(x)\sim\displaystyle\sum_{n=1}^{\infty}
+  \bigl(nb_n\cos nx-na_n\sin nx\bigr)$。
+\end{proof}
+
+\begin{courseboard}
+\begin{theorem}\label{thm:cesaro-diff}
+  设 $f\in C^1(\R)$ 以 $2\pi$ 为周期。则 $f'$ 的 Fourier 级数的 Cesàro 平均在 $\R$ 上一致收敛于 $f'$：
+  \[
+    \sigma_N(f')\rightrightarrows f'\qquad(N\to+\infty).
+  \]
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  由 $f\in C^1(\R)$ 且以 $2\pi$ 为周期，$f'$ 连续且以 $2\pi$ 为周期（特别地 $f'\in\mathcal R^1[0,2\pi]$）。由定理 \ref{thm:termwise-diff} 确定 $f'$ 的 Fourier 级数后，对连续周期函数 $f'$ 直接应用 Fejér 定理，即得 $\sigma_N(f')\rightrightarrows f'$。
+\end{proof}
+
+若仅假定 $f$ 可导且 $f'\in\mathcal R^1[0,2\pi]$，则在任意单侧极限 $f'(x_0\pm)$ 存在且有限的点处，由定理 \ref{thm:cesaro-convergence} 仍有 $\sigma_N(f')(x_0)\to\frac12(f'(x_0+)+f'(x_0-))$（由导数的 Darboux 性质，该值就是 $f'(x_0)$）。这仍是关于平均部分和的结论，要断言普通部分和收敛，仍需额外条件。
+
+\Needspace{10\baselineskip}
+\section*{本回拓展与选读}
+\StudyFurther{convex}{1}{22.4}{凸函数端点的斜率可能无界，怎样分部积分}
+设 $f=u-v$，$u,v$ 是闭区间上的有限凸函数。先看 $u$。割线斜率的单调性表明内点右导数 $g=u'_+$ 存在且单调不减。在任一内闭区间 $[s,t]$ 分割，对相邻两点 $x<y$ 有
+\[
+ g(x)(y-x)\le u(y)-u(x)\le g(y)(y-x).
+\]
+求和并细分，便有 $u(t)-u(s)=\int_s^t g$。
+
+端点处不必假定导数有界。$u$ 在端点连线下方，又在任一内点的支撑直线上方，故有界。$g$ 只可能从负变正，故 $u$ 至多先减后增，两个端点的内侧极限都有限。把积分分成 $g$ 保号的两段再令 $s\downarrow0,\ t\uparrow2\pi$，就得 $\int_0^{2\pi}|g|<\infty$。对 $v$ 同理。用 $h=u'_+-v'_+$，借助 $f$ 自身的连续性，可以写成
+\[
+ f(x)=f(0)+\int_0^x h(t)\,\dd t,\qquad 0\le x\le2\pi.
+\]
+实际使用的是两个凸函数的内侧极限之差，单个凸函数在端点的取值不必另作假设。
+
+在任一内闭区间 $[s,t]\subset(0,2\pi)$ 上，$h$ 是两个有界单调函数之差，因而 Riemann 可积。将 $f(x)=f(s)+\int_s^x h(r)\,\dd r$ 代入 $\int_s^t f(x)\cos(nx)\,\dd x$ 与 $\int_s^t f(x)\sin(nx)\,\dd x$ 并交换累次积分次序（与定理 \ref{thm:termwise-integration} 的做法相同），即得非 $C^1$ 情形下的分部积分公式：
+\[
+  \int_s^t f(x)\cos(nx)\,\dd x
+  =\Bigl[f(x)\frac{\sin nx}{n}\Bigr]_s^t-\frac1n\int_s^t h(r)\sin(nr)\,\dd r,
+\]
+正弦情形同理。令 $s\downarrow0$、$t\uparrow2\pi$，由 $f$ 的连续性与周期性（$f(2\pi)=f(0)$）知边界项消失，且由 $|h|$ 绝对可积知右端积分收敛到 $[0,2\pi]$ 上的广义积分，从而得到
+\[
+ na_n=-\frac1\pi\int_0^{2\pi}h(t)\sin(nt)\,\dd t,\qquad
+ nb_n=\frac1\pi\int_0^{2\pi}h(t)\cos(nt)\,\dd t.
+\]
+两端短段可由 $|h|$ 的绝对可积性统一压小。剩下的内闭区间上 $h$ 是两个有界单调函数之差，可用阶梯函数在积分平均意义下逼近。每个固定台阶上的振荡积分随 $n$ 趋于零，故两式都趋于零。
+
+\Needspace{22\baselineskip}
+\begin{chapterreview}
+\ReviewSection{回看章首：系数、单点改动与跳跃的辨认}
+圆环热传导把周期函数的分解问题自然落到三角函数系 $\{1,\cos nx,\sin nx\}$ 上。积化和差给出的正交性让我们在绝对可积周期函数类 $\mathcal R^1[0,2\pi]$（允许有限个普通间断点或无界瑕点）上用积分唯一读出 Fourier 系数 $a_n,b_n$；只给半周期数据时，偶延拓与奇延拓分别化出余弦级数与正弦级数，接缝处是否连续会影响高频系数的衰减速度，具体快慢还要看各段的光滑性（例如 $[0,\pi]$ 上的 $x$，奇延拓在接缝跳跃，系数仅按 $1/n$ 衰减；偶延拓在接缝连续，系数按 $1/n^2$ 衰减）。由于积分对有限个点的改写不敏感，所有系数、部分和 $S_N$ 与平均 $\sigma_N$ 都看不到单点上人为改动的数值；在锯齿波、方波的跳点处，由于两侧分段单调，Dirichlet 定理保证普通部分和趋于左右极限的均值 $\frac12(f(x_0+)+f(x_0-))$。不过，普通部分和在跳点旁会产生随 $N$ 贴近跳点却永不消退的 Gibbs 过冲，方波第一峰高度趋于 $C_*=\frac12+\frac1\pi\int_0^\pi\frac{\sin z}{z}\,\dd z\approx1.08949$，越出 $[0,1]$ 近 $9\%$。
+
+\ReviewSection{Dirichlet 核与 Fejér 核：振荡、发散与平均的代价}
+将部分和改写为卷积 $S_N=f*D_N$，收敛问题便归结为核的性态。Dirichlet 核 $D_N$ 积分为 $1$，却正负剧烈振荡，其绝对积分 $\|D_N\|_1\asymp\ln N\to+\infty$。一方面，远离零点时 $1/\sin(t/2)$ 有界，Riemann--Lebesgue 引理保证逐点收敛仅取决于 $x_0$ 附近的局部性态（局部性原理）；另一方面，由于 $\|D_N\|_1$ 无界，在 $x_0$ 附近仅靠连续性已压不住振荡的同号叠加，以 $D_N/(1+|D_N|)$ 为试验函数配合嵌套闭球论证便得到 Du Bois-Reymond 反例——存在连续周期函数使其部分和在某点发散。局部的定量控制可以保证普通部分和逐点收敛。Dini 条件直接让差商绝对可积，Dirichlet 定理则借助局部单调性（或有界变差）与第二积分中值定理保住相邻半波的抵消。
+
+改取算术平均 $\sigma_N=\frac1N\sum_{n=0}^{N-1}S_n=f*F_N$ 后，高频权重线性衰减，Fejér 核 $F_N$ 化为模平方而处处非负，成为“到恒同元的逼近”的典型范例。非负性与总质量为 $1$ 保证它保界且保连续模，消除 Gibbs 过冲。再利用远离原点的质量趋于零，便得到对一切连续周期函数的一致收敛（Fejér 定理），顺手推出 Weierstrass 第二逼近定理。在左右极限有限的跳点处，核的偶性使两侧各占一半质量，无须单调性，平均和也收敛于两侧均值。
+
+\ReviewSection{光滑性、微积分运算与向均方逼近的过渡}
+若要求普通部分和一致收敛，可以把条件落在整体光滑性上：每高一阶导数，分部积分借助周期性消去边界项而为系数多换一个 $n^{-1}$；再结合半波长平移，得到 $f\in C^{k,\alpha}$ 时 $a_n,b_n=O(n^{-k-\alpha})$（$\alpha\in(0,1]$），于是 $C^{1,\alpha}$ 已有系数绝对可和。即使低至 $C^\alpha$（$0<\alpha\le1$），借助带一致性的 Riemann--Lebesgue 引理，仍可分近、远两段证明 $S_N\rightrightarrows f$。微积分运算在频域呈现出不对称性：积分使函数变规整，故对任意 $f\in\mathcal R^1[0,2\pi]$ 均可先扣均值、再由变上限积分的连续有界变差性无条件证明逐项积分公式；求导则把第 $n$ 阶系数放大 $n$ 倍，分部积分只先确定导数的系数，对 $C^1$ 周期函数由 Fejér 定理可得平均一致收敛 $\sigma_N(f')\rightrightarrows f'$，普通部分和则仍需另查条件。
+
+至此，单点与一致收敛的边界已经摸清：逐点收敛对连续函数过于苛刻，一致收敛又把一切带跳跃的函数拒之门外。下一回将放弃逐点控制，改按整周期平方误差衡量逼近；在新的 $L^2$ 内积几何下，不仅所有平方可积函数的普通部分和都无条件均方收敛，而且正交分解与卷积思想还将顺势跨出周期框架，走向全实轴上的 Fourier 变换。
+\end{chapterreview}
+\begin{furtherreading}
+《下册》第 160 至 161 页定理 21.2.6 分开估计近段与远段。Tao 第 103 至 104 页引理 5.4.6 用模平方说明核非负。比较两个周期时用 $t=2\pi x$ 和 $\dd x=\dd t/(2\pi)$，勿漏核前的常数。
+\end{furtherreading}

@@ -1,0 +1,2324 @@
+\chapter{交换次序辨有向面积\quad 绕行闭路验有势条件}
+
+把两条切向量按相反次序送进有向面积，结果会翻一个负号；给曲面换一套参数，有向面积元会乘上换参的 Jacobi 行列式（连同符号，而不取绝对值）。另一方面，上一回末尾看到三维旋度依赖叉积，到四维及以上反对称矩阵 $D\vec f-(D\vec f)^{\mathsf T}$ 已不能再缩并为一个向量；即便是平面上局部满足 $Q_x=P_y$ 的无旋场，只要区域挖去一点，绕洞一周的环流仍可等于 $2\pi$。面对高维定向积分与整体拓扑障碍，需要一套不依赖维数与坐标轴选取的统一语言。
+
+本章顺着“外代数—微分形式微积分—拓扑与向量场应用”的路径展开全篇内容：先在有限维线性空间上由对偶基、张量积与反对称化算子构造外积和外代数，并在欧氏空间开集上定义微分 $q$-形式（§19.1）；接着建立拉回、参数曲面上的定向积分与外微分算子 $\dd$，证明 $\dd^2=0$、$\dd\varphi^*=\varphi^*\dd$ 及高维 Gauss--Green 公式 $\int_\Omega\dd\eta=\int_{\partial\Omega}\eta$（§19.2）；随后借助保边界光滑逼近与去心空间的闭非恰当径向通量形式证明 Brouwer 不动点定理，并由闭形式与恰当形式之差引出 de Rham 上同调群（§19.3）；再聚焦向量场的有势性，证明保守场、有势场与闭路积分为零的等价性及单连通区域上的充分条件，给出求势函数的方法（§19.4）；最后回到欧氏空间中的经典微分算子，以散度与 Laplace 算子的不变性为核心证明调和函数的平均值公式、极值原理、$C^\infty$ 光滑性与 Liouville 定理，推导极、柱、球坐标下的 Laplace 算子并系统整理三维旋度恒等式与分部积分公式（§19.5）。下面先从刻画有向面积的多重线性规则出发。
+
+\BookSection{19.1}{交替多重线性函数与外积}
+
+曲面积分里出现 $\dd y\wedge\dd z$ 而非普通乘积，有什么可检验的区别？给两条边 $u,v$，它们在 $yz$ 平面所张的有向面积是 $u_yv_z-u_zv_y$。它对每条边分别线性，交换边时变号，两边平行时为零。把这三条计算规则从坐标中提出来，就得到交替多重线性函数。
+
+\subsection{多重线性函数}
+
+设 $V$ 是实数域 $\R$ 上的 $n$ 维线性空间，$V^*$ 是 $V$ 的对偶空间：
+\[
+  V^* := \{\varphi: V \to \R \mid \varphi \text{ 为线性函数}\}.
+\]
+
+$V$ 的一组基 $\{v_j\}_{j=1}^n$ 是线性无关的向量组，使得对任意 $v \in V$，都存在唯一的实数 $\lambda_1,\dots,\lambda_n$ 满足
+\[
+  v = \lambda_1 v_1 + \cdots + \lambda_n v_n ,
+\]
+其中 $\lambda_1,\dots,\lambda_n$ 就是 $v$ 在该基下的分量。
+
+由此定义 $\varphi^j: V \to \R$（$j = 1,\dots,n$）：若 $v = \lambda_1 v_1 + \cdots + \lambda_n v_n$，则令 $\varphi^j(v) := \lambda_j$。坐标是在选定基之后才出现的，线性函数本身并不依赖这个选择。例如在平面取 $v_1=(1,0)$、$v_2=(1,1)$，则 $(x,y)=(x-y)v_1+yv_2$，所以 $\varphi^1(x,y)=x-y$，$\varphi^2(x,y)=y$。若直接用 $v_1$ 与 $(x,y)$ 作通常内积，得到的是 $x$，并不能读出第一个系数。对偶基真正要满足的条件是 $\varphi^i(v_j)=\delta_{ij}$。
+
+\begin{courseboard}
+\begin{proposition}[对偶基]
+  由上述坐标函数定义的 $\{\varphi^j\}_{j=1}^n$ 满足以下三条性质，从而构成 $V^*$ 的一组基，称为 $\{v_j\}_{j=1}^n$ 的\textbf{对偶基}：
+  \begin{enumerate}[label=(\arabic*)]
+    \item $\varphi^j \in V^*$，且 $\{\varphi^1,\dots,\varphi^n\}$ 在 $V^*$ 中线性无关；
+    \item 对任意 $v \in V$，有 $v = \sum\limits_{j=1}^{n} \varphi^j(v)\, v_j$；
+    \item 对任意 $\varphi \in V^*$，有 $\varphi = \sum\limits_{j=1}^{n} \varphi(v_j)\, \varphi^j$。
+  \end{enumerate}
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+  由坐标展开的唯一性，两个向量线性组合的第 $j$ 个坐标恰好是它们第 $j$ 个坐标的同一线性组合，故 $\varphi^j\in V^*$ 且 (2) 成立。若 $\sum_{i=1}^n c_i\varphi^i=0$，依次作用在 $v_j$ 上即得 $c_j=0$，故 $\{\varphi^j\}_{j=1}^n$ 线性无关。最后，对任意 $\varphi\in V^*$ 与 $v\in V$，由 $\varphi$ 的线性性及 (2) 得
+  \[
+    \sum_{j=1}^{n} \varphi(v_j)\, \varphi^j(v)
+    = \varphi\Bigl( \sum_{j=1}^{n} \varphi^j(v)\, v_j \Bigr)
+    = \varphi(v),
+  \]
+  从而 (3) 成立，且 $\{\varphi^j\}_{j=1}^n$ 是 $V^*$ 的一组基。
+\end{proof}
+
+将输入单个向量的线性函数推广到同时输入 $q$ 个向量的情形，便得到多重线性函数。
+
+\begin{courseconcept}
+\begin{definition}[\texorpdfstring{$q$ 重线性函数}{q 重线性函数}]
+  设 $q \in \Z_+$。如果函数
+  \[
+    \Phi: \underbrace{V \times \cdots \times V}_{q\ \text{个}} \longrightarrow \R
+  \]
+  关于每个分量均线性，即对任意 $\alpha,\beta \in \R$ 与 $u_1,u_1' \in V$ 都有
+  \[
+    \Phi(\alpha u_1 + \beta u_1', u_2, \dots, u_q)
+    = \alpha\, \Phi(u_1,\dots,u_q) + \beta\, \Phi(u_1', u_2, \dots, u_q),
+  \]
+  并且其余每一个位置固定其他变量后也满足同样的线性关系，则称 $\Phi$ 为 $V$ 上的一个{\bfseries 多重线性（实值）函数}。
+\end{definition}
+\end{courseconcept}
+
+$V$ 上 $q$ 重线性函数的全体记为 $\mathcal{L}_q(V)$。
+
+\begin{courseconcept}
+\begin{definition}[张量积]
+  设 $\varphi,\psi \in V^*$。在 $V \times V$ 上定义双线性函数
+  \[
+    \forall u,v \in V, \qquad (\varphi \otimes \psi)(u,v) := \varphi(u)\, \psi(v).
+  \]
+  （可验证 $\varphi \otimes \psi \in \mathcal{L}_2(V)$.）称 $\varphi \otimes \psi$ 为
+  $\varphi$ 与 $\psi$ 的一个{\bfseries 张量积}。
+\end{definition}
+\end{courseconcept}
+
+\begin{courseboard}
+\begin{proposition}
+  设 $V, V^*$，$\{v_i\}_{i=1}^n$，$\{\varphi^j\}_{j=1}^n$ 如上所设，$\Phi$ 为 $V$ 上的一个双线性函数，则
+  \[
+    \Phi = \sum_{i,j=1}^{n} \Phi_{ij}\, \varphi^i \otimes \varphi^j,
+    \qquad \text{其中 } \Phi_{ij} = \Phi(v_i, v_j).
+  \]
+\end{proposition}
+\end{courseboard}
+
+把 $u=\sum_i\varphi^i(u)v_i$、$v=\sum_j\varphi^j(v)v_j$ 代入 $\Phi(u,v)$，按两个位置分别展开即得公式。对偶基的张量积还有一个很具体的含义，
+\[
+ (\varphi^i\otimes\varphi^j)(v_k,v_l)=\delta_{ik}\delta_{jl}.
+\]
+它在这组基下的矩阵恰是第 $i$ 行第 $j$ 列为 $1$、其余为 $0$ 的矩阵单位。故这些函数线性无关，且
+\[
+  \dim \mathcal{L}_2(V) = n^2 .
+\]
+
+\begin{courseboard}
+\begin{corollary}
+  $\{\varphi^i \otimes \varphi^j\}_{i,j=1}^n$ 构成了 $\mathcal{L}_2(V)$ 的一组基。
+\end{corollary}
+\end{courseboard}
+
+\begin{courseconcept}
+\begin{definition}
+  \[
+    V^* \otimes V^* := \operatorname{span}\{\varphi \otimes \psi \mid \varphi,\psi \in V^*\}
+    = \mathcal{L}_2(V).
+  \]
+\end{definition}
+\end{courseconcept}
+
+一般地，可以把一个 $p$ 重线性函数与一个 $q$ 重线性函数通过张量积拼成 $(p+q)$ 重线性函数。
+
+\begin{courseconcept}
+\begin{definition}
+  设 $\varphi \in \mathcal{L}_p(V)$，$\psi \in \mathcal{L}_q(V)$，定义 $\varphi \otimes \psi \in \mathcal{L}_{p+q}(V)$ 为
+  \[
+    (\varphi \otimes \psi)(u_1,\dots,u_{p+q})
+    := \varphi(u_1,\dots,u_p)\, \psi(u_{p+1},\dots,u_{p+q}).
+  \]
+\end{definition}
+\end{courseconcept}
+
+\begin{courseboard}
+\begin{proposition}
+  张量积满足结合律，即对任意 $p,q,r \in \Z_+$ 及 $\varphi \in \mathcal{L}_p(V)$、$\psi \in \mathcal{L}_q(V)$、$\eta \in \mathcal{L}_r(V)$，恒有
+  \[
+    (\varphi \otimes \psi) \otimes \eta = \varphi \otimes (\psi \otimes \eta).
+  \]
+\end{proposition}
+\end{courseboard}
+
+\begin{courseboard}
+\begin{proposition}
+  设 $\Phi \in \mathcal{L}_q(V)$，则
+  \[
+    \Phi = \sum_{i_1,\dots,i_q=1}^{n}
+    \Phi_{i_1 \cdots i_q}\, \varphi^{i_1} \otimes \cdots \otimes \varphi^{i_q},
+    \qquad \Phi_{i_1 \cdots i_q} := \Phi(v_{i_1},\dots,v_{i_q}).
+  \]
+\end{proposition}
+\end{courseboard}
+
+将每个 $u_j$ 展成 $\sum_i\varphi^i(u_j)v_i$ 并逐个位置使用线性性，就得到上式。反过来把有序基向量组 $(v_{i_1},\dots,v_{i_q})$ 代入，只有相应的系数留下，故展开唯一。
+
+于是 $\{\varphi^{i_1} \otimes \cdots \otimes \varphi^{i_q}\}_{i_1,\dots,i_q=1}^n$
+构成 $\mathcal{L}_q(V)$ 的一组基，且
+\[
+  \dim \mathcal{L}_q(V) = n^q .
+\]
+
+设 $V, V^*$ 如上，$q \in \Z_+$。令 $\Sigma_q$ 表示 $\{1,\dots,q\}$ 的置换群。
+
+\begin{courseconcept}
+\begin{definition}
+  设 $\Phi \in \mathcal{L}_q(V)$，$\sigma \in \Sigma_q$。定义 $\sigma \Phi \in \mathcal{L}_q(V)$ 如下：
+  $\forall u_1,\dots,u_q \in V$，
+  \[
+    \sigma \Phi(u_1,\dots,u_q) := \Phi\bigl(u_{\sigma(1)},\dots,u_{\sigma(q)}\bigr).
+  \]
+\end{definition}
+\end{courseconcept}
+
+考察排列作用对多重线性函数的影响，便分出对称与反对称（交错）两类特殊张量。
+
+\begin{courseconcept}
+\begin{definition}
+  设 $\Phi \in \mathcal{L}_q(V)$。
+  \begin{enumerate}[label=(\arabic*)]
+    \item 若 $\forall \sigma \in \Sigma_q$，$\sigma \Phi = \Phi$，则称 $\Phi$ 为一个
+          $q$ 阶{\bfseries 对称} $q$ 次型，
+    \item 若 $\forall \sigma \in \Sigma_q$，$\sigma \Phi = \sgn(\sigma)\, \Phi$，则称
+          $\Phi$ 为一个{\bfseries 反对称} $q$ 次型，其中
+          \[
+            \sgn(\sigma) =
+            \begin{cases}
+              1, & \sigma \text{ 为偶置换},\\
+              -1, & \sigma \text{ 为奇置换}.
+            \end{cases}
+          \]
+  \end{enumerate}
+\end{definition}
+\end{courseconcept}
+
+全体对称 $q$ 次型的集合记为 $P_q V^*$，全体反对称 $q$ 次型的集合记为
+$\Lambda_q V^*$。
+
+\begin{remark}
+  对称 $\iff$ 交换任意两个分量不变：
+  \[
+    \Phi(\cdots, u_i, \cdots, u_j, \cdots) = \Phi(\cdots, u_j, \cdots, u_i, \cdots);
+  \]
+  反对称 $\iff$ 交换任意两个分量变号：
+  \[
+    \Phi(\cdots, u_i, \cdots, u_j, \cdots) = -\,\Phi(\cdots, u_j, \cdots, u_i, \cdots).
+  \]
+\end{remark}
+
+仅要求每个位置分别线性，不能推出任何换位规则。例如 $\varphi^1\otimes\varphi^2$ 在 $(v_1,v_2)$ 上为 $1$，交换后为 $0$。对称与反对称的判定只需检查两两换位，因为每个置换都可分解为一串这样的换位。
+
+\begin{courseconcept}
+\begin{definition}[对称化与反对称化]
+  设 $\Phi \in \mathcal{L}_q(V)$。定义{\bfseries 对称化算子}
+  \[
+    S_q(\Phi) := \frac{1}{q!} \sum_{\sigma \in \Sigma_q} \sigma \Phi,
+  \]
+  定义{\bfseries 反对称化算子}
+  \[
+    A_q(\Phi) := \frac{1}{q!} \sum_{\sigma \in \Sigma_q} \sgn(\sigma)\, \sigma \Phi .
+  \]
+  （可记 $S_q(\Phi) \in P_q V^*$，$A_q(\Phi) \in \Lambda_q V^*$.）
+\end{definition}
+\end{courseconcept}
+
+\begin{example}
+  \begin{enumerate}[label=\arabic*°,leftmargin=2.2em,labelwidth=1.2em]
+    \item $q = 2$，$\Phi = \varphi^i \otimes \varphi^j$，则 $\Phi \in \mathcal{L}_2(V)$，
+          且
+          \[
+            S_2(\Phi) := \frac{1}{2} \sum_{\sigma \in \Sigma_2} \sigma \Phi
+            = \frac{1}{2}\bigl( \varphi^i \otimes \varphi^j
+            + \varphi^j \otimes \varphi^i \bigr),
+          \]
+          \[
+            A_2(\Phi) := \frac{1}{2} \sum_{\sigma \in \Sigma_2} \sgn(\sigma)\, \sigma \Phi
+            = \frac{1}{2}\bigl( \varphi^i \otimes \varphi^j
+            - \varphi^j \otimes \varphi^i \bigr).
+          \]
+    \item $q = 3$，$\Phi = \varphi^i \otimes \varphi^j \otimes \varphi^k$，则
+          \begin{align*}
+            A_3(\Phi) = \frac{1}{6}\bigl(
+            &\varphi^i \otimes \varphi^j \otimes \varphi^k
+            + \varphi^j \otimes \varphi^k \otimes \varphi^i
+            + \varphi^k \otimes \varphi^i \otimes \varphi^j \\
+            &- \varphi^j \otimes \varphi^i \otimes \varphi^k
+            - \varphi^k \otimes \varphi^j \otimes \varphi^i
+            - \varphi^i \otimes \varphi^k \otimes \varphi^j \bigr).
+          \end{align*}
+  \end{enumerate}
+\end{example}
+
+\begin{courseboard}
+\begin{proposition}
+  对任意 $\Phi\in\mathcal{L}_q(V)$，对称化与反对称化满足下列性质。
+  \begin{enumerate}[label=(\arabic*)]
+    \item $S_q, A_q$ 为 $\mathcal{L}_q(V)$ 的线性映射，
+    \item $S_q(\Phi) \in P_q V^*$，$A_q(\Phi) \in \Lambda_q V^*$，
+    \item 若 $\Phi \in P_q V^*$，则 $S_q(\Phi) = \Phi$，若 $\Phi \in \Lambda_q V^*$，则
+          $A_q(\Phi) = \Phi$。
+  \end{enumerate}
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+  两个平均算子都是线性映射。给平均后的结果再作一次置换 $\tau$，求和指标从 $\sigma$ 变成 $\tau\sigma$，仍恰好遍历整个置换群。第一种平均不变，第二种由 $\sgn(\sigma)=\sgn(\tau)\sgn(\tau\sigma)$ 多出因子 $\sgn(\tau)$。若原函数已有相应对称性，求和中的每一项都等于原函数，平均后自然不变。
+\end{proof}
+
+\begin{classroomqa}[对称部分和反对称部分相加，能否还原任意多重线性函数？]
+二阶时可以，直接相加就有 $S_2+A_2=I$。当空间维数至少为二时，三阶可取 $\Phi=\varphi^1\otimes\varphi^1\otimes\varphi^2$。前两项相同使 $A_3(\Phi)=0$，而在 $(v_1,v_1,v_2)$ 上，$\Phi$ 的值为 $1$，$S_3(\Phi)$ 的值只有 $1/3$。这也说明它不可能写成一个全对称函数和一个全反对称函数之和，因为这两类函数被另一种平均算子作用时都得到零。
+\end{classroomqa}
+
+为了稍后将两个反对称张量相乘并保证乘法满足结合律，先说明反对称化算子 $A_q$ 与张量积配合时可以“合并吸收”内层的反对称化。
+
+\begin{courseboard}
+\begin{proposition}
+  设 $\Phi_1 \in \mathcal{L}_p(V)$，$\Phi_2 \in \mathcal{L}_q(V)$，则
+  \[
+    A_{p+q}\bigl( A_p(\Phi_1) \otimes A_q(\Phi_2) \bigr)
+    = A_{p+q}(\Phi_1 \otimes \Phi_2).
+  \]
+\end{proposition}
+\end{courseboard}
+
+理由是先在前 $p$ 个、后 $q$ 个位置内各作一次置换，再对全部位置反对称化时，只多出这两个置换的符号之积。它与内部反对称化的符号相乘恰为 $1$。共有 $p!q!$ 个这样的相同项，正好抵消内部的归一化分母。
+
+那么 $\Lambda_q V^*$ 的基是什么，维数又是多少？任取 $\Phi \in \Lambda_q V^* \subseteq \mathcal{L}_q(V)$，将其展成张量基的线性组合
+\[
+  \Phi = \sum_{i_1,\dots,i_q=1}^{n}
+  \Phi_{i_1 \cdots i_q}\, \varphi^{i_1} \otimes \cdots \otimes \varphi^{i_q},
+  \qquad \Phi_{i_1 \cdots i_q} = \Phi(v_{i_1},\dots,v_{i_q}).
+\]
+由反对称性，
+\[
+  \Phi_{i_1 \cdots i_k \cdots i_l \cdots i_q}
+  = -\,\Phi_{i_1 \cdots i_l \cdots i_k \cdots i_q},
+\]
+于是对任意 $\sigma \in \Sigma_q$ 均有
+\[
+  \Phi_{i_1 \cdots i_q} = \sgn(\sigma)\, \Phi_{i_{\sigma(1)} \cdots i_{\sigma(q)}} .
+\]
+
+\begin{courseboard}
+\begin{proposition}
+  设 $\Phi \in \Lambda_q V^*$，$\Phi_{i_1 \cdots i_q} = \Phi(v_{i_1},\dots,v_{i_q})$。对 $1$-形式 $\varphi^{i_1},\dots,\varphi^{i_q}$，暂记它们的带符号排列和为
+  \[
+    \varphi^{i_1} \wedge \cdots \wedge \varphi^{i_q}
+    := \sum_{\sigma \in \Sigma_q} \sgn(\sigma)\,
+    \varphi^{i_{\sigma(1)}} \otimes \cdots \otimes \varphi^{i_{\sigma(q)}}
+    = q!\,A_q\bigl(\varphi^{i_1}\otimes\cdots\otimes\varphi^{i_q}\bigr),
+  \]
+  则
+  \[
+    \Phi = \sum_{i_1 < \cdots < i_q} \Phi_{i_1 \cdots i_q}\,
+    \varphi^{i_1} \wedge \cdots \wedge \varphi^{i_q}.
+  \]
+\end{proposition}
+\end{courseboard}
+
+其中最后一个等号来自在求和号中作代换 $\tau=\sigma^{-1}$（因为 $\sgn(\tau)=\sgn(\sigma)$ 且 $\varphi^{i_{\sigma(1)}}(u_1)\cdots\varphi^{i_{\sigma(q)}}(u_q)=\varphi^{i_1}(u_{\tau(1)})\cdots\varphi^{i_q}(u_{\tau(q)})$）。有重复指标的分量因反对称性必为零；其余分量按指标排成严格递增次序后分组，每组的置换符号恰好拼出上述带符号排列和。反过来代入递增的基向量组 $(v_{j_1},\dots,v_{j_q})$ 就能单独读出系数 $\Phi_{j_1\cdots j_q}$，故 $\{\varphi^{i_1}\wedge\cdots\wedge\varphi^{i_q}\}_{i_1<\cdots<i_q}$ 线性无关，构成 $\Lambda_q V^*$ 的一组基。
+
+\begin{remark}
+  $q = 2$ 时 $\varphi^1 \wedge \varphi^1 = 0$，$\varphi^2 \wedge \varphi^2 = 0$，且
+  \[
+    \varphi^1 \wedge \varphi^2 = \varphi^1 \otimes \varphi^2
+    - \varphi^2 \otimes \varphi^1 .
+  \]
+\end{remark}
+
+\begin{courseboard}
+\begin{corollary}
+  $\dim \Lambda_q V^* = \dbinom{n}{q}$（特别地，当 $q>n$ 时 $\Lambda_q V^*=\{0\}$）。
+\end{corollary}
+\end{courseboard}
+
+补充定义 $\Lambda_0 V^* := \R$，$\Lambda_1 V^* = V^*$。下面对任意次数的两个反对称张量定义二元外积。两个反对称张量的直接张量积一般不再反对称，因此须再施加反对称化，并配以组合数系数，使其既满足结合律又与上面 $1$-形式的记号吻合。
+
+\begin{courseconcept}
+\begin{definition}[外积]
+  设 $\omega \in \Lambda_p V^*$，$\eta \in \Lambda_q V^*$，定义
+  \[
+    \omega \wedge \eta := \frac{(p+q)!}{p!\, q!}\, A_{p+q}(\omega \otimes \eta).
+  \]
+  当 $p=0$ 或 $q=0$ 时，规定外积即为普通数乘。
+\end{definition}
+\end{courseconcept}
+
+\begin{courseboard}
+\begin{proposition}[外积的运算律]
+  设 $\omega,\omega_1,\omega_2\in\Lambda_k V^*$，$\eta,\eta_1,\eta_2\in\Lambda_l V^*$，$\zeta\in\Lambda_j V^*$。外积满足下列运算律：
+  \begin{enumerate}[label=(\arabic*)]
+    \item （分配律）
+          \[
+            (\omega_1 + \omega_2) \wedge \eta = \omega_1 \wedge \eta + \omega_2 \wedge \eta,
+            \qquad
+            \omega \wedge (\eta_1 + \eta_2) = \omega \wedge \eta_1 + \omega \wedge \eta_2 ;
+          \]
+    \item （反对称性）
+          \[
+            \omega \wedge \eta = (-1)^{kl}\, \eta \wedge \omega
+          \]
+          （例如当 $k=l=1$ 时，$(\omega\wedge\eta)(v_1,v_2)=\omega(v_1)\eta(v_2)-\omega(v_2)\eta(v_1)=-(\eta\wedge\omega)(v_1,v_2)$）；
+    \item （结合律）
+          \[
+            (\omega \wedge \eta) \wedge \zeta = \omega \wedge (\eta \wedge \zeta).
+          \]
+  \end{enumerate}
+\end{proposition}
+\end{courseboard}
+
+分配律直接来自张量积和 $A_{k+l}$ 的线性性；反对称性是因为把后 $l$ 个变量整体移到前 $k$ 个变量之前需要 $kl$ 次相邻换位，从而在反对称化求和中多出因子 $(-1)^{kl}$。至于结合律，利用前面关于 $A$ 的合并恒等式（以及 $A_j(\zeta)=\zeta$），可得
+\[
+  (\omega\wedge\eta)\wedge\zeta
+  =\frac{(k+l+j)!}{(k+l)!\,j!}A_{k+l+j}\Bigl(\frac{(k+l)!}{k!\,l!}A_{k+l}(\omega\otimes\eta)\otimes\zeta\Bigr)
+  =\frac{(k+l+j)!}{k!\,l!\,j!}A_{k+l+j}(\omega\otimes\eta\otimes\zeta),
+\]
+而 $\omega\wedge(\eta\wedge\zeta)$ 化简后给出完全相同的右端。
+
+有了结合律之后，多个形式连乘不再依赖括号次序。特别地，对 $q$ 个 $1$-形式 $\psi^1,\dots,\psi^q\in V^*$ 逐次作二元外积，归纳利用上述合并公式立得
+\[
+  \psi^1\wedge\cdots\wedge\psi^q
+  = q!\,A_q(\psi^1\otimes\cdots\otimes\psi^q)
+  = \sum_{\sigma\in\Sigma_q}\sgn(\sigma)\,\psi^{\sigma(1)}\otimes\cdots\otimes\psi^{\sigma(q)},
+\]
+这表明刚才在基底展开中暂用的记号 $\varphi^{i_1}\wedge\cdots\wedge\varphi^{i_q}$ 与这里按二元外积逐次相乘的结果完全一致。再结合分配律，立即得到外积的坐标展开式。
+
+\begin{remark}
+  若 $\Phi \in \Lambda_p V^*$，$\psi \in \Lambda_q V^*$，则
+  \[
+    \Phi \wedge \psi
+    = \sum_{i_1 < \cdots < i_p} \ \sum_{j_1 < \cdots < j_q}
+    \Phi_{i_1 \cdots i_p}\, \psi_{j_1 \cdots j_q}\,
+    \varphi^{i_1} \wedge \cdots \wedge \varphi^{i_p}
+    \wedge \varphi^{j_1} \wedge \cdots \wedge \varphi^{j_q}.
+  \]
+\end{remark}
+
+\begin{courseboard}
+\begin{proposition}
+  设 $\{\psi^i\}_{i=1}^q \subseteq V^*$，$\{w_j\}_{j=1}^q \subseteq V$，则
+  \[
+    (\psi^1 \wedge \cdots \wedge \psi^q)(w_1,\dots,w_q)
+    = \det\bigl( \psi^i(w_j) \bigr)_{q \times q}.
+  \]
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace 每个排列都把 $q$ 个函数各配给一个向量，互换两个向量会把各项重新配对，每一对的置换符号相反，正好逐项给出行列式的展开。
+
+  由 $\psi^1\wedge\cdots\wedge\psi^q=q!\,A_q(\psi^1\otimes\cdots\otimes\psi^q)$ 及定义，
+  \begin{align*}
+    (\psi^1 \wedge \cdots \wedge \psi^q)(w_1,\dots,w_q)
+    &= \sum_{\sigma \in \Sigma_q} \sgn(\sigma)\,
+       (\psi^1 \otimes \cdots \otimes \psi^q)
+       \bigl(w_{\sigma(1)},\dots,w_{\sigma(q)}\bigr)\\
+    &= \sum_{\sigma \in \Sigma_q} \sgn(\sigma)\,
+       \psi^1(w_{\sigma(1)})\, \psi^2(w_{\sigma(2)}) \cdots
+       \psi^q(w_{\sigma(q)})\\
+    &= \det\bigl( \psi^i(w_j) \bigr)_{q \times q}.
+  \end{align*}
+\end{proof}
+
+\subsection{外代数}
+
+下文也把 $\Lambda_q V^*$ 写作 $\Lambda^q V^*$，两者都表示交替的 $q$ 重线性函数空间。
+例如在 $\R^3$ 中，$\dd x\wedge\dd y$ 只量投影到 $xy$ 平面上的有向面积。它遇到竖直的一条边便给出零，遇到按顺序排好的 $e_1,e_2$ 则给出 $1$。这样就能通过逐个代入基向量，读出一个形式的全部系数。
+\begin{courseconcept}
+\begin{definition}
+  \[
+    \Lambda^* V^* = \bigoplus_{q=0}^{n} \Lambda^q V^*,
+  \]
+  称为 $V^*$ 上的{\bfseries 外代数}（分层代数）。
+\end{definition}
+\end{courseconcept}
+
+\begin{remark}
+  外代数中的元素是有限个各阶外形式之和，这与多项式
+  \[
+    a_0 + a_1 x + a_2 x^2 + \cdots + a_n x^n
+  \]
+  是各次项之和的情形类似。例如
+  \[
+    \varphi^1 \wedge \varphi^2 + \varphi^3
+    + \varphi^4 \wedge \varphi^1 \wedge \varphi^5 \in \Lambda^* V^* \qquad(n\ge5).
+  \]
+  这里三项依次有两个、一个和三个输入位置，不能把它们当作同一种多重线性函数去求值。直和把各次分量分别保留。外积时逐项分配，最后再把同次数的项收在一起。
+\end{remark}
+
+\begin{example}
+  设 $\Phi = \varphi^2 \wedge \varphi^4 \in \Lambda^2 V^*$，
+  $\Psi = \varphi^1 \wedge \varphi^2 + \varphi^1 \wedge \varphi^3 \wedge \varphi^5$，则
+  \[
+    \Phi \wedge \Psi
+    = 0 + \varphi^2 \wedge \varphi^4 \wedge \varphi^1 \wedge \varphi^3 \wedge \varphi^5
+    = -\,\varphi^1 \wedge \varphi^2 \wedge \varphi^3 \wedge \varphi^4 \wedge \varphi^5 .
+  \]
+  第一项含两个 $\varphi^2$，故消失。第二项的指标序列 $(2,4,1,3,5)$ 中，$1$ 越过 $4,2$ 需换两次，$3$ 越过 $4$ 还要换一次，所以符号为负。
+\end{example}
+
+下面把这套抽象代数放进欧氏空间的每一点，取一对最常用的具体空间 $V$ 与 $V^*$。
+
+固定 $p \in \R^n$。取 $V$ 为全体经过 $p$ 点的 $C^1$ 曲线在 $p$ 处的切向量之集，称之为 $p$ 处的\textbf{切空间}，记作 $T_p \R^n$；它作为线性空间与 $\R^n$ 相同，标准基为 $\{e_1,\dots,e_n\}$。在欧氏空间中，每个向量 $v$ 都是曲线 $t\mapsto p+tv$ 在零时刻的速度。为什么还要特意标出基点 $p$？若把运动限制在单位球面，曲线 $\gamma$ 满足 $\gamma(0)=p$，由 $|\gamma(t)|^2=1$ 得 $p\cdot\gamma'(0)=0$；反过来，对 $p\cdot v=0$，取 $\gamma(t)=(p+tv)/|p+tv|$，就有 $\gamma'(0)=v$。球面上各点的切空间都是平面 $p^\perp$，随 $p$ 改变，可见切空间里的向量与曲面上的点承担着不同角色。
+
+固定 $p$ 的一个开邻域，令 $D_p$ 为在该邻域上有定义且在 $p$ 处可微的所有实函数构成的线性空间。在
+$D_p$ 上定义等价关系 $\sim$：称 $f, g \in D_p$ 等价，记作 $f \sim g$，如果
+\[
+  \nabla f(p) = \nabla g(p).
+\]
+这要求两函数图像在相应点的切超平面平行，允许 $f(p)$ 与 $g(p)$ 不同。例如在原点，$x+2y$ 与 $7+x+2y+y^2$ 有相同的一阶线性部分。在商空间中取 $[f]+[g]=[f+g]$、$\lambda[f]=[\lambda f]$。若把代表元换为 $f_1\sim f,\ g_1\sim g$，则 $\nabla(f_1+g_1)(p)=\nabla(f+g)(p)$，数乘同理，故定义与代表元无关。
+
+$D_p / \sim$ 为等价类构成的集合，它也是线性空间，其元素为等价类。设
+$f \in D_p$ 所在的等价类为 $\dd f(p)$，称之为 $f$ 的\textbf{全微分}。定义
+\[
+  T_p^* \R^n := D_p / \sim,
+\]
+称为 $p$ 处的\textbf{余切空间}。
+
+\begin{courseboard}
+\begin{proposition}
+  $(T_p \R^n)^* = T_p^* \R^n$。
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace  把函数沿着指定方向求导，只用到等价类中保留下来的一阶信息。再让坐标函数逐个去量基向量，就能检验这个配对有没有丢掉信息。
+
+  对任意 $\dd f(p)\in T_p^*\R^n$，令 $a_i=\partial_i f(p)$。函数 $f-\sum_i a_i x_i$ 在 $p$ 处的梯度为零，所以它与零函数等价。因而
+  \[
+    \dd f(p) = \sum_{i=1}^{n} \frac{\partial f}{\partial x_i}(p)\, \dd x_i(p),
+  \]
+  其中 $\dd x_i(p)$ 是坐标函数 $x \mapsto x_i$ 所在的等价类。于是
+  \[
+    \operatorname{span}\{\dd x_i\}_{i=1}^n = T_p^* \R^n .
+  \]
+  下面定义一个配对：任取 $\dd f(p) \in T_p^* \R^n$，$\vec u \in T_p \R^n$，定义
+  \[
+    \dd f(p)(\vec u) := \nabla f(p) \cdot \vec u = \partial_{\vec u} f(p),
+  \]
+  它关于 $\vec u$ 线性，故 $\dd f(p) \in (T_p \R^n)^*$。再考察
+  \[
+    \dd x_i(p)(\vec e_j) = \nabla x_i \cdot \vec e_j = \delta_{ij},
+  \]
+  故 $\{\dd x_j\}_{j=1}^n$ 线性无关，从而 $\{\dd x_j\}_{j=1}^n$ 与
+  $\{e_i\}_{i=1}^n$ 分别为 $T_p^* \R^n$ 与 $T_p \R^n$ 的基，且互为对偶基：
+  \[
+    \{e_i\}_{i=1}^n \;\longleftrightarrow\; \{\dd x_j\}_{j=1}^n .
+  \]
+\end{proof}
+
+由之前的讨论，
+\[
+  \Lambda^q (T_p \R^n)^*
+  = \operatorname{span}\bigl\{ \dd x_{i_1} \wedge \cdots \wedge \dd x_{i_q}
+  \bigm| 1 \le i_1 < i_2 < \cdots < i_q \le n \bigr\},
+\]
+即 $p$ 处的 $q$ 重线性反对称函数之全体。特别地
+\[
+  \Lambda^0 (T_p \R^n)^* = \R, \qquad
+  \Lambda^1 (T_p \R^n)^* = T_p^* \R^n
+  = \{ a_1 \dd x_1 + \cdots + a_n \dd x_n \mid a_j \in \R \}.
+\]
+
+\begin{classroomqa}[为什么向量的分量和一次形式的系数常把指标写在不同高度？]
+取基 $E=(e_1,\ldots,e_n)$，用列向量 $x$ 记 $v=Ex$ 的坐标。线性函数 $\lambda$ 的系数也排成一列，记为 $a$，其中 $a_i=\lambda(e_i)$。换基 $E'=EP$ 后，向量和线性函数本身都不变。它们的新坐标却按两种规则变化，
+\[
+ x'=P^{-1}x,\qquad a'=P^{\mathsf T}a,\qquad
+ (a')^{\mathsf T}x'=a^{\mathsf T}x .
+\]
+只把第一根基向量拉长一倍，向量的第一分量减半，线性函数在这根基向量上的值却加倍。两者相乘，倍数刚好消掉。为区别这两种换基规律，常把向量分量记作 $x^i$，称反变分量，把一次形式系数记作 $a_i$，称协变分量。课本也常把欧氏坐标一律记作 $x_i$，要结合它在公式中所指的对象来读。
+\end{classroomqa}
+
+将逐点给出的交错 $q$-张量平滑地粘贴到开集 $D\subseteq\R^n$ 的每一点上，就得到微分形式。
+
+\begin{courseconcept}
+\begin{definition}[微分形式]
+  设 $D \subseteq \R^n$ 为开集。从 $D$ 到 $\Lambda^q(\R^n)^*$ 的映射称为 $D$ 上的一个
+  $q$-形式（$q$ 次{\bfseries 微分形式}），即
+  \[
+    \omega: p \longmapsto \omega(p) \in \Lambda^q (T_p \R^n)^* .
+  \]
+\end{definition}
+\end{courseconcept}
+
+设 $\omega$ 为 $D$ 上的 $q$-形式。
+\begin{enumerate}[label=\arabic*°,leftmargin=2.2em,labelwidth=1.2em]
+  \item $q = 0$：$\omega$ 为 $D$ 上的普通函数。
+  \item $q = 1$：则
+        \[
+          \omega(x) = \sum_{j=1}^{n} \alpha_j(x)\, \dd x_j .
+        \]
+        例如，设 $f$ 在 $D$ 上可微，$\dd f(p) \in T_p^* \R^n$，故 $\dd f$ 为 $D$ 上的
+        $1$-形式，
+        \[
+          \dd f(p) = \sum_{j=1}^{n} \frac{\partial f}{\partial x_j}(p)\, \dd x_j .
+        \]
+  \item $q = n$：
+        \[
+          \omega(x) = f(x)\, \dd x_1 \wedge \dd x_2 \wedge \cdots \wedge \dd x_n ,
+        \]
+        特别地，$\omega = \dd x_1 \wedge \cdots \wedge \dd x_n$ 称为\textbf{体积形式}。
+  \item $q > n$：$\omega \equiv 0$。
+  \item 一般的 $q \in \{0,1,\dots,n\}$：
+        \[
+          \omega(x) = \sum_{i_1 < \cdots < i_q}
+          \omega_{i_1 \cdots i_q}(x)\, \dd x_{i_1} \wedge \cdots \wedge \dd x_{i_q} .
+        \]
+\end{enumerate}
+\begin{example}[一个外积测量哪块面积]
+设 $\alpha=\dd x+2\dd y$，$\beta=3\dd x-\dd y$。直接展开时 $\dd x\wedge\dd x$、$\dd y\wedge\dd y$ 都消失，交叉项给出
+\[
+  \alpha\wedge\beta=-7\,\dd x\wedge\dd y.
+\]
+在 $u=(1,1)$、$v=(2,1)$ 上，右端的值为 $7$。若先求 $\alpha(u)=3,\ \alpha(v)=4,\ \beta(u)=2,\ \beta(v)=5$，再算 $3\cdot5-4\cdot2$，也是 $7$。前一算法先变换测量工具，后一算法先变换被测的两条边。拉回将这两种计算联系起来。
+\end{example}
+
+\BookSection{19.2}{拉回、形式的积分与外微分}
+
+\subsection{微分形式的拉回}
+
+设 $\varphi$ 把参数送到空间点。参数速度可以顺着 $D\varphi$ 送过去，形式却要在参数域里接受速度作为输入。因而先把各个速度送过去，再让目标空间的形式测量它们，结果便是拉回。计算时既要把系数复合 $\varphi$，也要把 $\dd x_i$ 换成 $\dd\varphi_i$。
+
+\begin{example}[坐标变换下的体积形式]
+  设 $D\subseteq\R^n$ 为开集，$\varphi=(\varphi_1,\dots,\varphi_n)^{\mathsf{T}}:D\to\R^n$ 可微。则
+  \begin{align*}
+    \dd\varphi_1\wedge\cdots\wedge\dd\varphi_n
+    &=\Bigl(\sum_{j=1}^n\frac{\partial\varphi_1}{\partial x_j}\dd x_j\Bigr)\wedge\cdots\wedge
+      \Bigl(\sum_{j=1}^n\frac{\partial\varphi_n}{\partial x_j}\dd x_j\Bigr)\\
+    &=\sum_{j_1,\dots,j_n=1}^n
+      \frac{\partial\varphi_1}{\partial x_{j_1}}\cdots\frac{\partial\varphi_n}{\partial x_{j_n}}\,
+      \dd x_{j_1}\wedge\cdots\wedge\dd x_{j_n}\\
+    &=\sum_{\substack{j_1,\dots,j_n\\ \text{互不相同}}}
+      \frac{\partial\varphi_1}{\partial x_{j_1}}\cdots\frac{\partial\varphi_n}{\partial x_{j_n}}\,
+      \dd x_{j_1}\wedge\cdots\wedge\dd x_{j_n}\\
+    &=\sum_{\sigma\in\Sigma_n}\sgn(\sigma)\,
+      \frac{\partial\varphi_1}{\partial x_{\sigma(1)}}\cdots\frac{\partial\varphi_n}{\partial x_{\sigma(n)}}\,
+      \dd x_1\wedge\cdots\wedge\dd x_n\\
+    &=\det\Bigl(\frac{\partial\varphi_i}{\partial x_j}\Bigr)_{n\times n}\dd x_1\wedge\cdots\wedge\dd x_n
+      =\frac{\partial(\varphi_1,\dots,\varphi_n)}{\partial(x_1,\dots,x_n)}\,
+      \dd x_1\wedge\cdots\wedge\dd x_n.
+  \end{align*}
+\end{example}
+
+下面讨论一般次数的形式在映射下如何拉回，先从每一点处的线性运算出发。
+
+\Needspace{12\baselineskip}
+\begin{courseconcept}
+\begin{definition}
+  设 $L:U\to V$ 为线性映射，$U,V$ 为有限维线性空间。
+  \begin{enumerate}[label=(\arabic*)]
+    \item 设 $\phi\in V^*$。定义 $L^*\phi\in U^*$ 如下：
+    \[
+      L^*\phi:=\phi\circ L,
+    \]
+    即 $\forall\vec u\in U$，$(L^*\phi)(\vec u):=\phi(L\vec u)$。称 $L^*\phi$ 为 $\phi$ 在 $L$ 下的拉回，
+    并称 $L^*:V^*\to U^*$ 为拉回映射。对偶地，$\phi:V\to\R$ 被拉回为 $\phi\circ L:U\to\R$。
+    \item 设 $\Phi$ 为 $V$ 上的一个 $q$ 重线性函数，即 $\Phi\in\mathcal L_q(V)$。则定义
+    $L^*\Phi\in\mathcal L_q(U)$ 如下：
+    \[
+      L^*\Phi(\vec u_1,\dots,\vec u_q):=\Phi(L\vec u_1,\dots,L\vec u_q).
+    \]
+  \end{enumerate}
+\end{definition}
+\end{courseconcept}
+
+\begin{example}
+  设 $\phi^1,\dots,\phi^q\in V^*$，则 $\phi^1\otimes\cdots\otimes\phi^q\in\mathcal L_q(V)$，且
+  \begin{align*}
+    L^*(\phi^1\otimes\cdots\otimes\phi^q)(\vec u_1,\dots,\vec u_q)
+    &=(\phi^1\otimes\cdots\otimes\phi^q)(L\vec u_1,\dots,L\vec u_q)\\
+    &=\phi^1(L\vec u_1)\cdots\phi^q(L\vec u_q)\\
+    &=(L^*\phi^1)(\vec u_1)\cdots(L^*\phi^q)(\vec u_q)\\
+    &=(L^*\phi^1\otimes\cdots\otimes L^*\phi^q)(\vec u_1,\dots,\vec u_q).
+  \end{align*}
+  故
+  \[
+    L^*(\phi^1\otimes\cdots\otimes\phi^q)=(L^*\phi^1)\otimes\cdots\otimes(L^*\phi^q).
+  \]
+  由此，对楔积同样有
+  \[
+    L^*(\phi^1\wedge\cdots\wedge\phi^q)=(L^*\phi^1)\wedge\cdots\wedge(L^*\phi^q).
+  \]
+\end{example}
+
+设 $D\subseteq\R^n$ 为开集，$\varphi:D\to\R^m$ 可微。对 $x\in D$，切映射
+\[
+  \dd\varphi_x:T_x\R^n\longrightarrow T_{\varphi(x)}\R^m
+\]
+为线性映射，定义为
+\[
+  \dd\varphi_x(\vec u):=
+  \begin{pmatrix}
+    \dd\varphi_1(\vec u)\\
+    \vdots\\
+    \dd\varphi_m(\vec u)
+  \end{pmatrix}
+  =
+  \begin{pmatrix}
+    \nabla\varphi_1(x)\cdot\vec u\\
+    \vdots\\
+    \nabla\varphi_m(x)\cdot\vec u
+  \end{pmatrix}
+  =D\varphi(x)\,\vec u,
+\]
+其中 $D\varphi(x)=\Bigl(\dfrac{\partial\varphi_i}{\partial x_j}(x)\Bigr)_{m\times n}$ 为 $\varphi$ 在 $x$ 处的导数矩阵（Jacobi 矩阵），右端为 $m\times n$ 矩阵与 $n\times 1$ 列向量的乘积。
+
+设 $\omega$ 为 $\R^m$ 上的一个 $q$ 形式，则定义 $\varphi^*\omega$ 为 $D$ 上的一个 $q$ 形式：
+\[
+  (\varphi^*\omega)_x:=(\dd\varphi_x)^*\bigl(\omega_{\varphi(x)}\bigr),
+\]
+即对任意 $\vec u_1,\dots,\vec u_q\in T_xD$，
+\[
+  (\varphi^*\omega)_x(\vec u_1,\dots,\vec u_q)
+  =\omega_{\varphi(x)}\bigl(\dd\varphi_x(\vec u_1),\dots,\dd\varphi_x(\vec u_q)\bigr).
+\]
+称 $\varphi^*$ 为 $\varphi$ 诱导的拉回映射。这里 $\dd\varphi_x$ 把 $T_xD$ 线性地映到
+$T_{\varphi(x)}\R^m$，而拉回 $\varphi^*$ 把 $\R^m$ 上的 $q$ 形式拉回到 $D$ 上。
+
+\begin{courseboard}
+\begin{proposition}[拉回的性质]
+  设 $\varphi$ 可微，$\omega,\eta$ 为 $q$ 形式，$f$ 为函数。则
+  \begin{enumerate}[label=(\arabic*)]
+    \item $\varphi^*(\omega+\eta)=\varphi^*\omega+\varphi^*\eta$，
+    \item $\varphi^*(f\omega)=(f\circ\varphi)\,\varphi^*\omega$，
+    \item 若 $f$ 可微，则 $\varphi^*(\dd f)=\dd(f\circ\varphi)$，
+    \item 若 $\omega,\eta$ 分别为 $p,q$ 形式，则
+      $\varphi^*(\omega\wedge\eta)=\varphi^*\omega\wedge\varphi^*\eta$，
+    \item 若 $\psi:\R^m\to\R^k$ 可微，$\omega$ 为 $\R^k$ 上的 $q$ 形式，则
+      $(\psi\circ\varphi)^*\omega=\varphi^*(\psi^*\omega)$。
+  \end{enumerate}
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}[证明 (3)]
+  \textbf{思路：}\enspace  两个一次形式相等，只要它们测得的每个方向导数都相等，这一步正是多元复合函数的链式法则。
+
+  设 $\vec u\in T_x\R^n$。由定义与链式法则，
+  \begin{align*}
+    \bigl(\varphi^*(\dd f)\bigr)_x(\vec u)
+    &=\dd f_{\varphi(x)}\bigl(\dd\varphi_x(\vec u)\bigr)
+     =\dd f_{\varphi(x)}\bigl(D\varphi(x)\vec u\bigr)\\
+    &=\nabla f\bigl(\varphi(x)\bigr)\cdot\bigl(D\varphi(x)\vec u\bigr)
+     =\Bigl(D\varphi(x)^{\mathsf T}\nabla f\bigl(\varphi(x)\bigr)\Bigr)\cdot\vec u\\
+    &=\nabla(f\circ\varphi)(x)\cdot\vec u
+     =\dd(f\circ\varphi)_x(\vec u).
+  \end{align*}
+  因此 $\varphi^*(\dd f)=\dd(f\circ\varphi)$。
+\end{proof}
+
+\begin{courseboard}
+\begin{corollary}
+  若 $f$ 取成某个坐标分量的函数 $x_i$，则 $\varphi^*(\dd x_i)=\dd\varphi_i$。
+\end{corollary}
+\end{courseboard}
+
+拉回的其他几条性质也可以逐点检验。两形式相加时，只须把送到同一组向量上的结果相加。若目标空间的形式另乘函数 $f$，在原空间点 $x$ 处就要乘 $f(\varphi(x))$。外积写成张量积的带符号和后，拉回逐个作用于每个输入，不改变排列的符号。最后，对复合映射有
+\[
+ \dd(\psi\circ\varphi)_x=\dd\psi_{\varphi(x)}\circ\dd\varphi_x.
+\]
+把每个输入先后送过这两个线性映射，从形式的一端读回来，便是先取 $\psi^*$，再取 $\varphi^*$。
+
+\begin{classroomqa}[在橡皮膜上画一道线，拉伸后怎样在原图上计算它的长度？]
+设薄膜的原始参数为 $(u,v)$，拉伸后的形状是一个正则参数曲面 $\varphi(u,v)$。原来画的曲线为 $\gamma:[a,b]\to\R^2$，其像是 $\varphi\circ\gamma$。先取参数域中同一点的两条切向量 $a_1,a_2$。变形后它们的内积为
+\[
+ (\varphi^*g)_p(a_1,a_2)
+    =\langle D\varphi(p)a_1,D\varphi(p)a_2\rangle
+    =a_1^{\mathsf T}D\varphi(p)^{\mathsf T}D\varphi(p)a_2,
+\]
+其中 $g$ 是目标空间的欧氏内积。这里拉回的是对称双线性函数。交替二形式在两个相同的输入上恒为零，不能用来测量长度平方。
+
+\textbf{补足计算：} 由链式法则，拉伸后线条的长度是
+\[
+ \int_a^b|D\varphi(\gamma(t))\gamma'(t)|\,\dd t
+    =\int_a^b\sqrt{(\varphi^*g)_{\gamma(t)}(\gamma'(t),\gamma'(t))}\,\dd t.
+\]
+这正是第一基本形式的用法。若 $\varphi(u,v)=(2u,v,0)$，则拉回的矩阵为 $\operatorname{diag}(4,1)$。原长为 $1$ 的水平线段伸成 $2$，竖直线段仍长 $1$，而斜率为 $1$ 的单位线段伸成 $\sqrt{5/2}$。同一块膜上的线段可随方向有不同的伸缩率。
+\end{classroomqa}
+
+\subsection{微分形式的积分}
+
+参数域换元时，普通面积积分里出现 $|\det A|$，顶次形式里却出现带符号的 $\det A$。保持定向时二者给出的换元因子相同；若把参数次序交换一次，曲面上的点全没动，形式的积分却要变号。为此先定义欧氏空间开集上顶次形式的积分，再借拉回定义任意 $q$ 维参数曲面上的 $q$-形式积分。
+
+\begin{courseconcept}
+\begin{definition}[\texorpdfstring{开集上 $q$-形式的积分}{开集上 q-形式的积分}]
+  设 $U\subseteq\R^q$ 为开集，$\omega(x)=f(x)\,\dd x_1\wedge\cdots\wedge\dd x_q$ 为 $U$ 上的连续 $q$-形式。由于一般开集的边界未必是零测集，先对 $U$ 上非负连续函数 $g$ 定义
+  \[
+    \int_U g(x)\,\dd x_1\cdots\dd x_q
+    :=\sup\Bigl\{\int_K g(x)\,\dd x_1\cdots\dd x_q\Bigm| K\subseteq U\text{ 为 Jordan 可测紧集}\Bigr\}.
+  \]
+  若 $f$ 的正部 $f^+$ 与负部 $f^-$ 在上述意义下的积分均有限，则称 $\omega$ 在 $U$ 上可积，并按标准定向定义
+  \[
+    \int_U\omega:=\int_U f(x)\,\dd x_1\cdots\dd x_q
+    =\int_U f^+(x)\,\dd x_1\cdots\dd x_q-\int_U f^-(x)\,\dd x_1\cdots\dd x_q.
+  \]
+  特别地，当 $U$ 为有界且可求体积的开集且 $f$ 在 $U$ 上通常 Riemann 可积时，右端就是通常的重积分。
+\end{definition}
+\end{courseconcept}
+
+\begin{classroomqa}[把楔号去掉，左右两边的微分表示同一件事吗？]
+在左边，$\dd x_1\wedge\cdots\wedge\dd x_q$ 收下 $q$ 个切向量，返回它们张成的有向体积；右边 $\dd x_1\cdots\dd x_q$ 是普通重积分的体积元，细分小盒时用的是非负体积。上述等式是在标准定向下用右边的数定义左边的积分。换一套保向坐标时，外积展开给出的正行列式正好和重积分换元中的绝对行列式相同；换成反向坐标时，就必须同时处理定向带来的负号。
+\end{classroomqa}
+
+下面把积分推广到高维空间中的 $q$ 维参数曲面。设 $U\subseteq\R^q$ 为开集，$\psi:U\to\R^n$ 为 $C^1$ 映射（$1\le q<n$），且为单射、各点处 $D\psi$ 满秩；用作坐标片时还要求 $\psi$ 是到其像的同胚，即逆映射在像集的相对拓扑下连续。满秩保证每点附近可选 $q$ 个分量作局部坐标，逆映射的连续性保证在像集上缩小邻域就能只看这一片。称 $\Sigma:=\psi(U)$ 为 $\R^n$ 中的 $q$ 维参数曲面，称 $\psi$ 为其参数化。
+
+\begin{courseconcept}
+\begin{definition}[参数曲面上的积分]
+  设 $\eta$ 为 $\Sigma=\psi(U)$ 的一个开邻域中的连续 $q$-形式，且拉回后的 $q$-形式 $\psi^*\eta$ 按上述定义在开集 $U$ 上可积。按 $\psi$ 给出的定向定义
+  \[
+    \int_\Sigma\eta:=\int_U\psi^*\eta.
+  \]
+\end{definition}
+\end{courseconcept}
+
+\begin{example}
+  设 $q=1$，$U=(a,b)$，$\Sigma=\psi(U)$ 为曲线，$\psi(t)=(x_1(t),\dots,x_n(t))$，
+  $\eta=\sum\limits_{i=1}^n f_i(x)\,\dd x_i$。则
+  \[
+    \int_\Sigma\eta:=\int_{(a,b)}\psi^*\eta.
+  \]
+  由 $\psi^*\eta(t)=\sum\limits_{i=1}^n f_i\circ\psi(t)\,\dd\psi_i$ 及
+  $\dd\psi_i=x_i'(t)\,\dd t$，得
+  \begin{align*}
+    \psi^*\eta(t)
+    &=\sum_{i=1}^n f_i\circ\psi(t)\,\dd\psi_i
+     =\Bigl(\sum_{i=1}^n f_i\circ\psi(t)\,x_i'(t)\Bigr)\dd t\\
+    &=f\circ\psi(t)\cdot x'(t)\,\dd t.
+  \end{align*}
+  故
+  \[
+    \int_\Sigma\eta=\int_{(a,b)}f\circ\psi(t)\cdot x'(t)\,\dd t,
+  \]
+  这正是第二型曲线积分
+  \[
+    \int_\Sigma f_1\,\dd x_1+\cdots+f_n\,\dd x_n.
+  \]
+  这里 $x'(t)=|x'(t)|\,\vec\tau(t)$，其中 $\vec\tau(t)$ 为单位切向量，且 $|x'(t)|\,\dd t=\dd s$ 为弧长元素。
+\end{example}
+
+\begin{example}
+  设 $q=n-1$，$U\subseteq\R^q$ 为开集，$\Sigma:=\psi(U)$ 为 $\R^n$ 中一个超曲面，
+  $\eta$ 为 $(n-1)$ 形式。设
+  \[
+    \eta=\sum_{i=1}^n(-1)^{i-1}f_i(x)\,
+    \dd x_1\wedge\cdots\wedge\widehat{\dd x_i}\wedge\cdots\wedge\dd x_n,
+  \]
+  其中 $\widehat{\dd x_i}$ 表示删去该项（缺项）。则
+  \[
+    \int_\Sigma\eta:=\int_U\psi^*\eta,\qquad
+    \psi:(u_1,\dots,u_{n-1})\longmapsto(\psi_1,\dots,\psi_n),
+  \]
+  且
+  \begin{align*}
+    \psi^*\eta
+    &=\sum_{i=1}^n(-1)^{i-1}f_i\circ\psi(u)\,
+      \dd\psi_1\wedge\cdots\wedge\widehat{\dd\psi_i}\wedge\cdots\wedge\dd\psi_n\\
+    &=\sum_{i=1}^n(-1)^{i-1}f_i\circ\psi(u)\,
+      \frac{\partial(\psi_1,\dots,\widehat{\psi_i},\dots,\psi_n)}{\partial(u_1,\dots,u_{n-1})}\,
+      \dd u_1\wedge\cdots\wedge\dd u_{n-1}.
+  \end{align*}
+  将上式代入并按第一列展开，得
+  \[
+    \int_\Sigma\eta=\int_U\det
+    \begin{pmatrix}
+      f_1\circ\psi & \dfrac{\partial\psi_1}{\partial u_1} & \cdots &
+        \dfrac{\partial\psi_1}{\partial u_{n-1}}\\[2mm]
+      \vdots & \vdots & & \vdots\\[1mm]
+      f_n\circ\psi & \dfrac{\partial\psi_n}{\partial u_1} & \cdots &
+        \dfrac{\partial\psi_n}{\partial u_{n-1}}
+    \end{pmatrix}
+    \dd u_1\cdots\dd u_{n-1}.
+  \]
+  特别地，若 $n=3$，设
+  \[
+    \eta=f_1\dd x_2\wedge\dd x_3-f_2\dd x_1\wedge\dd x_3+f_3\dd x_1\wedge\dd x_2,
+  \]
+  则
+  \[
+    \int_\Sigma\eta=\int_U\det
+    \begin{pmatrix}
+      f_1\circ\psi & \dfrac{\partial\psi_1}{\partial u} &
+        \dfrac{\partial\psi_1}{\partial v}\\[2mm]
+      f_2\circ\psi & \dfrac{\partial\psi_2}{\partial u} &
+        \dfrac{\partial\psi_2}{\partial v}\\[2mm]
+      f_3\circ\psi & \dfrac{\partial\psi_3}{\partial u} &
+        \dfrac{\partial\psi_3}{\partial v}
+    \end{pmatrix}
+    \dd u\,\dd v,\qquad
+    \psi:(u,v)\longmapsto(\psi_1,\psi_2,\psi_3),
+  \]
+  这正是第二型曲面积分
+  \[
+    \int_\Sigma f_1\dd x_2\wedge\dd x_3+f_2\dd x_3\wedge\dd x_1
+    +f_3\dd x_1\wedge\dd x_2.
+  \]
+\end{example}
+
+用参数化定义曲面上的积分，必须确认同一张曲面换一套保向参数化不会改变积分值。
+
+\begin{courseboard}
+\begin{proposition}[积分的参数化无关性]
+  设 $\psi:U\to\Sigma$ 为 $q$ 维参数曲面的参数化，$\phi:D\to U$ 为 $C^1$ 微分同胚，$\eta$ 为 $\Sigma$ 邻域上的连续 $q$-形式。若 $\phi$ 保持定向（即 $\det D\phi>0$），则 $\psi^*\eta$ 在 $U$ 上可积当且仅当 $(\psi\circ\phi)^*\eta$ 在 $D$ 上可积，且
+  \begin{equation*}
+    \int_U\psi^*\eta=\int_D(\psi\circ\phi)^*\eta. \tag{$*$}
+  \end{equation*}
+  若 $\phi$ 反转定向（即 $\det D\phi<0$），则两侧相差一个负号。
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace  利用复合拉回将换参化为开集上的重积分换元；对于一般开集，用一列递增的紧方块并集同时穷竭定义域与像集，并分别对正、负部取极限。
+
+  由拉回的复合性质，$(\psi\circ\phi)^*\eta=\phi^*(\psi^*\eta)$。记
+  $\psi^*\eta=f(u)\,\dd u_1\wedge\cdots\wedge\dd u_q$，$u=\phi(x)$，则
+  \begin{align*}
+    \phi^*(\psi^*\eta)
+    &=f\bigl(\phi(x)\bigr)\,\dd\phi_1\wedge\cdots\wedge\dd\phi_q\\
+    &=f\bigl(\phi(x)\bigr)\,
+      \frac{\partial(u_1,\dots,u_q)}{\partial(x_1,\dots,x_q)}\,
+      \dd x_1\wedge\cdots\wedge\dd x_q.
+  \end{align*}
+  先设 $\phi$ 保持定向，即 $\det D\phi=\dfrac{\partial(u_1,\dots,u_q)}{\partial(x_1,\dots,x_q)}>0$，此时 $(*)$ 式等价于
+  \[
+    \int_U f(u)\,\dd u_1\cdots\dd u_q
+    =\int_D f\circ\phi(x)\,
+    \frac{\partial(u_1,\dots,u_q)}{\partial(x_1,\dots,x_q)}\,
+    \dd x_1\cdots\dd x_q.
+  \]
+  将包含在 $D$ 内、中心与边长均为有理数的闭方块排成一列，记前 $m$ 个的并为 $K_m$。由于这些方块的内部覆盖 $D$，每个紧子集 $K\subseteq D$ 都落在某个 $K_m$ 内；同理，对 $U$ 中任意紧子集 $L$，$\phi^{-1}(L)\subseteq D$ 紧，故存在 $m$ 使 $\phi^{-1}(L)\subseteq K_m$，即 $L\subseteq\phi(K_m)$，且由换元定理 $\phi(K_m)$ 也是 Jordan 可测紧集。在每个 $K_m$ 上对 $f^+$ 与 $f^-$ 分别应用重积分换元公式（因 $\det D\phi>0$，正、负部不被互换，且 $|\det D\phi|=\det D\phi$），再令 $m\to\infty$，两列积分的极限恰分别为定义中的上确界，两式相减即得 $(*)$。
+
+  当 $\det D\phi<0$ 时，$(f\circ\phi)\det D\phi = -(f\circ\phi)|\det D\phi|$，正、负部互换且多出一个负号，故积分变号。
+\end{proof}
+
+\begin{remark}
+  上述广义积分的设定在换元时是必要的。例如在 $(0,1)$ 上令 $u=\sqrt t$，原来的 $\dd u$ 变成 $\dd t/(2\sqrt t)$：换元保留了积分值，却未必保留系数的有界性。另外，同一张曲面可取两种相反定向，反转定向会使积分变号（若积分恰为零，两种定向给出同一数值 $0$）。
+\end{remark}
+
+若曲面 $\Sigma$ 不能用单张参数片覆盖，则可借助单位分解将积分拆到有限张相容的正向参数片上求和。
+
+\begin{courseconcept}
+\begin{definition}[借助单位分解的整体积分]
+  设紧致定向 $q$ 维曲面 $\Sigma$ 可由有限张相容的正向参数片 $\{\Sigma_i\}_{i=1}^N$ 覆盖（交叠处的坐标变换均保向），$\{\varphi_i\}_{i=1}^N$ 为环境空间中从属于该覆盖的一个光滑单位分解，使得 $\sum\limits_{i=1}^N\varphi_i\equiv 1$ 于 $\Sigma$ 上，且每个 $\operatorname{supp}\varphi_i\cap\Sigma$ 都包含在 $\Sigma_i$ 内。对 $\Sigma$ 邻域上的连续 $q$-形式 $\eta$，定义
+  \[
+    \int_\Sigma\eta:=\sum_{i=1}^N\int_{\Sigma_i}\varphi_i\eta.
+  \]
+\end{definition}
+\end{courseconcept}
+
+这一定义既不依赖参数片的选法，也不依赖单位分解的选取：若另取一套相容的正向参数片 $\{\widetilde\Sigma_j\}$ 与单位分解 $\{\rho_j\}$，则由参数化无关性以及 $\sum_i\varphi_i=\sum_j\rho_j=1$，两种和式都等于
+\[
+  \sum_{i,j}\int_{\Sigma_i\cap\widetilde\Sigma_j}\varphi_i\rho_j\eta.
+\]
+
+\begin{example}[换坐标时为何不能取绝对值]
+  取 $\eta=\dd x\wedge\dd y$，在单位正方形上交换两个坐标。新参数化
+  $\phi(u,v)=(v,u)$ 给出
+  $\phi^*\eta=\dd v\wedge\dd u=-\dd u\wedge\dd v$。
+  两种走法覆盖同一块正方形，积分却分别是 $1$ 和 $-1$。普通面积只问覆盖了多大一块，故用行列式的绝对值。形式还记录有序基，故要保留符号。这个区别在任意 $q$ 维都存在。正向坐标片之间的换元只用到了 $q$ 个参数，不要求 $q=n-1$，也不依赖于选取单位法向量。
+\end{example}
+
+\subsection{外微分}
+
+看 $P\,\dd x+Q\,\dd y$ 沿小矩形的环流。右边和左边比较的是 $Q$ 沿 $x$ 的变化，下边和上边比较的是 $P$ 沿 $y$ 的负变化。写成 $\dd P\wedge\dd x+\dd Q\wedge\dd y$，重复方向自动为零，换序自动给负号，所得恰是 $(Q_x-P_y)\dd x\wedge\dd y$。
+
+设 $D\subseteq\R^n$ 为开集。对可微函数 $f:D\to\R$（即 $0$-形式），其全微分 $\dd f:D\to\Lambda^1(\R^n)^*$ 是 $D$ 上的 $1$-形式。下面将算子“$\dd$”推广到任意 $q$-形式上。
+
+\begin{courseconcept}
+\begin{definition}[外微分]
+  设 $\omega$ 为 $D$ 上的 $q$-形式，系数均为 $C^1$ 函数，表示为
+  \[
+    \omega=\sum_{i_1<\cdots<i_q}\omega_{i_1\cdots i_q}(x)\,
+    \dd x_{i_1}\wedge\cdots\wedge\dd x_{i_q},
+  \]
+  则定义
+  \[
+    \dd\omega:=\sum_{i_1<\cdots<i_q}\dd\omega_{i_1\cdots i_q}(x)\wedge
+    \dd x_{i_1}\wedge\cdots\wedge\dd x_{i_q},
+  \]
+  它是 $(q+1)$-形式。称 $\dd\omega$ 为 $\omega$ 的外微分，称 $\dd$ 为外微分算子。
+\end{definition}
+\end{courseconcept}
+
+\begin{remark}
+  当 $q=0$ 时，$\dd\omega$ 就是函数的全微分；当 $q=n$ 时，$\dd\omega=0$。与单纯的代数运算不同，外微分 $\dd\omega$ 在某一点的取值不仅依赖 $\omega$ 在该点的值，还依赖它在该点邻域内的变化。
+\end{remark}
+
+\begin{example}
+  \begin{enumerate}[label=(\arabic*)]
+    \item 设 $\omega=P(x,y)\dd x+Q(x,y)\dd y$，则
+    \begin{align*}
+      \dd\omega
+      &=\dd P\wedge\dd x+\dd Q\wedge\dd y\\
+      &=\Bigl(\frac{\partial P}{\partial x}\dd x+\frac{\partial P}{\partial y}\dd y\Bigr)\wedge\dd x
+       +\Bigl(\frac{\partial Q}{\partial x}\dd x+\frac{\partial Q}{\partial y}\dd y\Bigr)\wedge\dd y\\
+      &=\Bigl(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\Bigr)\dd x\wedge\dd y.
+    \end{align*}
+    此时 Green 公式为
+    \[
+      \int_\Omega\dd\omega=\int_{\partial\Omega}\omega.
+    \]
+
+    \item 设 $\omega=P(x,y,z)\dd x+Q(x,y,z)\dd y+R(x,y,z)\dd z$，则
+    \begin{align*}
+      \dd\omega
+      &=\Bigl(\frac{\partial P}{\partial x}\dd x+\frac{\partial P}{\partial y}\dd y
+        +\frac{\partial P}{\partial z}\dd z\Bigr)\wedge\dd x\\
+      &\quad+\Bigl(\frac{\partial Q}{\partial x}\dd x+\frac{\partial Q}{\partial y}\dd y
+        +\frac{\partial Q}{\partial z}\dd z\Bigr)\wedge\dd y\\
+      &\quad+\Bigl(\frac{\partial R}{\partial x}\dd x+\frac{\partial R}{\partial y}\dd y
+        +\frac{\partial R}{\partial z}\dd z\Bigr)\wedge\dd z\\
+      &=\Bigl(\frac{\partial R}{\partial y}-\frac{\partial Q}{\partial z}\Bigr)
+        \dd y\wedge\dd z
+       +\Bigl(\frac{\partial P}{\partial z}-\frac{\partial R}{\partial x}\Bigr)
+        \dd z\wedge\dd x
+       +\Bigl(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\Bigr)
+        \dd x\wedge\dd y.
+    \end{align*}
+    此时 Stokes 公式为
+    \[
+      \int_\Omega\dd\omega=\int_{\partial\Omega}\omega.
+    \]
+
+    \item 设 $\omega=P\dd y\wedge\dd z+Q\dd z\wedge\dd x+R\dd x\wedge\dd y$，则
+    \[
+      \dd\omega=\Bigl(\frac{\partial P}{\partial x}+\frac{\partial Q}{\partial y}
+      +\frac{\partial R}{\partial z}\Bigr)\dd x\wedge\dd y\wedge\dd z.
+    \]
+    此时 Gauss 公式为
+    \[
+      \int_\Omega\dd\omega=\int_{\partial\Omega}\omega.
+    \]
+  \end{enumerate}
+\end{example}
+
+计算外微分时，外积中的指标未必已经排成严格递增次序，仍可直接对系数取微分并放在最前端，即对任意指标 $(i_1,\dots,i_q)$ 均有
+\[
+  \dd\bigl(f\,\dd x_{i_1}\wedge\cdots\wedge\dd x_{i_q}\bigr)
+  =\dd f\wedge\dd x_{i_1}\wedge\cdots\wedge\dd x_{i_q}.
+\]
+确实，若有重复指标，两端均为零；若指标互不相同，取置换 $\sigma\in\Sigma_q$ 将其排成递增序列 $j_1<\cdots<j_q$，则 $\dd x_{i_1}\wedge\cdots\wedge\dd x_{i_q}=\sgn(\sigma)\,\dd x_{j_1}\wedge\cdots\wedge\dd x_{j_q}$，按定义求外微分后得 $\sgn(\sigma)\,\dd f\wedge\dd x_{j_1}\wedge\cdots\wedge\dd x_{j_q}$，再把后 $q$ 个因子换回原次序又乘一次 $\sgn(\sigma)$，两个符号相抵即得上式（例如 $\dd(f\,\dd z\wedge\dd x)=-\dd f\wedge\dd x\wedge\dd z=\dd f\wedge\dd z\wedge\dd x$）。这一便利将在验证下面外微分的乘法法则时直接用到。
+
+\begin{courseboard}
+\begin{proposition}[外微分的性质]
+  以下 (1)--(3) 中函数及微分形式的系数均设为 $C^1$，(4) 中设为 $C^2$。
+  \begin{enumerate}[label=(\arabic*)]
+    \item 设 $\omega,\eta$ 为 $q$ 形式，$\lambda,\mu\in\R$，则
+      $\dd(\lambda\omega+\mu\eta)=\lambda\dd\omega+\mu\dd\eta$。
+    \item 设 $f$ 为函数，$\omega$ 为 $q$ 形式，则
+      $\dd(f\omega)=\dd f\wedge\omega+f\dd\omega$。
+    \item 设 $\omega$ 为 $p$ 形式，$\eta$ 为 $q$ 形式，则
+      $\dd(\omega\wedge\eta)=\dd\omega\wedge\eta+(-1)^p\omega\wedge\dd\eta$。
+    \item $\dd^2=0$，即 $\dd\circ\dd$ 为零映射。
+  \end{enumerate}
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace  求导产生的新一次形式跨过 $p$ 个因子时要换序 $p$ 次。再作一次外微分，混合偏导对称而外积反对称，所以相同的二阶导数成对抵消。
+
+  (1) 由外微分的定义及外积的线性性直接得到。
+
+  (2) 设 $\omega=\sum\omega_{i_1\cdots i_q}\dd x_{i_1}\wedge\cdots\wedge\dd x_{i_q}$，则
+  \[
+    \dd(f\omega_{i_1\cdots i_q})\wedge\dd x_{i_1}\wedge\cdots\wedge\dd x_{i_q}
+    =\bigl(\dd f\cdot\omega_{i_1\cdots i_q}+f\dd\omega_{i_1\cdots i_q}\bigr)
+    \wedge\dd x_{i_1}\wedge\cdots\wedge\dd x_{i_q},
+  \]
+  故 $\dd(f\omega)=\dd f\wedge\omega+f\dd\omega$。
+
+  (3) 只需对单项式验证。设
+  $\omega=f\dd x_{i_1}\wedge\cdots\wedge\dd x_{i_p}$，
+  $\eta=g\dd x_{j_1}\wedge\cdots\wedge\dd x_{j_q}$，则
+  \[
+    \omega\wedge\eta=fg\,\dd x_{i_1}\wedge\cdots\wedge\dd x_{i_p}
+    \wedge\dd x_{j_1}\wedge\cdots\wedge\dd x_{j_q},
+  \]
+  故
+  \begin{align*}
+    \dd(\omega\wedge\eta)
+    &=(\dd f\cdot g+f\dd g)\wedge\dd x_{i_1}\wedge\cdots\wedge\dd x_{i_p}
+      \wedge\dd x_{j_1}\wedge\cdots\wedge\dd x_{j_q}\\
+    &=\bigl(\dd f\wedge\dd x_{i_1}\wedge\cdots\wedge\dd x_{i_p}\bigr)
+      \wedge\bigl(g\,\dd x_{j_1}\wedge\cdots\wedge\dd x_{j_q}\bigr)\\
+    &\quad+(-1)^p\bigl(f\,\dd x_{i_1}\wedge\cdots\wedge\dd x_{i_p}\bigr)
+      \wedge\bigl(\dd g\wedge\dd x_{j_1}\wedge\cdots\wedge\dd x_{j_q}\bigr)\\
+    &=\dd\omega\wedge\eta+(-1)^p\omega\wedge\dd\eta.
+  \end{align*}
+
+  (4) 先设 $\omega$ 为 $0$ 形式（要求 $f\in C^2$），即 $\omega=f\in C^2$，则
+  \begin{align*}
+    \dd(\dd f)
+    &=\dd\Bigl(\sum_{i=1}^n\frac{\partial f}{\partial x_i}\dd x_i\Bigr)
+     =\sum_{i=1}^n\dd\Bigl(\frac{\partial f}{\partial x_i}\Bigr)\wedge\dd x_i\\
+    &=\sum_{i,j=1}^n\frac{\partial^2 f}{\partial x_j\partial x_i}\,\dd x_j\wedge\dd x_i=0.
+  \end{align*}
+  一般地，若 $\omega$ 为 $q$ 形式，不妨设
+  $\omega=f\dd x_{i_1}\wedge\cdots\wedge\dd x_{i_q}$，$f\in C^2$，则
+  \begin{align*}
+    \dd\omega&=\Bigl(\sum_{j=1}^n\frac{\partial f}{\partial x_j}\dd x_j\Bigr)
+      \wedge\dd x_{i_1}\wedge\cdots\wedge\dd x_{i_q},\\
+    \dd(\dd\omega)&=\sum_{i,j=1}^n\frac{\partial^2 f}{\partial x_j\partial x_i}\,
+      \dd x_j\wedge\dd x_i\wedge\dd x_{i_1}\wedge\cdots\wedge\dd x_{i_q}=0.
+  \end{align*}
+\end{proof}
+
+\begin{courseboard}
+\begin{proposition}[外微分与拉回映射]
+  设 $\varphi$ 为 $C^2$ 映射，$\omega$ 为其目标空间上的 $C^1$ 微分形式，则
+  \[
+    \dd(\varphi^*\omega)=\varphi^*(\dd\omega),
+  \]
+  即外微分算子 $\dd$ 与拉回映射可交换。
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace  把形式拆成系数乘若干坐标微分。拉回后每个坐标微分仍是函数的全微分，再作外微分时只有系数一项留下。
+
+  设 $\omega=f\dd x_{i_1}\wedge\cdots\wedge\dd x_{i_q}$，$x=\varphi(y)$，则
+  \[
+    \varphi^*\omega=f\circ\varphi\,\dd\varphi_{i_1}\wedge\cdots\wedge\dd\varphi_{i_q}.
+  \]
+  由 $\dd^2\varphi_{i_j}=0$ 及外微分的乘法法则，得
+  \begin{align*}
+    \dd(\varphi^*\omega)
+    &=\dd(f\circ\varphi)\wedge\dd\varphi_{i_1}\wedge\cdots\wedge\dd\varphi_{i_q}\\
+    &=\varphi^*(\dd f)\wedge\varphi^*(\dd x_{i_1})\wedge\cdots\wedge\varphi^*(\dd x_{i_q})\\
+    &=\varphi^*\bigl(\dd f\wedge\dd x_{i_1}\wedge\cdots\wedge\dd x_{i_q}\bigr)
+     =\varphi^*(\dd\omega).
+  \end{align*}
+\end{proof}
+
+下面把外单位法向量放在切向量之前。§17.4 定义广义叉积时，检验向量放在最后一列。把它移到第一列要作 $n-1$ 次相邻对换，行列式便多出因子 $(-1)^{n-1}$。
+
+\begin{courseboard}
+\begin{theorem}[Gauss--Green 公式]
+  设 $\Omega\subseteq\R^n$ 为有界开集，具有 $C^1$ 边界，其边界 $\partial\Omega$ 取由外单位法向量 $\vec n$ 诱导的定向（即正向局部参数化 $\psi:U\to\partial\Omega$ 在每点满足 $\det\bigl(\vec n\circ\psi,\partial_{u_1}\psi,\dots,\partial_{u_{n-1}}\psi\bigr)>0$）。若 $\eta$ 为定义在 $\overline{\Omega}$ 的某个开邻域内的 $C^1$ 的 $(n-1)$-形式，则
+  \begin{equation*}
+    \int_\Omega\dd\eta=\int_{\partial\Omega}\eta. \tag{$\ast$}
+  \end{equation*}
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace  每一项缺少哪个坐标微分，就把系数放到向量场的哪个分量，把缺项从最左端移回原位要换序 $i-1$ 次，这决定了符号 $(-1)^{i-1}$。在边界上将向量场分解为法向与切向两部分，利用行列式的多重线性与正交性即可把拉回积分精确还原为通量积分。
+
+  设
+  \[
+    \eta=\sum_{i=1}^n(-1)^{i-1}f_i(x)\,
+    \dd x_1\wedge\cdots\wedge\widehat{\dd x_i}\wedge\cdots\wedge\dd x_n,
+  \]
+  记向量场 $f=(f_1,\dots,f_n)^{\mathsf T}$，则
+  \begin{align*}
+    \dd\eta
+    &=\sum_{i=1}^n(-1)^{i-1}\dd f_i\wedge
+      \dd x_1\wedge\cdots\wedge\widehat{\dd x_i}\wedge\cdots\wedge\dd x_n\\
+    &=\sum_{i=1}^n(-1)^{i-1}\frac{\partial f_i}{\partial x_i}\,\dd x_i\wedge
+      \dd x_1\wedge\cdots\wedge\widehat{\dd x_i}\wedge\cdots\wedge\dd x_n\\
+    &=\Bigl(\sum_{i=1}^n\frac{\partial f_i}{\partial x_i}\Bigr)
+      \dd x_1\wedge\cdots\wedge\dd x_n
+     =\operatorname{div}f\,\dd x_1\wedge\cdots\wedge\dd x_n.
+  \end{align*}
+  故 $(\ast)$ 左端为 $\displaystyle\int_\Omega\operatorname{div}f\,\dd x_1\cdots\dd x_n$。
+
+  另一方面，先设 $\eta$ 在 $\partial\Omega$ 上的支集落在一张正向参数片 $\psi:U\to\psi(U)\subseteq\partial\Omega$ 中（一般情形用单位分解逐片相加）。由前面 $(n-1)$-形式积分的例题，
+  \[
+    \int_{\partial\Omega}\eta=\int_U\det
+    \begin{pmatrix}
+      f_1\circ\psi & \dfrac{\partial\psi_1}{\partial u_1} & \cdots &
+        \dfrac{\partial\psi_1}{\partial u_{n-1}}\\[2mm]
+      \vdots & \vdots & & \vdots\\[1mm]
+      f_n\circ\psi & \dfrac{\partial\psi_n}{\partial u_1} & \cdots &
+        \dfrac{\partial\psi_n}{\partial u_{n-1}}
+    \end{pmatrix}
+    \dd u_1\cdots\dd u_{n-1}.
+  \]
+  在边界每一点 $p=\psi(u)$ 处，将 $f(p)$ 正交分解为法向分量与切向分量：
+  \[
+    f(p)=\bigl(f(p)\cdot\vec n(p)\bigr)\,\vec n(p)+f^\top(p),
+  \]
+  其中 $f^\top(p)\in T_p\partial\Omega=\operatorname{span}\{\partial_{u_1}\psi(u),\dots,\partial_{u_{n-1}}\psi(u)\}$ 是后 $n-1$ 列的线性组合，对行列式无贡献。于是记矩阵 $M(u):=\bigl(\vec n(\psi(u)),\,\partial_{u_1}\psi(u),\,\dots,\,\partial_{u_{n-1}}\psi(u)\bigr)$，则上述被积行列式等于 $\bigl((f\cdot\vec n)\circ\psi\bigr)\det M(u)$。又因 $\vec n$ 为单位向量且与所有切向量 $\partial_{u_k}\psi$ 正交，
+  \[
+    M(u)^{\mathsf T}M(u)
+    =\begin{pmatrix}
+      1 & 0\\
+      0 & (D\psi(u))^{\mathsf T}(D\psi(u))
+    \end{pmatrix}.
+  \]
+  由正向定向条件 $\det M(u)>0$，立得 $\det M(u)=\sqrt{\det\bigl((D\psi(u))^{\mathsf T}(D\psi(u))\bigr)}$，它乘 $\dd u_1\cdots\dd u_{n-1}$ 正是超曲面面积元 $\dd\sigma$。从而
+  \[
+    \int_{\partial\Omega}\eta=\int_{\partial\Omega}f\cdot\vec n\,\dd\sigma.
+  \]
+  再由散度定理，右端等于 $\displaystyle\int_\Omega\operatorname{div}f\,\dd x_1\cdots\dd x_n$，故 $(\ast)$ 成立。
+\end{proof}
+\BookSection{19.3}{Brouwer 不动点定理与闭形式}
+
+\subsection{Brouwer 不动点定理与光滑逼近}
+
+在闭球内把每一点连续地搬到另一点，为什么必有一点留在原处？暂且相信每一点都移动了。沿移动的反方向画射线，就能把整个球连续地推向球面而不动球面上的点。要否定这种收缩，正可利用上节的边界积分。
+
+\begin{courseboard}
+\begin{theorem}[Brouwer 不动点定理]
+  设 $B$ 为 $\R^n$ 中的闭球，$\varphi:B\to B$ 连续。则 $\varphi$ 在 $B$ 中有不动点，即
+  \[
+    \exists\,x\in B,\quad \text{使得 } \varphi(x)=x .
+  \]
+\end{theorem}
+\end{courseboard}
+
+\begin{remark}
+  \begin{enumerate}[label=(\arabic*)]
+    \item 定理对任意与闭球同胚的集合均成立。若 $\varphi:\Omega\to B$ 为同胚（即 $\varphi^{-1}$ 存在且 $\varphi,\varphi^{-1}$ 均连续），对任意连续映射 $\psi:\Omega\to\Omega$，复合映射 $\varphi\circ\psi\circ\varphi^{-1}:B\to B$ 连续，故有不动点 $y\in B$，从而 $\varphi^{-1}(y)$ 是 $\psi$ 在 $\Omega$ 中的不动点。
+    \item 仅靠紧性并不足以保证不动点存在。例如闭圆环 $\{x\in\R^2\mid 1/2\le|x|\le 1\}$ 上绕原点旋转 $90^\circ$ 的映射连续地把圆环映到自身，却没有不动点。
+  \end{enumerate}
+\end{remark}
+
+\begin{courseboard}
+\begin{lemma}[光滑逼近]\label{lem:smooth-approx}
+  设 $D$ 为单位闭球，$D\subseteq\R^n$。设 $\varphi:D\to\R^n$ 连续，且 $\varphi(x)=x$，$\forall x\in\mathbb{S}^{n-1}$。则对任意 $\eps>0$，存在 $C^\infty$ 函数 $\rho:\R^n\to\R^n$，使得   \begin{enumerate}
+    \item $\rho(x)=x$，$\forall |x|\ge1$，
+    \item $|\rho(x)-\varphi(x)|\le\eps$，$\forall x\in D$。
+  \end{enumerate}
+\end{lemma}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace  在边界上要保持严格相等，通常的卷积会破坏这个条件。先减去恒等映射，让差在边界消失，再向内压缩支集，给后面的光滑单位分解留出余地。
+
+  令 $f(x):=\varphi(x)-x$，$x\in D$。则 $\forall x\in\mathbb{S}^{n-1}$，$f(x)=0$。
+
+  将 $f$ 在 $D$ 之外作零延拓。边界上的零值保证延拓连续，紧支集又保证全空间一致连续。因此对任意 $\eps>0$，存在 $\delta>0$，使得只要 $|x-y|\le\delta$，就有
+  \[
+    |f(x)-f(y)|\le\frac{\eps}{2}.
+  \]
+
+  定义 $g(x):=f\big((1+\delta)x\big)$。则当 $x\in D$ 时，$|f(x)-g(x)|\le\dfrac{\eps}{2}$，且当 $|x-y|\le\dfrac{\delta}{1+\delta}$ 时，
+  \[
+    |g(x)-g(y)|\le\frac{\eps}{2}.
+  \]
+  此时
+  \[
+    \operatorname{supp}g\subseteq\overline{B_{1/(1+\delta)}(0)} .
+  \]
+  记 $\eta:=\dfrac{\delta}{1+\delta}$，则 $1-\eta=\dfrac{1}{1+\delta}$。
+
+  取有限点集 $\{x_i\}_{i=1}^N\subseteq\overline{B_{1-\eta}(0)}$，使得 $\{B_\eta(x_i)\}_{i=1}^N$ 构成 $\overline{B_{1-\eta}(0)}$ 的一个覆盖。
+
+  由单位分解定理，存在 $\R^n$ 上的 $C^\infty$ 函数 $\{\phi_i\}_{i=1}^N$，使得   \begin{enumerate}
+    \item $\operatorname{supp}\phi_i\subseteq B_\eta(x_i)$，$\phi_i\ge0$，
+    \item $0\le\sum_{i=1}^N\phi_i\le1$，$\forall x\in\R^n$，且 $\sum_{i=1}^N\phi_i=1$，$\forall x\in\overline{B_{1-\eta}(0)}$。
+  \end{enumerate}
+
+  令 $h(x):=\sum_{i=1}^N g(x_i)\phi_i(x)$。则
+  \begin{enumerate}
+    \item $h\in C^\infty(\R^n)$，
+    \item $\forall |x|\ge1$，$h(x)\equiv0$，
+    \item 由于 $\sum_i\phi_i$ 在 $\operatorname{supp}g$ 上恒为 $1$，当 $x\in D$ 时，
+    \[
+      h(x)-g(x)=\sum_{i=1}^N\big(g(x_i)-g(x)\big)\phi_i(x).
+    \]
+  \end{enumerate}
+
+  这里要分清两种点。若 $x\in\operatorname{supp}g$，权重之和等于 $1$，所以可以把 $g(x)$ 放进求和号。若 $x$ 在支集外，$g(x)=0$，即使权重之和小于 $1$，等式也仍成立。当 $\phi_i(x)\neq0$ 时，$|x-x_i|\le\eta$，从而 $|g(x_i)-g(x)|\le\dfrac{\eps}{2}$。于是
+  \[
+    |h(x)-g(x)|\le\sum_{i=1}^N|g(x_i)-g(x)|\,\phi_i(x)
+    \le\sum_{i=1}^N\frac{\eps}{2}\,\phi_i(x)\le\frac{\eps}{2},
+  \]
+  故
+  \[
+    |f(x)-h(x)|\le\eps,\quad \forall x\in D .
+  \]
+
+  取 $\rho(x):=x+h(x)$（对应于 $\varphi(x)=x+f(x)$）。则 $\rho\in C^\infty(\R^n)$，且当 $|x|\ge1$ 时 $h(x)=0$，故 $\rho(x)=x$，又
+  \[
+    |\rho(x)-\varphi(x)|=|h(x)-f(x)|\le\eps,\quad \forall x\in D .
+  \]
+  即 $\rho$ 满足所需性质。
+\end{proof}
+
+\begin{remark}
+  也可以用积分平均代替上面的有限加权和。若取 $\delta_\eta$ 满足
+  \[
+    \operatorname{supp}\delta_\eta\subseteq\overline{B_\eta},\qquad
+    \int_{\R^n}\delta_\eta=1,\qquad
+    \delta_\eta\ge0,\qquad
+    \delta_\eta\in C^\infty(\R^n),
+  \]
+  则
+  \[
+    h(x):=\delta_\eta*g(x)
+    =\int_{\R^n}\delta_\eta(y)g(x-y)\,\dd y
+    =\int_{\R^n}\delta_\eta(x-y)g(y)\,\dd y .
+  \]
+  第一种写法给出 $|h(x)-g(x)|\le\eps/2$，因为只平均距离不超过 $\eta$ 的点。若 $|x|\ge1$，则这些点的模至少是 $1-\eta$，而 $g$ 在那里为零。第二种写法则把 $x$ 放在光滑核上，差商在 $g$ 的紧支集上一致收敛，故可逐次求导。这样得到的 $x+h(x)$ 也满足引理。
+\end{remark}
+
+\begin{courseboard}
+\begin{lemma}\label{lem:no-zero}
+  设 $\rho:D\to\R^n$ 可光滑延拓到 $D$ 的一个开邻域，满足 $\rho(x)=x$，$\forall x\in\mathbb{S}^{n-1}$。则 $\rho$ 在 $D$ 中必有零点。
+\end{lemma}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace  要制造矛盾，找一个在球面上积分非零、离开原点后外微分为零的形式。径向场的通量若与半径无关，其大小就应当与球面面积成反比。
+
+  在一维，$\rho(-1)=-1$ 且 $\rho(1)=1$，结论由介值定理即得。以下设 $n\ge2$。
+
+  反证，若不然，则 $\rho$ 在 $D$ 上处处不为零。于是在 $\R^n\setminus\{0\}$ 上考虑 $(n-1)$-形式
+  \[
+    \omega_0=\sum_{i=1}^n(-1)^{i-1}\frac{x_i}{|x|^n}\,
+    \dd x_1\wedge\cdots\wedge\widehat{\dd x_i}\wedge\cdots\wedge\dd x_n ,
+  \]
+  由 §18.2 的计算可知
+  \[
+    \dd\omega_0=\operatorname{div}\Bigl(\frac{x}{|x|^n}\Bigr)\dd x_1\wedge\cdots\wedge\dd x_n=0 .
+  \]
+
+  令 $\omega:=\rho^*\omega_0$，则
+  \[
+    \omega=\sum_{i=1}^n(-1)^{i-1}\frac{\rho_i}{|\rho|^n}\,
+    \dd\rho_1\wedge\cdots\wedge\widehat{\dd\rho_i}\wedge\cdots\wedge\dd\rho_n ,
+    \qquad
+    \dd\omega=\rho^*(\dd\omega_0)=0.
+  \]
+
+  之所以可以在包含原点的闭球 $D$ 上直接积分，是因为奇点位于目标空间中的 $\omega_0$，而拉回形式 $\omega$ 的分母是 $|\rho(x)|^n$ 而非 $|x|^n$；即便在 $x=0$ 处，由反设仍有 $\rho(0)\ne0$，且因 $D$ 紧、$\rho$ 连续，总可将 $\rho$ 的光滑延拓邻域缩小到 $\rho$ 处处非零的开集，从而 $\omega$ 在 $D$ 的该开邻域内光滑无奇点。另一方面，对单位球面 $\mathbb{S}^{n-1}$ 的任意正向局部参数化 $\psi:U\to\mathbb{S}^{n-1}$，由 $\rho(x)=x$（$\forall x\in\mathbb{S}^{n-1}$）得 $\rho\circ\psi=\psi$，故由拉回的复合性质有
+  \[
+    \psi^*\omega=\psi^*(\rho^*\omega_0)=(\rho\circ\psi)^*\omega_0=\psi^*\omega_0.
+  \]
+  乘以 $\mathbb{S}^{n-1}$ 上从属于参数片覆盖的单位分解权重并求和，立得 $\displaystyle\int_{\mathbb{S}^{n-1}}\omega=\int_{\mathbb{S}^{n-1}}\omega_0$。于是对 $D$ 上的光滑形式 $\omega$ 应用 Gauss--Green 公式，得
+  \[
+    0=\int_D\dd\omega=\int_{\mathbb{S}^{n-1}}\omega=\int_{\mathbb{S}^{n-1}}\omega_0 .
+  \]
+  最后计算 $\displaystyle\int_{\mathbb{S}^{n-1}}\omega_0$。注意 $\omega_0$ 在原点处无定义，不能直接对 $\omega_0$ 在 $D$ 上套用 Gauss--Green 公式；但在球面 $\mathbb{S}^{n-1}$ 上恒有 $|x|=1$，故 $\omega_0$ 在 $\mathbb{S}^{n-1}$ 上与全空间光滑的 $(n-1)$-形式
+  \[
+    \tilde\omega:=\sum_{i=1}^n(-1)^{i-1}x_i\,
+    \dd x_1\wedge\cdots\wedge\widehat{\dd x_i}\wedge\cdots\wedge\dd x_n
+  \]
+  逐点相等（对任一参数化 $\psi:U\to\mathbb{S}^{n-1}$ 均有 $|\psi(u)|\equiv 1$，从而 $\psi^*\omega_0=\psi^*\tilde\omega$）。对光滑形式 $\tilde\omega$ 在 $D$ 上用 Gauss--Green 公式，便得
+  \[
+    \int_{\mathbb{S}^{n-1}}\omega_0
+    =\int_{\mathbb{S}^{n-1}}\tilde\omega
+    =\int_D\dd\tilde\omega
+    =\int_D\operatorname{div}(x)\,\dd x_1\wedge\cdots\wedge\dd x_n
+    =nV(D)>0,
+  \]
+  与前面所得的 $0$ 矛盾。
+\end{proof}
+
+\begin{proof}[Brouwer 不动点定理的证明]
+  \textbf{思路：}\enspace  射线给出连续映射，边界积分却要求光滑性。球面到原点有整整一个单位的距离，所以只须把一致逼近误差压到 $1$ 以下。
+
+  半径为零时 $B$ 为单点集，唯一元素即为不动点，一维时对 $\varphi(x)-x$ 用介值定理即可。其余情形经平移和缩放，不妨设 $B=D$ 为单位闭球。如不存在不动点，则对任意 $x\in D$ 均有 $\varphi(x)\neq x$。
+
+  记 $a=\varphi(x)$，$v=x-a\ne0$。从 $a$ 经过 $x$，沿射线取最后一个球面交点 $\psi(x)=a+t v$。解 $|a+tv|^2=1$ 取较大根，得
+  \[
+    t=\frac{-a\cdot v+\sqrt{(a\cdot v)^2+|v|^2(1-|a|^2)}}{|v|^2}.
+  \]
+  因 $x$ 在闭球中，$t\ge1$。若 $|x|=1$，严格凸性给出 $t=1$。分母处处非零，故 $\psi:D\to\mathbb S^{n-1}$ 连续，且
+  \[
+    \forall x\in\mathbb{S}^{n-1},\quad \psi(x)=x .
+  \]
+
+  由引理~\ref{lem:smooth-approx}，存在 $C^\infty$ 映射 $\rho:\R^n\to\R^n$，使得 $\rho(x)=x$（$\forall |x|\ge 1$），且
+  \[
+    |\rho(x)-\psi(x)|\le\frac{1}{2},\quad \forall x\in D .
+  \]
+
+  由引理~\ref{lem:no-zero}，$\rho$ 在 $D$ 中有零点 $x_*\in D$。此时
+  \[
+    |\rho(x_*)-\psi(x_*)|=|\psi(x_*)|=1>\frac{1}{2},
+  \]
+  矛盾。
+\end{proof}
+
+\ReadFurther{19-1}{1}{从 Brouwer 定理到 Schauder 不动点定理与 Peano 存在定理}
+
+\subsection{闭形式与恰当形式}
+
+刚才 Brouwer 不动点定理证明中的矛盾，源于一个容易混淆的区别：$\dd\omega=0$ 能说明 $\omega$ 在区域边界上的积分为零，前提是 $\omega$ 在整个闭区域的邻域上足够光滑。如果只在去心空间上定义，围着原点的球面或圆周就不能直接这样处理。
+
+\begin{courseconcept}
+\begin{definition}[闭形式与恰当形式]
+  设 $\omega$ 为开集上的光滑 $q$-形式，$q\ge1$，下面定义恰当性时所用的原形式也取光滑的。
+  \begin{enumerate}
+    \item 若 $\dd\omega=0$，则称 $\omega$ 为{\bfseries 闭形式}，
+    \item 如果存在一个 $(q-1)$-形式 $\eta$，使得 $\dd\eta=\omega$，则称 $\omega$ 为一个{\bfseries 恰当形式}。
+  \end{enumerate}
+\end{definition}
+\end{courseconcept}
+
+\begin{remark}
+  恰当形式 $\Longrightarrow$ 闭形式：若 $\omega=\dd\eta$，则 $\dd\omega=\dd^2\eta=0$。
+\end{remark}
+
+\begin{example}
+  反之不成立。设
+  \[
+    \omega=\frac{x}{x^2+y^2}\,\dd y-\frac{y}{x^2+y^2}\,\dd x ,
+  \]
+  它在 $\R^2\setminus\{0\}$ 上有定义，且直接计算可得 $\dd\omega=0$，故 $\omega$ 是闭形式。下证 $\omega$ 不恰当：若不然，存在 $0$-形式 $\eta$ 使 $\omega=\dd\eta$，于是一方面
+  \[
+    \int_{\partial B(0)}\omega=2\pi ;
+  \]
+  另一方面，设 $\gamma(s)$，$s\in[0,2\pi]$，为 $\partial B(0)$ 的参数化，则
+  \[
+    \int_{\partial B(0)}\dd\eta=\eta\big(\gamma(s)\big)\Big|_{s=0}^{2\pi}=0 ,
+  \]
+  矛盾。
+\end{example}
+
+\begin{courseconcept}
+\begin{definition}[de Rham 上同调群]
+  设 $U\subseteq\R^n$ 开，以下使用光滑形式。零次闭形式指微分为零的函数，即局部常数函数，零次恰当形式约定只有零。定义
+  \[
+    H^q_{\mathrm{dR}}(U)
+    =\frac{\{U\ \text{上}\ q\ \text{次闭形式}\}}{\{U\ \text{上}\ q\ \text{次恰当形式}\}},
+  \]
+  称为 $U$ 的 $q$ 次 {\bfseries de Rham 上同调群}。
+\end{definition}
+\end{courseconcept}
+
+\begin{remark}
+  两个闭形式相差一个恰当形式时，它们在商空间中代表同一个元素。例如给上例的 $\omega$ 加上任意 $\dd f$，沿单位圆的积分仍是 $2\pi$。因此环流只依赖于这个类，并且能检出一个非零的类。
+
+  为什么还要标出次数 $q$？把平面上的圆放进三维空间，只挖去原点，圆可以先沿竖直方向平移一段，再在新的平面中缩成一点。若挖去整根 $z$ 轴，则上例中的一形式仍然闭，绕轴一周仍积出 $2\pi$。若只挖去原点，可改用包围原点的球面和不动点证明中用过的二形式。它在球面上的积分是 $4\pi$，而恰当二形式在闭球面上的积分为零。曲线和曲面检测到的障碍不同。
+\end{remark}
+
+\BookSection{19.4}{梯度场、保守场与势函数}
+
+沿路做功若只取决于起终点，固定起点后，做功就给终点赋了一个数。要看这个数能否充当势函数，最省事的是把终点沿一根坐标轴再推一小步，观察新添的那一小段功。
+
+\subsection{梯度场、保守场与有势场}
+
+设 $U\subseteq\R^n$ 为开集，$X:U\to\R^n$ 为向量场。
+
+\begin{courseconcept}
+\begin{definition}[积分曲线]
+  若一条 $U$ 中的 $C^1$ 曲线 $\sigma$ 满足 $\sigma'(s)\neq0$，且 $\sigma'(s)$ 与 $X\big(\sigma(s)\big)$ 同向，则称 $\sigma$ 为 $X$ 的一条{\bfseries 积分曲线}（向量场线）。这里仅记录方向。在常微分方程的常用约定下，还要选取参数使 $\sigma'=X(\sigma)$，且允许零点给出的常值解。
+\end{definition}
+\end{courseconcept}
+
+\begin{courseconcept}
+\begin{definition}[梯度场]
+  若 $f:U\to\R$ 在 $U$ 上可微，则 $\nabla f:U\to\R^n$（也记作 $\operatorname{grad} f$）称为 $f$ 的{\bfseries 梯度场}。
+\end{definition}
+\end{courseconcept}
+
+\begin{courseboard}
+\begin{proposition}
+  若 $f\in C^1(U)$ 且 $\nabla f(p)\neq0$（$p\in U$），则 $\nabla f(p)$ 与 $f$ 经过 $p$ 的水平集
+  \[
+    \{x\in U\mid f(x)=f(p)\}
+  \]
+  正交。
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+  隐函数定理保证水平集在 $p$ 附近是光滑度为 $C^1$ 的超曲面。取其上任一过 $p$ 的可微曲线 $c$，设 $c(0)=p$。对 $f(c(t))=f(p)$ 求导得 $\nabla f(p)\cdot c'(0)=0$。由局部参数化，每个切向量都可这样取得。
+\end{proof}
+
+\begin{courseconcept}
+\begin{definition}[有势场与势函数]
+  若存在可微函数 $\varphi:U\to\R$，使得 $X=\nabla\varphi$，则称 $X$ 为{\bfseries 有势场}，$\varphi$ 为 $X$ 的{\bfseries 势函数}。
+\end{definition}
+\end{courseconcept}
+
+\begin{courseboard}
+\begin{proposition}
+  设 $X$ 为一个连续有势场，$\sigma=\sigma(t)$，$t\in[\alpha,\beta]$，为一条分段 $C^1$ 曲线。则 $X$ 沿 $\sigma$ 作第二型曲线积分的值仅依赖于 $X$ 的势函数与曲线 $\sigma$ 的起点和终点（即积分与路径无关）。
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace  把梯度同路径速度的内积还原成复合函数对参数的导数，积分后只剩两个端点。
+
+  设 $X=\nabla\varphi$，则 $\varphi\in C^1(U)$。记 $X$ 沿 $\sigma$ 的第二型曲线积分为 $\int_\sigma X\cdot\dd\vec s:=\int_\alpha^\beta X(\sigma(t))\cdot\sigma'(t)\,\dd t$（即 $1$-形式 $\sum_{i=1}^n X_i\,\dd x_i$ 沿 $\sigma$ 的积分），于是
+  \[
+    \begin{aligned}
+      \int_\sigma X\cdot\dd\vec s
+      &=\int_\alpha^\beta X\big(\sigma(t)\big)\cdot\sigma'(t)\,\dd t
+      =\int_\alpha^\beta\nabla\varphi\big(\sigma(t)\big)\cdot\sigma'(t)\,\dd t \\
+      &=\int_\alpha^\beta\frac{\dd}{\dd t}\Big(\varphi\big(\sigma(t)\big)\Big)\dd t
+      =\varphi\big(\sigma(\beta)\big)-\varphi\big(\sigma(\alpha)\big).
+    \end{aligned}
+  \]
+\end{proof}
+
+\begin{courseconcept}
+\begin{definition}[保守场]
+  若向量场沿分段 $C^1$ 曲线的第二型曲线积分与路径无关（即只与曲线的起点、终点有关），则称此向量场为{\bfseries 保守场}。
+\end{definition}
+\end{courseconcept}
+
+\Needspace{8\baselineskip}
+\begin{courseboard}
+\begin{proposition}[保守场、有势场与闭路积分为零的等价性]
+  设 $D\subseteq\R^n$ 为区域，$X$ 为 $D$ 上连续向量场。则以下三条等价：
+  \begin{enumerate}[label=(\arabic*)]
+    \item $X$ 为保守场；
+    \item $X$ 为有势场；
+    \item 对 $D$ 中任意分段 $C^1$ 闭曲线 $\sigma$，$\displaystyle\oint_\sigma X\cdot\dd\vec s=0$。
+  \end{enumerate}
+\end{proposition}
+\end{courseboard}
+
+要从“路径无关”反过来构造势函数，首先须保证连通开集内任意两点都能用分段 $C^1$ 曲线相连。
+
+\begin{courseboard}
+\begin{lemma}
+  若 $D\subseteq\R^n$ 为区域，则对任意 $p_0,p_1\in D$，存在 $D$ 中分段 $C^1$ 的曲线 $\gamma$ 连接 $p_0$ 与 $p_1$。
+\end{lemma}
+\end{courseboard}
+
+\begin{proof}[引理的证明]
+  \textbf{思路：}\enspace  用折线代替连续道路，须保证弦不会穿出区域。道路的像紧，因而能沿整条道路留出相同宽度的余地。
+
+  开连通集道路连通，因为从固定点能沿道路到达的点集及其相对补集都开（在小球内可接上线段）。取连续曲线 $\sigma:[0,1]\to D$ 连接 $p_0$ 与 $p_1$。因 $\sigma([0,1])$ 紧且 $D$ 开，故存在 $\delta>0$，使得
+  \[
+    B_\delta(x)\subseteq D,\quad \forall x\in\sigma([0,1]).
+  \]
+  取 $\sigma([0,1])$ 上的点 $\{x_i\}_{i=0}^N$，其中 $x_i=\sigma(t_i)$，$0=t_0<t_1<\cdots<t_N=1$，使得 $|x_i-x_{i-1}|<\delta$。由 $\sigma$ 的一致连续性，只需分割足够细即可做到。
+
+  用折线依次连接 $x_0,x_1,\dots,x_N$：因 $x_i\in B_\delta(x_{i-1})$，故线段 $[x_{i-1},x_i]\subseteq B_\delta(x_{i-1})\subseteq D$。所得折线即为 $D$ 中连接 $p_0$ 与 $p_1$ 的分段 $C^1$ 曲线。
+\end{proof}
+
+\begin{proof}[等价命题的证明]
+  \textbf{思路：}\enspace  路径无关允许我们在算差商时任选两条路径。让它们共用到原终点为止的全部路段，就只剩新增的一段直线积分。
+
+  (1) $\Rightarrow$ (2)。以 $D\subseteq\R^2$ 为例。固定 $(x_0,y_0)\in D$。对任意 $(x,y)\in D$，由 $D$ 为区域及上述引理，存在分段 $C^1$ 曲线 $\sigma$ 连接 $(x_0,y_0)$ 与 $(x,y)$。定义
+  \[
+    \varphi(x,y):=\int_\sigma X\cdot\dd\vec s ,
+  \]
+  由条件，$\varphi$ 的定义与 $\sigma$ 的选取无关。
+
+  下证 $X=\nabla\varphi$。对以上 $(x,y)$ 考虑 $(x+\Delta x,y)$。当 $|\Delta x|\ll1$ 时，连接以上两点的直线段 $l$ 落在 $D$ 中，故 $\sigma\cup l$ 为连接 $(x_0,y_0)$ 与 $(x+\Delta x,y)$ 的分段 $C^1$ 曲线。于是
+  \[
+    \varphi(x+\Delta x,y)-\varphi(x,y)
+    =\int_{\sigma\cup l}X\cdot\dd\vec s-\int_\sigma X\cdot\dd\vec s
+    =\int_l X\cdot\dd\vec s .
+  \]
+  设 $X=(P,Q)$，则
+  \[
+    \begin{aligned}
+      \lim_{\Delta x\to0}\frac{\varphi(x+\Delta x,y)-\varphi(x,y)}{\Delta x}
+      &=\lim_{\Delta x\to0}\frac{1}{\Delta x}\int_l X\cdot\dd\vec s \\
+      &=\lim_{\Delta x\to0}\frac{1}{\Delta x}\int_x^{x+\Delta x}P(s,y)\,\dd s
+      =P(x,y).
+    \end{aligned}
+  \]
+  故 $\partial_x\varphi=P$。同理 $\partial_y\varphi=Q$，因此 $X=\nabla\varphi$。
+  在 $\R^n$ 中，同样沿第 $i$ 根坐标轴添一段即可得到 $\partial_i\varphi=X_i$。各偏导连续保证 $\varphi$ 可微。
+
+  (2) $\Rightarrow$ (3)。设 $\sigma:[\alpha,\beta]\to D$ 为分段 $C^1$ 闭曲线，$\sigma(\alpha)=\sigma(\beta)$，$X=\nabla\varphi$，则
+  \[
+    \oint_\sigma X\cdot\dd\vec s
+    =\varphi\big(\sigma(\beta)\big)-\varphi\big(\sigma(\alpha)\big)=0 .
+  \]
+
+  (3) $\Rightarrow$ (1)。设 $\sigma_1,\sigma_2$ 为连接 $A$ 与 $B$ 的两条分段 $C^1$ 曲线，以 $\sigma_2^-$ 记 $\sigma_2$ 的反向曲线，则 $\sigma_1\cup\sigma_2^-$ 为分段 $C^1$ 闭曲线。由条件
+  \[
+    \int_{\sigma_1\cup\sigma_2^-}X\cdot\dd\vec s=0
+    \quad\Longrightarrow\quad
+    \int_{\sigma_1}X\cdot\dd\vec s-\int_{\sigma_2}X\cdot\dd\vec s=0 ,
+  \]
+  即沿分段 $C^1$ 曲线的第二型曲线积分与路径无关，故 $X$ 为保守场。
+\end{proof}
+
+\subsection{有势场的判定}
+
+检验混合偏导只需在每一点附近计算，路径无关却涉及整个区域里的闭路。先写出这一局部必要条件，再看它何时足以推出整体有势性。
+
+\begin{courseboard}
+\begin{proposition}[必要条件]
+  设 $X=(P,Q)$ 为平面区域 $D\subseteq\R^2$ 上的 $C^1$ 向量场。若 $X$ 为有势场，则
+  \[
+    \partial_yP=\partial_xQ .
+  \]
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+  由假设，$X=\nabla\varphi$，其中 $\varphi\in C^2(D)$。于是
+  \[
+    \partial_yP=\partial_y\partial_x\varphi=\partial_x\partial_y\varphi=\partial_xQ .
+  \]
+\end{proof}
+
+\begin{remark}
+  这一局部必要条件本质上来自 $\dd^2=0$：将 $0$-形式 $\varphi$ 求两次外微分得
+  \[
+    \dd\varphi=\sum_{i=1}^n\frac{\partial\varphi}{\partial x_i}\dd x_i ,
+    \qquad
+    0=\dd^2\varphi=\sum_{j<i}\Bigl(\frac{\partial^2\varphi}{\partial x_j\partial x_i}
+    -\frac{\partial^2\varphi}{\partial x_i\partial x_j}\Bigr)\dd x_j\wedge\dd x_i .
+  \]
+  在平面上，若 $1$-形式 $\omega=P\,\dd x+Q\,\dd y=\dd\varphi$，即有 $\dd\omega=(\partial_xQ-\partial_yP)\,\dd x\wedge\dd y=0$；对一般维数 $n$ 的 $C^1$ 向量场 $X=(f_1,\dots,f_n)^{\mathsf{T}}$，有势性蕴含
+  \[
+    \frac{\partial f_j}{\partial x_i}=\frac{\partial f_i}{\partial x_j},
+    \qquad \forall\,i,j=1,\dots,n,
+  \]
+  也就是对应的 $1$-形式 $\omega=\sum\limits_{i=1}^n f_i\,\dd x_i$ 为闭形式。
+\end{remark}
+
+然而这一局部条件在一般区域上并不充分；下面的去心平面例子表明，区域里的“洞”会阻断势函数的整体存在。
+
+\begin{example}
+  考虑 $\R^2\setminus\{0\}$ 上的向量场
+  \[
+    X=(P,Q)=\Bigl(-\frac{y}{x^2+y^2},\ \frac{x}{x^2+y^2}\Bigr).
+  \]
+  直接计算得
+  \[
+    \partial_yP=\frac{y^2-x^2}{(x^2+y^2)^2}=\partial_xQ ,
+  \]
+  但 $X$ 不是有势场。事实上，取 $\sigma=\partial B(0)$（逆时针方向），则 $\sigma'(\theta)=(-\sin\theta,\cos\theta)$ 而
+  $X\bigl(\sigma(\theta)\bigr)=(-\sin\theta,\cos\theta)$，故
+  \[
+    \oint_\sigma X\cdot\dd\vec s=\int_0^{2\pi}\dd\theta=2\pi\neq0 .
+  \]
+  由保守场与有势场的等价性，$X$ 不是保守场，从而不是有势场。
+\end{example}
+
+\noindent\textbf{把方块拼回去时，哪条边没有抵消？}
+把 $[-3,3]^2$ 分成九个全等正方形，抽去中央一格的内部。在余下八格上分别用 Green 公式，每一格的环流都是零。把八个等式相加，格子间的公共边各走了两遍，方向相反。沿缺口的边却只走了一遍。
+
+\Needspace{10\baselineskip}
+\begin{center}
+\begin{tikzpicture}[scale=.56,>=Stealth,font=\small]
+  \fill[AnalysisShade,even odd rule] (-3,-3) rectangle (3,3) (-1,-1) rectangle (1,1);
+  \foreach \a in {-1,1}{
+    \draw[dashed] (\a,-3)--(\a,3) (-3,\a)--(3,\a);
+  }
+  \draw[CourseResult,thick] (-3,-3) rectangle (3,3) (-1,-1) rectangle (1,1);
+  \foreach \a/\b/\c/\d in {-.7/-3/.7/-3,3/-.7/3/.7,.7/3/-.7/3,-3/.7/-3/-.7,.6/-1/-.6/-1,1/.6/1/-.6,-.6/1/.6/1,-1/-.6/-1/.6}{
+    \draw[CourseResult,very thick,->] (\a,\b)--(\c,\d);
+  }
+  \fill (0,0) circle (2pt);
+  \node[right,align=left] at (4,.2) {每一格都沿逆时针方向走。\\外框逆时针，内框顺时针。\\虚线上的积分成对抵消。};
+\end{tikzpicture}
+\end{center}
+
+不妨把两圈分开验算。半边长为 $a>0$ 的同心正方形，逆时针走右边时 $x=a$，故
+\[
+   \int_{-a}^{a}\frac{a}{a^2+y^2}\,\dd y
+   =\left[\arctan(y/a)\right]_{-a}^a=\frac{\pi}{2}.
+\]
+另外三边由旋转对称性给出同一个值。于是外框贡献 $2\pi$，内框贡献 $-2\pi$。即使把缺口缩得再小，内框的贡献也不会随边长趋于零。
+
+\begin{remark}[点涡与缩小的圆周]
+  原点外处处有 $Q_x-P_y=0$，为什么还能测到环流？半径为 $r$ 的圆上，切向速度为 $1/r$，周长为 $2\pi r$，两者相乘恰为 $2\pi$。圆越小，速度越大。圆周没有穿过原点，但整个圆盘包含这个奇点，不能在盘上直接用 Green 公式。
+
+  还可以把奇点磨平，看涡量向哪里集中。令 $r^2=x^2+y^2$，取
+  \[
+    (P_\varepsilon,Q_\varepsilon)=\frac{(-y,x)}{r^2+\varepsilon^2},
+    \qquad
+    \partial_xQ_\varepsilon-\partial_yP_\varepsilon
+      =\frac{2\varepsilon^2}{(r^2+\varepsilon^2)^2}.
+  \]
+  对每个 $\varepsilon>0$，现在可以在整盘上用 Green 公式。半径 $R$ 的盘内总涡量就是圆周上的环流
+  $2\pi R^2/(R^2+\varepsilon^2)$。先令 $R\to\infty$ 可知总量为 $2\pi$。固定任意 $R>0$ 再让 $\varepsilon\downarrow0$，盘外剩下的量趋于零。把涡量除以 $2\pi$，便得到一族总质量为一、越来越集中在原点的密度。这就是把极限涡量记成 $2\pi\delta_0$ 的含义。
+\end{remark}
+
+\begin{courseconcept}
+\begin{definition}[单连通区域]
+  设 $D\subseteq\R^2$ 为区域。如果 $D$ 中任意连续闭曲线都能在 $D$ 中连续地缩成一点，则称 $D$ 为{\bfseries 单连通区域}。即：对 $D$ 中任一闭曲线 $\sigma:[0,1]\to D$（$\sigma\in C[0,1]$，$\sigma(0)=\sigma(1)$）以及任意 $p_0\in D$，都存在连续映射
+  \[
+    \Psi:[0,1]\times[0,1]\longrightarrow D,\qquad
+    \text{使得}\quad
+    \Psi(s,0)=\sigma(s),\quad \Psi(s,1)=p_0,\quad \forall\,s\in[0,1],
+  \]
+  且 $\Psi(0,t)=\Psi(1,t)$ 对任意 $t\in[0,1]$ 成立。这里 $t$ 为形变参数，$\Psi$ 给出由 $\sigma$ 到常值点 $p_0$ 的连续形变，形变中每条曲线 $\sigma_t:=\Psi(\cdot,t)$ 都闭合。
+\end{definition}
+\end{courseconcept}
+
+在单连通的定义里，要求形变过程中的每一条中间曲线都保持闭合，这一条件绝非多余。
+
+\begin{classroomqa}[形变的头尾两条曲线已经闭合，为什么中途还要逐时核对首尾？]
+取穿孔平面内的单位圆，把参数区间逐渐缩短，令
+\[
+ \Psi(s,t)=\bigl(\cos(2\pi(1-t)s),\sin(2\pi(1-t)s)\bigr).
+\]
+开始是完整的一圈，最后缩成 $(1,0)$，过程连续且始终避开原点。可是 $0<t<1$ 时两端分离，起点始终不动，终点沿圆周退回。这个办法只把一圈拆成了开弧。若漏掉 $\Psi(0,t)=\Psi(1,t)$，参数方形的两条竖边就未必抵消，穿孔平面内绕原点一周的积分也就被漏算了。
+\end{classroomqa}
+
+在单连通平面区域上，无旋条件 $\partial_y P=\partial_x Q$ 不仅是必要的，而且足以保证向量场为有势场。
+
+\begin{courseboard}
+\begin{proposition}[充分条件]
+  设 $D\subseteq\R^2$ 为单连通区域，$X=(P,Q)$ 为 $D$ 上的 $C^1$ 向量场，且 $\partial_yP=\partial_xQ$。则 $X$ 为有势场。
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace  连续形变不能直接拿来积分。把参数正方形细分到每一小格的像都装进区域内的一个圆盘，再用线段连接顶点。这样相邻格的共边能相消，而圆盘内有局部势函数，原弧也可以换成弦。
+
+  只需证明：对 $D$ 中任意分段 $C^1$ 闭曲线 $\gamma:[0,1]\to D$，都有
+  \[
+    \oint_\gamma P\,\dd x+Q\,\dd y=0 .
+  \]
+
+  \textbf{第一步（把闭曲线同伦成一点）：} 任取 $p\in D$。由单连通性，存在连续映射 $\Psi:[0,1]^2\to D$，使得   \[
+    \Psi(s,0)=\gamma(s),\quad \Psi(s,1)=p,\quad \Psi(0,t)=\Psi(1,t),\quad \forall\,s,t\in[0,1] .
+  \]
+
+  \textbf{第二步（网格与一致连续）：} 由于 $\Psi([0,1]^2)\subseteq D$ 为紧集而 $D$ 为开集，故 $\exists\delta>0$，使得   \[
+    \bigl\{x\ \big|\ d\bigl(x,\Psi([0,1]^2)\bigr)\le\delta\bigr\}\subseteq D .
+  \]
+  对 $m\in\Z_+$，令
+  \[
+    I_{ij}:=\Bigl[\frac{i-1}{m},\frac{i}{m}\Bigr]\times
+    \Bigl[\frac{j-1}{m},\frac{j}{m}\Bigr],\qquad i,j=1,\dots,m .
+  \]
+  由于 $\Psi$ 在 $[0,1]^2$ 上一致连续，故可取 $m\in\Z_+$，使得   \[
+    \operatorname{diam}\bigl(\Psi(I_{ij})\bigr)<\delta,\qquad \forall\,i,j .
+  \]
+  于是对任意 $x,y\in I_{ij}$ 有 $|\Psi(x)-\Psi(y)|<\delta$，进而对任意 $\theta\in[0,1]$，令
+  \[
+    q:=\theta\Psi(x)+(1-\theta)\Psi(y),
+  \]
+  则
+  \[
+    |q-\Psi(y)|=\theta|\Psi(x)-\Psi(y)|<\delta ,
+  \]
+  故 $q\in B_\delta(\Psi(y))\subseteq D$。特别地，每个 $\Psi(I_{ij})$ 都落在某个 $\delta$-球内，而该球全在 $D$ 中。又由形变中每条曲线都闭合，
+  \[
+    \Psi(0,t)=\Psi(1,t),\qquad \forall\,t\in[0,1] .
+  \]
+
+  \textbf{第三步（把 $\gamma$ 换成折线）：} 令 $s_i:=\dfrac{i}{m}$，$i=0,1,\dots,m$，定义 $\gamma$ 的分段线性近似
+  \[
+    \sigma(s):=\frac{s_i-s}{1/m}\,\gamma(s_{i-1})
+    +\frac{s-s_{i-1}}{1/m}\,\gamma(s_i),\qquad s\in[s_{i-1},s_i].
+  \]
+  记 $A_i:=\gamma(s_i)$。弧 $\widehat{A_{i-1}A_i}$（即 $\gamma\big|_{[s_{i-1},s_i]}$）与弦 $\overline{A_{i-1}A_i}$ 都落在 $B_\delta(A_i)\subseteq D$ 中。记 $A_i=(a,b)$，则在该圆盘内
+  \[
+    F(x,y):=\int_a^x P(u,b)\,\dd u+\int_b^y Q(x,v)\,\dd v
+  \]
+  满足 $F_y=Q$，且由 $\partial_xQ=\partial_yP$ 得 $F_x=P$。故沿上述弧与弦的积分相等，即
+  \[
+    \int_{\widehat{A_{i-1}A_i}}X\cdot\dd\vec s
+    =\int_{\overline{A_{i-1}A_i}}X\cdot\dd\vec s .
+  \]
+  累加得
+  \[
+    \oint_\gamma X\cdot\dd\vec s=\oint_\sigma X\cdot\dd\vec s ,
+  \]
+  其中 $\sigma$ 为 $D$ 中的分段 $C^1$ 闭折线。
+
+  \textbf{第四步（把 $\Psi$ 换成双线性插值）：} 令 $t_j:=\dfrac{j}{m}$，$P_{ij}:=\Psi(s_i,t_j)$，$h:=\dfrac1m$。当 $(s,t)\in[s_{i-1},s_i]\times[t_{j-1},t_j]$ 时，令
+  \begin{align*}
+    \widetilde\Psi(s,t):={}&\frac{(s_i-s)(t_j-t)}{h^2}P_{i-1,j-1}
+    +\frac{(s-s_{i-1})(t_j-t)}{h^2}P_{i,j-1}\\
+    &+\frac{(s_i-s)(t-t_{j-1})}{h^2}P_{i-1,j}
+    +\frac{(s-s_{i-1})(t-t_{j-1})}{h^2}P_{ij} .
+  \end{align*}
+  则 $\widetilde\Psi$ 在每个小方块上均为多项式映射，且
+  \[
+    \widetilde\Psi(s,0)=\sigma(s),\qquad
+    \widetilde\Psi(s,1)=p,\qquad
+    \widetilde\Psi(0,t)=\widetilde\Psi(1,t),\quad \forall\,s,t\in[0,1] .
+  \]
+  又 $\widetilde\Psi(I_{ij})$ 含于 $P_{i-1,j-1},P_{i,j-1},P_{i-1,j},P_{ij}$ 的凸包，故
+  \[
+    \widetilde\Psi(I_{ij})\subseteq B_\delta(P_{ij})\subseteq D .
+  \]
+
+  现在可以看出第三步为什么要先把弧换成弦。在每条网格边上，四个权中有两个为零，另两个恰好作线性插值。因此相邻两块在公共边上描出同一条线段，外圈底边描出的也恰好是 $\sigma$。若直接保留原弧 $\gamma$，它通常接不上这些线段。至于每块内部的像，即使折叠、自交也无妨，因为下面用 Green 公式的地方是参数方块。例如四个顶点可能连成一个交叉的四边形，还可能有三个顶点共线，甚至重合。这里既不要求插值为单射，也不把它用作换元。把一次形式拉回到方块上只用到插值的导数，即使这个导数不满秩，拉回依然有意义。
+
+  \textbf{第五步（在每一小块上用 Green 公式）：} 令 $\omega=P\dd x+Q\dd y$。由 $\partial_yP=\partial_xQ$ 得 $\dd\omega=0$，故在每个小方块上有
+  \[
+    \dd\bigl(\widetilde\Psi^*\omega\bigr)=\widetilde\Psi^*(\dd\omega)=0 .
+  \]
+  在每个小方块 $I_{ij}$ 上用 Green 公式，
+  \[
+    \int_{\partial I_{ij}}\widetilde\Psi^*\omega
+    =\int_{I_{ij}}\dd\bigl(\widetilde\Psi^*\omega\bigr)=0 .
+  \]
+  对 $i,j$ 求和：相邻小方块的公共边沿相反方向各积一次、相互抵消，只剩外边界 $\partial[0,1]^2$（取逆时针方向）上的拉回积分，于是
+  \[
+    \int_{\partial[0,1]^2}\widetilde\Psi^*\omega=0 .
+  \]
+  把 $\partial[0,1]^2$ 拆成四条有向边逐一计算拉回积分：底边 $t=0$（$s$ 从 $0$ 到 $1$）上 $\widetilde\Psi(s,0)=\sigma(s)$，拉回积分恰为 $\displaystyle\oint_\sigma\omega$；顶边 $t=1$（$s$ 从 $1$ 到 $0$）上 $\widetilde\Psi(s,1)\equiv p$ 为常值映射，导数为零，故拉回积分为 $0$；右边 $s=1$（$t$ 从 $0$ 到 $1$）与左边 $s=0$（$t$ 从 $1$ 到 $0$）因 $\widetilde\Psi(0,t)=\widetilde\Psi(1,t)$ 对所有 $t\in[0,1]$ 成立，沿同一曲线反向参数化，拉回积分互为相反数而抵消。因此
+  \[
+    0=\int_{\partial[0,1]^2}\widetilde\Psi^*\omega
+    =\oint_\sigma\omega
+    =\oint_\gamma P\,\dd x+Q\,\dd y .
+  \]
+
+  由保守场的判据，$X$ 为保守场，从而为有势场。
+\end{proof}
+
+\begin{remark}[关于“单连通”这一条件]
+  上面的证明只要求每条闭曲线在 $D$ 中经闭曲线连续地缩成一点，并不要求 $D$ 是凸的或星形的。
+
+  单连通也不是某个特定的闭形式有势的必要条件。例如 $E:=[0,1]\times\{0\}$，区域 $\R^2\setminus E$ 不单连通，但其上的下列 $1$-形式仍与路径无关。
+  \[
+    \omega=\frac{x\,\dd y-y\,\dd x}{x^2+y^2}
+    -\frac{(x-1)\,\dd y-y\,\dd x}{(x-1)^2+y^2},
+  \]
+  记 $\theta_0,\theta_1$ 分别为 $(x,y)$ 关于 $(0,0)$、$(1,0)$ 的局部辐角，则上式两项分别为 $\dd\theta_0$、$\dd\theta_1$，故
+  \[
+    \omega=\dd(\theta_0-\theta_1).
+  \]
+  此时得到的等式只在局部选定辐角的邻域内成立。要判断全局是否有势，还须追踪闭路一周后辐角差的变化。
+  设 $\Gamma$ 为 $\R^2\setminus E$ 中任意分段 $C^1$ 闭曲线，则
+  \[
+    \int_\Gamma\omega=2\pi(n_0-n_1),
+  \]
+  其中 $n_0,n_1$ 分别为 $\Gamma$ 关于 $(0,0)$、$(1,0)$ 的绕数。绕数在曲线外随参考点连续变化且取整数值。因 $E$ 连通且与 $\Gamma$ 不交，故 $n_0=n_1$，从而
+  \[
+    \int_\Gamma\omega=0 .
+  \]
+  于是 $\omega$ 在 $\R^2\setminus E$ 上与路径无关。
+  也可直接取全局势 $\operatorname{Arg}(z/(z-1))$，其中 $z=x+\ii y$，辐角取 $(-\pi,\pi)$ 中的值。因为商的虚部是 $-y/|z-1|^2$，虚部为零时由 $x\notin[0,1]$ 知商为正，故永远避开负实轴与原点。局部它和 $\theta_0-\theta_1$ 只相差 $2\pi$ 的整数倍。
+\end{remark}
+
+\begin{remark}
+  更一般地，设 $D\subseteq\R^n$ 为区域，$X:D\to\R^n$ 为 $C^1$ 向量场，$X=(f_1,\dots,f_n)^{\mathsf{T}}$，则
+  \begin{enumerate}[label=(\arabic*)]
+    \item $X$ 为有势场 $\Longrightarrow$ $\partial_{x_i}f_j=\partial_{x_j}f_i$，$\forall\,i,j$（必要条件，由 $\dd^2=0$ 得到），
+    \item 若 $D$ 单连通且 $\partial_{x_i}f_j=\partial_{x_j}f_i$，$\forall\,i,j$，则 $X$ 为有势场（充分条件）。
+  \end{enumerate}
+  充分性在高维怎样证明？先在 $D$ 内取以 $p$ 为中心的开球，对球中每个 $q$ 记 $h=q-p$，沿半径定义
+  \[
+    u(q)=\int_0^1 X(p+th)\cdot h\,\dd t.
+  \]
+  固定 $q$ 后，把它限制在球内一个小闭邻域中。被积函数关于 $q_i$ 的偏导在该闭邻域与 $[0,1]$ 的乘积上一致连续，由中值定理，差商关于 $t$ 一致收敛，故可在积分号下求导。用 $\partial_i f_j=\partial_j f_i$ 得
+  \[
+    \begin{aligned}
+    \partial_i u(q)
+     &=\int_0^1\Bigl(f_i(p+th)+t\sum_j h_j\partial_j f_i(p+th)\Bigr)\,\dd t\\
+     &=\int_0^1\frac{\dd}{\dd t}\bigl[t f_i(p+th)\bigr]\,\dd t=f_i(q).
+    \end{aligned}
+  \]
+  再将闭路缩到一点，把同伦的参数方形分得足够细，使每小格的像都落在有局部势的球中。小格四个顶点的像依次用弦相连，由凸性，弦仍在该球中。局部势差沿四条弦相加为零。相邻格的公共弦反向抵消，左右两边也因每个时刻仍是闭路而抵消，顶边缩成了一点。底边每条弦的积分都等于原闭路相应短弧的积分，故原闭路积分为零。
+
+  因此，在单连通区域上，$X$ 有势当且仅当对应的 $1$ 形式闭。对一般区域，$X$ 有势当且仅当它沿区域内任意分段 $C^1$ 闭曲线的积分为零。
+\end{remark}
+
+\subsection{势函数的计算}
+
+先对 $P$ 关于 $x$ 积分，所有只依赖 $y$ 的函数都会被 $\partial_x$ 消去，因而这一步留下的是任意函数 $C(y)$。再用 $\partial_y$ 与 $Q$ 比较，就能找回 $C'(y)$。在一般区域上还要检查水平截线是否连通，或直接用路径积分定义势。
+
+设 $X$ 为区域 $D\subseteq\R^n$ 上的连续有势场。若已由上述判据确认 $X$ 有势，则可沿任一条从固定点 $p_0$ 到 $x$ 的分段 $C^1$ 曲线积分而求得势函数：
+\[
+  \varphi(x)=\int_{p_0}^{x}X\cdot\dd\vec s+C .
+\]
+
+\begin{example}
+  设 $X=(3x^2-6xy,\ 3y^2-3x^2)$，求 $X$ 的势函数 $\varphi$，即求 $\varphi$，使得 $X=\nabla\varphi$。
+\end{example}
+
+\begin{solution}
+  记 $P(x,y)=3x^2-6xy$，$Q(x,y)=3y^2-3x^2$，则
+  \[
+    \partial_yP=-6x=\partial_xQ .
+  \]
+  由 $\R^2$ 单连通，$X$ 为有势场。下面给出两种常用求法。
+
+  \textbf{法一（折线积分法）：} 沿平行于坐标轴的折线 $(0,0)\to(x,0)\to(x,y)$ 积分：
+  \begin{align*}
+    \varphi(x,y)
+    &=\int_0^xP(s,0)\,\dd s+\int_0^yQ(x,t)\,\dd t
+    =\int_0^x3s^2\,\dd s+\int_0^y\bigl(3t^2-3x^2\bigr)\dd t\\
+    &=x^3+y^3-3x^2y .
+  \end{align*}
+
+  \textbf{法二（偏积分法）：} 将 $\partial_x\varphi=P(x,y)=3x^2-6xy$ 关于 $x$ 积分，得
+  \[
+    \varphi(x,y)=x^3-3x^2y+C(y),
+  \]
+  其中 $C(y)$ 为仅依赖 $y$ 的待定函数。两边对 $y$ 求偏导并与 $Q$ 比较，得
+  \[
+    -3x^2+C'(y)=3y^2-3x^2 \quad\Longrightarrow\quad C'(y)=3y^2,
+  \]
+  于是 $C(y)=y^3+C$（$C\in\R$）。
+
+  直接验证可知 $\nabla(x^3+y^3-3x^2y)=(3x^2-6xy,\ 3y^2-3x^2)=X$。故
+  \[
+    \varphi(x,y)=x^3+y^3-3x^2y+C,\qquad C\in\R
+  \]
+  为 $X$ 的全部势函数。
+\end{solution}
+
+\begin{remark}
+  计算要点：
+  \begin{enumerate}[label=(\arabic*)]
+    \item 对 $C^1$ 场先验 $\partial_yP=\partial_xQ$（一般维数验 $\partial_{x_i}f_j=\partial_{x_j}f_i$）。只要某处不等，就不可能有势。
+    \item 闭性成立且区域单连通，就有全局势。一般区域可直接构造全局势，或证明任意分段 $C^1$ 闭路上的积分为零。
+    \item 实际求势时可沿方便的折线（例如平行于坐标轴的折线）积分，或在水平（竖直）截线连通的区域上采用偏积分法，并注意势函数只确定到相差一个常数。
+  \end{enumerate}
+\end{remark}
+\begin{classroomqa}[闭路积分只查几个小圆够吗？]
+在穿孔平面上，$\omega=(-y\,\dd x+x\,\dd y)/(x^2+y^2)$ 满足 $\dd\omega=0$。每个连同内部都避开原点的小圆，边界积分都等于零。然而把逆时针单位圆代入便有 $\omega=\dd t$，积分为 $2\pi$。局部检验漏掉的，正是那些无法在定义域内收缩的闭路。
+\end{classroomqa}
+
+\BookSection{19.5}{散度、调和函数与旋度}
+
+\subsection{散度与 Laplace 算子}
+
+取一块小球，测量函数从球面向外的增长率，再把它沿球面积分。散度定理把这个总量变成球内 $\operatorname{div}(\nabla u)$ 的积分。若它在每个小球上都为零，球面平均会怎样随半径变化？
+
+先回顾在 §18.1 中建立的散度及其刚体不变性。对开集 $U\subseteq\R^n$ 上的 $C^1$ 向量场 $\vec f=(f_1,\dots,f_n)^{\mathsf{T}}$，其散度 $\operatorname{div}\vec f:=\sum_{i=1}^n\partial_{x_i}f_i=\operatorname{tr}(D\vec f)$ 为导数矩阵 $D\vec f=(\partial_{x_j}f_i)_{n\times n}$ 的迹。在正交变换 $\vec y=A\vec x$（$A\in O(n)$）下，定义变换后的向量场 $\vec g(\vec y):=A\vec f(A^{\mathsf T}\vec y)$，由链式法则有 $D_{\vec y}\vec g(\vec y)=A\,D_{\vec x}\vec f(\vec x)\,A^{\mathsf T}$，再利用迹的循环不变性与 $A^{\mathsf T}A=I$ 立得
+\[
+  \operatorname{div}_{\vec y}\vec g(\vec y)
+  =\operatorname{tr}\bigl(A\,D_{\vec x}\vec f(\vec x)\,A^{\mathsf T}\bigr)
+  =\operatorname{tr}\bigl(A^{\mathsf T}A\,D_{\vec x}\vec f(\vec x)\bigr)
+  =\operatorname{div}_{\vec x}\vec f(\vec x).
+\]
+
+将梯度与散度复合，便得到分析与数学物理中最核心的二阶微分算子。
+
+\begin{courseconcept}
+\begin{definition}[Laplace 算子]
+  对 $u\in C^2(U)$，定义
+  \[
+    \Delta u:=\sum_{i=1}^n\frac{\partial^2u}{\partial x_i^2}
+    =\operatorname{div}(\nabla u),
+  \]
+  称 $\Delta$ 为 {\bfseries Laplace 算子}。
+\end{definition}
+\end{courseconcept}
+
+\begin{courseboard}
+\begin{proposition}[Laplace 算子的正交不变性]
+  设 $A\in O(n)$，$v(\vec y):=u\bigl(A^{\mathsf{T}}\vec y\bigr)$，$\vec y=A\vec x$。则
+  \[
+    \Delta_{\vec y}v(\vec y)=\Delta_{\vec x}u(\vec x).
+  \]
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+  由链式法则，标量函数的梯度满足 $\nabla_{\vec y}v(\vec y)=(A^{\mathsf T})^{\mathsf T}\nabla_{\vec x}u(A^{\mathsf T}\vec y)=A\nabla_{\vec x}u(\vec x)$，正好按向量场的规则变换。取 $\vec f=\nabla u$、$\vec g=\nabla v$，由上述散度的正交不变性立得
+  \[
+    \Delta_{\vec y}v(\vec y)=\operatorname{div}_{\vec y}\bigl(\nabla_{\vec y}v(\vec y)\bigr)
+    =\operatorname{div}_{\vec x}\bigl(\nabla_{\vec x}u(\vec x)\bigr)=\Delta_{\vec x}u(\vec x).
+  \]
+\end{proof}
+
+\begin{classroomqa}[散度不变的推导在哪里用到正交性？]
+先保留逆矩阵，不把它写成转置。设 $A$ 是任意可逆常矩阵，$y=Ax$，向量场按 $g(y)=Af(A^{-1}y)$ 变换。链式法则给出
+\[
+ Dg(y)=A\,Df(x)\,A^{-1},\qquad
+ \operatorname{tr}Dg(y)=\operatorname{tr}Df(x).
+\]
+所以这一步确实只用到了可逆性。若坚持把右侧的 $A^{-1}$ 写成 $A^{\mathsf T}$，才要用到正交性。
+
+接着看标量函数。若 $v(y)=u(A^{-1}y)$，那么
+\[
+ \nabla_y v=A^{-\mathsf T}\nabla_x u,\qquad
+ D^2_yv=A^{-\mathsf T}D^2_xu\,A^{-1}.
+\]
+只有 $A^{-\mathsf T}=A$ 时，梯度才对所有 $u$ 都按前面的向量场规则变换。比如 $A=2I$，取 $u(x)=|x|^2$，便有 $v(y)=|y|^2/4$，两边按标准欧氏公式求出的 Laplace 算子值分别为 $2n$ 和 $n/2$。若要求对所有 $u$ 都相等，代入 $u(x)=(b\cdot x)^2$，就会得到 $|A^{-\mathsf T}b|=|b|$ 对每个 $b$ 成立，故 $A$ 必须正交。
+\end{classroomqa}
+
+满足 Laplace 方程 $\Delta u=0$ 的光滑函数在数学物理中占据核心地位，称为调和函数。
+
+\begin{courseconcept}
+\begin{definition}[调和函数]
+  设 $D\subseteq\R^n$ 为区域。若 $u\in C^2(D)$ 满足
+  \[
+    \Delta u=0\qquad\bigl(\text{Laplace 方程}\bigr),
+  \]
+  则称 $u$ 在 $D$ 上{\bfseries 调和}，或称 $u$ 为 $D$ 上的{\bfseries 调和函数}。
+\end{definition}
+\end{courseconcept}
+
+调和函数最显著的特征是平均值性质：它在球心处的取值恰好等于球面（以及球体）上的平均值。
+
+\begin{courseboard}
+\begin{theorem}[平均值公式]
+  设 $D\subseteq\R^n$ 为区域，$u$ 在 $D$ 上调和。若 $\overline{B_R(x)}\subseteq D$，则
+  \[
+    u(x)=\frac{1}{|B_R(x)|}\int_{B_R(x)}u(\vec y)\,\dd\vec y
+    =\frac{1}{|\partial B_R(x)|}\int_{\partial B_R(x)}u(\vec y)\,\dd\sigma(\vec y).
+  \]
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace  把半径 $r$ 的球面平均改写到单位球面上，对半径求导便得到外法向导数的球面平均；借散度定理将其化为球内 $\Delta u$ 的积分，即知球面平均与半径无关。令半径趋零得球面平均值公式，再沿半径积分即得球体平均值公式。
+
+  由平移不变性，不妨设 $x=0$。对 $r\in(0,R]$，将球面 $\partial B_r(0)$ 参数化为 $\vec y=r\omega$（$\omega\in\mathbb{S}^{n-1}$）。此时面积元满足 $\dd\sigma(\vec y)=r^{n-1}\dd\sigma(\omega)$ 且 $|\partial B_r(0)|=r^{n-1}|\mathbb{S}^{n-1}|$，归一化后因子 $r^{n-1}$ 约去，故球面平均可写作
+  \[
+    \phi(r):=\frac{1}{|\partial B_r(0)|}\int_{\partial B_r(0)}u(\vec y)\,\dd\sigma(\vec y)
+    =\frac{1}{|\mathbb{S}^{n-1}|}\int_{\mathbb{S}^{n-1}}u(r\omega)\,\dd\sigma(\omega).
+  \]
+  因 $u\in C^2(D)$ 且 $\overline{B_R(0)}\subseteq D$ 紧，$\nabla u$ 在 $\overline{B_R(0)}$ 上一致连续，可在积分号下对 $r\in(0,R]$ 求导。再把积分写回 $\partial B_r(0)$，注意到球面外单位法向量恰为 $\vec n(\vec y)=\vec y/r=\omega$，并应用散度定理得
+  \begin{align*}
+    \phi'(r)
+    &=\frac{1}{|\mathbb{S}^{n-1}|}\int_{\mathbb{S}^{n-1}}\nabla u(r\omega)\cdot\omega\,\dd\sigma(\omega)
+     =\frac{1}{r^{n-1}|\mathbb{S}^{n-1}|}\int_{\partial B_r(0)}\nabla u(\vec y)\cdot\vec n(\vec y)\,\dd\sigma(\vec y)\\
+    &=\frac{1}{|\partial B_r(0)|}\int_{B_r(0)}\operatorname{div}(\nabla u)(\vec y)\,\dd\vec y
+     =\frac{1}{|\partial B_r(0)|}\int_{B_r(0)}\Delta u(\vec y)\,\dd\vec y=0.
+  \end{align*}
+  于是 $\phi(r)$ 在 $(0,R]$ 上为常数。另一方面，由 $u$ 在原点处的连续性，当 $r\downarrow 0$ 时
+  \[
+    \bigl|\phi(r)-u(0)\bigr|
+    \le\frac{1}{|\mathbb{S}^{n-1}|}\int_{\mathbb{S}^{n-1}}\bigl|u(r\omega)-u(0)\bigr|\,\dd\sigma(\omega)
+    \le\sup_{|\vec y|=r}|u(\vec y)-u(0)|\longrightarrow 0,
+  \]
+  故 $\phi(R)=\lim\limits_{r\downarrow 0}\phi(r)=u(0)$，这就证明了球面平均值公式。
+
+  再在极坐标下沿半径积分，得
+  \[
+    \int_{B_R(0)}u(\vec y)\,\dd\vec y
+    =\int_0^R\Bigl(\int_{\partial B_r(0)}u(\vec y)\,\dd\sigma(\vec y)\Bigr)\dd r
+    =\int_0^R u(0)\,|\partial B_r(0)|\,\dd r
+    =u(0)\,|B_R(0)|,
+  \]
+  两边除以 $|B_R(0)|$ 即得球体平均值公式。
+\end{proof}
+
+\begin{remark}[另证：直接证明球体平均值公式]
+  也可先证球体平均值公式再对 $R$ 求导得球面平均值公式：对 $\vec y\in B_R(0)$ 写 $u(\vec y)-u(0)=\int_0^1 \vec y\cdot(\nabla u)(t\vec y)\,\dd t$，并对 $\vec y\in B_R(0)$ 积分；利用 $\operatorname{div}_{\vec y}\bigl(\frac{|\vec y|^2}{2}(\nabla u)(t\vec y)\bigr)=\vec y\cdot(\nabla u)(t\vec y)+\frac{t}{2}|\vec y|^2(\Delta u)(t\vec y)$ 及散度定理，注意到 $|\vec y|^2/2$ 在 $\partial B_R(0)$ 上恒为常数 $R^2/2$，再对边界通量用一次散度定理与 $\Delta u=0$，立得 $\int_{B_R(0)}\vec y\cdot(\nabla u)(t\vec y)\,\dd\vec y=0$，从而 $\int_{B_R(0)}u(\vec y)\,\dd\vec y=|B_R(0)|\,u(0)$。
+\end{remark}
+
+\begin{courseboard}
+\begin{corollary}[极值原理]
+  若 $u$ 在区域 $D$ 上调和，则 $u$ 在 $D$ 内部不能取得严格局部极大值或严格局部极小值。
+\end{corollary}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace  若球心的值严格大于附近所有其他值，球内平均就不可能等于球心值。
+
+  反证。设 $u$ 在 $x_0\in D$ 处取严格局部极大值。取充分小的 $R>0$，使 $\overline{B_R(x_0)}\subseteq D$，则在 $B_R(x_0)\setminus\{x_0\}$ 上 $u<u(x_0)$，于是由平均值公式
+  \[
+    u(x_0)=\frac{1}{|B_R(x_0)|}\int_{B_R(x_0)}u(\vec y)\,\dd\vec y
+    <\frac{1}{|B_R(x_0)|}\int_{B_R(x_0)}u(x_0)\,\dd\vec y=u(x_0),
+  \]
+  矛盾。严格极小值的情形对 $-u$ 用上述结论即可。
+\end{proof}
+
+\noindent\textbf{从局部平均到整体极值：} 若 $u$ 在 $D$ 内取得整个区域上的最大值 $M$，则 $E=\{x\in D:u(x)=M\}$ 非空且在 $D$ 中相对闭。对 $x\in E$，小球内 $M-u$ 连续非负，平均值又是零，故在该球上恒为零。因而 $E$ 也开，由连通性知 $E=D$。这就把严格局部极值的结论加强到非恒定调和函数不能在内部取得全局最大值。
+
+\begin{courseboard}
+\begin{corollary}
+  设 $\varphi\in C_0^\infty(\R^n)$ 为非负磨光核：$\varphi$ 旋转对称，即 $\varphi(\vec x)=\Phi(|\vec x|)$，且
+  \[
+    \int_{\R^n}\varphi\,\dd\vec x=1,\qquad \operatorname{supp}\varphi\subseteq\overline{B_R(0)} .
+  \]
+  若 $u$ 在 $D$ 上调和，且 $\overline{B_R(x)}\subseteq D$，则
+  \[
+    u(x)=\int_{B_R(x)}\varphi(x-\vec y)\,u(\vec y)\,\dd\vec y=(\varphi*u)(x),
+  \]
+  即 $u$ 在 $x$ 处的值可由 $u$ 在 $B_R(x)$ 上的带权平均值得到。
+\end{corollary}
+\end{courseboard}
+
+\begin{proof}
+  按半径分层，同一球面上的权 $\Phi(r)$ 是常数。因而右端为
+  \[
+    \int_0^R\Phi(r)\!\int_{\partial B_r(x)} u\,\dd\sigma\,\dd r
+    =u(x)\int_0^R\Phi(r)|\partial B_r(x)|\,\dd r=u(x).
+  \]
+\end{proof}
+
+\begin{remark}[从等权平均到按距离取样]
+普通球平均相当于在球内给每点同样的权重，在外面给零。现在可以多看重球心附近，也可以多看重某个环带，只要离球心一样远的点权重相同，并且总权重为一。把径向权的图像分成一层层同心圆台的近似，还可直接从球平均公式看出这个结论。
+
+具体地，取分点 $0=r_0<\cdots<r_m=R$。半径在 $r_{j-1}$ 与 $r_j$ 之间的壳上，$u$ 的积分等于两个球积分之差，即
+\[
+ \int_{B_{r_j}(x)\setminus B_{r_{j-1}}(x)}u
+ =\bigl(|B_{r_j}|-|B_{r_{j-1}}|\bigr)u(x).
+\]
+因此对在每层上取常值的权，带权积分恰为总权重乘 $u(x)$。用这样的阶梯函数一致逼近 $\Phi$，误差最多是逼近误差乘 $\int_{B_R(x)}|u|$，令分割的最大步长趋零即可。这也解释了前面按球面积分的思路。
+\end{remark}
+
+\begin{courseboard}
+\begin{corollary}
+  设 $u$ 在区域 $D\subseteq\R^n$ 上调和，则 $u\in C^\infty(D)$。
+\end{corollary}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace  要把任意阶导数转移给光滑核，必须在一整个邻域内用同一个核并固定积分区域。
+
+  对任意 $x\in D$，取 $R>0$ 使 $\overline{B_{2R}(x)}\subset D$，选支集含于 $\overline{B_R(0)}$ 内的上述径向光滑磨光核 $\varphi$。对每个 $z\in B_R(x)$，有 $\overline{B_R(z)}\subseteq\overline{B_{2R}(x)}\subset D$，故
+  \[
+    u(z)=\int_{B_{2R}(x)}\varphi(z-y)\,u(y)\,\dd y .
+  \]
+  积分域固定，$u$ 在其上有界。核的各阶导数连续且有紧支集，所以都一致连续。由中值定理，各阶导数关于 $z_i$ 的差商对 $y$ 一致收敛到相应的下一阶偏导。乘上 $u(y)$ 仍一致收敛，故可逐阶在积分号下求导，于是 $u\in C^\infty(D)$。
+\end{proof}
+
+\begin{remark}
+  实际上，调和函数是实解析的，即 $u$ 在每点附近可展成收敛的幂级数。
+\end{remark}
+
+\begin{courseboard}
+\begin{theorem}[Liouville 定理]
+  设 $u$ 在 $\R^n$ 上调和。若 $u\ge0$（更一般地，$u$ 单侧有界），则 $u$ 为常数。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace  把单侧有界的函数平移或变号成非负函数，便可按球的包含关系比较积分。两个球心相距固定，半径足够大时，为包含另一个球多出的相对体积趋于零。
+
+  若 $u$ 有下界 $m$（或有上界 $M$），只需考虑非负调和函数 $u-m$（或 $M-u$），故不妨设 $u\ge 0$。任取 $p,q\in\R^n$，记 $d:=|p-q|$，往证 $u(p)=u(q)$。
+
+  由平均值公式，对任意 $R>0$，
+  \[
+    u(p)=\frac{1}{|B_R(p)|}\int_{B_R(p)}u(\vec y)\,\dd\vec y
+    \le\frac{1}{|B_R(p)|}\int_{B_{R+d}(q)}u(\vec y)\,\dd\vec y
+    =\frac{|B_{R+d}(q)|}{|B_R(p)|}\,u(q)
+    =\Bigl(\frac{R+d}{R}\Bigr)^n u(q),
+  \]
+  其中第二式用到 $B_R(p)\subseteq B_{R+d}(q)$ 与 $u\ge0$。令 $R\to+\infty$，得 $u(p)\le u(q)$。同理 $u(q)\le u(p)$，故 $u(p)=u(q)$。
+\end{proof}
+
+\begin{remark}[从平均值公式直接估计一阶导数]
+若 $u\ge0$，固定点 $p$。平均值公式里把球平移回原点后对 $p_i$ 求导，再用散度定理，就得到
+\[
+ \partial_i u(p)=\frac1{|B_R|}\int_{B_R(0)}\partial_i u(p+z)\,\dd z
+ =\frac1{|B_R|}\int_{\partial B_R(p)}u(y)\nu_i(y)\,\dd\sigma(y),
+\]
+其中 $\nu$ 是外单位法向量。因为 $|\nu_i|\le1$，球面平均值公式给出
+\[
+ |\partial_i u(p)|\le\frac{|\partial B_R|}{|B_R|}\,u(p)=\frac nR\,u(p).
+\]
+全空间上可以令 $R\to\infty$，于是 $\nabla u$ 处处为零。这是 Liouville 定理的另一条证明。若 $u$ 只在区域内调和，这个估计仍成立，条件是闭球没有碰到区域的边界。
+\end{remark}
+
+\begin{example}[不同坐标下的 Laplace 算子]
+  以下只在坐标非退化处使用这些式子，即 $r>0$，球坐标还要求 $0<\theta<\pi$。
+  \begin{enumerate}[label=(\arabic*)]
+    \item 极坐标 $(r,\theta)$：
+      \[
+        \Delta u=\frac1r\frac{\partial}{\partial r}\Bigl(r\frac{\partial u}{\partial r}\Bigr)
+        +\frac{1}{r^2}\frac{\partial^2u}{\partial\theta^2};
+      \]
+    \item 柱坐标 $(r,\theta,z)$：
+      \[
+        \Delta u=\frac1r\frac{\partial}{\partial r}\Bigl(r\frac{\partial u}{\partial r}\Bigr)
+        +\frac{1}{r^2}\frac{\partial^2u}{\partial\theta^2}
+        +\frac{\partial^2u}{\partial z^2};
+      \]
+    \item 球坐标 $(r,\theta,\varphi)$：
+      \[
+        \Delta u=\frac{1}{r^2}\frac{\partial}{\partial r}\Bigl(r^2\frac{\partial u}{\partial r}\Bigr)
+        +\frac{1}{r^2\sin\theta}\frac{\partial}{\partial\theta}\Bigl(\sin\theta\frac{\partial u}{\partial\theta}\Bigr)
+        +\frac{1}{r^2\sin^2\theta}\frac{\partial^2u}{\partial\varphi^2}.
+      \]
+  \end{enumerate}
+\end{example}
+
+\begin{proof}[换坐标公式的来历]
+以平面为例，令 $v(r,\theta)=u(r\cos\theta,r\sin\theta)$。从点 $(r,\theta)$ 出发，沿半径增加 $\dd r$，实际长度就是 $\dd r$。沿圆周增加 $\dd\theta$，实际长度却是 $r\,\dd\theta$。这两个方向的单位向量分别记为 $e_r,e_\theta$。
+\begin{center}
+\begin{tikzpicture}[x=1.13cm,y=1.13cm,>=Stealth]
+  \coordinate(O) at (0,0);
+  \coordinate(P) at (22:3);
+  \coordinate(Q) at (43:3);
+  \draw[->](O) node[left]{$O$}--(4.6,0);
+  \draw (O)--(P) node[midway,below]{$r$};
+  \draw[dashed](O)--(Q);
+  \draw (.8,0) arc (0:22:.8) node[midway,right]{$\theta$};
+  \draw[CourseRecall,very thick](P) arc (22:43:3) node[midway,above right]{$r\,\Delta\theta$};
+  \draw[thick,->](P)--++(22:1.2) node[right]{$e_r$};
+  \draw[thick,->](P)--++(112:1.2) node[above]{$e_\theta$};
+  \fill(P) circle (1.1pt);
+\end{tikzpicture}
+\end{center}
+用链式法则分别对 $r,\theta$ 求两次导数，记 $H$ 为 $u$ 在该点的 Hessian 矩阵，有
+\[
+ v_{rr}=e_r^{\mathsf T}He_r,\qquad
+ v_{\theta\theta}=r^2e_\theta^{\mathsf T}He_\theta-rv_r.
+\]
+最后的 $-rv_r$ 来自 $\partial_\theta e_\theta=-e_r$。两条单位向量正交，所以 $\Delta u$ 等于这两个方向的二阶方向导数之和。移项即得
+\[
+ \Delta u=v_{rr}+r^{-1}v_r+r^{-2}v_{\theta\theta}.
+\]
+柱坐标只多一个不变的 $z$ 方向。由此把 $v_{zz}$ 加上即可。
+
+球坐标取 $\theta$ 为从正 $z$ 轴起算的极角，$\varphi$ 为方位角。三个方向每单位坐标增量对应的长度因子为 $h_1=1,\ h_2=r,\ h_3=r\sin\theta$。把梯度流出一个微小坐标盒的通量除以体积：第 $i$ 个方向的梯度分量为 $(\partial_i v)/h_i$，垂直于它的坐标面的面积因子为 $J/h_i$，其中 $J=h_1h_2h_3$。两相对面的通量作差、除以体积并取极限，得到
+\[
+ \Delta u=\frac1J\sum_{i=1}^3\partial_i
+       \left(\frac{J}{h_i^2}\partial_i v\right).
+\]
+这里 $v$ 是 $u$ 在球坐标下的表达。代入 $J=r^2\sin\theta$ 即得第三式。
+\end{proof}
+
+\begin{example}[球对称函数的 Laplace 算子]
+  若 $u(\vec x)=\phi(|\vec x|)$（即 $u$ 球对称），记 $r=|\vec x|>0$，则
+  \[
+    \Delta u=\frac{1}{r^{n-1}}\frac{\partial}{\partial r}\Bigl(r^{n-1}\frac{\partial\phi}{\partial r}\Bigr).
+  \]
+  特别地，当 $n=3$ 时 $\Delta u=\dfrac1{r^2}\bigl(r^2\phi'\bigr)'$。由 $\Delta u=0$ 得 $r^2\phi'=C_1$，故
+  \[
+    \phi(r)=-\frac{C_1}{r}+C_2 ,
+  \]
+  这是三维径向调和函数的一般形式。负号来自 $\int r^{-2}\,\dd r=-1/r+C$。若还要求在原点连续，就只能有 $C_1=0$。
+  具体地，$\partial_i u=\phi'(r)x_i/r$。再求一次导数并求和，利用 $\sum_i x_i^2=r^2$ 就得到 $\Delta u=\phi''(r)+(n-1)\phi'(r)/r$，这正是上面的散度写法。
+\end{example}
+
+\subsection{旋度}
+
+在三维空间里，把标量、向量、向量、标量分别配给零、一、二、三次形式，连续三步外微分就对应梯度、旋度、散度。中间的两个向量承担的任务不同，前一个配切向量计算做功，后一个配有向面元计算通量。
+
+设 $\vec f=(P,Q,R)^{\mathsf{T}}$ 为 $\R^3$ 中的 $C^1$ 向量场。
+
+\begin{courseconcept}
+\begin{definition}[旋度]
+  称
+  \[
+    \operatorname{curl}\vec f=\operatorname{rot}\vec f=\nabla\times\vec f
+    =\det\begin{pmatrix}
+      \vec e_1 & \vec e_2 & \vec e_3\\[2pt]
+      \dfrac{\partial}{\partial x} & \dfrac{\partial}{\partial y} & \dfrac{\partial}{\partial z}\\[6pt]
+      P & Q & R
+    \end{pmatrix}
+    =\begin{pmatrix}
+      \partial_yR-\partial_zQ\\
+      \partial_zP-\partial_xR\\
+      \partial_xQ-\partial_yP
+    \end{pmatrix}
+  \]
+  为 $\vec f$ 的{\bfseries 旋度}。
+\end{definition}
+\end{courseconcept}
+
+\begin{remark}
+  旋度的定义是“内蕴”的：它只依赖于 $\R^3$ 的定向与度量，而与坐标系的选取无关。特别地，旋度为向量场，其在某方向上的投影刻画了该方向上的“局部旋转强度”。
+\end{remark}
+
+\begin{classroomqa}[旋度只在三维才有意义吗？]
+在任意维数都可以考察一个向量场的局部旋转。令 $A_{ij}=\partial_j f_i$，则 $A-A^{\mathsf T}$ 是反对称矩阵，记录各个坐标平面上的旋转分量。把 $\vec f$ 写成一次形式 $\omega=\sum_i f_i\,\dd x_i$，便有
+\[
+ \dd\omega=\sum_{i<j}(\partial_i f_j-\partial_j f_i)\,\dd x_i\wedge\dd x_j .
+\]
+这里的系数是 $A-A^{\mathsf T}$ 的第 $j$ 行、第 $i$ 列。独立分量的个数为 $n(n-1)/2$，三维恰有三个。在右手正交基下，要从递增次序 $xy,xz,yz$ 改写成 $yz,zx,xy$，还须用 $\dd x\wedge\dd z=-\dd z\wedge\dd x$。因此若三个系数依次是 $a,b,c$，旋度向量便是 $(c,-b,a)$。四维已有六个分量，无法照此排成一个四维向量。
+
+以绕 $z$ 轴的刚体旋转 $\vec f=(-\lambda y,\lambda x,0)$ 为例，旋度是 $(0,0,2\lambda)$。能由它读出旋转轴和转动的强度。若用角速度来度量，角速度向量是旋度的一半。
+\end{classroomqa}
+
+下面将旋度与梯度、散度以及向量场乘积之间的常用恒等式集中整理如下。
+
+\begin{courseboard}
+\begin{proposition}[旋度的基本性质]
+  设 (1)、(2) 中的函数和向量场为 $C^2$，(3)、(4) 中的为 $C^1$。
+  \begin{enumerate}[label=(\arabic*)]
+    \item $\operatorname{curl}(\nabla u)=\vec 0$，$\operatorname{div}(\operatorname{curl}\vec f)=0$，
+    \item $\operatorname{curl}\operatorname{curl}\vec f=\nabla\operatorname{div}\vec f-\Delta\vec f
+      =\nabla\operatorname{div}\vec f-\operatorname{div}(D\vec f)$，其中矩阵的散度按行计算，
+    \item $\operatorname{curl}(g\vec f)=\nabla g\times\vec f+g\operatorname{curl}\vec f$，
+    \item $\operatorname{div}(\vec f\times\vec g)=\vec g\cdot\operatorname{curl}\vec f
+      -\vec f\cdot\operatorname{curl}\vec g$。
+  \end{enumerate}
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace  对连续两步外微分可直接用 $\dd^2=0$。连作两次旋度则要重新按一次形式解释第一个结果，此时应按分量展开，不能套用同一结论。
+
+  (1) 这就是 $\dd^2=0$。设 $u\in C^2$，则
+  \[
+    \dd u=\sum_{i=1}^n\frac{\partial u}{\partial x_i}\dd x_i,
+    \qquad
+    \dd^2u=\sum_{i<j}\Bigl(\frac{\partial^2u}{\partial x_i\partial x_j}
+    -\frac{\partial^2u}{\partial x_j\partial x_i}\Bigr)\dd x_i\wedge\dd x_j=0,
+  \]
+  $n=3$ 时按 $\dd y\wedge\dd z,\dd z\wedge\dd x,\dd x\wedge\dd y$ 排列系数（第二项需换序），得到 $\operatorname{curl}(\nabla u)$ 的三个分量，同理，对 $1$-形式
+  $\omega=\sum\limits_{i=1}^3f_i\dd x_i$ 有 $\dd^2\omega=0$，其向量形式即
+  $\operatorname{div}(\operatorname{curl}\vec f)=0$。
+
+  因此，对一次形式连续做两次外微分，向量记号写出来是先旋度后散度。若把旋度的三个分量重新当作一次形式的系数再求外微分，就是另一件事。例如 $\vec f=(0,x^2,0)$ 满足
+  \[
+   \operatorname{curl}\vec f=(0,0,2x),\quad
+   \operatorname{div}\operatorname{curl}\vec f=0,\quad
+   \operatorname{curl}\operatorname{curl}\vec f=(0,-2,0).
+  \]
+
+  (2) 按分量计算。以第一个分量为例，
+  \begin{align*}
+    \bigl(\operatorname{curl}\operatorname{curl}\vec f\bigr)_1
+    &=\partial_y\bigl(\operatorname{curl}\vec f\bigr)_3
+      -\partial_z\bigl(\operatorname{curl}\vec f\bigr)_2\\
+    &=\partial_y\bigl(\partial_xQ-\partial_yP\bigr)
+      -\partial_z\bigl(\partial_zP-\partial_xR\bigr)\\
+    &=\partial_x\bigl(\partial_xP+\partial_yQ+\partial_zR\bigr)
+      -\bigl(\partial_x^2+\partial_y^2+\partial_z^2\bigr)P\\
+    &=\partial_x\operatorname{div}\vec f-\Delta P ,
+  \end{align*}
+  其余两个分量同理。将三个分量合起来即得
+  \[
+    \operatorname{curl}\operatorname{curl}\vec f=\nabla\operatorname{div}\vec f-\Delta\vec f .
+  \]
+
+  (3)、(4) 按分量直接展开即可（与一元函数的乘积求导公式同型）。
+\end{proof}
+
+\begin{courseboard}
+\begin{corollary}[分部积分公式]
+  设 $\Omega$ 为 $\R^3$ 中的有界区域，具有 $C^1$ 边界，$\vec n$ 为单位外法向量，$u,\vec f,\vec g$ 在 $\overline\Omega$ 的邻域内为 $C^1$。则
+  \[
+    \int_\Omega\vec f\cdot\operatorname{curl}\vec g\,\dd\vec x
+    =\int_\Omega\vec g\cdot\operatorname{curl}\vec f\,\dd\vec x
+    -\int_{\partial\Omega}(\vec f\times\vec g)\cdot\vec n\,\dd\sigma,
+  \]
+  \[
+    \int_\Omega u\operatorname{div}\vec f\,\dd\vec x
+    =-\int_\Omega\nabla u\cdot\vec f\,\dd\vec x
+    +\int_{\partial\Omega}u\,\vec f\cdot\vec n\,\dd\sigma .
+  \]
+\end{corollary}
+\end{courseboard}
+
+\begin{proof}
+  对性质 (4) 用散度定理即得第一式，对 $\operatorname{div}(u\vec f)=\nabla u\cdot\vec f+u\operatorname{div}\vec f$ 用散度定理即得第二式。
+\end{proof}
+
+\begin{classroomqa}[怎样核对旋度分部积分的边界符号？]
+取 $\vec f=(0,x,0)$，$\vec g=(0,0,1)$，则 $\vec f\times\vec g=(x,0,0)$，散度为 $1$。同时 $\operatorname{curl}\vec f=\vec g$，$\operatorname{curl}\vec g=0$，所以
+\[
+ \operatorname{div}(\vec f\times\vec g)=
+ \vec g\cdot\operatorname{curl}\vec f-\vec f\cdot\operatorname{curl}\vec g.
+\]
+这个例子立刻排除了把右端两项对调的写法。对于一般的场，展开左端第一项
+$\partial_x(f_2g_3-f_3g_2)$，再按 $x,y,z$ 循环补齐其余两项。把落在 $\vec f$ 上的偏导数收在一起得到第一项，把落在 $\vec g$ 上的收在一起得到第二项及其负号。
+
+使用外法向量时，若左侧保留 $\int_\Omega\vec f\cdot\operatorname{curl}\vec g$，右侧的边界项就是 $-\int_{\partial\Omega}(\vec f\times\vec g)\cdot\vec n$。交换叉积中的两因子才写成正号。场在区域内有紧支集时，边界项消失，于是旋度与自身形式伴随，散度的形式伴随则是负梯度。
+\end{classroomqa}
+
+\begin{remark}[二维旋度]
+  若 $\vec f=(P(x,y),Q(x,y),0)^{\mathsf{T}}$，则
+  \[
+    \operatorname{curl}\vec f=\Bigl(0,\ 0,\ \frac{\partial Q}{\partial x}
+    -\frac{\partial P}{\partial y}\Bigr)^{\mathsf{T}},
+  \]
+  其第三个分量即为\textbf{二维旋度}。它正是 Green 公式中的被积函数，也正是 19.4 节中有势场的判定条件 $\partial_yP=\partial_xQ$ 所对应的量：$\operatorname{curl}\vec f=\vec 0$ 即 $\dd\omega=0$。
+\end{remark}
+
+\Needspace{10\baselineskip}
+\section*{本回拓展与选读}
+\StudyFurther{19-1}{1}{19.3}{从 Brouwer 定理到 Schauder 不动点定理与 Peano 存在定理}
+寻找映射 $\varphi$ 的不动点等价于求 $f:=\varphi-\mathrm{id}$ 的零点。Brouwer 不动点定理给出了有限维欧氏空间中紧凸集（闭球）上的存在性，它还有重要的无穷维推广：\textbf{Schauder 不动点定理}的一种形式指出，Banach 空间中非空紧凸集到自身的连续映射必有不动点。
+
+这一无穷维不动点定理可以直接用来证明常微分方程初值问题
+\[
+  \frac{\dd x}{\dd t}(t)=f\bigl(x(t),t\bigr),\qquad x(0)=x_0
+\]
+在 $f$ 于初始点附近连续时的局部解存在性（即 Peano 存在定理）。为什么初值问题也会化为不动点问题？把未知的整条曲线 $u$ 当作函数空间中的一个点，定义积分算子
+\[
+  (Tu)(t):=x_0+\int_0^t f\bigl(u(s),s\bigr)\,\dd s .
+\]
+若 $Tu=u$，对两边求导即得微分方程，代入 $t=0$ 即得初值条件。
+
+具体地，在闭柱体 $|x-x_0|\le b$、$|t|\le a$ 上设 $|f|\le M$，取 $0<h\le a$ 且 $Mh\le b$，考察区间 $[-h,h]$ 上从 $x_0$ 出发、Lipschitz 常数不超过 $M$ 的全体连续曲线构成的集合 $K$。对任意 $u\in K$，其取值始终落在闭球 $|x-x_0|\le b$ 内，且
+\[
+  |(Tu)(t)-(Tu)(s)|=\Bigl|\int_s^t f\bigl(u(\tau),\tau\bigr)\,\dd\tau\Bigr|\le M|t-s|,
+\]
+所以 $T$ 把 $K$ 映回自身。集合 $K$ 非空、凸，在一致范数下闭，又一致有界且等度连续，由 Arzelà--Ascoli 定理知 $K$ 紧；由 $f$ 在闭柱体上的一致连续性易知 $T:K\to K$ 连续。应用 Schauder 不动点定理，便得 $T$ 在 $K$ 中有不动点，即初值问题存在局部解。这里仅证明了存在性。若再假设 $f$ 关于 $x$ 满足一致 Lipschitz 条件，就能另证唯一性。
+
+选读 \hyperref[ma:12.4]{\S12.4} 也用过同一个积分算子，那里先只限制曲线的取值范围，用“像预列紧”的版本，随后再把定义域缩到紧凸集 $K_0$；这里直接把 $Tu$ 必有的变化率界加在 $u$ 上，使定义域 $K$ 本身就紧，而任何不动点都自动满足这一 Lipschitz 界，因而不会漏掉解。
+
+\begin{chapterreview}
+\ReviewSection{交替多重线性函数、外积与微分形式}
+为把有向面积“关于各边线性、交换两列变号”的规则推广到任意维数，本章先在 $n$ 维线性空间 $V$ 及其对偶空间 $V^*$ 上构造张量积 $\mathcal{L}_q(V)$ 与反对称化算子 $A_q$。借助合并恒等式 $A_{p+q}(A_p(\Phi_1)\otimes A_q(\Phi_2))=A_{p+q}(\Phi_1\otimes\Phi_2)$，在反对称张量空间 $\Lambda^q V^*$（维数为 $\binom{n}{q}$）上定义外积 $\omega\wedge\eta=\frac{(p+q)!}{p!\,q!}A_{p+q}(\omega\otimes\eta)$，它满足分配律、结合律与分次反对称性 $\omega\wedge\eta=(-1)^{kl}\eta\wedge\omega$（交换两组因子经过 $kl$ 次对换），且 $1$-形式外积求值恰为行列式 $\det(\psi^i(w_j))$。将 $V$ 取作欧氏空间各点的切空间 $T_p\R^n$、对偶基取作坐标全微分 $\{\dd x_j\}$，把逐点指定的交替 $q$-张量拼成开集上的微分 $q$-形式，便得到不依赖三维叉积的统一代数框架。
+
+\ReviewSection{拉回、定向积分、外微分与 Gauss--Green 公式}
+可微映射 $\varphi:D\to\R^m$ 通过导数矩阵 $D\varphi$ 将切向量前推，反向诱导微分形式的拉回 $\varphi^*$：它保持外积、反转复合次序 $(\psi\circ\varphi)^*=\varphi^*\circ\psi^*$，并把坐标微分拉回为 $\varphi^*(\dd x_i)=\dd\varphi_i$。在参数曲面 $\Sigma=\psi(U)$ 上按 $\int_\Sigma\eta:=\int_U\psi^*\eta$ 定义积分（一般开集经 Jordan 紧集穷竭分正负部定义）：换参时拉回带出有符号的 $\det D\phi$ 而非重积分中的 $|\det D\phi|$，故保向换参不改积分值、反向换参变号，整体曲面则借单位分解求和。外微分算子 $\dd$ 对非递增指标同样可直接求导，满足分次 Leibniz 法则 $\dd(\omega\wedge\eta)=\dd\omega\wedge\eta+(-1)^p\omega\wedge\dd\eta$、核心恒等式 $\dd^2=0$（来自混合偏导对称与外积反对称）以及与拉回的可交换性 $\dd(\varphi^*\omega)=\varphi^*(\dd\omega)$。在有界 $C^1$ 区域上取外法向诱导定向 $\det(\vec n\circ\psi,\partial_{u_1}\psi,\dots,\partial_{u_{n-1}}\psi)>0$，Green、Stokes 与 Gauss 公式全部统一为 $\int_\Omega\dd\eta=\int_{\partial\Omega}\eta$。
+
+\ReviewSection{Brouwer 不动点定理与闭形式、恰当形式}
+Brouwer 不动点定理展示了外微分与边界积分在拓扑中的威力：若闭球连续自映射 $\varphi$ 无不动点，射线法给出保持球面不动的连续收缩 $\psi:D\to\mathbb{S}^{n-1}$；借“减去恒等映射—向内缩支集—光滑单位分解”的保边界逼近引理，得到在 $|x|\ge 1$ 上恒为 $x$ 且在 $D$ 上与 $\psi$ 相差不超过 $1/2$ 的光滑映射 $\rho:\R^n\to\R^n$；而零点引理指出这种 $\rho$ 必在 $D$ 内有零点——否则拉回去心空间的闭径向通量形式 $\omega_0$ 得 $D$ 上光滑闭形式 $\omega=\rho^*\omega_0$，它在 $\mathbb{S}^{n-1}$ 上沿任一参数化的拉回均与 $\omega_0$ 以及光滑形式 $\tilde\omega=\sum_i(-1)^{i-1}x_i\dd x_1\wedge\cdots\wedge\widehat{\dd x_i}\wedge\cdots\wedge\dd x_n$ 一致，由此推出 $0=\int_D\dd\omega=\int_{\mathbb{S}^{n-1}}\tilde\omega=nV(D)>0$ 的矛盾。这一矛盾也揭示了闭形式（$\dd\omega=0$）与恰当形式（$\omega=\dd\eta$）的本质差异：在去心平面上闭 $1$-形式 $\frac{x\,\dd y-y\,\dd x}{x^2+y^2}$ 沿单位圆积出 $2\pi$ 而不恰当，闭形式模去恰当形式便给出刻画区域“洞”的 de Rham 上同调群 $H_{\mathrm{dR}}^q(U)$。
+
+\ReviewSection{保守场、单连通判据与势函数}
+在连通开集 $D\subseteq\R^n$ 上，连续向量场为保守场（积分路径无关）、为有势场（$X=\nabla\varphi$）与沿任意分段 $C^1$ 闭路积分为零三者完全等价。对 $C^1$ 场，有势必满足局部闭性条件 $\partial_{x_i}f_j=\partial_{x_j}f_i$（即 $\dd^2=0$）；但去心平面上的九宫格分解与方框验算表明，只要区域有洞，局部无旋并不能推出整体有势（反过来，挖去线段 $[0,1]\times\{0\}$ 的非单连通域上，绕数差为零的特定闭形式仍可有全局势 $\operatorname{Arg}(z/(z-1))$）。若 $D$ 单连通，则闭性也是充分条件：把闭路到一点的同伦（务必保持每个中间时刻闭合 $\Psi(0,t)=\Psi(1,t)$）细分为足够小的网格，用弦替弧、作双线性插值 $\widetilde\Psi$，对拉回闭形式 $\widetilde\Psi^*\omega$ 逐块用 Green 公式并使内边与左右竖边抵消，即得 $\oint_\gamma\omega=\int_{\partial[0,1]^2}\widetilde\Psi^*\omega=0$。实际求势可沿坐标折线积分，或在截线连通区域采用偏积分法。
+
+\ReviewSection{散度、调和函数与旋度算子}
+散度 $\operatorname{div}\vec f=\operatorname{tr}(D\vec f)$ 在任意可逆线性变换下借矩阵相似保持不变，而标量函数的 Laplace 算子 $\Delta u=\operatorname{div}(\nabla u)$ 则需正交变换 $A\in O(n)$ 才保持不变。对调和函数（$\Delta u=0$），把球面平均写到单位球面上并对半径求导，由散度定理立得导数为零，令半径趋零得球面平均值公式，沿半径积分即得球体平均值公式。由此一气呵成推出极值原理、径向光滑磨光核卷积表示与 $C^\infty$ 光滑性，以及全空间单侧有界调和函数必为常数的 Liouville 定理。在曲率坐标中，利用正交基转动或坐标盒通量可得极、柱、球坐标及球对称情形的 Laplace 算子。最后在三维空间中，外微分序列 $0\to 1\to 2\to 3$ 对应梯度、旋度、散度，$\dd^2=0$ 化为 $\operatorname{curl}(\nabla u)=\vec 0$ 与 $\operatorname{div}(\operatorname{curl}\vec f)=0$，而二次旋度满足 $\operatorname{curl}\operatorname{curl}\vec f=\nabla\operatorname{div}\vec f-\Delta\vec f$；借助 $\operatorname{div}(\vec f\times\vec g)=\vec g\cdot\operatorname{curl}\vec f-\vec f\cdot\operatorname{curl}\vec g$ 与散度定理，得到三维旋度与散度的分部积分公式（注意边界通量的正负号）。
+\end{chapterreview}
+\begin{furtherreading}
+《下册》第 81 至 82 页式（18.2.3）至（18.2.8）。先只看两条余向量，再将外积求和中的指标改为严格递增，核对为何系数不用再除以阶乘。
+\end{furtherreading}

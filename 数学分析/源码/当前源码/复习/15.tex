@@ -1,0 +1,128 @@
+\begin{RefUnit}{15.1}
+\Topic{15.1}{偏导数给出候选的线性近似}
+\Fact{可微性}{设实函数 $f$ 在 $a$ 的开邻域上有定义。若 $f(a+h)-f(a)=L(h)+o(|h|)$，其中 $L$ 线性，就称 $f$ 在 $a$ 可微。沿第 $i$ 条坐标轴取极限，必有 $L(e_i)=\partial_i f(a)$，因而 $L(h)=\nabla f(a)\cdot h$。可微时单位方向 $u$ 上的方向导数为 $\nabla f(a)\cdot u$，最大值是 $|\nabla f(a)|$。}
+\Reason{令 $R(h)=f(a+h)-f(a)-L(h)$。沿 $h=tu$ 作差商，因 $|R(tu)/t|\to0$，极限为 $L(u)$。由 Cauchy 不等式，梯度非零时沿梯度方向取到最大值，梯度为零时各方向均为零。}
+\Fact{方向导数的约定}{本节用 $t\to0^+$ 的差商定义 $D_uf(a)$。偏导 $\partial_i f(a)$ 存在当且仅当 $D_{e_i}f(a)$ 和 $D_{-e_i}f(a)$ 都存在且互为相反数。这是因为沿 $u$ 的左差商极限是 $-D_{-u}f(a)$。若改用双侧方向导数，取 $u=e_i$ 就得到偏导数。圆锥 $f(x,y)=\sqrt{x^2+y^2}$ 在原点沿任一单位方向的单侧导数均为 $1$，却无偏导数。}
+\Fact{充分条件}{若各偏导数在邻域内存在且在 $a$ 处连续，则函数在 $a$ 处可微。}
+\Reason{从 $a$ 到 $a+h$ 逐个改变坐标，各小段用一元中值定理。所得偏导数的取值点离 $a$ 不超过 $|h|$，用其在 $a$ 的值代替时，误差至多是 $o(1)\sum_i|h_i|=o(|h|)$。}
+\Pitfall{将 $x^3/(x^2+y^2)$ 在原点补为零。沿非零向量 $(u,v)$ 的参数直线求导得 $u^3/(u^2+v^2)$。若可微，由两偏导决定的线性式应为 $u$，取 $u=v=1$ 就矛盾。还要分清单侧与双侧。$|x|$ 在原点沿单位方向的右导数为 $1$，左导数为 $-1$。}
+\Fact{混合偏导}{在邻域中二阶偏导连续时，两次偏导可交换（Clairaut--Schwarz 定理）；锐利条件下，只需 $f_x,f_y$ 在邻域存在且其中一个混合偏导（如 $f_{xy}$）在邻域存在并在该点连续，即可推出另一混合偏导在该点存在且与之相等。}
+\Reason{对小矩形作交错和并除以两边长，按两种顺序各用两次一元中值定理再缩小矩形，二阶偏导连续即得极限相等；锐利情形只对 $f_{xy}$ 一侧用两次中值定理，由其在基点处的连续性控制误差后，先令 $\Delta y\to0$ 再令 $\Delta x\to0$ 即得。}
+\end{RefUnit}
+
+\begin{RefUnit}{15.2}
+\Topic{15.2}{导数矩阵的作用次序}
+\Fact{映射的微分}{从 $\R^n$ 到 $\R^m$ 的映射可微，等价于每个分量可微。导数矩阵 $DF(a)$ 的第 $i$ 行是 $F_i$ 的各偏导，第 $j$ 列是向量 $\partial_jF(a)$。有限个分量各有 $o(|h|)$ 余项，合成向量后仍为 $o(|h|)$。标量函数有 $Df=(\nabla f)^{\mathsf{T}}$，本书将 $\nabla f$ 专用于标量梯度。}
+\Fact{链式法则}{若 $F$ 在 $a$ 处、$G$ 在 $F(a)$ 处可微，则 $D(G\circ F)(a)=DG(F(a))DF(a)$。}
+\Reason{写 $k=F(a+h)-F(a)=DF(a)h+o(|h|)$。线性映射有界，故 $k=O(|h|)$。代入 $G$ 的展开，外层的余项为 $o(|h|)$，内层余项乘固定矩阵后也仍为 $o(|h|)$。}
+\Fact{微分换元}{一阶微分在换元后仍写成 $\dd f=\sum_i f_{x_i}\dd x_i$。二阶要对内层再求导。以一元为例，$(f\circ u)''=f''(u)(u')^2+f'(u)u''$，即使 $f$ 为线性函数也可能留下第二项。}
+\Fact{极坐标与球坐标}{平面极坐标 $u(r,\theta)=f(r\cos\theta,r\sin\theta)$（$r>0$）下，$u_r$、$u_\theta/r$ 分别是梯度沿径向与增角方向的单位分量，故 $f_x^2+f_y^2=u_r^2+u_\theta^2/r^2$。空间球坐标采用余纬 $\theta\in(0,\pi)$（从正 $z$ 轴量起）与经度 $\varphi\in(0,2\pi)$，映射 $(r,\theta,\varphi)\mapsto(r\sin\theta\cos\varphi,\,r\sin\theta\sin\varphi,\,r\cos\theta)^{\mathsf{T}}$ 的 Jacobi 行列式为 $r^2\sin\theta$。}
+\end{RefUnit}
+
+\begin{RefUnit}{15.3}
+\Topic{15.3}{沿线段使用一元中值定理}
+\Fact{中值公式}{设开集包含线段 $[a,a+h]$，$f$ 可微且为实值，则存在 $0<\theta<1$ 使 $f(a+h)-f(a)=Df(a+\theta h)h$。对可微向量值 $F$，存在 $0<\theta<1$ 使 $|F(a+h)-F(a)|\le\|DF(a+\theta h)\|\,|h|$。}
+\Reason{标量情形对 $g(t)=f(a+th)$ 用中值定理。向量增量非零时，将 $F$ 投影到该增量的单位方向，所得实函数的增量恰为所求长度。}
+\Pitfall{$F(t)=(\cos t,\sin t)$ 在 $[0,2\pi]$ 上总增量为零，导数却处处非零，各分量未必共用同一个中值点。}
+\Fact{一般 $m$ 阶 Taylor 公式}{记多重指标 $|\alpha|=\sum_i\alpha_i$、$\alpha!=\prod_i\alpha_i!$、$h^\alpha=\prod_i h_i^{\alpha_i}$ 与 $D^\alpha f=\partial_1^{\alpha_1}\cdots\partial_n^{\alpha_n}f$。设 $D$ 为凸区域、$a,a+h\in D$。若 $f\in C^{m+1}(D)$，则存在 $\theta\in(0,1)$ 使
+\[
+ f(a+h)=\sum_{k=0}^m\sum_{|\alpha|=k}\frac{D^\alpha f(a)}{\alpha!}h^\alpha
+       +\sum_{|\alpha|=m+1}\frac{D^\alpha f(a+\theta h)}{\alpha!}h^\alpha
+\]
+（带 Lagrange 余项）；若仅 $f\in C^m(D)$，则 $m$ 阶截断余项 $R_m(a+h)=o(|h|^m)$（Peano 余项）。特别地，当 $f\in C^2(D)$ 时，令 Hesse 矩阵 $H_f=(\partial_i\partial_j f)$，有
+\[
+ f(a+h)=f(a)+\nabla f(a)\cdot h+\tfrac12h^{\mathsf{T}}H_f(a)h+o(|h|^2).
+\]}
+\Reason{对 $g(t)=f(a+th)$ 用一元 $m$ 阶 Taylor 公式，$g^{(k)}(t)=(\sum_i h_i\partial_i)^k f(a+th)$。每个 $|\alpha|=k$ 对应 $k!/\alpha!$ 个求导次序，由混合偏导相等合并后系数为 $1/\alpha!$，即得 Lagrange 余项。仅知 $f\in C^m$ 时，截在 $m-1$ 阶并减去中心处的 $m$ 阶项，由 $D^\alpha f$ 在 $a$ 处连续即得 $|R_m(a+h)|=o(|h|^m)$。}
+\end{RefUnit}
+
+\begin{RefUnit}{15.4}
+\Topic{15.4}{沿直线检验凸性}
+\Fact{凸性}{在凸集上，若任意 $x,y$ 与 $t\in[0,1]$ 都满足 $f((1-t)x+ty)\le(1-t)f(x)+tf(y)$，则称 $f$ 凸。任一局部极小点就是全局最小点，否则沿通向更低点的线段就能下降。}
+\Fact{凸性推出连续}{在凸开集内取以 $a$ 为中心的小闭方块。每点都是顶点的凸组合，故凸函数 $f$ 不超过顶点最大值 $M$。取方块内的闭球 $\overline B_r(a)$。对 $0<|h|<r$，沿 $a$ 到 $a\pm rh/|h|$ 的线段用凸性，得 $f(a\pm h)-f(a)\le(M-f(a))|h|/r$。再由 $f(a+h)+f(a-h)\ge2f(a)$ 即得下界。}
+\Fact{微分判据}{在凸开集上，可微函数凸等价于每个切平面在图像下方，即 $f(y)\ge f(x)+\nabla f(x)\cdot(y-x)$。若 $f\in C^2$，也等价于 $H_f$ 处处半正定。}
+\Reason{将函数限制在线段上，用一元凸性判据，沿线的一阶导数给出切线斜率，二阶导数为方向二次型。反过来若每点有切平面下界，取 $z=(1-t)x+ty$ 处的下界分别估计 $f(x),f(y)$，按 $1-t,t$ 加权后线性项抵消。}
+\Pitfall{在凸开集上，$C^2$ 函数的 Hesse 矩阵处处正定能保证严格凸，但严格凸函数 $x^4$ 在原点二阶导数为零。}
+\end{RefUnit}
+
+\begin{RefUnit}{15.5}
+\Topic{15.5}{二次型与余项的相对大小}
+\Fact{内点判别}{对 $C^2$ 函数，内点极小必有 $\nabla f(a)=0$ 且 $H_f(a)$ 半正定，这是沿每条直线的一元必要条件。在驻点处正定推出严格极小，负定推出严格极大，不定则沿两个方向分别严格增高和降低，得到鞍点。这里鞍点指有两条过该驻点的直线，使限制函数在该点分别取局部极大与局部极小。若允许非严格极值，$x^2$ 在原点沿 $y$ 轴恒为零，沿 $x$ 轴取极小值，故也满足此判据。}
+\Reason{若二次型正定，则由 \See{14.4} 在单位球面上取到正的最小值 $c$，故 $h^{\mathsf{T}}H_f(a)h\ge c|h|^2$。取小球使二阶余项的绝对值小于等于 $c|h|^2/4$，于是非零增量给出严格正的函数值差。}
+\Pitfall{$x^2+y^3$、$x^2-y^4$ 和 $x^2+y^4$ 在原点的二阶项均为 $x^2$。沿 $y$ 轴依次为变号、下降和上升，只有第三个函数取极小值。若驻点附近一整个小球内 Hesse 矩阵都半正定，则由凸性得极小。更微妙的是 $(y-x^2)(y-2x^2)$ 在原点沿每条直线都取严格极小，但沿 $y=3x^2/2$ 为 $-x^4/4$。因此非极值的驻点未必满足本课鞍点的两条直线判据。}
+\end{RefUnit}
+
+\begin{RefUnit}{15.6}
+\Topic{15.6}{局部消元与唯一性}
+\Fact{隐映射}{设 $F(x,y)$ 是开集 $W\subseteq\R^n\times\R^m$ 上 $m$ 个 $C^k$ 方程的左端（$k\ge1$），$y\in\R^m$。在 $F(a,b)=0$ 且 $A=D_yF(a,b)$ 可逆时，存在乘积开邻域 $V\times W_0\subseteq W$，使每个 $x\in V$ 恰有一个解 $y=\varphi(x)\in W_0$，且 $\varphi\in C^k(V)$。对 $F(x,\varphi(x))=0$ 求导得
+\[
+ D\varphi(x)=-[D_yF(x,\varphi(x))]^{-1}D_xF(x,\varphi(x)).
+\]}
+\Reason{标量情形中 $F_y$ 在小矩形内保号，上下两端函数值异号，故竖直线上唯一的根由介值性给出；任意收紧上下端重做，得根连续；对两解点间的增量用中值定理，解出纵坐标增量再取极限即得可微与 $C^1$，逐次求导得 $C^k$。方程组调换行列使右下角 $d\ne0$，分块写 $A=\left(\begin{smallmatrix}B&u\\v^{\mathsf{T}}&d\end{smallmatrix}\right)$；消去末变量后，新导数矩阵是 $B-uv^{\mathsf{T}}/d$，行列式为重排后行列式除以 $d$，仍可逆，可归纳；逆矩阵各项为有理式，由导数公式逐阶传递 $C^k$ 正则性。}
+\Fact{隐映射的唯一性}{在充分小的乘积开球 $V\times W_0$ 内，对每个 $x\in V$ 满足 $F(x,y)=0$ 的解 $y\in W_0$ 唯一；在连通邻域 $V$ 上，经过同一点 $(a,b)$ 的两支连续解必处处相等。}
+\Reason{两种证法：（1）取小乘积球使 $\|D_yF-A\|<\frac12\min_{|v|=1}|Av|=c/2$。固定 $x$ 沿竖直线段积分得 $F(x,y)-F(x,z)=B(y-z)$，其中 $B=\int_0^1 D_yF(x,z+t(y-z))\,\dd t$；由 Cauchy--Schwarz 得向量积分三角不等式，故 $|(B-A)v|<c/2$、$|Bv|>c/2$，从而 $|F(x,y)-F(x,z)|\ge(c/2)|y-z|$，保证逐点唯一。（2）若两支连续解过 $(a,b)$ 却有 $x_k\to a$ 使 $y_k\ne z_k$，对各分量沿连线用中值定理并除以 $|y_k-z_k|$，由 \See{14.4} 单位球面紧性抽子列使单位差向量趋于 $v$，各自的中值点均趋于 $(a,b)$，故 $Av=0$，矛盾；两支相等集在连通邻域 $V$ 中既开又闭，必为整个 $V$。}
+\Pitfall{仅有 $C^1$ 还不够。取 $F(x,y)=(\max\{x,0\})^2$，则 $F_x=2\max\{x,0\}$，$F_y=0$，两者都连续。零水平集却是整个左闭半平面，原点附近无法把所有解写成 $y=\varphi(x)$。}
+\Pitfall{解支的导数公式要在该支的解点取值。例如 $y^2=1+x$ 在 $|x|<1$ 内的两支都满足 $y'=1/(2y)$，导数却异号。两支不经过同一个初始点，故只能说明公式本身不足以证明唯一性。只知 $F$ 为 $C^1$ 也不能直接假设右端矩阵对 $y$ 局部 Lipschitz。}
+\Fact{逆映射}{对 $G(y)-x=0$ 用隐映射定理。若 $G$ 是 $C^k$（$k\ge1$）且 $DG(b)$ 可逆，就有 $C^k$ 局部逆 $H$，且 $DH(G(b))=DG(b)^{-1}$。若连续映射 $H$ 先在大开集 $V_0$ 上满足 $G(H(x))=x$，再在小开集 $U$ 上证得 $H(G(y))=y$ 且 $G(U)\subset V_0$，则 $G(U)=H^{-1}(U)$ 在 $V_0$ 中开。映射 $(s,t)\mapsto\ee^s(\cos t,\sin t)$ 的导数行列式为 $\ee^{2s}$，处处可局部求逆，却有周期 $2\pi$。}
+\end{RefUnit}
+
+\begin{RefUnit}{15.7}
+\Topic{15.7}{等式约束的切向与法向}
+\Fact{Lagrange 乘子法}{设 $f$ 与等式约束 $h_1,\ldots,h_m$ 在 $\R^n$ 的开集上均为 $C^1$，$m<n$。在 $h_i=0$ 上的局部极值点，若各 $\nabla h_i$ 线性无关，则 $\nabla f=\sum_i\lambda_i\nabla h_i$，乘子可正可负。}
+\Reason{用隐映射定理把可行集局部写成 $n-m$ 个自由坐标的图像。沿各自由坐标的切向量线性无关，且由求导都在 $\ker Dh$ 中，恰好张成这个核。极值点沿这些方向的导数为零，故 $\nabla f$ 在核的正交补中，即在约束梯度的张成空间中。}
+\Fact{圆周上的最短距离}{在 $(x-1)^2+y^2=1$ 上使 $x^2+(y-1)^2$ 最小。乘子方程给 $x=\lambda(x-1)$ 与 $y-1=\lambda y$，故 $\lambda\ne1$。代回圆方程得 $(1-\lambda)^2=2$。距离平方为 $\lambda^2$，圆周紧，比较两个候选值可知最短距离为 $\sqrt2-1$。}
+\Fact{乘子全为零}{极小化 $x^2+y^2$，约束为 $z=0$、$z-x=0$。在可行直线上目标为 $y^2$，原点处梯度为零，而两约束梯度 $(0,0,1)^{\mathsf{T}},(-1,0,1)^{\mathsf{T}}$ 线性无关。因此乘子唯一，且都是零。}
+\Pitfall{将等式约束 $h_i$ 换成 $ch_i$（$c\ne0$），乘子相应换成 $\lambda_i/c$。零乘子只反映一阶变化。在 $z=0$ 上，$x^2+y^2-z^2$ 在原点取极小，乘子为零，撤去约束后沿 $z$ 轴可下降。}
+\Fact{单位圆上的乘积}{极值必存在。在 $x^2+y^2=1$ 上求 $xy$ 的极值，得 $y=2\lambda x,\ x=2\lambda y$，消去乘子有 $x^2=y^2=1/2$，同号时为最大值 $1/2$，异号时为最小值 $-1/2$。}
+\Pitfall{若约束梯度不独立，须直接分析退化点。约束 $x^2+y^2=0$ 下唯一可行点同时使 $x$ 取最大与最小，乘子方程却无解。}
+\end{RefUnit}
+
+\begin{RefUnit}{15.8}
+\Topic{15.8}{不等式约束的乘子符号}
+\Fact{KKT 必要条件}{在 $h_i=0,\ g_j\le0$ 下极小化 $f$。设函数在开集上均为 $C^1$，所有等式约束与在极小点取等号的不等式约束的梯度一起线性无关。则在局部极小点存在 $\lambda_i\in\R$ 与 $\mu_j\ge0$，使
+\[
+ \nabla f+\sum_i\lambda_i\nabla h_i+\sum_j\mu_j\nabla g_j=0,\qquad
+ \mu_j\ge0,\quad\mu_jg_j=0 .
+\]
+保留相同的加号和约束方向 $g_j\le0$ 求极大时改为 $\mu_j\le0$。}
+\Reason{在极小点 $x_*$ 处，将上述线性无关的梯度用向量 $a_s$ 补成一组基。给相应的约束函数补上仿射函数 $a_s\cdot(x-x_*)$，构成在 $x_*$ 处取零且导数可逆的映射，由 \See{15.6} 逆映射定理得局部 $C^1$ 坐标变换。新坐标下自由坐标可正反移动，相应偏导数为零；对取等号的 $g_j$，固定其余坐标后只能取负增量，故函数增量非负除以负增量得相应偏导数非正，取其相反数作 $\mu_j\ge0$；严格小于零的约束在附近仍严格成立，取零乘子。由链式法则换回原坐标即得乘子方程。}
+\Pitfall{互补条件只说明 $g_j<0$ 时 $\mu_j=0$。在 $-x\le0$ 下极小化 $x^2$，原点的约束取等号，乘子却为零。若把同一约束改写成 $-x^3\le0$，极小化 $x$ 时原点没有符合条件的乘子。}
+\Fact{圆弧端点}{在 \See{15.7} 的单位圆上增加 $1/2-x\le0$。求 $xy$ 的极大值时，弧内候选点 $(1/\sqrt2,\pm1/\sqrt2)$ 中仅正号给出极大。边界候选点 $(1/2,-\sqrt3/2)$ 对应 $\mu=-1/\sqrt3$。沿下半圆向右，$-x\sqrt{1-x^2}$ 在此处的右导数为 $-1/\sqrt3$，故这里也取严格局部极大，值为 $-\sqrt3/4$。}
+\end{RefUnit}
+
+\begin{RefUnit}{15.9}
+\Topic{15.9}{从方程和参数求切线、法线}
+\Fact{曲线}{对 $C^1$ 曲线 $\vec r$，在 $\vec r'(t_0)\ne\vec 0$ 时，切线过 $P=\vec r(t_0)$ 且平行于 $\vec r'(t_0)$，法平面为 $(X-P)\cdot\vec r'(t_0)=0$。若空间曲线由两个 $C^1$ 方程 $F=G=0$ 给出且两梯度线性无关（即 $D(F,G)$ 满秩），切向量可取 $\nabla F(P)\times\nabla G(P)$。}
+\Reason{由 \See{15.6} 隐映射定理，一个未被消去的坐标可作参数，速度便有一个分量为 $1$，确为正则参数化。对两恒等式求导得到速度与两梯度正交；由线性无关性，两梯度的公共正交补恰有一维。}
+\Fact{曲面}{在正则点处，$C^1$ 显式曲面 $z=f(x,y)$ 的法向量为 $(f_x,f_y,-1)^{\mathsf{T}}$，$C^1$ 等值面 $F(X)=0$ 的法向量为非零梯度 $\nabla F(P)$；对 $C^1$ 参数面 $\vec\Phi(u,v)$，若两切向量线性无关，法向量可取 $\partial_u\vec\Phi\times\partial_v\vec\Phi$。记法向量为 $\vec n$，则切平面为 $\vec n\cdot(X-P)=0$，法线为 $P+t\vec n$。}
+\Fact{同一个微分的两种用法}{曲面 $z=xy^2$ 在 $(1,1,1)$ 处的切平面为 $z-1=(x-1)+2(y-1)$。把 $z$ 固定为 $1$，得等高线 $xy^2=1$ 在 $(1,1)$ 处的切线斜率 $-1/2$。}
+\end{RefUnit}
+
+\begin{RefUnit}{15.10}
+\Topic{15.10}{固定端点的变分（选读）}
+\Fact{Euler--Lagrange 方程}{在固定端点的 $C^1[a,b]$ 函数中，以 $\|v-u\|_\infty+\|v'-u'\|_\infty$ 衡量距离。若 $u\in C^2[a,b]$ 使 $J(v)=\int_a^b h(x,v,v')\,\dd x$ 取局部极小，且 $h\in C^2$，则 $h_v-\frac{\dd}{\dd x}h_p=0$，两偏导在 $(x,u,u')$ 取值，$p$ 指第三个变量。若 $h$ 不显含 $x$，则有首次积分 $h-u'h_p=\text{常数}$。}
+\Reason{令 $v=u+t\eta$，其中 $\eta\in C^1[a,b]$ 两端为零。对 $t$ 求导，紧区间上的连续偏导保证可在积分内求导。令 $t=0$ 并分部积分，
+\[
+ 0=\int_a^b(h_v\eta+h_p\eta')\,\dd x
+  =\int_a^b\bigl(h_v-\tfrac{\dd}{\dd x}h_p\bigr)\eta\,\dd x .
+\]
+若括号在某点非零，可在其保号的小区间内取非负且不恒为零的光滑扰动，矛盾。若右端点的函数值可自由改变，则分部积分还留下 $h_p(b,u(b),u^{\prime}(b))\eta(b)$，因 $\eta(b)$ 任意，必有自然边界条件 $h_p(b,u(b),u^{\prime}(b))=0$。}
+\Fact{检验最小性}{当 $h=p^2/2+f(x)v$ 且 $f$ 连续时，解 $u''=f$ 并代入两端值。展开差得 $J(v)-J(u)=\frac12\int_a^b(v'-u')^2\,\dd x$，因一次项由分部积分抵消。取等号时由端点条件知 $v=u$。}
+\Fact{悬链线}{在重力作用下，悬于 $(-1,0)$ 与 $(1,0)$ 间、长为 $l>2$ 的均匀链，形状为 $y=(\cosh(Cx)-\cosh C)/C$，其中 $C>0$ 由 $2\sinh C/C=l$ 唯一确定。按弧长参数 $s$，对势能 $E=\int_0^l y\,\dd s$ 分部积分并利用 $\int_0^l\dot x\,\dd s=2$ 得
+\[
+ E-\frac2C=-\int_0^l(\dot x,\dot y)\cdot(1/C,s-l/2)\,\dd s
+ \ge-\int_0^l\sqrt{C^{-2}+(s-l/2)^2}\,\dd s .
+\]
+等号恰在单位切向量与 $(1/C,s-l/2)$ 同向时成立。因该曲线上 $s-l/2=\sinh(Cx)/C$ 且 $\dd y/\dd x=\sinh(Cx)$，它恰好达到全局下界。}
+\Fact{弱导数与 $H^1$ 空间}{若 $u,g\in L^2(a,b)$ 且对每个 $\eta\in C_c^\infty(a,b)$ 都有 $\int_a^b u\eta'\,\dd x=-\int_a^b g\eta\,\dd x$，则称 $g$ 为 $u$ 的弱导数，记 $u'=g$。空间 $H^1(a,b)=\{u\in L^2\mid u'\in L^2\}$ 赋范数 $\|u\|_{H^1}=\|u\|_{L^2}+\|u'\|_{L^2}$（等价于 Hilbert 范数 $(\|u\|_{L^2}^2+\|u'\|_{L^2}^2)^{1/2}$），是 $C^1[a,b]$ 的完备化。一维时 $u$ 有唯一连续代表 $c+\int_a^x g(t)\,\dd t$，其端点值（迹）均为零者组成 $H_0^1(a,b)$。}
+\Pitfall{点态几乎处处导数不能代替弱导数。$|x|$ 在 $(-1,1)$ 上弱导数为符号函数；而阶跃函数 $\mathbf 1_{(0,1)}$ 虽几乎处处导数为零，积分时却多出跳跃点的边界项 $-\eta(0)$，无平方可积弱导数。}
+\Fact{两种导数与 Riesz 表示}{本书 Gateaux 可导要求沿每个固定方向的双侧导数存在；Fréchet 可导要求存在有界线性泛函 $l\in X^*$ 给出所有方向共用的近似，余项为 $o(\|h\|_X)$。Fréchet 可导蕴含 Gateaux 可导，逆向反例见 \See{15.1}；若 Gateaux 导数由 $l_x\in X^*$ 给出且 $x\mapsto l_x$ 按对偶范数连续，则 Fréchet 可导。在实 Hilbert 空间 $H$ 中，每个 $l\in H^*$ 都唯一表示为 $l(x)=\langle x,y_l\rangle$（Riesz 表示定理）。}
+\Fact{直接法与引子问题的存在唯一性}{在自反 Banach 空间上，强制（$\|v\|\to\infty\Rightarrow\mathcal F(v)\to+\infty$）且序列弱下半连续（$v_n\rightharpoonup v\Rightarrow\mathcal F(v)\le\liminf\mathcal F(v_n)$）的实值泛函必有最小值点；严格凸时唯一。对引子泛函 $\mathcal F(v)=\int_0^1(\frac12v'^2+fv)\,\dd x$（$v\in H_0^1(0,1)$，$f\in L^2(0,1)$），存在唯一最小值点。}
+\Reason{抽象情形：取最小化序列，强制性保证有界；由自反空间闭球弱列紧（Hilbert 空间中可借正交化、对角抽子列与 $y=y_\parallel+y_\perp$ 正交分解直接证明）抽弱收敛子列 $v_{n_k}\rightharpoonup v$，弱下半连续性给出 $\mathcal F(v)\le\inf\mathcal F$。对引子问题，由 $v(x)=\int_0^x v'(t)\,\dd t$ 及 Cauchy--Schwarz 得 Poincaré 不等式 $\|v\|_{L^2}\le\|v'\|_{L^2}$，进而由 Young 不等式得强制性估计
+\[
+ \mathcal F(v)\ge\frac12\|v'\|_{L^2}^2-\|f\|_{L^2}\|v\|_{L^2}
+ \ge\frac12\|v'\|_{L^2}^2-\|f\|_{L^2}\|v'\|_{L^2}
+ \ge\frac14\|v'\|_{L^2}^2-\|f\|_{L^2}^2.
+\]
+结合 $\|v\|_{H^1}\le2\|v'\|_{L^2}$ 知 $\mathcal F$ 强制；$v_n\rightharpoonup v$ 于 $H_0^1$ 蕴含 $v_n'\rightharpoonup v'$ 与 $v_n\rightharpoonup v$ 于 $L^2$，故导数平方项弱下半连续、线性项弱连续，得存在性；由严格凸性得唯一性。}
+\end{RefUnit}

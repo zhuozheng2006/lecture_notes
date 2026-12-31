@@ -1,0 +1,71 @@
+\begin{RefUnit}{22.1}
+\Topic{22.1}{正交系数与奇偶延拓}
+\Fact{归一化}{设实函数 $f\in\mathcal R^1[0,2\pi]$ 以 $2\pi$ 为周期（即一周期内除有限个普通间断点或无界瑕点外连续，且广义积分绝对收敛），取任一周期积分，令
+\[
+ a_n=\frac1\pi\int f(x)\cos(nx)\,\dd x,\qquad
+ b_n=\frac1\pi\int f(x)\sin(nx)\,\dd x .
+\]
+部分和为 $S_N=a_0/2+\sum_{n=1}^N(a_n\cos nx+b_n\sin nx)$。}
+\Reason{用积化和差，不同频率的正弦、余弦互相正交，正频率对应的平方积分为 $\pi$，常数 $1$ 的平方积分为 $2\pi$，故常数项多一个 $1/2$。若原级数一致收敛，可逐项积分反求系数。}
+\Fact{半周期数据}{偶延拓只剩余弦项，奇延拓只剩正弦项，奇延拓在 $0,\pi$ 取零。$f(x)=x$ 在 $(0,\pi)$ 作奇延拓得 $b_n=2(-1)^{n+1}/n$（$n\ge1$），偶延拓得 $a_0=\pi$、$a_n=2((-1)^n-1)/(\pi n^2)$（$n\ge1$）。}
+\Pitfall{改变单点值不会改变系数。求接缝处的极限要先看延拓后的左右两侧。}
+\end{RefUnit}
+\begin{RefUnit}{22.2}
+\Topic{22.2}{核的振荡与局部性}
+\Fact{Dirichlet 核}{$S_Nf(x)=\int_{-\pi}^\pi D_N(t)f(x-t)\,\dd t$，其中 $D_N(t)=\sin((N+1/2)t)/(2\pi\sin(t/2))$。在 $2\pi\Z$ 处按连续延拓取值。核为偶函数，积分为 $1$，绝对积分却与 $\ln N$ 同阶。}
+\Reason{在 $0<t\le\pi$ 上用 $|D_N(t)|\le C\min(N,1/t)$，从 $1/N$ 分段积分得上界。反过来，$2\sin(t/2)\le t$，令 $u=(N+1/2)t$，得
+\[
+ \int_{-\pi}^{\pi}|D_N(t)|\,\dd t
+ \ge\frac{2}{\pi}\sum_{j=1}^N\frac{1}{j\pi}
+       \int_{(j-1)\pi}^{j\pi}|\sin u|\,\dd u
+ =\frac4{\pi^2}\sum_{j=1}^N\frac1j .
+\]
+每个半波取绝对值后的面积都是 $2$。}
+\Fact{Riemann--Lebesgue 引理}{在有限区间上，若 $f$ 为 Riemann 可积函数，或属于 $\mathcal R^1[a,b]$（除有限个普通间断点或无界瑕点外连续且广义积分绝对收敛），则 $\int f(t)\ee^{\ii\lambda t}\,\dd t\to0$（$|\lambda|\to\infty$）。特别地，$a_n,b_n\to0$。}
+\Reason{由绝对可积性挖去有限个例外点附近的一组小区间 $E$ 使 $\int_E|f|$ 任意小，振荡积分的改变量至多是 $\int_E|f|$，与频率无关。余下闭区间上用阶梯函数在绝对积分意义下逼近，误差也与频率无关。对固定阶梯函数，逐段积分给出 $O(1/|\lambda|)$，故振荡积分趋零。条件收敛时第一步可能失败。}
+\Fact{逐点收敛}{在 \See{22.1} 的条件下，若 $x$ 处左右极限有限，记平均为 $A$。若两侧分别满足 $\int_0^\delta |f(x\pm t)-f(x\pm)|\,\dd t/t<\infty$，或在两侧局部有界变差，则 $S_Nf(x)\to A$。}
+\Reason{利用核的偶性，误差化为
+\[
+ \frac1{2\pi}\int_0^\pi
+ \frac{f(x+t)+f(x-t)-2A}{\sin(t/2)}\sin((N+1/2)t)\,\dd t .
+\]
+远离零点可用 Riemann--Lebesgue 引理。Dini 条件使近段振幅也绝对可积。有界变差时按 \See{17.1} 分解为单调差，利用第二中值定理和 $\int_0^B(\sin u)/u\,\dd u$ 的一致有界性压小近段。}
+\Needspace{9\baselineskip}
+\Pitfall{连续性本身不够。$T_N f=S_N f(0)$ 在连续周期函数空间上以 $D_N/(1+|D_N|)$ 作试验，范数至少为 $\int |D_N|-2\pi$。在任一闭球 $\overline B(g,r)$ 内，取上述试验函数 $h_N$，则 $g\pm rh_N/2$ 中至少一个的像的绝对值不小于 $r|T_N h_N|/2$。取 $N$ 使此下界超过 $j$，由连续性可在球内再取半径小于 $2^{-j}$ 的闭球，在其上 $|T_N f|>j$。依次令 $j=1,2,\ldots$，由完备性，套中有同一个连续函数使部分和无界。}
+\end{RefUnit}
+\begin{RefUnit}{22.3}
+\Topic{22.3}{算术平均与非负核}
+\Fact{Fejér 平均}{$N\ge1$ 时 $\sigma_N=N^{-1}\sum_{j=0}^{N-1}S_j=F_N*f$，其中
+\[
+ F_N(t)=\frac1{2\pi N}\left(\frac{\sin(Nt/2)}{\sin(t/2)}\right)^2
+       =\frac1{2\pi N}\left|\sum_{j=0}^{N-1}\ee^{\ii jt}\right|^2.
+\]
+它非负、偶、积分为 $1$，远段 $\delta\le|t|\le\pi$ 上有界于 $1/(2\pi N\sin^2(\delta/2))$。}
+\Reason{展开平方，当 $|k|<N$ 时，差为 $k$ 的下标对有 $N-|k|$ 个，除以 $N$ 得权重 $1-|k|/N$。其余频率权重为零，特别是 $\cos(Nx)$ 在这次平均中完全消失。连续周期函数的近段误差由一致连续性压小，远段由核的上界压小，故平均一致收敛。若只知一周期绝对可积且某点左右极限有限，则对称两半各占一半质量，平均收敛到两侧极限的均值。}
+\Fact{到恒同元的逼近}{设实轴上绝对可积核族 $\{K_\lambda\}_{\lambda>0}$ 满足 $\int_{\R}K_\lambda=1$，且存在 $C>0$ 使 $|K_\lambda(y)|\le C\min(1/\lambda,\lambda/y^2)$（$y\ne0$）。则对任意 $\R$ 上有界一致连续函数 $f$，实线卷积 $(K_\lambda*f)(x)=\int_{\R}K_\lambda(y)f(x-y)\,\dd y$ 在 $\lambda\to0^+$ 时一致收敛于 $f$。截断 Fejér 核 $\widetilde F_N$（取 $\lambda=1/N$）与磨光算子 $\varphi_\eps(x)=\eps^{-1}\varphi(x/\eps)$（$\varphi\in C_c^\infty(\R)$，$\int_{\R}\varphi=1$）均为特例。}
+\Reason{按 $|y|=\lambda$ 分段积分，由两个上界得 $\int_{\R}|K_\lambda|\le 4C$。再由 $f$ 一致连续取固定 $\delta>0$，近段 $|y|<\delta$ 误差不超过 $4C\eps$，远段 $|y|\ge\delta$ 由 $|K_\lambda(y)|\le C\lambda/y^2$ 积分得尾质量至多 $2C\lambda/\delta\to0$，故一致收敛。}
+\Fact{Weierstrass 第二逼近}{任意 $2\pi$ 周期连续函数均可由三角多项式一致逼近；若其普通部分和在某点收敛，极限必等于该点函数值。}
+\Reason{Fejér 平均 $\sigma_N$ 本身是三角多项式，由 Fejér 定理 $\sigma_N\rightrightarrows f$ 即得一致逼近；又收敛数列的算术平均趋于同一极限，故若 $S_N(x_0)$ 收敛，必与 $\sigma_N(x_0)$ 同趋于 $f(x_0)$。}
+\Fact{Gibbs 现象}{从 $0$ 跳到 $1$ 的半周期方波，令 $m=\lceil N/2\rceil$。正半周取 $1$，负半周取 $0$，只有常数项 $1/2$ 和奇次正弦项 $2\sin(nx)/(\pi n)$。逐项求导并求和得 $S_N'(x)=\sin(2mx)/(\pi\sin x)$，故第一峰在 $\pi/(2m)$，峰高趋于 $\frac12+\frac1\pi\int_0^\pi\frac{\sin z}{z}\,\dd z\approx1.08949$。核的首个零点只是渐近定位。}
+\Pitfall{平均收敛不推出普通部分和收敛。跳点附近随 $N$ 移动的部分和峰值还能超出两侧值，Fejér 平均却在原函数的上下界之间。}
+\end{RefUnit}
+\begin{RefUnit}{22.4}
+\Topic{22.4}{一致估计和系数衰减}
+\Fact{半波长平移}{若 $2\pi$ 周期函数 $f\in C^k$，分部积分 $k$ 次并用振荡消失得 $a_n,b_n=o(n^{-k})$。若 $f^{(k)}$ 还满足 $\alpha$ 阶 Hölder 条件，$0<\alpha\le1$，则两者是 $O(n^{-k-\alpha})$。}
+\Reason{平移 $\pi/n$，三角因子变号。将新旧积分相加，左边是原积分的两倍，右边的振幅换成 $f^{(k)}(x)-f^{(k)}(x+\pi/n)$，一致界为 $C(\pi/n)^\alpha$。在此 Hölder 条件下若 $k\ge1$，则 $k+\alpha>1$，系数绝对可和，和函数由 Fejér 收敛辨认。}
+\Fact{只假设 Hölder 连续}{普通部分和仍一致收敛。用 \See{22.2} 的误差积分，近段有统一上界 $C t^{\alpha-1}$。远段的振幅随 $x$ 一致连续，先在有限网格点用振荡消失，再用网格误差推到全部 $x$。}
+\Fact{两个凸函数之差}{连续周期函数在一周期为两个有限凸函数之差时，$na_n,nb_n\to0$。各凸函数夹在内点支撑线和端点连线之间，内点右导数单调，至多变号一次。在内闭区间上，右导数的积分等于函数增量。分成保号的两段取极限，便知右导数绝对可积。令 $h$ 为两个右导数之差。由 $f$ 的连续性，$f(x)-f(0)=\int_0^x h$，即使单个凸函数的端点值有跳跃也无妨。在内闭区间上交换累次积分次序完成分部积分，再推到端点并用周期性消去边界项，最后用 $|h|$ 的可积性统一压小两端短段，在剩下的内闭区间上对 $h$ 用 Riemann--Lebesgue 引理。}
+\end{RefUnit}
+\Needspace{16\baselineskip}
+\begin{RefUnit}{22.5}
+\Topic{22.5}{微积分作用在频率上}
+\Fact{逐项积分}{对以 $2\pi$ 为周期的 $\mathcal R^1[0,2\pi]$ 函数（即一周期内除有限个普通间断点或无界瑕点外连续，且广义积分绝对收敛），逐项积分给出
+\[
+ \int_0^x f(t)\,\dd t=\frac{a_0x}{2}+\sum_{n\ge1}\frac{b_n}{n}
+ +\sum_{n\ge1}\frac{a_n\sin nx-b_n\cos nx}{n}.
+\]}
+\Reason{先扣去均值使原函数周期化。所得原函数连续且可写成两个单调函数之差，故由 Dirichlet 定理其 Fourier 级数逐点收敛。先挖去例外点小邻域使 $|f|$ 在其上积分任意小，在余下有界部分交换积分次序再取极限，即可算出非零频率的系数；最后令 $x=0$ 确定常数项，同时得到 $\sum b_n/n$ 收敛。}
+\Fact{逐项求导}{若 $f$ 以 $2\pi$ 为周期、可导且 $f'\in\mathcal R^1[0,2\pi]$，周期边界项消去，得 $a_n(f')=nb_n(f)$、$b_n(f')=-na_n(f)$，均值为零。若 $f\in C^1$，则 $f'$ 连续周期，由 Fejér 定理知 $\sigma_N(f')\rightrightarrows f'$ 一致收敛。}
+\Fact{用一个频率验符号}{取 $f(x)=\sin(mx)$，$m\in\Z_+$。只有 $b_m=1$ 非零。上面的积分式给出 $(1-\cos(mx))/m$，导数的余弦系数为 $m$。若误把积分式中的常数和删去，令 $x=0$ 就会得到 $-1/m$。}
+\Pitfall{分部积分确定的是导数的系数。所得普通级数在一点是否收敛，仍要另查条件。}
+\end{RefUnit}

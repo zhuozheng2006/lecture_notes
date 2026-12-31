@@ -1,0 +1,1870 @@
+\chapter{投影寻得最小误差\quad 变换联通连续频率}
+
+将函数 $f(x)=x$（$x\in(-\pi,\pi)$）作 $2\pi$ 周期延拓，端点处的跳跃挡住了一致逼近并带来永不消退的 Gibbs 过冲；而 Du Bois-Reymond 反例更表明，即便连续周期函数的普通部分和也可能在个别点发散。然而，无论跳跃点还是孤立发散点，在极窄邻域上对整周期平方误差的贡献都微不足道。如果放弃逐点控制，改按整周期平方积分衡量误差，Fourier 部分和究竟能否成为最优逼近并无条件收敛？进一步，当周期趋于无穷、离散频率汇成连续频谱时，这套正交与卷积的思想又如何在整条实线上重生？
+
+本回顺着“从周期均方逼近到全实轴连续变换”的路线展开全书最后一章。§23.1 在平方可积函数类 $\mathcal R^2[0,2\pi]$ 上建立内积、Cauchy--Schwarz 不等式与平行四边形恒等式，对比均方、逐点与一致收敛的强弱，并揭示 $C[a,b]$ 在一致范数下完备而在 $L^2$ 范数下不完备；§23.2 借助正交投影证明部分和 $S_N$ 是同阶三角多项式中的唯一最佳均方逼近，由此导出 Bessel 不等式、无条件均方收敛定理与 Parseval 等式，并将其用于级数求和、尖锐 Poincaré 不等式以及周期热方程与 Abel--Poisson 平滑；§23.3 引入复形式 Fourier 级数、周期卷积定理，以及作为有限离散版本的离散 Fourier 变换（DFT）与快速算法（FFT）；§23.4 跨出周期框架，在速降函数空间 $\mathcal S(\R)$ 上建立实线 Fourier 变换、Gaussian 自对偶、反演公式、卷积定理、全实轴热核、Plancherel 等距与 Heisenberg 不确定性原理，进而借稠密性与 Riesz--Thorin 插值将变换延拓至 $L^2(\R)$ 与 $L^p(\R)$（$1\le p\le2$），并以 Young 卷积不等式与 Fourier 乘子作结。
+
+\BookSection{23.1}{平方可积函数与均方收敛}
+
+放弃逐点控制之后，我们改按整体意义下的\textbf{均方收敛性}衡量逼近，即追问当 $N\to+\infty$ 时平方误差是否满足
+\[
+  \int_0^{2\pi}|f(x)-S_N(x)|^2\,\dd x\longrightarrow0 .
+\]
+为此，先搭建承载这一误差度量的平方可积函数空间。
+
+\subsection{线性结构}
+
+若两个函数仅在有限个点处取值不同，积分测不出这一差别。在本节与下一节处理除有限个点（普通间断点或无界瑕点）外连续的函数时，“几乎处处相等”就是指在去掉有限个点后相等；以下讨论范数和内积时，将这样的函数视为同一元素，而谈及某点的取值或单侧极限时，则指明所用的具体代表元。
+
+\begin{courseconcept}
+\begin{definition}[平方可积函数类]
+  称 $f\in\mathcal R^2[0,2\pi]$，若其正部与负部满足
+  \[
+    (f_+)^2\in\mathcal R^1[0,2\pi],\qquad (f_-)^2\in\mathcal R^1[0,2\pi].
+  \]
+  取非负平方根可见 $f_+,f_-$ 在去掉有限个点（普通间断点或无界瑕点）后均连续，因而 $f$ 也除有限个点外连续且满足 $\int_0^{2\pi}|f(x)|^2\,\dd x<+\infty$。记
+  \[
+    \|f\|_2:=\Bigl(\int_0^{2\pi}|f(x)|^2\,\dd x\Bigr)^{1/2},
+  \]
+  称为 $f$ 的 {\bfseries 2-范数}。
+\end{definition}
+\end{courseconcept}
+
+要在这类函数上讨论线性逼近，先须确认 $\mathcal R^2[0,2\pi]$ 对加法与数乘封闭，并检验 $2$-范数是否满足三角不等式。关键工具是 Cauchy--Schwarz 不等式。
+
+\begin{courseboard}
+\begin{proposition}[Cauchy--Schwarz 不等式]
+  若 $f,g\in\mathcal R^2[0,2\pi]$，则
+  \[
+    \int_0^{2\pi}|f(x)g(x)|\,\dd x
+    \le\Bigl(\int_0^{2\pi}|f(x)|^2\,\dd x\Bigr)^{1/2}
+     \Bigl(\int_0^{2\pi}|g(x)|^2\,\dd x\Bigr)^{1/2}.
+  \]
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace  先把两个函数都归一化，便可用 $2|fg|\le |f|^2+|g|^2$。若某个范数为零，相应函数几乎处处为零，结论直接成立。
+
+  以下设两个范数都非零。分别用 $f/\|f\|_2$、$g/\|g\|_2$ 代替 $f,g$，可设
+  \[
+    \int_0^{2\pi}|f(x)|^2\,\dd x=\int_0^{2\pi}|g(x)|^2\,\dd x=1.
+  \]
+  只需证 $\int_0^{2\pi}|fg|\,\dd x\le1$。由平均值不等式
+  \[
+    |f(x)g(x)|\le\frac12|f(x)|^2+\frac12|g(x)|^2,
+  \]
+  故
+  \[
+    \int_0^{2\pi}|f(x)g(x)|\,\dd x
+    \le\frac12\int_0^{2\pi}|f(x)|^2\,\dd x
+     +\frac12\int_0^{2\pi}|g(x)|^2\,\dd x=1.
+  \]
+\end{proof}
+
+\begin{courseboard}
+\begin{corollary}\label{cor:l2-basic}
+  (1) 若 $f\in\mathcal R^2[0,2\pi]$，则 $f\in\mathcal R^1[0,2\pi]$，
+
+  (2) 若 $f,g\in\mathcal R^2[0,2\pi]$，则 $f+g\in\mathcal R^2[0,2\pi]$，且
+  \[
+    \|f+g\|_2\le\|f\|_2+\|g\|_2.
+  \]
+\end{corollary}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace  把常数函数 $1$ 作为第二个因子可从平方可积推出可积。再展开平方，用同一不等式控制交叉项。
+
+  (1) 由 Cauchy--Schwarz 不等式，
+  \[
+    \int_0^{2\pi}|f(x)|\,\dd x
+    \le\Bigl(\int_0^{2\pi}|f(x)|^2\,\dd x\Bigr)^{1/2}
+     \Bigl(\int_0^{2\pi}1\,\dd x\Bigr)^{1/2}<+\infty.
+  \]
+  故 $\mathcal R^2[0,2\pi]$ 中的元素都有 Fourier 系数。
+
+  (2) 由 Cauchy--Schwarz 不等式，
+  \[
+  \begin{aligned}
+    \int_0^{2\pi}|f+g|^2\,\dd x
+    &=\int_0^{2\pi}|f|^2\,\dd x+2\int_0^{2\pi}fg\,\dd x+\int_0^{2\pi}|g|^2\,\dd x\\
+    &\le\int_0^{2\pi}|f|^2\,\dd x
+      +2\Bigl(\int_0^{2\pi}|f|^2\,\dd x\Bigr)^{1/2}
+       \Bigl(\int_0^{2\pi}|g|^2\,\dd x\Bigr)^{1/2}
+      +\int_0^{2\pi}|g|^2\,\dd x<+\infty,
+  \end{aligned}
+  \]
+  故 $f+g\in\mathcal R^2[0,2\pi]$，上式开平方即得 $\|f+g\|_2\le\|f\|_2+\|g\|_2$。
+\end{proof}
+
+\begin{courseboard}
+\begin{proposition}
+  $\mathcal R^2[0,2\pi]$ 是一个实线性空间。
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+  由推论 \ref{cor:l2-basic}(2)，$\mathcal R^2[0,2\pi]$ 对加法封闭，由
+  $\int_0^{2\pi}|\lambda f|^2\,\dd x=\lambda^2\int_0^{2\pi}|f|^2\,\dd x$，它对数乘封闭，其余公理逐点成立。
+\end{proof}
+
+由此可见，$2$-范数在 $\mathcal R^2[0,2\pi]$ 上满足范数的全部三条公理：正定性（$\|f\|_2\ge0$，且 $\|f\|_2=0$ 当且仅当 $f=0$）、齐性（$\|\lambda f\|_2=|\lambda|\,\|f\|_2$）以及前面已证的三角不等式 $\|f+g\|_2\le\|f\|_2+\|g\|_2$。
+
+\begin{remark}
+  正定性中的 $f=0$ 指等价类为零。例如只在一个点取 $1$、其余处为零的函数，其平方积分为零。若坚持逐点区分函数，以上只能得到半范数。
+\end{remark}
+
+\subsection{平方可积函数空间的内积结构}
+
+在平方可积函数空间 $\mathcal R^2[0,2\pi]$ 上引入积分内积，便把三角函数系的正交性与均方逼近纳入了欧氏几何的统一视野。
+
+\begin{courseconcept}
+\begin{definition}[内积]
+  对 $f,g\in\mathcal R^2[0,2\pi]$，定义
+  \[
+    \langle f,g\rangle:=\int_0^{2\pi}f(x)g(x)\,\dd x,
+  \]
+  称它为 $\mathcal R^2[0,2\pi]$ 上 $f$ 与 $g$ 的{\bfseries 内积}。
+\end{definition}
+\end{courseconcept}
+
+容易核验，上述映射 $\langle\cdot,\cdot\rangle:\mathcal R^2[0,2\pi]\times\mathcal R^2[0,2\pi]\to\R$ 满足内积的正定性、对称性与双线性性。
+
+\begin{courseboard}
+\begin{proposition}
+  $\langle f,g\rangle:=\int_0^{2\pi}f(x)g(x)\,\dd x$ 为 $\mathcal R^2[0,2\pi]$ 上的一个内积。
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace  先由 Cauchy--Schwarz 不等式保证乘积可积，再按几乎处处相等取商，排除只在个别点非零的情形。
+
+  (i) $\langle f,f\rangle=\int_0^{2\pi}|f|^2\,\dd x\ge0$，且等号成立当且仅当 $f=0$（按前面的约定），
+
+  (ii) $\langle f,g\rangle=\int_0^{2\pi}fg\,\dd x=\int_0^{2\pi}gf\,\dd x=\langle g,f\rangle$，
+
+  (iii) 由积分的线性性，$\langle\alpha f_1+\beta f_2,g\rangle=\alpha\langle f_1,g\rangle+\beta\langle f_2,g\rangle$，对第二个变元同理。
+\end{proof}
+
+此时 $\|f\|_2:=\langle f,f\rangle^{1/2}$，称 $\|\cdot\|_2$ 为由内积 $\langle\cdot,\cdot\rangle$ 诱导的范数。
+
+\begin{remark}
+  一般地，内积 $\Longrightarrow$ 范数 $\Longrightarrow$ 度量 $\Longrightarrow$ 拓扑，反过来不一定成立。由内积还可定义夹角：
+  \[
+    \cos\theta(f,g)=\frac{\langle f,g\rangle}{\|f\|_2\|g\|_2}\in[-1,1]\qquad(f,g\ne0).
+  \]
+\end{remark}
+
+\begin{courseboard}
+\begin{proposition}
+  实线性空间上的一个范数 $\|\cdot\|$ 满足平行四边形恒等式
+  \[
+    2\bigl(\|u\|^2+\|v\|^2\bigr)=\|u+v\|^2+\|u-v\|^2
+  \]
+  当且仅当它可由某个内积诱导，此时内积由极化恒等式
+  \[
+    \langle u,v\rangle=\frac14\bigl(\|u+v\|^2-\|u-v\|^2\bigr)
+  \]
+  给出。
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace  内积给出平行四边形恒等式只需展开平方。反过来，极化公式已指定了唯一的候选者，难点是从平方关系中恢复可加性。
+
+  令 $Q(u)=\|u\|^2$，$B(u,v)=(Q(u+v)-Q(u-v))/4$。则 $B$ 对称且 $B(u,u)=Q(u)$。分别对 $u+v,w$ 与 $u-v,w$ 用平行四边形恒等式，相减得
+  \[
+    B(u+w,v)+B(u-w,v)=2B(u,v).
+  \]
+  取 $w=u$ 得 $B(2u,v)=2B(u,v)$。再取 $u=(x+y)/2$，$w=(x-y)/2$ 得第一变量可加，故对有理数齐次。由范数连续性推广到实数，由对称性得到第二变量线性，正定性已由 $B(u,u)=Q(u)$ 保证。
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[scale=1.1,>=stealth]
+  \coordinate (O) at (0,0);
+  \coordinate (U) at (2.5,0.15);
+  \coordinate (V) at (0.9,1.6);
+  \coordinate (P) at ($(U)+(V)$);
+  \draw[thick] (O)--(U) node[midway,below] {$u$};
+  \draw[thick] (O)--(V) node[midway,left] {$v$};
+  \draw[thick] (V)--(P) node[midway,above] {$u$};
+  \draw[thick] (U)--(P) node[midway,right] {$v$};
+  \draw[->,thick] (O)--(P);
+  \draw[->,thick] (V)--(U) node[pos=0.68,above right=-1pt] {$u-v$};
+  \node[above right] at (P) {$u+v$};
+\end{tikzpicture}\\[2pt]
+{\small 图 23.1\quad 平行四边形恒等式：$2(\|u\|^2+\|v\|^2)=\|u+v\|^2+\|u-v\|^2$。}
+\end{center}
+
+\subsection{均方收敛}
+
+一致收敛控制每个位置，均方收敛允许误差集中在越来越窄的区间内。例如 $[0,1]$ 上的 $\chi_{[0,1/n]}$ 的平方积分为 $1/n$，在零点却始终为 $1$。
+
+\begin{courseconcept}
+\begin{definition}[均方收敛]
+  设 $f,f_n\in\mathcal R^2[0,2\pi]$（$n=1,2,\dots$）。若
+  \[
+    \lim_{n\to+\infty}\|f_n-f\|_2=0,
+    \qquad\text{即}\qquad
+    \Bigl(\int_0^{2\pi}|f_n(x)-f(x)|^2\,\dd x\Bigr)^{1/2}\longrightarrow0,
+  \]
+  则称 $\{f_n\}$ 在{\bfseries 均方意义下}收敛到 $f$。
+\end{definition}
+\end{courseconcept}
+
+\begin{remark}
+  \begin{enumerate}[label=(\arabic*)]
+    \item 均方收敛 $\not\Longrightarrow$ 点态收敛。将 $[0,2\pi]$ 依次作 $2$ 等分、$4$ 等分、$8$ 等分、$\dots$，每层小区间均左闭右开，唯末段包含右端点。记这些小区间的示性函数依次为
+    \[
+      \begin{gathered}
+        f_0=\mathbf 1_{[0,2\pi]},\quad
+        f_1=\mathbf 1_{[0,\pi)},\quad f_2=\mathbf 1_{[\pi,2\pi]},\\
+        f_3=\mathbf 1_{[0,\pi/2)},\quad f_4=\mathbf 1_{[\pi/2,\pi)},\quad
+        f_5=\mathbf 1_{[\pi,3\pi/2)},\quad f_6=\mathbf 1_{[3\pi/2,2\pi]},\ \dots
+      \end{gathered}
+    \]
+    则 $\|f_n\|_2\to0$（$n\to+\infty$），故 $\{f_n\}$ 在均方意义下收敛到 $f\equiv0$，但对任意 $x\in[0,2\pi]$，每个二进制等分中恰有一个小区间含 $x$，故 $f_n(x)$ 在 $0$ 与 $1$ 之间无限次反复，$\{f_n(x)\}$ 不收敛。即 $\{f_n\}$ 在任意点都不收敛。
+
+    \begin{center}
+    \begin{tikzpicture}[x=1.95cm,y=.56cm]
+      \foreach \lev/\partsnum in {0/1,1/2,2/4,3/8}{
+        \draw[gray] (0,-\lev)--(4,-\lev);
+        \foreach \j in {1,...,\partsnum}{
+         \draw[line width=2.1pt,StepOutline] ({4*(\j-1)/\partsnum+.02},-\lev)--({4*\j/\partsnum-.02},-\lev);
+         \draw ({4*\j/\partsnum},{-\lev-.12})--({4*\j/\partsnum},{-\lev+.12});
+        }
+        \draw (0,{-\lev-.12})--(0,{-\lev+.12});
+        \node[left] at (0,-\lev) {\small 第 $\lev$ 层};
+      }
+      \draw[densely dashed] (1.32,.3)--(1.32,-3.4);
+      \foreach \j in {0,1,2,3} {\fill (1.32,-\j) circle (1.75pt);}
+      \node[below] at (1.32,-3.35) {$x$};
+      \node[below] at (0,-3.35) {$0$};
+      \node[below] at (4,-3.35) {$2\pi$};
+    \end{tikzpicture}
+
+    {\small 每一小段代表一项取值为 $1$ 的区间。按层从左到右读，竖线在每层恰好选中一项。}
+    \end{center}
+
+    \item 点态收敛 $\not\Longrightarrow$ 均方收敛。设
+    \[
+      f_n(x)=\begin{cases}\sqrt n,&x\in(0,1/n),\\ 0,&x=0\text{ 或 }x\in[1/n,2\pi].\end{cases}
+    \]
+    则对任意 $x\in[0,2\pi]$，$f_n(x)\to0=:f(x)$（$n\to+\infty$），但
+    \[
+      \|f_n\|_2=1,\qquad\forall n\in\Z_+,
+    \]
+    故 $\{f_n\}$ 不在均方意义下收敛到 $f$。原函数的矩形高为 $\sqrt n$，平方后高为 $n$，宽恰好是 $1/n$，面积始终为 $1$。任何固定的正点迟早都在矩形外，面积却集中到了越来越靠近零的地方。在整条实轴上还可以把 $\mathbf1_{[n,n+1]}$ 一直向右移，宽和高都不变，质量照样离开每个固定的有界区间。
+
+    \item 点态收敛 $+$ 控制函数 $\Longrightarrow$ 均方收敛。若 $f_n(x)\to f(x)$（$n\to+\infty$）对一切 $x\in[0,2\pi]$ 成立，且 $f_n,f\in\mathcal R^2[0,2\pi]$，又存在 $g\in\mathcal R^2[0,2\pi]$ 使 $|f_n|\le g$、$|f|\le g$，则 $\|f_n-f\|_2\to0$。事实上，任取 $\eps>0$，由 $g\in\mathcal R^2[0,2\pi]$，可用有限个小开区间之并 $E$ 覆盖 $g$ 的全部有限个例外点，使 $\int_E 4g^2\,\dd x<\eps/2$。在余下的有限个闭区间之并 $K=[0,2\pi]\setminus E$ 上，$g$ 连续从而有界，故 $|f_n-f|^2\le4g^2$ 在 $K$ 上一致有界且逐点趋于 $0$。对 $K$ 的每一闭区间应用 §12.3 的 Arzelà 有界收敛定理得 $\int_K|f_n-f|^2\,\dd x\to0$，从而 $\limsup_{n\to\infty}\int_0^{2\pi}|f_n-f|^2\,\dd x\le\eps/2$，令 $\eps\to0^+$ 即得 $\|f_n-f\|_2\to0$。
+
+    \item 一致收敛 $\Longrightarrow$ 均方收敛：
+    \[
+      \int_0^{2\pi}|f_n-f|^2\,\dd x
+      \le\Bigl(\sup_{x\in[0,2\pi]}|f_n-f|\Bigr)^2\int_0^{2\pi}1\,\dd x\longrightarrow0.
+    \]
+  \end{enumerate}
+\end{remark}
+
+\begin{example}[连续函数在两种范数下的完备性]
+设 $f_n$ 是 $C[a,b]$ 中关于一致范数的 Cauchy 列。固定 $x$，实数列 $f_n(x)$ 收敛，记极限为 $f(x)$。在 $\|f_n-f_m\|_\infty\le\eps$ 中固定 $n$，逐点令 $m\to\infty$，再对 $x$ 取上确界，得到一致收敛。故 $f$ 连续，空间完备。
+
+换成$L^2$ 范数，取 $[-1,1]$ 上的 $f_n(x)=\max(-1,\min(1,nx))$。当 $m>n$ 时，两函数只在 $[-1/n,1/n]$ 上可能不同，差的绝对值至多为 $1$，所以 $\|f_n-f_m\|_2^2\le2/n$。若有连续的均方极限 $f$，对任一紧含于 $(0,1)$ 的闭区间，$f_n$ 最终恒等于 $1$。该段上 $(f-1)^2$ 的积分为零，连续性迫使 $f=1$。负半区间同理得 $f=-1$，这与零点处的连续性矛盾。进入 $L^2$ 后，符号函数的等价类就补上了这个极限。
+\end{example}
+
+一致范数下 $C[a,b]$ 已经完备，换成 $L^2$ 范数却不完备；那么在两种范数下，什么样的有界函数列能够抽出收敛子列？
+
+\ReadFurther{ascoli}{1}{一致范数与 $L^2$ 范数下的紧性对比}
+
+\BookSection{23.2}{最佳逼近、Parseval 等式与热方程}
+
+若只准保留 $N$ 阶以内的频率，最佳误差应该满足什么条件？只要误差在某个允许的方向上还有投影，就能沿该方向再改一点来减小误差。因此应先检验误差与各个基函数是否正交。
+
+设 $f:\R\to\R$ 以 $2\pi$ 为周期，$f\in\mathcal R^2[0,2\pi]$，其 Fourier 级数为
+\[
+  f(x)\sim\frac{a_0}{2}+\sum_{n=1}^{\infty}(a_n\cos nx+b_n\sin nx),
+\]
+部分和为
+\[
+  S_N(x):=\frac{a_0}{2}+\sum_{n=1}^{N}(a_n\cos nx+b_n\sin nx).
+\]
+
+\begin{courseboard}
+\begin{theorem}[最佳均方逼近]\label{thm:best-approx}
+  设 $f\in\mathcal R^2[0,2\pi]$，$T_N$ 为任意至多 $N$ 阶的三角多项式，则
+  \[
+    \int_0^{2\pi}|f-T_N|^2\,\dd x\ge\int_0^{2\pi}|f-S_N|^2\,\dd x,
+    \qquad\text{即}\qquad
+    \|f-T_N\|_2\ge\|f-S_N\|_2.
+  \]
+  也就是说，$S_N$ 是所有至多 $N$ 阶的三角多项式中离 $f$ 最近的那一个，并且等号取到当且仅当 $T_N=S_N$。
+\end{theorem}
+\end{courseboard}
+
+证明最佳均方逼近的核心在于余项与各阶三角基函数正交，先将这一正交性单独证出。
+
+\begin{courseboard}
+\begin{lemma}\label{lem:orthogonal}
+  对任意 $n\in\{0,1,\dots,N\}$，
+  \[
+    \int_0^{2\pi}(f-S_N)\cos nx\,\dd x
+    =\int_0^{2\pi}(f-S_N)\sin nx\,\dd x=0.
+  \]
+\end{lemma}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace  由线性性只须对基函数逐个验证。每个检验恰好就是当初定义 Fourier 系数的一个等式。
+
+  由 Fourier 系数的定义，
+  \[
+    \int_0^{2\pi}f(x)\cos nx\,\dd x=\pi a_n
+    =\int_0^{2\pi}S_N(x)\cos nx\,\dd x,
+  \]
+  （本质上是三角函数的正交性），故 $\langle f-S_N,\cos nx\rangle=0$，对 $\sin nx$ 同理。
+\end{proof}
+
+\begin{proof}[定理 \ref{thm:best-approx} 的证明]
+  \textbf{思路：}\enspace  从任意候选项到 $f$ 的差中加减 $S_N$。一段留在三角多项式空间内，另一段与它正交，误差平方就能精确相加。
+
+  任取不超过 $N$ 阶的三角多项式 $T_N$。由引理，$S_N-T_N$ 是至多 $N$ 阶的三角多项式，故
+  $\langle f-S_N,S_N-T_N\rangle=0$。于是
+  \[
+  \begin{aligned}
+    \int_0^{2\pi}|f-T_N|^2\,\dd x
+    &=\int_0^{2\pi}\bigl|(f-S_N)+(S_N-T_N)\bigr|^2\,\dd x\\
+    &=\int_0^{2\pi}|f-S_N|^2\,\dd x
+      +2\int_0^{2\pi}(f-S_N)(S_N-T_N)\,\dd x
+      +\int_0^{2\pi}|S_N-T_N|^2\,\dd x\\
+    &\ge\int_0^{2\pi}|f-S_N|^2\,\dd x.
+  \end{aligned}
+  \]
+  等号成立当且仅当 $\int_0^{2\pi}|S_N-T_N|^2\,\dd x=0$。不妨设
+  \[
+    T_N(x)=\frac{\alpha_0}{2}+\sum_{n=1}^{N}(\alpha_n\cos nx+\beta_n\sin nx).
+  \]
+  由三角函数的正交性，
+  \[
+    \int_0^{2\pi}|S_N-T_N|^2\,\dd x
+    =\pi\Bigl(\frac{(a_0-\alpha_0)^2}{2}
+    +\sum_{n=1}^{N}\bigl((a_n-\alpha_n)^2+(b_n-\beta_n)^2\bigr)\Bigr),
+  \]
+  它等于 $0$ 当且仅当 $a_n=\alpha_n$、$b_n=\beta_n$，即 $S_N=T_N$。
+\end{proof}
+
+\begin{remark}
+  $S_N$ 为最佳均方逼近。其几何意义如下：记
+  \[
+    L_N:=\operatorname{span}\{1,\cos x,\dots,\cos Nx,\sin x,\dots,\sin Nx\}
+  \]
+  为至多 $N$ 阶三角多项式构成的 $\mathcal R^2[0,2\pi]$ 的子空间，则 $S_N$ 正是 $f$ 在 $L_N$ 上的正交投影：$f-S_N\perp L_N$。对任意 $T_N\in L_N$，由勾股定理
+  \[
+    \|f-T_N\|_2^2=\|f-S_N\|_2^2+\|S_N-T_N\|_2^2.
+  \]
+  \begin{center}
+  \begin{tikzpicture}[scale=1.0,>=stealth]
+    \draw[thin,gray] (0,0) -- (6.4,0) -- (7.2,1.9) -- (0.8,1.9) -- cycle;
+    \node at (6.2,1.42) {$L_N$};
+    \coordinate (S) at (2.4,1.0);
+    \coordinate (T) at (5.1,1.0);
+    \coordinate (F) at (2.4,3.45);
+    \draw[->,thick] (S)--(F) node[pos=.67,left] {$f-S_N$};
+    \draw[->,thick] (T)--(S) node[midway,below] {$S_N-T_N$};
+    \draw[->,thick] (T)--(F) node[pos=.65,above right] {$f-T_N$};
+    \fill (S) circle (1.2pt) node[below left] {$S_N$};
+    \fill (T) circle (1.2pt) node[below right] {$T_N$};
+    \node[above] at (F) {$f$};
+    \draw (S) ++(0,0.22) -- ++(0.22,0) -- ++(0,-0.22);
+  \end{tikzpicture}\\[2pt]
+  {\small 图 23.2\quad $S_N$ 是 $f$ 在子空间 $L_N$ 上的正交投影。}
+  \end{center}
+  把允许的阶数降到 $N-1$，垂足移到 $S_{N-1}$。怎样量出这一次少保留一个频率的代价？把 $T_N=S_{N-1}$ 代入刚才的等式，得到
+  \[
+    \|f-S_{N-1}\|_2^2-\|f-S_N\|_2^2
+      =\|a_N\cos Nx+b_N\sin Nx\|_2^2
+      =\pi(a_N^2+b_N^2).
+  \]
+  误差 $f-S_N$ 垂直于整个 $L_N$。只有移去的那个频率分量 $S_N-S_{N-1}$ 才是上式直角三角形里的另一条直角边。
+\end{remark}
+
+\begin{courseboard}
+\begin{corollary}[Bessel 不等式]
+  设 $f\in\mathcal R^2[0,2\pi]$ 的 Fourier 系数为 $a_n,b_n$，则
+  \[
+    \frac{a_0^2}{2}+\sum_{n=1}^{\infty}(a_n^2+b_n^2)
+    \le\frac1\pi\int_0^{2\pi}|f(x)|^2\,\dd x .
+  \]
+\end{corollary}
+\end{courseboard}
+
+\begin{proof}
+  在投影勾股等式中取 $T_N\equiv0$，得
+  \[
+    \|f\|_2^2=\|f-S_N\|_2^2+\|S_N\|_2^2\ge\|S_N\|_2^2
+    =\pi\Bigl(\frac{a_0^2}{2}+\sum_{n=1}^{N}(a_n^2+b_n^2)\Bigr).
+  \]
+  两边除以 $\pi$ 再令 $N\to+\infty$，即得 Bessel 不等式。
+\end{proof}
+
+上述正交投影与 Bessel 不等式并不依赖三角函数的具体解析式，本质只在于基函数两两正交。这一结构可以立即推广到任意标准正交系。
+
+\begin{courseconcept}
+\begin{definition}[标准正交系与广义 Fourier 系数]
+  设 $\mathcal R^2[a,b]$ 中有一列函数 $\{\varphi_n\}_{n=1}^{\infty}$ 满足
+  \[
+    \langle\varphi_j,\varphi_k\rangle=\int_a^b\varphi_j(x)\varphi_k(x)\,\dd x=\delta_{jk},
+  \]
+  则称 $\{\varphi_n\}$ 为 $\mathcal R^2[a,b]$ 中的{\bfseries 标准正交系}（例如 $[0,2\pi]$ 上的 $\bigl\{\frac1{\sqrt{2\pi}},\frac{\cos x}{\sqrt\pi},\frac{\sin x}{\sqrt\pi},\dots\bigr\}$ 及其任意无穷子集）。对 $f\in\mathcal R^2[a,b]$，定义
+  \[
+    c_n:=\langle f,\varphi_n\rangle=\int_a^b f(x)\varphi_n(x)\,\dd x,\qquad n\in\Z_+,
+  \]
+  称 $c_n$ 为 $f$ 关于 $\{\varphi_n\}$ 的{\bfseries 广义 Fourier 系数}，称
+  \[
+    f\sim\sum_{n=1}^{\infty}c_n\varphi_n
+  \]
+  为 $f$ 关于 $\{\varphi_n\}$ 的{\bfseries 广义 Fourier 级数}。记部分和 $T_N:=\sum_{n=1}^{N}c_n\varphi_n$。
+\end{definition}
+\end{courseconcept}
+
+同理可推：$\langle f-T_N,T_N\rangle=0$，$T_N$ 为 $\operatorname{span}\{\varphi_1,\dots,\varphi_N\}$ 中离 $f$ “最近”的元素，且
+\[
+  \sum_{n=1}^{\infty}c_n^2\le\int_a^b|f(x)|^2\,\dd x
+\]
+（Bessel 不等式）。
+
+\begin{example}[正交多项式]
+  $[-1,1]$ 上的 Legendre 多项式为
+  \[
+    P_n(x):=\frac1{2^nn!}\Bigl(\frac{\dd}{\dd x}\Bigr)^n(x^2-1)^n.
+  \]
+  若 $Q$ 的次数小于 $n$，在 $\int_{-1}^1P_nQ$ 中将 $n$ 次求导逐次移到 $Q$ 上。因 $(x^2-1)^n$ 在两个端点都有 $n$ 重零点，每次的边界项都消失，而 $Q^{(n)}=0$。这就给出了不同次数间的正交性。令 $\varphi_n:=P_n/\sqrt{\langle P_n,P_n\rangle}$，可验证 $\langle\varphi_j,\varphi_k\rangle=\delta_{jk}$，故 $\{\varphi_n\}$ 构成标准正交系。
+\end{example}
+
+\begin{courseboard}
+\begin{theorem}[Fourier 级数的均方收敛性]\label{thm:l2-convergence}
+  设 $f\in\mathcal R^2[0,2\pi]$，则
+  \[
+    \lim_{N\to+\infty}\|S_N-f\|_2=0.
+  \]
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace  最佳逼近性把任务化为找到任一足够好的三角多项式。连续周期函数可用 Fejér 平均逼近，一般函数先在平方积分意义下用连续周期函数逼近，再借投影不增大范数传回结论。
+
+  （1） $f\in C[0,2\pi]$ 且 $f(0)=f(2\pi)$。由 Weierstrass 第二逼近定理，对任意 $\eps>0$，存在三角多项式（设为 $n_0$ 阶）$T_{n_0}$，使得
+  \[
+    \sup_{x\in[0,2\pi]}|f(x)-T_{n_0}(x)|\le\frac{\eps}{\sqrt{2\pi}}.
+  \]
+  于是
+  \[
+    \int_0^{2\pi}|f-T_{n_0}|^2\,\dd x
+    \le\frac{\eps^2}{2\pi}\int_0^{2\pi}1\,\dd x=\eps^2.
+  \]
+  由定理 \ref{thm:best-approx}（$S_N$ 的最佳均方逼近性），
+  \[
+    \int_0^{2\pi}|f-S_{n_0}|^2\,\dd x
+    \le\int_0^{2\pi}|f-T_{n_0}|^2\,\dd x\le\eps^2,
+    \qquad\text{即}\qquad\|f-S_{n_0}\|_2\le\eps.
+  \]
+  由于 $\|f-S_n\|_2$ 关于 $n$ 递减（因 $L_n\subset L_{n+1}$），故 $\|f-S_n\|_2\to0$（$n\to+\infty$）。
+
+  （2） 若 $f\in\mathcal R^2[0,2\pi]$ 有界，则 $f\in R[0,2\pi]$，故存在 $[0,2\pi]$ 上的两端取值相同的连续分段线性函数 $g$，使
+  \[
+    \int_0^{2\pi}|f-g|^2\,\dd x\le\eps^2.
+  \]
+  事实上，设 $|f|\le M$。在分割的每一小段上取一个函数值作阶梯函数值，若该段振幅为 $\omega$，平方误差就不超过 $\omega^2\le2M\omega$。选取上、下和之差很小的分割，平方误差的积分就很小。再在各分点附近用短线段连接，并在两端用短线段接到零。后两步改动的函数值有界，改动区间总长度可任意小，故引起的均方误差也可任意小。又对 $g$，由 （1） 存在三角多项式 $T_n$ 使
+  \[
+    \int_0^{2\pi}|g-T_n|^2\,\dd x\le\eps^2.
+  \]
+  于是
+  \[
+    \int_0^{2\pi}|f-T_n|^2\,\dd x
+    \le2\int_0^{2\pi}|f-g|^2\,\dd x+2\int_0^{2\pi}|g-T_n|^2\,\dd x\le4\eps^2,
+  \]
+  再由最佳逼近性得 $\int_0^{2\pi}|f-S_n|^2\,\dd x\le4\eps^2$，从而 $\|f-S_n\|_2\to0$。
+
+  （3） 对一般 $f\in\mathcal R^2[0,2\pi]$，任取 $\eps>0$。因为 $f$ 除有限个例外点外连续且 $\int_0^{2\pi}|f(x)|^2\,\dd x<+\infty$，可用有限个小开区间之并 $E$ 覆盖这有限个例外点，使得
+  \[
+    \int_E|f(x)|^2\,\dd x<\eps^2 .
+  \]
+  令 $g(x)$ 在 $E$ 上取 $0$，在 $[0,2\pi]\setminus E$ 上取 $f(x)$。则在紧集 $[0,2\pi]\setminus E$ 上 $f$ 连续从而有界，故 $g$ 是 $[0,2\pi]$ 上的有界分段连续函数（$g\in R[0,2\pi]$），且 $\|f-g\|_2<\eps$。由 （2），存在某个 $n_0$ 阶三角多项式 $T_{n_0}$ 使得 $\|g-T_{n_0}\|_2<\eps$。由三角不等式与最佳逼近性（定理 \ref{thm:best-approx}），对一切 $n\ge n_0$ 均有
+  \[
+    \|f-S_n(f)\|_2\le\|f-S_{n_0}(f)\|_2\le\|f-T_{n_0}\|_2
+    \le\|f-g\|_2+\|g-T_{n_0}\|_2<2\eps .
+  \]
+  由 $\eps>0$ 任意，即得 $\|f-S_n(f)\|_2\to0$。
+\end{proof}
+
+\begin{remark}
+  第 （3） 步直接挖去例外点的小邻域并借助最佳逼近性传回误差，全程无须借用控制收敛定理。若改用高度截断 $P_N(s)=\max(-N,\min(s,N))$，因为 $|P_N(s)-P_N(t)|\le|s-t|$，截断后每小段上的振幅不会增大，在有限个例外点的小邻域外连续、邻域内总贡献至多 $2N\eta$，故 $P_N\circ f$ 依然 Riemann 可积，但论证不如直接挖去邻域简捷。
+\end{remark}
+
+\begin{courseboard}
+\begin{theorem}[Parseval 等式]\label{thm:parseval}
+  设 $f,g:\R\to\R$ 以 $2\pi$ 为周期，且 $f,g\in\mathcal R^2[0,2\pi]$。设
+  \[
+    f(x)\sim\frac{a_0}{2}+\sum_{n=1}^{\infty}(a_n\cos nx+b_n\sin nx),
+    \qquad
+    g(x)\sim\frac{\alpha_0}{2}+\sum_{n=1}^{\infty}(\alpha_n\cos nx+\beta_n\sin nx),
+  \]
+  则
+  \[
+    \frac1\pi\int_0^{2\pi}f(x)g(x)\,\dd x
+    =\frac{a_0\alpha_0}{2}+\sum_{n=1}^{\infty}(a_n\alpha_n+b_n\beta_n).
+  \]
+  特别地，取 $g=f$，得 \textbf{Parseval 等式}
+  \[
+    \frac1\pi\int_0^{2\pi}|f(x)|^2\,\dd x
+    =\frac{a_0^2}{2}+\sum_{n=1}^{\infty}(a_n^2+b_n^2).
+  \]
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace  对同一函数先算投影长度，再令剩余误差趋于零。两个不同函数的内积可由和与差的范数平方恢复。
+
+  先证 $g=f$ 的情形。由勾股定理（$S_N$ 与 $f-S_N$ 正交），
+  \[
+  \begin{aligned}
+    \frac1\pi\int_0^{2\pi}|f(x)|^2\,\dd x
+    &=\frac1\pi\int_0^{2\pi}|f-S_N|^2\,\dd x
+     +\frac1\pi\int_0^{2\pi}|S_N(x)|^2\,\dd x\\
+    &=\frac1\pi\int_0^{2\pi}|f-S_N|^2\,\dd x
+     +\frac{a_0^2}{2}+\sum_{n=1}^{N}(a_n^2+b_n^2).
+  \end{aligned}
+  \]
+  令 $N\to+\infty$，由 $\|f-S_N\|_2\to0$ 即得。
+
+  一般情形由极化恒等式 (Polarization)：
+  \[
+    \frac1\pi\int_0^{2\pi}f(x)g(x)\,\dd x
+    =\frac1{4\pi}\int_0^{2\pi}\bigl[(f+g)^2-(f-g)^2\bigr]\,\dd x,
+  \]
+  对 $f\pm g$ 用已证的特殊情形，展开并整理即得
+  \[
+    \frac1\pi\int_0^{2\pi}f(x)g(x)\,\dd x
+    =\frac{a_0\alpha_0}{2}+\sum_{n=1}^{\infty}(a_n\alpha_n+b_n\beta_n).
+  \]
+\end{proof}
+
+\begin{remark}
+  上面在证明 Parseval 等式时用到了\textbf{极化}（Polarization）操作：
+  \[
+    \langle u,v\rangle=\frac14\bigl(\|u+v\|^2-\|u-v\|^2\bigr).
+  \]
+  在实内积空间中，展开右边两个平方，$\|u\|^2$ 和 $\|v\|^2$ 各自消去，两个交叉项相减留下 $4\langle u,v\rangle$。这样，只知道每个向量的长度，也能恢复任意两个向量的内积。复内积时这个差只能取出实部，还需对 $u$ 与 $\ii v$ 再做一次。
+
+  $a_n^2$, $b_n^2$ 可以看作 $f$ 分布在各“维度”上的\textbf{能量}，Bessel 不等式说“有限维中总能量 $\le$ 总能量”，而 Parseval 等式说明当 $N\to+\infty$ 时能量分布遍历所有维度、总和恰为 $\frac1\pi\int_0^{2\pi}|f|^2\,\dd x$。
+\end{remark}
+
+由定理 \ref{thm:l2-convergence} 立即看出，任何 $f\in\mathcal R^2[0,2\pi]$ 都可由其 Fourier 部分和 $\{S_N\}$ 在 $2$-范数下任意逼近，因此三角多项式（进而 $C^\infty$ 周期函数）在 $\mathcal R^2[0,2\pi]$ 中是稠密的。下面用几道典型例题展示 Parseval 等式在级数判别、求和与微分不等式中的威力。
+
+\begin{example}
+  $\displaystyle\sum_{n=1}^{\infty}\frac{\cos nx}{\sqrt n}$ 不是平方可积函数的 Fourier 级数。这是因为若它是某个 $f\in\mathcal R^2[0,2\pi]$ 的 Fourier 级数，则 $a_n=1/\sqrt n$、$b_n=0$，由 Parseval 等式应有
+  \[
+    \frac1\pi\int_0^{2\pi}|f|^2\,\dd x=\sum_{n=1}^{\infty}\Bigl(\frac1{\sqrt n}\Bigr)^2=+\infty,
+  \]
+  与 $f\in\mathcal R^2[0,2\pi]$ 矛盾。
+\end{example}
+
+\begin{example}
+  设 $f(x)=x$（$x\in[-\pi,\pi)$），并作 $2\pi$ 周期延拓。则
+  \[
+    f(x)\sim\sum_{n=1}^{\infty}(-1)^{n-1}\frac2n\sin nx.
+  \]
+  (1) 部分和
+  \[
+    S_N(x)\longrightarrow
+    \begin{cases}
+      x,&x\in(-\pi,\pi),\\
+      0,&x=\pm\pi,
+    \end{cases}
+  \]
+  这是周期延拓在 $x=\pm\pi$ 处的跳跃导致的（Dirichlet 定理：取左右极限的平均）。
+  \begin{center}
+  \begin{tikzpicture}[x=.91cm,y=.72cm,>=stealth]
+    \draw[->] (-5.35,0) -- (5.35,0) node[right] {$x$};
+    \draw[->] (0,-3.7) -- (0,3.8) node[above] {$y$};
+    \draw[thick] (-5.1,1.1832) -- (-3.1416,3.1416);
+    \draw[thick] (-3.1416,-3.1416) -- (3.1416,3.1416);
+    \draw[thick] (3.1416,-3.1416) -- (5.1,-1.1832);
+    \foreach \a in {-3.1416,3.1416}{
+      \draw[dashed,gray] (\a,3.1416)--(\a,-3.1416);
+      \fill (\a,-3.1416) circle (1.8pt);
+      \draw[fill=white] (\a,3.1416) circle (1.8pt);
+    }
+    \node[below left] at (-3.1416,0) {$-\pi$};
+    \node[below right] at (3.1416,0) {$\pi$};
+    \node[left] at (0,-3.1416) {$-\pi$};
+    \node[left] at (0,3.1416) {$\pi$};
+  \end{tikzpicture}\\[2pt]
+  {\small 图 23.3\quad 周期延拓在 $x=\pm\pi$ 处跳跃，实心点是函数值，空心点是左极限。}
+  \end{center}
+  (2) $f\in\mathcal R^2[-\pi,\pi]$，由 Parseval 等式，
+  \[
+    \frac1\pi\int_{-\pi}^{\pi}|f(x)|^2\,\dd x
+    =\sum_{n=1}^{\infty}\Bigl(\frac2n\Bigr)^2,
+  \]
+  即
+  \[
+    \frac{2}{3}\pi^2=4\sum_{n=1}^{\infty}\frac1{n^2}
+    \quad\Longrightarrow\quad
+    \sum_{n=1}^{\infty}\frac1{n^2}=\frac{\pi^2}{6}.
+  \]
+\end{example}
+
+\begin{example}
+  设 $f\in C^1(\R)$ 以 $2\pi$ 为周期，且 $\displaystyle\int_0^{2\pi}f(x)\,\dd x=0$。证明
+  \[
+    \int_0^{2\pi}|f(x)|^2\,\dd x\le\int_0^{2\pi}|f'(x)|^2\,\dd x.
+  \]
+\end{example}
+
+\begin{proof}
+  \textbf{思路：}\enspace  求导会抹掉常数项，零均值恰好提前排除了这一项。其余频率的能量乘上 $n^2\ge1$，故可逐项比较。
+
+  设
+  \[
+    f(x)\sim\frac{a_0}{2}+\sum_{n=1}^{\infty}(a_n\cos nx+b_n\sin nx).
+  \]
+  由条件 $\int_0^{2\pi}f=0$，得 $a_0=0$。另一方面，
+  \[
+    f'(x)\sim\sum_{n=1}^{\infty}(nb_n\cos nx-na_n\sin nx),
+  \]
+  且由分部积分（或逐项可微的系数关系）
+  \[
+    a_n(f')=\frac1\pi\int_0^{2\pi}f'(x)\cos nx\,\dd x
+    =\frac n\pi\int_0^{2\pi}f(x)\sin nx\,\dd x=nb_n.
+  \]
+  由于 $f,f'\in\mathcal R^2[0,2\pi]$，由 Parseval 等式，
+  \[
+    \frac1\pi\int_0^{2\pi}|f|^2\,\dd x=\sum_{n=1}^{\infty}(a_n^2+b_n^2),
+    \qquad
+    \frac1\pi\int_0^{2\pi}|f'|^2\,\dd x=\sum_{n=1}^{\infty}n^2(a_n^2+b_n^2),
+  \]
+  故 $\int_0^{2\pi}|f|^2\,\dd x\le\int_0^{2\pi}|f'|^2\,\dd x$。这就是 \textbf{Poincaré 不等式}。
+\end{proof}
+
+\begin{remark}
+  Poincaré 不等式还有零边值的另一种形式：若 $f\in C^1(\R)$ 以 $2\pi$ 为周期且 $f(0)=0$，则
+  \[
+    \int_0^{2\pi}|f(x)|^2\,\dd x
+    \le C\int_0^{2\pi}|f'(x)|^2\,\dd x,
+  \]
+  这里可取 $C=2\pi^2$。事实上，$f(x)=\int_0^x f'(t)\,\dd t$ 给出 $|f(x)|^2\le x\int_0^{2\pi}|f'(t)|^2\,\dd t$，再对 $x$ 积分即可。
+
+  上面的证明只用到 $f(0)=0$。若去掉周期条件，常数能小到多少？试一试 $f(x)=\sin(x/4)$。在长 $2\pi$ 的区间里，它正好走完四分之一个周期，两边积分之比为 $16$。可是这个函数在右端等于 $1$，不能用作原来周期问题的例子。
+
+  下面把两个问题一起算清。记 $w(x)=\sin(\alpha x)$，只有左端固定时取 $\alpha=1/4$，两端都为零时取 $\alpha=1/2$。设 $b=w'/w$。在开区间上 $b'+b^2=w''/w=-\alpha^2$，这恰好能把要比较的两项配成平方。对实值函数，
+  \[
+    (f'-bf)^2=(f')^2-\alpha^2f^2-(bf^2)' .
+  \]
+  在两端各缩进一点再积分。凡是 $w$ 为零的端点，$b$ 至多像到端点距离的倒数那样增长，$f$ 则由中值定理至多是该距离的常数倍。因此 $bf^2$ 趋于零。只固定左端时，右端恰有 $w'(2\pi)=0$，边界项照样消失。于是
+  \[
+    \int_0^{2\pi} f^2\le\alpha^{-2}\int_0^{2\pi}(f')^2 .
+  \]
+  只固定左端得 $16$，两端都固定得 $4$，在区间上都由 $f=w$ 取等号。
+
+  回到 $C^1$ 周期函数，$f(0)=0$ 蕴涵 $f(2\pi)=0$，所以 $4$ 仍可用。$\sin(x/2)$ 的两端导数却相反。为说明常数不能再小，把它在两端各长 $\delta$ 的小段上乘以截断因子 $3s^2-2s^3$，其中 $s$ 是到近端的距离除以 $\delta$。这样端点的值和导数都变成零，接缝处值和导数不变。多出的导数项由 $O(\delta)$ 乘 $O(1/\delta)$ 得到，有界且只占长 $2\delta$ 的区间。故函数和导数的平方积分分别趋于原来的积分，比值趋于 $4$。
+\end{remark}
+
+\begin{courseboard}
+\begin{proposition}[光滑周期函数的均方截断误差]
+  设 $f\in C^k(\R)$ 以 $2\pi$ 为周期（$k\in\Z_+$），则其 Fourier 部分和的均方截断误差满足
+  \[
+    \|f-S_Nf\|_2\le\frac1{(N+1)^k}\|f^{(k)}-S_N(f^{(k)})\|_2
+    \le\frac1{(N+1)^k}\|f^{(k)}\|_2 .
+  \]
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+  先看 $k=1$：由 §22.5 的系数求导关系与 Parseval 等式，对 $f-S_Nf$ 与 $f'-S_N(f')$ 分别计算平方范数，导数余项中第 $n$ 对系数的平方和比原余项多出因子 $n^2$；而尾和只含 $n\ge N+1$，故
+  \[
+    \|f-S_Nf\|_2^2\le\frac1{(N+1)^2}\|f'-S_N(f')\|_2^2
+    \le\frac1{(N+1)^2}\|f'\|_2^2,
+  \]
+  其中第二步只需把删去的非负低频项补回。对一般 $k\in\Z_+$，由 $S_N(f')=(S_Nf)'$ 反复应用 $k=1$ 的估计（或直接作 $k$ 次分部积分比较 $n^{2k}$ 因子）即得结论。这说明函数越光滑，同样多的低频就能控制住越多的能量。
+\end{proof}
+
+\begin{example}[热方程]
+  考虑热方程
+  \[
+    \partial_tu=\partial_x^2u,\qquad x\in\R,\ t>0,
+    \qquad u|_{t=0}=u_0(x),
+  \]
+  其中 $u_0$ 以 $2\pi$ 为周期，$u_0\in\mathcal R^1[0,2\pi]$，且
+  \[
+    u_0(x)\sim\frac{a_0}{2}+\sum_{n=1}^{\infty}(a_n\cos nx+b_n\sin nx).
+  \]
+  这里先由初值的系数构造正时间的解。要说明 $t\downarrow0$ 时怎样取到初值，还要看初值的正则性，见下文 (2)、(3)。单改一点并不改变任何系数，故对一般可积初值不能要求处处回到指定值。
+  热方程是线性方程：若 $u_1,u_2$ 为解，则 $\alpha_1u_1+\alpha_2u_2$ 亦满足热方程，其初值为 $\alpha_1u_1(x,0)+\alpha_2u_2(x,0)$。
+
+  先设 $u_0(x)=\cos nx$，拟设 $u(x,t)=a_n(t)\cos nx$。代入得
+  \[
+    a_n'(t)\cos nx=\partial_tu=\partial_x^2u=-n^2a_n(t)\cos nx,
+  \]
+  故 $a_n'(t)=-n^2a_n(t)$，即 $a_n(t)=a_n(0)\ee^{-n^2t}$，从而 $u(x,t)=\ee^{-n^2t}\cos nx$，同理若 $u_0(x)=\sin nx$，则 $u(x,t)=\ee^{-n^2t}\sin nx$。于是考虑
+  \[
+    u(x,t):=\frac{a_0}{2}+\sum_{n=1}^{\infty}\ee^{-n^2t}(a_n\cos nx+b_n\sin nx).
+  \]
+  (1) 对任意 $\tau>0$，上述级数以及逐项求导所得的级数在 $x\in\R$、$t\ge\tau$ 上都一致收敛。事实上，Fourier 系数有界，各阶导数的项可由 $Cn^k\ee^{-n^2\tau}$ 控制，其中 $k$ 只依赖于求导阶数。因此
+  \[
+    \partial_x^2u=\sum_{n=1}^{\infty}\bigl(-n^2\ee^{-n^2t}\bigr)(a_n\cos nx+b_n\sin nx)=\partial_tu,
+  \]
+  故 $u$ 满足热方程（$t>0$，$x\in\R$）。
+
+  (2) 进一步假设 $u_0\in C(\R)$，则可证明
+  \[
+    \sup_{x\in\R}|u(x,t)-u_0(x)|\longrightarrow0\qquad(t\to0^+),
+  \]
+  即解一致收敛到初值。
+
+  先让初值 $P$ 是三角多项式，记上面的有限和解为 $U_tP$。对任意 $T>0$，在一个周期与 $[0,T]$ 的乘积上考察 $v(x,t)=U_tP(x)-\eps t$。若最大值出现在 $t>0$，则该点 $v_t\ge0$（在 $T$ 处取左导数），$v_{xx}\le0$（空间端点按周期接合），与 $v_t-v_{xx}=-\eps$ 矛盾。因此最大值在初始时刻取得。令 $\eps\downarrow0$，再对 $-P$ 重复，得 $\|U_tP\|_\infty\le\|P\|_\infty$。
+
+  取三角多项式 $P_j$ 一致逼近 $u_0$。固定 $t>0$ 时，各系数收敛且统一有界，乘上 $\ee^{-n^2t}$ 后可在求和内取极限，故 $U_tP_j$ 一致趋于 $u(\cdot,t)$。把上面的估计用于 $P_j-P$ 再令 $j\to\infty$，得
+  \[
+    \|u(\cdot,t)-u_0\|_\infty
+    \le2\|u_0-P\|_\infty+\|U_tP-P\|_\infty .
+  \]
+  先选 $P$ 使第一项小，再对有限和令 $t\downarrow0$，就证明了 (2)。
+
+  (3) 如果假设 $u_0\in\mathcal R^2[0,2\pi]$，则
+  \[
+    \|u(x,t)-u_0(x)\|_2\longrightarrow0\qquad(t\to0^+).
+  \]
+  事实上，由 Parseval 等式，
+  \[
+    \frac1\pi\|u(x,t)-u_0(x)\|_2^2
+    =\sum_{n=1}^{\infty}\bigl(\ee^{-n^2t}-1\bigr)^2(a_n^2+b_n^2)\longrightarrow0\qquad(t\to0^+);
+  \]
+  具体地，对任意 $\eps>0$，取 $N_\eps$ 使 $\sum_{n\ge N_\eps+1}(a_n^2+b_n^2)\le\eps/2$，再取 $t_\eps>0$ 使 $0<t<t_\eps$ 时
+  \[
+    \sum_{n=1}^{N_\eps}(\ee^{-n^2t}-1)^2(a_n^2+b_n^2)<\frac\eps2.
+  \]
+\end{example}
+
+\subsection*{Abel--Poisson 平均与光滑化效应}
+
+在上面的热方程解中，因子 $\ee^{-n^2t}$ 使高频项随 $t$ 增大迅速衰减，因此解在 $t>0$ 时立刻变得无穷次可微（图 23.4）。作为对照，考察频率权重按等比衰减的 \textbf{Abel--Poisson 和}：
+\[
+  \eta_r(x):=\frac{a_0}{2}+\sum_{n=1}^{\infty}r^n(a_n\cos nx+b_n\sin nx),\qquad r\in[0,1).
+\]
+记 $S_j$ 为 $u_0$ 的第 $j$ 个部分和。因为第 $n\ge1$ 阶频率从 $j=n$ 起才出现，分得的总权重恰为 $(1-r)\sum_{j=n}^\infty r^j=r^n$（且各系数由 $\|u_0\|_1$ 一致控制，可用收敛的 $\sum_{j\ge0}(j+1)r^j$ 保证重排的绝对收敛），故
+\[
+   \eta_r(x)=(1-r)\sum_{j=0}^\infty r^j S_j(x).
+\]
+与上一回的有限等权 Cesàro 平均相比，这里是在对全部部分和作等比加权平均。
+
+把 $\sum_{n\ge1}r^n\ee^{\ii nt}$ 按等比级数求和并取实部，得到 \textbf{Poisson 核}
+\[
+  P_r(t)=\frac1{2\pi}\left(1+2\sum_{n\ge1}r^n\cos nt\right)
+  =\frac{1-r^2}{2\pi(1-2r\cos t+r^2)} .
+\]
+对固定 $r\in[0,1)$ 级数绝对一致收敛，可逐项与 $u_0$ 卷积，故 $\eta_r=P_r*u_0$。第一式说明总积分为 $1$，第二式说明核处处非负、偶且在 $\delta\le|t|\le\pi$ 上一致趋零。由此，与 Fejér 核同理，核在 $(0,\pi)$ 与 $(-\pi,0)$ 上各有一半质量；在两半上分别减去 $u_0(x-)$ 与 $u_0(x+)$（因卷积中取 $u_0(x-t)$），近段由单侧极限控制，远段由核的上界与绝对积分控制，便得：若 $u_0\in\mathcal R^1[0,2\pi]$ 在 $x$ 处有有限单侧极限，则
+\[
+  \lim_{r\to1^-}\eta_r(x)=\frac{u_0(x+)+u_0(x-)}2 ;
+\]
+若 $u_0$ 连续，则由一致连续性知 $r\to1^-$ 时 $\eta_r\rightrightarrows u_0$ 一致收敛。
+
+在图 23.4 的初值上，把 $r$ 选成 $\ee^{-t}$，两种平均会给出同一条曲线吗？第一个频率的振幅都乘 $\ee^{-t}$，第五个频率却分别乘了 $\ee^{-25t}$ 和 $\ee^{-5t}$。取 $t>0$，热方程把高频压得更低；若只看 $t\downarrow0$ 时能否回到初值，这个衰减速率的区别就看不出来。
+
+\begin{center}
+\begin{tikzpicture}[x=.76cm,y=.81cm,>=stealth]
+  \foreach \a/\t in {0/0,8.15/0.10}{
+    \begin{scope}[shift={(\a,0)}]
+      \draw[->] (-.14,0)--(6.75,0) node[right] {$x$};
+      \draw[->] (0,-1.55)--(0,1.7);
+      \draw[thick,CourseResult,domain=0:6.283185,samples=147]
+        plot(\x,{exp(-\t)*sin(deg(\x))+.45*exp(-25*\t)*sin(deg(5*\x))});
+      \node[below left] at (0,0) {$0$};
+      \node[below right] at (6.23,0) {$2\pi$};
+      \node at (3.14,-1.86) {$t=\t$};
+    \end{scope}
+  }
+\end{tikzpicture}\\[2pt]
+{\small 图 23.4\quad 初值为 $\sin x+0.45\sin 5x$。热演化下两项的振幅分别乘 $\ee^{-t}$ 与 $\ee^{-25t}$。}
+\end{center}
+
+均方收敛完全依赖 $L^2$ 的内积与正交投影；如果换成一般的 $L^p[0,2\pi]$ 范数（$1\le p<\infty$），普通部分和 $S_N$ 是否依然收敛？
+
+\ReadFurther{lp-conv}{2}{在 $L^p[0,2\pi]$ 中，部分和何时收敛、为何 $p=1$ 例外}
+
+\begin{example}[估计一条有跳跃的曲线所需的频率数]
+取图 23.3 中的周期锯齿函数。按 §22.1 的系数公式分部积分，得 $b_n=2(-1)^{n+1}/n$，其余系数为零。借助 Parseval 等式，$N\ge1$ 时有
+\[
+ \frac{4\pi}{N+1}\le \|f-S_Nf\|_2^2
+      =4\pi\sum_{n>N}\frac1{n^2}\le\frac{4\pi}{N}.
+\]
+两端分别用 $x^{-2}$ 从 $N+1$ 和 $N$ 到无穷的积分估计。若要使误差范数至多为 $\eps$，取 $N\ge4\pi/\eps^2$ 即可。即使这样，连续的三角多项式也不能一致逼近这个有跳跃的周期函数。
+\end{example}
+
+\BookSection{23.3}{复值函数的 Fourier 级数}
+
+将正弦和余弦换成正负两个频率，微分就变成乘以 $\ii k$。要让平方长度仍然是非负实数，复内积须对其中一个因子取共轭。注意本回周期卷积用普通积分，只有计算系数时才除以 $2\pi$。
+
+设 $f:\R\to\C$ 以 $2\pi$ 为周期，$f\in\mathcal R^1[0,2\pi]$（即 $\Re f,\Im f\in\mathcal R^1[0,2\pi]$）。
+
+\begin{courseconcept}
+\begin{definition}[复形式 Fourier 系数与 Fourier 级数]
+  对 $k\in\Z$，定义
+  \[
+    \hat f(k):=\frac1{2\pi}\int_0^{2\pi}f(x)\ee^{-\ii kx}\,\dd x
+  \]
+  （有时也简记作 $c_k$），称为 $f$ 的{\bfseries 复 Fourier 系数}；称
+  \[
+    f(x)\sim\sum_{k\in\Z}\hat f(k)\ee^{\ii kx}
+  \]
+  为 $f$ 的{\bfseries 复形式 Fourier 级数}。
+\end{definition}
+\end{courseconcept}
+
+当 $f$ 为实值函数时，复系数 $\hat f(k)$ 与此前的实系数 $a_k,b_k$ 之间可以借助 Euler 公式直接互换。
+
+\begin{courseboard}
+\begin{proposition}
+  若 $f$ 为实值，则 $\hat f(0)=a_0/2$。当 $k\ge1$ 时，由 Euler 公式 $\ee^{-\ii kx}=\cos kx-\ii\sin kx$，有
+  \[
+    \hat f(k)=\frac1{2\pi}\int_0^{2\pi}f(x)(\cos kx-\ii\sin kx)\,\dd x
+    =\frac12(a_k-\ii b_k),
+  \]
+  同理
+  \[
+    \hat f(-k)=\frac12(a_k+\ii b_k),\qquad a_k,b_k\in\R.
+  \]
+  故对实值函数 $f$ 有
+  \begin{enumerate}[label=(\arabic*)]
+    \item $\hat f(-k)=\overline{\hat f(k)}$，$\forall k\in\Z$，
+    \item $\hat f(k)\ee^{\ii kx}+\hat f(-k)\ee^{-\ii kx}=a_k\cos kx+b_k\sin kx$。
+  \end{enumerate}
+\end{proposition}
+\end{courseboard}
+
+在复值函数空间中引入 Hermitian 内积后，复指数族 $\{\ee^{\ii kx}\}$ 依然构成正交系。
+
+\begin{courseboard}
+\begin{proposition}[复内积与正交性]
+  在 $\mathcal R^2[0,2\pi]$ 的复值情形，定义内积
+  \[
+    \langle f,g\rangle:=\int_0^{2\pi}f(x)\overline{g(x)}\,\dd x .
+  \]
+  它对第一个变元线性、对第二个变元共轭线性，且满足共轭对称性 $\langle f,g\rangle=\overline{\langle g,f\rangle}$。函数族 $\{\ee^{\ii kx}\}_{k\in\Z}$ 构成正交系：
+  \[
+    \langle \ee^{\ii kx},\ee^{\ii lx}\rangle
+    =\int_0^{2\pi}\ee^{\ii(k-l)x}\,\dd x
+    =2\pi\delta_{kl}.
+  \]
+  因此复 Fourier 系数正是 $f$ 在正交系 $\{\ee^{\ii kx}\}$ 上的投影系数：
+  \[
+    \hat f(k)=\frac{\langle f,\ee^{\ii kx}\rangle}{\langle \ee^{\ii kx},\ee^{\ii kx}\rangle}.
+  \]
+\end{proposition}
+\end{courseboard}
+
+\begin{remark}[收敛性讨论与实形式平行]
+  记复 Fourier 级数的对称部分和
+  \[
+    S_n(x):=\sum_{k=-n}^{n}\hat f(k)\ee^{\ii kx}.
+  \]
+  当 $f$ 为实值时，由 $\hat f(k)=\frac12(a_k-\ii b_k)$、$\hat f(-k)=\frac12(a_k+\ii b_k)$ 可知 $S_n$ 就是 §22.2 的实形式部分和 $\frac{a_0}{2}+\sum_{k=1}^{n}(a_k\cos kx+b_k\sin kx)$。因此只需对 $\Re f,\Im f$ 分别应用第二十二回的结论，便得到复值情形下的逐点收敛、一致收敛与 Fejér 平均等结果。相应的核为
+  \[
+    D_n(x)=\frac1{2\pi}\sum_{k=-n}^{n}\ee^{\ii kx}
+    =\frac{\sin\bigl(n+\frac12\bigr)x}{2\pi\sin\frac x2},
+    \qquad
+    F_n(x)=\frac1n\bigl(D_0(x)+\cdots+D_{n-1}(x)\bigr),
+  \]
+  且 $S_nf=f*D_n$（卷积的定义见下文）。
+\end{remark}
+
+\begin{courseboard}
+\begin{proposition}[复形式的 Parseval 等式]
+  若 $f\in\mathcal R^2[0,2\pi]$（复值），则
+  \[
+    \int_0^{2\pi}|f(x)|^2\,\dd x=2\pi\sum_{k\in\Z}|\hat f(k)|^2 .
+  \]
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace  先分别对实部与虚部使用实形式的等式。正负频率配成一对后，模平方展开中的交叉项正好抵消。
+
+  写 $f=u+\ii v$，$u,v$ 为实值函数，其 Fourier 系数分别记为 $(a_k,b_k)$、$(c_k,d_k)$（$k\ge1$，$a_0,c_0$ 为相应的 $\frac1\pi\int_0^{2\pi}$）。由实形式 Parseval 等式，
+  \[
+    \frac1{2\pi}\int_0^{2\pi}|f|^2
+    =\frac12\Bigl(\frac1\pi\int_0^{2\pi}u^2+\frac1\pi\int_0^{2\pi}v^2\Bigr)
+    =\frac14(a_0^2+c_0^2)+\frac12\sum_{k\ge1}\bigl(a_k^2+b_k^2+c_k^2+d_k^2\bigr).
+  \]
+  另一方面，由 Euler 公式直接计算得
+  \[
+    \begin{aligned}
+     \hat f(0)&=\frac{a_0+\ii c_0}{2},\\
+     \hat f(k)&=\frac12\bigl((a_k+d_k)+\ii(c_k-b_k)\bigr),\\
+     \hat f(-k)&=\frac12\bigl((a_k-d_k)+\ii(c_k+b_k)\bigr)\qquad(k\ge1),
+    \end{aligned}
+  \]
+  故
+  \[
+    |\hat f(0)|^2=\frac14(a_0^2+c_0^2),\qquad
+    |\hat f(k)|^2+|\hat f(-k)|^2=\frac12\bigl(a_k^2+b_k^2+c_k^2+d_k^2\bigr).
+  \]
+  相加即得 $\frac1{2\pi}\int_0^{2\pi}|f|^2=\sum_{k\in\Z}|\hat f(k)|^2$。
+\end{proof}
+
+\begin{courseboard}
+\begin{proposition}[卷积、乘积与求导]
+  设 $f,g$ 以 $2\pi$ 为周期，$f,g\in\mathcal R^1[0,2\pi]$，在下式绝对收敛的点定义圆周卷积
+  \[
+    (f*g)(x):=\int_0^{2\pi}f(x-y)g(y)\,\dd y
+    =\int_0^{2\pi}f(y)g(x-y)\,\dd y .
+  \]
+  则下述成立：
+  \begin{enumerate}[label=(\arabic*)]
+    \item 若 $f,g$ 至少有一个有界，则卷积处处有定义，且 $\widehat{f*g}(k)=2\pi\hat f(k)\hat g(k)$，
+    \item 若 $f$ 与 $g$ 的 Fourier 级数都绝对一致收敛到各自的函数，则
+    \[
+      \widehat{fg}(k)=\sum_{l\in\Z}\hat f(k-l)\hat g(l)
+      \qquad(\Z\ \text{上的卷积});
+    \]
+    \item 若 $f\in C^1(\R)$ 以 $2\pi$ 为周期，则 $\widehat{f'}(k)=\ii k\hat f(k)$，并且 $f'$ 的 Fourier 级数为 $\sum_{k\in\Z}\ii k\hat f(k)\ee^{\ii kx}$（形式上逐项求导）。
+  \end{enumerate}
+\end{proposition}
+\end{courseboard}
+
+把 $f,g$ 都取成常数 $1$，两者的零次系数都是 $1$。卷积却是对常数 $1$ 积满一个周期，得到常数 $2\pi$。因此卷积系数公式右端必须有 $2\pi$。若在卷积的定义中预先除以周期，这个因子才会消失。
+
+\begin{proof}
+  \textbf{思路：}\enspace  指数函数把平移拆成两个因子的乘积，故卷积后同一频率的系数相乘。普通乘积则要把和为目标频率的所有配对加起来。
+
+  (1) 不妨设 $f$ 有界（若 $g$ 有界，先利用卷积的交换性）。则对任意 $x$ 有 $|f(x-y)g(y)|\le\|f\|_\infty|g(y)|$，故卷积积分处处绝对收敛。下面借助 §21.1 的累次积分定理证明换序：任取 $\eps>0$，由 $g\in\mathcal R^1[0,2\pi]$，可用有限个小开区间之并 $H$ 覆盖 $g$ 的有限个例外点，使 $\int_H|g(y)|\,\dd y<\eps$。将 $g$ 在 $H$ 上置零得 $g_\eps$，则 $(x,y)\mapsto f(x-y)g_\eps(y)\ee^{-\ii kx}$ 在 $[0,2\pi]^2$ 上有界，且沿每条横竖截线均只有有限个间断点，故可交换累次积分次序。恢复 $H$ 上的部分时，换序前后的误差在除以 $2\pi$ 后都不超过 $\|f\|_\infty\eps$，令 $\eps\downarrow0$ 即知原累次积分可换序。（同样地，固定 $x_0$ 后再覆盖 $f(x_0-y)$ 的有限个间断点的小邻域，便由紧集上的一致连续性看出 $f*g$ 处处连续；在 Lebesgue 积分框架下，也可直接由 $\|f\|_1\|g\|_1<\infty$ 与 Fubini--Tonelli 定理换序。）
+
+  换序后令 $u=x-y$，利用周期性得到
+  \begin{align*}
+    \widehat{f*g}(k)
+    &=\frac1{2\pi}\int_0^{2\pi}\Bigl(\int_0^{2\pi}f(x-y)g(y)\,\dd y\Bigr)\ee^{-\ii kx}\,\dd x\\
+    &=\int_0^{2\pi}g(y)\ee^{-\ii ky}
+      \Bigl(\frac1{2\pi}\int_0^{2\pi}f(x-y)\ee^{-\ii k(x-y)}\,\dd x\Bigr)\dd y\\
+    &=\int_0^{2\pi}g(y)\ee^{-\ii ky}\hat f(k)\,\dd y
+     =2\pi\hat f(k)\hat g(k).
+  \end{align*}
+  （这里出现的因子 $2\pi$ 来自归一化 $\hat f(k)=\frac1{2\pi}\int_0^{2\pi}f(x)\ee^{-\ii kx}\dd x$。）
+
+  (2) 由绝对一致收敛，可逐项相乘并按 $k+l$ 合并：
+  \[
+    f(x)g(x)
+    =\sum_{k,l}\hat f(k)\hat g(l)\ee^{\ii(k+l)x}
+    =\sum_{m\in\Z}\Bigl(\sum_{l\in\Z}\hat f(m-l)\hat g(l)\Bigr)\ee^{\ii mx},
+  \]
+  比较 $\ee^{\ii mx}$ 的系数即得。
+
+  (3) 分部积分并用 $f(0)=f(2\pi)$，
+  \[
+    \widehat{f'}(k)
+    =\frac1{2\pi}\int_0^{2\pi}f'(x)\ee^{-\ii kx}\,\dd x
+    =\frac1{2\pi}\Bigl[f(x)\ee^{-\ii kx}\Bigr]_0^{2\pi}
+    +\frac{\ii k}{2\pi}\int_0^{2\pi}f(x)\ee^{-\ii kx}\,\dd x
+    =\ii k\hat f(k).
+  \]
+  这就确定了 $f'$ 的 Fourier 系数。仅由 $f\in C^1$ 不能断言所得级数处处收敛于 $f'$，若 $f'$ 的实部与虚部都分段单调，则由 Dirichlet 定理可得逐点收敛。
+\end{proof}
+
+\begin{remark}[Dirichlet 核与部分和]
+  设 $D_n(x)=\frac1{2\pi}\sum_{k=-n}^{n}\ee^{\ii kx}$，则
+  \[
+    \widehat{D_n}(k)=
+    \begin{cases}
+      \dfrac1{2\pi},&|k|\le n,\\
+      0,&|k|>n.
+    \end{cases}
+  \]
+  又 $S_nf=(f*D_n)$，故由上述卷积公式，
+  \[
+    \widehat{S_nf}(k)=2\pi\hat f(k)\widehat{D_n}(k)
+    =\begin{cases}
+      \hat f(k),&|k|\le n,\\
+      0,&|k|>n,
+    \end{cases}
+  \]
+  即 $S_nf(x)=\sum_{|k|\le n}\hat f(k)\ee^{\ii kx}$，与定义一致。
+\end{remark}
+
+\subsection{离散 Fourier 变换与快速算法}
+
+若把连续周期函数在 $[0,2\pi)$ 上作 $N$ 等分采样，就得到复向量 $x=(x_0,x_1,\dots,x_{N-1})\in\C^N$（下标按模 $N$ 周期理解）。记基本单位根 $\omega_N:=\ee^{2\pi\ii/N}$，定义 $x$ 的\textbf{离散 Fourier 变换（DFT）}为
+\[
+  \hat x_k:=\sum_{j=0}^{N-1}x_j\omega_N^{-jk}
+  =\sum_{j=0}^{N-1}x_j\ee^{-2\pi\ii jk/N},
+  \qquad k=0,1,\dots,N-1 .
+\]
+由于 $\sum_{k=0}^{N-1}\omega_N^{(j-l)k}$ 在 $j\equiv l\pmod N$ 时等于 $N$、其余时候为零，立即得到\textbf{离散逆变换}与\textbf{离散 Parseval 等式}：
+\[
+  x_j=\frac1N\sum_{k=0}^{N-1}\hat x_k\omega_N^{jk}\quad(0\le j\le N-1),
+  \qquad
+  \sum_{k=0}^{N-1}|\hat x_k|^2=N\sum_{j=0}^{N-1}|x_j|^2 .
+\]
+再定义循环卷积 $(x*y)_l:=\sum_{j=0}^{N-1}x_j y_{l-j}$（下标按模 $N$ 理解）。给定 $j$，当 $l$ 跑遍 $\{0,\dots,N-1\}$ 时，$m=l-j\pmod N$ 也恰跑遍一套完全剩余系，故
+\[
+  \widehat{(x*y)}_k
+  =\sum_{l=0}^{N-1}\sum_{j=0}^{N-1}x_j y_{l-j}\omega_N^{-lk}
+  =\sum_{j=0}^{N-1}x_j\omega_N^{-jk}\sum_{m=0}^{N-1}y_m\omega_N^{-mk}
+  =\hat x_k\hat y_k .
+\]
+这是 Fourier 级数卷积定理的有限版本（按此归一化，常数为 $1$）。直接算循环卷积需要 $O(N^2)$ 次运算；变换后只需逐点相乘（$N$ 次乘法），但若照定义硬算正、逆变换，光一次变换仍要 $O(N^2)$ 次运算。
+
+真正省下时间的关键是\textbf{快速 Fourier 变换（Fast Fourier Transform，简称 FFT）}。以 $N=2^m$（$m\ge1$）为例，把求和按偶下标 $j=2r$ 与奇下标 $j=2r+1$ 拆成两组：
+\[
+  E_k:=\sum_{r=0}^{N/2-1}x_{2r}(\omega_N^2)^{-rk},\qquad
+  O_k:=\sum_{r=0}^{N/2-1}x_{2r+1}(\omega_N^2)^{-rk}.
+\]
+因为 $\omega_N^2=\omega_{N/2}$，这恰是两个长度减半的 DFT。把 $k$ 换成 $k+N/2$，两组中的 $(\omega_N^2)^{-rk}$ 保持不变，奇数组外面的旋转因子 $\omega_N^{-k}$ 却乘上 $\omega_N^{-N/2}=-1$ 而变号。于是一次乘法的结果可供两个频率共用：
+\[
+  \hat x_k=E_k+\omega_N^{-k}O_k,\qquad
+  \hat x_{k+N/2}=E_k-\omega_N^{-k}O_k,
+  \qquad 0\le k<\frac N2 .
+\]
+对两组分别再作同样的二分，直至每组只剩一项。每一层合计 $O(N)$ 次运算，共 $\log_2 N$ 层，因此正变换、逆变换与整个循环卷积都只需 $O(N\log_2 N)$ 次运算。
+
+\begin{example}[周期热方程]
+  考虑
+  \[
+    \partial_tu=\partial_x^2u,\qquad x\in\R,\ t>0,
+    \qquad u(x,0)=u_0(x),
+  \]
+  这里取连续初值，在 $t\ge0$ 上求连续解，要求 $t>0$ 时 $u_t,u_x,u_{xx}$ 连续。其中 $u_0$ 以 $2\pi$ 为周期，解 $u(x,t)$ 关于 $x$ 也以 $2\pi$ 为周期。记
+  \[
+    \hat u(k,t):=\frac1{2\pi}\int_0^{2\pi}u(x,t)\ee^{-\ii kx}\,\dd x .
+  \]
+  对 $x$ 取 Fourier 系数并利用上述求导公式，
+  \[
+    \frac{\dd}{\dd t}\hat u(k,t)
+    =\widehat{\partial_x^2u}(k,t)
+    =(\ii k)^2\hat u(k,t)=-k^2\hat u(k,t),
+  \]
+  故 $\hat u(k,t)=\hat u(k,0)\ee^{-k^2t}$，即
+  \[
+    u(x,t)\sim\sum_{k\in\Z}\hat u(k,0)\ee^{-k^2t}\ee^{\ii kx},
+  \]
+  这与 §23.2 用实形式得到的热方程结果一致。
+  上面的正则性允许在 $t>0$ 时对系数求导，而紧矩形上的一致连续性保证 $t\downarrow0$ 时系数趋于初值的系数。反过来，将初值拆成实部与虚部，分别应用前面的实形式结论，所得级数确实给出满足初值的解。
+\end{example}
+
+\BookSection{23.4}{实线上的 Fourier 变换与反演}
+
+把周期放大到 $L$，相邻频率 $k/L$ 的间距变为 $1/L$，恰好也是系数积分前的因子。形式上离散求和将变成积分。要使这种直觉成为反演定理，需要另外证明极限存在，不能单凭频率越来越密便交换无穷运算。
+
+前面讨论的是周期函数。对 $\R$ 上一般的（非周期）函数，能否也把它表示成形如 $\cos ax$、$\sin ax$ 或 $\ee^{\ii ax}$ 的函数的“组合”？ 可以把非周期函数看作“周期为 $+\infty$”的函数。下面的推导给出反演公式的候选形式。
+
+先设 $f\in C_c^\infty(\R)$（紧支撑的光滑函数）。取 $T\gg1$，将 $f|_{[-T,T]}$ 作 $2T$ 周期延拓，则由 Fourier 级数展开，
+\[
+  f(x)\sim\sum_{k\in\Z}
+  \Bigl(\frac1{2T}\int_{-T}^{T}f(y)\ee^{-\frac{2\pi\ii ky}{2T}}\,\dd y\Bigr)
+  \ee^{\frac{2\pi\ii kx}{2T}} .
+\]
+记
+\[
+  \hat f(\xi):=\int_{\R} f(y)\ee^{-2\pi\ii y\xi}\,\dd y,
+  \qquad \xi\in\R,
+\]
+则上式可写作
+\[
+  f(x)\sim\sum_{k\in\Z}\frac1{2T}\hat f\Bigl(\frac{k}{2T}\Bigr)
+  \ee^{\frac{2\pi\ii kx}{2T}} .
+\]
+形式上令 $T\to+\infty$，右端成为 Riemann 和
+\[
+  \int_{\R}\hat f(\xi)\ee^{2\pi\ii x\xi}\,\dd\xi .
+\]
+这就提示如下定义。
+
+\begin{courseconcept}
+\begin{definition}[Fourier 变换]
+  设 $f:\R\to\C$（实值情形为其特例），$f\in\mathcal R^1(\R)$（这里 $\mathcal R^1(\R)$ 表示 $\R$ 上在每个有界闭区间上属于相应的 $\mathcal R^1$，并满足 $\int_{\R}|f(x)|\dd x<+\infty$ 的函数类，复值函数要求 $\Re f,\Im f$ 都属于该类）。定义
+  \[
+    \hat f(\xi):=\int_{\R} f(x)\ee^{-2\pi\ii x\xi}\,\dd x,
+    \qquad \xi\in\R,
+  \]
+  称 $\hat f$ 为 $f$ 的 {\bfseries Fourier 变换}。
+\end{definition}
+\end{courseconcept}
+
+与正变换相对应，将指数中的负号改为正号，便定义出 Fourier 逆变换。
+
+\begin{courseconcept}
+\begin{definition}[Fourier 逆变换]
+  设 $g:\R\to\C$，$g\in\mathcal R^1(\R)$。定义
+  \[
+    g^\vee(x):=\int_{\R} g(\xi)\ee^{2\pi\ii x\xi}\,\dd\xi,
+    \qquad x\in\R,
+  \]
+  称 $g^\vee$ 为 $g$ 的 {\bfseries Fourier 逆变换}。
+\end{definition}
+\end{courseconcept}
+
+若惯用角频率 $\omega=2\pi\xi$，写 $F(\omega)=\int_{\R}f(x)\ee^{-\ii x\omega}\,\dd x$，那么 $F(2\pi\xi)=\hat f(\xi)$。逆变换里的 $\dd\xi$ 就得换成 $\dd\omega/(2\pi)$。有人把这个因子分摊到正、逆两个变换，各放一个 $1/\sqrt{2\pi}$。读到常数不一样的公式，先看指数里用的是什么频率。
+
+正变换以后，能否再用逆变换找回 $f$？对一般的 $f\in\mathcal R^1(\R)$，可能有 $\hat f\notin\mathcal R^1(\R)$，此时 $(\hat f)^\vee$ 未必有意义。例如 $f=\mathbf 1_{[0,1]}$ 时
+\[
+  \hat f(\xi)=\int_0^1\ee^{-2\pi\ii x\xi}\,\dd x
+  =\frac{1-\ee^{-2\pi\ii\xi}}{2\pi\ii\xi}\quad(\xi\ne0),\qquad\hat f(0)=1,
+\]
+它不属于 $\mathcal R^1(\R)$。事实上，当 $k\in\Z_+$ 且 $k+1/4\le\xi\le k+3/4$ 时，
+\[
+  |\hat f(\xi)|=\frac{|\sin(\pi\xi)|}{\pi|\xi|}\ge\frac{\sqrt2}{2\pi(k+1)} .
+\]
+在这些长度均为 $1/2$ 的区间上积分求和，由调和级数发散即得结论。为使反演公式成立，下面引入适当的函数类。
+
+\begin{courseconcept}
+\begin{definition}[速降函数、Schwartz 空间]
+  设 $\varphi:\R\to\C$。若
+  \begin{enumerate}[label=(\arabic*)]
+    \item $\varphi\in C^\infty(\R)$，
+    \item 对任意 $m,n\in\N$，$\displaystyle\sup_{x\in\R}\bigl|x^m\varphi^{(n)}(x)\bigr|<+\infty$，
+  \end{enumerate}
+  则称 $\varphi$ 为一个 {\bfseries 速降函数}（{\bfseries Schwartz 函数}）。全体速降函数构成的集合记作 $\mathcal S=\mathcal S(\R)$，称为 {\bfseries Schwartz 空间}。
+\end{definition}
+\end{courseconcept}
+
+\begin{example}
+  (1) 若 $f\in C_c^\infty(\R)$，则 $f\in\mathcal S$。另一个例子是 $f(x)=\ee^{-x^2}$，它没有紧支集，但各阶导数都是多项式与 $\ee^{-x^2}$ 的乘积，故也属于 $\mathcal S$。
+
+  (2) 若 $\varphi\in\mathcal S$，$P$ 为多项式，则 $P\varphi\in\mathcal S$。
+
+  (3) 若 $\varphi\in\mathcal S$，$n\in\N$，则 $\varphi^{(n)}\in\mathcal S$。
+\end{example}
+
+对 (2)，由 Leibniz 公式，任意阶导数均为有限个多项式乘 $\varphi$ 的某阶导数之和，乘任意幂后仍有界。对 (3)，所需估计已包含在 $\varphi$ 的定义中。
+
+\begin{courseboard}
+\begin{theorem}
+  若 $f\in\mathcal S$，则 $f\in\mathcal R^1(\R)$ 且 $\hat f\in\mathcal S$。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace  要让变换后的导数快速衰减，先在积分号下求导，将频率导数换成原变量的幂，再用分部积分，将频率的幂换成原函数的导数。
+
+  $f\in\mathcal S$ 蕴含 $\sup_{\R}|f|<+\infty$、$\sup_{\R}|x^2f|<+\infty$。取 $c>0$ 使 $|f(x)|\le c$ 且 $|x^2f(x)|\le c$，则对一切 $x\in\R$，
+  \[
+    |f(x)|\le\frac{2c}{1+x^2},
+  \]
+  故 $f\in\mathcal R^1(\R)$。
+
+  为证 $\hat f\in\mathcal S$，先证对 $n\in\N$，
+  \[
+    \hat f^{(n)}(\xi)=(-2\pi\ii)^n\int_{\R} x^nf(x)\ee^{-2\pi\ii x\xi}\,\dd x,
+    \qquad
+    \widehat{f^{(n)}}(\xi)=(2\pi\ii\xi)^n\hat f(\xi).
+    \tag{$\ast$}
+  \]
+  第一式：将积分 $\hat f(\xi)=\int_{\R} f(x)\ee^{-2\pi\ii x\xi}\,\dd x$ 拆为 $[0,+\infty)$ 与 $(-\infty,0]$ 两段。对任意有界闭区间 $[c,d]$ 上的参数 $\xi$，被积函数关于 $\xi$ 的偏导数为 $-2\pi\ii xf(x)\ee^{-2\pi\ii x\xi}$，其模等于 $2\pi|xf(x)|$，在 $\R$ 上绝对可积。由 §21.2 的 Weierstrass 判别法，偏导数的广义积分在 $[c,d]$ 上一致收敛，于是按 §21.3 的含参广义积分可微性定理可在积分号下求导，得
+  \[
+    \hat f'(\xi)=\int_{\R} f(x)(-2\pi\ii x)\ee^{-2\pi\ii x\xi}\,\dd x
+    =(-2\pi\ii)\int_{\R} xf(x)\ee^{-2\pi\ii x\xi}\,\dd x ;
+  \]
+  归纳（由 $x^nf\in\mathcal S\subset\mathcal R^1(\R)$ 保证每一步可在积分号下求导）即得第一式。这也说明 $\hat f\in C^\infty(\R)$。
+
+  第二式：由分部积分（边界项因 $f^{(n-1)}$ 为速降函数而趋于零），
+  \[
+    \widehat{f^{(n)}}(\xi)
+    =\int_{\R} f^{(n)}(x)\ee^{-2\pi\ii x\xi}\,\dd x
+    =-\int_{\R} f^{(n-1)}(x)\,(-2\pi\ii\xi)\ee^{-2\pi\ii x\xi}\,\dd x
+    =(2\pi\ii\xi)\widehat{f^{(n-1)}}(\xi),
+  \]
+  归纳得第二式。
+
+  最后，对任意 $m,n\in\N$，由 $(\ast)$ 的第二式（对 $h=x^nf$ 用）与第一式，
+  \[
+    \xi^m\hat f^{(n)}(\xi)
+    =(-2\pi\ii)^n\xi^m\widehat{x^nf}(\xi)
+    =\frac{(-2\pi\ii)^n}{(2\pi\ii)^m}\widehat{\bigl(x^nf\bigr)^{(m)}}(\xi).
+  \]
+  由于 $(x^nf)^{(m)}\in\mathcal S\subset\mathcal R^1(\R)$，故
+  \[
+    \sup_{\xi\in\R}\bigl|\xi^m\hat f^{(n)}(\xi)\bigr|
+    \le(2\pi)^{n-m}\int_{\R}\bigl|\bigl(x^nf\bigr)^{(m)}(x)\bigr|\,\dd x<+\infty .
+  \]
+  于是 $\hat f\in C^\infty(\R)$，且对一切 $m,n\in\N$ 有 $\sup_{\R}|\xi^m\hat f^{(n)}(\xi)|<+\infty$，即 $\hat f\in\mathcal S$。
+\end{proof}
+
+\begin{example}[Gaussian 函数的 Fourier 变换]
+  设 $f(x)=\ee^{-\pi x^2}$，则 $\hat f(\xi)=\ee^{-\pi\xi^2}$。即在这里的归一化下，此 Gaussian 函数的 Fourier 变换是它自身。
+\end{example}
+
+\begin{proof}
+  \textbf{思路：}\enspace  高斯函数的导数恰是它乘一次式。对频率求导后多出的 $x$ 可换成对原变量求导，于是积分本身满足一个一阶微分方程。
+
+  \[
+    \hat f(\xi)=\int_{\R}\ee^{-\pi x^2}\ee^{-2\pi\ii x\xi}\,\dd x .
+  \]
+  在积分号下求导（ $\bigl|2\pi x\,\ee^{-\pi x^2}\bigr|$ 可积），得
+  \[
+    \frac{\dd}{\dd\xi}\hat f(\xi)
+    =\int_{\R}\ee^{-\pi x^2}(-2\pi\ii x)\ee^{-2\pi\ii x\xi}\,\dd x
+    =\ii\int_{\R}\bigl(\ee^{-\pi x^2}\bigr)'\ee^{-2\pi\ii x\xi}\,\dd x .
+  \]
+  分部积分（$|x|\to\infty$ 时 $\ee^{-\pi x^2}\to0$），得
+  \[
+    \frac{\dd}{\dd\xi}\hat f(\xi)
+    =\ii\int_{\R}\ee^{-\pi x^2}(2\pi\ii\xi)\ee^{-2\pi\ii x\xi}\,\dd x
+    =-2\pi\xi\hat f(\xi).
+  \]
+  解此一阶线性常微分方程得 $\hat f(\xi)=C_0\ee^{-\pi\xi^2}$（$C_0$ 为常数）。又由二重积分与极坐标变换，
+  \[
+    \Bigl(\int_{\R}\ee^{-\pi x^2}\,\dd x\Bigr)^2
+    =\int_0^{2\pi}\int_0^{+\infty}\ee^{-\pi r^2}r\,\dd r\,\dd\theta=1,
+  \]
+  故 $\hat f(0)=\int_{\R}\ee^{-\pi x^2}\dd x=1$，从而 $C_0=1$，即 $\hat f(\xi)=\ee^{-\pi\xi^2}$。
+\end{proof}
+
+\begin{courseboard}
+\begin{theorem}[Fourier 反演公式]
+  若 $f\in\mathcal S$，则 $(\hat f)^\vee=f$。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace  先把频率截在有限区间内以便换序。出现的正弦核没有统一的可积上界，但它的原函数一致有界，分部积分后就能使用控制收敛。
+
+  由上面的定理，$\hat f\in\mathcal S\subset\mathcal R^1(\R)$，故 $(\hat f)^\vee$ 有定义，且
+  \[
+    (\hat f)^\vee(x)=\lim_{A\to+\infty}\int_{-A}^{A}\hat f(\xi)\ee^{2\pi\ii x\xi}\,\dd\xi .
+  \]
+  对固定的 $A>0$，在 $\xi\in[-A,A]$ 上有 $|f(y)\ee^{2\pi\ii(x-y)\xi}|=|f(y)|$，且 $f\in\mathcal S\subset\mathcal R^1(\R)$。将 $y$ 轴拆为 $[0,+\infty)$ 与 $(-\infty,0]$ 两段，由 §21.2 的 Weierstrass 判别法，内层广义积分关于 $\xi\in[-A,A]$ 一致收敛；故由 §21.3 的含参广义积分换序定理，
+  \begin{align*}
+    \int_{-A}^{A}\hat f(\xi)\ee^{2\pi\ii x\xi}\,\dd\xi
+    &=\int_{-A}^{A}\Bigl(\int_{\R} f(y)\ee^{-2\pi\ii y\xi}\,\dd y\Bigr)
+      \ee^{2\pi\ii x\xi}\,\dd\xi\\
+    &=\int_{\R} f(y)\Bigl(\int_{-A}^{A}\ee^{2\pi\ii(x-y)\xi}\,\dd\xi\Bigr)\dd y\\
+    &=\int_{\R} f(y)\,\frac{\sin\bigl(2\pi A(x-y)\bigr)}{\pi(x-y)}\,\dd y\\
+    &=\int_{\R} f(x-y)\,\frac{\sin(2\pi Ay)}{\pi y}\,\dd y .
+  \end{align*}
+  注意
+  \[
+    \frac{\sin(2\pi Ay)}{\pi y}
+    =\frac{\dd}{\dd y}\Bigl(\int_0^{2\pi Ay}\frac{\sin t}{\pi t}\,\dd t\Bigr),
+  \]
+  而 $f$ 为速降函数，$\int_0^{2\pi Ay}\frac{\sin t}{\pi t}\dd t$ 关于 $A,y$ 一致有界，故分部积分得
+  \[
+    \int_{\R} f(x-y)\frac{\sin(2\pi Ay)}{\pi y}\,\dd y
+    =\int_{\R} f'(x-y)\Bigl(\int_0^{2\pi Ay}\frac{\sin t}{\pi t}\,\dd t\Bigr)\dd y .
+  \]
+  由 Dirichlet 积分 $\int_0^{+\infty}\frac{\sin t}{t}\dd t=\frac\pi2$（见 §21.3 的例），对每个 $y\ne0$ 有
+  \[
+    \lim_{A\to+\infty}\int_0^{2\pi Ay}\frac{\sin t}{\pi t}\,\dd t=\frac12\sgn y,
+  \]
+  且左端关于 $A$ 与 $y$ 一致有界。又 $f'\in\mathcal S\subset\mathcal R^1(\R)$，将积分拆为 $[0,+\infty)$ 与 $(-\infty,0]$ 两段并对任意数列 $A_n\to+\infty$ 应用 §21.2 的控制收敛定理，令 $A\to+\infty$ 得
+  \[
+    \begin{aligned}
+    (\hat f)^\vee(x)&=\int_{\R} f'(x-y)\frac{\sgn y}{2}\,\dd y\\
+    &=\frac12\int_0^{+\infty}f'(x-y)\,\dd y
+     -\frac12\int_{-\infty}^{0}f'(x-y)\,\dd y\\
+    &=\frac12f(x)+\frac12f(x)=f(x).
+    \end{aligned}
+  \]
+\end{proof}
+
+\begin{remark}[从周期情形借来第二个证明]
+  截断频率得到的核 $\sin(2\pi Ay)/(\pi y)$，正好是区间 $[-A,A]$ 的示性函数的逆变换。回想 Dirichlet 核，我们也可以在原点附近减去 $f(x)$。为使每一项都有意义，只在 $|y|\le1$ 上减，得到
+  \[
+  \begin{aligned}
+    \int_{\R} f(x-y)\frac{\sin(2\pi Ay)}{\pi y}\,\dd y
+      &=f(x)\int_{-1}^{1}\frac{\sin(2\pi Ay)}{\pi y}\,\dd y\\
+      &\quad+\int_{\R}\frac{f(x-y)-f(x)\chi_{[-1,1]}(y)}{\pi y}
+                        \sin(2\pi Ay)\,\dd y .
+  \end{aligned}
+  \]
+  第一项用 $t=2\pi Ay$ 换元，极限为 $f(x)$。第二项中，正弦前的商在零点附近由中值定理得有界，在远处由速降性得绝对可积。先截去两个尾部，误差关于 $A$ 一致小，再在有限区间上用 Riemann--Lebesgue 引理，这一项便趋于零。两种证明都用到了光滑性，一种用来分部积分，一种用来抵消分母的零点。
+\end{remark}
+
+\begin{courseconcept}
+\begin{definition}[卷积]
+  设 $f,g\in\mathcal S(\R)$，定义它们的{\bfseries 卷积}
+  \[
+    (f*g)(x):=\int_{\R} f(x-y)g(y)\,\dd y
+    =\int_{\R} f(y)g(x-y)\,\dd y,
+    \qquad x\in\R .
+  \]
+\end{definition}
+\end{courseconcept}
+
+\begin{remark}
+  对每个 $x$ 直接给 $f(x-\cdot)$ 与 $g$ 用 Hölder 不等式，利用平移与反射不改变范数，卷积的定义即可放宽到后文的 Lebesgue 空间。设
+  $f\in L^p(\R)$、$g\in L^q(\R)$，其中 $1\le p,q\le\infty$，$\frac1p+\frac1q=1$。对每个 $x$，卷积积分都绝对收敛。换代表元只改变零测集上的被积函数值，所得结果不变，且
+  $\|f*g\|_\infty\le\|f\|_p\|g\|_q$。
+\end{remark}
+
+\begin{example}[除了高斯函数，还有谁的变换等于自身]
+  记 $G(x)=\ee^{-\pi x^2}$。已知 $\widehat G=G$。把 $G$ 乘个常数也行。能不能让它的形状真正变一变？
+\end{example}
+
+\begin{solution}
+  乘 $x$ 到了频率一边会变成求导，求导又变回乘变量。两种操作对高斯函数恰好只差一个常数。为了让变换之后还出现同一个组合，先设
+  \[
+    Af(x)=xf(x)+c f'(x).
+  \]
+  写出它的变换，试把两个系数配成同一个比例。
+  \[
+    \widehat{Af}(\xi)
+      =\frac{\ii}{2\pi}(\hat f)'(\xi)+2\pi\ii c\,\xi\hat f(\xi).
+  \]
+  若要求右端等于 $-\ii A\hat f$，就该取 $c=-1/(2\pi)$。取这个值还有一个好处，$AG=2xG$，第一步没有把函数消掉。
+
+  每做一次 $A$，变换时便多出一个因子 $-\ii$。做四次得到 $\widehat{A^4G}=A^4G$。这是怎样的函数？用
+  \[
+    A(PG)=\left(2xP-\frac{P'}{2\pi}\right)G
+  \]
+  从 $P=1$ 出发，前两步给出 $2x$、$4x^2-1/\pi$，再两步给出
+  \[
+   8x^3-\frac{6x}{\pi},\qquad
+   16x^4-\frac{24x^2}{\pi}+\frac3{\pi^2}.
+  \]
+  于是最后一个多项式乘 $G$ 就是所求。每四步多项式的次数增加四，因而还得到无穷多个线性无关的例子。
+\end{solution}
+
+\begin{courseboard}
+\begin{theorem}[卷积定理]
+  设 $f,g\in\mathcal S(\R)$，则
+  \[
+    \widehat{f*g}(\xi)=\hat f(\xi)\hat g(\xi),\qquad
+    \widehat{fg}(\xi)=(\hat f*\hat g)(\xi),
+    \qquad \xi\in\R .
+  \]
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace  先核对绝对可积性再交换积分。换元后指数可以拆成两项相乘，另一条等式则由反演把这个步骤倒过来。
+
+  (1) 先把外层积分截在 $[-R,R]$ 上。因为 $|f(x-y)g(y)\ee^{-2\pi\ii x\xi}|\le\|f\|_\infty|g(y)|$ 且 $g\in\mathcal S\subset\mathcal R^1(\R)$，内层广义积分关于 $x\in[-R,R]$ 一致收敛，由 §21.3 的含参广义积分换序定理得
+  \[
+    \int_{-R}^{R}\Bigl(\int_{\R} f(x-y)g(y)\,\dd y\Bigr)\ee^{-2\pi\ii x\xi}\,\dd x
+    =\int_{\R} g(y)\ee^{-2\pi\ii y\xi}
+      \Bigl(\int_{-R}^{R} f(x-y)\ee^{-2\pi\ii(x-y)\xi}\,\dd x\Bigr)\dd y .
+  \]
+  当 $R\to+\infty$ 时，右端内层积分逐点趋于 $\hat f(\xi)$ 且其模一致不超过 $\|f\|_1$；由于 $\|f\|_1|g(y)|$ 在 $\R$ 上绝对可积，由 §21.2 的控制收敛定理令 $R\to+\infty$ 即得
+  \[
+    \widehat{f*g}(\xi)=\int_{\R} g(y)\ee^{-2\pi\ii y\xi}\hat f(\xi)\,\dd y
+    =\hat f(\xi)\hat g(\xi).
+  \]
+
+  (2) 先说明 $\mathcal S$ 对卷积封闭。由于 $f$ 的各阶导数有界，$g$ 绝对可积，可在积分号下逐次求导。展开 $x^m=((x-y)+y)^m$ 得
+  \[
+    x^m(f*g)^{(n)}(x)=\sum_{j=0}^m\binom mj
+    \int_{\R}(x-y)^jf^{(n)}(x-y)y^{m-j}g(y)\,\dd y .
+  \]
+  每项积分的绝对值不超过 $\sup_t|t^jf^{(n)}(t)|\int_{\R}|y^{m-j}g(y)|\,\dd y$，与 $x$ 无关，故 $f*g\in\mathcal S$。现在把 (1) 用于
+  $\hat f,\hat g\in\mathcal S$，由 $\widehat{\hat f}(\xi)=f(-\xi)$、
+  $\hat f^\vee(x)=\hat{\hat f}(-x)=f(x)$ 得
+  \[
+    (\hat f*\hat g)^\vee(x)=\hat f^\vee(x)\hat g^\vee(x)=f(x)g(x),
+  \]
+  再取 Fourier 变换即得 $\hat f*\hat g=\widehat{fg}$。
+\end{proof}
+
+\begin{example}[全实轴上的热方程]
+  设 $u_0\in\mathcal S(\R)$，求解
+  \[
+    \partial_tu=\partial_x^2u\quad(x\in\R,\ t>0),
+    \qquad u|_{t=0}=u_0 .
+  \]
+  对 $u=u(x,t)$ 关于 $x$ 取 Fourier 变换，记 $\hat u(\xi,t)$。利用
+  $\widehat{f'}=2\pi\ii\xi\hat f$ 两次，得
+  \[
+    \frac{\partial}{\partial t}\hat u(\xi,t)
+    =\widehat{\partial_x^2u}(\xi,t)
+    =(2\pi\ii\xi)^2\hat u(\xi,t)
+    =-4\pi^2\xi^2\hat u(\xi,t),
+  \]
+  故
+  \[
+    \hat u(\xi,t)=\hat u(\xi,0)\ee^{-4\pi^2\xi^2t}
+    =\hat u_0(\xi)\ee^{-4\pi^2\xi^2t}.
+  \]
+  由 Gaussian 函数的 Fourier 变换
+  $\widehat{\ee^{-\pi x^2}}=\ee^{-\pi\xi^2}$ 及伸缩性质（变量替换直接可得）
+  \[
+    \widehat{\ee^{-\pi ax^2}}(\xi)=a^{-1/2}\ee^{-\frac{\pi\xi^2}{a}}
+    \qquad(a>0);
+  \]
+  取 $a=\frac1{4\pi t}$ 得
+  \[
+    \Bigl(\frac1{\sqrt{4\pi t}}\ee^{-\frac{x^2}{4t}}\Bigr)^\wedge(\xi)
+    =\ee^{-4\pi^2\xi^2t}\qquad(t>0).
+  \]
+  于是由卷积定理，
+  \[
+    u(x,t)=\Bigl(\frac1{\sqrt{4\pi t}}\ee^{-\frac{x^2}{4t}}\Bigr)*u_0(x)
+    =\int_{\R} u_0(x-y)\frac1{\sqrt{4\pi t}}\ee^{-\frac{y^2}{4t}}\,\dd y .
+  \]
+  这与 §23.2 周期热方程的结果相呼应：热核与初值作卷积，把初值“磨光”。
+  为核实形式推导得到的解，记 $k_t(y)=(4\pi t)^{-1/2}\ee^{-y^2/(4t)}$，直接求导即有 $\partial_t k_t=\partial_y^2 k_t$。在任意闭时间段 $0<\tau\le t\le T$，这些导数都受某个多项式乘 $\ee^{-y^2/(4T)}$ 控制，故由 §21.3 的含参广义积分可微性定理可在卷积内求导，分部积分两次（两端的高斯因子与导数均趋于零），得到 $\partial_tu=\partial_x^2u$。
+  令 $\lambda=\sqrt t$，$K_\lambda=k_{\lambda^2}$。换元 $s=y/\lambda$ 得 $\int_{\R}K_\lambda=1$。因 $\ee^{-s^2/4}$ 和 $s^2\ee^{-s^2/4}$ 都有界，分别得到 $K_\lambda(y)\le C/\lambda$ 和 $y^2K_\lambda(y)\le C\lambda$。初值及其一阶导数有界，故初值有界且一致连续。由 §22.3 的定理，$t\downarrow0$ 时 $u(\cdot,t)\rightrightarrows u_0$，即满足初值条件。
+
+  更一般的初值怎样处理？上面用 Fourier 变换猜出了解的形式，拿到卷积式后，验证它只需要积分和求导。若 $u_0$ 仅属于 $L^2$，可等下面建立等距性后再看。由于 $|\ee^{-4\pi^2\xi^2t}|\le1$，取速降函数 $v$ 逼近 $u_0$，就有
+  \[
+   \|k_t*u_0-u_0\|_2
+      \le 2\|u_0-v\|_2+\|k_t*v-v\|_2.
+  \]
+  先取 $v$ 再让 $t$ 趋于零即可。末项趋零也可直接把平方范数写成
+  $\int_{\R}|1-\ee^{-4\pi^2\xi^2t}|^2|\hat v(\xi)|^2\,\dd\xi$，用 §21.2 的控制收敛定理。这样恢复初值，指的是均方意义。至于唯一性，还得指明在哪一类解里比较。只验证一个卷积公式，尚不能排除在空间无穷远处增长很快的其他解。
+\end{example}
+
+\begin{courseboard}
+\begin{theorem}[Parseval 等式与 Plancherel 等式]
+  设 $f,g\in\mathcal S(\R)$，则
+  \[
+    \int_{\R} f(x)\overline{g(x)}\,\dd x
+    =\int_{\R}\hat f(\xi)\overline{\hat g(\xi)}\,\dd\xi .
+  \]
+  特别地（取 $f=g$），
+  \[
+    \int_{\R}|f(x)|^2\,\dd x=\int_{\R}|\hat f(\xi)|^2\,\dd\xi .
+  \]
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace  把内积写成卷积在零点的值，要给第二个函数同时做反射和共轭。这恰使变换后出现所需的共轭因子。
+
+  令 $h(x):=\overline{g(-x)}$，则 $h\in\mathcal S$，且
+  \[
+    \hat h(\xi)=\int_{\R}\overline{g(-x)}\ee^{-2\pi\ii x\xi}\,\dd x
+    =\int_{\R}\overline{g(y)}\ee^{2\pi\ii y\xi}\,\dd y
+    =\overline{\hat g(\xi)} .
+  \]
+  由 $\overline{g(x)}=h(-x)$ 及卷积的定义，
+  \[
+    \int_{\R} f(x)\overline{g(x)}\,\dd x
+    =\int_{\R} f(x)h(-x)\,\dd x
+    =(f*h)(0).
+  \]
+  又由卷积定理与反演公式，
+  \[
+    (f*h)(0)=(\hat f\hat h)^\vee(0)
+    =\int_{\R}\hat f(\xi)\hat h(\xi)\,\dd\xi
+    =\int_{\R}\hat f(\xi)\overline{\hat g(\xi)}\,\dd\xi .
+  \]
+\end{proof}
+
+\begin{courseboard}
+\begin{proposition}[不确定性原理]
+  Fourier 变换及其逆变换沟通了实域与频域。在量子力学中，波函数在实域与频域中的表示（位置表象与动量表象）通过 Fourier 变换相互转换。一个函数在实域中越集中，其 Fourier 变换在频域中就越分散，反之亦然。
+
+  设波函数 $f\in\mathcal S$ 满足 $\int_{\R}|f(x)|^2\,\dd x=1$，其中 $|f(x)|^2$ 与 $|\hat f(\xi)|^2$ 分别看作位置与空间频率的概率密度。设
+  \[
+    \int_{\R}|x|^2|f(x)|^2\,\dd x<+\infty,
+    \qquad
+    \int_{\R}|\xi|^2|\hat f(\xi)|^2\,\dd\xi<+\infty .
+  \]
+  记平均位置与平均频率
+  \[
+    \bar x:=\int_{\R} x|f(x)|^2\,\dd x,
+    \qquad
+    \bar\xi:=\int_{\R}\xi|\hat f(\xi)|^2\,\dd\xi,
+  \]
+  以及位置不确定度与频率不确定度（标准差）
+  \[
+    (\Delta x)^2:=\int_{\R}(x-\bar x)^2|f(x)|^2\,\dd x,
+    \qquad
+    (\Delta\xi)^2:=\int_{\R}(\xi-\bar\xi)^2|\hat f(\xi)|^2\,\dd\xi .
+  \]
+  则
+  \[
+    \Delta x\,\Delta\xi\ge\frac1{4\pi}.
+  \]
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace  平移与调制先把两个中心移到零点。由 Plancherel 等式把频率的二次矩变成导数的平方积分，便可在同一变量下用 Cauchy--Schwarz 不等式。
+
+  不妨设 $\bar x=\bar\xi=0$：一般情形作变换 $g(x):=\ee^{-2\pi\ii\bar\xi x}f(x+\bar x)$，则 $g\in\mathcal S$、$\int_{\R}|g|^2=1$，且 $g$ 的平均位置、平均频率均为 $0$，而 $\Delta x,\Delta\xi$ 不变（平移与调制不改变相应的方差）。于是由 $\widehat{f'}(\xi)=2\pi\ii\xi\hat f(\xi)$ 及 Plancherel 等式（本节定理），
+  \[
+    (\Delta\xi)^2=\int_{\R}\xi^2|\hat f(\xi)|^2\,\dd\xi
+    =\frac1{4\pi^2}\int_{\R}|\widehat{f'}(\xi)|^2\,\dd\xi
+    =\frac1{4\pi^2}\int_{\R}|f'(x)|^2\,\dd x .
+  \]
+  再由 Cauchy--Schwarz 不等式，
+  \[
+  \begin{aligned}
+    (\Delta x)^2(\Delta\xi)^2
+    &=\int_{\R} x^2|f(x)|^2\,\dd x\cdot\frac1{4\pi^2}\int_{\R}|f'(x)|^2\,\dd x\\
+    &\ge\frac1{4\pi^2}\Bigl(\int_{\R}\bigl|x f(x)\overline{f'(x)}\bigr|\,\dd x\Bigr)^2
+     \ge\frac1{4\pi^2}\Bigl|\int_{\R} x f(x)\overline{f'(x)}\,\dd x\Bigr|^2 .
+  \end{aligned}
+  \]
+  由分部积分（$x|f(x)|^2\to0$，$|x|\to+\infty$）及 $\int_{\R}|f|^2=1$，
+  \[
+    \operatorname{Re}\int_{\R} xf(x)\overline{f'(x)}\,\dd x
+    =\frac12\int_{\R} x\bigl(|f(x)|^2\bigr)'\,\dd x
+    =-\frac12\int_{\R}|f(x)|^2\,\dd x=-\frac12 .
+  \]
+  由 $|z|\ge|\operatorname{Re}z|$ 得 $(\Delta x)^2(\Delta\xi)^2\ge\frac1{16\pi^2}$，即 $\Delta x\,\Delta\xi\ge\frac1{4\pi}$。
+\end{proof}
+
+回看证明中的两处不等号：当 $\bar x=\bar\xi=0$ 时，等号成立当且仅当 $f'(x)=-2ax f(x)$（$a>0$ 为实常数），即 $f$ 是归一化的高斯函数 $c\,\ee^{-ax^2}$；还原平移与调制后，下界 $\frac1{4\pi}$ 恰好由复调制高斯函数 $c\,\ee^{-a(x-\bar x)^2+2\pi\ii\bar\xi x}$（$a>0$）达到。
+
+以下用 $L^p(\R)$ 表示可测函数按几乎处处相等取商所得的 Lebesgue 空间。当 $1\le p<\infty$ 时要求 $\int_{\R} |f|^p<\infty$，范数是该积分的 $1/p$ 次幂，$p=\infty$ 时取本性上确界。后面延拓要用这些空间的完备性，以及有限个有界区间的示性函数的线性组合在 $p<\infty$ 时稠密这两项实变函数结论。
+
+\begin{remark}[$\mathcal S$ 的稠密性]
+  对每个有界闭区间，要求 $f$ 限制在其上属于相应的 $\mathcal R^2$，再要求 $f$ 在全实轴上平方可积，得到 $\mathcal R^2(\R)$。要证 $\mathcal S$ 在其中稠密，即对任意 $f\in\mathcal R^2(\R)$ 与 $\eps>0$，存在 $h\in\mathcal S$ 使 $\|f-h\|_2\le\eps$。证明分三步。
+  \begin{enumerate}[label=(\arabic*)]
+    \item 由 $\int_{\R}|f|^2\,\dd x<+\infty$，存在 $N_\eps>0$ 使
+    \[
+      \int_{\R}\bigl|f-f\chi_{[-N_\eps,N_\eps]}\bigr|^2\,\dd x
+      \le\Bigl(\frac\eps3\Bigr)^2 ;
+    \]
+    \item 在 $[-N_\eps,N_\eps]$ 上，将各瑕点的小邻域内的函数值置零，其余处保留 $f$，得到有界的分段连续函数 $g\in R[-N_\eps,N_\eps]$。由 $|f|^2$ 的可积性，可使这些邻域充分小，使
+    \[
+      \int_{-N_\eps}^{N_\eps}|f-g|^2\,\dd x\le\Bigl(\frac\eps3\Bigr)^2 ,
+    \]
+    将 $g$ 在 $[-N_\eps,N_\eps]$ 外零延拓，
+    \item 取 §22.3 的磨光算子 $\varphi_\delta$（$\varphi_\delta\ge0$，$\operatorname{supp}\varphi_\delta\subset[-\delta,\delta]$，$\delta<1$），令 $h:=g*\varphi_\delta\in C^\infty(\R)$，则 $\operatorname{supp}h\subset[-N_\eps-1,N_\eps+1]$，且当 $\delta\to0^+$ 时
+    \[
+      \int_{\R}|h-g|^2\,\dd x\longrightarrow0
+    \]
+    （在 $g$ 的各连续点处 $h$ 趋于 $g$，又 $|h|\le\|g\|_\infty$ 且支集均在有限区间 $[-N_\eps-1,N_\eps+1]$ 内，在 $g$ 的有限个间断点外应用 §12.3 的 Arzelà 有界收敛定理即可）。
+  \end{enumerate}
+  于是取 $\delta$ 充分小，便有 $\|f-h\|_2\le\eps$。又 $\mathcal R^2(\R)$ 在 $L^2(\R)$ 中稠密（它包含上述区间示性函数的有限线性组合），故 $\mathcal S$ 在 $L^2(\R)$ 中也稠密。
+\end{remark}
+
+现在不妨先停在 $\mathcal R^2(\R)$ 上想一想。这么费事地得到一列 $f_n\in\mathcal S$，能换来什么？等距性保证 $\hat f_n$ 彼此靠近。我们还想写 $\hat f_n\to g$，可是这个 $g$ 住在哪里？
+
+一个障碍是有限个间断的限制。取 $u_m$ 为前 $m$ 个区间
+\[
+ (2^{-2j},2^{-2j+1}),\qquad 1\le j\le m
+\]
+的并集的示性函数。它们两两不交，因而 $m>n$ 时 $\|u_m-u_n\|_2^2=\sum_{j=n+1}^m4^{-j}$。若存在一个均方极限，在每一个开区间内部它几乎处处是 $1$，在相邻两段间的空隙里几乎处处是 $0$。任一端点两侧都有趋向它的点列，一边函数值为 $1$，另一边为 $0$。即使改动零测集上的值，也无法使它只剩有限个间断点。这解释了为什么要给 Cauchy 列的极限留出更大的空间。
+
+\begin{courseboard}
+\begin{theorem}[\texorpdfstring{$L^2(\R)$ 上的 Fourier 变换}{L²(R) 上的 Fourier 变换}]
+  对任意 $f\in L^2(\R)$，存在唯一的 $\hat f\in L^2(\R)$ 满足：若 $\{f_n\}\subset\mathcal S(\R)$ 且 $\|f_n-f\|_2\to0$，则 $\|\hat f_n-\hat f\|_2\to0$。称 $\hat f$ 为 $f$ 的{\bfseries Fourier 变换}。并且
+  \[
+    \int_{\R}|f(x)|^2\,\dd x=\int_{\R}|\hat f(\xi)|^2\,\dd\xi,
+    \qquad
+    \int_{\R} f(x)\overline{g(x)}\,\dd x
+    =\int_{\R}\hat f(\xi)\overline{\hat g(\xi)}\,\dd\xi
+    \quad(f,g\in L^2(\R)).
+  \]
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace  对一般平方可积函数，变换积分未必绝对收敛。先变换逼近它的速降函数，再用等距性把原空间的 Cauchy 条件传给变换后的序列。
+
+  由 $\mathcal S$ 在 $\mathcal R^2(\R)$ 中稠密以及 $\mathcal S$ 在 $L^2(\R)$ 中也稠密，可取 $\{f_n\}\subset\mathcal S$ 使 $\|f_n-f\|_2\to0$。由 Plancherel 等式，$\{\hat f_n\}$ 是 $L^2(\R)$ 中的 Cauchy 列：
+  \[
+    \|\hat f_m-\hat f_n\|_2=\|f_m-f_n\|_2
+    \le\|f_m-f\|_2+\|f_n-f\|_2\longrightarrow0
+    \qquad(m,n\to\infty).
+  \]
+  由于 $L^2(\R)$ 完备，存在 $g\in L^2(\R)$ 使 $\|\hat f_n-g\|_2\to0$，定义 $\hat f:=g$。若 $\{f_n'\}$ 也满足 $\|f_n'-f\|_2\to0$，则 $\|\hat f_n-\hat f_n'\|_2=\|f_n-f_n'\|_2\to0$，故 $\hat f$ 与 $\{f_n\}$ 的选取无关。还有一个看法。把两列逼近函数交错排成 $f_1,f'_1,f_2,f'_2,\ldots$，合并后的序列仍趋于 $f$，变换后整列仍是 Cauchy 列。它的奇数项与偶数项当然只能趋于同一个极限。这里的相等指 $L^2$ 中的相等，若只改动有限个点上的值，均方距离仍为零。最后，对 Plancherel 等式取极限即得范数等式，内积等式可由 $\langle\hat f_n,\hat g_n\rangle=\langle f_n,g_n\rangle$ 取极限（或由极化恒等式与范数等式）得到。
+\end{proof}
+
+\begin{remark}
+  这里用到了 $L^2(\R)$ 的完备性。$\mathcal R^2(\R)$ 在 $2$-范数下不完备，$L^2(\R)$ 是 $\mathcal R^2(\R)$（等价地，$\mathcal S(\R)$）在 $2$-范数下的完备化，即 Lebesgue 平方可积函数空间。
+\end{remark}
+
+\begin{courseboard}
+\begin{corollary}
+  Fourier 变换 $\mathcal F:f\mapsto\hat f$ 是 $L^2(\R)$ 到自身的等距同构，且保持内积：
+  \[
+    \langle f,g\rangle=\langle\hat f,\hat g\rangle,
+    \qquad \|f\|_2=\|\hat f\|_2 .
+  \]
+\end{corollary}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace  等距性使像完备，反演使像包含一个稠密子集。同时闭且稠密的线性子空间就只能是全空间。
+
+  由上面的定理，$\mathcal F$ 是等距线性映射。又 $\mathcal F$ 把 $\mathcal S$ 映满 $\mathcal S$（对 $\varphi\in\mathcal S$，取 $h(x)=\hat\varphi(-x)$，则 $h\in\mathcal S$ 且 $\hat h=(\hat\varphi)^\vee=\varphi$），而 $\mathcal S$ 在 $L^2$ 中稠密，故 $\mathcal F$ 的像在 $L^2$ 中稠密。又因 $L^2$ 完备，等距映射 $\mathcal F$ 的像也完备，因而是闭集。所以该像就是整个 $L^2$，故 $\mathcal F$ 为等距同构。
+\end{proof}
+
+\begin{remark}[推广到 $L^p$ 的设想]
+  问：能否把 Fourier 变换推广到 $L^p(\R)$（$1\le p<+\infty$）上去？ 对 $p\in[1,+\infty)$，记
+  \[
+    \|f\|_p:=\Bigl(\int_{\R}|f(x)|^p\,\dd x\Bigr)^{\frac1p},
+    \qquad
+    L^p(\R):=\{f:\ \|f\|_p<+\infty\}.
+  \]
+  思路是：
+  \begin{enumerate}[label=(\arabic*)]
+    \item $\mathcal S$ 在 $L^p(\R)$ 中稠密，
+    \item 在 $\mathcal S$ 上有一致估计
+    \[
+      \|\hat f\|_q\le C\|f\|_p\quad(\forall f\in\mathcal S),
+    \]
+    其中 $q$ 为 $p$ 的共轭指标（$\frac1p+\frac1q=1$），$C$ 与 $f$ 无关。
+  \end{enumerate}
+  若有此估计，则由稠密性取 $f_n\in\mathcal S$ 使 $\|f_n-f\|_p\to0$，则 $\{\hat f_n\}$ 是 $L^q$ 中的 Cauchy 列，故在 $L^q$ 中收敛到某个 $g$，于是可定义 $\hat f:=g$，且 $\|\hat f\|_q\le C\|f\|_p$。
+\end{remark}
+
+\noindent\textbf{两个端点上的定义相容：}若 $g\in L^1\cap L^2$，先用函数 $g\,\chi_{\{|x|\le m,\,|g|\le m\}}$ 截断，两种范数下的误差都趋于零。对固定截断，在稍大一点的有界区间内用光滑紧支函数作 $L^2$ 逼近即可同时作 $L^1$ 逼近，因为
+\[
+  \|h\|_1\le|\operatorname{supp}h|^{1/2}\|h\|_2 .
+\]
+这里可先用上面的稠密性，再乘一个在 $[-m,m]$ 上等于 $1$、在 $[-m-1,m+1]$ 外等于零、取值在 $[0,1]$ 中的光滑截断。将第 $m$ 步的 $L^2$ 逼近误差取为小于 $m^{-2}$，这一步产生的 $L^1$ 误差便至多为 $\sqrt{2m+2}/m^2$。所得同一列逼近函数的变换既一致趋于积分定义的变换，又按 $L^2$ 范数趋于延拓的变换。限制到任一有限区间，一致收敛也给出均方收敛，由唯一性知两种结果几乎处处相同。因此对 $g_1+g_2\in L^1+L^2$ 可定义为两种变换之和，与分解无关。逆变换同理。
+
+\begin{courseboard}
+\begin{theorem}[Riesz--Thorin 插值定理]
+  设 $p_0,p_1,q_0,q_1\in[1,+\infty]$。如果 $T$ 是定义在 $L^{p_0}(\R)+L^{p_1}(\R)$ 上、取值于 $L^{q_0}(\R)+L^{q_1}(\R)$ 中的复线性映射，且
+  \[
+    \|Tf\|_{q_0}\le M_0\|f\|_{p_0}\quad(\forall f\in L^{p_0}(\R)),
+    \qquad
+    \|Tf\|_{q_1}\le M_1\|f\|_{p_1}\quad(\forall f\in L^{p_1}(\R)),
+  \]
+  则对任意 $\theta\in(0,1)$，记
+  \[
+    \frac1p=\frac{1-\theta}{p_0}+\frac{\theta}{p_1},
+    \qquad
+    \frac1q=\frac{1-\theta}{q_0}+\frac{\theta}{q_1},
+  \]
+  有
+  \[
+    \|Tf\|_q\le M_0^{1-\theta}M_1^\theta\|f\|_p
+    \qquad(\forall f\in L^p(\R)).
+  \]
+\end{theorem}
+\end{courseboard}
+
+此处引用 Riesz--Thorin 插值定理在实线上的情形（完整证明可参看回末拓展阅读所引 Folland 实分析教材）。应用时，若两个端点的算子分别构造，须先验证它们在定义域的交集上一致，这才得到和空间上的同一个线性映射。
+
+\begin{courseboard}
+\begin{proposition}
+  设 $p\in[1,2]$，$q$ 为 $p$ 的共轭指标，则对一切 $f\in\mathcal S(\R)$，
+  \[
+    \|\hat f\|_q\le\|f\|_p .
+  \]
+  其中 $q=+\infty$ 时目标空间取
+  $C_0(\R):=\{h\in C(\R):\ \lim_{|x|\to+\infty}h(x)=0\}$，范数为 $\|\cdot\|_\infty$。
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace  插值的是指数的倒数。将 $(1/2,1/2)$ 和 $(1,0)$ 连起来，线上每点的两个坐标之和均为 $1$，这正是共轭指标出现的原因。
+
+  Fourier 变换 $\mathcal F$ 是线性的，由 Plancherel 等式，$\|\hat f\|_2=\|f\|_2$，又
+  \[
+    |\hat f(\xi)|\le\int_{\R}|f(x)|\,\dd x=\|f\|_1,
+    \qquad\text{故}\quad
+    \|\hat f\|_\infty\le\|f\|_1 .
+  \]
+  取 $p_0=q_0=2$、$p_1=1$、$q_1=+\infty$，对 $\theta\in(0,1)$ 定义
+  \[
+    \frac1p=\frac{1-\theta}{p_0}+\frac{\theta}{p_1}
+    =\frac{1-\theta}{2}+\theta,
+    \qquad
+    \frac1q=\frac{1-\theta}{q_0}+\frac{\theta}{q_1}
+    =\frac{1-\theta}{2},
+  \]
+  则 $\frac1p+\frac1q=1$，即 $q$ 为 $p$ 的共轭指标。于是由 Riesz--Thorin 插值定理，
+  \[
+    \|\hat f\|_q\le\|f\|_p .
+  \]
+\end{proof}
+
+为何在端点单独写出 $C_0(\R)$？取一列速降函数在一致范数下收敛。极限连续，且只要选定一个与极限相差小于 $\varepsilon/2$ 的近似项，再到足够远处使该项的绝对值小于 $\varepsilon/2$，便知极限也在无穷远处趋零。反过来，对 $C_0(\R)$ 中的函数先乘一个在大区间内为 $1$、稍远处为零的连续截断函数，再以光滑核作局部平均。第一步的误差由尾部上界控制，第二步由紧支集连续函数的一致连续性控制，所得光滑紧支集函数当然速降。故按一致范数完备化恰好得到 $C_0(\R)$。常数 $1$ 就不在里面。
+
+\begin{courseboard}
+\begin{theorem}[\texorpdfstring{$L^p(\R)$ 上的 Fourier 变换}{Lp(R) 上的 Fourier 变换}]
+  设 $p\in[1,2]$，$q$ 为 $p$ 的共轭指标。对任意 $f\in L^p(\R)$，存在唯一的 $\hat f\in L^q(\R)$（$q=+\infty$ 时 $\hat f\in C_0(\R)$），使得当 $\{f_n\}\subset\mathcal S(\R)$、$\|f_n-f\|_p\to0$ 时，$\|\hat f_n-\hat f\|_q\to0$。称 $\hat f$ 为 $f$ 的{\bfseries Fourier 变换}，且
+  \[
+    \|\hat f\|_q\le\|f\|_p .
+  \]
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace  在稠密子空间上得到的估计也适用于两项之差。这就给出目标空间中的 Cauchy 列，并保证不同的逼近给出同一结果。
+
+  由 $\mathcal S$ 在 $L^p(\R)$ 中稠密（$1\le p<+\infty$，证明与 $p=2$ 的情形相同），可取 $\{f_n\}\subset\mathcal S$ 使 $\|f_n-f\|_p\to0$。由上面的命题，
+  \[
+    \|\hat f_m-\hat f_n\|_q\le\|f_m-f_n\|_p\longrightarrow0
+    \qquad(m,n\to\infty),
+  \]
+  故 $\{\hat f_n\}$ 是 $L^q(\R)$（$q=+\infty$ 时为 $C_0(\R)$）中的 Cauchy 列，从而收敛到某个 $g$，定义 $\hat f:=g$。与上一定理的证明相同，极限唯一且与 $\{f_n\}$ 的选取无关，对 $\|\hat f_n\|_q\le\|f_n\|_p$ 取极限得 $\|\hat f\|_q\le\|f\|_p$。
+\end{proof}
+
+\begin{remark}
+  $p>2$ 时上述估计一般不成立。例如 $p=+\infty$（此时 $q=1$），取 $f=\mathbf 1_{[-1/2,1/2]}\in L^\infty(\R)$，则
+  \[
+    \hat f(\xi)=\frac{\sin(\pi\xi)}{\pi\xi},
+    \qquad
+    \int_{\R}\frac{|\sin(\pi\xi)|}{\pi|\xi|}\,\dd\xi=+\infty,
+  \]
+  故 $\hat f\notin L^1(\R)$，即 $\|\hat f\|_1\le\|f\|_\infty$ 不成立。
+
+  事实上，对任意 $p\in(2,+\infty]$（包括有限的 $p>2$ 以及 $p=+\infty$），即使把 $f$ 限制在 $\mathcal S(\R)$ 中的光滑紧支函数上，也不存在统一常数 $C$ 使 $\|\hat f\|_q\le C\|f\|_p$。取非零函数 $h\in C_c^\infty(\R)$，支集包含在 $(-1/4,1/4)$ 内，令 $f_N(x)=\sum_{j=1}^N\eps_j h(x-j)$，其中 $\eps_j=\pm1$。各项支集互不相交，故对有限 $p$ 有 $\|f_N\|_p=N^{1/p}\|h\|_p$，对 $p=+\infty$ 则有 $\|f_N\|_\infty=\|h\|_\infty$（按 $1/\infty=0$ 统一写作 $N^{1/p}\|h\|_p$）。其 Fourier 变换为 $\hat f_N(\xi)=\hat h(\xi)Z$，其中 $Z=\sum_{j=1}^N\eps_j\ee^{-2\pi\ii j\xi}$；又因 $h\not\equiv0$，由 Plancherel 等式（或反演公式）知 $\hat h\not\equiv0$，从而 $\|\hat h\|_q>0$。
+
+  固定 $\xi$，用 $E$ 表示对全部 $2^N$ 种符号等权取平均。展开后，凡有某个符号出现奇数次的项都抵消，因此 $E|Z|^2=N$，$E|Z|^4\le3N^2$（四个位置两两配对有三种方式）。Hölder 不等式给出
+  \[
+    N=E(|Z|^{2/3}|Z|^{4/3})\le(E|Z|)^{2/3}(E|Z|^4)^{1/3},
+    \qquad E|Z|\ge\sqrt{N/3}.
+  \]
+  取共轭指标 $q=p/(p-1)\in[1,2)$（$p=+\infty$ 时 $q=1$）。由 $t\mapsto t^q$ 的凸性有 $E|Z|^q\ge(E|Z|)^q\ge(N/3)^{q/2}$（$q=1$ 时直接成立而无须再作凸性放缩），乘 $|\hat h(\xi)|^q$ 并对 $\xi$ 积分，便知至少有一组符号选取使 $\|\hat f_N\|_q\ge\sqrt{N/3}\,\|\hat h\|_q$。于是
+  \[
+    \frac{\|\hat f_N\|_q}{\|f_N\|_p}\ge\frac{\|\hat h\|_q}{\sqrt 3\,\|h\|_p}\,N^{\frac12-\frac1p} .
+  \]
+  由于 $p\in(2,+\infty]$ 时 $\frac12-\frac1p>0$，两范数之比随 $N\to+\infty$ 趋于无穷，故对一切 $p>2$ 都不存在统一上界。
+\end{remark}
+
+\begin{courseboard}
+\begin{proposition}[卷积的 Young 不等式]
+  设 $p,q,r\in[1,+\infty]$ 满足 $\frac1r=\frac1p+\frac1q-1$，则对任意 $f,g\in\mathcal S(\R)$，
+  \[
+    \|f*g\|_r\le\|f\|_p\|g\|_q .
+  \]
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace  固定第一个因子，把卷积看作作用在第二个因子上的线性算子。一个端点将函数值逐点估计，另一个端点先取范数再积分，其间用插值连接。
+
+  \textbf{情形 1（$r=+\infty$，$p,q$ 为共轭指标）：} 由 Hölder 不等式，
+  \[
+    |(f*g)(x)|\le\int_{\R}|f(x-y)|\,|g(y)|\,\dd y
+    \le\|f(x-\cdot)\|_p\|g\|_q=\|f\|_p\|g\|_q,
+  \]
+  故 $\|f*g\|_\infty\le\|f\|_p\|g\|_q$。
+
+  \textbf{情形 2（$r=p$，$q=1$）：} 由 Minkowski 积分不等式，
+  \[
+    \|f*g\|_p
+    =\Bigl\|\int_{\R} f(\cdot-y)g(y)\,\dd y\Bigr\|_p
+    \le\int_{\R}\|f(\cdot-y)\|_p\,|g(y)|\,\dd y
+    =\|f\|_p\|g\|_1 .
+  \]
+
+  \textbf{情形 3（一般情形）：} 固定 $f\in\mathcal S$，令 $T_fg:=f*g$。由情形 1（$q$ 换为 $p'$，$p'$ 为 $p$ 的共轭指标）与情形 2，
+  \[
+    \|T_fg\|_\infty\le\|f\|_p\|g\|_{p'},
+    \qquad
+    \|T_fg\|_p\le\|f\|_p\|g\|_1 .
+  \]
+  两个估计分别对 $g\in L^{p'}$ 与 $g\in L^1$ 原样成立，在交集上用的是同一个卷积积分，因而在和空间上相容。若 $p=\infty$，则 $q=1$，已由情形 1 得证。其余情形对 $T_f$ 在端点 $(p',+\infty)$ 与 $(1,p)$ 之间应用 Riesz--Thorin 插值定理，即得
+  \[
+    \|T_fg\|_r\le\|f\|_p\|g\|_q,
+    \qquad \frac1r=\frac1p+\frac1q-1 .
+  \]
+\end{proof}
+
+这里插值时有两个不同的指数容易混淆。第一个端点里第二个因子的指数是 $p'$，一般情形记作 $q$。沿着连接两个端点的线段取数，就有
+\[
+ \frac1q=\frac{1-\theta}{p'}+\theta,\qquad
+ \frac1r=\frac{\theta}{p}.
+\]
+消去 $\theta$ 便得到题中的关系。两个端点的常数都是 $\|f\|_p$，插值后仍是它。证明中根本没有对 $f$ 求过导。把 $f$ 换成任意 $L^p$ 函数，两个端点的估计和相容性依然成立，因而结论也适用于 $f\in L^p$、$g\in L^q$。
+
+\begin{remark}[部分和与乘子]
+  对 $f\in L^2(\R)$，记
+  \[
+    S_Rf(x):=\int_{-R}^{R}\hat f(\xi)\ee^{2\pi\ii x\xi}\,\dd\xi
+    \qquad(R>0),
+  \]
+  即在逆变换中乘上 $\chi_{[-R,R]}$，只保留 $[-R,R]$ 内的频率。当 $R\to+\infty$，应当在哪种意义下期待 $S_Rf$ 恢复 $f$？
+\end{remark}
+
+\noindent\textbf{频率截断的均方收敛：}固定 $R$ 后由 Cauchy--Schwarz 不等式，
+\[
+  \int_{-R}^R|\hat f(\xi)|\,\dd\xi\le (2R)^{1/2}\|\hat f\|_2 .
+\]
+所以截断后的函数属于 $L^1\cap L^2$，根据前面的相容性，积分定义的 $S_Rf$ 也代表它的 $L^2$ 逆变换。由 Plancherel 等式，
+\[
+  \|S_Rf-f\|_2^2=\int_{|\xi|>R}|\hat f(\xi)|^2\,\dd\xi\longrightarrow0 .
+\]
+若改问 $L^p$ 范数收敛，$1<p<\infty$ 时还需要新的估计。例如只要能在速降函数上证明 $\|S_Rh\|_p\le C_p\|h\|_p$ 且常数与 $R$ 无关，就能延拓到 $L^p$。对速降函数本身，频率尾积分绝对值至多 $\int_{|\xi|>R}|\hat h|$，再分部积分一次可得它在 $|x|\ge1$ 上的估计为（$R\ge1$）
+\[
+  |S_Rh(x)-h(x)|\le\frac{2\|\hat h\|_\infty+\|(\hat h)'\|_1}{2\pi|x|} .
+\]
+分子第一项来自 $-R,R$ 两个端点。由控制收敛得 $S_Rh\to h$ 于 $L^p$。对一般 $f$ 再用
+\[
+  \|S_Rf-f\|_p\le(C_p+1)\|f-h\|_p+\|S_Rh-h\|_p
+\]
+和稠密性即可。这里给出的是归约，尚未证明一般 $p$ 的一致算子估计。
+
+从另一个角度看，热方程和截断频率做的是同一类运算。都先把 $f$ 分解为不同频率的波，再给每个频率的系数乘一个权 $m(\xi)$，最后合成。前者取 $m(\xi)=\ee^{-4\pi^2t\xi^2}$，越高的频率衰减得越快。后者取 $m(\xi)=\chi_{[-R,R]}(\xi)$，界外的频率全部舍去。这就是 Fourier 乘子算子
+\[
+ T_m f=(m\hat f)^\vee .
+\]
+若 $m$ 有界可测，立刻得到 $\|T_m f\|_2\le\|m\|_\infty\|f\|_2$。换成其他 $p$，什么样的权仍给出有界算子？这就是调和分析中一类基本问题。
+
+回看本回开篇的问题：改按整周期平方误差度量后，内积空间的正交投影让 Fourier 部分和 $S_N$ 自动成为同阶三角多项式中的唯一最佳逼近，再配合三角多项式的稠密性，所有平方可积函数（即便带有跳跃或孤立瑕点）都实现无条件均方收敛与能量守恒（Parseval 等式）。改用复指数基后，微分化为乘 $\ii k$、卷积化为逐点相乘，并落出 $O(N\log_2 N)$ 的离散快速算法；让周期趋于无穷，正交与卷积的思想便升格为实线上的 Fourier 变换、反演公式与 Plancherel 等距同构，将微分方程求解、高斯热核与不确定性原理尽数收入同一框架。
+
+\Needspace{10\baselineskip}
+\section*{本回拓展与选读}
+\StudyFurther{ascoli}{1}{23.1}{一致范数与 $L^2$ 范数下的紧性对比}
+在有限维欧氏空间中，有界闭集就是紧集；进入无穷维函数空间后，仅靠范数有界已远远不够，还必须控制“振荡”或“高频能量”，而不同范数下所需的控制方式截然不同。
+
+在 $(C[a,b],\|\cdot\|_\infty)$ 中，§12.4 的 Arzelà--Ascoli 定理已经给出完整判据：若函数列 $\{f_n\}\subset C[a,b]$ 一致有界且等度连续，则必存在一致收敛子列（证明正是通过可数稠密集上的对角抽取与有限 $\delta$-网把逐点收敛提升为一致 Cauchy 列）。例如，只要连续函数列 $\{h_n\}$ 一致有界 $|h_n|\le M$，其原函数 $f_n(x)=\int_a^x h_n(t)\,\dd t$ 就一致有界且具有共同的 Lipschitz 常数 $M$，即便 $\{h_n\}$ 剧烈振荡，$\{f_n\}$ 仍必有一致收敛子列。反之，若去掉等度连续性，像 $\{\sin nx\}$ 这样一致有界的函数列因振荡频率越来越高，根本无法抽出一致收敛子列。
+
+换成 $L^2[0,2\pi]$ 后，情况是否会因为范数变弱而变松？答案依然是否定的。在 $\mathcal R^2[0,2\pi]$ 中，标准正交系 $\varphi_n(x)=\frac1{\sqrt\pi}\sin nx$ 满足 $\|\varphi_n\|_2=1$，但任意两不同项的距离都是
+\[
+  \|\varphi_m-\varphi_n\|_2=\sqrt{\|\varphi_m\|_2^2+\|\varphi_n\|_2^2}=\sqrt2\qquad(m\ne n),
+\]
+因此 $\{\varphi_n\}$ 没有任何 $L^2$ 收敛子列。这说明在无穷维内积空间中，单位球依然不是紧集。要从 $L^2[0,2\pi]$ 中的有界序列抽出均方收敛子列，一个充分条件是用一条与 $n$ 无关的估计压住高频尾部能量。例如，若 $2\pi$ 周期的 $C^1$ 函数列 $\{f_n\}$ 满足 $\|f_n\|_2\le M$ 且 $\|f_n'\|_2\le M$，则由 §23.2 的均方截断误差估计，对一切 $n$ 均有统一的高频尾界
+\[
+  \|f_n-S_N(f_n)\|_2\le\frac{M}{N+1} .
+\]
+固定任一精度 $\eps>0$，先取 $N$ 使高频尾部小于 $\eps/3$，剩下的有限维低频投影 $\{S_N(f_n)\}$ 有界因而有收敛子列；再沿 $N$ 作对角抽取，就能抽出整个序列的 $L^2$ 收敛子列。反过来，若一个函数族在 $L^2[0,2\pi]$ 中相对紧，便可取有限个半径为 $\eps/2$ 的球盖住它。对有限个球心选同一个 $N$，使各自的高频尾部范数小于 $\eps/2$。由于正交投影的余项满足 $\|g-S_N(g)\|_2\le\|g\|_2$，对函数与相应球心之差应用此式，再用三角不等式，便知全族的尾部范数都小于 $\eps$。
+对比可见，对有界函数族，一致范数下的相对紧性靠空间域的等度连续控制振荡，$L^2$ 范数下的相对紧性则靠频域的高频尾部能量一致趋零（等价于周期平移在 $L^2$ 意义下的等度连续性）。
+
+\StudyFurther{lp-conv}{2}{23.2}{在 $L^p[0,2\pi]$ 中，部分和何时收敛、为何 $p=1$ 例外}
+在一周期的 Lebesgue 空间 $L^p[0,2\pi]$（按几乎处处相等取商）中，对 $1\le p<\infty$，是否每个 $f$ 都有
+\[
+  \|S_N-f\|_p:=\Bigl(\int_0^{2\pi}|S_N(x)-f(x)|^p\,\dd x\Bigr)^{1/p}\longrightarrow0
+  \qquad(N\to+\infty)?
+\]
+当 $p\ne2$ 时，范数不再满足平行四边形恒等式，§23.2 的正交投影证明不能照搬。
+
+当 $1<p<\infty$ 时，答案仍是肯定的。这里引用 M.~Riesz 的部分和一致有界性定理（证明属调和分析核心内容，此处不证）：存在仅依赖 $p$ 的常数 $C_p>0$，使得对一切 $N\in\N$ 与 $g\in L^p[0,2\pi]$ 均有
+\[
+  \|S_N(g)\|_p\le C_p\|g\|_p .
+\]
+有了这条一致算子界，只需用稠密性即可把收敛传给全体 $L^p$ 函数：给定 $\eps>0$，先在 $L^p$ 中用阶梯函数逼近 $f$，再在分点与首尾的短区间内用直线段连接，得到连续周期的分段线性函数 $f_\eps$，使 $\|f-f_\eps\|_p\le\eps$。于是
+\[
+  \|S_N(f)-f\|_p
+  \le\|S_N(f_\eps)-f_\eps\|_p+\|S_N(f_\eps-f)\|_p+\|f_\eps-f\|_p
+  \le\|S_N(f_\eps)-f_\eps\|_p+(1+C_p)\eps .
+\]
+因 $f_\eps$ Lipschitz 连续，由 §22.4 知 $S_Nf_\eps\rightrightarrows f_\eps$，从而 $\|S_Nf_\eps-f_\eps\|_p\to0$。由此得 $\limsup_{N\to+\infty}\|S_Nf-f\|_p\le(1+C_p)\eps$，由 $\eps$ 任意即得 $\|S_Nf-f\|_p\to0$。
+
+为什么 $p=1$ 会例外？固定 $N$，由卷积公式、三角不等式与 Fubini 定理得 $\|S_Nf\|_1\le\|D_N\|_1\|f\|_1$，故 $S_N$ 是 $L^1[0,2\pi]$ 上的有界线性算子，算子范数不超过 $\|D_N\|_1$。反过来，取满足 $\|F_m\|_1=1$ 的 Fejér 核 $F_m$ 作试验：当 $m\to\infty$ 时，$S_N(F_m)=D_N*F_m$ 由 Fejér 定理一致趋于连续函数 $D_N$，因而 $\|S_N(F_m)\|_1\to\|D_N\|_1$。这说明 $S_N$ 在 $L^1$ 上的算子范数恰好等于 $\|D_N\|_1\asymp\ln N\to+\infty$。若对每个 $f\in L^1[0,2\pi]$ 都有 $S_Nf\to f$，则对每个 $f$ 数列 $\{\|S_Nf\|_1\}_N$ 均有界；在完备空间 $L^1[0,2\pi]$ 上由一致有界原理（同样可用 §22.2 的嵌套闭球论证证出）必得算子范数一致有界，矛盾。因此存在 $f\in L^1[0,2\pi]$ 使其 Fourier 部分和不在 $L^1$ 中收敛。
+
+与之形成鲜明对照的是 Cesàro 平均 $\sigma_N$：对一切 $p\in[1,+\infty)$（包括 $p=1$）都有 $\|\sigma_Nf-f\|_p\to0$。原因在于非负核 $F_N$ 满足 Minkowski 积分不等式
+\[
+  \|\sigma_Nf\|_p
+  =\Bigl\|\int_0^{2\pi}F_N(y)f(\cdot-y)\,\dd y\Bigr\|_p
+  \le\int_0^{2\pi}F_N(y)\|f(\cdot-y)\|_p\,\dd y
+  =\|f\|_p,
+\]
+算子范数一致等于 $1$，再结合连续函数的 Fejér 一致收敛与稠密性即可。
+
+\Needspace{22\baselineskip}
+\begin{chapterreview}
+\ReviewSection{从正交投影到 Parseval：均方收敛的两块拼图}
+把平方误差放进内积空间 $\mathcal R^2[0,2\pi]$ 后，逼近问题立刻显出欧氏几何骨架：余项 $f-S_N$ 与全部至多 $N$ 阶的三角多项式正交，勾股定理 $\|f-T_N\|_2^2=\|f-S_N\|_2^2+\|S_N-T_N\|_2^2$ 直接判定 $S_N$ 是同阶三角多项式中的唯一最佳逼近，并顺手给出 Bessel 不等式。但有限维正交分解本身并不能迫使误差趋于零——它只说明 $S_N$ 赢过同阶所有竞争者，真正让 $\|f-S_N\|_2\to0$ 还需要第二块拼图：三角多项式在 $\mathcal R^2[0,2\pi]$ 中的稠密性（连续周期函数靠 §22.3 的 Weierstrass 第二逼近定理，有界函数靠分段线性逼近，一般函数则挖去有限个例外点的小邻域化归到有界情形）。两块拼图合拢，Parseval 等式随之成立：时域的总能量恰等于频域各阶系数能量之和。凭借这条等式，级数求和（如 $\sum n^{-2}=\pi^2/6$）、高频截断误差 $\|f-S_Nf\|_2\le(N+1)^{-k}\|f^{(k)}\|_2$、不同边值下的尖锐 Poincaré 常数（零均值周期取 $1$、两端为零取 $4$、单端为零取 $16$）以及周期热方程的解与均方初值恢复都迎刃而解；与 Abel--Poisson 和的对比进一步揭示了热核 $\ee^{-n^2t}$ 对高频更剧烈的压制作用。
+
+\ReviewSection{逐点、一致与均方：三种收敛的边界}
+更换范数会彻底改变收敛与完备的图景。在有限区间上，一致收敛强于均方收敛，但均方收敛与逐点收敛互不蕴含：逐层二等分滑动的示性函数列均方趋于零却处处振荡不收敛，$\sqrt n\,\mathbf 1_{(0,1/n)}$ 逐点趋于零却始终保持 $2$-范数为 $1$；若再有共同的平方可积控制函数，便能把逐点收敛推进到均方收敛。周期锯齿函数虽有 $\|f-S_N f\|_2^2\sim4\pi/N$，却永远不能被连续三角多项式一致逼近。范数还决定了完备性：$C[a,b]$ 在一致范数下完备，在 $L^2$ 范数下却不完备（截断斜坡 $f_n(x)=\max(-1,\min(1,nx))$ 构成 $L^2$-Cauchy 列，其极限符号函数已离开连续空间）；只有按几乎处处相等取商并完备化到 Lebesgue 空间 $L^2$，所有平方可积 Cauchy 列才真正有了落脚之处。
+
+\ReviewSection{从圆周到实线：离散算法与连续频谱}
+将正余弦合并为复指数 $\ee^{\ii kx}$ 后，求导简化为乘以 $\ii k$，圆周卷积化为系数相乘 $2\pi\hat f(k)\hat g(k)$；将其离散化到 $N$ 点采样，便得到保持 Parseval 与循环卷积定理的离散 Fourier 变换（DFT），利用奇偶下标二分使旋转因子复用的 FFT 算法更把复杂度由 $O(N^2)$ 降至 $O(N\log_2 N)$。让周期趋于无穷，离散频率汇成实线上的连续变量 $\xi$，Fourier 变换 $\hat f(\xi)=\int_{\R}f(x)\ee^{-2\pi\ii x\xi}\,\dd x$ 随之登场。由于一般 $\mathcal R^1(\R)$ 函数的变换未必仍绝对可积，我们引入在求导与乘多项式下均封闭的 Schwartz 速降空间 $\mathcal S(\R)$，证明 $\mathcal F:\mathcal S\to\mathcal S$，并依次拿下 Gaussian 自对偶 $\widehat{\ee^{-\pi x^2}}=\ee^{-\pi\xi^2}$、Fourier 反演公式、卷积定理、全实轴热核 $k_t(x)=(4\pi t)^{-1/2}\ee^{-x^2/(4t)}$、Plancherel 等距以及 Heisenberg 不确定性原理 $\Delta x\,\Delta\xi\ge\frac1{4\pi}$（由调制高斯函数取等）。此后，借助等距性与 $\mathcal S(\R)$ 的稠密性，Fourier 变换唯一延拓为 $L^2(\R)$ 上的等距同构；在 $L^1\to C_0(\R)$ 与 $L^2\to L^2$ 两个端点之间应用 Riesz--Thorin 插值，又给出 $p\in[1,2]$ 时的 Hausdorff--Young 估计 $\|\hat f\|_q\le\|f\|_p$（而随机符号构造说明一切 $p>2$ 均无此界），并与卷积的 Young 不等式、Fourier 乘子 $T_mf=(m\hat f)^\vee$ 一起，打开了通往实分析与调和分析的大门。
+
+\ReviewSection{回看全书：三问与四大板块的合流}
+走到二十三回的终点，回望卷首《全书导读》提出的三个核心问题，全书四大板块正是在这里汇成一条清晰的脉络。
+
+\textbf{第一问：极限何时存在？} 最初在第一至五回，我们为 $\sqrt 2$ 的十进制截断列填补空隙，由实数完备性演化出单调有界、区间套、Bolzano--Weierstrass、Cauchy 准则与有限覆盖，再靠紧性与连通性奠定连续函数的全部性质；第十二回把这一完备性提升到函数空间 $(C[a,b],\|\cdot\|_\infty)$；到本回，我们又亲眼见证 $\mathcal R^2$ 在 $2$-范数下的缺口，并依靠完备化空间 $L^2(\R)$ 才让 Fourier 变换的 Cauchy 逼近列拥有唯一极限。从数轴到函数空间，完备性始终是无限过程得以落地的前提。
+
+\textbf{第二问：局部变化与整体累积如何互逆？} 第六至十回的一元微积分用导数与 Taylor 展开做局部线性与高阶逼近，借 Newton--Leibniz 公式打通微分与 Riemann 积分；第十四至二十回把这套思想推向高维，以全微分、隐反函数定理与外微分形式，将 Green、Gauss、经典 Stokes 与一维微积分基本定理统一在 $\int_M\dd\omega=\int_{\partial M}\omega$ 之下；而最后两回的 Fourier 分析又提供了全新视角——微分运算在频域中化作代数乘法（$\ii k$ 或 $2\pi\ii\xi$），积分与热传导卷积则压低高频、抹平奇性，使偏微分方程的求解与正则性估计化繁为简。
+
+\textbf{第三问：两种极限过程何时可以交换次序？} 第十一至十三回与第二十一回反复提醒我们，逐点收敛不能保证连续、积分与求导的安全交换，必须借助一致收敛、Arzelà 有界收敛、控制收敛与含参广义积分的换序定理才能把控误差；在第二十二、二十三回中，无论是计算 Fourier 系数、逐项积分求导、证明圆周与实线卷积定理，还是截取频率区间推导出实线反演公式，每一步严格证明的背后，依然是这些交换极限与积分次序的精密工具在发挥作用。从单个实数的精确夹逼，到高维流形的边界积分，再到函数空间中的频域分解，全书始终围绕同一件事展开——在无限过程中认清误差的尺度，严格地逼近与还原。
+\end{chapterreview}
+\begin{furtherreading}
+童嘉骏《关于函数空间 $C[a,b]$ 的讨论》（数学分析 II，2026 年 4 月 20 日）第 4 页例 0.4、0.5 与第 6 至 8 页定理 0.2、例 0.8，可对照两种范数和选读。《下册》第 175 至 176 页式（21.3.4）至（21.3.8）把一般系数和投影系数作比较。Tao 的 \emph{Analysis II} 第 106 页定理 5.5.1 只对连续周期函数直接用一致逼近。对照 §23.2 如何先处理瑕点和周期接缝。
+
+J.~W.~Cooley 与 J.~W.~Tukey，\emph{An Algorithm for the Machine Calculation of Complex Fourier Series}，\emph{Mathematics of Computation} 第 19 卷（1965），第 297--301 页。对读 §23.3 时，先比较指数的正负号，再看长度为二的幂时，同一组小变换的结果怎样供多个频率共用。
+
+G.~B.~Folland，\emph{Real Analysis: Modern Techniques and Their Applications}（第 2 版，Wiley，1999），第 6 章定理 6.27（Riesz--Thorin 插值定理）。对读 §23.4 时，可重点留意如何借助复变函数的三线引理把两个端点的算子界插值到中间指标。
+\end{furtherreading}

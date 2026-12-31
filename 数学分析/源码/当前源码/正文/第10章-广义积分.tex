@@ -1,0 +1,871 @@
+\chapter{截去奇端察敛散\quad 保留振荡辨相消}\label{chap:10}
+
+一块图形可以无限延伸却面积有限，也可以在某点附近无界却面积有限：例如 $\int_0^{+\infty}\ee^{-x^2}\dd x$ 的积分区间没有有限右端点，而 $\int_0^1\ln x\,\dd x$ 的被积函数在零点附近无界，闭区间上有界函数的普通 Riemann 积分无法直接套用。
+
+处理这两类困难的统一办法是先截去困难端点，在闭子区间上作普通 Riemann 积分，再让截点逼近无穷远或无界奇点（先令分割细度趋零，再移动截点）。本回先建立\textbf{无穷积分}（§10.1）与\textbf{瑕积分}（§10.2）的收敛定义、Cauchy 准则及对称 \textbf{Cauchy 主值}的区别；进而在 §10.3 系统建立不依赖求原函数的判别工具——面向非负函数的\textbf{比较判别法与极限比较判别法}，以及面向变号振荡积分的\textbf{绝对/条件收敛}与 \textbf{Dirichlet、Abel 判别法}；最后在 §10.4 借逐点极限与条件收敛剖析 Riemann 积分的局限，为后续 \textbf{Lebesgue 积分}埋下引线。
+
+\BookSection{10.1}{无穷积分}
+
+\subsection{无穷积分的定义与收敛准则}
+
+Riemann 积分只定义在有限闭区间上；要把积分延伸到无穷远，最自然的办法是先在有限段 $[a,B]$ 上积分，再让右端点趋于无穷。
+
+\begin{courseconcept}
+\begin{definition}[无穷积分]
+  (1) 设 $f:[a,+\infty)\to\R$，且对任意 $B>a$，$f\in R[a,B]$。如果
+  \[
+    \lim_{B\to+\infty}\int_a^B f(x)\dd x
+  \]
+  存在（有限），则称无穷积分 $\displaystyle\int_a^{+\infty}f(x)\dd x$ 收敛（存在），记为
+  \[
+    \int_a^{+\infty}f(x)\dd x=\lim_{B\to+\infty}\int_a^B f(x)\dd x.
+  \]
+  (2) 同理可定义
+  \[
+    \int_{-\infty}^b f(x)\dd x=\lim_{A\to-\infty}\int_A^b f(x)\dd x.
+  \]
+\end{definition}
+\end{courseconcept}
+
+若不打算求出积分值，可以比较两个截点所得的积分。它们相差的只是两截点之间的一段，故对 $F(B)=\int_a^B f$ 用函数极限的 Cauchy 准则，立即得到下面的判据。
+\begin{courseboard}
+\begin{proposition}[Cauchy 收敛准则]
+  设对每个有限的 $B>a$ 都有 $f\in R[a,B]$。则 $f$ 在 $[a,+\infty)$ 上的无穷积分收敛，当且仅当
+  \[
+    \forall\eps>0,\ \exists M\ge a,\ \text{使得}\ \forall M\le A<B,\ 
+    \Bigl|\int_A^B f(x)\dd x\Bigr|\le\eps.
+  \]
+\end{proposition}
+\end{courseboard}
+
+只检验等长的一类区间并不充分。例如 $\int_A^{A+2\pi}\cos x\dd x=0$，但取 $A=2n\pi$、$B=A+\pi/2$，尾部积分恒为 $1$。
+
+\begin{example}
+  判断 $\displaystyle\int_1^{+\infty}\frac{1}{x^p}\dd x$ 的敛散性，$p\in\R$。
+\end{example}
+\begin{solution}
+  取 $B>1$，考虑
+  \[
+    \int_1^B\frac{\dd x}{x^p}=
+    \begin{cases}
+      \ln B,&p=1,\\[4pt]
+      \dfrac{1}{1-p}(B^{1-p}-1),&p\ne1.
+    \end{cases}
+  \]
+  取 $B\to+\infty$。若 $p>1$，则
+  \[
+    \lim_{B\to+\infty}\int_1^B\frac{\dd x}{x^p}=\frac{1}{p-1},
+  \]
+  无穷积分收敛；若 $p\le1$，则 $\displaystyle\lim_{B\to+\infty}\int_1^B\frac{\dd x}{x^p}$ 发散。
+\end{solution}
+
+\begin{example}
+  判断 $\displaystyle\int_2^{+\infty}\frac{1}{x(\ln x)^p}\dd x$ 的敛散性。
+\end{example}
+\begin{solution}
+  在 $[2,B]$ 上令 $t=\ln x$，则 $\dd t=\dd x/x$，得到 $\int_{\ln2}^{\ln B}t^{-p}\dd t$。新下限为正，改变有限的一段不影响无穷远处的收敛性。若 $p>1$，则 $\displaystyle\int_2^{+\infty}\frac{1}{x(\ln x)^p}\dd x$ 收敛；若 $p\le1$，则 $\displaystyle\int_2^{+\infty}\frac{1}{x(\ln x)^p}\dd x$ 发散。
+\end{solution}
+
+在临界值 $p=1$ 处，能否再添一个增长更慢的因子？例如从 $8$ 起算，使 $\ln\ln x>0$，对有限的 $B>8$ 作换元 $u=\ln\ln x$，便得
+\[
+  \int_8^B\frac{\dd x}{x\ln x\,(\ln\ln x)^p}
+   =\int_{\ln\ln8}^{\ln\ln B}u^{-p}\dd u.
+\]
+收敛的条件仍为 $p>1$。每当最后一个对数的指数恰好等于 $1$，都可以这样再作一次细分。单凭比 $1/x$ 衰减更快，还断定不了收敛。
+
+\begin{example}
+  判断 $\displaystyle\int_1^{+\infty}\cos(x^2)\dd x$ 的敛散性。
+\end{example}
+\begin{solution}
+  $\cos(x^2)$ 的零点间隔越来越小，直接估计绝对值会丢失正负相消。把相位 $x^2$ 当作新变量后，余弦振荡的周期固定，而每段所乘的权重越来越小。考虑 $B>1$，
+  \[
+    \int_1^{\sqrt B}\cos(x^2)\dd x
+    \overset{t=x^2}{=}\int_1^B\cos t\cdot\frac{1}{2\sqrt t}\dd t
+    =\frac12\int_1^B\frac{\cos t}{\sqrt t}\dd t.
+  \]
+  任取 $1\le A<B$，由积分第二中值定理，存在 $\xi\in[A,B]$，使得
+  \[
+    \int_A^B\frac{\cos t}{\sqrt t}\dd t
+    =\frac{1}{\sqrt A}\int_A^\xi\cos t\,\dd t
+    +\frac{1}{\sqrt B}\int_\xi^B\cos t\,\dd t.
+  \]
+  故
+  \[
+    \Bigl|\int_A^B\frac{\cos t}{\sqrt t}\dd t\Bigr|
+    \le\frac{2}{\sqrt A}+\frac{2}{\sqrt B}.
+  \]
+  由 Cauchy 收敛准则，
+  \[
+    \lim_{B\to+\infty}\frac12\int_1^B\frac{\cos t}{\sqrt t}\dd t
+    =\lim_{B\to+\infty}\int_1^{\sqrt B}\cos(x^2)\dd x
+  \]
+  收敛，故 $\displaystyle\int_1^{+\infty}\cos(x^2)\dd x$ 收敛。
+\end{solution}
+
+\begin{remark}
+  $\displaystyle\int_a^{+\infty}f(x)\dd x$ 收敛既不能推出 $f(x)$ 在 $x\to+\infty$ 时收敛到 $0$，也不能推出 $f$ 在 $[a,+\infty)$ 上有界。
+  上例中取 $x_n=\sqrt{2n\pi}$，就有 $\cos(x_n^2)=1$。若还乘一个增大的因子，能否继续利用振荡？要看换元后留下的权重。
+\end{remark}
+
+\begin{example}
+  在 $\cos(x^2)$ 前乘上 $x^{1/3}$，换元后得到
+  \[
+    \int_1^{\sqrt B}x^{1/3}\cos(x^2)\dd x
+    =\frac12\int_1^B t^{-1/3}\cos t\dd t.
+  \]
+  权重仍单调趋于零，照上例把尾段的界改为 $A^{-1/3}+B^{-1/3}$ 即得收敛。沿 $x_n=\sqrt{2n\pi}$，被积函数却增长到无穷。
+
+  把指数增大到 $5/3$，结果就变了。$\displaystyle\int_0^{+\infty}x^{5/3}\cos(x^2)\dd x$ 发散。令 $t=x^2$，则对 $A_n=2n\pi$、$B_n=A_n+\pi/3$ 有
+  \[
+    \int_{\sqrt{A_n}}^{\sqrt{B_n}}x^{5/3}\cos(x^2)\dd x
+    =\frac12\int_{A_n}^{B_n}t^{1/3}\cos t\,\dd t
+    \ge\frac{\pi}{12}A_n^{1/3},
+  \]
+  这与收敛的 Cauchy 准则矛盾。
+
+  即使禁止正负抵消，也能造出连续非负而无界的例子。以每个整数 $n\ge2$ 为中心，作底宽 $1/n^3$、高 $n$ 的三角形，在其余地方令函数等于零。前 $N$ 个整数处的三角形总面积至多为
+  $\frac12\sum_{n=2}^N1/[n(n-1)]=(1-1/N)/2$，这是因为每个面积恰为 $1/(2n^2)$。故截断面积递增而有上界。
+\end{example}
+
+\Needspace{7\baselineskip}
+\begin{courseconcept}
+\begin{definition}[实轴上的无穷积分]
+  设 $f:\R\to\R$，且对任意 $[-A,A]$，$f$ 在 $[-A,A]$ 上 Riemann 可积。若对某个 $c\in\R$，
+  \[
+    \int_{-\infty}^c f(x)\dd x,\qquad \int_c^{+\infty}f(x)\dd x
+  \]
+  均收敛，则称 $\displaystyle\int_{-\infty}^{+\infty}f(x)\dd x$ 收敛，记为
+  \[
+    \int_{-\infty}^{+\infty}f(x)\dd x
+    =\int_{-\infty}^c f(x)\dd x+\int_c^{+\infty}f(x)\dd x.
+  \]
+\end{definition}
+\end{courseconcept}
+
+把分点 $c$ 改为 $d$，左右两项各增减同一个有限积分 $\int_c^df$，故定义与分点无关。这要求左右两边可以独立地趋向无穷远，不能只看它们碰巧抵消的情形。
+
+\subsection{Cauchy 主值积分}
+
+若只让两个截点到原点的距离相同，就得到另一种极限。普通无穷积分收敛必有相同的主值，反过来却未必。
+
+\begin{courseconcept}
+\begin{definition}[Cauchy 主值积分]
+  设 $f$ 如上。如果
+  \[
+    \lim_{A\to+\infty}\int_{-A}^A f(x)\dd x
+  \]
+  存在且有限，则称 Cauchy 主值积分收敛，记为
+  \[
+    \mathrm{p.v.}\int_{-\infty}^{+\infty}f(x)\dd x
+    :=\lim_{A\to+\infty}\int_{-A}^A f(x)\dd x.
+  \]
+  这里 $\mathrm{p.v.}$ 是 principal value 的缩写，极限是对称地趋于 $+\infty$。
+\end{definition}
+\end{courseconcept}
+
+\begin{example}
+  \begin{enumerate}[label=(\arabic*)]
+    \item $\displaystyle\int_{-\infty}^{+\infty}x\dd x$ 发散，但
+    \[
+      \mathrm{p.v.}\int_{-\infty}^{+\infty}x\dd x
+      =\lim_{A\to+\infty}\int_{-A}^A x\dd x=0
+    \]
+    收敛。
+    \item $\displaystyle\int_{-\infty}^{+\infty}\frac{x}{1+x^2}\dd x$ 发散，但
+    \[
+      \mathrm{p.v.}\int_{-\infty}^{+\infty}\frac{x}{1+x^2}\dd x=0
+    \]
+    收敛。
+  \end{enumerate}
+\end{example}
+
+\begin{classroomqa}[两端都趋向无穷，为什么还要区分截断方法？]
+仍看第二个例子。令 $c>0$，左右两端同时放开，却让右端走得和左端相差一个固定倍数，便有
+\[
+ \int_{-A}^{cA}\frac{x}{1+x^2}\dd x
+  =\frac12\ln\frac{1+c^2 A^2}{1+A^2}\longrightarrow\ln c .
+\]
+对称截断只取了 $c=1$。若两个半轴的积分各自收敛，无论 $c$ 取哪个正数，拆到零点处再分别取极限都应得到同一个和。
+\end{classroomqa}
+
+\begin{example}
+  计算 $\displaystyle\int_{-\infty}^{+\infty}\frac{1}{1+x^2}\dd x$。
+\end{example}
+\begin{solution}
+  先在右半轴截断，再单独处理左半轴。由
+  \[
+    \int_0^A\frac{\dd x}{1+x^2}
+    =\arctan x\Big|_{x=0}^A=\arctan A
+    \xrightarrow{A\to+\infty}\frac{\pi}{2},
+  \]
+  得 $\int_0^{+\infty}\frac{\dd x}{1+x^2}=\pi/2$。同理 $\displaystyle\int_{-\infty}^0\frac{\dd x}{1+x^2}=\frac{\pi}{2}$，故
+  \[
+    \int_{-\infty}^{+\infty}\frac{\dd x}{1+x^2}=\pi.
+  \]
+\end{solution}
+
+\noindent \textbf{性质}
+\begin{enumerate}[label=(\arabic*)]
+  
+  \item （N--L 公式）设 $f:[a,+\infty)\to\R$，且对任意 $B>a$，$f\in R[a,B]$。若 $f$ 在 $[a,+\infty)$ 上有原函数 $F(x)$（即 $F'=f$），且 $\displaystyle\lim_{x\to+\infty}F(x)$ 存在且有限，那么 $\displaystyle\int_a^{+\infty}f(x)\dd x$ 收敛，且
+  \[
+    \int_a^{+\infty}f(x)\dd x
+    =F(x)\Big|_{x=a}^{+\infty}
+    :=\lim_{B\to+\infty}F(B)-F(a).
+  \]
+  \item （线性性）
+  \[
+    \int_a^{+\infty}(\lambda_1f+\lambda_2g)(x)\dd x
+    =\lambda_1\int_a^{+\infty}f(x)\dd x
+    +\lambda_2\int_a^{+\infty}g(x)\dd x.
+  \]
+  如果右边两项均可良好定义（收敛），则左边也可良好定义（收敛），且左 $=$ 右。
+  \item （分部积分）设 $u,v$ 在 $[a,+\infty)$ 上可导，$u',v'$ 对任意 $B>a$ 在 $[a,B]$ 上可积。先在 $[a,B]$ 上分部积分。当 $B\to+\infty$ 时，若两个积分与边界项中任意两项有有限极限，则第三项也有有限极限，且
+  \[
+    \int_a^{+\infty}u(x)v'(x)\dd x
+    =(uv)\Big|_{x=a}^{+\infty}
+    -\int_a^{+\infty}u'(x)v(x)\dd x.
+  \]
+\end{enumerate}
+
+例如 $u=\sin x$、$v=1$ 时，左边的积分为零，可是右边的边界项和积分都没有极限。因而只知道左边存在，还不能把右边两项拆开取极限。
+\BookSection{10.2}{瑕积分}
+
+另一类广义积分来自有限区间上的无界被积函数：在函数无界的奇点附近，同样可以先挖去小邻域在闭子区间上积分，再令邻域收缩取极限。
+
+\subsection{瑕积分的定义}
+
+对 $x^{-1/2}$，只改零点处的值不能使函数在 $[0,1]$ 上有界。真正需要考察的是 $[s,1]$ 的积分在 $s\to0^+$ 时会增加多少。这与只在零点漏定义而能有界补值的情形不同。
+
+\begin{courseconcept}
+\begin{definition}[瑕点]
+  若 $f$ 在 $x_0$ 的一个（左/右/双侧）去心邻域中有定义，但在 $x_0$ 的任意（左/右/双侧）去心邻域中无界，则称 $x_0$ 为 $f$ 的一个{\bfseries 瑕点}。
+\end{definition}
+\end{courseconcept}
+
+围绕瑕点把积分区间略微收缩再取极限，便得到瑕积分的定义。
+
+\begin{courseconcept}
+\begin{definition}
+  (1) 设 $f:(a,b]\to\R$，$a$ 为 $f$ 的瑕点，且对任意 $a'\in(a,b]$，$f\in R[a',b]$。如果
+  \[
+    \lim_{a'\to a^+}\int_{a'}^b f(x)\dd x
+  \]
+  存在（有限），则称瑕积分 $\displaystyle\int_a^b f(x)\dd x$ 收敛（存在），记为
+  \[
+    \int_a^b f(x)\dd x:=\lim_{a'\to a^+}\int_{a'}^b f(x)\dd x.
+  \]
+  (2) 同理可处理 $b$ 为瑕点的情形：
+  \[
+    \int_a^b f(x)\dd x:=\lim_{b'\to b^-}\int_a^{b'}f(x)\dd x.
+  \]
+\end{definition}
+\end{courseconcept}
+
+如果瑕点落在区间内部，左右两边各有一个可以移动的端点。分别取极限与强令两边删去同样长的一段，是两个不同的问题。以 $1/x$ 为例，等长截断会把两边的发散恰好抵消。下面把这两种取法写在一起。
+
+\begin{courseconcept}
+\begin{definition}
+  设 $a<c<b$，$f:[a,b]\setminus\{c\}\to\R$，$c$ 为 $f$ 的瑕点，且在不含 $c$ 的每个闭子区间上 $f$ 都可积，则
+  \begin{enumerate}[label=(\arabic*)]
+    \item 右边两项分别收敛时，定义
+    \[
+      \int_a^b f(x)\dd x:=\int_a^c f(x)\dd x+\int_c^b f(x)\dd x.
+    \]
+    只要有一项不收敛，就称左边发散。其中
+    \[
+      \int_a^c f(x)\dd x=\lim_{\eps_1\to0^+}\int_a^{c-\eps_1}f(x)\dd x,
+      \qquad
+      \int_c^b f(x)\dd x=\lim_{\eps_2\to0^+}\int_{c+\eps_2}^b f(x)\dd x.
+    \]
+    \item 如果极限
+    \[
+      \lim_{\delta\to0^+}\int_{[a,b]\setminus(c-\delta,c+\delta)}f(x)\dd x
+    \]
+    存在且有限，则称 $f$ 在 $[a,b]$ 上的 Cauchy 主值积分收敛，记为
+    \[
+      \mathrm{p.v.}\int_a^b f(x)\dd x
+      =\lim_{\delta\to0^+}\int_{[a,b]\setminus(c-\delta,c+\delta)}f(x)\dd x.
+    \]
+  \end{enumerate}
+\end{definition}
+\end{courseconcept}
+
+若两端都需取极限，或有限个瑕点与无穷远同时出现，先在普通点处分段，使每一段至多留一个须取极限的端点。各段都收敛时才把它们相加。移动普通分点只会在相邻两段间移入、移出同一个有限积分。
+
+\subsection{例题}
+
+\begin{example}
+  $\displaystyle\int_{-1}^1\frac{1}{x}\dd x$ 发散，但 $\displaystyle\mathrm{p.v.}\int_{-1}^1\frac{1}{x}\dd x$ 收敛且等于 $0$。
+  左右分别截去长 $\eps_1,\eps_2$ 的部分，两段积分的和是 $\ln(\eps_1/\eps_2)$。令两者相等只能得到主值，若让比值等于 $2$，结果就变为 $\ln2$。
+\end{example}
+
+\begin{classroomqa}[{左边取 $1/x$，右边改为 $1/\sin x$，在 $[-1,1]$ 上还存在主值吗？}]
+两段分别发散，但对称删去 $(-s,s)$ 后，把左段反射到右边，和便成为
+\[
+ \int_s^1\left(\frac1{\sin x}-\frac1x\right)\dd x
+   =\int_s^1\frac{x-\sin x}{x\sin x}\dd x.
+\]
+因 $x-\sin x\sim x^3/6$ 且 $x\sin x\sim x^2$，被积函数在零点能连续补零。故主值存在。再用 $(\ln\tan(x/2))'=1/\sin x$，得到主值为 $\ln(2\tan(1/2))$。抵消只需要消去发散的主项，原函数在两边无需有奇对称性。
+\end{classroomqa}
+
+\begin{example}
+  讨论 $\displaystyle\int_0^1\frac{1}{x^p}\dd x$ 的敛散性（$p\in\R$）。
+\end{example}
+\begin{solution}
+  情形 1：若 $p\le0$，在 $x=0$ 处按右极限补值，便是普通的 Riemann 积分。
+
+  情形 2：若 $p>0$，$x=0$ 为瑕点。对 $0<a<1$，
+  \[
+    \int_a^1\frac{\dd x}{x^p}=
+    \begin{cases}
+      -\ln a,&p=1,\\[4pt]
+      \dfrac{1}{1-p}(1-a^{1-p}),&p\ne1.
+    \end{cases}
+  \]
+  若 $p\in(0,1)$，则 $\displaystyle\lim_{a\to0^+}\int_a^1\frac{\dd x}{x^p}$ 收敛，故 $\displaystyle\int_0^1\frac{\dd x}{x^p}$ 收敛；若 $p\ge1$，则 $\displaystyle\lim_{a\to0^+}\int_a^1\frac{\dd x}{x^p}$ 发散。
+\end{solution}
+
+同一个 $x^{-p}$，在无穷远收敛要求 $p>1$，在零点收敛却要求 $p<1$。两处都要检查时，不能只凭其中一端的估计下结论。
+\noindent \textbf{练习}\quad $\displaystyle\int_0^1\frac{(\ln x)^p}{x}\dd x$。
+
+\noindent \textbf{提示：}原式在实数范围内只考虑负底数的 $p$ 次幂有意义的情形。若要讨论任意实数 $p$，可将分子改为 $|\ln x|^p$。令 $t=-\ln x$，绝对值积分化为 $\int_0^\infty t^p\dd t$，两端的收敛条件相反。原式有实数意义时符号固定，故也发散。
+
+\begin{example}
+  计算 $\displaystyle\int_0^1\ln x\,\dd x$。
+\end{example}
+\begin{solution}
+  $0$ 为瑕点。取 $a>0$ 后可在 $[a,1]$ 上分部积分；端点项 $a\ln a$ 的极限为零，因为 $u=\ln(1/a)\to+\infty$ 时 $u\ee^{-u}\to0$。因此
+  \[
+    \lim_{a\to0^+}\int_a^1\ln x\,\dd x
+    =\lim_{a\to0^+}(x\ln x-x)\Big|_{x=a}^1
+    =-1-0=-1.
+  \]
+\end{solution}
+
+\BookSection{10.3}{广义积分的敛散性}
+
+$\ee^{-x^2}$ 的原函数难写，尾部却比 $\ee^{-x}$ 更小。若把同样的比较用在 $\sin x/x$ 上，取绝对值以后只得到一个不可积的上界 $1/x$，把振荡的好处全丢了。这两处困难分别引向比较判别法与 Dirichlet 判别法。
+
+\subsection{比较判别法}
+
+先考虑 $f\ge0$ 的情形。每多计入一段，积分都不会减小。如果能找到一个与截点无关的上界，就能绕开求原函数的困难。
+
+\begin{courseboard}
+\begin{theorem}
+  设 $f:[a,+\infty)\to\R$，$f\ge0$，且对任意 $B>a$，$f\in R[a,B]$。则 $\displaystyle\int_a^{+\infty}f(x)\dd x$ 收敛，当且仅当
+  \[
+    F(x):=\int_a^x f(t)\dd t
+  \]
+  在 $[a,+\infty)$ 上有界。
+\end{theorem}
+\end{courseboard}
+\begin{proof}
+  \textbf{思路：}非负性保证截断积分 $F(x)$ 单调不减，由单调有界原理，其存在有限极限当且仅当有上界。
+
+  $f\ge0\Rightarrow F$ 在 $[a,+\infty)$ 上单调不减。故
+  \[
+    \int_a^{+\infty}f(x)\dd x\ \text{收敛}
+    \overset{\text{定义}}{\iff}
+    \lim_{x\to+\infty}F(x)\ \text{存在且有限}
+    \overset{F\text{ 增}}{\iff}
+    F\ \text{在 }[a,+\infty)\text{ 上有界}.
+  \]
+\end{proof}
+
+\begin{courseboard}
+\begin{theorem}[比较判别法]
+  设 $f,g:[a,+\infty)\to\R$，且对任意 $B>a$，$f,g\in R[a,B]$。若 $\exists M>0$，使得
+  \[
+    0\le f(x)\le Mg(x),\qquad\forall x\in[a,+\infty),
+  \]
+  则
+  \[
+    \int_a^{+\infty}g(x)\dd x\ \text{收敛}
+    \Rightarrow\int_a^{+\infty}f(x)\dd x\ \text{收敛},
+  \]
+  \[
+    \int_a^{+\infty}f(x)\dd x\ \text{发散}
+    \Rightarrow\int_a^{+\infty}g(x)\dd x\ \text{发散}.
+  \]
+  这两个结论互为逆否命题。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}在每个截断区间 $[a,x]$ 上由积分保序得 $0\le F(x)\le MG(x)$，直接借上一条有界性判据传递收敛性。
+
+  由 $g\ge0$ 且 $\displaystyle\int_a^{+\infty}g(x)\dd x$ 收敛，知
+  \[
+    G(x):=\int_a^x g(t)\dd t
+  \]
+  在 $[a,+\infty)$ 上有界。由 $0\le f\le Mg$，对
+  \[
+    F(x):=\int_a^x f(t)\dd t
+  \]
+  有 $0\le F(x)\le MG(x)$，故 $F$ 在 $[a,+\infty)$ 上有界，从而 $\displaystyle\int_a^{+\infty}f(x)\dd x$ 收敛。
+\end{proof}
+
+\begin{remark}
+  只在 $x\ge X$ 时满足比较式就够了，因为 $\int_a^X f$ 和 $\int_a^Xg$ 都是有限数。例如开头的 $\ee^{-x^2}$ 在 $x\ge1$ 时不超过 $\ee^{-x}$，故积分收敛。瑕点附近也只需比较靠近该点的一段。
+\end{remark}
+
+\begin{example}
+  判断 $\displaystyle\int_1^{+\infty}\frac{\dd x}{x\sqrt{x^2-x+1}}$ 的敛散性。
+\end{example}
+\begin{solution}
+  根号内的最高次项是 $x^2$，猜测被积函数与 $1/x^2$ 同阶。要证收敛，只须给被积函数一个可积的上界，也就是给分母一个正的下界。直接舍去 $-x$ 会使分母增大，方向恰好相反。把负项配进完全平方，便有
+  \[
+   x^2-x+1=\tfrac12(x^2+1)+\tfrac12(x-1)^2\ge\tfrac12 x^2,
+   \qquad
+   0<\frac1{x\sqrt{x^2-x+1}}\le\frac{\sqrt2}{x^2}.
+  \]
+  右端在 $[1,+\infty)$ 上的积分收敛，原积分也收敛。若把根号内的二次项改成 $x^3$，分母只会更大，同一个上界仍然适用。
+
+  不过，若要估计截断积分的误差，沿用二次式的上界就有些浪费了。把最高次幂提出根号，
+  \[
+    \frac1{x\sqrt{x^3-x+1}}
+    =\frac{x^{-5/2}}{\sqrt{1-x^{-2}+x^{-3}}}
+    \sim x^{-5/2}\qquad(x\to+\infty).
+  \]
+  这提示我们改用 $x^{-5/2}$ 比较。但须注意：无穷远等价式 $f(x)\sim g(x)$ 只保证在某个未指明的充分大阈值 $X$ 之后有比较关系，并不能直接用来估计从指定截点 $T$ 起的尾积分（事实上，这里对一切 $x>1$ 都有 $x^3-x+1<x^3$，被积函数反倒严格大于 $x^{-5/2}$）。若要沿用逐点比较法给出定量尾积分界，就须构造对一切 $x\ge T$ 成立的显式逐点不等式与明确常数。为此仍试着保留最高次项的一半：对 $x\ge1$，有 $x^3-2x+1=(x-1)(x^2+x-1)\ge0$，于是
+  \[
+    x^3-x+1=\tfrac12(x^3+1)+\tfrac12(x^3-2x+1)\ge\tfrac12 x^3.
+  \]
+  因此对 $T\ge1$，
+  \[
+    0<\int_T^\infty\frac{\dd x}{x\sqrt{x^3-x+1}}
+      \le\sqrt2\int_T^\infty x^{-5/2}\dd x
+      =\frac{2\sqrt2}{3T^{3/2}}.
+  \]
+  若沿用上一个界，只能得到 $\sqrt2/T$。
+\end{solution}
+
+\begin{example}
+  判断 $\displaystyle\int_0^{+\infty}x^\alpha\ee^{-x}\dd x$ 的敛散性（$\alpha\in\R$）。
+\end{example}
+\begin{solution}
+  无穷远处指数衰减可压过任意幂，而零点附近指数因子趋于 $1$。因而参数范围只由零点处的幂次决定。
+
+  1) 若 $\alpha\ge0$，则 $x=0$ 不是瑕点，只需考虑无穷积分。
+
+  想证明 $\exists M>0$，使得   \[
+    x^\alpha\ee^{-x}\le\frac{M}{x^2},\qquad\forall x\ge1.
+  \]
+  这是因为
+  \[
+    \lim_{x\to+\infty}\frac{x^\alpha\ee^{-x}}{1/x^2}
+    =\lim_{x\to+\infty}x^{\alpha+2}\ee^{-x}=0
+    \qquad(\text{L'Hôpital}),
+  \]
+  故存在 $X$，使得当 $x\ge X$ 时
+  \[
+    \frac{x^\alpha\ee^{-x}}{1/x^2}\le1.
+  \]
+  又在 $[1,X]$ 上，$x\mapsto\dfrac{x^\alpha\ee^{-x}}{1/x^2}$ 是连续函数，故有界。综上，
+  $x\mapsto\dfrac{x^\alpha\ee^{-x}}{1/x^2}$ 在 $[1,+\infty)$ 上有界，即 $\exists M>0$，使得   \[
+    x^\alpha\ee^{-x}\le\frac{M}{x^2}.
+  \]
+  由比较判别法及 $\displaystyle\int_1^{+\infty}\frac{\dd x}{x^2}$ 收敛，得 $\displaystyle\int_1^{+\infty}x^\alpha\ee^{-x}\dd x$ 收敛。
+
+  对 $[0,1]$ 上的 $\displaystyle\int_0^1x^\alpha\ee^{-x}\dd x$，它为 Riemann 积分，故
+  $\displaystyle\int_0^{+\infty}x^\alpha\ee^{-x}\dd x$ 收敛。
+
+  2) 若 $\alpha<0$，则 $0$ 为瑕点，考虑
+  \[
+    \int_0^1x^\alpha\ee^{-x}\dd x+\int_1^{+\infty}x^\alpha\ee^{-x}\dd x.
+  \]
+  其中 $\displaystyle\int_1^{+\infty}x^\alpha\ee^{-x}\dd x$ 收敛，因为
+  \[
+    x^\alpha\ee^{-x}\le\ee^{-x},\qquad\forall x\ge1.
+  \]
+  对 $\displaystyle\int_0^1x^\alpha\ee^{-x}\dd x$，注意到 $\forall x\in(0,1]$，
+  \[
+    0<\ee^{-1}x^\alpha\le x^\alpha\ee^{-x}\le x^\alpha.
+  \]
+  由比较判别法，
+  \[
+    \int_0^1x^\alpha\ee^{-x}\dd x\ \text{收敛}
+    \iff\int_0^1x^\alpha\dd x\ \text{收敛}
+    \iff\alpha\in(-1,0).
+  \]
+
+  综上，当 $\alpha>-1$ 时 $\displaystyle\int_0^{+\infty}x^\alpha\ee^{-x}\dd x$ 收敛；当 $\alpha\le-1$ 时 $\displaystyle\int_0^{+\infty}x^\alpha\ee^{-x}\dd x$ 发散。
+\end{solution}
+
+\begin{courseboard}
+\begin{proposition}[极限比较判别法]
+  设 $f,g:[a,+\infty)\to\R$ 非负，对任意 $B>a$ 在 $[a,B]$ 上可积，且 $g$ 在充分大的 $x$ 处严格为正。
+  \begin{enumerate}[label=(\arabic*)]
+    \item 若 $\displaystyle\lim_{x\to+\infty}\frac{f(x)}{g(x)}=L\in(0,+\infty)$，则 $\displaystyle\int_a^{+\infty}f(x)\dd x$ 与 $\displaystyle\int_a^{+\infty}g(x)\dd x$ 敛散性相同。
+    \item 若 $\displaystyle\lim_{x\to+\infty}\frac{f(x)}{g(x)}=0$，则
+    \begin{gather*}
+      \int_a^{+\infty}g(x)\dd x\ \text{收敛}
+      \Rightarrow\int_a^{+\infty}f(x)\dd x\ \text{收敛},\\
+      \int_a^{+\infty}f(x)\dd x\ \text{发散}
+      \Rightarrow\int_a^{+\infty}g(x)\dd x\ \text{发散}.
+    \end{gather*}
+  \end{enumerate}
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}由极限保号性在充分远处将比值夹在显式正常数之间，再直接套用比较判别法。
+
+  (1) 取 $\eps=L/2>0$，由极限定义存在 $X\ge a$，使当 $x\ge X$ 时 $g(x)>0$ 且 $\bigl|f(x)/g(x)-L\bigr|<L/2$，从而
+  \[
+    \frac{L}{2}g(x)\le f(x)\le \frac{3L}{2}g(x)\qquad(x\ge X).
+  \]
+  在 $[X,+\infty)$ 上双向应用比较判别法即知两积分同敛散。
+
+  (2) 取 $\eps=1$，存在 $X\ge a$ 使当 $x\ge X$ 时 $0\le f(x)\le g(x)$，由比较判别法即得单向推论。
+\end{proof}
+
+若比值趋于 $+\infty$，互换 $f,g$ 的角色即化归为情形 (2)；有限瑕点附近亦有完全平行的极限比较判别法。
+
+若被积函数变号，截断积分有界就不够了。例如 $\int_0^B\cos x\dd x=\sin B$ 有界却没有极限。可以先试着抛开符号估计，再判断正负抵消是否必不可少。
+
+\subsection{绝对收敛与条件收敛}
+
+\begin{courseconcept}
+\begin{definition}[绝对收敛与条件收敛]
+  设 $f:[a,+\infty)\to\R$，对任意 $B>a$ 在 $[a,B]$ 上可积。
+  \begin{enumerate}[label=(\arabic*)]
+    \item 如果 $\displaystyle\int_a^{+\infty}|f(x)|\dd x$ 收敛，则称 $f$ 在 $[a,+\infty)$ 上的无穷积分{\bfseries 绝对收敛}，或称 $\displaystyle\int_a^{+\infty}f(x)\dd x$ 绝对收敛；
+    \item 如果 $\displaystyle\int_a^{+\infty}|f(x)|\dd x$ 发散，但 $\displaystyle\int_a^{+\infty}f(x)\dd x$ 收敛，则称 $\displaystyle\int_a^{+\infty}f(x)\dd x$ {\bfseries 条件收敛}。
+  \end{enumerate}
+\end{definition}
+\end{courseconcept}
+
+\begin{courseboard}
+\begin{proposition}
+  设 $f$ 如上。若 $\displaystyle\int_a^{+\infty}|f(x)|\dd x$ 收敛，则 $\displaystyle\int_a^{+\infty}f(x)\dd x$ 收敛。
+\end{proposition}
+\end{courseboard}
+\begin{proof}
+  \textbf{思路：}借积分绝对值不等式 $\bigl|\int_A^B f\bigr|\le\int_A^B|f|$ 把任意尾段交给绝对值积分的 Cauchy 准则控制，全程无须原函数。
+
+  用 Cauchy 收敛准则。任取 $\eps>0$，由条件存在 $M_\eps\ge a$，使得 $\forall B>A\ge M_\eps$，都有
+  \[
+    \Bigl|\int_A^B|f(x)|\dd x\Bigr|\le\eps.
+  \]
+  于是
+  \[
+    \Bigl|\int_A^B f(x)\dd x\Bigr|
+    \le\int_A^B|f(x)|\dd x\le\eps.
+  \]
+  由 Cauchy 收敛准则，$\displaystyle\int_a^{+\infty}f(x)\dd x$ 收敛。
+\end{proof}
+
+\begin{remark}
+  在上述局部可积假设下，若存在局部可积函数 $g$ 满足 $|f(x)|\le g(x)$（对充分大的 $x$ 成立即可）且 $\displaystyle\int_a^{+\infty}g(x)\dd x$ 收敛，则由比较判别法知 $\displaystyle\int_a^{+\infty}|f(x)|\dd x$ 收敛，故 $\displaystyle\int_a^{+\infty}f(x)\dd x$ 绝对收敛。
+\end{remark}
+
+\begin{example}
+  讨论 $\displaystyle\int_1^{+\infty}\frac{\cos x}{x^p}\dd x$（$p\in\R$）的敛散性、绝对收敛性与条件收敛性。
+\end{example}
+\begin{solution}
+  原积分可利用余弦的振荡，取绝对值后却不能。用 $\cos^2x$ 作下界，它分解出的常数项能检验绝对收敛的临界指数；$p\le0$ 时则直接取正半波否定 Cauchy 准则。
+
+  情形 1：若 $p>1$，则
+  \[
+    \Bigl|\frac{\cos x}{x^p}\Bigr|\le\frac{1}{x^p},
+  \]
+  而 $\displaystyle\int_1^{+\infty}\frac{\dd x}{x^p}$ 收敛，故原积分绝对收敛。
+
+  情形 2：若 $0<p\le1$，证明其条件收敛。对 $1\le A<B$，由积分第二中值定理，存在 $\xi\in[A,B]$，使得
+  \[
+    \int_A^B\frac{\cos x}{x^p}\dd x
+    =\frac{1}{A^p}\int_A^\xi\cos x\,\dd x
+    +\frac{1}{B^p}\int_\xi^B\cos x\,\dd x.
+  \]
+  故
+  \[
+    \Bigl|\int_A^B\frac{\cos x}{x^p}\dd x\Bigr|
+    \le\frac{2}{A^p}+\frac{2}{B^p}.
+  \]
+  于是对任意 $\eps>0$，存在 $M_\eps\ge1$，使得当 $M_\eps\le A<B$ 时，都有
+  \[
+    \Bigl|\int_A^B\frac{\cos x}{x^p}\dd x\Bigr|\le\eps.
+  \]
+  由 Cauchy 收敛准则，$\displaystyle\int_1^{+\infty}\frac{\cos x}{x^p}\dd x$ 对 $p\in(0,1]$ 收敛。
+
+  下证 $\displaystyle\int_1^{+\infty}\Bigl|\frac{\cos x}{x^p}\Bigr|\dd x$ 发散。
+
+  法一。取 $J_k=[k\pi-\pi/3,k\pi+\pi/3]$（$k\ge1$），$E=\bigcup_{k\ge1}J_k$。在这些互不相交的区间上 $|\cos x|\ge1/2$，故
+  \[
+    \Bigl|\frac{\cos x}{x^p}\Bigr|\ge
+    \begin{cases}
+      0,&x\notin E,\\[4pt]
+      \dfrac{1}{2x^p},&x\in E,
+    \end{cases}
+    =:g(x).
+  \]
+  在 $J_k$ 上有 $x\le 2k\pi$，故该段 $g$ 的积分至少为 $(\pi/3)(2k\pi)^{-p}$。由于 $\sum_{k=1}^N k^{-p}\ge\int_1^{N+1}x^{-p}\dd x\to+\infty$，各段累加可知 $\int_1^{+\infty}g(x)\dd x$ 发散。
+
+  法二。希望从绝对值中分离出一个不振荡的正项。平方既给出下界，又可用倍角公式：
+  \[
+    \Bigl|\frac{\cos x}{x^p}\Bigr|
+    \ge\frac{\cos^2x}{x^p}
+    =\frac{1}{2x^p}+\frac{\cos2x}{2x^p}.
+  \]
+  令 $t=2x$，下限变成 $2$，积分化为已证收敛的余弦积分乘以 $2^{p-1}$，故 $\displaystyle\int_1^{+\infty}\frac{\cos2x}{x^p}\dd x$ 收敛；而当 $p\in(0,1]$ 时，$\displaystyle\int_1^{+\infty}\frac{\dd x}{x^p}$ 发散。故 $\displaystyle\int_1^{+\infty}\frac{\cos^2x}{x^p}\dd x$ 发散，由比较判别法，$\displaystyle\int_1^{+\infty}\Bigl|\frac{\cos x}{x^p}\Bigr|\dd x$ 发散。
+
+  情形 3：若 $p\le0$，对每个 $n\in\Z_+$ 取 $A_n=2n\pi$、$B_n=2n\pi+\pi/3$。在此区间上 $\cos x\ge1/2$ 且 $x^{-p}\ge1$（因 $x\ge2\pi>1$、$-p\ge0$），故
+  \[
+    \int_{A_n}^{B_n}\frac{\cos x}{x^p}\dd x\ge\frac12\cdot\frac\pi3=\frac\pi6,
+  \]
+  与 Cauchy 收敛准则矛盾，因此原积分发散。
+\end{solution}
+
+\begin{example}
+  讨论 $\displaystyle\int_1^{+\infty}x^\alpha\cos(x^2)\dd x$ 与 $\displaystyle\int_0^{+\infty}x^\alpha\cos(x^2)\dd x$（$\alpha\in\R$）的敛散性与绝对、条件收敛性。
+\end{example}
+\begin{solution}
+  对 $[1,+\infty)$ 上的积分，在 $[1,\sqrt B]$ 上作换元 $t=x^2$，得
+  \[
+    \int_1^{\sqrt B}x^\alpha\cos(x^2)\dd x
+    =\frac12\int_1^B\frac{\cos t}{t^{(1-\alpha)/2}}\dd t,
+    \qquad
+    \int_1^{\sqrt B}\bigl|x^\alpha\cos(x^2)\bigr|\dd x
+    =\frac12\int_1^B\frac{|\cos t|}{t^{(1-\alpha)/2}}\dd t.
+  \]
+  记 $p=(1-\alpha)/2$，直接套用上例的分类即得 $\displaystyle\int_1^{+\infty}x^\alpha\cos(x^2)\dd x$ 的完整结果：
+  \begin{itemize}
+    \item $p>1$ 即 $\alpha<-1$ 时绝对收敛；
+    \item $0<p\le1$ 即 $-1\le\alpha<1$ 时条件收敛（特别地，当 $0<\alpha<1$ 如 $\alpha=1/2$ 时，被积函数在无穷远处无界，积分依然收敛）；
+    \item $p\le0$ 即 $\alpha\ge1$ 时发散。
+  \end{itemize}
+  若将下限改为 $0$，还须在 $x=1$ 处拆出 $\displaystyle\int_0^1 x^\alpha\cos(x^2)\dd x$。在 $(0,1]$ 上 $\cos(x^2)\ge\cos1>0$ 且 $\lim_{x\to0^+}\cos(x^2)=1$，由极限比较判别法，此端收敛（且绝对收敛）当且仅当 $\displaystyle\int_0^1 x^\alpha\dd x$ 收敛，即 $\alpha>-1$。合并两端可知：$\displaystyle\int_0^{+\infty}x^\alpha\cos(x^2)\dd x$ 收敛当且仅当 $-1<\alpha<1$，且在此范围内恒为条件收敛。
+\end{solution}
+
+\subsection{Dirichlet 判别法与 Abel 判别法}
+
+前例实际只用了两件事，余弦在任意有限区间上的积分有同一个上界和下界，权重 $x^{-p}$ 单调趋于零。把两种作用分开，就能处理更一般的乘积。
+
+\begin{courseboard}
+\begin{theorem}[Dirichlet 判别法]
+  设 $f,g:[a,+\infty)\to\R$，对任意 $B>a$ 在 $[a,B]$ 上可积。若
+  \begin{enumerate}[label=(\arabic*)]
+    \item $\displaystyle F(x):=\int_a^x f(t)\dd t$ 在 $[a,+\infty)$ 上有界；
+    \item $g$ 在 $[a,+\infty)$ 上单调，且 $\displaystyle\lim_{x\to+\infty}g(x)=0$，
+  \end{enumerate}
+  则 $\displaystyle\int_a^{+\infty}f(x)g(x)\dd x$ 收敛。
+\end{theorem}
+\end{courseboard}
+\begin{proof}
+  \textbf{思路：}对任意尾段 $[A,B]$ 套用积分第二中值定理，把两段积分改写为有界函数 $F$ 的值差，从而将尾积分绝对值控制在 $2C(|g(A)|+|g(B)|)$ 内，满足 Cauchy 准则。
+
+  对任意的 $a\le A<B$，考虑 $\displaystyle\Bigl|\int_A^B f(x)g(x)\dd x\Bigr|$。
+
+  由 $g$ 单调，由积分第二中值定理，$\exists\xi\in[A,B]$，使得   \[
+    \int_A^B f(x)g(x)\dd x
+    =g(A)\int_A^\xi f(x)\dd x+g(B)\int_\xi^B f(x)\dd x.
+  \]
+  于是
+  \begin{align*}
+    \Bigl|\int_A^B f(x)g(x)\dd x\Bigr|
+    &\le|g(A)|\cdot\Bigl|\int_A^\xi f(x)\dd x\Bigr|
+    +|g(B)|\cdot\Bigl|\int_\xi^B f(x)\dd x\Bigr|\\
+    &=|g(A)|\cdot|F(\xi)-F(A)|+|g(B)|\cdot|F(B)-F(\xi)|.
+  \end{align*}
+  由 $F$ 的有界性，取 $C>0$ 使 $|F(x)|\le C$，$\forall x\in[a,+\infty)$，故
+  \[
+    |F(\xi)-F(A)|\le2C,\qquad |F(B)-F(\xi)|\le2C.
+  \]
+  又由 $\displaystyle\lim_{x\to+\infty}g(x)=0$，$\forall\eps>0$，存在 $M_\eps\ge a$，使得当 $A,B\ge M_\eps$ 时，都有
+  \[
+    |g(A)|,\ |g(B)|\le\frac{\eps}{4C}.
+  \]
+  这样
+  \[
+    \Bigl|\int_A^B f(x)g(x)\dd x\Bigr|
+    \le\frac{\eps}{4C}\cdot2C+\frac{\eps}{4C}\cdot2C=\eps.
+  \]
+  由 Cauchy 收敛准则，$\displaystyle\int_a^{+\infty}f(x)g(x)\dd x$ 收敛。
+\end{proof}
+
+\begin{example}
+  证明 $\displaystyle\int_1^{+\infty}x^p\sin(\ee^x)\dd x$ 收敛，$\forall p\in\R$。
+\end{example}
+\begin{proof}
+  \textbf{思路：}直接看 $x^p$ 在 $p>0$ 时甚至无界；作换元 $t=\ee^x$ 将相位拉直后，微分带出衰减因子 $1/t$，使新权重 $(\ln t)^p/t$ 最终单调趋零，从而可套用 Dirichlet 判别法。
+
+  作变量替换 $t=\ee^x$，则
+  \[
+    \int_1^B x^p\sin(\ee^x)\dd x
+    =\int_\ee^{\ee^B}\frac{(\ln t)^p}{t}\sin t\,\dd t.
+  \]
+  故 $\displaystyle\int_1^{+\infty}x^p\sin(\ee^x)\dd x$ 的敛散性等价于
+  $\displaystyle\int_\ee^{+\infty}\frac{(\ln t)^p}{t}\sin t\,\dd t$ 的敛散性。
+
+  注意到 $F(x):=\displaystyle\int_\ee^x\sin t\,\dd t$ 在 $[\ee,+\infty)$ 上有界，且
+  \[
+    \lim_{t\to+\infty}\frac{(\ln t)^p}{t}=0.
+  \]
+  再看 $g(x):=\dfrac{(\ln x)^p}{x}$ 的单调性。由
+  \[
+    g'(x)=\frac{(\ln x)^{p-1}}{x^2}(p-\ln x)
+  \]
+  知 $g$ 在 $[X,+\infty)$ 上单调递减，其中 $X=\max\{\ee,\ee^p\}$。由 Dirichlet 判别法，$\displaystyle\int_X^{+\infty}\frac{(\ln t)^p}{t}\sin t\,\dd t$ 收敛。补回有限段 $[\ee,X]$ 不影响收敛性，故原积分对一切 $p\in\R$ 都收敛。
+\end{proof}
+
+\begin{courseboard}
+\begin{theorem}[Abel 判别法]
+  设 $f,g:[a,+\infty)\to\R$，对任意 $B>a$ 在 $[a,B]$ 上可积。若
+  \begin{enumerate}[label=(\arabic*)]
+    \item $\displaystyle\int_a^{+\infty}f(x)\dd x$ 收敛；
+    \item $g$ 在 $[a,+\infty)$ 上单调有界，
+  \end{enumerate}
+  则 $\displaystyle\int_a^{+\infty}f(x)g(x)\dd x$ 收敛。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}单调有界函数 $g$ 必有有限极限 $L$，将 $g$ 拆为 $L+(g-L)$；常数项由原积分收敛处理，而 $F(x)=\int_a^x f$ 因收敛且局部连续必全局有界，故余项满足 Dirichlet 判别法。
+
+  由条件，$\displaystyle\lim_{x\to+\infty}g(x)=L\in\R$，故 $g(x)-L$ 在 $[a,+\infty)$ 上单调，且
+  \[
+    \lim_{x\to+\infty}[g(x)-L]=0.
+  \]
+  因 $F(x)=\int_a^xf$ 在无穷远有有限极限，且在每个有限闭区间连续，故在整个半轴有界。由 Dirichlet 判别法，$\displaystyle\int_a^{+\infty}f(x)[g(x)-L]\dd x$ 收敛。又 $\displaystyle\int_a^{+\infty}f(x)\dd x$ 收敛，由线性性，
+  \[
+    \int_a^{+\infty}f(x)g(x)\dd x
+  \]
+  收敛。
+\end{proof}
+
+\begin{remark}
+  对照 Dirichlet 判别法与 Abel 判别法：Abel 判别法将条件 (1) 加强（有界 $\to$ 收敛），条件 (2) 减弱（单调趋零 $\to$ 单调有界）。与比较判别法一样，这两条判别法也可截去有限段。因此，Dirichlet 和 Abel 判别法中的单调性均只要求{\bfseries 最终单调}（即存在 $X\ge a$ 使 $g$ 在 $[X,+\infty)$ 上单调，如前例 $p>1$ 的情形）。事实上，$\int_X^x f=F(x)-F(X)$ 的有界性或收敛性与 $F(x)$ 等价。
+\end{remark}
+
+\begin{example}[Laplace 变换的收敛范围]
+设 $f$ 在每个 $[0,B]$ 上可积。若
+\[
+ L(s_0)=\int_0^\infty \ee^{-s_0x}f(x)\dd x
+\]
+对实数 $s_0$ 收敛，则每个实数 $s\ge s_0$ 都使 $L(s)$ 收敛。事实上，保留已知可积的因子 $\ee^{-s_0x}f(x)$，余下的 $\ee^{-(s-s_0)x}$ 在正半轴单调有界。直接用 Abel 判别法即可，不必预先知道 $L(s_0)$ 是否绝对收敛。
+\end{example}
+
+\begin{example}[收敛的积分与不消失的尖峰]
+把一致连续放宽为普通连续，结论就不再成立，两者的差别可从峰宽看出。令
+\[
+ f(x)=\sum_{n=1}^\infty\max\{1-2^{n+2}|x-n|,0\},\qquad x\ge0.
+\]
+每个有界区间只碰到有限个峰，故 $f$ 连续。各峰互不重叠，第 $n$ 个三角形的面积为 $2^{-n-2}$，总面积为 $1/4$。可是对每个正整数 $n$ 都有 $f(n)=1$。
+\begin{center}
+\begin{tikzpicture}[x=2.4cm,y=1.6cm,>=Stealth]
+ \draw[->] (0,0)--(4.5,0) node[right] {$x$};
+ \draw[->] (0,0)--(0,1.3) node[above] {$f(x)$};
+ \draw[gray,densely dotted] (0,1) node[left,black] {$1$}--(4,1);
+ \foreach \n in {1,2,3,4}{
+  \pgfmathsetmacro{\w}{2^(-\n-2)}
+  \filldraw[fill=SpikeShade,draw=CourseResult,thick] ({\n-\w},0)--(\n,1)--({\n+\w},0)--cycle;
+  \node[below] at (\n,0) {$\n$};
+ }
+\end{tikzpicture}
+\end{center}
+如果 $f$ 在半直线上一致连续，且 $\int_0^\infty f$ 收敛，就不能有一列 $x_j\to\infty$ 使 $|f(x_j)|\ge\varepsilon>0$。否则可固定 $\delta>0$，让 $[x_j,x_j+\delta]$ 上的函数值与 $f(x_j)$ 相差不到 $\varepsilon/2$。在每个这样的区间里函数同号，积分的绝对值至少为 $\delta\varepsilon/2$，违反 Cauchy 准则。可见即使允许变号，一致连续也能排除图中越来越窄的尖峰。
+\end{example}
+
+无穷远处的困难也可移到有限端点。设 $a>0$，$f$ 在每个 $[a,B]$ 上可积。在有限区间先作 $x=1/t$，则
+\[
+ \int_a^B f(x)\dd x=\int_{1/B}^{1/a}\frac{f(1/t)}{t^2}\dd t .
+\]
+令 $B\to\infty$，右边的下限遍历所有充分小的正数，故两边同敛散。右端在零点附近若有界，补一个端点值后还可以是普通积分。
+
+\BookSection{10.4}{Riemann 积分的局限与 Lebesgue 积分}
+
+前两节虽然把 Riemann 积分推广到了无穷区间和无界函数，但它在处理极限交换与不规则集合时仍存在根本局限，主要体现在以下两点：
+\begin{enumerate}[label=(\arabic*)]
+  \item 通常的 Riemann 积分要求区间有界、函数有界且间断点集为零测集。处理无穷区间或无界函数时，要另行引入广义积分。
+  \item 即使可积函数列有共同的界，逐点极限也可能不再可积。
+\end{enumerate}
+
+具体而言，设 $\{f_n\}_{n=1}^\infty$，$f_n:[0,1]\to\R$，$f_n\in R[0,1]$，
+\[
+  f(x):=\lim_{n\to\infty}f_n(x),\qquad x\in[0,1]
+\]
+为逐点极限，但可能 $f\notin R[0,1]$。
+
+例如 §9.2 中已经构造过这样的函数列：将 $[0,1]$ 上的有理数排成 $q_1,q_2,\dots$，令
+\[
+  D_n(x)=\mathbf{1}_{\{q_1,\dots,q_n\}}(x)=
+  \begin{cases}
+    1,&x\in\{q_1,\dots,q_n\},\\
+    0,&\text{其他}.
+  \end{cases}
+\]
+每个 $D_n$ 只有有限个非零点，故 $D_n\in R[0,1]$ 且积分为零；但任给有理点 $q_j$，从 $n=j$ 起函数值恒为 $1$，所有无理点处始终为零，因而逐点极限恰为不可 Riemann 积的 Dirichlet 函数 $D$。
+
+\noindent \textbf{Lebesgue 积分}
+
+前例中的有理点集虽稠密，仍是零测集。若按函数值把定义域分成几块，允许每一块是可测集，就可直接让这个集合的贡献为零。以下只介绍构造的起点。取非负简单函数
+\[
+  \varphi(x)=\sum_{k=1}^N c_k\mathbf{1}_{E_k}(x),
+\]
+其中 $\mathbf{1}_{E_k}$ 为示性函数，$E_k$ 两两不交且 Lebesgue 可测，$c_k>0$，其余点处函数为零。定义
+\[
+  \int_{\R}\varphi(x)\dd x=\sum_{k=1}^N c_k m(E_k),
+\]
+其中 $m(E_k)$ 为 $E_k$ 的“长度”，即 Lebesgue 测度。
+
+对非负可测函数，取不超过它的所有非负简单函数的积分的上确界，允许为 $+\infty$。例如可数集的示性函数在这里积分为零。对实值可测函数，令 $f^+=\max(f,0)$、$f^-=\max(-f,0)$。两部分的积分都有限时，才得到有限的 Lebesgue 积分 $\int f=\int f^+-\int f^-$。
+
+条件收敛的广义积分为什么不能这样相减？在任一截断区间 $I$ 上，按通常的 Riemann 积分计算，
+\[
+  \int_I f^\pm=\frac12\left(\int_I |f|\pm\int_I f\right).
+\]
+扩大截断区间时，$\int_I f$ 有有限极限而 $\int_I|f|$ 趋于正无穷，故两部分的积分都趋于正无穷。对 $f^\pm$ 分别在 $I$ 上取分割，每段以下确界为高度，在分点和区间外补零，得到不超过它的非负简单函数。这些简单函数的积分就是 Darboux 下和，其上确界为 $\int_I f^\pm$。因此两部分的 Lebesgue 积分也都为正无穷，不能相减。
+
+\begin{classroomqa}[用三角函数的和逼近一个无界函数，误差能变小吗？]
+取 $f(x)=x^{-1/3}$，$0<x\le1$。每个有限三角和都在 $[0,1]$ 上有界，故它同 $f$ 的差在零点附近无界。可是要量平方误差，零点附近一小段的贡献却是
+\[
+  \int_0^\delta |f(x)|^2\dd x=3\delta^{1/3}\longrightarrow0.
+\]
+例如先把这小段上的函数值改成零，平方误差恰好就是上式。这个计算只说明可以先截去奇性。后面研究 Fourier 级数时，还要证明怎样用三角多项式使整个周期的平方误差任意小。
+\end{classroomqa}
+
+章首的两个问题都可以用截断回答。对 $\ln x$，端点项趋于零，积分为 $-1$。对 $\ee^{-x^2}$，尾部由 $\ee^{-x}$ 控制，已知积分为有限正数。比较只解决了收敛性，具体数值还可以用二重积分和极坐标求出。
+
+\begin{chapterreview}
+\ReviewSection{先截断，再放开端点}
+普通 Riemann 积分要求有限闭区间上的有界函数。对 $[a,+\infty)$ 上的 $f$，先要求每个有限区间 $[a,B]$ 上可积，再看 $F(B)=\int_a^B f(x)\dd x$ 是否在 $B\to+\infty$ 时趋于有限实数。对 $(a,b]$ 上在 $a$ 附近无界的函数，先要求每个 $[s,b]$（$a<s<b$）上可积，再取 $s\to a^+$ 的极限。若有两个困难端点或内部瑕点，就在中间分段，各自的极限都必须存在。
+
+主值只检查一类对称截断。对 $1/x$ 在 $[-1,1]$ 上的积分，零点两侧分别截去 $\eps_1,\eps_2$ 后的和为 $\ln(\eps_1/\eps_2)$，没有独立于趋近方式的极限。只取 $\eps_1=\eps_2$ 得主值零。同样，$\int_{-A}^{A}x\dd x=0$ 不能推出全实轴上积分收敛。
+
+\ReviewSection{不用求原函数怎样判定}
+由 $F(B)-F(A)=\int_A^B f$，Cauchy 准则要求每给 $\eps>0$，能找到 $M$，只要 $B>A\ge M$ 就有 $|\int_A^B f|<\eps$。必须任取两截点。例如 $\cos x$ 每个完整周期的积分为零，但从 $2n\pi$ 到 $2n\pi+\pi/2$ 的积分总是 $1$。
+
+当 $f\ge0$ 时，$F$ 单调不减，有上界就收敛。若 $f,g$ 局部可积且 $0\le f\le Cg$，$C>0$，则 $g$ 的积分收敛可推出 $f$ 的积分收敛，$f$ 的积分发散可推出 $g$ 的积分发散。比较式在困难端点附近成立即可。若 $g$ 最终为正且 $f/g$ 趋于有限正数，两者可以互相控制。若比值趋零，仍只能作单向判断。
+
+幂函数给出两套相反的尺度。用 $x^{1-p}/(1-p)$ 计算截断积分，$p=1$ 时改用 $\ln x$，便得
+\[
+ \int_1^\infty x^{-p}\dd x\ \text{收敛}\iff p>1,\qquad
+ \int_0^1 x^{-p}\dd x\ \text{收敛}\iff p<1.
+\]
+在 $[2,\infty)$ 上，令 $t=\ln x$，$\dd x/[x(\ln x)^p]$ 就变成 $\dd t/t^p$。对 $x^\alpha\ee^{-x}$，无穷远处因 $x^{\alpha+2}\ee^{-x}\to0$ 可与 $x^{-2}$ 比较，零点附近 $\ee^{-x}$ 夹在两个正常数之间，故在 $(0,\infty)$ 上积分收敛当且仅当 $\alpha>-1$。类似地，$\ee^{-x^2}\le\ee^{-x}$（$x\ge1$）保证无穷远收敛。对 $\ln x$，由 $x\ln x\to0$（$x\to0^+$），截断后分部积分得 $\int_0^1\ln x\dd x=-1$。
+
+\ReviewSection{保留振荡产生的抵消}
+设 $f$ 在每个 $[a,B]$ 上可积。若 $\int_a^\infty|f|$ 收敛，就称绝对收敛。由 $|\int_A^Bf|\le\int_A^B|f|$ 和 Cauchy 准则，原积分也收敛。原积分收敛而绝对值积分发散，称条件收敛。
+
+设 $f,g$ 在每个有限闭子区间上可积。若 $|F(x)|=|\int_a^xf|\le K$，且 $g$ 单调趋零，积分第二中值定理把 $\int_A^B fg$ 写成 $g(A)\int_A^\xi f+g(B)\int_\xi^B f$。两段积分各为两个 $F$ 值之差，故
+\[
+ \left|\int_A^B fg\right|\le2K\bigl(|g(A)|+|g(B)|\bigr).
+\]
+右边能同时控制任意尾段，便是 Dirichlet 判别法。若已知 $\int_a^\infty f$ 收敛，$g$ 只需单调有界。此时 $F$ 有界，把 $g$ 写成极限 $L$ 加 $g-L$，常数项利用原积分收敛，余项用 Dirichlet 判别法，即得 Abel 判别法。
+
+例如 $\int_1^\infty x^{-p}\cos x\dd x$ 在 $p>0$ 时由 Dirichlet 判别法收敛。$p>1$ 时绝对收敛。当 $0<p\le1$，用 $|\cos x|\ge\cos^2x=(1+\cos2x)/2$，右侧除以 $x^p$ 后，常数项积分发散，振荡项积分收敛，故原积分条件收敛。
+
+若相位为 $x^2$，先在 $[1,\infty)$ 上考察尾部。换 $t=x^2$，则 $x^\alpha\cos(x^2)\dd x$ 变为 $\tfrac12t^{(\alpha-1)/2}\cos t\dd t$。$\alpha<1$ 时尾部收敛。其中绝对收敛恰要求 $(1-\alpha)/2>1$，即 $\alpha<-1$。$\alpha\ge1$ 时在 $t$ 轴取 $[2n\pi,2n\pi+\pi/3]$，余弦始终不小于 $1/2$，尾段积分不能趋于零。特别地，$\alpha=1/2$ 时被积函数 $x^{1/2}\cos(x^2)$ 无界，积分却收敛。若把下端移到 $0$，还要单独检验零点。因 $\cos(x^2)\to1$，这一端要求 $\alpha>-1$。合在一起，$\int_0^\infty x^\alpha\cos(x^2)\dd x$ 恰在 $-1<\alpha<1$ 时收敛，而且全是条件收敛。
+
+\ReviewSection{截断等式与逐点极限}
+在无穷区间上分部积分，若 $u,v$ 在各 $[a,B]$ 上可导且导数可积，先在该区间应用普通公式，两个积分与边界项任意两项有有限极限，才可由等式推出第三项也有有限极限。函数列的逐点极限也未必保留可积性。依次列出 $[0,1]$ 内有理数，前 $n$ 个点组成的有限集的示性函数积分都为零，其逐点极限却是不可 Riemann 积的 Dirichlet 函数。在 Lebesgue 积分中，可测集的示性函数的积分等于该集的测度，故这个极限函数积分为零。
+
+条件收敛也不等于 Lebesgue 可积。在截断区间 $I$ 上，正、负部 $f^\pm=(|f|\pm f)/2$ 的积分是 $(\int_I|f|\pm\int_I f)/2$。放开截点时这两个量均趋于正无穷，因而不能相减得到有限的 Lebesgue 积分。
+\end{chapterreview}
+
+\Needspace{5\baselineskip}
+\begin{furtherreading}
+《中册》§10.2 第 57--58 页，定理 10.2.1、10.2.2 及注 10.2.1。先看非负性怎样把截断积分的有界性变成收敛性，再追问去掉非负性以后为什么仅有上界不够。
+\end{furtherreading}

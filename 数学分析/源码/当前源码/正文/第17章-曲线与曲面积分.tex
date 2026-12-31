@@ -1,0 +1,1286 @@
+\chapter{循曲线辨弧长与功\quad 沿曲面分面积通量}
+
+沿一条弯曲的细绳从左到右量质量，再从右到左量，结果不变；若改算同一个力沿这条路径所做的功，反向走一遍，功却要变号。把绳子换成空间中的薄片曲面，也会遇到同样的分岔：面质量只管每小块的面积，流体穿过曲面的净通量却取决于先选定哪一侧为正。更出人意料的是，一维曲线可用内接折线长的上确界定义弧长，对二维圆柱面却可以构造出所有小三角形直径都趋于零、总面积却趋于无穷的内接折面。
+
+本回围绕“无向几何量与有向积分”的区分，系统建立曲线与曲面上的两类积分：先以折线长上确界刻画可求长曲线与有界变差函数（证明 $BV$ 函数的单调分解与弧长函数连续性），建立第一型曲线积分 $\int_\sigma f\,\dd s=\int_\alpha^\beta f(\sigma(t))|\sigma'(t)|\,\dd t$（§17.1）；再由变力做功引出随定向变号的第二型曲线积分 $\int_\sigma f\cdot\dd x=\int_\alpha^\beta f(\sigma(t))\cdot\sigma'(t)\,\dd t=\int_\sigma f\cdot\tau\,\dd s$（§17.2）；随后借 Schwarz 圆柱面反例阐明曲面面积必须控制切平面方向，以切向量平行多面体、Gram 行列式 $\sqrt{\det((D\vec\varphi)^{\mathsf{T}}D\vec\varphi)}$ 与 Hausdorff 测度建立面积公式与第一型曲面积分（§17.3）；最后以连续单位法向量场定义曲面定向（并以 Möbius 带说明不可定向性），建立第二型曲面积分（通量）、换参符号法则 $\det(DT)$ 与高维超曲面通量公式，为第十八回的 Green、Gauss、Stokes 公式及第十九回的微分形式奠定基础（§17.4）。
+
+\BookSection{17.1}{弧长、有界变差与第一型曲线积分}
+
+\subsection{连续参数曲线的求长}
+
+设想一条细绳沿空间曲线 $\gamma$ 摆放，在点 $x\in\gamma$ 处的线密度为 $\rho=\rho(x)$，怎样求整条绳子的总质量？
+
+沿用微积分“分割、求和、取极限”的基本思路：在 $\gamma$ 上依次取分点 $A_0,A_1,\dots,A_k$ 构成一个分割 $\Delta$，在第 $i$ 段小弧 $\widehat{A_{i-1}A_i}$ 上任取一点 $\xi_i$，作加权和
+\[
+  \sum_{i=1}^{k}\rho(\xi_i)\,\bigl|\Delta A_{i-1}A_i\bigr|,
+\]
+这里 $|\Delta A_{i-1}A_i|$ 先按该小段的弧长来理解。线密度是邻近小段的质量和长度之比的极限，若该段密度近于常数，它的质量便近于密度乘弧长。希望让分割趋细后得到一个与分法及选点无关的数。
+先假设密度连续。若尚未定义弧长，也可以先用弦长作近似。两者何时给出同一极限，还须比较所有小段误差之和。
+
+如何定义并计算空间曲线的弧长？核心想法仍是“以直代曲”：用内接折线的长度去逼近曲线。
+
+\begin{courseconcept}
+\begin{definition}[连续参数曲线]
+  设 $\sigma:[\alpha,\beta]\to\R^{n}$。若 $\sigma\in C[\alpha,\beta]$，则称 $\sigma$ 为 $\R^{n}$ 中的一条（连续）参数曲线。
+\end{definition}
+\end{courseconcept}
+
+对参数区间作分割并将相邻分点连成折线，折线长度的上确界便定义了曲线的弧长。
+
+\begin{courseconcept}
+\begin{definition}[可求长曲线与曲线长度]
+  任取 $[\alpha,\beta]$ 的分割 $P:\alpha=t_0<t_1<\cdots<t_k=\beta$，得折线长度
+  \[
+    L(\sigma,P):=\sum_{i=1}^{k}\bigl|\sigma(t_i)-\sigma(t_{i-1})\bigr|.
+  \]
+  如果
+  \[
+    L(\sigma):=\sup_{P}L(\sigma,P)<+\infty
+  \]
+  （上确界取遍 $[\alpha,\beta]$ 的所有分割 $P$），则称 $\sigma$ 为一条可求长曲线，并将 $L(\sigma)$ 称为曲线 $\sigma$ 的长度。
+\end{definition}
+\end{courseconcept}
+
+把一条弦换成经过新分点的两条弦，由三角不等式，折线长度不会减小。参数曲线还记录走过的次数。例如沿 $\sigma(t)=(\cos t,\sin t)$ 从 $t=0$ 走到 $4\pi$，每段圆弧都经过两次，长度为圆周长的两倍。
+
+\begin{remark}
+  \begin{enumerate}[label=(\arabic*)]
+    \item 存在不可求长的连续曲线，例如 Koch 雪花曲线。每次把一条线段换成四条长为原长三分之一的线段，各级顶点都保留在极限曲线上，故内接折线长按 $(4/3)^k$ 增长。
+    \item 若 $\sigma\in C^{1}[\alpha,\beta]$，则 $\sigma$ 可求长，且
+      \[
+        L(\sigma)=\int_{\alpha}^{\beta}\bigl|\sigma'(t)\bigr|\,\dd t.
+      \]
+  \end{enumerate}
+\end{remark}
+
+\noindent\textbf{参数步长趋零为何足够？} 对可求长的连续曲线，折线长在参数分割的最大步长趋于零时确实趋于 $L(\sigma)$。先固定一个折线长超过 $L(\sigma)-\eps$ 的分割 $P_0$。向任意分割 $P$ 中插入 $P_0$ 的分点，若 $P$ 的最大步长为 $\delta$，每插一点至多增加 $2\omega_\sigma(\delta)$，其中 $\omega_\sigma(\delta)$ 为参数相距不超过 $\delta$ 时曲线上两点距离的上确界。由一致连续性和 $P_0$ 的点数固定，增加量之和趋于零，而加细后的折线至少与 $P_0$ 一样长。
+
+若 $\sigma\in C^1$，由 $\sigma(t_i)-\sigma(t_{i-1})=\int_{t_{i-1}}^{t_i}\sigma'(t)\dd t$，各段弦长之和不超过 $\int_\alpha^\beta|\sigma'|$。反过来，每段弦长与 $|\sigma'(t_{i-1})|(t_i-t_{i-1})$ 的差的绝对值不超过 $\omega_{\sigma'}(\delta)(t_i-t_{i-1})$。求和后误差趋零，即得弧长公式。
+
+\begin{classroomqa}[把最长的一条弦当作分割的尺寸，够吗？]
+参数步长小，由一致连续性，各弦也短。反过来却未必。让一点走完一个圆周，回到出发点，再沿直线走一段。分割时第一段总取完整的圆周，其弦长为零，只把后面的直线段不断细分。最长弦趋于零，折线长却永远漏算了整个圆。若直接取所有分割的下确界，三角不等式给出的只是首尾间距离。折线越加细越长，正像 Darboux 下和，故要取上确界。
+\end{classroomqa}
+
+逐个检验所有内接折线的上确界并不方便；若把空间曲线按各个坐标分量拆开，便引出实函数有界变差的概念。
+
+\begin{courseconcept}
+\begin{definition}[有界变差函数与全变差]
+  设 $f:[\alpha,\beta]\to\R$。任给分割 $P:\alpha=t_0<t_1<\cdots<t_k=\beta$，记
+  \[
+    V(f;P):=\sum_{i=1}^{k}\bigl|f(t_i)-f(t_{i-1})\bigr|.
+  \]
+  若
+  \[
+    \bigvee_{\alpha}^{\beta}f:=\sup_{P}V(f;P)<+\infty,
+  \]
+  则称 $f$ 在 $[\alpha,\beta]$ 上有界变差，记为 $f\in BV[\alpha,\beta]$（bounded variation）。称 $\bigvee_{\alpha}^{\beta}f$ 为 $f$ 在 $[\alpha,\beta]$ 上的全变差（total variation）。
+\end{definition}
+\end{courseconcept}
+
+注意这一定义并不要求 $f$ 连续。下面看几类典型例子。
+
+\begin{example}
+  设 $f:[\alpha,\beta]\to\R$。
+  \begin{enumerate}[label=(\arabic*)]
+    \item 若 $f$ 单调，则 $f\in BV[\alpha,\beta]$。事实上，任取分割 $P$，
+      \[
+        V(f;P)=\sum_{i=1}^{k}\bigl|f(t_i)-f(t_{i-1})\bigr|
+        =\Bigl|\sum_{i=1}^{k}\bigl(f(t_i)-f(t_{i-1})\bigr)\Bigr|
+        =\bigl|f(\beta)-f(\alpha)\bigr|<+\infty.
+      \]
+    \item 若 $f$ 为 Lipschitz 连续，则 $f\in BV[\alpha,\beta]$。这是因为
+      \[
+        V(f;P)=\sum_{i=1}^{k}\bigl|f(t_i)-f(t_{i-1})\bigr|
+        \le\sum_{i=1}^{k}L\,|t_i-t_{i-1}|
+        =L(\beta-\alpha)<+\infty.
+      \]
+    \item 若 $f\in C^{1}[\alpha,\beta]$，则 $f$ 为 Lipschitz 连续，从而 $f\in BV[\alpha,\beta]$。
+    \item 取 $[\alpha,\beta]=[0,1]$，
+      \[
+        f(x):=\begin{cases}
+          x^{\gamma}\sin\dfrac{1}{x}, & x\in(0,1],\\[2pt]
+          0, & x=0.
+        \end{cases}
+      \]
+      则 $1^{\circ}$ 若 $\gamma\in(0,1]$，有 $f\notin BV[0,1]$；$2^{\circ}$ 若 $\gamma>1$，有 $f\in BV[0,1]$。
+
+      事实上，沿振荡峰谷取分点 $x_k=(\pi/2+k\pi)^{-1}$（$k\ge 1$），相邻两点的函数值异号，故相应变差和至少包含 $\sum x_k^\gamma$ 的部分和，当 $\gamma\le1$ 时该级数发散。若 $\gamma>1$，在 $(0,1]$ 上有 $|f'(x)|\le\gamma x^{\gamma-1}+x^{\gamma-2}$，右端在 $(0,1]$ 上广义可积；对任意分割中不含零点的每段用 $\int_{t_{i-1}}^{t_i}|f'(x)|\,\dd x$ 估计增量，含零点的首段再取右极限，即知全变差有限。
+  \end{enumerate}
+\end{example}
+
+\begin{courseboard}
+\begin{theorem}
+  连续参数曲线 $\sigma$ 可求长当且仅当其各分量均有界变差。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace  一条弦的长度既控制任一坐标改变量，又受全部坐标改变量绝对值之和控制。对同一分割比较便能同时得到两个方向。
+
+  记 $\sigma(t):=\bigl(x_1(t),\dots,x_n(t)\bigr)$。给定分割 $P:\alpha=t_0<t_1<\cdots<t_k=\beta$，则对任意 $i\in\{1,\dots,k\}$，$j\in\{1,\dots,n\}$，有
+  \[
+    \bigl|x_j(t_i)-x_j(t_{i-1})\bigr|
+    \le\bigl|\sigma(t_i)-\sigma(t_{i-1})\bigr|
+    \le\sum_{l=1}^{n}\bigl|x_l(t_i)-x_l(t_{i-1})\bigr|.
+  \]
+  对 $i$ 求和并取上确界，即可证得结论。
+\end{proof}
+
+\begin{courseboard}
+\begin{theorem}
+  $f\in BV[\alpha,\beta]$ 当且仅当存在 $[\alpha,\beta]$ 上的单调不减函数 $g,h$，使得
+  \[
+    f=g-h.
+  \]
+\end{theorem}
+\end{courseboard}
+
+由于单调函数均 Riemann 可积，由此即得如下推论。
+
+\begin{courseboard}
+\begin{corollary}
+  若 $f\in BV[\alpha,\beta]$，则 $f\in R[\alpha,\beta]$。
+\end{corollary}
+\end{courseboard}
+
+\noindent\textbf{想法：} 分别记下 $f$ 累计上升和累计下降的量。两者之和为总变差，之差为净增量，再配上起点常数就可还原 $f$。先把经过四个节点的折线想清楚。设 $f$ 依次取值 $0,2,-1,1$。从零开始，$g$ 只记上升，$h$ 只记下降。把同一段相减，正好恢复原来的增量。
+
+\begin{center}
+\begin{tikzpicture}[x=1.03cm,y=.44cm,font=\small]
+ \foreach \x/\a/\b/\c/\n in {0/2/-1/1/f,4.5/2/2/4/g,9/0/3/3/h}{
+  \begin{scope}[xshift=\x cm]
+   \draw[->] (-.25,0)--(3.5,0);
+   \draw[dashed,thin] (1,0)--(1,\a) (2,0)--(2,\b) (3,0)--(3,\c);
+   \draw[CourseResult,thick] (0,0)--(1,\a)--(2,\b)--(3,\c) node[above] {$\n$};
+   \foreach \t/\v in {0/0,1/\a,2/\b,3/\c}
+    \fill (\t,\v) circle (1.6pt);
+  \end{scope}
+ }
+\end{tikzpicture}
+\end{center}
+
+一般函数可能在很短的区间里就有无穷多次起落，无法依次找出所有升降段。留意每一步的增量和绝对增量之和、之差。这正是一维情形的
+\[
+  x^{+}=\frac{1}{2}\bigl(x+|x|\bigr),\qquad x^{-}=\frac{1}{2}\bigl(|x|-x\bigr)
+\]
+的推广。
+
+\begin{proof}
+  \textbf{思路：}\enspace  总变差的增量足以抵消函数的每一次下降或上升。因此把它分别加上和减去函数值，再各取一半。
+
+  令
+  \[
+    g(x):=\frac{1}{2}\Bigl(\bigvee_{\alpha}^{x}(f)+f(x)\Bigr),
+    \qquad
+    h(x):=\frac{1}{2}\Bigl(\bigvee_{\alpha}^{x}(f)-f(x)\Bigr),
+  \]
+  则 $g-h=f$。往证 $g,h$ 均单调增。
+
+  任取 $\alpha\le x<x'\le\beta$。任何分割插入 $x$ 后变差和不减，反过来又可将左右两段各自逼近上确界的分割拼在一起，故有
+  \[
+    \bigvee_{\alpha}^{x'}(f)=\bigvee_{\alpha}^{x}(f)+\bigvee_{x}^{x'}(f),
+  \]
+  得
+  \[
+    g(x')-g(x)
+    =\frac{1}{2}\Bigl(\bigvee_{\alpha}^{x'}(f)-\bigvee_{\alpha}^{x}(f)+f(x')-f(x)\Bigr)
+    =\frac{1}{2}\Bigl(\bigvee_{x}^{x'}(f)+f(x')-f(x)\Bigr)\ge0,
+  \]
+  其中最后一步用到 $\bigvee_{x}^{x'}(f)\ge\bigl|f(x')-f(x)\bigr|$。同理
+  \[
+    h(x')-h(x)=\frac{1}{2}\Bigl(\bigvee_{x}^{x'}(f)+f(x)-f(x')\Bigr)\ge0.
+  \]
+  故 $g,h$ 单调增。
+
+  反过来，若 $f=g-h$ 且 $g,h$ 单调，则对每个分割 $V(f;P)\le V(g;P)+V(h;P)$，右边由两函数的端点值控制。又单调函数 Riemann 可积，二者之差也可积，这就证明了推论。
+\end{proof}
+
+\begin{remark}
+  上述单调分解 $f=g-h$ 并不唯一。例如也可取
+  \[
+    g(x)=\bigvee_{\alpha}^{x}(f),\qquad h(x)=\bigvee_{\alpha}^{x}(f)-f(x),
+  \]
+  此时 $g$ 单调不减，且对 $x<x'$ 有 $h(x')-h(x)=\bigvee_{x}^{x'}(f)-\bigl(f(x')-f(x)\bigr)\ge0$，故 $h$ 亦单调不减；更一般地，给 $g,h$ 同加一个非常值的单调不减函数，差仍为 $f$。证明中各除以 $2$ 的那组标准分解具有最简含义：其增量恰好分别是 $f$ 的累计上升量与累计下降量。
+\end{remark}
+
+若想仿照一元积分那样把弧长当作积分自变量，必须先弄清累计弧长随参数如何变化，以及何时可以用弧长重新参数化曲线。
+
+设 $\sigma:[\alpha,\beta]\to\R^{n}$ 为可求长的连续参数曲线，$t\mapsto\sigma(t)$。
+
+\begin{courseboard}
+\begin{lemma}
+  令
+  \[
+    s(t):=L\bigl(\sigma|_{[\alpha,t]}\bigr),\qquad t\in[\alpha,\beta],
+  \]
+  则
+  \begin{enumerate}[label=(\arabic*)]
+    \item $s$ 是关于 $t$ 的单调增连续函数，
+    \item 若 $\sigma$ 在 $[\alpha,\beta]$ 的任意正长度子区间上都不是常数，则 $s(t)$ 严格增，
+    \item 若 $\sigma\in C^{1}[\alpha,\beta]$，则
+      \[
+        s(t)=\int_{\alpha}^{t}\bigl|\sigma'(u)\bigr|\,\dd u.
+      \]
+  \end{enumerate}
+\end{lemma}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace  端点相近只能保证弦短，不能直接保证弧短。先找一条几乎达到总长的折线，使任何一段从弦换成弧时可增加的长度都很小。
+
+  与全变差一样，弧长对相邻区间可加，故 $s(t')-s(t)$ 在 $t'>t$ 时为相应段的长度，必非负，且仅当该段恒定时为零。第三条由前述弧长公式直接得到。取 $t_*\in[\alpha,\beta)$，现证 $s$ 在 $t_*$ 处右连续，即只需验证对任意 $\eps>0$，存在 $\delta>0$，使
+  \[
+    s(t_*+\delta)-s(t_*)\le\eps.
+  \]
+  由条件 $\sigma\in C[\alpha,\beta]$，$\forall\eps>0$，存在 $\delta>0$，使得 $\forall t\in[t_*,t_*+\delta]$，有
+  \[
+    \bigl|\sigma(t)-\sigma(t_*)\bigr|\le\frac{\eps}{2}.
+  \]
+  又由弧长的定义，对上述 $\eps>0$，存在 $[\alpha,\beta]$ 的分割 $P:\alpha=t_0<t_1<\cdots<t_k=\beta$，使得
+  \[
+    \sum_{i=1}^{k}\bigl|\sigma(t_i)-\sigma(t_{i-1})\bigr|\ge L(\sigma)-\frac{\eps}{2}
+  \]
+  （这样的分割称为“好的分割”）。
+
+  不妨设 $t_*$ 与 $t_*+\delta$ 也在 $P$ 中，不妨设 $t_*=t_m$（$0\le m\le k-1$），且 $t_{m+1}-t_m\le\delta$。则
+  \[
+    \bigl|\sigma(t_{m+1})-\sigma(t_m)\bigr|\le\frac{\eps}{2}.
+  \]
+  下证 $s(t_{m+1})-s(t_m)\le\eps$。
+
+  由 $s(t_{m+1})-s(t_m)=L\bigl(\sigma|_{[t_m,t_{m+1}]}\bigr)$，引入 $[t_m,t_{m+1}]$ 的分割
+  \[
+    \tilde P:\ t_m=\tilde t_0<\tilde t_1<\cdots<\tilde t_{\tilde k}=t_{m+1},
+  \]
+  考虑 $\sum_{j=1}^{\tilde k}\bigl|\sigma(\tilde t_j)-\sigma(\tilde t_{j-1})\bigr|$。注意到
+  \[
+    \alpha=t_0<t_1<\cdots<t_m<\tilde t_1<\cdots<\tilde t_{\tilde k-1}<t_{m+1}<\cdots<t_k=\beta
+  \]
+  是 $[\alpha,\beta]$ 的一个分割（这样的分割称为“细的分割”），故
+  \[
+    \sum_{\substack{i=1\\ i\ne m+1}}^{k}\bigl|\sigma(t_i)-\sigma(t_{i-1})\bigr|
+    +\sum_{j=1}^{\tilde k}\bigl|\sigma(\tilde t_j)-\sigma(\tilde t_{j-1})\bigr|
+    \le L(\sigma).
+  \]
+  于是
+  \[
+    \sum_{j=1}^{\tilde k}\bigl|\sigma(\tilde t_j)-\sigma(\tilde t_{j-1})\bigr|
+    \le L(\sigma)-\sum_{\substack{i=1\\ i\ne m+1}}^{k}\bigl|\sigma(t_i)-\sigma(t_{i-1})\bigr|
+    \le\frac{\eps}{2}+\bigl|\sigma(t_{m+1})-\sigma(t_m)\bigr|\le\eps,
+  \]
+  对 $\tilde P$ 取上确界即得 $s(t_{m+1})-s(t_m)\le\eps$。由 $s$ 单调，取 $t_{m+1}-t_*$ 为所求的正数即得右连续性。
+  对反向曲线作同样的论证，即得左连续性。
+\end{proof}
+
+\begin{remark}
+  若 $s(t)$ 严格增，则存在连续的逆映射 $t=t(s)$。
+  若 $s$ 在某个区间上不变，则该段曲线长为零，曲线也只能停在同一点。因此即使 $t(s)$ 不唯一，令 $\widetilde\sigma(s(t))=\sigma(t)$ 仍有唯一意义。由弦长不超过弧长，$|\widetilde\sigma(s_2)-\widetilde\sigma(s_1)|\le|s_2-s_1|$。
+\end{remark}
+
+\Needspace{18\baselineskip}
+\subsection{第一型曲线积分的计算与严格理论}
+
+有了弧长函数 $s(t)$，现在可以将回首“密度乘弧长求和取极限”的设想写为严格定义，并建立参数化计算公式。
+
+\begin{courseconcept}
+\begin{definition}[第一型曲线积分]
+  设 $\sigma\subset\R^{n}$ 为可求长的（连续）曲线，$\sigma:[\alpha,\beta]\to\R^{n}$，$f$ 为定义在曲线 $\sigma$ 上的有界函数。任给 $[\alpha,\beta]$ 的一个分割 $P:\alpha=t_0<t_1<\cdots<t_k=\beta$，记 $\Delta s_i$ 为弧段 $\sigma(t_{i-1})\sigma(t_i)$ 的长度，即 $\Delta s_i=s(t_i)-s(t_{i-1})$。定义
+  \[
+    \lambda(P):=\max_{1\le i\le k}\Delta s_i.
+  \]
+  如果存在 $I\in\R$，使得 $\forall\eps>0$，存在 $\delta>0$，使得当 $\lambda(P)\le\delta$ 时，
+  \[
+    \Bigl|\sum_{i=1}^{k}f\bigl(\sigma(\xi_i)\bigr)\Delta s_i-I\Bigr|\le\eps,
+    \qquad \forall\xi_i\in[t_{i-1},t_i],
+  \]
+  则称 $f$ 沿 $\sigma$ 的第一型曲线积分存在，记作
+  \[
+    I:=\int_{\sigma}f\,\dd s
+    =\lim_{\lambda(P)\to0}\sum_{i=1}^{k}f\bigl(\sigma(\xi_i)\bigr)\Delta s_i .
+  \]
+\end{definition}
+\end{courseconcept}
+
+\begin{remark}
+  可积性：若 $\sigma$ 为连续的可求长曲线，且 $f$ 在 $\sigma$ 上连续，则第一型曲线积分存在。其中 $\dd s$ 为弧长微元。
+  实际上，$f\circ\widetilde\sigma$ 在 $[0,L(\sigma)]$ 上连续，定义中的和去掉零长项后就是它的 Riemann 和。若用弦长代替弧长，两种和的差的绝对值至多为 $\sup|f|\,(L(\sigma)-L(\sigma,P))$。参数分割步长趋零时，由 $s$ 一致连续及前面的折线长结论，弦长近似确实给出同一质量。
+\end{remark}
+
+\begin{courseboard}
+\begin{proposition}[第一型曲线积分的性质与计算]
+设 $\sigma:[\alpha,\beta]\to\R^n$ 为可求长连续曲线，$f$ 为 $\sigma$ 上的有界函数。
+\begin{enumerate}[label=(\arabic*)]
+  \item 用两个参数区间之间的连续严格单调双射换参，分割一一对应，因而不改变积分。特别地，将 $\sigma$ 倒过来参数化，积分不变：
+    \[
+      \int_{\overrightarrow{AB}}f\,\dd s=\int_{\overrightarrow{BA}}f\,\dd s,
+      \qquad \tilde\sigma(t):=\sigma(\alpha+\beta-t).
+    \]
+  \item 若 $f\equiv1$，则 $\displaystyle\int_{\sigma}1\,\dd s=L(\sigma)$。
+  \item 第一型曲线积分关于被积函数线性，关于曲线分段可加。
+  \item 若 $\sigma(t)$ 为分段 $C^{1}$ 的正则曲线（各闭段上 $\sigma'(t)\ne0$，两端只取该段的单侧导数），则下式两边同时存在或同时不存在，存在时有
+    \[
+      \int_{\sigma}f\,\dd s=\int_{\alpha}^{\beta}f\bigl(\sigma(t)\bigr)\bigl|\sigma'(t)\bigr|\,\dd t.
+    \]
+\end{enumerate}
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}[证明（概要）]
+  \textbf{思路：}\enspace  先用速度的正下界联系参数步长与弧长，再把每段弧长替换成取样点速率乘以参数增量。速度的一致连续性控制所有段的总误差。
+
+  \begin{enumerate}[label=\arabic*)]
+    \item 当 $\sigma(t)$ 为 $C^{1}$ 正则时，对分割 $P:\alpha=t_0<t_1<\cdots<t_k=\beta$，记
+      \[
+        \lambda(P):=\max_{1\le i\le k}\Delta s_i,\qquad
+        \tilde\lambda(P):=\max_{1\le i\le k}|t_i-t_{i-1}|,
+      \]
+      连续正函数 $|\sigma'|$ 有正的最小值 $m$ 和有限最大值 $M$，故 $m\tilde\lambda(P)\le\lambda(P)\le M\tilde\lambda(P)$，即 $\lambda(P)\to0\iff\tilde\lambda(P)\to0$。
+    \item 要证
+      \[
+        \int_{\sigma}f\,\dd s=\int_{\alpha}^{\beta}f\bigl(\sigma(t)\bigr)\bigl|\sigma'(t)\bigr|\,\dd t.
+      \]
+      考察
+      \[
+        \Delta s_i=\int_{t_{i-1}}^{t_i}\bigl|\sigma'(t)\bigr|\,\dd t
+        =\bigl|\sigma'(\xi_i)\bigr|\,(t_i-t_{i-1})+r_i,
+      \]
+      其中 $\xi_i\in[t_{i-1},t_i]$ 是任意取样点，余项 $r_i$ 满足
+      \[
+        |r_i|\le\operatorname{osc}_{[t_{i-1},t_i]}\bigl|\sigma'(t)\bigr|\cdot|t_i-t_{i-1}|.
+      \]
+      故
+      \begin{align*}
+        &\Bigl|\sum_{i=1}^{k}f\bigl(\sigma(\xi_i)\bigr)\Delta s_i
+        -\sum_{i=1}^{k}f\bigl(\sigma(\xi_i)\bigr)\bigl|\sigma'(\xi_i)\bigr|\,(t_i-t_{i-1})\Bigr|\\
+        &\qquad\le\sum_{i=1}^{k}\bigl|f\bigl(\sigma(\xi_i)\bigr)\bigr|\,|r_i|.
+      \end{align*}
+      当 $\tilde\lambda(P)\to0$ 时，$\lambda(P)\to0$，且由 $\sigma'\in C$ 得
+      \[
+        \sum_{i=1}^{k}\operatorname{osc}_{[t_{i-1},t_i]}\bigl|\sigma'(t)\bigr|\,(t_i-t_{i-1})\longrightarrow0.
+      \]
+      由 $f$ 有界知两和之差趋于 $0$。若其中之一有极限 $I$，则另一和也趋于 $I$，即
+      \[
+        \int_\sigma f\,\dd s=I=\int_{\alpha}^{\beta}f\bigl(\sigma(t)\bigr)\bigl|\sigma'(t)\bigr|\,\dd t,
+      \]
+      其中 $\dd s=\bigl|\sigma'(t)\bigr|\,\dd t$ 为弧长微元。分段正则时，插入有限个分段点后逐段应用即可。插点只改动包含这些点的弧段，每段对和的改变量至多是该段弧长乘 $2\sup|f|$。
+  \end{enumerate}
+\end{proof}
+
+\begin{example}
+  计算
+  \[
+    \int_{\sigma}\sqrt{1-x^{2}-y^{2}}\,\dd s,
+  \]
+  其中 $\sigma$ 为曲线 $x^{2}+y^{2}=x$（即圆心在 $\bigl(\frac12,0\bigr)$、半径为 $\frac12$ 的圆周）。
+\end{example}
+
+\begin{solution}
+  引入参数化：$t\in[-\pi,\pi]$，
+  \[
+    \sigma(t)=\Bigl(\frac{1}{2}+\frac{1}{2}\cos t,\ \frac{1}{2}\sin t\Bigr)
+    =:\bigl(x(t),y(t)\bigr).
+  \]
+  则
+  \begin{align*}
+    \int_{\sigma}\sqrt{1-x^{2}-y^{2}}\,\dd s
+    &=\int_{-\pi}^{\pi}\sqrt{1-x(t)^{2}-y(t)^{2}}\;\sqrt{x'(t)^{2}+y'(t)^{2}}\,\dd t\\
+    &=\int_{-\pi}^{\pi}\sqrt{\frac{1}{2}-\frac{1}{2}\cos t}\cdot\frac{1}{2}\,\dd t=2.
+  \end{align*}
+  最后用 $\sqrt{(1-\cos t)/2}=|\sin(t/2)|$，在零点两侧分开去绝对值。
+\end{solution}
+
+\begin{classroomqa}[速率必须处处为正吗？]
+如果已经知道左边的曲线积分存在，证明它等于参数积分时，只须从参数步长趋零推出弧长步长趋零。这一步有速率上界就够了。若 $f$ 连续，左边的存在已由弧长参数化得到，因此分段 $C^1$ 就能使用计算公式，即使中途停下也无妨。反向比较两种网格时发现的困难确实存在。一条曲线若在一整段时间内静止，弧长步长再小，也不要求细分这段时间。
+\end{classroomqa}
+
+\begin{example}[速度为零时怎样按弧长取点]
+令 $\sigma(t)=(t^3,0)$，$-1\le t\le1$。坐标单调，任意折线长度均为 $2$，且累计弧长 $s(t)=1+t^3$。逆函数 $t=\sqrt[3]{s-1}$ 在 $s=1$ 处没有有限导数，但按弧长写出的曲线却是 $(s-1,0)$。若线密度为 $|x|$，质量为
+\[
+ \int_0^2 |s-1|\,\dd s=1
+   =\int_{-1}^1 |t|^3\,3t^2\,\dd t .
+\]
+在 $t=0$ 处直接除以速率会失去意义。这里的换算只用了坐标单调和一元积分换元，完全用不着逆函数在那里可导。
+\end{example}
+
+\BookSection{17.2}{第二型曲线积分}
+
+曲线积分不仅能累加标量密度，也能记录变力沿路径做的功。设粒子沿轨迹 $\sigma=\sigma(t)$（$t\in[\alpha,\beta]$）运动，在位置 $\sigma(t)$ 处受力为 $f\bigl(\sigma(t)\bigr)$，整个运动过程中力所做的总功该如何计算？
+
+\noindent\textbf{从一小段位移算起：} 考虑从时刻 $t$ 到 $t+\Delta t$ 的运动，位移为
+\[
+  \sigma(t+\Delta t)-\sigma(t).
+\]
+认为这一段上力为常值 $f\bigl(\sigma(t)\bigr)$，故这段运动中力做功
+\[
+  \Delta W=\bigl(\sigma(t+\Delta t)-\sigma(t)\bigr)\cdot f\bigl(\sigma(t)\bigr)
+  \approx f\bigl(\sigma(t)\bigr)\cdot\sigma'(t)\,\Delta t,
+\]
+其中 $\cdot$ 表示向量内积。写成微元形式
+\[
+  \dd W=f\bigl(\sigma(t)\bigr)\cdot\sigma'(t)\,\dd t
+  \ \Longrightarrow\
+  W=\int_{\alpha}^{\beta}f\bigl(\sigma(t)\bigr)\cdot\sigma'(t)\,\dd t .
+\]
+
+\Needspace{7\baselineskip}
+\begin{courseconcept}
+\begin{definition}[第二型曲线积分]
+  设 $\sigma:[\alpha,\beta]\to\R^{n}$ 为连续曲线，$f$ 为定义在 $\sigma$ 上的 $\R^{n}$ 向量值函数。任取 $[\alpha,\beta]$ 的一个分割 $P:\alpha=t_0<t_1<\cdots<t_k=\beta$，令
+  \[
+    \lambda(P):=\max_{1\le i\le k}\operatorname{diam}\bigl(\widehat{\sigma(t_{i-1})\sigma(t_i)}\bigr),
+  \]
+  其中 $\widehat{\sigma(t_{i-1})\sigma(t_i)}$ 表示以 $\sigma(t_{i-1})$、$\sigma(t_i)$ 为端点的弧段。如果存在 $I\in\R$，使得 $\forall\eps>0$，存在 $\delta>0$，使得只要 $\lambda(P)\le\delta$，对任意 $\xi_i\in[t_{i-1},t_i]$ 都有
+  \[
+    \Bigl|\sum_{i=1}^{k}f\bigl(\sigma(\xi_i)\bigr)\cdot\bigl(\sigma(t_i)-\sigma(t_{i-1})\bigr)-I\Bigr|\le\eps,
+  \]
+  则称 $f$ 沿曲线 $\sigma$ 的第二型曲线积分存在，记为
+  \[
+    I=\int_{\sigma}f\cdot\dd x .
+  \]
+  若 $f=(f_1,\dots,f_n)^{\mathsf{T}}$，$\dd x=(\dd x_1,\dots,\dd x_n)$，亦可写成
+  \[
+    I=\int_{\sigma}f_1\,\dd x_1+\cdots+f_n\,\dd x_n .
+  \]
+  若 $\sigma$ 为一条闭曲线，常记作 $\displaystyle\oint_{\sigma}f\cdot\dd x$，以标明环路定向。
+\end{definition}
+\end{courseconcept}
+
+\begin{courseboard}
+\begin{proposition}[第二型曲线积分的性质与计算]
+设 $\sigma:[\alpha,\beta]\to\R^n$ 为连续曲线，$f$ 为定义在 $\sigma$ 上的 $\R^n$ 向量值函数。
+\begin{enumerate}[label=(\arabic*)]
+  \item 以参数区间之间的连续严格单调双射换参时，同向换参不改变积分，反向换参使积分变号：
+    \[
+      \int_{\overrightarrow{AB}}f\cdot\dd x=-\int_{\overrightarrow{BA}}f\cdot\dd x .
+    \]
+  \item 第二型曲线积分关于向量场线性。若 $f$ 有界且曲线在有限段上的积分均存在，则整条曲线上的积分存在且等于各段积分之和。
+  \item 若 $\sigma$ 为连续可求长曲线且 $f$ 沿 $\sigma$ 连续，则第二型曲线积分 $\int_\sigma f\cdot\dd x$ 存在。进一步，若 $\sigma$ 在 $[\alpha,\beta]$ 上分段 $C^{1}$，则
+    \[
+      \int_{\sigma}f_1\,\dd x_1+\cdots+f_n\,\dd x_n
+      =\int_{\alpha}^{\beta}f\bigl(\sigma(t)\bigr)\cdot\sigma'(t)\,\dd t,
+    \]
+    其中 $\dd x_i=x_i'(t)\,\dd t$ 为坐标微元。式中只乘速度而不必除以速率，故允许速度在某些点为零。
+\end{enumerate}
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace  换参不改变各弧段直径，反向仅使每段位移变号；处理存在性与参数积分公式的关键在于，细分一段后各小段位移之和恰好还原原位移，因而只需用连续向量场在各弧段上的最大振幅乘以曲线总长来控制改换取样点产生的误差。
+
+  (1) 连续严格单调双射使两参数区间的分割一一对应且保持各弧段直径不变；保序换参不改位移 $\sigma(t_i)-\sigma(t_{i-1})$，反序换参使每段位移变号，结论即得。
+
+  (2) 线性性由有限和直接得证。设 $|f|\le M$，若曲线由有限段拼接而成，在跨过任一接合点的小段中插入该接合点，原位移与拆开后的两个位移的长度均不超过 $\lambda(P)$，故每插入一个接合点至多使和式改变 $3M\lambda(P)$。接合点只有有限个，令 $\lambda(P)\to0$ 即得可加性。
+
+  (3) 先证连续可求长曲线情形的存在性。记 $L=L(\sigma)$，对任意分割 $P$ 与弧段 $\gamma_i=\widehat{\sigma(t_{i-1})\sigma(t_i)}$，记 $f$ 在 $\gamma_i$ 上的振幅为 $\omega_i:=\sup_{x,y\in\gamma_i}|f(x)-f(y)|$。将 $P$ 加细为 $P'$ 时，若在 $\gamma_i$ 的每个子段上仍保持原来的取样值 $f(\sigma(\xi_i))$，各子段位移首尾相消恰好还原 $\sigma(t_i)-\sigma(t_{i-1})$，和式不变；再将各子段换为各自的取样值，每段所产生的误差至多为 $\omega_i$ 乘以各子段弦长之和（不超过该段弧长 $\Delta s_i$）。对所有段求和，两和之差不超过 $(\max_i\omega_i)L$。由于 $\sigma([\alpha,\beta])$ 紧，$f$ 在其上一致连续，故当 $\lambda(P)\to0$ 时 $\max_i\omega_i\to0$。将任意两个细分割与它们的公共加细比较，便得 Cauchy 判据，从而极限 $I=\int_\sigma f\cdot\dd x$ 存在。
+
+  若 $\sigma$ 在 $[\alpha,\beta]$ 上分段 $C^1$，先插入有限个分段点（误差趋于零），只需考虑单段 $C^1$ 情形。此时 $\sigma(t_i)-\sigma(t_{i-1})=\int_{t_{i-1}}^{t_i}\sigma'(t)\,\dd t$，故
+  \begin{align*}
+    &\Bigl|\sum_{i=1}^{k}f\bigl(\sigma(\xi_i)\bigr)\cdot\bigl(\sigma(t_i)-\sigma(t_{i-1})\bigr)
+      -\int_{\alpha}^{\beta}f\bigl(\sigma(t)\bigr)\cdot\sigma'(t)\,\dd t\Bigr|\\
+    &\qquad=\Bigl|\sum_{i=1}^{k}\int_{t_{i-1}}^{t_i}\Bigl(f\bigl(\sigma(\xi_i)\bigr)-f\bigl(\sigma(t)\bigr)\Bigr)\cdot\sigma'(t)\,\dd t\Bigr|\\
+    &\qquad\le\sum_{i=1}^{k}\omega_i\int_{t_{i-1}}^{t_i}\bigl|\sigma'(t)\bigr|\,\dd t
+      \le\Bigl(\max_{1\le i\le k}\omega_i\Bigr)L(\sigma)\longrightarrow0
+      \qquad(\lambda(P)\to0),
+  \end{align*}
+  由此即得参数化计算公式。
+\end{proof}
+
+\begin{remark}[分段相加时为何需要有界性]
+  沿折线 $(-1,0)\to(0,0)\to(0,1)$，在 $x<0$ 的横段上取 $f(x,0)=(0,1/|x|)$，其余点取零。两段各自的积分都是零；但若有一小段从 $(-h,0)$ 跨到 $(0,h)$，取左端点贡献 $1$，取右端点贡献 $0$。令 $h\downarrow0$ 并同时细分其余部分，可知整条折线上的第二型积分并不存在。
+\end{remark}
+
+若曲线分段 $C^1$ 正则且 $f$ 连续，记各正则段上的正向单位切向量为
+\[
+  \tau=\frac{\sigma'(t)}{\bigl|\sigma'(t)\bigr|},
+\]
+则由 $\sigma'(t)\,\dd t=\tau\,\bigl|\sigma'(t)\bigr|\,\dd t=\tau\,\dd s$，可得
+\[
+  \int_{\sigma}f\cdot\dd x=\int_{\sigma}f\cdot\tau\,\dd s,
+\]
+从而把第二型曲线积分写成第一型曲线积分的形式（若曲线有自交，切向量 $\tau$ 须按当次经过该点的行进方向取值，必要时分段计算）。
+
+\begin{classroomqa}[既然能化为第一型曲线积分，为什么还单独定义第二型？]
+把 $\sigma'$ 除以速率，再把速率乘回去，就得到了上式。这个写法把方向藏进了被积函数。沿原路返回，物体在同一点遇到的力 $f$ 没有变，单位切向量 $\tau$ 却反向了。因此 $f\cdot\tau$ 并不像绳子的密度那样只由空间位置决定。走一个来回，质量按两趟路程累加，功却正好抵消。
+
+以后把 $\sum_i f_i\,\dd x_i$ 看成一个一次微分形式，代入有向切向量就得到相应的功。进一步对有向曲面作积分时，也会遇到类似的符号变化。一个连通可定向曲面有两种定向，选另一种，通量就变号。
+\end{classroomqa}
+
+\begin{example}
+单位球面 $x^2+y^2+z^2=1$ 与平面 $x+y+z=0$ 相交成曲线 $\sigma$。从 $z$ 轴正向看，取逆时针方向。求
+\[
+ \oint_\sigma x\dd x+y\dd y+z\dd z.
+\]
+\end{example}
+\begin{solution}
+\textbf{把圆所在的平面放平：} 平面过球心，交线是大圆。观察者站在正 $z$ 轴上向原点看，因此法向量应取有正的 $z$ 分量的那一个。令
+\[
+ e_3=\frac{(1,1,1)}{\sqrt3},\qquad
+ e_1=\frac{(1,-1,0)}{\sqrt2},\qquad
+ e_2=e_3\times e_1=\frac{(1,1,-2)}{\sqrt6}.
+\]
+取坐标 $\xi=e_1\cdot X,\ \eta=e_2\cdot X,\ \zeta=e_3\cdot X$，其中 $X=(x,y,z)$。三行长度为一，两两正交，且 $e_1\times e_2=e_3$，所以变换矩阵属于 $\mathrm{SO}(3)$。只要求正交还不够，若对调头两行，定向就反了。圆在新坐标下满足 $\zeta=0$、$\xi^2+\eta^2=1$。取 $(\xi,\eta)=(\cos t,\sin t)$，再乘回转置矩阵，得到
+\[
+ \sigma(t)=e_1\cos t+e_2\sin t
+ =\left(\frac{\cos t}{\sqrt2}+\frac{\sin t}{\sqrt6},
+ -\frac{\cos t}{\sqrt2}+\frac{\sin t}{\sqrt6},
+ -\frac{2\sin t}{\sqrt6}\right),\quad 0\le t\le2\pi.
+\]
+于是 $\sigma\cdot\sigma'=-\cos t\sin t+\sin t\cos t=0$，积分为零。
+
+\textbf{认出被积函数是导数：} 对任一相容参数化，直接写
+\[
+ xx'+yy'+zz'=\frac{\dd}{\dd t}\frac{x^2+y^2+z^2}{2}.
+\]
+积分只看端点。两端重合就得零，曲线即使离开球面也无妨。
+
+\textbf{换成切向分量：} 在单位球面上，$X$ 本身就是外单位法向量。沿球面走，每点单位切向量 $\tau$ 都垂直于 $X$，故 $\int_\sigma X\cdot\tau\,\dd s=0$。这一次甚至不要求曲线闭合，只须它留在球面上。三种算法给出相同的值，各自利用的条件却不同。
+\end{solution}
+
+\begin{classroomqa}[原路返回和沿同一方向再绕一圈有什么不同？]
+在单位圆上取 $X=(-y,x)$。按 $\sigma(t)=(\cos t,\sin t)$ 行走，场的方向始终与速度相同，内积为 $1$。在 $[0,4\pi]$ 上算得功为 $4\pi$。若后半段改走 $\sigma(4\pi-t)$，场与速度反向，功降为 $0$。两条路线的总弧长都是 $4\pi$。用点集而不写参数，会同时丢掉方向和经过次数。
+\end{classroomqa}
+
+\BookSection{17.3}{面积与第一型曲面积分}
+
+\subsection{第一型曲面积分的几何意义与计算}
+
+类似地，已知一张不均匀的曲面薄片 $\Sigma$ 及其面密度 $f$，如何用小块质量相加来求总质量 $m=\int_\Sigma f\,\dd\sigma$？先在每一块取一点，以该点的密度乘这块膜的实际面积。投影到桌面上量出来的面积一般偏小，斜立的部分甚至可能投影成线段。下面先解决面积问题，再回到密度的加权和。
+
+用参数描述这张膜。取$\Omega\subseteq\R^m$（以 $m=2$ 为例），
+\[
+\vec\varphi(u,v):=\bigl(x(u,v),\,y(u,v),\,z(u,v)\bigr)^{\mathsf{T}},
+\qquad
+\begin{cases}
+x=x(u,v),\\
+y=y(u,v),\\
+z=z(u,v),
+\end{cases}
+\qquad (u,v)\in\Omega .
+\]
+
+曲线的内接折线插入分点后长度不减，用折线长的上确界便可定义弧长；若把曲面上的点连成许多小三角形，能否也只要求每片的直径趋于零就得到曲面的面积？
+
+\begin{example}
+考虑圆柱面
+\[
+\Sigma:=\{(x,y,z):x^2+y^2=1,\ 0\le z\le 1\}.
+\]
+对 $\Sigma$ 的高作 $K$ 等分，得到 $K+1$ 个平行于 $xOy$ 平面的圆，记作 $\Gamma_k$，$k\in\{0,1,\dots,K\}$。把每个 $\Gamma_k$ 作 $L$ 等分：若 $k$ 为偶数，取 $\theta_j=\dfrac{j}{L}\cdot2\pi$ 的等分点，$j=0,\dots,L-1$，若 $k$ 为奇数，取 $\theta_j=\dfrac{2j+1}{L}\cdot\pi$ 的等分点，$j=0,\dots,L-1$。上下两层之点依次相连，形成三角面片，得到一个内接于圆柱面的折面。记它的面积和为 $S(K,L)$，令 $K\to+\infty$，$L\to+\infty$。
+\begin{enumerate}[label=(\arabic*)]
+  \item 若约束 $K=L$，令 $L\to+\infty$，则 $S(K,L)\to2\pi$，
+  \item 若约束 $K=L^3$，令 $L\to+\infty$，则 $S(K,L)\to+\infty$。
+\end{enumerate}
+\begin{center}
+\begin{tikzpicture}[scale=0.88,>=Stealth,font=\small]
+\draw (0,0) circle (1.8);
+\draw (0,0) node[left] {$O$} -- (1.08,1.44) node[above right] {$A$} -- (1.08,-1.44) node[below right] {$B$} -- cycle;
+\draw (0,0)--(1.08,0) node[below left] {$M$};
+\draw[very thick,CourseResult] (1.08,0)--(1.8,0) node[right] {$T'$};
+\draw (0.54,0) arc[start angle=0,end angle=53.13,radius=0.54];
+\node at (0.73,0.37) {$\theta$};
+\node at (0,-2.25) {俯视相邻两层};
+\begin{scope}[xshift=4.8cm]
+\draw[dashed] (0,0) -- (3.6,0) node[below] {$T'$} -- (3.6,1.14) node[right] {$T$};
+\draw[very thick,CourseResult] (0,0) node[left] {$M$} -- (3.6,1.14);
+\node[below] at (1.8,0) {$1-\cos\theta$};
+\node[right] at (3.6,.5) {$1/K$};
+\node at (1.8,-2.25) {沿底边看三角形的高};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+图中 $T$ 是上层顶点，$T'$ 是它在下层的投影，$M$ 为下层弦 $AB$ 的中点。比较 $MT'$ 与 $T'T$，便能看出斜面片究竟接近水平面，还是接近圆柱的切平面。
+
+当 $K=L^3$、$L\gg1$ 时，得到的三角面片的法向几乎指向 $z$ 轴方向。记每片等腰三角形底边 $AB$ 所对的圆心角为 $2\theta=\dfrac{2\pi}{L}$，即 $\theta=\dfrac{\pi}{L}$。由图可知，底边长为 $|AB|=2\sin\theta$，高 $TM$ 垂直于底边，其竖直分量为 $|TT'|=1/K$，水平分量为 $|MT'|=1-\cos\theta$，故三角形的高为
+\[
+  h=|TM|=\sqrt{\frac{1}{K^2}+(1-\cos\theta)^2}.
+\]
+两腰的长为
+\[
+  |TA|=|TB|=\sqrt{\sin^2\theta+h^2}
+  =\sqrt{\sin^2\theta+(1-\cos\theta)^2+\frac{1}{K^2}}
+  =\sqrt{4\sin^2\frac{\theta}{2}+\frac{1}{K^2}}.
+\]
+因此每片三角形的直径（最长边长）为 $\max\bigl\{2\sin\theta,\ \sqrt{4\sin^2(\theta/2)+K^{-2}}\bigr\}$，只要 $K,L\to+\infty$，无论 $K$ 与 $L$ 按何种相对速度增长，所有三角形的最大直径都趋于 $0$。
+
+另一方面，一片三角形的面积为 $\frac12\cdot 2\sin\theta\cdot h=\sin\theta\,\sqrt{\frac{1}{K^2}+(1-\cos\theta)^2}$。相邻两层之间有 $2L$ 片全等三角形，全部 $K$ 层共有 $2KL$ 片；将层数 $K$ 乘入根号，总面积为
+\[
+  S(K,L)=2KL\sin\theta\,\sqrt{\frac{1}{K^2}+(1-\cos\theta)^2}
+  =2L\sin\theta\,\sqrt{1+K^2(1-\cos\theta)^2}.
+\]
+当 $L\to+\infty$ 时，第一因子 $2L\sin(\pi/L)\to2\pi$，而 $1-\cos\frac{\pi}{L}\sim\frac{\pi^2}{2L^2}$。于是当 $K=L$ 时第二因子趋于 $1$，$S(K,L)\to2\pi$；当 $K=L^3$ 时 $K(1-\cos\theta)\sim\frac{\pi^2}{2}L\to+\infty$，从而 $S(K,L)\to+\infty$；若取 $K=L^2$，则第二因子趋于 $\sqrt{1+\pi^4/4}$，此时连一个存在的有限极限也可能给出错误的面积。可见只控制每片的直径不足以确定面积，还须控制三角形与切平面的夹角。
+    
+可以想象吸管弯折处一圈圈的褶皱。把褶皱全部压紧，管子的高度很小，管壁的面积却仍很大。上述折面在每层都多走了一段径向距离，累积起来就有同样的效果。
+\end{example}
+
+\noindent 
+\textbf{同一错误在平面上的表现：} 沿单位圆的第一象限，从 $(1,0)$ 到 $(0,1)$ 依次取点。每相邻两点间先向左走，再向上走。这条阶梯线的长度恒为 $1+1=2$，四段合起来会给出荒唐的结论 $\pi=4$。折角一般不在圆上，故阶梯线并非用来定义弧长的内接折线。它在位置上可以任意接近圆周，方向却始终只有水平和竖直两种。曲面上即便每个顶点都在原曲面上，也还会遇到方向失真的问题。改接四边形也有困难，四个像点通常并不共面。
+
+\noindent\textbf{为何不能直接把四个顶点连起来？} 取曲面 $z=xy$ 在参数方格 $[0,h]^2$ 上的四个角。三个角 $(0,0,0),(h,0,0),(0,h,0)$ 已经确定平面 $z=0$，第四个角却在高度 $h^2$。沿对角线把四边形分成两个三角形虽然可行，选哪条对角线却会影响所得面积。取 $h=1$，沿两个低处端点 $(1,0,0),(0,1,0)$ 的连线分割，面积和为 $(1+\sqrt3)/2$。沿另一条分割则为 $\sqrt2$。这个例子说明单片的定义有歧义。要判断极限是否也依赖网格，就得像圆柱的例子那样估计所有片的误差。
+
+\noindent\textbf{用切平面估计面积：}给定参数曲面
+\[
+x=x(u,v),\quad y=y(u,v),\quad z=z(u,v),\qquad (u,v)\in\Omega\subseteq\R^2,
+\]
+即 $\vec\varphi(u,v)=\bigl(x(u,v),y(u,v),z(u,v)\bigr)^{\mathsf{T}}$，$(u,v)\in\Omega$。
+
+取 $(u_0,v_0)\in\Omega^\circ$，令 $\Delta u,\Delta v$ 为充分小的正数。问由
+\[
+(u_0,v_0),\quad (u_0+\Delta u,v_0),\quad (u_0,v_0+\Delta v),\quad (u_0+\Delta u,v_0+\Delta v)
+\]
+构成的矩形映出的曲面面积 $\Delta S$ 是多少？
+
+由 $\vec\varphi\in C^1$，
+\begin{align*}
+\vec\varphi(u_0+\Delta u,v_0)&=\vec\varphi(u_0,v_0)+\frac{\partial\vec\varphi}{\partial u}(u_0,v_0)\Delta u+o(\Delta u),\\
+\vec\varphi(u_0,v_0+\Delta v)&=\vec\varphi(u_0,v_0)+\frac{\partial\vec\varphi}{\partial v}(u_0,v_0)\Delta v+o(\Delta v),\\
+\vec\varphi(u_0+\Delta u,v_0+\Delta v)&=\vec\varphi(u_0,v_0)+\frac{\partial\vec\varphi}{\partial u}(u_0,v_0)\Delta u
++\frac{\partial\vec\varphi}{\partial v}(u_0,v_0)\Delta v+o\bigl(|(\Delta u,\Delta v)|\bigr).
+\end{align*}
+求空间中平行四边形的面积：
+\[
+\operatorname{Area}(\Pi)=\left|\frac{\partial\vec\varphi}{\partial u}(u_0,v_0)\Delta u\times
+\frac{\partial\vec\varphi}{\partial v}(u_0,v_0)\Delta v\right|.
+\]
+因此以切向量张成的平行四边形估计面积，预期有
+\[
+\Delta S=\left|\frac{\partial\vec\varphi}{\partial u}\times\frac{\partial\vec\varphi}{\partial v}\right|\Delta u\,\Delta v+o(\Delta u\,\Delta v),
+\qquad
+\dd S=\left|\frac{\partial\vec\varphi}{\partial u}\times\frac{\partial\vec\varphi}{\partial v}\right|\dd u\,\dd v,
+\]
+\[
+S=\int_\Omega\bigl|\partial_u\vec\varphi\times\partial_v\vec\varphi\bigr|(u,v)\,\dd u\,\dd v
+\]
+这里按参数化的覆盖重数计算面积。四个角的展开本身还不足以控制整片曲面。下文的面积公式给出严格依据，届时上式的误差可用叉积长度在小矩形上的振幅乘以 $\Delta u\,\Delta v$ 来估计。
+例如把圆柱面参数化为 $(\cos u,\sin u,v)$，$0\le v\le1$。两个切向量互相垂直且长度都为 $1$。令 $u$ 从 $0$ 到 $2\pi$，积分给出侧面积 $2\pi$。若从 $0$ 到 $4\pi$，所扫过的点集未变，参数面积却加倍。
+
+\begin{remark}[面积微元的两种代数表达]
+注意到
+\[
+\partial_u\vec\varphi\times\partial_v\vec\varphi=
+\begin{pmatrix}A\\ B\\ C\end{pmatrix},
+\qquad
+A=\frac{\partial(y,z)}{\partial(u,v)},\quad
+B=\frac{\partial(z,x)}{\partial(u,v)},\quad
+C=\frac{\partial(x,y)}{\partial(u,v)},
+\]
+当 $(A,B,C)\ne0$ 时它是曲面的一个法向量：把参数写成 $(u(t),v(t))$，曲面上相应曲线的速度为 $\vec\varphi_u u'+\vec\varphi_v v'$，它与叉积垂直，这也解释了为何叉积非零时可以用它定出法线。此时 $\bigl|\partial_u\vec\varphi\times\partial_v\vec\varphi\bigr|=\sqrt{A^2+B^2+C^2}$。
+
+另一方面，令
+\[
+E:=\frac{\partial\vec\varphi}{\partial u}\cdot\frac{\partial\vec\varphi}{\partial u},\qquad
+F:=\frac{\partial\vec\varphi}{\partial u}\cdot\frac{\partial\vec\varphi}{\partial v},\qquad
+G:=\frac{\partial\vec\varphi}{\partial v}\cdot\frac{\partial\vec\varphi}{\partial v}.
+\]
+由于
+\begin{align*}
+\left|\frac{\partial\vec\varphi}{\partial u}\times\frac{\partial\vec\varphi}{\partial v}\right|
+&=\left|\frac{\partial\vec\varphi}{\partial u}\right|\left|\frac{\partial\vec\varphi}{\partial v}\right||\sin\theta|
+=\sqrt{\left|\frac{\partial\vec\varphi}{\partial u}\right|^2\left|\frac{\partial\vec\varphi}{\partial v}\right|^2-
+\left(\frac{\partial\vec\varphi}{\partial u}\cdot\frac{\partial\vec\varphi}{\partial v}\right)^2}\\
+&=\sqrt{EG-F^2},
+\end{align*}
+称 $\begin{pmatrix}E&F\\ F&G\end{pmatrix}$ 为 $(u,v)$ 参数下曲面第一基本形式的矩阵。对参数增量 $(a,b)$，相应切向量 $a\partial_u\vec\varphi+b\partial_v\vec\varphi$ 的长度平方恰好为 $Ea^2+2Fab+Gb^2$。
+\end{remark}
+
+\begin{courseboard}
+\begin{theorem}
+设 $\Omega\subseteq\R^2$ 为 Jordan 可测紧集，$\vec\varphi:\Omega\to\R^3$ 可延拓为其邻域上的 $C^1$ 映射，且在 $\Omega$ 上非退化（即 $D\vec\varphi$ 满秩）。若除面积为零的部分外，曲面上的点都只被覆盖一次，则 $\vec\varphi(\Omega)$ 的面积为
+\[
+S\bigl(\vec\varphi(\Omega)\bigr)=\int_\Omega\sqrt{A^2+B^2+C^2}\,\dd u\,\dd v
+=\int_\Omega\sqrt{EG-F^2}\,\dd u\,\dd v .
+\]
+\end{theorem}
+\end{courseboard}
+
+上面的微元推导解释了为何出现叉积。若以点集的 Hausdorff 测度定义面积，这一定理还要用到下文列出的面积公式。
+
+\begin{courseboard}
+\begin{corollary}
+设 $\Omega$ 如上。若曲面由 $z=f(x,y)$ 给出，$f$ 在 $\Omega$ 的邻域内为 $C^1$，则其面积
+\[
+S=\int_\Omega\sqrt{1+f_x^2+f_y^2}\,\dd x\,\dd y .
+\]
+\end{corollary}
+\end{courseboard}
+
+\begin{proof}
+\textbf{思路：}\enspace  取投影坐标本身作参数，两个切向量的前两项就是标准基，直接计算第一基本形式即可。
+
+参数化 $\vec\varphi:(x,y)\mapsto\bigl(x,y,f(x,y)\bigr)$。
+\[
+\frac{\partial\vec\varphi}{\partial x}=\begin{pmatrix}1\\0\\f_x\end{pmatrix},\qquad
+\frac{\partial\vec\varphi}{\partial y}=\begin{pmatrix}0\\1\\f_y\end{pmatrix}
+\quad\Rightarrow\quad
+E=1+f_x^2,\quad G=1+f_y^2,\quad F=f_xf_y .
+\]
+故
+\begin{align*}
+\sqrt{EG-F^2}&=\sqrt{(1+f_x^2)(1+f_y^2)-(f_xf_y)^2}\\
+&=\sqrt{1+f_x^2+f_y^2}=\sqrt{1+|\nabla f|^2}.
+\end{align*}
+\end{proof}
+
+若函数仅在内部光滑，且图像中对应于边界的部分面积为零，可先在内部取递增的紧子区域穷尽内部，再取极限。
+
+\begin{example}
+求球冠 $x^2+y^2+z^2=R^2$，$z\ge h$ 的面积，$h\in[0,R)$。
+\end{example}
+
+\begin{solution}
+先设 $0<h<R$，写成 $h=R\cos\alpha$，$0<\alpha<\pi/2$。记 $f(x,y)=\sqrt{R^2-x^2-y^2}$，作参数化
+\[
+(x,y)\mapsto\bigl(x,y,\sqrt{R^2-x^2-y^2}\bigr),\qquad (x,y)\in \overline B_{\sqrt{R^2-h^2}}\subseteq\R^2 .
+\]
+故
+\[
+S=\iint_{x^2+y^2\le R^2-h^2}\sqrt{1+|\nabla f|^2}\,\dd x\,\dd y,
+\qquad |\nabla f|=\frac{r}{\sqrt{R^2-r^2}},
+\]
+于是
+\[
+S=\int_0^{2\pi}\dd\theta\int_0^{R\sin\alpha}\frac{R}{\sqrt{R^2-r^2}}\,r\,\dd r=2\pi R(R-h).
+\]
+当 $h=0$ 时，靠近圆盘边缘的 $|\nabla f|$ 无界，不能直接在闭圆盘上套用推论。先取 $h>0$，再令 $h\downarrow0$，遗漏的赤道只是一条圆周，面积为零。
+\end{solution}
+
+\begin{example}
+计算球面 $x^2+y^2+z^2=1$ 被柱面 $\bigl(x-\frac12\bigr)^2+y^2=\frac14$ 所截，在圆柱内的那部分曲面的面积。
+\end{example}
+
+\begin{solution}
+柱面内部在极坐标下表示为 $r\le\cos\theta$，$\theta\in\bigl[-\frac\pi2,\frac\pi2\bigr]$。由对称性，所求面积 $S$ 为所截曲面在 $Oxy$ 面上方部分面积的 $2$ 倍。设
+\[
+z=f(x,y)=\sqrt{1-x^2-y^2},\qquad (x,y)\in D,
+\]
+其中
+\[
+D=\Bigl\{(x,y):\bigl(x-\tfrac12\bigr)^2+y^2\le\tfrac14\Bigr\}.
+\]
+则
+\[
+S=2\iint_D\sqrt{1+f_x^2+f_y^2}\,\dd x\,\dd y
+=2\iint_D\frac{\dd x\,\dd y}{\sqrt{1-x^2-y^2}}.
+\]
+作极坐标变换：
+\begin{align*}
+S&=4\int_0^{\frac\pi2}\dd\theta\int_0^{\cos\theta}\frac{r\,\dd r}{\sqrt{1-r^2}}
+=4\int_0^{\frac\pi2}\Bigl(-\sqrt{1-r^2}\Bigr)\Big|_0^{\cos\theta}\dd\theta\\
+&=4\int_0^{\frac\pi2}(1-\sin\theta)\,\dd\theta=2\pi-4.
+\end{align*}
+这里 $(1,0)$ 处的奇性按广义积分处理。可先限制 $r\le1-\eps$ 再令 $\eps\downarrow0$。每个角度被截去的径向积分至多为 $\int_{1-\eps}^1 r/\sqrt{1-r^2}\,\dd r=\sqrt{2\eps-\eps^2}$，所以误差关于角度一致趋零。
+\end{solution}
+
+推广到 $\R^n$ 中 $m$ 维参数曲面
+\[
+\vec\varphi(u)=\vec\varphi(u_1,\dots,u_m),\qquad u\in\Omega\subseteq\R^m,\quad m\le n,
+\]
+求其“面积”/“体积”。
+
+要求 $\dfrac{\partial\vec\varphi}{\partial u_1}\Delta u_1,\ \dfrac{\partial\vec\varphi}{\partial u_2}\Delta u_2,\ \dots,\ \dfrac{\partial\vec\varphi}{\partial u_m}\Delta u_m$ 张成的 $m$ 维平行多面体的（$m$ 维）体积。记
+\[
+\vec v_i=\frac{\partial\vec\varphi}{\partial u_i},\qquad i=1,\dots,m .
+\]
+令 $J=(\vec v_1,\dots,\vec v_m)$。取 $\R^n$ 的一个正交变换 $Q$，使得 \[
+Q\vec v_i\in\R^m\times\{0\},
+\quad\text{即}\quad
+Q\vec v_i=\bigl(w_{i1},\dots,w_{im},\underbrace{0,\dots,0}_{n-m}\bigr)^{\mathsf{T}},
+\qquad i=1,\dots,m .
+\]
+记 $QJ=\binom{W}{0}$，于是 $\bigl\{(w_{i1},\dots,w_{im})\bigr\}_{i=1}^m$ 在 $\R^m$ 中构成一个 $m$ 维平行多面体，其 $m$ 维体积为
+\begin{align*}
+\left|\det
+\begin{pmatrix}
+w_{11}&\cdots&w_{m1}\\
+\vdots&&\vdots\\
+w_{1m}&\cdots&w_{mm}
+\end{pmatrix}\right|
+&=|\det W|=\bigl|\det(W^{\mathsf{T}}W)\bigr|^{\frac12}\\
+&=\left|\det\left(\begin{pmatrix}W^{\mathsf{T}}&0\end{pmatrix}
+\begin{pmatrix}W\\0\end{pmatrix}\right)\right|^{\frac12}
+=\bigl|\det\bigl(J^{\mathsf{T}}Q^{\mathsf{T}}QJ\bigr)\bigr|^{\frac12}\\
+&=\bigl|\det(\vec v_i\cdot\vec v_j)\bigr|^{\frac12}
+=\bigl|\det((D\vec\varphi)^{\mathsf{T}}D\vec\varphi)\bigr|^{\frac12}.
+\end{align*}
+若参数区域及参数化满足上述面积定理中相应的条件，且除 $m$ 维体积为零的部分外只覆盖一次，则像集的 $m$ 维体积为
+\[
+V=\int_\Omega\bigl|\det((D\vec\varphi)^{\mathsf{T}}D\vec\varphi)\bigr|^{\frac12}\,\dd u_1\cdots\dd u_m .
+\]
+$m=n$ 时被积函数即为 $|\det D\vec\varphi|$。体积不依赖于参数化的选取。
+
+\noindent\textbf{换参时的面积倍率：} 设 $\vec\psi=\vec\varphi\circ T$，其中 $T$ 将一个参数域映到另一个，并在两个参数域的开邻域之间给出 $C^1$ 微分同胚。记 $J=D\vec\varphi$，由链式法则，
+\[
+  \det\bigl((D\vec\psi)^{\mathsf{T}}D\vec\psi\bigr)
+  =(\det DT)^2\det\bigl((J^{\mathsf{T}}J)\circ T\bigr).
+\]
+开平方后多出的因子恰为 $|\det DT|$，由重积分换元公式，两个参数域上的积分相等。
+
+\subsection{曲面面积与体积的严格理论}
+\noindent\textbf{曲面面积、体积的严格定义：Hausdorff 测度与 Hausdorff 维数}
+
+更一般地，给定子集 $A\subseteq\R^n$ 与维数 $0\le m\le n$，如何严格定义 $A$ 的 $m$ 维体积？
+同一个正方形放在三维空间中，三维体积为零，却仍有正的二维面积。量它时应对每个覆盖块的直径取几次方？先选定次数，再把覆盖块的直径上限压到零，就能比较不同维数的结果。
+
+记
+\[
+\omega_m:=\frac{\pi^{m/2}}{\Gamma\bigl(\frac m2+1\bigr)},\qquad m\ge0,
+\]
+为 $m$ 维单位球的体积。这里 $\Gamma(t)=\int_0^\infty x^{t-1}\ee^{-x}\dd x$（$t>0$），特别地 $\omega_1=2$，$\omega_2=\pi$。取 $\delta>0$，首先定义
+\[
+H^m_\delta(A):=\inf\Bigl\{\sum_j\omega_m\Bigl(\frac{\operatorname{diam}G_j}{2}\Bigr)^m:\ 
+G_j\subseteq\R^n,\ \operatorname{diam}G_j\le\delta,\ A\subseteq\bigcup_jG_j\Bigr\},
+\]
+当 $m$ 为正整数时，$\omega_m\bigl(\frac{\operatorname{diam}G_j}{2}\bigr)^m$ 即以 $\operatorname{diam}G_j$ 为直径的 $m$ 维球体的体积。令
+\[
+H^m(A):=\lim_{\delta\to0+}H^m_\delta(A)=\sup_{\delta>0}H^m_\delta(A),
+\]
+称为 $A$ 的 $m$ 维 Hausdorff 测度。$\delta$ 减小时允许的覆盖变少，故下确界单调不减，极限存在，可能为 $+\infty$。
+约定只用非空的覆盖块，允许有限或可数个。取 $m=0$ 时每块贡献 $1$，即使它只含一个点也如此，故 $H^0$ 是计数测度。事实上，任取 $N\ge2$ 个互异的点，当 $\delta$ 小于它们的最小间距时，至少要用 $N$ 块。有限点集用单点覆盖即可取到这一界。
+
+\begin{classroomqa}[把平面嵌入三维空间，允许覆盖块多出一个维度，会不会使覆盖更省？]
+设 $A\subseteq\R^2\times\{0\}$。给定三维空间中的任一允许覆盖，把 $G_j$ 换成 $G_j\cap A$，删去空块，仍盖住 $A$，各块的直径只会减小或不变。反过来，平面内的覆盖也可以原样放入三维空间。因此对每个 $\delta$ 和每个固定的 $s$，两种覆盖的下确界都相同。这里允许用任意集合覆盖，若强制每一块都是球，就不能直接使用这个截取论证。
+\end{classroomqa}
+
+\noindent\textbf{从平面正方形看维数的区别：}
+\begin{enumerate}[label=(\arabic*)]
+  \item 取 $A=[0,1]\times[0,1]\times\{0\}$。将覆盖块投影到 $xOy$ 面，每片可放进边长为 $d_j=\operatorname{diam}G_j$ 的正方形。这里有可数多个方块，怎样用有限覆盖比较面积？将第 $j$ 个方块稍作放大并取内部，面积增加不超过 $\eps/2^j$（$j\ge1$）。由紧性取有限子覆盖，得 $1\le\sum_jd_j^2+\eps$。令 $\eps\downarrow0$，便有 $1\le\sum_jd_j^2\le\delta\sum_jd_j$。另一方面，把 $A$ 等分为 $k^2$ 块，取 $\sqrt2/k\le\delta$，则各块直径平方和为 $2$。因此
+  \[
+    \frac\pi4\le H^2_\delta(A)\le\frac\pi2,\qquad
+    H^1_\delta(A)\ge\frac1\delta,\qquad
+    H^3_\delta(A)=0.
+  \]
+  最后一式是因为固定 $\delta$ 后仍可令 $k\to\infty$，直径立方和趋于零。可见固定一种网格得到的费用只是上界，不能代替所有覆盖费用的下确界。
+  \item 对 $A=[0,1]\times\{(0,0)\}$，投影到第一坐标轴得 $\sum_j d_j\ge1$。用等长小线段覆盖可取到下界，故 $H^1(A)=1$。
+\end{enumerate}
+以上 $m$ 可换为任意非负实数，得到 $H^s(A)$，$s\ge0$。
+对于 $s>m$，有 $d_j^s\le\delta^{s-m}d_j^m$。因而只要 $H^m(A)$ 有限，$H^s(A)$ 就等于零。这说明用测度从非零变成零的临界指数定义维数是合理的。
+
+\begin{courseconcept}
+\begin{definition}[Hausdorff 维数]
+设 $A\subseteq\R^n$，
+\[
+\operatorname{Hdim}(A):=\inf\{s\ge0: H^s(A)=0\},
+\]
+称为 $A$ 的 Hausdorff 维数。
+\end{definition}
+\end{courseconcept}
+
+\begin{example}[正方形与 Koch 曲线的 Hausdorff 维数]
+正方形的临界指数正是 $2$：对 $s=1.98$，有 $1\le\sum d_j^2\le\delta^{0.02}\sum d_j^{1.98}$，所以下确界趋于无穷；对 $s=2.5$，等分网格给出直径幂和 $2^{5/4}k^{-1/2}\to0$。
+
+也可构造临界指数不为整数的集合。从一条有向单位线段出发，把它三等分，在行进方向左侧以中间一段为底作正三角形，沿另外两边绕行，得到四条新的有向线段；对每条新线段反复作同样替换，取极限即得 Koch 曲线。把第 $k$ 次替换所得折线的 $4^k$ 段依次配给 $[0,1]$ 的等长小区间并在每段上匀速行进：再细分一次时，同一时刻的新旧两点都落在原小线段及其凸出部分组成的三角形内，故位移至多为原段长 $3^{-k}$。这些上界之和有限，所以折线参数化一致收敛，极限确实是一条连续曲线。第 $k$ 步有 $4^k$ 个缩小为原来 $3^{-k}$ 的曲线副本，它们的直径 $s$ 次方之和为原直径 $s$ 次方的 $(4/3^s)^k$ 倍。这提示临界指数应为 $\ln4/\ln3$，并证明了维数不超过 $\ln4/\ln3$（证明反向不等式则须控制任意覆盖，不能只数这组副本）。
+\end{example}
+
+\begin{remark}
+以下引用测度论中的结论，第二条为面积公式的单射情形。
+\begin{enumerate}[label=(\arabic*)]
+  \item 在 $\R^n$ 的 Lebesgue 可测集上，$H^n=L^n$（$n$ 维 Lebesgue 测度），
+  \item $A\subseteq\R^m$ Lebesgue 可测，$f:A\to\R^n$ 为 Lipschitz 单射，则
+  \[
+  H^m\bigl(f(A)\bigr)=\int_A\sqrt{\det((Df)^{\mathsf{T}}Df)}\,\dd x_1\cdots\dd x_m
+  \]
+  这里在 $A$ 的几乎每一点以 Lipschitz 延拓的导数作为 $Df$。对本节在邻域内 $C^1$ 的参数化，可直接用通常的导数矩阵。
+\end{enumerate}
+\end{remark}
+
+\noindent\textbf{怎样分出单射的参数片？} 对本节的 $C^1$ 满秩参数化，每一点都能选出一个可逆的 $m$ 阶子式。选取相应的 $m$ 个坐标作投影，逆映射定理就保证参数化在该点附近是单射。用有限个这样的开球覆盖紧参数域，并要求各闭球仍在上述单射邻域中。在每个球内由导数有界及球的凸性得到 Lipschitz 估计。用每个球在参数域内截出的部分减去前面各球，就得到两两不交的可测块。逐块应用面积公式，重复覆盖处若为 $H^m$ 零测集，就能把各块面积相加得到点集的体积。
+
+回看前面圆柱的例子。若把 $u$ 的范围改为 $[0,3\pi]$，两段 $[0,2\pi]$ 与 $[2\pi,3\pi]$ 分别扫过整个侧面和 $y\ge0$ 的半个侧面。按参数积分得 $3\pi$，按点集计算则是 $2\pi$。有的地方盖了一次，有的地方盖了两次，这时不能把参数积分一律除以二。
+
+\Needspace{9\baselineskip}
+有了严格的面积测度与参数面积公式，现在可以定义曲面上的第一型曲面积分，并将它化为参数域上的重积分。
+
+\begin{courseconcept}
+\begin{definition}[第一型曲面积分]
+设 $\Omega\subseteq\R^m$ 为 Jordan 可测紧集，$\vec\varphi:\Omega\to\R^n$ 可延拓为其邻域上的 $C^1$ 映射，在 $\Omega$ 上非退化。记 $\Sigma:=\vec\varphi(\Omega)$，假定除 $H^m$ 零测集外，$\Sigma$ 上的点都只被覆盖一次。设 $f:\Sigma\to\R$，设 $P:=\{\Delta\Sigma_1,\dots,\Delta\Sigma_K\}$ 为 $\Sigma$ 的一个分割，即由有限个非空可测块覆盖且两两交集的 $H^m$ 测度为零，记 $\Delta S_i$ 为 $\Delta\Sigma_i$ 的面积/体积，
+\[
+\lambda(P):=\max_{1\le k\le K}\operatorname{diam}(\Delta\Sigma_k).
+\]
+若存在 $I\in\R$，使得 $\forall\eps>0$，存在 $\delta>0$，使得当 $\lambda(P)\le\delta$ 时，$\forall\xi_i\in\Delta\Sigma_i$，都有
+\[
+\left|\sum_i f(\xi_i)\Delta S_i-I\right|\le\eps,
+\]
+则称 $f$ 在 $\Sigma$ 上第一型曲面积分存在，记为
+\[
+I=\int_\Sigma f\,\dd\sigma,
+\]
+其中 $\dd\sigma$ 为曲面的面积/体积微元。
+\end{definition}
+\end{courseconcept}
+
+\begin{courseboard}
+\begin{theorem}
+在上述条件下，若 $f$ 在 $\Sigma$ 上连续，则第一型曲面积分存在，且
+\[
+\int_\Sigma f\,\dd\sigma
+=\int_\Omega f\circ\vec\varphi(u)\sqrt{\det((D\vec\varphi)^{\mathsf{T}}D\vec\varphi)}
+\,\dd u_1\dd u_2\cdots\dd u_m .
+\]
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+\textbf{思路：}\enspace  先借两个分割的公共加细与紧集上的一致连续性证明曲面积分存在，再由参数域的细网格诱导出曲面分割，利用面积公式把每一小块的面积写成 Gram 行列式平方根的积分并估计取样误差。
+
+先看 $\Sigma$ 上两个分割的公共加细。每块上把一个取样值改为各细块的取样值，误差不超过原块上的振幅乘以原块面积。由紧曲面 $\Sigma$ 上 $f$ 的一致连续性，最大振幅随分割直径趋零而趋零，而总面积有限，故各选点和满足 Cauchy 判据，从而有同一极限。
+
+再由参数域 $\Omega$ 的细网格得到一组曲面分块。不同闭网格块只在零测集上重叠，这部分的像由面积公式也是 $H^m$ 零测集；结合几乎处处仅覆盖一次的假设，像块也只在零测集上重叠。由于 $\vec\varphi$ 一致连续，像块的直径一致趋零。面积公式给出每一像块的面积恰为相应参数块上 $\sqrt{\det(J^{\mathsf{T}}J)}$ 的积分（其中 $J=D\vec\varphi$）。将该积分前的取样值 $f(\xi_i)$ 移入积分内换成 $f\circ\vec\varphi$，总误差仍由最大振幅乘以总面积控制，随网格变细趋于零，故极限正是右端重积分。
+\end{proof}
+
+\begin{remark}
+若 $\Sigma$ 为 $\R^3$ 中的二维曲面，则
+\[
+\int_\Sigma f\,\dd\sigma=\int_\Omega f\circ\vec\varphi(u,v)\sqrt{EG-F^2}\,\dd u\,\dd v .
+\]
+\end{remark}
+
+\begin{example}
+求 $\displaystyle\int_\Sigma x^2z\,\dd\sigma$，其中 $\Sigma$ 为
+\begin{enumerate}[label=(\arabic*)]
+  \item 单位球面 $x^2+y^2+z^2=1$，
+  \item 抛物面的一部分 $z=2-(x^2+y^2)$，$z\ge0$。
+\end{enumerate}
+\end{example}
+
+\begin{solution}
+反射时第一型积分的面积元不变。球面可利用 $z$ 变号，抛物面可利用交换 $x,y$ 不改变曲面。
+抛物面的边界圆周和球面的赤道都是可求长曲线，面积为零。球面用上下两张图计算时先限制 $x^2+y^2\le 1-\eps$，令 $\eps\downarrow0$ 即可，因为所去掉的赤道带面积由球冠公式为 $4\pi\sqrt\eps$，而被积函数有界。
+(1) 令 $f(x,y)=\sqrt{1-x^2-y^2}$，则 $S^2$ 由 $z=f(x,y)$ 与 $z=-f(x,y)$ 给出，故
+\begin{align*}
+\int_\Sigma x^2z\,\dd\sigma
+&=\int_{B_1}x^2f(x,y)\sqrt{1+|\nabla f|^2}\,\dd x\dd y
++\int_{B_1}x^2\bigl(-f(x,y)\bigr)\sqrt{1+|\nabla f|^2}\,\dd x\dd y\\
+&=0 .
+\end{align*}
+
+(2) 令 $f(x,y):=2-(x^2+y^2)$，$(x,y)\in B_{\sqrt2}$。则
+\begin{align*}
+\int_\Sigma x^2z\,\dd\sigma
+&=\int_{B_{\sqrt2}}x^2f(x,y)\sqrt{1+|\nabla f|^2}\,\dd x\dd y\\
+&=\frac12\int_{B_{\sqrt2}}(x^2+y^2)f(x,y)\sqrt{1+|\nabla f|^2}\,\dd x\dd y\\
+&=\frac12\int_0^{2\pi}\dd\theta\int_0^{\sqrt2}r^2(2-r^2)\sqrt{1+4r^2}\,r\,\dd r=\frac{41\pi}{28},
+\end{align*}
+其中 $|\nabla f|^2=4(x^2+y^2)$，且 $\sqrt{1+|\nabla f|^2}=\sqrt{1+4(x^2+y^2)}$。
+最后令 $t=1+4r^2$，便得
+\[
+  \frac{\pi}{128}\int_1^9(t-1)(9-t)\sqrt t\dd t
+  =\frac{\pi}{128}\left[-\frac27t^{7/2}+4t^{5/2}-6t^{3/2}\right]_1^9
+  =\frac{41\pi}{28}.
+\]
+\end{solution}
+
+\begin{supplement}[同一小面片换两套参数]
+在平面 $z=x+y$ 的第一张图 $r(u,v)=(u,v,u+v)$ 上取 $0\le u,v\le1$。面积倍率是 $|(-1,-1,1)|=\sqrt3$。换用 $(u,v)=(t,2s)$，参数域为 $0\le s\le1/2$、$0\le t\le1$。记新图为 $h$，算得
+\[
+ h_s\times h_t=(0,2,2)\times(1,0,1)=(2,2,-2).
+\]
+倍率翻倍，参数域减半，面积仍是 $\sqrt3$。同时新叉积朝下。下一节若要求向上通量，须将这个叉积整体取负。
+\end{supplement}
+
+\BookSection{17.4}{定向与第二型曲面积分}
+
+\subsection{曲面的定向}
+
+现在考虑空间曲面 $\Sigma$ 与稳态流速场 $\vec V=(P,Q,R)^{\mathsf{T}}$，如何计算单位时间内流体从 $\Sigma$ 的一侧穿向另一侧的净流量？
+
+要区分“穿入”与“穿出”，首先必须为曲面选定一个连贯的侧面方向，即所谓\emph{曲面的定向}。例如柱面可以明确区分外侧与内侧，而 Möbius 带只有一个面，无法在其上连续地指定上下两侧。
+
+\begin{courseconcept}
+\begin{definition}
+设 $\Sigma$ 为 $\R^3$ 中的光滑曲面。如果 $\Sigma$ 上存在一个连续的单位法向量场，则称 $\Sigma$ 为可定向的，否则称不可定向。若 $\Sigma$ 可定向，则称任意一种连续单位法向量场的取法为一个定向。
+\end{definition}
+\end{courseconcept}
+
+\begin{example}
+\begin{enumerate}[label=(\arabic*)]
+  \item $S^2$ 可定向。$S^2$ 在 $\R^3$ 中表示为 $\{(x,y,z):x^2+y^2+z^2=1\}$。在 $S^2$ 上，$(x,y,z)$ 给出一个连续的单位法向量场（外侧），$(-x,-y,-z)$ 给出一个连续的单位法向量场（内侧）。
+  \item 连通曲面如果可定向，则有且仅有两个定向。
+    事实上，任意两种连续单位法向量场在同一点处的内积只能取 $1$ 或 $-1$。这个内积连续，故在连通曲面上必为常数。
+  \item 设 $F:\R^3\to\R$ 为 $C^1$，考虑 $\Sigma:=\{F(x,y,z)=0\}$。若 $\forall(x_0,y_0,z_0)\in\Sigma$，$\nabla F(x_0,y_0,z_0)\ne0$（即 $0$ 为 $F$ 的正则值），则 $\Sigma$ 可定向。因为
+  \[
+  \vec n(x,y,z)=\frac{\nabla F(x,y,z)}{|\nabla F(x,y,z)|}
+  \]
+  为一个连续的单位法向量场。
+  \item 设 $\vec\varphi(u,v)=\bigl(x(u,v),y(u,v),z(u,v)\bigr)^{\mathsf{T}}$ 为 $C^1$ 非退化、单射，且在像集上有连续的逆映射，则由 $\vec\varphi$ 定义出的曲面可定向：
+  \[
+  \vec n:=\frac{\partial_u\vec\varphi\times\partial_v\vec\varphi}
+  {\bigl|\partial_u\vec\varphi\times\partial_v\vec\varphi\bigr|}.
+  \]
+  特别地，$z=f(x,y)$ 的图像（$(x,y)\in\Omega$）可定向：取 $(x,y)\mapsto\bigl(x,y,f(x,y)\bigr)$，则
+  \[
+  \partial_x\vec\varphi=\Bigl(1,0,\frac{\partial f}{\partial x}\Bigr),\qquad
+  \partial_y\vec\varphi=\Bigl(0,1,\frac{\partial f}{\partial y}\Bigr),
+  \]
+  \[
+  \Rightarrow\quad
+  \partial_x\vec\varphi\times\partial_y\vec\varphi
+  =\Bigl(-\frac{\partial f}{\partial x},-\frac{\partial f}{\partial y},1\Bigr),
+  \]
+  \[
+  \Rightarrow\quad
+  \vec n=\frac{\Bigl(-\dfrac{\partial f}{\partial x},-\dfrac{\partial f}{\partial y},1\Bigr)}
+  {\sqrt{1+|\nabla f|^2}}
+  \]
+  （曲面的上侧）。
+  \item Möbius 带局部上可定向，因为小邻域上有参数化。
+    沿中线走一周，前进方向的单位切向量回到原方向，横跨带宽的单位切向量却因半扭转而变为反向。两者的叉积因而反向，连续单位法向沿途只能始终与该叉积同向或始终反向，回到起点时便不可能与原法向相同。
+\end{enumerate}
+\end{example}
+
+\begin{remark}
+上述用法向量给予定向的办法限于余维为 $1$ 的情形。这时每一点只有两个相反的单位法向量。对空间曲线，单位法向量却围成一整圈，选择其中一个方向并不能规定沿曲线行走的方向。一般维数的定向要用到切空间中的有序基。
+\end{remark}
+
+\begin{supplement}[扭转半圈究竟改变了什么]
+把长纸条两端直接相接，得到圆柱。先将一端扭转半圈再接，得到 Möbius 带。用 $u$ 表示沿中线转过的角度，用 $v$ 表示带宽方向的有向距离。令 $e_r(u)=(\cos u,\sin u,0)$，$e_3=(0,0,1)$。带子的参数式可写成
+\[
+ r(u,v)=(1+v\cos(u/2))e_r(u)+v\sin(u/2)e_3,\quad 0\le u\le2\pi,\quad |v|\le \tfrac14.
+\]
+当 $u$ 从 $0$ 增加到 $2\pi$ 时，$v$ 的方向仅转了半圈，因而 $r(2\pi,v)=r(0,-v)$。这正是纸条两端的接法。沿中线 $v=0$，
+\[
+ r_u=(-\sin u,\cos u,0),\qquad r_v=\cos(u/2)e_r(u)+\sin(u/2)e_3.
+\]
+二者正交且均为单位向量。在同一点 $r(0,0)=r(2\pi,0)$，叉积先是 $-e_3$，走完一圈成了 $e_3$。若存在全带上的连续单位法向量，其与这个叉积的内积沿中线连续且只能取 $\pm1$，两端却必须反号，矛盾。
+\end{supplement}
+
+\subsection{第二型曲面积分的计算与严格理论}
+\noindent\textbf{如何计算流量：} 设 $\Sigma$ 为可定向曲面，给定定向 $\vec n$，$\vec V$ 为向量场。
+
+取一小块 $\Delta\Sigma$，面积记为 $\Delta\sigma$。把它暂时看成平面片，把流速看成常向量 $\vec V$。经过时间 $\Delta t$，这片面平移了 $\vec V\Delta t$，扫出一个斜柱。算柱体体积要用垂直于底面的高，所以斜边的长度 $|\vec V|\Delta t$ 要换成法向投影。顺着所选法向穿过记正，反向穿过记负，所得的有向体积为
+\[
+\vec V\Delta t\cdot\vec n\,\Delta\sigma .
+\]
+单位时间内的流量为 $\vec V\cdot\vec n\,\Delta\sigma$，微元形式为 $\vec V\cdot\vec n\,\dd\sigma$（$\dd\sigma$ 为面积微元）。因此
+\[
+\text{流量}=\int_\Sigma\vec V\cdot\vec n\,\dd\sigma,
+\]
+这是特殊形式的第一型曲面积分。
+若流速与曲面相切，流体虽然在移动，却没有穿过该面，点积为零。若将法向反转，净流量变号。
+
+\begin{courseconcept}
+\begin{definition}[第二型曲面积分]
+设 $\Sigma\subset\R^3$ 为有界且面积有限的可定向曲面，其定向由 $\vec n$ 给定（连续单位法向量场）。设 $\vec V=(P,Q,R)^{\mathsf{T}}$ 为定义在 $\Sigma$ 上的 $\R^3$ 值函数。对 $\Sigma$ 作分割 $\mathcal P=\{\Delta\Sigma_1,\dots,\Delta\Sigma_K\}$，设 $\Delta\Sigma_i$ 的面积为 $\Delta\sigma_i$，
+\[
+\lambda(\mathcal P):=\max_{1\le k\le K}\operatorname{diam}(\Delta\Sigma_k).
+\]
+若存在 $I\in\R$，使得 $\forall\eps>0$，存在 $\delta>0$，使得当 $\lambda(\mathcal P)\le\delta$ 时，$\forall\xi_i\in\Delta\Sigma_i$，都有
+\[
+\left|\sum_i\vec V(\xi_i)\cdot\vec n(\xi_i)\Delta\sigma_i-I\right|\le\eps,
+\]
+则称 $\vec V$ 在 $\Sigma$ 上的第二型曲面积分存在，记为
+\[
+I=\int_\Sigma\vec V\cdot\vec n\,\dd\sigma=\int_\Sigma\vec V\cdot\dd\vec\sigma
+=\int_\Sigma P\,\dd y\dd z+Q\,\dd z\dd x+R\,\dd x\dd y,
+\]
+其中 $\dd\vec\sigma$ 为有向面积微元。
+\end{definition}
+\end{courseconcept}
+
+这里约定 $\dd y\wedge\dd z=-\dd z\wedge\dd y$，而 $\dd y\dd z$（即 $\dd y\wedge\dd z$）表示 $\dd\vec\sigma$ 在 $yOz$ 平面上的有向投影。设 $\vec n=(\cos\alpha,\cos\beta,\cos\gamma)$，其中 $\alpha,\beta,\gamma$ 为 $\vec n$ 与 $\vec e_1,\vec e_2,\vec e_3$ 的夹角，则
+\[
+\vec V\cdot\vec n=P\cos\alpha+Q\cos\beta+R\cos\gamma,\qquad
+\int_\Sigma P\cos\alpha\,\dd\sigma=\int_\Sigma P\,\dd y\dd z,
+\]
+即 $\dd y\dd z=\cos\alpha\,\dd\sigma$。相应地，有向面积微元可写成
+\[
+\dd\vec\sigma=(\dd y\wedge\dd z,\ \dd z\wedge\dd x,\ \dd x\wedge\dd y),
+\]
+三个分量依次记录沿三个坐标轴投影所得的有向面积。当 $\alpha=\pi/2$ 时，该点的切平面沿 $x$ 轴投影成直线，有向面积倍率为零（这是局部的一阶结论：例如在曲面 $z=x^2$ 的原点，切平面投影成直线，曲面上一小块的投影却仍可有正面积）；当 $\alpha>\pi/2$ 时，投影面积带负号。
+
+\begin{classroomqa}[省去楔号以后，能否交换两个微分的次序？]
+要分清符号所在的积分。通量中的 $\dd y\dd z$ 代表 $\dd y\wedge\dd z$，交换一次就要变号。选好正向参数、把投影的符号收进 Jacobian 行列式后，余下的是参数域上的普通二重积分。满足换序条件时，可以改变累次积分的次序并相应调整积分限，无须额外变号。例如在矩形上将先积 $u$ 改为先积 $v$，并没有把参数化的两列切向量互换。
+\end{classroomqa}
+
+\begin{courseboard}
+\begin{proposition}[第二型曲面积分的计算与换参法则]
+设 $\Omega\subseteq\R^2$ 为 Jordan 可测紧集，$\vec\varphi(u,v)=\bigl(x(u,v),y(u,v),z(u,v)\bigr)^{\mathsf{T}}$ 可延拓为 $\Omega$ 的邻域上的 $C^1$ 非退化映射，且除面积为零的部分外只覆盖曲面 $\Sigma=\vec\varphi(\Omega)$ 一次。设 $\vec V=(P,Q,R)^{\mathsf{T}}$ 在 $\Sigma$ 上连续。若参数定向 $\partial_u\vec\varphi\times\partial_v\vec\varphi$ 与 $\Sigma$ 给定定向 $\vec n$ 一致，则
+\[
+\int_\Sigma\vec V\cdot\dd\vec\sigma
+=\int_\Omega\vec V\circ\vec\varphi(u,v)\cdot\bigl(\partial_u\vec\varphi\times\partial_v\vec\varphi\bigr)\,\dd u\,\dd v
+=\int_\Omega\bigl(P\circ\vec\varphi\cdot A+Q\circ\vec\varphi\cdot B+R\circ\vec\varphi\cdot C\bigr)\,\dd u\,\dd v,
+\]
+其中 $(A,B,C):=\partial_u\vec\varphi\times\partial_v\vec\varphi=\Bigl(\dfrac{\partial(y,z)}{\partial(u,v)},\ \dfrac{\partial(z,x)}{\partial(u,v)},\ \dfrac{\partial(x,y)}{\partial(u,v)}\Bigr)$。若参数定向与 $\vec n$ 相反，则右端整体加负号。
+
+进一步，设 $T:\widetilde\Omega\to\Omega$，$(s,t)\mapsto\bigl(u(s,t),v(s,t)\bigr)$ 在两紧集的开邻域间给出 $C^1$ 微分同胚，令 $\vec\psi=\vec\varphi\circ T$，则
+\[
+\partial_s\vec\psi\times\partial_t\vec\psi
+=\det(DT)\,(\partial_u\vec\varphi\times\partial_v\vec\varphi)\circ T.
+\]
+当 $\widetilde\Omega$ 连通时，新参数积分满足换参符号法则
+\[
+\int_{\widetilde\Omega}\vec V\circ\vec\psi\cdot(\partial_s\vec\psi\times\partial_t\vec\psi)\,\dd s\,\dd t
+=\operatorname{sgn}(\det DT)\int_\Omega\vec V\circ\vec\varphi\cdot(\partial_u\vec\varphi\times\partial_v\vec\varphi)\,\dd u\,\dd v.
+\]
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+\textbf{思路：}\enspace  将相容参数化给出的单位法向量代入通量定义，分母恰与面积倍率相消；换参时按链式法则展开两个切向量并利用叉积反对称性，便把换参 Jacobian 行列式 $\det(DT)$ 带符号地提取出来。
+
+当参数定向与 $\vec n$ 一致时，$\vec n=(\partial_u\vec\varphi\times\partial_v\vec\varphi)/\bigl|\partial_u\vec\varphi\times\partial_v\vec\varphi\bigr|$。由第一型曲面积分的计算公式，分母恰与面积倍率相消：
+\begin{align*}
+\int_\Sigma\vec V\cdot\dd\vec\sigma
+&=\int_\Sigma\vec V\cdot\vec n\,\dd\sigma\\
+&=\int_\Omega\vec V\circ\vec\varphi(u,v)\cdot
+\frac{\partial_u\vec\varphi\times\partial_v\vec\varphi}
+{\bigl|\partial_u\vec\varphi\times\partial_v\vec\varphi\bigr|}
+\bigl|\partial_u\vec\varphi\times\partial_v\vec\varphi\bigr|\,\dd u\,\dd v\\
+&=\int_\Omega\vec V\circ\vec\varphi(u,v)\cdot
+\bigl(\partial_u\vec\varphi\times\partial_v\vec\varphi\bigr)\,\dd u\,\dd v,
+\end{align*}
+展开即得分量形式；参数定向相反时 $\vec n$ 反号，右端相应取负。
+
+对换参映射 $\vec\psi=\vec\varphi\circ T$，由链式法则有 $\partial_s\vec\psi=u_s\partial_u\vec\varphi+v_s\partial_v\vec\varphi$ 与 $\partial_t\vec\psi=u_t\partial_u\vec\varphi+v_t\partial_v\vec\varphi$。由叉积的双线性与反对称性，
+\[
+\partial_s\vec\psi\times\partial_t\vec\psi
+=(u_sv_t-v_su_t)\,(\partial_u\vec\varphi\times\partial_v\vec\varphi)\circ T
+=\det(DT)\,(\partial_u\vec\varphi\times\partial_v\vec\varphi)\circ T.
+\]
+于是当 $\widetilde\Omega$ 连通时，$\det(DT)$ 在其上保持定号，结合重积分换元公式中的因子 $|\det(DT)|=\operatorname{sgn}(\det DT)\det(DT)$，即得
+\begin{align*}
+\int_{\widetilde\Omega}\vec V\circ\vec\psi\cdot(\partial_s\vec\psi\times\partial_t\vec\psi)\,\dd s\,\dd t
+&=\int_{\widetilde\Omega}\bigl(\vec V\circ\vec\varphi\cdot(\partial_u\vec\varphi\times\partial_v\vec\varphi)\bigr)\circ T\cdot\det(DT)\,\dd s\,\dd t\\
+&=\operatorname{sgn}(\det DT)\int_\Omega\vec V\circ\vec\varphi\cdot(\partial_u\vec\varphi\times\partial_v\vec\varphi)\,\dd u\,\dd v.
+\end{align*}
+\end{proof}
+
+与 §17.3 中第一型曲面积分只乘 $|\det DT|$ 不同，第二型曲面积分在换参时按带符号的 $\det(DT)$ 变换：保定向换参（$\det DT>0$）保持通量不变，反定向换参（$\det DT<0$）翻转法向并使积分变号。这一带符号的变换规律，正是第十九回二次微分形式拉回法则 $\dd u\wedge\dd v=\det(DT)\,\dd s\wedge\dd t$ 的几何原型。
+
+特别地，对于图像曲面 $\Sigma:=\bigl\{(x,y,f(x,y)):(x,y)\in\Omega\bigr\}$ 取上侧的情形，由
+\[
+(1,0,f_x)\times(0,1,f_y)=\Bigl(-\frac{\partial f}{\partial x},-\frac{\partial f}{\partial y},1\Bigr)
+\]
+得
+\[
+\int_\Sigma\vec V\cdot\dd\vec\sigma
+=\int_\Omega\vec V\bigl(x,y,f(x,y)\bigr)\cdot
+\Bigl(-\frac{\partial f}{\partial x},-\frac{\partial f}{\partial y},1\Bigr)\,\dd x\,\dd y.
+\]
+上式的第三分量为正，选取下侧时须将整个向量变号。这一叉积的长度已经给出了面积的放大倍数，计算通量时无须再乘 $\sqrt{1+|\nabla f|^2}$。
+
+\begin{classroomqa}[立方体的面在棱上不光滑，怎样使六个面的定向相容？]
+每个面的内部都有指向立方体外部的单位法向量。逐面算出通量再相加，棱和顶点没有面积，不影响积分。还可以从接缝处检查定向。对单位立方体 $[0,1]^3$，从外面看各面都沿逆时针绕行。顶面 $z=1$ 在公共棱 $x=z=1$ 上沿正 $y$ 方向走，右面 $x=1$ 在这条棱上沿负 $y$ 方向走。两面在公共棱上诱导的方向恰好相反。若只翻转其中一个面，公共棱就会同向出现两次。
+\end{classroomqa}
+
+\begin{example}
+设 $\Sigma=\{(x,y,z):x^2+y^2+z^2=1,\ x\ge0,\ y\ge0\}$，取外侧。计算
+\[
+\int_\Sigma xyz\,\dd x\wedge\dd y,\qquad
+\int_\Sigma xyz\,\dd y\wedge\dd z .
+\]
+\end{example}
+
+\begin{solution}
+先辨认有向面积投影在哪个坐标面上。对 $\dd x\wedge\dd y$，上下两片投到同一块区域，但沿外法向的投影符号相反。以下把球面写成图像时，求导仅限于投影圆盘内部。沿投影方向的坐标记为 $w$，先取 $|w|\ge\eps$ 再令 $\eps\downarrow0$。略去部分在面积为 $4\pi\eps$ 的球带内，向量场有界，故其通量趋于零。
+$\Sigma=\Sigma_+\cup\Sigma_-$，其中
+\[
+\Sigma_+:=\Sigma\cap\{z\ge0\}\ (\text{上侧})
+=\Bigl\{(x,y,\sqrt{1-x^2-y^2}):x,y\ge0,\ x^2+y^2\le1\Bigr\},
+\]
+\[
+\Sigma_-:=\Sigma\cap\{z\le0\}\ (\text{下侧})
+=\Bigl\{(x,y,-\sqrt{1-x^2-y^2}):x,y\ge0,\ x^2+y^2\le1\Bigr\},
+\]
+\[
+\Omega:=\{(x,y):x,y\ge0,\ x^2+y^2\le1\}.
+\]
+于是
+\begin{align*}
+\int_\Sigma xyz\,\dd x\wedge\dd y
+&=\int_{\Sigma_+}xyz\,\dd x\wedge\dd y+\int_{\Sigma_-}xyz\,\dd x\wedge\dd y\\
+&=\int_\Omega xy\sqrt{1-x^2-y^2}\,\dd x\dd y
+-\int_\Omega xy\bigl(-\sqrt{1-x^2-y^2}\bigr)\,\dd x\dd y\\
+&=2\int_\Omega xy\sqrt{1-x^2-y^2}\,\dd x\dd y\\
+&=2\int_0^{\frac\pi2}\dd\theta\int_0^1r^2\cos\theta\sin\theta\sqrt{1-r^2}\,r\,\dd r
+=\frac{2}{15}.
+\end{align*}
+其中 $\Sigma_-$ 取下侧，其定向与参数化的正向相反。两个负号分别来自 $z<0$ 和向下的法向量。数值上，角积分等于 $1/2$，径向积分令 $t=1-r^2$ 即得 $\tfrac12\int_0^1(1-t)\sqrt t\,\dd t=2/15$。
+
+另法：取 $\vec V=(0,0,xyz)$，$\vec n=(x,y,z)$ 为曲面外侧的单位法向量，则
+\[
+\int_\Sigma xyz\,\dd x\wedge\dd y=\int_\Sigma\vec V\cdot\vec n\,\dd\sigma
+=\int_\Sigma xyz^2\,\dd\sigma,
+\]
+这是第一型曲面积分。
+
+再计算 $\int_\Sigma xyz\,\dd y\wedge\dd z$。相应地，取另一个参数化
+\[
+\psi(y,z)=\Bigl(\sqrt{1-y^2-z^2},y,z\Bigr),\qquad
+(y,z)\in\tilde\Omega:=\{(y,z):y^2+z^2\le1,\ y\ge0\}.
+\]
+在 $y^2+z^2<1$ 处有
+\[
+\partial_y\psi=\Bigl(-\frac{y}{\sqrt{1-y^2-z^2}},1,0\Bigr),\qquad
+\partial_z\psi=\Bigl(-\frac{z}{\sqrt{1-y^2-z^2}},0,1\Bigr),
+\]
+\[
+\Rightarrow\quad
+\partial_y\psi\times\partial_z\psi
+=\Bigl(1,\frac{y}{\sqrt{1-y^2-z^2}},\frac{z}{\sqrt{1-y^2-z^2}}\Bigr).
+\]
+于是
+\[
+\int_\Sigma xyz\,\dd y\wedge\dd z=\int_{\tilde\Omega}\sqrt{1-y^2-z^2}\,yz\,\dd y\dd z
+=\int_{-\frac\pi2}^{\frac\pi2}\dd\theta\int_0^1r^2\cos\theta\sin\theta\sqrt{1-r^2}\,r\,\dd r=0,
+\]
+即 $\int_\Sigma(xyz,0,0)\cdot(x,y,z)\,\dd\sigma=\int_\Sigma x^2yz\,\dd\sigma=0$（关于 $z$ 上下对称）。
+\end{solution}
+
+\begin{example}
+	计算第二型曲面积分
+	\[
+	I=\int_\Sigma x\,\dd y\wedge\dd z+y\,\dd z\wedge\dd x+z\,\dd x\wedge\dd y,
+	\]
+	其中 $\Sigma$ 为平面块 $\{x+y+z=1,\ x,y,z\ge 0\}$，取围成的四面体 $x,y,z\ge0$、$x+y+z\le1$ 的外侧。
+\end{example}
+
+\begin{solution}
+	$\Sigma$ 的单位外法向量为常向量
+	\[
+	\vec n=\Bigl(\frac1{\sqrt3},\frac1{\sqrt3},\frac1{\sqrt3}\Bigr),
+	\]
+	于是
+	\[
+	I=\int_\Sigma (x,y,z)\cdot\vec n\,\dd\sigma
+	=\int_\Sigma\frac1{\sqrt3}(x+y+z)\,\dd\sigma
+	=\frac1{\sqrt3}\int_\Sigma\dd\sigma=\frac12.
+	\]
+	这里把 $\Sigma$ 投到 $xOy$ 面得到面积为 $1/2$ 的直角三角形，投影倍率是 $|\vec n\cdot\vec e_3|=1/\sqrt3$，故 $\Sigma$ 的面积为 $\sqrt3/2$。
+\end{solution}
+
+\noindent\textbf{高维推广：} 在 $\R^n$ 中考虑 $(n-1)$ 维超曲面 $\Sigma$，其定向由一个连续的单位法向量场 $\vec n$ 给出，相应地有曲面积分
+\[
+\int_\Sigma\vec v\cdot\vec n\,\dd\sigma.
+\]
+若 $\Sigma$ 有正则参数化 $\vec r(\vec u)=\vec r(u_1,\dots,u_{n-1})$，则
+\[
+\vec n=\pm\frac{\vec r_{u_1}\times\vec r_{u_2}\times\cdots\times\vec r_{u_{n-1}}}
+{\bigl|\vec r_{u_1}\times\vec r_{u_2}\times\cdots\times\vec r_{u_{n-1}}\bigr|}.
+\]
+这里的广义叉积 $N$ 由
+\[
+  w\cdot N=\det(\vec r_{u_1},\dots,\vec r_{u_{n-1}},w)
+  \qquad(w\in\R^n)
+\]
+确定。令 $w$ 为任一参数切向量，行列式有两列相同，故 $N$ 垂直于切空间。正负号由所选定向决定。正则性又保证 $N\ne0$，因为这些独立的切向量可补成一组基。令 $w=N/|N|$，则行列式的绝对值为 $|N|$，又是底面切向量张成的平行多面体的体积乘以高 $1$，故 $|N|$ 正是面积倍率。于是当 $N$ 与定向相容、参数化除零面积部分外只覆盖一次时，通量可直接写成
+\[
+ \int_\Omega\det\bigl(\vec r_{u_1},\dots,\vec r_{u_{n-1}},\vec v\circ\vec r\bigr)\,\dd u_1\cdots\dd u_{n-1}.
+\]
+将最后一列移到最前面须经过 $n-1$ 次交换，故在偶数维空间中要特别留意约定。
+
+\begin{chapterreview}
+\ReviewSection{回首问题的解答：无向几何量与有向积分}
+回到回首的对比：沿曲线求质量与沿曲面求面质量都是第一型积分，每小段乘的是无向弧长 $\dd s$ 或无向面积 $\dd\sigma$，反向走一遍或翻转曲面法向均不改变结果；求变力做功与求流体通量则是第二型积分，分别累加力的切向投影 $f\cdot\tau\,\dd s$ 与流速的法向投影 $\vec V\cdot\vec n\,\dd\sigma$，定向一旦反转，积分随之变号。从参数计算的视角看，第一型积分携带绝对倍率 $|\sigma'|$ 或 $\sqrt{\det((D\vec\varphi)^{\mathsf{T}}D\vec\varphi)}$，换参时只引入 $|\det DT|$；第二型积分携带定向几何元 $\sigma'$ 或 $\partial_u\vec\varphi\times\partial_v\vec\varphi$，换参时按带符号的 $\det(DT)$ 变换。
+
+\ReviewSection{曲线求长、有界变差与两类曲线积分}
+连续参数曲线 $\sigma:[\alpha,\beta]\to\R^n$ 可求长当且仅当其各分量均属于 $BV[\alpha,\beta]$，而 $f\in BV[\alpha,\beta]$ 又等价于 $f$ 可分解为两个单调不减函数之差（标准分解取 $g=\frac12(V+f)$、$h=\frac12(V-f)$，故有界变差函数必 Riemann 可积）。须注意“最长弦趋零”不足以保证折线长逼近弧长（绕圆一周的弦长为零），必须控制参数分割的最大步长。可求长连续曲线的累计弧长 $s(t)$ 单调不减且连续，由此可构造 $1$-Lipschitz 的弧长参数化 $\widetilde\sigma(s)$；若 $\sigma\in C^1[\alpha,\beta]$，无需额外假定 $\sigma'\ne0$ 即有 $s(t)=\int_\alpha^t|\sigma'(u)|\,\dd u$。对连续密度 $f$ 与分段 $C^1$ 曲线，第一型曲线积分为 $\int_\sigma f\,\dd s=\int_\alpha^\beta f(\sigma(t))|\sigma'(t)|\,\dd t$；对连续向量场 $f$ 与分段 $C^1$ 曲线，第二型曲线积分为 $\int_\sigma f\cdot\dd x=\int_\alpha^\beta f(\sigma(t))\cdot\sigma'(t)\,\dd t$（分段可加性需向量场有界），在正则段上可化为 $\int_\sigma f\cdot\tau\,\dd s$（$\tau=\sigma'/|\sigma'|$ 为正向单位切向量）。参数曲线还记录经过重数：同向再绕一圈使功加倍，原路折返则功抵消而弧长加倍。
+
+\ReviewSection{曲面面积的陷阱、Gram 行列式与 Hausdorff 测度}
+二维曲面不能照搬一维“内接折面面积取上确界”的做法：在 Schwarz 圆柱面反例中，将高分 $K$ 层、圆周分 $L$ 段并错开半格（记 $\theta=\pi/L$），每片等腰三角形的最大边长不超过 $\max\bigl\{2\sin\theta,\,\sqrt{4\sin^2(\theta/2)+K^{-2}}\bigr\}\to0$，全部 $2KL$ 片的总面积却是 $S(K,L)=2L\sin\theta\sqrt{1+K^2(1-\cos\theta)^2}$；取 $K=L,L^2,L^3$ 时极限分别为 $2\pi$、$2\pi\sqrt{1+\pi^4/4}$ 与 $+\infty$。类似地，双曲抛物面 $z=xy$ 的方格像四个顶点并不共面，沿不同对角线剖分面积不等。因此必须用切平面平行多面体控制方向：三维曲面面积微元为 $|\partial_u\vec\varphi\times\partial_v\vec\varphi|\,\dd u\,\dd v$，即 $\sqrt{A^2+B^2+C^2}\,\dd u\,\dd v=\sqrt{EG-F^2}\,\dd u\,\dd v$，图像 $z=f(x,y)$ 对应 $\sqrt{1+|\nabla f|^2}\,\dd x\,\dd y$，一般 $m$ 维参数曲面对应 Gram 倍率 $\sqrt{\det((D\vec\varphi)^{\mathsf{T}}D\vec\varphi)}$。严格点集面积由 Hausdorff 测度 $H^m$ 定义（临界指数给出 Hausdorff 维数，如 Koch 曲线维数不超过 $\ln4/\ln3$）；对满秩 $C^1$ 参数化，借逆映射定理分出局部单射片并应用面积公式，若除 $H^m$ 零测集外仅覆盖一次，第一型曲面积分即化为参数域上的重积分（若有正面积重叠则会重复计数）。
+
+\Needspace{17\baselineskip}
+\ReviewSection{定向、通量与通向下一回}
+$\R^3$ 中光滑曲面可定向是指存在连续单位法向量场 $\vec n$：连通可定向曲面恰有两个相反定向，而 Möbius 带沿中线走一周法向反转，不可定向。第二型曲面积分 $\int_\Sigma\vec V\cdot\vec n\,\dd\sigma=\int_\Sigma P\,\dd y\dd z+Q\,\dd z\dd x+R\,\dd x\dd y$ 中，$\dd y\dd z$ 代表带反对称性的 $\dd y\wedge\dd z$；选用与 $\vec n$ 相容的参数化，通量即化为 $\int_\Omega\vec V\circ\vec\varphi\cdot(\partial_u\vec\varphi\times\partial_v\vec\varphi)\,\dd u\,\dd v$（图像上侧用 $(-f_x,-f_y,1)$，无须再乘面积倍率），换参时引入符号因子 $\operatorname{sgn}(\det DT)$。推广到 $\R^n$ 中 $(n-1)$ 维超曲面，广义叉积给出通量公式 $\int_\Omega\det(\vec r_{u_1},\dots,\vec r_{u_{n-1}},\vec v\circ\vec r)\,\dd u_1\cdots\dd u_{n-1}$。第十八回将借 Green、Gauss 与 Stokes 公式把这些边界曲线与曲面积分同内部重积分联系起来，第十九回则用微分形式把一、二次有向积分纳入统一框架。
+\end{chapterreview}
+\begin{furtherreading}
+《下册》第十七章（第 42 页图 17.1 折线逼近曲线、第 55 页图 17.8 切向量平行四边形）与《伍书》下册第十六章系统展开曲线与曲面积分，可重点对照有界变差函数的单调分解、Schwarz 圆柱面反例以及分片光滑曲面的定向协调；关于 Hausdorff 测度与 Lipschitz 映射的面积公式，可参看实分析与几何测度论相关章节。
+\end{furtherreading}

@@ -1,0 +1,3548 @@
+\chapter{逐次消元求隐映射\quad 依循约束辨极值点}\label{chap:15}
+
+在曲面 $z=xy^2$ 的点 $(1,1,1)$ 附近，若 $x$ 增加 $h$、$y$ 增加 $k$，高度的精确增量为
+\[
+  (1+h)(1+k)^2-1=h+2k+2hk+k^2+hk^2.
+\]
+只沿坐标轴移动就能读出一次项 $h+2k$，但要把 $h+2k$ 当作任意小位移的一阶近似，还须要求余项在欧氏长度 $\sqrt{h^2+k^2}$ 下成为高阶无穷小——各偏导数存在本身甚至不能保证连续。本回围绕“局部线性近似”系统建立多元微分学：前半回（§15.1--§15.5）依次引入偏导数、方向导数、全微分与 Jacobi 矩阵 $D\vec f$，证明链式法则、多元中值定理与带 Hesse 矩阵的 Taylor 公式，并由此得到凸性判据与无约束极值的一、二阶判别法；后半回（§15.6--§15.9）通过逐次消元证明隐函数与隐映射定理并推出逆映射定理，借助局部参数化建立等式约束的 Lagrange 乘子法与不等式约束的 KKT 条件，再将微分工具用于曲线与曲面的切线、法平面与切平面；回末的选读节（§15.10）则将有限维极值推广到无穷维变分问题，介绍 Euler--Lagrange 方程、$H^1$ 弱导数与变分法直接法。
+
+\BookSection{15.1}{偏导数、方向导数与微分}
+
+\subsection{偏导数、方向导数与可微性}
+
+一元函数只有一个自变量可以改变。对 $f(x_1,\dots,x_n)$，先固定其余坐标，只让一个坐标改变，便能沿坐标轴测出变化率。这样取到的 $n$ 个数能否同时解释斜向移动时的增量？
+
+\begin{courseconcept}
+\begin{definition}
+  设 $D\subset\R^n$ 为开集，$f:D\to\R$，$\vec{x_0}\in D$，
+  \[
+    \vec{x_0}=(x_1^0,x_2^0,\dots,x_n^0).
+  \]
+  对 $i\in\{1,\dots,n\}$，如果
+  \[
+    \lim_{\Delta x_i\to0}
+    \frac{f(x_1^0,\dots,x_{i-1}^0,x_i^0+\Delta x_i,x_{i+1}^0,\dots,x_n^0)-f(\vec{x_0})}{\Delta x_i}
+  \]
+  存在且有限，则称 $f$ 在 $\vec{x_0}$ 处关于 $x_i$ 可求偏导，并称以上极限为 $f$ 在 $\vec{x_0}$ 处关于 $x_i$ 的{\bfseries 偏导数}（partial derivative）。
+\end{definition}
+\end{courseconcept}
+
+偏导数常用以下几种等价记号：
+\[
+  \frac{\partial f}{\partial x_i}(\vec{x_0}),\qquad
+  \frac{\partial}{\partial x_i}f(\vec{x_0}),\qquad
+  \partial_{x_i}f(\vec{x_0}),\qquad
+  \partial_i f(\vec{x_0}),\qquad
+  f_{x_i}(\vec{x_0}).
+\]
+
+若 $f$ 在 $D$ 中每一点处关于 $x_i$ 均可求偏导，求偏导时将其余分量视为常数，便得到 $f$ 关于 $x_i$ 的偏导数函数，记为
+\[
+  \frac{\partial f}{\partial x_i},\qquad
+  \partial_{x_i}f,\qquad
+  \partial_i f,\qquad
+  f_{x_i}.
+\]
+
+\begin{example}
+  设 $f(x,y)=xy^2$，则
+  \begin{align*}
+    \frac{\partial f}{\partial x}(x,y)
+    &=\lim_{\Delta x\to0}\frac{f(x+\Delta x,y)-f(x,y)}{\Delta x}
+     =\lim_{\Delta x\to0}\frac{(x+\Delta x)y^2-xy^2}{\Delta x}=y^2,\\
+    \frac{\partial f}{\partial y}(x,y)
+    &=\lim_{\Delta y\to0}\frac{f(x,y+\Delta y)-f(x,y)}{\Delta y}
+     =\lim_{\Delta y\to0}\frac{x(y+\Delta y)^2-xy^2}{\Delta y}=2xy.
+  \end{align*}
+\end{example}
+
+\begin{example}
+  设 $f(x,y)=\tan\dfrac{x^2}{y}+x\ee^{\ee^{\ee^{y^2}}}$，求 $\dfrac{\partial f}{\partial x}(0,1)$，$\dfrac{\partial f}{\partial y}(0,1)$。
+\end{example}
+
+\begin{solution}
+  只求一点的偏导，先固定另一个变量，就可在求导前消去许多项。
+  $f(x,1)=\tan(x^2)+x\ee^{\ee^{\ee}}$，故
+  \[
+    \frac{\partial f}{\partial x}(0,1)
+    =\left.\bigl(\tan x^2+x\ee^{\ee^{\ee}}\bigr)'\right|_{x=0}
+    =0+\ee^{\ee^{\ee}}.
+  \]
+  又 $f(0,y)=0$，故
+  \[
+    \frac{\partial f}{\partial y}(0,1)=0.
+  \]
+\end{solution}
+
+\begin{example}
+  设 $f:\R^n\to\R$ 的各个偏导数处处为 $0$，证明 $f$ 为常函数。
+\end{example}
+
+\begin{proof}
+  \textbf{思路：}\enspace 偏导数只管坐标线。依次改变各个坐标，便可把两点间的比较拆成有限次一元比较。
+
+  以二元函数为例。由 $\dfrac{\partial f}{\partial x}=0$ 可知，固定任意 $y$ 后，一元函数 $x\mapsto f(x,y)$ 为常函数，从而 $f(x,y)$ 只依赖于 $y$，可记作 $g(y)$。再由 $\dfrac{\partial f}{\partial y}(x,y)=g'(y)=0$ 可知 $g$ 为常函数，故 $f$ 为常函数。
+  在 $\R^n$ 中依次只改变一个坐标，就能连接任意两点。每一步都留在定义域中，这正是这里能从局部导数得到全局结论的原因。
+\end{proof}
+
+偏导数只测度沿坐标轴方向的变化，因此 $f$ 在 $\vec{x_0}$ 处对 $x_1,\dots,x_n$ 均可求偏导，并不意味着 $f$ 在 $\vec{x_0}$ 处连续。下面两个例子分别说明这一点。
+
+\begin{example}
+  考虑分段函数
+  \[
+    f(x,y)=
+    \begin{cases}
+      0,&xy=0,\\
+      1,&xy\ne0.
+    \end{cases}
+  \]
+  在原点处
+  \[
+    \frac{\partial f}{\partial x}(0,0)=0,\qquad
+    \frac{\partial f}{\partial y}(0,0)=0,
+  \]
+  但 $f$ 在 $(0,0)$ 处不连续。
+\end{example}
+
+\begin{example}
+  处处可求偏导，但在 $(0,0)$ 处不连续：
+  \[
+    f(x,y)=
+    \begin{cases}
+      \dfrac{2xy}{x^2+y^2},&(x,y)\ne(0,0),\\[6pt]
+      0,&(x,y)=(0,0).
+    \end{cases}
+  \]
+  在射线 $x=r\cos\theta$，$y=r\sin\theta$ 上，$f(x,y)=2\cos\theta\sin\theta=\sin2\theta$。
+  因而沿 $x$ 轴极限为零，沿 $y=x$ 却为 $1$。既然只看坐标轴会漏掉斜线，就把坐标方向换成任意给定的方向来试。
+\end{example}
+
+\begin{courseconcept}
+\begin{definition}
+  设 $D\subseteq\R^n$ 为开集，$f:D\to\R$，$\vec{x_0}\in D$。取 $\vec u\in\R^n$，$|\vec u|=1$。如果极限
+  \[
+    \lim_{t\to0^+}\frac{f(\vec{x_0}+t\vec u)-f(\vec{x_0})}{t}
+  \]
+  存在且有限，则称 $f$ 在 $\vec{x_0}$ 处沿方向 $\vec u$ 可求方向导数，并称以上极限为 $f$ 在 $\vec{x_0}$ 处沿方向 $\vec u$ 的{\bfseries 方向导数}（directional derivative），记为
+  \[
+    \frac{\partial f}{\partial\vec u}(\vec{x_0}).
+  \]
+\end{definition}
+\end{courseconcept}
+
+这里取 $t\to0^+$ 的单侧极限。单位向量使 $t$ 正好等于位移长度。沿相反方向是另一条射线，需要另算一次。若把 $t$ 换成 $-s$，$s>0$，就能看出两条射线怎样合成一条直线：
+\[
+  \frac{f(\vec{x_0}-s\vec u)-f(\vec{x_0})}{-s}
+  =-\frac{f(\vec{x_0}+s(-\vec u))-f(\vec{x_0})}{s}.
+\]
+所以沿 $\vec u$ 的左差商极限等于沿 $-\vec u$ 的单侧方向导数的相反数。
+
+有些书用 $t\to0$ 的双侧极限定义方向导数。照这个约定，若各方向导数都存在，取坐标轴方向就得到各偏导数。按这里的单侧约定，还须看正反两个方向的值是否互为相反数。
+
+设 $D\subseteq\R^2$ 为开集，$f:D\to\R$，$(x_0,y_0)\in D$。若 $f$ 在 $(x_0,y_0)$ 处可求偏导，则
+
+(1) 对于 $\vec u=(1,0)$，
+\begin{align*}
+  \frac{\partial f}{\partial\vec u}(x_0,y_0)
+  &=\lim_{t\to0^+}\frac{f(x_0+t,y_0)-f(x_0,y_0)}{t}\\
+  &=\frac{\partial f}{\partial x}(x_0,y_0);
+\end{align*}
+
+(2) 对于 $\vec u=(-1,0)$，
+\[
+  \frac{\partial f}{\partial\vec u}(x_0,y_0)
+  =\lim_{t\to0^+}\frac{f(x_0-t,y_0)-f(x_0,y_0)}{t}
+  =-\frac{\partial f}{\partial x}(x_0,y_0).
+\]
+
+\begin{courseboard}
+\begin{proposition}[相容性条件]
+  设 $D\subseteq\R^n$ 为开集，$f:D\to\R$，$\vec{x_0}\in D$。记
+  \[
+    \vec e_i=(0,\dots,0,1,0,\dots,0),
+  \]
+  则 $\dfrac{\partial f}{\partial x_i}(\vec{x_0})$ 存在 $\iff$
+  $\dfrac{\partial f}{\partial\vec e_i}(\vec{x_0})$ 与 $\dfrac{\partial f}{\partial(-\vec e_i)}(\vec{x_0})$ 存在，且
+  \[
+    \frac{\partial f}{\partial\vec e_i}(\vec{x_0})
+    =-\frac{\partial f}{\partial(-\vec e_i)}(\vec{x_0}).
+  \]
+\end{proposition}
+\end{courseboard}
+
+\begin{example}
+  $f(x,y)=\sqrt{x^2+y^2}$ 在 $(0,0)$ 处对任意 $\vec u\in\R^2$，$|\vec u|=1$，都有
+  \[
+    \lim_{t\to0^+}\frac{f(t\vec u)-f(0)}{t}
+    =\lim_{t\to0^+}\frac{|t\vec u|-0}{t}=1,
+  \]
+  但 $f$ 在 $(0,0)$ 处关于 $x,y$ 不可求偏导。
+  例如沿 $\vec e_1$ 和 $-\vec e_1$ 算得的方向导数都是 $1$，不满足相容性条件。若采用双侧极限，则左差商为 $-1$，这个例子中所有方向的双侧导数都不存在。
+\end{example}
+
+\begin{example}
+  \[
+    f(x,y)=
+    \begin{cases}
+      \dfrac{2xy}{x^2+y^2},&(x,y)\ne(0,0),\\[6pt]
+      0,&(x,y)=(0,0),
+    \end{cases}
+  \]
+  则 $\dfrac{\partial f}{\partial\vec u}(0,0)$ 存在 $\iff\vec u\in\{(\pm1,0),(0,\pm1)\}$。
+\end{example}
+
+\begin{example}
+  设
+  \[
+    f(x,y)=
+    \begin{cases}
+      1,&y=x^2\ \text{且}\ (x,y)\ne(0,0),\\
+      0,&\text{其他},
+    \end{cases}
+  \]
+  每条固定的过原点直线与抛物线至多还有一个交点。取 $|t|$ 充分小便能避开它，但所需的半径会随直线改变。
+  可求得 $\forall\vec u\in\R^2$，$|\vec u|=1$，
+  \[
+    \frac{\partial f}{\partial\vec u}(0,0)=0,
+  \]
+  但 $f$ 在 $(0,0)$ 处不连续。取 $p_s=(s,s^2)$，$s>0$，令 $t_s=|p_s|$、$\vec u_s=p_s/t_s$。当 $s\downarrow0$ 时 $t_s\to0$，而 $f(t_s\vec u_s)=1$，差商为 $1/t_s$。固定方向时差商趋零，允许方向随步长改变时就失去控制。
+\end{example}
+
+要让同一个近似适用于所有方向，可以直接要求函数增量减去某个线性函数后，成为位移长度的高阶无穷小。这同时限制了各方向的变化率怎样相互配合，以及近似误差能有多大。
+
+\begin{courseconcept}
+\begin{definition}
+  设 $D\subseteq\R^n$ 为开集，$f:D\to\R$，$\vec{x_0}\in D$。如果存在 $\vec A=(A_1,\dots,A_n)\in\R^n$，使得   \[
+    f(\vec{x_0}+\Delta\vec x)-f(\vec{x_0})
+    =\langle\vec A,\Delta\vec x\rangle+o(|\Delta\vec x|)
+    \qquad(\Delta\vec x\to0),
+  \]
+  则称 $f$ 在 $\vec{x_0}$ 处可微，并称 $\sum\limits_{i=1}^n A_i\Delta x_i$ 为 $f$ 在 $\vec{x_0}$ 处的微分，记为
+  \[
+    \dd f(\vec{x_0})=\sum_{i=1}^n A_i\Delta x_i.
+  \]
+  若 $f$ 在 $D$ 中任意点处可微，则称 $f$ 在 $D$ 上可微。
+\end{definition}
+\end{courseconcept}
+
+因此，$f$ 在 $\vec{x_0}$ 处可微等价于存在固定向量 $\vec A$，使增量的线性近似满足
+\[
+  \lim_{\Delta\vec x\to0}
+  \frac{f(\vec{x_0}+\Delta\vec x)-f(\vec{x_0})-\langle\vec A,\Delta\vec x\rangle}{|\Delta\vec x|}=0.
+\]
+
+算到下一步时，最好给小量起个名字。固定基点 $a$ 和候选线性映射 $L$，余项已经由
+\[
+  R(h)=f(a+h)-f(a)-L(h)
+\]
+唯一确定。写成 $o(|h|)$ 只交代了 $R(h)/|h|\to0$。这个极限若还牵涉另一个指标，就得留意它对指标是否一致。例如每个固定的 $n$ 都有 $n|h|^2=o(|h|)$，但让 $|h|=1/n$ 时，比值始终为 $1$。
+
+\begin{classroomqa}[在同一点沿不同方向移动，为什么只写一个微分？]
+固定基点后，微分是以位移为自变量的线性函数。以 $f(x,y)=xy^2$ 在 $(1,1)$ 处为例，微分为 $(h,k)\mapsto h+2k$。同样走长度 $t>0$，向右走时主部是 $t$，向上走时主部是 $2t$。固定下来的是那条线性运算规则。把具体位移代进去，才得到一个数。
+\end{classroomqa}
+
+\begin{remark}
+  如果考虑 $f(\vec x)=x_i$，则 $\dd f(\vec{x_0})=1\cdot\Delta x_i$，此后不妨将自变量的增量写成 $\dd x_i$，于是
+  \[
+    \dd f(\vec x)=\sum_{i=1}^n A_i\dd x_i.
+  \]
+\end{remark}
+
+\begin{courseboard}
+\begin{proposition}
+  设 $f$ 在 $\vec{x_0}$ 处可微，设其微分为 $\dd f(\vec{x_0})=\sum\limits_{i=1}^n A_i\dd x_i$，则
+  \begin{enumerate}
+    \item $f$ 在 $\vec{x_0}$ 处连续；
+    \item 对 $i\in\{1,2,\dots,n\}$，$\dfrac{\partial f}{\partial x_i}(\vec{x_0})=A_i$。
+  \end{enumerate}
+\end{proposition}
+\end{courseboard}
+
+线性项与余项在增量趋零时都趋零，故得到连续性。再依次代入 $\Delta\vec x=t\vec e_i$ 并除以 $t$，每次只留下一个系数 $A_i$。这也说明可微时线性近似唯一。
+
+\begin{courseboard}
+\begin{corollary}
+  如果 $f$ 在 $\vec{x_0}$ 处可微，则
+  \[
+    \dd f(\vec{x_0})=\sum_{i=1}^n\frac{\partial f}{\partial x_i}(\vec{x_0})\dd x_i.
+  \]
+\end{corollary}
+\end{courseboard}
+
+将各偏导数组合成列向量，便得到梯度。
+
+\begin{courseconcept}
+\begin{definition}
+  设 $f$ 在 $\vec{x_0}$ 处可微，称列向量
+  \[
+    \left(\frac{\partial f}{\partial x_1}(\vec{x_0}),
+    \frac{\partial f}{\partial x_2}(\vec{x_0}),\dots,
+    \frac{\partial f}{\partial x_n}(\vec{x_0})\right)^{\mathsf{T}}
+  \]
+  为 $f$ 在 $\vec{x_0}$ 处的{\bfseries 梯度}（gradient），记为 $\nabla f(\vec{x_0})$ 或 $\operatorname{grad}f(\vec{x_0})$。
+\end{definition}
+\end{courseconcept}
+
+\begin{courseboard}
+\begin{proposition}
+  设 $f$ 在 $\vec{x_0}$ 处可微，$\vec u\in\R^n$，$|\vec u|=1$，$\vec u=(u_1,\dots,u_n)$，则 $f$ 在 $\vec{x_0}$ 处沿 $\vec u$ 的方向导数存在，且
+  \[
+    \frac{\partial f}{\partial\vec u}(\vec{x_0})
+    =\sum_{i=1}^n\frac{\partial f}{\partial x_i}(\vec{x_0})u_i
+    =\nabla f(\vec{x_0})\cdot\vec u.
+  \]
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace 把位移限定为 $t\vec u$，其长度为 $|t|$，微分公式中的余项除以 $t$ 后就会消失。
+
+  由定义，
+  \begin{align*}
+    \frac{\partial f}{\partial\vec u}(\vec{x_0})
+    &=\lim_{t\to0^+}\frac{f(\vec{x_0}+t\vec u)-f(\vec{x_0})}{t}\\
+    &=\lim_{t\to0^+}\frac{f(\vec{x_0}+t\vec u)-f(\vec{x_0})-t\nabla f(\vec{x_0})\cdot\vec u}{t}
+      +\nabla f(\vec{x_0})\cdot\vec u\\
+    &=\nabla f(\vec{x_0})\cdot\vec u.
+  \end{align*}
+  其中第二个等号后的第一项由 $f$ 在 $\vec{x_0}$ 处可微而趋于 $0$。
+\end{proof}
+
+由方向导数公式 $\dfrac{\partial f}{\partial\vec u}(\vec{x_0})=\nabla f(\vec{x_0})\cdot\vec u$ 及 Cauchy--Schwarz 不等式，可以直接确定方向导数的最值。当 $\nabla f(\vec{x_0})=\vec 0$ 时，沿任意单位方向的方向导数均为 $0$；当 $\nabla f(\vec{x_0})\ne\vec 0$ 时，方向导数的绝对值不超过 $|\nabla f(\vec{x_0})|$，取 $\vec u=\nabla f(\vec{x_0})/|\nabla f(\vec{x_0})|$ 时达到最大值 $|\nabla f(\vec{x_0})|$，沿反方向则达到最小值 $-|\nabla f(\vec{x_0})|$。
+
+当梯度非零时，它指向上升最快的方向，长度即最大变化率。它还垂直于通过该点的水平集的切向量。事实上，若 $\vec x(t)$ 留在同一水平集内，则 $f(\vec x(t))$ 恒定，按后面证明的链式法则有 $\nabla f\cdot\vec x'(t)=0$。
+
+即使函数在 $\vec{x_0}$ 处连续且各个偏导数都存在，也仍未必可微。
+
+\begin{example}
+  考虑在极坐标下给出的函数
+  \[
+    f(x,y)=r^\alpha\sin2\theta,\qquad \alpha\in(0,1],
+  \]
+  并在原点补定义 $f(0,0)=0$。它在两条坐标轴上取值为零，若可微，微分只能为零；但沿射线 $\theta=\pi/4$ 有 $f/r=r^{\alpha-1}$，当 $r\to0^+$ 时不趋于零。此例虽在原点连续且两个偏导数均存在，仍不可微。
+\end{example}
+
+仅要求各偏导数存在还不足以保证可微；若进一步要求它们在开集上连续，便得到可微性的实用充分条件。
+
+\begin{courseconcept}
+\begin{definition}
+  设 $D\subseteq\R^n$ 为开集，$f:D\to\R$。若 $f$ 在 $D$ 中各点之各个偏导数均存在，且各个偏导数在 $D$ 上连续，则称 $f$ 在 $D$ 上为 $C^1$ 的，记为 $f\in C^1(D)$。
+\end{definition}
+\end{courseconcept}
+
+\begin{courseboard}
+\begin{theorem}
+  若 $f\in C^1(D)$，则 $f$ 在 $D$ 上可微。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace 先沿坐标折线把总增量拆成一元增量，再用偏导数的连续性把各个中值点处的斜率换回出发点处的斜率。
+
+  以二元函数为例。设 $(x_0,y_0)\in D$。由 $D$ 为开集，$\exists r>0$，使得   \[
+    (x_0-r,x_0+r)\times(y_0-r,y_0+r)\subseteq D.
+  \]
+  又
+  \[
+    f(x,y)-f(x_0,y_0)
+    =\bigl[f(x,y)-f(x,y_0)\bigr]+\bigl[f(x,y_0)-f(x_0,y_0)\bigr].
+  \]
+  若某一坐标没有改变，对应增量为零，在下式中直接取该坐标本身作为中值点即可。坐标改变时用 Lagrange 微分中值定理。于是存在 $\eta$ 介于 $y$ 与 $y_0$ 之间，使得   \[
+    f(x,y)-f(x,y_0)=\frac{\partial f}{\partial y}(x,\eta)(y-y_0);
+  \]
+  还存在 $\xi$ 介于 $x$ 与 $x_0$ 之间，使得   \[
+    f(x,y_0)-f(x_0,y_0)=\frac{\partial f}{\partial x}(\xi,y_0)(x-x_0).
+  \]
+  于是
+  \begin{align*}
+    f(x,y)-f(x_0,y_0)
+    ={}&\frac{\partial f}{\partial x}(x_0,y_0)(x-x_0)
+       +\frac{\partial f}{\partial y}(x_0,y_0)(y-y_0)\\
+     &+\left(\frac{\partial f}{\partial x}(\xi,y_0)-\frac{\partial f}{\partial x}(x_0,y_0)\right)(x-x_0)\\
+     &+\left(\frac{\partial f}{\partial y}(x,\eta)-\frac{\partial f}{\partial y}(x_0,y_0)\right)(y-y_0).
+  \end{align*}
+  故对任意 $\eps>0$，$\exists\,0<\delta\le r$，使得 $\forall(x,y)\in(x_0-\delta,x_0+\delta)\times(y_0-\delta,y_0+\delta)$，
+  \[
+    \left|\frac{\partial f}{\partial x}(\xi,y_0)-\frac{\partial f}{\partial x}(x_0,y_0)\right|\le\eps,
+    \qquad
+    \left|\frac{\partial f}{\partial y}(x,\eta)-\frac{\partial f}{\partial y}(x_0,y_0)\right|\le\eps.
+  \]
+  从而
+  \[
+    \left|f(x,y)-f(x_0,y_0)-\frac{\partial f}{\partial x}(x_0,y_0)(x-x_0)
+    -\frac{\partial f}{\partial y}(x_0,y_0)(y-y_0)\right|
+    \le\eps|x-x_0|+\eps|y-y_0|,
+  \]
+  由 $\eps$ 的任意性，左端在 $(x,y)\to(x_0,y_0)$ 时为 $o(|\Delta x|+|\Delta y|)$，故 $f$ 可微。
+  因为 $|\Delta x|+|\Delta y|\le\sqrt2\,|(\Delta x,\Delta y)|$，这里的余项也满足欧氏长度下的要求。在 $n$ 维时依次改变 $n$ 个坐标，每个中值点都趋于出发点，总误差至多为 $\varepsilon\sum_i|\Delta x_i|\le\sqrt n\,\varepsilon|\Delta\vec x|$。所以只需偏导在邻域存在且在出发点连续。
+\end{proof}
+
+\begin{example}
+  \[
+    f(x,y)=
+    \begin{cases}
+      \dfrac{2xy}{x^2+y^2},&(x,y)\ne(0,0),\\[6pt]
+      0,&(x,y)=(0,0).
+    \end{cases}
+  \]
+  当 $(x,y)\ne(0,0)$ 时，由商法则可算得
+  \[
+    \frac{\partial f}{\partial x}(x,y)=\frac{2y(y^2-x^2)}{(x^2+y^2)^2},
+    \qquad
+    \frac{\partial f}{\partial y}(x,y)=\frac{2x(x^2-y^2)}{(x^2+y^2)^2},
+  \]
+  而由定义，$f_x(0,0)=f_y(0,0)=0$。由 $f_x(0,y)=2/y$（$y\ne0$）及 $f_y(x,0)=2/x$（$x\ne0$）可见两个偏导数在原点均不连续。
+\end{example}
+
+\begin{example}
+  可微但不 $C^1$：
+  \[
+    f(x,y)=
+    \begin{cases}
+      x^2\sin\dfrac1x,&x\ne0,\\
+      0,&x=0,
+    \end{cases}
+  \]
+  其 $\dfrac{\partial f}{\partial x}(x,y)$ 在 $x=0$ 处不连续。
+  在 $(0,y_0)$ 处，用 $|f(x,y)|\le x^2\le x^2+(y-y_0)^2$ 即得微分为零。在 $x\ne0$ 处，$f_x=2x\sin(1/x)-\cos(1/x)$，第二项没有极限。
+\end{example}
+
+可微性与连续性、各方向导数之间的关系为
+\[
+  C^1\ \Rightarrow\ \text{可微}\ \Rightarrow\
+  \begin{cases}
+    \text{各方向导数存在且等于梯度与方向的内积},\\
+    \text{各偏导数存在},\\
+    \text{连续}.
+  \end{cases}
+\]
+
+\subsection{高阶偏导数}
+
+先取哪个方向的变化率，再看它沿哪个方向变，这两个操作一般不能交换。要比较两种顺序，可以用同一个小矩形的四个顶点作差。
+
+\begin{courseconcept}
+\begin{definition}
+  设 $D\subseteq\R^n$ 为开集，$f:D\to\R$。假设对某个 $i\in\{1,\dots,n\}$，$\dfrac{\partial f}{\partial x_i}$ 在 $D$ 上有定义，称
+  \[
+    \frac{\partial}{\partial x_j}\left(\frac{\partial f}{\partial x_i}\right)
+  \]
+  为 $f$ 的一个二阶偏导数，记为
+  \[
+    \frac{\partial^2 f}{\partial x_j\partial x_i}
+    \quad\text{或}\quad f_{x_ix_j}.
+  \]
+  一般地，$f_{x_ix_j}=(f_{x_i})_{x_j}$；特别地，$i=j$ 时记为 $\dfrac{\partial^2 f}{\partial x_i^2}$ 或 $f_{x_ix_i}$；若 $i\ne j$，称 $\dfrac{\partial^2 f}{\partial x_j\partial x_i}$ 为二阶混合偏导数。
+\end{definition}
+\end{courseconcept}
+
+读 $f_{xy}$ 时按下标从左到右，先求 $f_x$ 再对 $y$ 求导。若用分式记号，则 $\partial^2 f/(\partial y\,\partial x)$ 从右向左读，表示同一运算。
+
+\begin{example}
+  \[
+    f(x,y)=
+    \begin{cases}
+      xy\cdot\dfrac{x^2-y^2}{x^2+y^2},&(x,y)\ne(0,0),\\[8pt]
+      0,&(x,y)=(0,0).
+    \end{cases}
+  \]
+  则
+  \[
+    \frac{\partial f}{\partial x}=
+    \begin{cases}
+      \dfrac{y(x^4+4x^2y^2-y^4)}{(x^2+y^2)^2},&(x,y)\ne(0,0),\\[8pt]
+      0,&(x,y)=(0,0),
+    \end{cases}
+  \]
+  \[
+    \frac{\partial f}{\partial y}=
+    \begin{cases}
+      \dfrac{x(x^4-4x^2y^2-y^4)}{(x^2+y^2)^2},&(x,y)\ne(0,0),\\[8pt]
+      0,&(x,y)=(0,0).
+    \end{cases}
+  \]
+  由 $f_x(0,y)=-y$ 及 $f_y(x,0)=x$ 得
+  \[
+    \frac{\partial^2 f}{\partial y\partial x}(0,0)=-1,
+    \qquad
+    \frac{\partial^2 f}{\partial x\partial y}(0,0)=1.
+  \]
+\end{example}
+
+上例中 $\dfrac{\partial f}{\partial x}$ 与 $\dfrac{\partial f}{\partial y}$ 均为一次齐次函数。作极坐标代换，
+\[
+  f(x,y)=r^2\cos\theta\sin\theta(\cos^2\theta-\sin^2\theta)
+  =\frac12r^2\sin2\theta\cos2\theta
+  =\frac14r^2\sin4\theta.
+\]
+
+\begin{remark}
+  若 $\alpha$ 次齐次函数的一阶偏导数存在，它就是 $(\alpha-1)$ 次齐次的。固定 $\lambda>0$，在 $f(\lambda x)=\lambda^\alpha f(x)$ 两侧对 $x_i$ 求导，左边会多出因子 $\lambda$。
+  这也解释了构造反例时为何取二次齐次。设函数在原点外光滑，在单位圆上写成 $g(\theta)$，就可按 $r^\alpha g(\theta)$ 延拓到 $r>0$。连求两次偏导后，径向因子变成 $r^{\alpha-2}$。若 $\alpha>2$，二阶偏导随 $r\to0$ 趋于零。若 $\alpha<2$，只要某个二阶偏导在某方向上非零，它沿该方向就会无界。恰在 $\alpha=2$ 时，二阶偏导可以既有界，又保留方向的差别。
+\end{remark}
+
+要保证混合偏导数可交换，须对二阶偏导数施加连续性条件。先定义 $C^k$ 类函数。
+
+\begin{courseconcept}
+\begin{definition}
+  设 $D\subseteq\R^n$ 为开集，$f:D\to\R$。若 $f$ 在 $D$ 上连续，且 $f$ 直到 $k$ 阶的所有偏导数均在 $D$ 上连续，则称 $f$ 在 $D$ 上是 $C^k$ 的，记为 $f\in C^k(D)$。记
+  \[
+    C^\infty(D)=\bigcap_{k=0}^\infty C^k(D),
+  \]
+  $f\in C^\infty(D)$ 即 $f$ 有任意阶偏导数，且它们均连续。
+\end{definition}
+\end{courseconcept}
+
+\Needspace{7\baselineskip}
+\begin{courseboard}
+\begin{theorem}[Clairaut--Schwarz 定理]
+  设 $D\subseteq\R^2$ 为开集，$f:D\to\R$，$(x_0,y_0)\in D$。设 $f\in C^2(D)$，则
+  \[
+    f_{xy}(x_0,y_0)=f_{yx}(x_0,y_0).
+  \]
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace 把矩形四角的函数值作交错和。先按行、再按列使用中值定理，所得两种混合偏导各乘同一个有向面积，因而可以直接比较。
+
+  固定其余坐标即可处理高维情形。取足够小的非零 $\Delta x,\Delta y$，使相应矩形留在开集内。考虑
+  \[
+    f(x_0+\Delta x,y_0+\Delta y)-f(x_0,y_0+\Delta y)-f(x_0+\Delta x,y_0)+f(x_0,y_0).
+  \]
+
+  一方面，令 $\psi(y)=f(x_0+\Delta x,y)-f(x_0,y)$，存在 $\xi$ 介于 $y_0,y_0+\Delta y$ 之间，则上式
+  \begin{align*}
+    &=\psi(y_0+\Delta y)-\psi(y_0)
+     \overset{\text{Lagrange}}{=}\psi'(\xi)\Delta y\\
+    &=\frac{\partial f}{\partial y}(x_0+\Delta x,\xi)\Delta y
+      -\frac{\partial f}{\partial y}(x_0,\xi)\Delta y
+     \overset{\text{Lagrange}}{=}\frac{\partial^2 f}{\partial x\partial y}(\eta,\xi)\Delta x\Delta y,
+  \end{align*}
+  其中存在 $\eta$ 介于 $x_0,x_0+\Delta x$ 之间。
+
+  同理，令 $\varphi(x)=f(x,y_0+\Delta y)-f(x,y_0)$，则上式
+  \begin{align*}
+    &=\varphi(x_0+\Delta x)-\varphi(x_0)
+     =\frac{\partial f}{\partial x}(\xi',y_0+\Delta y)\Delta x
+      -\frac{\partial f}{\partial x}(\xi',y_0)\Delta x\\
+    &=\frac{\partial^2 f}{\partial y\partial x}(\xi',\eta')\Delta x\Delta y,
+  \end{align*}
+  其中 $\xi'$ 介于 $x_0,x_0+\Delta x$ 之间，$\eta'$ 介于 $y_0,y_0+\Delta y$ 之间。
+
+  于是
+  \[
+    \frac{\partial^2 f}{\partial x\partial y}(\eta,\xi)
+    =\frac{\partial^2 f}{\partial y\partial x}(\xi',\eta').
+  \]
+  又 $\dfrac{\partial^2 f}{\partial x\partial y},\dfrac{\partial^2 f}{\partial y\partial x}\in C^0(D)$，且 $\Delta x,\Delta y\to0$ 时 $(\eta,\xi),(\xi',\eta')\to(x_0,y_0)$，故
+  \[
+    \frac{\partial^2 f}{\partial x\partial y}(x_0,y_0)
+    =\frac{\partial^2 f}{\partial y\partial x}(x_0,y_0).
+  \]
+\end{proof}
+
+\begin{remark}[锐利条件]
+  上述结论其实无需 $f\in C^2(D)$。只要 $f_x,f_y$ 在 $(x_0,y_0)$ 的某邻域内存在，且其中一个混合偏导数（例如 $f_{xy}$）在该邻域内存在并在 $(x_0,y_0)$ 处连续，便可推出另一混合偏导数 $f_{yx}(x_0,y_0)$ 存在且与之相等。事实上，记矩形四角的交错和为 $\Delta$；任给 $\eps>0$，由 $f_{xy}$ 在 $(x_0,y_0)$ 处连续，存在 $\delta>0$ 使在邻域内 $|f_{xy}(x,y)-f_{xy}(x_0,y_0)|<\eps$。当 $0<|\Delta x|,|\Delta y|<\delta$ 时，仅对 $f_{xy}$ 一侧用两次中值定理便得 $\bigl|\frac{\Delta}{\Delta x\,\Delta y}-f_{xy}(x_0,y_0)\bigr|=|f_{xy}(\xi',\eta')-f_{xy}(x_0,y_0)|<\eps$。固定 $0<|\Delta x|<\delta$ 并令 $\Delta y\to0$，左端收敛于 $\bigl|\frac{f_y(x_0+\Delta x,y_0)-f_y(x_0,y_0)}{\Delta x}-f_{xy}(x_0,y_0)\bigr|\le\eps$；由 $\eps$ 的任意性即知 $f_{yx}(x_0,y_0)$ 存在且等于 $f_{xy}(x_0,y_0)$。
+\end{remark}
+
+\BookSection{15.2}{映射的微分}
+
+\subsection{向量值函数的微分}
+
+函数有多个输出时，每个输出都要求一个线性近似。把它们按输出编号排成矩阵的各行，乘同一个输入增量，就能同时读出各分量的一阶变化。
+
+设 $D\subseteq\R^n$，$\vec f:D\to\R^m$ 为映射（向量值函数），
+\[
+  \vec f=(f_1,\dots,f_m)^{\mathsf{T}},\qquad f_i:D\to\R.
+\]
+
+\begin{courseconcept}
+\begin{definition}
+  设 $D\subseteq\R^n$ 为开集，$\vec f:D\to\R^m$，$\vec{x_0}\in D$。若 $\exists A\in\R^{m\times n}$，$A=(a_{ij})_{m\times n}$，使得
+  \[
+    \vec f(\vec{x_0}+\Delta\vec x)-\vec f(\vec{x_0})
+    =A\Delta\vec x+\vec r(\Delta\vec x),
+  \]
+  其中
+  \[
+    \lim_{\Delta\vec x\to0}\frac{|\vec r(\Delta\vec x)|}{|\Delta\vec x|}=0,
+  \]
+  则称 $\vec f$ 在 $\vec{x_0}$ 处可微，称 $A$ 为 $\vec f$ 在 $\vec{x_0}$ 处的 {\bfseries Fréchet 导数}，记为 $D\vec f(\vec{x_0})$，称 $\dd\vec f=A\dd\vec x$ 为 $\vec f$ 在 $\vec{x_0}$ 处的微分。
+\end{definition}
+\end{courseconcept}
+
+\begin{courseboard}
+\begin{proposition}
+  $\vec f,D,\vec{x_0}$ 如上定义，$\vec f$ 在 $\vec{x_0}$ 处可微 $\iff$ $f_1,\dots,f_m$ 在 $\vec{x_0}$ 处均可微，并且此时
+  \[
+    A=(a_{ij})_{m\times n}
+    =\left(\frac{\partial f_i}{\partial x_j}(\vec{x_0})\right)_{m\times n}.
+  \]
+\end{proposition}
+\end{courseboard}
+
+若向量余项是 $o(|\Delta\vec x|)$，每个分量也满足同一估计。反向用向量长度不超过各分量绝对值之和，并注意分量个数有限。对标量函数 $f$，导数矩阵 $Df=(\nabla f)^{\mathsf{T}}$ 是一行，而梯度 $\nabla f$ 按前文约定是一列；本书统一用 $D\vec f$ 表示一般映射的导数矩阵，将 $\nabla f$ 专用于标量函数的梯度。
+
+\begin{courseconcept}
+\begin{definition}
+  $D,\vec f,\vec{x_0}$ 如上。
+
+  (1) 记
+  \[
+    J_{\vec f}(\vec{x_0})=D\vec f(\vec{x_0})
+    =\begin{pmatrix}
+      \dfrac{\partial f_1}{\partial x_1}(\vec{x_0})&\cdots&\dfrac{\partial f_1}{\partial x_n}(\vec{x_0})\\
+      \vdots&&\vdots\\
+      \dfrac{\partial f_m}{\partial x_1}(\vec{x_0})&\cdots&\dfrac{\partial f_m}{\partial x_n}(\vec{x_0})
+    \end{pmatrix},
+  \]
+  称它为 $\vec f$ 在 $\vec{x_0}$ 处的 {\bfseries Jacobi 矩阵}。
+
+  (2) 当 $m=n$ 时，记
+  \[
+    \left.\frac{\partial(f_1,\dots,f_n)}{\partial(x_1,\dots,x_n)}\right|_{\vec x=\vec{x_0}}
+    :=\det\left(D\vec f(\vec{x_0})\right),
+  \]
+  称它为 $\vec f$ 在 $\vec{x_0}$ 处的 {\bfseries Jacobi 行列式}。
+\end{definition}
+\end{courseconcept}
+
+矩阵的第 $i$ 行记录第 $i$ 个分量的偏导，第 $j$ 列记录所有分量对 $x_j$ 的偏导。对标量函数 $f$，导数矩阵 $Df=(\nabla f)^{\mathsf{T}}$ 与列向量梯度 $\nabla f$ 作用在同一位移 $h$ 上给出同一个数，即 $Df\,h=\nabla f\cdot h$。
+
+\begin{remark}[几何意义]
+  取 $m=n=2$，$(x_0,y_0)\in D$，且 $\vec f$ 在 $(x_0,y_0)$ 处可微。设
+  \[
+    \overrightarrow{AB}=\vec f(x_0+\Delta x,y_0)-\vec f(x_0,y_0)
+    =D\vec f(x_0,y_0)\begin{pmatrix}\Delta x\\0\end{pmatrix}
+    +\vec R(\Delta x,0),
+  \]
+  其中 $|\vec R(\Delta x,0)|=o(|\Delta x|)$。同样考察 $y$ 方向的增量，则
+  \[
+    \overrightarrow{AB}\approx D\vec f(x_0,y_0)\begin{pmatrix}\Delta x\\0\end{pmatrix},
+    \qquad
+    \overrightarrow{AD}\approx D\vec f(x_0,y_0)\begin{pmatrix}0\\\Delta y\end{pmatrix}.
+  \]
+  以 $\vec f(x_0,y_0)$ 为顶点，把上述两条边的线性近似作为邻边，则平行四边形的有向面积为
+  \[
+    \det\left(D\vec f(x_0,y_0)\right)\Delta x\Delta y.
+  \]
+  因此局部线性变换的面积放大倍数为 $|\det D\vec f|$。行列式本身的符号另记录定向是否翻转。
+\end{remark}
+
+\begin{courseconcept}
+\begin{definition}
+  设 $D\subseteq\R^n$ 为开集，$\vec f:D\to\R^m$。若 $\vec f$ 在 $D$ 中每一点处连续，则称 $\vec f\in C(D)$；若 $\dfrac{\partial f_i}{\partial x_j}$（$i=1,\dots,m$；$j=1,\dots,n$）在 $D$ 上均连续，则称 $\vec f\in C^1(D)$。
+\end{definition}
+\end{courseconcept}
+
+\begin{courseboard}
+\begin{theorem}
+  $\vec f\in C^1(D)\Rightarrow\vec f$ 在 $D$ 上可微。
+\end{theorem}
+\end{courseboard}
+
+\begin{example}
+  设球坐标映射
+  \[
+    \vec f(r,\theta,\varphi)=
+    \begin{pmatrix}
+      r\sin\theta\cos\varphi\\
+      r\sin\theta\sin\varphi\\
+      r\cos\theta
+    \end{pmatrix}
+    :=\begin{pmatrix}x(r,\theta,\varphi)\\y(r,\theta,\varphi)\\z(r,\theta,\varphi)\end{pmatrix},
+    \qquad
+    r>0,\ \theta\in(0,\pi),\ \varphi\in(0,2\pi).
+  \]
+  求 $D\vec f$ 及 Jacobi 行列式。
+\end{example}
+
+\begin{solution}
+  按本书约定，$\theta$ 从正 $z$ 轴量起（余纬），$\varphi$ 是绕 $z$ 轴的经度。依次只改变 $r,\theta,\varphi$，得到沿径向、子午线和纬线的三列切向量：
+  \[
+    D\vec f(r,\theta,\varphi)=
+    \begin{pmatrix}
+      \dfrac{\partial x}{\partial r}&\dfrac{\partial x}{\partial\theta}&\dfrac{\partial x}{\partial\varphi}\\[6pt]
+      \dfrac{\partial y}{\partial r}&\dfrac{\partial y}{\partial\theta}&\dfrac{\partial y}{\partial\varphi}\\[6pt]
+      \dfrac{\partial z}{\partial r}&\dfrac{\partial z}{\partial\theta}&\dfrac{\partial z}{\partial\varphi}
+    \end{pmatrix}
+    =\begin{pmatrix}
+      \sin\theta\cos\varphi&r\cos\theta\cos\varphi&-r\sin\theta\sin\varphi\\
+      \sin\theta\sin\varphi&r\cos\theta\sin\varphi&r\sin\theta\cos\varphi\\
+      \cos\theta&-r\sin\theta&0
+    \end{pmatrix},
+  \]
+  故
+  \[
+    \frac{\partial(x,y,z)}{\partial(r,\theta,\varphi)}=r^2\sin\theta.
+  \]
+  三列两两正交，长度依次为 $1,r,r\sin\theta$。在 $\theta=\varphi=\pi/2$ 处，三列依次为 $(0,1,0)^{\mathsf{T}}$、$(0,0,-r)^{\mathsf{T}}$ 与 $(-r,0,0)^{\mathsf{T}}$，行列式为 $r^2>0$，故取向为正；开参数区域连通且行列式不为零，因而符号处处相同。交换两角的次序会改变符号。
+\end{solution}
+
+\subsection{复合函数求导，复合函数链式法则}
+
+可微函数的四则运算可以直接用梯度与导数矩阵写出。
+
+\begin{courseboard}
+\begin{theorem}
+  设 $D\subseteq\R^n$ 为开集，$f,g:D\to\R$ 可微，商法则只在 $g\ne0$ 处使用。则
+  \[
+    \nabla(f\pm g)=\nabla f\pm\nabla g,\qquad
+    \nabla(fg)=f\nabla g+g\nabla f,\qquad
+    \nabla\left(\frac fg\right)=\frac{g\nabla f-f\nabla g}{g^2}.
+  \]
+\end{theorem}
+\end{courseboard}
+
+\begin{courseboard}
+\begin{theorem}
+  设 $D\subseteq\R^n$ 为开集，$\vec f,\vec g:D\to\R^m$ 可微，则
+  \[
+    D(\vec f\pm\vec g)=D\vec f\pm D\vec g,
+    \qquad
+    \nabla(\vec f\cdot\vec g)=(D\vec f)^{\mathsf{T}}\vec g+(D\vec g)^{\mathsf{T}}\vec f.
+  \]
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace 内积是同一编号的分量乘积之和。逐个输入坐标求偏导，再将这些偏导排成一列，矩阵便要转置。
+
+  $\vec f\cdot\vec g=\sum\limits_{i=1}^m f_i(\vec x)g_i(\vec x)$，
+  \begin{align*}
+    \frac{\partial}{\partial x_j}(\vec f\cdot\vec g)
+    &=\sum_{i=1}^m\left(\frac{\partial f_i}{\partial x_j}(\vec x)g_i(\vec x)
+      +f_i(\vec x)\frac{\partial g_i}{\partial x_j}(\vec x)\right)\\
+     &=\frac{\partial\vec f}{\partial x_j}\cdot\vec g+\frac{\partial\vec g}{\partial x_j}\cdot\vec f\\
+    &=\left(\frac{\partial\vec f}{\partial x_j}\right)^{\mathsf{T}}\vec g
+      +\left(\frac{\partial\vec g}{\partial x_j}\right)^{\mathsf{T}}\vec f.
+  \end{align*}
+\end{proof}
+
+\begin{courseboard}
+\begin{theorem}[链式法则]
+  设 $D\subseteq\R^n$，$\Omega\subseteq\R^m$ 为开集，$\vec f:D\to\R^m$，$\vec g:\Omega\to\R^l$，且 $\vec f(D)\subseteq\Omega$。若 $\vec f$ 在 $\vec{x_0}\in D$ 处可微，$\vec g$ 在 $\vec y_0=\vec f(\vec{x_0})$ 处可微，则 $\vec h=\vec g\circ\vec f$ 在 $\vec{x_0}$ 处可微，且
+  \[
+    D\vec h(\vec{x_0})
+    =D\vec g(\vec y_0)\,D\vec f(\vec{x_0}).
+  \]
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace 内外两层各有一个余项。要把外层的 $o(|\Delta\vec y|)$ 也化为 $o(|\Delta\vec x|)$，先证明内层的增量不超过输入增量的固定倍数。
+
+  对任意 $\Delta\vec x\in\R^n$ 满足 $\vec{x_0}+\Delta\vec x\in D$，定义
+  \[
+    \vec\alpha(\Delta\vec x):=\vec f(\vec{x_0}+\Delta\vec x)-\vec f(\vec{x_0})-D\vec f(\vec{x_0})\Delta\vec x.
+  \]
+  由于 $\vec f$ 在 $\vec{x_0}$ 处可微，有
+  \[
+    \lim_{\Delta\vec x\to0}\frac{|\vec\alpha(\Delta\vec x)|}{|\Delta\vec x|}=0.
+  \]
+  此外由此可推出存在 $r>0$，$C>0$，使得 $|\Delta\vec x|\le r$ 时，
+  \[
+    |\vec f(\vec{x_0}+\Delta\vec x)-\vec f(\vec{x_0})|\le C|\Delta\vec x|.
+  \]
+  这里先把 $r$ 缩小到 $|\vec\alpha(\Delta\vec x)|\le|\Delta\vec x|$，再取 $C=1+\|D\vec f(\vec{x_0})\|_F$。
+
+  同理，对 $\Delta\vec y\in\R^m$ 满足 $\vec y_0+\Delta\vec y\in\Omega$，定义
+  \[
+    \vec\beta(\Delta\vec y):=\vec g(\vec y_0+\Delta\vec y)-\vec g(\vec y_0)-D\vec g(\vec y_0)\Delta\vec y.
+  \]
+  由 $\vec g$ 在 $\vec y_0$ 处可微得
+  \[
+    \lim_{\Delta\vec y\to0}\frac{|\vec\beta(\Delta\vec y)|}{|\Delta\vec y|}=0.
+  \]
+  因此，对充分小的 $\Delta\vec y$ 有 $|\vec\beta(\Delta\vec y)|\le\eps|\Delta\vec y|$，在 $\Delta\vec y=0$ 时这条不等式也成立，代入时无需除以可能为零的增量。
+
+  令 $\Delta\vec y=\vec f(\vec{x_0}+\Delta\vec x)-\vec f(\vec{x_0})$，考察
+  \begin{align*}
+    \vec g\circ\vec f(\vec{x_0}+\Delta\vec x)-\vec g\circ\vec f(\vec{x_0})
+    &=D\vec g(\vec y_0)\Delta\vec y+\vec\beta(\Delta\vec y)\\
+    &=D\vec g(\vec y_0)D\vec f(\vec{x_0})\Delta\vec x
+      +D\vec g(\vec y_0)\vec\alpha(\Delta\vec x)\\
+      &\quad+\vec\beta\bigl(\vec f(\vec{x_0}+\Delta\vec x)-\vec f(\vec{x_0})\bigr).
+  \end{align*}
+  由 $|\Delta\vec y|\le C|\Delta\vec x|$（当 $|\Delta\vec x|\le r$ 时），$\Delta\vec x\to0$ 时 $\Delta\vec y\to0$，故
+  \[
+    \lim_{\Delta\vec x\to0}
+    \frac{\left|D\vec g(\vec y_0)\vec\alpha(\Delta\vec x)+\vec\beta(\Delta\vec y)\right|}{|\Delta\vec x|}=0,
+  \]
+  即
+  \[
+    D\vec h(\vec{x_0})
+    =D\vec g(\vec y_0)\,D\vec f(\vec{x_0}).
+  \]
+\end{proof}
+
+\begin{remark}[链式法则（chain rule）]
+  \[
+    \frac{\partial h_i}{\partial x_j}(\vec{x_0})
+    =\sum_{k=1}^m\frac{\partial g_i}{\partial y_k}(\vec y_0)\cdot
+     \frac{\partial f_k}{\partial x_j}(\vec{x_0}),
+  \]
+  其中
+  \[
+    D\subseteq\R^n\xrightarrow{\ \vec f\ }\Omega\subseteq\R^m\xrightarrow{\ \vec g\ }\R^l.
+  \]
+\end{remark}
+
+下面列出两类最常见的复合情形：
+
+(1) $g=g(u,v)$，$u=u(x,y)$，$v=v(x,y)$。令 $h(x,y)=g(u(x,y),v(x,y))$，则
+\[
+  \begin{cases}
+    \dfrac{\partial h}{\partial x}(x,y)
+    =\dfrac{\partial g}{\partial u}(u,v)\dfrac{\partial u}{\partial x}(x,y)
+    +\dfrac{\partial g}{\partial v}(u,v)\dfrac{\partial v}{\partial x}(x,y),\\[10pt]
+    \dfrac{\partial h}{\partial y}(x,y)
+    =\dfrac{\partial g}{\partial u}\dfrac{\partial u}{\partial y}
+    +\dfrac{\partial g}{\partial v}\dfrac{\partial v}{\partial y}.
+  \end{cases}
+\]
+若先从输出算出 $g_u,g_v$，再分别乘上内层的偏导并按输入相加，这就是\emph{反向传播}的一步。
+
+(2) $g=g(\vec y)$，$\vec f=\vec f(t)$，$h(t)=g(\vec f(t))$，则
+\[
+  h'(t)=\left.\nabla g\right|_{\vec f(t)}\cdot\vec f'(t).
+\]
+
+\begin{example}
+  设 $f(x,y)$ 可微，定义
+  \[
+    \begin{cases}
+      x=x(r,\theta):=r\cos\theta,\\
+      y=y(r,\theta):=r\sin\theta,
+    \end{cases}
+    \qquad
+    u(r,\theta)=f\bigl(x(r,\theta),y(r,\theta)\bigr).
+  \]
+  当 $r>0$ 时，证明
+  \[
+    \left(\frac{\partial f}{\partial x}\right)^2+\left(\frac{\partial f}{\partial y}\right)^2
+    =\left(\frac{\partial u}{\partial r}\right)^2+\frac1{r^2}\left(\frac{\partial u}{\partial\theta}\right)^2.
+  \]
+\end{example}
+
+\begin{proof}
+  \textbf{思路：}\enspace 半径改变量直接量出径向位移，角度改变量却要乘 $r$ 才是切向位移。将两个单位方向上的导数平方相加，交叉项会抵消。
+
+  \begin{align*}
+    \frac{\partial u}{\partial r}
+    &=\frac{\partial f}{\partial x}\frac{\partial x}{\partial r}
+      +\frac{\partial f}{\partial y}\frac{\partial y}{\partial r}
+     =\frac{\partial f}{\partial x}\cos\theta+\frac{\partial f}{\partial y}\sin\theta,\\
+    \frac{\partial u}{\partial\theta}
+    &=\frac{\partial f}{\partial x}\frac{\partial x}{\partial\theta}
+      +\frac{\partial f}{\partial y}\frac{\partial y}{\partial\theta}
+     =\frac{\partial f}{\partial x}(-r\sin\theta)+\frac{\partial f}{\partial y}r\cos\theta.
+  \end{align*}
+  计算
+  \[
+    \left(\frac{\partial u}{\partial r}\right)^2+\frac1{r^2}\left(\frac{\partial u}{\partial\theta}\right)^2
+    =\left(\frac{\partial f}{\partial x}\right)^2+\left(\frac{\partial f}{\partial y}\right)^2.
+  \]
+  左端各项在 $(r,\theta)$ 处计算，右端各项在对应点 $(r\cos\theta,r\sin\theta)$ 处计算。
+\end{proof}
+
+\begin{classroomqa}[为何角度的偏导数要除以 $r$？]
+两条坐标曲线的速度分别是 $e_r=(\cos\theta,\sin\theta)$ 和 $r e_\theta$，其中 $e_\theta=(-\sin\theta,\cos\theta)$。沿圆周走过角度 $\Delta\theta$，走的是长度 $r|\Delta\theta|$ 的弧。因而在正交单位基 $e_r,e_\theta$ 中，$\nabla f$ 的两个分量是 $u_r$ 和 $u_\theta/r$。按这两个分量计算长度平方，就得到上式。原点处没有这样的极坐标基，所以公式要求 $r>0$。
+\end{classroomqa}
+
+\begin{courseboard}
+\begin{corollary}
+  若以上定理中 $m=n=l$，则
+  \[
+    \left.\frac{\partial(h_1,\dots,h_n)}{\partial(x_1,\dots,x_n)}\right|_{\vec{x_0}}
+    =\left.\frac{\partial(g_1,\dots,g_n)}{\partial(y_1,\dots,y_n)}\right|_{\vec y_0}
+     \cdot\left.\frac{\partial(f_1,\dots,f_n)}{\partial(x_1,\dots,x_n)}\right|_{\vec{x_0}}.
+  \]
+\end{corollary}
+\end{courseboard}
+
+若将内层映射的条件放宽为仅存在偏导数，仍可沿单条坐标线得到相应的偏导链式法则。仍设 $D,\Omega,\vec f,\vec g$ 如上：
+
+(1) 若 $\vec f$ 在 $\vec{x_0}$ 处可求偏导，$\vec g$ 在 $\vec y_0$ 处可微，则 $\vec h$ 在 $\vec{x_0}$ 处可偏导，且
+\[
+  \frac{\partial h_i}{\partial x_j}(\vec{x_0})
+  =\sum_{k=1}^m\frac{\partial g_i}{\partial y_k}(\vec y_0)\frac{\partial f_k}{\partial x_j}(\vec{x_0}).
+\]
+固定其余坐标，$\vec f$ 沿第 $j$ 条坐标线是可微的单参数映射，故仍可用链式法则。这一步只推出复合函数的一条偏导公式。
+
+(2) 若 $\vec f\in C^1(D)$，$\vec g\in C^1(\Omega)$，则 $\vec h\in C^1(D)$。
+
+一阶微分的形式不变性：设 $f=f(\vec u)=f(u_1,\dots,u_m)$ 在 $\Omega$ 上可微，$\vec u\in\Omega$，则
+\[
+  \dd f(\vec u)=\sum_{j=1}^m\frac{\partial f}{\partial u_j}\dd u_j
+\]
+为 $f$ 在 $\vec u$ 处的微分。若 $\vec u=\vec u(\vec x)$ 在 $D$ 上可微，$\vec u(D)\subseteq\Omega$，则
+\begin{align*}
+  \dd(f\circ\vec u)(\vec x)
+  &=\sum_{i=1}^n\frac{\partial(f\circ\vec u)}{\partial x_i}\dd x_i\\
+  &=\sum_{i=1}^n\sum_{j=1}^m\frac{\partial f}{\partial u_j}(\vec u)\frac{\partial u_j}{\partial x_i}(\vec x)\dd x_i\\
+  &=\sum_{j=1}^m\frac{\partial f}{\partial u_j}(\vec u)
+    \left(\sum_{i=1}^n\frac{\partial u_j}{\partial x_i}\dd x_i\right)
+   =\sum_{j=1}^m\frac{\partial f}{\partial u_j}(\vec u)\dd u_j(\vec x).
+\end{align*}
+因此一阶微分是一个内蕴量，与坐标选取无关。
+
+从几何与代数的观点来看，微分可以理解为一种等价类。在固定点 $\vec x$，把两个可微函数视为等价，若它们的增量之差为 $o(|\Delta\vec x|)$。它们可以相差常数，却必须有同一个微分。每个等价类对应一个作用在位移上的线性泛函，这些泛函组成余切空间，$\{\dd x_i\}_{i=1}^n$ 为其一组基。若
+\[
+  \nabla f=(a_1,\dots,a_n)^{\mathsf{T}},
+\]
+则
+\[
+  \dd f=a_1\dd x_1+a_2\dd x_2+\cdots+a_n\dd x_n.
+\]
+
+若内外两层映射都具有更高阶的连续偏导数，这一光滑性也会在复合后保持。
+
+\begin{courseboard}
+\begin{theorem}
+  设 $\vec f:D\to\R^m$，$\vec g:\Omega\to\R^l$，$D\subseteq\R^n$，$\Omega\subseteq\R^m$ 均为开集，$\vec f(D)\subseteq\Omega$。若 $\vec f\in C^k(D)$，$\vec g\in C^k(\Omega)$（$k=0,1,2,\dots,\infty$），则 $\vec h=\vec g\circ\vec f\in C^k(D)$。
+\end{theorem}
+\end{courseboard}
+
+$k=0$ 时用复合映射的连续性。$k\ge1$ 时对一阶链式法则逐次求导即可归纳。从第二次开始，除了外层偏导还要对内层导数再求导，所以会出现乘上一阶偏导的额外项。
+
+\begin{example}
+  设 $f=f(x,y)\in C^2$，
+  \[
+    \begin{cases}
+      x=\varphi(s,t)\\
+      y=\psi(s,t)
+    \end{cases}
+    \in C^2,
+  \]
+  令 $u(s,t):=f(\varphi(s,t),\psi(s,t))$，则
+  \begin{align*}
+    \frac{\partial u}{\partial s}
+    &=\frac{\partial f}{\partial x}\frac{\partial\varphi}{\partial s}
+      +\frac{\partial f}{\partial y}\frac{\partial\psi}{\partial s}\\
+    &=\frac{\partial f}{\partial x}(\varphi(s,t),\psi(s,t))\frac{\partial\varphi}{\partial s}(s,t)
+      +\frac{\partial f}{\partial y}(\varphi(s,t),\psi(s,t))\frac{\partial\psi}{\partial s}(s,t),
+  \end{align*}
+  从而
+  \begin{align*}
+    \frac{\partial^2u}{\partial s^2}
+    ={}&\left(\frac{\partial^2f}{\partial x^2}\frac{\partial\varphi}{\partial s}
+        +\frac{\partial^2f}{\partial x\partial y}\frac{\partial\psi}{\partial s}\right)
+        \frac{\partial\varphi}{\partial s}
+      +\frac{\partial f}{\partial x}\frac{\partial^2\varphi}{\partial s^2}\\
+     &+\left(\frac{\partial^2f}{\partial x\partial y}\frac{\partial\varphi}{\partial s}
+        +\frac{\partial^2f}{\partial y^2}\frac{\partial\psi}{\partial s}\right)
+        \frac{\partial\psi}{\partial s}
+      +\frac{\partial f}{\partial y}\frac{\partial^2\psi}{\partial s^2}.
+  \end{align*}
+\end{example}
+
+\begin{example}[各向同性]
+  假设 $u(x,y,z)=f(r)$，$r:=\sqrt{x^2+y^2+z^2}$ 满足 Laplace 方程
+  \[
+    \Delta u=\frac{\partial^2u}{\partial x^2}+\frac{\partial^2u}{\partial y^2}
+    +\frac{\partial^2u}{\partial z^2}=0,
+  \]
+  求 $f=f(r)$。
+\end{example}
+
+\begin{solution}
+  先在 $r>0$ 上计算，三个坐标地位对称，只须完整算出一项。最后检验原点是否也在所求区域内。
+  \[
+    \frac{\partial u}{\partial x}=f'(r)\frac{\partial r}{\partial x},
+    \qquad
+    \frac{\partial r}{\partial x}
+    =\frac{2x}{2\sqrt{x^2+y^2+z^2}}=\frac xr,
+  \]
+  故
+  \[
+    \frac{\partial u}{\partial x}=f'(r)\cdot\frac xr
+    \Rightarrow
+    \frac{\partial^2u}{\partial x^2}
+    =f''(r)\frac{\partial r}{\partial x}\cdot\frac xr
+     +f'(r)\left(\frac1r-\frac{x}{r^2}\frac{\partial r}{\partial x}\right)
+    =f''(r)\frac{x^2}{r^2}+f'(r)\left(\frac1r-\frac{x^2}{r^3}\right).
+  \]
+  同理可得 $\dfrac{\partial^2u}{\partial y^2}$、$\dfrac{\partial^2u}{\partial z^2}$，于是
+  \begin{align*}
+    0=\Delta u
+    &=f''(r)\frac{x^2+y^2+z^2}{r^2}
+      +f'(r)\left(\frac3r-\frac{x^2+y^2+z^2}{r^3}\right)\\
+    &=f''(r)+f'(r)\cdot\frac2r.
+  \end{align*}
+  即 $(r^2f')'=0$。积分一次得 $r^2f'=C_1$，从而 $f'(r)=\dfrac{C_1}{r^2}$，再积分得
+  \[
+    f(r)=-\frac{C_1}{r}+C_2\qquad(C_1,C_2\in\R).
+  \]
+  若还要求在原点连续，则必须有 $C_1=0$。反过来常函数在原点也满足方程。
+\end{solution}
+
+为什么把坐标轴转过一个角度，方程仍有同样的形式？设 $x=Qy$，$Q$ 是正交矩阵，$v(y)=u(Qy)$。对 $C^2$ 函数逐项求导，得
+\[
+ \Delta_y v=\sum_{i,j=1}^n u_{x_ix_j}(Qy)
+                 \sum_{k=1}^n Q_{ik}Q_{jk}
+            =\sum_{i=1}^n u_{x_ix_i}(Qy).
+\]
+最后一步用到 $Q$ 的行向量两两正交且长度为一。换轴也保持 $r=|x|$。在 $n$ 维重复上例的运算，$r>0$ 时有
+\[
+ \Delta u=f''(r)+\frac{n-1}{r}f'(r)
+          =r^{1-n}\bigl(r^{n-1}f'(r)\bigr)'.
+\]
+令右端为零并积分，$n=2$ 时得 $A+B\ln r$，$n\ne 2$ 时得 $A+B r^{2-n}$。
+
+设 $D\subseteq\R^n$ 开，$f:D\to\R$ 在 $D$ 中可微，
+\[
+\dd f(\vec x)=\sum_{i=1}^n\frac{\partial f}{\partial x_i}(\vec x)\dd x_i.
+\]
+若 $\dfrac{\partial f}{\partial x_i}$ 在 $\vec x$ 处均可微（$i=1,\dots,n$），称
+\[
+\sum_{i=1}^n\left(\sum_{j=1}^n\frac{\partial^2f}{\partial x_j\partial x_i}\dd x_j\right)\dd x_i
+=\dd^2f(\vec x)
+\]
+为 $f$ 在 $\vec x$ 处的二阶微分。$k$ 阶微分类似。
+
+引入微分算子 $\sum_{i=1}^n\dd x_i\dfrac{\partial}{\partial x_i}$，高阶微分可形式地记作
+\begin{align*}
+	\dd f(\vec x)&=\left(\sum_{i=1}^n\dd x_i\frac{\partial}{\partial x_i}\right)f(\vec x),\\
+	\dd^2f(\vec x)&=\left(\sum_{i=1}^n\dd x_i\frac{\partial}{\partial x_i}\right)^2f(\vec x),\\
+	&\cdots\\
+	\dd^kf(\vec x)&=\left(\sum_{i=1}^n\dd x_i\frac{\partial}{\partial x_i}\right)^kf(\vec x).
+\end{align*}
+
+\begin{classroomqa}[两个函数在一套坐标下二阶微分相同，换坐标后还相同吗？]
+先看一阶微分。作可逆的 $C^2$ 坐标变换 $x=u(y)$，逆映射也为 $C^2$。若 $Df(x)=Dg(x)$，则两边右乘 $Du(y)$ 就得到 $D(f\circ u)(y)=D(g\circ u)(y)$。用逆变换可得逆命题。这表明两个函数是否属于前面的一阶等价类，与选哪一套坐标无关。
+
+再取直线 $y+th$，记 $v=(u(y+th))'|_{t=0}$，$w=(u(y+th))''|_{t=0}$。对 $C^2$ 函数 $f$ 连用两次链式法则，得
+\[
+ \left.\frac{\dd^2}{\dd t^2}f(u(y+th))\right|_{t=0}
+  =\sum_{i,j} f_{x_ix_j}(x)v_i v_j+\sum_i f_{x_i}(x)w_i .
+\]
+即使 $f,g$ 在 $x$ 坐标下二阶偏导全相同，最后一项还要比较一阶偏导。例如 $f(x)=x$ 与 $g(x)=0$ 都有二阶导数零，换成 $x=t^2$（$t>0$）后两者的二阶导数分别为 $2$ 和 $0$。若换元是仿射的，则 $w=0$，多出的一项便消失了。
+\end{classroomqa}
+
+\BookSection{15.3}{微分中值定理与 Taylor 公式}
+
+\subsection{多元函数的微分中值定理}
+
+要把一元微分中值定理搬到多元函数上，最直接的办法是沿连接两点的线段将函数限制为一元函数。
+
+\begin{courseboard}
+\begin{theorem}
+  设 $D\subseteq\R^n$ 为凸区域，$f:D\to\R$ 可微，则对任意 $x,y\in D$，$\exists\theta\in(0,1)$，使得
+  \[
+    f(x)-f(y)=Df(\xi)(x-y),
+  \]
+  此处
+  \[
+    \xi=\theta x+(1-\theta)y.
+  \]
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace 凸性保证线段留在定义域中。以同一参数控制所有坐标，才能让一元中值定理给出同一个中值点。
+
+  转化为一维情形。令
+  \[
+    \sigma(t)=tx+(1-t)y,\qquad t\in[0,1].
+  \]
+  由 $D$ 凸，故 $\sigma(t)\in D$，$\forall t\in[0,1]$，且 $\sigma(0)=y$，$\sigma(1)=x$，则
+  \[
+    \sigma'(t)=x-y.
+  \]
+  于是
+  \[
+    f(x)-f(y)=f(\sigma(1))-f(\sigma(0))=f\circ\sigma(1)-f\circ\sigma(0),
+  \]
+  其中 $t\mapsto f\circ\sigma(t)$ 在 $[0,1]$ 上可微。由 Lagrange 中值定理，$\exists\theta\in(0,1)$，使得   \begin{align*}
+    f\circ\sigma(1)-f\circ\sigma(0)
+    &=(f\circ\sigma)'(\theta)\\
+    &=\nabla f(\sigma(\theta))\cdot\sigma'(\theta)
+     =\nabla f\bigl(\theta x+(1-\theta)y\bigr)\cdot(x-y).
+  \end{align*}
+\end{proof}
+
+这一公式常用来由梯度界估计 $|f(x)-f(y)|$。
+
+\begin{remark}
+  去掉凸性后，若另取可微道路 $\sigma:[0,1]\to D$，满足 $\sigma(0)=y$，$\sigma(1)=x$，对 $f\circ\sigma$ 用一元中值定理，仍有
+  \[
+    f(x)-f(y)=\nabla f(\sigma(\theta))\cdot\sigma'(\theta).
+  \]
+\end{remark}
+
+\begin{example}
+  \[
+    D=\{(r\cos\theta,r\sin\theta)\mid r\in(1,2),\ \theta\in(0,2\pi)\},
+  \]
+  \[
+    f(x,y)=\theta,\qquad\text{若}\ (x,y)=(r\cos\theta,r\sin\theta),\ \theta\in(0,2\pi).
+  \]
+  取 $r=3/2$，在割线两侧分别取辐角 $\eps$ 和 $2\pi-\eps$ 的点。两点距离趋于零，函数值之差却趋于 $2\pi$，尽管 $|\nabla f|=1/r<1$。连接两点的短线段穿出了定义域，沿域内道路的估计不能直接换成两端的直线距离。
+\end{example}
+
+对向量值函数 $\vec f=(f_1,\dots,f_m)^{\mathsf{T}}:D\to\R^m$，能否沿用完全相同的等式？设 $\vec f$ 在凸区域 $D$ 上可微，对每个分量分别应用标量中值定理可得
+\[
+  f_i(x)-f_i(y)=\nabla f_i(\xi_i)\cdot(x-y),
+\]
+各 $\xi_i$ 依赖于 $i$，一般不能保证存在同一个 $\xi$ 使得
+\[
+  \vec f(x)-\vec f(y)=D\vec f(\xi)(x-y).
+\]
+
+\begin{example}
+  $\vec f:\R\to\R^2$，$\vec f(t)=(t^2,t^3)$，$\vec f(0)=(0,0)$，$\vec f(1)=(1,1)$。是否存在 $\xi\in(0,1)$，使得
+  \[
+    \vec f(1)-\vec f(0)=\vec f'(\xi)?
+  \]
+  这里 $\vec f'(t)=(2t,3t^2)$。第一分量要求 $\xi=1/2$，第二分量要求 $\xi=1/\sqrt3$，故不存在这样的 $\xi$。
+\end{example}
+
+\begin{courseboard}
+\begin{theorem}
+  设 $D\subseteq\R^n$ 为凸区域，$\vec f:D\to\R^m$ 可微，则对任意 $x,y\in D$，$\exists\xi\in D$，使得
+  \[
+    |\vec f(x)-\vec f(y)|\le\|D\vec f(\xi)\|\cdot|x-y|.
+  \]
+  这里 $\|A\|=\sup_{|v|=1}|Av|$，也可用更大的 Frobenius 范数。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace 先把输出投影到两端函数值之差的方向上。投影后可以用标量中值定理，端点的差又恰好给出所需长度的平方。
+
+  令 $\sigma(t)=tx+(1-t)y$，$\sigma(0)=y$，$\sigma(1)=x$，
+  \[
+    \varphi(t):=\bigl(\vec f(\sigma(t))-\vec f(y)\bigr)\cdot\bigl(\vec f(x)-\vec f(y)\bigr).
+  \]
+  则
+  \[
+    \varphi(0)=0,\qquad \varphi(1)=|\vec f(x)-\vec f(y)|^2.
+  \]
+  又
+  \begin{align*}
+    \varphi'(t)
+    &=(\vec f(x)-\vec f(y))^{\mathsf{T}}D\vec f(\sigma(t))\sigma'(t)\\
+    &=(\vec f(x)-\vec f(y))^{\mathsf{T}}D\vec f(\sigma(t))(x-y),
+  \end{align*}
+  此处用到了 Jacobi 矩阵。由 Lagrange 微分中值定理，$\exists\theta\in(0,1)$，使得
+  \[
+    \varphi(1)-\varphi(0)=\varphi'(\theta),
+  \]
+  即
+  \begin{align*}
+    |\vec f(x)-\vec f(y)|^2
+    &=(\vec f(x)-\vec f(y))\cdot\bigl(D\vec f(\sigma(\theta))(x-y)\bigr)\\
+    &\le|\vec f(x)-\vec f(y)|\cdot\|D\vec f(\sigma(\theta))\|\cdot|x-y|,
+  \end{align*}
+  若 $\vec f(x)=\vec f(y)$，不等式左端为零而右端非负，直接成立。否则约去正因子 $|\vec f(x)-\vec f(y)|$，得
+  \[
+    |\vec f(x)-\vec f(y)|\le\|D\vec f(\sigma(\theta))\|\cdot|x-y|.
+  \]
+\end{proof}
+
+\begin{courseboard}
+\begin{corollary}
+  设 $D\subseteq\R^n$ 为连通开集（区域），$\vec f:D\to\R^m$ 可微。若在 $D$ 上恒有 $D\vec f=0$，则 $\vec f$ 在 $D$ 上为常值映射。
+\end{corollary}
+\end{courseboard}
+
+\begin{proof}
+  任取 $x_0\in D$，令 $E:=\{x\in D\mid\vec f(x)=\vec f(x_0)\}$。因 $\vec f$ 连续，$E$ 在 $D$ 中相对闭。对任意 $x\in E$，取开球 $B_r(x)\subseteq D$；开球为凸区域，由上一定理可知 $\vec f$ 在 $B_r(x)$ 上恒等于 $\vec f(x)=\vec f(x_0)$，故 $B_r(x)\subseteq E$，从而 $E$ 为开集。又 $x_0\in E$ 且 $D$ 连通，故 $E=D$。
+\end{proof}
+
+\subsection{Taylor 公式}
+
+回顾一元函数在 $x_0$ 处的 $m$ 阶 Taylor 公式：
+\[
+  f(x)=\sum_{k=0}^m\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k+R_m(x),
+\]
+其中前一项为 Taylor 多项式，$R_m(x)$ 为余项。
+沿线段把一元公式搬回去时，每求一次导数就要从各坐标中选一个求偏导。用多重指标记录各坐标被选了几次，就能把不同顺序给出的同类项合并。
+
+\begin{courseconcept}
+\begin{definition}
+  设 $\alpha_i$ 为非负整数，$i=1,\dots,n$，记 $\vec\alpha=(\alpha_1,\dots,\alpha_n)$，称为一个{\bfseries 多重指标}。定义
+  \[
+    |\vec\alpha|:=\sum_{i=1}^n\alpha_i,\qquad
+    \vec\alpha!:=\alpha_1!\alpha_2!\cdots\alpha_n!\quad(0!:=1).
+  \]
+  对于 $\vec x=(x_1,\dots,x_n)$，定义
+  \[
+    \vec x^{\vec\alpha}=x_1^{\alpha_1}\cdots x_n^{\alpha_n}\qquad (x_i^0:=1).
+  \]
+  对于 $f\in C^{|\vec\alpha|}$，定义
+  \[
+    D^{\vec\alpha}f(\vec{x_0})
+    =\frac{\partial^{|\vec\alpha|}f}{\partial x_1^{\alpha_1}\partial x_2^{\alpha_2}\cdots\partial x_n^{\alpha_n}}(\vec{x_0}),
+  \]
+  以及
+  \[
+    (x-x_0)^{\vec\alpha}=(x_1-x_{01})^{\alpha_1}\cdots(x_n-x_{0n})^{\alpha_n}.
+  \]
+\end{definition}
+\end{courseconcept}
+
+\begin{courseboard}
+\begin{theorem}[Taylor 公式]
+  设 $D\subseteq\R^n$ 为凸区域，$f\in C^{m+1}(D)$，$x_0\in D$，则对任意 $x\in D$，$\exists\theta\in(0,1)$，使得
+  \begin{align*}
+    f(x)={}&\sum_{k=0}^m\sum_{|\vec\alpha|=k}\frac{D^{\vec\alpha}f(x_0)}{\vec\alpha!}(x-x_0)^{\vec\alpha}\\
+     &+\sum_{|\vec\alpha|=m+1}\frac{D^{\vec\alpha}f\bigl(x_0+\theta(x-x_0)\bigr)}{\vec\alpha!}(x-x_0)^{\vec\alpha}.
+  \end{align*}
+  其中第一项为 Taylor 多项式 $T_m(x)$，第二项为 Lagrange 余项。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace 沿 $x_0$ 到 $x$ 的线段作一元 Taylor 展开，余项只有一个中值点。再把一元高阶导数按各坐标被选取的次数合并。
+
+  考虑
+  \[
+    \varphi(t)=f(x_0+t(x-x_0)),\qquad t\in[0,1].
+  \]
+  则 $\varphi(0)=f(x_0)$，$\varphi(1)=f(x)$，且 $\varphi\in C^{m+1}([0,1])$。
+
+  由一元 Taylor 公式，存在 $\theta\in(0,1)$，使得
+  \[
+    f(x)=\varphi(1)=\sum_{k=0}^m\frac{\varphi^{(k)}(0)}{k!}
+    +\frac1{(m+1)!}\varphi^{(m+1)}(\theta).
+  \]
+  又 $\varphi'(t)=\nabla f(x_0+t(x-x_0))\cdot(x-x_0)$。一般地，每求一次导数就施加一次算子 $\sum_{i=1}^n(x_i-x_{0,i})\partial_i$；恰有 $k!/\vec\alpha!$ 种次序会对第 $i$ 个坐标求导 $\alpha_i$ 次，而混合偏导连续保证这些偏导结果相同，故对每个 $0\le k\le m+1$ 有
+  \[
+    \varphi^{(k)}(t)
+    =\sum_{|\vec\alpha|=k}\frac{k!}{\vec\alpha!}
+    D^{\vec\alpha}f\bigl(x_0+t(x-x_0)\bigr)(x-x_0)^{\vec\alpha}.
+  \]
+  代入上式即得 Taylor 公式。
+\end{proof}
+
+\begin{courseconcept}
+\begin{definition}[Hesse 矩阵]
+  若 $f\in C^2$，称
+  \[
+    \nabla^2f:=\left(\frac{\partial^2f}{\partial x_i\partial x_j}\right)_{n\times n}
+  \]
+  为 $f$ 的 {\bfseries Hesse 矩阵}，记作 $\operatorname{Hess}(f)$ 或 $H_f$。
+\end{definition}
+\end{courseconcept}
+
+把位移写成 $tv$ 时，二阶项正是 $t^2v^{\mathsf{T}}H_fv/2$。因此 Hesse 矩阵记录了沿每一条直线的二阶变化率，而混合偏导可交换使该矩阵对称。
+
+\begin{remark}[算子记法与低阶常见形式]
+  记 $\Delta x:=x-x_0$。由多项式展开定理，Taylor 公式等价地写作
+  \[
+    f(x)=\sum_{k=0}^m\frac1{k!}
+    \left(\sum_{i=1}^n\Delta x_i\frac{\partial}{\partial x_i}\right)^k f(x_0)
+    +\frac1{(m+1)!}
+    \left(\sum_{i=1}^n\Delta x_i\frac{\partial}{\partial x_i}\right)^{m+1}
+    f(x_0+\theta\Delta x).
+  \]
+  特别地，低阶常见形式如下：
+  \begin{itemize}
+    \item $m=0$（即中值公式）：$f(x)=f(x_0)+\nabla f(x_0+\theta\Delta x)\cdot\Delta x$；
+    \item $m=1$：$f(x)=f(x_0)+\nabla f(x_0)\cdot\Delta x+\dfrac12\Delta x^{\mathsf{T}}\nabla^2f(x_0+\theta\Delta x)\Delta x$；
+    \item $m=2$：
+    \begin{align*}
+      f(x)&=f(x_0)+\nabla f(x_0)\cdot\Delta x
+      +\frac12\Delta x^{\mathsf{T}}\nabla^2f(x_0)\Delta x\\
+      &\quad+\frac16\sum_{i,j,k=1}^n
+      \frac{\partial^3f}{\partial x_i\partial x_j\partial x_k}(x_0+\theta\Delta x)
+      \Delta x_i\Delta x_j\Delta x_k.
+    \end{align*}
+  \end{itemize}
+\end{remark}
+
+\Needspace{7\baselineskip}
+\begin{courseboard}
+\begin{theorem}[Peano 余项]
+  若以上定理中 $f\in C^m(D)$，则
+  \[
+    \lim_{x\to x_0}\frac{R_m(x)}{|x-x_0|^m}=0,
+  \]
+  即 $R_m(x)=o(|x-x_0|^m)$。此时称 $R_m:=f-T_m$ 为 Taylor 公式的
+  \emph{Peano 余项}。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace 手中只有 $m$ 阶连续导数，不能直接写出含 $m+1$ 阶导数的余项。改把展开截在 $m-1$ 阶，再从余项里减掉中心处的 $m$ 阶项。
+
+  $m=0$ 时结论就是连续性。下设 $m\ge1$。由 $f(x)=T_{m-1}(x)+R_{m-1}(x)$，有
+  \[
+    f(x)=T_m(x)
+    +\left(R_{m-1}(x)-\sum_{|\vec\alpha|=m}
+    \frac{D^{\vec\alpha} f(x_0)}{\vec\alpha!}(x-x_0)^{\vec\alpha}\right).
+  \]
+  由带 Lagrange 余项的 Taylor 公式，存在 $\theta\in(0,1)$，使得
+  \[
+    R_{m-1}(x)=\sum_{|\vec\alpha|=m}
+    \frac{D^{\vec\alpha} f(x_0+\theta(x-x_0))}{\vec\alpha!}(x-x_0)^{\vec\alpha}.
+  \]
+  于是
+  \begin{align*}
+    |R_m(x)|
+    &=\left|R_{m-1}(x)
+    -\sum_{|\vec\alpha|=m}\frac{D^{\vec\alpha} f(x_0)}{\vec\alpha!}(x-x_0)^{\vec\alpha}\right|\\
+    &\le\sum_{|\vec\alpha|=m}
+    \frac{|D^{\vec\alpha} f(x_0+\theta(x-x_0))-D^{\vec\alpha} f(x_0)|}{\vec\alpha!}
+    |x-x_0|^{|\vec\alpha|}\\
+    &=o(|x-x_0|^m)\qquad (x\to x_0),
+  \end{align*}
+  其中最后一步用到了 $D^{\vec\alpha} f$ 在 $x_0$ 处的连续性。
+\end{proof}
+
+这个证明在哪一步多用了条件？只取 $m=1$ 就能看出来。若 $f$ 在 $x_0$ 可微，按定义已有一阶 Peano 余项，无须偏导连续。例如令 $f(x,y)=x^2\sin(1/x)$，在 $x=0$ 时取零。原点附近 $|f(x,y)|\le x^2$，故在原点的微分为零，但 $f_x$ 中的 $-\cos(1/x)$ 项在原点附近不停振荡。
+
+\BookSection{15.4}{多元函数的凸性}
+
+把多元函数限制在任意线段上，令参数在 $0$ 与 $1$ 之间变化，便能沿用一元的弦线凸性判据：几何上每条弦都压在图像上方；可微时让弦的一端靠近另一端，就得到支撑整个图像的切平面；二阶连续可微时，沿线段的 Taylor 二阶项处处非负又恰与凸性等价。
+
+\begin{courseconcept}
+\begin{definition}[凸函数]
+  设 $D\subseteq\R^n$ 为凸区域，$f:D\to\R$。若对任意 $x,y\in D$ 及
+  $t\in(0,1)$，都有
+  \[
+    f(tx+(1-t)y)\le tf(x)+(1-t)f(y),
+  \]
+  则称 $f$ 为 $D$ 上的{\bfseries 凸函数}。若上述 $\le$ 换为严格不等号（当
+  $x\ne y$ 时），则称 $f$ 为 $D$ 上的{\bfseries 严格凸函数}。
+\end{definition}
+\end{courseconcept}
+
+\begin{courseboard}
+\begin{proposition}
+  设 $D\subseteq\R^n$ 为凸区域，$f:D\to\R$ 为凸函数，则 $f\in C(D)$。
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace 先在包含 $a$ 的小闭方块内用有限个顶点的函数值给出局部上界，再沿过 $a$ 的直径利用凸性，同时控制 $f(a+h)-f(a)$ 的上界与下界。
+
+  固定 $a\in D$。因 $D$ 为开集，可取闭方块 $Q=a+[-\delta,\delta]^n\subseteq D$。方块内每一点都是其 $2^n$ 个顶点的凸组合，反复应用凸性可知 $f$ 在 $Q$ 上不超过顶点函数值的最大值 $M$（且 $M\ge f(a)$）。取 $r\in(0,\delta]$ 使闭球 $\overline B_r(a)\subseteq Q$。对 $0<|h|<r$，将 $a+h$ 写成 $a$ 与 $a+rh/|h|$ 的凸组合，得
+  \[
+    f(a+h)-f(a)\le \frac{M-f(a)}{r}|h|.
+  \]
+  把 $h$ 换成 $-h$ 得到同样上界，再由 $2f(a)\le f(a+h)+f(a-h)$ 即得下界估计
+  \[
+    f(a+h)-f(a)\ge -\bigl(f(a-h)-f(a)\bigr)\ge -\frac{M-f(a)}{r}|h|.
+  \]
+  因此 $|f(a+h)-f(a)|\le\frac{M-f(a)}{r}|h|\to0$（$h\to0$），故 $f$ 在 $a$ 处连续。
+\end{proof}
+
+\begin{courseboard}
+\begin{proposition}
+  设 $D\subseteq\R^n$ 为凸区域，$f:D\to\R$。
+  \begin{enumerate}[label=(\arabic*)]
+    \item 若 $f$ 在 $D$ 上可微，则 $f$ 为凸函数当且仅当
+    \[
+      f(y)\ge f(x)+\nabla f(x)\cdot(y-x),\qquad\forall x,y\in D.
+    \]
+    \item 若 $f\in C^2(D)$，则 $f$ 为凸函数当且仅当
+    \[
+      \nabla^2f(x)\ge0,\qquad\forall x\in D,
+    \]
+    即 Hesse 矩阵半正定。
+  \end{enumerate}
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace 由凸性得到切面不等式时，将弦的一端移近切点。反过来，把切点选在弦的内分点，加权相加正好消去梯度项。
+
+  (1) “$\Rightarrow$” 任取 $x,y\in D$。由凸性，对任意 $t\in(0,1)$，
+  \[
+    f(x+t(y-x))\le(1-t)f(x)+tf(y).
+  \]
+  于是
+  \[
+    f(y)-f(x)\ge\frac1t\bigl(f(x+t(y-x))-f(x)\bigr),
+    \qquad\forall t\in(0,1).
+  \]
+  令 $t\to0^+$，右边趋于 $\nabla f(x)\cdot(y-x)$，故
+  \[
+    f(y)\ge f(x)+\nabla f(x)\cdot(y-x).
+  \]
+
+  “$\Leftarrow$” 任取 $x,y\in D$，$x\ne y$，任取 $t\in(0,1)$。令
+  $z=tx+(1-t)y$。由条件，
+  \[
+    f(y)\ge f(z)+\nabla f(z)\cdot(y-z),
+    \qquad
+    f(x)\ge f(z)+\nabla f(z)\cdot(x-z).
+  \]
+  分别乘以 $1-t$ 与 $t$ 后相加，得
+  \[
+    tf(x)+(1-t)f(y)
+    \ge f(z)+\nabla f(z)\cdot\bigl(t(x-z)+(1-t)(y-z)\bigr)=f(z).
+  \]
+  即 $f(z)\le tf(x)+(1-t)f(y)$，故 $f$ 为凸函数。
+
+  (2) “$\Leftarrow$” 设 $f\in C^2(D)$。对任意 $x,y\in D$，由 Taylor
+  公式，存在 $\theta\in(0,1)$，使得
+  \[
+    f(y)=f(x)+\nabla f(x)\cdot(y-x)
+    +\frac12(y-x)^{\mathsf{T}}\nabla^2f(x+\theta(y-x))(y-x).
+  \]
+  由 $\nabla^2f\ge0$ 得
+  \[
+    f(y)\ge f(x)+\nabla f(x)\cdot(y-x),
+  \]
+  再由 (1) 知 $f$ 为凸函数。
+
+  “$\Rightarrow$” 反证。若存在 $x_*\in D$，使 $\nabla^2f(x_*)$ 不是半正定的，
+  则存在 $v\in\R^n$，$|v|=1$，使得
+  \[
+    v^{\mathsf{T}}\nabla^2f(x_*)v<0.
+  \]
+  由 $\nabla^2f$ 的连续性，存在 $\delta>0$，使得
+  \[
+    v^{\mathsf{T}}\nabla^2f(x)v<0,\qquad\forall x\in B_\delta(x_*).
+  \]
+  对充分小的 $t>0$，$x_*+tv\in B_\delta(x_*)$，并且
+  \begin{align*}
+    f(x_*+tv)
+    &=f(x_*)+t\nabla f(x_*)\cdot v
+    +\frac12(tv)^{\mathsf{T}}\nabla^2f(x_*+\theta tv)(tv)\\
+    &=f(x_*)+t\nabla f(x_*)\cdot v
+    +\frac12t^2\bigl(v^{\mathsf{T}}\nabla^2f(x_*+\theta tv)v\bigr)\\
+    &<f(x_*)+t\nabla f(x_*)\cdot v.
+  \end{align*}
+  这与 (1) 中已证的凸性不等式（取 $x=x_*$，$y=x_*+tv$）矛盾。故
+  $\nabla^2f(x_*)\ge0$。
+\end{proof}
+
+\begin{classroomqa}[只有 $C^2$ 条件，能直接用 Peano 余项证明二阶判据吗？]
+可以。固定 $x_*$ 和单位向量 $v$，切平面不等式给出
+\[
+ 0\le \frac{f(x_*+tv)-f(x_*)-t\nabla f(x_*)\cdot v}{t^2}
+  =\tfrac12 v^{\mathsf{T}}\nabla^2 f(x_*)v+o(1).
+\]
+让 $t$ 趋于零，就有 $v^{\mathsf{T}}\nabla^2 f(x_*)v\ge0$。若只关心这一点处二次型的符号，取极限便已足够。
+\end{classroomqa}
+
+\BookSection{15.5}{多元函数的无约束极值}
+
+可微凸函数的驻点由支撑不等式立即给出全局最小值；但对于一般函数，仅想知道一点附近有没有更小（或更大）的值，就须先沿各条直线找出极值点满足的一阶与二阶必要条件，再通过估计 Taylor 余项判别二阶项能否在所有方向上压住高阶误差。
+
+\begin{courseconcept}
+\begin{definition}[极值点]
+  设 $D\subseteq\R^n$，$f:D\to\R$，$x_0\in D$。若存在 $\delta>0$，使得对任意 $x\in B_\delta(x_0)\cap D$，都有
+  \[
+    f(x_0)\ge f(x)\qquad(\text{或 }f(x_0)\le f(x)),
+  \]
+  则称 $x_0$ 为 $f$ 的{\bfseries 极大值点}（{\bfseries 极小值点}）。若对 $B_\delta(x_0)\cap D$ 中所有不同于 $x_0$ 的点，上述不等号均为
+  严格不等号，则称 $x_0$ 为{\bfseries 严格极大值点}（{\bfseries 严格极小值点}）。
+\end{definition}
+\end{courseconcept}
+
+\begin{courseboard}
+\begin{theorem}
+  设 $f:D\to\R$，$x_0\in D^\circ$ 为 $f$ 的极值点。若 $f$ 在 $x_0$ 处可微，则
+  \[
+    \nabla f(x_0)=0.
+  \]
+\end{theorem}
+\end{courseboard}
+
+将函数限制到通过 $x_0$ 的每一条坐标线上，内点条件保证两侧都可比较，故各偏导由一元极值必要条件为零。在 $[0,1]$ 上，$x\mapsto x$ 在端点取最小值却有非零右导数，正好说明内点条件的用处。
+
+\begin{courseconcept}
+\begin{definition}[临界点]
+  称使 $\nabla f=0$ 的点为 $f$ 的{\bfseries 临界点}。
+\end{definition}
+\end{courseconcept}
+
+\begin{courseboard}
+\begin{proposition}[二阶必要条件]
+  设 $f:D\to\R$，$x_0\in D^\circ$ 为 $f$ 的极小值点（极大值点），且 $f$ 在 $x_0$ 的某邻域内 $C^2$。则 $\nabla f(x_0)=0$，且 Hesse 矩阵 $\nabla^2f(x_0)$ 半正定（半负定）。
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+  对任一向量 $v\in\R^n$，在 $t=0$ 附近定义一元 $C^2$ 函数 $g(t):=f(x_0+tv)$。因 $x_0$ 为内点局部极小值点，$t=0$ 是 $g$ 的局部极小值点；由一元二阶 Taylor 展开 $0\le g(t)-g(0)=\frac12 t^2 g''(0)+o(t^2)$ 除以 $t^2$ 后令 $t\to0$，得 $v^{\mathsf{T}}\nabla^2f(x_0)v=g''(0)\ge0$。故 $\nabla^2f(x_0)$ 半正定。极大值点情形对 $-f$ 同样成立。
+\end{proof}
+
+反过来，临界点处 Hesse 矩阵的定性何时足以判别极值？
+
+\begin{courseboard}
+\begin{theorem}
+  设 $f$ 在 $x_0$ 的一个邻域中 $C^2$，$\nabla f(x_0)=0$，且
+  $\nabla^2f(x_0)$ 非退化。则
+  \begin{enumerate}[label=(\arabic*)]
+    \item 若 $\nabla^2f(x_0)$ 正定，则 $f$ 在 $x_0$ 处取严格极小值；
+    \item 若 $\nabla^2f(x_0)$ 负定，则 $f$ 在 $x_0$ 处取严格极大值；
+    \item 若 $\nabla^2f(x_0)$ 不定，则 $x_0$ 不是 $f$ 的极值点。
+  \end{enumerate}
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace 把位移拆成长度和单位方向，先在整个单位球面上给二次型找统一的正下界，再把余项控制在这个下界之内。
+
+  设 $B$ 为 $x_0$ 的一个凸邻域，使得 $f\in C^2(B)$。对 $x\in B\setminus\{x_0\}$，由 Taylor 公式，
+  \begin{align*}
+    f(x)
+    &=f(x_0)+\nabla f(x_0)\cdot(x-x_0)
+    +\frac12(x-x_0)^{\mathsf{T}}\nabla^2f(x_0)(x-x_0)+o(|x-x_0|^2)\\
+    &=f(x_0)+|x-x_0|^2
+    \left[
+      \frac12\left(\frac{x-x_0}{|x-x_0|}\right)^{\mathsf{T}}
+      \nabla^2f(x_0)\left(\frac{x-x_0}{|x-x_0|}\right)+o(1)
+    \right].
+  \end{align*}
+  先证 (1)。由于 $u\mapsto u^{\mathsf{T}}\nabla^2f(x_0)u$ 在 $S^{n-1}$ 上连续，且
+  $\nabla^2f(x_0)$ 正定，故存在 $\lambda>0$，使得
+  \[
+    u^{\mathsf{T}}\nabla^2f(x_0)u\ge2\lambda,\qquad\forall u\in S^{n-1}.
+  \]
+  当 $0<|x-x_0|$ 充分小时，使 $|o(1)|<\lambda/2$，则方括号内的量大于 $\lambda/2$。缩小 $B$ 后，
+  \[
+    f(x)>f(x_0),\qquad\forall x\in B\setminus\{x_0\},
+  \]
+  故 $x_0$ 为严格极小值点。在 (2) 的负定假设下，$-f$ 的 Hesse 矩阵 $-\nabla^2f(x_0)$ 正定。对 $-f$ 应用 (1)，便得 $f$ 在 $x_0$ 处取严格极大值。
+
+  (3) 由 $\nabla^2f(x_0)$ 不定，存在 $u,v\in S^{n-1}$，使得
+  \[
+    u^{\mathsf{T}}\nabla^2f(x_0)u>0>v^{\mathsf{T}}\nabla^2f(x_0)v.
+  \]
+  考虑
+  \begin{align*}
+    f(x_0+tu)
+    &=f(x_0)+t\nabla f(x_0)\cdot u
+    +\frac12(tu)^{\mathsf{T}}\nabla^2f(x_0)(tu)+R_2(tu)\\
+    &=f(x_0)+\frac12t^2u^{\mathsf{T}}\nabla^2f(x_0)u+R_2(tu),
+  \end{align*}
+  其中 $R_2(tu)=o(t^2)$。当 $t>0$ 充分小时，$f(x_0+tu)>f(x_0)$；同理，
+  当 $t>0$ 充分小时，$f(x_0+tv)<f(x_0)$。故 $x_0$ 不是极值点。
+\end{proof}
+
+\begin{remark}
+  若 Hesse 矩阵 $\nabla^2f(x_0)$ 退化，应先看二次型能否取到异号的值。
+  更准确地说，若仍有正、负两个方向，第三种论证照旧成立。困难在于二次型半正定或半负定，某些方向的二阶项恰好消失。
+\end{remark}
+
+\begin{example}
+  比较三个在原点有同一梯度和同一 Hesse 矩阵的函数
+  \[
+    f(x,y)=x^2+y^3,\qquad g(x,y)=x^2-y^4,\qquad h(x,y)=x^2+y^4.
+  \]
+  三者的梯度都为零，二次项都是 $x^2$。沿 $y$ 轴走，这一项完全消失。此时 $f(0,y)=y^3$ 在原点两侧异号。即使只有偶次项，$g$ 沿 $y$ 轴降低，沿 $x$ 轴却升高，仍无极值。对 $h$，只要 $(x,y)\ne(0,0)$ 就有 $h(x,y)>0$，故原点是严格极小值点。
+
+  还可以让整个二次型都消失。取 $p(x,y)=x^4+y^4$，原点的 Hesse 矩阵为零，但两项都非负且只能同时在原点为零，故仍有严格极小值。若把加号换成减号，二次型依旧为零，沿两轴却得到相反的符号。
+\end{example}
+
+\begin{courseboard}
+\begin{theorem}
+  设 $f$ 在 $x_0$ 的一个邻域中 $C^2$，$\nabla f(x_0)=0$，且
+  $\nabla^2f(x)$ 在 $x_0$ 的某邻域中半正定（半负定）。则 $x_0$ 为 $f$ 的
+  一个极小值点（极大值点）。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace 半正定只保证二次项非负，不能压住未知符号的余项。既然在整个邻域内都半正定，改用带中值点的二阶项就不再有剩余误差。
+
+  由 Taylor 公式，对 $x$ 充分接近 $x_0$，存在 $\theta\in(0,1)$，使得
+  \[
+    f(x)=f(x_0)+\nabla f(x_0)\cdot(x-x_0)
+    +\frac12(x-x_0)^{\mathsf{T}}\nabla^2f(x_0+\theta(x-x_0))(x-x_0)
+    \ge f(x_0).
+  \]
+  故 $x_0$ 为极小值点。极大值点同理。
+\end{proof}
+
+\begin{example}
+  求 $f(x,y)=x^2+y^2(x+1)^3$ 的极值。
+\end{example}
+
+\begin{solution}
+  \[
+    \nabla f(x,y)=\bigl(2x+3y^2(x+1)^2,\ 2y(x+1)^3\bigr)^{\mathsf{T}}.
+  \]
+  由 $\nabla f=0$ 得
+  \[
+    \begin{cases}
+      2x+3y^2(x+1)^2=0,\\
+      y(x+1)^3=0.
+    \end{cases}
+  \]
+  若 $x=-1$，第一式的左端便为 $-2$，故第二式只能给出 $y=0$，再代回得 $x=0$。于是唯一临界点为 $(0,0)$。又
+  \[
+    \nabla^2f(0,0)=
+    \begin{pmatrix}
+      2&0\\
+      0&2
+    \end{pmatrix}>0,
+  \]
+  从而 $(0,0)$ 为严格极小值点。
+  这里不能由临界点唯一就断言它是最小值点。取 $x=-2$，则 $f(-2,y)=4-y^2$ 没有下界。沿 $y=0$ 又有 $f(x,0)=x^2$ 没有上界，故最大值和最小值都不存在。
+\end{solution}
+
+\begin{example}[非极值点与鞍点的区别]
+讨论可微函数时，这里将\emph{鞍点}界定为满足如下条件的临界点：存在经过该点的两条直线，使限制函数在该点分别取得局部极大值和局部极小值。二阶型不定时，沿正、负两个方向展开即可得到这样的直线。这里的局部极值不要求严格。若某个方向上函数恒为常数，就要留意这个区别。例如 $f(x,y)=x^2$ 在原点沿 $x$ 轴取严格极小值，沿 $y$ 轴恒为零，也取得非严格极大值，故虽是极小值点，仍满足上述直线判据。
+
+反过来，仅在任意小球内能找到更高和更低的点，还不够。取 $f(x,y)=(y-x^2)(y-2x^2)$。沿每条非竖直直线 $y=mx$，当 $m\ne0$ 时最低次非零项为 $m^2x^2$；$m=0$ 时得到 $2x^4$。竖直线上则为 $y^2$。每条过原点的直线上，原点都是严格极小值点。可沿 $y=3x^2/2$，有 $f=-x^4/4$。原点不是极值点，按上述直线判据也不是鞍点。
+\end{example}
+
+\BookSection{15.6}{隐函数、隐映射与逆映射}
+
+知道一个方程的解附近有一条切线，还不能保证那里真有一条曲线。隐函数定理先保证附近的解恰好组成图像，随后才允许对确定出的函数求导。
+
+\subsection{隐函数定理}
+
+给定开集 $D\subseteq\R^2$ 上的函数 $F:D\to\R$，集合
+\[
+  \{(x,y)\in D\mid F(x,y)=0\}
+\]
+称为 $F$ 的\emph{零水平集}（level set）。下面考察它在一点附近何时可以局部写成一个单值函数的图像。
+
+\begin{example}
+  $F(x,y)=ax+by+c$。若 $b\ne0$，则 $y=-\frac1b(ax+c)$；若 $a\ne0$，则
+  $x=-\frac1a(by+c)$。
+\end{example}
+
+\begin{example}
+  $F(x,y)=x^2+y^2-1$ 的零水平集为 $\{(x,y)\mid x^2+y^2=1\}$；
+  $F(x,y)=xy$ 的零水平集为 $\{(x,y)\mid xy=0\}$；
+  \[
+    F(x,y)=
+    \begin{cases}
+      x^2,&x>0,\\
+      0,&x\le0
+    \end{cases}
+  \]
+  的零水平集为 $\{(x,y)\mid x\le0\}$；
+  $F(x,y)=x^2+y^2$ 的零水平集为 $\{(0,0)\}$。
+  \begin{center}
+  \begin{tikzpicture}[x=1cm,y=1cm]
+   \foreach \p/\q in {0/单位圆,3/两坐标轴,6/闭半平面,9/孤立点}{
+    \draw[gray,thin,->] (\p-1.14,0)--(\p+1.14,0);
+    \draw[gray,thin,->] (\p,-1.02)--(\p,1.08);
+    \node[below] at (\p,-1.04) {\small \q};
+   }
+   \draw[very thick] (0,0) circle (.83);
+   \draw[very thick] (2,0)--(4,0) (3,-.94)--(3,.94);
+   \fill[black,opacity=.18] (5,-.94) rectangle (6,.94);
+   \draw[very thick] (6,-.94)--(6,.94);
+   \fill (9,0) circle (2pt);
+  \end{tikzpicture}
+  \end{center}
+  圆的上、下半部可分别解出 $y$，到左右两端要换成解 $x$。两坐标轴在原点相交，换一个变量仍不能把交叉处写成单值函数的图像。第三个例子中，正半轴上取平方使两侧在 $x=0$ 处的斜率都等于零。于是 $F_x=2\max(x,0)$、$F_y=0$ 都连续，解集却含有内点。第四个例子的解集又缩成一点。要让一个方程在局部恰好确定一个因变量，还需要控制该方向的导数。
+\end{example}
+
+\begin{courseboard}
+\begin{theorem}[隐函数定理]
+  设 $\Omega\subseteq\R^n$ 为开集，$F:\Omega\times(c,d)\to\R$，$F\in C^k$（$k\ge1$）。
+  设 $x_0\in\Omega$，$y_0\in(c,d)$ 满足
+  \begin{enumerate}[label=(\arabic*)]
+    \item $F(x_0,y_0)=0$；
+    \item $\dfrac{\partial F}{\partial y}(x_0,y_0)\ne0$。
+  \end{enumerate}
+  则存在 $\delta>0$，$\eta>0$，使得对每个 $x\in B_\delta(x_0)\subseteq\Omega$，存在唯一的
+  $y\in(y_0-\eta,y_0+\eta)\subseteq(c,d)$ 满足 $F(x,y)=0$。记 $y=\varphi(x)$，则 $\varphi$ 满足：
+  \begin{enumerate}[label=(\arabic*)]
+    \item $\varphi(x_0)=y_0$，且 $F(x,\varphi(x))\equiv0$（$\forall x\in B_\delta(x_0)$）；
+    \item $\varphi\in C^k(B_\delta(x_0))$，且
+    \[
+      \nabla_x\varphi(x)
+      =-\frac{\nabla_xF(x,\varphi(x))}
+      {\dfrac{\partial F}{\partial y}(x,\varphi(x))},
+      \qquad\forall x\in B_\delta(x_0).
+    \]
+  \end{enumerate}
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace 保持纵向斜率同号，使每条竖线至多有一个零点。再固定上下两个高度使函数值异号，便能保证每条邻近的竖线上真有一个零点。
+
+  必要时以 $-F$ 代替 $F$，零集不变，故不妨设 $\gamma:=\dfrac{\partial F}{\partial y}(x_0,y_0)>0$。由 $F\in C^1$，
+  存在 $\delta_0>0$，$\eta>0$，使得在
+  $\overline{B_{\delta_0}(x_0)}\times[y_0-\eta,y_0+\eta]$ 上
+  \[
+    \frac{\partial F}{\partial y}\ge\frac{\gamma}{2}>0.
+  \]
+  于是 $F(x_0,y_0+\eta)>0$，$F(x_0,y_0-\eta)<0$。由 $F$ 的连续性，存在
+  $0<\delta\le\delta_0$，使得对任意 $x\in B_\delta(x_0)$，都有
+  \[
+    F(x,y_0+\eta)>0,\qquad F(x,y_0-\eta)<0.
+  \]
+  又 $y\mapsto F(x,y)$ 在 $[y_0-\eta,y_0+\eta]$ 上严格单调递增，故由连续
+  函数的介值定理，存在唯一的 $y\in(y_0-\eta,y_0+\eta)$ 使 $F(x,y)=0$。
+  记 $y=\varphi(x)$。
+
+  下证 $\varphi$ 在 $B_\delta(x_0)$ 上连续。任取 $x\in B_\delta(x_0)$，
+  任给 $\eps>0$。取 $0<\eta'<\eps$，使 $[\varphi(x)-\eta',\varphi(x)+\eta']$ 留在原来的纵向区间内。对这两个端点重复上述异号论证，
+  可知存在 $\delta'>0$，使 $|x'-x|<\delta'$ 时，$x'\in B_\delta(x_0)$ 且
+  $|\varphi(x')-\varphi(x)|\le\eps$。故 $\varphi$ 连续。
+
+  连续性的另一证：对任意 $x_1,x_2\in B_\delta(x_0)$，考虑
+  \begin{align*}
+    |F(x_2,\varphi(x_2))-F(x_1,\varphi(x_2))|
+    &=|F(x_1,\varphi(x_1))-F(x_1,\varphi(x_2))|\\
+    &\ge\frac{\gamma}{2}|\varphi(x_1)-\varphi(x_2)|,
+  \end{align*}
+  其中不等号由 Lagrange 中值定理得到。于是
+  \[
+    |\varphi(x_1)-\varphi(x_2)|
+    \le\frac{2}{\gamma}|F(x_2,\varphi(x_2))-F(x_1,\varphi(x_2))|.
+  \]
+  由 $F$ 在 $\overline{B_{\delta_0}(x_0)}\times[y_0-\eta,y_0+\eta]$ 上的一致
+  连续性，当 $x_1\to x_2$ 时右端趋于零，故 $\varphi$ 连续。在这个闭柱体上还可以取 $M=\max|\nabla_x F|$。在固定高度 $\varphi(x_2)$ 上沿横向线段用中值定理，得到
+  \[
+    |\varphi(x_1)-\varphi(x_2)|\le \frac{2M}{\gamma}|x_1-x_2|.
+  \]
+  这一步只用了 $F$ 的导数，还没有对 $\varphi$ 求导。
+
+  下证 $\varphi$ 在 $B_\delta(x_0)$ 上可微。任取 $x\in B_\delta(x_0)$，
+  记 $\Delta y:=\varphi(x+\Delta x)-\varphi(x)$。由 $F$ 的中值定理，
+  \begin{align*}
+    0&=F(x+\Delta x,\varphi(x+\Delta x))-F(x,\varphi(x))\\
+    &=\nabla_xF(x+\theta\Delta x,\varphi(x)+\theta\Delta y)\cdot\Delta x
+    +\frac{\partial F}{\partial y}(x+\theta\Delta x,\varphi(x)+\theta\Delta y)
+    \,\Delta y.
+  \end{align*}
+  于是
+  \[
+    \Delta y
+    =-\frac{\nabla_xF(x+\theta\Delta x,\varphi(x)+\theta\Delta y)}
+    {\dfrac{\partial F}{\partial y}(x+\theta\Delta x,\varphi(x)+\theta\Delta y)}
+    \cdot\Delta x.
+  \]
+  将其改写为
+  \begin{align*}
+    \Delta y
+    &=-\frac{\nabla_xF(x,\varphi(x))}
+    {\dfrac{\partial F}{\partial y}(x,\varphi(x))}\cdot\Delta x\\
+    &\quad+\left(
+      \frac{\nabla_xF}{\dfrac{\partial F}{\partial y}}(x,\varphi(x))
+      -\frac{\nabla_xF}{\dfrac{\partial F}{\partial y}}
+      (x+\theta\Delta x,\varphi(x)+\theta\Delta y)
+    \right)\cdot\Delta x.
+  \end{align*}
+  由 $\varphi$ 的连续性，当 $\Delta x\to0$ 时 $\Delta y\to0$。又由
+  $\nabla_xF$ 与 $\dfrac{\partial F}{\partial y}$ 的连续性，以及
+  $\dfrac{\partial F}{\partial y}\ge\dfrac{\gamma}{2}>0$，上式第二个括号中
+  的向量趋于零。因此
+  \[
+    \Delta y
+    =-\frac{\nabla_xF(x,\varphi(x))}
+    {\dfrac{\partial F}{\partial y}(x,\varphi(x))}\cdot\Delta x+o(|\Delta x|),
+  \]
+  即 $\varphi$ 可微，且
+  \[
+    \nabla_x\varphi(x)
+    =-\frac{\nabla_xF(x,\varphi(x))}
+    {\dfrac{\partial F}{\partial y}(x,\varphi(x))}.
+  \]
+  右边由连续函数复合、相除而成，且分母不为零，故 $\varphi\in C^1$。若 $F\in C^k$（$k\ge2$），从此公式逐次求导，每一步可多得到一阶连续偏导，从而 $\varphi\in C^k$。
+\end{proof}
+
+求零点的问题也可以转化为不动点问题。记 $b=F_y(x_0,y_0)\ne0$，构造映射 $T_x(y)=y-F(x,y)/b$；由于它在基点处的 $y$ 偏导为零，由连续性可取 $x_0$ 的一个小邻域与闭区间 $I=[y_0-r,y_0+r]$，使其乘积上恒有 $|\partial_yT_x|\le1/2$，再适当缩小 $x$ 的邻域使 $|T_x(y_0)-y_0|\le r/2$。于是对任意 $y\in I$，
+\[
+ |T_x(y)-y_0|\le\tfrac12|y-y_0|+r/2\le r.
+\]
+于是 $T_x$ 把 $I$ 压缩到自身。闭区间完备，压缩映射原理给出唯一的不动点，它恰是方程在 $I$ 中的唯一解。
+
+条件 $\dfrac{\partial F}{\partial y}(x_0,y_0)\ne0$ 称为\emph{非退化条件}，也称为\emph{横截条件}。从线性情形可以直观看出它的几何意义：对 $F(x,y)=ax+by+c$，当 $b\ne0$ 时由 $F(x,y)=0$ 可直接解出 $y=-\dfrac abx-\dfrac cb$。一般地，对可微函数，$F$ 在 $(x_0,y_0)$ 处的线性化为
+\[
+  F(x,y)\approx F(x_0,y_0)+\nabla_xF(x_0,y_0)\cdot(x-x_0)
+  +\frac{\partial F}{\partial y}(x_0,y_0)(y-y_0).
+\]
+在已知解处，令右端为零。当 $F_y(x_0,y_0)\ne 0$ 时，解出
+\[
+ y-y_0=-\frac{\nabla_xF(x_0,y_0)}{F_y(x_0,y_0)}\cdot(x-x_0)
+       =\nabla\varphi(x_0)\cdot(x-x_0).
+\]
+左边的方程来自先将 $F$ 线性化再取零水平集，右端的梯度来自先将零水平集写成图像再取切平面。横截条件保证这两种做法得到同一平面。若省去该条件，例如 $F(x,y)=(y-x)^3$，零水平集仍是直线 $y=x$，而原点处的线性化恒为零，已经看不出这条直线了。
+
+\begin{remark}
+  隐函数的存在唯一性只是局部的。例如 $F(x,y)=x^2+y^2-1$，在
+  $(x_0,y_0)=(0,1)$ 处，
+  \[
+    \frac{\partial F}{\partial y}(0,1)
+    =2y\big|_{y=1}=2\ne0,
+  \]
+  可局部解出 $y=\sqrt{1-x^2}$。而在 $(x_0,y_0)=(1,0)$ 处，
+  \[
+    \frac{\partial F}{\partial y}(1,0)=0,\qquad
+    \frac{\partial F}{\partial x}(1,0)=2\ne0,
+  \]
+  此时可局部解出 $x=\psi(y)$。
+\end{remark}
+
+\begin{example}
+  证明在 $(0,0,0)$ 的一个邻域中，方程
+  \[
+    -2x+y-x^2+y^2+z+\sin z=0
+  \]
+  确定唯一的隐函数 $z=f(x,y)$，并求 $f=f(x,y)$ 在 $(0,0)$ 处直到二阶的
+  带 Peano 余项的 Taylor 公式。
+\end{example}
+
+\begin{solution}
+  方程中 $z$ 和 $\sin z$ 的一次项相加，二次项都为零。因而直接代入未知的二阶多项式，比把隐函数公式再求一遍导数更短。
+  令
+  \[
+    F(x,y,z)=-2x+y-x^2+y^2+z+\sin z.
+  \]
+  则 $F\in C^\infty$，且
+  \[
+    F(0,0,0)=0,\qquad
+    \frac{\partial F}{\partial z}(0,0,0)
+    =(1+\cos z)\big|_{z=0}=2\ne0.
+  \]
+  由隐函数定理，在 $(0,0,0)$ 的邻域中存在唯一的隐函数
+  $z=f(x,y)\in C^\infty$。
+
+  设 $f(x,y)$ 在 $(0,0)$ 处的 Taylor 公式为
+  \[
+    f(x,y)=ax+by+Ax^2+Bxy+Cy^2+o(x^2+y^2).
+  \]
+  因为 $f(0,0)=0$ 且 $f$ 可微，有 $z=f(x,y)=O(\sqrt{x^2+y^2})$，故 $\sin z$ 的余项 $O(|z|^3)$ 代回后是 $O((x^2+y^2)^{3/2})=o(x^2+y^2)$。
+  由 $\sin z=z+O(|z|^3)$，代入 $F(x,y,f(x,y))=0$，得
+  \[
+    0=-2x+y-x^2+y^2+2(ax+by+Ax^2+Bxy+Cy^2)+o(x^2+y^2).
+  \]
+  比较系数，得
+  \[
+    a=1,\qquad b=-\frac12,\qquad
+    A=\frac12,\qquad B=0,\qquad C=-\frac12.
+  \]
+  故
+  \[
+    f(x,y)=x-\frac12y+\frac12x^2-\frac12y^2+o(x^2+y^2).
+  \]
+\end{solution}
+
+\subsection{隐函数定理的方程组情形}
+
+当方程有多个时，往往需要同时解出同样多个因变量。例如由两个方程
+\[
+  \begin{cases}
+    F(x,u,v)=0,\\
+    G(x,u,v)=0
+  \end{cases}
+\]
+局部解出 $u=u(x)$、$v=v(x)$，使 $F(x,u(x),v(x))=0$ 且 $G(x,u(x),v(x))=0$，从而给出曲线 $x\mapsto(x,u(x),v(x))$。在线性情形
+\[
+  \begin{cases}
+    au+bv+f(x)=0,\\
+    cu+dv+g(x)=0
+  \end{cases}
+\]
+中，只要系数矩阵 $\begin{pmatrix}a&b\\c&d\end{pmatrix}$ 可逆，就可以唯一解出
+\[
+  \begin{pmatrix}u\\v\end{pmatrix}
+  =\begin{pmatrix}a&b\\c&d\end{pmatrix}^{-1}
+  \begin{pmatrix}-f(x)\\-g(x)\end{pmatrix}.
+\]
+对一般非线性方程组，扮演系数矩阵角色的正是关于待求变量组的 Jacobi 矩阵。
+
+\begin{courseboard}
+\begin{theorem}[隐函数定理，方程组情形]
+  设 $W\subseteq\R^n\times\R^m$ 为开集，$(\vec x_0,\vec y_0)\in W$，
+  $\vec F:W\to\R^m$，$\vec F\in C^k(W)$（$k\ge1$）。记
+  \[
+    \vec x=(x_1,\dots,x_n)^{\mathsf{T}},\qquad
+    \vec y=(y_1,\dots,y_m)^{\mathsf{T}},\qquad
+    \vec F=(F_1,\dots,F_m)^{\mathsf{T}}.
+  \]
+  若
+  \begin{enumerate}[label=(\arabic*)]
+    \item $\vec F(\vec x_0,\vec y_0)=\vec 0$；
+    \item $D_{\vec y}\vec F(\vec x_0,\vec y_0)$ 非退化，即
+    \[
+      \frac{\partial(F_1,\dots,F_m)}{\partial(y_1,\dots,y_m)}
+      (\vec x_0,\vec y_0)\ne0,
+    \]
+  \end{enumerate}
+  则存在 $\vec x_0$ 的连通开邻域 $V\subseteq\R^n$ 与 $\vec y_0$ 的开邻域 $W_0\subseteq\R^m$，满足 $V\times W_0\subseteq W$，使得对每个 $\vec x\in V$，存在唯一的 $\vec y=\vec\varphi(\vec x)\in W_0$ 满足 $\vec F(\vec x,\vec y)=\vec 0$。而且映射 $\vec\varphi:V\to W_0$ 属于 $C^k(V)$，并满足
+  \begin{enumerate}[label=(\arabic*)]
+    \item $\vec\varphi(\vec x_0)=\vec y_0$；
+    \item $\vec F(\vec x,\vec\varphi(\vec x))=\vec 0$，$\forall\vec x\in V$；
+    \item
+    \[
+      D_{\vec x}\vec\varphi(\vec x)
+      =-\bigl(D_{\vec y}\vec F(\vec x,\vec\varphi(\vec x))\bigr)^{-1}
+      D_{\vec x}\vec F(\vec x,\vec\varphi(\vec x)),
+      \qquad\forall\vec x\in V.
+    \]
+  \end{enumerate}
+\end{theorem}
+\end{courseboard}
+
+离开乘积邻域 $V\times W_0$ 之后，方程组可能还存在其他解支。
+
+\begin{proof}[存在性与正则性]
+  \textbf{思路：}\enspace 像消元那样，先用一个方程解出一个变量。难处在于代回后能否继续消元，须检验新的导数矩阵仍然可逆。
+
+  对 $m$ 归纳，单个方程的情形已证。先看
+  $m=2$。设 $\vec y=(y_1,y_2)^{\mathsf{T}}$，$\vec y_0=(y_1^0,y_2^0)^{\mathsf{T}}$。已知
+  \[
+    \frac{\partial(F_1,F_2)}{\partial(y_1,y_2)}
+    (\vec x_0,y_1^0,y_2^0)\ne0.
+  \]
+  因此 $2\times2$ 矩阵
+  \[
+    D_{\vec y}\vec F(\vec x_0,y_1^0,y_2^0)
+    =\begin{pmatrix}
+      \dfrac{\partial F_1}{\partial y_1}&\dfrac{\partial F_1}{\partial y_2}\\[6pt]
+      \dfrac{\partial F_2}{\partial y_1}&\dfrac{\partial F_2}{\partial y_2}
+    \end{pmatrix}_{(\vec x_0,y_1^0,y_2^0)}
+  \]
+  有非零元素，不妨设 $\dfrac{\partial F_2}{\partial y_2}\ne0$。由单个方程的隐函数定理，
+  $F_2(\vec x,y_1,y_2)=0$ 在 $(\vec x_0,y_1^0,y_2^0)$ 的一个邻域内唯一确定
+  $C^k$ 隐函数
+  \[
+    y_2=g(\vec x,y_1).
+  \]
+  将它代入 $F_1(\vec x,y_1,y_2)=0$，考虑
+  \[
+    H(\vec x,y_1):=F_1(\vec x,y_1,g(\vec x,y_1))=0.
+  \]
+  已知
+  \[
+    H(\vec x_0,y_1^0)
+    =F_1(\vec x_0,y_1^0,g(\vec x_0,y_1^0))=0,
+  \]
+  且 $g(\vec x_0,y_1^0)=y_2^0$。又
+  \[
+    \frac{\partial H}{\partial y_1}(\vec x_0,y_1^0)
+    =\frac{\partial F_1}{\partial y_1}(\vec x_0,y_1^0,y_2^0)
+    +\frac{\partial F_1}{\partial y_2}(\vec x_0,y_1^0,y_2^0)
+    \frac{\partial g}{\partial y_1}(\vec x_0,y_1^0),
+  \]
+  其中
+  \[
+    \frac{\partial g}{\partial y_1}(\vec x_0,y_1^0)
+    =-\frac{\partial F_2/\partial y_1}{\partial F_2/\partial y_2}
+    (\vec x_0,y_1^0,y_2^0).
+  \]
+  故
+  \[
+    \frac{\partial H}{\partial y_1}(\vec x_0,y_1^0)
+    =\frac{1}{\partial F_2/\partial y_2}
+    \left(
+      \frac{\partial F_1}{\partial y_1}\frac{\partial F_2}{\partial y_2}
+      -\frac{\partial F_1}{\partial y_2}\frac{\partial F_2}{\partial y_1}
+    \right)\Bigg|_{(\vec x_0,y_1^0,y_2^0)}\ne0.
+  \]
+  于是 $H(\vec x,y_1)=0$ 在 $(\vec x_0,y_1^0)$ 的邻域中确定 $C^k$ 隐函数
+  $y_1=f_1(\vec x)$。令
+  \[
+    f_2(\vec x):=g(\vec x,f_1(\vec x)),
+  \]
+  则 $\vec\varphi(\vec x)=(f_1(\vec x),f_2(\vec x))^{\mathsf{T}}$ 即为所求 $C^k$ 隐映射。对
+  一般的 $m$，重复上述消元过程即可：把未知量对应的导数矩阵写成 $\left(\begin{smallmatrix}A&b\\c^{\mathsf{T}}&d\end{smallmatrix}\right)$，经行列置换令 $d\ne0$。用末式解出末变量，代入其余方程后，新的导数矩阵为 $A-bc^{\mathsf{T}}/d$。用末行消去最后一列上方各项，便知它的行列式乘以 $d$ 等于重排后的行列式，故仍可逆。归纳地解出其余变量后回代，就构造出一支 $C^k$ 解。对 $\vec F(\vec x,\vec\varphi(\vec x))\equiv\vec 0$ 应用链式法则，得
+  \[
+    D_{\vec x}\vec F(\vec x,\vec\varphi(\vec x))
+    +D_{\vec y}\vec F(\vec x,\vec\varphi(\vec x))\,D_{\vec x}\vec\varphi(\vec x)=0.
+  \]
+  在充分小的邻域中 $D_{\vec y}\vec F(\vec x,\vec\varphi(\vec x))$ 仍可逆，左乘其逆矩阵即得导数公式 (3)。矩阵求逆的各项是以非零行列式为分母的有理式，因此该公式也独立地将 $C^k$ 正则性从 $\vec F$ 传递到 $\vec\varphi$。为证明所有邻近解都落在这支上，还须明确乘积邻域的选取并比较任意两解，这由下面两种证明分别完成。
+\end{proof}
+
+\begin{remark}[关于唯一性证明的说明]
+  比较两组隐映射时，需留意导数公式中的取值点。若 $F(x,y)=0$ 确定了 $y=f(x)$ 与 $y=\tilde f(x)$ 两个解支，不能仅因两支满足同一形式的导数公式就断定两者的导数相同、从而之差为常数。实际上，
+  \[
+    D_x f(x)=-\bigl(D_yF\bigr)^{-1}D_xF\big|_{(x,f(x))},
+    \qquad
+    D_x\tilde f(x)=-\bigl(D_yF\bigr)^{-1}D_xF\big|_{(x,\tilde f(x))},
+  \]
+  右端分别在 $(x,f(x))$ 与 $(x,\tilde f(x))$ 处取值，不能直接推出二者相等。
+  例如对 $F(x,y)=y^2-1-x$，在 $|x|<1$ 内两支 $\pm\sqrt{1+x}$ 满足同一个公式 $y'=1/(2y)$，导数却异号。它们并不通过同一个初始点，所以这个例子只说明那一步推理不足。
+\end{remark}
+
+\begin{proof}[乘积邻域中的唯一性]
+  \textbf{思路：}\enspace 在充分小的乘积邻域内，$D_yF$ 始终靠近可逆矩阵 $A$。将固定 $x$ 时的差写成线段上的平均矩阵作用在 $y-z$ 上，便可导出正向的长度下界，从而直接排除两个不同解。
+
+  记 $A=D_yF(x_0,y_0)$。矩阵 $A$ 可逆，在单位球面上连续函数 $v\mapsto|Av|$ 有正的最小值 $c$。由 $D_yF$ 连续，可选取 $(x_0,y_0)$ 的一个乘积邻域 $V\times W_0\subset W$，两因子都是开球，使
+  \[
+    \|D_yF(x,y)-A\|<c/2 \qquad ((x,y)\in V\times W_0).
+  \]
+  这里用欧氏长度诱导的算子范数。把 $V$ 缩小到消元构造给出解的范围内，且由解的连续性令整支解落在 $W_0$ 中。现在固定 $x\in V$，只在竖直的截面上比较 $y,z\in W_0$。球的凸性使连接它们的线段全在截面里，沿这条线段将各分量的导数积分，得到
+  \[
+    F(x,y)-F(x,z)=B(y-z),\qquad
+    B=\int_0^1 D_yF\bigl(x,z+t(y-z)\bigr)\,\dd t .
+  \]
+  对每个单位向量 $v$，令 $\vec g(t):=\bigl(D_yF(x,z+t(y-z))-A\bigr)v$，记 $\vec w:=\int_0^1\vec g(t)\,\dd t=(B-A)v$。由 Cauchy--Schwarz 不等式，
+  \[
+    |\vec w|^2=\int_0^1\vec w\cdot\vec g(t)\,\dd t\le|\vec w|\int_0^1|\vec g(t)|\,\dd t,
+  \]
+  故向量积分满足三角不等式 $|\vec w|\le\int_0^1|\vec g(t)|\,\dd t$（$\vec w=\vec 0$ 时直接成立）。因此
+  \[
+    |(B-A)v|\le\int_0^1\bigl\|D_yF\bigl(x,z+t(y-z)\bigr)-A\bigr\|\,\dd t<c/2,
+  \]
+  从而 $|Bv|\ge|Av|-|(B-A)v|>c/2$。伸缩后便有
+  \[
+    |F(x,y)-F(x,z)|\ge \frac{c}{2}|y-z|.
+  \]
+  如果两点都解方程，左边就为零，故必有 $y=z$。这条估计同时适用于邻域内所有 $x$，也不要求向量值函数每个分量能共用同一个中值点。
+\end{proof}
+
+若想避免引入矩阵积分，可以逐分量使用中值定理。这样会产生不同的中值点，能否让它们最终落在同一个极限上？下面用单位球面的紧性给出第二种唯一性证明：先证经过同一点的两支在某个小球内重合，再推广到整个连通邻域。
+
+\begin{proof}[用单位球面的紧性比较经过同一点的两支解]
+  \textbf{思路：}\enspace 两组解靠得越来越近，直接取极限只会得到零向量。除以差的长度并抽子列，可以保留一个非零方向，从而与可逆性矛盾。
+
+  假设 $F(x,y)=0$ 在 $B_\delta(x_0)$ 上有两支连续解 $y=f(x)$ 与
+  $y=\tilde f(x)$，且 $f(x_0)=\tilde f(x_0)=y_0$，但在 $x_0$ 的任意邻域中
+  都不完全相等。则存在 $\{x_k\}_{k=1}^\infty$，使得
+  \[
+    \lim_{k\to\infty}x_k=x_0,
+    \qquad\text{但}\quad f(x_k)\ne\tilde f(x_k).
+  \]
+  记 $y_k:=f(x_k)$，$\tilde y_k:=\tilde f(x_k)$。由两支解都满足原方程，
+  \[
+    0=F(x_k,y_k)-F(x_k,\tilde y_k).
+  \]
+  两列函数值都趋于 $y_0$，故当 $k$ 足够大时，连接它们的线段都落在 $W$ 的相应截面内。
+  对 $F$ 的每个分量用 Lagrange 中值定理，得
+  \[
+    0=F_i(x_k,y_k)-F_i(x_k,\tilde y_k)
+    =\nabla_yF_i\bigl(x_k,y_k+\theta_{k,i}(\tilde y_k-y_k)\bigr)
+    \cdot(y_k-\tilde y_k),
+  \]
+  其中 $\theta_{k,i}\in(0,1)$。令
+  \[
+    \eta_k:=\frac{y_k-\tilde y_k}{|y_k-\tilde y_k|}\in\R^m,
+    \qquad|\eta_k|=1.
+  \]
+  则
+  \[
+    0=\nabla_yF_i\bigl(x_k,y_k+\theta_{k,i}(\tilde y_k-y_k)\bigr)\cdot\eta_k.
+  \]
+  由于 $\{\eta_k\}_{k=1}^\infty$ 在 $\R^m$ 中有界，故存在收敛子列
+  $\{\eta_{k_j}\}_{j=1}^\infty$ 及 $\eta_*\in\R^m$，使得
+  \[
+    \lim_{j\to\infty}\eta_{k_j}=\eta_*,
+    \qquad|\eta_*|=1.
+  \]
+  在
+  \[
+    0=\nabla_yF_i\bigl(x_{k_j},y_{k_j}
+    +\theta_{k_j,i}(\tilde y_{k_j}-y_{k_j})\bigr)\cdot\eta_{k_j}
+  \]
+  中令 $j\to+\infty$，由 $D_yF$ 的连续性得
+  \[
+    \nabla_yF_i(x_0,y_0)\cdot\eta_*=0,\qquad i=1,\dots,m.
+  \]
+  即
+  \[
+    D_yF(x_0,y_0)\eta_*=0.
+  \]
+  这是以 $m\times m$ 的 Jacobi 矩阵 $D_yF(x_0,y_0)$ 为系数矩阵的齐次
+  线性方程组。由非退化条件
+  \[
+    \frac{\partial(F_1,\dots,F_m)}{\partial(y_1,\dots,y_m)}(x_0,y_0)\ne0,
+  \]
+  该方程组只有零解，故 $\eta_*=0$，与 $|\eta_*|=1$ 矛盾。这证明了 $f$ 与
+  $\tilde f$ 必须在 $x_0$ 的某个邻域上相等。还可把相等性推广到选定的连通邻域 $V$。由连续性，两支相等的点构成相对闭集。由于所构造的解支取值在 $W_0$ 内，在任一相等点附近另一支也取值在 $W_0$ 内，故由逐点唯一性两支仍相等。于是此集又相对开，且含 $x_0$，只能是 $V$。
+\end{proof}
+
+\begin{remark}[微分不等式能用在哪里]
+若函数满足 $h(0)=0$ 且 $|h'|\le M|h|$，便可直接借助微分不等式推出 $h\equiv0$：例如当 $t\ge0$ 时，辅助函数 $\ee^{-2Mt}h(t)^2$ 非负、起点为零而导数非正，因而必恒为零。
+
+如果把两支解沿同一条直线作差，准备照搬上述论证，就要先控制
+\[
+ G(x,y)=-D_yF(x,y)^{-1}D_xF(x,y)
+\]
+在两个不同 $y$ 处的差。仅由 $F\in C^1$ 可知 $G$ 连续，还不能由连续性写出关于 $y$ 的 Lipschitz 估计。例如在原点附近取 $F(x,y)=y+|x+y|^{3/2}$，则 $F_y(0,0)=1$，但 $x=0$、$y>0$ 时
+\[
+ G(0,y)=-\frac{3\sqrt y}{2+3\sqrt y}.
+\]
+它与 $G(0,0)$ 之差除以 $y$ 的绝对值无界。这个例子检验的是直接估计的依据，隐映射本身仍然唯一。用统一的乘积邻域或把两支之差归一化，都不需要对 $G$ 作这种假设。
+\end{remark}
+
+\begin{example}[求导前先认清自变量]
+  考察方程组
+  \[
+    x+y+u+v=0,\qquad x^2+y^2+u^2+\ee^v=3.
+  \]
+  验证它在 $(x,y,u,v)=(1,-1,0,0)$ 附近确定光滑隐函数 $x=x(u,v)$、$y=y(u,v)$，并求在 $(u,v)=(0,0)$ 处的偏导数 $x_u,y_u,x_{uu},y_{uu}$。
+\end{example}
+
+\begin{solution}
+  以 $u,v$ 为自变量，在基点 $(1,-1,0,0)$ 处，方程组左端关于 $(x,y)$ 的导数矩阵为 $\left(\begin{smallmatrix}1&1\\2&-2\end{smallmatrix}\right)$，行列式为 $-4\ne0$。因此存在光滑的局部解支 $x=x(u,v)$、$y=y(u,v)$。
+
+  求关于 $u$ 的偏导时 $v$ 保持不变，即 $\partial v/\partial u=0$。两式对 $u$ 求导得
+  \[
+    x_u+y_u+1=0,\qquad 2xx_u+2yy_u+2u=0,
+  \]
+  在基点处化为 $x_u+y_u=-1$ 与 $2x_u-2y_u=0$，解得 $x_u=y_u=-1/2$。再对 $u$ 求导一次，得
+  \[
+    x_{uu}+y_{uu}=0,\qquad
+    x_u^2+y_u^2+xx_{uu}+yy_{uu}+1=0.
+  \]
+  代回基点与一阶偏导值，得 $x_{uu}-y_{uu}=-3/2$，从而 $x_{uu}=-3/4$，$y_{uu}=3/4$。若改选另一组变量作为自变量，须重新检验对应子矩阵的可逆性。
+\end{solution}
+
+\subsection{逆映射定理}
+
+解 $\vec f(\vec x)=\vec y$ 时，$\vec y$ 是给定参数，$\vec x$ 成为待求的隐变量。局部可逆与全局单射相差很远，例如 $(s,t)\mapsto\ee^s(\cos t,\sin t)$ 的行列式处处为正，却沿 $t$ 周期重复。
+
+\begin{courseboard}
+\begin{theorem}[逆映射定理]
+  设 $D\subseteq\R^n$ 为开集，$\vec f:D\to\R^n$，$\vec f\in C^k(D)$（$k\ge1$），
+  $\vec x_0\in D$。若 $D\vec f(\vec x_0)$ 非退化（即
+  $\det(D\vec f(\vec x_0))\ne0$），则存在 $\vec x_0$ 的开邻域
+  $U\subseteq D$ 及 $\vec y_0=\vec f(\vec x_0)$ 的开邻域 $V\subseteq\R^n$，
+  使得 $\vec f|_U:U\to V$ 可逆，其逆映射 $\vec h:V\to U$ 也是 $C^k$ 的，
+  且
+  \[
+    D_{\vec y}\vec h\big|_{\vec f(\vec x)}
+    =\bigl(D_{\vec x}\vec f(\vec x)\bigr)^{-1},
+    \qquad\forall\vec x\in U.
+  \]
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace 先用隐函数定理解出 $\vec x$，得到右逆。再对这个右逆用一次隐函数定理，验证它的像覆盖给定点附近的一片开集。
+
+  令
+  \[
+    \vec F(\vec x,\vec y)=\vec f(\vec x)-\vec y.
+  \]
+  则 $\vec F\in C^k(D\times\R^n)$，$\vec F(\vec x_0,\vec y_0)=\vec 0$，且
+  \[
+    D_{\vec x}\vec F(\vec x_0,\vec y_0)
+    =D_{\vec x}\vec f(\vec x_0)
+  \]
+  非退化。由隐函数定理，存在 $\vec y_0$ 的开邻域 $V_0=B_\eta(\vec y_0)$ 及其中
+  满足 $\vec h(\vec y_0)=\vec x_0$ 的唯一局部 $C^k$ 解 $\vec h=\vec h(\vec y)$，使得
+  \[
+    \vec F(\vec h(\vec y),\vec y)=\vec 0,
+  \]
+  即
+  \[
+    \vec f(\vec h(\vec y))=\vec y,\qquad\forall\vec y\in B_\eta(\vec y_0).
+  \]
+  此时还须确定 $\vec h$ 的像是否盖住 $\vec x_0$ 的一个邻域。对上式在 $\vec y_0$ 处求导，得
+  \[
+    D_{\vec x}\vec f(\vec x_0)\,D_{\vec y}\vec h(\vec y_0)
+    =\mathrm{Id},
+  \]
+  故 $D_{\vec y}\vec h(\vec y_0)$ 非退化。对 $\vec h$ 重复上述论证，
+  可知存在 $\delta>0$ 及 $B_\delta(\vec x_0)$ 上的 $C^k$ 映射
+  $\vec g=\vec g(\vec x)$，使得
+  \[
+    \vec h(\vec g(\vec x))=\vec x,\qquad
+    \vec g(\vec x_0)=\vec y_0,
+    \qquad\forall\vec x\in B_\delta(\vec x_0).
+  \]
+  由 $\vec g$ 的连续性，可缩小 $\delta$ 使 $\vec g(B_\delta(\vec x_0))\subseteq V_0$。于是
+  \[
+    \vec f(\vec x)
+    =\vec f\bigl(\vec h(\vec g(\vec x))\bigr)
+    =\vec g(\vec x),
+  \]
+  即 $\vec g=\vec f$ 在 $B_\delta(\vec x_0)$ 上成立。取
+  $U=B_\delta(\vec x_0)$，$V=\vec f(B_\delta(\vec x_0))$，则 $\vec f$ 与
+  $\vec h$ 在 $U$ 与 $V$ 之间互逆。最后还需验证 $V$ 为开集：若 $\vec y\in V$，由互逆关系即得 $\vec h(\vec y)\in U$；反之，若 $\vec y\in V_0$ 且 $\vec h(\vec y)\in U$，则 $\vec y=\vec f(\vec h(\vec y))\in V$。由此可见
+  \[
+    V=\{\vec y\in V_0:\vec h(\vec y)\in U\}.
+  \]
+  右端是定义在较大开集 $V_0$ 上的连续映射 $\vec h$ 对开集 $U$ 的原像，因而是开集。对 $\vec h\circ\vec f(\vec x)=\vec x$（$\forall\vec x\in U$）应用链式法则，即得 $D_{\vec y}\vec h(\vec f(\vec x))\,D_{\vec x}\vec f(\vec x)=\mathrm{Id}$，从而得出逆映射的导数公式。
+\end{proof}
+
+\begin{remark}
+  由 $D_{\vec y}\vec h(\vec f(\vec x))\,D_{\vec x}\vec f(\vec x)=\mathrm{Id}_{n\times n}$ 两边取行列式，可得
+  \[
+    \det\bigl(D_{\vec y}\vec h(\vec y)\bigr)
+    \cdot\det\bigl(D_{\vec x}\vec f(\vec x)\bigr)=1
+    \qquad(\vec y=\vec f(\vec x)).
+  \]
+\end{remark}
+
+两个开集之间的双射若正向与逆向都属于 $C^k$，便称为一个 $C^k$ \emph{微分同胚}。
+
+\BookSection{15.7}{等式约束与 Lagrange 乘子法}
+
+在约束曲面 $g(x)=0$ 上求极值时，即使某个向量 $v$ 满足 $Dg(x)v=0$，直线 $x+tv$ 也可能偏离约束面。以单位圆为例，沿切线走出的点到圆心的距离就大于 $1$。隐函数定理的用处，是将这条直线换成一条仍在约束面上、初速度恰为 $v$ 的曲线。
+
+先明确三类典型的多元极值问题：
+
+\textbf{问题 (A)}（无约束极值）设 $U\subseteq\R^n$ 为开集，$f:U\to\R$，$f\in C^k(U)$，求 $f$ 的极值。
+
+\textbf{问题 (B)}（等式约束）设 $U\subseteq\R^n$ 为开集，$f,\Phi:U\to\R$ 均属于 $C^k(U)$。令
+\[
+  \Sigma:=\{x\in U\mid\Phi(x)=0\},
+\]
+求 $f$ 在 $\Sigma$ 上的极值。
+
+\begin{example}
+  设 $f(x,y)=x^2+y^2$，$\Phi(x,y)=y-x^2+1$，在约束集 $\Sigma:=\{(x,y)\mid\Phi(x,y)=0\}$ 上求 $f$ 的极值。
+\end{example}
+
+\begin{solution}
+  约束等式 $\Phi(x,y)=0$ 可显式解为 $y=x^2-1$。直接消去 $y$，目标函数化为
+  \[
+    x^2+(x^2-1)^2=\Bigl(x^2-\frac12\Bigr)^2+\frac34.
+  \]
+  由此可见，$(\pm1/\sqrt2,-1/2)$ 为最小值点，$(0,-1)$ 为严格局部极大值点。
+\end{solution}
+
+更一般地，设 $\vec\Phi=(\Phi_1,\dots,\Phi_m)^{\mathsf{T}}:U\to\R^m$，约束集合可由多个等式共同给出：
+\[
+  \Sigma:=\{\vec x\in U\mid\vec\Phi(\vec x)=\vec 0\}
+  =\{\vec x\in U\mid\Phi_1(\vec x)=\cdots=\Phi_m(\vec x)=0\}.
+\]
+
+\textbf{问题 (C)}（不等式约束）设 $U,f,\Phi$ 如上，令
+\[
+  \Omega:=\{x\in U\mid\Phi(x)\le0\},
+\]
+求 $f$ 在 $\Omega$ 上的极值（例如对上例中的 $\Phi$，可行域为抛物线下方区域 $y\le x^2-1$）。
+
+问题 (A) 已在 §15.5 讨论；本节先处理等式约束的问题 (B)，不等式约束的问题 (C) 将在下一节 §15.8 中借助 KKT 条件解决。当约束方程难以显式消元时，我们希望直接在原变量中写出筛选极值点的必要条件。
+
+启发性的推导：设 $f(x,y)\in C^1$，$\Phi(x,y)\in C^1$，
+\[
+  \{\Phi(x,y)=0\}=:\Sigma,
+  \qquad (x_0,y_0)\in\Sigma.
+\]
+假设 $\dfrac{\partial\Phi}{\partial y}(x_0,y_0)\ne0$。由隐函数定理，
+$\Phi(x,y)=0$ 在 $(x_0,y_0)$ 的一个邻域中唯一确定一个
+$\varphi=\varphi(x)$，使得
+\begin{enumerate}[label=(\arabic*)]
+  \item $y_0=\varphi(x_0)$；
+  \item $\Phi(x,\varphi(x))=0$；
+  \item
+  \[
+    \varphi'(x)
+    =-\frac{\dfrac{\partial\Phi}{\partial x}(x,\varphi(x))}
+    {\dfrac{\partial\Phi}{\partial y}(x,\varphi(x))}.
+  \]
+\end{enumerate}
+考虑
+\[
+  x\mapsto H(x):=f(x,\varphi(x)).
+\]
+由 $(x_0,y_0)$ 为 $f$ 的条件极值点，故 $x_0$ 为 $H$ 的普通极值点，从而
+\[
+  \frac{\dd}{\dd x}H(x)\Big|_{x=x_0}=0.
+\]
+即
+\[
+  \frac{\partial f}{\partial x}(x_0,\varphi(x_0))
+  +\frac{\partial f}{\partial y}(x_0,\varphi(x_0))\varphi'(x_0)=0.
+\]
+以 $\varphi'(x_0)$ 的表达式代入，得
+\[
+  \det
+  \begin{pmatrix}
+    \dfrac{\partial f}{\partial x}&\dfrac{\partial f}{\partial y}\\[6pt]
+    \dfrac{\partial\Phi}{\partial x}&\dfrac{\partial\Phi}{\partial y}
+  \end{pmatrix}_{(x_0,y_0)}
+  =0.
+\]
+故 $\nabla f(x_0,y_0)$ 与 $\nabla\Phi(x_0,y_0)$ 线性相关，即存在
+$\lambda\in\R$，使得
+\[
+  \nabla f(x_0,y_0)=\lambda\nabla\Phi(x_0,y_0).
+\]
+这里 $\nabla\Phi\ne0$，所以可以把 $\nabla f$ 写成它的倍数（若改为 $\dfrac{\partial\Phi}{\partial x}(x_0,y_0)\ne0$，局部解出 $x=\psi(y)$ 同样可得上述关系）。若把同一个约束改写为 $\Phi^3=0$，可行集合不变，梯度却在其上处处为零，乘子方程便可能遗漏极值点。
+
+\begin{remark}
+  几何直观：$(x_0,y_0)$ 为条件极小值点时，在这点处 $\nabla f$ 与 $\Sigma$
+  “正交”；而 $\Sigma=\{\Phi(x,y)=0\}$ 的法向量为 $\nabla\Phi$。
+\end{remark}
+
+\begin{courseboard}
+\begin{theorem}[Lagrange 乘子法]
+  设 $U\subseteq\R^n$ 为开集，$f:U\to\R$，$f\in C^k(U)$（$k\ge1$），
+  $\vec\Phi:U\to\R^m$，$\vec\Phi\in C^k(U)$（$m$ 为约束数目，$m<n$）。令
+  \[
+    \Sigma:=\{\vec x\in U\mid\vec\Phi(\vec x)=\vec 0\}.
+  \]
+  若 $\vec x_0\in\Sigma$ 为 $f$ 在 $\Sigma$ 上的条件极值点，且
+  $D\vec\Phi(\vec x_0)$ 满秩（秩为 $m$），则存在
+  $\lambda_1,\dots,\lambda_m\in\R$，使得
+  \[
+    \nabla f(\vec x_0)
+    =\sum_{i=1}^m\lambda_i\nabla\Phi_i(\vec x_0).
+  \]
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace 满秩允许从约束中解出 $m$ 个变量，剩余坐标可以自由变化。目标函数对自由坐标的导数为零，恰好给出约束梯度线性组合中尚未确定的分量。
+
+  满秩保证有一个非零的 $m$ 阶子式，重新排列自变量后可设
+  \[
+    \frac{\partial(\Phi_1,\dots,\Phi_m)}{\partial(x_1,\dots,x_m)}
+    (\vec x_0)\ne0.
+  \]
+  记
+  \[
+    \vec x=(x_1,\dots,x_n)^{\mathsf{T}}=(\vec y^{\mathsf{T}},\vec z^{\mathsf{T}})^{\mathsf{T}},
+    \qquad
+    \vec y=(x_1,\dots,x_m)^{\mathsf{T}},
+    \qquad
+    \vec z=(x_{m+1},\dots,x_n)^{\mathsf{T}}.
+  \]
+  由隐函数定理，存在 $\vec z_0$ 的开邻域 $V\subseteq\R^{n-m}$ 及 $C^k$ 映射
+  $\vec\psi:V\to\R^m$，使得
+  \begin{enumerate}[label=(\arabic*)]
+    \item $\vec y_0=\vec\psi(\vec z_0)$；
+    \item $\vec\Phi(\vec\psi(\vec z),\vec z)=\vec 0$，$\forall\vec z\in V$；
+    \item
+    \[
+      D_{\vec z}\vec\psi(\vec z)
+      =-\bigl(D_{\vec y}\vec\Phi(\vec\psi(\vec z),\vec z)\bigr)^{-1}
+      D_{\vec z}\vec\Phi(\vec\psi(\vec z),\vec z).
+    \]
+  \end{enumerate}
+  特别地，
+  \[
+    D_{\vec z}\vec\psi(\vec z_0)
+    =-\bigl(D_{\vec y}\vec\Phi(\vec x_0)\bigr)^{-1}
+    D_{\vec z}\vec\Phi(\vec x_0).
+  \]
+
+  令
+  \[
+    H(\vec z):=f(\vec\psi(\vec z),\vec z).
+  \]
+  由于 $\vec x_0$ 为 $f$ 在 $\Sigma$ 上的条件极值点，故 $\vec z_0$ 为 $H$
+  的无约束极值点，于是
+  \[
+    \nabla_{\vec z}H(\vec z_0)=\vec 0.
+  \]
+  下面用 $D_{\vec y}f=(\nabla_{\vec y}f)^{\mathsf{T}}$ 和 $D_{\vec z}f=(\nabla_{\vec z}f)^{\mathsf{T}}$ 表示行向量。由链式法则，
+  \[
+    D_{\vec y}f(\vec x_0)\,D_{\vec z}\vec\psi(\vec z_0)
+    +D_{\vec z}f(\vec x_0)=0.
+  \]
+  代入 $D_{\vec z}\vec\psi(\vec z_0)$，得
+  \[
+    -D_{\vec y}f(\vec x_0)
+    \bigl(D_{\vec y}\vec\Phi(\vec x_0)\bigr)^{-1}
+    D_{\vec z}\vec\Phi(\vec x_0)
+    +D_{\vec z}f(\vec x_0)=0. \qquad(\ast)
+  \]
+
+  令
+  \[
+    \vec\lambda^{\mathsf{T}}
+    :=D_{\vec y}f(\vec x_0)
+    \bigl(D_{\vec y}\vec\Phi(\vec x_0)\bigr)^{-1}
+    \in\R^{1\times m}.
+  \]
+  则一方面
+  \[
+    D_{\vec y}f(\vec x_0)
+    =\vec\lambda^{\mathsf{T}}D_{\vec y}\vec\Phi(\vec x_0);
+  \]
+  另一方面，由 $(\ast)$ 得
+  \[
+    D_{\vec z}f(\vec x_0)
+    =\vec\lambda^{\mathsf{T}}D_{\vec z}\vec\Phi(\vec x_0).
+  \]
+  故
+  \[
+    Df(\vec x_0)=\vec\lambda^{\mathsf{T}}D\vec\Phi(\vec x_0),
+  \]
+  将两边转置，即
+  \[
+    \nabla f(\vec x_0)
+    =\sum_{i=1}^m\lambda_i\nabla\Phi_i(\vec x_0).
+  \]
+\end{proof}
+
+在实际求解中，可将乘子方程 $\nabla f(\vec x_0)=\sum_{i=1}^m\lambda_i\nabla\Phi_i(\vec x_0)$ 与约束方程 $\vec\Phi(\vec x_0)=\vec 0$ 合并到一个辅助函数中。构造 Lagrange 函数
+\[
+  F(\vec x,\vec\lambda)
+  :=f(\vec x)-\vec\lambda\cdot\vec\Phi(\vec x)
+  =f(\vec x)-\sum_{i=1}^m\lambda_i\Phi_i(\vec x).
+\]
+则
+\[
+  \nabla_{\vec x}F(\vec x_0,\vec\lambda_0)=0,
+  \qquad
+  \nabla_{\vec\lambda}F(\vec x_0,\vec\lambda_0)=0.
+\]
+即 $(\vec x_0,\vec\lambda_0)$ 为 $F$ 的一个临界点。具体地，
+\begin{align*}
+  \frac{\partial F}{\partial x_j}(\vec x_0,\vec\lambda_0)
+  &=\frac{\partial f}{\partial x_j}(\vec x_0)
+  -\sum_{i=1}^m\lambda_{0,i}\frac{\partial\Phi_i}{\partial x_j}(\vec x_0)
+  =0,\qquad j=1,\dots,n,\\
+  \frac{\partial F}{\partial\lambda_i}(\vec x_0,\vec\lambda_0)
+  &=-\Phi_i(\vec x_0)=0,\qquad i=1,\dots,m.
+\end{align*}
+其中 $\vec\lambda$ 称为 \emph{Lagrange 乘子}。
+
+具体步骤：
+\begin{enumerate}[label=(\arabic*)]
+  \item 求 $F(\vec x,\vec\lambda)$ 的临界点；
+  \item 逐一判断它们是否为条件极值点。
+\end{enumerate}
+若存在约束梯度不满秩的可行点，还须另查这些点。极值是否存在也要由紧性、增长条件或实际比较判定。
+
+\begin{example}
+  求圆周 $(x-1)^2+y^2=1$ 上的点到点 $(0,1)$ 的最小距离。
+\end{example}
+
+\begin{solution}
+  距离和距离平方在同一点取最小值，改用平方可避免根号。圆周紧，约束梯度在圆上处处非零，故全局最值都在乘子法列出的点中。
+  取
+  \[
+    f(x,y)=x^2+(y-1)^2,\qquad
+    \varphi(x,y)=(x-1)^2+y^2-1.
+  \]
+  令
+  \[
+    F(x,y,\lambda)=f(x,y)-\lambda\varphi(x,y)
+    =x^2+(y-1)^2-\lambda\bigl((x-1)^2+y^2-1\bigr).
+  \]
+  计算得
+  \[
+    \frac{\partial F}{\partial x}=2x-2\lambda(x-1),
+    \qquad
+    \frac{\partial F}{\partial y}=2(y-1)-2\lambda y,
+    \qquad
+    \frac{\partial F}{\partial\lambda}
+    =-\bigl((x-1)^2+y^2-1\bigr).
+  \]
+  由 $\nabla F=0$ 得
+  \[
+    x=\frac{\lambda}{\lambda-1},\qquad
+    y=\frac{1}{1-\lambda},\qquad
+    \lambda=1\pm\sqrt2.
+  \]
+  在临界点处 $y-1=-x$，故
+  \[
+    f(x,y)=2x^2=\lambda^2=(1\pm\sqrt2)^2.
+  \]
+  由于 $f$ 在圆周 $\Sigma$ 上必取最大值与最小值，故 $f$ 的最大、最小值分别
+  为 $(1+\sqrt2)^2$ 与 $(1-\sqrt2)^2$。从而最小距离为
+  \[
+    \sqrt2-1.
+  \]
+\end{solution}
+
+\begin{remark}
+  不建议把求临界点的操作理解为“对 $F$ 求极值点”。
+  对固定的可行点，$F$ 与乘子无关。一旦偏离约束，$F$ 又可能沿乘子方向任意增减，所以这里利用的是驻点方程。
+\end{remark}
+
+\begin{example}
+  两个约束的梯度线性无关，两个乘子能否同时为零？
+\end{example}
+\begin{solution}
+  取 $f(x,y,z)=x^2+y^2$，约束为 $z=0$、$z-x=0$。可行点形如 $(0,y,0)$，目标函数化为 $y^2$，故原点是严格极小值点。此处乘子方程是
+  \[
+    (0,0,0)=\lambda_1(0,0,1)+\lambda_2(-1,0,1).
+  \]
+  两个法向量线性无关，故 $\lambda_1=\lambda_2=0$。独立性保证系数唯一，而零向量的唯一表示恰是所有系数都取零。
+\end{solution}
+
+\begin{classroomqa}[乘子等于零，能把这个约束去掉吗？]
+在斜坡上停一辆车，用挡块阻住它下滑。车轮压着挡块，表明沿坡向本来有运动的趋势。若把车停在坡顶，车轮对挡块可以没有压力。能由此断定撤掉挡块后，车仍能在附近稳定停住吗？
+
+要看清这个比喻的限度，仍取 $f(x,y,z)=x^2+y^2$。只加约束 $\Phi_1=z=0$ 时，在原点取最小值，$\nabla f=0$，故 $\lambda_1=0$。再加 $\Phi_2=y-x^2+1=0$，极小值点就是前面抛物线上离原点最近的两点
+\[
+  (\pm 1/\sqrt 2,-1/2,0).
+\]
+在这两点有
+\[
+  (2x,-1,0)=\lambda_1(0,0,1)+\lambda_2(-2x,1,0),
+  \qquad \lambda_1=0,\quad\lambda_2=-1 .
+\]
+若把 $\Phi_2$ 改写成 $c\Phi_2$（$c\ne0$），第二个乘子便变为 $-1/c$，可行点并无变化。去掉 $\Phi_1=0$ 后，$z$ 可任意选取，原来的点仍使 $f$ 最小，却不再是严格极小值点。
+
+乘子为零只表明一阶关系里无需这一项。把目标换成 $x^2+y^2-z^2$，只保留 $z=0$，原点依然是严格极小值点，乘子依然为零。现在若撤掉约束，沿 $z$ 轴立即可以降低函数值。
+\end{classroomqa}
+
+\BookSection{15.8}{不等式约束与 KKT 条件}
+
+一顿饭既有费用预算，又有时间限制。若吃饱时还剩一半预算，略增开销仍然可行。若刚好花完，想多点一道菜就要先取消别的菜。这两种情形的差别在于，可行的微小变动有哪些？
+
+在 $x\ge0$ 上使 $f(x)=x$ 最小，解为 $0$，但 $f'(0)=1$。原因在于只有向右的扰动可行。对等式约束，切向运动给出梯度之间的线性关系。换成不等式约束，还要用朝内的扰动来判断系数的符号。
+
+按惯例，先把可行侧写成非正的形式。设
+\[
+  f:\R^n\to\R,\qquad \varphi:\R^n\to\R
+\]
+均为 $C^1$ 函数，考虑
+\[
+  \min f(x)\qquad\text{满足}\quad \varphi(x)\le0.
+\]
+记可行域
+\[
+  K:=\{x\in\R^n\mid \varphi(x)\le0\}.
+\]
+
+\begin{courseconcept}
+\begin{definition}[条件极小值点]
+  设 $x_*\in K$。若存在 $\eps>0$，使得
+  \[
+    f(x_*)\le f(x),\qquad \forall x\in B_\eps(x_*)\cap K,
+  \]
+  则称 $x_*$ 为 $f$ 在约束 $\varphi\le0$ 下的一个{\bfseries 条件极小值点}。类似可定义条件极大值点。
+\end{definition}
+\end{courseconcept}
+
+在约束非退化的前提下，条件极小值点必须满足一阶 KKT 必要条件。
+
+\begin{courseboard}
+\begin{theorem}[KKT 必要条件]
+  设 $f,\varphi\in C^1$，$x_*\in K$ 为上述问题的条件极小值点。若 $\nabla\varphi(x_*)\ne0$（约束非退化），则存在 $\lambda_*\ge0$，使得
+  \[
+    \nabla f(x_*)+\lambda_*\nabla\varphi(x_*)=0,
+    \qquad
+    \varphi(x_*)\le0,
+    \qquad
+    \lambda_*\varphi(x_*)=0.
+  \]
+\end{theorem}
+\end{courseboard}
+
+这里用 $f+\lambda\varphi$，与前面等式约束的 $f-\lambda\varphi$ 只差乘子记号。等式乘子可任取正负，处理不等式时则须连同约束的书写方向一起判断符号。
+
+\begin{proof}
+  \textbf{思路：}\enspace 在边界上先把约束当作等式求出乘子，再问最速下降方向是否指向可行域内部。若它指向内部，就与极小性冲突。
+
+  分两种情形。
+
+  (1) 若 $x_*$ 为 $K$ 的内点，则存在 $\eps_0>0$ 使 $B_{\eps_0}(x_*)\subseteq K$。于是 $x_*$ 是 $f$ 的通常极小值点，故 $\nabla f(x_*)=0$。取 $\lambda_*=0$，则诸条件成立。
+
+  (2) 若 $x_*$ 为 $K$ 的边界点，则必有 $\varphi(x_*)=0$。事实上，$\varphi(x_*)\le0$；若 $\varphi(x_*)<0$，由 $\varphi$ 的连续性，$x_*$ 的某邻域仍包含于 $K$，与 $x_*$ 为边界点矛盾。因此 $x_*$ 也是等式约束 $\varphi(x)=0$ 下的条件极值点。由 Lagrange 乘子法（$n=1$ 时直接用非零标量可作基），存在 $\lambda_*\in\R$，使得
+  \[
+    \nabla f(x_*)+\lambda_*\nabla\varphi(x_*)=0.
+  \]
+  又 $\varphi(x_*)=0$，故互补条件 $\lambda_*\varphi(x_*)=0$ 成立。
+
+  下面说明 $\lambda_*\ge0$。在 $x_*$ 处，$\nabla\varphi(x_*)$ 指向 $K$ 的外侧；若 $\lambda_*<0$，则 $\nabla f(x_*)$ 与 $\nabla\varphi(x_*)$ 同向，也指向 $K$ 的外侧。沿 $-\nabla f(x_*)$ 方向移动，即令
+  \[
+    x:=x_*-\delta\nabla f(x_*)\qquad(0<\delta\ll1),
+  \]
+  此时 $\nabla\varphi(x_*)\cdot(-\nabla f(x_*))<0$，而 $f$ 沿同一方向的变化率为 $-|\nabla f(x_*)|^2<0$。因此对充分小的 $\delta>0$，有 $\varphi(x)<0$ 且 $f(x)<f(x_*)$，与条件极小性矛盾。故 $\lambda_*\ge0$。
+\end{proof}
+
+\begin{remark}
+  若求的是条件极大值，则 KKT 条件中的 $\lambda_*\ge0$ 应改为 $\lambda_*\le0$。
+\end{remark}
+
+上述条件称为 \emph{Karush--Kuhn--Tucker 条件}，简称 \emph{KKT 条件}。其中
+\[
+  \lambda_*\varphi(x_*)=0
+\]
+称为\emph{互补条件}。约束严格成立时 $\lambda_*=0$，而 $\lambda_*>0$ 时必有 $\varphi(x_*)=0$。在非退化条件下，可先求满足 KKT 条件的点，再从中筛选。
+
+例如在 $-x\le0$ 下极小化 $x^2$，在 $0$ 处约束取等号而乘子也等于 $0$。又如将 $x\ge0$ 写成 $-x^3\le0$，极小化 $x$ 的解依旧是 $0$，但约束梯度消失，没有乘子能满足第一式。
+
+\subsection{等式与不等式约束并存}
+
+下面考虑同时含有多个等式约束与多个不等式约束的极值问题：在开集 $U\subseteq\R^n$ 上求
+\[
+  \min f(x)\qquad
+  \text{满足}\quad
+  \varphi_i(x)=0\ (i=1,\dots,m),\quad
+  \psi_j(x)\le0\ (j=1,\dots,l).
+\]
+记可行域为 $K:=\{x\in U\mid \varphi_i(x)=0,\ \psi_j(x)\le0\}$，并定义 Lagrange 函数
+\[
+  F(x,\lambda,\mu)
+  :=f(x)+\sum_{i=1}^m\lambda_i\varphi_i(x)
+  +\sum_{j=1}^l\mu_j\psi_j(x).
+\]
+
+\begin{courseboard}
+\begin{theorem}[混合约束的 KKT 必要条件]
+  设 $U\subseteq\R^n$ 为开集，目标函数 $f$ 与各约束函数 $\varphi_1,\dots,\varphi_m,\psi_1,\dots,\psi_l$ 均属于 $C^1(U)$。设 $x_*\in K$ 为 $f$ 在 $K$ 上的条件极小值点，记在 $x_*$ 处取等号的不等式约束指标集为 $I:=\{j\in\{1,\dots,l\}\mid \psi_j(x_*)=0\}$。若梯度向量组
+  \[
+    \{\nabla\varphi_1(x_*),\dots,\nabla\varphi_m(x_*)\}\cup\{\nabla\psi_j(x_*)\mid j\in I\}
+  \]
+  线性无关，则存在乘子 $\lambda\in\R^m$ 与 $\mu\in\R^l$，满足
+  \[
+    \nabla_x F(x_*,\lambda,\mu)=\vec 0,
+  \]
+  以及
+  \[
+    \varphi_i(x_*)=0\quad(i=1,\dots,m),
+    \qquad
+    \psi_j(x_*)\le0,\quad
+    \mu_j\ge0,\quad
+    \mu_j\psi_j(x_*)=0\quad(j=1,\dots,l).
+  \]
+  若 $x_*$ 为条件极大值点，在保持 $F$ 中加号与约束方向 $\psi_j\le0$ 不变的前提下，仅需将 $\mu_j\ge0$ 改为 $\mu_j\le0$。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace 借助逆映射定理把所有等式约束与取等号的不等式约束拉直成新坐标的一部分。新坐标下可行域变成标准半空间之交，沿自由坐标和单侧坐标的偏导数符号直接给出乘子及其符号。
+
+  重排不等式约束的编号，不妨设 $I=\{1,\dots,r\}$（$0\le r\le l$）。对所有 $j>r$，有 $\psi_j(x_*)<0$，由连续性存在开邻域 $U_0\subseteq U$ 使 $\psi_j(x)<0$ 在 $U_0$ 上恒成立，故这些非积极约束在 $x_*$ 附近不起限制作用，令 $\mu_j:=0$（$j=r+1,\dots,l$）。
+
+  由线性无关假设，共有 $m+r\le n$ 个线性无关的梯度向量。补选 $n-m-r$ 个向量 $a_1,\dots,a_{n-m-r}$，使它们与 $\{\nabla\varphi_i(x_*)\}_{i=1}^m\cup\{\nabla\psi_j(x_*)\}_{j=1}^r$ 一起构成 $\R^n$ 的一组基。取仿射函数 $\ell_s(x)=a_s\cdot(x-x_*)$，则 $\nabla\ell_s=a_s$ 且 $\ell_s(x_*)=0$。定义 $C^1$ 映射 $\Psi:U_0\to\R^n$ 为
+  \[
+    \Psi(x):=\bigl(\varphi_1(x),\dots,\varphi_m(x),\ \psi_1(x),\dots,\psi_r(x),\ \ell_1(x),\dots,\ell_{n-m-r}(x)\bigr)^{\mathsf{T}}.
+  \]
+  则 $\Psi(x_*)=\vec 0$ 且导数矩阵 $D\Psi(x_*)$ 可逆。由逆映射定理（§15.6），存在开邻域 $V\subseteq U_0$（含 $x_*$）与 $W\subseteq\R^n$（含 $\vec 0$），使 $\Psi|_V:V\to W$ 为 $C^1$ 微分同胚，记其逆映射为 $\Phi=\Psi^{-1}:W\to V$。
+
+  将 $W$ 中的坐标记为 $(u_1,\dots,u_m,v_1,\dots,v_r,w_1,\dots,w_{n-m-r})$。因 $\Phi(W)=V\subseteq U_0$ 上非积极约束自动满足，可行集在 $W$ 中的像恰好是
+  \[
+    \Psi(V\cap K)=\{(u,v,w)\in W\mid u_1=\cdots=u_m=0,\ v_1\le0,\dots,v_r\le0\}.
+  \]
+  令 $\tilde f:=f\circ\Phi\in C^1(W)$，则 $\vec 0=\Psi(x_*)$ 是 $\tilde f$ 在 $\Psi(V\cap K)$ 上的局部极小值点。对每个自由坐标 $w_s$（$1\le s\le n-m-r$），正负两个方向的微小移动均保持可行，故 $\dfrac{\partial\tilde f}{\partial w_s}(\vec 0)=0$。对每个积极不等式坐标 $v_j$（$1\le j\le r$），沿负方向移动 $-t\vec e_{m+j}$（$t>0$ 充分小）保持可行，故 $\tilde f(-t\vec e_{m+j})-\tilde f(\vec 0)\ge0$；两边除以 $-t<0$ 并令 $t\to0^+$，得 $\dfrac{\partial\tilde f}{\partial v_j}(\vec 0)\le0$。
+
+  令 $\lambda_i:=-\dfrac{\partial\tilde f}{\partial u_i}(\vec 0)$（$i=1,\dots,m$）及 $\mu_j:=-\dfrac{\partial\tilde f}{\partial v_j}(\vec 0)\ge0$（$j=1,\dots,r$）。对 $f(x)=\tilde f(\Psi(x))$ 在 $x_*$ 处应用链式法则，得
+  \[
+    Df(x_*)=D\tilde f(\vec 0)\,D\Psi(x_*)
+    =-\sum_{i=1}^m\lambda_i D\varphi_i(x_*)-\sum_{j=1}^r\mu_j D\psi_j(x_*).
+  \]
+  两边转置并补上 $\mu_j=0$（$j>r$）的各项，即得 $\nabla_x F(x_*,\lambda,\mu)=\vec 0$ 以及全部互补与非负条件。条件极大值点情形对 $-f$ 应用以上结论即可（保持 $F$ 中加号不变时，$\lambda,\mu$ 反号，从而 $\mu_j\le0$）。
+\end{proof}
+
+\begin{example}
+  在约束
+  \[
+    x^2+y^2=1,\qquad x\ge\frac12
+  \]
+  下，求 $f(x,y)=xy$ 的条件极大值点。
+\end{example}
+
+\begin{solution}
+  由于圆弧的端点只能沿单侧移动，将端点与弧内的候选点一并列出之后，还须分别检验它们是否为局部极大值点。
+  先将不等式约束写成 $\dfrac12-x\le0$。令
+  \[
+    F(x,y,\lambda,\mu)
+    :=xy+\lambda(x^2+y^2-1)+\mu\Bigl(\frac12-x\Bigr).
+  \]
+  圆周上等式约束的梯度 $(2x,2y)$ 非零。当 $x=1/2$ 时 $y\ne0$，故它与 $(-1,0)$ 线性无关。因求极大值，故 $\mu\le0$。此时 KKT 条件为
+  \[
+    y+2\lambda x-\mu=0,\qquad
+    x+2\lambda y=0,\qquad
+    x^2+y^2=1,
+  \]
+  \[
+    x\ge\frac12,\qquad \mu\le0,\qquad
+    \mu\Bigl(\frac12-x\Bigr)=0.
+  \]
+
+  若 $\mu=0$，则
+  \[
+    y=-2\lambda x,\qquad x=-2\lambda y,
+  \]
+  代入 $x^2+y^2=1$ 得
+  \[
+    (1-4\lambda^2)y=0,\qquad (1+4\lambda^2)y^2=1.
+  \]
+  故 $y\ne0$，$\lambda^2=\dfrac14$，$y^2=\dfrac12$，$x^2=\dfrac12$。结合 $x\ge\dfrac12$，得
+  \[
+    (x,y)=\Bigl(\frac{\sqrt2}{2},\frac{\sqrt2}{2}\Bigr),
+    \quad
+    \Bigl(\frac{\sqrt2}{2},-\frac{\sqrt2}{2}\Bigr).
+  \]
+
+  若 $\mu\ne0$，则 $x=\dfrac12$。代入得 $y^2=\dfrac34$，且
+  \[
+    \mu=y+\lambda,\qquad 1+4\lambda y=0,\qquad \mu\le0.
+  \]
+  解得
+  \[
+    (x,y)=\Bigl(\frac12,-\frac{\sqrt3}{2}\Bigr),
+    \qquad
+    \mu=-\frac{1}{\sqrt3}<0.
+  \]
+
+  在图中，从最低的端点 $B$ 沿允许的弧走，先到达 $C$，此时乘积还在减小。函数值为负也可能取得局部极大，下面用单侧导数核实这个判断。
+  \begin{center}
+  \begin{tikzpicture}[x=2.4cm,y=2.4cm,>=Stealth]
+   \draw[->] (-.18,0)--(1.4,0) node[right] {$x$};
+   \draw[->] (0,-1.12)--(0,1.15) node[above] {$y$};
+   \draw[gray,dashed] (.5,-1.04) node[below,black] {$x=\tfrac12$}--(.5,1.05);
+   \draw[OtherArc] (90:1) arc(90:60:1) (-90:1) arc(-90:-60:1);
+   \draw[CourseResult,very thick] (-60:1) arc(-60:60:1);
+   \foreach \a/\t/\pos in {45/A/above right,-45/C/below right,-60/B/left}{
+    \fill[CourseRecall] (\a:1) circle(1.8pt) node[\pos,black] {$\t$};
+   }
+   \node[right,CourseResult] at (1.35,.53) {$A=(1/\sqrt 2,1/\sqrt 2)$};
+   \node[right,CourseResult] at (1.35,-.39) {$C=(1/\sqrt 2,-1/\sqrt 2)$};
+   \node[right,CourseResult] at (1.35,-.77) {$B=(1/2,-\sqrt 3/2)$};
+  \end{tikzpicture}
+  \end{center}
+  比较上述候选点处的函数值：
+  \[
+    f\Bigl(\frac{\sqrt2}{2},\frac{\sqrt2}{2}\Bigr)=\frac12,\qquad
+    f\Bigl(\frac{\sqrt2}{2},-\frac{\sqrt2}{2}\Bigr)=-\frac12,
+    \qquad
+    f\Bigl(\frac12,-\frac{\sqrt3}{2}\Bigr)=-\frac{\sqrt3}{4}.
+  \]
+  由 $2|xy|\le x^2+y^2=1$，前两点分别为最大值点与最小值点。在第三点附近，可行弧位于下半圆上，令 $g(x)=-x\sqrt{1-x^2}$，则
+  \[
+    g'_+\Bigl(\frac12\Bigr)=-\frac{1}{\sqrt3}<0.
+  \]
+  因可行方向只有 $x$ 增大的一侧，第三点也是严格条件极大值点。故全部条件极大值点为
+  \[
+    \Bigl(\frac{\sqrt2}{2},\frac{\sqrt2}{2}\Bigr),\qquad
+    \Bigl(\frac12,-\frac{\sqrt3}{2}\Bigr),
+  \]
+  对应的条件极大值分别为 $\dfrac12$ 与 $-\dfrac{\sqrt3}{4}$。
+\end{solution}
+
+\BookSection{15.9}{多元微分在几何上的应用}
+
+隐函数定理将方程组的零水平集局部化为显函数图像，也让曲线的切向量与曲面的法向量可以直接从梯度或参数导数读出。本节统一整理空间曲线的切线与法平面，以及曲面的切平面与法线方程。
+
+\subsection{空间曲线与其切线和法平面}
+
+设 $\vec r:[a,b]\to\R^n$，$\vec r\in C[a,b]$，称之为（连续）曲线。若 $\vec r\in C^1[a,b]$ 且 $\vec r'(t)\ne\vec 0$，则称之为 $C^1$ \emph{正则曲线}。例如 $t\mapsto(t^3,0,0)$ 的像在零点附近是一条直线，速度却在零点消失；正则性保证当前参数的速度向量本身就能指示切线方向。
+
+在 $t_0$ 处设 $\vec r'(t_0)\ne\vec 0$。由 Taylor 公式，
+\[
+  \vec r(t)=\vec r(t_0)+\vec r'(t_0)(t-t_0)+o(t-t_0).
+\]
+因此曲线在 $\vec r(t_0)$ 处的切线为
+\[
+  \vec l(t)=\vec r(t_0)+\vec r'(t_0)(t-t_0).
+\]
+\emph{法平面}（在 $\R^n$ 中称法超平面）是经过 $\vec r(t_0)$ 且与切线正交的平面，其方程为
+\[
+  (\vec x-\vec r(t_0))\cdot\vec r'(t_0)=0.
+\]
+
+若空间曲线由隐式方程组
+\[
+  F(x,y,z)=0,\qquad G(x,y,z)=0
+\]
+定义，记 $\vec\Phi(x,y,z):=(F(x,y,z),G(x,y,z))^{\mathsf{T}}$。若 $F,G$ 在点 $\vec x_0=(x_0,y_0,z_0)$ 附近为 $C^1$，且导数矩阵 $D\vec\Phi(\vec x_0)$ 满秩（即 $\nabla F(\vec x_0)$ 与 $\nabla G(\vec x_0)$ 线性无关），则由隐函数定理，零水平集 $\{\vec\Phi=\vec 0\}$ 在 $\vec x_0$ 附近可局部写为单参数曲线
+\[
+  t\mapsto\vec r(t)=\bigl(x(t),y(t),z(t)\bigr).
+\]
+取未被消去的那个坐标本身作为参数 $t$，速度向量中便有一个分量恒为 $1$，因而确为正则参数化。设 $\vec r(t_0)=\vec x_0$，对恒等式
+\[
+  F\bigl(x(t),y(t),z(t)\bigr)=0,\qquad G\bigl(x(t),y(t),z(t)\bigr)=0
+\]
+关于 $t$ 求导，得
+\[
+  \nabla F(\vec x_0)\cdot\vec r'(t_0)=0,\qquad \nabla G(\vec x_0)\cdot\vec r'(t_0)=0.
+\]
+即 $\vec r'(t_0)$ 与 $\nabla F(\vec x_0)$、$\nabla G(\vec x_0)$ 都正交，故切向量方向可取为
+\[
+  \vec r'(t_0)\parallel \nabla F(\vec x_0)\times\nabla G(\vec x_0).
+\]
+
+\subsection{曲面的切平面与法线}
+
+设曲面由显式方程 $z=f(x,y)$ 给出，$f$ 在 $(x_0,y_0)$ 处可微，$z_0=f(x_0,y_0)$。由一阶展开，
+\[
+  f(x,y)=f(x_0,y_0)
+  +\frac{\partial f}{\partial x}(x_0,y_0)(x-x_0)
+  +\frac{\partial f}{\partial y}(x_0,y_0)(y-y_0)
+  +o\Bigl(\sqrt{(x-x_0)^2+(y-y_0)^2}\Bigr).
+\]
+因此曲面在 $(x_0,y_0,z_0)$ 处的切平面为
+\[
+  \left(
+    \frac{\partial f}{\partial x}(x_0,y_0),
+    \frac{\partial f}{\partial y}(x_0,y_0),
+    -1
+  \right)\cdot(x-x_0,y-y_0,z-z_0)=0,
+\]
+其法向量为
+\[
+  \left(
+    \frac{\partial f}{\partial x}(x_0,y_0),
+    \frac{\partial f}{\partial y}(x_0,y_0),
+    -1
+  \right)^{\mathsf{T}}.
+\]
+
+若曲面由 $C^1$ 函数的隐式方程 $F(x,y,z)=0$ 给出，点 $(x_0,y_0,z_0)$ 落在曲面上且 $\nabla F(x_0,y_0,z_0)\ne\vec 0$，则 $\nabla F(x_0,y_0,z_0)$ 为曲面在该点处的法向量。事实上，对曲面上任一可微曲线 $\vec r(t)$，对 $F(\vec r(t))=0$ 求导即得 $\nabla F\cdot\vec r'(t)=0$。同时由隐函数定理可局部解出一个坐标，余下两坐标分别变化给出两个线性无关的切向量，因此与它们都正交的非零向量 $\nabla F(x_0,y_0,z_0)$ 确为切平面的法向量。
+
+若曲面由参数方程
+\[
+  \vec\Phi(u,v):=\bigl(x(u,v),y(u,v),z(u,v)\bigr)^{\mathsf{T}},\qquad
+  (u_0,v_0)\mapsto\vec x_0=(x_0,y_0,z_0)
+\]
+给出，固定 $v=v_0$ 与 $u=u_0$ 分别得到两条坐标曲线 $u\mapsto\vec\Phi(u,v_0)$ 与 $v\mapsto\vec\Phi(u_0,v)$，它们在 $(u_0,v_0)$ 处的切向量分别为 $\dfrac{\partial\vec\Phi}{\partial u}(u_0,v_0)$ 与 $\dfrac{\partial\vec\Phi}{\partial v}(u_0,v_0)$。设参数映射为 $C^1$，任取参数平面中过 $(u_0,v_0)$、速度为 $(a,b)$ 的可微曲线 $(u(t),v(t))$，则对应曲面上曲线在该点的速度为
+\[
+  a\,\frac{\partial\vec\Phi}{\partial u}(u_0,v_0)
+  +b\,\frac{\partial\vec\Phi}{\partial v}(u_0,v_0).
+\]
+反之，参数平面内的直线可以实现任一对 $(a,b)$。因此，只要两条参数线的切向量线性无关，它们就张成切平面的方向空间。取法向量 $\vec n:=\partial_u\vec\Phi(u_0,v_0)\times\partial_v\vec\Phi(u_0,v_0)$，则切平面方程为 $\vec n\cdot(\vec x-\vec x_0)=0$，法线方程为 $\vec x=\vec x_0+t\vec n$。
+
+\begin{example}[回到回首曲面 $z=xy^2$]
+  求曲面 $z=xy^2$ 在点 $(1,1,1)$ 处的切平面与法线方程，并求高度截线 $z=1$ 在 $(1,1,1)$ 处的切线方向。
+\end{example}
+
+\begin{solution}
+  改写为 $F(x,y,z)=xy^2-z=0$，在 $(1,1,1)$ 处梯度 $\nabla F(1,1,1)=(1,2,-1)^{\mathsf{T}}\ne\vec 0$。故切平面方程为
+  \[
+    (x-1)+2(y-1)-(z-1)=0,\qquad\text{即}\quad z-1=(x-1)+2(y-1),
+  \]
+  这恰好就是回首写出的一阶线性近似；法线方程为 $(x,y,z)=(1,1,1)+t(1,2,-1)$。若令 $G(x,y,z)=z-1=0$，则截线由 $F=G=0$ 确定，切向量方向为
+  \[
+    \nabla F(1,1,1)\times\nabla G(1,1,1)=(1,2,-1)^{\mathsf{T}}\times(0,0,1)^{\mathsf{T}}=(2,-1,0)^{\mathsf{T}},
+  \]
+  在水平面 $z=1$ 中对应等高线 $xy^2=1$ 在 $(1,1)$ 处的切线斜率 $y'(1)=-1/2$；因 $F_y(1,1,1)=2\ne0$，隐函数定理也保证了附近确有一条光滑的等高线。
+\end{solution}
+
+\BookSection{15.10}{变分问题（选读）}
+
+前面各节讨论的多元极值问题，都将未知量限制在有限维欧氏空间 $\R^n$ 中；若进一步把整条曲线或整个函数当作未知量，一阶驻点条件与极值存在性理论会演变成什么形式？本节作为本回的独立选读，从固定端点的微小扰动出发，介绍变分法的基本框架：Euler--Lagrange 方程、$H^1$ 空间与弱导数、Gateaux 与 Fréchet 导数，以及借助弱收敛建立最小值存在性的直接法。
+
+\subsection{变分问题的动机}
+
+把一根弦的两端固定，弦的形状由整个函数 $v$ 描述。如果能量是一个数 $\mathcal F(v)$，该怎样给“移动一点”下定义？先把允许的形变写成 $v+t\eta$，只对实数 $t$ 求导，再让方向 $\eta$ 取遍所有允许的扰动。
+
+变分问题是泛函的极值问题。所谓\emph{泛函}，是指以某个函数集合为定义域、取实数值的映射。研究变分问题的理论称为\emph{变分法}或\emph{变分学}。多元函数极值理论中的“梯度为零”，在变分问题中对应“第一变分为零”，即 Euler--Lagrange 方程。
+
+这类问题在数学和自然科学中随处可见。
+
+\begin{enumerate}[label=(\roman*)]
+  \item 光程和作用量都是路径的泛函。Fermat 原理和力学中的最小作用量原理一般给出驻值条件，即允许的微小形变下一阶变化为零。驻值未必是最小值。
+  \item 几何中，给定一条空间闭曲线，求以它为边界、面积最小的曲面，就是研究\emph{极小曲面}的一个出发点，肥皂膜提供了直观模型。又如曲面上的\emph{测地线}，它是能量泛函的驻曲线，短段局部最短，但整段未必最短，例如球面上大圆的一段长弧可以由同一大圆上的短弧缩短。
+  \item 应用色彩更强的问题中也经常出现泛函极小化。例如\emph{最优输运}问题：把一堆土从一处搬运到另一处，希望费用最小。一维情形下，设初始分布为 $\mu(x)$，目标分布为 $\nu(x)$，二者非负且积分均为 $1$。从 $x$ 搬运单位质量到 $y$ 的费用为 $c(x,y)$，运输方案为 $T:\R\to\R$，并要求 $T$ 把 $\mu$ 推前为 $\nu$（记作 $T_\#\mu=\nu$，即对任一目标区间 $I$ 有 $\int_{T^{-1}(I)}\mu(x)\dd x=\int_I\nu(y)\dd y$，保证送达质量与需求吻合）。目标就是极小化
+  \[
+    C(T):=\int_{\R} c\bigl(x,T(x)\bigr)\mu(x)\dd x.
+  \]
+  这是 Monge 最初提出的形式，后来由 Kantorovich 推广，与偏微分方程、概率论、几何分析等有密切联系。
+\end{enumerate}
+
+研究变分问题，通常要回答以下基本问题：
+\begin{itemize}
+  \item 泛函的极值点是否存在？
+  \item 极值点是否唯一？
+  \item 极值点满足什么方程或约束？它具有怎样的光滑性？可能出现怎样的奇点？
+\end{itemize}
+与多元函数极值问题相比，变分问题是无穷维的优化问题，回答这些问题通常更困难，往往需要泛函分析等工具。下面先假设极值点存在且充分光滑，形式地推导它应满足的方程；再尽可能严格地说明背后的函数空间、可微性、唯一性与存在性理论。
+
+\begin{example}[引子问题]
+  令
+  \[
+    V:=\{v\in C^1([0,1])\mid v(0)=v(1)=0\}.
+  \]
+  给定 $f\in C([0,1])$，定义泛函
+  \[
+    \mathcal F(v):=\int_0^1\Bigl(\frac12v'(x)^2+f(x)v(x)\Bigr)\dd x.
+  \]
+  求 $u\in V$，使得
+  \[
+    \mathcal F(u)=\min_{v\in V}\mathcal F(v).
+  \]
+  也可以只要求 $u$ 是极小值点，即对“充分靠近” $u$ 的 $v\in V$，都有 $\mathcal F(u)\le\mathcal F(v)$（在 $C^1$ 中，以下先用函数与一阶导数都一致接近来衡量“充分靠近”）。
+\end{example}
+
+设 $u$ 是极小值点，并假设 $u\in C^2([0,1])$。取任意 $\eta\in V$，令
+\[
+  \varphi(t):=\mathcal F(u+t\eta),\qquad t\in\R.
+\]
+由于 $V$ 是线性空间，$u+t\eta\in V$。由 $u$ 的极小性，$t=0$ 是 $\varphi$ 的极小值点，故 $\varphi'(0)=0$。计算得
+\[
+  0=\varphi'(0)
+  =\int_0^1\bigl(u'(x)\eta'(x)+f(x)\eta(x)\bigr)\dd x.
+\]
+由 $\eta(0)=\eta(1)=0$，分部积分得
+\[
+  0=\int_0^1\bigl(-u''(x)+f(x)\bigr)\eta(x)\dd x,
+  \qquad\forall\eta\in V.
+\]
+若连续函数 $-u''+f$ 在某点为正，则在某个小闭区间 $[a,b]\subset(0,1)$ 上恒正。在该区间取 $\eta=(x-a)^2(b-x)^2$，在外面补零，便得到 $V$ 中使积分严格为正的扰动，矛盾。负值同理排除，故
+\[
+  -u''(x)+f(x)=0,\qquad x\in(0,1).
+\]
+再结合边界条件 $u(0)=u(1)=0$，对连续的 $f$ 积分两次即可解出
+\[
+  u(x)=\int_0^x(x-s)f(s)\dd s-x\int_0^1(1-s)f(s)\dd s.
+\]
+这同时也给出了存在性与最小性的直接验证。对任意 $v\in V$，展开平方并以 $v-u$ 作扰动，含它的一次项由分部积分抵消，故
+\[
+  \mathcal F(v)-\mathcal F(u)=\frac12\int_0^1(v'-u')^2\dd x\ge0.
+\]
+取等号时 $v-u$ 为常数，又在端点为零，故 $v=u$。即使一开始不知道极小值点的光滑性，这个验证仍能确定唯一最小值点。
+
+对 $C^2$ 函数 $v$，称
+\[
+  \frac{\delta\mathcal F}{\delta v}(v):=-v''+f
+\]
+为泛函 $\mathcal F$ 在 $v$ 处的\emph{第一变分}。上述方程
+\[
+  \frac{\delta\mathcal F}{\delta v}(u)=0
+\]
+称为该变分问题的 \emph{Euler--Lagrange 方程}，它对应于多元函数极值问题中的“梯度为零”。
+
+从形式上看，$\varphi'(0)$ 的右端可以写成 $(-u''+f)$ 与扰动方向 $\eta$ 的 $L^2$ 内积，因此可以把 $-u''+f$ 看作泛函 $\mathcal F$ 在 $u$ 处的“梯度”。更严格地说，这里的配对应理解为对偶空间中的配对，后文会详细说明。
+
+\subsection{一般泛函的 Euler--Lagrange 方程}
+
+对于更一般的一阶积分泛函，同样可以通过计算沿允许扰动的一阶变分导出核心必要条件。
+
+\begin{courseboard}
+\begin{theorem}[Euler--Lagrange 方程]
+  设 $c_1,c_2\in\R$ 为给定常数，令
+  \[
+    V:=\{v\in C^1([a,b])\mid v(a)=c_1,\ v(b)=c_2\},
+  \]
+  并在 $V$ 上用 $\|v-w\|_\infty+\|v'-w'\|_\infty$ 衡量距离。设 $h=h(x,v,p)\in C^2([a,b]\times\R\times\R)$，定义
+  \[
+    \mathcal F(v):=\int_a^b h\bigl(x,v(x),v'(x)\bigr)\dd x.
+  \]
+  若 $u\in V\cap C^2([a,b])$ 是 $\mathcal F$ 在 $V$ 中的局部极小值点，则 $u$ 满足 Euler--Lagrange 方程
+  \[
+    -\frac{\dd}{\dd x}\frac{\partial h}{\partial p}
+    \bigl(x,u(x),u'(x)\bigr)
+    +\frac{\partial h}{\partial v}\bigl(x,u(x),u'(x)\bigr)=0,
+    \qquad x\in(a,b).
+  \]
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace 固定端点限制的是扰动的端点值。对扰动幅度求导后，通过分部积分将 $\eta'$ 上的导数移走，才能用局部支撑的 $\eta$ 逐个检验小区间。
+
+  取扰动空间
+  \[
+    V_0:=\{\eta\in C^1([a,b])\mid \eta(a)=\eta(b)=0\}.
+  \]
+  任取 $\eta\in V_0$，令 $\varphi(t):=\mathcal F(u+t\eta)$。当 $t\to0$ 时，$u+t\eta$ 仍在 $V$ 中，与 $u$ 的距离为 $|t|(\|\eta\|_\infty+\|\eta'\|_\infty)\to0$。由 $u$ 的局部极小性，$\varphi'(0)=0$。被积函数对 $t$ 的偏导在 $[a,b]\times[-1,1]$ 上连续，故差商随 $t\to0$ 一致收敛，可在积分号下求导，直接计算得
+  \[
+    0=\varphi'(0)
+    =\int_a^b\Bigl(\frac{\partial h}{\partial v}\eta
+    +\frac{\partial h}{\partial p}\eta'\Bigr)\dd x,
+  \]
+  其中偏导数均在 $(x,u(x),u'(x))$ 处取值。对第二项分部积分，并利用 $\eta(a)=\eta(b)=0$，得
+  \[
+    0=\int_a^b\Bigl(\frac{\partial h}{\partial v}
+    -\frac{\dd}{\dd x}\frac{\partial h}{\partial p}\Bigr)\eta\dd x.
+  \]
+  若括号中的连续函数在某点为正，就有一个内含于 $(a,b)$ 的小闭区间 $[c,d]$，其上该函数恒正。取 $\eta$ 在该段为 $(x-c)^2(d-x)^2$，段外为零，则 $\eta\in V_0$，积分严格为正，矛盾。负值同理排除，故括号在 $(a,b)$ 上恒为零。
+\end{proof}
+
+若 $h$ 不显含 $x$，即 $h=h(v,p)$，则 Euler--Lagrange 方程有首次积分（Beltrami 恒等式）
+\[
+  h(v,v')-v'\frac{\partial h}{\partial p}(v,v')=\text{常数}.
+\]
+这是因为
+\[
+  \frac{\dd}{\dd x}\Bigl(h-v'\frac{\partial h}{\partial p}\Bigr)
+  =v'\frac{\partial h}{\partial v}+v''\frac{\partial h}{\partial p}
+  -v''\frac{\partial h}{\partial p}
+  -v'\frac{\dd}{\dd x}\frac{\partial h}{\partial p}
+  =v'\Bigl(\frac{\partial h}{\partial v}
+  -\frac{\dd}{\dd x}\frac{\partial h}{\partial p}\Bigr)=0.
+\]
+
+\begin{example}[自然边界条件]
+  设
+  \[
+    V:=\{v\in C^1([0,1])\mid v(0)=c\},
+    \qquad
+    L(v):=\int_0^1\sqrt{1+v'(x)^2}\dd x.
+  \]
+  求 $V$ 中使 $L$ 最小的 $u$。
+\end{example}
+
+\begin{solution}
+  由 $\sqrt{1+v'^2}\ge1$ 可知 $L(v)\ge1$，且仅常函数 $v\equiv c$ 取等号。下面在已知最小值点光滑的前提下，看右端可自由变动会给变分方程带来什么条件。
+  取 $\eta\in C^1([0,1])$ 且 $\eta(0)=0$，但 $\eta(1)$ 不必为 $0$。由 $u$ 的极小性，
+  \[
+    0=\frac{\dd}{\dd t}\Big|_{t=0}L(u+t\eta)
+    =\int_0^1\frac{u'(x)}{\sqrt{1+u'(x)^2}}\eta'(x)\dd x.
+  \]
+  分部积分得
+  \[
+    0=\Bigl[\frac{u'(x)}{\sqrt{1+u'(x)^2}}\eta(x)\Bigr]_0^1
+    -\int_0^1\Bigl(\frac{u'(x)}{\sqrt{1+u'(x)^2}}\Bigr)'\eta(x)\dd x.
+  \]
+  先取满足 $\eta(1)=0$ 的 $\eta$，得
+  \[
+    \Bigl(\frac{u'}{\sqrt{1+u'^2}}\Bigr)'=0.
+  \]
+  再取一般的 $\eta$，由边界项为零得
+  \[
+    \frac{u'(1)}{\sqrt{1+u'(1)^2}}\eta(1)=0.
+  \]
+  因 $\eta(1)$ 任意，故 $u'(1)=0$。由前一式，$u'/\sqrt{1+u'^2}$ 为常数，故 $u'$ 为常数；再由 $u'(1)=0$ 得 $u'\equiv0$，因此 $u(x)\equiv c$。这里 $u'(1)=0$ 不是预先给定的，而是由极小性自动推出的，称为\emph{自然边界条件}。
+\end{solution}
+
+\begin{example}[悬链线问题]
+  一条长度为 $l>2$ 的均匀链子，两端分别悬于 $(-1,0)$ 和 $(1,0)$。求链子在重力作用下的平衡形状。
+\end{example}
+
+\begin{solution}
+  设链子的形状为 $y=f(x)$，其中 $f(-1)=f(1)=0$。链长为
+  \[
+    L(f):=\int_{-1}^1\sqrt{1+f'(x)^2}\dd x=l,
+  \]
+  链子的重力势能（设密度为 $1$）为
+  \[
+    E(f):=\int_{-1}^1 f(x)\sqrt{1+f'(x)^2}\dd x.
+  \]
+  求平衡形状，就是求在约束 $L(f)=l$ 下 $E(f)$ 的最小值点。
+
+  先假设全局最小值点 $f$ 为 $C^2$ 函数，并用 Lagrange 乘子法引入
+  \[
+    \mathcal F(f,\lambda):=E(f)+\lambda\bigl(L(f)-l\bigr).
+  \]
+  这一乘子的引入其实只需用到二元函数的乘子法：对任意两端取零的 $C^1$ 扰动 $\eta$，考虑双参数族 $f+s\eta+tf$。因 $l>2$，$f$ 不是常数，所以
+  \[
+    \left.\frac{\partial}{\partial t}L(f+s\eta+tf)\right|_{s=t=0}
+    =\int_{-1}^1\frac{f'^2}{\sqrt{1+f'^2}}\dd x>0.
+  \]
+  在 $(s,t)=(0,0)$ 处应用 §15.7 的 Lagrange 乘子法，沿 $t$ 方向的方程唯一确定常数 $\lambda$（且与 $\eta$ 无关），而沿 $s$ 方向的方程则给出对任意 $\eta$ 成立的变分关系 $\frac{\dd}{\dd s}\big|_{s=0}\mathcal F(f+s\eta,\lambda)=0$。
+
+  计算这一第一变分，得到
+  \[
+    \sqrt{1+f'^2}
+    -\frac{\dd}{\dd x}\Bigl((f+\lambda)\frac{f'}{\sqrt{1+f'^2}}\Bigr)=0,
+  \]
+  化简为
+  \[
+    \frac{(f+\lambda)f''}{1+f'^2}=1.
+  \]
+  因被积函数不显含 $x$，首次积分给出 $(f+\lambda)/\sqrt{1+f'^2}$ 为常数。由上式知它非零，记其绝对值为 $1/C$（$C>0$），则
+  \[
+    1+f'^2=C^2(f+\lambda)^2,
+  \]
+  代回二阶方程得 $(f+\lambda)''=C^2(f+\lambda)$。其解为两指数项之和，上一式又要求两项系数之积为 $1/(4C^2)$，故 $f+\lambda$ 为平移的双曲余弦函数乘以 $\pm1/C$。负号使 $f''<0$，结合两端为零可得 $f$ 在内部为正，反射成 $-f$ 可保持链长并降低势能，因而只取正号，得
+  \[
+    f(x)=C^{-1}\cosh(Cx+\tilde C)-\lambda.
+  \]
+  由边界条件 $f(-1)=f(1)=0$ 得 $\tilde C=0$、$\lambda=C^{-1}\cosh C$，故
+  \[
+    f(x)=C^{-1}\bigl(\cosh(Cx)-\cosh C\bigr).
+  \]
+  最后由链长条件
+  \[
+    l=\int_{-1}^1\sqrt{1+f'^2}\dd x
+    =\int_{-1}^1\cosh(Cx)\dd x
+    =\frac{2\sinh C}{C}
+  \]
+  确定 $C>0$。函数 $2\sinh C/C$ 的导数与 $C\cosh C-\sinh C$ 同号，后者从零起严格增加（因其导数为 $C\sinh C>0$）；又 $2\sinh C/C$ 在 $0$ 处的右极限为 $2$，在 $+\infty$ 处趋于 $+\infty$，故对 $l>2$ 存在唯一正解 $C$。
+
+  驻点未必是最小值点，还需进一步验证。为比较所有可行曲线的势能，从左端量弧长 $s$，把曲线参数化为 $(x(s),y(s))$，记对 $s$ 的导数为 $\dot x,\dot y$。由两端高度为零、水平距离为 $2$ 以及 $\dot x^2+\dot y^2=1$，先对 $\int_0^l y\,\dd s$ 分部积分再用 Cauchy--Schwarz 不等式，得
+  \[
+    E-\frac2C=\int_0^l\left[\left(\frac l2-s\right)\dot y-\frac{\dot x}C\right]\dd s
+    \ge-\int_0^l\sqrt{C^{-2}+(s-l/2)^2}\dd s.
+  \]
+  等号成立当且仅当单位切向量 $(\dot x,\dot y)$ 处处与 $(1/C,s-l/2)$ 同向。对上述悬链线，$s-l/2=\sinh(Cx)/C$ 且 $f'(x)=\sinh(Cx)$，恰好处处取等号；切向量与起点已定，曲线唯一，故它确为全局最小势能形状。
+\end{solution}
+
+\subsection{\texorpdfstring{$H^1$ 空间与弱导数}{H1 空间与弱导数}}
+
+§12.4 已经介绍了 $C[a,b]$ 上的范数、度量、完备性与 Banach 空间等基本概念。变分问题中更常使用的是包含导数平方积分的范数：
+\[
+  \|f\|_{H^1(a,b)}
+  :=\Bigl(\int_a^b|f(x)|^2\dd x\Bigr)^{1/2}
+  +\Bigl(\int_a^b|f'(x)|^2\dd x\Bigr)^{1/2}.
+\]
+将 $C^1[a,b]$ 按此范数完备化，得到的空间记为 $H^1(a,b)$。它不是 $C^1$ 空间；完备化过程中会加入一些导数不连续、甚至只在弱意义下存在的函数。
+
+以下用到实变函数中的几个基本事实：$L^p(a,b)$ 按几乎处处相等（允许相差一个长度为零的集合）认作同一元素，$1\le p<\infty$ 时范数为 $(\int_a^b|f|^p)^{1/p}$；$L^2(a,b)$ 对积分内积完备，光滑且在端点附近为零的函数全体 $C_c^\infty(a,b)$ 在其中稠密。
+
+\begin{courseconcept}
+\begin{definition}[弱导数]
+  设 $f,g\in L^1(a,b)$。若对任意测试函数 $\varphi\in C_c^\infty(a,b)$，都有
+  \[
+    \int_a^b f(x)\varphi'(x)\dd x
+    =-\int_a^b g(x)\varphi(x)\dd x,
+  \]
+  则称 $g$ 为 $f$ 的{\bfseries 弱导数}，记作 $f'=g$。
+\end{definition}
+\end{courseconcept}
+
+弱导数借分部积分定义，只在积分意义下（因而在几乎处处意义下）唯一确定，不能用来讨论个别点的逐点导数。
+
+\begin{example}[弱导数与点态导数的区别]
+  求 $f(x)=|x|$ 在 $(-1,1)$ 上的弱导数，并说明为何阶跃函数 $\mathbf 1_{(0,1)}$ 在 $(-1,1)$ 上没有平方可积的弱导数。
+\end{example}
+
+\begin{solution}
+  对任意 $\varphi\in C_c^\infty(-1,1)$，分段写开并用经典分部积分（利用 $\varphi(\pm1)=0$），得
+  \begin{align*}
+    \int_{-1}^1|x|\varphi'(x)\dd x
+    &=-\int_{-1}^0 x\varphi'(x)\dd x+\int_0^1 x\varphi'(x)\dd x\\
+    &=\int_{-1}^0\varphi(x)\dd x-\int_0^1\varphi(x)\dd x
+     =-\int_{-1}^1 g(x)\varphi(x)\dd x,
+  \end{align*}
+  其中
+  \[
+    g(x)=
+    \begin{cases}
+      1,&x\in(0,1),\\
+      -1,&x\in(-1,0).
+    \end{cases}
+  \]
+  故 $f(x)=|x|$ 的弱导数为上述分段常值函数 $g$，尽管它在 $x=0$ 处没有通常意义下的导数。
+
+  反过来，点态的几乎处处导数不能代替弱导数。阶跃函数 $\mathbf 1_{(0,1)}$ 在 $(-1,1)$ 上几乎处处导数为零，但对 $\varphi\in C_c^\infty(-1,1)$ 有
+  \[
+    \int_{-1}^1\mathbf 1_{(0,1)}(x)\varphi'(x)\dd x=\int_0^1\varphi'(x)\dd x=-\varphi(0),
+  \]
+  它不恒为零；下文还将说明具有平方可积弱导数的函数必有连续代表，而在零点两侧分别恒为 $0$ 与 $1$ 的函数不可能连续，故 $\mathbf 1_{(0,1)}$ 在 $(-1,1)$ 上没有平方可积的弱导数。
+\end{solution}
+
+借助弱导数，定义
+\[
+  H^1(a,b):=\{f\in L^2(a,b)\mid f'\in L^2(a,b)\},
+\]
+以及零边值子空间
+\[
+  H_0^1(a,b):=\{f\in H^1(a,b)\mid f(a)=f(b)=0\}.
+\]
+$H^1(a,b)$ 与 $H_0^1(a,b)$ 都是 Banach 空间，且 $C^1[a,b]$、$C_c^\infty(a,b)$ 分别在 $H^1$、$H_0^1$ 中稠密。其中 $H^1$ 元素的边界值 $f(a),f(b)$ 应理解为连续代表的取值（迹），而不能简单按单个点值理解。
+
+这两个 $H^1$ 描述为何一致？设 $f\in L^2(a,b)$ 的弱导数为 $g\in L^2(a,b)$，令 $G(x):=\int_a^x g(t)\dd t$。先说明 $G$ 的弱导数正是 $g$：由 $C_c^\infty(a,b)$ 在 $L^2(a,b)$ 中稠密，取光滑列 $g_n\in C^\infty[a,b]$ 使 $\|g_n-g\|_{L^2}\to0$，令 $G_n(x):=\int_a^x g_n(t)\dd t$。由 Cauchy--Schwarz 不等式，
+\[
+  |G_n(x)-G(x)|\le\sqrt{b-a}\,\|g_n-g\|_{L^2}\to0,
+\]
+故 $G_n\rightrightarrows G$。对光滑函数 $G_n$ 作经典分部积分得 $\int_a^b G_n\varphi'\,\dd x=-\int_a^b g_n\varphi\,\dd x$，令 $n\to\infty$ 即得 $\int_a^b G\varphi'\,\dd x=-\int_a^b g\varphi\,\dd x$，因此 $f-G$ 的弱导数为零。
+
+任何积分为零的测试函数都是一个测试函数的导数，只须从 $a$ 积起。固定积分为 $1$ 的测试函数 $\rho\in C_c^\infty(a,b)$，将任意 $\psi\in C_c^\infty(a,b)$ 换成积分为零的 $\psi-\rho\int_a^b\psi$，得
+\[
+  \int_a^b(f-G)\psi=c\int_a^b\psi,\qquad c=\int_a^b(f-G)\rho .
+\]
+由 $C_c^\infty$ 在 $L^2$ 中的稠密性，推出 $f=c+G$ 几乎处处成立。右端是唯一的连续代表，它在 $a,b$ 两点的值就是迹；由 $c$ 的表达式和 $\|G\|_\infty\le\sqrt{b-a}\,\|g\|_{L^2}$ 可知，端点值随 $f$ 在 $H^1$ 中连续变化。
+
+若 $f_n,f_n'$ 在 $L^2$ 中分别收敛，在弱导数定义式中取极限就知后一极限是前者的弱导数，故 $H^1$ 完备。反过来用光滑函数逼近 $g$，从 $a$ 积分并加 $c$ 就在 $H^1$ 中逼近 $f$。若两端为零，则 $\int_a^b g=0$，可选取紧支撑光滑逼近 $g_n$，再减去 $\rho\int_a^b g_n$ 使其积分为零而不影响收敛，此时积分所得函数在两端附近恒为零，这也说明了 $C_c^\infty(a,b)$ 在 $H_0^1(a,b)$ 中的稠密性。
+
+\begin{courseboard}
+\begin{theorem}[完备化]
+  任意度量空间 $(X,d)$ 都有完备化空间 $(\widetilde X,\tilde d)$，即存在最小的完备度量空间包含 $(X,d)$ 作为稠密子空间。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace 把每个尚未有极限的 Cauchy 列看作一个新点；若两列对应项的距离趋于零，则把它们视为同一点，并在等价类上以极限定义距离。
+
+  取 $X$ 中全部 Cauchy 列，按
+  \[
+    \{x_n\}\sim\{y_n\}\iff \lim_{n\to\infty}d(x_n,y_n)=0
+  \]
+  定义等价关系，令 $\widetilde X$ 为等价类全体，并定义
+  \[
+    \tilde d(\xi,\eta):=\lim_{n\to\infty}d(x_n,y_n),
+  \]
+  其中 $\{x_n\}\in\xi$，$\{y_n\}\in\eta$。
+
+  由三角不等式，$|d(x_n,y_n)-d(x_m,y_m)|\le d(x_n,x_m)+d(y_n,y_m)$，故极限存在；同一估计说明更换代表不影响极限。非负性、对称性和三角不等式由取极限得到，距离为零恰对应两列等价。
+
+  记常值列嵌入为 $i$，由常数极限得 $\tilde d(i(x),i(y))=\lim_{m}d(x,y)=d(x,y)$，故 $i$ 保持距离。若 $\xi=[(x_n)]$，则 $\tilde d(i(x_n),\xi)=\lim_m d(x_n,x_m)\to0$，故像稠密。对 $\widetilde X$ 中任一 Cauchy 列 $\xi_n$，可选 $u_n\in X$ 使 $\tilde d(i(u_n),\xi_n)<1/n$；于是 $(u_n)$ 是 $X$ 中的 Cauchy 列，$i(u_n)$ 趋于 $[(u_n)]$，故 $\xi_n$ 也趋于 $[(u_n)]$。
+\end{proof}
+
+具体地，$C^1[a,b]$ 在 $H^1$ 范数下的完备化就是 $H^1(a,b)$；而 $C_c^\infty(a,b)$ 在 $H^1$ 范数下的完备化就是 $H_0^1(a,b)$。这说明 $H^1$ 中的元素都可以用光滑函数逼近，但极限未必再具有逐点可导性。
+
+\subsection{Gateaux 导数与 Fréchet 导数}
+
+为了把变分法放到更一般的赋范线性空间中，需要将方向导数与全微分分别推广为 Gateaux 导数与 Fréchet 导数。
+
+\begin{courseconcept}
+\begin{definition}[Gateaux 导数]
+  设 $X$ 为 Banach 空间，$\Omega\subseteq X$ 为开集，$\mathcal F:\Omega\to\R$。若对任意 $\eta\in X$，函数 $t\mapsto\mathcal F(x_0+t\eta)$ 在 $t=0$ 处可导，则称 $\mathcal F$ 在 $x_0$ 处 {\bfseries Gateaux 可导}，并记
+  \[
+    d\mathcal F(x_0,\eta)
+    :=\frac{\dd}{\dd t}\Big|_{t=0}\mathcal F(x_0+t\eta).
+  \]
+  称 $d\mathcal F(x_0,\eta)$ 为 $\mathcal F$ 在 $x_0$ 处沿方向 $\eta$ 的 Gateaux 导数。
+\end{definition}
+\end{courseconcept}
+
+前面 §15.1 沿射线定义方向导数，只取右极限。本节要求对每个 $\eta\in X$ 都能从正、负两侧求出同一个极限，但仍未要求所得导数对方向线性。例如把 $x^3/(x^2+y^2)$ 在原点补为 $0$，沿 $(a,b)\ne0$ 的导数为 $a^3/(a^2+b^2)$，对方向不具可加性。
+
+\begin{courseboard}
+\begin{theorem}
+  若 $x_0$ 是 $\mathcal F$ 的局部极小值点，且 $\mathcal F$ 在 $x_0$ 处 Gateaux 可导，则
+  \[
+    d\mathcal F(x_0,\eta)=0,\qquad\forall\eta\in X.
+  \]
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  对固定 $\eta\in X$，函数 $\varphi(t)=\mathcal F(x_0+t\eta)$ 在 $t=0$ 处取极小值，故 $\varphi'(0)=0$。
+\end{proof}
+
+为了定义泛函的“梯度”，需要用到对偶空间。
+
+\begin{courseconcept}
+\begin{definition}[对偶空间]
+  设 $X$ 为 Banach 空间。$X$ 上全体有界线性泛函构成的集合记为 $X^*$，称为 $X$ 的{\bfseries 对偶空间}。对 $l\in X^*$，定义
+  \[
+    \|l\|_{X^*}:=\sup_{x\ne0}\frac{|l(x)|}{\|x\|_X}.
+  \]
+\end{definition}
+\end{courseconcept}
+
+对实 Hilbert 空间（即按内积诱导的范数完备的实内积空间），每个有界线性泛函都可唯一地表示为与空间中某个元素的内积。
+
+\begin{courseboard}
+\begin{theorem}[Riesz 表示定理]
+  设 $H$ 为实 Hilbert 空间。对任意 $l\in H^*$，存在唯一的 $y_l\in H$，使得
+  \[
+    l(x)=\langle x,y_l\rangle,\qquad\forall x\in H.
+  \]
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace 若 $l\ne0$，只需找到一个垂直于零空间 $\ker l$ 的非零向量，它就是闭超平面 $\{l=1\}$ 中离原点最近的点；利用平行四边形恒等式可证明最小化序列必为 Cauchy 列。
+
+  若 $l=0$，取 $y_l=0$ 即可。下设 $l\ne0$，考虑闭仿射子空间 $A:=\{x\in H\mid l(x)=1\}$，记 $d:=\inf_{x\in A}\|x\|$。取 $x_n\in A$ 使 $\|x_n\|\to d$。由于中点 $\frac12(x_n+x_m)$ 仍在 $A$ 中，有 $\bigl\|\frac12(x_n+x_m)\bigr\|\ge d$；由平行四边形恒等式，
+  \[
+    \|x_n-x_m\|^2=2\|x_n\|^2+2\|x_m\|^2-4\Bigl\|\frac{x_n+x_m}{2}\Bigr\|^2
+    \le2\|x_n\|^2+2\|x_m\|^2-4d^2\longrightarrow0.
+  \]
+  由 $H$ 的完备性与 $A$ 的闭性，存在极限 $u\in A$ 满足 $\|u\|=d>0$。对任意 $z\in\ker l$ 与 $t\in\R$，有 $u+tz\in A$，故 $\|u+tz\|^2=\|u\|^2+2t\langle u,z\rangle+t^2\|z\|^2$ 在 $t=0$ 处取最小值，从而 $\langle u,z\rangle=0$。对任意 $x\in H$，因 $z:=x-l(x)u\in\ker l$，有 $\langle x-l(x)u,u\rangle=0$，即
+  \[
+    l(x)=\Bigl\langle x,\frac{u}{\|u\|^2}\Bigr\rangle.
+  \]
+  取 $y_l:=u/\|u\|^2$ 即证存在性。若 $y_l,\tilde y_l$ 均满足条件，则 $y_l-\tilde y_l$ 与 $H$ 中所有元素正交，特别地与自身正交，故 $y_l=\tilde y_l$。
+\end{proof}
+
+因此 Hilbert 空间的对偶空间可以与其自身等同。例如 $L^2(a,b)$ 上的有界线性泛函都可写成 $f\mapsto\int_a^b f(x)g(x)\dd x$（$g\in L^2(a,b)$）的形式。对一般的 $L^p$（$1<p<+\infty$），其对偶空间是 $L^q$（$\frac1p+\frac1q=1$），这些内容在实变函数与泛函分析中会进一步讨论。
+
+\begin{courseconcept}
+\begin{definition}[Fréchet 导数]
+  设 $\mathcal F:\Omega\to\R$，$x_0\in\Omega$。若存在 $l\in X^*$，使得
+  \[
+    \bigl|\mathcal F(x)-\mathcal F(x_0)-l(x-x_0)\bigr|
+    =o\bigl(\|x-x_0\|_X\bigr),
+  \]
+  则称 $\mathcal F$ 在 $x_0$ 处 {\bfseries Fréchet 可导}，记 $\mathcal F'(x_0)=l$，并称之为 Fréchet 导数，也记作
+  \[
+    \frac{\delta\mathcal F}{\delta x}(x_0)=l.
+  \]
+\end{definition}
+\end{courseconcept}
+
+正如有限维中全微分蕴含方向导数一样，Fréchet 可导也直接蕴含 Gateaux 可导。
+
+\begin{courseboard}
+\begin{theorem}
+  若 $\mathcal F$ 在 $x_0$ 处 Fréchet 可导，则它也在 $x_0$ 处 Gateaux 可导，且
+  \[
+    d\mathcal F(x_0,\eta)=\mathcal F'(x_0)(\eta),
+    \qquad\forall\eta\in X.
+  \]
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  由 Fréchet 可导，
+  \[
+    \mathcal F(x_0+t\eta)-\mathcal F(x_0)
+    =t\mathcal F'(x_0)(\eta)+o(|t|).
+  \]
+  两边除以 $t$ 并令 $t\to0$，即得结论。
+\end{proof}
+
+\begin{courseboard}
+\begin{theorem}
+  设 $\mathcal F$ 在 $\Omega$ 上 Gateaux 可导，且对每个 $x\in\Omega$，存在 $l_x\in X^*$，使得
+  \[
+    d\mathcal F(x,\eta)=l_x(\eta),\qquad\forall\eta\in X.
+  \]
+  若 $x\mapsto l_x$ 在 $x_0$ 处按对偶范数连续，则 $\mathcal F$ 在 $x_0$ 处 Fréchet 可导，且 $\mathcal F'(x_0)=l_{x_0}$。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace 让方向随增量 $h$ 一起改变。在线段上减去预期的线性部分，再用对偶范数统一控制剩下的变化率。
+
+  任取充分小的 $h\in X$，使 $x_0+th\in\Omega$ 对所有 $t\in[0,1]$ 成立。令
+  \[
+    g(t):=\mathcal F(x_0+th)-\mathcal F(x_0)-t l_{x_0}(h).
+  \]
+  则 $g(0)=0$，且
+  \[
+    g'(t)=d\mathcal F(x_0+th,h)-l_{x_0}(h)
+    =\bigl(l_{x_0+th}-l_{x_0}\bigr)(h).
+  \]
+  由一元中值定理，存在 $\theta\in(0,1)$ 使得
+  \[
+    \bigl|\mathcal F(x_0+h)-\mathcal F(x_0)-l_{x_0}(h)\bigr|
+    =|g'(\theta)|\le\|l_{x_0+\theta h}-l_{x_0}\|_{X^*}\|h\|_X .
+  \]
+  虽然 $\theta$ 依赖于 $h$，但 $\|\theta h\|_X\le\|h\|_X$。由 $x\mapsto l_x$ 在 $x_0$ 处的连续性，左端为 $o(\|h\|_X)$，这正是 Fréchet 可导的定义。
+\end{proof}
+
+这里关键的是所有单位方向上的误差都受同一个对偶范数控制；仅对每个固定方向分别讨论连续性，不能直接得到这一估计。
+
+回到引子问题，在 $X=H_0^1(0,1)$ 上取 $f\in L^2(0,1)$，令
+\[
+  \mathcal F(v)=\int_0^1\Bigl(\frac12v'^2+fv\Bigr)\dd x.
+\]
+对 $\eta\in H_0^1(0,1)$，
+\[
+  d\mathcal F(v,\eta)=\int_0^1(v'\eta'+f\eta)\dd x.
+\]
+若 $u$ 是极小值点，则
+\[
+  \int_0^1(u'\eta'+f\eta)\dd x=0,
+  \qquad\forall\eta\in H_0^1(0,1).
+\]
+这就是 Euler--Lagrange 方程
+\[
+  -u''+f=0,\qquad u\in H_0^1(0,1)
+\]
+的\emph{弱形式}，其中 $\eta$ 称为测试函数。若 $u$ 只有 $H^1$ 正则性，则 $-u''$ 未必是函数；上式应理解为 $(-u''+f)$ 作为 $H_0^1$ 的对偶空间中的元素作用于 $\eta$。若 $u\in C^2$，分部积分只能先得到 $u''=f$ 几乎处处成立；若 $f$ 也连续，两边便逐点相等，此时称 $u$ 为经典解。
+
+更具体地，对固定 $v\in H_0^1$，定义
+\[
+  l_v(\eta):=\int_0^1(v'\eta'+f\eta)\dd x.
+\]
+由 Cauchy--Schwarz 不等式，
+\[
+  |l_v(\eta)|
+  \le\|v'\|_{L^2}\|\eta'\|_{L^2}+\|f\|_{L^2}\|\eta\|_{L^2}
+  \le\bigl(\|v'\|_{L^2}+\|f\|_{L^2}\bigr)\|\eta\|_{H^1},
+\]
+故 $l_v\in(H_0^1)^*$。又对 $v,w\in H_0^1$，
+\[
+  |(l_v-l_w)(\eta)|=\left|\int_0^1(v-w)'\eta'\dd x\right|
+  \le\|v-w\|_{H^1}\|\eta\|_{H^1},
+\]
+故 $\|l_v-l_w\|_{(H_0^1)^*}\le\|v-w\|_{H^1}$，即 $v\mapsto l_v$ 连续。由上述定理，$\mathcal F$ 在任意 $v$ 处 Fréchet 可导，且 $\mathcal F'(v)=l_v$。因此极小值点 $u$ 满足 $\mathcal F'(u)=0$，这正是弱形式
+\[
+  \int_0^1(u'\eta'+f\eta)\dd x=0,\qquad\forall\eta\in H_0^1(0,1).
+\]
+
+把弱形式中的测试函数取遍 $H_0^1$，与只取遍 $C_c^\infty$ 是等价的，因为 $C_c^\infty$ 在 $H_0^1$ 中稠密。例如取 $\eta=v-u$，即得 $\mathcal F(v)-\mathcal F(u)=\|(v-u)'\|_{L^2}^2/2$，因而这里弱方程对极小性也是充分条件。
+
+\begin{remark}[正则性]
+  在 $H_0^1$ 中得到的极小值点先验地只有 $H^1$ 正则性。若 $f$ 更光滑，则可以通过 Euler--Lagrange 方程证明 $u$ 具有更高阶的光滑性；粗略地说，$u$ 比 $f$ 多两阶导数。先在低正则性空间中证明存在性，再提升正则性，是变分法与偏微分方程中常用的方法。对这个一维问题可直接看出增益：把测试函数限于 $C_c^\infty(0,1)$，弱形式就说明 $u'$ 的弱导数为 $f$；由前面关于连续代表的结论，$u'(x)=c+\int_0^x f(t)\dd t$ 几乎处处成立，再积分一次就得到引子中的公式。当 $f$ 连续时，所得代表为 $C^2$，且逐点满足 $u''=f$。
+\end{remark}
+
+\Needspace{13\baselineskip}
+\subsection{最小值点的唯一性}
+
+与有限维情形一样，泛函的凸性是保证极小值点唯一的关键结构条件。
+
+\begin{courseconcept}
+\begin{definition}[凸泛函]
+  设 $\Omega$ 为线性空间中的凸集，$\mathcal F:\Omega\to\R$。若对任意 $x_1,x_2\in\Omega$、$\theta\in(0,1)$，都有
+  \[
+    \mathcal F\bigl(\theta x_1+(1-\theta)x_2\bigr)
+    \le\theta\mathcal F(x_1)+(1-\theta)\mathcal F(x_2),
+  \]
+  则称 $\mathcal F$ 为{\bfseries 凸泛函}；若不等号严格成立（$x_1\ne x_2$），则称其为{\bfseries 严格凸}。
+\end{definition}
+\end{courseconcept}
+
+当泛函严格凸时，如果存在极小值点，它必定是唯一的。
+
+\begin{courseboard}
+\begin{theorem}
+  严格凸泛函若存在最小值点，则最小值点唯一。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  若 $x_1\ne x_2$ 都是最小值点，则
+  \[
+    \mathcal F\Bigl(\frac{x_1+x_2}{2}\Bigr)
+    <\frac{\mathcal F(x_1)+\mathcal F(x_2)}2
+    =\min\mathcal F,
+  \]
+  矛盾。
+\end{proof}
+
+对引子问题，直接计算得
+\[
+  \theta\mathcal F(v_1)+(1-\theta)\mathcal F(v_2)
+  -\mathcal F(\theta v_1+(1-\theta)v_2)
+  =\frac{\theta(1-\theta)}2\int_0^1(v_1'-v_2')^2\dd x>0
+\]
+（$v_1\ne v_2$），因为若导数几乎处处相等，则两函数相差常数，由零边值可知二者相等。故 $\mathcal F$ 严格凸，引子问题的最小值点若存在，则必唯一。
+
+\subsection{最小值点的存在性}
+
+先回顾多元函数的情形：若 $\Omega\subseteq\R^n$ 非空且紧，$f:\Omega\to\R$ 连续，则 $f$ 在 $\Omega$ 上取到最小值。证明的关键是：
+\begin{enumerate}[label=(\arabic*)]
+  \item 取最小化序列 $\{x_n\}$，使 $f(x_n)\to\inf f$；
+  \item 由列紧性抽出收敛子列 $x_{n_k}\to x_*$；
+  \item 由连续性得 $f(x_*)=\inf f$。
+\end{enumerate}
+
+在无穷维 Banach 空间中，有界闭集未必列紧。例如 $\ell^2$（平方可和实数列按平方和的平方根为范数）中的标准基
+\[
+  e_n=(0,\dots,0,1,0,\dots)
+\]
+满足 $\|e_n\|_{\ell^2}=1$，但任意 $m\ne n$ 都有 $\|e_m-e_n\|_{\ell^2}=\sqrt2$，故没有收敛子列。
+
+补救办法是引入比范数收敛更弱的收敛性。
+
+\begin{courseconcept}
+\begin{definition}[弱收敛]
+  设 $X$ 为 Banach 空间，$\{x_n\}\subseteq X$，$x\in X$。若对任意 $l\in X^*$，都有
+  \[
+    l(x_n)\to l(x),
+  \]
+  则称 $\{x_n\}$ {\bfseries 弱收敛}到 $x$，记作 $x_n\rightharpoonup x$。
+\end{definition}
+\end{courseconcept}
+
+范数收敛蕴含弱收敛，反之不然。例如 $\ell^2$ 中的 $\{e_n\}$ 弱收敛到 $0$，因为按 Riesz 表示定理，任一固定泛函在 $e_n$ 上的值是某个平方可和数列的第 $n$ 项，它趋于零，但 $e_n$ 不按范数收敛到 $0$。若 $x_n\rightharpoonup x$，则
+\[
+  \|x\|\le\liminf_{n\to+\infty}\|x_n\|,
+\]
+这正是范数在弱收敛下只有下半连续性的表现（在 Hilbert 空间中，$x\ne0$ 时用单位向量 $x/\|x\|$ 测试即可；在一般赋范空间中，用 Hahn--Banach 定理把 $\alpha x\mapsto\alpha\|x\|$ 保范延拓为线性泛函，仍可作同一估计）。
+
+\begin{courseboard}
+\begin{theorem}[自反空间闭单位球的弱列紧性]
+  设 $X$ 为自反 Banach 空间（即自然映射 $x\mapsto(l\mapsto l(x))$ 从 $X$ 映满 $X^{**}$）。则 $X$ 的范数单位闭球
+  \[
+    B_1:=\{x\in X\mid\|x\|\le1\}
+  \]
+  是弱列紧的：任意 $\{x_n\}\subseteq B_1$ 都有子列 $\{x_{n_k}\}$ 及 $x_*\in B_1$，使得
+  \[
+    x_{n_k}\rightharpoonup x_*.
+  \]
+\end{theorem}
+\end{courseboard}
+
+许多常见的 Banach 空间都是自反的，例如 Hilbert 空间、$\ell^2$、$L^p(a,b)$（$1<p<+\infty$）等；对这些空间，有界闭凸集都是弱列紧的。一般自反 Banach 空间情形的证明参见本回延伸阅读所列文献（注意 Banach--Alaoglu 定理直接给出的是对偶闭单位球的弱星紧性，单凭一般拓扑紧性尚不能断言序列有收敛子列）；下面给出本节所需的 Hilbert 空间情形的直接抽取证明。
+
+\begin{proof}[Hilbert 空间情形的直接证明]
+  \textbf{思路：}\enspace 把序列张成的闭子空间用可数标准正交系描述，用对角线法使所有坐标同时收敛；对空间中任意测试向量 $y$，先将其正交分解为子空间内分量与正交补分量，后者与序列及极限都正交，前者则受 Bessel 不等式控制尾项。
+
+  设 $H$ 为实 Hilbert 空间，$\{x_n\}\subseteq B_1$。对序列 $\{x_n\}$ 逐个作 Gram--Schmidt 正交化（略去线性相关的项），得到有限或可数的标准正交系 $\{e_j\}$，记其张成的闭子空间为 $M:=\overline{\operatorname{span}\{x_n\}}=\overline{\operatorname{span}\{e_j\}}$。每个 $x_n$ 都是 $\{e_j\}$ 的有限线性组合。对每个指标 $j$，数列 $\{\langle x_n,e_j\rangle\}$ 落在 $[-1,1]$ 内；逐坐标抽子列（坐标无穷多时取对角子列），得子列 $\{x_{n_k}\}$ 使每个 $\langle x_{n_k},e_j\rangle\to a_j$。因对任意有限个指标 $j\le m$ 都有 $\sum_{j\le m}|\langle x_{n_k},e_j\rangle|^2\le\|x_{n_k}\|^2\le1$，令 $k\to\infty$ 再令 $m\to\infty$ 得 $\sum_j|a_j|^2\le1$，故 $x_*:=\sum_j a_je_j$ 在 $M$ 中收敛且 $\|x_*\|\le1$。
+
+  任取 $y\in H$。对任意 $m$，由勾股定理得 $\|y\|^2-\sum_{j\le m}|\langle y,e_j\rangle|^2=\|y-\sum_{j\le m}\langle y,e_j\rangle e_j\|^2\ge0$，故 $\sum_j|\langle y,e_j\rangle|^2\le\|y\|^2<\infty$，从而级数 $y_\parallel:=\sum_j\langle y,e_j\rangle e_j$ 在 $M$ 中收敛。令 $y_\perp:=y-y_\parallel$，则对每个 $j$ 均有 $\langle y_\perp,e_j\rangle=0$，因此 $y_\perp\perp M$。由于 $x_{n_k}-x_*\in M$，有 $\langle x_{n_k}-x_*,y_\perp\rangle=0$，于是
+  \[
+    \langle x_{n_k}-x_*,y\rangle=\langle x_{n_k}-x_*,y_\parallel\rangle
+    =\sum_{j\le m}\langle x_{n_k}-x_*,e_j\rangle\langle y,e_j\rangle
+    +\Bigl\langle x_{n_k}-x_*,\sum_{j>m}\langle y,e_j\rangle e_j\Bigr\rangle.
+  \]
+  当 $m$ 固定时，前 $m$ 项随 $k\to\infty$ 趋于 $0$；第二项的绝对值由 Cauchy--Schwarz 不等式不超过 $\|x_{n_k}-x_*\|\bigl(\sum_{j>m}|\langle y,e_j\rangle|^2\bigr)^{1/2}\le2\bigl(\sum_{j>m}|\langle y,e_j\rangle|^2\bigr)^{1/2}$，可借选取足够大的 $m$ 使其任意小。因此 $\langle x_{n_k},y\rangle\to\langle x_*,y\rangle$ 对一切 $y\in H$ 成立；由 Riesz 表示定理，即 $x_{n_k}\rightharpoonup x_*$。
+\end{proof}
+
+为从最小化序列得到有界性，需要泛函的强制性。
+
+\begin{courseconcept}
+\begin{definition}[强制]
+  若 $\|x\|\to+\infty$ 时 $\mathcal F(x)\to+\infty$，则称 $\mathcal F$ 是{\bfseries 强制}的。
+\end{definition}
+\end{courseconcept}
+
+若 $\mathcal F$ 强制，则对任意 $c\in\R$，下水平集 $\{x\in X\mid\mathcal F(x)\le c\}$ 在范数意义下有界；否则存在 $\|x_n\|\to+\infty$ 而 $\mathcal F(x_n)\le c$，与强制性矛盾。
+
+此外还需要弱下半连续性。
+
+\begin{courseconcept}
+\begin{definition}[序列弱下半连续]
+  若对任意 $x_n\rightharpoonup x$，都有
+  \[
+    \mathcal F(x)\le\liminf_{n\to+\infty}\mathcal F(x_n),
+  \]
+  则称 $\mathcal F$ 是{\bfseries 序列弱下半连续}的。
+\end{definition}
+\end{courseconcept}
+
+把强制性与序列弱下半连续性结合起来，便得到变分法直接方法的核心存在性定理。
+
+\begin{courseboard}
+\begin{theorem}[最小值点存在性]
+  设 $X$ 为自反 Banach 空间，$\mathcal F:X\to\R$ 强制且序列弱下半连续。则 $\mathcal F$ 在 $X$ 上有下界，并存在最小值点。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace 强制性把函数值有上界的序列限制在一个闭球内。抽出弱收敛子列后，极限点的值只要不高于原序列的下极限，就能实现下确界。
+
+  先证下有界。若不然，存在 $x_n$ 使 $\mathcal F(x_n)\le-n$。由强制性，$\{x_n\}$ 有界；由自反空间中闭球的弱列紧性，存在子列 $x_{n_k}\rightharpoonup x_*$。由弱下半连续性，
+  \[
+    \mathcal F(x_*)\le\liminf_{k\to\infty}\mathcal F(x_{n_k})=-\infty,
+  \]
+  与 $\mathcal F(x_*)$ 为有限实数矛盾。
+
+  再取最小化序列 $\tilde x_n$，使 $\mathcal F(\tilde x_n)\to\inf\mathcal F$。由强制性，$\{\tilde x_n\}$ 有界；抽弱收敛子列 $\tilde x_{n_k}\rightharpoonup\tilde x_*$，则
+  \[
+    \mathcal F(\tilde x_*)\le\liminf_{k\to\infty}\mathcal F(\tilde x_{n_k})
+    =\inf\mathcal F.
+  \]
+  故 $\mathcal F(\tilde x_*)=\inf\mathcal F$，即 $\tilde x_*$ 为最小值点。
+\end{proof}
+
+\begin{example}[引子问题的最小值点]
+  取 $X=H_0^1(0,1)$，$f\in L^2(0,1)$，
+  \[
+    \mathcal F(v)=\int_0^1\Bigl(\frac12v'^2+fv\Bigr)\dd x.
+  \]
+  证明 $\mathcal F$ 在 $X$ 上有唯一最小值点。
+\end{example}
+
+\begin{proof}
+  \textbf{思路：}\enspace 二次项只含导数，需要先用零边值条件控制函数本身（Poincaré 不等式）以验证强制性；然后将能量拆成弱下半连续的导数平方范数与弱连续的线性项。
+
+  前面取的范数是 $\|v\|_{L^2}+\|v'\|_{L^2}$，它与 $\bigl(\|v\|_{L^2}^2+\|v'\|_{L^2}^2\bigr)^{1/2}$ 等价，两者相差至多 $\sqrt2$ 倍。后者来自内积 $\int_0^1(vw+v'w')\dd x$。因等价范数给出同样的有界线性泛函和弱收敛，可用这一 Hilbert 空间结构，故 $H_0^1(0,1)$ 自反。
+
+  先证明 Poincaré 不等式。对 $v\in C_c^1(0,1)$，由微积分基本定理，
+  \[
+    v(x)=\int_0^xv'(t)\dd t.
+  \]
+  由 Cauchy--Schwarz 不等式，
+  \[
+    |v(x)|^2\le x\int_0^x|v'(t)|^2\dd t\le\int_0^1|v'(t)|^2\dd t.
+  \]
+  对 $x\in(0,1)$ 积分得 $\|v\|_{L^2}^2\le\|v'\|_{L^2}^2$。由 $C_c^1(0,1)$ 在 $H_0^1(0,1)$ 中稠密，该不等式对一切 $v\in H_0^1(0,1)$ 成立。由此，利用 Young 不等式 $\|f\|_{L^2}\|v'\|_{L^2}\le\frac14\|v'\|_{L^2}^2+\|f\|_{L^2}^2$，得
+  \begin{align*}
+    \mathcal F(v)
+    &\ge\frac12\|v'\|_{L^2}^2-\|f\|_{L^2}\|v\|_{L^2}\\
+    &\ge\frac12\|v'\|_{L^2}^2-\|f\|_{L^2}\|v'\|_{L^2}\\
+    &\ge\frac14\|v'\|_{L^2}^2-\|f\|_{L^2}^2.
+  \end{align*}
+  又因 $\|v\|_{H^1}=\|v\|_{L^2}+\|v'\|_{L^2}\le2\|v'\|_{L^2}$，当 $\|v\|_{H^1}\to+\infty$ 时必有 $\|v'\|_{L^2}\to+\infty$，从而 $\mathcal F(v)\to+\infty$，故 $\mathcal F$ 强制。
+
+  若 $v_n\rightharpoonup v$ 于 $H_0^1$，对每个 $g\in L^2$，映射 $w\mapsto\int_0^1gw\dd x$ 和 $w\mapsto\int_0^1gw'\dd x$ 都是 $H_0^1$ 上的有界线性泛函，因此 $v_n\rightharpoonup v$ 且 $v_n'\rightharpoonup v'$ 于 $L^2$。由 $L^2$ 范数的弱下半连续性，
+  \[
+    \int_0^1v'^2\dd x
+    \le\liminf_{n\to\infty}\int_0^1v_n'^2\dd x,
+  \]
+  而 $\int_0^1fv_n\dd x\to\int_0^1fv\dd x$。故 $\mathcal F(v)\le\liminf_{n\to\infty}\mathcal F(v_n)$，即 $\mathcal F$ 序列弱下半连续。由最小值点存在性定理，最小值点存在；再由严格凸性，最小值点唯一。
+\end{proof}
+
+\begin{remark}
+  在这个例子里，若 $f\in C^k[0,1]$，由 $u'$ 的积分表示可得 $u\in C^{k+2}[0,1]$，且 $-u''+f=0$ 逐点成立。
+
+  能量只能控制导数的平方积分，不能控制导数的最大值。取非零 $\eta\in C_c^\infty(-1/2,1/2)$，令 $v_n(x)=n^{-1/2}\eta(n(x-1/2))$。换元可见 $\|v_n'\|_{L^2}$ 不变，而 $\|v_n'\|_\infty$ 按 $\sqrt n$ 增长，故在带通常范数的零边值 $C^1$ 空间中，$\mathcal F$ 不强制；若只用 $L^2$，则函数未必有平方可积的弱导数，能量甚至未必有有限值。$H_0^1$ 同时保留了边界条件和能量估计。
+\end{remark}
+
+从本回开头的线性近似到这里，方向的选取始终由约束决定。在等式约束下的极值点，目标函数的微分作用于任一双侧可微的可行曲线的切向量，所得都为零；在弦的例子中，两端固定就要求扰动在两端为零，若放开一端，分部积分留下的边界项还要单独为零。一阶条件找到了候选者，能量差的平方项与直接法才说明它确实使能量最小。
+
+\begin{chapterreview}
+\ReviewSection{一张切平面要同时适合所有方向}
+ 在 $(1,1)$ 附近，$xy^2$ 的增量为 $h+2k+2hk+k^2+hk^2$。除去 $h+2k$，每一项除以 $r=\sqrt{h^2+k^2}$ 后都趋于零。这就是可微性的要求。对映射 $F:\R^n\to\R^m$，在 $a$ 处可微是指存在同一个线性映射 $A$，使
+\[
+  F(a+h)=F(a)+Ah+o(|h|).
+\]
+沿坐标轴取增量，知 $A=DF(a)$ 的第 $j$ 列是对第 $j$ 个变量的偏导向量。标量函数有 $Df(a)h=\nabla f(a)\cdot h$，单位方向上最大变化率为 $|\nabla f(a)|$。
+
+各方向分别可导仍不足以保证可微。把 $x^3/(x^2+y^2)$ 在原点补为零，沿直线 $t\mapsto(tu,tv)$ 在 $t=0$ 的导数（$(u,v)\ne0$）是 $u^3/(u^2+v^2)$，它不可能由一个线性映射给出。实用的充分条件是偏导在邻域存在且在该点连续。逐个改变坐标，每一步用一元中值定理，把偏导的取值点移回 $a$ 时，总误差由 $o(1)\sum_j|h_j|=o(|h|)$ 控制。
+
+\ReviewSection{沿一条线使用一元定理}
+ 把 $F$ 的增量代入 $G$ 的线性近似，由于 $F(a+h)-F(a)=O(|h|)$，两层余项都为 $o(|h|)$，故 $D(G\circ F)(a)=DG(F(a))DF(a)$，矩阵顺序由作用次序确定。在包含线段的开集上，取 $g(t)=f(a+th)$，有 $g'(t)=Df(a+th)h$。标量函数可直接应用中值定理。向量值时各分量的中间点可能不同，总增量非零时可投影到它的单位方向再估计其长度。
+
+若 $f$ 为 $C^2$ 函数，混合偏导相等，沿线段的二阶导数为 $h^{\mathsf{T}}H_f(a+th)h$，其中 $H_f$ 是二阶偏导矩阵。在凸开集上，这个量对所有线段非负恰好说明 $f$ 凸。在内点极小处梯度为零，二阶型半正定。反过来，若驻点处正定，则单位球面上的二阶型有正下界，故 Taylor 展开中二次项压过 $o(|h|^2)$，得到严格极小。若只有半正定，$x^2+y^4$ 与 $x^2-y^4$ 在原点的二阶型相同，后者沿两坐标轴却异号。
+
+\ReviewSection{先确定哪些量可以作坐标}
+ 设 $F(x,y)=0$ 是 $m$ 个 $C^k$ 方程（$k\ge1$），$y$ 有 $m$ 个分量。若在解处 $D_yF$ 可逆，附近就有唯一的 $C^k$ 解支 $y=\varphi(x)$。一元未知量时，偏导不为零使竖直截线上的函数严格单调。在原解上下各取一点使函数值异号，连续性使邻近截线仍有这对异号值，故每条邻近截线在此区间恰有一个零点。在任一零点上下任意近处重做异号论证，得到解支连续。再对两解点间的线段用中值定理，除以不趋于零的 $F_y$，即得可微性。方程组可选一个非零偏导逐次消元，剩余方程的导数矩阵对应同样的消元运算，仍可逆。对恒等式求导得
+\[
+  D\varphi=-(D_yF)^{-1}D_xF .
+\]
+把 $G(x)-z=0$ 视为关于 $x$ 的方程，对 $C^k$ 映射 $G$，若 $DG(x_0)$ 可逆，就得到局部 $C^k$ 逆映射，且 $D(G^{-1})(G(x_0))=DG(x_0)^{-1}$。可逆性只保证局部结论，例如 $(\ee^x\cos y,\ee^x\sin y)$ 对 $y$ 有周期。
+
+\ReviewSection{约束、极值与曲线曲面的切法几何}
+ 以下设目标函数与各约束在考察点附近均为 $C^1$。若若干等式约束的梯度线性无关，隐函数定理使每个满足线性化约束的方向都成为可行曲线的切向量；极值点处 $Df$ 在这些方向上为零，故 $\nabla f$ 是约束梯度的线性组合（Lagrange 乘子法）。加入不等式约束 $g_j\le0$ 后，当所有等式约束与取等号的不等式约束的梯度一起线性无关时，可借逆映射定理将它们补成局部坐标：自由坐标的偏导数为零，而取等号的不等式坐标只能向负侧变动，因而极小点处不等式乘子非负、未取等号时乘子为零（KKT 必要条件）；退化点则须单独检验。
+
+这一局部参数化观点直接给出了曲线与曲面的几何方程。正则参数曲线的切向量为速度 $\vec r'(t_0)$，隐式空间曲线 $F=G=0$ 的切向量垂直于两梯度，可取 $\nabla F\times\nabla G$；显式曲面 $z=f(x,y)$ 的法向量为 $(f_x,f_y,-1)^{\mathsf{T}}$，隐式等值面 $F=0$ 的法向量为 $\nabla F$，参数曲面 $\vec\Phi(u,v)$ 的法向量为 $\partial_u\vec\Phi\times\partial_v\vec\Phi$。回到回首的 $z=xy^2$，其在 $(1,1,1)$ 处的切平面恰是 $z-1=(x-1)+2(y-1)$，而等高线 $xy^2=1$ 的斜率 $-1/2$ 则由同一微分在 $\dd z=0$ 时给出。
+
+\ReviewSection{把位移换成函数}
+ 固定 $u(a),u(b)$，使 $\int_a^b h(x,u,u')\dd x$ 极小。对两端取零的扰动 $\eta$，代入 $u+t\eta$ 并令关于 $t$ 的导数在零点消失，得 $\int_a^b(h_u\eta+h_p\eta')\dd x=0$，其中 $p$ 代表第三个变量。足够光滑时分部积分，用支撑在任一小区间内的非负扰动排除连续系数有严格正值或负值，故 $h_u-(h_p)'=0$。若右端点的函数值可动，边界项还要求 $h_p(b)=0$。
+
+例如在 $[0,1]$ 上两端固定为零，取 $f\in L^2(0,1)$，令 $\mathcal F(v)=\int_0^1(v'^2/2+fv)\dd x$。可在 $H_0^1$，即函数与弱导数均平方可积且两端迹为零的空间中求解。弱导数 $g$ 由所有紧支撑光滑函数 $\eta$ 的等式 $\int v\eta'=-\int g\eta$ 确定。一维中可用 $c+\int_0^xg(t)\dd t$ 作连续代表，迹就是它的端点值。取范数 $(\|v\|_{L^2}^2+\|v'\|_{L^2}^2)^{1/2}$。对任意扰动 $w$，一次项 $\int_0^1(v'w'+fw)\dd x$ 是有界线性泛函，余项正好是 $\|w'\|_{L^2}^2/2$，因此给出了对所有方向统一有效的 Fréchet 微分。若一次项恒为零，余项非负且仅在 $w=0$ 时为零，故有唯一最小值点。
+
+存在性也可直接从能量出发。由 $v(x)=\int_0^x v'$ 得 Poincaré 不等式 $\|v\|_{L^2}\le\|v'\|_{L^2}$。当 $f\in L^2$ 时，线性项的绝对值至多为 $\|f\|_{L^2}\|v'\|_{L^2}$，最小化序列因而有界。这里 $H_0^1$ 是 Hilbert 空间，有界列可抽弱收敛子列，即每个有界线性泛函在子列上的值都收敛到它在极限处的值。用任意平方可积函数与导数作内积也是这样的泛函，故导数也在 $L^2$ 中弱收敛。线性项收敛，导数的平方范数在极限处不超过下极限，故极限实现下确界。
+\end{chapterreview}
+
+\Needspace{5\baselineskip}
+\begin{furtherreading}
+本班《隐映射唯一性的说明》（6 月 8 日）与《带有不等式约束的多元函数极值问题简介》（6 月 10 日）分别对应 §15.6 和 §15.8。《中册》§15.6 第 291--293 页，定理 15.6.2。对照 §15.6 的两支解，逐一标出导数的取值点，再用线段上的平均矩阵核对唯一性。第 294--295 页定理 15.6.3 另从恒等映射的小扰动出发，用压缩映射原理直接构造逆。§15.10 中一般自反 Banach 空间闭单位球的弱列紧性证明，可参看 L.~C.~Evans 的 \emph{Partial Differential Equations}（第 2 版）附录 D.4 第 678 页定理 3。
+\end{furtherreading}

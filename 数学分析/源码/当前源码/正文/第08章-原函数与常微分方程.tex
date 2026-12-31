@@ -1,0 +1,1865 @@
+\chapter{接折线寻回原函数\quad 定初值追问解几何}
+
+已知小车在时刻 $x$ 的速度为 $2x$，求导可验 $x^2+c$ 是位置函数，而中值定理保证这已穷尽同一区间上的全部答案。若速度换成一般的连续函数 $f(x)$，即使尚不借助定积分，也能用折线逼近直接造出它的原函数（§8.1–8.2），再借换元、分部与部分分式把有理式、三角有理式及常见无理式化为初等原函数（§8.3–8.6）。当速度不仅依赖时刻 $x$，还依赖当前位置 $y$ 时，方程变成常微分方程 $y'=f(x,y)$，不再能直接积分。本回后半（§8.7–8.10）将介绍分离变量、线性方程与二阶常系数方程的解法，并借助 $y'=\sqrt y$ 与 $y'=y^2$ 等反例阐明：连续性仅给局部存在性，要使初值唯一决定轨迹，还须对位置变量控制斜率（Lipschitz 条件）。
+
+本回讨论原函数时，所指区间均非退化（至少含两个不同的点）。
+
+\BookSection{8.1}{原函数与积分常数}
+
+\begin{courseconcept}
+\begin{definition}
+  设 $I\subseteq\R$ 为区间，$f:I\to\R$。若 $F:I\to\R$ 在 $I$ 上可导，且
+  \[
+    F'(x)=f(x),\qquad \forall x\in I,
+  \]
+  则称 $F$ 为 $f$ 在区间 $I$ 上的一个{\bfseries 原函数}（anti-derivative / primitive）。
+  若端点属于 $I$，那里取相应的单侧导数。
+\end{definition}
+\end{courseconcept}
+
+\begin{remark}
+  原函数如果存在则不唯一。若 $F$ 为 $f$ 的原函数，则 $\forall c\in\R$，$F(x)+c$ 也是 $f$ 的原函数。
+\end{remark}
+
+\begin{courseboard}
+\begin{proposition}
+  若 $F,G$ 均为 $f$ 在区间 $I$ 上的原函数，则存在 $c\in\R$，使得
+  \[
+    G(x)=F(x)+c,\qquad \forall x\in I.
+  \]
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+  由定义，对任意 $x\in I$ 有 $(G-F)'(x)=f(x)-f(x)=0$。固定 $x_0\in I$，并令 $c=G(x_0)-F(x_0)$。对任意 $x\in I\setminus\{x_0\}$，函数 $G-F$ 在以 $x_0,x$ 为端点的闭子区间上连续、在对应开子区间上可导，由 Lagrange 中值定理存在介于 $x_0,x$ 之间的 $\xi$，使得
+  \[
+    (G-F)(x)-(G-F)(x_0)=(G-F)'(\xi)(x-x_0)=0.
+  \]
+  从而 $G(x)=F(x)+c$ 对一切 $x\in I$ 成立。
+\end{proof}
+
+区间这一条件用在两点之间能施行中值定理。例如在 $\R\setminus\{0\}$ 上求 $1/x$ 的原函数，两侧都可写成 $\ln|x|$ 加常数，但两边的常数互不约束。
+
+\begin{courseconcept}
+\begin{definition}
+  设 $I\subseteq\R$ 为区间，$f:I\to\R$。若 $F$ 是 $f$ 的一个原函数，将 $f$ 的全体原函数
+  \[
+    \{F(x)+c\mid c\in\R\}
+  \]
+  定义为
+  \[
+    \int f(x)\dd x,
+  \]
+  并记作
+  \[
+    \int f(x)\dd x=F(x)+c,
+  \]
+  称为 $f$ 的{\bfseries 不定积分}（indefinite integral）。称 $f$ 为{\bfseries 被积函数}（integrand），$x$ 为{\bfseries 积分变量}。
+\end{definition}
+\end{courseconcept}
+
+\begin{example}
+  \begin{align*}
+    \int 0\,\dd x&=C,\\
+    \int\cos x\,\dd x&=\sin x+C,\\
+    \int 2^x\dd x&=\frac{1}{\ln 2}2^x+C,\\
+    \int x^k\dd x&=\frac{1}{k+1}x^{k+1}+C,\qquad \forall k\in\Z_+.
+  \end{align*}
+\end{example}
+
+下列式子中的不定积分都代表一族函数。对它求导，就是任选一个成员求导。当系数为零时也须保留任意常数，因为零函数的原函数是所有常数函数。
+\begin{enumerate}[label=(\arabic*)]
+  \item 若 $f$ 在区间 $I$ 上有原函数，则 $\left(\displaystyle\int f(x)\dd x\right)'=f(x)$。
+  \item 若 $F$ 在区间 $I$ 上可导，则 $\displaystyle\int F'(x)\dd x=F(x)+C$。
+  \item （齐次性）若 $f$ 在 $I$ 上有原函数 $F$，则对任意 $k\in\R$ 有 $\displaystyle\int kf(x)\dd x=kF(x)+C$（特别地，$k=0$ 时仍须保留常数 $C$）。
+  \item （可加性）设 $f,g$ 在 $I$ 上均有原函数，则 $f\pm g$ 在 $I$ 上也有原函数，且
+  \[
+    \int(f\pm g)(x)\dd x=\int f(x)\dd x\pm\int g(x)\dd x.
+  \]
+\end{enumerate}
+
+\begin{example}
+  求下列不定积分：
+  \begin{enumerate}[label=(\arabic*)]
+    \item $\displaystyle\int\frac{x^4}{1+x^2}\dd x$；
+    \item $\displaystyle\int\tan^2x\,\dd x$（在 $\cos x\ne0$ 的区间上）。
+  \end{enumerate}
+\end{example}
+
+\begin{solution}
+  将分子或三角式作恒等变形，使之拆成基本原函数的线性组合。
+  \begin{enumerate}[label=(\arabic*)]
+    \item
+    \[
+      \int\frac{x^4}{1+x^2}\dd x
+      =\int\frac{x^4-1+1}{1+x^2}\dd x
+      =\int\left(x^2-1+\frac{1}{1+x^2}\right)\dd x
+      =\frac13x^3-x+\arctan x+C.
+    \]
+    \item 由 $\tan^2x=\dfrac{1}{\cos^2x}-1$，得
+    \[
+      \int\tan^2x\,\dd x=\int\left(\frac{1}{\cos^2x}-1\right)\dd x=\tan x-x+C.\qedhere
+    \]
+  \end{enumerate}
+\end{solution}
+
+从原函数表找不到答案，可能只是尚未学会算法。要证明根本没有原函数，可以反过来问，导函数一定具有什么性质？
+
+\BookSection{8.2}{原函数的存在性与折线逼近}
+
+并非每个函数都有原函数。由第七回的 Darboux 定理立即可知，导函数必须具备介值性，这先排除了所有存在跳跃间断点的函数。
+
+\begin{courseboard}
+\begin{theorem}
+  设 $I$ 为区间。若 $f$ 在 $I$ 上不满足介值性，则 $f$ 没有原函数。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  由 Darboux 定理（导函数具有介值性）即得。
+\end{proof}
+
+\begin{example}
+  Dirichlet 函数和 Riemann 函数的值域都至多可数，在任一非退化区间上又都不恒定，因而缺少某些中间值。$\sgn x$ 在含零点且含非零点的区间上也缺少中间值。这些情形均无原函数。
+\end{example}
+
+介值性只是原函数存在的必要条件；反过来，连续性已足以保证原函数存在。下一回引入定积分后，变上限积分将给出另一种构造；在此我们暂不借助积分理论，直接用折线逼近造出连续函数的原函数。
+
+\begin{courseboard}
+\begin{theorem}[连续函数存在原函数]
+  若 $f$ 在闭区间 $[a,b]$ 上连续，则 $f$ 在 $[a,b]$ 上存在原函数 $F$，故可求不定积分。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}将连续函数 $f$ 用等分折线 $f_n$ 一致逼近，再逐段求原函数拼出分段二次的 $F_n$，由中值定理与连续模保证 $\{F_n(x)\}$ 逐点收敛到 $F(x)$。验证 $F'=f$ 的关键是先固定两点 $x\ne x'$，对 $F_n$ 的差商用中值定理得到一致于 $n$ 的误差界，再先令 $n\to+\infty$、后令 $x'\to x$。
+
+  先在 $[0,1]$ 上证明。一般地，对 $g(t)=f(a+(b-a)t)$ 求得原函数 $G$ 后，由链式法则可取 $F(x)=(b-a)G((x-a)/(b-a))$。现设 $f\in C[0,1]$，故 $f$ 在 $[0,1]$ 上一致连续。定义
+  \[
+    \omega(r):=\sup_{\substack{x,y\in[0,1]\\ |x-y|\le r}}|f(x)-f(y)|,
+  \]
+  称为 $f$ 的\emph{连续模}，它关于 $r\ge0$ 单调递增且满足
+  \[
+    \lim_{r\to0^+}\omega(r)=0.
+  \]
+  $\omega(r)$ 控制水平距离不超过 $r$ 时最大的函数值偏差，故可在所有小区间上使用同一误差界。
+
+  取正整数 $n$，定义 $f$ 在 $[0,1]$ 上的一个分段线性逼近 $f_n$：若 $x\in\left[\frac kn,\frac{k+1}{n}\right]$（$k=0,1,\dots,n-1$），则令
+  \[
+    f_n(x)=f\left(\frac kn\right)
+    +n\left[f\left(\frac{k+1}{n}\right)-f\left(\frac kn\right)\right]\left(x-\frac kn\right).
+  \]
+
+  对于 $x\in\left[\frac kn,\frac{k+1}{n}\right]$，$\exists\theta\in[0,1]$，使得   \[
+    x=(1-\theta)\frac kn+\theta\frac{k+1}{n}
+    =\frac kn+\theta\cdot\frac1n.
+  \]
+  则
+  \begin{align*}
+    |f(x)-f_n(x)|
+    &=\left|f(x)-(1-\theta)f\left(\frac kn\right)-\theta f\left(\frac{k+1}{n}\right)\right|\\
+    &\le(1-\theta)\left|f(x)-f\left(\frac kn\right)\right|
+      +\theta\left|f(x)-f\left(\frac{k+1}{n}\right)\right|.
+  \end{align*}
+  由 $x\in\left[\frac kn,\frac{k+1}{n}\right]$，故上式
+  \[
+    \le(1-\theta)\omega\left(\frac1n\right)+\theta\omega\left(\frac1n\right)
+    =\omega\left(\frac1n\right).
+  \]
+  综上，对任意 $x\in[0,1]$，
+  \[
+    |f(x)-f_n(x)|\le\omega\left(\frac1n\right).
+  \]
+
+  对每个 $n$ 取 $f_n$ 的原函数 $F_n$，使之满足 $F_n(0)=0$，则 $F_n$ 为一个分段二次函数：
+  \begin{enumerate}[label=(\arabic*)]
+    \item $F_n(0)=0$;
+    \item 假设 $F_n\left(\frac kn\right)$ 有定义（$k=0,1,\dots,n-1$），则对 $x\in\left[\frac kn,\frac{k+1}{n}\right]$，令
+    \[
+      F_n(x)=F_n\left(\frac kn\right)+f\left(\frac kn\right)\left(x-\frac kn\right)
+      +n\left[f\left(\frac{k+1}{n}\right)-f\left(\frac kn\right)\right]\cdot\frac12\left(x-\frac kn\right)^2,
+    \]
+    从而 $F_n\left(\frac{k+1}{n}\right)$ 也有定义。故 $F_n$ 在 $[0,1]$ 上良定。
+  \end{enumerate}
+
+  内分点处两段的导数都等于该点的 $f$ 值，故 $F_n'=f_n$ 在分点也成立。取相同的初值是为了消去原函数之间任意的常数差。当 $x=0$ 时差为零，对给定的 $x\in(0,1]$，考虑
+  \begin{align*}
+    |F_n(x)-F_m(x)|
+    &=\bigl|(F_n(x)-F_m(x))-(F_n(0)-F_m(0))\bigr|\\
+    &=|f_n(\xi)-f_m(\xi)|\,|x-0|
+      \qquad\bigl(\exists\xi\in(0,x),\ \text{由 Lagrange 中值定理}\bigr)\\
+    &\le|f_n(\xi)-f_m(\xi)|\\
+    &\le|f_n(\xi)-f(\xi)|+|f(\xi)-f_m(\xi)|
+    \le\omega\left(\frac1n\right)+\omega\left(\frac1m\right).
+  \end{align*}
+  当 $m,n\to+\infty$ 时，$\omega\left(\frac1n\right)+\omega\left(\frac1m\right)\to0$，故 $\{F_n(x)\}_{n=1}^\infty$ 为一个 Cauchy 列，其极限记为 $F(x)$。下面证明 $F(x)$ 为 $f(x)$ 的一个原函数。
+
+  单有函数值收敛还不能对极限求导。先固定两个不同的点 $x,x'$，考察
+  \[
+    \left|\frac{F(x)-F(x')}{x-x'}-f(x)\right|.
+  \]
+  $F$ 尚不能用中值定理，先把它换成 $F_n$。中值点虽可随 $n$ 移动，却始终在 $x,x'$ 之间。存在 $\theta\in(0,1)$ 使
+  \begin{align*}
+    \left|\frac{F_n(x)-F_n(x')}{x-x'}-f(x)\right|
+    &=\bigl|f_n\bigl(x+\theta(x'-x)\bigr)-f(x)\bigr|\\
+    &\le\bigl|f_n\bigl(x+\theta(x'-x)\bigr)-f\bigl(x+\theta(x'-x)\bigr)\bigr|\\
+    &\quad+\bigl|f\bigl(x+\theta(x'-x)\bigr)-f(x)\bigr|\\
+    &\le\omega\left(\frac1n\right)+\omega\bigl(\theta|x'-x|\bigr)
+    \le\omega\left(\frac1n\right)+\omega\bigl(|x-x'|\bigr).
+  \end{align*}
+  在上式中令 $n\to+\infty$，得
+  \[
+    \left|\frac{F(x)-F(x')}{x-x'}-f(x)\right|\le\omega\bigl(|x-x'|\bigr).
+  \]
+  再令 $x'\to x$，得
+  \[
+    \lim_{x'\to x}\left(\frac{F(x)-F(x')}{x-x'}-f(x)\right)=0,
+  \]
+  即
+  \[
+    \lim_{x'\to x}\frac{F(x)-F(x')}{x-x'}=f(x),
+  \]
+  故 $F'=f$。
+\end{proof}
+
+由上述定理立刻可将存在性推广到任意非退化区间 $I$（包括开区间、半开区间与无穷区间）：固定 $c\in I$，在每个含 $c$ 的非退化闭子区间 $J\subseteq I$ 上取满足 $F_J(c)=0$ 的唯一原函数 $F_J$；若 $J_1,J_2$ 为两个这样的闭子区间，则 $J_1\cap J_2$ 是含 $c$ 的子区间，故 $F_{J_1}$ 与 $F_{J_2}$ 在交集上恒相等，从而 $F(x):=F_J(x)$（$x\in J$）在全区间 $I$ 上良定且满足 $F'=f$。另一方面，连续性只是存在原函数的充分条件而非必要条件：例如取 $F(x)=x^2\sin(1/x)$（$x\ne0$）、$F(0)=0$，则由差商得 $F'(0)=0$，而 $x\ne0$ 时 $F'(x)=2x\sin(1/x)-\cos(1/x)$ 在原点附近振荡不连续，但它作为导函数仍满足介值性。
+
+\begin{classroomqa}[为什么要先固定两个不同的点？]
+若只有 $F_n\to F$，差商的分母很小会把误差放大。固定 $x\ne x'$ 后，分母已是常数。先让 $n\to\infty$，估计中只剩 $\omega(|x'-x|)$，这时才让 $x'\to x$。若最初就让 $x'$ 随 $n$ 变，仅凭逐点收敛还不能把 $F_n(x')$ 换成 $F(x')$。
+\end{classroomqa}
+
+\begin{example}[折线在哪一步比阶梯函数有用？]
+试取 $f(x)=x^2$，只把 $[0,1]$ 二等分。连起 $(0,0)$、$(1/2,1/4)$、$(1,1)$，两段的斜率分别为 $1/2$ 和 $3/2$。逐段找原函数得到
+\[
+ f_2(x)=\begin{cases}x/2,&0\le x\le 1/2,\\
+ 3x/2-1/2,&1/2<x\le1,\end{cases}
+ \qquad
+ F_2(x)=\begin{cases}x^2/4,&0\le x\le1/2,\\
+ 3x^2/4-x/2+1/8,&1/2<x\le1.\end{cases}
+\]
+右边的常数 $1/8$ 保证两段在中点同取 $1/16$，两段在此处的导数又同为 $1/4$。如果改用每段左端点的函数值作阶梯逼近，原函数的两段直线即便能连起来，斜率也分别为 $0$ 和 $1/4$。这就无法在跨过接点的区间内照用中值定理。
+\begin{center}
+\begin{tikzpicture}[x=4.4cm,y=2.85cm,>=Stealth]
+ \draw[->] (-.06,0)--(1.14,0) node[right]{$x$};
+ \draw[->] (0,-.07)--(0,1.18);
+ \draw[CourseRecall,domain=0:1,samples=41] plot (\x,{\x*\x}) node[right]{$f$};
+ \draw[thick,CourseDefinition](0,0)--(.5,.25)--(1,1);
+ \draw[dashed] (.5,.25)--(.5,0)node[below]{$1/2$};
+ \node[CourseDefinition,above left] at (.74,.61){$f_2$};
+ \begin{scope}[xshift=6.3cm]
+  \draw[->] (-.06,0)--(1.14,0) node[right]{$x$};
+  \draw[->] (0,-.07)--(0,1.18);
+  \draw[CourseRecall,thick,domain=0:.5,samples=21] plot (\x,{.25*\x*\x});
+  \draw[CourseRecall,thick,domain=.5:1,samples=21] plot (\x,{.75*\x*\x-.5*\x+.125})node[right]{$F_2$};
+  \fill (.5,.0625) circle(1.2pt) node[above left]{$(1/2,1/16)$};
+  \draw[dashed] (.5,.0625)--(.5,0)node[below]{$1/2$};
+ \end{scope}
+\end{tikzpicture}
+\end{center}
+\end{example}
+
+\BookSection{8.3}{换元法与分部积分法}
+
+存在性给出一个函数，却没有告诉我们怎样写出它。从求导规则倒推，复合函数求导会带出内层的导数，乘积求导则会产生两项。这分别提示了换元法和分部积分法。
+
+\subsection*{换元法}
+
+若被积式中多出的因子恰好是某个内层函数 $u(x)$ 的导数，便可直接沿 $x\mapsto u(x)$ 凑成复合求导的结果，不必先求反函数。
+
+\begin{courseboard}
+\begin{theorem}[第一换元法]
+  设 $u$ 在区间 $I$ 上可导，$u(I)$ 包含在区间 $J$ 中，$f$ 在 $J$ 上有原函数，则
+  \[
+    \int f\bigl(u(x)\bigr)u'(x)\dd x=\left.\int f(u)\dd u\,\right|_{u=u(x)}.
+  \]
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  设 $\displaystyle\int f(u)\dd u=F(u)+C$。对 $F\bigl(u(x)\bigr)$ 求导，由链式法则得
+  \[
+    \frac{\dd}{\dd x}F\bigl(u(x)\bigr)=F'\bigl(u(x)\bigr)u'(x)=f\bigl(u(x)\bigr)u'(x),
+  \]
+  故 $\displaystyle\int f\bigl(u(x)\bigr)u'(x)\dd x=F\bigl(u(x)\bigr)+C$。
+\end{proof}
+
+\begin{example}
+  利用第一换元法求下列不定积分：
+  \begin{enumerate}[label=(\arabic*)]
+    \item 已知 $\displaystyle\int f(u)\dd u=F(u)+C$，求 $\displaystyle\int f(ax+b)\dd x$；
+    \item $\displaystyle\int\frac{x\,\dd x}{1+x^2}$；
+    \item $\displaystyle\int\tan x\,\dd x$（在 $\cos x\ne0$ 的区间上）。
+  \end{enumerate}
+\end{example}
+
+\begin{solution}
+  \begin{enumerate}[label=(\arabic*)]
+    \item 若 $a=0$ 且 $f(b)$ 有定义，则原函数为 $xf(b)+C$。若 $a\ne0$，令 $u=ax+b$，则
+    \[
+      \int f(ax+b)\dd x=\frac1a\int f(ax+b)\dd(ax+b)=\frac1aF(ax+b)+C.
+    \]
+    \item 令 $u=x^2$，则 $\dfrac{x\,\dd x}{1+x^2}=\dfrac12\dfrac{\dd u}{1+u}$，故
+    \[
+      \int\frac{x\,\dd x}{1+x^2}=\frac12\int\frac{\dd u}{1+u}=\frac12\ln|1+u|+C=\frac12\ln(1+x^2)+C.
+    \]
+    \item 令 $u=\cos x$，由 $\displaystyle\int\frac{\dd u}{u}=\ln|u|+C$ 得
+    \[
+      \int\tan x\,\dd x=\int\frac{\sin x}{\cos x}\dd x=-\int\frac{\dd\cos x}{\cos x}=-\ln|\cos x|+C.\qedhere
+    \]
+  \end{enumerate}
+\end{solution}
+
+\begin{example}
+  求 $\displaystyle\int\frac{1}{\cos x}\dd x$（在 $\cos x\ne0$ 的区间上）。
+\end{example}
+
+\begin{solution}
+  \textbf{法一：}想凑出 $\dd(\sin x)$，将分子分母同乘 $\cos x$，分母就能用 $1-\sin^2x$ 表示：
+  \begin{align*}
+    \int\frac{1}{\cos x}\dd x
+    &=\int\frac{\cos x}{\cos^2x}\dd x=\int\frac{\dd(\sin x)}{1-\sin^2x},\\
+    \int\frac{\dd u}{1-u^2}
+    &=\frac12\int\left(\frac{1}{1+u}+\frac{1}{1-u}\right)\dd u
+    =\frac12\ln\left|\frac{1+u}{1-u}\right|+C,
+  \end{align*}
+  故
+  \[
+    \int\frac{1}{\cos x}\dd x=\frac12\ln\left|\frac{1+\sin x}{1-\sin x}\right|+C.
+  \]
+
+  \textbf{法二：}在 $\cos(x/2)\ne0$ 的区间上，用半角公式同时处理分母和微分：
+  \begin{align*}
+    \int\frac{1}{\cos x}\dd x
+    &=\int\frac{1}{\cos^2\frac x2-\sin^2\frac x2}\dd x
+    =\int\frac{1}{1-\tan^2\frac x2}\cdot\frac{\dd x}{\cos^2\frac x2}\\
+    &=2\int\frac{\dd\bigl(\tan\frac x2\bigr)}{1-\tan^2\frac x2}
+    =\ln\left|\frac{1+\tan\frac x2}{1-\tan\frac x2}\right|+C.\qedhere
+  \end{align*}
+\end{solution}
+
+有时不易直接凑出 $u'(x)\dd x$，反过来把自变量写作新变量的函数 $x=\varphi(t)$ 却能消去根号或简化分母。为把算出的原函数代回 $x$，此时必须要求换元在所取区间上可逆且反函数可导。
+
+\begin{courseboard}
+\begin{theorem}[第二换元法]
+  设 $\varphi:J\to I$ 为区间 $J$ 到区间 $I$ 上的可导双射，且其反函数 $\varphi^{-1}:I\to J$ 在 $I$ 上也可导（特别地，当 $\varphi\in C^1(J)$ 且在 $J$ 上处处有 $\varphi'(t)\ne0$ 时自动满足）。若 $f\bigl(\varphi(t)\bigr)\varphi'(t)$ 在 $J$ 上有原函数 $G(t)$，则 $f$ 在 $I$ 上有原函数 $G\bigl(\varphi^{-1}(x)\bigr)$，即
+  \[
+    \int f(x)\dd x=\left.\int f\bigl(\varphi(t)\bigr)\varphi'(t)\dd t\,\right|_{t=\varphi^{-1}(x)}.
+  \]
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  令 $F(x)=G\bigl(\varphi^{-1}(x)\bigr)$。对恒等式 $\varphi\bigl(\varphi^{-1}(x)\bigr)=x$ 求导得 $\varphi'\bigl(\varphi^{-1}(x)\bigr)(\varphi^{-1})'(x)=1$，再由链式法则有
+  \[
+    F'(x)=G'\bigl(\varphi^{-1}(x)\bigr)(\varphi^{-1})'(x)
+    =f\bigl(\varphi(\varphi^{-1}(x))\bigr)\varphi'\bigl(\varphi^{-1}(x)\bigr)(\varphi^{-1})'(x)=f(x).\qedhere
+  \]
+\end{proof}
+
+\begin{example}
+  求 $\displaystyle\int\frac{\dd x}{a^2+x^2}$。
+\end{example}
+
+\begin{solution}
+  若 $a=0$，在不含零的区间上得 $-1/x+C$。下设 $a\ne0$，令 $x=ay$，则
+  \[
+    \int\frac{\dd x}{a^2+x^2}
+    =\int\frac{a\,\dd y}{a^2+a^2y^2}
+    =\frac1a\int\frac{\dd y}{1+y^2}
+    =\frac1a\arctan y+C
+    =\frac1a\arctan\frac xa+C.\qedhere
+  \]
+\end{solution}
+
+\begin{example}
+  求 $\displaystyle\int\frac{\dd x}{\sqrt{a^2+x^2}}$（$a>0$）。
+\end{example}
+
+\begin{solution}
+  先令 $x=ay$，化为
+  \[
+    \int\frac{\dd x}{\sqrt{a^2+x^2}}
+    =\int\frac{a\,\dd y}{\sqrt{a^2+a^2y^2}}
+    =\int\frac{\dd y}{\sqrt{1+y^2}}.
+  \]
+
+  \textbf{法一：}令 $y=\tan\theta$，$\theta\in\left(-\frac\pi2,\frac\pi2\right)$，此时 $\cos\theta>0$，故
+  \[
+    \int\frac{\dd\tan\theta}{\sqrt{1+\tan^2\theta}}
+    =\int\frac{\dd\theta}{\cos\theta}
+    =\frac12\ln\left|\frac{1+\sin\theta}{1-\sin\theta}\right|+C.
+  \]
+  由 $\sin\theta=\tan\theta\cos\theta=\dfrac{y}{\sqrt{1+y^2}}$，代回 $y=x/a$ 得
+  \[
+    \int\frac{\dd x}{\sqrt{a^2+x^2}}
+    =\frac12\ln\frac{\bigl(\sqrt{a^2+x^2}+x\bigr)^2}{a^2}+C
+    =\ln\bigl(x+\sqrt{a^2+x^2}\bigr)+C_1,
+  \]
+  其中常数 $-\ln a$ 已并入 $C_1$（亦可保留为 $\ln\frac{x+\sqrt{a^2+x^2}}{a}+C$）。
+
+  \textbf{法二：}令 $y=\sinh t=\dfrac{\ee^t-\ee^{-t}}{2}$（$t\in\R$）。由 $\sinh^2t+1=\cosh^2t$ 与 $\cosh t>0$，得
+  \[
+    \int\frac{\dd y}{\sqrt{1+y^2}}
+    =\int\frac{\cosh t\,\dd t}{\cosh t}=t+C.
+  \]
+  反解 $\ee^{2t}-2y\ee^t-1=0$，由 $\ee^t>0$ 得 $\ee^t=y+\sqrt{1+y^2}$，故
+  \[
+    t=\ln\bigl(y+\sqrt{1+y^2}\bigr)=\ln\frac{x+\sqrt{a^2+x^2}}{a}.\qedhere
+  \]
+\end{solution}
+
+用同样的双曲换元 $y=\sinh t$ 还可算得
+\[
+  \int\sqrt{1+y^2}\,\dd y
+  =\int\cosh^2t\,\dd t
+  =\int\frac{1+\cosh 2t}{2}\dd t
+  =\frac12\left(y\sqrt{1+y^2}+\ln\bigl(y+\sqrt{1+y^2}\bigr)\right)+C.
+\]
+
+\begin{example}
+  分别求下列含二次根式的不定积分：
+  \begin{enumerate}[label=(\arabic*)]
+    \item $\displaystyle\int\frac{\dd y}{\sqrt{1-y^2}}$（$|y|<1$）；
+    \item $\displaystyle\int\frac{\dd y}{\sqrt{y^2-1}}$（$|y|>1$）。
+  \end{enumerate}
+\end{example}
+
+\begin{solution}
+  \begin{enumerate}[label=(\arabic*)]
+    \item 令 $y=\cos\theta$，$0<\theta<\pi$，此时 $\sin\theta>0$，则
+    \[
+      \int\frac{\dd y}{\sqrt{1-y^2}}
+      =\int\frac{-\sin\theta}{\sin\theta}\dd\theta
+      =-\theta+C=-\arccos y+C.
+    \]
+    因 $\arcsin y+\arccos y=\dfrac\pi2$，也可写作 $\arcsin y+C_1$（若直接令 $y=\sin\theta$，$-\frac\pi2<\theta<\frac\pi2$，便直接得到 $\arcsin y+C_1$）。
+    \item 当 $y>1$ 时，令 $y=\cosh t$（$t>0$ 保证 $\sinh t>0$），则
+    \[
+      \int\frac{\dd y}{\sqrt{y^2-1}}
+      =\int\frac{\sinh t}{\sinh t}\dd t
+      =t+C=\ln\bigl(y+\sqrt{y^2-1}\bigr)+C.
+    \]
+    当 $y<-1$ 时，令 $y=-\cosh t$（$t>0$），得到 $-t+C=-\ln\bigl(-y+\sqrt{y^2-1}\bigr)+C=\ln\bigl(-y-\sqrt{y^2-1}\bigr)+C$。两支均可统一写成 $\ln\bigl|y+\sqrt{y^2-1}\bigr|+C$，常数在两支上分别选取。\qedhere
+  \end{enumerate}
+\end{solution}
+
+\subsection*{分部积分法}
+
+乘积求导恰好同时出现 $uv'$ 和 $u'v$；若后者较易积分，移项便能将原积分转化为后者。
+
+\begin{courseboard}
+\begin{theorem}[分部积分法]
+  设 $u,v\in C^1(I)$，则
+  \[
+    \int u(x)v'(x)\dd x=u(x)v(x)-\int u'(x)v(x)\dd x.
+  \]
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  对 $(uv)'=u'v+uv'$ 两边求不定积分即得
+  \[
+    \int\bigl(u'(x)v(x)+u(x)v'(x)\bigr)\dd x=u(x)v(x)+C,
+  \]
+  移项即得结论。
+\end{proof}
+
+用微分记号可将上式简记为 $\displaystyle\int u\,\dd v=uv-\int v\,\dd u$。实际选取 $u$ 时，要看求导能否降低多项式次数或消去对数、反三角函数；选取 $v'$ 时则要确认容易写出原函数 $v$。
+
+\begin{example}
+  利用分部积分法求下列不定积分：
+  \begin{enumerate}[label=(\arabic*)]
+    \item $\displaystyle\int x\sin x\,\dd x$；
+    \item $\displaystyle\int x^n\ln x\,\dd x$（$x>0$，$n\in\R$）；
+    \item $\displaystyle\int\arctan x\,\dd x$。
+  \end{enumerate}
+\end{example}
+
+\begin{solution}
+  \begin{enumerate}[label=(\arabic*)]
+    \item
+    \[
+      \int x\sin x\,\dd x=\int x\,\dd(-\cos x)
+      =-x\cos x+\int\cos x\,\dd x=-x\cos x+\sin x+C.
+    \]
+    \item 若 $n=-1$，令 $u=\ln x$ 即得 $\dfrac12(\ln x)^2+C$。当 $n\ne-1$ 时，把对数留给求导：
+    \begin{align*}
+      \int x^n\ln x\,\dd x
+      &=\frac{1}{n+1}\int\ln x\,\dd\bigl(x^{n+1}\bigr)
+      =\frac{1}{n+1}\left(x^{n+1}\ln x-\int x^n\dd x\right)\\
+      &=\frac{x^{n+1}}{n+1}\left(\ln x-\frac{1}{n+1}\right)+C.
+    \end{align*}
+    特别地，取 $n=0$ 得 $\displaystyle\int\ln x\,\dd x=x\ln x-x+C$。
+    \item
+    \[
+      \int\arctan x\,\dd x
+      =x\arctan x-\int\frac{x}{1+x^2}\dd x
+      =x\arctan x-\frac12\ln(1+x^2)+C.\qedhere
+    \]
+  \end{enumerate}
+\end{solution}
+
+\begin{example}
+  求 $\displaystyle I=\int \ee^{ax}\cos bx\,\dd x$ 与 $\displaystyle J=\int \ee^{ax}\sin bx\,\dd x$。
+\end{example}
+
+\begin{solution}
+  若 $b=0$，则 $J=C$，而 $I$ 在 $a\ne0$ 时为 $\ee^{ax}/a+C$，在 $a=0$ 时为 $x+C$。下设 $b\ne0$。对三角因子积分会把 $I,J$ 互换，指数求导只带出常数，故可联立消元。先略去积分常数，联立时再补上：
+  \begin{align*}
+    I&=\frac1b\int \ee^{ax}\dd(\sin bx)
+    =\frac1b\left(\ee^{ax}\sin bx-aJ\right),\\
+    J&=-\frac1b\int \ee^{ax}\dd(\cos bx)
+    =-\frac1b\left(\ee^{ax}\cos bx-aI\right),
+  \end{align*}
+  即
+  \[
+    \begin{cases}
+      bI+aJ=\ee^{ax}\sin bx+C_1,\\
+      aI-bJ=\ee^{ax}\cos bx+C_2.
+    \end{cases}
+  \]
+  解此线性方程组，得
+  \begin{align*}
+    \int \ee^{ax}\cos bx\,\dd x&=\frac{\ee^{ax}}{a^2+b^2}(a\cos bx+b\sin bx)+C,\\
+    \int \ee^{ax}\sin bx\,\dd x&=\frac{\ee^{ax}}{a^2+b^2}(-b\cos bx+a\sin bx)+C.\qedhere
+  \end{align*}
+\end{solution}
+
+\begin{example}
+  对 $n\in\N$，求 $\displaystyle I_n=\int\cos^nx\,\dd x$ 的递推公式。
+\end{example}
+
+\begin{solution}
+  对整数 $n\ge2$，拆出一个 $\cos x$ 作微分，求导所得的另一个 $\sin x$ 正好与 $\sin x$ 配成平方：
+  \begin{align*}
+    I_n&=\int\cos^{n-1}x\,\dd\sin x
+    =\cos^{n-1}x\sin x+(n-1)\int\sin^2x\cos^{n-2}x\,\dd x\\
+    &=\cos^{n-1}x\sin x+(n-1)\int(1-\cos^2x)\cos^{n-2}x\,\dd x\\
+    &=\cos^{n-1}x\sin x+(n-1)(I_{n-2}-I_n).
+  \end{align*}
+  移项整理得
+  \[
+    I_n=\frac1n\cos^{n-1}x\sin x+\frac{n-1}{n}I_{n-2},
+  \]
+  再由初值 $I_0=x+C$、$I_1=\sin x+C$ 递推即可。
+\end{solution}
+
+\begin{example}
+  设 $f$ 可微且有可微的反函数 $f^{-1}(y)$，$F(x)$ 为 $f(x)$ 的一个原函数，求
+  \[
+    \int f^{-1}(y)\,\dd y.
+  \]
+\end{example}
+
+\begin{solution}
+  令 $y=f(x)$，形式地用分部积分可得启发：
+  \[
+    \int f^{-1}(y)\,\dd y
+    =\int x\,\dd f(x)
+    =xf(x)-\int f(x)\,\dd x
+    =xf(x)-F(x)+C,
+  \]
+  代回 $x=f^{-1}(y)$ 得
+  \[
+    \int f^{-1}(y)\,\dd y=y\,f^{-1}(y)-F\bigl(f^{-1}(y)\bigr)+C.
+  \]
+  因题设只要求可微而非 $C^1$，最后直接求导验算更严谨：记 $g=f^{-1}$，则
+  \[
+    \bigl(yg(y)-F(g(y))\bigr)'=g(y)+\bigl(y-f(g(y))\bigr)g'(y)=g(y).\qedhere
+  \]
+\end{solution}
+
+\begin{example}[在分部积分时选取常数]
+  求 $\displaystyle\int x(\arctan x)^2\,\dd x$。
+\end{example}
+
+\begin{solution}
+  给 $x$ 找原函数时，写成 $x^2/2$ 当然可以，但看另一因子的导数，分母会出现 $1+x^2$。若把原函数改为 $(1+x^2)/2$，恰好能消去这个分母：
+  \begin{align*}
+    \int x(\arctan x)^2\,\dd x
+    &=\frac{1+x^2}{2}(\arctan x)^2-\int\frac{1+x^2}{2}\cdot\frac{2\arctan x}{1+x^2}\dd x\\
+    &=\frac{1+x^2}{2}(\arctan x)^2-\int\arctan x\,\dd x\\
+    &=\frac{1+x^2}{2}(\arctan x)^2-x\arctan x+\frac12\ln(1+x^2)+C.\qedhere
+  \end{align*}
+\end{solution}
+
+\begin{remark}
+  不是所有初等函数的不定积分均可用初等函数表示。
+  §8.2 的存在定理仍然适用，例如 $\ee^{-x^2}$ 在任何闭区间上都有原函数，只是它不能写成有限次初等运算的组合（下例各积分的非初等性不在此证明）。
+\end{remark}
+
+\begin{example}
+  下列各函数在其有定义的开区间上均无初等原函数（第一式中 $n\in\N$）：
+  \begin{gather*}
+    \int x^{2n}\ee^{-x^2}\dd x,\qquad
+    \int\sin(x^2)\,\dd x,\qquad
+    \int\frac{\sin x}{x}\dd x,\qquad
+    \int x^x\,\dd x,\\
+    \int\frac{\ee^x}{x}\dd x,\qquad
+    \int\frac{\ee^x}{1+x}\dd x,\qquad
+    \int\frac{\ln x}{1+x}\dd x,\qquad
+    \int\frac{\dd x}{\ln x},\\
+    \int\frac{\dd x}{\sqrt{1-x^2}\sqrt{1-k^2x^2}},\qquad k\in(0,1).
+  \end{gather*}
+\end{example}
+
+既然连 $\ee^{-x^2}$ 与 $\sin x/x$ 这类常见初等函数都未必有初等原函数，自然要追问：哪几大类函数保证一定能算出初等原函数？最基础的一类便是有理函数。
+
+\BookSection{8.4}{有理函数与部分分式}
+
+分母为 $(x-1)(x+1)$ 时，拆成两个一次分母便只需对数；遇到 $x^2+1$ 则要保留二次分母，分子为 $x$ 时用对数，为 $1$ 时用反正切。本节证明：任何实系数有理函数都可拆成多项式与这两类最简部分分式之和，从而必有初等原函数。
+
+设
+\[
+  f(x)=\frac{P(x)}{Q(x)},
+\]
+其中 $P,Q$ 为实系数多项式，$Q\not\equiv0$，$\deg P$，$\deg Q$ 表示多项式的次数。可设 $\deg P<\deg Q$，此时称 $f=\frac PQ$ 为\emph{真分式}。
+
+利用多项式带余除法，对多项式 $P,Q$，$\exists$ 多项式 $W(x),R(x)$，使得 \[
+  P(x)=W(x)Q(x)+R(x),
+\]
+且 $\deg R(x)<\deg Q(x)$。则
+\[
+  f(x)=\frac{P(x)}{Q(x)}=W(x)+\frac{R(x)}{Q(x)},
+\]
+其中 $\frac{R(x)}{Q(x)}$ 为真分式。
+
+\begin{courseboard}
+\begin{theorem}[实系数多项式的不可约因式分解]
+  设 $Q(x)$ 为非零实系数多项式，则 $Q(x)$ 在实数域内有以下不可约因式分解：
+  \[
+    Q(x)=\lambda(x-a_1)^{k_1}\cdots(x-a_r)^{k_r}
+    (x^2+p_1x+q_1)^{l_1}\cdots(x^2+p_sx+q_s)^{l_s},
+  \]
+  其中 $\lambda\in\R\setminus\{0\}$，各不可约因式互异，$a_1,\dots,a_r\in\R$，$p_1,\dots,p_s,q_1,\dots,q_s\in\R$，$k_1,\dots,k_r\in\Z_+$，$l_1,\dots,l_s\in\Z_+$，且
+  \[
+    p_i^2-4q_i<0\qquad (i=1,\dots,s).
+  \]
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}在复数域先由代数基本定理拆成一次因式，再利用实系数多项式的非实根成共轭对且重数相等的性质，把每对共轭一次因式合成一个无实根的实二次因式。
+
+  设 $Q(z)=c_0+c_1z+\cdots+c_nz^n$（$c_j\in\R$，$c_n\ne0$），记 $\lambda=c_n$。由代数基本定理，$Q(z)$ 在 $\C$ 上有 $n$ 个根（计重数），即存在互异的 $z_1,\dots,z_k\in\C$ 与 $n_1,\dots,n_k\in\Z_+$（$\sum_{i=1}^kn_i=n$），使得
+  \begin{equation*}
+    Q(z)=\lambda\prod_{i=1}^k(z-z_i)^{n_i}. \tag{$*$}
+  \end{equation*}
+  若 $z_0=u+\ii v$（$u,v\in\R$）为 $Q(z)$ 的复根，则因各系数 $c_j\in\R$，对任意 $z\in\C$ 有
+  \[
+    \overline{Q(z)}=\sum_{j=0}^n\overline{c_j}\,\overline{z}^j=\sum_{j=0}^nc_j\overline{z}^j=Q(\overline z),
+  \]
+  故 $Q(\overline{z_0})=\overline{Q(z_0)}=0$，即 $\overline{z_0}=u-\ii v$ 也是根。对各阶导数 $Q^{(j)}$ 同样有 $Q^{(j)}(\overline{z_0})=\overline{Q^{(j)}(z_0)}$，因此 $z_0$ 与 $\overline{z_0}$ 处第一个非零导数的阶数相同，重数相等。当 $z_0\in\C\setminus\R$（即 $v\ne0$）时，配对乘积为
+  \[
+    (x-z_0)(x-\overline{z_0})=x^2-2ux+(u^2+v^2),
+  \]
+  其判别式 $(-2u)^2-4(u^2+v^2)=-4v^2<0$。将 $(*)$ 中所有实根一次因式保留，所有非实共轭根两两配对，即得所求分解。
+\end{proof}
+
+\begin{courseboard}
+\begin{theorem}[部分分式分解]
+  设 $\dfrac{P(x)}{Q(x)}$ 为有理真分式，$Q(x)$ 有上述不可约因式分解，则 $f(x)=\dfrac{P(x)}{Q(x)}$ 有如下的分解式：
+  \begin{align*}
+    f(x)&=\frac{A_{11}}{x-a_1}+\cdots+\frac{A_{1k_1}}{(x-a_1)^{k_1}}
+    +\frac{A_{21}}{x-a_2}+\cdots+\frac{A_{2k_2}}{(x-a_2)^{k_2}}\\
+    &\quad+\cdots+\frac{A_{r1}}{x-a_r}+\cdots+\frac{A_{rk_r}}{(x-a_r)^{k_r}}\\
+    &\quad+\frac{B_{11}x+C_{11}}{x^2+p_1x+q_1}+\cdots\\
+    &\quad+\frac{B_{1l_1}x+C_{1l_1}}{(x^2+p_1x+q_1)^{l_1}}
+    +\cdots+\frac{B_{s1}x+C_{s1}}{x^2+p_sx+q_s}\\
+    &\quad+\cdots+\frac{B_{sl_s}x+C_{sl_s}}{(x^2+p_sx+q_s)^{l_s}},
+  \end{align*}
+  其中各 $A_{ij},B_{ij},C_{ij}\in\R$。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}先借互素多项式的 Bézout 等式 $R_1Q_1+R_2Q_2=1$ 把分母按不同不可约因式的幂彻底拆开，再用带余除法与无穷远极限去掉整式部分，最后对每个不可约因式的幂反复作带余除法即可展开成各次幂之和。
+
+  \textbf{(1)} 先证
+  \begin{equation*}
+    f(x)=\frac{P_1(x)}{(x-a_1)^{k_1}}+\cdots+\frac{P_r(x)}{(x-a_r)^{k_r}}
+    +\frac{\tilde P_1(x)}{(x^2+p_1x+q_1)^{l_1}}+\cdots+\frac{\tilde P_s(x)}{(x^2+p_sx+q_s)^{l_s}}, \tag{1}
+  \end{equation*}
+  其中 $P_i,\tilde P_j$ 均为多项式。下文第 (2) 步再说明可使各项均为真分式。
+
+  将 $P,Q$ 同除以 $Q$ 的首项系数 $\lambda$，仍记为 $P,Q$。若分母只有一个不可约因式的幂，则 (1) 已成立。否则，先考虑 $Q$ 有实根的情形，令
+  \begin{align*}
+    Q_1(x)&=(x-a_1)^{k_1},\\
+    Q_2(x)&=(x-a_2)^{k_2}\cdots(x-a_r)^{k_r}\\
+    &\quad\times(x^2+p_1x+q_1)^{l_1}\cdots(x^2+p_sx+q_s)^{l_s},
+  \end{align*}
+  若 $Q$ 没有实根，则取 $Q_1(x)=(x^2+p_1x+q_1)^{l_1}$，$Q_2=Q/Q_1$。两种情形下 $Q_1,Q_2$ 都互素，且
+  \[
+    f(x)=\frac{P(x)}{Q_1(x)Q_2(x)}.
+  \]
+  因为 $Q_1,Q_2$ 互素，辗转相除时最后一个非零余式是常数。将各步等式逆次代回，再除以这个常数，就得到多项式的 Bézout 等式
+  \[
+    R_1Q_1+R_2Q_2=1,
+  \]
+  其中 $R_1,R_2$ 为多项式。于是
+  \[
+    f(x)=\frac{P(R_1Q_1+R_2Q_2)}{Q_1Q_2}
+    =\frac{PR_2}{Q_1}+\frac{PR_1}{Q_2}.
+  \]
+  对右端第二项重复上述步骤，即得 (1)。
+
+  \textbf{(2)} 对 (1) 的每一项作带余除法，仍用 $P_i,\tilde P_j$ 记相应的余式，得到
+  \begin{align*}
+    f(x)&=W(x)+\frac{P_1(x)}{(x-a_1)^{k_1}}+\cdots+\frac{P_r(x)}{(x-a_r)^{k_r}}\\
+    &\quad+\frac{\tilde P_1(x)}{(x^2+p_1x+q_1)^{l_1}}+\cdots+\frac{\tilde P_s(x)}{(x^2+p_sx+q_s)^{l_s}}.
+  \end{align*}
+  由于 $f$ 为真分式，故
+  \[
+    \lim_{x\to+\infty}f(x)=0,
+  \]
+  从而 $\lim_{x\to+\infty}W(x)=0$，故 $W\equiv0$。
+
+  \textbf{(3)} 对于每个 $i$，有
+  \[
+    \frac{P_i(x)}{(x-a_i)^{k_i}}
+    =\frac{A_{i1}}{x-a_i}+\cdots+\frac{A_{ik_i}}{(x-a_i)^{k_i}},
+  \]
+  只需比较系数，即得
+  \[
+    P_i(x)=A_{ik_i}+A_{i(k_i-1)}(x-a_i)+\cdots+A_{i1}(x-a_i)^{k_i-1}.
+  \]
+  对二次不可约因式 $D=x^2+p_jx+q_j$，反复用 $D$ 除分子与所得的商，每次余式次数都小于 $2$。因分子次数小于 $2l_j$，至多 $l_j$ 步即止。于是分子成为 $D$ 的各次幂与一次或常数余式的乘积之和，除回 $D^{l_j}$ 即得所求。
+\end{proof}
+
+下讨论积分
+\[
+  \frac{A}{(x-a)^k},\qquad \frac{Bx+C}{(x^2+px+q)^l},
+\]
+其中 $A,B,C\in\R$，$a,p,q\in\R$，$k,l\in\Z_+$，$p^2-4q<0$。
+
+(1) 记积分常数为 $C_0$（以区别于下文系数 $C$），有
+\[
+  \int\frac{A}{(x-a)^k}\dd x=
+  \begin{cases}
+    A\ln|x-a|+C_0,&k=1,\\[4pt]
+    \dfrac{A}{1-k}\cdot\dfrac{1}{(x-a)^{k-1}}+C_0,&k\ne1.
+  \end{cases}
+\]
+
+(2) 由
+\[
+  x^2+px+q=\left(x+\frac p2\right)^2+\left(q-\frac{p^2}{4}\right)>0,
+\]
+故令 $y=x+\dfrac p2$，则
+\begin{align*}
+  \int\frac{Bx+C}{(x^2+px+q)^l}\dd x
+  &=\int\frac{B\left(y-\dfrac p2\right)+C}{\left[y^2+\left(q-\dfrac{p^2}{4}\right)\right]^l}\dd y\\
+  &=B\int\frac{y\,\dd y}{(y^2+\mu)^l}
+  +\left(C-\frac{Bp}{2}\right)\int\frac{\dd y}{(y^2+\mu)^l},
+\end{align*}
+其中
+\[
+  \mu=q-\frac{p^2}{4}>0.
+\]
+
+其中
+\begin{align*}
+  \int\frac{y\,\dd y}{(y^2+\mu)^l}
+  &=\frac12\int\frac{\dd(y^2)}{(y^2+\mu)^l}\\
+  &=\begin{cases}
+    \dfrac12\ln(y^2+\mu)+C_0,&l=1,\\[6pt]
+    \dfrac12\cdot\dfrac{1}{-(l-1)}\cdot\dfrac{1}{(y^2+\mu)^{l-1}}+C_0,&l>1.
+  \end{cases}
+\end{align*}
+代回 $y=x+\dfrac p2$，得
+\[
+  =\begin{cases}
+    \dfrac12\ln(x^2+px+q)+C_0,&l=1,\\[6pt]
+    \dfrac12\cdot\dfrac{1}{-(l-1)}\cdot\dfrac{1}{(x^2+px+q)^{l-1}}+C_0,&l>1.
+  \end{cases}
+\]
+
+对于
+\[
+  \int\frac{\dd y}{(y^2+\mu)^l},
+\]
+令 $y=\sqrt\mu\,t$，则
+\[
+  \int\frac{\dd y}{(y^2+\mu)^l}
+  =\int\frac{\sqrt\mu\,\dd t}{(\mu t^2+\mu)^l}
+  =\mu^{1/2-l}\int\frac{\dd t}{(t^2+1)^l}.
+\]
+令
+\[
+  K_l:=\int\frac{\dd t}{(t^2+1)^l},
+\]
+则
+\[
+  K_1=\arctan t+C_0.
+\]
+为什么先算相邻两项之差？通分后分子只剩 $t^2$，一个 $t$ 凑成 $\dd(t^2)$，另一个 $t$ 留给求导。由分部积分，
+\begin{align*}
+  K_l-K_{l+1}
+  &=\int\frac{t^2+1-1}{(t^2+1)^{l+1}}\dd t
+  =\int\frac{t\cdot t\,\dd t}{(t^2+1)^{l+1}}
+  =\frac12\int t\,\frac{\dd(t^2)}{(t^2+1)^{l+1}}\\
+  &=-\frac{1}{2l}\int t\,\dd\left(\frac{1}{(t^2+1)^l}\right)\\
+  &=-\frac{1}{2l}\cdot\frac{t}{(t^2+1)^l}
+  +\frac{1}{2l}\int\frac{1}{(t^2+1)^l}\dd t,
+\end{align*}
+故
+\[
+  K_{l+1}=\left(1-\frac{1}{2l}\right)K_l
+  +\frac{1}{2l}\cdot\frac{t}{(t^2+1)^l},
+  \qquad \forall l\in\Z_+.
+\]
+递推即可。
+
+\begin{example}
+  求 $\displaystyle\int\frac{\dd x}{1+x^3}$。
+\end{example}
+
+\begin{solution}
+  将分母分解为 $1+x^3=(x+1)(x^2-x+1)$，设部分分式
+  \[
+    \frac{1}{(x+1)(x^2-x+1)}=\frac{A}{x+1}+\frac{Bx+C}{x^2-x+1}\qquad(A,B,C\in\R).
+  \]
+  通分并比较系数得
+  \[
+    \begin{cases}
+      A+B=0,\\
+      -A+B+C=0,\\
+      A+C=1,
+    \end{cases}
+    \quad\Longleftrightarrow\quad
+    A=\frac13,\quad B=-\frac13,\quad C=\frac23.
+  \]
+  于是
+  \begin{align*}
+    \int\frac{\dd x}{1+x^3}
+    &=\frac13\int\frac{\dd x}{1+x}+\int\frac{-\dfrac13\left(x-\dfrac12\right)+\dfrac12}{\left(x-\dfrac12\right)^2+\dfrac34}\dd x\\
+    &=\frac13\ln|x+1|-\frac16\ln(x^2-x+1)+\frac{1}{\sqrt3}\arctan\left(\frac{2x-1}{\sqrt3}\right)+C_0.\qedhere
+  \end{align*}
+\end{solution}
+
+\begin{example}[部分分式分解]
+  求 $\displaystyle\int\frac{\dd x}{1+x^4}$。
+\end{example}
+
+\begin{solution}
+  为了出现两个实二次因式，先把 $1+x^4$ 补成平方，再用平方差公式：
+  \[
+    1+x^4=(x^2+1)^2-2x^2=(x^2+\sqrt2x+1)(x^2-\sqrt2x+1).
+  \]
+  设部分分式
+  \[
+    \frac{1}{1+x^4}=\frac{Ax+B}{x^2+\sqrt2x+1}+\frac{Cx+D}{x^2-\sqrt2x+1},
+  \]
+  通分并比较系数得
+  \[
+    \begin{cases}
+      A+C=0,\\
+      -\sqrt2A+B+\sqrt2C+D=0,\\
+      A-\sqrt2B+\sqrt2D+C=0,\\
+      B+D=1,
+    \end{cases}
+    \quad\Longleftrightarrow\quad
+    A=\frac{\sqrt2}{4},\quad B=D=\frac12,\quad C=-\frac{\sqrt2}{4}.
+  \]
+  记 $Q_\pm=x^2\pm\sqrt2x+1$。将两个分子分别写成 $\pm(\sqrt2/8)Q_\pm'+1/4$，再利用 $2Q_\pm=(\sqrt2x\pm1)^2+1$，得
+  \[
+    \int\frac{\dd x}{1+x^4}
+    =\frac1{4\sqrt2}\ln\frac{Q_+}{Q_-}
+    +\frac1{2\sqrt2}\bigl(\arctan(\sqrt2x+1)+\arctan(\sqrt2x-1)\bigr)+C_0.\qedhere
+  \]
+\end{solution}
+
+\begin{example}
+  求 $\displaystyle\int\arctan(x^2)\dd x$。
+\end{example}
+
+\begin{solution}
+  先分部积分消去反正切：
+  \[
+    \int\arctan(x^2)\dd x
+    =x\arctan(x^2)-\int x\,\dd\bigl(\arctan(x^2)\bigr)
+    =x\arctan(x^2)-2\int\frac{x^2}{1+x^4}\dd x.
+  \]
+  沿用上例记号 $Q_\pm=x^2\pm\sqrt2x+1$，则 $Q_+Q_-=1+x^4$ 且 $Q_+-Q_-=2\sqrt2x$，于是
+  \begin{align*}
+    \int\frac{x^2}{1+x^4}\dd x
+    &=\frac{1}{2\sqrt2}\int\left(\frac{x}{Q_-}-\frac{x}{Q_+}\right)\dd x\\
+    &=\frac{1}{4\sqrt2}\ln\frac{Q_-}{Q_+}
+      +\frac14\int\left(\frac1{Q_-}+\frac1{Q_+}\right)\dd x.
+  \end{align*}
+  由 $Q_\pm=\frac12\bigl((\sqrt2x\pm1)^2+1\bigr)$，得
+  \begin{align*}
+    \int\arctan(x^2)\dd x
+    &=x\arctan(x^2)+\frac{1}{2\sqrt2}\ln\frac{Q_+}{Q_-}\\
+    &\quad-\frac1{\sqrt2}\bigl(\arctan(\sqrt2x-1)+\arctan(\sqrt2x+1)\bigr)+C.\qedhere
+  \end{align*}
+\end{solution}
+
+\begin{example}[重因式的待定系数技巧]
+  求 $\displaystyle\frac{1+x^4}{x^5+x^4-x^3-x^2}$ 的部分分式分解与不定积分。
+\end{example}
+
+\begin{solution}
+  先分解分母：
+  \[
+    \frac{1+x^4}{x^5+x^4-x^3-x^2}
+    =\frac{1+x^4}{x^2(x+1)(x^2-1)}
+    =\frac{1+x^4}{x^2(x+1)^2(x-1)}.
+  \]
+  设
+  \[
+    \frac{1+x^4}{x^2(x+1)^2(x-1)}
+    =\frac Ax+\frac B{x^2}+\frac C{x-1}+\frac D{x+1}+\frac E{(x+1)^2}.
+  \]
+  先消去重因式，再在它的零点处取值或求导，可逐一确定各系数（以下代入均在约去公因式后按连续性进行）：
+  \begin{enumerate}[label=(\arabic*),leftmargin=1.6em]
+    \item 两边同乘 $x^2$，得 $\dfrac{1+x^4}{(x+1)^2(x-1)}=B+Ax+O(x^2)$；令 $x=0$ 得 $B=-1$。
+    \item 两边同乘 $x-1$ 并令 $x=1$，得 $C=\left.\dfrac{1+x^4}{x^2(x+1)^2}\right|_{x=1}=\dfrac12$。
+    \item 两边同乘 $(x+1)^2$ 并令 $x=-1$，得 $E=\left.\dfrac{1+x^4}{x^2(x-1)}\right|_{x=-1}=-1$。
+    \item 两边同乘 $x$ 并移去 $B/x$，得 $\dfrac{1+x^4}{x(x+1)^2(x-1)}+\dfrac1x=\dfrac{x^3+x^2+x-1}{(x+1)^2(x-1)}=A+O(x)$；令 $x=0$ 得 $A=1$。
+    \item 两边同乘 $(x+1)^2$ 后右端为 $E+D(x+1)+O\bigl((x+1)^2\bigr)$，在 $x=-1$ 处求导即得
+    \[
+      D=\left.\left(\frac{1+x^4}{x^2(x-1)}\right)'\right|_{x=-1}=-\frac12.
+    \]
+  \end{enumerate}
+  代回五个系数，得到
+  \[
+    \frac{1+x^4}{x^2(x+1)^2(x-1)}
+    =\frac1x-\frac1{x^2}+\frac1{2(x-1)}-\frac1{2(x+1)}-\frac1{(x+1)^2}.
+  \]
+  因此在避开 $-1,0,1$ 的每个区间上，不定积分为
+  \[
+    \ln|x|+\frac1x+\frac12\ln\left|\frac{x-1}{x+1}\right|+\frac1{x+1}+C_0.\qedhere
+  \]
+\end{solution}
+
+上述技巧可一次确定某一重因式上的全部系数：若 $R$ 的分母含 $(x-a)^m$，令 $H(x)=(x-a)^mR(x)$ 并约去该公因式，其余分式乘以 $(x-a)^m$ 后在 $a$ 处直至 $m-1$ 阶导数均为零，因此 $R$ 中 $1/(x-a)^{m-j}$ 前的系数恰为 $H^{(j)}(a)/j!$（$0\le j<m$）。特别地，重数为二时只须算 $H(a)$ 和 $H'(a)$。
+
+\BookSection{8.5}{三角有理式的积分}
+
+设 $R(u,v)=P(u,v)/Q(u,v)$ 为二元有理函数（$P,Q$ 为二元多项式且 $Q\not\equiv0$），形如 $R(\cos x,\sin x)$ 的函数称为\emph{三角有理式}。
+
+\begin{example}
+  \[
+    \frac{1}{\sin x+2\cos x},\qquad
+    \frac{1}{\sin x+\cos 3x}
+    =\frac{1}{\sin x+4\cos^3x-3\cos x}
+  \]
+  都是三角有理式；而 $\cos\dfrac1x$、$\cos\sqrt x$、$\sin\dfrac x2$ 等不属于这种形式。
+\end{example}
+
+如何求 $\displaystyle\int R(\cos x,\sin x)\dd x$？若直接令 $t=\sin x$，一般会使 $\cos x$ 带上根号。要让两个坐标同时成为同一参数的有理式，可在单位圆上从 $(-1,0)$ 向 $(\cos x,\sin x)$ 作割线，其斜率为 $\sin x/(1+\cos x)=\tan(x/2)$。这就给出\emph{万能换元}：
+\[
+  t=\tan\frac x2,\qquad x\in(-\pi,\pi).
+\]
+此时 $x=2\arctan t$，故
+\[
+  \dd x=\frac{2}{1+t^2}\dd t,\qquad
+  \cos x=\frac{1-t^2}{1+t^2},\qquad
+  \sin x=\frac{2t}{1+t^2}.
+\]
+从而
+\[
+  \int R(\cos x,\sin x)\dd x
+  =\int R\left(\frac{1-t^2}{1+t^2},\frac{2t}{1+t^2}\right)\frac{2\dd t}{1+t^2},
+\]
+化为关于 $t$ 的有理函数积分。在每个区间 $((2k-1)\pi,(2k+1)\pi)$ 上，只需把逆变换写成 $x=2\arctan t+2k\pi$；若被积函数在两段接缝处连续，合并原函数时还须调整常数使左右极限相等。
+
+万能换元虽然普适，但常把分母次数翻倍。若被积函数具有奇偶对称性，先用下列简化换元往往快捷得多：
+\begin{enumerate}[label=(\arabic*)]
+  \item 若 $R(-\cos x,\sin x)=-R(\cos x,\sin x)$（关于 $\cos x$ 为奇），则 $R(\cos x,\sin x)/\cos x$ 关于 $\cos x$ 为偶，从而是 $\sin x$ 的有理式，令 $u=\sin x$（$\dd u=\cos x\,\dd x$）即化为有理积分（如 §8.3 对 $\int\dd x/\cos x$ 的法一）；
+  \item 若 $R(\cos x,-\sin x)=-R(\cos x,\sin x)$（关于 $\sin x$ 为奇），同理令 $u=\cos x$（$\dd u=-\sin x\,\dd x$）；
+  \item 若 $R(-\cos x,-\sin x)=R(\cos x,\sin x)$（以 $\pi$ 为周期），则 $R(\cos x,\sin x)$ 可表示为 $\tan x$ 与 $\cos^2x$ 的有理式，令 $u=\tan x$（$\dd x=\frac{\dd u}{1+u^2}$，$\cos^2x=\frac{1}{1+u^2}$）即可有理化。
+\end{enumerate}
+
+\begin{example}
+  求 $\displaystyle\int\frac{\dd x}{\sin x+2\cos x+3}$。
+\end{example}
+
+\begin{solution}
+  被积函数不具备上述奇偶对称性，在 $(-\pi,\pi)$ 上作万能换元 $t=\tan\dfrac x2$，得
+  \begin{align*}
+    \int\frac{\dd x}{\sin x+2\cos x+3}
+    &=\int\frac{\dfrac{2\dd t}{1+t^2}}{\dfrac{2t}{1+t^2}+2\dfrac{1-t^2}{1+t^2}+3}\\
+    &=\int\frac{2\dd t}{t^2+2t+5}
+    =2\int\frac{\dd t}{(t+1)^2+4}
+    =\arctan\frac{t+1}{2}+C,
+  \end{align*}
+  其中 $t=\tan\dfrac x2$。若要求全实轴上的原函数，在 $((2k-1)\pi,(2k+1)\pi)$ 上须加 $k\pi$，并在奇数倍 $\pi$ 处按共同极限补值。
+\end{solution}
+
+\begin{example}
+  求 $\displaystyle\int\frac{\dd x}{a-\cos x}$（$a>1$），并构造全实轴上的原函数。
+\end{example}
+
+\begin{solution}
+  在每个区间 $((2k-1)\pi,(2k+1)\pi)$（$k\in\Z$）上令 $t=\tan(x/2)$，所求积分化为
+  \[
+    \int\frac{2\,\dd t}{(a-1)+(a+1)t^2}
+    =\frac{2}{\sqrt{a^2-1}}\arctan\left(\sqrt{\frac{a+1}{a-1}}\tan\frac x2\right)+C_k.
+  \]
+  当 $x$ 从左向右越过接缝 $(2k+1)\pi$ 时，反正切项从 $\pi/2$ 跳到 $-\pi/2$，因此取
+  \[
+    F(x)=\frac{2}{\sqrt{a^2-1}}\left(\arctan\left(\sqrt{\frac{a+1}{a-1}}\tan\frac x2\right)+k\pi\right)+C
+  \]
+  使左右极限相等，并在各接缝处按该共同极限补值。由中值定理及 $1/(a-\cos x)$ 的连续性，接缝处的导数也恰等于 $1/(a-\cos x)$，故 $F$ 是全实轴上的原函数。
+\end{solution}
+
+从 $0$ 到 $2\pi$，上述原函数的增量恰为 $2\pi/\sqrt{a^2-1}$。取 $0<r<1$ 并令 $a=(1+r^2)/(2r)>1$，便有
+\[
+  \frac{1-r^2}{1-2r\cos x+r^2}=\frac{\sqrt{a^2-1}}{a-\cos x},
+\]
+因此右端的原函数每过一个周期恰增加 $2\pi$。到 §23.2 把它除以 $2\pi$ 作为 Poisson 核时，便能直接看出这个系数的用意。
+
+\BookSection{8.6}{无理函数的换元}
+
+想把无理函数化归为有理函数，须使原来的变量、根式以及微分都能用同一个参数有理地表示。下文各换元均取在实根式有意义、分母非零且换元可逆的区间上。
+
+\subsection*{分式线性根式}
+
+先看形如
+\[
+  \int R\left(x,\sqrt[k]{\frac{ax+b}{cx+d}}\right)\dd x
+  \qquad(ad-bc\ne0,\ k\in\Z_+)
+\]
+的积分，其中 $R(u,v)$ 为二元有理式。令 $t=\sqrt[k]{\dfrac{ax+b}{cx+d}}$，则
+\[
+  t^k=\frac{ax+b}{cx+d}
+  \quad\Longrightarrow\quad
+  x=\frac{dt^k-b}{a-ct^k},\qquad
+  \dd x=kt^{k-1}\cdot\frac{ad-bc}{(ct^k-a)^2}\dd t,
+\]
+原积分立刻化为关于 $t$ 的有理函数积分。若被积函数中同时出现同一个分式线性的若干次根式 $\sqrt[k_1]{\frac{ax+b}{cx+d}},\dots,\sqrt[k_n]{\frac{ax+b}{cx+d}}$，只需取 $k=\operatorname{lcm}(k_1,\dots,k_n)$ 并令 $t=\sqrt[k]{\frac{ax+b}{cx+d}}$，则 $\sqrt[k_i]{\frac{ax+b}{cx+d}}=t^{k/k_i}$（若根号内为负且各根式均有实数意义，则各 $k_i$ 必为奇数，从而 $k$ 也为奇数）。
+
+\begin{example}
+  求 $\displaystyle I=\int\sqrt[3]{\frac{1-x}{1+x}}\,\frac{\dd x}{1-x}$。
+\end{example}
+
+\begin{solution}
+  令 $t=\sqrt[3]{\dfrac{1-x}{1+x}}$，则 $x=\dfrac{1-t^3}{1+t^3}$，$\dd x=-\dfrac{6t^2}{(1+t^3)^2}\dd t$，且 $1-x=\dfrac{2t^3}{1+t^3}$。代入化简得
+  \[
+    I=\int t\cdot\frac{1+t^3}{2t^3}\cdot\frac{-6t^2}{(1+t^3)^2}\dd t
+    =-3\int\frac{\dd t}{1+t^3}.
+  \]
+  直接套用 §8.4 中 $\int\frac{\dd t}{1+t^3}$ 的结果，即得
+  \[
+    I=-\ln|1+t|+\frac12\ln(t^2-t+1)-\sqrt3\arctan\frac{2t-1}{\sqrt3}+C,\qquad t=\sqrt[3]{\frac{1-x}{1+x}}.\qedhere
+  \]
+\end{solution}
+
+\subsection*{二次根式与 Euler 替换}
+
+再考虑形如
+\[
+  \int R\bigl(x,\sqrt{ax^2+bx+c}\bigr)\dd x\qquad(a\ne0)
+\]
+的积分。配方并令 $y=x+\dfrac{b}{2a}$、$\tilde c=c-\dfrac{b^2}{4a}$，可得
+\[
+  ax^2+bx+c=ay^2+\tilde c.
+\]
+若 $\tilde c=0$（且 $a>0$），则 $\sqrt{ay^2}=\sqrt a\,|y|$，按 $y$ 的符号分段即直接成为有理函数；若 $a<0$ 且 $\tilde c\le0$，则无非退化实定义区间。除去这两种退化情形，提取 $\sqrt{|a|}$ 后恰好归结为以下三类标准二次根式（$\mu>0$）：
+\begin{itemize}
+  \item \textbf{情形 1：}$\sqrt{y^2+\mu^2}$（$a>0,\ \tilde c>0,\ \mu=\sqrt{\tilde c/a}$）；
+  \item \textbf{情形 2：}$\sqrt{\mu^2-y^2}$（$a<0,\ \tilde c>0,\ \mu=\sqrt{\tilde c/|a|}$）；
+  \item \textbf{情形 3：}$\sqrt{y^2-\mu^2}$（$a>0,\ \tilde c<0,\ \mu=\sqrt{-\tilde c/a}$；对 $y<-\mu$ 先作 $y=-v$ 归到 $v>\mu$）。
+\end{itemize}
+三类根式均可用三角换元化为三角有理式，情形 1 与情形 3 还可用双曲或代数换元直接化为有理式，对照如下：
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{@{}llll@{}}
+\toprule
+根式与区间 & 换元与参数范围 & 根式化简 & 微分 $\dd y$ \\
+\midrule
+$\sqrt{y^2+\mu^2}$ ($y\in\R$) & $y=\mu\tan t$，$t\in\bigl(-\frac\pi2,\frac\pi2\bigr)$ & $\dfrac{\mu}{\cos t}$ & $\dfrac{\mu}{\cos^2t}\dd t$ \\[4pt]
+& $y=\mu\sinh t$（$t\in\R$） & $\mu\cosh t$ & $\mu\cosh t\,\dd t$ \\[2pt]
+& $y=\frac\mu2\bigl(s-\frac1s\bigr)$（$s=\ee^t>0$） & $\frac\mu2\bigl(s+\frac1s\bigr)$ & $\frac\mu2\bigl(1+\frac1{s^2}\bigr)\dd s$ \\
+\midrule
+$\sqrt{\mu^2-y^2}$ ($|y|<\mu$) & $y=\mu\sin t$，$t\in\bigl(-\frac\pi2,\frac\pi2\bigr)$ & $\mu\cos t$ & $\mu\cos t\,\dd t$ \\
+\midrule
+$\sqrt{y^2-\mu^2}$ ($y>\mu$) & $y=\dfrac{\mu}{\cos t}$，$t\in\bigl(0,\frac\pi2\bigr)$ & $\mu\tan t$ & $\dfrac{\mu\sin t}{\cos^2t}\dd t$ \\[4pt]
+& $y=\mu\cosh t$（$t>0$） & $\mu\sinh t$ & $\mu\sinh t\,\dd t$ \\[2pt]
+& $y=\frac\mu2\bigl(s+\frac1s\bigr)$（$s=\ee^t>1$） & $\frac\mu2\bigl(s-\frac1s\bigr)$ & $\frac\mu2\bigl(1-\frac1{s^2}\bigr)\dd s$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+此外，从几何上看 $y=\sqrt{ax^2+bx+c}$ 位于二次曲线 $y^2=ax^2+bx+c$ 上。选取合适的参数直线代入曲线，使方程化为关于 $x$ 的一次方程，便可直接有理化（称为\emph{Euler 替换}）：
+\begin{enumerate}[label=(\arabic*)]
+  \item 若 $a>0$，令 $\sqrt{ax^2+bx+c}=\sqrt a\,x+t$，两边平方消去 $ax^2$ 得 $(b-2\sqrt a\,t)x=t^2-c$，在 $b-2\sqrt a\,t\ne0$ 处反解出 $x=\dfrac{t^2-c}{b-2\sqrt a\,t}$，从而根式与 $\dd x$ 均为 $t$ 的有理式。
+  \item 若 $c>0$，令 $\sqrt{ax^2+bx+c}=xt+\sqrt c$，平方消去 $c$ 并约去 $x$ 得 $(a-t^2)x=2\sqrt c\,t-b$（也可令 $x=1/u$ 化回 (1) 情形）。
+  \item 一般地，设已知曲线 $y=\sqrt{ax^2+bx+c}$ 上一点 $(x_0,y_0)$（例如当二次式有实根 $x_0$ 时取 $y_0=0$，而 $c>0$ 时取 $(0,\sqrt c)$ 即回到 (2)）。过该点作割线 $y=y_0+t(x-x_0)$，平方后利用 $y_0^2=ax_0^2+bx_0+c$ 约去 $x-x_0$，得
+  \[
+    (a-t^2)x=2y_0t-(a+t^2)x_0-b.
+  \]
+  当 $t^2\ne a$ 时可解出 $x$，从而 $y$ 与 $\dd x$ 均为 $t$ 的有理式。因平方前取非负平方根，换元须在满足 $y_0+t(x-x_0)\ge0$ 且可逆的区间上进行。
+\end{enumerate}
+
+\begin{example}
+  分别用三角换元与 Euler 替换计算下列积分：
+  \begin{enumerate}[label=(\arabic*)]
+    \item $\displaystyle\int\sqrt{a^2-x^2}\,\dd x$（$a>0$，$|x|<a$）；
+    \item $\displaystyle\int\frac{\dd x}{x\sqrt{x^2+x+1}}$（$x>0$）。
+  \end{enumerate}
+\end{example}
+
+\begin{solution}
+  \begin{enumerate}[label=(\arabic*)]
+    \item 令 $x=a\sin t$（$-\frac\pi2<t<\frac\pi2$），此时 $\cos t>0$，故 $\sqrt{a^2-x^2}=a\cos t$，$\dd x=a\cos t\,\dd t$。于是
+    \begin{align*}
+      \int\sqrt{a^2-x^2}\,\dd x
+      &=a^2\int\cos^2t\,\dd t
+      =a^2\int\frac{1+\cos 2t}{2}\dd t
+      =\frac{a^2}{2}(t+\sin t\cos t)+C\\
+      &=\frac12x\sqrt{a^2-x^2}+\frac12a^2\arcsin\frac xa+C.
+    \end{align*}
+    \item 这里 $c=1>0$，令 $\sqrt{x^2+x+1}=xt+1$。平方消去 $1$ 并约去 $x>0$ 得 $(1-t^2)x=2t-1$，从而
+    \[
+      x=\frac{2t-1}{1-t^2},\qquad
+      \sqrt{x^2+x+1}=xt+1=\frac{t^2-t+1}{1-t^2},\qquad
+      \dd x=\frac{2(t^2-t+1)}{(1-t^2)^2}\dd t.
+    \]
+    当 $x$ 跑遍 $(0,+\infty)$ 时，$t=\frac{\sqrt{x^2+x+1}-1}{x}=\frac{x+1}{\sqrt{x^2+x+1}+1}$ 单调跑遍 $(1/2,1)$，且 $xt+1>0$。代入后公共因子 $t^2-t+1$ 恰好消去：
+    \[
+      \int\frac{\dd x}{x\sqrt{x^2+x+1}}
+      =\int\frac{2\,\dd t}{2t-1}
+      =\ln(2t-1)+C
+      =\ln\frac{2\sqrt{x^2+x+1}-x-2}{x}+C.\qedhere
+    \]
+  \end{enumerate}
+\end{solution}
+
+若三次曲线本身有一个两支相遇的奇点，过该点作直线有时也能将其参数化为有理式。
+
+\begin{example}
+  设 $y=y(x)$ 为由 $y^2(x-y)=x^2$ 确定的隐函数，求 $\displaystyle\int\frac{\dd x}{y^2}$。
+\end{example}
+
+\begin{solution}
+  曲线经过原点，而被积函数在 $y=0$ 处无定义。在曲线上 $y\ne0$ 时必有 $x\ne0$，作过原点的直线 $y=tx$（即 $t=y/x$），代入原方程约去 $x^2$ 得 $t^2(1-t)x=1$，于是
+  \[
+    x=\frac{1}{t^2(1-t)},\qquad
+    y=\frac{1}{t(1-t)},\qquad
+    \dd x=\frac{3t-2}{t^3(1-t)^2}\dd t.
+  \]
+  在 $t\ne0,1,2/3$ 的各段上 $x'(t)\ne0$，可在相应分支上换元：
+  \[
+    \int\frac{\dd x}{y^2}
+    =\int\left(3-\frac2t\right)\dd t
+    =3t-2\ln|t|+C
+    =\frac{3y}{x}-2\ln\left|\frac yx\right|+C.
+  \]
+  在 $t=2/3$ 处 $x$ 取得局部极小值 $27/4$，两支在此相接，各支原函数都可连续补到该端点，单侧导数由中值定理与 $1/y^2$ 的连续性得到。
+\end{solution}
+
+\subsection*{二项微分与 Chebyshev 定理}
+
+最后讨论形如
+\[
+  \int x^m(a+bx^n)^p\dd x\qquad(m,n,p\in\Q,\ a,b,n,p\ne0)
+\]
+的二项微分积分（在 $x>0$ 且被积函数有定义的区间上）：
+\begin{enumerate}[label=(\arabic*)]
+  \item 若 $p\in\Z$，取 $m,n$ 分母的公倍数 $d$，令 $x=t^d$ 即化为有理式。
+  \item 若 $p\notin\Z$，先令 $y=x^n$，将原式化为
+  \[
+    \frac1n\int y^{\frac{m+1}{n}-1}(a+by)^p\dd y.
+  \]
+  将 $p=k/l$ 写成既约分数（$l\in\Z_+$）。若 $\dfrac{m+1}{n}\in\Z$，则被积函数是 $y$ 与 $\sqrt[l]{a+by}$ 的有理式；若 $\dfrac{m+1}{n}+p\in\Z$，将 $y^p$ 收入括号写成
+  \[
+    \frac1n\int y^{\frac{m+1}{n}+p-1}\left(\frac{a+by}{y}\right)^p\dd y,
+  \]
+  则被积函数是 $y$ 与 $\sqrt[l]{\dfrac{a+by}{y}}$ 的有理式。两种情形均归结为本节开头的分式线性根式。
+\end{enumerate}
+
+\begin{remark}[Chebyshev 定理]
+  上述三种情形（$p\in\Z$、$\dfrac{m+1}{n}\in\Z$ 或 $\dfrac{m+1}{n}+p\in\Z$）给出二项微分 $\displaystyle\int x^m(a+bx^n)^p\dd x$ 可有理化的充分条件。Chebyshev 定理进一步表明，这也是该积分能表示为初等函数的必要条件（证明超出本回范围）。
+\end{remark}
+
+\begin{example}
+  求 $\displaystyle\int\frac{\sqrt[3]{1+x^{1/4}}}{x^{1/2}}\dd x$（$x>0$）。
+\end{example}
+
+\begin{solution}
+  这里 $m=-1/2$、$n=1/4$、$p=1/3$，满足 $\dfrac{m+1}{n}=2\in\Z$。令 $y=x^{1/4}$（则 $\dd x=4y^3\dd y$），得
+  \[
+    \int\frac{\sqrt[3]{1+x^{1/4}}}{x^{1/2}}\dd x
+    =\int\frac{\sqrt[3]{1+y}}{y^2}\,4y^3\dd y
+    =4\int y\sqrt[3]{1+y}\,\dd y.
+  \]
+  再令 $t=\sqrt[3]{1+y}$（$y=t^3-1$，$\dd y=3t^2\dd t$），得
+  \[
+    4\int(t^3-1)t\cdot 3t^2\dd t
+    =12\int(t^6-t^3)\dd t
+    =\frac{12}7t^7-3t^4+C,
+  \]
+  其中 $t=\sqrt[3]{1+x^{1/4}}$。
+\end{solution}
+
+\BookSection{8.7}{微分方程、解与初值}
+
+前面六节讨论的求原函数问题，本质上是解最简单的微分方程 $y'=f(x)$——右端只依赖自变量 $x$。但在实际模型中，变化率往往还依赖未知函数 $y$ 本身，甚至涉及更高阶导数，此时无法直接积分。从本节起，我们正式引入常微分方程的阶、通解、特解、奇解与初值问题适定性等基本概念，再在随后三节讨论几类可显式求解的方程以及初值解的存在唯一性。
+
+\begin{example}
+	常微分方程常见于以下模型。
+	\begin{enumerate}[label=(\arabic*)]
+		\item 种群数量模型。设 $p=p(t)$ 表示 $t$ 时刻的种群数量，则
+		\[
+		p'(t)=ap(t),\qquad a\in\R\ \text{为常数}.
+		\]
+		若 $a>0$，$p\ge0$，此即 Malthus 人口模型。
+		
+		\item 单摆运动。设 $\theta=\theta(t)$ 为摆角，则角速度为 $\theta'(t)$，角加速度为 $\theta''(t)$。由牛顿第二定律，
+		\[
+		mL\theta''(t)=-mg\sin\theta(t),
+		\]
+		即
+		\[
+		\theta''(t)+\frac gL\sin\theta(t)=0.
+		\]
+	\end{enumerate}
+\end{example}
+
+\begin{courseconcept}
+\begin{definition}[常微分方程]
+	一个联系自变量 $x$、未知一元函数 $y=y(x)$ 及其导数
+	\[
+	y'(x),y''(x),\dots,y^{(n)}(x)
+	\]
+	的方程，称为{\bfseries 常微分方程}（ordinary differential equation, ODE）。其一般形式为
+	\[
+	F\bigl(x,y(x),y'(x),\dots,y^{(n)}(x)\bigr)=0.
+	\]
+	方程中出现的最高阶导数的阶数称为该方程的{\bfseries 阶}。
+\end{definition}
+\end{courseconcept}
+
+在上述例子中，
+\[
+p'(t)=ap(t)
+\]
+是一阶方程，可写成
+\[
+F(x,y,p)=p-ay=0;
+\]
+而
+\[
+\theta''(t)+\frac gL\sin\theta(t)=0
+\]
+是二阶方程，可写成
+\[
+F(x,y,p_1,p_2)=p_2+\frac gL\sin y=0.
+\]
+
+\begin{courseconcept}
+\begin{definition}[解与通解]
+	设 $y:(a,b)\to\R$ 在 $(a,b)$ 上有 $n$ 阶导数，并且
+	\[
+	F\bigl(x,y(x),y'(x),\dots,y^{(n)}(x)\bigr)=0,\qquad \forall x\in(a,b),
+	\]
+	则称 $y=y(x)$ 为上述 $n$ 阶 ODE 的一个{\bfseries 解}。
+	
+	若一个 $n$ 阶 ODE 的解含有个数适当的 $n$ 个独立常数 $C_1,C_2,\dots,C_n$，即
+	\[
+	y=y(x;C_1,C_2,\dots,C_n),
+	\]
+	则称它为 ODE 的一个{\bfseries 通解}（general solution）。任意一个不含任意常数的解称为{\bfseries 特解}（particular solution）。若 ODE 的某个解不能由通解中取一组特定常数得到，则称它为一个{\bfseries 奇解}。方程的解的图形称为{\bfseries 积分曲线}。
+	这里的“通解”沿用含适当独立参数的解族这一习惯用法。对一般非线性方程，还须检查解族之外是否另有解。
+\end{definition}
+\end{courseconcept}
+
+\begin{example}
+	方程
+	\[
+	p'(t)=ap(t)
+	\]
+	有通解
+	\[
+	p(t)=C\ee^{at}\qquad(C\in\R),
+	\]
+	而 $p(t)=0$ 是一个特解。
+\end{example}
+
+\begin{example}
+	方程
+	\[
+	y^2(x)+y'(x)^2=1
+	\]
+	有通解
+	\[
+	y(x)=\sin(x+C),
+	\]
+	同时 $y(x)=\pm1$ 也是解，它们不能由通解取常数得到，故为奇解。
+	还可在 $\sin x$ 取得最大值处接上常值 $1$。接缝两侧导数都是 $0$，所得函数仍是一阶可导的解。
+\end{example}
+
+\begin{courseconcept}
+\begin{definition}[初值问题]
+给定 $x_0$ 和 $n$ 个数 $y_0,\ldots,y_{n-1}$，要求一个在含 $x_0$ 的区间上满足
+\[
+ F(x,y,y',\ldots,y^{(n)})=0,\qquad
+ y^{(j)}(x_0)=y_j\quad(0\le j<n)
+\]
+的函数，称为求解\emph{初值问题}，也称 \emph{Cauchy 问题}。
+\end{definition}
+\end{courseconcept}
+例如给定单摆的初始角度和角速度，才规定了摆从什么状态开始运动。在简化模型 $y''+y=0$ 中，令 $x_0=0$，将 $y=A\cos x+B\sin x$ 和它的导数代入，就有 $A=y_0$、$B=y_1$。如果只给初始位置，所有不同的 $B$ 都给出同一位置出发的解。
+
+求解时通常关心三件事。给定数据后有解吗？解唯一吗？数据有小扰动时，解的改变量也小吗？三项都满足，称问题是\emph{适定的}。最后一项称为对数据的连续依赖。以 $y'=ay$ 为例，同在 $0$ 时刻出发，若初值相差 $\delta$，两解在 $|x|\le T$ 内的差不超过 $\ee^{|a|T}|\delta|$。固定 $T$ 时该界随 $\delta$ 趋于零，即使放大因子很大，仍是连续依赖。要把有限时段扩大到整个实轴，就必须重新检查估计。
+
+\BookSection{8.8}{分离变量与一阶线性方程}
+
+在各类微分方程中，最容易直接化归为求原函数的一类便是变量可分离方程。设 $f,g$ 分别在所讨论的区间上连续，考虑
+\[
+y'=f(x)g(y).
+\]
+注意若 $g(c)=0$，常值函数 $y\equiv c$ 本身就给出一条积分曲线，直接同除以 $g(y)$ 会将其遗漏。因此先在 $g(y)\ne0$ 的区间上分离变量，得
+\[
+\frac{y'(x)}{g(y(x))}=f(x).
+\]
+若可找到 $G(z)$，使得
+\[
+G'(z)=\frac1{g(z)},
+\]
+则由链式法则，
+\[
+\frac{\dd}{\dd x}G(y(x))=\frac{y'(x)}{g(y(x))}=f(x).
+\]
+于是
+\[
+G(y(x))=\int f(x)\,\dd x.
+\]
+将 $y'=\dfrac{\dd y}{\dd x}$ 形式地分离变量，亦可写成
+\[
+\frac{\dd y}{g(y)}=f(x)\,\dd x,
+\qquad
+\int\frac{\dd y}{g(y)}=\int f(x)\,\dd x.
+\]
+
+\begin{example}
+	解方程
+	\[
+	y'=ay,\qquad a\in\R.
+	\]
+\end{example}
+
+\begin{solution}
+	若 $y\ne0$，则
+	\[
+	\frac{\dd y}{y}=a\,\dd x,
+	\qquad
+	\int\frac{\dd y}{y}=\int a\,\dd x.
+	\]
+	故 $\ln|y|=ax+C_0$，从而 $|y|=\ee^{ax}\ee^{C_0}$，即 $y=C\ee^{ax}$（$C\in\R\setminus\{0\}$）。又 $y=0$ 也是解，对应 $C=0$。为排除还有在零解与非零解之间切换的解，注意任何解都满足 $(\ee^{-ax}y)'=0$，因此通解为
+	\[
+	y=C\ee^{ax}\qquad(C\in\R).\qedhere
+	\]
+\end{solution}
+
+\begin{example}
+	解方程
+	\[
+	y'=y^p\qquad(p>1).
+	\]
+\end{example}
+
+\begin{solution}
+	分离变量之前要看 $y^p$ 在哪些点有实数意义。正支可以直接取幂，负支须另行确定符号，除去的零解还要检查能否拼接。
+
+	先在 $y>0$ 的区间上分离变量，得
+	\[
+	\frac{\dd y}{y^p}=\dd x
+	\quad\Longrightarrow\quad
+	-\frac1{p-1}\cdot\frac1{y^{p-1}}=x+C\qquad(C\in\R),
+	\]
+	即 $y^{p-1}=-\dfrac1{(p-1)(x+C)}$，故
+	\[
+	y=\Bigl(-\frac1{(p-1)(x+C)}\Bigr)^{\frac1{p-1}},\qquad x<-C.
+	\]
+	若 $p=m/n$ 为既约分数且 $n$ 为奇数（包括整数情形），则负数的 $p$ 次幂也有实数意义。对 $y<0$，令 $u=-y>0$，则 $u'=-(-1)^m u^p$。同样分离变量得
+	\[
+	y=-\bigl[(p-1)(-1)^m(x+C)\bigr]^{-\frac1{p-1}},\qquad (-1)^m(x+C)>0.
+	\]
+	例如 $p=3$ 时，在 $x<-C$ 上有 $y=\pm[-2(x+C)]^{-1/2}$ 两支解。此外 $y=0$ 也是解。以上非零解在有限端点处不能趋于 $0$，故不能与零解拼接。
+\end{solution}
+
+\begin{remark}
+	对于 $p=2$，方程 $y'=y^2$ 除零解外还有
+	\[
+	y(x)=-\frac1{x+C}\qquad(x<-C\ \text{或}\ x>-C).
+	\]
+	若求解初值问题
+	\[
+	y'=y^2,\qquad y(0)=1,
+	\]
+	则将 $x=0$ 代入上式得
+	\[
+	-\frac1C=1,
+	\]
+	故 $C=-1$，解为
+	\[
+	y=-\frac1{x-1}=\frac1{1-x}.
+	\]
+	该解的最大存在区间为 $(-\infty,1)$，当 $x\to1^-$ 时解趋于正无穷。一般地，这种现象称为\emph{有限时间爆破}（blow-up）。只要求解在初始点的某个邻域内有定义，就称它为\emph{局部解}。若能在整个指定区间上求解，就得到\emph{整体解}或\emph{全局解}。局部解未必会爆破，例如把 $\ee^x$ 限制在 $(-1,1)$，仍能把它延拓成 $y'=y$ 在整条实轴上的解。
+\end{remark}
+
+\begin{example}
+	解方程
+	\[
+	y'=y^{1/2}\qquad(y\ge0).
+	\]
+\end{example}
+
+\begin{solution}
+	若 $y>0$，则 $y^{-1/2}\,\dd y=\dd x$，积分得 $2y^{1/2}=x+C$，故
+	\[
+	y(x)=\frac14(x+C)^2,\qquad x\ge-C.
+	\]
+	又 $y(x)\equiv0$ 也是解。
+
+	若考虑初值问题
+	\[
+	y'=y^{1/2},\qquad y(0)=0,
+	\]
+	则它有无穷多个解：对任意 $C\ge0$，在 $x\le C$ 上取 $y=0$，在 $x>C$ 上取 $y=\frac14(x-C)^2$，在接缝处两侧导数同为零。反过来，$y'\ge0$ 表明一旦取到正值就不能再回到零。因此前述拼接以及恒零解已给出该初值问题的全部整体解。
+\end{solution}
+
+\begin{example}[超指数增长与有限时间爆破]
+	讨论方程
+	\[
+	y'=y\ln y\qquad(y>0)
+	\]
+	的解，并与方程 $y'=y$、$y'=y^p$（$p>1$）相比较。
+\end{example}
+
+\begin{solution}
+	令 $u=\ln y$，则 $u'=y'/y=u$，故 $y=\exp(C\ee^x)$（$C\in\R$）。当 $C=0$ 时得到常值解 $1$；当 $C<0$ 时，随 $x\to+\infty$ 解趋于 $0$；当 $C>0$ 时，解比 $y'=y$ 的正解增长更快，但仍对所有实数 $x$ 有定义。而 $p>1$ 时，$y'=y^p$ 的正解满足 $(y^{1-p})'=1-p$，$y^{1-p}$ 会沿直线降到零，故 $y$ 在有限时刻趋于无穷。
+
+	把上述三种增长放到同一个初值 $y(0)=2$ 下：$y'=y$ 给出 $2\ee^x$，$y'=y\ln y$ 给出 $2^{\ee^x}$，$y'=y^p$（$p>1$）给出
+	\[
+	y(x)=\bigl(2^{1-p}-(p-1)x\bigr)^{-1/(p-1)}
+	\quad\left(x<\frac{2^{1-p}}{p-1}\right).
+	\]
+	第二个解最终超过任一固定指数速率 $\ee^{kx}$（取对数后只须比较 $(\ln 2)\ee^x$ 和 $kx$），却在每个有限时刻取有限值；第三个解在区间内每一点也都有限，但从左侧趋近有限的右端点时就趋于正无穷。这说明增长得快和有限时间内能否一直延续，需要分别判断。
+\end{solution}
+
+\begin{example}
+	解方程 $y'=4xy$。
+\end{example}
+
+\begin{solution}
+	若 $y\ne0$，则 $\dfrac{\dd y}{y}=4x\,\dd x$，积分得 $\ln|y|=2x^2+C_0$，故 $y=C\ee^{2x^2}$（$C\in\R\setminus\{0\}$）。又 $y=0$ 也是解，且对任何解都有 $(\ee^{-2x^2}y)'=0$，故通解为 $y=C\ee^{2x^2}$（$C\in\R$）。
+\end{solution}
+
+遇到两个变量混在一起，先找右端反复出现的组合。如果这个组合的导数又只依赖组合本身，就能分离变量。
+以下在原方程有意义、分离后的各项有原函数的区间上讨论。若除式出现零点，除检查常值解外，还须像上面的平方根方程那样检查是否能在零点处拼接。
+\begin{enumerate}[label=(\arabic*)]
+	\item 方程
+	\[
+	y'=f(ax+by+c).
+	\]
+	令 $z=ax+by+c$，则
+	\[
+	z'=a+by'=a+bf(z),
+	\]
+	故
+	\[
+	\int\frac{\dd z}{a+bf(z)}=\int\dd x.
+	\]
+	这里 $b\ne0$ 且 $a+bf(z)\ne0$。若 $a+bf(z_0)=0$，还须补上 $y=(z_0-ax-c)/b$。若 $b=0$，原方程可直接积分。
+	
+	\item 方程
+	\[
+	y'=f(x,y),
+	\]
+	其中 $f(x,y)$ 为关于 $x,y$ 的零次齐次函数，即
+	\[
+	f(\lambda x,\lambda y)=f(x,y)\qquad(\lambda\ne0).
+	\]
+	例如
+	\[
+	f(x,y)=h\Bigl(\frac yx\Bigr),
+	\qquad
+	f(x,y)=\frac{ax+by}{cx+dy}
+	\]
+	都是零次齐次函数。
+	
+	对于
+	\[
+	y'=h\Bigl(\frac yx\Bigr),
+	\]
+	在 $x\ne0$ 的区间上令 $u=\dfrac yx$，则 $y=ux$，
+	\[
+	y'=u'x+u.
+	\]
+	于是
+	\[
+	u'x+u=h(u),
+	\qquad
+	u'=\frac{h(u)-u}{x},
+	\]
+	故
+	\[
+	\int\frac{\dd u}{h(u)-u}=\int\frac{\dd x}{x}.
+	\]
+	除式要求 $h(u)\ne u$。若 $h(u_0)=u_0$，直线 $y=u_0x$ 也是解。
+
+	例如 $y'=(y/x)^2$ 化为 $xu'=u(u-1)$。若先除以 $u(u-1)$，就暂时舍去了 $u=0,1$。在 $x\ne0$ 且 $u\ne0,1$ 的区间上有
+	\[
+	  \ln\left|\frac{u-1}{u}\right|=\ln|x|+C_0,\qquad
+	  \frac{u-1}{u}=Cx,\qquad y=\frac{x}{1-Cx}.
+	\]
+	这里 $C\ne0$，因为 $(u-1)/(ux)$ 在所取区间上连续且不为零，符号固定，故可把正负号并入常数。还须避开 $1-Cx=0$。直接求导得 $y'=1/(1-Cx)^2=(y/x)^2$。回头把 $C=0$ 放进末式，能找回 $y=x$，却找不回 $y=0$。把这两条直线分别代入原方程，左右两边确实分别同为 $1$ 和 $0$。
+	
+	\item 方程
+	\[
+	y'=f\Bigl(\frac{a_1x+b_1y+c_1}{a_2x+b_2y+c_2}\Bigr).
+	\]
+	为同时消去两个常数项，可把两条直线的交点移到原点。若
+	\[
+	a_1b_2-a_2b_1\ne0,
+	\]
+	则可解线性方程组
+	\[
+	\begin{cases}
+		a_1x_0+b_1y_0+c_1=0,\\
+		a_2x_0+b_2y_0+c_2=0
+	\end{cases}
+	\]
+	得到 $x_0,y_0$。令
+	\[
+	u=x-x_0,\qquad v=y-y_0,
+	\]
+	则
+	\[
+	\frac{\dd v}{\dd u}
+	=f\Bigl(\frac{a_1u+b_1v}{a_2u+b_2v}\Bigr),
+	\]
+	化为零次齐次方程。
+	
+	若
+	\[
+	a_1b_2-a_2b_1=0,
+	\]
+	则两个线性部分相关。若 $(a_1,b_1)\ne(0,0)$，存在 $k\in\R$ 使得
+	\[
+	(a_2,b_2)=k(a_1,b_1).
+	\]
+	令 $z=a_1x+b_1y$，则
+	\[
+	z'=a_1+b_1y'
+	=a_1+b_1f\Bigl(\frac{z+c_1}{kz+c_2}\Bigr),
+	\]
+	化为变量分离型方程。
+	若 $(a_1,b_1)=(0,0)$，则取分母 $z=a_2x+b_2y+c_2$，得到 $z'=a_2+b_2f(c_1/z)$。以上均要求原分母非零，若代换不含 $y$ 则直接积分。
+\end{enumerate}
+
+\begin{example}
+	解方程 $xy'=y+x\ee^{y/x}$。
+\end{example}
+
+\begin{solution}
+	在 $x\ne0$ 的区间上除以 $x$ 得 $y'=\dfrac yx+\ee^{y/x}$。令 $u=\dfrac yx$，则 $y=ux$、$y'=u'x+u$，代入得 $u'x=\ee^u$，即 $u'=\dfrac{\ee^u}{x}$。分离变量得
+	\[
+	\int\ee^{-u}\,\dd u=\int\frac{\dd x}{x}
+	\quad\Longrightarrow\quad
+	-\ee^{-u}=\ln|x|+C_0.
+	\]
+	记 $C=-C_0$，则 $\ee^{-y/x}=C-\ln|x|$。由此须有 $C-\ln|x|>0$，即 $0<|x|<\ee^C$；在 $(-\ee^C,0)$ 或 $(0,\ee^C)$ 上，$y=-x\ln(C-\ln|x|)$。
+\end{solution}
+
+考虑一阶线性方程
+\[
+y'+p(x)y=Q(x),
+\]
+其中 $p,Q\in C(a,b)$。
+
+\begin{remark}
+	若 $Q(x)\equiv0$，则方程 $y'+p(x)y=0$ 称为\emph{齐次方程}；若 $Q(x)\not\equiv0$，则称为\emph{非齐次方程}。
+	这里的“齐次”指线性方程右端为零，与前面 $f(\lambda x,\lambda y)=f(x,y)$ 所说的零次齐次性质含义不同。
+\end{remark}
+
+\begin{courseboard}
+\begin{proposition}
+	齐次方程 $y'+p(x)y=0$（$p\in C(a,b)$）的解构成一个一维线性空间；取 $F'=p$，其通解为 $y=C\ee^{-F(x)}$（$C\in\R$）。
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+	若 $y,y_1,y_2$ 是齐次方程的解，则对任意常数 $C$，$Cy$ 与 $y_1+y_2$ 也是解，故解集构成线性空间。因 $p$ 连续，存在原函数 $F$ 满足 $F'=p$，则 $y_0=\ee^{-F}$ 是处处非零的解。对任一解 $y$，有
+	\[
+	\left(\frac{y}{y_0}\right)'=(\ee^Fy)'=\ee^F(y'+py)=0,
+	\]
+	故存在唯一常数 $C\in\R$ 使 $y=Cy_0=C\ee^{-F(x)}$，从而解空间是以 $y_0$ 为基的一维线性空间。
+\end{proof}
+
+对于非齐次方程
+\[
+y'+p(x)y=Q(x),
+\]
+希望把左端变成 $(\mu y)'$，比较 $y$ 的系数就要求 $\mu'=p\mu$。选处处非零的 $\mu=\ee^F$，两边乘以这个积分因子，得
+\[
+\ee^{F(x)}y'+\ee^{F(x)}p(x)y=\ee^{F(x)}Q(x).
+\]
+由于 $F'=p$，左端恰为
+\[
+\bigl(\ee^{F(x)}y(x)\bigr)'
+=\ee^{F(x)}y'(x)+\ee^{F(x)}p(x)y(x),
+\]
+故
+\[
+\bigl(\ee^{F(x)}y(x)\bigr)'=\ee^{F(x)}Q(x).
+\]
+取 $H$ 为 $\ee^FQ$ 的任一原函数。以下积分表示选定的原函数 $H(x)$，另以 $C$ 表示任意常数。积分得
+\[
+\ee^{F(x)}y(x)=H(x)+C,
+\]
+从而
+\[
+y(x)=\ee^{-F(x)}\bigl(H(x)+C\bigr),\qquad H(x)=\int\ee^{F(x)}Q(x)\,\dd x.
+\]
+
+\begin{example}
+	解方程 $y'+xy=x$。
+\end{example}
+
+\begin{solution}
+	此处 $p(x)=x$、$Q(x)=x$。取 $F(x)=\dfrac12x^2$，方程两边乘以积分因子 $\ee^{x^2/2}$ 得
+	\[
+	\bigl(\ee^{x^2/2}y\bigr)'=\ee^{x^2/2}x.
+	\]
+	积分得 $\ee^{x^2/2}y=\ee^{x^2/2}+C$，故通解为
+	\[
+	y=1+C\ee^{-x^2/2}\qquad(C\in\R).\qedhere
+	\]
+\end{solution}
+
+\begin{remark}
+	非齐次线性方程的解具有如下结构：若 $y_1,y_2$ 是非齐次方程
+	\[
+	y'+p(x)y=Q(x)
+	\]
+	的两个解，则 $y_1-y_2$ 是齐次方程
+	\[
+	y'+p(x)y=0
+	\]
+	的解。因此非齐次方程的全部解可表示为
+	\[
+	y(x)=y_0(x)+\tilde y(x),
+	\]
+	其中 $y_0$ 是非齐次方程的一个特解，$\tilde y$ 是齐次方程的通解。这与线性方程组 $Ax=b$ 的解的结构完全类似。
+\end{remark}
+
+\BookSection{8.9}{二阶常系数线性方程}
+
+考虑二阶常系数线性方程
+\[
+y''+py'+qy=f(x),
+\]
+其中 $p,q\in\R$，$f\in C(a,b)$。若 $f\equiv0$，称为\emph{齐次方程}；若 $f\not\equiv0$，称为\emph{非齐次方程}。
+
+先讨论齐次方程
+\[
+y''+py'+qy=0.
+\]
+由于系数是常数而指数函数求导只带出常数因子，自然尝试指数解 $\ee^{\lambda x}$。为统一处理特征方程可能出现的复根，先对复值函数与复指数函数规定求导规则：对复值函数 $w(x)=u(x)+\ii v(x)$（$u,v$ 实值可导），逐分量定义 $w'(x):=u'(x)+\ii v'(x)$，易见求导满足复线性性与乘积法则 $(w_1w_2)'=w_1'w_2+w_1w_2'$，且 $w'\equiv0$ 当且仅当 $w$ 为复常数。对任意 $\lambda=a+b\ii\in\C$（$a,b\in\R$），由 §5.7 的复指数乘法公式与三角函数的解析定义得
+\[
+\ee^{\lambda x}=\ee^{ax}(\cos bx+\ii\sin bx).
+\]
+直接对实部、虚部求导即可验证
+\begin{align*}
+(\ee^{\lambda x})'
+&=\bigl(a\ee^{ax}\cos bx-b\ee^{ax}\sin bx\bigr)+\ii\bigl(a\ee^{ax}\sin bx+b\ee^{ax}\cos bx\bigr)\\
+&=(a+b\ii)\ee^{ax}(\cos bx+\ii\sin bx)=\lambda\ee^{\lambda x},
+\end{align*}
+且由两角和公式有 $\ee^{(\lambda_1+\lambda_2)x}=\ee^{\lambda_1x}\ee^{\lambda_2x}$，同时 $|\ee^{\lambda x}|=\ee^{ax}>0$，故 $\ee^{\lambda x}$ 处处非零且 $(\ee^{\lambda x})^{-1}=\ee^{-\lambda x}$。
+
+将 $y=\ee^{\lambda x}$ 代入齐次方程得 $(\lambda^2+p\lambda+q)\ee^{\lambda x}=0$，因 $\ee^{\lambda x}\ne0$，故 $\lambda$ 须满足\emph{特征方程}
+\[
+\lambda^2+p\lambda+q=0.
+\]
+
+\begin{courseboard}
+\begin{theorem}[二阶常系数齐次线性方程的通解]
+	设 $p,q\in\R$，特征方程 $\lambda^2+p\lambda+q=0$ 的两个根（计重数）为 $\lambda_1,\lambda_2\in\C$，则方程 $y''+py'+qy=0$ 的实值解构成二维实线性空间，其通解按根的类型分为三种情形（$C_1,C_2\in\R$）：
+	\begin{enumerate}[label=(\arabic*)]
+		\item 若 $\lambda_1,\lambda_2\in\R$ 且 $\lambda_1\ne\lambda_2$，则通解为 $y=C_1\ee^{\lambda_1x}+C_2\ee^{\lambda_2x}$；
+		\item 若 $\lambda_1=\lambda_2=\lambda\in\R$ 为二重实根，则通解为 $y=(C_1+C_2x)\ee^{\lambda x}$；
+		\item 若 $\lambda_{1,2}=a\pm b\ii$（$a,b\in\R$，$b\ne0$）为一对共轭复根，则通解为
+		\[
+		y=\ee^{ax}(C_1\cos bx+C_2\sin bx).
+		\]
+	\end{enumerate}
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+	\textbf{思路：}将微分算子分解为 $(D-\lambda_1)(D-\lambda_2)$，把二阶方程拆成相继求解的两个一阶方程以证明不会漏解；复根情形先得复线性组合，再对实值解取实部即可落回实通解。
+
+	记 $D=\dfrac{\dd}{\dd x}$。由韦达定理 $\lambda_1+\lambda_2=-p$、$\lambda_1\lambda_2=q$，对任意二阶可导函数 $y$ 有
+	\[
+	y''+py'+qy=(D-\lambda_1)(D-\lambda_2)y.
+	\]
+	令 $z=(D-\lambda_2)y=y'-\lambda_2y$，则方程化为 $z'-\lambda_1z=0$，即 $(\ee^{-\lambda_1x}z)'=0$。由此存在常数 $A\in\C$ 使得 $z=A\ee^{\lambda_1x}$，代入 $z$ 的定义并同乘 $\ee^{-\lambda_2x}$ 得
+	\[
+	(\ee^{-\lambda_2x}y)'=A\ee^{(\lambda_1-\lambda_2)x}.
+	\]
+	下面分三种情形积分（并检查实值性）：
+	\begin{enumerate}[label=(\arabic*)]
+		\item 若 $\lambda_1\ne\lambda_2$ 为相异实根，因 $y$ 实值故 $z$ 与 $A$ 均实值。积分得 $\ee^{-\lambda_2x}y=\dfrac{A}{\lambda_1-\lambda_2}\ee^{(\lambda_1-\lambda_2)x}+B$（$B\in\R$），从而 $y=C_1\ee^{\lambda_1x}+C_2\ee^{\lambda_2x}$（$C_1,C_2\in\R$）。
+		\item 若 $\lambda_1=\lambda_2=\lambda\in\R$，右端为实常数 $A$，积分得 $\ee^{-\lambda x}y=Ax+B$，从而 $y=(C_1+C_2x)\ee^{\lambda x}$（$C_1,C_2\in\R$）。
+		\item 若 $\lambda_{1,2}=a\pm b\ii$（$b\ne0$），同理对复值函数逐分量积分得复通解
+		\[
+		y(x)=\tilde C_1\ee^{(a+b\ii)x}+\tilde C_2\ee^{(a-b\ii)x}
+		=\ee^{ax}\bigl[(\tilde C_1+\tilde C_2)\cos bx+\ii(\tilde C_1-\tilde C_2)\sin bx\bigr]
+		\]
+		（$\tilde C_1,\tilde C_2\in\C$）。因为 $y(x)$ 是实值函数，两边取实部即得
+		\[
+		y(x)=\operatorname{Re}y(x)=\ee^{ax}(C_1\cos bx+C_2\sin bx),
+		\]
+		其中 $C_1=\operatorname{Re}(\tilde C_1+\tilde C_2)\in\R$，$C_2=\operatorname{Re}\bigl(\ii(\tilde C_1-\tilde C_2)\bigr)\in\R$。反过来，因 $p,q\in\R$，将复解 $\ee^{(a+b\ii)x}=\ee^{ax}(\cos bx+\ii\sin bx)$ 代入原方程并分离实、虚部，可知 $\ee^{ax}\cos bx$ 与 $\ee^{ax}\sin bx$ 都是实值解，故其任意实线性组合也都是解。
+	\end{enumerate}
+	上述三组解对中，两个函数的比值（分别为 $\ee^{(\lambda_1-\lambda_2)x}$、$x$、$\tan bx$）均非常数，故它们在实数域上线性无关。因此齐次方程的实值解空间是二维的。
+\end{proof}
+
+\begin{example}
+	解方程 $y''-y=x$。
+\end{example}
+
+\begin{solution}
+	特征方程 $\lambda^2-1=0$ 的根为 $\lambda=\pm1$，可将算子分解为 $(D-1)(D+1)y=x$。令 $z=(D+1)y=y'+y$，原方程化为一阶线性方程 $z'-z=x$。两边乘以 $\ee^{-x}$ 得 $(\ee^{-x}z)'=x\ee^{-x}$，积分得
+	\[
+	\ee^{-x}z=\int x\ee^{-x}\,\dd x=-(x+1)\ee^{-x}+C_1
+	\quad\Longrightarrow\quad
+	z=-(x+1)+C_1\ee^x.
+	\]
+	于是 $y'+y=-(x+1)+C_1\ee^x$。两边乘以 $\ee^x$ 得 $(\ee^xy)'=\ee^x\bigl(-(x+1)+C_1\ee^x\bigr)$，积分得
+	\[
+	\ee^xy=-x\ee^x+\frac{C_1}{2}\ee^{2x}+C_2.
+	\]
+	将 $C_1/2$ 重记为 $C_1$，即得通解
+	\[
+	y=-x+C_1\ee^x+C_2\ee^{-x}\qquad(C_1,C_2\in\R).\qedhere
+	\]
+\end{solution}
+
+与一阶线性方程完全类似，非齐次方程 $y''+py'+qy=f(x)$ 的任意两个解之差都满足对应齐次方程，因此它的通解等于一个特解与对应齐次方程通解之和；同样的方法也可推广到高阶常系数线性方程。
+
+\begin{classroomqa}[从右端项出发，为什么要解两次一阶方程？]
+以 $y''-y=x$ 为例，把特征多项式分解后，先记 $z=(D+1)y$。原式只要求 $(D-1)z=x$，这一步得到所有可取的 $z$。对每一个这样的 $z$ 再解 $(D+1)y=z$，才得到原方程的全部解。两次各引进一个常数。也可以直接试出特解 $-x$，两条途径得到同一解族。
+
+若另有 $y(0)=a$、$y'(0)=b$，代入上面的通解可得
+\[
+ C_1+C_2=a,\qquad C_1-C_2=b+1.
+\]
+因而 $C_1=(a+b+1)/2$，$C_2=(a-b-1)/2$。初值恰好确定了两个独立常数。
+\end{classroomqa}
+
+\BookSection{8.10}{局部存在性与唯一性}
+
+同一条方程有许多解并不奇怪。真正需要比较的是经过同一个点的解。对 $y'=\sqrt y$，每个 $c\ge0$ 都给出一条经过 $(0,0)$ 的曲线
+\[
+ y_c(x)=\begin{cases}0,&x\le c,\\(x-c)^2/4,&x>c.\end{cases}
+\]
+接缝处左右导数都是 $0$，右段上 $y_c'=(x-c)/2=\sqrt{y_c}$。从图中看，每一条曲线都可以先沿横轴走一段时间。仅知道起始斜率，无法预言它什么时候离开横轴。
+\begin{center}
+\begin{tikzpicture}[x=1.64cm,y=.88cm,>=Stealth]
+\draw[->](-.6,0)--(4.55,0) node[right]{$x$};
+\draw[->](0,-.28)--(0,4.4) node[above]{$y$};
+\foreach \p/\col in {0/CourseRecall,1/CourseResult,2/black}{
+\draw[thick,\col,domain=\p:4,samples=30] plot (\x,{(\x-\p)^2/4}) node[right]{$c=\p$};
+\fill[\col](\p,0) circle(1.5pt) node[below]{$\p$};}
+\draw[thick](-.5,0)--(2,0);
+\end{tikzpicture}
+\end{center}
+
+方程 $y'=y^2$ 说明有初值也可能只能在有限的正向时间内求解。$y'=\sqrt y$ 还表明解存在未必唯一。为排除在同一点分开的两条曲线，需要控制相邻高度处斜率相差多少。
+
+考虑初值问题
+\[
+y'=f(x,y),\qquad y(x_0)=y_0,
+\]
+其中 $f:(a,b)\times\R\to\R$，$x_0\in(a,b)$，$y_0\in\R$，且 $y=y(x)$ 为实值函数。初值附近的连续性保证局部存在，而对高度变量 $y$ 控制斜率变化则进一步保证唯一。
+
+\begin{courseboard}
+\begin{theorem}[解的存在唯一性]
+	\leavevmode
+	\begin{enumerate}[label=(\arabic*)]
+		\item 若 $f$ 在 $(x_0,y_0)$ 的某个邻域中连续，则存在 $\delta>0$，使得在 $|x-x_0|<\delta$ 上，上述初值问题有解。
+		\item 在 (1) 的连续性假设下，若 $f$ 对 $y$ 还满足 Lipschitz 条件，即存在 $L>0$，使得对任意 $x\in(a,b)$ 与 $y_1,y_2\in\R$，都有
+		\[
+		|f(x,y_1)-f(x,y_2)|\le L|y_1-y_2|,
+		\]
+		则上述初值问题的局部解存在且唯一。
+	\end{enumerate}
+\end{theorem}
+\end{courseboard}
+
+这里先引用第一条的局部存在性结论（本回主线及前面各节的显式解法均不依赖其证明）。为把初始时刻移到零，令 $t=x-x_0$、$z(t)=y(x_0+t)$，并记 $F(z,t)=f(x_0+t,z)$，初值问题就化成
+\[
+ z'(t)=F(z(t),t),\qquad z(0)=y_0,
+\]
+其中 $F$ 在 $(y_0,0)$ 附近连续。它的严格证明留待选读部分 \hyperref[ma:12.4]{\S12.4}，那里用函数空间的紧性给出两种论证：一种化为求积分算子的不动点并引用 Schauder 不动点定理，另一种从 Euler 折线中抽取一致收敛的子列，直接证明极限函数就是一个解。
+
+第二条中的唯一性现在就能直接证明，且只求局部唯一性时，Lipschitz 估计只需在 $(x_0,y_0)$ 附近的某个小矩形内成立。
+
+\begin{proof}[唯一性的证明]
+	\textbf{思路：}在包含 $x_0$ 的短闭区间 $[x_0-h,x_0+h]$ 上考察两解之差的最大值 $M$；用中值定理与 Lipschitz 条件推出 $M\le hLM$，只要步长满足 $hL<1$ 便迫使 $M=0$。
+
+	设 $u,v$ 是同一初值问题的两个解。由 $u,v$ 连续，可选 $h>0$ 使两条曲线在 $I_h=[x_0-h,x_0+h]$ 上都落在满足 Lipschitz 条件的邻域内，且 $hL<1$。记 $M=\max_{x\in I_h}|u(x)-v(x)|$。由方程与 Lipschitz 条件，对任意 $x\in I_h$ 有
+	\[
+	|u'(x)-v'(x)|=\bigl|f(x,u(x))-f(x,v(x))\bigr|\le L|u(x)-v(x)|\le LM.
+	\]
+	因为 $(u-v)(x_0)=0$，对差函数 $u-v$ 在 $x_0$ 与 $x$ 之间用 Lagrange 中值定理，得
+	\[
+	|u(x)-v(x)|\le |x-x_0|LM\le hLM,\qquad \forall x\in I_h.
+	\]
+	在左端对 $x\in I_h$ 取最大值，得 $M\le hLM$。由于 $hL<1$，只能有 $M=0$，即 $u=v$ 在 $I_h$ 上恒成立。
+\end{proof}
+
+若如定理中那样整个条带上可使用同一常数 $L$，则对共同定义区间内的任意一点，把它与 $x_0$ 之间的闭线段分成长度小于 $1/L$ 的有限小段，逐段重复上述估计即得两解处处相等。即便 $f$ 仅在定义域每一点的邻域内满足\emph{局部} Lipschitz 条件（例如 $y'=y^2$），唯一性仍可延拓到两解 $u,v$ 的整个公共存在区间 $J$：若存在 $b_1\in J$（$b_1>x_0$）使 $u(b_1)\ne v(b_1)$，令 $x^*=\sup\{t\in[x_0,b_1]:u=v\text{ 在 }[x_0,t]\text{ 上成立}\}$，由连续性必有 $u(x^*)=v(x^*)$ 且 $x^*<b_1$；但在 $(x^*,u(x^*))$ 处应用局部唯一性即知 $u=v$ 在 $x^*$ 的某个邻域内成立，与 $x^*$ 的上确界定义矛盾（$x<x_0$ 一侧同理）。反观 $y'=\sqrt y$，即便连续延拓为 $y'=\sqrt{|y|}$，前述拼接曲线仍是解，而 $\sqrt y/y$ 在 $y\to0^+$ 时无界，原点附近不存在局部 Lipschitz 常数 $L$。
+
+现在可以回答分离变量时留下的问题。若 $f(x,0)=0$ 且在包含 $x$ 轴的区域内满足局部（或整体）Lipschitz 条件，一个起初非零的解能在区间中途碰到零吗？假如 $y(c)=0$，以 $c$ 为新的初始时刻，恒零函数与 $y$ 就是同一初值的两个解，由唯一性知整个区间上 $y\equiv0$，与原初值矛盾。对于没有唯一性保证的方程，除去零因子后仍要另查拼接的可能。
+
+回到小车的位置问题。当 $y'=f(x)$ 且 $f$ 连续时，折线逼近保证原函数存在，中值定理保证给定一个位置就排除了任意常数。当速度还随位置而变，初值能否选定唯一的轨迹、轨迹能否一直延续，便是两个不同的问题。
+
+\begin{chapterreview}
+\ReviewSection{从速度恢复位置}
+在区间 $I$ 上若 $F'=f$，则 $F$ 是 $f$ 的一个原函数。两个原函数的差在任意两点间都可用中值定理，故为常数，不定积分 $\int f(x)\dd x=F(x)+C$ 记录全体答案。速度为 $2x$ 时位置为 $x^2+C$，给定一个初始位置便确定 $C$。若定义域不连通，如 $\R\setminus\{0\}$ 上的 $1/x$，则 $\ln|x|$ 两侧可各加一个常数。
+
+导函数具有介值性，因而有跳跃的速度不可能处处是某条轨迹的导数。但连续性只是一条充分条件。例如 $F(0)=0$、$F(x)=x^2\sin(1/x)$（$x\ne0$）在零点可导，导数却在那里不连续。
+
+\ReviewSection{不借定积分构造原函数}
+把闭区间线性变换到 $[0,1]$，设 $f$ 连续，记 $\omega(r)$ 为距离不超过 $r$ 的两点间函数值差的绝对值的上确界。一致连续性给出 $\omega(r)\to0$（$r\to0^+$）。将 $n$ 等分点的函数值依次连成折线 $f_n$，每段都是端点值的加权平均，故 $|f_n-f|\le\omega(1/n)$。逐段求二次原函数 $F_n$，从 $F_n(0)=0$ 出发接续常数。分点两侧斜率同为 $f_n$ 的值。
+
+对 $F_n-F_m$ 用中值定理，得到 $|F_n(x)-F_m(x)|\le\omega(1/n)+\omega(1/m)$，从而可逐点定义 $F=\lim F_n$。为验证 $F'=f$，对固定的 $x\ne y$ 先估计
+\[
+  \left|\frac{F_n(y)-F_n(x)}{y-x}-f(x)\right|
+  \le\omega(1/n)+\omega(|y-x|).
+\]
+这是因为割线斜率等于两点间某处的 $f_n$ 值。先让 $n\to\infty$，再让 $y\to x$，就得所求导数。这个次序避免了对未知极限直接求导。
+
+\ReviewSection{从求导公式辨认积分}
+若 $F'=f$，则 $\int f(u)u'\dd x=F(u)+C$，此时只需 $u$ 可导且取值落在 $F$ 的定义区间。反过来作第二换元 $x=\varphi(t)$ 时，须保证 $\varphi$ 可逆且反函数可导（如 $\varphi\in C^1$ 且 $\varphi'\ne0$）。例如 $x=\sinh t$ 使 $\sqrt{1+x^2}=\cosh t>0$，所以 $\int\dd x/\sqrt{1+x^2}=\ln(x+\sqrt{1+x^2})+C$。
+对 $C^1$ 函数，由乘积求导得 $\int u\,\dd v=uv-\int v\,\dd u$。在 $x>0$ 时，对 $x^n\ln x$ 让对数求导，剩下幂函数积分（$n=-1$ 时直接令 $u=\ln x$）。当 $b\ne0$ 时，对 $\ee^{ax}\cos bx$ 两次分部后又出现原积分，联立移项即可解出。
+
+\ReviewSection{把分母拆到可以积分}
+先带余除出多项式部分。实分母分解为线性因式和不可约二次因式的幂，互素的两部分用 $R_1Q_1+R_2Q_2=1$ 分开。再反复作带余除法，各次幂的分子次数都低于相应的基本因式次数。一次分母的幂只产生对数或幂函数。对二次式 $x^2+px+q$，先将分子拆为其导数的倍数和常数，再配方令 $x+p/2=\sqrt{q-p^2/4}\,t$。对 $K_l=\int(1+t^2)^{-l}\dd t$，算 $K_l-K_{l+1}$ 时分子出现 $t^2$，留一个 $t$ 求导，便得
+\[
+  K_{l+1}=\frac{2l-1}{2l}K_l+\frac{t}{2l(1+t^2)^l},\qquad K_1=\arctan t+C_0.
+\]
+对三角有理式，可先看奇偶对称性选取 $u=\sin x,\cos x,\tan x$，一般情形则在相邻奇数倍 $\pi$ 之间取万能换元 $t=\tan(x/2)$；若被积函数在接缝处连续，须调节常数接续。非常值分式线性函数的根式可直接作参数，二次根式既可配方后用三角/双曲换元，也可用 Euler 替换（过已知点作直线消去已知根）；二项微分 $\int x^m(a+bx^n)^p\dd x$ 的初等可积性由 Chebyshev 定理的三条整数条件刻画。
+
+\ReviewSection{方程右端含有未知函数时}
+解 $y'=f(x)g(y)$，设 $f,g$ 连续，先检查 $g(c)=0$ 给出的常值解，再在 $g(y)\ne0$ 的区间上取 $G'=1/g$，使 $(G(y))'=f(x)$。到达 $g$ 的零点时还须检查能否拼接不同的解。若方程为 $y'=h(y/x)$，在 $x\ne0$ 时令 $y=ux$，则 $xu'=h(u)-u$，分离之前别漏掉 $h(u)=u$ 的直线解。
+
+对 $y'+py=Q$，设 $p,Q$ 连续。为使左边乘 $\mu$ 后成为 $(\mu y)'$，须有 $\mu'=p\mu$。取 $F'=p$、$H'=\ee^F Q$，则 $y=\ee^{-F}(H+C)$。对常系数方程 $y''+py'+qy=0$，由 §5.7 的复指数公式 $\ee^{(a+b\ii)x}=\ee^{ax}(\cos bx+\ii\sin bx)$ 逐分量求导得 $(\ee^{\lambda x})'=\lambda\ee^{\lambda x}$。设 $\lambda_1,\lambda_2$ 是 $\lambda^2+p\lambda+q=0$ 的根，由算子分解 $(D-\lambda_1)(D-\lambda_2)y=0$ 逐次解两个一阶方程，异实根给两个指数解，重实根多出 $x\ee^{\lambda x}$，共轭复根取实部即落回 $\ee^{ax}(C_1\cos bx+C_2\sin bx)$。非齐次解减去一个特解后即可用齐次公式。
+
+\ReviewSection{初值能决定多长的轨迹}
+对 $y'=f(x,y)$，初值附近连续保证局部存在（严格证明见选读 §12.4，本回主线不依赖它）。若邻域内还有 $|f(x,y_1)-f(x,y_2)|\le L|y_1-y_2|$，则同初值两解在半径 $h$ 的小闭区间上最大偏差 $M$ 满足 $M\le hLM$，取 $hL<1$ 即得局部唯一性；若每点附近皆满足局部 Lipschitz 条件，再用上确界反证即可将唯一性延拓到两解的整个公共区间。$y'=\sqrt y$ 从零出发可等到任意时刻 $c\ge0$ 再接上 $(x-c)^2/4$，零点附近缺少 Lipschitz 控制；$y'=y^2$、$y(0)=1$ 则唯一解为 $1/(1-x)$，在 $x\to1^-$ 时有限时间爆破。
+
+\end{chapterreview}
+
+\begin{furtherreading}
+楼红卫、杨家忠、梅加强《数学分析》上册，§8.2，印刷第 247 至 249 页，定理 8.2.1 与 8.2.2。看折线原函数的常数怎样逐段接好，又怎样在固定两个自变量后先让网格变细。例 8.2.1 给出在零点附近无界而有原函数的例子。
+\end{furtherreading}

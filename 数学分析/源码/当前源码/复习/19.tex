@@ -1,0 +1,88 @@
+\begin{RefUnit}{19.1}
+\Topic{19.1}{排列、投影与行列式}
+\Fact{对偶基与张量积}{选基 $v_i$，由 $e^i(v_j)=\delta_{ij}$ 确定对偶基。$q$ 重线性函数在各组基向量上的值就是它在 $e^{i_1}\otimes\cdots\otimes e^{i_q}$ 下的系数，共 $n^q$ 个。二阶张量可拆成对称与交替部分，三阶开始一般不能。若维数至少为二，$e^1\otimes e^1\otimes e^2$ 在 $(v_1,v_1,v_2)$ 上取值 $1$，对称化后只有 $1/3$，交替化后为零。}
+\Reason{换基 $E'=EP$，向量坐标列变成 $P^{-1}x$，一次形式系数列变成 $P^{\mathsf T}a$，所以配对 $a^{\mathsf T}x$ 不变。前者反变，后者协变。}
+\Fact{交替化}{在 $n$ 维实向量空间上令 $T$ 为 $k$ 重线性函数。记 $A_kT$ 为交替化所得的张量，即取带符号的平均 $\frac1{k!}\sum_{\sigma}\sgn(\sigma)T(v_{\sigma(1)},\ldots,v_{\sigma(k)})$。对交替函数再做一次不变。}
+\Fact{外积}{对 $p$ 次形式 $\alpha$ 和 $q$ 次形式 $\beta$，有 $\alpha\wedge\beta=\binom{p+q}{p}A_{p+q}(\alpha\otimes\beta)$。一次形式 $\alpha_i$ 的外积在 $(v_1,\ldots,v_k)$ 上的值为 $\det(\alpha_i(v_j))$。若 $e^i$ 为对偶基，则 $e^{i_1}\wedge\cdots\wedge e^{i_k}$，$i_1<\cdots<i_k$，是一组基，维数 $\binom nk$，$k>n$ 时只有零形式。}
+\Reason{交替性让所有重复指标的系数为零，其余系数可按置换符号归到递增指标。按递增指标代入一组基向量，仅对应的那一项取值 $1$，故线性无关。交换次数为 $k,l$ 的两组因子要作 $kl$ 次换位，故外积换序乘 $(-1)^{kl}$。}
+\Fact{从一点到开集}{在 $p$ 处有相同梯度的可微函数属于同一等价类 $\dd f(p)$，对切向量 $v$ 的值是 $\nabla f(p)\cdot v$。由 $\dd x_i(e_j)=\delta_{ij}$ 得余切基。在开集每一点指定交替 $q$ 重线性函数得到 $q$ 形式，展开时系数随基点变化。}
+\Pitfall{二阶外积 $\alpha\wedge\beta=\alpha\otimes\beta-\beta\otimes\alpha$，是二重张量交替投影的两倍。}
+\end{RefUnit}
+\begin{RefUnit}{19.2}
+\Topic{19.2}{拉回与外微分的交换}
+\Fact{拉回}{对光滑映射 $\psi:U\to V$ 与 $q$-形式 $\omega$，定义拉回形式
+\[
+  (\psi^*\omega)_p(u_1,\dots,u_q):=\omega_{\psi(p)}\bigl(D\psi(p)u_1,\dots,D\psi(p)u_q\bigr).
+\]
+拉回线性、保持外积、反转复合次序 $(\phi\circ\psi)^*=\psi^*\circ\phi^*$，且满足 $\psi^*(\dd f)=\dd(f\circ\psi)$，从而坐标下
+\[
+  \psi^*\Bigl(\sum_I f_I\,\dd x_{i_1}\wedge\cdots\wedge\dd x_{i_q}\Bigr)
+  =\sum_I (f_I\circ\psi)\,\dd\psi_{i_1}\wedge\cdots\wedge\dd\psi_{i_q}.
+\]
+对 $q$ 维参数曲面 $\Sigma=\psi(U)$，按 $\psi$ 的定向定义 $\int_\Sigma\eta:=\int_U\psi^*\eta$（一般开集 $U$ 上经 Jordan 紧集穷竭分正、负部定义，要求二者均有限）；无整体参数化时借从属于相容正向参数片覆盖的光滑单位分解求和。}
+\Reason{在参数域内把向量 $u,v$ 送到 $Ju,Jv$，$J=D\psi$。拉回欧氏内积得到 $u^{\mathsf T}J^{\mathsf T}Jv$，与曲面的第一基本形式相同。它对称，令 $u=v$ 即得长度平方。交替二形式在同一向量上取两次必为零。}
+\Pitfall{普通重积分换元用 $|\det D\phi|$，同次形式的拉回用带符号的 $\det D\phi$。对连通域间的 $C^1$ 微分同胚，保向换参（$\det D\phi>0$）使积分不变，反向换参（$\det D\phi<0$）使积分变号。}
+\Fact{外微分}{用递增指标 $I$ 记坐标微分外积，$\dd(f\,\dd x^I)=\dd f\wedge\dd x^I$。对光滑 $k$-形式 $\omega$，
+\[
+ \dd(\omega\wedge\eta)=\dd\omega\wedge\eta+(-1)^k\omega\wedge\dd\eta,\quad
+ \dd^2=0,\quad \dd(\psi^*\omega)=\psi^*(\dd\omega).
+\]}
+\Reason{原指标次序可以暂不整理：先排列再换回产生两次相同符号，新添的系数微分始终放在最前。把微分从右边移过 $k$ 个一次因子，产生 $(-1)^k$。二次微分中，混合偏导对称而外积反对称，成对抵消。对拉回后的每一项只须微分 $f\circ\psi$，因为 $\dd^2\psi_i=0$，再用链式法则。}
+\Needspace{4\baselineskip}
+\Fact{通量形式与 Gauss--Green 公式}{对向量场 $f=(f_1,\dots,f_n)^{\mathsf T}$，对应的 $(n-1)$-通量形式为
+\[
+  \eta=\sum_{i=1}^n(-1)^{i-1}f_i(x)\,
+  \dd x_1\wedge\cdots\wedge\widehat{\dd x_i}\wedge\cdots\wedge\dd x_n,
+\]
+其外微分为 $\dd\eta=(\operatorname{div}f)\,\dd x_1\wedge\cdots\wedge\dd x_n$。对有界 $C^1$ 区域 $\Omega\subseteq\R^n$（边界 $\partial\Omega$ 取外单位法向量 $\vec n$ 诱导的定向，即正向参数化满足 $\det(\vec n\circ\psi,\partial_{u_1}\psi,\dots,\partial_{u_{n-1}}\psi)>0$）及其闭包邻域上的 $C^1$ 的 $(n-1)$-形式 $\eta$，有
+\[
+  \int_\Omega\dd\eta=\int_{\partial\Omega}\eta.
+\]}
+\Reason{求 $\dd\eta$ 时第 $i$ 项仅留 $\partial_i f_i\,\dd x_i$，移回第 $i$ 位换序 $i-1$ 次恰消去 $(-1)^{i-1}$。与 \See{17.4} 的广义叉积相比，这里把外法向量从末列移到首列，行列式相差因子 $(-1)^{n-1}$。在边界正向参数片 $\psi$ 上，$\psi^*\eta$ 的系数是 $\det(f\circ\psi,\partial_{u_1}\psi,\dots,\partial_{u_{n-1}}\psi)$；将 $f$ 分解为 $(f\cdot\vec n)\vec n+f^\top$，切向部分 $f^\top$ 对行列式无贡献，由正向性及 Gram 矩阵得 $\det(\vec n\circ\psi,\partial_{u_1}\psi,\dots,\partial_{u_{n-1}}\psi)=\sqrt{\det((D\psi)^{\mathsf T}(D\psi))}$，故 $\int_{\partial\Omega}\eta=\int_{\partial\Omega}f\cdot\vec n\,\dd\sigma$，再由散度定理（见 \See{18.1}）即得结论。}
+\end{RefUnit}
+\begin{RefUnit}{19.3}
+\Topic{19.3}{从球面通量到不动点}
+\Fact{Brouwer 不动点定理}{设 $D=\overline B^n$ 为闭球，任意连续映射 $\varphi:D\to D$ 都有不动点（对任意与闭球同胚的集合亦成立）。}
+\Reason{一维由介值定理即得；设 $n\ge 2$ 且处处 $\varphi(x)\ne x$。第一步（射线收缩）：沿从 $\varphi(x)$ 经 $x$ 的射线取与 $\mathbb{S}^{n-1}$ 的较远交点 $\psi(x)=\varphi(x)+t(x-\varphi(x))$（解二次方程取较大根 $t\ge 1$，首项系数 $|x-\varphi(x)|^2>0$），得连续映射 $\psi:D\to\mathbb{S}^{n-1}$ 且在 $\mathbb{S}^{n-1}$ 上恒为恒等映射。第二步（保边界光滑逼近）：令 $f(x)=\psi(x)-x$ 并在 $D$ 外补零，由一致连续性取 $\delta>0$ 使 $|x-y|\le\delta$ 时 $|f(x)-f(y)|\le 1/4$；向内缩支集令 $g(x)=f((1+\delta)x)$，记 $\eta=\delta/(1+\delta)$，用半径 $\eta$ 的有限球覆盖 $\overline{B_{1-\eta}(0)}$ 并取单位分解 $\{\phi_i\}$（见 \See{18.1}），令 $h(x)=\sum_i g(x_i)\phi_i(x)$ 及 $\rho(x)=x+h(x)$，则 $\rho\in C^\infty(\R^n)$，在 $|x|\ge 1$ 上恒为 $x$，且在 $D$ 上 $|\rho(x)-\psi(x)|\le 1/2$。第三步（零点引理推出矛盾）：断言任一在 $D$ 邻域光滑且在 $\mathbb{S}^{n-1}$ 上恒为 $x$ 的 $\rho$ 必在 $D$ 中有零点；否则拉回去心空间的闭径向通量形式 $\omega_0=\sum_{i=1}^n(-1)^{i-1}\frac{x_i}{|x|^n}\dd x_1\wedge\cdots\wedge\widehat{\dd x_i}\wedge\cdots\wedge\dd x_n$（见 \See{18.2}），得 $D$ 邻域上光滑闭形式 $\omega=\rho^*\omega_0$。对 $\mathbb{S}^{n-1}$ 任一正向参数化 $\psi_0$ 有 $\rho\circ\psi_0=\psi_0$，故 $\psi_0^*\omega=\psi_0^*\omega_0$；又球面上 $|x|=1$ 使 $\omega_0$ 与全空间光滑形式 $\tilde\omega=\sum_{i=1}^n(-1)^{i-1}x_i\dd x_1\wedge\cdots\wedge\widehat{\dd x_i}\wedge\cdots\wedge\dd x_n$ 一致，于是 $0=\int_D\dd\omega=\int_{\mathbb{S}^{n-1}}\omega=\int_{\mathbb{S}^{n-1}}\tilde\omega=\int_D\operatorname{div}(x)\,\dd x=nV(D)>0$，矛盾。故 $\rho$ 在 $D$ 内必有零点 $x_*$，与 $|\rho(x_*)-\psi(x_*)|=|\psi(x_*)|=1>1/2$ 矛盾。}
+\Pitfall{径向形式 $\omega_0$ 的奇点在目标空间原点；反设 $\rho$ 在 $D$ 上无零点后，拉回形式 $\omega=\rho^*\omega_0$ 的分母为 $|\rho(x)|^n>0$，在 $D$ 的缩小的开邻域内光滑无奇点，因此可直接应用 Gauss--Green 公式。而计算 $\int_{\mathbb{S}^{n-1}}\omega_0$ 时不能直接对 $\omega_0$ 在 $D$ 上用 Gauss--Green 公式，须先在 $|x|=1$ 上换为光滑形式 $\tilde\omega$。此外仅靠紧性不足以保证有不动点，例如闭圆环绕原点旋转 $90^\circ$ 无不动点。}
+\Fact{闭与恰当}{$\dd\omega=0$ 称闭，$\omega=\dd\eta$ 称恰当。由 $\dd^2=0$ 后者推出前者。零次闭形式是局部常数函数，零次恰当形式约定只有零。闭形式空间模去恰当形式空间是相应的 de Rham 上同调群。}
+\Reason{沿分段光滑闭路积分时，附加项 $\dd f$ 的积分是首尾函数值之差，等于零。故闭路积分在同一个一次上同调类上取值相同，只要有一条闭路给出非零值，便可断言这个类非零。}
+\Pitfall{穿孔平面上 $(-y\,\dd x+x\,\dd y)/(x^2+y^2)$ 闭，绕单位圆一周却积出 $2\pi$，因而不恰当。沿同心正方形的右边逆时针走，所得 $\int_{-a}^a a/(a^2+y^2)\,\dd y=\pi/2$，与半边长 $a>0$ 无关。其余三边相同，挖去的方孔再小也要计入顺时针的 $-2\pi$。}
+\end{RefUnit}
+\begin{RefUnit}{19.4}
+\Topic{19.4}{用路径积分构造势}
+\Fact{等价判据}{在连通开集上，对连续场 $X$，存在 $u$ 使 $X=\nabla u$、沿一切分段光滑闭路积分为零、积分只依赖两端点，三者等价。}
+\Reason{梯度场沿曲线积分为端点势差。将一条路与另一条路的逆向接起来，闭路为零即给出路径无关。固定基点 $p$，令 $u(q)=\int_p^q X\cdot\dd x$。把终点沿第 $i$ 轴移动 $h$，用新添的小段求差商，连续性给出 $\partial_i u=X_i$。}
+\Fact{从局部到整体}{在单连通开集上，$C^1$ 场满足 $\partial_iX_j=\partial_jX_i$ 就有势。对以 $p$ 为心的小球，令 $h=q-p$，取 $u(q)=\int_0^1 X(p+th)\cdot h\,\dd t$。由偏导对称，关于 $q_i$ 求导后的被积函数正是 $tX_i(p+th)$ 关于 $t$ 的导数，积分得 $X_i(q)$。}
+\Reason{将闭路连续收缩到一点，须对每个 $t\in[0,1]$ 都有 $\Psi(0,t)=\Psi(1,t)$，才能抵消两条竖边；若仅把圆的角度区间从 $[0,2\pi]$ 缩到零，中途会断成开弧。对紧参数方形取足够细的网格，使每格的像落在有局部势的球内：用弦替原弧，再在每格作双线性插值 $\widetilde\Psi$，逐格对拉回闭形式 $\widetilde\Psi^*\omega$ 用 Green 公式并求和，内边与左右竖边抵消、顶边常值积分为零，便得 $\oint_\gamma\omega=\int_{\partial[0,1]^2}\widetilde\Psi^*\omega=0$。实际求势时可沿平行于坐标轴的折线积分，或在截线连通区域采用偏积分法。}
+\Pitfall{对一个给定的场，区域有洞也可能有势。在平面挖去 $[0,1]\times\{0\}$ 后，任一闭路绕两端点的绕数相同。两端点对应的角形式之差仍有单值势 $\operatorname{Arg}(z/(z-1))$。取辐角在 $(-\pi,\pi)$。商的虚部是 $-y/|z-1|^2$，为零时 $x$ 在被挖线段外，商为正，故避开负实轴与原点。}
+\end{RefUnit}
+\Needspace{9\baselineskip}
+\begin{RefUnit}{19.5}
+\Topic{19.5}{平均值与调和性}
+\Fact{二阶算子}{$\Delta u=\operatorname{div}\nabla u=\sum_i\partial_i^2u$。对 $C^2$ 数据，三维中 $\operatorname{curl}\nabla u=0$，$\operatorname{div}\operatorname{curl}X=0$，均由混合偏导相等。径向函数 $h(r)$ 在 $r>0$ 时有 $\Delta h=h''+(n-1)h'/r$。}
+\Needspace{7\baselineskip}
+\Fact{平均值公式}{若 $u\in C^2$ 在区域 $D$ 内调和且 $\overline{B_R(x)}\subseteq D$，则球面平均和球体平均都等于球心值：
+\[
+  u(x)=\frac{1}{|\partial B_R(x)|}\int_{\partial B_R(x)}u(\vec y)\,\dd\sigma(\vec y)
+      =\frac{1}{|B_R(x)|}\int_{B_R(x)}u(\vec y)\,\dd\vec y.
+\]}
+\Reason{不妨设 $x=0$。将球面 $\partial B_r(0)$ 参数化为 $\vec y=r\omega$（$\omega\in\mathbb{S}^{n-1}$），归一化后因子 $r^{n-1}$ 约去，球面平均化为 $\phi(r)=\frac{1}{|\mathbb{S}^{n-1}|}\int_{\mathbb{S}^{n-1}}u(r\omega)\,\dd\sigma(\omega)$。对 $r\in(0,R]$ 求导并写回 $\partial B_r(0)$，再由散度定理得 $\phi'(r)=\frac{1}{|\partial B_r(0)|}\int_{\partial B_r(0)}\frac{\partial u}{\partial n}\,\dd\sigma=\frac{1}{|\partial B_r(0)|}\int_{B_r(0)}\Delta u\,\dd\vec y=0$。故 $\phi(r)$ 为常数，令 $r\downarrow 0$ 由连续性得球面平均值公式，再在极坐标下沿半径积分即得球体平均值公式。}
+\Fact{极值原理}{若球心是严格局部极大值点，小球平均便严格小于球心值，矛盾。若在连通区域内部取得全域最大值 $M$，则在每个取到 $M$ 的点附近，连续非负函数 $M-u$ 的小球平均为零，在球内必恒为零。故最大值点集既开又相对闭，只能是整个区域。对 $-u$ 应用同一推理可得极小值情形。}
+\Fact{带权平均与光滑性}{先将半径取得足够小，使 $\overline B_{2R}(x)\subset D$。设非负光滑径向核 $\varphi$ 支在 $\overline B_R(0)$ 内，积分为一。按半径分层，每层上权是常数，故调和函数满足 $u(x)=\int_{B_R(x)}\varphi(x-y)u(y)\,\dd y$。当 $z\in B_R(x)$ 时，$B_R(z)\subset B_{2R}(x)$，故 $u(z)=\int_{B_{2R}(x)}\varphi(z-y)u(y)\,\dd y$。在这个固定积分域上把任意阶求导移给核，便从 $C^2$ 推出 $u\in C^\infty(D)$。}
+\Fact{Liouville 定理}{全空间 $\R^n$ 上的单侧有界调和函数必为常数（平移或变号即可归结为 $u\ge 0$）。记 $d=|p-q|$，由 $B_R(p)\subseteq B_{R+d}(q)$ 及 $u\ge 0$ 得 $u(p)\le(1+d/R)^n u(q)$，令 $R\to\infty$ 再交换两点。}
+\Reason{Liouville 定理也可由导数估计得到：对 $u\ge 0$，把球平移到原点，对球平均求导，再用散度定理和球面平均值公式，得
+\[
+ |\partial_i u(p)|=\frac1{|B_R|}\left|\int_{\partial B_R(p)}u\nu_i\,\dd\sigma\right|
+ \le\frac{|\partial B_R|}{|B_R|}u(p)=\frac{n}{R}u(p),
+\]
+令 $R\to\infty$ 便知梯度处处为零。}
+\Pitfall{只在有界区域调和不能任意放大球。单侧有界条件也不可缺，如全空间上的 $u(x)=x_1$ 调和却非常数。}
+\Needspace{19\baselineskip}
+\Fact{极坐标、柱坐标与球坐标}{令 $v(r,\theta)=u(r\cos\theta,r\sin\theta)$。对 $r>0$ 有 $\Delta u=v_{rr}+v_r/r+v_{\theta\theta}/r^2$。角向求导两次时单位切向量也在转动，$v_{\theta\theta}=r^2e_\theta^{\mathsf T}D^2u\,e_\theta-rv_r$。柱坐标再加 $v_{zz}$。}
+\Reason{球坐标中取 $r>0$、$0<\theta<\pi$（$\theta$ 为余纬、$\varphi$ 为经度），三个长度因子是 $h=(1,r,r\sin\theta)$，$J=r^2\sin\theta$。梯度分量乘相应面的面积因子，通量差除以体积，得 $\Delta u=J^{-1}\sum_i\partial_i[(J/h_i^2)\partial_i v]$。}
+\Fact{二次旋度}{对 $C^2$ 场，$\operatorname{curl}\operatorname{curl}X=\nabla\operatorname{div}X-\Delta X$。取 $X=(0,x^2,0)$，旋度为 $(0,0,2x)$，再取散度为零，再取旋度却得 $(0,-2,0)$。连续两次外微分对应前者。}
+\Fact{高维的旋转}{令 $A_{ij}=\partial_j f_i$，一次形式的外微分系数就是反对称阵 $A-A^{\mathsf T}$ 的下三角元素。三维时若 $xy,xz,yz$ 项系数为 $a,b,c$，改成 $yz,zx,xy$ 就得到旋度 $(c,-b,a)$，因 $\dd x\wedge\dd z=-\dd z\wedge\dd x$。四维有六项。刚体旋转 $(-\lambda y,\lambda x,0)$ 的旋度为 $(0,0,2\lambda)$。}
+\Pitfall{约定 $\operatorname{curl}=\nabla\times$。有 $\operatorname{div}(f\times g)=g\cdot\operatorname{curl} f-f\cdot\operatorname{curl} g$。用 $f=(0,x,0),\ g=(0,0,1)$ 检查，左端和第一项均为 $1$。在有界 $C^1$ 区域上，对闭包邻域内的 $C^1$ 场，将 $\int_\Omega f\cdot\operatorname{curl}g$ 中的旋度移给 $f$，须减去 $f\times g$ 的外通量。}
+\Pitfall{在可逆常矩阵 $A$ 下，$g(y)=Af(A^{-1}y)$ 的导数与 $Df$ 相似，迹不变。标量函数换元的梯度却左乘 $A^{-\mathsf T}$，故 Laplace 算子仅在正交变换 $A\in O(n)$ 下保持不变。例如 $A=2I$ 时，令 $v(y)=u(y/2)$，则 $\Delta v(y)=(\Delta u)(y/2)/4$。}
+\end{RefUnit}

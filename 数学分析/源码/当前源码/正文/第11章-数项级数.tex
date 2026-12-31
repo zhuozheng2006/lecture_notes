@@ -1,0 +1,2030 @@
+\chapter{比余和详察敛散\quad 换次序细辨异同}\label{chap:11}
+
+给一张纸，先涂它的一半，再涂剩下的一半，如此反复。涂了 $n$ 次后还剩 $2^{-n}$，于是 $\frac12+\frac14+\cdots$ 顺理成章地等于 $1$。可若把第 $n$ 项改为 $\frac1n$，通项依然趋于零，从第 $n+1$ 项到第 $2n$ 项的和却总不小于 $\frac12$，部分和随之趋于 $+\infty$；若再让符号正负交替，得到 $1-\frac12+\frac13-\cdots$，它虽能凭借正负相消而收敛，调换相加的次序却能把总和改成任意指定的实数。无穷求和并不自动继承有限加法的结合律、交换律与分配律。
+
+本回用部分和数列的极限严格界定数项级数的敛散性，并围绕“如何判别收敛”与“无穷运算保留多少代数律”展开全回主线：先建立级数的 Cauchy 收敛准则与非负项级数的系统比较工具——包括 Cauchy 积分判别法、d'Alembert 比值法、Cauchy 根式法、更精细的 Raabe 与 Bertrand 判别法，以及以级数自身余和或部分和为尺度的 Abel--Dini 判别法（§11.1--11.2）；接着处理任意项级数，区分绝对收敛与条件收敛，并借助离散分部求和（Abel 变换）证明 Leibniz、Dirichlet 与 Abel 判别法（§11.3）；随后阐明加括号、重排（含 Riemann 重排定理）与 Cauchy 乘积（含 Mertens 定理）成立的精确条件（§11.4）；最后将加法转为乘法，借对数建立无穷乘积的判别法则，并证明 Riemann $\zeta$ 函数的 Euler 乘积公式及素数倒数和的发散性（§11.5）。
+
+\BookSection{11.1}{数项级数}
+
+\begin{courseconcept}
+\begin{definition}[级数与敛散性]
+  设 $\{a_n\}_{n=1}^\infty$ 为实数列，称形式上的无穷求和
+  \[
+    \sum_{n=1}^\infty a_n=a_1+a_2+\cdots+a_n+\cdots
+  \]
+  为{\bfseries 数项级数}（简称{\bfseries 级数}），称
+  \[
+    S_n:=\sum_{k=1}^n a_k
+  \]
+  为其第 $n$ 个{\bfseries 部分和}。如果部分和数列 $\{S_n\}_{n=1}^\infty$ 收敛于有限实数 $S$，即
+  \[
+    \lim_{n\to\infty}S_n=S\in\R,
+  \]
+  则称级数 $\sum_{n=1}^\infty a_n$ {\bfseries 收敛}，并记 $\sum_{n=1}^\infty a_n=S$；否则称 $\sum_{n=1}^\infty a_n$ {\bfseries 发散}。特别地，若 $S_n$ 趋于 $+\infty$、$-\infty$ 或 $\infty$（即 $|S_n|\to+\infty$），则称级数相应地发散到 $+\infty$、$-\infty$ 或 $\infty$。
+\end{definition}
+\end{courseconcept}
+
+注意不能把发散只理解为趋于无穷：例如 $1-1+1-1+\cdots$ 的部分和在 $1$ 与 $0$ 之间交替，有界而不收敛。
+
+\begin{example}
+  \begin{enumerate}[label=(\arabic*)]
+    \item $\displaystyle\sum_{n=1}^\infty\frac1{n(n+1)}$ 收敛。因为
+    \[
+      S_n=\sum_{k=1}^n\frac1{k(k+1)}
+      =\sum_{k=1}^n\Bigl(\frac1k-\frac1{k+1}\Bigr)
+      =1-\frac1{n+1}\xrightarrow{\ n\to+\infty\ }1.
+    \]
+    \item $\displaystyle\sum_{n=1}^\infty\frac1{2^n}$ 收敛。因为
+    \[
+      S_n=\sum_{k=1}^n\frac1{2^k}
+      =1-\frac1{2^n}\xrightarrow{\ n\to+\infty\ }1.
+    \]
+  \end{enumerate}
+\end{example}
+
+一般地，\emph{几何级数}
+\[
+  \sum_{n=1}^\infty q^n
+  \quad
+  \begin{cases}
+    \text{收敛},&|q|<1,\\
+    \text{发散},&|q|\ge1.
+  \end{cases}
+\]
+
+\begin{remark}
+  改变、增加或删去级数中有限多项，不改变级数的敛散性。
+  有限改动只把足够远的部分和作有限次移位并加上固定常数，因此和的数值可能改变。
+\end{remark}
+
+\begin{courseboard}
+\begin{theorem}[Cauchy 收敛准则]
+  级数 $\displaystyle\sum_{n=1}^\infty a_n$ 收敛 $\iff$ $\forall\eps>0$，存在 $N_\eps>0$，使得 $n\ge N_\eps$，$p\ge1$，都有
+  \[
+    |a_{n+1}+a_{n+2}+\cdots+a_{n+p}|\le\eps,
+  \]
+  其中 $a_{n+1}+\cdots+a_{n+p}=S_{n+p}-S_n$。
+\end{theorem}
+\end{courseboard}
+
+这是把数列的 Cauchy 准则用于部分和。$N_\eps$ 只依赖误差要求，不能随尾段长度 $p$ 变化。单看最后增加的一项，只能得到必要条件。
+
+\begin{courseboard}
+\begin{corollary}
+  级数 $\displaystyle\sum_{n=1}^\infty a_n$ 收敛 $\implies$ $\displaystyle\lim_{n\to\infty}a_n=0$（通项）。
+\end{corollary}
+\end{courseboard}
+
+\begin{proof}
+  在 Cauchy 收敛准则中取 $p=1$ 即得。
+\end{proof}
+
+\begin{example}
+  $\displaystyle\sum_{n=1}^\infty\sin n$ 发散。
+\end{example}
+
+\begin{proof}
+  \textbf{思路：}若 $\sin n$ 趋于零，则相邻的 $\sin(n+1)$ 也趋于零；将其代入加法公式，便迫使 $\cos n$ 也趋于零，从而与平方和为 $1$ 矛盾。
+
+  假设收敛，则 $\displaystyle\lim_{n\to\infty}\sin n=0$。而
+  \[
+    \sin(n+1)=\sin n\cos1+\cos n\sin1.
+  \]
+  令 $n\to+\infty$，由 $\lim\limits_{n\to\infty}\sin n=0$ 得 $\lim\limits_{n\to\infty}\cos n\sin1=0$，即 $\lim\limits_{n\to\infty}\cos n=0$。这与 $\sin^2n+\cos^2n=1$ 矛盾。
+\end{proof}
+
+\begin{example}[$\sum\sin(n^2)$ 发散]
+  $\displaystyle\sum_{n=1}^\infty\sin(n^2)$ 发散。
+\end{example}
+
+这里相邻两项的角度差会变，不能直接套用常数步长的论证。不过对任意实数 $u,v$，差角公式给出
+\[
+  |\sin(u-v)|\le|\sin u|+|\sin v|.
+\]
+假若 $\sin(n^2)\to0$，先取 $u=(n+1)^2$、$v=n^2$，得到 $\sin(2n+1)\to0$。再对相邻的两个奇数用同一不等式，便得 $|\sin2|=0$，矛盾。故通项不趋于零，级数发散。
+
+\begin{example}
+  $\displaystyle\sum_{n=1}^\infty\frac1n$ 发散（\emph{调和级数}）。
+\end{example}
+
+\begin{proof}
+  \textbf{思路：}从第 $m+1$ 项数到第 $2m$ 项共有 $m$ 项，最小项仍有 $\frac{1}{2m}$，这样选段长便能抵消通项趋零的影响。
+
+  \[
+    S_{2^{n+1}}-S_{2^n}
+    =\frac1{2^n+1}+\frac1{2^n+2}+\cdots+\frac1{2^{n+1}}
+     \ge\frac1{2^{n+1}}\cdot2^n=\frac12.
+  \]
+  由 Cauchy 收敛准则，$\displaystyle\sum_{n=1}^\infty\frac1n$ 发散。
+\end{proof}
+
+\begin{courseboard}
+\begin{proposition}
+  若 $\displaystyle\sum_{n=1}^\infty a_n$，$\displaystyle\sum_{n=1}^\infty b_n$ 收敛，则对任意 $\alpha,\beta\in\R$，$\displaystyle\sum_{n=1}^\infty(\alpha a_n+\beta b_n)$ 收敛，且
+  \[
+    \sum_{n=1}^\infty(\alpha a_n+\beta b_n)
+    =\alpha\sum_{n=1}^\infty a_n+\beta\sum_{n=1}^\infty b_n.
+  \]
+\end{proposition}
+\end{courseboard}
+
+等式成立是因为每个有限部分和已经满足线性关系，且两列部分和都收敛。若把两个发散级数拆开求和，这一步就失去依据。
+
+\begin{courseboard}
+\begin{proposition}
+  给定实数列 $\{a_n\}_{n=1}^\infty$，定义分片常值函数 $f:[0,+\infty)\to\R$ 如下：取 $f(0)=0$，对每个 $n\in\Z_+$ 及 $x\in(n-1,n]$ 定义 $f(x):=a_n$。则 $f$ 在任意有限闭区间 $[0,A]$（$A>0$）上可积，且
+  \[
+    \sum_{n=1}^\infty a_n\ \text{收敛}
+    \iff
+    \int_0^{+\infty}f(x)\,\dd x\ \text{收敛},
+  \]
+  收敛时二者相等。
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+  对任意 $A>0$，$f$ 在 $[0,A]$ 上有界且至多在有限个整数点处间断，故 $f\in R[0,A]$。记 $S_0:=0$，$S_n:=\sum_{k=1}^n a_k$（$n\ge1$），则对每个 $n\in\N$ 有
+  \[
+    \int_0^n f(t)\,\dd t=S_n.
+  \]
+  若 $\int_0^{+\infty}f(t)\,\dd t=S$ 收敛，令 $x=n\to+\infty$ 即得 $S_n\to S$，故 $\sum_{n=1}^\infty a_n=S$。反之，若 $S_n\to S$，则 $a_{n+1}\to0$。对任意 $x\ge0$，记 $n=\lfloor x\rfloor\in\N$，则 $n\le x<n+1$ 且
+  \[
+    \int_0^x f(t)\,\dd t=S_n+(x-n)a_{n+1}.
+  \]
+  当 $x\to+\infty$ 时 $n\to+\infty$，且 $|(x-n)a_{n+1}|\le|a_{n+1}|\to0$，于是 $\int_0^x f(t)\,\dd t\to S$。
+\end{proof}
+
+\BookSection{11.2}{正项级数}
+
+\subsection{正项级数的基本判别法}
+
+\begin{courseconcept}
+\begin{definition}
+  若 $a_n\ge0$（$\forall n\in\Z_+$），则称 $\displaystyle\sum_{n=1}^\infty a_n$ 为{\bfseries 正项级数}。
+\end{definition}
+\end{courseconcept}
+
+这里允许某些项为零。下文凡用到相邻两项的比值，都在分母严格为正的尾部计算。
+
+\begin{courseboard}
+\begin{theorem}
+  正项级数 $\displaystyle\sum_{n=1}^\infty a_n$ 收敛 $\iff$ 部分和序列 $\{S_n\}_{n=1}^\infty$ 有界。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  由 $a_n\ge0$ 知部分和数列 $\{S_n\}_{n=1}^\infty$ 单调递增，由单调有界定理直接得到。
+\end{proof}
+
+\begin{example}
+  $\displaystyle\sum_{n=1}^\infty\frac1{n^p}$ 收敛（$p>1$）。
+\end{example}
+
+\begin{proof}
+  \textbf{思路：}调和级数曾用每组最小项给下界；这里改用每组最大项给上界，把 $2^k$ 项压成公比为 $2^{-(p-1)}<1$ 的等比数列。
+
+  考虑
+  \begin{align*}
+    S_{2^m-1}
+    &=1+\Bigl(\frac1{2^p}+\frac1{3^p}\Bigr)
+      +\Bigl(\frac1{4^p}+\cdots+\frac1{7^p}\Bigr)
+      +\cdots
+      +\Bigl(\frac1{(2^{m-1})^p}+\cdots+\frac1{(2^m-1)^p}\Bigr)\\
+    &\le 1+\frac2{2^p}+\frac{2^2}{4^p}+\cdots+\frac{2^{m-1}}{(2^{m-1})^p}\\
+    &=\sum_{k=0}^{m-1}\frac{2^k}{2^{kp}}
+     =\sum_{k=0}^{m-1}\bigl(2^{-(p-1)}\bigr)^k
+     <\frac1{1-2^{-(p-1)}}.
+  \end{align*}
+  对任意 $n\in\Z_+$，取正整数 $m$ 使 $n\le 2^m-1$，由 $\{S_n\}$ 单调递增得 $S_n\le S_{2^m-1}<\dfrac1{1-2^{-(p-1)}}$，故 $\{S_n\}$ 有界，从而 $\displaystyle\sum_{n=1}^\infty\frac1{n^p}$ 收敛。
+\end{proof}
+
+\subsection{Cauchy 积分判别法}
+
+刚才按整数分段造出阶梯函数，下面改问：若已有一条非负单调递减曲线穿过这些高度，能否直接用曲线下的面积控制部分和？
+
+\begin{courseboard}
+\begin{theorem}[Cauchy 积分判别法]
+  设 $f:[1,+\infty)\to\R$ 非负、单调减，则级数 $\displaystyle\sum_{n=1}^\infty f(n)$ 与无穷积分 $\displaystyle\int_1^{+\infty}f(x)\,\dd x$ 敛散性相同。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}递减性使每个单位区间上的积分被左右两个矩形面积夹住；累加后两列矩形和只错开首项，再由非负性将收敛等价为有界。
+
+  定义
+  \[
+    S_n:=\sum_{k=1}^n f(k),\qquad F(x):=\int_1^x f(t)\,\dd t.
+  \]
+  则 $S_n\nearrow$，$F\nearrow$。由条件，$\forall n\in\Z_+$，如果 $x\in[n,n+1]$ 就有
+  \[
+    f(n+1)\le f(x)\le f(n),
+  \]
+  故
+  \[
+    f(n+1)\le\int_n^{n+1}f(x)\,\dd x\le f(n),
+  \]
+  从而
+  \[
+    \sum_{k=2}^{n+1}f(k)\le\int_1^{n+1}f(x)\,\dd x\le\sum_{k=1}^n f(k),
+  \]
+  即
+  \[
+    S_{n+1}-S_1\le F(n+1)\le S_n.
+  \]
+
+  (1) 如果 $\displaystyle\sum_{n=1}^\infty f(n)$ 收敛，则 $\{S_n\}$ 有界，从而 $\{F(n+1)\}_{n=1}^\infty$ 有界。又因为 $F(x)$ 单调递增，所以 $F(x)$ 在 $[1,+\infty)$ 上有界；再由 $f\ge0$ 知 $\displaystyle\int_1^{+\infty}f(x)\,\dd x$ 收敛。
+
+  (2) 如果 $\displaystyle\int_1^{+\infty}f(x)\,\dd x$ 收敛，则 $\{F(n+1)\}$ 有界，从而 $\{S_n\}$ 有界，故 $\displaystyle\sum_{n=1}^\infty f(n)$ 收敛。
+\end{proof}
+
+\begin{courseboard}
+\begin{proposition}
+  对每个固定的实数 $p$，下列两个正项级数都恰在 $p>1$ 时收敛：
+  \[
+    \sum_{n=1}^\infty n^{-p}, \qquad
+    \sum_{n=3}^\infty \frac{1}{n(\ln n)^p}.
+  \]
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+  第一式在 $p\le0$ 时通项不趋于零，故发散；在 $p>0$ 时 $x^{-p}$ 在 $[1,+\infty)$ 上非负递减，由积分判别法与 $\int_1^{+\infty}x^{-p}\,\dd x$ 同敛散，恰于 $p>1$ 收敛。对第二式，分母 $x(\ln x)^p$ 的导数为 $(\ln x)^{p-1}(\ln x+p)$，当 $x>\max\{3,\ee^{-p}\}$ 时恒为正，故通项最终正且递减。自此起应用积分判别法，令 $u=\ln x$ 即化为 $\int u^{-p}\,\dd u$，同样恰在 $p>1$ 时收敛。
+\end{proof}
+
+\paragraph{比较判别法}
+
+\begin{courseboard}
+\begin{theorem}
+  设 $\displaystyle\sum_{n=1}^\infty a_n$，$\displaystyle\sum_{n=1}^\infty b_n$ 为正项级数。如果存在 $c>0$ 以及 $n_0\in\Z_+$，使得对任意 $n\ge n_0$，都有
+  \[
+    a_n\le cb_n,
+  \]
+  则
+  \begin{enumerate}[label=(\arabic*)]
+    \item 若 $\displaystyle\sum_{n=1}^\infty b_n$ 收敛，则 $\displaystyle\sum_{n=1}^\infty a_n$ 收敛；
+    \item 若 $\displaystyle\sum_{n=1}^\infty a_n$ 发散，则 $\displaystyle\sum_{n=1}^\infty b_n$ 发散。
+  \end{enumerate}
+  这两条互为逆否。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}从不等式开始成立的下标起逐项累加，前面的有限项只留下固定常数；由正项性只需检查部分和的上界。
+
+  令
+  \[
+    S_n:=\sum_{k=1}^n a_k,\qquad T_n:=\sum_{k=1}^n b_k.
+  \]
+  对任意 $n\ge n_0$，
+  \[
+    \sum_{k=n_0}^n a_k\le c\sum_{k=n_0}^n b_k,
+  \]
+  即
+  \[
+    S_n-S_{n_0-1}\le c\bigl(T_n-T_{n_0-1}\bigr).
+  \]
+  若 $\displaystyle\sum_{n=1}^\infty b_n$ 收敛，则 $\{T_n\}$ 有界，从而 $\{S_n\}$ 也有界，故 $\displaystyle\sum_{n=1}^\infty a_n$ 收敛。
+\end{proof}
+
+\Needspace{7\baselineskip}
+\begin{courseboard}
+\begin{corollary}[比较判别法极限形式]
+  设 $\displaystyle\sum_{n=1}^\infty a_n$，$\displaystyle\sum_{n=1}^\infty b_n$ 为正项级数，$b_n$ 最终严格为正，且
+  \[
+    \lim_{n\to\infty}\frac{a_n}{b_n}=l.
+  \]
+  那么
+  \begin{enumerate}[label=(\arabic*)]
+    \item 若 $l\in(0,+\infty)$，则 $\displaystyle\sum_{n=1}^\infty a_n$ 与 $\displaystyle\sum_{n=1}^\infty b_n$ 敛散性相同；
+    \item 若 $l=0$，则由 $\displaystyle\sum_{n=1}^\infty b_n$ 收敛可推出 $\displaystyle\sum_{n=1}^\infty a_n$ 收敛；
+    \item 若 $l=+\infty$，则由 $\displaystyle\sum_{n=1}^\infty b_n$ 发散可推出 $\displaystyle\sum_{n=1}^\infty a_n$ 发散。
+  \end{enumerate}
+\end{corollary}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}把比值的极限转化为尾部的逐项不等式；当极限有限且为正时，取误差为 $l/2$ 即可同时保住正下界与有限上界。
+
+  (1) 由条件，存在 $n_0\ge1$，使得当 $n\ge n_0$ 有
+  \[
+    \Bigl|\frac{a_n}{b_n}-l\Bigr|\le\frac l2,
+  \]
+  则 $\dfrac{a_n}{b_n}\in\bigl[\frac l2,\frac{3l}{2}\bigr]$，即
+  \[
+    \frac l2b_n\le a_n\le\frac{3l}{2}b_n.
+  \]
+  故由比较判别法，$\displaystyle\sum_{n=1}^\infty a_n$ 与 $\displaystyle\sum_{n=1}^\infty b_n$ 敛散性相同。
+
+  (2) 由条件，存在 $n_0\ge1$，使得 $n\ge n_0$ 时 $0\le\dfrac{a_n}{b_n}\le1$，即 $a_n\le b_n$。由比较判别法，当 $\displaystyle\sum_{n=1}^\infty b_n$ 收敛时，$\displaystyle\sum_{n=1}^\infty a_n$ 收敛。
+
+  (3) 由条件，存在 $n_0\ge1$，使得 $n\ge n_0$ 时 $\dfrac{a_n}{b_n}\ge1$，即 $a_n\ge b_n$。由比较判别法，当 $\displaystyle\sum_{n=1}^\infty b_n$ 发散时，$\displaystyle\sum_{n=1}^\infty a_n$ 发散。
+\end{proof}
+
+\paragraph{比值型的比较判别法}
+
+阶乘、连乘积不便直接估计大小，相邻两项相除却能消去共同的因子。关键是从这些相邻关系找回通项之间的比较。
+
+\begin{courseboard}
+\begin{theorem}
+  设 $\displaystyle\sum_{n=1}^\infty a_n$，$\displaystyle\sum_{n=1}^\infty b_n$ 为正项级数，且 $a_n,b_n$ 最终严格为正。如果存在 $n_0\ge1$，使得 $\forall n\ge n_0$，都有
+  \[
+    \frac{a_{n+1}}{a_n}\le\frac{b_{n+1}}{b_n},
+  \]
+  则
+  \begin{enumerate}[label=(\arabic*)]
+    \item 如果 $\displaystyle\sum_{n=1}^\infty b_n$ 收敛，则 $\displaystyle\sum_{n=1}^\infty a_n$ 收敛；
+    \item 如果 $\displaystyle\sum_{n=1}^\infty a_n$ 发散，则 $\displaystyle\sum_{n=1}^\infty b_n$ 发散。
+  \end{enumerate}
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}从同一起点 $n_0$ 起将相邻比值连乘，中间项两两消去，起始项之比便给出比较常数。
+
+  必要时增大 $n_0$ 使两列的尾项都严格为正。对任意 $n>n_0$，
+  \[
+    a_n=\frac{a_n}{a_{n-1}}\cdot\frac{a_{n-1}}{a_{n-2}}\cdots\frac{a_{n_0+1}}{a_{n_0}}\cdot a_{n_0},
+    \qquad
+    b_n=\frac{b_n}{b_{n-1}}\cdot\frac{b_{n-1}}{b_{n-2}}\cdots\frac{b_{n_0+1}}{b_{n_0}}\cdot b_{n_0}.
+  \]
+  由条件 $\dfrac{a_n}{a_{n_0}}\le\dfrac{b_n}{b_{n_0}}$，故
+  \[
+    a_n\le\frac{a_{n_0}}{b_{n_0}}b_n,\qquad\forall n\ge n_0.
+  \]
+  当 $n=n_0$ 取等号，故正项级数的比较判别法适用。
+\end{proof}
+
+\begin{courseboard}
+\begin{corollary}
+  设 $\displaystyle\sum_{n=1}^\infty a_n$，$\displaystyle\sum_{n=1}^\infty b_n$ 为正项级数，且 $a_n,b_n$ 最终严格为正。如果
+  \[
+    \limsup_{n\to\infty}\frac{a_{n+1}}{a_n}
+    <
+    \liminf_{n\to\infty}\frac{b_{n+1}}{b_n},
+  \]
+  则有如上相同的结论。
+\end{corollary}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}严格不等式在两极限之间留出空隙，插入一个固定常数 $l$ 即可在尾部同时隔开两列比值。
+
+  取 $l\in\R$，使得
+  \[
+    \limsup_{n\to\infty}\frac{a_{n+1}}{a_n}<l<\liminf_{n\to\infty}\frac{b_{n+1}}{b_n}.
+  \]
+  由上下极限的定义，存在 $N$，当 $n\ge N$ 时有
+  \[
+    \frac{a_{n+1}}{a_n}\le l\le\frac{b_{n+1}}{b_n},
+  \]
+  再应用上一定理即得。
+\end{proof}
+
+\begin{example}[上下极限相等时的反例]
+  如果上极限和下极限相等，还能得到上述结论吗？试比较 $a_n=1/n$ 和 $b_n=1/n^2$ 的相邻项之比。
+\end{example}
+
+这里两个比值的极限同为 $1$，但 $\sum b_n$ 收敛，$\sum a_n$ 发散。相等时，证明中用来隔开两列尾部比值的常数就不存在了。
+
+\Needspace{7\baselineskip}
+\begin{example}
+  判断以下级数的敛散性：
+  \begin{enumerate}[label=(\arabic*)]
+    \item $\displaystyle\sum_{n=3}^\infty\ln\Bigl(\cos\frac{\pi}{n}\Bigr)$；
+    \item $\displaystyle\sum_{n=1}^\infty\frac{n-1}{\sqrt{n^4+1}}$；
+    \item $\displaystyle\sum_{n=1}^\infty\ee^{-n^{1/n}}$。
+  \end{enumerate}
+\end{example}
+
+\begin{solution}
+  先查通项是否趋零。对趋零的两项，第一项从 $\cos t-1$ 的最低次幂判断阶数，第二项直接比较分子与分母的最高次幂。
+
+  (1) 取实对数时，$n=1$ 给出负的余弦值，$n=2$ 给出零，故从 $n=3$ 起算。考虑
+  \begin{align*}
+    \lim_{n\to\infty}\frac{\ln\bigl(\cos\frac{\pi}{n}\bigr)}{\bigl(\frac{\pi}{n}\bigr)^2}
+    &=\lim_{n\to\infty}\frac{\ln\bigl(\cos\frac{\pi}{n}\bigr)}{\cos\frac{\pi}{n}-1}
+      \cdot\frac{\cos\frac{\pi}{n}-1}{\bigl(\frac{\pi}{n}\bigr)^2}\\
+    &=1\cdot\Bigl(-\frac12\Bigr)=-\frac12.
+  \end{align*}
+  因 $n\ge3$ 时 $0<\cos(\pi/n)<1$，对数项均为负。取绝对值后有
+  \[
+    \Bigl|\ln\Bigl(\cos\frac{\pi}{n}\Bigr)\Bigr|\sim\frac{\pi^2}{2n^2}.
+  \]
+  右端对 $n$ 求和收敛，由比较判别法，左端求和也收敛。去掉绝对值只使和变号。
+
+  (2)
+  \[
+    \lim_{n\to\infty}\frac{\dfrac{n-1}{\sqrt{n^4+1}}}{\dfrac1n}=1.
+  \]
+  故 $\displaystyle\sum_{n=1}^\infty\frac{n-1}{\sqrt{n^4+1}}$ 与 $\displaystyle\sum_{n=1}^\infty\frac1n$ 敛散性相同，都发散。
+
+  (3) 注意到 $\lim\limits_{n\to\infty}n^{1/n}=1$，则 $\lim\limits_{n\to\infty}\ee^{-n^{1/n}}=\ee^{-1}\ne0$，故发散。
+\end{solution}
+
+\subsection{比值（d'Alembert）判别法}
+
+若只想知道某个级数是否收敛，可以让比较对象尽可能简单。取相邻项之比恒为 $q$ 的几何级数，便得到下面的判别法。
+
+\begin{courseboard}
+\begin{theorem}[d'Alembert 判别法]
+  设 $\displaystyle\sum_{n=1}^\infty a_n$ 为正项级数，且从某一项起 $a_n>0$。
+  \begin{enumerate}[label=(\arabic*)]
+    \item 若存在整数 $n_0\ge1$ 和常数 $0<q<1$，使得对所有 $n\ge n_0$ 都有 $\dfrac{a_{n+1}}{a_n}\le q$，则 $\displaystyle\sum_{n=1}^\infty a_n$ 收敛；
+    \item 若存在 $n_0\ge1$，使得对任意 $n\ge n_0$，$\dfrac{a_{n+1}}{a_n}\ge1$，则 $\displaystyle\sum_{n=1}^\infty a_n$ 发散。
+  \end{enumerate}
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}所有尾部比值都被同一个常数 $q<1$ 压住时，可与几何级数 $\sum q^n$ 比较；反之若尾部项不减，则通项不趋于零。
+
+  (1) 取 $b_n=q^n$，$q<1$。由条件，存在 $n_0\ge1$，使得当 $n\ge n_0$ 时有
+  \[
+    \frac{a_{n+1}}{a_n}\le\frac{b_{n+1}}{b_n}.
+  \]
+  而 $\displaystyle\sum_{n=1}^\infty b_n=\sum_{n=1}^\infty q^n$ 收敛，故由比值型比较判别法知 $\displaystyle\sum_{n=1}^\infty a_n$ 收敛。
+
+  (2) 取 $n_0$ 充分大，则对任意 $n\ge n_0$，$a_n\ge a_{n_0}>0$，故 $a_n$ 不趋于 $0$，从而 $\displaystyle\sum_{n=1}^\infty a_n$ 发散。
+\end{proof}
+
+\begin{remark}
+  仅有 $\dfrac{a_{n+1}}{a_n}<1$（$\forall n\ge n_0$）不能保证收敛。反例：$a_n=\dfrac1n$。
+\end{remark}
+
+\begin{courseboard}
+\begin{corollary}
+  设 $\displaystyle\sum_{n=1}^\infty a_n$ 为正项级数，且从某一项起 $a_n>0$。
+  \begin{enumerate}[label=(\arabic*)]
+    \item 如果 $\limsup\limits_{n\to\infty}\dfrac{a_{n+1}}{a_n}=:q<1$，则 $\displaystyle\sum_{n=1}^\infty a_n$ 收敛；
+    \item 如果 $\liminf\limits_{n\to\infty}\dfrac{a_{n+1}}{a_n}=:q>1$，则 $\displaystyle\sum_{n=1}^\infty a_n$ 发散。
+  \end{enumerate}
+\end{corollary}
+\end{courseboard}
+
+\begin{proof}
+  (1) 取 $r=\dfrac{q+1}{2}\in(q,1)$，由上极限的定义存在 $n_0\ge1$，使对一切 $n\ge n_0$ 均有 $\dfrac{a_{n+1}}{a_n}\le r<1$，由 d'Alembert 判别法 (1) 知收敛。
+
+  (2) 由下极限大于 $1$（允许 $q=+\infty$），存在 $n_0\ge1$，使对一切 $n\ge n_0$ 均有 $\dfrac{a_{n+1}}{a_n}\ge1$，由 d'Alembert 判别法 (2) 知发散。
+\end{proof}
+
+注意发散条件用的是下极限。例如 $a_{2k-1}=4^{-k}$，$a_{2k}=2\cdot4^{-k}$（$k\ge1$）。比值交替取 $2$ 和 $1/8$，上极限大于 $1$，两项合计却只有 $3\cdot4^{-k}$，部分和有界。
+\begin{example}
+  讨论级数 $\displaystyle\sum_{n=1}^\infty n!\Bigl(\frac an\Bigr)^n$（$a>0$）的敛散性。
+\end{example}
+
+\begin{solution}
+  相邻阶乘相除只剩一个因子。若比值的极限恰好是 $1$，再看它从哪一侧靠近 $1$。
+
+  令 $a_n:=n!\Bigl(\dfrac an\Bigr)^n$，则
+  \[
+    \frac{a_{n+1}}{a_n}
+    =(n+1)!\cdot\frac{a^{n+1}}{(n+1)^{n+1}}\Big/\Bigl(n!\frac{a^n}{n^n}\Bigr)
+    =\frac{a}{\bigl(1+\frac1n\bigr)^n},
+  \]
+  故
+  \[
+    \lim_{n\to\infty}\frac{a_{n+1}}{a_n}=\frac a\ee.
+  \]
+  当 $a>\ee$ 时，$\displaystyle\sum_{n=1}^\infty a_n$ 发散；当 $a<\ee$ 时，$\displaystyle\sum_{n=1}^\infty a_n$ 收敛。
+
+  当 $a=\ee$ 时，由于 $\bigl(1+\frac1n\bigr)^n<\ee$，有
+  \[
+    \frac{a_{n+1}}{a_n}
+    =\frac{\ee}{\bigl(1+\frac1n\bigr)^n}>1,
+  \]
+  由 d'Alembert 判别法 (2) 知 $\displaystyle\sum_{n=1}^\infty a_n$ 发散。
+\end{solution}
+
+\subsection{根式（Cauchy）判别法}
+
+刚才的例子还有另一种比较方法。不逐次看缩小多少，直接问 $a_n$ 能否被某个几何级数的第 $n$ 项压住。两边开 $n$ 次方根即可检验这一点。
+
+\begin{courseboard}
+\begin{theorem}[Cauchy 根式判别法]
+  设 $\displaystyle\sum_{n=1}^\infty a_n$ 为正项级数。
+  \begin{enumerate}[label=(\arabic*)]
+    \item 若存在整数 $n_0\ge1$ 和常数 $0<q<1$，使得对所有 $n\ge n_0$ 都有 $\sqrt[n]{a_n}\le q$，则 $\displaystyle\sum_{n=1}^\infty a_n$ 收敛；
+    \item 若存在无穷多 $n$，使得 $\sqrt[n]{a_n}\ge1$，则 $\displaystyle\sum_{n=1}^\infty a_n$ 发散。
+  \end{enumerate}
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  (1) 由 $\sqrt[n]{a_n}\le q$ 得 $a_n\le q^n$，与收敛的几何级数 $\sum q^n$ 比较即得收敛。
+
+  (2) 无穷多个 $n$ 满足 $\sqrt[n]{a_n}\ge1$，相应的 $a_n\ge1$，故通项不趋于零，从而发散。
+\end{proof}
+
+\begin{courseboard}
+\begin{corollary}
+  设 $\displaystyle\sum_{n=1}^\infty a_n$ 为正项级数，$q:=\limsup\limits_{n\to\infty}\sqrt[n]{a_n}$。
+  \begin{enumerate}[label=(\arabic*)]
+    \item 若 $q<1$，则 $\displaystyle\sum_{n=1}^\infty a_n$ 收敛；
+    \item 若 $q>1$，则 $\displaystyle\sum_{n=1}^\infty a_n$ 发散。
+  \end{enumerate}
+\end{corollary}
+\end{courseboard}
+
+\begin{proof}
+  (1) 取 $r=\dfrac{q+1}{2}\in(q,1)$，由上极限的定义存在 $n_0\ge1$，使对一切 $n\ge n_0$ 均有 $\sqrt[n]{a_n}\le r<1$，由根式判别法 (1) 知收敛。
+
+  (2) 由 $q>1$（允许 $q=+\infty$），存在无穷多个 $n$ 满足 $\sqrt[n]{a_n}\ge1$，由根式判别法 (2) 知发散。
+\end{proof}
+
+\begin{remark}
+  $\displaystyle\sum_{n=1}^\infty\frac1n$ 发散，$\displaystyle\sum_{n=1}^\infty\frac1{n^2}$ 收敛，但
+  \[
+    \lim_{n\to\infty}\Bigl(\frac1n\Bigr)^{1/n}
+    =1
+    =\lim_{n\to\infty}\Bigl(\frac1{n^2}\Bigr)^{1/n}.
+  \]
+\end{remark}
+
+\begin{remark}
+  如果 $\limsup\limits_{n\to\infty}\dfrac{a_{n+1}}{a_n}=:q<1$，则
+  \[
+    \limsup_{n\to\infty}\sqrt[n]{a_n}\le q<1,
+  \]
+  这是因为
+  \[
+    a_n=\frac{a_n}{a_{n-1}}\cdot\frac{a_{n-1}}{a_{n-2}}\cdots\frac{a_{n_0+1}}{a_{n_0}}\cdot a_{n_0}.
+  \]
+  对任意 $q<r<1$，取 $n_0$ 使之后的比值不超过 $r$，则 $a_n\le a_{n_0}r^{n-n_0}$。开 $n$ 次方后取上极限得至多为 $r$，再令 $r\downarrow q$。所以用比值上极限小于 $1$ 能判定的收敛，根式法也能判定。对于发散，相邻项一直不减只能保证原项不趋于零，根式的上极限可能恰为 $1$。
+\end{remark}
+
+\subsection{Raabe 判别法}
+
+比值趋于 $1$ 时，几何级数往往分不出快慢。对 $b_n=n^{-p}$，反过来取比得到 $b_n/b_{n+1}=(1+1/n)^p=1+p/n+o(1/n)$。减去 $1$ 再乘 $n$，就留下决定敛散的指数 $p$。
+
+\begin{courseboard}
+\begin{theorem}[Raabe 判别法]
+  设 $\displaystyle\sum_{n=1}^\infty a_n$ 为正项级数，且 $a_n$ 最终严格为正。
+  \begin{enumerate}[label=(\arabic*)]
+    \item 若存在 $r>1$，$N\ge1$，使得当 $n\ge N$ 时都有
+    \[
+      n\Bigl(\frac{a_n}{a_{n+1}}-1\Bigr)\ge r,
+    \]
+    则 $\displaystyle\sum_{n=1}^\infty a_n$ 收敛；
+    \item 若存在 $N\ge1$，使得 $\forall n\ge N$，
+    \[
+      n\Bigl(\frac{a_n}{a_{n+1}}-1\Bigr)\le1,
+    \]
+    则 $\displaystyle\sum_{n=1}^\infty a_n$ 发散。
+  \end{enumerate}
+\end{theorem}
+\end{courseboard}
+
+直观地说，如果 $n\Bigl(\dfrac{a_n}{a_{n+1}}-1\Bigr)\equiv r$，$\forall n\ge n_0$，则
+\[
+  \frac{a_n}{a_{n+1}}=1+\frac rn\sim\Bigl(1+\frac1n\Bigr)^r
+  =\Bigl(\frac{n+1}{n}\Bigr)^r,
+\]
+这提示与 $n^{-r}$ 比较，但仅凭相邻项比值等价不能推出通项等价。例如把数列整体乘 $2$，相邻项比值完全不变。
+
+\begin{proof}
+  \textbf{思路：}在临界指数 $1$ 与 $r$ 之间取 $p<q<r$，以收敛的 $p$-级数作比较对象，并用余量 $q-p$ 吸收 $(1+1/n)^p$ 展开的高阶误差；发散一侧则直接与调和级数比较。
+
+  (1) 由条件，取 $p,q\in(1,r)$ 且 $p<q$。当 $n\ge N$ 时，
+  \[
+    n\Bigl(\frac{a_n}{a_{n+1}}-1\Bigr)\ge q>p,
+  \]
+  故
+  \[
+    \frac{a_n}{a_{n+1}}\ge1+\frac qn.
+  \]
+  令 $b_n=\dfrac1{n^p}$。下证存在 $N'\ge N$，使得当 $n\ge N'$ 时
+  \[
+    \frac{b_n}{b_{n+1}}\le\frac{a_n}{a_{n+1}}
+    \quad\Bigl(\text{即}\ \frac{a_{n+1}}{a_n}\le\frac{b_{n+1}}{b_n}\Bigr).
+  \]
+  这是因为
+  \[
+    \lim_{n\to\infty}\frac{\bigl(1+\frac1n\bigr)^p-1}{\frac1n}
+    =\lim_{x\to0}\frac{(1+x)^p-1}{x}=p,
+  \]
+  故
+  \[
+    \lim_{n\to\infty}\frac{\bigl(1+\frac1n\bigr)^p-1}{\frac qn}=\frac pq<1.
+  \]
+  于是存在 $N'$，使得当 $n\ge N'$ 时
+  \[
+    \frac{\bigl(1+\frac1n\bigr)^p-1}{\frac qn}\le1
+    \implies\Bigl(1+\frac1n\Bigr)^p\le1+\frac qn
+    \le\frac{a_n}{a_{n+1}},
+  \]
+  即 $\dfrac{b_n}{b_{n+1}}\le\dfrac{a_n}{a_{n+1}}$。由比值型的比较判别法，再利用 $\displaystyle\sum_{n=1}^\infty\frac1{n^p}$ 收敛（$p>1$），知 $\displaystyle\sum_{n=1}^\infty a_n$ 收敛。
+
+  (2)
+  \[
+    n\Bigl(\frac{a_n}{a_{n+1}}-1\Bigr)\le1
+    \iff
+    \frac{a_n}{a_{n+1}}\le1+\frac1n=\frac{n+1}{n}.
+  \]
+  由比值型判别法及 $\displaystyle\sum_{n=1}^\infty\frac1n$ 发散，知 $\displaystyle\sum_{n=1}^\infty a_n$ 发散。
+\end{proof}
+
+\begin{courseboard}
+\begin{corollary}
+  设 $\displaystyle\sum_{n=1}^\infty a_n$ 为正项级数，且 $a_n$ 最终严格为正。
+  \begin{enumerate}[label=(\arabic*)]
+    \item 若 $\liminf\limits_{n\to\infty}n\Bigl(\dfrac{a_n}{a_{n+1}}-1\Bigr)=:r>1$，则 $\displaystyle\sum_{n=1}^\infty a_n$ 收敛；
+    \item 若 $\limsup\limits_{n\to\infty}n\Bigl(\dfrac{a_n}{a_{n+1}}-1\Bigr)=:r<1$，则 $\displaystyle\sum_{n=1}^\infty a_n$ 发散。
+  \end{enumerate}
+\end{corollary}
+\end{courseboard}
+
+\begin{proof}
+  (1) 在 $(1,r)$ 中取定一个实数 $r'$（若 $r=+\infty$ 可取 $r'=2$）。由下极限的定义，存在 $N\ge1$，使对一切 $n\ge N$ 均有 $n\bigl(\frac{a_n}{a_{n+1}}-1\bigr)\ge r'>1$，由 Raabe 判别法 (1) 知收敛。
+
+  (2) 由上极限小于 $1$（允许 $r=-\infty$），存在 $N\ge1$，使对一切 $n\ge N$ 均有 $n\bigl(\frac{a_n}{a_{n+1}}-1\bigr)\le1$，由 Raabe 判别法 (2) 知发散。
+\end{proof}
+
+\begin{example}
+  设 $a_n=\Bigl(\dfrac{(2n-1)!!}{(2n)!!}\Bigr)^q$（$q>0$），讨论 $\sum_{n=1}^\infty a_n$ 的敛散性。
+\end{example}
+
+\begin{solution}
+  双阶乘相除后，相邻项之比趋于 $1$。此时考察比值偏离 $1$ 的一阶项，正好能与 $\sum 1/n^p$ 的相邻比值比较。
+
+  考虑
+  \[
+    \frac{a_n}{a_{n+1}}
+    =\Bigl(\frac1{\frac{2n+1}{2n+2}}\Bigr)^q
+    =\Bigl(1+\frac1{2n+1}\Bigr)^q.
+  \]
+  考察
+  \begin{align*}
+    \lim_{n\to\infty}n\Bigl(\frac{a_n}{a_{n+1}}-1\Bigr)
+    &=\lim_{n\to\infty}
+      \frac{\bigl(1+\frac1{2n+1}\bigr)^q-1}{\frac1{2n+1}}\cdot\frac{n}{2n+1}
+    =\frac q2.
+  \end{align*}
+  由 Raabe 判别法的极限推论：当 $q>2$ 时级数收敛；当 $0<q<2$ 时级数发散。
+
+  当 $q=2$ 时，直接展开得
+  \[
+    n\Bigl(\frac{a_n}{a_{n+1}}-1\Bigr)
+    =n\Bigl(\frac{4n+3}{(2n+1)^2}\Bigr)
+    =1-\frac{n+1}{(2n+1)^2}<1,
+  \]
+  由 Raabe 判别法 (2) 知级数发散。（也可借助第九回由 $\int_0^{\pi/2}\sin^m x\,\dd x$ 得到的 Wallis 公式：$(2n+1)a_n\to 2/\pi$，故 $na_n\to 1/\pi$，与调和级数比较即知发散。）
+\end{solution}
+
+若 $r_n:=n\bigl(\frac{a_n}{a_{n+1}}-1\bigr)\to1$，Raabe 判别法也会失效。此时改用更慢的基准级数 $\sum_{n=3}^\infty\frac1{n(\ln n)^p}$ 作比值比较，便得到更精细的 Bertrand 判别法。
+
+\begin{courseboard}
+\begin{theorem}[Bertrand 判别法]
+  设 $\displaystyle\sum_{n=1}^\infty a_n$ 为正项级数且 $a_n$ 最终严格为正，记
+  \[
+    B_n:=\ln n\left[n\Bigl(\frac{a_n}{a_{n+1}}-1\Bigr)-1\right]\qquad(n\ge2).
+  \]
+  \begin{enumerate}[label=(\arabic*)]
+    \item 若 $\liminf\limits_{n\to\infty}B_n>1$，则 $\displaystyle\sum_{n=1}^\infty a_n$ 收敛；
+    \item 若 $\limsup\limits_{n\to\infty}B_n<1$，则 $\displaystyle\sum_{n=1}^\infty a_n$ 发散。
+  \end{enumerate}
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}计算基准级数 $b_n=\frac{1}{n(\ln n)^p}$ 对应的 $B_n$ 极限恰好为 $p$，从而将 $a_n$ 与 $p>1$ 的收敛基准或 $p=1$ 的发散基准做比值比较。
+
+  对任意固定实数 $p$，令 $b_n=\dfrac{1}{n(\ln n)^p}$（$n\ge3$），则
+  \[
+    \frac{b_n}{b_{n+1}}
+    =\frac{n+1}{n}\left(\frac{\ln(n+1)}{\ln n}\right)^p
+    =\left(1+\frac1n\right)\left(1+\frac{\ln\bigl(1+\frac1n\bigr)}{\ln n}\right)^p.
+  \]
+  由于 $\ln\bigl(1+\frac1n\bigr)=\frac1n+O\bigl(\frac1{n^2}\bigr)$，记 $t_n=\frac{\ln(1+1/n)}{\ln n}=\frac1{n\ln n}+O\bigl(\frac1{n^2\ln n}\bigr)$，由 $(1+t)^p=1+pt+O(t^2)$（$t\to0$）与 $t_n^2=O\bigl(\frac1{n^2(\ln n)^2}\bigr)=o\bigl(\frac1{n^2\ln n}\bigr)$，展开得
+  \begin{align*}
+    \frac{b_n}{b_{n+1}}
+    &=\left(1+\frac1n\right)\left(1+\frac{p}{n\ln n}+O\Bigl(\frac1{n^2\ln n}\Bigr)\right)\\
+    &=1+\frac1n+\frac{p}{n\ln n}+O\Bigl(\frac1{n^2\ln n}\Bigr).
+  \end{align*}
+  于是 $n\bigl(\frac{b_n}{b_{n+1}}-1\bigr)=1+\frac{p}{\ln n}+O\bigl(\frac1{n\ln n}\bigr)$，进而
+  \[
+    \lim_{n\to\infty}\ln n\left[n\Bigl(\frac{b_n}{b_{n+1}}-1\Bigr)-1\right]
+    =\lim_{n\to\infty}\left(p+O\Bigl(\frac1n\Bigr)\right)=p.
+  \]
+
+  (1) 若 $\liminf_{n\to\infty}B_n>1$，在 $(1,\liminf_{n\to\infty}B_n)$ 中取实数 $p$（若下极限为 $+\infty$ 可取 $p=2$）。对充分大的 $n$ 有
+  \[
+    \ln n\left[n\Bigl(\frac{b_n}{b_{n+1}}-1\Bigr)-1\right]<B_n
+    \implies \frac{b_n}{b_{n+1}}<\frac{a_n}{a_{n+1}}
+    \iff \frac{a_{n+1}}{a_n}<\frac{b_{n+1}}{b_n}.
+  \]
+  因 $p>1$ 时 $\sum_{n=3}^\infty b_n$ 收敛，由比值型比较判别法知 $\sum_{n=1}^\infty a_n$ 收敛。
+
+  (2) 若 $\limsup_{n\to\infty}B_n<1$，取 $p=1$（即 $b_n=\frac{1}{n\ln n}$）。因上式极限为 $1$，对充分大的 $n$ 有 $B_n<\ln n\bigl[n\bigl(\frac{b_n}{b_{n+1}}-1\bigr)-1\bigr]$，从而 $\frac{a_{n+1}}{a_n}>\frac{b_{n+1}}{b_n}$。由 $\sum_{n=3}^\infty\frac1{n\ln n}$ 发散及比值型比较判别法，知 $\sum_{n=1}^\infty a_n$ 发散。
+\end{proof}
+
+类似地，还可以沿着对数尺度继续构造更精细的基准级数。例如
+\[
+  \sum_{n=3}^\infty\frac1{n\ln n\,[\ln(\ln n)]^p}
+\]
+同样恰在 $p>1$ 时收敛：记分母为 $g(x)=x\ln x\,(\ln\ln x)^p$，取对数求导得 $g'(x)/g(x)=\frac1x\bigl(1+\frac1{\ln x}+\frac{p}{\ln x\ln\ln x}\bigr)$，当 $x$ 充分大时为正，故 $1/g$ 最终递减；由积分判别法并令 $t=\ln\ln x$ 即化为 $\int t^{-p}\,\dd t$。这自然引出下面的问题：
+
+是否存在一个正项级数处于“临界状态”，使得通项比它“更小”的级数收敛，而通项比它“更大”的级数发散？先用精确语言刻画“发散得更慢”与“收敛得更慢”。
+
+\begin{courseconcept}
+\begin{definition}
+  设 $\displaystyle\sum_{n=1}^\infty a_n$，$\displaystyle\sum_{n=1}^\infty b_n$ 为正项级数。
+  \begin{enumerate}[label=(\arabic*)]
+    \item 若两者均收敛且 $a_n=o(b_n)$，则称 $\displaystyle\sum_{n=1}^\infty a_n$ 比 $\displaystyle\sum_{n=1}^\infty b_n$ {\bfseries 收敛得快}（或者 $\displaystyle\sum_{n=1}^\infty b_n$ 比 $\displaystyle\sum_{n=1}^\infty a_n$ 收敛得慢）；
+    \item 若两者均发散且 $b_n=o(a_n)$，则称 $\displaystyle\sum_{n=1}^\infty b_n$ 比 $\displaystyle\sum_{n=1}^\infty a_n$ {\bfseries 发散得慢}（或者 $\displaystyle\sum_{n=1}^\infty a_n$ 比 $\displaystyle\sum_{n=1}^\infty b_n$ 发散得快）。
+  \end{enumerate}
+\end{definition}
+\end{courseconcept}
+
+\begin{example}
+  收敛级数 $\displaystyle\sum_{n=1}^\infty\frac1{n^3}$ 与 $\displaystyle\sum_{n=1}^\infty\frac1{n^2}$ 满足 $\dfrac1{n^3}=o\Bigl(\dfrac1{n^2}\Bigr)$，因此前者比后者收敛得快。
+\end{example}
+
+\begin{remark}
+  这里 $a_n=o(b_n)$ 指存在 $c_n\to0$，使得对所有充分大的 $n$ 都有 $a_n=b_nc_n$。
+  若两列都从某项起恒为零，则两边的小 $o$ 关系同时成立，此时“快慢”不表示严格的先后。
+\end{remark}
+
+\begin{courseboard}
+\begin{theorem}[收敛与发散的快慢]
+以通项间的小 $o$ 关系比较快慢，有以下两点。
+  \begin{enumerate}[label=(\arabic*)]
+    \item 对任一收敛的正项级数，存在比它收敛得更慢的正项级数；
+    \item 对任一发散的正项级数，存在比它发散得更慢的正项级数。
+  \end{enumerate}
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}对收敛级数看余和、对发散级数看部分和，开平方后取相邻差既保持望远镜可求和性，又借平方根在零附近放大、在无穷远压低增量的性质改变衰减速度。
+
+  (1) 设 $\sum_{n=1}^\infty a_n$ 为正项收敛级数。若它最终为零，取 $b_n=2^{-n}$ 即可。否则每个余和均为正。令
+  \[
+    T_n:=\sum_{k=n}^{+\infty}a_k,
+  \]
+  则 $T_n\ge0$，$\{T_n\}\searrow$，且 $\lim\limits_{n\to\infty}T_n=0$。定义
+  \[
+    b_n:=\sqrt{T_n}-\sqrt{T_{n+1}}
+    =\frac{T_n-T_{n+1}}{\sqrt{T_n}+\sqrt{T_{n+1}}}
+    =\frac{a_n}{\sqrt{T_n}+\sqrt{T_{n+1}}},
+  \]
+  则 $a_n=o(b_n)$，$b_n=o(1)$。而
+  \[
+    \sum_{k=1}^n b_k=\sqrt{T_1}-\sqrt{T_{n+1}}
+    \implies\lim_{n\to\infty}\sum_{k=1}^n b_k=\sqrt{T_1},
+  \]
+  即 $\displaystyle\sum_{n=1}^\infty b_n$ 收敛。
+
+  (2) 设 $\sum_{n=1}^\infty a_n$ 为正项发散级数。略去开头的零项，从 $a_1>0$ 起编号，记 $S_0=0$，$S_n=\sum_{k=1}^n a_k$。令
+  \[
+    c_n:=\sqrt{S_n}-\sqrt{S_{n-1}}
+    =\frac{S_n-S_{n-1}}{\sqrt{S_n}+\sqrt{S_{n-1}}}
+    =\frac{a_n}{\sqrt{S_n}+\sqrt{S_{n-1}}},
+  \]
+  则 $\displaystyle\sum_{n=1}^\infty c_n$ 发散（因为 $\displaystyle\sum_{k=1}^n c_k=\sqrt{S_n}$），且 $c_n=o(a_n)$。
+  若开头略去了零项，在 $\{c_n\}$ 前面也补回同样多个零，使两列下标对应。
+\end{proof}
+
+这就回答了前面的问题。收敛级数总能找到通项更大的收敛级数，发散级数也总能找到通项更小的发散级数，这里的大小按上述 $o$ 关系理解。
+
+\subsection{Abel--Dini 判别法}
+
+上一定理构造更慢级数时，本质上是把原通项除以余和或部分和的 $1/2$ 次幂。将指数换成一般实数 $\beta$，便得到如下临界结论。
+
+\begin{courseboard}
+\begin{theorem}[Abel--Dini]
+  以余和或部分和作分母，临界指数都是 $1$，收敛方向却相反：
+  \begin{enumerate}[label=(\arabic*)]
+    \item 设 $\displaystyle\sum_{n=1}^\infty a_n$ 为有无穷多个非零项的正项收敛级数，令 $T_n:=\displaystyle\sum_{k=n}^{+\infty}a_k$（余项），则
+    \[
+      \sum_{n=1}^\infty\frac{a_n}{T_n^\beta}
+      \quad
+      \begin{cases}
+        \text{收敛},&\beta<1\ (\text{特别地 }\beta=\frac12),\\
+        \text{发散},&\beta\ge1.
+      \end{cases}
+    \]
+    \item 设 $\displaystyle\sum_{n=1}^\infty a_n$ 为正项发散级数，略去开头的零项后从 $a_1>0$ 开始编号，$S_n$ 为部分和，则
+    \[
+      \sum_{n=1}^\infty\frac{a_n}{S_n^\beta}
+      \quad
+      \begin{cases}
+        \text{收敛},&\beta>1,\\
+        \text{发散},&\beta\le1.
+      \end{cases}
+    \]
+  \end{enumerate}
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}把 $a_n$ 写成相邻余和或部分和之差，商就成为函数 $x^{-\beta}$ 下的矩形面积，从而归结为广义积分 $\int x^{-\beta}\,\dd x$ 的收敛性；临界情形 $\beta=1$ 则取使余和减半或部分和加倍的尾段，用 Cauchy 准则判发散。
+
+  (1) 设 $\displaystyle\sum_{n=1}^\infty a_n$ 正项收敛，则 $\{T_n\}_{n=1}^\infty$ 非负递减，$\lim\limits_{n\to\infty}T_n=0$。
+
+  情形 1：若 $\beta\in(0,1)$，想证 $\displaystyle\sum_{n=1}^\infty\frac{a_n}{T_n^\beta}$ 收敛。注意到
+  \[
+    \frac{a_n}{T_n^\beta}=\frac{T_n-T_{n+1}}{T_n^\beta}
+    \le\int_{T_{n+1}}^{T_n}\frac{\dd x}{x^\beta},
+  \]
+  故
+  \[
+    0\le\sum_{k=1}^n\frac{a_k}{T_k^\beta}
+    \le\int_{T_{n+1}}^{T_1}\frac{\dd x}{x^\beta}
+    \le\int_0^{T_1}\frac{\dd x}{x^\beta}<+\infty
+    \quad(\beta\in(0,1)),
+  \]
+  从而 $\displaystyle\sum_{n=1}^\infty\frac{a_n}{T_n^\beta}$ 收敛。
+
+  情形 2：若 $\beta\le0$，则 $\dfrac{a_n}{T_n^\beta}=a_nT_n^{|\beta|}$，且 $T_n^{|\beta|}\le T_1^{|\beta|}$，由比较判别法，$\displaystyle\sum_{n=1}^\infty\frac{a_n}{T_n^\beta}$ 收敛。
+
+  情形 3：若 $\beta=1$，考察
+  \begin{align*}
+    \frac{a_{n+1}}{T_{n+1}}+\frac{a_{n+2}}{T_{n+2}}+\cdots+\frac{a_{n+p}}{T_{n+p}}
+    &\ge\frac1{T_{n+1}}\bigl(a_{n+1}+a_{n+2}+\cdots+a_{n+p}\bigr)\\
+    &=\frac1{T_{n+1}}\bigl(T_{n+1}-T_{n+p+1}\bigr)
+    =1-\frac{T_{n+p+1}}{T_{n+1}}.
+  \end{align*}
+  对任意给定的 $n$，由 $T_{n+p+1}\to0$（$p\to+\infty$），存在 $p\in\Z_+$，使得 $\dfrac{T_{n+p+1}}{T_{n+1}}\le\dfrac12$，故上式 $\ge\dfrac12$。由 Cauchy 收敛准则，$\displaystyle\sum_{n=1}^\infty\frac{a_n}{T_n}$ 发散。
+
+  情形 4：若 $\beta>1$，由 $T_n\to0$ 知当 $n$ 充分大时，$0<T_n\le1$，故
+  \[
+    \frac{a_n}{T_n^\beta}
+    =\frac{a_n}{T_n}\cdot\frac1{T_n^{\beta-1}}\ge\frac{a_n}{T_n},
+  \]
+  由比较判别法，$\displaystyle\sum_{n=1}^\infty\frac{a_n}{T_n^\beta}$ 发散。
+
+  (2) 设 $\displaystyle\sum_{n=1}^\infty a_n$ 正项发散，则 $\{S_n\}\nearrow$ 且 $\lim\limits_{n\to\infty}S_n=+\infty$。
+
+  情形 1：若 $\beta>1$，则对 $n\ge2$，
+  \[
+    \frac{a_n}{S_n^\beta}=\frac{S_n-S_{n-1}}{S_n^\beta}
+    \le\int_{S_{n-1}}^{S_n}\frac{\dd x}{x^\beta},
+  \]
+  故
+  \[
+    \sum_{k=1}^n\frac{a_k}{S_k^\beta}
+    \le\frac{a_1}{S_1^\beta}+\int_{S_1}^{S_n}\frac{\dd x}{x^\beta}
+    \le\frac{a_1}{S_1^\beta}+\int_{S_1}^{+\infty}\frac{\dd x}{x^\beta}<+\infty
+    \quad(\beta>1,\ S_1>0),
+  \]
+  从而 $\displaystyle\sum_{n=1}^\infty\frac{a_n}{S_n^\beta}$ 收敛。
+
+  情形 2：若 $\beta=1$，考察
+  \begin{align*}
+    \frac{a_{n+1}}{S_{n+1}}+\cdots+\frac{a_{n+p}}{S_{n+p}}
+    &\ge\frac1{S_{n+p}}\bigl(a_{n+1}+\cdots+a_{n+p}\bigr)\\
+    &=\frac1{S_{n+p}}\bigl(S_{n+p}-S_n\bigr)
+    =1-\frac{S_n}{S_{n+p}}.
+  \end{align*}
+  任取 $n\in\Z_+$，由 $\lim\limits_{p\to+\infty}S_{n+p}=+\infty$ 知存在 $p\in\Z_+$，使得 $\dfrac{S_n}{S_{n+p}}\le\dfrac12$，于是上式不小于 $\dfrac12$。由 Cauchy 收敛准则知级数发散。
+
+  情形 3：若 $\beta<1$，由 $S_n\to+\infty$ 知当 $n$ 充分大时，$S_n\ge1$，故
+  \[
+    \frac{a_n}{S_n^\beta}=\frac{a_n}{S_n}\cdot S_n^{1-\beta}\ge\frac{a_n}{S_n},
+  \]
+  由比较判别法，知 $\displaystyle\sum_{n=1}^\infty\frac{a_n}{S_n^\beta}$ 发散。
+\end{proof}
+
+\begin{remark}
+  前一节快慢定理证明中的 $\sqrt{T_n}+\sqrt{T_{n+1}}$ 介于 $\sqrt{T_n}$ 与 $2\sqrt{T_n}$ 之间，同样 $\sqrt{S_n}\le\sqrt{S_n}+\sqrt{S_{n-1}}\le2\sqrt{S_n}$，正对应于 Abel--Dini 判别法中 $\beta=1/2$ 的情形。
+\end{remark}
+
+\BookSection{11.3}{任意项级数}
+
+当级数各项可正可负时，部分和不再单调。最直接的策略是先对通项取绝对值，借助正项级数的判据控制总误差。
+
+\begin{courseconcept}
+\begin{definition}
+  若 $\displaystyle\sum_{n=1}^\infty|a_n|$ 收敛，则称 $\displaystyle\sum_{n=1}^\infty a_n$ {\bfseries 绝对收敛}。若 $\displaystyle\sum_{n=1}^\infty a_n$ 收敛但 $\displaystyle\sum_{n=1}^\infty|a_n|$ 发散，则称 $\displaystyle\sum_{n=1}^\infty a_n$ {\bfseries 条件收敛}。
+\end{definition}
+\end{courseconcept}
+
+\begin{courseboard}
+\begin{theorem}
+  若 $\displaystyle\sum_{n=1}^\infty a_n$ 绝对收敛，则 $\displaystyle\sum_{n=1}^\infty a_n$ 收敛。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  由 Cauchy 收敛准则及
+  \[
+    |a_{n+1}+\cdots+a_{n+p}|\le|a_{n+1}|+\cdots+|a_{n+p}|
+  \]
+  即得。
+\end{proof}
+
+\begin{example}
+  $\displaystyle\sum_{n=1}^\infty\frac{\sin^3 n}{n^{3/2}}$ 收敛。
+\end{example}
+
+\begin{solution}
+  \[
+    \Bigl|\frac{\sin^3 n}{n^{3/2}}\Bigr|\le n^{-3/2}.
+  \]
+  右端是收敛的 $p$ 级数的通项，故原级数绝对收敛。这里只用到分子有界。换成任意满足 $|b_n|\le M$ 的数列，仍能用 $M/n^{3/2}$ 控制，不必研究分子怎样变号。
+\end{solution}
+
+\Needspace{7\baselineskip}
+\begin{courseboard}
+\begin{theorem}[比较判别法的一般形式]
+  设 $\displaystyle\sum_{n=1}^\infty a_n$，$\displaystyle\sum_{n=1}^\infty b_n$，$\displaystyle\sum_{n=1}^\infty c_n$。若存在 $n_0\ge1$，使得 $n\ge n_0$ 时
+  \[
+    b_n\le a_n\le c_n,
+  \]
+  且 $\displaystyle\sum_{n=1}^\infty b_n$，$\displaystyle\sum_{n=1}^\infty c_n$ 收敛，则 $\displaystyle\sum_{n=1}^\infty a_n$ 也收敛。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}即使各项有正有负，逐项不等式仍可在同一尾段上累加；用两端级数的 Cauchy 尾和把中间级数的尾和夹到零附近。
+
+  当 $n\ge n_0$ 时，将已知不等式逐项相加，有
+  \[
+    b_{n+1}+\cdots+b_{n+p}
+    \le a_{n+1}+\cdots+a_{n+p}
+    \le c_{n+1}+\cdots+c_{n+p}.
+  \]
+  由两端级数的 Cauchy 收敛准则，取 $n$ 充分大，使两端对所有 $p\ge1$ 均落在 $[-\eps,\eps]$，中间也在其中，故所求级数收敛。
+\end{proof}
+
+\paragraph{交错级数}
+
+若绝对值级数发散，收敛便只能依靠正负项相互抵消；最简单的情形是符号严格交替的交错级数。
+
+\begin{courseconcept}
+\begin{definition}
+  形如
+  \[
+    \sum_{n=1}^\infty(-1)^{n+1}a_n\qquad(a_n\ge0,\ \forall n\in\Z_+)
+  \]
+  的级数称为{\bfseries 交错级数}。
+\end{definition}
+\end{courseconcept}
+
+\begin{courseboard}
+\begin{theorem}[Leibniz 交错判别法]
+  设 $\{a_n\}_{n=1}^\infty$ 单调且 $\lim\limits_{n\to\infty}a_n=0$，则 $\displaystyle\sum_{n=1}^\infty(-1)^{n+1}a_n$ 收敛。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}部分和本身上下摆动，每次跨两项却能由单调性确定净增量的符号，从而把部分和拆成递增的偶数项子列与递减的奇数项子列，再由通项趋零说明两列极限重合。
+
+  若 $\{a_n\}$ 单调增且趋于 $0$，则 $\{-a_n\}$ 单调减且趋于 $0$，而原级数恰为 $\sum_{n=1}^\infty(-1)^{n+1}(-a_n)$ 的相反数，敛散性不变；故不妨设 $\{a_n\}$ 单调减，从而 $a_n\ge0$。约定 $S_0:=0$，记第 $n$ 个部分和为 $S_n:=\sum_{k=1}^n(-1)^{k+1}a_k$（$n\ge1$）。对一切 $n\in\N$，考察偶数项与奇数项部分和：
+  \[
+    S_{2n+2}=S_{2n}+a_{2n+1}-a_{2n+2}\ge S_{2n}
+    \implies\{S_{2n}\}_{n=0}^\infty\nearrow,
+  \]
+  \[
+    S_{2n+3}=S_{2n+1}-a_{2n+2}+a_{2n+3}\le S_{2n+1}
+    \implies\{S_{2n+1}\}_{n=0}^\infty\searrow.
+  \]
+  另一方面，对一切 $n\in\N$ 都有
+  \[
+    S_{2n+1}=S_{2n}+a_{2n+1}\ge S_{2n}\ge S_0=0,
+  \]
+  所以 $0\le S_{2n}\le S_{2n+1}\le S_1$。偶数项部分和单调递增且有上界 $S_1$，奇数项部分和单调递减且有下界 $0$。由单调收敛定理，存在 $l,l'\in\R$，使得
+  \[
+    \lim_{n\to\infty}S_{2n}=l,\qquad\lim_{n\to\infty}S_{2n+1}=l'.
+  \]
+  又由 $S_{2n+1}=S_{2n}+a_{2n+1}$，令 $n\to+\infty$ 得 $l'=l+0=l$。因此 $\{S_{2n}\}$ 与 $\{S_{2n+1}\}$ 收敛到同一极限 $l$，从而 $\{S_n\}$ 收敛于 $l$。
+\end{proof}
+
+若 $a_n\downarrow0$，极限 $S$ 夹在任意相邻两个部分和 $S_n,S_{n+1}$（$n\ge1$）之间，故 $|S-S_n|\le a_{n+1}$，并且余项非零时与首个未取项同号。
+
+\begin{example}
+  \[
+    \sum_{n=1}^\infty\frac{(-1)^{n+1}}{n^p}\ (p>0)\ \text{收敛},\qquad
+    \sum_{n=2}^\infty\frac{(-1)^n}{(\ln n)^p}\ (p>0)\ \text{收敛}.
+  \]
+\end{example}
+
+\begin{example}
+  判断 $\displaystyle\sum_{n=2}^\infty\frac{(-1)^n}{\sqrt n+(-1)^n}$ 的敛散性。已知 $\displaystyle\sum_{n=1}^\infty\frac{(-1)^n}{\sqrt n}$ 收敛。
+\end{example}
+
+\begin{solution}
+  两个通项之比趋于 $1$，但比较判别法的极限形式只保证正项情形。试把主要的交错部分扣掉，看余下的差是否可求和。对 $n\ge2$，
+  \begin{align*}
+    \frac{(-1)^n}{\sqrt n+(-1)^n}-\frac{(-1)^n}{\sqrt n}
+    &=(-1)^n\cdot\frac{-(-1)^n}{\bigl(\sqrt n+(-1)^n\bigr)\sqrt n}
+    =\frac{-1}{n+(-1)^n\sqrt n}.
+  \end{align*}
+  由
+  \[
+    \lim_{n\to\infty}\frac{\dfrac{-1}{n+(-1)^n\sqrt n}}{\dfrac1n}=-1
+  \]
+  知差的绝对值与 $1/n$ 等价，且对 $n\ge2$ 差恒为负，故 $\displaystyle\sum_{n=2}^\infty\frac{-1}{n+(-1)^n\sqrt n}$ 与 $\displaystyle\sum_{n=1}^\infty\frac1n$ 敛散性相同。又 $\displaystyle\sum_{n=1}^\infty\frac{(-1)^n}{\sqrt n}$ 收敛，故
+  \[
+    \sum_{n=2}^\infty\frac{(-1)^n}{\sqrt n+(-1)^n}\ \text{发散}.
+  \]
+\end{solution}
+
+若把 $\sqrt n$ 换成 $n^\beta$（$\beta>0$），对 $n\ge2$ 恒有 $n^\beta>1$（分母恒正），同一相减给出
+\[
+ \frac{(-1)^n}{n^\beta+(-1)^n}-\frac{(-1)^n}{n^\beta}
+   =-\frac1{n^{2\beta}+(-1)^n n^\beta}\sim-\frac1{n^{2\beta}}.
+\]
+被减去的交错级数始终收敛，差项对 $n\ge2$ 始终为负，故原级数（从 $n=2$ 起）在 $\beta\le1/2$ 时发散到负无穷；若 $\beta>1/2$，差项绝对可和，原级数收敛。再由原通项的绝对值等价于 $n^{-\beta}$，知道只有 $\beta>1$ 时绝对收敛。
+
+交错符号 $(-1)^{n-1}$ 的部分和只在 $0$ 与 $1$ 之间摆动。若把它换成另一列符号变化不规则、但部分和仍有界的数，能否保留收敛性？这与无穷积分中对振荡因子和单调权重的处理完全对应。
+
+\begin{courseboard}
+\begin{theorem}[Dirichlet 判别法]
+  设 (1) $\sum_{n=1}^\infty a_n$ 的部分和序列 $\{S_n\}$ 有界；(2) 数列 $\{b_n\}$ 单调，且
+  \[
+    \lim_{n\to\infty}b_n=0,
+  \]
+  则 $\sum_{n=1}^\infty a_nb_n$ 收敛。
+\end{theorem}
+\end{courseboard}
+
+若把对部分和的要求加强为级数收敛，同时把单调趋于零放宽为单调有界，就得到与之对偶的 Abel 判别法。
+
+\begin{courseboard}
+\begin{theorem}[Abel 判别法]
+  设 (1) $\sum_{n=1}^\infty a_n$ 收敛；(2) 数列 $\{b_n\}_{n=1}^\infty$ 单调有界，则 $\sum_{n=1}^\infty a_nb_n$ 收敛。
+\end{theorem}
+\end{courseboard}
+
+\begin{remark}
+  两条判别法共用的工具是 Abel 变换，即分部积分公式 $\int fg=Fg-\int Fg'$（$F'=f$）的离散形式。当正负项大量相消时，$\left|\sum_{k=1}^n a_k\right|$ 可能远小于 $\sum_{k=1}^n|a_k|$，分部求和使这种抵消得以保留。
+\end{remark}
+
+\begin{courseboard}
+\begin{lemma}[Abel 变换，分部求和]
+  给定 $a_1,\dots,a_n$，$b_1,\dots,b_n\in\R$。令 $A_j=a_1+\cdots+a_j$，则
+  \[
+    \sum_{k=1}^n a_kb_k=\sum_{k=1}^{n-1}A_k(b_k-b_{k+1})+A_nb_n.
+  \]
+\end{lemma}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}将 $a_k$ 改写为相邻部分和之差 $A_k-A_{k-1}$，再错位合并含同一 $A_k$ 的两项，使权重化为差分 $b_k-b_{k+1}$。
+
+  约定 $A_0=0$，则 $a_k=A_k-A_{k-1}$，从而
+  \begin{align*}
+    \sum_{k=1}^n a_kb_k
+    &=\sum_{k=1}^n (A_k-A_{k-1})b_k
+     =\sum_{k=1}^n A_kb_k-\sum_{k=2}^n A_{k-1}b_k\\
+    &=\sum_{k=1}^n A_kb_k-\sum_{k=1}^{n-1}A_kb_{k+1}
+     =A_nb_n+\sum_{k=1}^{n-1}A_k(b_k-b_{k+1}).
+  \end{align*}
+\end{proof}
+
+\begin{remark}
+  几何上，若 $a_i\ge0$ 且 $b_i$ 非负递减，可把宽为 $a_i$、高为 $b_i$ 的各矩形并排放置，再按高度分层。从下往上看每层的宽就是某个 $A_k$。这给出面积分解
+  \[
+    A_1(b_1-b_2),\quad A_2(b_2-b_3),\quad \dots,\quad A_{n-1}(b_{n-1}-b_n),\quad A_nb_n.
+  \]
+  下图取 $n=4$，左边竖条的宽是 $a_i$，右边横条的宽是 $A_i$，高度则是相邻两级的落差。最下一层单独贡献 $A_4b_4$。
+  \begin{center}
+  \begin{tikzpicture}[x=.96cm,y=.75cm,font=\small]
+  \foreach \s in {0,6.3}{
+   \begin{scope}[xshift=\s cm]
+    \draw[fill=black!6] (0,0)--(0,3.3)--(1,3.3)--(1,2.6)--(2.4,2.6)--(2.4,1.7)--(3.2,1.7)--(3.2,.8)--(4.5,.8)--(4.5,0)--cycle;
+    \foreach \i/\y in {1/3.3,2/2.6,3/1.7,4/.8}{\node[left] at (0,\y) {$b_{\i}$};}
+   \end{scope}
+  }
+  \draw (1,0)--(1,2.6) (2.4,0)--(2.4,1.7) (3.2,0)--(3.2,.8);
+  \foreach \i/\x in {1/.5,2/1.7,3/2.8,4/3.85}{\node[below] at (\x,0) {$a_{\i}$};}
+  \begin{scope}[xshift=6.3cm]
+   \draw (0,2.6)--(1,2.6) (0,1.7)--(2.4,1.7) (0,.8)--(3.2,.8);
+   \foreach \i/\x/\y in {1/.5/2.95,2/1.2/2.15,3/1.6/1.25,4/2.25/.4}{\node at (\x,\y) {$A_{\i}$};}
+  \end{scope}
+  \end{tikzpicture}
+  \end{center}
+  各项可取负值时，上述代数恒等式仍成立。
+\end{remark}
+
+\begin{proof}[Dirichlet 判别法与 Abel 判别法的证明]
+  \textbf{思路：}对任意尾段重新起算部分和并做 Abel 变换，把尾和的绝对值压成两个因子的乘积：Dirichlet 情形靠权重趋零控制，Abel 情形靠尾段部分和趋零控制。
+
+  由 Abel 变换，对任意 $m>n\ge1$，
+  \begin{align*}
+    \left|\sum_{k=n+1}^m a_kb_k\right|
+    &=\left|(S_m-S_n)b_m+\sum_{k=n+1}^{m-1}(S_k-S_n)(b_k-b_{k+1})\right|\\
+    &\le |S_m-S_n|\cdot|b_m|+\sum_{k=n+1}^{m-1}|S_k-S_n||b_k-b_{k+1}|\\
+    &\le \sup_{k\ge n}|S_k-S_n|\left(|b_m|+\sum_{k=n+1}^{m-1}|b_k-b_{k+1}|\right).
+  \end{align*}
+  由于 $\{b_n\}$ 单调，故 $b_k-b_{k+1}$ 同号，从而
+  \[
+    \sum_{k=n+1}^{m-1}|b_k-b_{k+1}|
+    =\left|\sum_{k=n+1}^{m-1}(b_k-b_{k+1})\right|
+    =|b_{n+1}-b_m|.
+  \]
+  故
+  \[
+    \left|\sum_{k=n+1}^m a_kb_k\right|
+    \le \sup_{k\ge n}|S_k-S_n|\left(|b_{n+1}|+2|b_m|\right).
+  \]
+
+  情形 1：若 $b_n\to0$，则对任意 $\eps>0$，存在 $N_\eps>0$，使得当 $n>N_\eps$ 时，$|b_n|\le\eps$。于是当 $m>n\ge N_\eps$ 时，上式
+  \[
+    \le 3\eps\cdot\sup_{k\ge n}|S_k-S_n|\le 3M\eps
+  \]
+  （$M$ 为 $\{|S_k-S_n|\}$ 的界）。由 Cauchy 收敛准则，$\sum_{n=1}^\infty a_nb_n$ 收敛。
+
+  情形 2：若 $\sum a_n$ 收敛，则
+  \[
+    \lim_{n\to\infty}\sup_{k\ge n}|S_k-S_n|=0.
+  \]
+  而
+  \[
+    |b_{n+1}|+2|b_m|\le 3\sup_n|b_n|<+\infty,
+  \]
+  故由 Cauchy 收敛准则，$\sum_{n=1}^\infty a_nb_n$ 收敛。
+\end{proof}
+
+\begin{courseboard}
+\begin{corollary}
+  设 $\sum a_n$ 的部分和有界，$\{b_n\}$ 有界，且 $\sum|b_n-b_{n+1}|$ 收敛。若 $b_n\to0$ 或 $\sum a_n$ 收敛，则 $\sum a_nb_n$ 收敛。
+\end{corollary}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}不要求单调时，相邻差分不再同号相消，改用绝对差分级数的尾和替代端点差。
+
+  \[
+    \left|\sum_{k=n+1}^m a_kb_k\right|
+    \le \sup_{k\ge n}|S_k-S_n|\left(|b_m|+\sum_{k=n+1}^{m-1}|b_k-b_{k+1}|\right),
+  \]
+  若 $b_n\to0$，右边括号内的两项对 $m>n$ 同时趋零，括号外有界。若 $\sum a_n$ 收敛，则括号外趋零而括号内有界。两种情形都满足 Cauchy 准则。
+\end{proof}
+
+\begin{remark}
+  条件 $\sum_{n=1}^\infty (b_n-b_{n+1})$ 绝对收敛即 $\{b_n\}$ 有界变差。Leibniz 交错判别法是 Dirichlet 判别法的特例：对
+  \[
+    \sum_{n=1}^\infty (-1)^{n-1}a_n\qquad(a_n\to0\ \text{单调}),
+  \]
+  $\sum_{n=1}^\infty(-1)^{n-1}$ 的部分和序列有界。
+\end{remark}
+
+\begin{example}
+  设 $\{a_n\}_{n=1}^\infty$ 单调，且 $\lim_{n\to\infty}a_n=0$。证明：
+  \begin{enumerate}[label=(\arabic*)]
+    \item 如果 $\sum_{n=1}^\infty a_n$ 收敛，则 $\sum_{n=1}^\infty a_n\cos nx$ 与 $\sum_{n=1}^\infty a_n\sin nx$ 对任意 $x\in\R$ 绝对收敛；
+    \item 如果 $\sum a_n$ 发散，则 $x\notin2\pi\Z$ 时余弦级数条件收敛，$x\notin\pi\Z$ 时正弦级数条件收敛。
+  \end{enumerate}
+\end{example}
+
+\begin{proof}
+  \textbf{思路：}乘以 $2\sin\frac x2$ 把三角部分和化为伸缩和，得到与项数无关的界；判绝对值级数发散时，用平方降阶并借倍角公式分离出正项与收敛振荡项。
+
+  必要时把整列换成相反数，不妨设 $\{a_n\}\downarrow$，则由条件 $a_n\ge0$。
+
+  (1) 此时 $|a_k\sin kx|$ 与 $|a_k\cos kx|$ 均不超过 $a_k$，由比较判别法，两个级数都绝对收敛。
+
+  (2) 先证收敛。对 $x\notin2\pi\Z$，$\sin\frac x2\ne0$，考虑
+  \begin{align*}
+    \sum_{k=1}^n\sin kx
+    &=\sum_{k=1}^n\frac{2\sin\frac x2\sin kx}{2\sin\frac x2}
+     =\sum_{k=1}^n\frac{\cos\left(k-\frac12\right)x-\cos\left(k+\frac12\right)x}{2\sin\frac x2}\\
+    &=\frac{\cos\frac x2-\cos\left(n+\frac12\right)x}{2\sin\frac x2},
+  \end{align*}
+  故
+  \[
+    \left|\sum_{k=1}^n\sin kx\right|\le\frac{1}{\left|\sin\frac x2\right|}.
+  \]
+  同理（仍对 $x\notin2\pi\Z$），
+  \[
+    \sum_{k=1}^n\cos kx
+    =\sum_{k=1}^n\frac{2\cos kx\sin\frac x2}{2\sin\frac x2}
+    =\frac{1}{2\sin\frac x2}\left(\sin\left(n+\frac12\right)x-\sin\frac x2\right),
+  \]
+  故
+  \[
+    \left|\sum_{k=1}^n\cos kx\right|\le\frac{1}{\left|\sin\frac x2\right|}.
+  \]
+  因而对每个固定的 $x\notin2\pi\Z$，正弦和与余弦和都有与项数无关的界。结合 $a_n$ 单调趋于零，由 Dirichlet 判别法知 $\sum_{n=1}^\infty a_n\cos nx$ 与 $\sum_{n=1}^\infty a_n\sin nx$ 均收敛。
+
+  若 $x\in\pi\Z$，正弦项全为零；余弦在 $\pi$ 的奇数倍处给出 $(-1)^n$，绝对值级数即发散的 $\sum a_n$，在偶数倍处恒为 $1$，原级数本身发散。以下设 $x\notin\pi\Z$，这保证了 $2x\notin2\pi\Z$。下列比较先对前 $N$ 项进行，再令 $N\to\infty$。由
+  \[
+    \sum_{n=1}^N|a_n\cos nx|\ge\sum_{n=1}^N a_n\cos^2 nx
+    =\frac12\sum_{n=1}^N a_n+\frac12\sum_{n=1}^N a_n\cos 2nx,
+  \]
+  \[
+    \sum_{n=1}^N|a_n\sin nx|\ge\sum_{n=1}^N a_n\sin^2 nx
+    =\frac12\sum_{n=1}^N a_n-\frac12\sum_{n=1}^N a_n\cos 2nx,
+  \]
+  其中 $\sum_{n=1}^\infty a_n$ 发散，而 $\sum_{n=1}^\infty a_n\cos 2nx$ 收敛，故 $\sum_{n=1}^\infty|a_n\cos nx|$、$\sum_{n=1}^\infty|a_n\sin nx|$ 发散，即 $\sum_{n=1}^\infty a_n\cos nx$、$\sum_{n=1}^\infty a_n\sin nx$ 条件收敛。
+\end{proof}
+
+\begin{example}[Leibniz 判别法的推广]
+  设 $\{b_n\}$ 单调且 $\lim_{n\to\infty}b_n=0$，$\{a_n\}_{n=1}^\infty$ 为一个 $k$ 周期的序列。记 $A:=a_1+\cdots+a_k$，则
+  \begin{enumerate}[label=(\arabic*)]
+    \item 若 $A=0$，则 $\sum_{n=1}^\infty a_nb_n$ 收敛；
+    \item 若 $A\ne0$，则 $\sum_{n=1}^\infty a_nb_n$ 与 $\sum_{n=1}^\infty b_n$ 敛散性相同。
+  \end{enumerate}
+\end{example}
+
+\begin{proof}
+  \textbf{思路：}周期数列的部分和是否有界只取决于一个周期的总和 $A$；当 $A\ne0$ 时减去周期平均值 $A/k$，即可拆成收敛振荡项与 $\frac Ak\sum b_n$ 之和。
+
+  (1) 此时 $S_n=\sum_{j=1}^n a_j$ 为 $k$ 周期的，故有界。由 Dirichlet 判别法即得。
+
+  (2) 令 $\tilde a_n=a_n-\frac Ak$。这样 $\tilde a_1+\cdots+\tilde a_k=0$，且 $\{\tilde a_n\}$ 也是 $k$ 周期的，故由 (1) 知 $\sum_{n=1}^\infty\tilde a_nb_n$ 收敛。由于
+  \[
+    \sum_{n=1}^Na_nb_n=\sum_{n=1}^N\tilde a_nb_n+\frac Ak\sum_{n=1}^Nb_n,
+  \]
+  故 $\sum_{n=1}^\infty a_nb_n$ 与 $\sum_{n=1}^\infty b_n$ 敛散性相同。
+\end{proof}
+
+\BookSection{11.4}{级数的结合、重排与乘法}
+
+有限求和天然满足结合律、交换律与分配律，但把这些代数律搬到无穷级数上时却处处暗藏陷阱。下面依次考察加括号、重排与级数相乘何时保持收敛与和值不变。
+
+\subsection{结合律：加括号与去括号}
+
+对级数 $\sum_{n=1}^\infty a_n$，按原次序把若干相邻项合并成组，即加括号，得到新级数 $\sum_{k=1}^\infty b_k$，例如
+\[
+  a_1+a_2+(a_3+a_4)+a_5+(a_6+a_7+a_8)+\cdots
+  =b_1+b_2+b_3+b_4+b_5+\cdots
+\]
+$\sum_{n=1}^\infty a_n$ 与 $\sum_{k=1}^\infty b_k$ 的敛散性有何关系？
+
+\begin{courseboard}
+\begin{theorem}
+  如果 $\sum_{n=1}^\infty a_n$ 收敛，则任意加括号后得到的新级数 $\sum_{k=1}^\infty b_k$ 也收敛，且和不变。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  $\sum_{k=1}^\infty b_k$ 的部分和数列是 $\sum_{n=1}^\infty a_n$ 的部分和数列的子列，故收敛到同一极限。
+\end{proof}
+
+反之，加括号只观察部分和的一个子列，发散的级数加括号后可能收敛，因此“去括号”还必须额外控制组内部分和的偏移。以下两条定理分别从组长有界与组内同号两个角度给出充分条件。
+
+\begin{courseboard}
+\begin{theorem}
+  设 $\lim\limits_{n\to\infty}a_n=0$。若按原次序分组，每组所含项数均不超过同一个正整数 $M$，且分组后的级数 $\sum_{k=1}^\infty b_k$ 收敛，则原级数 $\sum_{n=1}^\infty a_n$ 也收敛，且和相同。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}分组后的部分和构成原部分和的子列 $\{S_{n_k}\}$；由组长一致不超过 $M$，任意 $S_n$ 与紧前组末 $S_{n_k}$ 至多相差 $M$ 项，结合 $a_n\to0$ 即可压小这段组内偏移。
+
+  记 $S_n=\sum_{j=1}^n a_j$。由假设，存在严格递增正整数列 $\{n_k\}_{k=1}^\infty$ 满足 $n_{k+1}-n_k\le M$（且 $n_1\le M$），使得分组部分和恰为 $S_{n_k}$，并收敛于某实数 $L$。对任意 $\eps>0$，存在 $K\ge1$，使当 $k\ge K$ 时
+  \[
+    |S_{n_k}-L|\le\eps,
+  \]
+  又由 $a_n\to0$，存在 $N_\eps\ge1$，使当 $n\ge N_\eps$ 时 $|a_n|\le\dfrac\eps M$。
+
+  对任意 $n\ge\max\{N_\eps,n_K\}+M$，取 $k\in\Z_+$ 使 $n_k\le n<n_{k+1}$，则 $n_k>n-M\ge\max\{N_\eps,n_K\}$，故 $k\ge K$ 且对每个 $1\le j\le n-n_k$ 有 $n_k+j>N_\eps$。于是
+  \[
+    |S_n-S_{n_k}|\le\sum_{j=1}^{n-n_k}|a_{n_k+j}|\le M\cdot\frac\eps M=\eps,
+  \]
+  从而 $|S_n-L|\le|S_n-S_{n_k}|+|S_{n_k}-L|\le2\eps$。由 $\eps$ 任意，知 $\lim_{n\to\infty}S_n=L$。
+\end{proof}
+
+\begin{remark}
+  Leibniz 交错判别法可视为 $M=2$ 的特例：设 $a_n\downarrow0$，将相邻两项配成 $a_{2k-1}-a_{2k}\ge0$ 后，部分和 $S_{2k}$ 单调递增且不超过 $a_1$，故配对级数收敛，再由上一定理去括号即得原交错级数收敛。
+\end{remark}
+
+\begin{example}
+  考察级数
+  \[
+    (1-1)+\Bigl(\frac12+\frac12-\frac12-\frac12\Bigr)
+    +\Bigl(\frac13+\frac13+\frac13-\frac13-\frac13-\frac13\Bigr)+\cdots
+  \]
+  第 $k$ 组先取 $k$ 个 $1/k$，再取 $k$ 个 $-1/k$。各组之和均为零，原通项也趋于零，但每组中途部分和都达到 $1$、组末又回到零，故原级数发散。可见即使通项趋零，也不能一概省去组长一致有界的条件。反之，组长无界也不一定发散：例如把收敛的交错调和级数依次按 $1,2,3,\dots$ 项分组，仍收敛到同一和。
+\end{example}
+
+\begin{courseboard}
+\begin{theorem}
+  设 $\sum b_n$ 为由 $\sum a_n$ 加括号得来，且每个括号中所含各项符号都相同（即同 $\ge0$ 或同 $\le0$），则 $\sum_{n=1}^\infty a_n$ 与 $\sum_{n=1}^\infty b_n$ 敛散性相同，收敛时和也相同。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}同号保证组内部分和单调变化，始终夹在相邻两个组末部分和之间，因而无需限制每组的项数。
+
+  情形 1：若 $\sum_{n=1}^\infty a_n$ 收敛，由加括号定理直接知 $\sum_{n=1}^\infty b_n$ 收敛且和不变。
+
+  情形 2：反过来，设 $\sum b_n=L$ 收敛。令 $T_n:=\sum_{k=1}^n b_k$，$S_m:=\sum_{k=1}^m a_k$。记 $l_0=0$，$l_n$ 为第 $n$ 个括号结束时的指标，则 $\{l_n\}$ 严格递增且 $T_n=S_{l_n}$。
+
+  对任意 $\eps>0$，存在 $N_\eps\ge1$，使得当 $n\ge N_\eps$ 时 $|S_{l_n}-L|=|T_n-L|\le\eps$。对任意 $m\ge l_{N_\eps}$，存在 $n\ge N_\eps$ 使得 $l_n\le m\le l_{n+1}$。因 $a_{l_n+1},\dots,a_{l_{n+1}}$ 同号，故 $S_m$ 介于 $S_{l_n}$ 与 $S_{l_{n+1}}$ 之间。由 $|S_{l_n}-L|\le\eps$ 及 $|S_{l_{n+1}}-L|\le\eps$ 即得 $|S_m-L|\le\eps$，从而 $\lim_{m\to\infty}S_m=L$。
+\end{proof}
+
+例如，按同号分组
+\[
+  1+\frac12+\Bigl(-\frac13-\frac14\Bigr)+\frac15+\frac16+\Bigl(-\frac17\Bigr)
+  +\Bigl(\frac18+\frac19\Bigr)+\Bigl(\frac1{10}+\frac1{11}+\frac1{12}\Bigr)+\cdots
+\]
+时，每一括号内各项同号，因此去括号不改变级数的敛散性与和。
+
+\subsection{重排与重排级数}
+
+\begin{courseconcept}
+\begin{definition}[重排与重排级数]
+  正整数集 $\Z_+$ 到自身的双射 $\varphi:\Z_+\to\Z_+$ 称为 $\Z_+$ 的一个{\bfseries 重排}。对级数 $\sum_{n=1}^\infty a_n$，令 $b_n:=a_{\varphi(n)}$，则称 $\sum_{n=1}^\infty b_n$ 为 $\sum_{n=1}^\infty a_n$ 的一个{\bfseries 重排级数}。
+\end{definition}
+\end{courseconcept}
+
+重排允许改变次序，双射条件保证每个带下标的项恰好出现一次。若每一项最多前移或后移固定的位数，那么两种次序取前 $n$ 项时，差别只能出现在截点附近。
+
+\begin{courseboard}
+\begin{theorem}[有界重排法]
+  如果 $\exists M>0$，使得
+  \[
+    |n-\varphi(n)|\le M,\qquad \forall n\in\Z_+,
+  \]
+  那么 $\sum a_n$ 与 $\sum b_n$ 敛散性相同，收敛时和也相同。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}重排位偏移不超过 $M$ 时，新次序前 $n$ 项必已覆盖原前 $n-M$ 项；扣去 $S_{n-M}$ 后只剩至多 $M$ 个下标大于 $n-M$ 的项，由 $a_k\to0$ 控制误差。
+
+  将 $M$ 向上取整不改变假设，以下取 $M$ 为正整数。令 $S_n=\sum_{k=1}^n a_k$，$T_n=\sum_{k=1}^n b_k=\sum_{k=1}^n a_{\varphi(k)}$。
+
+  设 $\sum_{n=1}^\infty a_n$ 收敛，则 $\lim_{n\to\infty}a_n=0$，故对任意 $\eps>0$，存在 $N_\eps>0$，使得 $n\ge N_\eps$ 时都有 $|a_n|\le\eps$。
+
+  由于 $|\varphi(n)-n|\le M$，故
+  \[
+    \{\varphi(1),\dots,\varphi(n)\}\supseteq\{1,\dots,n-M\}.
+  \]
+  事实上，如果存在 $j\in\{1,2,\dots,n-M\}$，使得 $j\notin\{\varphi(1),\dots,\varphi(n)\}$，那么由 $\varphi$ 为双射知存在 $n'>n$，使得 $\varphi(n')=j$，此时 $|n'-j|>M$，矛盾。
+
+  取 $n\ge M$，考虑
+  \[
+    |T_n-S_{n-M}|
+    =\left|\sum_{k\in\{\varphi(1),\dots,\varphi(n)\}\setminus\{1,\dots,n-M\}}a_k\right|.
+  \]
+  该和式不超过 $M$ 项，且各项指标均 $\ge n-M+1$。因此当 $n\ge N_\eps+M$ 时，上式 $\le M\eps$。于是
+  \[
+    |T_n-S_n|\le|T_n-S_{n-M}|+|S_{n-M}-S_n|\le 2M\eps,
+  \]
+  故 $\lim_{n\to\infty}(T_n-S_n)=0$。由于 $\{S_n\}$ 收敛，故 $\{T_n\}$ 也收敛且与 $\{S_n\}$ 极限相同，即 $\sum_{n=1}^\infty b_n$ 收敛且和不变。
+\end{proof}
+
+反过来，若 $\sum b_n$ 收敛，则 $\sum a_n$ 也收敛（注意 $\varphi^{-1}$ 同样满足 $|n-\varphi^{-1}(n)|\le M$），即若 $\sum a_n$ 发散，则 $\sum b_n$ 发散。
+
+\begin{courseboard}
+\begin{theorem}
+  如果 $\sum_{n=1}^\infty a_n$ 绝对收敛，则任意重排 $\sum_{n=1}^\infty b_n$ 也绝对收敛，且和相同。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}任意重排不再限制移动距离，改追踪前 $n$ 项中从下标 $1$ 起已连续取全的最大前缀 $N_n$；扣去 $S_{N_n}$ 后，余下各项的误差全部被绝对值级数的尾和压住。
+
+  由条件 $\sum_{n=1}^\infty|a_n|$ 收敛，记为 $L:=\sum_{n=1}^\infty|a_n|$，且 $b_n=a_{\varphi(n)}$。令 $E_n:=\{\varphi(1),\dots,\varphi(n)\}$，则
+  \[
+    \sum_{k=1}^n|b_k|=\sum_{k=1}^n|a_{\varphi(k)}|
+    \le\sum_{j=1}^{\max E_n}|a_j|\le L,
+  \]
+  故 $\sum_{n=1}^\infty b_n$ 绝对收敛。
+
+  下证重排后的和与原级数相同。记 $S_m=\sum_{j=1}^m a_j$（约定 $S_0=0$），并令 $N_n$ 为使 $\{1,\dots,N\}\subseteq E_n$ 成立的最大自然数 $N$（若第 $1$ 项尚未出现，则取 $N_n=0$）。对任意给定的 $K$，只要 $n\ge\max_{1\le j\le K}\varphi^{-1}(j)$，就有 $N_n\ge K$，因而
+  \[
+    \lim_{n\to\infty}N_n=+\infty.
+  \]
+  例如重排的前五个下标按顺序为 $5,2,1,7,3$。虽然最大的下标已经是 $7$，从 $1$ 开始却只连续取到了 $3$，所以 $N_5=3$。如果下一项取 $4$，因 $5$ 早已出现，便有 $N_6=5$。
+  \begin{center}
+  \begin{tikzpicture}[x=1.02cm,y=.7cm]
+    \foreach \y/\m in {1/5,0/6}{
+      \draw[gray] (.7,\y)--(7.3,\y);
+      \node[left] at (.45,\y) {$E_{\m}$};
+      \foreach \x in {1,...,7}{\draw[fill=white] (\x,\y) circle (2.4pt);}
+      \foreach \x in {1,2,3,5,7}{\fill (\x,\y) circle (2.4pt);}
+    }
+    \fill (4,0) circle (2.4pt);
+    \foreach \x in {1,...,7}{\node[below] at (\x,-.12) {$\x$};}
+    \draw[thick] (1,1.22)--(3,1.22) (1,.22)--(5,.22);
+  \end{tikzpicture}
+  \end{center}
+  实心点表示已出现的下标，短横线标出从 $1$ 起连续取到的部分。把这一段的和扣掉，所余各项都来自绝对值级数的尾部。
+
+  那么（注意 $E_n=\{\varphi(1),\dots,\varphi(n)\}\supseteq\{1,\dots,N_n\}$）
+  \[
+    \left|\sum_{k=1}^n b_k-S_{N_n}\right|
+    =\left|\sum_{k=1}^n a_{\varphi(k)}-\sum_{j=1}^{N_n}a_j\right|
+    \le\sum_{j=N_n+1}^\infty|a_j|\xrightarrow{n\to+\infty}0.
+  \]
+  于是 $\lim_{n\to\infty}\left(\sum_{k=1}^n b_k-S_{N_n}\right)=0$，而 $\{S_j\}$ 收敛，故
+  \[
+    \sum_{n=1}^\infty b_n=\lim_{n\to\infty}\sum_{k=1}^n b_k=\lim_{j\to\infty}S_j=\sum_{n=1}^\infty a_n.
+  \]
+\end{proof}
+
+\begin{remark}
+  记 $a_n^+=\max\{a_n,0\}$，$a_n^-=\max\{-a_n,0\}$，则
+  \[
+    \sum_{n=1}^\infty a_n\ \text{绝对收敛}\iff\sum_{n=1}^\infty a_n^\pm\ \text{均收敛}.
+  \]
+  若已知 $\sum_{n=1}^\infty a_n$ 收敛，则
+  \[
+    \sum_{n=1}^\infty a_n\ \text{条件收敛}\iff\sum_{n=1}^\infty a_n^\pm\ \text{均发散}.
+  \]
+\end{remark}
+
+例如 $a_n=(-1)^n$ 的正、负两部分都发散，但原级数并不收敛。所以判断条件收敛时要先确认原级数收敛。
+
+绝对收敛时，无论新次序如何，漏在后面的项总能靠绝对值尾和一齐控制。现在改看条件收敛的级数。倘若先连取若干正项，直到超过一个事先指定的数，再连取负项使它回落，能否让部分和最终停在这个数附近？这个办法需要正负两边都有取不尽的总量，还需要每次跨过目标时不至于走得太远。
+
+\begin{courseboard}
+\begin{theorem}[Riemann 重排定理]
+  设 $\sum_{n=1}^\infty a_n$ 条件收敛，则 $\forall\mu\in\R\cup\{\pm\infty\}$，都存在 $\Z_+$ 的一个重排 $\varphi$，使得对应的级数 $\sum a_{\varphi(n)}$ 满足
+  \[
+    \lim_{n\to+\infty}\sum_{k=1}^n a_{\varphi(k)}=\mu.
+  \]
+\end{theorem}
+\end{courseboard}
+
+条件收敛级数之所以能重排成任意和，根源在于其正部与负部单独求和均发散。
+
+\begin{courseboard}
+\begin{lemma}
+  设 $\sum_{n=1}^\infty a_n$ 条件收敛。令
+  \[
+    a_n^+=\max\{a_n,0\},\qquad a_n^-=\max\{-a_n,0\}
+  \]
+  （分别取正部、负部），则 $\sum_{n=1}^\infty a_n^+$ 与 $\sum_{n=1}^\infty a_n^-$ 均发散。
+\end{lemma}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}将正部和负部写成原项与绝对值的线性组合；有限和加上发散级数仍发散。
+
+  \[
+    a_n^+=\frac12(a_n+|a_n|),\qquad a_n^-=\frac12(|a_n|-a_n).
+  \]
+  于是
+  \[
+    \sum_{n=1}^\infty a_n^+=\sum_{n=1}^\infty\frac12(a_n+|a_n|).
+  \]
+  由 $\sum_{n=1}^\infty a_n$ 收敛而 $\sum_{n=1}^\infty|a_n|$ 发散，知 $\sum_{n=1}^\infty a_n^+$ 发散；同理 $\sum_{n=1}^\infty a_n^-$ 发散。
+\end{proof}
+
+\begin{proof}[Riemann 重排定理的证明]
+  \textbf{思路：}正负两部分各自发散，因而都能把部分和推过任意目标；每次刚越过目标就立即换向，使越界量不超过最后取入的一项，再由通项趋零与同号去括号定理保证收敛到目标。
+
+  先考虑 $\mu\ge0$ 且有限的情形。将 $\{a_n\}$ 中的非负项依次记为 $b_1,b_2,b_3,\dots$，负项依次记为 $-c_1,-c_2,-c_3,\dots$（$c_j>0$）。零项也按原顺序归入第一列，以免重排漏项。例如原级数可能按如下顺序排列
+  \[
+    b_1+b_2+b_3+(-c_1)+(-c_2)+b_4+\cdots
+  \]
+  设 $\{a_n\}$ 中第 $k$ 个非负项为 $b_k$，第 $j$ 个负项为 $-c_j$，则
+  \[
+    \lim_{k\to\infty}b_k=0,\qquad \lim_{j\to\infty}(-c_j)=0,
+  \]
+  但由引理
+  \[
+    \sum_{k=1}^\infty b_k=+\infty,\qquad \sum_{j=1}^\infty(-c_j)=-\infty.
+  \]
+
+  下面通过以下算法作出 $\sum_{n=1}^\infty a_n$ 的一个重排，使之和为 $\mu$。
+  \begin{enumerate}[label=(\arabic*)]
+    \item 取 $\tilde a_1:=b_1$；
+    \item 若已选定 $\tilde a_1,\dots,\tilde a_m$，令 $\tilde S_m=\tilde a_1+\tilde a_2+\cdots+\tilde a_m$：
+      \begin{enumerate}[label=\arabic*°]
+        \item 若 $\tilde S_m>\mu$，将 $\{-c_j\}$ 中未被取走的下一个元素设为 $\tilde a_{m+1}$；
+        \item 若 $\tilde S_m\le\mu$，将 $\{b_k\}$ 中未被取走的下一个元素设为 $\tilde a_{m+1}$；
+      \end{enumerate}
+    \item 重复 (2)。
+  \end{enumerate}
+
+  下证这一级数 $\sum_{m=1}^\infty\tilde a_m=\mu$。首先，由于 $\sum_{k=1}^\infty b_k=+\infty$，$\sum_{j=1}^\infty(-c_j)=-\infty$，故以上过程在 $\{b_k\}$ 与 $\{-c_j\}$ 中都取了无穷多次，所以以上 $\sum_{m=1}^\infty\tilde a_m$ 为 $\sum_{n=1}^\infty a_n$ 的一个重排。
+
+  下证明 $\lim_{m\to\infty}\tilde S_m=\mu$。由 $\{\tilde a_n\}$ 的定义方式，知存在单调增的
+  \[
+    l_0,l_1,l_2,\dots\in\N,\qquad m_0,m_1,m_2,\dots\in\N,
+  \]
+使得 $l_0=m_0=0$，且 $\{\tilde a_m\}$ 恰为
+  \[
+    b_1,b_2,\dots,b_{l_1};\ -c_1,\dots,-c_{m_1};\ b_{l_1+1},\dots,b_{l_2};\ -c_{m_1+1},\dots,-c_{m_2};\ \dots
+  \]
+  由定义方式知
+  \[
+    0\le\tilde S_{l_k+m_{k-1}}-\mu\le b_{l_k},\qquad
+    0\ge\tilde S_{l_k+m_k}-\mu\ge -c_{m_k}.
+  \]
+  由 $\lim_{k\to\infty}b_k=0$，$\lim_{j\to\infty}c_j=0$ 知
+  \[
+    \lim_{k\to\infty}\tilde S_{l_k+m_{k-1}}=\mu,\qquad
+    \lim_{k\to\infty}\tilde S_{l_k+m_k}=\mu.
+  \]
+  这等价于 $\sum_{m=1}^\infty\tilde a_m$ 按各项符号加括号后得到的级数收敛到 $\mu$（符号相同的若干项并成一项），故 $\sum_{m=1}^\infty\tilde a_m$ 收敛到 $\mu$。
+
+  $\mu<0$ 且有限时，可对 $\sum(-a_n)$ 和目标 $-\mu$ 使用上述方法，再恢复符号。
+
+  若 $\mu=+\infty$，则第 $k$ 轮依次取尚未使用的 $b_i$ 直到部分和首次超过 $k$，再依次取尚未使用的 $-c_j$ 直到部分和首次低于 $k$，从 $k=1$ 开始逐轮进行。
+  第 $k$ 次回落到 $k$ 以下时，偏差至多为最后取到的 $c_j$，它趋于零。两次回落之间的部分和先升后降，故整个部分和序列趋于 $+\infty$。两列均按序取了无穷多次，确为重排。对相反数级数使用此法便得到 $-\infty$ 的情形。
+\end{proof}
+
+\begin{remark}
+  仍设 $\sum_{n=1}^\infty a_n$ 条件收敛。对任意 $\mu_1,\mu_2\in\R\cup\{\pm\infty\}$，$\mu_1\le\mu_2$，存在 $\sum_{n=1}^\infty a_n$ 的一个重排 $\sum_{m=1}^\infty\tilde a_m$，使得
+  \[
+    \limsup_{m\to+\infty}\tilde S_m=\mu_2,\qquad
+    \liminf_{m\to+\infty}\tilde S_m=\mu_1.
+  \]
+  当 $\mu_1<\mu_2$ 时，依次上升越过 $\mu_2$、下降越过 $\mu_1$ 即可。若上界为 $+\infty$ 就把第 $k$ 次的上目标改为 $k$，若下界为 $-\infty$ 则把下目标改为 $-k$，从上目标大于下目标时开始。若一开始部分和已不低于第一个上目标，先依次取负项使它低于该目标。各轮均按原顺序取相应符号的项，首次越界即换方向。每次越界量趋于零，两次越界之间部分和单调，故上、下极限分别为 $\mu_2,\mu_1$。两目标相等时正是刚证的定理。
+\end{remark}
+
+\begin{remark}
+  绝对收敛控制的是任意尚未取出的尾部项的总绝对值。条件收敛只控制原次序中连续的一段，不能对任选出来的正项或负项作同样估计。这就是重排可能改变和的原因。
+\end{remark}
+
+\subsection{两串和式怎样相乘}
+展开两个有限和的乘积，每个 $a_i b_j$ 都恰好出现一次。若把 $i+j$ 相同的项聚在一起，截断时保留的是三角形里的格点。两个部分和直接相乘却保留了正方形里的格点。两种排法的差额能否忽略？
+
+为便于辨认幂次，这里两列下标都从 $0$ 起算，记 $A_n=\sum_{i=0}^na_i$、$B_n=\sum_{j=0}^nb_j$。把乘积 $a_i b_j$ 放在第 $i$ 行、第 $j$ 列。以下两图的阴影分别表示第 $3$ 组新加入的项。
+\begin{center}
+\begin{tikzpicture}[scale=.80,font=\small]
+\foreach \s in {0,6.8}{
+ \begin{scope}[xshift=\s cm]
+  \foreach \i in {0,1,2,3}{
+   \node[left] at (0,-\i) {$\i$};
+   \node[above] at (\i+.5,.5) {$\i$};
+  }
+
+ \end{scope}
+}
+\foreach \i in {0,1,2,3}{
+ \foreach \j in {0,1,2,3}{
+  \pgfmathtruncatemacro{\layer}{max(\i,\j)}
+  \ifnum\layer=3 \fill[black!14] (\j,-\i-.5) rectangle ++(1,1);\fi
+  \node at (\j+.5,-\i) {$a_{\i}b_{\j}$};
+  \begin{scope}[xshift=6.8cm]
+   \pgfmathtruncatemacro{\layer}{\i+\j}
+   \ifnum\layer=3 \fill[black!14] (\j,-\i-.5) rectangle ++(1,1);\fi
+   \ifnum\layer<4 \node at (\j+.5,-\i) {$a_{\i}b_{\j}$};\fi
+  \end{scope}
+ }
+}
+\foreach \s in {0,6.8}{
+ \begin{scope}[xshift=\s cm]
+  \draw (0,-3.5) rectangle (4,.5);
+  \foreach \k in {1,2,3}{\draw[gray] (\k,-3.5)--(\k,.5) (0,.5-\k)--(4,.5-\k);}
+ \end{scope}
+}
+\node at (2,-4.1) {$\max(i,j)=3$};
+\node at (8.8,-4.1) {$i+j=3$};
+\end{tikzpicture}
+\end{center}
+
+左图按正方形逐层向外扩。第 $n$ 层的和为
+\[
+ d_n=\sum_{i=0}^n a_i b_n+\sum_{j=0}^{n-1}a_n b_j,
+ \qquad \sum_{k=0}^nd_k=A_n B_n .
+\]
+右下角只算一次，空和记为零。若 $A_n\to A$、$B_n\to B$，按层求和便收敛到 $AB$。这是对整层作一个加数所得的结论。
+
+若两个级数都绝对收敛，还可以把所有格点逐个编成一列，只要每点恰好出现一次。任一有限首段都能装入某个足够大的正方形，其绝对值之和不超过 $\sum_i|a_i|\sum_j|b_j|$，所以这列乘积绝对可和。把它重排成逐层的次序，再给每层加括号，和不变，故原和也等于 $AB$。
+
+右图按 $i+j=n$ 逐条斜线相加，得到 \textbf{Cauchy 乘积}。这样做的理由在于 $a_ix^i$ 与 $b_jx^j$ 相乘后，恰在这条线上的各项才都含有 $x^n$。
+
+\begin{courseboard}
+\begin{theorem}[绝对收敛级数的 Cauchy 乘积]
+若 $\sum_{i\ge0}a_i$ 与 $\sum_{j\ge0}b_j$ 都绝对收敛，和分别为 $A,B$，记
+\[
+ c_n=\sum_{i=0}^n a_i b_{n-i}.
+\]
+则 $\sum_{n\ge0} c_n$ 绝对收敛且和为 $AB$。
+\end{theorem}
+\end{courseboard}
+\begin{proof}
+  \textbf{思路：}用正方形内的绝对值和先证绝对收敛，再比较正方形 $0\le i,j\le N$ 与三角形 $i+j\le N$ 的差集：落在该差集的每个格点必满足 $i>N/2$ 或 $j>N/2$，故差额由两个绝对值尾和控制。
+
+  记 $M=\sum_{i\ge0}|a_i|$、$L=\sum_{j\ge0}|b_j|$。在正方形 $0\le i,j\le N$ 内，全部 $|a_i b_j|$ 之和不超过 $ML$，因此 $\sum_{n=0}^N|c_n|\le ML$，这先给出绝对收敛性。
+
+  若正方形内一点不在三角形 $i+j\le N$ 中，那么至少有一个下标大于 $N/2$。由此
+  \[
+    \left|\Bigl(\sum_{i=0}^N a_i\Bigr)\Bigl(\sum_{j=0}^N b_j\Bigr)-\sum_{n=0}^Nc_n\right|
+    \le L\sum_{i>N/2}|a_i|+M\sum_{j>N/2}|b_j|.
+  \]
+  右边由绝对收敛趋于零，左边括号中的两个部分和分别趋于 $A,B$，结论随即成立。
+\end{proof}
+
+\begin{courseboard}
+\begin{lemma}
+若 $\sum_{j\ge0}|a_j|<\infty$ 且 $\beta_n\to0$，则 $\gamma_n=\sum_{j=0}^na_j\beta_{n-j}\to0$。
+\end{lemma}
+\end{courseboard}
+\begin{proof}
+  \textbf{思路：}每项中至少一个因子下标很大，但项数随 $n$ 增长；按 $\beta$ 的下标在固定 $K$ 处截断，前段由绝对可和性压小，后段只有固定 $K$ 项而逐项趋零。
+
+  取 $M$ 使 $|\beta_k|\le M$，再固定 $K\ge1$ 使 $k\ge K$ 时 $|\beta_k|\le\eps$。当 $n\ge K$ 时，
+  \[
+    |\gamma_n|\le \eps\sum_{j=0}^{n-K}|a_j|+M\sum_{j=n-K+1}^n|a_j|.
+  \]
+  前一段的项数虽多，仍由 $\eps\sum|a_j|$ 控制。后一段只有固定的 $K$ 项，每一项都趋零。取上极限再令 $\eps\downarrow0$ 即得。
+\end{proof}
+
+\begin{courseboard}
+\begin{theorem}[Mertens 定理]
+若 $\sum a_i=A$、$\sum b_j=B$，其中至少一个级数绝对收敛，则 Cauchy 乘积收敛，和为 $AB$。
+\end{theorem}
+\end{courseboard}
+\begin{proof}
+  \textbf{思路：}把三角形 $i+j\le n$ 逐行求和写出 $C_n=\sum_{i=0}^n a_i B_{n-i}$，代入 $B_{n-i}=B-\beta_{n-i}$ 后直接应用上述引理。
+
+  交换两列不影响每条斜线的和，可设 $\sum |a_i|<\infty$。记 $C_n=\sum_{k=0}^n c_k$，将三角形区域逐行求和。第 $i$ 行只取到第 $n-i$ 列，令 $\beta_j=B-B_j$，便有
+  \[
+    C_n=\sum_{i=0}^na_i B_{n-i}=A_n B-\sum_{i=0}^na_i\beta_{n-i}.
+  \]
+  由引理末项趋零，故 $C_n\to AB$。
+\end{proof}
+
+\begin{example}[两个条件收敛级数相乘]
+取 $a_n=b_n=(-1)^n/\sqrt{n+1}$。两个级数都由交错判别法收敛，然而 $c_n$ 中每项同号，由算术平均与几何平均的关系，
+\[
+ |c_n|=\sum_{j=0}^n\frac1{\sqrt{(j+1)(n-j+1)}}\ge\frac{2(n+1)}{n+2}.
+\]
+连通项趋于零这个必要条件都不满足。
+\end{example}
+
+\begin{courseboard}
+\begin{theorem}
+若 $\sum a_i=A$、$\sum b_j=B$，又已知它们的 Cauchy 乘积收敛到 $C$，则 $C=AB$。
+\end{theorem}
+\end{courseboard}
+\begin{proof}
+  \textbf{思路：}将 $C_k$ 再累加一次，可把单独出现的 $a_i$ 合并成部分和 $A_j$，从而化为卷积平均 $\frac{1}{n+1}\sum_{j=0}^n A_jB_{n-j}$；两端截出固定 $K$ 项后，中段各项均逼近 $AB$。
+
+  把 $C_k$ 再加一次，原来单独出现的 $a_i$ 就能合成部分和 $A_j$。事实上
+  \[
+    \sum_{k=0}^n C_k
+    =\sum_{k=0}^n\sum_{i=0}^k a_iB_{k-i}
+    =\sum_{r=0}^n B_r\sum_{i=0}^{n-r}a_i
+    =\sum_{j=0}^n A_j B_{n-j}.
+  \]
+  左边除以 $n+1$ 后由算术平均的极限定理趋于 $C$。右边同除以 $n+1$，要证其极限为 $AB$。设 $M\ge1$ 控制所有 $|A_j|,|B_j|,|A|,|B|$，则
+  \[
+    |A_jB_{n-j}-AB|\le M|A_j-A|+M|B_{n-j}-B|.
+  \]
+  给定 $\eps>0$，取 $K$ 使两列从第 $K$ 项起都与各自极限相差不到 $\eps$。中间的 $K\le j\le n-K$ 段每项误差不超过 $2M\eps$。两端共至多 $2K$ 项，即使每项误差都按 $2M^2$ 算，除以 $n+1$ 后也趋零。令 $\eps\downarrow0$ 即得结论。这里用到了乘积级数本身收敛，仅凭平均值趋于 $AB$ 还不足以推出它收敛。
+\end{proof}
+
+\BookSection{11.5}{无穷乘积}
+
+若 $a_n>0$，有限个因子的乘积取对数就变成和。要把这个变换延到极限，先得决定部分积趋于零时算不算收敛。此时对数趋于负无穷，本节采用的约定正好排除这种情况。
+
+\subsection{无穷乘积的定义与收敛性}
+
+级数收敛时，相邻部分和之差趋于零。对乘积，类似的量是相邻部分积之比。若部分积趋于非零常数，比值就趋于 $1$。若部分积趋于零，这一推论便失去保证，例如每个因子都等于 $1/2$。
+
+给定实数列 $\{a_n\}_{n=1}^\infty$（本节约定 $a_n\ne0$），称形式乘积 $a_1a_2a_3\cdots$ 为它定义的无穷乘积。记
+\[
+  \Pi_n:=\prod_{k=1}^n a_k
+\]
+为部分积。
+
+\begin{courseconcept}
+\begin{definition}
+  设 $\{a_n\}_{n=1}^\infty$ 为给定非零数列。如果部分积序列 $\{\Pi_n\}$ 的极限 $a$ 存在且非零，即
+  \[
+    \lim_{n\to\infty}\Pi_n\in\R\setminus\{0\},
+  \]
+  则称无穷乘积 $\prod_{n=1}^\infty a_n$ 收敛，记作 $\prod_{n=1}^\infty a_n=a$；否则称无穷乘积发散。
+\end{definition}
+\end{courseconcept}
+
+与收敛级数通项趋于零相对应，收敛无穷乘积的通项必然趋于 $1$。
+
+\begin{courseboard}
+\begin{theorem}
+  无穷乘积 $\prod_{n=1}^\infty a_n$ 收敛 $\Rightarrow\lim_{n\to\infty}a_n=1$。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  $a_n=\dfrac{\Pi_n}{\Pi_{n-1}}\to1$。
+\end{proof}
+
+\begin{example}
+  \begin{enumerate}[label=(\arabic*)]
+    \item $\prod_{n=2}^\infty\left(1-\dfrac1n\right)$ 发散。因为
+      \[
+        \Pi_n=\prod_{k=2}^n\left(1-\frac1k\right)=\frac1n\to0\qquad(n\to+\infty).
+      \]
+    \item $\prod_{n=2}^\infty\left(1-\dfrac1{n^2}\right)$ 收敛。因为
+      \begin{align*}
+        \Pi_n&=\prod_{k=2}^n\frac{(k+1)(k-1)}{k^2}
+        =\frac12\cdot\frac32\cdot\frac23\cdot\frac43\cdot\frac34\cdot\frac54\cdots\frac{n-1}{n}\cdot\frac{n+1}{n}\\
+        &=\frac{n+1}{2n}\to\frac12\qquad(n\to+\infty).
+      \end{align*}
+  \end{enumerate}
+\end{example}
+
+\begin{courseboard}
+\begin{theorem}
+  设 $a_n>-1$，$\forall n\in\Z_+$，则无穷乘积 $\prod_{n=1}^\infty(1+a_n)$ 与级数 $\sum_{n=1}^\infty\ln(1+a_n)$ 同敛散，即
+  \[
+    \prod_{n=1}^\infty(1+a_n)\ \text{收敛}\iff\sum_{n=1}^\infty\ln(1+a_n)\ \text{收敛}.
+  \]
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}正因子的有限乘积取对数即化为有限和，再利用指数与对数函数的连续性将正极限与有限极限互相转换。
+
+  令 $S_n:=\sum_{k=1}^n\ln(1+a_k)$，则
+  \[
+    \Pi_n:=\prod_{k=1}^n(1+a_k)=\ee^{S_n},
+  \]
+  故 $\Pi_n\to a>0$ 当且仅当 $S_n\to\ln a$。进一步地，若两者均收敛，则
+  \[
+    \prod_{n=1}^\infty(1+a_n)=\ee^{\sum_{n=1}^\infty\ln(1+a_n)}.
+  \]
+\end{proof}
+
+\begin{courseboard}
+\begin{theorem}
+  设对任意 $n\in\Z_+$ 均有 $1+a_n\ne0$。如果存在 $n_0\in\Z_+$，使得当 $n\ge n_0$ 时 $a_n\ge0$，则无穷乘积 $\prod_{n=1}^\infty(1+a_n)$ 与级数 $\sum_{n=1}^\infty a_n$ 敛散性相同。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}无论先设乘积收敛还是级数收敛，均有 $a_n\to0$，从而只需在 $0$ 附近用双边线性不等式比较 $\ln(1+a_n)$ 与 $a_n$。
+
+  略去有限个非零因子不改变乘积的敛散性，故不妨设 $n_0=1$，即 $a_n\ge0$（$\forall n\in\Z_+$）。由上一定理，
+  \[
+    \prod_{n=1}^\infty(1+a_n)\ \text{收敛}\iff\sum_{n=1}^\infty\ln(1+a_n)\ \text{收敛}.
+  \]
+  若 $\prod_{n=1}^\infty(1+a_n)$ 或 $\sum_{n=1}^\infty a_n$ 收敛，则 $a_n\to0$。当 $0\le x\le1$ 时有 $\frac12x\le\ln(1+x)\le x$，故对充分大的 $n$ 有
+  \[
+    \frac12a_n\le\ln(1+a_n)\le a_n,
+  \]
+  由正项级数的比较判别法即知 $\sum_{n=1}^\infty\ln(1+a_n)$ 与 $\sum_{n=1}^\infty a_n$ 同敛散。综上，无论从哪一侧出发，均得另一侧收敛。
+\end{proof}
+
+\begin{courseboard}
+\begin{corollary}[非正增量情形]
+  设对任意 $n\in\Z_+$ 均有 $0\le u_n<1$，则无穷乘积 $\prod_{n=1}^\infty(1-u_n)$ 与级数 $\sum_{n=1}^\infty u_n$ 敛散性相同。
+\end{corollary}
+\end{courseboard}
+
+\begin{proof}
+  由上文对数判据，$\prod_{n=1}^\infty(1-u_n)$ 收敛等价于正项级数 $\sum_{n=1}^\infty\bigl(-\ln(1-u_n)\bigr)$ 收敛。若 $\prod_{n=1}^\infty(1-u_n)$ 或 $\sum_{n=1}^\infty u_n$ 收敛，则必有 $u_n\to0$。注意到当 $0\le u\le\frac12$ 时恒有
+  \[
+    u\le-\ln(1-u)\le2u
+  \]
+  （左端来自 $1-u\le\ee^{-u}$，右端由 $g(u)=2u+\ln(1-u)$ 满足 $g(0)=0$ 且 $g'(u)=\frac{1-2u}{1-u}\ge0$ 得到），因而对充分大的 $n$ 有 $u_n\le-\ln(1-u_n)\le2u_n$。由正项级数比较判别法知 $\sum_{n=1}^\infty\bigl(-\ln(1-u_n)\bigr)$ 与 $\sum_{n=1}^\infty u_n$ 同敛散（即使 $u_n$ 频繁取零也成立）。
+\end{proof}
+
+\begin{remark}
+  对于允许变号的级数，存在 $\sum a_n$、$\sum b_n$，使得
+  \[
+    \lim_{n\to\infty}\frac{a_n}{b_n}=1,
+  \]
+  但 $\sum a_n$ 与 $\sum b_n$ 敛散性不同。
+\end{remark}
+
+\begin{example}
+  \[
+    a_n=\frac{(-1)^n}{\sqrt n},\qquad b_n=\frac{(-1)^n}{\sqrt n}+\frac1n\qquad(n\ge2).
+  \]
+\end{example}
+两项之比趋于 $1$，但 $b_n-a_n=1/n$。由 Leibniz 判别法，$\sum a_n$ 收敛，$\sum b_n$ 却多出一个发散的调和级数。因此当 $a_n$ 变号时，用 $\ln(1+a_n)\sim a_n$ 还不够，必须检查余下的误差能否求和。
+
+\begin{courseboard}
+\begin{theorem}
+  设对任意 $n\in\Z_+$ 均有 $1+a_n\ne0$。若 $\sum_{n=1}^\infty a_n$ 收敛，则 $\prod_{n=1}^\infty(1+a_n)$ 收敛当且仅当 $\sum_{n=1}^\infty a_n^2$ 收敛。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}把对数与一次项之差 $b_n=a_n-\ln(1+a_n)$ 单独分离出来；它恒非负且与 $a_n^2$ 同阶，从而可借正项级数比较判别其收敛性。
+
+  由 $\sum_{n=1}^\infty a_n$ 收敛知 $a_n\to0$。略去有限个非零因子并重新编号，可设 $1+a_n>0$。令 $b_n:=a_n-\ln(1+a_n)\ge0$。当 $|x|\le\frac12$ 时，由 $x-\ln(1+x)=\int_0^x\frac{t}{1+t}\,\dd t$ 及 $\frac23\le\frac1{1+t}\le2$，有 $\frac14x^2\le x-\ln(1+x)\le x^2$，故对充分大的 $n$ 均有 $\frac14a_n^2\le b_n\le a_n^2$。由比较判别法，$\sum_{n=1}^\infty b_n$ 与 $\sum_{n=1}^\infty a_n^2$ 同敛散。又对每个 $N$ 有
+  \[
+    \sum_{n=1}^N\ln(1+a_n)=\sum_{n=1}^Na_n-\sum_{n=1}^Nb_n,
+  \]
+  右端第一项已收敛，故 $\sum_{n=1}^\infty\ln(1+a_n)$ 收敛当且仅当 $\sum_{n=1}^\infty b_n$ 收敛，也即 $\sum_{n=1}^\infty a_n^2$ 收敛。再由正因子的对数判据即得结论。
+\end{proof}
+
+\begin{example}
+  讨论 $\prod_{n=1}^\infty\left(1+\dfrac{(-1)^{n-1}}{n^s}\right)$，$s>0$。若将指数 $n-1$ 改成 $n$，从 $n=1$ 或从 $n=2$ 起算，结果有何不同？
+\end{example}
+
+\begin{solution}
+  若改成 $(-1)^n$ 并从 $n=1$ 起算，首因子为 $0$，部分积恒为 $0$，不满足本节的收敛条件。原式首因子为 $2$。令 $a_n=\dfrac{(-1)^{n-1}}{n^s}$，则 $1+a_n>0$。由 Leibniz 交错判别法知 $\sum_{n=1}^\infty a_n$ 收敛。由刚证的充要条件，只须检查平方和。
+  由于 $a_n^2=1/n^{2s}$，故当 $s>\frac12$ 时 $\prod_{n=1}^\infty(1+a_n)$ 收敛，当 $0<s\le\frac12$ 时 $\prod_{n=1}^\infty(1+a_n)$ 发散。
+
+  再把交错符号反过来，避开零因子，考察
+  \[
+    \prod_{n=2}^\infty\left(1+\frac{(-1)^n}{n^s}\right).
+  \]
+  从第二项起各因子都为正。把上面的 $a_n$ 换成 $-a_n$，交错级数仍收敛，平方项丝毫未变，所以收敛条件仍是 $s>1/2$。当 $s>1/2$ 时，删掉首因子改变了敛散性判断，问题出在首因子为零。只有先确认删去的有限个因子都非零，才能把它们当作一个无关紧要的常数。
+\end{solution}
+
+\begin{example}
+  设正数列 $\{x_n\}$ 单调增、有界，则
+  \[
+    \sum_{n=1}^\infty\left(1-\frac{x_n}{x_{n+1}}\right)
+  \]
+  收敛。
+\end{example}
+
+\begin{proof}
+  \textbf{思路：}令 $u_n=1-x_n/x_{n+1}\in[0,1)$，由非正增量判据把级数转化为部分积可望远镜约去的无穷乘积 $\prod(x_n/x_{n+1})$。
+
+  由 $\{x_n\}$ 单调有界，故收敛，不妨设 $\lim_{n\to\infty}x_n=L>0$。由于
+  \[
+    1-\frac{x_n}{x_{n+1}}\in[0,1),
+  \]
+  故由非正增量情形的推论，$\sum_{n=1}^\infty\left(1-\frac{x_n}{x_{n+1}}\right)$ 与
+  \[
+    \prod_{n=1}^\infty\left(1-\left(1-\frac{x_n}{x_{n+1}}\right)\right)
+  \]
+  敛散性相同。由于
+  \[
+    \Pi_n=\prod_{k=1}^n\left(1-\left(1-\frac{x_k}{x_{k+1}}\right)\right)
+    =\prod_{k=1}^n\frac{x_k}{x_{k+1}}
+    =\frac{x_1}{x_{n+1}}\to\frac{x_1}{L}\in(0,+\infty),
+  \]
+  故 $\sum_{n=1}^\infty\left(1-\frac{x_n}{x_{n+1}}\right)$ 收敛。
+\end{proof}
+
+\begin{remark}
+  若只假设正数列单调增，去掉有界条件，还能反过来由级数判断数列是否有界。若 $x_n$ 无上界，则 $x_n\to+\infty$，部分积 $x_1/x_{n+1}$ 趋于零。按无穷乘积的约定，这个乘积发散，故原级数也发散。这就是 Sapagof 判别法的一种等价形式。对单调增的正数列，有
+  \[
+    \sum_{n=1}^{\infty}\left(1-\frac{x_n}{x_{n+1}}\right)\ \text{收敛}
+    \quad\Longleftrightarrow\quad \{x_n\}\ \text{有上界}.
+  \]
+
+  已知 $x_n\to L$ 时，也可以直接估计部分和。把 $1$ 写成 $x_{n+1}/x_{n+1}$，分子就出现了相邻两项的差。由 $x_{n+1}\ge x_1>0$，得
+  \[
+   0\le\sum_{n=1}^N\left(1-\frac{x_n}{x_{n+1}}\right)
+   \le\frac1{x_1}\sum_{n=1}^N(x_{n+1}-x_n)
+   =\frac{x_{N+1}-x_1}{x_1}\le\frac{L-x_1}{x_1}.
+  \]
+  这些部分和单调有界，故收敛。
+\end{remark}
+
+\begin{example}
+  令
+  \[
+    b_n:=\left(\frac{(2n-1)!!}{(2n)!!}\right)^2(2n+1).
+  \]
+  证明 $\lim_{n\to\infty}b_n$ 存在、有限且非零。
+\end{example}
+
+\begin{proof}
+  \textbf{思路：}将 $b_n$ 改写为相邻比值的连乘积 $b_0\prod_{k=1}^n(b_k/b_{k-1})$；消去旧双阶乘因子后，若余下因子与 $1$ 之差可求和，即由无穷乘积判据得极限存在、有限且非零。
+
+  取 $b_0=1$，令
+  \[
+    a_n=\frac{b_n}{b_{n-1}}
+    =\left(\frac{2n-1}{2n}\right)^2\cdot\frac{2n+1}{2n-1}
+    =\frac{(2n-1)(2n+1)}{(2n)^2}
+    =1-\frac{1}{4n^2}.
+  \]
+  由于 $0<1/(4n^2)<1$，且 $\sum_{n=1}^\infty\dfrac{1}{4n^2}$ 收敛，故由非正增量情形的推论，
+  \[
+    \prod_{n=1}^\infty\left(1-\frac{1}{4n^2}\right)
+  \]
+  收敛，从而 $\lim_{n\to\infty}b_n$ 存在、有限且非零。
+\end{proof}
+
+\begin{remark}
+  \[
+    \lim_{n\to\infty}b_n=\left(\frac{\pi}{2}\right)^{-1},
+  \]
+  此即第九回由正弦幂积分递推得到的 Wallis 公式的倒数形式。乘积法本身只说明极限有限且非零。
+\end{remark}
+
+\subsection{Euler 乘积公式}
+
+当 $s>1$ 时，级数 $\zeta(s)=\sum_{n=1}^\infty n^{-s}$ 绝对收敛。如果依次给它乘上 $1-2^{-s},1-3^{-s},\dots,1-p_N^{-s}$，恰如埃拉托斯特尼筛法一般逐批筛去各素数的倍数，剩下的除首项 $1$ 外全落在绝对收敛级数的尾部；令 $N\to\infty$，无穷和便化作遍历全体素数的无穷乘积。
+
+\begin{example}[Riemann $\zeta$ 函数的 Euler 乘积形式]
+  定义
+  \[
+    \zeta(s):=\sum_{n=1}^\infty\frac{1}{n^s}\qquad(s>1)
+  \]
+  为 Riemann-$\zeta$ 函数。令 $\Lambda=\Z_+$，$\{p_n\}_{n\in\Lambda}$ 为所有素数从小到大排列而成的数列。证明
+  \[
+    \zeta(s)=\prod_{n\in\Lambda}\left(1-\frac{1}{p_n^s}\right)^{-1}.
+  \]
+\end{example}
+
+\begin{proof}
+  \textbf{思路：}依次乘以 $1-p_1^{-s},\dots,1-p_N^{-s}$，逐批消去 $p_1,\dots,p_N$ 的倍数项；余下除 $1$ 外全部落在 $n>N$ 的尾部，由绝对收敛性令 $N\to\infty$ 即得乘积极限为 $1$。
+
+  当 $s>1$ 时，$\sum_{n=1}^\infty\dfrac{1}{n^s}$ 绝对收敛。考虑
+  \[
+    \left(1-\frac{1}{2^s}\right)\sum_{n=1}^\infty\frac{1}{n^s}
+    =\sum_{n=1}^\infty\frac{1}{n^s}-\sum_{n=1}^\infty\frac{1}{(2n)^s}
+    =\sum_{\substack{n\ge1\\ 2\nmid n}}\frac{1}{n^s}.
+  \]
+  同理
+  \[
+    \left(1-\frac{1}{3^s}\right)\left(1-\frac{1}{2^s}\right)\sum_{n=1}^\infty\frac{1}{n^s}
+    =\sum_{\substack{2\nmid n\\ 3\nmid n}}\frac{1}{n^s}.
+  \]
+  设 $p_1,\dots,p_N$ 为按递增顺序排列的前 $N$ 个素数。每次乘 $1-p_j^{-s}$ 时，乘以 $p_j$ 不会产生更小素数的新因子，故恰好删去余下的 $p_j$ 的倍数。于是
+  \[
+    \left(1-\frac{1}{p_1^s}\right)\left(1-\frac{1}{p_2^s}\right)\cdots\left(1-\frac{1}{p_N^s}\right)\sum_{n=1}^\infty\frac{1}{n^s}
+    =\sum_{\substack{n\ge1\\ p_j\nmid n\ (1\le j\le N)}}\frac{1}{n^s}.
+  \]
+  除了 $1$ 以外，余下的整数都大于 $p_N$，因而大于 $N$，故
+  \[
+    1\le \text{右端}\le 1+\sum_{n>N}\frac{1}{n^s}\xrightarrow{N\to\infty}1.
+  \]
+  故令 $N\to\infty$，得
+  \[
+    \prod_{k\in\Lambda}\left(1-\frac{1}{p_k^s}\right)\sum_{n=1}^\infty\frac{1}{n^s}=1,
+  \]
+  即
+  \[
+    \zeta(s)=\prod_{n\in\Lambda}\left(1-\frac{1}{p_n^s}\right)^{-1}.
+  \]
+\end{proof}
+
+\begin{example}
+  设 $\{p_n\}_{n\in\Lambda}$ 为全体素数从小到大的排列。证明
+  \[
+    \prod_{n\in\Lambda}\left(1-\frac{1}{p_n}\right)^{-1}
+    \quad\text{与}\quad
+    \sum_{n\in\Lambda}\frac{1}{p_n}
+  \]
+  均发散。
+\end{example}
+
+\begin{proof}
+  \textbf{思路：}在 $s=1$ 处调和级数发散，不能直接代入上式；改取不超过 $N$ 的全体素数，展开对应有限几何和的乘积，由唯一分解保证它包住调和级数的前 $N$ 项，从而给出任意大的下界。
+
+  若 $\sum_n1/p_n$ 收敛，则由非正增量情形的推论知 $\prod_n(1-1/p_n)$ 有正极限，其倒数乘积也收敛。因此只需证明倒数的部分积无界。
+
+  任取整数 $N\ge2$，设 $p_1,\dots,p_k$ 为不超过 $N$ 的全体素数，下证
+  \[
+    \left(1-\frac{1}{p_1}\right)^{-1}\left(1-\frac{1}{p_2}\right)^{-1}\cdots\left(1-\frac{1}{p_k}\right)^{-1}
+    \ge\sum_{n=1}^N\frac1n.
+  \]
+  考虑
+  \[
+    \left(1+\frac{1}{p_1}+\cdots+\frac{1}{p_1^N}\right)
+    \left(1+\frac{1}{p_2}+\cdots+\frac{1}{p_2^N}\right)\cdots
+    \left(1+\frac{1}{p_k}+\cdots+\frac{1}{p_k^N}\right),
+  \]
+  共 $(N+1)^k$ 项。由正整数的唯一分解，对每个整数 $1\le l\le N$，有
+  \[
+    l=p_1^{n_1}p_2^{n_2}\cdots p_k^{n_k},\qquad n_j\in\{0,\dots,N\},
+  \]
+  因此每个 $1/l$ 都能在展开式中找到，不同的 $l$ 使用不同的项。其余项非负，故
+  \[
+    \left(1+\frac{1}{p_1}+\cdots+\frac{1}{p_1^N}\right)\cdots\left(1+\frac{1}{p_k}+\cdots+\frac{1}{p_k^N}\right)
+    \ge\sum_{n=1}^N\frac1n.
+  \]
+  于是
+  \[
+    \sum_{n=1}^N\frac1n\le\left(1-\frac{1}{p_1}\right)^{-1}\cdots\left(1-\frac{1}{p_k}\right)^{-1}.
+  \]
+  令 $N\to+\infty$，可知
+  \[
+    \prod_{n=1}^\infty\left(1-\frac{1}{p_n}\right)^{-1}
+  \]
+  发散，进而 $\sum_n1/p_n$ 也发散。
+\end{proof}
+
+回到开头的问题。每项趋零只控制一步的增量，调和级数从第 $n+1$ 项到第 $2n$ 项仍能积累至少 $1/2$。交错调和级数靠正负相消而收敛，重排可以改变它的和。几何级数 $\sum 2^{-n}$ 却绝对收敛，任意重排都保持总和 $1$。
+
+\begin{chapterreview}
+\ReviewSection{无穷求和要控制整段}
+级数 $\sum_{n=1}^\infty a_n$ 收敛指部分和 $S_n=\sum_{k=1}^n a_k$ 有有限极限。Cauchy 准则要求任给 $\eps>0$，存在 $N$ 使 $n\ge N$ 时对所有 $p\ge1$ 都有 $|S_{n+p}-S_n|<\eps$。取 $p=1$ 只得到 $a_n\to0$。调和级数满足这一条，但取 $p=n$ 时有 $n$ 项，每项至少为 $1/(2n)$，故发散。相比之下 $\sum_{n=1}^\infty2^{-n}$ 的部分和为 $1-2^{-n}$，总和为 $1$。
+
+\ReviewSection{非负项用什么比较}
+若 $a_n\ge0$，部分和递增，故有界等价于收敛。尾部有 $a_n\le Cb_n$（$C>0$）且 $\sum b_n$ 收敛，就给出统一上界。若 $a_n/b_n$ 趋于有限正数，则可双向比较。对非负递减的 $f$，有
+\[
+ f(k+1)\le\int_k^{k+1}f(x)\dd x\le f(k).
+\]
+累加后上下两个部分和只错开一项，故 $\sum f(k)$ 与 $\int_1^\infty f$ 同敛散。于是 $\sum n^{-p}$ 以及从 $n=3$ 起的 $\sum 1/[n(\ln n)^p]$ 都恰在 $p>1$ 时收敛。前者在 $p\le0$ 时通项不趋零，$p>0$ 时直接用积分比较。后者在 $\ln x>-p$ 时递减，再令 $t=\ln x$。
+
+若项最终为正，且相邻项比值 $a_{n+1}/a_n$ 的上极限小于 $1$，可取固定 $q<1$ 压住所有尾部比值。相乘后得到几何上界。下极限大于 $1$ 时通项不趋零。只知道上极限大于 $1$ 不够，若比值交替为 $2$ 与 $1/8$，每隔两项便缩为原来的 $1/4$。根式法考察 $q=\limsup\sqrt[n]{a_n}$，$q<1$ 时选 $q<r<1$ 作几何比较，$q>1$ 时无穷多项超过 $1$。两法在极限为 $1$ 时都可能失效。
+
+Raabe 判别比较 $b_n=n^{-p}$ 的相邻比值。因 $n(b_n/b_{n+1}-1)\to p$，若 $n(a_n/a_{n+1}-1)$ 最终不小于 $r>1$，取 $1<p<r$，则最终 $a_{n+1}/a_n\le b_{n+1}/b_n$，连乘得 $a_n\le Cb_n$；若最终不超过 $1$，反向与调和级数比较即知发散。当 $r_n=n(a_n/a_{n+1}-1)\to1$ 时，改与 $b_n=1/[n(\ln n)^p]$ 比较，由 $\ln n\,[n(b_n/b_{n+1}-1)-1]\to p$ 得 Bertrand 判别法：记 $B_n=\ln n\,(r_n-1)$，$\liminf B_n>1$ 时收敛，$\limsup B_n<1$ 时发散。
+
+\ReviewSection{用级数自身的余和或部分和比较}
+若非负项级数收敛且有无穷多个非零项，记 $T_n=\sum_{k=n}^\infty a_k$。对 $0<\beta<1$，用 $a_n=T_n-T_{n+1}$ 得 $a_n/T_n^\beta\le\int_{T_{n+1}}^{T_n}x^{-\beta}\dd x$。各段相接，故总和有限，$\beta\le0$ 更可直接比较。$\beta=1$ 时从任意 $n$ 起取 $m$ 使 $T_{m+1}\le T_n/2$，则 $\sum_{k=n}^m a_k/T_k\ge1/2$，故发散。$\beta>1$ 时尾项更大。若原级数发散且 $a_1>0$，用 $S_n$ 代替 $T_n$，从 $n=2$ 起比较。$\beta>1$ 时 $a_n/S_n^\beta$ 不超过 $x^{-\beta}$ 在 $[S_{n-1},S_n]$ 上的积分，而从 $S_1$ 到无穷远的积分有限。$\beta=1$ 时取 $S_m\ge2S_n$，则 $\sum_{k=n+1}^m a_k/S_k\ge(S_m-S_n)/S_m\ge1/2$，故发散。$\beta<1$ 时尾项更大。
+
+\ReviewSection{变号项的抵消}
+若 $\sum|a_n|$ 收敛，称绝对收敛。任何尾段和的绝对值都受同段绝对值和控制，故原级数收敛。若原级数收敛而绝对值级数发散，称条件收敛。对 $b_n\downarrow0$，$\sum(-1)^{n-1}b_n$ 的偶数部分和递增、奇数部分和递减，夹住同一极限，余项绝对值不超过 $b_{n+1}$。
+
+更一般地，用 $a_k=S_k-S_{k-1}$、$S_0=0$ 做 Abel 变换，得
+\[
+ \sum_{k=1}^n a_kb_k=S_nb_n+\sum_{k=1}^{n-1}S_k(b_k-b_{k+1}).
+\]
+对尾段重做一次，若 $b_k$ 单调，绝对差分之和就是端点差的绝对值，故尾段和绝对值至多为 $\sup_{k\ge n}|S_k-S_n|$ 乘 $|b_{n+1}|+2|b_m|$（尾段取 $n+1$ 到 $m$）。$S_n$ 有界且 $b_n\to0$ 时第二因子趋零，得 Dirichlet 判别法。$\sum a_n$ 收敛且 $b_n$ 有界时第一因子趋零，得 Abel 判别法。两者均保留单调性条件。
+
+\ReviewSection{加括号、重排与乘法}
+加括号只选取部分和的子列，不能改变收敛级数的和。反向须控制组内偏差，例如通项趋零且每组项数一致有界，或每组内部各项同号。若第 $k$ 组先加 $k$ 个 $1/k$，再减 $k$ 个 $1/k$，则组末和恒为零，组中和却为 $1$。
+
+重排是对下标集合做双射。绝对收敛时，只要开头固定的有限多项全部出现，差别便由绝对值的尾和控制。条件收敛时，利用 $a_n^\pm=(|a_n|\pm a_n)/2$，知正、负部各自的和都无穷大。对给定目标，部分和（初值为零）若不超过目标就取下一个非负项，否则取下一个负项。每列都按原相对顺序取，任一方向都能在有限步内到达换向条件。两列都取了无穷多次，没有漏项。每次越界不超过最后一项的大小，组内部分和单调，因此能收敛到任意给定实数（以及 $\pm\infty$）。
+
+对从下标 $0$ 起的两个级数 $\sum a_i=A$ 与 $\sum b_j=B$，按斜线 $i+j=n$ 合并得 Cauchy 乘积 $c_n=\sum_{i=0}^n a_ib_{n-i}$。若两者皆绝对收敛，正方形 $0\le i,j\le N$ 与三角形 $i+j\le N$ 的差集上必有一指标超过 $N/2$，故 $\sum c_n$ 绝对收敛且和为 $AB$。若仅至少一个绝对收敛（Mertens 定理），改写部分和 $C_n=\sum_{i=0}^n a_iB_{n-i}=A_nB-\sum_{i=0}^n a_i(B-B_{n-i})$，截断后可证末项趋零，故仍收敛到 $AB$。两个条件收敛级数的乘积未必收敛（如 $a_n=b_n=(-1)^n/\sqrt{n+1}$）；但若已确认 $\sum c_n=C$ 收敛，则由 $\sum_{k=0}^n C_k=\sum_{j=0}^n A_jB_{n-j}$ 取算术平均仍必有 $C=AB$。
+
+\ReviewSection{无穷乘积的约定}
+因子均非零，部分积趋于有限非零数才叫收敛。相邻部分积相除可知因子趋于 $1$。对正因子乘积 $\prod(1+a_n)$（$a_n>-1$），乘积收敛等价于对数级数 $\sum\ln(1+a_n)$ 收敛。当增量不变号时，由 $\frac12x\le\ln(1+x)\le x$（$0\le x\le1$）与 $u\le-\ln(1-u)\le2u$（$0\le u\le\frac12$），知 $a_n\ge0$ 时 $\prod(1+a_n)$ 与 $\sum a_n$ 同敛散，$0\le u_n<1$ 时 $\prod(1-u_n)$ 与 $\sum u_n$ 同敛散。特别地，对单调递增正数列 $\{x_n\}$ 取 $u_n=1-x_n/x_{n+1}\in[0,1)$，部分积恰为 $x_1/x_{n+1}$，从而得 Sapagof 判别法：$\sum(1-x_n/x_{n+1})$ 收敛当且仅当 $\{x_n\}$ 有上界。
+
+对允许变号的 $\prod(1+a_n)$，若 $\sum a_n$ 收敛，则 $a_n\to0$，略去有限个非零因子后由 $a_n-\ln(1+a_n)$ 介于 $a_n^2/4$ 与 $a_n^2$ 之间，知乘积收敛等价于 $\sum a_n^2$ 收敛。因此 $\prod_{n=1}^\infty(1+(-1)^{n-1}/n^s)$（$s>0$）恰于 $s>1/2$ 收敛；改成 $(-1)^n$ 时须从 $n=2$ 起算以避开零因子，收敛条件仍为 $s>1/2$。
+
+对 $s>1$，把 $\sum n^{-s}$ 依次乘以前 $N$ 个素数 $p$ 对应的 $1-p^{-s}$，逐批删去各素数的倍数。除 $1$ 外剩余项都属于 $n>N$ 的尾部，故 $\sum n^{-s}=\prod_p(1-p^{-s})^{-1}$。在 $s=1$ 时，展开有限个素数的几何和，唯一分解保证包含调和级数的任意指定前段，只要取够多素数。因而倒数的乘积无界，再由 $1-u_n$ 判据即得 $\sum_p1/p$ 发散。
+\end{chapterreview}
+
+\Needspace{5\baselineskip}
+\begin{furtherreading}
+《中册》§11.2.6 第 94 页，定义 11.2.2 与定理 11.2.19。书中分母的指数是 $1+\alpha$。令它等于本回回顾中的 $\beta$，再比较余和趋零和部分和趋于无穷时各自的临界指数。
+\end{furtherreading}

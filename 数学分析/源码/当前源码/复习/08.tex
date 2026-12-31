@@ -1,0 +1,85 @@
+\begin{RefUnit}{8.1}
+\Topic{8.1}{积分常数要取几个}
+\Fact{原函数}{在非退化区间 $I$ 上 $F'=f$，则 $\int f(x)\dd x=F(x)+C$。若含端点，导数取相应的单侧导数。}
+\Reason{两个原函数之差的导数为零。对区间内任意两点间的闭线段用中值定理，差在两点处相等，故为常数。}
+\Pitfall{$1/x$ 在 $\R\setminus\{0\}$ 上的原函数可在两段分别取 $\ln|x|+C_1$ 和 $\ln|x|+C_2$。不能跨过零用中值定理。}
+\end{RefUnit}
+
+\begin{RefUnit}{8.2}
+\Topic{8.2}{怎样直接造出一个原函数}
+\Fact{存在性}{连续函数在闭区间上有原函数。不具有介值性的函数不可能是导函数，故没有原函数。不过导函数可以不连续。}
+\Reason{把区间线性化归为 $[0,1]$，记连续模 $\omega(r):=\sup_{|s-t|\le r}|f(s)-f(t)|$（由一致连续性，当 $r\to0^+$ 时 $\omega(r)\to0$）。对 $f$ 作等分折线逼近 $f_n$，则 $|f_n-f|\le\omega(1/n)$。逐段积分并在接点配常数得到 $F_n'=f_n$、$F_n(0)=0$。由中值定理，
+\[|F_m(x)-F_n(x)|\le\omega(1/m)+\omega(1/n).\]因而每个固定的 $x$ 都有极限 $F(x)$，得到函数 $F$。对固定的 $x\ne y$ 再用中值定理，得 $|(F_n(y)-F_n(x))/(y-x)-f(x)|\le\omega(1/n)+\omega(|y-x|)$。先令 $n\to\infty$，再令 $y\to x$，即有 $F'=f$。必要的介值性见 \See{7.2}。}
+\Fact{反例}{$F(x)=x^2\sin(1/x)$ 在零点补零。$F'(0)=0$，其余处 $F'=2x\sin(1/x)-\cos(1/x)$，故 $F'$ 有原函数却在零点不连续。}
+\Pitfall{分段常数若有跳跃，分段原函数在接点的两侧斜率不等，不能跨接点用中值定理。连续折线则给出分段二次、接点可导的原函数。}
+\end{RefUnit}
+
+\begin{RefUnit}{8.3}
+\Topic{8.3}{从求导规则逆推}
+\Fact{第一与第二换元法}{第一换元法：若 $F'=f$，$u$ 可导且值域落在 $F$ 的定义区间内，则 $\int f(u(x))u'(x)\,\dd x=F(u(x))+C$（不要求 $u$ 单调）。第二换元法：设 $\varphi:J\to I$ 为可导双射且反函数 $\varphi^{-1}:I\to J$ 可导（如 $\varphi\in C^1(J)$ 且 $\varphi'\ne0$）；若 $G'(t)=f(\varphi(t))\varphi'(t)$，则 $\int f(x)\,\dd x=G(\varphi^{-1}(x))+C$。}
+\Fact{分部积分}{对 $C^1$ 函数，$\int u\,\dd v=uv-\int v\,\dd u$。前式由链式法则，后式由乘积法则。}
+\Reason{求 $\int x(\arctan x)^2\dd x$，令 $u=(\arctan x)^2$、$v=(1+x^2)/2$，使 $v$ 消去 $u'$ 的分母。再对 $\arctan x$ 分部积分，得到
+\[\frac{1+x^2}{2}(\arctan x)^2-x\arctan x+\tfrac12\ln(1+x^2)+C.\]}
+\end{RefUnit}
+
+\begin{RefUnit}{8.4}
+\Topic{8.4}{怎样拆有理式}
+\Fact{部分分式}{先除去多项式部分。实系数分母分解成线性因式和不可约二次因式的幂。每个 $(x-a)^k$ 配常数分子，每个 $(x^2+px+q)^k$ 配一次以下分子，各幂从 $1$ 写到其重数。}
+\Reason{互素因子 $Q_1,Q_2$ 有 $AQ_1+BQ_2=1$，除以 $Q_1Q_2$ 就把它们分开。对同一因子的幂反复作带余除法，余式次数低于因子次数。二次项分子先拆出分母底数的导数，余下常数项配方换元。}
+\Fact{递推}{记 $K_j=\int(1+t^2)^{-j}\dd t$，$K_1=\arctan t+C$。对 $t/(1+t^2)^{j-1}$ 求导并合并得
+\[K_j=\frac{t}{2(j-1)(1+t^2)^{j-1}}+\frac{2j-3}{2j-2}K_{j-1}\quad(j\ge2).\]}
+\Fact{二重因式}{若 $R=A/(x-a)+B/(x-a)^2+S$，$S$ 在 $a$ 附近光滑，令 $H=(x-a)^2R$ 并约去公因子，则 $B=H(a)$、$A=H'(a)$。}
+\end{RefUnit}
+
+\begin{RefUnit}{8.5}
+\Topic{8.5}{怎样把三角式化为有理式}
+\Fact{半角代换}{对 $\sin x,\cos x$ 的有理式取 $t=\tan(x/2)$，则
+\[\sin x=\frac{2t}{1+t^2},\qquad \cos x=\frac{1-t^2}{1+t^2},\qquad \dd x=\frac{2\,\dd t}{1+t^2}.\]}
+\Reason{由二倍角公式与正切求导。于是 $\int\dd x/(a-\cos x)=2\int\dd t/[(a-1)+(a+1)t^2]$。当 $a>1$ 时令 $u=t\sqrt{(a+1)/(a-1)}$，得到 $2\arctan u/\sqrt{a^2-1}+C$。}
+\Fact{奇偶对称简法}{万能代换常使分母次数翻倍。若 $R(\cos x,\sin x)$ 关于 $\cos x$ 为奇则令 $u=\sin x$；关于 $\sin x$ 为奇则令 $u=\cos x$；满足 $R(-\cos x,-\sin x)=R(\cos x,\sin x)$（周期为 $\pi$）则令 $u=\tan x$。}
+\Pitfall{半角代换在奇数倍 $\pi$ 断开。上例越过每个接缝时，反正切从 $\pi/2$ 回到 $-\pi/2$，须把后一段常数增加 $2\pi/\sqrt{a^2-1}$，再按共同极限补值。由中值定理，接缝两侧差商都趋于原被积函数在接缝处的值，故补值后仍可导。分母实际为零处则按不同区间分别讨论。}
+\end{RefUnit}
+
+\begin{RefUnit}{8.6}
+\Topic{8.6}{根式代换的定义域}
+\Fact{分式线性与二次根式}{含 $\sqrt[k_i]{(ax+b)/(cx+d)}$（$ad-bc\ne0$）时取 $t=\sqrt[k]{(ax+b)/(cx+d)}$（$k=\operatorname{lcm}(k_i)$）即可有理化。含 $\sqrt{ax^2+bx+c}$ 时配方归为三类标准根式：$\sqrt{y^2+\mu^2}$ 令 $y=\mu\tan t$ 或 $\mu\sinh t$；$\sqrt{\mu^2-y^2}$ 令 $y=\mu\sin t$（$-\pi/2<t<\pi/2$）；$\sqrt{y^2-\mu^2}$（$y>\mu$）令 $y=\mu/\cos t$（$0<t<\pi/2$）或 $\mu\cosh t$（$t>0$）。}
+\Reason{例如对 $\sqrt{a^2-x^2}$（$a>0$）取 $x=a\sin t$（$-\pi/2<t<\pi/2$），此时 $\cos t>0$，根式等于 $a\cos t$，故
+\[\int\sqrt{a^2-x^2}\,\dd x=a^2\int\cos^2t\,\dd t=\tfrac12 x\sqrt{a^2-x^2}+\tfrac12a^2\arcsin(x/a)+C.\]}
+\Fact{Euler 替换与割线换元}{设 $y=\sqrt{ax^2+bx+c}$：若 $a>0$ 可令 $y=\sqrt a\,x+t$；若 $c>0$ 可令 $y=xt+\sqrt c$；一般若已知曲线上一点 $(x_0,y_0)$，取割线 $y=y_0+t(x-x_0)$，平方后约去 $x-x_0$ 得 $(a-t^2)x=2y_0t-(a+t^2)x_0-b$。在 $a\ne t^2$、$y_0+t(x-x_0)\ge0$ 且可逆的区间上，$x,y,\dd x/\dd t$ 均为 $t$ 的有理式。}
+\Fact{Chebyshev 定理}{二项微分 $\int x^m(a+bx^n)^p\dd x$（$m,n,p\in\Q$，$a,b,n,p\ne0$）能表示为初等函数，当且仅当 $p$、$\frac{m+1}{n}$、$\frac{m+1}{n}+p$ 至少有一个为整数（后两种情形先令 $y=x^n$ 化回分式线性根式）。}
+\Pitfall{反代前先检查符号。若 $t$ 不在所选区间内，$\sqrt{a^2\cos^2t}=a|\cos t|$，省掉绝对值可能改变结果。}
+\end{RefUnit}
+
+\begin{RefUnit}{8.7}
+\Topic{8.7}{微分方程、奇解与初值问题}
+\Fact{阶、通解与奇解}{$n$ 阶常微分方程形如 $F(x,y,y',\ldots,y^{(n)})=0$。含 $n$ 个独立任意常数的解族称为通解，不含任意常数的解称为特解；不能由通解取特定常数得到的解称为奇解。给出通解时仍须核查解族之外是否另有奇解或拼接解。}
+\Reason{例如 $y^2+(y')^2=1$ 有通解 $y=\sin(x+C)$，但常值函数 $y\equiv\pm1$ 不能由取常数 $C$ 得到，故为奇解；且在 $\sin x$ 取极大值处可与 $y\equiv1$ 光滑拼接（两侧导数同为零），仍是一阶可导的解。}
+\Fact{初值问题与适定性}{$n$ 阶方程指定同一点处的 $y(x_0)$、$y'(x_0)$、$\ldots$、$y^{(n-1)}(x_0)$ 即构成初值问题（Cauchy 问题）。存在、唯一、对初值连续依赖合称适定性。例如 $y'=ay$ 在 $x=0$ 的初值差 $\delta$ 在 $|x|\le T$ 内至多放大到 $\ee^{|a|T}|\delta|$。}
+\end{RefUnit}
+
+\begin{RefUnit}{8.8}
+\Topic{8.8}{一阶方程分哪几种}
+\Fact{分离变量}{$y'=f(x)g(y)$，$f,g$ 连续。在 $g(y)\ne0$ 的区间，取 $H'=1/g$、$F'=f$，则 $H(y)=F(x)+C$。若 $g(c)=0$，还有常值解 $y\equiv c$，也要查能否与别的解拼接，见 \See{8.10}。}
+\Fact{有限时间爆破与超指数增长}{求解须同时标明最大存在区间，增长速率快并不等同于有限时间爆破。}
+\Reason{对 $y'=y^2$、$y(0)=1$，在正值区间有 $(1/y)'=-1$，故 $y=1/(1-x)$，当 $x\to1^-$ 时无界爆破，最大存在区间为 $(-\infty,1)$。而对 $y'=y\ln y$、$y(0)=2$，令 $u=\ln y$ 化为 $u'=u$，得 $y=2^{\ee^x}$；它最终超越任一固定指数 $\ee^{kx}$，却在整条实轴上处处有限。}
+\Pitfall{对 $y'=y^2$ 若初值改为 $y(0)=0$，则 $y\equiv0$ 是解；除以 $y^2$ 以前必须把零解单独保留。}
+\Fact{直线解}{$y'=h(y/x)$ 在 $x\ne0$ 时令 $y=xu$，得 $xu'=h(u)-u$。除以右端前先解 $h(c)=c$，每个根都给出直线 $y=cx$。例如 $h(u)=u^2$ 时须核对 $y=0$ 和 $y=x$。其余分支由 $\ln|(u-1)/u|=\ln|x|+C_0$ 得 $y=x/(1-Cx)$，其中 $C$ 为非零实数，且区间避开 $0,1/C$。补回 $C=0$ 只能找回 $y=x$。}
+\Fact{线性方程}{$y'+p(x)y=q(x)$，系数连续。取 $P'=p$，则
+\[y=\ee^{-P(x)}\left(C+\int \ee^{P(x)}q(x)\dd x\right),\]这里括号内的积分取一个固定原函数。}
+\Reason{要使乘完后左端成为 $(\mu y)'$，须 $\mu'=p\mu$。取 $\mu=\ee^P$ 就处处非零，可以还原 $y$。例如 $y'+xy=x$ 得 $y=1+C\ee^{-x^2/2}$。}
+\end{RefUnit}
+
+\begin{RefUnit}{8.9}
+\Topic{8.9}{根的重数怎样影响解}
+\Fact{二阶常系数方程}{令 $\lambda=a+b\ii$，由 \See{5.7} 得 $\ee^{\lambda x}=\ee^{ax}(\cos bx+\ii\sin bx)$（逐分量求导即验 $(\ee^{\lambda x})'=\lambda\ee^{\lambda x}$）。对 $y''+py'+qy=0$（$p,q\in\R$），解特征方程 $\lambda^2+p\lambda+q=0$：两异实根给 $C_1\ee^{\lambda_1x}+C_2\ee^{\lambda_2x}$；重实根给 $(C_1+C_2x)\ee^{\lambda x}$；共轭复根 $a\pm b\ii$（$b\ne0$）给实通解 $\ee^{ax}(C_1\cos bx+C_2\sin bx)$（$C_1,C_2\in\R$）。}
+\Reason{令 $D=\dd/\dd x$，将算子分解为 $(D-\lambda_1)(D-\lambda_2)$，依次解两个一阶方程即得全部解：重根时第二步对常数积分出现 $x$；复根时先得复线性组合 $\tilde C_1\ee^{(a+b\ii)x}+\tilde C_2\ee^{(a-b\ii)x}=\ee^{ax}[(\tilde C_1+\tilde C_2)\cos bx+\ii(\tilde C_1-\tilde C_2)\sin bx]$，对实值解 $y$ 两边取实部即落回实通解，且两解比值非常数故线性无关。}
+\Fact{非齐次}{若右端改为给定的连续函数，求得一个特解后，加上上述齐次通解就得到通解，因为任意两特解之差满足齐次方程。}
+\Fact{例}{$y''-y=x$ 的特解为 $-x$，通解 $-x+C_1\ee^x+C_2\ee^{-x}$。代入 $y(0)=a$、$y'(0)=b$ 得 $C_1+C_2=a$、$C_1-C_2=b+1$。}
+\end{RefUnit}
+
+\begin{RefUnit}{8.10}
+\Topic{8.10}{存在、唯一与延续}
+\Fact{局部存在与唯一}{$f$ 在 $(x_0,y_0)$ 邻域连续时，$y'=f(x,y)$、$y(x_0)=y_0$ 至少有局部解（本回主线不依赖该存在性证明，详见选读 \See{12.4}）。若邻域中 $f$ 对 $y$ 还满足 Lipschitz 条件 $|f(x,y_1)-f(x,y_2)|\le L|y_1-y_2|$，则局部解唯一；若每点附近皆满足局部 Lipschitz 条件，则同初值的任意两解在公共存在区间上处处相等。}
+\Reason{在两解 $u,v$ 都留在该邻域的短闭区间 $[x_0-h,x_0+h]$ 内取 $M=\max|u-v|$。由 $(u-v)(x_0)=0$ 及 $|u'-v'|\le LM$，中值定理给出 $M\le hLM$；取 $hL<1$ 即得 $M=0$（局部唯一性）。若 $f$ 在区域内处处局部 Lipschitz，设两解在公共区间 $J\ni x_0$ 上于某点 $b_1>x_0$ 不等，令 $x^*=\sup\{t\in[x_0,b_1]:u=v\text{ 在 }[x_0,t]\text{ 上成立}\}$；由连续性有 $u(x^*)=v(x^*)$ 且 $x^*<b_1$，但在 $(x^*,u(x^*))$ 处应用局部唯一性即推出 $u=v$ 在 $x^*$ 邻域内成立，矛盾（$x<x_0$ 同理）。若整个条带有统一常数 $L$，也可将区间分为步长小于 $1/L$ 的有限小段逐段推进。}
+\Pitfall{在 $y\ge0$ 上，$y'=\sqrt y$、$y(0)=0$ 有许多解。任给 $c\ge0$，取 $x\le c$ 时为零、$x>c$ 时为 $(x-c)^2/4$，接缝处也可导。改作 $y'=\sqrt{|y|}$ 后，右端在原点邻域连续，这些解仍成立。$\sqrt y/y$ 在 $y\to0^+$ 时无界，故原点附近无局部 Lipschitz 常数。}
+\end{RefUnit}

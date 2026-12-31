@@ -1,0 +1,1096 @@
+\chapter{内边相消余环流\quad 外向求和见散度}
+
+沿两块相邻矩形的边界各走一周，都让矩形留在左手边，公共边恰好走了两次且方向相反；将两块边界上的做功相加，内边便自然抵消。如果把区域切得越来越细，每个小方块的环流除以面积缩小到一点会得到什么密度？换到高维区域或弯曲的空间曲面，又怎样让各小块的内边界仍然成对相消？本章顺着“区域内部导数积分等于边界积分”这一主线，先由平面上的 Green 公式出发，借助光滑单位分解与边界局部拉直证明任意维欧氏空间中的 Gauss 散度定理（并应用于面积体积、Poisson 方程热平衡与奇点通量计算），再在三维空间中建立 Stokes 公式并阐明旋度的局部刚体旋转含义；最后看到三维旋度依赖叉积的局限，自然通向下一回的外代数与微分形式。
+
+\begin{center}
+\begin{tikzpicture}[>=stealth,scale=1.05]
+  \draw (0,0) rectangle (4,1.65);
+  \draw[gray] (2,0)--(2,1.65);
+  \foreach \x in {0,2}{
+    \draw[->,thick] (\x+.65,0)--(\x+1.35,0);
+    \draw[->,thick] (\x+1.35,1.65)--(\x+.65,1.65);
+  }
+  \draw[->,thick] (0,1.25)--(0,.4);
+  \draw[->,thick] (4,.4)--(4,1.25);
+  \draw[->,very thick,CourseResult] (1.91,.3)--(1.91,1.35);
+  \draw[->,very thick,CourseResult] (2.09,1.35)--(2.09,.3);
+  \node at (.92,.83) {$D_1$};
+  \node at (3.08,.83) {$D_2$};
+  \node[right,align=left] at (4.45,.83) {两支内箭头标在公共边两侧，\\代表同一条边的两种走向。};
+\end{tikzpicture}
+\end{center}
+
+\BookSection{18.1}{Green 公式与散度定理}
+
+下文统一假设 $P,Q$ 在相应闭区域的邻域内连续可微（$C^1$）、边界分段光滑，且图像型区域的上下界或左右界在参数区间内部严格分离。贯穿全章的红线，是将{\bfseries 区域内部}的积分与其{\bfseries 边界}上的积分联系起来：
+
+\begin{enumerate}[label=(\arabic*)]
+  \item Newton--Leibniz 公式
+    \[
+      \int_a^b Q'(x)\,\dd x=Q(b)-Q(a).
+    \]
+  \item 设
+    \[
+      \Omega:=\{(x,y)\mid c\le y\le d,\ \psi_1(y)\le x\le\psi_2(y)\}
+    \]
+    为 $y$ 型区域，则
+    \begin{align*}
+      \int_\Omega\frac{\partial Q}{\partial x}\,\dd x\dd y
+      &=\int_c^d\dd y\int_{\psi_1(y)}^{\psi_2(y)}\frac{\partial Q}{\partial x}(x,y)\,\dd x\\
+      &=\int_c^d\bigl[Q(\psi_2(y),y)-Q(\psi_1(y),y)\bigr]\dd y\\
+      &=\int_{\gamma_2}Q\,\dd y+\int_{\gamma_1}Q\,\dd y
+      =\int_{\partial\Omega}Q\,\dd y,
+    \end{align*}
+    其中 $\partial\Omega$ 取逆时针方向。
+    这里 $\gamma_2$ 沿右边界向上，$\gamma_1$ 沿左边界向下。两端若有水平边，因 $\dd y=0$ 而没有贡献。
+\end{enumerate}
+
+同理，若
+\[
+  \Omega=\{(x,y)\mid x\in[a,b],\ \varphi_1(x)\le y\le\varphi_2(x)\}
+\]
+为 $x$ 型区域，则
+\begin{align*}
+  \int_\Omega\frac{\partial P}{\partial y}\,\dd x\dd y
+  &=\int_a^b\bigl[P(x,\varphi_2(x))-P(x,\varphi_1(x))\bigr]\dd x
+  =-\int_{\partial\Omega}P\,\dd x,
+\end{align*}
+其中 $\partial\Omega$ 仍取逆时针方向。这里恰好多了一个负号。沿逆时针方向，底边从左走到右，顶边反向，故边界积分给出下边值减上边值。先对 $y$ 积分用 Newton--Leibniz 公式，却得到上边值减下边值。连接上下图像的竖线段上 $\dd x=0$，不会改变比较结果。
+
+如果上面两式均成立，则
+\[
+  \int_\Omega\Bigl(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\Bigr)\dd x\dd y
+  =\int_{\partial\Omega}P\,\dd x+Q\,\dd y,
+\]
+此即 Green 公式。这里的简单区域只有一圈边界，逆时针恰好让区域在行进方向的左侧。若区域有孔，仍按左侧规则走，孔的边界就要改为顺时针。
+
+\medskip
+在将上述结论推广到一般区域之前，先把平面 Green 公式改写成沿边界法向的通量形式，便能直接看见高维散度定理的雏形。沿边界 $\partial\Omega$ 记正向单位切向量为 $\vec\tau$（在分段点以外有定义），则上述 Green 公式可写作
+\[
+  \int_\Omega\Bigl(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\Bigr)\dd x\dd y
+  =\int_{\partial\Omega}(P,Q)\cdot\vec\tau\,\dd s.
+\]
+
+将上式中 $(P,Q)$ 换为 $(-Q,P)$，变为
+\begin{align*}
+  \int_\Omega\Bigl(\frac{\partial P}{\partial x}-\frac{\partial(-Q)}{\partial y}\Bigr)\dd x\dd y
+  &=\int_{\partial\Omega}(-Q,P)\cdot(\tau_1,\tau_2)\,\dd s,\\
+  \Longrightarrow\quad
+  \int_\Omega\Bigl(\frac{\partial P}{\partial x}+\frac{\partial Q}{\partial y}\Bigr)\dd x\dd y
+  &=\int_{\partial\Omega}(P,Q)\cdot(\tau_2,-\tau_1)\,\dd s
+  =\int_{\partial\Omega}(P,Q)\cdot\vec n\,\dd s,
+\end{align*}
+其中 $\vec n$ 为单位外法向量，而 $(\tau_2,-\tau_1)$ 恰由 $\vec\tau$ 顺时针旋转 $90^\circ$ 得到。此即（二维）散度定理。
+
+\begin{classroomqa}[一个区域的内部处处没有源，边界上还能有通量吗？]
+取 $u$ 在闭区域邻域内为 $C^2$，设它调和，即 $u_{xx}+u_{yy}=0$。把 $(P,Q)$ 换为 $(u_x,u_y)$，上式变成
+\[
+ \int_{\partial\Omega}\frac{\partial u}{\partial\vec n}\,\dd s
+ =\int_{\partial\Omega}\nabla u\cdot\vec n\,\dd s
+ =\int_\Omega(u_{xx}+u_{yy})\,\dd x\dd y=0.
+\]
+这只说明净流量为零。例如单位圆盘上 $u=x$，边界外法向导数为 $x$，右半圈流出，左半圈流入。复分析中若 $u+\ii v$ 全纯，其实部和虚部也给出这样的例子。对足够光滑的函数，这由 $u_x=v_y$、$u_y=-v_x$ 求导并交换混合偏导次序即得。
+\end{classroomqa}
+
+\Needspace{11\baselineskip}
+\begin{classroomqa}[复可导为什么对局部形状有这么强的限制？]
+把 $f=u+\ii v$ 看作平面到平面的映射。在 $z_0$ 处若 $f'(z_0)=a+\ii b$，则
+\[
+ f(z_0+h)-f(z_0)=(a+\ii b)h+o(|h|),\qquad
+ Df(z_0)=\begin{pmatrix}a&-b\\b&a\end{pmatrix}.
+\]
+矩阵两列垂直，长度都是 $\sqrt{a^2+b^2}$。所以当导数非零时，小正方形的两条边在一阶近似下同时转过同一角度、伸缩同一倍数，仍张成正方形。一般的实可微映射还可能把两边拉成斜的平行四边形。这里说的是一阶近似，有限小方块的像可以有弯边。若导数为零，一阶像缩成一点，就不能从这一项读出夹角了。
+\end{classroomqa}
+
+回到二维散度定理。至此只在简单区域上说明了公式的来由，关键一步是在每条截线上使用一维 Newton--Leibniz 公式。要推广到一般区域，需要解决两个问题。
+\begin{enumerate}[label=(\arabic*)]
+  \item 边界需要一定的光滑性，以及边界的定向，
+  \item 如何从特殊区域推广到一般区域？
+\end{enumerate}
+
+\begin{courseconcept}
+\begin{definition}[\texorpdfstring{$C^k$ 边界}{Cᵏ 边界}]
+  设 $n\ge 2$，$\Omega\subset\R^n$ 为开集。若对任意 $x_0\in\partial\Omega$，都存在 $x_0$ 的开邻域 $U$、一个保向刚体运动
+  \[
+    Q(x):=A(x-x_0),\qquad A\in\R^{n\times n},\quad A^{\mathsf{T}}A=I,\quad \det A=1,
+  \]
+  以及一个 $C^k$ 函数 $\varphi:(-r,r)^{n-1}\to(-h,h)$，使得
+  \begin{enumerate}[label=(\arabic*)]
+    \item $\varphi(0)=0$，且 $Q(U)=(-r,r)^{n-1}\times(-h,h)$，
+    \item $Q(U\cap\Omega)=\bigl\{(x_1,\dots,x_n)\bigm|(x_1,\dots,x_{n-1})\in(-r,r)^{n-1},\
+      x_n\in(\varphi(x'),h)\bigr\}$，
+    \item $Q(U\cap\partial\Omega)=\operatorname{graph}(\varphi)
+      =\bigl\{(x',\varphi(x'))\bigm|x'\in(-r,r)^{n-1}\bigr\}$，
+  \end{enumerate}
+  其中 $x'=(x_1,\dots,x_{n-1})$，则称 $\Omega$ 具有 $C^k$ 边界，或称 $\partial\Omega$ 是 $C^k$ 的。
+\end{definition}
+\end{courseconcept}
+
+这一条件同时规定了边界的形状和开集所在的一侧。若从圆盘内挖去一条闭线段，在该线段内点附近，边界本身是一条直线，开集却在直线两侧都有点，不符合定义。还要注意，$\varphi(0)=0$ 只把基点移到原点，并未要求 $\nabla\varphi(0)=0$。
+
+有了 $C^k$ 边界的局部图像表示后，还需要把定义在整个闭区域上的向量场光滑地拆成只在各个局部邻域内非零的分量，为此先建立单位分解引理。
+
+\begin{courseboard}
+\begin{lemma}[单位分解]
+  设 $K\subset\R^n$ 为有界闭集，$\{V_\alpha\}_{\alpha=1}^M$ 为 $K$ 的一个有限开覆盖。则存在 $\R^n$ 上的非负 $C^\infty$ 函数 $\{\varphi_\alpha\}_{\alpha=1}^M$，使得
+  \[
+    0\le\sum_{\alpha=1}^M\varphi_\alpha(x)\le 1,\quad\forall x\in\R^n;
+    \qquad
+    \sum_{\alpha=1}^M\varphi_\alpha(x)\equiv 1,\quad\forall x\in K,
+  \]
+  且 $\operatorname{supp}\varphi_\alpha\subset V_\alpha$，其中
+  \[
+    \operatorname{supp}\varphi_\alpha=\overline{\{x\mid\varphi_\alpha(x)\ne 0\}}
+  \]
+  称为 $\varphi_\alpha$ 的支集（support）。此时称 $\{\varphi_\alpha\}_{\alpha=1}^M$ 为从属于开覆盖 $\{V_\alpha\}$ 的一个单位分解。
+\end{lemma}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace  先用光滑鼓包函数盖住小球。重叠处若直接相加，和可能超过 $1$，所以每一步只从尚未分配的部分中取一份。
+
+  先取一个一维光滑鼓包函数（bump function）$\eta\in C^\infty(\R)$，满足 $\eta$ 为偶函数，
+  \[
+    \eta\in[0,1],\qquad
+    \eta\equiv1\ \text{于}\ \Bigl[-\frac12,\frac12\Bigr],\qquad
+    \eta\equiv0\ \text{于}\ (-\infty,-1]\cup[1,+\infty).
+  \]
+
+  对任意 $x\in K$，存在 $\alpha$ 使 $x\in V_\alpha$。由 $V_\alpha$ 开，存在 $\eps_x>0$ 使 $B_{2\eps_x}(x)\subset V_\alpha$。于是 $\{B_{\eps_x/2}(x)\}_{x\in K}$ 是 $K$ 的一个开覆盖。由 $K$ 紧，存在有限子覆盖，记为 $\{B_{\eps_i/2}(x_i)\}_{i=1}^N$，其中 $\eps_i=\eps_{x_i}$。
+
+  定义局部鼓包函数
+  \[
+    \eta_i(x):=\eta\Bigl(\frac{|x-x_i|}{\eps_i}\Bigr),\qquad i=1,\dots,N,
+  \]
+  并依次令
+  \[
+    \psi_1:=\eta_1,\qquad
+    \psi_2:=(1-\eta_1)\eta_2,\qquad
+    \psi_i:=(1-\eta_1)\cdots(1-\eta_{i-1})\eta_i.
+  \]
+  注意半径的三种用法。半径 $\eps_i/2$ 的小球确保有一盏灯完全照亮每个点，半径 $\eps_i$ 的闭球装下整个支集，半径 $2\eps_i$ 的大球把这个闭球与开集外部隔开。虽然 $|x-x_i|$ 在球心不可微，$\eta_i$ 在球心附近恒为常数 $1$，因而光滑。
+
+  由 $\operatorname{supp}\eta_i\subset\overline{B_{\eps_i}(x_i)}\subset B_{2\eps_i}(x_i)$ 得
+  \[
+    \operatorname{supp}\psi_i\subset B_{2\eps_i}(x_i).
+  \]
+  又由归纳法易见
+  \[
+    \sum_{i=1}^N\psi_i=1-(1-\eta_1)(1-\eta_2)\cdots(1-\eta_N).
+  \]
+  由于 $\eta_i$ 在 $B_{\eps_i/2}(x_i)$ 上恒为 $1$，故 $\sum\limits_{i=1}^N\psi_i$ 在 $B_{\eps_i/2}(x_i)$ 上为 $1$，从而在这些小球的并集，即 $K$ 的一个开邻域内恒为 $1$。这使得稍后可以对权重之和求导。
+
+  对每个 $i$ 只选一个满足 $\operatorname{supp}\psi_i\subset V_{\alpha(i)}$ 的指标。令 $\varphi_\alpha:=\sum_{\alpha(i)=\alpha}\psi_i$（空和取零）。没有重复计入的项，故总和不变，且每个 $\varphi_\alpha$ 均满足 $\operatorname{supp}\varphi_\alpha\subset V_\alpha$。
+\end{proof}
+
+\noindent\textbf{鼓包函数的显式构造：} 令
+\[
+  f(x):=\begin{cases}
+    0, & x\le 0,\\[2pt]
+    \ee^{-\frac1x}, & x>0,
+  \end{cases}
+  \qquad
+  g(x):=f(x)f(1-x),
+\]
+\[
+  G(x):=\frac{\int_0^x g(s)\,\dd s}{\int_0^1 g(s)\,\dd s}.
+\]
+对 $x>0$，$f$ 每阶导数都是 $1/x$ 的某个多项式乘 $\ee^{-1/x}$。令 $s=1/x$，则对任意非负整数 $m$ 有 $s^m\ee^{-s}\to0$。逐阶用差商可知各阶导数在原点都等于零。故 $g$ 光滑，只在 $(0,1)$ 内严格为正，分母严格为正。对 $g$ 积分把一个鼓包变成从 $0$ 平稳上升到 $1$ 的函数，于是 $G\in C^\infty(\R)$，$G\in[0,1]$，且
+\[
+  G\equiv0,\quad x\in(-\infty,0];\qquad G\equiv1,\quad x\in[1,+\infty).
+\]
+
+取 $\eta(t)=G(2-2|t|)$ 就得到引理起首所需的鼓包函数。虽然 $|t|$ 在零点不可微，复合后在零点附近却恒为 $1$。
+
+若改看穿过小方块边界的净流量，左右两边的贡献由第一分量沿第一轴的增量决定，上下两边同理。除以面积再取极限，留下的正是两个同向偏导数之和。
+
+\begin{courseconcept}
+\begin{definition}[散度]
+  设 $\vec f=(f_1,\dots,f_n)^{\mathsf{T}}$ 是定义在 $x_0\in\R^n$ 的一个邻域上的 $C^1$ 向量场，$x=(x_1,\dots,x_n)$，$f_i=f_i(x_1,\dots,x_n)$，$f_i\in C^1$。记
+  \[
+    \operatorname{div}\vec f(x_0):=\sum_{i=1}^n\frac{\partial f_i}{\partial x_i}(x_0)
+    =\operatorname{tr}\bigl(D\vec f(x_0)\bigr),
+  \]
+  称之为 $\vec f$ 在 $x_0$ 处的散度（divergence），其中 $D\vec f(x_0)$ 为 $\vec f$ 在 $x_0$ 处的导数矩阵（Jacobi 矩阵）。
+\end{definition}
+\end{courseconcept}
+
+\begin{courseboard}
+\begin{theorem}[散度定理]
+  设 $\Omega\subset\R^n$ 为有界开集，具有 $C^1$ 边界，$\vec f:\overline{\Omega}\to\R^n$ 在 $\overline{\Omega}$ 的某个开邻域 $W$ 上有 $C^1$ 延拓，$\vec n$ 为边界 $\partial\Omega$ 上的单位外法向量场。则
+  \[
+    \int_\Omega\operatorname{div}\vec f\,\dd x=\int_{\partial\Omega}\vec f\cdot\vec n\,\dd\sigma,
+  \]
+  其中左端为重积分，右端为曲线（曲面）积分。
+\end{theorem}
+\end{courseboard}
+
+当 $\vec f=(P,Q)$ 时，上式即为
+\[
+  \int_\Omega\Bigl(\frac{\partial P}{\partial x}+\frac{\partial Q}{\partial y}\Bigr)\dd x\dd y
+  =\int_{\partial\Omega}(P,Q)\cdot\vec n\,\dd\sigma.
+\]
+
+\noindent\textbf{局部化：} 用内部开集与有限个边界图像坐标邻域覆盖 $\overline\Omega$，取从属于该覆盖的单位分解
+\[
+  \varphi_1+\cdots+\varphi_N\equiv1\quad\text{于}\ \overline{\Omega},
+\]
+则只需对每个 $k$ 证明
+\[
+  \int_\Omega\operatorname{div}(\varphi_k\vec f)\,\dd x
+  =\int_{\partial\Omega}(\varphi_k\vec f)\cdot\vec n\,\dd\sigma.
+\]
+这里分解的是向量场而非区域本身，各坐标邻域之间允许重叠：支集完全落在内部的块可以向区域外补零，贴近边界的块则可先用刚体运动将边界化成某个函数的图像。
+
+想象几个人拿手电筒照一幅石窟壁画。每束光只照到局部，光斑可以交叠，却要使每一点的总亮度恰为 $1$。这就是 $\sum_k\varphi_k=1$ 的作用。还要检查散度中的导数会不会破坏这个等式。在 $\Omega$ 内，
+\[
+ \sum_k\operatorname{div}(\varphi_k\vec f)
+ =\Bigl(\sum_k\varphi_k\Bigr)\operatorname{div}\vec f
+  +\vec f\cdot\nabla\Bigl(\sum_k\varphi_k\Bigr)
+ =\operatorname{div}\vec f.
+\]
+切勿在单独一项中漏掉 $\vec f\cdot\nabla\varphi_k$，它们相加后才消失。
+
+\begin{courseboard}
+\begin{lemma}[散度与通量的刚体运动不变性]
+  设 $\Omega$、$\vec f$、$\vec n$ 如上所述，$A\in O(n)$ 为正交矩阵，$b\in\R^n$，记刚体运动 $Q(x):=Ax+b$。定义
+  \[
+    \widetilde{\Omega}:=Q(\Omega),
+  \]
+  $\vec{\tilde n}$ 为 $\partial\widetilde{\Omega}$ 上的单位外法向量场。令
+  \[
+    y:=Q(x)=Ax+b,\qquad \vec{\tilde f}(y):=A\vec f(x).
+  \]
+  则
+  \begin{enumerate}[label=(\arabic*)]
+    \item $\operatorname{div}\vec{\tilde f}(y)=\operatorname{div}\vec f(x)$，且
+      $\vec{\tilde f}\cdot\vec{\tilde n}(y)=\vec f\cdot\vec n(x)$，
+    \item 从而
+      \[
+        \int_{\widetilde{\Omega}}\operatorname{div}\vec{\tilde f}(y)\,\dd y
+        =\int_\Omega\operatorname{div}\vec f(x)\,\dd x,\qquad
+        \int_{\partial\widetilde{\Omega}}\vec{\tilde f}\cdot\vec{\tilde n}(y)\,\dd\sigma(y)
+        =\int_{\partial\Omega}\vec f\cdot\vec n(x)\,\dd\sigma(x).
+      \]
+  \end{enumerate}
+\end{lemma}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}\enspace  刚体运动同时作用于位置、向量与法向，平移不改变导数与方向。内积不变给出通量不变，导数矩阵作相似变换则给出迹不变。
+
+  记 $D$ 为导数矩阵，向量值函数的各分量偏导数按行排列。由 $DQ(x)=A$、$\vec{\tilde f}(Ax+b)=A\vec f(x)$ 和链式法则，
+  \[
+    D\vec{\tilde f}(y)\,A=A\,D\vec f(x),\qquad
+    D\vec{\tilde f}(y)=A\,D\vec f(x)\,A^{-1}.
+  \]
+  于是
+  \[
+    \operatorname{div}\vec{\tilde f}(y)
+    =\operatorname{tr}\bigl(D\vec{\tilde f}(y)\bigr)
+    =\operatorname{tr}\bigl(A\,D\vec f(x)\,A^{-1}\bigr)
+    =\operatorname{tr}\bigl(D\vec f(x)\bigr)
+    =\operatorname{div}\vec f(x).
+  \]
+  又由刚体运动保持切平面、正交性与外侧，$\vec{\tilde n}(y)=A\vec n(x)$，故
+  \begin{align*}
+    \vec{\tilde f}\cdot\vec{\tilde n}(y)
+    &=\bigl(A\vec f(x)\bigr)\cdot\bigl(A\vec n(x)\bigr)
+    =\vec f(x)^{\mathsf{T}}A^{\mathsf{T}}A\,\vec n(x)\\
+    &=\vec f(x)^{\mathsf{T}}\vec n(x)=\vec f\cdot\vec n(x).
+  \end{align*}
+  由变量替换，
+  \[
+    \int_{\widetilde{\Omega}}\operatorname{div}\vec{\tilde f}(y)\,\dd y
+    \overset{y=Ax+b}{=}\int_\Omega(\operatorname{div}\vec f)(x)\,|\det A|\,\dd x
+    =\int_\Omega\operatorname{div}\vec f(x)\,\dd x.
+  \]
+  在边界上取参数化 $r$，令 $J=Dr$。变换后的参数化是 $Ar+b$，导数矩阵为 $AJ$，其 Gram 矩阵为 $(AJ)^{\mathsf{T}}(AJ)=J^{\mathsf{T}}J$，故面积倍率也不变。结合刚证出的法向内积不变，逐片相加即得第二式。
+\end{proof}
+
+\begin{remark}
+  这说明散度是几何量。尽管它只在典范坐标系中定义，它依然平等地反映场在各个方向上的表现，不偏向任何一个方向。
+\end{remark}
+
+\begin{proof}[散度定理的证明]
+  \textbf{思路：}\enspace  先在 $\vec f$ 的 $C^1$ 定义域 $W$ 内用有限个边界图像邻域与内部开集覆盖 $\overline\Omega$，借单位分解将场拆开。内部块的积分沿每条坐标线在两端相消；边界块经刚体运动化为图像上方区域后，借竖直平移将边界拉平，逐项检查积分限的导数如何拼出外法向与面积元。
+
+  由 $\Omega\subset\R^n$ 有界开集知 $\overline{\Omega}$、$\partial\Omega$ 为紧集。设 $W\supseteq\overline\Omega$ 为 $\vec f$ 的 $C^1$ 延拓所在的开邻域。
+
+  由 $\Omega$ 有 $C^1$ 边界，对任意 $x\in\partial\Omega$，存在定义中所述的开邻域 $U_x$、刚体运动 $Q_x$ 与 $C^1$ 函数 $\varphi_x:(-r,r)^{n-1}\to(-h,h)$（$\varphi_x(0)=0$），使得 $Q_x(U_x)=(-r,r)^{n-1}\times(-h,h)$。因 $x\in W$ 且 $W$ 开，可先缩小 $h$，再利用 $\varphi_x(0)=0$ 处的连续性相应缩小 $r$，使 $|\varphi_x|<h$ 仍在 $(-r,r)^{n-1}$ 上成立，同时新邻域满足 $U_x\subseteq W$。于是 $\{U_x\}_{x\in\partial\Omega}$ 为 $\partial\Omega$ 的开覆盖，存在有限子覆盖 $\{U_{x_k}\}_{k=1}^M$，且每个 $U_{x_k}\subseteq W$。
+
+  于是 $\{U_{x_k}\}_{k=1}^M$ 与 $U_0:=\Omega$ 共同构成 $\overline{\Omega}$ 的有限开覆盖，且对每个 $k=0,1,\dots,M$ 均有 $U_k\subseteq W$（记 $U_k:=U_{x_k}$，$1\le k\le M$）。对它取单位分解 $\varphi_0,\varphi_1,\dots,\varphi_M$，使得
+  \[
+    \operatorname{supp}\varphi_k\subset U_k,\quad k=0,1,\dots,M;
+    \qquad
+    \sum_{k=0}^M\varphi_k\equiv1,\quad\forall x\in\overline{\Omega}.
+  \]
+
+  下证对任意 $k\in\{0,1,\dots,M\}$，
+  \[
+    \int_\Omega\operatorname{div}(\varphi_k\vec f)\,\dd x
+    =\int_{\partial\Omega}\varphi_k\vec f\cdot\vec n\,\dd\sigma.
+  \]
+
+  \textbf{情形 1：}若 $k=0$，$\operatorname{supp}\varphi_0\Subset\Omega$，故 $\varphi_0$ 在 $\partial\Omega$ 上为 $0$，于是
+  \[
+    \int_{\partial\Omega}\varphi_0\vec f\cdot\vec n\,\dd\sigma=0.
+  \]
+  下证 $\displaystyle\int_\Omega\operatorname{div}(\varphi_0\vec f)\,\dd x=0$。支集是 $\Omega$ 内的紧集，与边界有正距离。故乘积 $\varphi_0\vec f$ 在边界附近已经恒为零，把这个乘积在 $\Omega$ 外定义为零就得到 $C_c^1(\R^n)$ 函数。不妨设 $\Omega\subset[-R,R]^n$。记
+  \[
+    \hat x_i=(x_1,\dots,x_{i-1},x_{i+1},\dots,x_n),\qquad
+    \dd\hat x_i=\dd x_1\cdots\dd x_{i-1}\dd x_{i+1}\cdots\dd x_n,
+  \]
+  则
+  \begin{align*}
+    \int_\Omega\operatorname{div}(\varphi_0\vec f)\,\dd x
+    &=\int_{[-R,R]^n}\operatorname{div}(\varphi_0\vec f)\,\dd x
+    =\sum_{i=1}^n\int_{[-R,R]^n}\frac{\partial(\varphi_0f_i)}{\partial x_i}(x)\,\dd x\\
+    &=\sum_{i=1}^n\int_{[-R,R]^{n-1}}
+      \Bigl[(\varphi_0f_i)\big|_{x_i=R}-(\varphi_0f_i)\big|_{x_i=-R}\Bigr]\dd\hat x_i\\
+    &=0,
+  \end{align*}
+  因为上式右端各项均在 $\operatorname{supp}\varphi_0$ 之外取值。
+
+  \textbf{情形 2：}若 $k\in\{1,\dots,M\}$，因 $\operatorname{supp}\varphi_k\subset U_k\subseteq W$ 为紧集，乘积 $\vec g:=\varphi_k\vec f$ 在 $U_k$ 上为 $C^1$ 且在 $\partial U_k$ 附近恒为零；将其在 $U_k$ 外补零，便得到全空间 $\R^n$ 上的 $C_c^1$ 向量场，满足 $\operatorname{supp}\vec g\subset U_k$（注意 $\vec g$ 在 $U_k\setminus\overline\Omega$ 上允许非零，这正是它能跨过 $\partial\Omega$ 保持 $C^1$ 光滑的原因）。于是积分只落在 $U_k\cap\Omega$ 与 $U_k\cap\partial\Omega$ 上。取 $U_k$ 对应的刚体运动
+  \[
+    Q_k(x)=A_k(x-x_k),
+  \]
+  它将 $U_k$ 映为长方体 $B:=(-r,r)^{n-1}\times(-h,h)$，并设 $\varphi:(-r,r)^{n-1}\to(-h,h)$ 为相应的 $C^1$ 边界图像函数。令
+  \[
+    \vec{\hat g}(y):=A_k\vec g(x),\qquad y=Q_k(x),
+  \]
+  并记 $\widetilde\Omega:=Q_k(\Omega)$，其单位外法向量场为 $\vec{\hat n}$。于是 $\vec{\hat g}\in C_c^1(\R^n)$ 且 $\operatorname{supp}\vec{\hat g}\subset B$。由上述刚体运动不变性引理，只需证
+  \[
+    \int_{\widetilde\Omega\cap B}\operatorname{div}\vec{\hat g}\,\dd y
+    =\int_{\partial\widetilde\Omega\cap B}\vec{\hat g}\cdot\vec{\hat n}\,\dd\sigma(y).
+  \]
+
+  记
+  \[
+    D:=\widetilde\Omega\cap B
+    =\bigl\{(\hat y,y_n)\bigm|\hat y\in(-r,r)^{n-1},\ y_n\in(\varphi(\hat y),h)\bigr\},
+  \]
+  则
+  \[
+    \int_D\operatorname{div}\vec{\hat g}\,\dd y
+    =\int_D\sum_{j=1}^n\frac{\partial\hat g_j}{\partial y_j}(y)\,\dd y,
+    \qquad \hat y=(y_1,\dots,y_{n-1})\in\R^{n-1}.
+  \]
+  因 $\operatorname{supp}\vec{\hat g}\subset B$ 是开长方体 $B$ 内的紧集，故 $\vec{\hat g}$ 在 $B$ 之外恒为零，特别在 $y_n\ge h$ 以及 $\hat y$ 靠近 $\partial((-r,r)^{n-1})$ 时均恒为零。先处理竖直分量（这里的竖直方向是第 $n$ 坐标方向，一般与边界法向不同）：
+  \begin{align*}
+    \int_D\frac{\partial\hat g_n}{\partial y_n}(y)\,\dd y
+    &=\int_{(-r,r)^{n-1}}\int_{\varphi(\hat y)}^{h}
+      \frac{\partial\hat g_n}{\partial y_n}(\hat y,y_n)\,\dd y_n\,\dd\hat y\\
+    &=\int_{(-r,r)^{n-1}}\bigl[\hat g_n(\hat y,h)-\hat g_n(\hat y,\varphi(\hat y))\bigr]\dd\hat y\\
+    &=-\int_{(-r,r)^{n-1}}\hat g_n(\hat y,\varphi(\hat y))\,\dd\hat y,
+  \end{align*}
+  其中第二步用了 Newton--Leibniz 公式，第三步用到 $\hat g_n(\hat y,h)=0$。
+
+  \textbf{其余分量为何需要多走一步？} 沿水平方向积分会遇到图像的反解，甚至不能保证一条水平线只截出一个区间。改令 $t=y_n-\varphi(\hat y)$，把每条竖线上的区间变成 $(0,h-\varphi(\hat y))$。因 $\varphi(\hat y)>-h$，有 $h-\varphi(\hat y)<2h$，而在 $t\in[h-\varphi(\hat y),2h]$ 上 $t+\varphi(\hat y)\ge h$，补零后的 $\vec{\hat g}$ 恒为零，故积分上限可统一延至 $2h$。这个竖直平移把区域变成了固定长方体，却改变了水平求导的含义。
+
+  \begin{center}
+  \begin{tikzpicture}[font=\small,>=stealth]
+  \fill[AnalysisShade] (0,.62) .. controls (1,1.96) and (1.6,.21) .. (3.2,1.55) -- (3.2,2.3)--(0,2.3)--cycle;
+  \draw (0,0) rectangle (3.2,2.3);
+  \draw[CourseResult,thick] (0,.62) .. controls (1,1.96) and (1.6,.21) .. (3.2,1.55);
+  \draw[->,thick] (2.68,1.2)--(3.03,.44) node[left] {$\vec{\hat n}$};
+  \node at (1.6,1.76) {$D$};
+  \node at (1.35,.38) {$y_n=\varphi(\hat y)$};
+  \draw[->] (3.6,1.25)--(6.75,1.25) node[midway,above] {$t=y_n-\varphi(\hat y)$};
+  \begin{scope}[xshift=7.15cm]
+  \fill[AnalysisShade] (0,0) rectangle (3.2,2.3);
+  \draw (0,0) rectangle (3.2,2.3);
+  \draw[dashed] (0,1.68) .. controls (1,.34) and (1.6,2.09) .. (3.2,.75);
+  \draw[CourseResult,thick] (0,0)--(3.2,0);
+  \node at (1.6,.49) {$0<t<2h$};
+  \node at (1.6,1.92) {补零};
+  \node[below] at (1.6,0) {$t=0$};
+  \end{scope}
+  \end{tikzpicture}
+  \end{center}
+  图左取二维截面，区域 $D$ 位于图像 $y_n=\varphi(\hat y)$ 上方，外法向 $\vec{\hat n}$ 斜向下；图右经平移 $t=y_n-\varphi(\hat y)$ 把底边拉平到 $t=0$，虚线对应原来的顶面 $y_n=h$，虚线上方 $\vec{\hat g}$ 为零，从而得到固定的积分区间 $0<t<2h$。
+
+  对 $j<n$ 令 $H(\hat y,t):=\hat g_j(\hat y,t+\varphi(\hat y))$。固定 $t$ 时改变 $y_j$，最后一个坐标也会变。因此在点 $q=(\hat y,t+\varphi(\hat y))$ 有
+  \[
+    \partial_j H(\hat y,t)=(\partial_j\hat g_j)(q)
+          +(\partial_n\hat g_j)(q)\,\partial_j\varphi(\hat y).
+  \]
+  左边是复合后求导，右边第一项是先求导再代入。把多出的一项移到左边，第一项就能沿固定的水平区间积分，第二项则是已经会算的竖直导数。对 $j=1,2,\dots,n-1$，
+  \begin{align*}
+    \int_D\frac{\partial\hat g_j}{\partial y_j}(y)\,\dd y
+    &=\int_{(-r,r)^{n-1}}\int_{\varphi(\hat y)}^{h}
+      \frac{\partial\hat g_j}{\partial y_j}(\hat y,y_n)\,\dd y_n\,\dd\hat y\\
+    &=\int_{(-r,r)^{n-1}}\int_0^{2h}
+      \frac{\partial\hat g_j}{\partial y_j}(\hat y,t+\varphi(\hat y))\,\dd t\,\dd\hat y\\
+    &=\int_{(-r,r)^{n-1}}\int_0^{2h}
+      \frac{\partial}{\partial y_j}\Bigl[\hat g_j(\hat y,t+\varphi(\hat y))\Bigr]\dd t\,\dd\hat y\\
+    &\quad-\int_{(-r,r)^{n-1}}\int_0^{2h}
+      \frac{\partial\varphi}{\partial y_j}(\hat y)\,
+      \frac{\partial\hat g_j}{\partial y_n}(\hat y,t+\varphi(\hat y))\,\dd t\,\dd\hat y\\
+    &=0-\int_{(-r,r)^{n-1}}\frac{\partial\varphi}{\partial y_j}(\hat y)
+      \int_{\varphi(\hat y)}^{\varphi(\hat y)+2h}
+      \frac{\partial\hat g_j}{\partial y_n}(\hat y,y_n)\,\dd y_n\,\dd\hat y\\
+    &=\int_{(-r,r)^{n-1}}\hat g_j(\hat y,\varphi(\hat y))\,
+      \frac{\partial\varphi}{\partial y_j}(\hat y)\,\dd\hat y,
+  \end{align*}
+  这里第一项为 $0$，因为对固定的 $t\in[0,2h]$，函数 $\hat g_j(\hat y,t+\varphi(\hat y))$ 在底面 $(-r,r)^{n-1}$ 的边缘附近恒为 $0$；第二项中因 $\varphi(\hat y)+2h>h$ 故上端值 $\hat g_j(\hat y,\varphi(\hat y)+2h)=0$，前面的负号与减去下端值所得的负号相抵，得到最后的正号。
+
+  综上，将 $j=1,\dots,n$ 各式相加得
+  \[
+    \int_D\operatorname{div}\vec{\hat g}(y)\,\dd y
+    =\int_{(-r,r)^{n-1}}\vec{\hat g}(\hat y,\varphi(\hat y))\cdot
+      \bigl(\nabla\varphi(\hat y),-1\bigr)\,\dd\hat y.
+  \]
+  最后核对 $n$ 维边界图像的法向量与面积元。边界 $\partial\widetilde\Omega\cap B$ 的参数化为 $\Phi(\hat y)=(\hat y,\varphi(\hat y))$，其切向量 $\partial_i\Phi=e_i+(\partial_i\varphi)e_n$（$i=1,\dots,n-1$）均与 $(\nabla\varphi(\hat y),-1)$ 正交；又因区域 $D$ 位于图像上方 $y_n>\varphi(\hat y)$，末分量 $-1<0$ 指向外侧，故单位外法向量为
+  \[
+    \vec{\hat n}(\hat y,\varphi(\hat y))
+    =\frac{\bigl(\nabla\varphi(\hat y),-1\bigr)}{\sqrt{1+|\nabla\varphi(\hat y)|^2}}.
+  \]
+  另一方面，参数化 $\Phi$ 的 Gram 矩阵为
+  \[
+    (D\Phi)^{\mathsf{T}}(D\Phi)=I_{n-1}+\nabla\varphi(\hat y)\,\nabla\varphi(\hat y)^{\mathsf{T}},
+  \]
+  它在 $\nabla\varphi(\hat y)$ 方向上的特征值为 $1+|\nabla\varphi(\hat y)|^2$，在正交补空间上特征值全为 $1$（当 $\nabla\varphi(\hat y)=0$ 时矩阵即 $I_{n-1}$），故面积元为
+  \[
+    \dd\sigma(y)=\sqrt{\det\bigl((D\Phi)^{\mathsf{T}}(D\Phi)\bigr)}\,\dd\hat y
+    =\sqrt{1+|\nabla\varphi(\hat y)|^2}\,\dd\hat y.
+  \]
+  于是 $\vec{\hat n}\,\dd\sigma(y)=\bigl(\nabla\varphi(\hat y),-1\bigr)\,\dd\hat y$，代入即得
+  \[
+    \int_D\operatorname{div}\vec{\hat g}(y)\,\dd y
+    =\int_{\partial\widetilde\Omega\cap B}\vec{\hat g}\cdot\vec{\hat n}\,\dd\sigma(y).
+  \]
+  这就完成了第二种情形的证明，从而散度定理得证。
+\end{proof}
+
+特别地，在三维情形下取 $\vec f=(P,Q,R)$，散度定理（亦称 Gauss 公式）写作
+\begin{align*}
+  \int_\Omega\Bigl(\frac{\partial P}{\partial x}+\frac{\partial Q}{\partial y}
+  +\frac{\partial R}{\partial z}\Bigr)\dd x\dd y\dd z
+  &=\int_{\partial\Omega}(P,Q,R)\cdot\vec n\,\dd\sigma\\
+  &=\int_{\partial\Omega}P\,\dd y\wedge\dd z+Q\,\dd z\wedge\dd x+R\,\dd x\wedge\dd y,
+\end{align*}
+其中边界取外侧法向。
+
+\medskip
+\noindent\textbf{从外通量还原环流：} 设外单位法向为 $\vec n=(n_1,n_2)$，则区域在左手边时的单位切向为 $\vec\tau=(-n_2,n_1)$。要让一个新场的外法向分量等于原场 $(P,Q)$ 的切向分量，只须把原场顺时针转过直角，因为
+\[
+   (Q,-P)\cdot\vec n=Qn_1-Pn_2=(P,Q)\cdot\vec\tau .
+\]
+于是对 $(Q,-P)$ 用二维散度定理，便得到 Green 公式
+\[
+  \int_{\partial\Omega}P\,\dd x+Q\,\dd y
+  =\int_{\partial\Omega}(Q,-P)\cdot\vec n\,\dd s
+  =\int_\Omega\Bigl(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\Bigr)\dd x\dd y .
+\]
+例如圆周最右端的外法向向右，正向切向向上。原场的向上分量 $Q$ 恰是新场的向右分量。
+
+\begin{remark}
+  记
+  \[
+    \frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}=:\operatorname{curl}\vec f,
+    \qquad \vec f=(P,Q),
+  \]
+  称为二维向量场 $\vec f=(P,Q)$ 的旋度（涡度）。当 $\operatorname{curl}\vec f>0$ 时，局部线性近似中的旋转分量为逆时针方向。因为正向小方块的环流除以面积等于旋度在方块上的平均，方块缩向该点时平均值便趋于该点的旋度。
+\end{remark}
+
+沿边界行走，速度场与正向切向量的内积衡量顺风或逆风的程度，积分就是总环流。通量则测量横穿边界的净流量。取单位圆和两个场 $(-y,x)$、$(x,y)$ 试算，前者在圆上恰好是正向单位切向量，环流为 $2\pi$ 而通量为零。后者是外法向量，两个答案恰好调换。
+
+以下还用到分片光滑边界上的 Green 和 Gauss 公式。这里引用其分片版本，假定各光滑面片只在低维边缘相接，取区域诱导的方向。对能分成有限个简单区域的例子，也可逐块计算，公共边界的两次积分因方向相反而抵消。
+
+\begin{example}[一块圆环的两条边]
+取 $P=-y/2$、$Q=x/2$。这时 $Q_x-P_y=1$。在半径为 $r$ 的圆上逆时针走，令 $x=r\cos t,\ y=r\sin t$，则 $P\,\dd x+Q\,\dd y=r^2\dd t/2$。若 $0<a<b$，圆环的外圈逆时针，内圈顺时针，故
+\[
+ \int_{\partial D} P\,\dd x+Q\,\dd y=\pi b^2-\pi a^2 .
+\]
+这里 $D=\{(x,y):a^2\le x^2+y^2\le b^2\}$。若把内圈也取逆时针，便多算了两个内盘的面积。内圈的负号正来自“沿边界走时区域在左侧”。
+\end{example}
+
+\BookSection{18.2}{散度定理的应用}
+
+实际计算时，先看积分所涉及的场在整个区域上是否光滑。若场有奇点，就算散度或旋度在其余各点全为零，包住奇点的边界仍可能测出非零的总量。
+
+\begin{example}
+  设 $\gamma(t)=(x(t),y(t))$，$t\in[a,b]$ 为 $\R^2$ 中一条分段 $C^1$ 正则的简单闭曲线，$\Omega$ 为其内部，且 $\gamma$ 取正向（逆时针方向）。则
+  \begin{align*}
+    \operatorname{Area}(\Omega)
+    &=\int_{\partial\Omega}-y\,\dd x=\int_{\partial\Omega}x\,\dd y\\
+    &=\frac12\int_{\partial\Omega}-y\,\dd x+x\,\dd y
+    =\frac12\int_a^b\bigl(-x'(t)y(t)+x(t)y'(t)\bigr)\dd t.
+  \end{align*}
+\end{example}
+
+\begin{proof}
+  在 Green 公式中取 $P=-y$，$Q=0$，得
+  \[
+    \int_{\partial\Omega}-y\,\dd x
+    \overset{\text{Green}}{=}\int_\Omega-\frac{\partial(-y)}{\partial y}\,\dd x\dd y
+    =\int_\Omega\dd x\dd y=\operatorname{Area}(\Omega).
+  \]
+  同理取 $P=0$、$Q=x$ 得第二个积分。两式取平均并代入 $\gamma(t)$ 即得最后两式。
+\end{proof}
+
+\begin{example}[多边形的鞋带公式]
+  逆时针记简单多边形的各顶点为 $p_i=(x_i,y_i)$，$i=1,\ldots,m$，并在末尾重写 $p_{m+1}=p_1$。第 $i$ 条边取参数 $p_i+t(p_{i+1}-p_i)$，$0\le t\le1$。代入面积公式可见
+  \[
+      xy'-yx'=\det(p_i+t(p_{i+1}-p_i),p_{i+1}-p_i)
+             =x_i y_{i+1}-x_{i+1}y_i.
+  \]
+  每条边上这个量恒定，故面积为 $\tfrac12\sum_{i=1}^m(x_i y_{i+1}-x_{i+1}y_i)$。把两列坐标按行写下，就只需把相邻两行的对角乘积相减再求和。若按顺时针列出顶点，最后取绝对值。
+\end{example}
+
+\begin{example}[高维体积与球面面积]
+  在 $\R^n$ 中取径向向量场 $\vec f(x)=\dfrac{x}{n}$，其散度恒为 $1$。对任意具有 $C^1$ 边界的有界开集 $\Omega\subset\R^n$，散度定理给出体积的边界表达
+  \[
+    V(\Omega)=\frac{1}{n}\int_{\partial\Omega}x\cdot\vec n\,\dd\sigma.
+  \]
+  特别地，取 $\Omega=B_r(0)$（半径 $r>0$），球面 $\partial B_r(0)$ 上外单位法向恰为 $\vec n=x/r$，故 $x\cdot\vec n=r$，从而球面面积满足
+  \[
+    |\partial B_r(0)|=\frac{n}{r}\,V\bigl(B_r(0)\bigr).
+  \]
+  例如三维单位球体积为 $4\pi/3$，立得单位球面面积为 $3\cdot(4\pi/3)=4\pi$。
+\end{example}
+
+\begin{example}
+  计算
+  \[
+    \int_{\partial\Omega}2xy\,\dd x+(x^2-y^2)\,\dd y,
+  \]
+  其中 $\Omega$ 为曲线 $y=\ee^{-x^2}$ 与 $y=x^2-x$ 所围区域，$\partial\Omega$ 方向取逆时针。
+\end{example}
+
+\begin{solution}
+  \textbf{思路：}\enspace  两条曲线的交点不好求，先比较 $Q_x$ 与 $P_y$。若相等，面积和交点的位置就都无须计算。
+
+  先看两条曲线是否确实围成一个分段光滑的区域。在 $[0,1]$ 上，$\ee^{-x^2}>0$ 而 $x^2-x\le0$。从这个区间的任一端向外走，前者严格减小到零，后者严格增大到无穷，故左右各有一个交点。两处的斜率都一正一负。
+
+  令
+  \[
+    P(x,y)=2xy,\qquad Q(x,y)=x^2-y^2,
+  \]
+  则
+  \[
+    \frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}=2x-2x=0.
+  \]
+  故由 Green 公式得
+  \[
+    \text{原积分}=\int_\Omega 0\,\dd x\dd y=0.
+  \]
+  也可以直接认出原式是 $x^2y-y^3/3$ 的全微分。沿任一分段光滑闭曲线积分都等于零。下面的例子中仍有 $Q_x-P_y=0$，却不再能这样推断，因为原点处场没有定义。
+\end{solution}
+
+\begin{example}
+  设 $\Omega\subset\R^2$ 为一个包含原点的有界开集，具有 $C^1$ 边界，$\partial\Omega$ 取正向（外圈逆时针、内圈顺时针）。计算
+  \[
+    \int_{\partial\Omega}\frac{-y\,\dd x+x\,\dd y}{x^2+y^2}.
+  \]
+\end{example}
+
+\begin{solution}
+  \textbf{思路：}\enspace  围住原点挖去一个小圆盘，使 Green 公式可以使用。新添的内圈取顺时针向，移到等号另一边才是逆时针的小圆积分。
+
+  令
+  \[
+    P(x,y)=-\frac{y}{x^2+y^2},\qquad Q(x,y)=\frac{x}{x^2+y^2},
+  \]
+  则
+  \begin{align*}
+    \frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}
+    &=\frac{1}{x^2+y^2}-\frac{x\cdot 2x}{(x^2+y^2)^2}
+      +\frac{1}{x^2+y^2}-\frac{y\cdot 2y}{(x^2+y^2)^2}=0,
+    \qquad \forall (x,y)\ne(0,0).
+  \end{align*}
+
+  由 $\Omega$ 为开集，$(0,0)\in\Omega$，故存在 $\eps>0$ 使 $\overline{B_\eps(0,0)}\subseteq\Omega$。则
+  \[
+    \int_{\Omega\setminus \overline{B_\eps(0,0)}}
+    \Bigl(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\Bigr)\dd x\dd y=0.
+  \]
+  由 Green 公式（沿曲线积分时区域恒在左侧，注意 $(0,0)$ 为奇点），
+  \begin{align*}
+    &\int_{\partial(\Omega\setminus \overline{B_\eps})}P\,\dd x+Q\,\dd y\\
+    &\quad=\int_{\partial\Omega}P\,\dd x+Q\,\dd y
+      -\int_{\partial B_\eps(0,0)}P\,\dd x+Q\,\dd y,
+  \end{align*}
+  其中 $\partial B_\eps(0,0)$ 取逆时针。故
+  \begin{align*}
+    \int_{\partial\Omega}P\,\dd x+Q\,\dd y
+    &=\int_{\partial B_\eps(0,0)}P\,\dd x+Q\,\dd y\\
+    &=\int_0^{2\pi}\Bigl[-\frac{y(t)}{x(t)^2+y(t)^2}x'(t)
+      +\frac{x(t)}{x(t)^2+y(t)^2}y'(t)\Bigr]\dd t,
+  \end{align*}
+  其中 $x=\eps\cos t$，$y=\eps\sin t$，$t\in[0,2\pi]$。于是
+  \[
+    \int_{\partial\Omega}P\,\dd x+Q\,\dd y=\int_0^{2\pi}\frac{\eps^2}{\eps^2}\,\dd t=2\pi.
+  \]
+\end{solution}
+
+\begin{remark}
+  若上题中 $(0,0)\notin\overline{\Omega}$，则答案为 $0$。若原点恰在边界上，积分核在那里没有定义，不能直接套用以上结果。
+\end{remark}
+
+\begin{example}[非简单闭曲线与绕数]
+  当曲线不再要求简单时，上述积分记录的正是绕数。设 $\gamma:[a,b]\to\R^2\setminus\{0\}$ 是分段 $C^1$ 闭曲线，沿路选择连续辐角 $\theta$：因归一化向量 $\gamma/|\gamma|$ 一致连续，可把参数区间有限等分，使每段的方向都落在一个开半圆上，从而每段可用一支光滑的辐角函数，接点处加上适当的 $2\pi$ 整数倍使两侧相等。写 $(x,y)=r(\cos\theta,\sin\theta)$，逐段求导得到
+  \[
+   \frac1{2\pi}\int_\gamma\frac{x\,\dd y-y\,\dd x}{x^2+y^2}
+     =\frac{\theta(b)-\theta(a)}{2\pi}\in\Z.
+  \]
+  这个整数叫做曲线关于原点的绕数。逆时针一圈贡献 $1$，顺时针一圈贡献 $-1$。虽然每小段都能写成辐角的微分，绕原点一圈后辐角的值却可能改变，不能在整个去心平面上选取单值连续的辐角。
+\end{example}
+
+\begin{example}
+  设 $\Omega$ 为具有 $C^1$ 边界的有界开集，$u$ 在 $\overline\Omega$ 的某个开邻域内为 $C^2$，则
+  \[
+    \Delta u=\sum_{i=1}^n\frac{\partial^2 u}{\partial x_i^2}
+    =\operatorname{div}(\nabla u),
+    \qquad
+    \nabla u=\begin{pmatrix}
+      \dfrac{\partial u}{\partial x_1}\\[6pt]
+      \vdots\\[4pt]
+      \dfrac{\partial u}{\partial x_n}
+    \end{pmatrix},
+  \]
+  且
+  \[
+    \int_\Omega\Delta u\,\dd x=\int_{\partial\Omega}\frac{\partial u}{\partial n}\,\dd\sigma,
+    \qquad
+    \frac{\partial u}{\partial n}=\vec n\cdot\nabla u,
+  \]
+  其中 $\dfrac{\partial u}{\partial n}$ 为 $u$ 沿法向的导数。
+\end{example}
+
+进一步，考虑方程
+\[
+  \partial_t u-\Delta u=f,\qquad u=u(x,t);
+\]
+当 $\partial_t u=0$ 且源项与时间无关时，得到 Poisson 方程。若另给定边界上的外法向导数 $g$，则要求
+\[
+  -\Delta u=f(x),\qquad u=u(x),\qquad
+  \Bigl.\frac{\partial u}{\partial n}\Bigr|_{\partial\Omega}=g(x).
+\]
+上面的积分恒等式给出必要条件 $\int_\Omega f\,\dd x+\int_{\partial\Omega}g\,\dd\sigma=0$。这个符号来自方程中的 $-\Delta$。在导热系数取 $1$ 的约定下，向外流出的热通量密度为 $-\partial_n u=-g$。若区域内部持续产热，稳态要求产生的热量正好由边界流出。例如 $f\equiv1$ 且边界绝热 $g\equiv0$，只要区域非空，上述必要条件就不成立。
+
+\begin{example}
+  设 $\Omega\subset\R^3$ 为含原点的有界区域，边界分片光滑，$\partial\Omega$ 取外侧。计算
+  \[
+    \int_{\partial\Omega}
+    \frac{x\,\dd y\wedge\dd z+y\,\dd z\wedge\dd x+z\,\dd x\wedge\dd y}
+    {(x^2+y^2+z^2)^{\frac32}}.
+  \]
+\end{example}
+
+\begin{solution}
+  \textbf{思路：}\enspace  球面上的径向场正好平行于法向。去掉一个小球后，若剩余区域散度为零，就能把原曲面的通量换成球面上的通量。
+
+  定义
+  \[
+    (P,Q,R):=\frac{(x,y,z)}{(x^2+y^2+z^2)^{\frac32}}=:\vec f.
+  \]
+  则
+  \[
+    \operatorname{div}\vec f=\frac{\partial P}{\partial x}+\frac{\partial Q}{\partial y}
+    +\frac{\partial R}{\partial z},
+    \qquad
+    \frac{\partial P}{\partial x}
+    =\frac{1}{(x^2+y^2+z^2)^{\frac32}}
+    -\frac32\cdot\frac{2x\cdot x}{(x^2+y^2+z^2)^{\frac52}},
+  \]
+  故
+  \[
+    \operatorname{div}\vec f=\frac{3}{(x^2+y^2+z^2)^{\frac32}}
+    -\frac32\cdot\frac{2(x^2+y^2+z^2)}{(x^2+y^2+z^2)^{\frac52}}=0,
+    \qquad \forall (x,y,z)\ne(0,0,0).
+  \]
+
+  取 $\overline{B_\eps(0,0,0)}\subseteq\Omega$。由 Gauss 公式，
+  \begin{align*}
+    0&=\int_{\Omega\setminus \overline{B_\eps(0,0,0)}}\operatorname{div}\vec f\,\dd x\dd y\dd z\\
+     &=\int_{\partial\Omega}P\,\dd y\wedge\dd z+Q\,\dd z\wedge\dd x+R\,\dd x\wedge\dd y\\
+     &\qquad-\int_{\partial B_\eps(0,0,0)}P\,\dd y\wedge\dd z+Q\,\dd z\wedge\dd x+R\,\dd x\wedge\dd y.
+  \end{align*}
+  而
+  \begin{align*}
+    &\int_{\partial B_\eps(0,0,0)}(P,Q,R)\cdot(\dd y\wedge\dd z,\dd z\wedge\dd x,\dd x\wedge\dd y)\\
+    &\quad=\int_{\partial B_\eps(0,0,0)}
+      \frac{(x,y,z)}{(x^2+y^2+z^2)^{\frac32}}\cdot
+      \frac{(x,y,z)}{(x^2+y^2+z^2)^{\frac12}}\,\dd\sigma\\
+    &\quad=\int_{\partial B_\eps(0,0,0)}\frac{1}{\eps^2}\,\dd\sigma=4\pi.
+  \end{align*}
+  因此所求曲面积分等于 $4\pi$。
+\end{solution}
+
+\begin{remark}
+  \begin{enumerate}[label=(\arabic*)]
+    \item $\varphi(x,y,z)=\dfrac{1}{|(x,y,z)|}=\dfrac1r$ 满足
+      \[
+        \Delta\varphi=0,\quad\forall (x,y,z)\ne(0,0,0),
+        \qquad
+        \nabla\varphi=-\frac{(x,y,z)}{(x^2+y^2+z^2)^{\frac32}},
+      \]
+      从而 $\operatorname{div}(\nabla\varphi)=0$。
+    \item $\varphi(x,y)=\ln|(x,y)|=\ln r$ 满足
+      \[
+        \Delta\varphi=0,\quad (x,y)\ne(0,0),
+        \qquad
+        \nabla\varphi(x,y)=\frac{(x,y)}{x^2+y^2}.
+      \]
+    \item 若 $\varphi$ 在所论开集上为 $C^2$，令 $(P,Q)=\nabla^{\perp}\varphi:=(-\partial_y\varphi,\partial_x\varphi)$，即 $\nabla\varphi$ 逆时针旋转 $90^\circ$，则
+      \[
+        \frac{\partial P}{\partial x}+\frac{\partial Q}{\partial y}=0,
+        \qquad
+        \frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}=\Delta\varphi.
+      \]
+      例如
+      \[
+        \Bigl(-\frac{y}{x^2+y^2},\frac{x}{x^2+y^2}\Bigr)=\nabla^{\perp}\ln|(x,y)|,
+        \qquad
+        \operatorname{curl}(\nabla\varphi)=0.
+      \]
+    \item 更一般地，在 $\R^n\setminus\{0\}$ 上取径向场 $\vec f(x)=x/|x|^n$，直接计算得
+      \[
+        \operatorname{div}\vec f(x)=\frac{n}{|x|^n}-\frac{n|x|^2}{|x|^{n+2}}=0.
+      \]
+      对任意包含原点的有界 $C^1$ 区域 $\Omega\subset\R^n$，挖去小球 $\overline{B_\eps(0)}\subset\Omega$ 后由散度定理可知，外通量 $\int_{\partial\Omega}\vec f\cdot\vec n\,\dd\sigma$ 恒等于单位球面面积 $|\mathbb{S}^{n-1}|$（若 $0\notin\overline\Omega$，则通量为 $0$）。这一 $n$ 维奇点通量将在下一回证明 Brouwer 不动点定理时起到关键作用。
+  \end{enumerate}
+\end{remark}
+
+\BookSection{18.3}{Stokes 公式与旋度}
+
+平面上的环流已经能用一个偏导数之差来计算。将平面小片倾斜，三个坐标平面上的投影一般都不再是零。每个投影都给出一个偏导数之差，把它们放在一个向量里，正好得到旋度。
+
+设 $\Sigma\subset\R^3$ 为紧致的已定向 $C^2$ 曲面，$\partial\Sigma$ 由有限条分段 $C^1$ 简单闭曲线构成。
+
+\begin{courseconcept}
+\begin{definition}[边界的诱导定向]
+在边界的光滑点，记选定的曲面单位法向为 $n$。取切平面内垂直于边界、指向曲面外侧的单位向量 $\nu$，称为外余法向。规定正向单位切向量为 $\tau=n\times\nu$，即 $\nu\times\tau=n$。这就是右手定则。沿边界行走，头朝 $n$ 的方向，曲面就在左侧。
+\end{definition}
+\end{courseconcept}
+
+在水平圆盘最右端，若 $n$ 向上，则 $\tau$ 指向正 $y$ 方向。若从盘中挖掉一个同心圆盘，走到内圈最右端，$\nu$ 指向圆心，故 $\tau$ 反而指向负 $y$ 方向。这样外圈逆时针，内圈顺时针。翻转法向，边界积分也要变号。
+
+\Needspace{12\baselineskip}
+\begin{center}
+\begin{tikzpicture}[scale=.95,>=Stealth]
+ \fill[AnalysisShade] (-1.9,-1.25) rectangle (1.9,1.25);
+ \draw[CourseResult,thick] (-1.9,-1.25) rectangle (1.9,1.25);
+ \foreach \a/\b/\c/\d in {-.5/-1.25/.5/-1.25,1.9/-.52/1.9/.52,.5/1.25/-.5/1.25,-1.9/.52/-1.9/-.52}{
+  \draw[CourseResult,very thick,->] (\a,\b)--(\c,\d);
+ }
+ \draw (0,0) circle (.13);
+ \fill (0,0) circle (.043);
+ \node[below] at (0,-.18) {$n$ 直出纸面};
+ \fill (1.9,-.52) circle (1.5pt);
+ \draw[->,thick] (1.9,-.52)--(3.1,-.52) node[right] {$\nu$};
+ \node[right] at (1.98,.36) {$\tau$};
+ \node[align=left,right] at (3.85,.15) {在右边界取一点，\\外向量向右，\\正切向量向上。};
+\end{tikzpicture}
+\end{center}
+这里取一张平面面片便于核对符号。右边界上 $\nu\times\tau=n$。沿着另外三条边逐段走，区域都留在左手边。换成弯曲的面片，在每一点的切平面内作相同检验。
+
+\begin{courseboard}
+\begin{theorem}[Stokes 公式]
+  设 $\Sigma$ 为上述紧致定向曲面，$\partial\Sigma$ 及其上的诱导定向如上定义。若 $P,Q,R$ 均在包含 $\Sigma$ 的开邻域上为 $C^1$，则
+  \begin{align*}
+    \int_{\partial\Sigma}P\,\dd x+Q\,\dd y+R\,\dd z
+    &=\int_\Sigma\Bigl[\Bigl(\frac{\partial R}{\partial y}-\frac{\partial Q}{\partial z}\Bigr)
+      \dd y\wedge\dd z
+      +\Bigl(\frac{\partial P}{\partial z}-\frac{\partial R}{\partial x}\Bigr)
+      \dd z\wedge\dd x\\
+    &\qquad\qquad
+      +\Bigl(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\Bigr)
+      \dd x\wedge\dd y\Bigr],
+  \end{align*}
+  其中左端为曲线积分，右端为曲面积分。
+\end{theorem}
+\end{courseboard}
+
+\begin{remark}
+  若 $\Sigma$ 位于水平面 $z=z_0$ 且法向朝上，取 $R=0$，则 $\dd z$ 在所有切向量上都为零，上式变为
+  \[
+    \int_{\partial\Sigma}P\,\dd x+Q\,\dd y
+    =\int_\Sigma\Bigl(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\Bigr)
+    \dd x\wedge\dd y,
+  \]
+  即 Green 公式。若面位于斜平面，不能只凭 $R=0$ 去掉含 $\dd z$ 的项。例如取 $z=y$ 上 $0\le x,y\le1$ 的一块，法向朝上，取场 $(z,0,0)$。沿边界有 $\oint z\,\dd x=\oint y\,\dd x=-1$。若只保留 $Q_x-P_y$，两个环境偏导都是零，就会错算成零。正确的做法是先限制到图像上，或保留旋度的三个分量。这里旋度为 $(0,1,0)$，与有向面积向量 $(0,-1,1)$ 的内积正是 $-1$。
+\end{remark}
+
+\subsection{三维向量场的旋度}
+
+把三维空间中 Stokes 公式里的微分组合写成向量形式，就得到了刻画向量场局部旋转强度的旋度。
+
+\begin{courseconcept}
+\begin{definition}[三维向量场的旋度]
+  设 $\vec f=(P,Q,R)^{\mathsf{T}}$ 是 $\R^3$ 中开集上的 $C^1$ 向量场，定义
+  \[
+    \operatorname{curl}\vec f=\nabla\times\vec f
+    :=\begin{pmatrix}
+      \dfrac{\partial R}{\partial y}-\dfrac{\partial Q}{\partial z}\\[6pt]
+      \dfrac{\partial P}{\partial z}-\dfrac{\partial R}{\partial x}\\[6pt]
+      \dfrac{\partial Q}{\partial x}-\dfrac{\partial P}{\partial y}
+    \end{pmatrix}
+    =:\begin{pmatrix}a\\b\\c\end{pmatrix}
+    =\det\begin{pmatrix}
+      \vec e_1 & \vec e_2 & \vec e_3\\[2pt]
+      \dfrac{\partial}{\partial x} & \dfrac{\partial}{\partial y} & \dfrac{\partial}{\partial z}\\[6pt]
+      P & Q & R
+    \end{pmatrix},
+  \]
+  称为三维向量场 $\vec f$ 的{\bfseries 旋度}（也记作 $\operatorname{rot}\vec f$）。
+\end{definition}
+\end{courseconcept}
+
+上述含偏导数的行列式只用来记忆符号，展开时偏导数只作用于场的分量，不对基向量或法向量的分量求导。于是 Stokes 公式右端可写作
+\begin{align*}
+  \int_\Sigma a\,\dd y\wedge\dd z+b\,\dd z\wedge\dd x+c\,\dd x\wedge\dd y
+  &=\int_\Sigma(a,b,c)\cdot\vec n\,\dd\sigma
+  =\int_\Sigma\det\begin{pmatrix}
+    \dfrac{\partial}{\partial x} & P & n_1\\[6pt]
+    \dfrac{\partial}{\partial y} & Q & n_2\\[6pt]
+    \dfrac{\partial}{\partial z} & R & n_3
+  \end{pmatrix}\dd\sigma,
+\end{align*}
+其中 $\vec n=(n_1,n_2,n_3)$ 为曲面的单位法向量。
+
+旋度的三个分量正好编码了导数矩阵 $D\vec f$ 的反对称部分。记 $\operatorname{curl}\vec f=(a,b,c)^{\mathsf{T}}$，则
+\[
+  D\vec f-(D\vec f)^{\mathsf{T}}
+  =\begin{pmatrix}
+    0 & \dfrac{\partial P}{\partial y}-\dfrac{\partial Q}{\partial x}
+      & \dfrac{\partial P}{\partial z}-\dfrac{\partial R}{\partial x}\\[8pt]
+    \dfrac{\partial Q}{\partial x}-\dfrac{\partial P}{\partial y} & 0
+      & \dfrac{\partial Q}{\partial z}-\dfrac{\partial R}{\partial y}\\[8pt]
+    \dfrac{\partial R}{\partial x}-\dfrac{\partial P}{\partial z}
+      & \dfrac{\partial R}{\partial y}-\dfrac{\partial Q}{\partial z} & 0
+  \end{pmatrix}
+  =\begin{pmatrix}
+    0 & -c & b\\
+    c & 0 & -a\\
+    -b & a & 0
+  \end{pmatrix},
+\]
+并且对任意向量 $(u,v,w)^{\mathsf{T}}\in\R^3$ 有
+\[
+  \bigl(D\vec f-(D\vec f)^{\mathsf{T}}\bigr)
+  \begin{pmatrix}u\\v\\w\end{pmatrix}
+  =\begin{pmatrix}bw-cv\\cu-aw\\av-bu\end{pmatrix}
+  =\begin{pmatrix}a\\b\\c\end{pmatrix}\times
+  \begin{pmatrix}u\\v\\w\end{pmatrix}.
+\]
+
+\begin{proof}[Stokes 公式的证明]
+  \textbf{思路：}\enspace  把曲线积分写回参数平面，便能用 Green 公式。求导时参数化的二阶混合偏导两两抵消，剩下的一阶导数组合正好给出 $D\vec f-(D\vec f)^{\mathsf{T}}$，进而化为旋度与有向面积元的乘积。
+
+  先证明一张参数片的情形。设 $\Sigma$ 有参数表示
+  \[
+    \vec r=\vec r(u,v)=\begin{pmatrix}
+      x(u,v)\\ y(u,v)\\ z(u,v)
+    \end{pmatrix},
+    \qquad (u,v)\in D\subseteq\R^2,
+  \]
+  其中 $D$ 是有界平面区域的闭包，边界分段 $C^1$，$\vec r$ 可延拓为邻域上的 $C^2$ 映射，在 $D$ 上单射且正则。选参数次序使 $\vec r_u\times\vec r_v$ 指向给定一侧，则 $\partial D$ 的正向映为 $\partial\Sigma$ 的诱导方向。
+
+  \textbf{怎样把边界上的微分写回参数平面？} 给 $\partial D$ 的一段加上参数 $t$，写 $(u,v)=(u(t),v(t))$。它在空间中的像是 $\vec r(u(t),v(t))$。以第一项为例，链式法则给出
+  \[
+      P\,x'(t)=P(\vec r(u(t),v(t)))\bigl(x_u u'(t)+x_v v'(t)\bigr).
+  \]
+  两边乘 $\dd t$ 并积分，右边两项便分别成为含 $\dd u$ 和 $\dd v$ 的曲线积分。因而下面的替换可由一元求导逐项验证。为使式子简短，参数域内的 $P,Q,R$ 均已与 $\vec r$ 复合，
+  \begin{align*}
+    \int_{\partial\Sigma}P\,\dd x+Q\,\dd y+R\,\dd z
+    &=\int_{\partial D}\Bigl[P\Bigl(\frac{\partial x}{\partial u}\dd u+\frac{\partial x}{\partial v}\dd v\Bigr)
+      +Q\Bigl(\frac{\partial y}{\partial u}\dd u+\frac{\partial y}{\partial v}\dd v\Bigr)\\
+    &\qquad\qquad +R\Bigl(\frac{\partial z}{\partial u}\dd u+\frac{\partial z}{\partial v}\dd v\Bigr)\Bigr]\\
+    &=\int_{\partial D}\vec f\cdot\frac{\partial\vec r}{\partial u}\,\dd u
+      +\vec f\cdot\frac{\partial\vec r}{\partial v}\,\dd v,
+    \qquad \vec f=(P,Q,R).
+  \end{align*}
+  由 Green 公式，
+  \begin{align*}
+    \int_{\partial D}\vec f\cdot\frac{\partial\vec r}{\partial u}\,\dd u
+      +\vec f\cdot\frac{\partial\vec r}{\partial v}\,\dd v
+    &=\iint_D\Bigl[
+      \frac{\partial}{\partial u}\Bigl(\vec f\cdot\frac{\partial\vec r}{\partial v}\Bigr)
+      -\frac{\partial}{\partial v}\Bigl(\vec f\cdot\frac{\partial\vec r}{\partial u}\Bigr)\Bigr]\dd u\dd v\\
+    &=\iint_D\Bigl(\frac{\partial\vec f}{\partial u}\cdot\frac{\partial\vec r}{\partial v}
+      -\frac{\partial\vec f}{\partial v}\cdot\frac{\partial\vec r}{\partial u}\Bigr)\dd u\dd v\\
+    &=\iint_D\Bigl[\Bigl(D\vec f\,\frac{\partial\vec r}{\partial u}\Bigr)\cdot
+      \frac{\partial\vec r}{\partial v}
+      -\Bigl(D\vec f\,\frac{\partial\vec r}{\partial v}\Bigr)\cdot
+      \frac{\partial\vec r}{\partial u}\Bigr]\dd u\dd v,
+  \end{align*}
+  第一步使用 Green 公式。第二步中有两项 $\vec f\cdot\partial_u\vec r_v$ 和 $-\vec f\cdot\partial_v\vec r_u$，由 $\vec r\in C^2$ 互相抵消。这就是本证明对参数化比对向量场多要求一阶导数的地方。第三步中 $D\vec f$ 为原场对空间变量求导得到的 $3\times3$ 导数矩阵，在 $\vec r(u,v)$ 处取值。再用 $\vec a\cdot\vec b=\vec a^{\mathsf{T}}\vec b$，得
+  \begin{align*}
+    &\phantom{=}\iint_D\Bigl(\bigl(D\vec f-(D\vec f)^{\mathsf{T}}\bigr)
+      \frac{\partial\vec r}{\partial u}\Bigr)\cdot\frac{\partial\vec r}{\partial v}\,\dd u\dd v\\
+    &=\iint_D\Bigl(\begin{pmatrix}a\\b\\c\end{pmatrix}\times\frac{\partial\vec r}{\partial u}\Bigr)
+      \cdot\frac{\partial\vec r}{\partial v}\,\dd u\dd v
+    =\iint_D\det\begin{pmatrix}
+      a & \dfrac{\partial x}{\partial u} & \dfrac{\partial x}{\partial v}\\[6pt]
+      b & \dfrac{\partial y}{\partial u} & \dfrac{\partial y}{\partial v}\\[6pt]
+      c & \dfrac{\partial z}{\partial u} & \dfrac{\partial z}{\partial v}
+    \end{pmatrix}\dd u\dd v\\
+    &=\iint_D\Bigl(a\,\frac{\partial(y,z)}{\partial(u,v)}
+      +b\,\frac{\partial(z,x)}{\partial(u,v)}
+      +c\,\frac{\partial(x,y)}{\partial(u,v)}\Bigr)\dd u\dd v\\
+    &=\iint_\Sigma a\,\dd y\wedge\dd z+b\,\dd z\wedge\dd x+c\,\dd x\wedge\dd y.
+  \end{align*}
+
+  \textbf{从单片拼回整张曲面：} 用有限个定向参数片覆盖曲面，边界处取带边界的片。在环境空间取从属于这些片所在邻域的光滑单位分解 $\{\varphi_j\}$，使和在曲面附近为 $1$（可对曲面的一个紧邻域用前面的引理）。对 $\varphi_j\vec f$ 用单片公式，沿参数片人为截出的边缘场已为零，只有真正的曲面边界留下。由 $\sum_j\varphi_j\vec f=\vec f$ 在邻域内成立，对两边取旋度再相加，便得到一般公式。
+\end{proof}
+
+\begin{example}
+  计算第二型曲线积分
+  \[
+    I=\oint_{\Gamma_h}(y^2-z^2)\,\dd x+(z^2-x^2)\,\dd y+(x^2-y^2)\,\dd z,
+  \]
+  其中 $\Gamma_h$ 为平面 $x+y+z=h$（$h\in(-1,1)$）与球面 $x^2+y^2+z^2=1$ 的交线，从 $z$ 轴正向看去取逆时针。
+\end{example}
+
+\begin{solution}
+  \textbf{思路：}\enspace  选一张边界相同而法向固定的曲面。平面方程会让旋度沿法向的分量成为常数。
+
+  设平面 $x+y+z=h$ 被 $\Gamma_h$ 所围部分记为 $S_h$，取法向量向上。这样它在 $\Gamma_h$ 上的诱导定向与给定 $\Gamma_h$ 的定向相容。
+
+  $S_h$ 上的单位法向量是
+  \[
+    \vec n=\Bigl(\frac1{\sqrt3},\frac1{\sqrt3},\frac1{\sqrt3}\Bigr).
+  \]
+  $S_h$ 为一个圆盘，中心为 $\bigl(\frac h3,\frac h3,\frac h3\bigr)$，半径 $r_h$ 满足
+  \[
+    r_h^2+\Bigl|\Bigl(\frac h3,\frac h3,\frac h3\Bigr)\Bigr|^2=1
+    \qquad\Longrightarrow\qquad
+    r_h=\sqrt{1-\frac{h^2}{3}}.
+  \]
+
+  为什么挑平面圆盘，而不取同一条圆周截下的球面帽？两者都能配出同一条正向边界。先算场的旋度
+  \[
+     -2(y+z,z+x,x+y).
+  \]
+  在圆盘上，与常向量 $(1,1,1)/\sqrt3$ 作内积只剩 $-4h/\sqrt3$，无需继续参数化。由 Stokes 公式，
+  \begin{align*}
+    I&=\iint_{S_h}\det\begin{pmatrix}
+      \dfrac{\partial}{\partial x} & y^2-z^2 & \dfrac1{\sqrt3}\\[8pt]
+      \dfrac{\partial}{\partial y} & z^2-x^2 & \dfrac1{\sqrt3}\\[8pt]
+      \dfrac{\partial}{\partial z} & x^2-y^2 & \dfrac1{\sqrt3}
+    \end{pmatrix}\dd\sigma
+    =\iint_{S_h}-\frac{4}{\sqrt3}(x+y+z)\,\dd\sigma\\
+    &=-\frac{4}{\sqrt3}\int_{S_h}h\,\dd\sigma
+    =-\frac{4h}{\sqrt3}\,\pi\Bigl(1-\frac{h^2}{3}\Bigr).
+  \end{align*}
+\end{solution}
+
+\begin{example}[斜三角形上逐边验算 Stokes 公式]
+  取第一卦限内的平面三角形 $\Sigma=\{(x,y,z)\mid x+y+z=1,\ x,y,z\ge 0\}$，法向朝上，并取向量场 $\vec F(x,y,z)=(-y,z,x)$。分别用 Stokes 公式与直接沿边界逐段积分计算 $\oint_{\partial\Sigma}\vec F\cdot\vec\tau\,\dd s$。
+\end{example}
+
+\begin{solution}
+  按 $x,y,z$ 轴的顺序记三角形的三个截点为 $A=(1,0,0)$、$B=(0,1,0)$、$C=(0,0,1)$。计算
+  \[
+    \overrightarrow{AB}\times\overrightarrow{AC}=(-1,1,0)\times(-1,0,1)=(1,1,1),
+  \]
+  其 $z$ 分量为正（朝上），故与上侧法向相容的正向边界为 $A\to B\to C\to A$，且三角形的有向面积向量为 $\frac12(1,1,1)$。又 $\operatorname{curl}\vec F=(-1,-1,1)$，由 Stokes 公式立得
+  \[
+    \oint_{\partial\Sigma}\vec F\cdot\vec\tau\,\dd s
+    =\iint_\Sigma(\operatorname{curl}\vec F)\cdot\vec n\,\dd\sigma
+    =\frac12(-1,-1,1)\cdot(1,1,1)=-\frac12.
+  \]
+  另一方面，直接沿三条边作曲线积分：在 $AB$、$BC$、$CA$ 上依次取参数化 $(1-t,t,0)$、$(0,1-t,t)$、$(t,0,1-t)$（$t\in[0,1]$），三段上 $-y\,\dd x+z\,\dd y+x\,\dd z$ 依次化为 $t\,\dd t$、$-t\,\dd t$、$-t\,\dd t$，相加积分得
+  \[
+    \int_0^1(t-t-t)\,\dd t=-\frac12,
+  \]
+  与 Stokes 公式的结果完全一致。若三角形改取下侧法向，三条边须全部反向，积分变号为 $1/2$。
+\end{solution}
+
+\subsection{旋度的几何与物理含义}
+
+设 $\vec F=(P,Q,R)^{\mathsf{T}}$ 为流速场，记 $\operatorname{curl}\vec F=(a,b,c)^{\mathsf{T}}=:c_0$。在微小时间 $\Delta t$ 内，位置 $x$ 与邻近点 $x+\Delta x$ 分别运动到 $x+\vec F(x)\Delta t$ 与 $x+\Delta x+\vec F(x+\Delta x)\Delta t$，二者之差的一阶近似为
+\[
+  \Delta x+\bigl(\vec F(x+\Delta x)-\vec F(x)\bigr)\Delta t
+  \approx \bigl(\operatorname{Id}+D\vec F(x)\,\Delta t\bigr)\Delta x,
+\]
+此即局域空间形变的一阶近似。将导数矩阵 $D\vec F$ 分解为对称部分与反对称部分：
+\[
+  D\vec F\,\Delta x
+  =\frac12\bigl(D\vec F+(D\vec F)^{\mathsf{T}}\bigr)\Delta x
+  +\frac12\bigl(D\vec F-(D\vec F)^{\mathsf{T}}\bigr)\Delta x,
+\]
+其中对称部分刻画伸缩形变，反对称部分刻画无穷小刚体旋转。
+
+例如剪切流 $\vec F(x,y,z)=(0,kx,0)$ 沿每一条竖线速度相同，相邻竖线的速度却不同。放一块小圆片在 $xy$ 平面上，右半边和左半边的运动使圆片既有转动也有拉伸。在前两个坐标上，
+\[
+ \begin{pmatrix}0&0\\ k&0\end{pmatrix}
+ =\frac{k}{2}\begin{pmatrix}0&1\\1&0\end{pmatrix}
+  +\frac{k}{2}\begin{pmatrix}0&-1\\1&0\end{pmatrix}.
+\]
+第一项沿 $(1,1)$ 和 $(1,-1)$ 两个方向有相反的伸缩率，第二项是角速度 $k/2$ 的无穷小旋转。下面说明只有对称部分影响长度的一阶变化。
+
+对固定的非零 $\Delta x$，展开长度平方，
+\begin{align*}
+  \bigl|\bigl(\operatorname{Id}+\Delta t\,D\vec F\bigr)\Delta x\bigr|^2
+  &=\Delta x^{\mathsf{T}}\bigl(\operatorname{Id}+\Delta t\,D\vec F\bigr)^{\mathsf{T}}
+    \bigl(\operatorname{Id}+\Delta t\,D\vec F\bigr)\Delta x\\
+  &=|\Delta x|^2+\Delta t\,\Delta x^{\mathsf{T}}\bigl(D\vec F+(D\vec F)^{\mathsf{T}}\bigr)\Delta x
+    +O(\Delta t^2),
+\end{align*}
+从而
+\[
+  \bigl|\bigl(\operatorname{Id}+\Delta t\,D\vec F\bigr)\Delta x\bigr|
+  =|\Delta x|+\frac{\Delta t}{2}\cdot\frac{1}{|\Delta x|}
+  \Delta x^{\mathsf{T}}\bigl(D\vec F+(D\vec F)^{\mathsf{T}}\bigr)\Delta x+O(\Delta t^2).
+\]
+
+\begin{classroomqa}[只量长度，能分辨小圆片转了多少吗？]
+写 $A=D\vec F$，$S=(A+A^{\mathsf{T}})/2$，取圆心出发的任一单位向量 $v$。上式说明这条半径的长度变化率是 $v^{\mathsf{T}}Av=v^{\mathsf{T}}Sv$。所以把 $A$ 换成 $S$，无论量哪一条半径，初始伸缩率都不变。若还跟踪半径末端的位置，两个速度却差了 $(A-S)v$，它垂直于 $v$。
+
+这里的“长度不变”限于一阶。譬如 $W=A-S$ 时，
+\[
+ |v+\Delta t\,Wv|^2=1+(\Delta t)^2|Wv|^2.
+\]
+只有忽略二阶量时，这一步直线位移才与转动给出相同的长度。真正的刚体转动沿圆弧走，保持长度的等式才对每个时刻成立。
+\end{classroomqa}
+
+再考察反对称部分 $\frac12 M:=\frac12\bigl(D\vec F-(D\vec F)^{\mathsf{T}}\bigr)$ 的谱结构与旋转轴。因前面已证 $Mw=c_0\times w$，旋度为零时 $M=0$；旋度非零（$c_0\ne 0$）时 $Mc_0=0$ 且 $\det M=0$，故 $c_0=(a,b,c)^{\mathsf{T}}$ 恰为特征值 $0$ 对应的特征向量（即局部旋转轴方向）。取 $e_3=c_0/|c_0|$，在正交平面内任选单位向量 $e_1$，再取 $e_2=e_3\times e_1$，则
+\[
+  Me_1=|c_0|e_2,\qquad Me_2=-|c_0|e_1,\qquad
+  \det(\lambda I-M)=\lambda\bigl(\lambda^2+|c_0|^2\bigr).
+\]
+因此表示局部刚体旋转的矩阵 $\frac12 M$ 的另两个特征值为共轭纯虚数 $\pm\frac{\ii}{2}|c_0|$，其模 $|c_0|/2$ 正是绕 $c_0$ 轴的角速度大小。换言之，速度场 $\vec F$ 诱导的局部刚体旋转的角速度向量为 $\frac12\operatorname{curl}\vec F$（例如从 $x$ 轴正向看向原点，$a>0$ 时绕 $x$ 轴的旋转分量为逆时针，$a<0$ 时为顺时针）。
+
+\begin{classroomqa}[同一刚体上各点运动的速度一样吗？]
+取速度场 $U(x,y,z)=(-\omega y,\omega x,0)$。质点满足 $\dot x=-\omega y$、$\dot y=\omega x$、$\dot z=0$。于是半径 $r$ 与高度 $z$ 不变，且
+\[
+ x(t)=r\cos(\omega t+\theta_0),\qquad y(t)=r\sin(\omega t+\theta_0).
+\]
+所有偏离转轴的质点角速度相同，线速度的大小却为 $|\omega|r$。直接算得 $\nabla\times U=(0,0,2\omega)$，恰好是角速度向量的两倍。若同时把两个方程中的 $\omega$ 换成 $2\omega$，角速度便加倍。
+\end{classroomqa}
+
+三维中特有的便利是，一个向量便能描述这样的反对称矩阵。四维中可在两个正交坐标平面内分别以角速度 $\omega_1,\omega_2$ 旋转，矩阵由两个二维反对称块组成。二者均非零时矩阵没有非零的零特征向量，已经找不到一根静止的转轴。下一回的交替双线性型（$2$-形式）提供了不依赖于三维叉积的语言。
+
+\noindent\textbf{Stokes 公式的再认识：}
+\[
+  \int_{\partial\Sigma}\vec F\cdot\vec\tau\,\dd s=\int_\Sigma(\nabla\times\vec F)\cdot\vec n\,\dd\sigma,
+\]
+左端为环量（circulation），右端的被积函数则是 $\vec F$ 所诱导的局部刚体旋转的角速度向量在 $\vec n$ 方向上的投影的两倍。特别地，以点 $p$ 为心、单位法向为 $\vec n$ 的小圆盘 $D_r$ 上，正向环流除以面积 $\pi r^2$ 等于 $(\nabla\times\vec F)\cdot\vec n$ 的盘平均；对 $C^1$ 场令 $r\downarrow 0$，极限即为 $(\nabla\times\vec F)(p)\cdot\vec n$，这直接答复了本章开头关于小块环流密度的问题。
+
+\begin{chapterreview}
+\ReviewSection{从公共边相消到局部密度}
+相邻区域公共边反向抵消的直观，在本章被精确化为两类不依赖坐标轴选取的局部密度。对点 $p$ 邻域内的 $C^1$ 向量场 $\vec f$，以 $p$ 为心、半径为 $r$ 的小球边界净外通量除以球体积，等于散度 $\operatorname{div}\vec f$ 的球平均，令 $r\downarrow 0$ 便得 $\operatorname{div}\vec f(p)=\operatorname{tr}(D\vec f(p))$，它衡量局部的净源强；二维中将场旋转直角即可在通量与环流之间互换，从而连通平面 Green 公式与二维散度定理，而全纯函数的实部与虚部因调和也给出边界净外法向通量为零的典型例子（但局部流出与流入仍可相互抵消）。在三维空间中，以 $p$ 为心、单位法向为 $\vec n$ 的小圆盘正向环流除以盘面积，等于 $(\operatorname{curl}\vec f)\cdot\vec n$ 的盘平均，令 $r\downarrow 0$ 得到旋度在 $\vec n$ 上的分量；由导数矩阵的对称与反对称分解可见，只有对称部分决定一阶长度伸缩率，而反对称部分由 $\frac12\operatorname{curl}\vec f$ 决定，它恰是流速场诱导的局部刚体角速度向量，只测量一阶长度变化无法分辨转动。
+
+\ReviewSection{证明架构与典型应用}
+高维散度定理把一维截线上的 Newton--Leibniz 公式推广到一般有界 $C^1$ 区域，其证明依赖三道支柱：（1）紧集有限开覆盖下的三层半径光滑单位分解，将场光滑拆入内含于 $C^1$ 定义域 $W$ 的内部开集与边界图像邻域，且边界块向邻域外补零后仍跨过 $\partial\Omega$ 保持 $C^1$；（2）散度与通量在刚体运动 $y=Ax+b$ 下的不变性（由 $D\vec{\tilde f}=A(D\vec f)A^{-1}$ 与 Gram 矩阵不变推出）；（3）边界局部拉直 $t=y_n-\varphi(\hat y)$，把水平求导转化为边界项与已处理的竖直导数，再由 $n$ 维图像参数化的 Gram 矩阵 $I_{n-1}+\nabla\varphi\,\nabla\varphi^{\mathsf T}$ 核对面积元 $\sqrt{1+|\nabla\varphi|^2}\,\dd\hat y$ 并与外法向精确配对。Stokes 公式的证明则将曲线积分拉回参数平面，借 $C^2$ 参数化消去二阶混合偏导，再由 $D\vec f-(D\vec f)^{\mathsf{T}}$ 读出旋度并用单位分解拼回整张曲面。
+
+应用时须格外留意两个陷阱。一是奇点与挖孔：无论是绕数积分 $\oint\frac{-y\,\dd x+x\,\dd y}{x^2+y^2}=2\pi$，还是空间奇点通量 $\int_{\partial\Omega}\frac{x}{|x|^n}\cdot\vec n\,\dd\sigma=|\mathbb{S}^{n-1}|$，挖去小球后内边界的诱导定向都与小球本身的外向相反，圆环内圈顺时针与内球面朝向原点的负号皆由此而来。二是换面或投影时的定向与限制：用 Green 公式推导多边形鞋带面积公式、用径向场 $\vec f=x/n$ 由球体积推出球面面积、用 $-\Delta u=f$ 检验稳态热平衡的相容条件 $\int_\Omega f+\int_{\partial\Omega}g=0$，以及用平面圆盘换掉球面帽或在斜三角形上验算 Stokes 公式，都须核对“区域在左侧”或右手定则 $\nu\times\tau=n$，在斜面上更不可只凭 $R=0$ 略去含 $\dd z$ 的项。
+
+\ReviewSection{四条基本公式的合流与通向微分形式}
+把本章与一元微积分对照，四条核心公式呈现出完全一致的结构：
+\begin{itemize}
+  \item Newton--Leibniz 公式：$\displaystyle\int_a^b F'(x)\,\dd x=F(b)-F(a)$（$1$ 维区间与 $0$ 维端点）；
+  \item Green 公式：$\displaystyle\iint_\Omega(Q_x-P_y)\,\dd x\dd y=\oint_{\partial\Omega}P\,\dd x+Q\,\dd y$（$2$ 维平面区域与闭曲线）；
+  \item 经典 Stokes 公式：$\displaystyle\iint_\Sigma(\nabla\times\vec F)\cdot\vec n\,\dd\sigma=\oint_{\partial\Sigma}\vec F\cdot\vec\tau\,\dd s$（$3$ 维空间曲面与边界曲线）；
+  \item Gauss 散度定理：$\displaystyle\int_\Omega\operatorname{div}\vec f\,\dd x=\int_{\partial\Omega}\vec f\cdot\vec n\,\dd\sigma$（$n$ 维区域与 $(n-1)$ 维边界）。
+\end{itemize}
+它们都在说“区域内部某种导数的积分等于诱导定向边界上原量的积分”。但在四维空间中，两个正交平面同时旋转时甚至可能没有非零的静止转轴。更一般地，当 $n\ge4$ 时，反对称矩阵 $D\vec F-(D\vec F)^{\mathsf{T}}$ 有 $n(n-1)/2>n$ 个独立分量，不再能像三维中那样缩并为一个向量。为了用不依赖三维叉积的坐标无关语言统一全部维数的微积分基本定理，下一回将引入外代数、交替双线性型乃至一般 $q$-形式与外微分算子 $\dd$，把上述公式尽数收束为 $\int_\Omega\dd\eta=\int_{\partial\Omega}\eta$。
+\end{chapterreview}
+\begin{furtherreading}
+《下册》第 68 页引理 18.1.1 从小球通量读出导数矩阵的迹。第 76 页例 18.1.7 在奇点处挖去小球，再按《101 数分教材勘误表》第 10 页的修订检查图 18.4 的边界诱导方向。检查内球面外法向与所挖小球本身的外法向为何相反。
+\end{furtherreading}

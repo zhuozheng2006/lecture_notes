@@ -1,0 +1,44 @@
+\begin{RefUnit}{18.1}
+\Topic{18.1}{局部导数与边界通量}
+\Fact{平面 Green 公式}{设 $D$ 为有界分片光滑区域，$P,Q$ 在其闭包邻域为 $C^1$，沿边界行走使区域在左侧。则
+\[
+ \oint_{\partial D} P\,\dd x+Q\,\dd y
+ =\iint_D(Q_x-P_y)\,\dd x\dd y .
+\]}
+\Reason{在可沿竖线切开的简单区域先积 $P_y$，得到上边值减下边值，正向边界却是下边向右、上边向左，故有负号。沿横线积 $Q_x$ 对应右边向上、左边向下。能分成有限个简单区域时逐块相加，公共边方向相反。一般分片光滑情形在此引用相应的 Green 定理。}
+\Fact{二维散度与环流的互换}{按区域在左侧的方向行走（外圈逆时针、内圈顺时针），正向单位切向量 $\tau$ 顺时针旋转直角给出外单位法向 $n=(\tau_2,-\tau_1)$，于是平面 Green 公式与二维散度定理 $\iint_D(P_x+Q_y)\,\dd x\dd y=\oint_{\partial D}(P,Q)\cdot n\,\dd s$ 彼此等价。}
+\Reason{将 Green 公式中的 $(P,Q)$ 换成 $(-Q,P)$，由 $(-Q,P)\cdot\tau=(P,Q)\cdot n$ 得二维散度定理；反过来对 $(Q,-P)$ 用散度定理，边界上 $(Q,-P)\cdot n=(P,Q)\cdot\tau$，内部散度是 $Q_x-P_y$，即回到 Green 公式。}
+\Fact{调和函数的净通量}{在上述区域的闭包邻域，若 $u$ 为 $C^2$ 调和函数（$u_{xx}+u_{yy}=0$），则 $\oint_{\partial D}\frac{\partial u}{\partial n}\,\dd s=\iint_D\Delta u\,\dd x\dd y=0$；特别地，若 $u+\ii v$ 全纯且 $u,v$ 为 $C^2$，由 $u_x=v_y,\ u_y=-v_x$ 可得 $\Delta u=\Delta v=0$，故两者边界外法向通量均为零。这只说明净通量为零，如单位圆盘上 $u=x$ 在右半圈流出、左半圈流入。}
+\Fact{复可导与局部形变}{若 $f'(z_0)=a+\ii b$，则实微分的两列为 $(a,b)^{\mathsf T}$ 与 $(-b,a)^{\mathsf T}$。导数非零时，两列正交且等长，小正方形在一阶近似下只发生旋转与等比伸缩。导数为零时，一阶像缩成一点。}
+\Fact{单位分解}{给定紧集 $K$ 和它的有限开覆盖 $\{V_\alpha\}$，对每点取 $B_{2\eps_x}(x)\subset V_\alpha$，再由紧性选有限子覆盖 $\{B_{\eps_i/2}(x_i)\}$。取光滑鼓包 $0\le\eta_i\le1$ 在 $B_{\eps_i/2}(x_i)$ 上为 $1$ 且支集含于 $\overline{B_{\eps_i}(x_i)}\subset B_{2\eps_i}(x_i)$。令 $\psi_i=\eta_i\prod_{j<i}(1-\eta_j)$，则 $\sum_i\psi_i=1-\prod_i(1-\eta_i)$ 在 $K$ 的一个开邻域内恒为 $1$。对每个 $i$ 仅选一个包含其支集的 $V_\alpha$ 并归并求和，即得从属于 $\{V_\alpha\}$ 的光滑单位分解 $\{\varphi_\alpha\}$。}
+\Fact{刚体换坐标}{令 $y=Qx+b$，$Q\in O(n)$ 正交，场与法向分别换为 $Y(y)=QX(x)$ 和 $Qn(x)$。由 $DY=Q(DX)Q^{-1}$ 知散度不变，内积和面积元（由 $(QJ)^{\mathsf T}(QJ)=J^{\mathsf T}J$）也不变。只转区域而不转向量场一般得不到同一通量。}
+\Fact{散度定理}{设 $\Omega\subset\R^n$ 为有界 $C^1$ 区域，取外单位法向 $n$，$X$ 在 $\overline\Omega$ 的某个开邻域 $W$ 上为 $C^1$。则 $\int_{\partial\Omega}X\cdot n\,\dd\sigma=\int_\Omega\operatorname{div}X\,\dd x$，其中 $\operatorname{div}X=\sum_{j=1}^n\partial_jX_j=\operatorname{tr}(DX)$。}
+\Reason{将各边界图像邻域 $U_k$ 缩小至 $U_k\subseteq W$，连同内部开集 $\Omega$ 覆盖 $\overline\Omega$ 并取单位分解 $\{\varphi_k\}$。内部块沿坐标轴积分两端为零；边界块 $\varphi_k X$ 在 $U_k$ 外补零后仍为全空间 $C_c^1$ 场（跨过 $\partial\Omega$ 保持 $C^1$），经刚体运动将边界化为图像 $y_n=g(\hat y)$ 且区域在其上方。末分量直接积出下端值的负数；对前 $n-1$ 分量令 $t=y_n-g(\hat y)$ 将底边拉平并把上限延至补零区 $2h$，水平求导减去复合项 $\partial_n X_j\,\partial_j g$，再作竖直积分合成 $X\cdot(\nabla g,-1)$。由图像参数化 Gram 矩阵 $I_{n-1}+\nabla g\,\nabla g^{\mathsf T}$ 得面积元 $\sqrt{1+|\nabla g|^2}\,\dd\hat y$，恰与外单位法向 $(\nabla g,-1)/\sqrt{1+|\nabla g|^2}$ 约去分母。各块相加时 $\sum_k\nabla\varphi_k=0$，还原原场。}
+\end{RefUnit}
+\Needspace{13\baselineskip}
+\begin{RefUnit}{18.2}
+\Topic{18.2}{体积、面积与挖孔}
+\Fact{面积与环流}{逆时针简单多边形的顶点按顺序为 $(x_i,y_i)$，末尾重复首点。由 $\frac12\oint(x\,\dd y-y\,\dd x)$ 得面积 $\frac12\sum_i(x_i y_{i+1}-x_{i+1}y_i)$。沿任意避开原点的分段光滑闭路，$\oint(x\,\dd y-y\,\dd x)/(x^2+y^2)$ 等于绕数的 $2\pi$ 倍，不能只看去心平面上旋度为零。}
+\Fact{热平衡}{设 $\Omega$ 为有界 $C^1$ 区域，$u$ 在闭包邻域为 $C^2$。若 $-\Delta u=f$ 且外法向导数为 $g$，对场 $\nabla u$ 用散度定理，必有 $\int_\Omega f+\int_{\partial\Omega}g=0$。导热系数为 $1$ 时，边界向外流出的热通量密度为 $-g$。}
+\Fact{选场与球面面积}{在 $\R^n$ 中取径向场 $X(x)=x/n$，散度恒为 $1$。故有界 $C^1$ 区域的体积为 $V(\Omega)=\frac1n\int_{\partial\Omega}x\cdot n\,\dd\sigma$。在半径为 $r$ 的球面 $\partial B_r(0)$ 上 $n=x/r$、$x\cdot n=r$，立得球面面积 $|\partial B_r(0)|=\frac{n}{r}V(B_r(0))$（如三维单位球体积 $4\pi/3$ 给出面积 $4\pi$）。}
+\Fact{辨认径向场}{在三维去心空间，$x/|x|^3=-\nabla(1/|x|)$。在二维去心平面，$x/|x|^2=\nabla\ln|x|$。两势均调和。在 $u$ 为 $C^2$ 的平面开集上，将梯度逆时针转直角得到 $\nabla^\perp u=(-u_y,u_x)$，散度恒为零，旋度为 $\Delta u$。}
+\Fact{奇点通量}{在原点以外取 $X(x)=x/|x|^n$。对含原点的有界 $C^1$ 区域，外通量等于单位球面面积 $|\mathbb{S}^{n-1}|$。}
+\Reason{逐分量求导得 $\operatorname{div}X=n|x|^{-n}-n|x|^{-n-2}|x|^2=0$。挖掉内部小球，剩余区域的内边界法向朝向原点，所以外通量等于小球自身的外通量。小球上被积函数恒为 $r^{1-n}$，正好与面积中的 $r^{n-1}$ 抵消。}
+\Pitfall{若原点在区域闭包以外，直接用散度定理得零。若原点恰在边界上，不能把前两种结论套过来。}
+\end{RefUnit}
+\begin{RefUnit}{18.3}
+\Topic{18.3}{旋度与环流}
+\Fact{Stokes 公式}{设 $\Sigma$ 是紧致可定向 $C^2$ 正则曲面，已选单位法向 $n$，边界分段光滑，$X=(P,Q,R)$ 在曲面邻域为 $C^1$。取曲面内指向外侧的单位余法向 $\nu$，正向切向为 $\tau=n\times\nu$。于是
+\[
+ \int_{\partial\Sigma}X\cdot\dd x=\int_\Sigma(\nabla\times X)\cdot n\,\dd\sigma,\quad
+ \nabla\times X=(R_y-Q_z,P_z-R_x,Q_x-P_y).
+\]}
+\Reason{对正向参数图 $r(u,v)$，边界上的一阶形式拉回为 $A\,\dd u+B\,\dd v$，其中 $A=X(r)\cdot r_u$，$B=X(r)\cdot r_v$。求 $B_u-A_v$ 时混合偏导抵消，留下 $(\nabla\times X)(r)\cdot(r_u\times r_v)$。在参数平面用 Green 公式。多张图时先用单位分解，把场分成支在各图内的场。人为截出的边上相应的场为零，各块旋度相加仍是原场的旋度，故只留下真正的边界积分。}
+\Pitfall{在水平面上，$\dd z$ 的拉回为零，向上取向可直接读成平面 Green 公式。若改取朝上的斜面 $z=y$，$0\le x,y\le1$，场 $X=(z,0,0)$ 的第三分量虽为零，仍须把 $P=z$ 限制到斜面再求导。固定 $z$ 求 $P_y$ 得零，沿图像求导却得 $1$。因此边界积分为 $\oint y\,\dd x=-1$。直接把旋度 $(0,1,0)$ 与有向面积向量 $(0,-1,1)$ 点乘，也得 $-1$。}
+\Fact{斜三角形上的验算}{取第一卦限内 $x+y+z=1$ 的三角形，法向朝上。依次记三个坐标轴上的截点为 $A,B,C$，则 $\overrightarrow{AB}\times\overrightarrow{AC}=(1,1,1)$，所以 $A\to B\to C\to A$ 是正向边界。令 $X=(-y,z,x)$，旋度为 $(-1,-1,1)$。对应的有向面积向量是 $(1,1,1)/2$，两者内积为 $-1/2$。}
+\Reason{也可逐边积分。令 $0\le t\le1$，三边依次取 $(1-t,t,0)$、$(0,1-t,t)$、$(t,0,1-t)$。做功的被积函数依次为 $t,-t,-t$，总和积分为 $-1/2$。若三角形改取下侧，三条边都须反向。}
+\Fact{局部旋转}{记 $J=DX$、$c=\nabla\times X$。则 $(J-J^{\mathsf T})v=c\times v$，局部角速度向量是 $c/2$。例如 $X=(-\omega y,\omega x,0)$ 的旋度为 $(0,0,2\omega)$。不同半径处的角速度相同，线速率为 $|\omega|r$。}
+\Reason{令 $S=(J+J^{\mathsf T})/2$。单位半径 $v$ 变为 $v+tJv$ 时，长度在 $t=0$ 的导数为 $v^{\mathsf T}Jv=v^{\mathsf T}Sv$。反对称部分的贡献垂直于 $v$，只看初始伸缩率分辨不出转动。}
+\Fact{局部读数}{以 $p$ 为心、单位法向为 $n$ 的小圆盘 $D_r$ 上，正向环流除以 $\pi r^2$ 等于 $(\nabla\times X)\cdot n$ 的盘平均。由连续性，$r\downarrow0$ 时得到旋度在 $p$ 处的法向分量。换三个坐标方向便恢复整个旋度。}
+\Pitfall{取 $n$ 直出纸面。右边界的 $\nu$ 向右，$\tau$ 就向上。换一张跨同一条曲线的面时须保留诱导方向，还要保证新面不经过场的奇点。}
+\end{RefUnit}

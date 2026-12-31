@@ -1,0 +1,639 @@
+\chapter{缩邻域究点旁趋向\quad 取数列破极限疑云}
+
+第三回研究的是沿自然数逐项推进的离散极限；现在把自变量换成连续变化的实数，问题立刻出现新面貌。例如当 $x$ 靠近 $1$ 时，$(x^2-1)/(x-1)$ 在 $x=1$ 处甚至没有定义，但只要 $x\ne1$ 便可约去公因子化为 $x+1$，从而无限靠近 $2$。要精确刻画点旁而非点处的趋向，必须借助去心邻域的 $\eps$--$\delta$ 语言。本回首先建立函数极限的定义、唯一性、局部有界性、保号保序性与四则运算（§4.1）；接着用 Heine 归结定理在函数极限与数列极限之间架起双向桥梁，借以判定极限不存在并严格建立复合函数极限法则（§4.2）；随后将极限推广至单侧、一般集合、上下极限、Cauchy 准则与单调函数的单侧极限，解决没有候选值时的收敛判定（§4.3）；最后把自变量与函数值一并推向无穷远，确立两个基本极限 $\lim_{x\to0}(1+x)^{1/x}=\ee$ 与 $\lim_{x\to0}\frac{\sin x}{x}=1$ 及其常用推论（§4.4）。
+
+\BookSection{4.1}{去心邻域与极限运算}
+
+\begin{courseconcept}
+\begin{definition}[去心邻域]
+  将 $x_0$ 的一个邻域 $V(x_0)$ 去掉 $x_0$，称 $V(x_0)\setminus\{x_0\}$ 为 $x_0$ 的一个{\bfseries 去心邻域}，也称为{\bfseries 空心邻域}。
+\end{definition}
+\end{courseconcept}
+
+\begin{courseconcept}
+\begin{definition}[函数极限]
+  设存在 $\delta_0>0$，使 $f$ 在去心邻域 $(x_0-\delta_0,x_0)\cup(x_0,x_0+\delta_0)$ 上有定义，$A\in\R$。若
+  \[
+    \forall\eps>0,\ \exists\delta\in(0,\delta_0],\ \text{使得}\ 0<|x-x_0|<\delta\ \text{时},\ |f(x)-A|\le\eps,
+  \]
+  则称当 $x$ 趋于 $x_0$ 时 $f(x)$ 趋于 $A$，记作
+  \[
+    \lim_{x\to x_0}f(x)=A,
+    \qquad\text{或}\qquad
+    f(x)\to A\quad(x\to x_0).
+  \]
+  若对任意 $A\in\R$ 上述结论都不成立，则称 $f$ 在 $x\to x_0$ 时没有有限极限。
+\end{definition}
+\end{courseconcept}
+
+\begin{remark}
+  定义中的 $\delta$ 依赖于 $\eps$，且限制 $\delta\le\delta_0$ 以保证去心邻域内的点均落入 $f$ 的定义域。例如回首的分式与 $2$ 的差的绝对值恰为 $|x-1|$，可直接取 $\delta=\eps$。若把结论写成 $|f(x)-A|<\eps$，得到的定义等价（只需在原定义中对 $\eps/2$ 选取半径）。
+\end{remark}
+
+\begin{example}
+  证明
+  \[
+    \lim_{x\to1}(x^3-5x+6)=2.
+  \]
+  \begin{proof}
+    \textbf{思路：}先提取趋于零的因子 $x-1$；余下的因子只需在固定邻域内控制上界，故先限制 $|x-1|<1$，再按给定误差收紧半径。
+
+    任取 $\eps>0$，取 $\delta=\min\{1,\eps/4\}$。当 $0<|x-1|<\delta$ 时，有 $x\in(0,2)$。由于二次函数 $x^2+x-4=\bigl(x+\frac12\bigr)^2-\frac{17}{4}$ 在 $(0,2)$ 上严格递增，故 $-4<x^2+x-4<2$，从而 $|x^2+x-4|<4$。于是
+    \begin{align*}
+      |(x^3-5x+6)-2|&=|x^3-5x+4|=|x-1|\,|x^2+x-4|\\
+      &<4|x-1|<4\delta\le\eps.
+    \end{align*}
+    由定义，$\lim\limits_{x\to1}(x^3-5x+6)=2$。
+  \end{proof}
+\end{example}
+
+\begin{example}
+  设
+  \[
+    f(x)=
+    \begin{cases}
+      1,&x\ne0,\\
+      0,&x=0,
+    \end{cases}
+  \]
+  则 $\lim\limits_{x\to0}f(x)=1$。此极限与 $f$ 在 $x=0$ 处的值无关，只与 $f$ 在 $0$ 处的去心邻域有关。
+\end{example}
+
+\begin{example}[Riemann 函数]
+  设
+  \[
+    R(x)=
+    \begin{cases}
+      \dfrac1q,& x\in\Q,\ x=\dfrac pq,\ p\in\Z,\ q\in\Z_+,\ p,q\ \text{互素},\\[8pt]
+      0,& x\in\R\setminus\Q.
+    \end{cases}
+  \]
+  则对任意 $x_0\in\R$，有 $\lim\limits_{x\to x_0}R(x)=0$。
+  \begin{proof}
+    \textbf{思路：}有理数虽处处稠密，但只有分母小的既约分数才会造成大误差；把区间长度和分母同时限制住后，只需避开有限个点即可。
+
+    任取 $\eps>0$，存在 $N\in\Z_+$，使得 $\dfrac1N\le\eps$。考虑
+    \[
+      S_N:=\Bigl\{\frac mn\ \Bigm|\ m\in\Z,\ n\in\Z_+,\ n\le N\Bigr\}.
+    \]
+    对任意 $x\in\R\setminus S_N$，有 $R(x)<\dfrac1N$。
+
+    注意 $S_N\cap(x_0-1,x_0+1)$ 为有限集。在其中删去 $x_0$，再取 $1$ 和各剩余点到 $x_0$ 的距离的最小值作半径，故
+    \[
+      \exists\delta>0,\ \text{使得}\ \bigl((x_0-\delta,x_0)\cup(x_0,x_0+\delta)\bigr)\cap S_N=\varnothing.
+    \]
+    从而 $\forall x\in(x_0-\delta,x_0)\cup(x_0,x_0+\delta)$，有 $x\notin S_N$，故
+    \[
+      |R(x)|<\frac1N\le\eps,
+    \]
+    即 $\lim\limits_{x\to x_0}R(x)=0$。
+  \end{proof}
+\end{example}
+
+\begin{courseboard}
+\begin{proposition}[极限的性质]
+  设 $\lim\limits_{x\to x_0}f(x)=A\in\R$，则
+  \begin{enumerate}[label=(\arabic*)]
+    \item （唯一性）若 $\lim\limits_{x\to x_0}f(x)=B$，则 $A=B$。
+    \item （局部有界性）存在 $\delta>0$，使得 $f$ 在 $(x_0-\delta,x_0)\cup(x_0,x_0+\delta)$ 中有界。
+    \item （保号性）若 $A>0$，则存在 $\delta>0$，使得当 $x\in(x_0-\delta,x_0)\cup(x_0,x_0+\delta)$ 时 $f(x)>0$。实际上可加强为
+      \[
+        f(x)\ge\frac A2>0.
+      \]
+    \item （保序性）设 $g$ 在 $x_0$ 的一个去心邻域中有定义，且存在 $\delta_1>0$，使得对任意 $x\in(x_0-\delta_1,x_0)\cup(x_0,x_0+\delta_1)$ 有 $f(x)\ge g(x)$。若 $\lim\limits_{x\to x_0}g(x)=B$，则 $A\ge B$，即
+      \[
+        \lim_{x\to x_0}f(x)\ge\lim_{x\to x_0}g(x).
+      \]
+    \item （局部性）若 $f$ 与 $g$ 在 $x_0$ 的一个去心邻域中相同，则
+      \[
+        \lim_{x\to x_0}f(x)=\lim_{x\to x_0}g(x).
+      \]
+  \end{enumerate}
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}将 §3.1 数列极限证明中的“从某项起”一律替换为“在某个去心邻域内”，同时满足两个条件时取两半径的较小者。
+
+  (1) 反设 $A\ne B$，令 $\eps:=\frac{|A-B|}{3}>0$。由定义存在 $\delta_1,\delta_2>0$，分别在 $0<|x-x_0|<\delta_1$ 上有 $|f(x)-A|\le\eps$、在 $0<|x-x_0|<\delta_2$ 上有 $|f(x)-B|\le\eps$。取 $\delta:=\min\{\delta_1,\delta_2\}$ 及任意满足 $0<|x-x_0|<\delta$ 的点 $x$，则
+  \[
+    |A-B|\le|f(x)-A|+|f(x)-B|\le2\eps=\frac23|A-B|,
+  \]
+  矛盾，故 $A=B$。
+
+  (2) 在定义中取 $\eps=1$，存在 $\delta>0$（不超过定义域半径），使 $0<|x-x_0|<\delta$ 时 $|f(x)-A|\le1$，从而 $|f(x)|\le|A|+1$。（若 $f(x_0)$ 亦有定义并把中心点计入，上界可取 $\max\{|A|+1,|f(x_0)|\}$。）
+
+  (3) 取 $\eps=\frac A2>0$，存在 $\delta>0$，使 $0<|x-x_0|<\delta$ 时 $|f(x)-A|\le\frac A2$，故 $f(x)\ge A-\frac A2=\frac A2>0$。（若 $A<0$，同理得 $f(x)\le\frac A2<0$。）
+
+  (4) 反设 $A<B$，令 $\eps:=\frac{B-A}{3}>0$。由极限定义存在 $\delta_2,\delta_3>0$，使得 $0<|x-x_0|<\delta_2$ 时 $f(x)\le A+\eps$，$0<|x-x_0|<\delta_3$ 时 $g(x)\ge B-\eps$。取 $\delta:=\min\{\delta_1,\delta_2,\delta_3\}$ 及一点 $x$ 满足 $0<|x-x_0|<\delta$，则
+  \[
+    f(x)\le A+\eps<B-\eps\le g(x),
+  \]
+  与 $f(x)\ge g(x)$ 矛盾，故 $A\ge B$。
+
+  (5) 设在 $0<|x-x_0|<\delta_1$ 上有 $f(x)=g(x)$。任取 $\eps>0$，由 $\lim_{x\to x_0}f(x)=A$ 存在 $\delta_2>0$ 使 $0<|x-x_0|<\delta_2$ 时 $|f(x)-A|\le\eps$。令 $\delta:=\min\{\delta_1,\delta_2\}$，则当 $0<|x-x_0|<\delta$ 时 $|g(x)-A|=|f(x)-A|\le\eps$，故 $\lim\limits_{x\to x_0}g(x)=A$。
+\end{proof}
+
+\begin{example}
+  $f(x)=\dfrac1x\ (x\ne0)$，则 $\lim\limits_{x\to1}\dfrac1x=1$。事实上，若 $|x-1|<1/2$，则 $|1/x-1|=|x-1|/|x|\le2|x-1|$。
+\end{example}
+
+\begin{courseboard}
+\begin{theorem}[极限的四则运算]
+  设 $f,g$ 在 $x_0$ 的一个去心邻域中有定义，
+  \[
+    \lim_{x\to x_0}f(x)=A,\qquad \lim_{x\to x_0}g(x)=B,
+  \]
+  则
+  \begin{enumerate}[label=(\arabic*)]
+    \item 对任意 $\alpha,\beta\in\R$，
+      \[
+        \lim_{x\to x_0}(\alpha f(x)+\beta g(x))=\alpha A+\beta B.
+      \]
+    \item 乘积的极限为
+      \[
+        \lim_{x\to x_0}f(x)g(x)=AB.
+      \]
+    \item 若 $B\ne0$，则 $f/g$ 在 $x_0$ 的某个去心邻域中有定义，且
+      \[
+        \lim_{x\to x_0}\frac{f(x)}{g(x)}=\frac AB.
+      \]
+  \end{enumerate}
+\end{theorem}
+\end{courseboard}
+
+直接用 $\eps$--$\delta$ 证明本定理与 §3.1 数列极限四则运算的论证完全平行（乘积用到局部有界性，商先用保号性保证某个去心邻域内 $|g(x)|\ge|B|/2>0$）；下一节建立 Heine 定理后，也可由数列极限的四则运算两行推出。
+
+\begin{example}[先看两个分母共用哪一个零点]
+求
+\[
+ \lim_{x\to2}\left(\frac{7x^3-2x^2-17x-19}{2x^3+3x^2-11x-6}
+              +\frac{1}{2x^2-3x-2}\right).
+\]
+\end{example}
+
+\begin{solution}
+两个分母分别因式分解为 $(x-2)(2x+1)(x+3)$ 和 $(x-2)(2x+1)$，故通分只须给第二个分子补上 $x+3$：
+\[
+ 7x^3-2x^2-17x-19+(x+3)=(x-2)(7x^2+12x+8).
+\]
+在 $2$ 的去心邻域内约去公因子 $x-2$，由局部性与四则运算得
+\[
+ \lim_{x\to2}\frac{7x^2+12x+8}{(2x+1)(x+3)}=\frac{60}{25}=\frac{12}{5}.
+\]
+若误将两项相减，分子在 $x=2$ 处取 $-10\ne0$，就不存在有限极限。
+\end{solution}
+
+\BookSection{4.2}{Heine 定理与复合极限}
+
+能否直接借用数列极限的四则运算？沿任何一列趋向 $x_0$ 的点，运算都能照搬，关键在于能否从所有点列的结论回到整个邻域。
+
+\begin{courseboard}
+\begin{theorem}[Heine]
+  设 $f$ 在 $x_0$ 的一个去心邻域中有定义，则 $\lim\limits_{x\to x_0}f(x)=A$ 当且仅当对任何满足 $x_n\in\dom f\setminus\{x_0\}$ 且 $x_n\to x_0$ 的序列 $\{x_n\}$，都有
+  \[
+    \lim_{n\to\infty}f(x_n)=A.
+  \]
+\end{theorem}
+\end{courseboard}
+\begin{proof}
+    \textbf{思路：}从邻域到点列，只须等到点列落入给定去心邻域；反向采用反证法，在半径 $\min\{\delta_0,1/n\}$ 的去心邻域中逐个挑出越界点构造反例点列。
+
+    设 $\delta_0>0$ 使得 $(x_0-\delta_0,x_0)\cup(x_0,x_0+\delta_0)\subseteq\dom f$。
+
+    “$\Rightarrow$”任取 $\eps>0$。由 $\lim\limits_{x\to x_0}f(x)=A$，存在 $\delta\in(0,\delta_0]$，使得当 $0<|x-x_0|<\delta$ 时 $|f(x)-A|\le\eps$。又 $\lim\limits_{n\to\infty}x_n=x_0$ 且 $x_n\ne x_0$，故存在 $N>0$，使得当 $n\ge N$ 时 $0<|x_n-x_0|<\delta$。于是 $|f(x_n)-A|\le\eps$，故 $\lim\limits_{n\to\infty}f(x_n)=A$。
+
+    “$\Leftarrow$”反证。若 $\lim\limits_{x\to x_0}f(x)\ne A$（即极限不存在，或存在但不等于 $A$），则
+    \[
+      \exists\eps_0>0,\ \forall\delta\in(0,\delta_0],\ \exists x\in\dom f,\quad
+      0<|x-x_0|<\delta,\quad |f(x)-A|>\eps_0.
+    \]
+    这里取严格大于，正是否定定义中的小于等于。对每个 $n\in\Z_+$ 取 $\delta_n:=\min\{\delta_0,1/n\}\in(0,\delta_0]$，则存在
+    \[
+      x_n\in\bigl((x_0-\delta_n,x_0)\cup(x_0,x_0+\delta_n)\bigr)\subseteq\dom f\setminus\{x_0\},
+      \quad\text{使得}\quad |f(x_n)-A|>\eps_0.\qquad(\star)
+    \]
+    此时 $0<|x_n-x_0|\le1/n\to0$，即 $x_n\to x_0$，故由条件应有 $\lim\limits_{n\to\infty}f(x_n)=A$，这与 $(\star)$ 矛盾。
+  \end{proof}
+
+现在将四则运算中的 $x$ 换成任意满足条件的 $x_n$，先用数列的运算法则再用 Heine 定理，即得前述结论。在商的情形下，$B\ne0$ 保证分母在某个去心邻域内不为零。
+
+\begin{remark}
+  验证 $\lim\limits_{x\to x_0}f(x)$ 不存在，只需取两个趋于 $x_0$（但不等于 $x_0$）的序列 $\{x_n\},\{y_n\}$，使得
+  \[
+    \lim_{n\to\infty}f(x_n)=A,\qquad \lim_{n\to\infty}f(y_n)=B,\qquad A\ne B.
+  \]
+\end{remark}
+
+复合两个极限时，必须留意内层函数是否会取到外层被删去的中心点 $b$。
+
+\begin{courseboard}
+\begin{theorem}[复合函数的极限]
+  设 $\delta_0>0$，$g$ 在去心邻域 $\mathring U_0:=(x_0-\delta_0,x_0)\cup(x_0,x_0+\delta_0)$ 上有定义且 $\lim\limits_{x\to x_0}g(x)=b\in\R$；设 $\eta_0>0$，$f$ 在去心邻域 $(b-\eta_0,b)\cup(b,b+\eta_0)$ 上有定义且 $\lim\limits_{t\to b}f(t)=A\in\R$。若复合函数 $f\circ g$ 在 $\mathring U_0$ 上有定义，且以下两个条件之一成立：
+  \begin{enumerate}[label=(\arabic*)]
+    \item 存在 $\delta_1\in(0,\delta_0]$，使得当 $0<|x-x_0|<\delta_1$ 时恒有 $g(x)\ne b$；
+    \item $f$ 在 $b$ 处有定义且 $f(b)=A$，
+  \end{enumerate}
+  则
+  \[
+    \lim_{x\to x_0}f(g(x))=A.
+  \]
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}直接用 $\eps$--$\delta$ 论证可统一处理两种情形——先由外层极限按 $\eps$ 确定目标半径 $\eta$，再由内层极限把 $g(x)$ 送进 $(b-\eta,b+\eta)$；情形 (1) 避开中心 $b$，情形 (2) 则在击中 $b$ 时误差恰好为零。
+
+  任取 $\eps>0$。由 $\lim\limits_{t\to b}f(t)=A$，存在 $\eta\in(0,\eta_0]$，使得当 $0<|t-b|<\eta$ 时有 $|f(t)-A|\le\eps$。
+
+  再由 $\lim\limits_{x\to x_0}g(x)=b$，对 $\eta/2>0$，存在 $\delta\in(0,\delta_0]$，使得当 $0<|x-x_0|<\delta$ 时有 $|g(x)-b|\le\frac\eta2<\eta$。
+
+  \textbf{情形 (1)：}令 $\delta':=\min\{\delta,\delta_1\}\in(0,\delta_0]$。对任意满足 $0<|x-x_0|<\delta'$ 的 $x$，既有 $|g(x)-b|<\eta$ 又有 $g(x)\ne b$，即 $0<|g(x)-b|<\eta$，从而 $|f(g(x))-A|\le\eps$。
+
+  \textbf{情形 (2)：}对任意满足 $0<|x-x_0|<\delta$ 的 $x$，均有 $|g(x)-b|<\eta$。若 $g(x)\ne b$，则 $0<|g(x)-b|<\eta$，故 $|f(g(x))-A|\le\eps$；若 $g(x)=b$，则由 $f(b)=A$ 得 $|f(g(x))-A|=|f(b)-A|=0\le\eps$。
+
+  因此两种情形下均有 $\lim\limits_{x\to x_0}f(g(x))=A$。
+\end{proof}
+
+\begin{remark}
+  在情形 (2) 中，若想改用 Heine 定理证明，切不可径直对 $\{g(x_n)\}$ 套用外层极限——因为 $g(x_n)=b$ 可能出现无穷多次，违反外层 Heine 的“避开 $b$”条件；正确做法是将指标分成 $g(x_n)=b$ 与 $g(x_n)\ne b$ 两部分分别处理。若去掉条件 (1)(2)，结论便可能失效：例如取 $g(x)\equiv0$，而 $f(0)=1$、$f(t)=0$（$t\ne0$），则 $\lim_{t\to0}f(t)=0$，但复合函数 $f(g(x))\equiv1$。
+\end{remark}
+
+\begin{example}[Dirichlet 函数]
+  设
+  \[
+    D(x)=
+    \begin{cases}
+      1,&x\in\Q,\\
+      0,&x\in\R\setminus\Q.
+    \end{cases}
+  \]
+  则对任意 $x_0\in\R$，$\lim\limits_{x\to x_0}D(x)$ 不存在。
+  \begin{proof}
+    \textbf{思路：}有理数与无理数均在 $\R$ 中稠密，故可在缩小去心邻域内各取一列趋于 $x_0$，而其函数值分别恒为 $1$ 与 $0$。
+
+    对任意 $n\in\Z_+$，由 $\Q$ 与 $\R\setminus\Q$ 在 $\R$ 中稠密，$\Bigl(x_0-\dfrac1n,x_0\Bigr)\cup\Bigl(x_0,x_0+\dfrac1n\Bigr)$ 中有理数、无理数都有。从中取有理数 $x_n$、无理数 $y_n$，则
+    \[
+      \lim_{n\to\infty}x_n=x_0=\lim_{n\to\infty}y_n.
+    \]
+    但 $\lim\limits_{n\to\infty}D(x_n)=1\ne0=\lim\limits_{n\to\infty}D(y_n)$，故 $\lim\limits_{x\to x_0}D(x)$ 不存在。
+  \end{proof}
+\end{example}
+
+\begin{courseboard}
+\begin{corollary}
+  设 $f$ 在 $x_0$ 的某个去心邻域有定义，则 $\lim\limits_{x\to x_0}f(x)$ 存在当且仅当对任意满足 $x_n\in\dom f\setminus\{x_0\}$ 且 $x_n\to x_0$ 的序列 $\{x_n\}$，$\lim\limits_{n\to\infty}f(x_n)$ 存在（实际上此极限值与点列的选取无关）。
+\end{corollary}
+\end{courseboard}
+
+\begin{proof}
+  必要性直接由 Heine 定理得到。反之，只需说明任意两条满足条件的序列 $\{x_n\},\{y_n\}$ 对应的函数值极限相同：构造交错序列 $z_{2n-1}:=x_n$、$z_{2n}:=y_n$，仍满足 $z_k\in\dom f\setminus\{x_0\}$ 且 $z_k\to x_0$；由假设 $\{f(z_k)\}$ 收敛，故其奇、偶子列 $\{f(x_n)\}$ 与 $\{f(y_n)\}$ 必有同一极限，再由 Heine 定理即得结论。
+\end{proof}
+
+\begin{example}[复合极限中漏掉的输入]
+定义 $F(0)=2$，$t\ne0$ 时 $F(t)=1+t$。看 $x\to0$ 时的两个输入 $g(x)=x^2$ 和 $h(x)=x\sin(1/x)$。两者都趋于零。前者在去心邻域从不取零，所以 $F(g(x))\to1$。后者沿 $x_n=1/(n\pi)$ 取零，沿 $y_n=1/(2n\pi+\pi/2)$ 却取 $y_n$。相应的输出分别恒为 $2$ 和趋于 $1$，故 $F(h(x))$ 没有极限。若把 $F(0)$ 改成 $1$，则 $F(h(x))=1+h(x)\to1$，那些取零的点也不例外。
+\end{example}
+
+\BookSection{4.3}{单侧极限、上下极限与收敛准则}
+
+有时函数只在 $x_0$ 的一侧有定义（如 $\sqrt x$ 在 $0$ 的右侧），或者在 $x_0$ 左右两侧呈现不同的趋势（如 $|x|/x$ 在 $0$ 处）。这时需要把去心邻域拆成左右两半，分别考察单侧极限。
+
+\begin{courseconcept}
+\begin{definition}[单侧极限]
+  设 $\delta_0>0$，$A\in\R$。
+  \begin{enumerate}[label=(\arabic*)]
+    \item （右极限）设 $f$ 在 $(x_0,x_0+\delta_0)$ 上有定义。若对任意 $\eps>0$，存在 $\delta\in(0,\delta_0]$，使得当 $x\in(x_0,x_0+\delta)$ 时 $|f(x)-A|\le\eps$，则称 $f$ 在 $x_0$ 处的{\bfseries 右极限}为 $A$，记作
+    \[
+      \lim_{x\to x_0^+}f(x)=A,
+      \qquad\text{或}\qquad
+      f(x_0+)=A.
+    \]
+    \item （左极限）设 $f$ 在 $(x_0-\delta_0,x_0)$ 上有定义。若对任意 $\eps>0$，存在 $\delta\in(0,\delta_0]$，使得当 $x\in(x_0-\delta,x_0)$ 时 $|f(x)-A|\le\eps$，则称 $f$ 在 $x_0$ 处的{\bfseries 左极限}为 $A$，记作
+    \[
+      \lim_{x\to x_0^-}f(x)=A,
+      \qquad\text{或}\qquad
+      f(x_0-)=A.
+    \]
+  \end{enumerate}
+\end{definition}
+\end{courseconcept}
+
+\begin{courseboard}
+\begin{proposition}[双侧极限与单侧极限]
+  设 $f$ 在 $x_0$ 的一个去心邻域上有定义。则 $\lim\limits_{x\to x_0}f(x)$ 存在当且仅当 $\lim\limits_{x\to x_0^+}f(x)$ 与 $\lim\limits_{x\to x_0^-}f(x)$ 存在且相等。
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+  双侧极限的定义自然包含左右两侧。反过来，若 $\lim_{x\to x_0^+}f(x)=\lim_{x\to x_0^-}f(x)=A$，对任意 $\eps>0$ 分别取右、左半径 $\delta_+,\delta_->0$，再取 $\delta:=\min\{\delta_+,\delta_-\}$，则对一切 $0<|x-x_0|<\delta$ 均有 $|f(x)-A|\le\eps$，即 $\lim_{x\to x_0}f(x)=A$。
+\end{proof}
+
+例如 $|x|/x$ 在零点两侧分别取 $-1$ 和 $1$，左右极限分别为 $-1$ 与 $1$，故没有双侧极限。
+
+\begin{courseconcept}
+\begin{definition}[一般集合上的极限]
+  设 $E\subseteq\R$，$x_0\in E'$，$f$ 在 $E$ 上有定义，$A\in\R$。若对任意 $\eps>0$，存在 $\delta>0$，使得当 $0<|x-x_0|<\delta$ 且 $x\in E$ 时，都有 $|f(x)-A|\le\eps$，则称 $f$ 在 $x_0$ 处沿 $E$ 的极限为 $A$，记作
+  \[
+    \lim_{\substack{x\to x_0\\ x\in E}}f(x)=A.
+  \]
+\end{definition}
+\end{courseconcept}
+
+要求 $x_0$ 为 $E$ 的聚点，是为了保证无论半径多小，都还有点可用来检验误差。否则把半径取得足够小，任何 $A$ 都会形式上满足要求。
+
+\begin{example}
+  Dirichlet 函数 $D(x)$ 满足
+  \[
+    \lim_{\substack{x\to x_0\\ x\in\Q}}D(x)=1.
+  \]
+\end{example}
+
+将 §3.8 中数列的尾部换成去心邻域，函数在一点的振荡幅度同样可用上下极限刻画。例如 Dirichlet 函数在每一点的上极限为 $1$，下极限为 $0$。
+
+\begin{courseconcept}
+\begin{definition}[上、下极限]
+  设存在 $\delta_0>0$，使 $f$ 在去心邻域 $(x_0-\delta_0,x_0)\cup(x_0,x_0+\delta_0)$ 上有定义。当 $\delta\in(0,\delta_0]$ 递减趋于 $0^+$ 时，$\sup_{0<|x-x_0|<\delta}f(x)$ 单调递减，$\inf_{0<|x-x_0|<\delta}f(x)$ 单调递增，故二者在广义实数系 $\R\cup\{\pm\infty\}$ 中均有极限，分别定义为 $f$ 在 $x_0$ 处的{\bfseries 上极限}与{\bfseries 下极限}：
+  \begin{align*}
+    \limsup_{x\to x_0}f(x)
+    &:=\lim_{\delta\to0^+}\sup_{0<|x-x_0|<\delta}f(x),\\
+    \liminf_{x\to x_0}f(x)
+    &:=\lim_{\delta\to0^+}\inf_{0<|x-x_0|<\delta}f(x),
+  \end{align*}
+  亦常记作 $\varlimsup\limits_{x\to x_0}f(x)$ 与 $\varliminf\limits_{x\to x_0}f(x)$。
+\end{definition}
+\end{courseconcept}
+
+若只沿 $E$ 取极限且 $x_0\in E'$，在两个确界中还要限制 $x\in E$。与数列的情形一样，函数的有限极限存在当且仅当上下极限相等且有限。事实上，若极限为 $A$，则充分小的去心邻域中的上下确界都在 $[A-\eps,A+\eps]$ 内；反过来，只要两个确界都在此区间内，每个函数值也必在其中。
+
+\begin{courseboard}
+\begin{theorem}[夹逼定理]
+  设 $\delta_0>0$，在 $(x_0-\delta_0,x_0)\cup(x_0,x_0+\delta_0)$ 上有
+  \[
+    \varphi\le f\le\psi,
+  \]
+  且
+  \[
+    \lim_{x\to x_0}\varphi(x)=\lim_{x\to x_0}\psi(x)=A,
+  \]
+  则 $\lim\limits_{x\to x_0}f(x)$ 存在且等于 $A$。
+\end{theorem}
+\end{courseboard}
+
+在任意趋向 $x_0$ 的去心点列上用数列的夹逼定理，再由 Heine 定理便得到上面的结论。若连候选值也没有，还能比较邻域内任意两个函数值的差。
+
+\begin{courseboard}
+\begin{theorem}[Cauchy 收敛准则]
+  设 $\delta_0>0$，$f$ 在去心邻域 $(x_0-\delta_0,x_0)\cup(x_0,x_0+\delta_0)$ 上有定义，则 $\lim\limits_{x\to x_0}f(x)$ 有限存在当且仅当对任意 $\eps>0$，存在 $\delta\in(0,\delta_0]$，使得对任意 $x,y\in(x_0-\delta,x_0)\cup(x_0,x_0+\delta)$，都有
+  \[
+    |f(x)-f(y)|\le\eps.
+  \]
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}必要性以已知极限作中间点；充分性沿任一趋于 $x_0$ 的去心点列验证 $\{f(x_n)\}$ 为 Cauchy 列，再借 Heine 定理的推论回到函数极限。
+
+  “$\Rightarrow$”设 $\lim\limits_{x\to x_0}f(x)=A\in\R$。任取 $\eps>0$，存在 $\delta\in(0,\delta_0]$，使得当 $0<|x-x_0|<\delta$ 时 $|f(x)-A|\le\frac\eps2$。于是对任意 $x,y\in(x_0-\delta,x_0)\cup(x_0,x_0+\delta)$ 有
+  \[
+    |f(x)-f(y)|\le|f(x)-A|+|f(y)-A|\le\eps.
+  \]
+
+  “$\Leftarrow$”任取满足 $x_n\in\dom f\setminus\{x_0\}$ 且 $x_n\to x_0$ 的序列 $\{x_n\}$。对任意 $\eps>0$，取题设中的 $\delta\in(0,\delta_0]$；因 $x_n\to x_0$，存在 $N>0$ 使 $m,n\ge N$ 时 $0<|x_m-x_0|<\delta$ 且 $0<|x_n-x_0|<\delta$，从而 $|f(x_m)-f(x_n)|\le\eps$。因此 $\{f(x_n)\}$ 是实数中的 Cauchy 列，必收敛。由 §4.2 Heine 定理的推论即知 $\lim\limits_{x\to x_0}f(x)$ 存在。
+\end{proof}
+
+\begin{courseboard}
+\begin{theorem}[单调函数的单侧极限]
+  设 $\delta_0>0$，$f$ 在 $(x_0,x_0+\delta_0)$ 上单调，则 $f$ 在 $x_0$ 处的右极限在广义实数系 $\R\cup\{\pm\infty\}$ 中必存在：
+  \begin{enumerate}[label=(\arabic*)]
+    \item 若 $f$ 单调递增，则当 $f$ 有下界时 $\lim\limits_{x\to x_0^+}f(x)=\inf\limits_{x\in(x_0,x_0+\delta_0)}f(x)\in\R$；当 $f$ 无下界时 $\lim\limits_{x\to x_0^+}f(x)=-\infty$。
+    \item 若 $f$ 单调递减，则当 $f$ 有上界时 $\lim\limits_{x\to x_0^+}f(x)=\sup\limits_{x\in(x_0,x_0+\delta_0)}f(x)\in\R$；当 $f$ 无上界时 $\lim\limits_{x\to x_0^+}f(x)=+\infty$。
+  \end{enumerate}
+  特别地，若 $f$ 在 $(x_0,x_0+\delta_0)$ 上单调有界，则 $\lim\limits_{x\to x_0^+}f(x)$ 有限存在。对左极限 $\lim\limits_{x\to x_0^-}f(x)$ 有完全平行的结论。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}单调递增函数向左逼近 $x_0$ 时函数值只降不升，故以下确界为目标；若无下界，一旦取到低于 $-H$ 的点，其左侧所有点都被压在 $-H$ 之下。
+
+  只证 (1)（(2) 对 $-f$ 应用 (1) 即得；无穷极限的严格记号见下节定义）。
+
+  若 $f$ 在 $(x_0,x_0+\delta_0)$ 上有下界，令 $L:=\inf\{f(x)\mid x_0<x<x_0+\delta_0\}\in\R$。任取 $\eps>0$，由下确界定义，存在 $y\in(x_0,x_0+\delta_0)$ 使得 $f(y)<L+\eps$。令 $\delta:=y-x_0\in(0,\delta_0)$，则对任意 $x\in(x_0,x_0+\delta)$（即 $x_0<x<y$），由单调递增性有
+  \[
+    L\le f(x)\le f(y)<L+\eps,
+  \]
+  从而 $|f(x)-L|<\eps$，即 $\lim\limits_{x\to x_0^+}f(x)=L$。
+
+  若 $f$ 在 $(x_0,x_0+\delta_0)$ 上无下界，则对任意 $H>0$，存在 $y\in(x_0,x_0+\delta_0)$ 使得 $f(y)<-H$。取 $\delta:=y-x_0$，则当 $x\in(x_0,x_0+\delta)$ 时有 $f(x)\le f(y)<-H$，故 $\lim\limits_{x\to x_0^+}f(x)=-\infty$。
+\end{proof}
+
+\begin{classroomqa}[只看单调趋近的点列，怎样知道一般点列的情形？]
+设 $f$ 在右侧区间单调有界，取一列 $t_k$ 从右边严格递减到 $x_0$。由数列的单调收敛定理，$f(t_k)$ 有极限 $L$。对任意给定的 $\eps>0$，取 $K$ 使 $k\ge K$ 时 $|f(t_k)-L|<\eps$。任取 $x_0<x<t_K$，总能找到 $k\ge K$ 满足 $t_{k+1}\le x\le t_k$。此时 $f(x)$ 夹在 $f(t_{k+1})$ 和 $f(t_k)$ 之间，也有 $|f(x)-L|<\eps$。因此无论怎样从右侧趋近，都得到同一个极限。这里真正用到函数单调性的地方，是从一列点控制相邻两点间的整段。
+\end{classroomqa}
+
+\begin{example}
+  设 $f$ 在 $(x_0,x_0+\delta)$ 中有界，$A\in\R$。已知对该区间中任意趋于 $x_0$ 的序列 $\{x_n\}$，\textbf{只要}函数值列 $\{f(x_n)\}$ 收敛，就有
+  \[
+    \lim_{n\to+\infty}f(x_n)=A.
+  \]
+  则 $\lim\limits_{x\to x_0^+}f(x)=A$。
+  \begin{proof}
+    \textbf{思路：}Heine 定理要求每列函数值都收敛到 $A$，本题却只在已知收敛时才给出极限值。反证挑出偏离 $A$ 的点列后，借助有界性与 Bolzano--Weierstrass 定理抽出收敛子列，方可激活题设导出矛盾。
+
+    反证。若不然，则存在 $\eps_0>0$，使得对任意整数 $n>\dfrac1\delta$，都存在
+    \[
+      x_n\in\Bigl(x_0,x_0+\frac1n\Bigr),\quad\text{使得}\quad |f(x_n)-A|>\eps_0.\qquad(\star)
+    \]
+    只考虑 $n>1/\delta$ 的尾部。又 $\{f(x_n)\}_{n>1/\delta}$ 有界，由 Bolzano--Weierstrass 定理，存在收敛子列 $\{f(x_{n_k})\}_{k=1}^\infty$。因 $\{x_{n_k}\}$ 仍从右侧趋于 $x_0$ 且函数值列收敛，由条件得
+    \[
+      \lim_{k\to+\infty}f(x_{n_k})=A.
+    \]
+    但由 $(\star)$，$|f(x_{n_k})-A|>\eps_0$ 对一切 $k$ 成立，矛盾。
+  \end{proof}
+\end{example}
+
+\noindent\textbf{去掉有界性会怎样？} 在 $(0,1)$ 上，有理点取值 $0$，无理点取值 $1/x$。沿任意趋于 $0$ 的点列，若函数值列收敛于有限数，就只可能含有限多个无理样点，否则那些位置的函数值趋于正无穷。故每个收敛的函数值列都趋于 $0$。沿全为无理数的点列却看不到这个极限，函数在零点没有右极限。
+
+\BookSection{4.4}{无穷远处的极限与两个基本极限}
+
+前面讨论的是自变量趋于有限点、函数值趋于有限数的情形。把自变量或函数值推向无穷，便得到无穷远处的极限与无穷极限；要谈 $x\to+\infty$（或 $-\infty$），函数的定义域须无上界（或无下界），否则走得足够远后便无点可供检验。
+
+\begin{courseconcept}
+\begin{definition}[无穷远处的极限与无穷极限]
+  设 $E=\dom f\subseteq\R$。
+  \begin{enumerate}[label=(\arabic*)]
+    \item （自变量趋于 $+\infty$）设 $E$ 无上界，$A\in\R$。若对任意 $\eps>0$，存在 $M>0$，使得当 $x\in E$ 且 $x>M$ 时 $|f(x)-A|\le\eps$，则记 $\lim\limits_{x\to+\infty}f(x)=A$。
+    \item （自变量趋于 $-\infty$）设 $E$ 无下界，$A\in\R$。若将上条中的 $x>M$ 改为 $x<-M$，则记 $\lim\limits_{x\to-\infty}f(x)=A$。（若 $E$ 既无上界也无下界，改为 $|x|>M$ 则记 $\lim\limits_{x\to\infty}f(x)=A$。）
+    \item （函数值趋于 $+\infty$）设 $f$ 在 $x_0$ 的去心邻域 $(x_0-\delta_0,x_0)\cup(x_0,x_0+\delta_0)$ 上有定义。若对任意 $H>0$，存在 $\delta\in(0,\delta_0]$，使得当 $0<|x-x_0|<\delta$ 时 $f(x)>H$，则记 $\lim\limits_{x\to x_0}f(x)=+\infty$。
+    \item （函数值趋于 $-\infty$ 或 $\infty$）将上条中的 $f(x)>H$ 改为 $f(x)<-H$（或 $|f(x)|>H$），则分别记 $\lim\limits_{x\to x_0}f(x)=-\infty$（或 $\lim\limits_{x\to x_0}f(x)=\infty$）。
+  \end{enumerate}
+  将自变量的各种趋向（$x\to x_0^\pm,x\to\pm\infty$）与函数值的趋向（$f(x)\to\pm\infty,\infty$）自然组合，即得相应广义极限；注意函数值趋于无穷均不属于有限极限。
+\end{definition}
+\end{courseconcept}
+
+下面先沿用实数次幂及对数的通常性质与单调性，第五回 §5.7 将从极限出发给出它们的纯解析构造。
+
+\begin{example}
+  \begin{enumerate}[label=(\arabic*)]
+    \item $\alpha>0$ 时，
+      \[
+        \lim_{x\to0^+}x^\alpha=0,\qquad \lim_{x\to+\infty}x^\alpha=+\infty;
+      \]
+      $\alpha<0$ 时，
+      \[
+        \lim_{x\to0^+}x^\alpha=+\infty,\qquad \lim_{x\to+\infty}x^\alpha=0.
+      \]
+    \item $q>0$ 时，
+      \[
+        \lim_{x\to0}q^x=1=\lim_{x\to+\infty}q^{\frac1x}.
+      \]
+      \begin{proof}
+        \textbf{思路：}用取整函数 $\lfloor x\rfloor$ 把连续变量 $1/x$ 夹回整数下标，再由数列的夹逼定理收尾。
+
+        不妨先考虑 $q\ge1$ 的情形。当 $x>1$ 时，有 $1\le\lfloor x\rfloor\le x$，从而 $0<\frac1x\le\frac1{\lfloor x\rfloor}$。因 $q\ge1$，故
+        \[
+          1\le q^{\frac1x}\le q^{\frac1{\lfloor x\rfloor}}.
+        \]
+        当 $n\ge q$ 时有 $1\le q^{1/n}\le n^{1/n}\to1$，故 $\lim\limits_{n\to\infty}q^{1/n}=1$，从而 $\lim\limits_{x\to+\infty}q^{1/\lfloor x\rfloor}=1$。由夹逼定理即得 $\lim\limits_{x\to+\infty}q^{1/x}=1$。换元 $t=1/x$ 得 $\lim\limits_{t\to0^+}q^t=1$；再取倒数处理 $t\to0^-$（$q^{-t}=1/q^t\to1$）及 $0<q<1$ 的情形（对 $1/q>1$ 应用上式）。
+      \end{proof}
+    \item （第一类重要极限与对数、指数推论）
+      \[
+        \lim_{x\to+\infty}\Bigl(1+\frac1x\Bigr)^x=\ee
+        =\lim_{x\to-\infty}\Bigl(1+\frac1x\Bigr)^x
+        =\lim_{x\to0}(1+x)^{\frac1x}.
+      \]
+      \begin{proof}
+        \textbf{思路：}对 $x\ge1$ 取 $n=\lfloor x\rfloor$，因底数递减而指数递增，下界配小底数小指数、上界配大底数大指数，把函数夹在已知趋于 $\ee$ 的两数列之间；负无穷情形通过换元 $t=-x-1$ 化归到正无穷。
+
+        对 $x\ge1$，令 $n=\lfloor x\rfloor\in\Z_+$，则 $n\le x<n+1$，故
+        \[
+          \Bigl(1+\frac1{n+1}\Bigr)^n
+          \le\Bigl(1+\frac1x\Bigr)^x
+          \le\Bigl(1+\frac1n\Bigr)^{n+1}.
+        \]
+        记 $a_n:=\bigl(1+\frac1n\bigr)^n\to\ee$，则左端为 $\dfrac{a_{n+1}}{1+1/(n+1)}\to\ee$，右端为 $a_n\bigl(1+\frac1n\bigr)\to\ee$。当 $x\to+\infty$ 时 $n=\lfloor x\rfloor\to+\infty$，由夹逼定理得 $\lim\limits_{x\to+\infty}\bigl(1+\frac1x\bigr)^x=\ee$。
+
+        当 $x\to-\infty$ 时，限取 $x<-1$ 并令 $t:=-x-1>0$（即 $x=-t-1$），则 $1+\frac1x=\frac{t}{t+1}=\bigl(1+\frac1t\bigr)^{-1}>0$ 且 $t\to+\infty$，从而
+        \[
+          \Bigl(1+\frac1x\Bigr)^x
+          =\Bigl(1+\frac1t\Bigr)^{t+1}
+          =\Bigl(1+\frac1t\Bigr)^t\Bigl(1+\frac1t\Bigr)\longrightarrow\ee.
+        \]
+        最后令 $u=1/x$：$u\to0^+$ 对应 $x\to+\infty$，$u\to0^-$ 对应 $x\to-\infty$，两侧极限均为 $\ee$，故 $\lim\limits_{u\to0}(1+u)^{1/u}=\ee$。
+      \end{proof}
+
+      由此可进一步推出两个常用极限：
+      \[
+        \lim_{x\to0}\frac{\ln(1+x)}{x}=1,
+        \qquad
+        \lim_{h\to0}\frac{\ee^h-1}{h}=1.
+      \]
+      \begin{proof}
+        \textbf{思路：}右极限用 $n=\lfloor 1/x\rfloor$ 结合 §3.3 的对数不等式夹逼，左极限通过代换 $u=-x/(1+x)$ 化归到右侧；指数极限则令 $u=\ee^h-1$ 借助复合函数极限与对数极限直接推出。
+
+        先证第一个极限。当 $0<x<1$ 时，令 $n=\lfloor 1/x\rfloor\in\Z_+$，则 $\dfrac1{n+1}<x\le\dfrac1n$。由 §3.3 不等式 $\dfrac1{m+1}<\ln\bigl(1+\frac1m\bigr)<\dfrac1m$（$m\in\Z_+$）及对数函数的单调性，有
+        \[
+          \frac{n}{n+2}<n\ln\Bigl(1+\frac1{n+1}\Bigr)
+          <\frac{\ln(1+x)}x
+          \le(n+1)\ln\Bigl(1+\frac1n\Bigr)<\frac{n+1}n.
+        \]
+        当 $x\to0^+$ 时 $n\to+\infty$，两端均趋于 $1$，由夹逼定理得 $\lim\limits_{x\to0^+}\dfrac{\ln(1+x)}{x}=1$。当 $-1<x<0$ 时，令 $u:=-\dfrac{x}{1+x}>0$，则 $1+u=\dfrac{1}{1+x}$、$\ln(1+x)=-\ln(1+u)$ 且 $x=-\dfrac{u}{1+u}$，故
+        \[
+          \frac{\ln(1+x)}{x}=(1+u)\frac{\ln(1+u)}{u}.
+        \]
+        当 $x\to0^-$ 时 $u\to0^+$，右端趋于 $1\cdot1=1$，从而 $\lim\limits_{x\to0}\dfrac{\ln(1+x)}{x}=1$。
+
+        再证第二个极限。由本例 (2)（取 $q=\ee$）知 $\lim\limits_{h\to0}\ee^h=1$，故 $u:=\ee^h-1\to0$（$h\to0$），且由 $\ee^h$ 严格递增知 $h\ne0$ 时恒有 $u\ne0$。又 $h=\ln(1+u)$，由复合函数极限法则（情形 (1)）与刚证的对数极限，得
+        \[
+          \lim_{h\to0}\frac{\ee^h-1}{h}
+          =\lim_{h\to0}\frac{1}{\dfrac{\ln(1+(\ee^h-1))}{\ee^h-1}}
+          =1.
+        \]
+      \end{proof}
+    \Needspace{12\baselineskip}
+    \item （第二类重要极限及推论）
+      \[
+        \lim_{x\to0}\frac{\sin x}{x}=1,
+        \qquad
+        \lim_{x\to0}\frac{1-\cos x}{x^2}=\frac12.
+      \]
+      \begin{courseboard}
+\begin{lemma}
+        $\sin x\le x\le\tan x$，$\forall x\in\Bigl(0,\dfrac\pi2\Bigr)$。
+\end{lemma}
+\end{courseboard}
+      \begin{proof}[由引理证明极限]
+        \textbf{思路：}先借助半角公式与引理把 $|1-\cos x|$ 控制到二次量级以证 $\cos x\to1$，再将 $\sin x/x$ 夹在 $\cos x$ 与 $1$ 之间；第二个极限直接由半角公式化归到第一个极限。
+
+        对任意 $0<|x|<\pi/2$，由引理及 $\cos x$ 的偶性有 $0\le\sin\frac{|x|}{2}\le\frac{|x|}{2}$，故
+        \[
+          0\le 1-\cos x=2\sin^2\frac{|x|}{2}\le\frac{x^2}{2}.
+        \]
+        由夹逼定理得 $\lim\limits_{x\to0}\cos x=1$。又对 $0<x<\pi/2$，将引理两边除以 $x$ 与 $\tan x$ 得
+        \[
+          \cos x\le\frac{\sin x}{x}\le1.
+        \]
+        由 $\cos x$ 与 $\frac{\sin x}{x}$ 均为偶函数，此不等式对一切 $0<|x|<\pi/2$ 成立；由夹逼定理即得 $\lim\limits_{x\to0}\dfrac{\sin x}{x}=1$。
+
+        进而，对 $x\ne0$ 令 $t=x/2\ne0$，由半角公式与复合函数极限得
+        \[
+          \lim_{x\to0}\frac{1-\cos x}{x^2}
+          =\lim_{x\to0}\frac{2\sin^2(x/2)}{x^2}
+          =\frac12\lim_{x\to0}\Bigl(\frac{\sin(x/2)}{x/2}\Bigr)^2
+          =\frac12.
+        \]
+      \end{proof}
+  \end{enumerate}
+\end{example}
+
+\begin{remark}
+
+\begin{center}
+\begin{tikzpicture}[x=3.7cm,y=3.7cm,>=Stealth]
+\coordinate (O) at (0,0);
+\coordinate (A) at (1,0);
+\coordinate (B) at (42:1);
+\coordinate (C) at (1,{tan(42)});
+\fill[CourseDefinition,opacity=.10] (O)--(A)--(C)--cycle;
+\fill[CourseRecall,opacity=.16] (O)--(A) arc (0:42:1)--cycle;
+\fill[CourseRecall,opacity=.25] (O)--(A)--(B)--cycle;
+\draw[thick] (O)--(A)--(C)--cycle (A)--(B);
+\draw[CourseRecall,thick] (A) arc (0:70:1);
+\draw (.21,0) arc(0:42:.21) node[midway,right] {$x$};
+\draw[dashed] (B)--({cos(42)},0);
+\node[below left] at (O) {$O$};
+\node[below] at (A) {$A$};
+\node[above left] at (B) {$B$};
+\node[above right] at (C) {$C$};
+\node[anchor=west,align=left] at (1.32,.4) {$OA=OB=1$，$AC$ 是切线。\\比较三角形 $OAB$、扇形和三角形 $OAC$，\\分别得到下界、待估量与上界。};
+\end{tikzpicture}
+\end{center}
+
+这里的引理先取作几何事实。用弧度量角，在单位圆内比较由两条半径组成的三角形、对应扇形以及将一条半径的端点处的切线延长到另一条射线所围成的三角形，三者面积依次为 $\sin x/2$、$x/2$ 和 $\tan x/2$。这一解释以扇形面积公式为前提；第五回 §5.7 将给出纯解析的论证。
+\end{remark}
+
+开头的分式可以在去心邻域内化简，中心点的值尚未指定也不妨碍求极限。若要把它补成在 $1$ 处连续的函数，所填的值便只能是 $2$——这正是下一回研究连续函数的起点。
+
+\begin{chapterreview}
+\ReviewSection{去掉中心以后，还能控制哪些函数值？}
+设 $f$ 在 $x_0$ 的一个去心邻域 $(x_0-\delta_0,x_0)\cup(x_0,x_0+\delta_0)$ 上有定义。$\lim_{x\to x_0}f(x)=A$ 指对每个 $\eps>0$ 都存在 $\delta\in(0,\delta_0]$，使 $0<|x-x_0|<\delta$ 的所有点都满足 $|f(x)-A|\le\eps$。因为中心被排除，改动 $f(x_0)$ 不影响极限，如回首的 $(x^2-1)/(x-1)$ 在 $x\ne1$ 时即 $x+1$，极限为 $2$。若只沿集合 $E$ 取点，还须要求 $x_0\in E'$，否则半径足够小时没有可检验的点，极限便失去唯一性。
+
+从给定误差倒推半径时，先固定一个小范围以控制不会消失的因子（如 $|x-1|<1$ 时 $x^2+x-4$ 在 $(0,2)$ 上单调递增而绝对值小于 $4$；$|x-1|<1/2$ 时 $|x|>1/2$）。一般地，有限极限具有唯一性、局部有界性、保号性、保序性与局部性，且满足四则运算（商要求分母极限 $B\ne0$，从而在去心邻域内 $|g(x)|\ge|B|/2$）。
+
+\ReviewSection{一条点列能否证明极限存在？}
+Heine 定理要求每一列 $x_n\in\dom f\setminus\{x_0\}$、$x_n\to x_0$ 都有 $f(x_n)\to A$；甚至只要求每列函数值都收敛就够了，交错排布任意两列便排除不同极限值。由此可由数列四则运算与夹逼定理直接移用至函数极限，也能用两条稠密点列（有理与无理）说明 Dirichlet 函数处处无极限；而 Riemann 函数在有界区间内分母不超 $N$ 的有理点仅有限个，删去中心并避开它们即得去心极限处处为零。
+
+复合函数求极限须检验内层是否击中外层被删去的中心点 $b$。若 $g(x)\to b$、$\lim_{t\to b}f(t)=A$ 且复合有定义，只要在某个去心邻域内 $g(x)\ne b$，或 $f(b)=A$，就有 $\lim_{x\to x_0}f(g(x))=A$（用 $\eps$--$\delta$ 可一步统证两种情形，避免直接套用 Heine 在 $g(x_n)=b$ 出现无穷多次时的漏洞）。缺少这两条时，取 $g\equiv0$ 或 $h(x)=x\sin(1/x)$ 均易构造反例。
+
+\ReviewSection{没有候选值时怎样判断？}
+Cauchy 准则把无候选值时的收敛性刻画为：任给 $\eps>0$，存在 $\delta\in(0,\delta_0]$ 使去心邻域内任意两点 $x,y$ 满足 $|f(x)-f(y)|\le\eps$（等价于上下极限相等且有限）。对单侧单调函数，单侧极限在广义实数系中恒存在：例如在 $(x_0,x_0+\delta_0)$ 上递增时，有下界则右极限为下确界，无下界则右极限为 $-\infty$。双侧极限存在当且仅当左右极限存在且相等。若仅知局部有界且每条收敛的函数值列都趋于 $A$，可借 Bolzano--Weierstrass 抽收敛子列推出极限为 $A$；去掉有界性则结论失效。
+
+\ReviewSection{用熟悉的数列和几何量作界}
+无穷远极限与无穷极限分别以 $x>M$（或 $x<-M$）与 $f(x)>H$（或 $<-H$）替换 $\eps$--$\delta$ 刻画。对 $x\ge1$ 取 $n=\lfloor x\rfloor$，用 $\bigl(1+\frac1{n+1}\bigr)^n$ 与 $\bigl(1+\frac1n\bigr)^{n+1}$ 夹住 $\bigl(1+\frac1x\bigr)^x$ 得 $x\to+\infty$ 时极限为 $\ee$；$x<-1$ 令 $t=-x-1$ 化归负无穷，令 $u=1/x$ 即得 $\lim_{u\to0}(1+u)^{1/u}=\ee$。
+
+结合第三回的 $\frac1{n+1}<\ln(1+\frac1n)<\frac1n$ 与取整 $n=\lfloor1/x\rfloor$，夹逼得 $\lim_{x\to0^+}\frac{\ln(1+x)}{x}=1$，左侧令 $u=-x/(1+x)$ 化归右侧；再由 $\ee^h\to1$ 及复合极限令 $u=\ee^h-1$ 得 $\lim_{h\to0}\frac{\ee^h-1}{h}=1$。在弧度制下，由单位圆面积比较得 $\sin x\le x\le\tan x$（$0<x<\pi/2$），经 $0\le1-\cos x=2\sin^2(|x|/2)\le x^2/2$ 与偶性先得 $\cos x\to1$，再夹逼得 $\lim_{x\to0}\frac{\sin x}{x}=1$，并由半角公式立刻得 $\lim_{x\to0}\frac{1-\cos x}{x^2}=\frac12$。
+
+\end{chapterreview}
+
+\begin{furtherreading}
+楼红卫、杨家忠、梅加强《数学分析》上册，§4.1，印刷第 89 至 90 页，定理 4.1.3 和注 4.1.1。试着用两列交错排列说明，逐列知道极限存在就足以排除不同的极限值。
+\end{furtherreading}

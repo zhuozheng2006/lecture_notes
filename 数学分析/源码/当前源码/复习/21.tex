@@ -1,0 +1,135 @@
+\begin{RefUnit}{21.1}
+\Topic{21.1}{有界收敛与截线}
+\Fact{Arzelà 有界收敛}{在有限闭区间 $[a,b]$ 上，若 $f_n\in R[a,b]$ 一致有界（$|f_n|\le M$），逐点收敛于 $f$，且极限函数 $f\in R[a,b]$，则 $\int_a^b|f_n-f|\,\dd x\to0$，从而 $\lim_{n\to\infty}\int_a^b f_n\,\dd x=\int_a^b f\,\dd x$。}
+\Reason{令 $g_n=\sup_{k\ge n}|f_k-f|$，逐点递减到零，但未必可积。因 $|f_n-f|\le g_n$ 且左边可积，只须证 $g_n$ 的下积分趋零。若下积分始终不小于 $L>0$，则 $M>0$。取 $\delta=L/(2(b-a))$。由 $g_n\le\delta+2M\chi_{\{g_n\ge\delta\}}$，递减集合 $E_n=\{g_n\ge\delta\}$ 的内 Jordan 容量 $\gamma_n=|E_n|$ 至少为 $\gamma=L/(4M)>0$。在 $E_n$ 中取有限闭区间之并 $F_n\subseteq E_n$ 使 $|F_n|\ge\gamma_n-\gamma/2^{n+1}$。由于 $(\bigcap_{k\le n}F_k)\cup F_{n+1}\subseteq E_n$，由容斥归纳得 $|\bigcap_{k=1}^n F_k|\ge\gamma_n-\sum_{k=1}^n\gamma/2^{k+1}\ge\gamma/2>0$。紧集有限交非空给出公共点，与 $g_n\downarrow0$ 矛盾。}
+\Pitfall{极限函数 $f\in R[a,b]$ 不能省略：将有理数编号，令 $f_n$ 只在前 $n$ 个有理点取 $1$、其余处取 $0$，则 $f_n\in R[a,b]$ 且一致有界，但逐点极限为 Dirichlet 函数，在非退化闭区间上不 Riemann 可积。}
+\Pitfall{容斥归纳中须保留每步的 $\gamma_n=|E_n|$：由 $|F_1|\ge\gamma_1-\gamma/4$、$|F_2|\ge\gamma_2-\gamma/8$ 与 $|F_1\cup F_2|\le\gamma_1$ 才能消去 $\gamma_1$ 得 $|F_1\cap F_2|\ge\gamma_2-3\gamma/8$，不能提前把 $\gamma_j$ 都换成共同下界 $\gamma$。}
+\Fact{含参运算}{设 $F(y)=\int_a^b f(x,y)\,\dd x$，每条截线 $f(\cdot,y)\in R[a,b]$。若 $f$ 整体有界且对每个 $x\in[a,b]$ 在 $y_0$ 处连续，则 $F$ 在 $y_0$ 处连续。求导时把有界收敛用于差商：若
+\[
+ q_h(x)=\frac{f(x,y_0+h)-f(x,y_0)}{h}
+ \longrightarrow f_y(x,y_0),\qquad |q_h(x)|\le M
+\]
+对所有充分小的非零 $h$ 有共同常数界，且极限函数 $f_y(\cdot,y_0)\in R[a,b]$，则 $F'(y_0)=\int_a^b f_y(x,y_0)\,\dd x$。若邻域内 $|f_y|\le M$，固定 $x$ 用中值定理即得此共同界。}
+\Pitfall{令 $f(x,y)=y^2/(x^2+y^2)$（$0<x\le1$），并规定 $f(0,y)=0$。$f$ 一致有界且对每个 $x$ 都有 $f_y(x,0)=0$，但 $F(y)=|y|\arctan(1/|y|)$（$y\ne0$），$F(0)=0$，左右导数为 $-\pi/2$ 与 $\pi/2$。取 $x=|h|$，差商绝对值为 $1/(2|h|)$ 无共同界。}
+\Fact{变动上下限}{当 $f,f_y$ 在矩形 $[a,b]\times[c,d]$ 上连续，上下限 $\varphi(y),\psi(y)$ 可微且取值在 $[a,b]$ 内时，
+\[
+ \frac{\dd}{\dd y}\int_{\psi(y)}^{\varphi(y)} f(x,y)\,\dd x
+ =\int_{\psi(y)}^{\varphi(y)} f_y(x,y)\,\dd x
+  +f(\varphi(y),y)\varphi'(y)-f(\psi(y),y)\psi'(y).
+\]
+先定义 $F(u,y)=\int_a^u f(x,y)\,\dd x$ 证其为 $C^1$，再沿曲线 $(\varphi(y),y)$ 用链式法则即得。}
+\Fact{累次积分}{在 $[a,b]\times[c,d]$ 上，若 $f$ 有界且两个方向的每条截线均可积，则两种累次积分均存在且相等。}
+\Reason{用 $[a,b]$ 上等分网格的振幅加权和 $h_n(y)$ 控制 $g(x)=\int_c^d f(x,y)\,\dd y$ 的上下和之差 $U_n-V_n\le\underline{\int}_c^d h_n(y)\,\dd y$，由下积分引理得 $g\in R[a,b]$；交换角色同理。再把 $g$ 的左端点 Riemann 和写成 $\int_c^d(\text{有限和})\,\dd y$，应用 Arzelà 有界收敛定理得两累次积分相等。}
+\Needspace{5\baselineskip}
+\Fact{截线与矩形}{依次在单位正方形的每个有理开子矩形中取一点，横、纵坐标各不重复。所得稠密集的示性函数在每条水平、竖直截线上积分为零，但二重积分的上和恒为 $1$、下和恒为 $0$，说明累次积分存在相等不蕴含二重 Riemann 积分存在。}
+\Fact{分母出现对数}{在 $0<x<1,\ u,v>0$ 时，$(x^v-x^u)/\ln x=\int_u^v x^t\,\dd t$。交换 $x,t$ 的积分次序，得 $\int_0^1\frac{x^v-x^u}{\ln x}\,\dd x=\ln\frac{v+1}{u+1}$。}
+\end{RefUnit}
+
+\begin{RefUnit}{21.2}
+\Topic{21.2}{尾段与参数的量词}
+\Fact{一致 Cauchy 准则}{设 $f(\cdot,y)$ 在每个有限截断区间 $[a,A]$ 上可积且 $f$ 在 $[a,A]\times I$ 上有界。关于 $y\in I$ 的一致收敛等价于
+\[
+ \lim_{A\to+\infty}\sup_{B,C\ge A,\ y\in I}\left|\int_B^C f(x,y)\,\dd x\right|=0.
+\]
+有共同的非负可积上界 $g(x)$ 时（Weierstrass 判别法），直接用上界的尾积分控制。有限瑕点处相应缩短近端截断。}
+\Fact{振荡积分}{对局部可积且满足局部有界条件的 $f,g$，设 $g$ 对每个 $y\in I$ 关于 $x$ 单调。Dirichlet 判别法要求 $\int_a^A f(x,y)\,\dd x$ 对 $(A,y)\in[a,+\infty)\times I$ 联合有界，且 $g(x,y)$ 关于 $y$ 一致趋零。Abel 判别法要求 $\int_a^{+\infty} f$ 一致收敛，且 $g$ 联合有界。任一组条件均推出 $\int_a^{+\infty} fg$ 一致收敛。}
+\Reason{对单调因子 $g$ 用第二积分中值定理得 $|\int_B^C fg\,\dd x|\le H(|g(B,y)|+|g(C,y)|)$，其中 $H=\sup_{B\le u<v\le C}|\int_u^v f|$。Dirichlet 情形 $H\le2M$ 且括号一致趋零；Abel 情形括号一致有界且 $H$ 由一致 Cauchy 准则趋零。}
+\Pitfall{Dirichlet 判别法不能只对每个固定的 $A$ 分别取上界：例如 $f=1,\ g=1/x$（$x\ge1$），截断点增大时原函数上界发散，乘积积分也发散。}
+\Fact{检验参数端点}{在 $\int_0^{+\infty}\ee^{-\alpha x}\sin x\,\dd x$ 中，$\alpha\ge\delta>0$ 时有可积上界 $\ee^{-\delta x}$ 而一致收敛；若允许任意 $\alpha>0$，取 $\alpha_n=1/n$ 在 $[2n\pi,(2n+1)\pi]$ 上平移积分得 $\ee^{-2\pi}\int_0^\pi\ee^{-x/n}\sin x\,\dd x\to2\ee^{-2\pi}>0$，故在 $(0,+\infty)$ 上不一致收敛。}
+\Fact{控制收敛（DCT）}{若 $f_n\to f$ 逐点成立，$f_n,f$ 在每个 $[a,A]$ 上可积，且存在局部可积的 $\varphi$ 使 $|f_n|\le\varphi$、$\int_a^{+\infty}|\varphi|<+\infty$，则 $\int_a^{+\infty}f_n\to\int_a^{+\infty}f$。先用 $2\int_A^{+\infty}\varphi$ 压小两条尾，再在固定的 $[a,A]$ 上用有界收敛。}
+\Fact{只有一致的尾估计时}{若对每个 $A>a$，$f_n,f\in R[a,A]$ 且 $\{f_n\}$ 在 $[a,A]$ 上一致有界（界可依赖于 $A$），$f_n\to f$ 逐点成立，且 $\int_a^{+\infty}f_n$ 关于 $n$ 一致收敛，则 $\int_a^{+\infty}f$ 收敛且 $\lim_{n\to\infty}\int_a^{+\infty}f_n=\int_a^{+\infty}f$。先用有限段有界收敛夹住上下极限 $\varlimsup,\varliminf$ 使其相差不超过 $2\eps$，得极限 $L$，再反回夹逼式即知 $|\int_a^A f-L|\le\eps$。}
+\Pitfall{一致尾估计严格弱于存在可积控制函数：$f_n(x)=\max\{0,1-n|x-2n|\}$（变窄峰）或 $f_n(x)=\frac1n\max\{0,1-|x-n|\}$（压低峰）的尾积分皆一致趋零，但均不存在共同的可积控制函数。前者的峰互不相交，面积为 $1/n$；后者在互不相交的 $[n-1/4,n+1/4]$ 上至少为 $3/(4n)$。两者都迫使共同上界的积分发散。}
+\Pitfall{微分算子与系数的次序也要检查。$\partial_x(au)-a\partial_x u=(\partial_x a)u$，这与 $C^2$ 函数混合偏导可交换是两件事。}
+\end{RefUnit}
+
+\begin{RefUnit}{21.3}
+\Topic{21.3}{一个基点固定积分常数}
+\Fact{连续性与换序}{令 $F_A(y)=\int_a^A f(x,y)\,\dd x$（$y\in[c,d]$）。若每个截断满足 \See{21.1} 连续性条件且 $F_A\rightrightarrows F$，则 $F$ 连续；若每条 $y$-截线也可积且 $F_A\rightrightarrows F$，则 $\int_c^d F(y)\,\dd y=\int_a^{+\infty}(\int_c^d f(x,y)\,\dd y)\,\dd x$，误差至多为 $(d-c)\|F_A-F\|_\infty$。}
+\Fact{求导}{若按 \See{21.1} 已有 $F_A'(y)=\int_a^A f_y(x,y)\,\dd x$，偏导积分 $G_A=F_A'$ 在 $[c,d]$ 上一致收敛，且至少存在一个基点 $y_0\in[c,d]$ 使原积分 $F_A(y_0)$ 收敛，则 $F_A$ 一致收敛，$F$ 在 $[c,d]$ 上可微且 $F'(y)=\int_a^{+\infty}f_y(x,y)\,\dd x$。}
+\Needspace{6\baselineskip}
+\Reason{对 $F_C-F_B$ 用中值定理得
+\[
+ |(F_C-F_B)(y)|\le |(F_C-F_B)(y_0)|+(d-c)\|F_C'-F_B'\|_\infty.
+\]
+两项均可同时压小，故 $\{F_A\}$ 一致收敛；沿离散截断列 $A_n=a+n$ 用函数列逐项求导定理即得 $F'=g$。}
+\Fact{Dirichlet 积分}{对 $\alpha\ge0$，$F(\alpha)=\int_0^{+\infty}\ee^{-\alpha x}(\sin x)/x\,\dd x$ 由 \See{21.2} 的 Dirichlet 与 Abel 判别法一致收敛。在 $\alpha\ge\delta>0$ 上用 $\ee^{-\delta x}$ 控制导数项，得 $F'(\alpha)=-\int_0^{+\infty}\ee^{-\alpha x}\sin x\,\dd x=-1/(1+\alpha^2)$。又 $|F(\alpha)|\le1/\alpha\to0$（$\alpha\to+\infty$），故 $F(\alpha)=\pi/2-\arctan\alpha$，由在 $0$ 处的右连续性得 $F(0)=\pi/2$。}
+\Pitfall{$F'_+(0)=-1$ 存在，但把导数送进积分并在 $\alpha=0$ 求值会遇到发散的 $-\int_0^{+\infty}\sin x\,\dd x$。}
+\Fact{缩放后保留哪一项}{对 $n^2\int_0^{+\infty}(1+x+2x^2)^{-n}\cos(x^2)\ln(1+x)\,\dd x$，令 $x=y/n$。被积函数趋于 $y\ee^{-y}$，绝对值不超过 $y/(1+y/n)^n$。分母只留二次项会给出不可积的 $1/y$ 量级；对 $n\ge3$ 保留三次项得可积上界 $y/(1+y^3/27)$，故极限为 $\int_0^{+\infty} y\ee^{-y}\,\dd y=1$。}
+\Needspace{10\baselineskip}
+\Fact{参数端点的对数奇性}{设 $I(\alpha)=\int_0^\pi\ln(1-2\alpha\cos x+\alpha^2)\,\dd x$。关于 $\alpha$ 为偶函数，对 $0<\alpha<1$，记 $D=1-2\alpha\cos x+\alpha^2\ge(1-\alpha)^2>0$，故在任意 $[0,1-\delta]$ 上可积分号下求导。用 $t=\tan(x/2)$ 得 $\int_0^\pi D^{-1}\,\dd x=\pi/(1-\alpha^2)$，故 $\alpha I'(\alpha)=\int_0^\pi[1-(1-\alpha^2)/D]\,\dd x=0$，配 $I(0)=0$ 得 $I(\alpha)=0$（$0\le\alpha<1$）。端点 $\alpha=1$ 由 $\sin^2x\le D\le4$ 得控制函数 $\ln4+|\ln(\sin^2 x)|$，故 $I(1)=0$。$|\alpha|>1$ 时提出 $\alpha^2$，得 $I(\alpha)=2\pi\ln|\alpha|$。}
+\Fact{平面点源}{若 $u=v(r)$ 在原点外调和，则对 $r>0$ 有 $\Delta u=(rv')'/r=0$，故 $v(r)=C\ln r+D$。半径 $r$ 的圆上向外通量为 $2\pi C$，若约定单位点源对应向外通量 $1$，便得 $C=1/(2\pi)$。上例的 $I(\alpha)/\pi$ 是点源 $(\alpha,0)$ 的势 $2\ln r$ 在单位圆周上的平均值。以该点源为圆心的圆上，向外通量为 $4\pi$，改取单位通量且 $D=0$ 时，平均值为 $I(\alpha)/(4\pi^2)$。}
+\Fact{Fresnel 积分}{令 $y=x^2$，用 $1/(2\sqrt y)=\pi^{-1/2}\int_0^{+\infty}\ee^{-t^2 y}\,\dd t$。先在 $\delta\le y\le A$ 上换序（绝对值由 $\ee^{-\delta t^2}$ 控制）。去掉截断时只对 $t>0$ 算内积分（$t=0$ 时 $\int_0^{+\infty}\sin y\,\dd y$ 发散）：零端内积分用 $\min(\delta^2/2,t^{-4})$ 控制，外积分至多 $O(\delta^{3/2})$；无穷端对正弦分部积分一次得 $|\int_A^{+\infty}\ee^{-t^2y}\sin y\,\dd y|\le 2\ee^{-At^2}$（分部积分补回因子 $t^2$ 消去 $t=0$ 的 $1/t^2$ 奇性），直接积分得 $\sqrt{\pi/A}\to0$。故 $\int_0^{+\infty}\sin(x^2)\,\dd x=\pi^{-1/2}\int_0^{+\infty}(1+t^4)^{-1}\,\dd t=\sqrt{2\pi}/4$。}
+\end{RefUnit}
+
+\begin{RefUnit}{21.4}
+\Topic{21.4}{递推、对数凸性与峰宽}
+\Fact{Gamma 函数与 Bohr--Mollerup 定理}{对 $s>0$，$\Gamma(s)=\int_0^{+\infty} x^{s-1}\ee^{-x}\,\dd x\in C^\infty(0,+\infty)$。分部积分得 $\Gamma(s+1)=s\Gamma(s)$，配 $\Gamma(1)=1$ 得 $\Gamma(n)=(n-1)!$；当 $s\to0^+$ 时 $\Gamma(s)\sim1/s$。Bohr--Mollerup 定理断言：$\Gamma$ 是 $(0,+\infty)$ 上唯一满足 $f(x+1)=xf(x)$、$f(1)=1$ 且 $\ln f$ 为凸函数的\textbf{正值函数} $f:(0,+\infty)\to(0,+\infty)$。}
+\Reason{对数凸性由 Hölder 不等式（$p=1/\alpha,q=1/(1-\alpha)$）直接推出。证唯一性时，取 $0<x\le1$ 与 $n\ge2$，记 $\varphi=\ln f$，由凸性在 $[n,n+1]$ 与割线斜率不等式在 $n-1<n<n+x$ 夹住 $\varphi(n+x)$，配递推 $f(n+x)=x(x+1)\cdots(x+n-1)f(x)$ 得
+\[
+ \frac{(n-1)!\,(n-1)^x}{x(x+1)\cdots(x+n-1)}\le f(x)\le\frac{(n-1)!\,n^x}{x(x+1)\cdots(x+n-1)}.
+\]
+两界之差不超过 $(n-1)^{x-1}\to0$（$0<x<1$），故 $f=\Gamma$ 在 $(0,1]$ 上成立，再由递推延及 $(0,+\infty)$。}
+\Fact{极小点}{$\Gamma(1)=\Gamma(2)=1$，由 Rolle 定理在 $(1,2)$ 内有驻点。内闭区间 $0<a\le s\le b$ 上分段用 $t^{a-1}(\ln t)^2$ 与 $t^{b-1}(\ln t)^2\ee^{-t}$ 控制二阶导数被积函数，得 $\Gamma''(s)=\int_0^{+\infty}(\ln t)^2 t^{s-1}\ee^{-t}\,\dd t>0$，故驻点唯一且为全局极小点。}
+\Fact{Euler 余元公式}{对一切 $s\in(0,1)$，有 $\Gamma(s)\Gamma(1-s)=\pi/\sin(\pi s)$；特别地 $\Gamma(\tfrac12)=\sqrt\pi$。}
+\Reason{将 Bohr--Mollerup 夹逼式给出的 $\Gamma(t)=\lim_{m\to\infty}(m-1)!\,m^t/[t(t+1)\cdots(t+m-1)]$ 分别用于 $s,1-s$ 相乘，得 $\Gamma(s)\Gamma(1-s)=s^{-1}\prod_{k=1}^\infty(1-s^2/k^2)^{-1}$。令 $L=2N+1$，展开 $(\cos u+\ii\sin u)^L$ 的虚部将 $\sin(Lu)/(L\sin u)$ 写成关于 $\sin^2u$ 的 $N$ 次多项式并按根分解，取 $u=\pi s/L$ 得
+\[
+ P_N:=\frac{\sin(\pi s)}{L\sin(\pi s/L)}
+ =\prod_{k=1}^N(1-b_{k,N}),\qquad
+ b_{k,N}:=\frac{\sin^2(\pi s/L)}{\sin^2(k\pi/L)} .
+\]
+由 $0<\pi s/L<k\pi/L<\pi/2$ 知 $0<b_{k,N}<1$，又由 $\sin(k\pi/L)\ge2k/L$ 得 $b_{k,N}\le\pi^2s^2/(4k^2)$。先固定 $M\ge3$，则 $R_M:=\sum_{k=M+1}^\infty\frac{\pi^2s^2}{4k^2}\le\frac{\pi^2s^2}{4M}<1$。对 $N>M$，用 $1-\prod(1-b_k)\le\sum b_k$ 得双侧夹逼
+\[
+ (1-R_M)\prod_{k=1}^M(1-b_{k,N})\le P_N\le\prod_{k=1}^M(1-b_{k,N}).
+\]
+先令 $N\to\infty$，则 $P_N\to\sin(\pi s)/(\pi s)$，前 $M$ 项中 $b_{k,N}\to s^2/k^2$。再令 $M\to\infty$，由 $R_M\to0$ 得 Euler 正弦乘积 $\sin(\pi s)/(\pi s)=\prod_{k=1}^\infty(1-s^2/k^2)$，代回即证。}
+\Needspace{11\baselineskip}
+\Fact{Laplace 渐近与 Stirling 公式}{若 $\varphi\in C^2[a,b]$ 只在内点 $x_0$ 取到全局最大值，$\varphi''(x_0)<0$，$f\in C[a,b]$ 且 $f(x_0)\ne0$，则 $\lambda\to+\infty$ 时
+\[
+ \int_a^b f(x)\ee^{\lambda\varphi(x)}\,\dd x
+ \sim f(x_0)\ee^{\lambda\varphi(x_0)}
+   \sqrt{\frac{2\pi}{\lambda|\varphi''(x_0)|}} .
+\]
+若区域为 $(0,+\infty)$，另要求 $\varlimsup\varphi<\varphi(x_0)$（在 $0^+$ 与 $+\infty$）且存在 $\lambda_0>0$ 使 $\int_0^{+\infty}|f|\ee^{\lambda_0\varphi}<+\infty$。特别地，Stirling 公式给出 $\Gamma(s+1)\sim(s/\ee)^s\sqrt{2\pi s}$（$s\to+\infty$）。}
+\Reason{峰顶固定邻域外由紧性得严格高度差。无界域上先由两端的上极限条件控制两端，中间仍用紧性。留出 $|f|\ee^{\lambda_0\varphi}$ 这个可积因子，便知远段贡献相对于 $\ee^{\lambda\varphi(x_0)}$ 按指数衰减。邻域内令 $x=x_0+y/\sqrt\lambda$，区间外补零，二阶 Taylor 展开给出逐点高斯极限，由稍宽的高斯函数 $\max|f|\cdot\ee^{\varphi''(x_0)y^2/4}$ 控制，用控制收敛得主项。用于 $\Gamma(s+1)$ 时令 $x=sy$ 得 $s^{s+1}\int_0^{+\infty}\ee^{s(\ln y-y)}\,\dd y$，相位 $\varphi(y)=\ln y-y$ 在 $y_0=1$ 处取唯一最大值 $-1$（$\varphi''(1)=-1$），两端均趋于 $-\infty$，且 $\int_0^{+\infty}\ee^{\varphi(y)}\,\dd y=\int_0^{+\infty}y\ee^{-y}\,\dd y=1<+\infty$ 允许取 $\lambda_0=1$。}
+\Pitfall{退化情形须重定尺度与对称性：四次峰宽为 $\lambda^{-1/4}$；振幅在峰顶消失时（$f$ 二阶可微，$f(x_0)=f'(x_0)=0,f''(x_0)\ne0$）主项降为 $\lambda^{-3/2}$；若 $f'(x_0)\ne0$，单侧抵消还依赖相位对称性（如 $\varphi=-x^2+cx^3$ 配 $f=x$ 时三次相位项贡献主项 $\frac{3c\sqrt\pi}{4}\lambda^{-3/2}$）；双峰竞争（如 $\int_{\R}\sin x\,\ee^{-\lambda x^4(1-x)^2}\,\dd x$）须借局部换元 $u=x\sqrt{1-x}$ 辨明宽峰处的主项已被奇偶抵消。}
+\end{RefUnit}
+
+\Needspace{19\baselineskip}
+\begin{RefUnit}{21.5}
+\Topic{21.5}{Beta 函数、球体积与余切展开}
+\Fact{Beta 函数与三角形式}{对 $p,q>0$，定义 $\mathrm{B}$ 函数（Beta 函数）
+\[
+ B(p,q):=\int_0^1 x^{p-1}(1-x)^{q-1}\,\dd x
+ =2\int_0^{\frac{\pi}{2}}\cos^{2p-1}\theta\,\sin^{2q-1}\theta\,\dd\theta .
+\]
+它在 $(0,+\infty)^2$ 上为 $C^\infty$ 函数且满足对称性 $B(p,q)=B(q,p)$（代换 $t=1-x$）；三角形式由 $x=\cos^2\theta$ 直接得到。}
+\Fact{Beta 与 Gamma 的关系}{对一切 $p,q>0$，
+\[
+ B(p,q)=\frac{\Gamma(p)\Gamma(q)}{\Gamma(p+q)}.
+\]}
+\Reason{在 $\Gamma(p)$ 中令 $t=x^2$ 得 $\Gamma(p)=2\int_0^{+\infty}x^{2p-1}\ee^{-x^2}\,\dd x$。把 $\Gamma(p)\Gamma(q)$ 写成第一象限二重积分并换极坐标 $(x,y)=(r\cos\theta,r\sin\theta)$，非负性允许递增穷竭取极限：角向积分给出 $B(p,q)/2$，径向积分给出 $\Gamma(p+q)/2$，两个分母恰与前面的因子 $4$ 抵消。等价地，在原定义乘积中置 $x=rt,y=r(1-t)$（对 $(r,t)$ 的 Jacobi 行列式为 $-r$，取绝对值得 $r$），同样把总量 $r$ 与比例 $t$ 分离。}
+\Fact{$n$ 维单位球体积}{记 $V_n$ 为 $\R^n$ 中单位球 $B_1^n$ 的体积，则统一公式与奇偶双阶乘公式（$k\in\Z_+$）为
+\[
+ V_n=\frac{\pi^{n/2}}{\Gamma(1+n/2)},\qquad
+ V_{2k}=\frac{(2\pi)^k}{(2k)!!}=\frac{(\sqrt{2\pi})^{2k}}{(2k)!!},\qquad
+ V_{2k-1}=\frac{2^{2k-1}\pi^{k-1}(k-1)!}{(2k-1)!}=\frac{(\sqrt{2\pi})^{2k-1}}{(2k-1)!!}\sqrt{\frac{2}{\pi}} .
+\]}
+\Reason{沿末坐标 $x_n\in[-1,1]$ 切片，截面半径为 $\sqrt{1-x_n^2}$，故
+\[
+ V_n=V_{n-1}\int_{-1}^1(1-x_n^2)^{\frac{n-1}{2}}\,\dd x_n
+ \overset{x_n=\sin\theta}{=}V_{n-1}\cdot2\int_0^{\frac{\pi}{2}}\cos^n\theta\,\dd\theta
+ =V_{n-1}\,B\Bigl(\frac{n+1}{2},\frac12\Bigr)
+ =V_{n-1}\frac{\Gamma(\frac{n+1}{2})\sqrt\pi}{\Gamma(1+\frac n2)}.
+\]
+移项得 $V_n\Gamma(1+n/2)=\sqrt\pi\,V_{n-1}\Gamma(1+(n-1)/2)$，从 $V_1=2$ 递推即得 $V_n=\pi^{n/2}/\Gamma(1+n/2)$；再以 $\Gamma(n/2+1)=(n/2)\Gamma(n/2)$ 改写递推并分奇偶代入 $\Gamma(\frac12)=\sqrt\pi$，即得双阶乘形式。}
+\Fact{对数导数积分与余切展开}{对 $\alpha>-1$，有
+\[
+ \int_0^1\frac{x^\alpha-1}{1-x}\,\dd x=\Gamma'(1)-\frac{\Gamma'(\alpha+1)}{\Gamma(\alpha+1)}.
+\]
+对 $\alpha\in(0,1)$，对称截断级数给出余切部分分式展开：
+\[
+ \lim_{N\to+\infty}\sum_{n=-N}^{N}\frac{1}{n-\alpha}=-\pi\cot(\alpha\pi).
+\]}
+\Reason{前式将分母改为 $(1-x)^\beta$（$\beta\to1^-$，以可积函数 $|1-x^\alpha|/(1-x)$ 应用控制收敛），化为 $\lim_{\beta\to1^-}[B(\alpha+1,1-\beta)-B(1,1-\beta)]$，再用 $\Gamma(1-\beta)=\Gamma(2-\beta)/(1-\beta)$ 凑出导数定义。后式有两法：（法一）将 $n$ 与 $-n$ 配对得 $S_N=-\frac1\alpha+2\alpha\sum_{n=1}^N\frac{1}{n^2-\alpha^2}$，由 $\frac{1}{n-\alpha}-\frac{1}{n+\alpha}=\int_0^1(x^{n-\alpha-1}-x^{n+\alpha-1})\,\dd x$ 与控制收敛化为上式之差 $\frac{\Gamma'(\alpha+1)}{\Gamma(\alpha+1)}-\frac{\Gamma'(1-\alpha)}{\Gamma(1-\alpha)}$，配合余元公式的对数导数 $\frac{\Gamma'(s)}{\Gamma(s)}-\frac{\Gamma'(1-s)}{\Gamma(1-s)}=-\pi\cot(\pi s)$ 与递推对数导数即证。（法二）直接对 \See{21.4} 中的 Euler 正弦乘积 $\frac{\sin(\pi z)}{\pi z}=\prod_{n=1}^\infty(1-z^2/n^2)$ 取对数并逐项求导。}
+\Pitfall{余切展开中必须采用对称截断 $\sum_{n=-N}^N\frac{1}{n-\alpha}$；正、负两侧单边级数皆按调和级数发散，不能分别求和再相减。}
+\end{RefUnit}

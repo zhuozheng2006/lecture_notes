@@ -1,0 +1,1769 @@
+\chapter{一处取点窥极限\quad 全域量差保连续}\label{chap:12}
+
+闭区间 $[0,1]$ 上每个 $x^n$ 都连续，逐点极限却在 $x=1$ 处发生跳跃：固定 $0\le x<1$ 后，$x^n$ 迟早小于 $1/2$，但对每个 $n$ 总能另取更靠近 $1$ 的 $x_n=2^{-1/n}$，使函数值恰好等于 $1/2$。同一区间上，$nx(1-x^2)^n$ 逐点趋于零，积分却趋于 $1/2$，因而积分与极限不能交换。若依次列出区间内的有理数，前 $n$ 个有理点组成的集合的示性函数还会逐点趋于不可积的 Dirichlet 函数。再看整条实轴，连全体误差不超过 $1/n$ 的 $\sqrt{x^2+1/n^2}$ 也会逼近在原点不可导的 $|x|$。逐点收敛并不能把连续性、可积性与可微性可靠地传递给极限函数。
+
+本回围绕“怎样控制全体自变量上的逼近误差，以交换极限与分析运算”展开全回主线：先引入比逐点收敛更强的一致收敛与内闭一致收敛概念，建立 Cauchy 一致收敛准则、Weierstrass 优级数判别法，以及基于分部求和的 Dirichlet 与 Abel 一致判别法（§12.1--12.2）；接着依次考察极限与连续性、积分、求导的交换——证明一致收敛保持连续性与 Riemann 可积性并允许逐项积分，用 Dini 定理刻画单调列的一致收敛，借助初等构造证明无需一致收敛的有界收敛定理，并将一致收敛条件施加于导数列以确立逐项求导定理（§12.3）；最后的选读将一致收敛表述为连续函数空间 $C[a,b]$ 中的范数收敛，讨论完备性与紧性，证明 Arzelà--Ascoli 定理并将其用于常微分方程初值解的 Peano 局部存在性（§12.4）。
+
+\BookSection{12.1}{函数列与函数项级数}
+
+把数列的各项换成定义在同一集合上的函数，便得到函数列 $f_1(x),f_2(x),\dots$ 与函数项级数 $\sum_{n=1}^\infty u_n(x)$。
+以下在非空集合上讨论误差的上确界，写 $[a,b]$ 时约定 $a<b$，闭区间端点的导数按单侧理解。
+
+\begin{courseconcept}
+\begin{definition}
+  (1) 设 $f_1(x),\dots,f_n(x),\dots$ 为定义在 $I\subseteq\R$ 上的函数，称它们为一个{\bfseries 函数列}，记为 $\{f_n(x)\}_{n=1}^\infty$ 或 $\{f_n\}$。
+
+  (2) 如果对于 $x_0\in I$，数列 $\{f_n(x_0)\}_{n=1}^\infty$ 的极限存在且有限，则称 $x_0$ 为 $\{f_n\}$ 的{\bfseries 收敛点}。$\{f_n\}$ 全体收敛点的集合称为{\bfseries 收敛域}。
+
+  (3) 设收敛域为 $E\subseteq\R$，则在 $E$ 上可定义
+  \[
+    f(x):=\lim_{n\to\infty}f_n(x).
+  \]
+  称 $f(x)$ 为函数列 $\{f_n\}$ 在 $E$ 上的{\bfseries 极限函数}，记为
+  \[
+    f_n(x)\to f(x)\qquad(n\to+\infty,\ \forall x\in E),
+  \]
+  并称 $\{f_n\}$ 在 $E$ 上{\bfseries 逐点收敛}（或{\bfseries 点点收敛}）到 $f$。
+\end{definition}
+\end{courseconcept}
+
+\begin{remark}
+对函数项级数 $\sum_{n=1}^\infty u_n(x)$，$u_n:I\to\R$，定义
+\[
+  S_n(x):=\sum_{k=1}^n u_k(x).
+\]
+考虑 $\{S_n\}$ 的极限函数。假设 $S_n(x)\to S(x)$（$n\to+\infty$，$x\in E$），则称对 $x\in E$，
+\[
+  \sum_{n=1}^\infty u_n(x)=S(x).
+\]
+\end{remark}
+
+\begin{example}
+讨论下列函数列与函数项级数的收敛域：
+\begin{enumerate}[label=(\arabic*)]
+  \item $\{x^n\}_{n=1}^\infty$ 的收敛域为 $(-1,1]$；
+  \item $\sum_{n=1}^\infty x^n$ 的收敛域为 $(-1,1)$（$|x|<1$ 时为收敛的几何级数，$|x|\ge1$ 时通项不趋于零）；
+  \item $\sum_{n=1}^\infty\dfrac{x^n}{n!}$ 的收敛域为 $\R$；$\sum_{n=1}^\infty n!\,x^n$ 的收敛域为 $\{0\}$；
+  \item $\sum_{n=1}^\infty \ee^{nx^2}$ 的收敛域为空集。无论怎样选取实数 $x$，每一项都至少是 $1$。对照之下，$\sum_{n=1}^\infty \ee^{nx}$ 是公比为 $\ee^x$ 的几何级数，收敛域为 $(-\infty,0)$，和为 $\dfrac{\ee^x}{1-\ee^x}$。
+\end{enumerate}
+\end{example}
+
+若 $f_n$ 在 $E$ 上逐点收敛于 $f$，极限函数 $f$ 能否继承 $\{f_n\}$ 的连续性、可导性与可积性？下面几个例子表明，单靠逐点收敛，这三项性质都可能失效。
+
+\begin{example}
+(1) 令 $f_n(x)=x^n$，$x\in[0,1]$。若 $n\to+\infty$，则
+\[
+  f_n(x)\to f(x)=
+  \begin{cases}
+    0,& x\in[0,1),\\
+    1,& x=1.
+  \end{cases}
+\]
+但 $f_n\in C[0,1]$，$f\notin C[0,1]$，即
+\[
+  \lim_{n\to\infty}\lim_{x\to1}f_n(x)\ne\lim_{x\to1}\lim_{n\to\infty}f_n(x)
+  \qquad(\text{两边分别为 }1\text{ 和 }0).
+\]
+
+(2) $f_n(x)=\sqrt{x^2+\dfrac1{n^2}}$，则 $f_n(x)\to f(x):=|x|$（$n\to+\infty$）。由 $\sqrt{a+b}\le\sqrt a+\sqrt b$（$a,b\ge0$），
+\[
+  0\le f_n(x)-|x|\le 1/n,\qquad x\in\R.
+\]
+即使有这样与 $x$ 无关的误差界，求导与取极限也未必能交换。事实上，$f_n$ 在 $\R$ 上可导，且
+\[
+  f_n'(x)=\frac{x}{\sqrt{x^2+\frac1{n^2}}},
+\]
+而
+\[
+  \lim_{n\to\infty}f_n'(x)=
+  \begin{cases}
+    -1,& x<0,\\
+    0,& x=0,\\
+    1,& x>0,
+  \end{cases}
+\]
+可见 $f_n'(0)$ 的极限为 $0$，但 $f(x)$ 在 $x=0$ 处不可导。每条双曲线的上支在原点正上方有水平切线，左右两条渐近线却在原点相交。
+\begin{center}
+\begin{tikzpicture}[x=2cm,y=1.55cm,font=\small]
+  \draw[->] (-1.7,0)--(1.75,0) node[right] {$x$};
+  \draw[->] (0,-.14)--(0,2) node[above] {$y$};
+  \draw[dashed] (-1.55,1.55)--(0,0)--(1.55,1.55);
+  \node[below right] at (1.25,1.25) {$y=|x|$};
+  \foreach \k in {1,2,4}{
+   \draw[thick,domain=-1.5:1.5,samples=91] plot (\x,{sqrt(\x*\x+1/(\k*\k))});
+   \draw[gray] (-.24,{1/\k})--(.24,{1/\k});
+  }
+  \node[right] at (1.53,1.68) {$n=1,2,4$（从上到下）};
+\end{tikzpicture}
+\end{center}
+\end{example}
+
+\begin{example}
+令 $q_1,q_2,\dots$ 为 $[0,1]$ 上全体有理数的一个排列，定义
+\[
+  D_n(x)=
+  \begin{cases}
+    1,& x=q_1,\dots,q_n,\\
+    0,& x\in[0,1]\setminus\{q_1,\dots,q_n\},
+  \end{cases}
+\]
+令 $D(x)$ 为 Dirichlet 函数。在有理点 $q_j$ 上，从 $n=j$ 起 $D_n$ 恒取 $1$，在无理点上始终为零。故 $D_n(x)\to D(x)$（$n\to+\infty$），但 $D_n(x)\in R[0,1]$，$D(x)\notin R[0,1]$。
+\end{example}
+
+\begin{example}
+$f_n(x)=nx(1-x^2)^n$，$x\in[0,1]$，则 $f_n(x)\to f(x)\equiv0$（$n\to+\infty$，$x\in[0,1]$）。但
+\[
+  \int_0^1 f_n(x)\dd x
+  =n\int_0^1 x(1-x^2)^n\dd x
+  =\frac n2\int_0^1(1-y)^n\dd y
+  =\frac{n}{2(n+1)}\xrightarrow{n\to+\infty}\frac12,
+\]
+而 $\displaystyle\int_0^1 f(x)\dd x=0$，即
+\[
+  \lim_{n\to\infty}\int_0^1 f_n(x)\dd x\ne\int_0^1\lim_{n\to\infty}f_n(x)\dd x.
+\]
+\end{example}
+
+\BookSection{12.2}{一致收敛}
+
+\subsection{一致收敛性的概念}
+
+上面几个反例的共同症结在于：逐点收敛允许项数 $N$ 随自变量 $x$ 而变，因而在趋近某点（如 $x^n$ 中的 $x=1$）时，所需的项数可以无限增大。若要求给定误差 $\eps>0$ 后先选定统一的 $N_\eps$，再让 $x$ 在全域 $E$ 中任取，就得到一致收敛的定义。
+
+\begin{courseconcept}
+\begin{definition}
+  (1) 设 $E\subseteq\R$，$\{f_n\}_{n=1}^\infty$ 与 $f$ 均在 $E$ 上有定义。如果对任意 $\eps>0$，存在 $N_\eps\ge1$，使得对任意 $n\ge N_\eps$ 都有
+  \[
+    |f_n(x)-f(x)|\le\eps,\qquad \forall x\in E,\tag{$*$}
+  \]
+  则称 $\{f_n\}$ 在 $E$ 上{\bfseries 一致收敛}到 $f$，记为
+  \[
+    f_n(x)\rightrightarrows f(x)\qquad(n\to+\infty,\ x\in E),
+  \]
+  亦称 $\{f_n\}$ 在 $E$ 上一致收敛（uniform convergence）。
+
+  (2) 设 $E\subseteq\R$，$\{u_n\}$ 与 $S$ 均在 $E$ 上有定义，记 $S_n(x)=\sum_{k=1}^n u_k(x)$。如果 $S_n(x)\rightrightarrows S(x)$（$n\to+\infty$，$x\in E$），则称 $\sum_{n=1}^\infty u_n(x)$ 在 $E$ 上一致收敛到 $S(x)$。
+\end{definition}
+\end{courseconcept}
+
+\begin{remark}
+条件 $(*)$ 等价于：对任意 $\eps>0$，存在 $N_\eps$，使得当 $n\ge N_\eps$ 时
+\[
+  \sup_{x\in E}|f_n(x)-f(x)|\le\eps.
+\]
+令
+\[
+  d(f_n,f):=\sup_{x\in E}|f_n(x)-f(x)|,
+\]
+称之为 $f_n$ 与 $f$ 之间的“最大偏差”。这个上确界未必取到，也可能为 $+\infty$。限于有界函数时，$d$ 是一个度量。于是
+\[
+  \{f_n\}\text{ 在 }E\text{ 上一致收敛}
+  \iff\lim_{n\to\infty}\Bigl(\sup_{x\in E}|f_n(x)-f(x)|\Bigr)=0.
+\]
+此即\emph{最值判别法}。
+\end{remark}
+
+\begin{remark}
+一致收敛必推出逐点收敛；若 $E$ 有限，则逐点收敛也推出一致收敛。
+  后一句只需把有限多个点各自要求的项数取最大值。
+\end{remark}
+
+\begin{example}[不一致收敛]
+$f_n(x)=x^n$，$x\in[0,1]$。$\{f_n(x)\}$ 在 $[0,1]$ 上逐点收敛到
+\[
+  f(x)=
+  \begin{cases}
+    0,& x\in[0,1),\\
+    1,& x=1,
+  \end{cases}
+\]
+但不一致收敛。考虑 $x_n=\bigl(\frac12\bigr)^{1/n}$，则
+\[
+  |f_n(x_n)-f(x_n)|
+  =\Bigl|\Bigl(\frac12\Bigr)^{n\cdot\frac1n}-0\Bigr|=\frac12,
+\]
+故 $\{f_n\}$ 在 $[0,1]$ 上不一致收敛。
+对任意 $a\in(0,1)$，$\{f_n\}$ 在 $[0,a]$ 上一致收敛到 $f$，因为
+\[
+  \sup_{x\in[0,a]}|f_n(x)-f(x)|\le\sup_{x\in[0,a]}|x|^n=a^n\to0
+  \qquad(n\to+\infty),
+\]
+故一致收敛。
+\end{example}
+
+\begin{example}
+$f_n(x)=nx(1-x^2)^n$。$\{f_n\}$ 在 $[0,1]$ 上逐点收敛到 $0$，但 $\{f_n\}$ 在 $[0,1]$ 上不一致收敛到 $0$。事实上
+\[
+  f_n\Bigl(\frac1{\sqrt n}\Bigr)=\sqrt n\Bigl(1-\frac1n\Bigr)^n\to+\infty .
+\]
+固定一个横坐标等下去，曲线迟早会贴近横轴。换个问法，到了第 $n$ 步，整条曲线上还有没有远离横轴的点？答案恰好相反。这里 $x_n=1/\sqrt n$ 趋于 $0$，函数值却增至无穷大。单点处的高度还不能决定面积。用前面的换元可算出，长度仅为 $1/\sqrt n$ 的一段已经贡献了不趋于零的面积，
+\[
+  \int_0^{1/\sqrt n} f_n(x)\dd x
+  =\frac{n}{2(n+1)}\left[1-\left(1-\frac1n\right)^{n+1}\right]
+  \longrightarrow\frac{1-\ee^{-1}}2.
+\]
+\end{example}
+
+\begin{example}
+设 $f\in C[0,1]$，$f(1)=0$。证明 $x^nf(x)\rightrightarrows0$（$n\to+\infty$，$x\in[0,1]$）。
+\end{example}
+
+\begin{proof}
+  \textbf{思路：}只有在 $1$ 附近，$x^n$ 才不能一致地小；先用 $f(1)=0$ 与连续性在 $[1-\delta,1]$ 上压小函数值，其余部分 $[0,1-\delta]$ 便可共用小于 $1$ 的公比 $1-\delta$。
+
+  由于 $f\in C[0,1]$，故 (1) $f$ 有界，即存在 $M>0$，使得 $|f(x)|\le M$（$\forall x\in[0,1]$）；(2) 对任意 $\eps>0$，由 $f$ 在 $x=1$ 处连续且 $f(1)=0$，存在 $\delta\in(0,1)$，使得对任意 $x\in[1-\delta,1]$ 均有 $|f(x)|\le\eps$。
+
+  取
+  \[
+    N_\eps=\max\left\{1,\left\lceil\frac{\ln(\eps/M)}{\ln(1-\delta)}\right\rceil\right\},
+  \]
+  则可满足 $(1-\delta)^{N_\eps}\le\dfrac{\eps}{M}$。当 $n\ge N_\eps$ 时：
+
+  情形 1：若 $x\in[1-\delta,1]$，则 $|x^nf(x)-0|\le|f(x)|\le\eps$；
+
+  情形 2：若 $x\in[0,1-\delta]$，则
+  \[
+    |x^nf(x)-0|\le|x|^nM\le(1-\delta)^nM\le\frac{\eps}{M}\cdot M=\eps.
+  \]
+  综上，对任意 $x\in[0,1]$，$|x^nf(x)-0|\le\eps$，故
+  \[
+    x^nf(x)\rightrightarrows0\qquad(n\to+\infty,\ x\in[0,1]).
+  \]
+\end{proof}
+
+若删掉右端点，是否还需要 $f(1)=0$？对每个固定的 $x\in[0,1)$，$x^nf(x)$ 的确趋零。可是一致收敛还要管住随 $n$ 移动的点。取 $x_n=2^{-1/n}$，有
+\[
+ x_n^nf(x_n)=\tfrac12 f(x_n)\longrightarrow\tfrac12 f(1).
+\]
+若在 $[0,1)$ 上一致趋零，左边也必须趋零，故仍要求 $f(1)=0$。
+
+\begin{example}
+设 $\{f_n\}$ 在 $[0,1]$ 上逐点收敛到 $f$，且存在 $M>0$，使得 $\forall n\in\Z_+$，$\forall x\in[0,1]$，$|f_n'(x)|\le M$。证明 $\{f_n\}$ 在 $[0,1]$ 上一致收敛到 $f$。
+\end{example}
+
+由中值定理，所有 $f_n$ 的图像在一段长度为 $h$ 的区间内，纵坐标之差都不超过 $Mh$。
+
+\begin{proof}
+  \textbf{思路：}有限多个分点总能共用同一个项数；把区间等分得足够细，先在分点上控制误差，再借斜率的共同界把估计推广到任意点。
+
+  任取 $x,y\in[0,1]$，两点相同则函数值差为零，以下设 $x\ne y$。由微分中值定理，存在 $\xi_n$ 介于 $x,y$ 之间，使得
+  \[
+    |f_n(x)-f_n(y)|=|f_n'(\xi_n)||x-y|\le M|x-y|.
+  \]
+  由 $f_n\to f$（$n\to+\infty$，$x\in[0,1]$），对上式两边令 $n\to+\infty$ 得
+  \[
+    |f(x)-f(y)|\le M|x-y|.
+  \]
+  任取 $\eps>0$，令 $K:=\Bigl\lceil\dfrac M\eps\Bigr\rceil$（故 $\dfrac1K\le\dfrac{\eps}{M}$）。由 $\{f_n\}$ 在 $[0,1]$ 上逐点收敛到 $f$，对分点 $x_j:=\dfrac jK$（$j=0,1,\dots,K$）均有 $f_n(x_j)\to f(x_j)$（$n\to+\infty$）。
+
+  故对上述 $\eps$，存在 $N_\eps>0$，使得当 $n\ge N_\eps$ 时，有
+  \[
+    |f_n(x_j)-f(x_j)|\le\eps,\qquad\forall j\in\{0,1,\dots,K\}.
+  \]
+  对任意 $x\in[0,1]$，存在 $j\in\{0,\dots,K\}$，使得 $|x-x_j|\le\dfrac1K$。这样对 $n\ge N_\eps$ 与一切 $x\in[0,1]$，
+  \begin{align*}
+    |f_n(x)-f(x)|
+    &\le|f_n(x)-f_n(x_j)|+|f_n(x_j)-f(x_j)|+|f(x_j)-f(x)|\\
+    &\le M|x-x_j|+\eps+M|x_j-x|
+    \le\eps+\frac{2M}{K}\le3\eps.
+  \end{align*}
+  故 $f_n\rightrightarrows f$（$n\to+\infty$，$x\in[0,1]$）。
+\end{proof}
+
+\begin{remark}
+这是后面 Arzelà--Ascoli 定理所用的方法。区间的紧性保证每种精度只要考察有限个分点，导数的共同界使分点的选取与 $n$ 无关。
+\end{remark}
+
+\begin{courseconcept}
+\begin{definition}
+  (1) 设 $\{f_n\}$ 在 $E\subseteq\R$ 上有定义。若对于 $E$ 的任意紧子集 $G$（即 $G\subseteq E$ 且 $G$ 在 $\R$ 中闭且有界），均有 $\{f_n\}$ 在 $G$ 上一致收敛，则称 $\{f_n\}$ 在 $E$ 上{\bfseries 内闭一致收敛}。
+
+  (2) 如果 $\{f_n\}$ 在 $x_0\in E$ 的一个相对邻域 $E\cap(x_0-r,x_0+r)$（$r>0$）中一致收敛，则称 $\{f_n\}$ 在 $x_0$ 处{\bfseries 局部一致收敛}。
+\end{definition}
+\end{courseconcept}
+
+在区间 $E$ 上，内闭一致收敛等价于在每一点局部一致收敛。一方面，每一点都有包含在某个紧子区间内的相对邻域。另一方面，用这些一致收敛的邻域覆盖任意紧子集，取有限子覆盖后，给定精度只须取有限多个项数的最大值。
+
+\begin{example}
+$f_n(x)=x^n$，$x\in[0,1]$。
+\begin{enumerate}[label=(\arabic*)]
+  \item $\{f_n\}$ 在 $[0,1)$ 上内闭一致收敛。对 $[0,1)$ 内任意非空紧集 $G$，有 $\sup G=\max G<1$，故存在 $\delta>0$，使得 $G\subseteq[0,1-\delta]$，在 $G$ 上可用 $(1-\delta)^n$ 一致控制。
+  \item $\{f_n\}$ 在 $[0,1]$ 上不内闭一致收敛，因为可取 $G=[0,1]$。
+  \item $\{f_n\}$ 在 $x=0$ 处局部一致收敛；对任意 $x_0\in(0,1)$，$\{f_n\}$ 在 $x_0$ 处都局部一致收敛。
+\end{enumerate}
+\end{example}
+
+\begin{example}
+$f_n(x)=\Bigl(\dfrac xn\Bigr)^n$ 在 $\R$ 上内闭一致收敛到 $0$。
+事实上，任一紧子集都包含在某个 $[-R,R]$ 中，在其中 $|f_n(x)|\le(R/n)^n\to0$。若改在全直线上，取 $x_n=n$ 即可否定一致收敛。
+\end{example}
+
+\subsection{Cauchy 一致收敛准则与 Weierstrass 判别法}
+
+按定义直接检验一致收敛必须预先知道极限函数 $f$。当极限函数没有初等表达式时，就需要脱离 $f$ 本身的判别工具——先将数列的 Cauchy 准则推广到函数列，再针对级数建立优级数控制。
+
+\begin{courseboard}
+\begin{theorem}[Cauchy 一致收敛准则]
+  $\{f_n\}$ 在 $E$ 上一致收敛 $\iff$ 对任意 $\eps>0$，存在 $N_\eps>0$，使得只要 $m>n\ge N_\eps$ 均有
+  \[
+    |f_m(x)-f_n(x)|\le\eps,\qquad\forall x\in E
+  \]
+  （即 $\sup_{x\in E}|f_m(x)-f_n(x)|\le\eps$）。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}没有极限函数可用时，先逐点用实数的完备性得到极限 $f(x)$；原不等式对全体 $x\in E$ 给出统一的项数 $N_\eps$，固定 $n,x$ 后令 $m\to+\infty$ 即把一致估计传给 $f_n-f$。
+
+  “$\Rightarrow$” 设 $f_n\rightrightarrows f$（$n\to+\infty$，$x\in E$）。则对任意 $x\in E$，
+  \begin{align*}
+    |f_m(x)-f_n(x)|
+    &\le|f_m(x)-f(x)|+|f_n(x)-f(x)|\\
+    &\le\sup_{y\in E}|f_m(y)-f(y)|+\sup_{y\in E}|f_n(y)-f(y)|,
+  \end{align*}
+  故
+  \[
+    \sup_{x\in E}|f_m(x)-f_n(x)|
+    \le\sup_{y\in E}|f_m(y)-f(y)|+\sup_{y\in E}|f_n(y)-f(y)|.
+  \]
+  当 $m,n$ 充分大时，右端两项可各自小于 $\eps/2$。
+
+  “$\Leftarrow$” 设对任意 $\eps>0$，存在 $N_\eps>0$，使得当 $m>n\ge N_\eps$ 时，$|f_m(x)-f_n(x)|\le\eps$（$\forall x\in E$）。
+
+  此时，对任意 $x\in E$，$\{f_n(x)\}_{n=1}^\infty$ 为一个 Cauchy 列，故 $\lim_{n\to\infty}f_n(x)$ 存在，记为 $f(x)$。这样定义了 $f:E\to\R$，并有 $f_n(x)\to f(x)$（$n\to+\infty$，$x\in E$）。在 $|f_m(x)-f_n(x)|\le\eps$ 中固定 $n\ge N_\eps$ 与 $x\in E$，令 $m\to+\infty$，即得 $|f(x)-f_n(x)|\le\eps$（$\forall x\in E$），故 $f_n\rightrightarrows f$（$n\to+\infty$，$x\in E$）。
+\end{proof}
+
+\begin{courseboard}
+\begin{theorem}[Weierstrass 判别法，又称 \texorpdfstring{$M$}{M} 判别法]
+  设 $u_n:E\to\R$。若存在与 $x$ 无关的非负数列 $\{M_n\}$，使每个 $n$ 都有 $|u_n(x)|\le M_n$（$x\in E$），且 $\sum M_n$ 收敛，则 $\sum u_n(x)$ 在 $E$ 上\emph{绝对一致收敛}（即 $\sum|u_n(x)|$ 一致收敛）。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}绝对值级数的尾和非负，用同一个收敛数项级数 $\sum M_n$ 的尾和压住它，就能得到与 $x$ 无关的项数。
+
+  由 $\sum M_n$ 收敛，对任意 $\eps>0$，存在 $N_\eps>0$，使得当 $m\ge n\ge N_\eps$ 时
+  \[
+    \sum_{k=n}^m M_k\le\eps.
+  \]
+  由条件，对一切 $x\in E$ 均有
+  \[
+    \Bigl|\sum_{k=n}^m u_k(x)\Bigr|\le\sum_{k=n}^m |u_k(x)|\le\sum_{k=n}^m M_k\le\eps,
+  \]
+  由 Cauchy 一致收敛准则知 $\sum u_n(x)$ 绝对一致收敛。
+\end{proof}
+
+\begin{remark}
+  若把上界换成随 $x$ 变化的 $M_n(x)$，上面的尾和估计仍然成立。此时要用同一个 $N_\eps$ 控制所有 $x$，可以要求 $\sum M_n(x)$ 在 $E$ 上一致收敛；只要求逐点收敛则不够，例如在 $[0,1)$ 上取 $u_n(x)=M_n(x)=x^n$，每点的几何级数都收敛，但 $\sup_{0\le x<1}x^n=1$，通项并不一致趋于零。
+\end{remark}
+
+\begin{example}
+$\sum_{n=1}^\infty x^\alpha \ee^{-nx}$ 在 $[0,+\infty)$ 上一致收敛（$\alpha>1$）。
+\end{example}
+
+\begin{proof}
+  \textbf{思路：}定义域无界，不能把 $x^\alpha$ 单独放大成常数；直接求整个乘积在 $[0,+\infty)$ 上的最大值，即可看出它随 $n$ 衰减的阶数。
+
+  令 $u_n(x)=x^\alpha \ee^{-nx}$（$x\in[0,+\infty)$），则 $u_n\ge0$。由
+  \[
+    u_n'(x)=x^{\alpha-1}\ee^{-nx}(\alpha-nx)
+  \]
+  知 $u_n$ 在 $[0,\alpha/n]$ 上递增、在 $[\alpha/n,+\infty)$ 上递减，故 $u_n(x)$ 在 $x=\dfrac\alpha n$ 处取到最大值：
+  \[
+    u_n\Bigl(\frac\alpha n\Bigr)
+    =\Bigl(\frac\alpha n\Bigr)^\alpha \ee^{-n\cdot\frac\alpha n}
+    =\alpha^\alpha \ee^{-\alpha}\cdot\frac1{n^\alpha}=:M_n.
+  \]
+  由 $\alpha>1$ 知 $\sum M_n$ 收敛。由 $M$ 判别法，$\sum u_n(x)$ 在 $[0,+\infty)$ 上一致收敛。
+\end{proof}
+
+\begin{example}
+设 $f_n\in C[a,b]$，且 $\{f_n\}$ 在 $(a,b)$ 上一致收敛。证明 $\{f_n\}$ 在 $[a,b]$ 上也一致收敛。
+\end{example}
+
+\begin{proof}
+  \textbf{思路：}端点的极限值尚不清楚，先用 Cauchy 准则比较第 $m,n$ 两项；差的连续性允许把开区间上的同一估计延伸到两个端点。
+
+  由 Cauchy 一致收敛准则，对任意 $\eps>0$，存在 $N_\eps>0$，使得当 $m>n\ge N_\eps$ 时
+  \[
+    |f_m(x)-f_n(x)|\le\eps,\qquad\forall x\in(a,b).
+  \]
+  由 $f_n$ 在 $x=a$ 处连续，有 $\lim_{x\to a^+}f_m(x)=f_m(a)$ 与 $\lim_{x\to a^+}f_n(x)=f_n(a)$，在上式中令 $x\to a^+$ 即得 $|f_m(a)-f_n(a)|\le\eps$。同理可得 $|f_m(b)-f_n(b)|\le\eps$。
+
+  因此对一切 $x\in[a,b]$ 均有 $|f_m(x)-f_n(x)|\le\eps$，故 $\{f_n\}$ 在 $[a,b]$ 上一致收敛。
+\end{proof}
+
+\begin{example}
+设 $\{f_n(x)\}$ 在 $[0,1]$ 上凸，且 $\{f_n(x)\}$ 在 $[0,1]$ 上逐点收敛到 $f(x)$。证明：对任意 $[a,b]\subset(0,1)$，$\{f_n\}$ 在 $[a,b]$ 上一致收敛（即在 $(0,1)$ 上内闭一致收敛）。
+\end{example}
+
+\begin{proof}
+  \textbf{思路：}凸函数未必处处可导，但割线斜率单调，因而可用端点附近的割线斜率给出 $[a,b]$ 上的一致 Lipschitz 常数，再借助有限等分点把逐点收敛推广为一致收敛。
+
+  对任意 $a\le x<y\le b$，由凸性知割线斜率单调递增，故
+  \[
+    \frac{f_n(a)-f_n(0)}a\le\frac{f_n(y)-f_n(x)}{y-x}
+    \le\frac{f_n(1)-f_n(b)}{1-b}.
+  \]
+  左右两端各自收敛，故均有界，从而中间割线斜率的绝对值有与 $n,x,y$ 无关的共同上界 $M>0$，即 $|f_n(y)-f_n(x)|\le M|y-x|$。固定 $x,y$ 令 $n\to\infty$，得 $|f(y)-f(x)|\le M|y-x|$。
+
+  任给 $\eps>0$，将 $[a,b]$ 分成长度小于 $\eps/M$ 的有限小段。当 $n$ 充分大时，所有分点处的误差 $|f_n(t_j)-f(t_j)|$ 同时小于 $\eps$；而在任一小段上，$f_n$ 与 $f$ 的振幅都不超过 $\eps$，由三角不等式即得总误差不超过 $3\eps$。
+\end{proof}
+
+往两端留出余地确有必要：$x^n$ 在 $[0,1]$ 上也是凸函数，但在整个 $[0,1]$ 上并不一致收敛。
+
+\begin{courseconcept}
+\begin{definition}
+  称 $E\subseteq\R$ 上一列函数 $\{f_n\}$ {\bfseries 一致有界}，如果存在 $M>0$，使得 $|f_n(x)|\le M$，$\forall n\in\Z_+$，$\forall x\in E$。
+\end{definition}
+\end{courseconcept}
+
+\Needspace{7\baselineskip}
+\subsection{Dirichlet 判别法与 Abel 判别法}
+
+当级数靠正负项相消而非绝对值衰减收敛时，Weierstrass 判别法不再适用。把上一回的 Abel 分部求和搬到函数项级数上，便得到一致收敛的 Dirichlet 与 Abel 判别法。
+
+\begin{courseboard}
+\begin{theorem}[Dirichlet 判别法]
+  设 $E\subseteq\R$，$u_n,v_n:E\to\R$。令
+  \[
+    U_n(x)=\sum_{k=1}^n u_k(x).
+  \]
+  如果
+  \begin{enumerate}[label=(\arabic*)]
+    \item $\{U_n\}_{n=1}^\infty$ 在 $E$ 上一致有界；
+    \item $\{v_n\}_{n=1}^\infty$ 在 $E$ 上一致收敛到 $0$，且对任意 $x\in E$，$\{v_n(x)\}_{n=1}^\infty$ 是一个单调数列，
+  \end{enumerate}
+  则 $\sum_{n=1}^\infty u_n(x)v_n(x)$ 在 $E$ 上一致收敛。
+\end{theorem}
+\end{courseboard}
+
+\begin{example}[函数项级数的 Leibniz 与周期判别法]
+  推广 Leibniz 判别法与周期判别法至函数项级数。
+\end{example}
+
+设每个 $x$ 处 $v_n(x)$ 关于 $n$ 单调，且在 $E$ 上一致趋于 $0$。取 $u_n=(-1)^{n-1}$，因部分和为 $0$ 或 $1$，得 Leibniz 判别法的一致形式，此时余项绝对值还不超过 $|v_{n+1}(x)|$。
+
+若 $u_n(x)$ 关于下标 $n$ 具有共同周期 $p$，且前 $p$ 项在 $E$ 上有共同界 $B$，记 $A(x)=\sum_{k=1}^p u_k(x)$。当 $A\equiv0$ 时，每个整周期相消，部分和绝对值至多 $pB$，故 $\sum u_nv_n$ 一致收敛。一般情形把 $u_n$ 改为 $u_n-A/p$，就知原级数一致收敛当且仅当 $\sum A(x)v_n(x)$ 一致收敛。若另有 $|A(x)|\ge c>0$，因 $|A(x)|\le pB$ 且 $1/A$ 有界，也可等价地改用 $\sum v_n$ 的一致收敛性。
+
+\begin{courseboard}
+\begin{theorem}[Abel 判别法]
+  设 $E,u_n,v_n,U_n$ 如上所设。如果
+  \begin{enumerate}[label=(\arabic*)]
+    \item $\sum_{n=1}^\infty u_n(x)$ 在 $E$ 上一致收敛；
+    \item $\{v_n\}$ 在 $E$ 上一致有界，且对任意 $x\in E$，$\{v_n(x)\}_{n=1}^\infty$ 单调，
+  \end{enumerate}
+  则 $\sum_{n=1}^\infty u_n(x)v_n(x)$ 在 $E$ 上一致收敛。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}[Dirichlet 判别法与 Abel 判别法的证明]
+  \textbf{思路：}对任意尾段重新起算部分和并做 Abel 变换，把尾和的绝对值压成两个因子的乘积：Dirichlet 情形靠权重一致趋零控制，Abel 情形靠尾段部分和一致趋零控制。
+
+  记 $U_0=0$，$T_j=U_j-U_{n-1}$，省去自变量 $x$。Abel 求和给出
+  \[
+    \sum_{k=n}^m u_kv_k=T_mv_m+\sum_{k=n}^{m-1}T_k(v_k-v_{k+1}).
+  \]
+  因 $v_k$ 单调，$\sum_{k=n}^{m-1}|v_k-v_{k+1}|=|v_n-v_m|$，故上式绝对值至多
+  \[
+    \max_{n\le j\le m}|T_j|\bigl(|v_n|+2|v_m|\bigr).
+  \]
+  在 Dirichlet 判别法中，若 $|U_j|\le M$，则第一因子不超过 $2M$，第二因子一致趋于零。在 Abel 判别法中，第二因子有共同界，第一因子由 Cauchy 一致收敛准则一致趋于零。对原级数的尾和再用该准则即得两个结论。
+\end{proof}
+
+\begin{classroomqa}[Abel 判别法是否还要假设部分和一致有界？]
+不需要。取 $E=\R$，$u_1(x)=x$，$u_n(x)=0$（$n\ge2$），则所有部分和都等于 $x$，显然一致收敛，但连一个部分和都无界。证明只用到尾部两部分和之差一致小。若另知每个部分和都有界，便可固定一个足够靠后的部分和，把以后各项同它的距离控制在 $1$ 以内，再合并前面有限多个上界。
+
+单调方向也可以因点而异。例如 $v_n(x)=x/n$ 在 $[-1,1]$ 上一致趋零，正半轴上递减，负半轴上递增。每个固定点的相邻差同号就能完成求和。
+\end{classroomqa}
+
+若去掉单调性，仍可直接估计分部求和中出现的
+\[
+ |v_m(x)|+\sum_{k=n}^{m-1}|v_k(x)-v_{k+1}(x)|.
+\]
+在 Dirichlet 法中，只要它随 $n\to\infty$ 对所有 $m\ge n$ 和 $x$ 一致趋零即可。在 Abel 法中，有一个与 $m,n,x$ 无关的上界就够了。
+
+\begin{example}
+证明 $\sum_{n=1}^\infty\dfrac{\sin nx}{n}$ 在 $(0,2\pi)$ 上内闭一致收敛，但在 $(0,2\pi)$ 上不一致收敛。
+\end{example}
+
+\begin{proof}
+  \textbf{思路：}在远离端点的闭区间上，三角和公式中的分母有正下界；要否定全区间的一致收敛，就让 $x_n$ 随尾和的起点移动，使一整段 $\sin(kx_n)$ 同号且远离零。
+
+  对 $(0,2\pi)$ 的任意非空紧子集 $G$，存在 $\delta\in(0,\pi)$ 使得 $G\subseteq[\delta,2\pi-\delta]$。下证在 $[\delta,2\pi-\delta]$ 上一致收敛。
+
+  令 $u_n(x)=\sin nx$，$v_n(x)=\dfrac1n$。则当 $x\in[\delta,2\pi-\delta]$ 时，
+  \[
+    |U_n(x)|=\Bigl|\sum_{k=1}^n u_k(x)\Bigr|
+    =\Bigl|\frac{\cos\frac x2-\cos\frac{(2n+1)x}{2}}{2\sin\frac x2}\Bigr|
+    \le\frac1{\bigl|\sin\frac x2\bigr|}
+    \le\frac1{\sin\frac\delta2}.
+  \]
+  由 Dirichlet 判别法，$\sum_{n=1}^\infty\dfrac{\sin nx}{n}$ 在 $[\delta,2\pi-\delta]$ 上一致收敛。
+
+  下证在 $(0,2\pi)$ 上不一致收敛。取 $x_n:=\dfrac{\pi}{2^{n+2}}$，则当 $k\in[2^n+1,2^{n+1}]$ 时 $kx_n\in\bigl(\frac\pi4,\frac\pi2\bigr]$，故
+  \[
+    \sum_{k=2^n+1}^{2^{n+1}}\frac{\sin(kx_n)}{k}
+    >\sum_{k=2^n+1}^{2^{n+1}}\frac{\sin\frac\pi4}{2^{n+1}}
+    =\frac12\cdot\frac{\sqrt2}{2}=\frac{\sqrt2}{4}.
+  \]
+  于是
+  \[
+    \sup_{x\in(0,2\pi)}\Bigl|\sum_{k=2^n+1}^{2^{n+1}}\frac{\sin kx}{k}\Bigr|\not\to0
+    \qquad(n\to+\infty),
+  \]
+  由 Cauchy 一致收敛准则，$\sum\dfrac{\sin nx}{n}$ 在 $(0,2\pi)$ 上不一致收敛。
+\end{proof}
+
+换成 $\sum \cos(nx)/n$，在紧子集上仍有同样的部分和界。否定全区间的一致收敛时改取 $x_n=\pi/2^{n+3}$，则上一尾段的 $kx_n\le\pi/4$，每个余弦都至少是 $\sqrt2/2$，故尾和仍不小于 $\sqrt2/4$。
+
+\BookSection{12.3}{极限与连续、积分、求导的交换}
+
+从三个尺度看极限函数的性质，可以记成函数列的“三观”。连续性看一点附近的函数值，算是中观。积分累加整个区间上的贡献，算是宏观。求导要看越来越短的一段上函数值怎样变化，还要除以这段的长度，算是微观。对函数项级数，只须把部分和当作这列函数。
+
+假设在 $[a,b]$ 上处处有 $|f_n-f|\le\eps$。把 $f(x)-f(x_0)$ 换成 $f_n(x)-f_n(x_0)$，两端各损失至多 $\eps$。若两函数可积，积分之差的绝对值至多为 $(b-a)\eps$。可是算步长为 $h$ 的差商，误差界就变成了 $2\eps/|h|$。一旦让 $h$ 趋于零，这个界便失去了用处。
+
+\subsection{连续性}
+
+\begin{courseboard}
+\begin{theorem}[连续性]
+  设 $\{f_n\}_{n=1}^\infty$ 在 $E\subseteq\R$ 上一致收敛到 $f$。若 $f_n$ 均在 $x_0\in E$ 处连续，则 $f(x)$ 也在 $x_0$ 处连续。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}先把极限函数 $f$ 换成某个固定的 $f_n$，在 $x$ 与 $x_0$ 两处各付出一份一致误差 $\eps/3$，再由这个固定 $f_n$ 的连续性把中间项也压到 $\eps/3$ 以内。
+
+  任取 $x\in E$，有
+  \begin{align*}
+    |f(x)-f(x_0)|
+    &\le|f(x)-f_n(x)|+|f_n(x)-f_n(x_0)|+|f_n(x_0)-f(x_0)|\\
+    &\le2\sup_{y\in E}|f(y)-f_n(y)|+|f_n(x)-f_n(x_0)|.
+  \end{align*}
+  由 $f_n$ 在 $E$ 上一致收敛到 $f$，对任意 $\eps>0$，存在 $N>0$，使得当 $n\ge N$ 时
+  \[
+    \sup_{y\in E}|f_n(y)-f(y)|\le\frac\eps3.
+  \]
+  取定 $n\ge N$。对于这个 $n$，由 $f_n$ 在 $x_0$ 处连续，存在 $\delta>0$，使得当 $x\in E\cap[x_0-\delta,x_0+\delta]$ 时，
+  \[
+    |f_n(x)-f_n(x_0)|\le\frac\eps3.
+  \]
+  综上，对一切 $x\in E\cap[x_0-\delta,x_0+\delta]$，都有
+  \[
+    |f(x)-f(x_0)|\le2\cdot\frac\eps3+\frac\eps3=\eps,
+  \]
+  故 $f$ 在 $x_0$ 处连续。
+\end{proof}
+
+\begin{remark}
+若 $x_0$ 还是 $E$ 的聚点，定理的结论可写成
+\[
+  \lim_{x\to x_0}\lim_{n\to+\infty}f_n(x)
+  =\lim_{n\to+\infty}\lim_{x\to x_0}f_n(x)=f(x_0).
+\]
+\end{remark}
+
+\begin{courseboard}
+\begin{corollary}
+  若 $f_n\in C[a,b]$，且 $\{f_n\}$ 在 $[a,b]$ 上一致收敛到 $f$，则 $f\in C[a,b]$。
+\end{corollary}
+\end{courseboard}
+
+\begin{courseboard}
+\begin{corollary}
+  若 $f_n\in C(a,b)$（$a,b\in\R\cup\{\pm\infty\}$），且 $\{f_n\}$ 在 $(a,b)$ 上内闭一致收敛到 $f$，则 $f\in C(a,b)$。
+\end{corollary}
+\end{courseboard}
+
+\begin{proof}
+  任取 $x_0\in(a,b)$，取 $a',b'\in\R$ 使 $a<a'<x_0<b'<b$。则 $f_n$ 在 $[a',b']$ 上一致收敛到 $f$。又 $f_n\in C[a',b']$，故 $f\in C[a',b']$，从而 $f$ 在 $x_0$ 处连续。由 $x_0$ 的任意性，知 $f\in C(a,b)$。
+\end{proof}
+
+\begin{remark}
+连续性是一个局部性质。例如 $f_n(x)=x/n$ 在整条实轴上逐点趋于零，在 $[-R,R]$ 上的最大误差为 $R/n$，但取 $x=n$ 就知道它在全轴上不一致收敛。证明极限在指定点连续时，只要先选一个把该点包含在内部的有限闭区间即可。
+\end{remark}
+
+\begin{courseboard}
+\begin{theorem}
+  设 $x_0\in[a,b]$ 且 $f_n:[a,b]\setminus\{x_0\}\to\R$。$\{f_n\}$ 在 $[a,b]\setminus\{x_0\}$ 上一致收敛到 $f$，且对任意 $n\ge1$，$\lim_{x\to x_0}f_n(x)=c_n$ 存在且有限。则 $\lim_{n\to\infty}c_n$ 存在，且
+  \[
+    \lim_{x\to x_0}f(x)=\lim_{n\to\infty}c_n.
+  \]
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}把各函数在缺失点 $x_0$ 的极限补作函数值；先借一致 Cauchy 估计证明这些极限值构成 Cauchy 列以补全 $f(x_0)$，再确认补全后的函数列在整个 $[a,b]$ 上仍一致收敛，从而化归为连续性定理。
+
+  补充定义 $f_n(x_0)=c_n$，则每个 $f_n$ 都在 $x_0$ 处连续。对任意 $x\in[a,b]\setminus\{x_0\}$，
+  \[
+    |f_m(x)-f_n(x)|\le\sup_{y\in[a,b]\setminus\{x_0\}}|f_m(y)-f_n(y)|.
+  \]
+  令 $x\to x_0$ 得
+  \[
+    |c_m-c_n|\le\sup_{y\in[a,b]\setminus\{x_0\}}|f_m(y)-f_n(y)|.
+  \]
+  由 $\{f_n\}$ 在 $[a,b]\setminus\{x_0\}$ 上一致收敛，当 $m,n\to+\infty$ 时右端趋于 $0$，故 $\{c_n\}$ 为 Cauchy 列，从而 $\lim_{n\to\infty}c_n$ 存在。
+
+  补充定义 $f(x_0):=\lim_{n\to\infty}c_n=\lim_{n\to\infty}f_n(x_0)$。于是
+  \[
+    \sup_{x\in[a,b]}|f_n(x)-f(x)|
+    =\max\Bigl\{\sup_{y\in[a,b]\setminus\{x_0\}}|f_n(y)-f(y)|,\ |c_n-f(x_0)|\Bigr\}
+    \xrightarrow{n\to+\infty}0,
+  \]
+  即 $\{f_n\}$ 在整个 $[a,b]$ 上一致收敛到 $f$。由于每个 $f_n$ 在 $x_0$ 处连续，由连续性定理知 $f$ 也在 $x_0$ 处连续，从而
+  \[
+    \lim_{x\to x_0}f(x)=f(x_0)=\lim_{n\to\infty}c_n.
+  \]
+\end{proof}
+
+\begin{courseboard}
+\begin{theorem}
+  (1) 若 $u_n(x)\in C[a,b]$，且 $\sum_{n=1}^\infty u_n(x)$ 在 $[a,b]$ 上一致收敛，则 $\sum_{n=1}^\infty u_n(x)\in C[a,b]$。
+
+  (2) 设 $x_0\in[a,b]$。若 $\sum_{n=1}^\infty u_n(x)$ 在 $[a,b]\setminus\{x_0\}$ 上一致收敛，且对每个 $n\ge1$，$\lim_{x\to x_0}u_n(x)$ 都存在且有限，则
+  \[
+    \lim_{x\to x_0}\sum_{n=1}^\infty u_n(x)
+    =\sum_{n=1}^\infty\lim_{x\to x_0}u_n(x).
+  \]
+\end{theorem}
+\end{courseboard}
+
+两条结论都只需考察部分和 $S_n=\sum_{k=1}^n u_k$。它是有限和，故连续性或在 $x_0$ 处取极限的运算都可逐项处理，再对 $\{S_n\}$ 分别用上面两个定理。
+\begin{remark}
+一致收敛性是充分条件，并非必要条件。若 $f_n$ 连续且 $f_n\rightrightarrows f$，则 $f$ 连续；但 $f_n$ 不一致收敛时，$f$ 仍可能连续。
+\end{remark}
+
+\begin{example}
+在 $[0,1]$ 上，以下两列连续函数都逐点收敛到连续函数 $f\equiv0$，但都不一致收敛：
+\begin{enumerate}[label=(\arabic*)]
+  \item $f_n(x)=nx(1-x^2)^n$，在 $x_n=1/\sqrt n$ 处满足 $f_n(x_n)=\sqrt n\bigl(1-\frac1n\bigr)^n\to+\infty$（峰高无界）；
+  \item $g_n(x)=nx\ee^{-nx}$，虽一致有界，但在 $x_n=1/n$ 处始终有 $g_n(x_n)=\ee^{-1}$。
+\end{enumerate}
+\end{example}
+
+\begin{courseboard}
+\begin{theorem}[Dini 定理]
+  设 $f_n\in C[a,b]$，对任意 $n\in\Z_+$ 与 $x\in[a,b]$ 均有 $f_n(x)\le f_{n+1}(x)$（关于 $n$ 单调递增），且 $\{f_n\}$ 在 $[a,b]$ 上逐点收敛到 $f$。则
+  \[
+    f\in C[a,b]\iff f_n\rightrightarrows f\qquad(n\to+\infty,\ x\in[a,b]).
+  \]
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}反设不一致收敛，利用 $[a,b]$ 的紧性从误差始终不小于 $\eps_0$ 的点列中抽出收敛子列 $x_k\to x_*$；在 $x_*$ 处固定一项 $f_{n_{K_2}}$ 使误差小于 $\eps_0/4$，再借 $f$ 与这一固定项的连续性把小误差延展到 $x_*$ 附近，最后由单调性压住其后各项得出矛盾。
+
+  “$\Leftarrow$” 由上述连续性定理即得。
+
+  “$\Rightarrow$” 反证。如果 $f_n\not\rightrightarrows f$，则存在 $\eps_0>0$，使得对每个 $k\in\Z_+$，存在 $n_k>n_{k-1}$（令 $n_0=0$）及 $x_k\in[a,b]$，使得
+  \[
+    |f_{n_k}(x_k)-f(x_k)|\ge\eps_0.
+  \]
+  因 $\{x_k\}\subseteq[a,b]$，故存在收敛子列。不妨设整列收敛，即存在 $x_*\in[a,b]$ 使得 $x_k\to x_*$（$k\to+\infty$）。
+
+  由 $f$ 在 $x_*$ 处连续，存在 $K_1>0$，使得当 $k\ge K_1$ 时，
+  \[
+    |f(x_k)-f(x_*)|\le\frac{\eps_0}4.
+  \]
+  又由 $\lim_{k\to\infty}f_{n_k}(x_*)=f(x_*)$ 知，存在 $K_2\ge K_1$，使得当 $k\ge K_2$ 时，
+  \[
+    |f(x_*)-f_{n_k}(x_*)|\le\frac{\eps_0}4.
+  \]
+  固定第 $n_{K_2}$ 项，以下只让点 $x_k$ 变动。由 $f_{n_{K_2}}\in C[a,b]$，存在 $K_3\ge K_2$，使得当 $k\ge K_3$ 时，
+  \[
+    |f_{n_{K_2}}(x_k)-f_{n_{K_2}}(x_*)|\le\frac{\eps_0}4.
+  \]
+  于是当 $k\ge K_3$ 时，
+  \begin{align*}
+    |f(x_k)-f_{n_{K_2}}(x_k)|
+    &\le|f(x_k)-f(x_*)|+|f(x_*)-f_{n_{K_2}}(x_*)|+|f_{n_{K_2}}(x_*)-f_{n_{K_2}}(x_k)|\\
+    &\le\frac34\eps_0.
+  \end{align*}
+  由 $\{f_n\}$ 关于 $n$ 单调递增，对任意 $k\ge K_3\ge K_2$ 有 $f_{n_{K_2}}\le f_{n_k}\le f$，故
+  \[
+    |f_{n_k}(x_k)-f(x_k)|\le|f_{n_{K_2}}(x_k)-f(x_k)|\le\frac34\eps_0,
+  \]
+  与 $|f_{n_k}(x_k)-f(x_k)|\ge\eps_0$ 矛盾。因此 $f_n\rightrightarrows f$。
+\end{proof}
+
+\begin{remark}
+  以上证明中，有界闭区间 $[a,b]$ 的列紧性起了关键作用。等价地，也可直接用有限开覆盖证明：给定 $\eps>0$，相对开集 $U_n:=\{x\in[a,b]:f(x)-f_n(x)<\eps\}$ 随 $n$ 单调递增且覆盖 $[a,b]$，取有限子覆盖后，其中最大下标 $N$ 对应的 $U_N$ 便覆盖整个区间，从而当 $n\ge N$ 时处处有 $0\le f(x)-f_n(x)<\eps$。若区间不紧，结论便可能失效，例如在 $[0,1)$ 上，$-x^n$ 单调递增到连续函数 $0$，误差的上确界却始终为 $1$。
+\end{remark}
+
+\begin{classroomqa}[为什么不直接对 $f_{n_k}$ 用连续性？]
+连续性只说明，固定 $k$ 后，只要 $|x-x_*|<\delta_k$，便有 $|f_{n_k}(x)-f_{n_k}(x_*)|<\eps_0/4$。纵然 $x_k\to x_*$，也未必有 $|x_k-x_*|<\delta_k$。例如 $f_n(x)=x^n$，取 $x_*=1$、$x_n=2^{-1/n}$，这两个点的函数值始终差 $1/2$。在 Dini 定理中，先固定一条离极限足够近的曲线，只要求它在 $x_*$ 附近变化小。往后的曲线都夹在它与极限曲线之间，便不必分别找邻域了。
+\end{classroomqa}
+
+\begin{example}[把单调性改在自变量上]
+设 $f_n$ 在 $[a,b]$ 上各自单调，逐点收敛于连续函数 $f$。证明 $f_n\rightrightarrows f$。
+\end{example}
+
+\begin{proof}
+  \textbf{思路：}利用 $f$ 的一致连续性取有限分割，使每小段上 $f$ 的振幅小于 $\eps/2$；再使有限个分点上的误差一致小于 $\eps/2$，而 $f_n$ 的单调性将每段内部的值夹在两端点值之间。
+
+  任给 $\eps>0$。由 $f\in C[a,b]$ 一致连续，取分割 $a=t_0<t_1<\cdots<t_m=b$，使 $f$ 在每段 $[t_{i-1},t_i]$ 上的振幅小于 $\eps/2$。分点只有有限个，故当 $n$ 充分大时，所有分点均满足 $|f_n(t_j)-f(t_j)|<\eps/2$。对任意 $x\in[t_{i-1},t_i]$，由 $f_n$ 单调知 $f_n(x)$ 夹在 $f_n(t_{i-1})$ 与 $f_n(t_i)$ 之间，于是
+  \[
+    |f_n(x)-f(x)|\le
+    \max_{j=i-1,i}|f_n(t_j)-f(x)|
+    \le\max_{j=i-1,i}\bigl(|f_n(t_j)-f(t_j)|+|f(t_j)-f(x)|\bigr)<\eps,
+  \]
+  从而 $f_n\rightrightarrows f$。注意这里没有用到 $f_n$ 连续，也允许各项的单调方向不同。
+\end{proof}
+
+\begin{example}[选讲]
+  设 $Q=\{r_1,r_2,\dots\}$ 为有理数集的一个排列，定义
+\[
+  f_n(x)=\sum_{m=1}^\infty\frac{1}{2^m\bigl(1+n^2(x-r_m)^2\bigr)}.
+\]
+由 Weierstrass 判别法，右端在 $\R$ 上一致收敛，故 $f_n\in C(\R)$。且 $f_n$ 关于 $n$ 单调递减，$f_n>0$，故 $\lim_{n\to\infty}f_n(x)=f(x)\ge0$ 存在，且
+\[
+  f(x)=
+  \begin{cases}
+    0,& x\notin Q,\\[4pt]
+    \dfrac{1}{2^m},& x=r_m.
+  \end{cases}
+\]
+这里对 $n$ 取极限可以逐项进行，因为对所有 $n$，第 $M$ 项以后的尾和不超过 $\sum_{m>M}2^{-m}=2^{-M}$。前 $M$ 项中，只有 $x=r_m$ 时对应的一项才可能留下非零极限。
+故 $f$ 在每个有理点都不连续。在无理点 $x$ 附近，先避开有限多个点 $r_1,\dots,r_M$，剩下的函数值至多为 $2^{-M}$，故 $f$ 在 $x$ 处连续。这个单调函数列在任何正长闭区间上都不可能一致收敛。
+
+\end{example}
+
+\begin{courseconcept}
+\begin{definition}[等度连续]
+  设 $\{f_n\}_{n=1}^\infty$ 为 $[a,b]$ 上的函数列。若对任意 $\eps>0$，存在 $\delta>0$，使得对一切 $n\in\Z_+$ 及满足 $|x_1-x_2|\le\delta$ 的 $x_1,x_2\in[a,b]$，均有 $|f_n(x_1)-f_n(x_2)|\le\eps$，则称 $\{f_n\}$ 在 $[a,b]$ 上{\bfseries 等度连续}（equi-continuous，$\delta$ 不依赖于 $n$）。
+\end{definition}
+\end{courseconcept}
+
+若把用来防止极限断开的一致收敛换成等度连续，极限函数同样保持连续。
+
+\begin{courseboard}
+\begin{theorem}
+  设 $\{f_n\}$ 在 $[a,b]$ 上等度连续，且 $f_n(x)\to f(x)$（$n\to+\infty$，$x\in[a,b]$），则 $f\in C[a,b]$。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  对任意 $\eps>0$，由等度连续性存在与 $n$ 无关的 $\delta>0$，使得只要 $x,x_0\in[a,b]$ 满足 $|x-x_0|\le\delta$，就有 $|f_n(x)-f_n(x_0)|\le\eps$（$\forall n\in\Z_+$）。固定 $x,x_0$ 令 $n\to+\infty$，得 $|f(x)-f(x_0)|\le\eps$，故 $f$ 在 $[a,b]$ 上一致连续。
+\end{proof}
+
+\begin{example}
+(1) 如果 $\{f_n'\}$ 在 $[a,b]$ 上一致有界，则 $\{f_n\}$ 在 $[a,b]$ 上等度连续：
+\[
+  |f_n(x_1)-f_n(x_2)|=|f_n'(\xi)||x_1-x_2|\le M|x_1-x_2|.
+\]
+
+(2) 如果 $\{f_n\}$ 在 $[a,b]$ 上一致地 $\alpha$-Hölder 连续，$\alpha\in(0,1)$，即存在 $M>0$，使得 $\forall x_1,x_2\in[a,b]$，
+\[
+  |f_n(x_1)-f_n(x_2)|\le M|x_1-x_2|^\alpha,
+\]
+则 $\{f_n\}$ 在 $[a,b]$ 上等度连续。
+\end{example}
+
+\begin{example}[连续函数列逐点极限的连续点集]
+  (1) $D(x)$ 不可能是任一连续函数列逐点收敛的极限函数。
+
+  (2) 连续函数列在逐点收敛下的极限函数 $f(x)$ 的连续点集为 $G_\delta$ 集，间断点集为 $F_\sigma$ 集。
+\end{example}
+
+对 (1)，若连续函数 $f_n$ 在 $[0,1]$ 上逐点趋于 Dirichlet 函数 $D$，则闭集
+\[
+  E_N=\bigcap_{m,n\ge N}\{x\in[0,1]:|f_m(x)-f_n(x)|\le1/4\}
+\]
+覆盖 $[0,1]$。至少一个 $E_N$ 包含一段正长区间，否则每次可在上一闭区间内部另取正长闭区间避开 $E_N$，并使长度不超过 $2^{-N}$，由闭区间套得到未被覆盖的点。在这段区间内令 $m\to\infty$，则 $|D-f_N|\le1/4$。有理点上 $f_N\ge3/4$，无理点上 $f_N\le1/4$，与连续性矛盾。
+
+对 (2)，$G_\delta$ 指可数个开集的交，$F_\sigma$ 指可数个闭集的并，均相对于定义域而言。记 $V_k$ 为所有使 $f$ 的振幅小于 $1/k$ 的开邻域之并，则连续点集恰为 $\bigcap_{k\ge1}V_k$，间断点集为其补集。这个结论对任意实值函数都成立。
+
+\subsection{可积性与积分}
+
+在有限闭区间 $[a,b]$ 上，误差上确界不超过 $\eps$ 时，积分的偏差至多为 $(b-a)\eps$；但交换极限与积分前，还须先确认极限函数本身 Riemann 可积。
+
+\begin{courseboard}
+\begin{theorem}
+  设 $f_n\rightrightarrows f$（$x\in[a,b]$，$n\to+\infty$），且 $f_n\in R[a,b]$，则 $f\in R[a,b]$，且
+  \[
+    \lim_{n\to\infty}\int_a^b f_n(x)\dd x
+    =\int_a^b\lim_{n\to\infty}f_n(x)\dd x
+    =\int_a^b f(x)\dd x.
+  \]
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}要比较积分，先须证明 $f$ 可积；一致逼近使每个小区间上 $f$ 的振幅至多多出两倍的一致误差，先选足够靠后的 $f_n$ 再选适应于 $f_n$ 的分割，便可控制 Darboux 振幅和。
+
+  先证 $f\in R[a,b]$。任取 $\eps>0$，由 $f_n\rightrightarrows f$（$x\in[a,b]$，$n\to+\infty$）知存在 $N_\eps>0$，当 $n\ge N_\eps$ 时
+  \[
+    \sup_{x\in[a,b]}|f(x)-f_n(x)|\le\frac{\eps}{3(b-a)}.
+  \]
+  取定 $n\ge N_\eps$。由 $f_n$ 有界和上式可知 $f$ 也有界。由 $f_n\in R[a,b]$，存在 $[a,b]$ 的一个分割 $P:a=x_0<x_1<\cdots<x_k=b$，使得
+  \[
+    \sum_{i=1}^k\omega_i(f_n)\Delta x_i\le\frac\eps3.
+  \]
+  对 $x,y\in[x_{i-1},x_i]$，
+  \begin{align*}
+    |f(x)-f(y)|
+    &\le|f(x)-f_n(x)|+|f_n(x)-f_n(y)|+|f_n(y)-f(y)|\\
+    &\le2\sup_{t\in[x_{i-1},x_i]}|f(t)-f_n(t)|+\omega_i(f_n),
+  \end{align*}
+  故 $\omega_i(f)\le\omega_i(f_n)+\dfrac{2\eps}{3(b-a)}$，从而
+  \begin{align*}
+    \sum_{i=1}^k\omega_i(f)\Delta x_i
+    &\le\sum_{i=1}^k\omega_i(f_n)\Delta x_i+\frac{2\eps}{3(b-a)}\sum_{i=1}^k\Delta x_i\\
+    &\le\frac\eps3+\frac{2\eps}{3(b-a)}(b-a)=\eps,
+  \end{align*}
+  故 $f\in R[a,b]$。
+
+  再证积分可交换。对上述一切 $n\ge N_\eps$，
+  \[
+    \Bigl|\int_a^b f(x)\dd x-\int_a^b f_n(x)\dd x\Bigr|
+    \le\int_a^b|f(x)-f_n(x)|\dd x
+    \le\int_a^b\frac{\eps}{3(b-a)}\dd x=\frac\eps3,
+  \]
+  故 $\lim_{n\to\infty}\int_a^b f_n(x)\dd x=\int_a^b f(x)\dd x$。
+\end{proof}
+
+\begin{remark}
+一致收敛只是充分条件。
+\end{remark}
+
+\begin{example}
+$f_n(x)=x^n$，$x\in[0,1]$，
+\[
+  f_n(x)\to f(x)=
+  \begin{cases}
+    0,& x\in[0,1),\\
+    1,& x=1,
+  \end{cases}
+\]
+不一致收敛。尽管端点附近的最大偏差不趋于零，但 $\int_0^1x^n\dd x=1/(n+1)$，故 $\int_0^1 f_n(x)\dd x\to\int_0^1 f(x)\dd x=0$。
+\end{example}
+
+\begin{courseboard}
+\begin{theorem}[Arzelà 有界收敛定理]
+  设 $\{f_n\}$ 在 $[a,b]$ 上逐点收敛到 $f$，且 $f_n\in R[a,b]$，$f\in R[a,b]$。如果 $\{f_n\}$ 在 $[a,b]$ 上一致有界，则
+  \[
+    \lim_{n\to\infty}\int_a^b f_n(x)\dd x
+    =\int_a^b\lim_{n\to\infty}f_n(x)\dd x.
+  \]
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}反设 $\int_a^b|f_n-f|\,\dd x$ 不趋于零，则借助一致有界性可为每个 $n$ 找出总长度有统一正下界 $c$ 的有限闭区间并 $E_n$，在其上 $|f_n-f|$ 远离零；再逼近尾族 $\{E_j:j\ge k\}$ 有限并的最大总长度构造闭集 $F_k$，由紧性取出落在全部 $F_k$ 中的公共点，从而与逐点趋零矛盾。
+
+  设 $|f_n|\le M$（$M>0$）。令 $h_n:=|f_n-f|$，则 $h_n\in R[a,b]$，$0\le h_n\le2M$ 且逐点趋于零。若 $\int_a^b h_n(x)\,\dd x$ 不趋于零，取子列并重新编号，可设对一切 $n\in\Z_+$ 均有 $\int_a^b h_n(x)\,\dd x>d>0$。一致有界的作用在于，积分大就必须在一段总长度不小的集合上取较大值。
+
+  具体地，取 $\eta:=d/[2(b-a)]$。对每个 $n$ 取 $h_n$ 的一个大于 $d$ 的 Darboux 下和，把其中下确界大于 $\eta$ 的小闭区间并起来，记为 $E_n$。以 $|E|$ 表示有限个区间之并的总长度。于是
+  \[
+    d<\eta(b-a)+2M|E_n|,\qquad |E_n|>c:=\frac{d}{4M}.
+  \]
+  下面说明有一点属于无穷多个 $E_n$。对每个 $k\ge1$，在 $E_k,E_{k+1},\dots$ 中取有限个并成闭集 $F_k$，使 $|F_k|$ 与所有这类有限并的长度上确界相差小于 $c/2^{k+1}$。于是对一切 $n\ge k$，把 $E_n$ 再并入 $F_k$ 所增加的长度也小于 $c/2^{k+1}$，即 $|E_n\setminus F_k|<c/2^{k+1}$。因此对每个 $n\ge1$ 有
+  \[
+    \left|E_n\setminus\bigcap_{k=1}^nF_k\right|
+    =\left|\bigcup_{k=1}^n(E_n\setminus F_k)\right|
+    \le\sum_{k=1}^n|E_n\setminus F_k|<\frac c2.
+  \]
+  结合 $|E_n|>c$ 得 $\bigl|E_n\cap\bigcap_{k=1}^n F_k\bigr|>c/2>0$，故 $\bigcap_{k=1}^n F_k$ 非空。各 $F_k$ 均为 $[a,b]$ 中的闭集，由闭区间的紧性可知 $\bigcap_{k=1}^\infty F_k$ 非空，任取 $x\in\bigcap_{k=1}^\infty F_k$。对每个 $k\ge1$，由 $x\in F_k$ 知存在某个 $n\ge k$ 使 $x\in E_n$，从而 $h_n(x)>\eta$，这与 $h_n(x)\to0$ 矛盾。因此 $\int_a^b h_n(x)\,\dd x\to0$，原结论随即成立。
+\end{proof}
+
+本回开头的 $D_n$ 说明不能省去极限函数的 Riemann 可积性，而 $nx(1-x^2)^n$ 说明不能省去一致有界性。
+
+\begin{example}
+证明 $\forall x\in(-1,1)$，
+\[
+  \sum_{n=0}^\infty\frac{x^{2n+1}}{2n+1}=\frac12\ln\frac{1+x}{1-x}.
+\]
+\end{example}
+
+\begin{proof}
+  \textbf{思路：}分母 $2n+1$ 来自对 $x^{2n}$ 积分；对固定的 $x_0\in(-1,1)$，只须在连接 $0$ 与 $x_0$ 的闭区间上验证几何级数 $\sum x^{2n}$ 一致收敛，即可逐项积分。
+
+  设 $f(x)=\dfrac1{1-x^2}$。如果 $x\in(-1,1)$，则 $f(x)=\sum_{n=0}^\infty x^{2n}$，且 $\sum x^{2n}$ 在 $(-1,1)$ 上内闭一致收敛。
+
+  这是因为 $\forall\delta\in(0,1)$，$\forall x\in[-(1-\delta),1-\delta]$ 均有
+  \[
+    S_n(x)=\sum_{k=0}^n x^{2k}=\frac{1-x^{2n+2}}{1-x^2},
+  \]
+  故
+  \[
+    |f(x)-S_n(x)|=\frac{x^{2n+2}}{1-x^2}
+    \le\frac{(1-\delta)^{2n+2}}{1-(1-\delta)^2}\to0,
+  \]
+  故 $S_n(x)\rightrightarrows f(x)$（$x\in[-(1-\delta),1-\delta]$，$n\to+\infty$）。
+
+  任取 $x_0\in(-1,1)$，$\sum_{n=0}^\infty x^{2n}$ 在 $[-|x_0|,|x_0|]$ 上一致收敛到 $f$，故可逐项积分：
+  \[
+    \int_0^{x_0}f(x)\dd x
+    =\sum_{n=0}^\infty\int_0^{x_0}x^{2n}\dd x
+    =\sum_{n=0}^\infty\frac{x_0^{2n+1}}{2n+1}.
+  \]
+  另一方面，$f(x)=\frac12\bigl((1-x)^{-1}+(1+x)^{-1}\bigr)$，积分为 $\frac12\ln\frac{1+x_0}{1-x_0}$。由 $x_0$ 任意知，
+  \[
+    \sum_{n=0}^\infty\frac{x^{2n+1}}{2n+1}=\frac12\ln\frac{1+x}{1-x}.
+  \]
+\end{proof}
+
+\begin{example}
+求
+\[
+  I=\int_0^1\sum_{n=1}^\infty\frac{x}{(n+x)n}\dd x.
+\]
+\end{example}
+
+\begin{solution}
+对任意 $x\in[0,1]$，有 $\Bigl|\dfrac{x}{(n+x)n}\Bigr|\le\dfrac1{n^2}$。由 $M$ 判别法，级数 $\sum_{n=1}^\infty\dfrac{x}{(n+x)n}$ 在 $[0,1]$ 上一致收敛，故可逐项积分：
+\begin{align*}
+  I&=\sum_{n=1}^\infty\int_0^1\frac{x}{(n+x)n}\dd x
+  =\sum_{n=1}^\infty\int_0^1\Bigl(\frac1n-\frac1{n+x}\Bigr)\dd x\\
+  &=\sum_{n=1}^\infty\Bigl(\frac1n-\ln\frac{n+1}{n}\Bigr)
+  =\lim_{N\to\infty}\sum_{n=1}^N\bigl(\tfrac1n-\ln(n+1)+\ln n\bigr)\\
+  &=\lim_{N\to\infty}\Bigl(\sum_{n=1}^N\frac1n-\ln(N+1)\Bigr)=\gamma,
+\end{align*}
+其中 $\gamma$ 为 Euler 常数（因 $\ln(N+1)-\ln N\to0$，将对数中的 $N+1$ 换成 $N$ 不影响极限）。
+\end{solution}
+
+\subsection{可微性与导数}
+
+函数值很接近，两条曲线的斜率也接近吗？取
+\[
+ f_n(x)=\frac{\sin(n^2x)}n,\qquad
+ |f_n(x)|\le\frac1n,\qquad f_n'(0)=n.
+\]
+振幅缩小到 $1/n$，一个周期也缩短到 $2\pi/n^2$。函数列在实轴上一致趋于零，原点处的斜率却越来越大。要交换求导与极限，下面把一致收敛的要求放到导数列上。
+
+\begin{courseboard}
+\begin{theorem}[逐项求导与极限交换]
+  设 $\{f_n\}$ 为一列在 $[a,b]$ 上可微的函数，满足
+  \begin{enumerate}[label=(\arabic*)]
+    \item $\{f_n'\}$ 在 $[a,b]$ 上一致收敛到 $g(x)$；
+    \item 存在 $c\in[a,b]$，使得 $\{f_n(c)\}$ 收敛，
+  \end{enumerate}
+  则 $\{f_n\}_{n=1}^\infty$ 在 $[a,b]$ 上一致收敛到一个可微函数 $f$，且 $f'=g$，即
+  \[
+    \frac{\dd}{\dd x}\Bigl(\lim_{n\to\infty}f_n(x)\Bigr)
+    =\lim_{n\to\infty}\Bigl(\frac{\dd}{\dd x}f_n(x)\Bigr).
+  \]
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}对差函数 $f_m-f_n$ 施用中值定理，可用导数之差控制任意点与基点 $c$ 的增量差，配合 $f_n(c)$ 收敛即得 $\{f_n\}$ 一致收敛；证明可微时，把各 $f_n$ 在 $x_0$ 处的差商补为 $f_n'(x_0)$，再对 $f_m-f_n$ 用中值定理消去分母 $x-x_0$，即可由差商列的一致收敛与连续性得出 $f'(x_0)=g(x_0)$。
+
+  任取 $x\in[a,b]$，有
+  \[
+    |f_m(x)-f_n(x)|
+    \le|f_m(c)-f_n(c)|+|f_m(x)-f_n(x)-f_m(c)+f_n(c)|.
+  \]
+  当 $x=c$ 时下式左端为零而右端非负，估计直接成立；当 $x\ne c$ 时，对 $f_m-f_n$ 应用 Lagrange 中值定理，存在 $\xi$ 介于 $x$ 与 $c$ 之间，使得
+  \begin{align*}
+    |f_m(x)-f_n(x)-f_m(c)+f_n(c)|
+    &=|(f_m-f_n)(x)-(f_m-f_n)(c)|\\
+    &=|(f_m-f_n)'(\xi)(x-c)|\\
+    &\le(b-a)\sup_{y\in[a,b]}|f_m'(y)-f_n'(y)|.
+  \end{align*}
+  对任意 $\eps>0$，由 $f_n'\rightrightarrows g$（$x\in[a,b]$，$n\to+\infty$）知，存在 $N_\eps>0$，使得当 $m,n\ge N_\eps$ 时
+  \[
+    \sup_{y\in[a,b]}|f_m'(y)-f_n'(y)|\le\frac{\eps}{2(b-a)}.
+  \]
+  又由 $\{f_n(c)\}$ 收敛知，存在 $N_\eps'\ge N_\eps$，使得当 $m,n\ge N_\eps'$ 时 $|f_m(c)-f_n(c)|\le\dfrac\eps2$。故当 $m,n\ge N_\eps'$ 时，对一切 $x\in[a,b]$ 均有 $|f_m(x)-f_n(x)|\le\eps$，因此 $\{f_n\}$ 在 $[a,b]$ 上一致收敛，记其极限为 $f$。
+
+  下证 $f$ 可微且 $f'=g$。任取 $x_0\in[a,b]$，定义
+  \[
+    F_n(x):=
+    \begin{cases}
+      \dfrac{f_n(x)-f_n(x_0)}{x-x_0},& x\ne x_0,\\[8pt]
+      f_n'(x_0),& x=x_0.
+    \end{cases}
+  \]
+  在 $x_0$ 处，可导性恰好保证这样补出的差商连续，故 $F_n\in C[a,b]$。当 $x\ne x_0$ 时，由 Lagrange 中值定理存在 $\xi$ 介于 $x$ 与 $x_0$ 之间，使得
+  \begin{align*}
+    |F_m(x)-F_n(x)|
+    &=\frac{|(f_m-f_n)(x)-(f_m-f_n)(x_0)|}{|x-x_0|}\\
+    &=\frac{|(f_m-f_n)'(\xi)(x-x_0)|}{|x-x_0|}
+    \le\sup_{y\in[a,b]}|f_m'(y)-f_n'(y)|.
+  \end{align*}
+  当 $x=x_0$ 时，同一上界由定义直接成立。因 $\{f_n'\}$ 一致收敛，右端趋于零，由 Cauchy 一致收敛准则知 $\{F_n\}$ 一致收敛。记其极限为 $F$，则
+  \[
+    F(x)=
+    \begin{cases}
+      \dfrac{f(x)-f(x_0)}{x-x_0},& x\ne x_0,\\[8pt]
+      g(x_0),& x=x_0.
+    \end{cases}
+  \]
+  又 $F_n\in C[a,b]$ 且 $F_n\rightrightarrows F$，故 $F\in C[a,b]$。特别地，
+  \[
+    \lim_{x\to x_0}\frac{f(x)-f(x_0)}{x-x_0}=g(x_0),
+  \]
+  即 $f'(x_0)=g(x_0)$。由 $x_0$ 任意，知 $f$ 在 $[a,b]$ 上可导且 $f'=g$。
+\end{proof}
+
+条件 (2) 不可省：给每个 $f_n$ 加上任意常数 $a_n$ 都不改变导数列，例如 $f_n(x)=n$ 的导数恒为零，原函数列却处处发散。另外，若每个 $f_n'$ 连续，则一致极限 $g$ 也连续，从而 $f\in C^1[a,b]$。
+
+\begin{classroomqa}[已知 $f_n(c)$ 收敛，能否分别估计两函数从 $c$ 到 $x$ 的增量？]
+若分别用中值定理，则两个增量之差为
+\[
+ (x-c)\bigl(f_m'(\xi)-f_n'(\eta)\bigr).
+\]
+两个中值点未必相同。一致 Cauchy 条件控制的是同一点的导数之差，不能据此说括号里的量小。把两个增量先相减，写成函数 $f_m-f_n$ 的一次增量，便只出现一个中值点了。
+\end{classroomqa}
+
+\begin{remark}[$C^1$ 积分简证]
+若进一步假设每个 $f_n\in C^1[a,b]$，则不必构造差商函数，可直接由微积分基本定理证明：记 $L:=\lim_{n\to\infty}f_n(c)$，由
+\[
+  f_n(x)=f_n(c)+\int_c^x f_n'(t)\,\dd t
+\]
+及 $f_n'\rightrightarrows g$，令 $n\to+\infty$ 得 $f_n(x)$ 逐点收敛于 $f(x):=L+\int_c^x g(t)\,\dd t$。因 $g\in C[a,b]$，故 $f'=g$；再由
+\begin{align*}
+  |f_n(x)-f(x)|
+  &\le|f_n(c)-L|+\Bigl|\int_c^x|f_n'(t)-g(t)|\,\dd t\Bigr|\\
+  &\le|f_n(c)-L|+(b-a)\sup_{t\in[a,b]}|f_n'(t)-g(t)|\xrightarrow{n\to+\infty}0
+\end{align*}
+即得 $f_n\rightrightarrows f$。
+\end{remark}
+
+\begin{courseboard}
+\begin{theorem}
+  设 $\{u_n\}$ 为一列 $[a,b]$ 上可微函数，满足
+  \begin{enumerate}[label=(\arabic*)]
+    \item 存在 $c\in[a,b]$，使得 $\sum_{n=1}^\infty u_n(c)$ 收敛；
+    \item 且 $\sum_{n=1}^\infty u_n'(x)$ 在 $[a,b]$ 上一致收敛，
+  \end{enumerate}
+  则 $\sum_{n=1}^\infty u_n(x)$ 在 $[a,b]$ 上一致收敛，且
+  \[
+    \frac{\dd}{\dd x}\Bigl(\sum_{n=1}^\infty u_n(x)\Bigr)
+    =\sum_{n=1}^\infty\frac{\dd}{\dd x}u_n(x)\qquad(x\in[a,b]).
+  \]
+\end{theorem}
+\end{courseboard}
+
+取 $f_n=\sum_{k=1}^n u_k$ 即可应用函数列的求导定理。
+
+\begin{example}
+考虑 $S(x):=\sum_{n=1}^\infty\dfrac{\sin nx}{n^2}$，讨论其连续性与可微性。
+\end{example}
+
+\begin{solution}
+  求导会丢掉分母中的一个 $n$。远离 $2k\pi$ 时可以利用三角和的抵消，在 $2k\pi$ 处则须回到原函数的差商。
+
+  (1) 由 $\Bigl|\dfrac{\sin nx}{n^2}\Bigr|\le\dfrac1{n^2}$，而 $\sum\dfrac1{n^2}$ 收敛，故 $\sum_{n=1}^\infty\dfrac{\sin nx}{n^2}$ 在 $\R$ 上一致收敛，故 $S(x)\in C(\R)$。
+
+  (2) $\Bigl(\dfrac{\sin nx}{n^2}\Bigr)'=\dfrac{\cos nx}{n}$。考虑 $\sum_{n=1}^\infty\dfrac{\cos nx}{n}$，由 Dirichlet 判别法可证 $\sum\dfrac{\cos nx}{n}$ 在 $(0,2\pi)$ 上内闭一致收敛。又 $\sum\dfrac{\sin nx}{n^2}$ 处处收敛，对 $(0,2\pi)$ 内任意闭子区间用逐项求导定理，故 $S(x)$ 在 $(0,2\pi)$ 上可导，且
+  \[
+    S'(x)=\sum_{n=1}^\infty\frac{\cos nx}{n}.
+  \]
+  此处用到
+  \[
+    \Bigl|\sum_{k=1}^n\cos kx\Bigr|
+    =\Bigl|\frac{\sin\frac{nx}{2}\cos\frac{(n+1)x}{2}}{\sin\frac x2}\Bigr|.
+  \]
+
+  下考虑 $x=0$ 处的可导性。取步长 $1/m$，则前 $m$ 项中 $k/m\le1$，$\sin(k/m)$ 与 $k/m$ 同阶，恰能在差商中得到调和级数的部分和。考察
+  \[
+    \frac{S\bigl(\frac1m\bigr)-S(0)}{\frac1m}
+    =mS\Bigl(\frac1m\Bigr)
+    =m\sum_{k=1}^\infty\frac{\sin\frac km}{k^2}
+    =m\sum_{k=1}^m\frac{\sin\frac km}{k^2}+m\sum_{k=m+1}^\infty\frac{\sin\frac km}{k^2}.
+  \]
+  定义
+  \[
+    R_m(x):=\sum_{k=m+1}^\infty\frac{\sin kx}{k^2},
+  \]
+  则第二项为 $mR_m\bigl(\frac1m\bigr)$。
+
+  只为证明差商无界，直接取绝对值就够了。事实上
+  \[
+    \bigl|mR_m(1/m)\bigr|\le m\sum_{k=m+1}^{\infty}k^{-2}
+    \le m\int_m^\infty t^{-2}\,\dd t=1.
+  \]
+  下一例把系数换成 $1/\sqrt k$，绝对值之和发散，那时必须利用振荡。先在这里演算一遍，看看正弦项相消能给出怎样的估计。对 $0<x<2\pi$ 利用 Abel 求和：
+  \begin{align*}
+    \sum_{k=m+1}^N\frac{\sin kx}{k^2}
+    &=\frac1{N^2}\sum_{k=m+1}^N\sin kx
+    +\sum_{k=m+1}^{N-1}\Bigl(\frac1{k^2}-\frac1{(k+1)^2}\Bigr)\sum_{j=m+1}^k\sin jx\\
+    &=\frac1{N^2}\cdot\frac{\cos\bigl((m+\tfrac12)x\bigr)-\cos\bigl((N+\tfrac12)x\bigr)}{2\sin\frac x2}\\
+    &\quad+\sum_{k=m+1}^{N-1}\Bigl(\frac1{k^2}-\frac1{(k+1)^2}\Bigr)
+    \frac{\cos\bigl((m+\tfrac12)x\bigr)-\cos\bigl((k+\tfrac12)x\bigr)}{2\sin\frac x2}.
+  \end{align*}
+  故
+  \[
+    \Bigl|\sum_{k=m+1}^N\frac{\sin kx}{k^2}\Bigr|
+    \le\frac1{\sin\frac x2}\Bigl(\frac1{N^2}+\sum_{k=m+1}^{N-1}\Bigl(\frac1{k^2}-\frac1{(k+1)^2}\Bigr)\Bigr)
+    \le\frac1{(m+1)^2\sin\frac x2}.
+  \]
+  从而
+  \[
+    |R_m(x)|\le\frac1{(m+1)^2}\cdot\frac1{\sin\frac x2},
+  \]
+  进而由 $\sin\frac1{2m}\ge\frac1{\pi m}$ 得
+  \[
+    \Bigl|mR_m\Bigl(\frac1m\Bigr)\Bigr|
+    \le\frac{m}{(m+1)^2}\cdot\frac1{\sin\frac1{2m}}\le\pi.
+  \]
+
+  另一方面，由 $\sin t$ 在 $[0,1]$ 上的凹性，$\sin t\ge t\sin1$，故
+  \[
+    m\sum_{k=1}^m\frac{\sin\frac km}{k^2}
+    =\sum_{k=1}^m\frac{\sin\frac km}{\frac km}\cdot\frac1k
+    \ge(\sin1)\sum_{k=1}^m\frac1k\ge(\sin1)\ln(m+1).
+  \]
+  所以
+  \[
+    \frac{S\bigl(\frac1m\bigr)-S(0)}{\frac1m}
+    \ge m\sum_{k=1}^m\frac{\sin\frac km}{k^2}-\Bigl|mR_m\Bigl(\frac1m\Bigr)\Bigr|
+    \ge(\sin1)\ln(m+1)-\pi\xrightarrow{m\to+\infty}+\infty,
+  \]
+  故 $S(x)$ 在 $x=0$ 处不可导。由周期性，$S(x)$ 恰在 $x=2k\pi$（$k\in\Z$）处不可导。
+\end{solution}
+
+\begin{example}
+设
+\[
+  f(x)=\sum_{n=1}^\infty\frac{\cos nx}{\sqrt n},\qquad x\in(0,2\pi).
+\]
+证明广义积分 $\displaystyle\int_0^{2\pi}|f(x)|\dd x$ 收敛。
+\end{example}
+
+\begin{proof}
+  \textbf{思路：}端点附近三角部分和的界会变大；将级数截成前 $N$ 项与尾项，前段直接取绝对值，尾段用 Abel 求和，再按 $x$ 选取 $N$ 使两段估计同阶，即可得到可积的奇异上界。
+
+  在两个端点处，级数都化为发散的 $\sum_{n=1}^\infty 1/\sqrt n$。在 $(0,2\pi)$ 上，由 Dirichlet 判别法知级数内闭一致收敛，故 $f$ 连续。任取 $x\in(0,2\pi)$，
+  \[
+    f(x)=\sum_{n=1}^N\frac{\cos nx}{\sqrt n}+\sum_{n=N+1}^\infty\frac{\cos nx}{\sqrt n}.
+  \]
+  由 $2\sin(x/2)\cos(kx)=\sin((k+1/2)x)-\sin((k-1/2)x)$，从任意下标起的有限余弦和绝对值都不超过 $1/\sin(x/2)$。利用 Abel 求和，
+  \begin{align*}
+    \sum_{n=N+1}^M\frac{\cos nx}{\sqrt n}
+    &=\frac1{\sqrt M}\sum_{n=N+1}^M\cos nx
+    +\sum_{n=N+1}^{M-1}\Bigl(\frac1{\sqrt n}-\frac1{\sqrt{n+1}}\Bigr)\sum_{k=N+1}^n\cos kx,\\
+    \Bigl|\sum_{n=N+1}^M\frac{\cos nx}{\sqrt n}\Bigr|
+    &\le\frac1{\sqrt M}\cdot\frac1{\sin\frac x2}
+    +\sum_{n=N+1}^{M-1}\Bigl(\frac1{\sqrt n}-\frac1{\sqrt{n+1}}\Bigr)\frac1{\sin\frac x2}
+    =\frac1{\sqrt{N+1}}\cdot\frac1{\sin\frac x2}.
+  \end{align*}
+  此外，$\Bigl|\sum_{n=1}^N\dfrac{\cos nx}{\sqrt n}\Bigr|\le\sum_{n=1}^N\dfrac1{\sqrt n}\le 2\sqrt N$，故
+  \[
+    |f(x)|\le 2\sqrt N+\frac1{\sqrt{N+1}}\cdot\frac1{\sin\frac x2}.
+  \]
+  取 $N=\left\lfloor\dfrac1{\sin\frac x2}\right\rfloor\ge1$，则 $\sqrt N\le\bigl(\sin\frac x2\bigr)^{-1/2}$ 且 $\frac1{\sqrt{N+1}}<\bigl(\sin\frac x2\bigr)^{1/2}$，故对一切 $x\in(0,2\pi)$ 均有
+  \[
+    |f(x)|\le 3\Bigl(\sin\frac x2\Bigr)^{-\frac12}.
+  \]
+  当 $x\to0^+$ 和 $x\to2\pi^-$ 时，$\sin(x/2)$ 分别与 $x/2$ 和 $(2\pi-x)/2$ 等价，故广义积分 $\displaystyle\int_0^{2\pi}|f(x)|\dd x$ 收敛。
+\end{proof}
+
+\begin{example}[非一致收敛级数的边界极限与逐项积分]
+  对 $f(x)=\sum_{n=1}^\infty\dfrac{\cos nx}{\sqrt n}$：
+  \begin{enumerate}[label=(\arabic*)]
+    \item $\lim_{x\to0^+}f(x)$？
+    \item 是否有
+    \[
+      \int_0^x f(t)\dd t=\sum_{n=1}^\infty\int_0^x\frac{\cos nt}{\sqrt n}\dd t\ ?
+    \]
+  \end{enumerate}
+\end{example}
+
+上题取 $N$ 使首段和尾段的估计同阶，两者都有可能达到 $x^{-1/2}$ 的量级。只凭这两个上界，无法判断相加后会抵消多少。第 (1) 问的关键是把 $nx$ 看作分点，步长为 $x$。令 $g(t)=\cos t/\sqrt t$，则
+\[
+  \sqrt x f(x)=x\sum_{n=1}^\infty g(nx)
+  \longrightarrow \int_0^\infty g(t)\dd t\qquad(x\to0^+).
+\]
+事实上，把 $x\sum_{n=1}^\infty g(nx)=\sqrt x\sum_{n=1}^\infty\frac{\cos nx}{\sqrt n}$ 按 $nx$ 的大小分成三段：中段 $0<\eta\le nx\le R$ 是连续函数 $g$ 在 $[\eta,R]$ 上步长为 $x$ 的 Riemann 和，当 $x\to0^+$ 时趋于 $\int_\eta^R g(t)\,\dd t$。首段 $nx<\eta$ 中，由 $\sum_{n\le L}1/\sqrt n\le 2\sqrt L$ 知，原级数 $\sum\frac{\cos nx}{\sqrt n}$ 的这一段乘以 $\sqrt x$ 后绝对值不超过 $\sqrt x\cdot 2\sqrt{\eta/x}=2\sqrt\eta$（等价地，$x\sum_{nx<\eta}|g(nx)|\le 2\sqrt\eta$）。尾段 $nx>R$ 中，记 $N=\lfloor R/x\rfloor$，由上题的 Abel 求和估计知原级数的尾和绝对值不超过 $\frac1{\sqrt{N+1}\,\sin(x/2)}\le\frac{\sqrt x}{\sqrt R\,\sin(x/2)}$，再乘以 $\sqrt x$ 后上界为 $\frac{x}{\sqrt R\,\sin(x/2)}$，对 $0<x<1$ 不超过 $\frac\pi{\sqrt R}$。先固定 $\eta,R$ 令 $x\to0^+$，再令 $\eta\to0^+$、$R\to+\infty$ 即得结论。在有限区间上分部积分，因边界项 $\sin t/\sqrt t$ 在零点和无穷远都趋于零，得
+\[
+  \int_0^\infty g(t)\dd t=\frac12\int_0^\infty\frac{\sin t}{t^{3/2}}\dd t>0,
+\]
+右端的被积函数在零点附近绝对值不超过 $1/\sqrt t$，在无穷远不超过 $t^{-3/2}$，故绝对可积。又因权重 $t^{-3/2}$ 严格递减，将相邻的正、负半周期配对后每一对积分均为正。因此 $f(x)\to+\infty$。
+
+第 (2) 问中，对固定 $0<x<2\pi$，先在 $[\eta,x]$ 上逐项积分。右端得到 $\sum_{n\ge1}(\sin nx-\sin n\eta)/n^{3/2}$。由 $M$ 判别法，此和对 $\eta$ 一致收敛，可令 $\eta\to0^+$。左端由广义积分收敛也有极限，故等号成立。再令 $x\to2\pi^-$ 可包括右端点。
+
+\begin{example}
+证明 $\zeta(x):=\sum_{n=1}^\infty\dfrac1{n^x}$（$x>1$）在 $(1,+\infty)$ 上无穷次可导。
+\end{example}
+
+\begin{proof}
+  \textbf{思路：}在任意远离 $1$ 的区间 $[1+\delta,+\infty)$（$\delta>0$）上，指数 $x$ 比临界值 $1$ 多出余量 $\delta$；拿出一半余量即可压住任意阶求导产生的对数因子 $(\ln n)^k$，从而用 Weierstrass $M$ 判别法统一得到各阶导数级数的一致收敛性。
+
+  任取 $\delta>0$ 与 $k\in\Z_+$。对每一项求 $k$ 阶导数得
+  \[
+    \frac{\dd^k}{\dd x^k}\Bigl(\frac1{n^x}\Bigr)=\frac{(-\ln n)^k}{n^x}.
+  \]
+  因 $\lim_{n\to\infty}\frac{(\ln n)^k}{n^{\delta/2}}=0$，故存在与 $x$ 无关的常数 $C_{k,\delta}>0$，使得对一切 $n\in\Z_+$ 均有 $(\ln n)^k\le C_{k,\delta}\,n^{\delta/2}$。于是对任意 $x\ge1+\delta$ 都有
+  \[
+    \left|\frac{(-\ln n)^k}{n^x}\right|
+    =\frac{(\ln n)^k}{n^x}
+    \le\frac{C_{k,\delta}}{n^{1+\delta/2}}.
+  \]
+  因为 $\sum_{n=1}^\infty n^{-(1+\delta/2)}$ 收敛，由 Weierstrass $M$ 判别法知，对每个 $k\in\Z_+$，级数 $\sum_{n=1}^\infty\frac{(-\ln n)^k}{n^x}$ 在 $[1+\delta,+\infty)$ 上一致收敛。在任意有限闭区间 $[1+\delta,B]$（$B>1+\delta$）上对 $k$ 归纳应用逐项求导定理，即得 $\zeta^{(k)}(x)=\sum_{n=1}^\infty\frac{(-\ln n)^k}{n^x}$。由 $\delta>0$ 与 $B$ 的任意性，知 $\zeta\in C^\infty(1,+\infty)$。
+\end{proof}
+
+\begin{example}[处处连续但处处不可导的函数]
+定义 $\varphi(x)=|x|$（$x\in[-1,1]$），然后作周期为 $2$ 的延拓，即令 $\varphi(x+2)=\varphi(x)$（$\forall x\in\R$）。证明函数
+\[
+  f(x)=\sum_{n=0}^\infty\Bigl(\frac34\Bigr)^n\varphi(4^nx)
+\]
+在 $\R$ 上处处连续，但处处不可导。
+\end{example}
+
+\begin{proof}
+  \textbf{思路：}振幅按 $(3/4)^n$ 缩小故级数一致收敛，线性段的斜率绝对值却按 $3^n$ 放大；选步长 $\delta_m=\pm\frac12\cdot4^{-m}$ 使第 $m$ 项恰好沿单调直线段前进、更高频各项走过整数个周期而归零，余下低频各项总贡献不足以抵消第 $m$ 项。
+
+  (1) 由 $|\varphi|\le1$ 知 $\Bigl|\bigl(\frac34\bigr)^n\varphi(4^nx)\Bigr|\le\bigl(\frac34\bigr)^n$，由 $M$ 判别法知级数在 $\R$ 上一致收敛，故 $f\in C(\R)$。
+
+  (2) 任取 $x_0\in\R$。对任意 $m\in\Z_+$，选取 $\delta_m\in\bigl\{\frac12\cdot4^{-m},-\frac12\cdot4^{-m}\bigr\}$，使得在 $4^m(x_0+\delta_m)$ 与 $4^mx_0$ 之间没有整数（因为 $4^m\delta_m\in\bigl\{\pm\frac12\bigr\}$，而开区间 $\bigl(4^mx_0,4^mx_0+\frac12\bigr)$ 与 $\bigl(4^mx_0-\frac12,4^mx_0\bigr)$ 至少有一个不含整数）。考察差商
+  \[
+    \frac{f(x_0+\delta_m)-f(x_0)}{\delta_m}
+    =\sum_{n=0}^\infty\Bigl(\frac34\Bigr)^n
+    \frac{\varphi\bigl(4^n(x_0+\delta_m)\bigr)-\varphi(4^nx_0)}{\delta_m}.
+  \]
+  按 $n$ 与 $m$ 的大小分三类估计：
+  \begin{itemize}
+    \item 当 $n>m$ 时，$4^n\delta_m\in\bigl\{\pm\frac12\cdot4^{n-m}\bigr\}$ 为偶数；由 $\varphi$ 以 $2$ 为周期，得 $\varphi\bigl(4^n(x_0+\delta_m)\bigr)=\varphi(4^nx_0)$，此项为零。
+    \item 当 $n=m$ 时，因 $4^m(x_0+\delta_m)$ 与 $4^mx_0$ 之间不含整数，$\varphi$ 在该段上斜率恒为 $\pm1$，故
+    \[
+      \Bigl|\frac{\varphi\bigl(4^m(x_0+\delta_m)\bigr)-\varphi(4^mx_0)}{\delta_m}\Bigr|
+      =\frac{4^m|\delta_m|}{|\delta_m|}=4^m.
+    \]
+    \item 当 $n<m$ 时，由于 $\varphi$ 为 $1$-Lipschitz，故
+    \[
+      \Bigl|\frac{\varphi\bigl(4^n(x_0+\delta_m)\bigr)-\varphi(4^nx_0)}{\delta_m}\Bigr|
+      \le\frac{4^n|\delta_m|}{|\delta_m|}=4^n.
+    \]
+  \end{itemize}
+  合并以上三类，得
+  \begin{align*}
+    \Bigl|\frac{f(x_0+\delta_m)-f(x_0)}{\delta_m}\Bigr|
+    &=\Bigl|\sum_{n=0}^m\Bigl(\frac34\Bigr)^n
+    \frac{\varphi\bigl(4^n(x_0+\delta_m)\bigr)-\varphi(4^nx_0)}{\delta_m}\Bigr|\\
+    &\ge4^m\Bigl(\frac34\Bigr)^m-\sum_{n=0}^{m-1}\Bigl(\frac34\Bigr)^n4^n
+    =3^m-\frac{3^m-1}{2}
+    =\frac{3^m+1}{2}\xrightarrow{m\to+\infty}+\infty.
+  \end{align*}
+  故 $f$ 在 $x_0$ 处不可导。
+\end{proof}
+
+\begin{remark}
+对 {\bfseries Weierstrass 函数} $W(x)=\sum_{n=0}^\infty a^n\cos(b^nx)$，当 $a\in(0,1)$，$b\ge3$ 为奇整数且
+\(
+  ab>1+\frac{3\pi}{2}
+\)
+时，也能由不同频率的作用证明它处处连续、处处不可微。
+\end{remark}
+
+可以尝试验证 Weierstrass 函数 $W$ 的下列性质：
+\begin{enumerate}[label=(\arabic*)]
+  \item 处处不可微；
+  \item 在任何正长区间上不单调；
+  \item 不是有界变差函数，从而不可求长；
+  \item 对每个 $x$，$\displaystyle\limsup_{h\to0}\left|\frac{W(x+h)-W(x)}h\right|=+\infty$；
+  \item $W$ 不是 Lipschitz 的；
+  \item $W$ 是 $\alpha$-Hölder 的，$\alpha=-\log_ba$。
+\end{enumerate}
+
+由 $M$ 判别法，$W$ 连续。考察相邻两点 $u=k\pi/b^m$ 与 $v=(k+1)\pi/b^m$。因为 $b$ 为奇数，$n\ge m$ 时余弦在这两点的值分别为 $(-1)^k,(-1)^{k+1}$，所以这一段尾和的增量绝对值为 $2a^m/(1-a)$。前 $m$ 项用中值定理估计，得
+\[
+  \frac{|W(v)-W(u)|}{v-u}
+  \ge \frac{2(ab)^m}{\pi(1-a)}-\sum_{n=0}^{m-1}(ab)^n
+  \ge C(ab)^m,
+\]
+其中 $C=2/(\pi(1-a))-1/(ab-1)>0$。令 $u\le x\le v$。由三角不等式，从 $x$ 到两个端点的非零长度割线中，至少一条的斜率绝对值不小于上式。令 $m\to\infty$ 就得到 (4)，并推出 (1)、(5)。在任一固定的正长闭区间内，对其中完整的小段求和，总长度趋于该区间长度，故变差无穷大。曲线长至少为纵坐标的总变差，且单调函数在闭区间上有界变差，故 (2)、(3) 也成立。
+
+最后，令 $0<|h|\le1$，取 $m$ 使 $b^{-m-1}<|h|\le b^{-m}$。对前段估计导数，对尾段估计振幅，得
+\[
+  |W(x+h)-W(x)|\le |h|\sum_{n=0}^m(ab)^n+2\sum_{n>m}a^n
+  \le C_1a^m\le C_1b^\alpha |h|^\alpha .
+\]
+当 $|h|>1$ 时用 $W$ 的有界性即可。
+
+\begin{example}
+设 $\{r_n\}$ 为 $[0,1]$ 上全体有理数的不重复排列。令
+\[
+  f(x)=\sum_{n=1}^\infty\frac1{2^n}\sgn(x-r_n),\qquad x\in[0,1].
+\]
+证明 $f$ 仅在 $[0,1]$ 上的有理点处间断。
+\end{example}
+
+\begin{proof}
+  \textbf{思路：}每一项只在对应的一个有理点跳跃；固定有理点后单独分离出跳跃的那一项，其余各项在该点连续且一致收敛，故和函数保留该跳跃；而在无理点处所有项均连续，一致收敛保证和函数连续。
+
+  由 $|\sgn|\le1$ 及 $M$ 判别法，级数 $\sum_{n=1}^\infty\dfrac1{2^n}\sgn(x-r_n)$ 在 $[0,1]$ 上一致收敛。
+
+  情形 1：若 $x\in[0,1]\cap\Q$，则存在唯一的 $n$ 使得 $x=r_n$。此时 $\dfrac1{2^n}\sgn(x-r_n)$ 在 $x$ 处间断，而 $\sum_{m\ne n}\dfrac1{2^m}\sgn(x-r_m)$ 的各项均在 $x$ 处连续且一致收敛，故其和在 $x$ 处连续。由此
+  \[
+    f(x)=\frac1{2^n}\sgn(x-r_n)+\sum_{m\ne n}\frac1{2^m}\sgn(x-r_m)
+  \]
+  在 $x$ 处间断（在 $0,1$ 两端，将 $\sgn(0)=0$ 与相应单侧极限比较，结论相同）。
+
+  情形 2：若 $x\in[0,1]\setminus\Q$，则每一项 $\dfrac1{2^n}\sgn(x-r_n)$ 均在 $x$ 处连续，由一致收敛知 $f$ 在 $x$ 处连续。
+\end{proof}
+
+\BookSection{12.4}{连续函数空间与紧性（选读）}
+
+上面已经知道，一致收敛能把连续性传给极限。反过来，给一列有共同上下界的连续函数，能否像实数中的有界数列那样抽出一致收敛的子列？$[0,1]$ 上的 $x^n$ 提醒我们，所有子列的逐点极限都可能在端点断开，因此仅靠一致有界还不够，还必须排除曲线越来越陡的变化。
+
+本节以下总假设 $-\infty<a<b<+\infty$，即 $[a,b]$ 为有界闭区间，并记其上全体连续函数构成集合
+\[
+  C[a,b]:=\{f:[a,b]\to\R\mid f\text{ 在 }[a,b]\text{ 上连续}\}.
+\]
+我们把每个连续函数看作空间中的一个“点”，将一致收敛表述为范数诱导的距离趋于零，并依次讨论该空间的完备性、紧性（Arzelà--Ascoli 定理）及其在常微分方程初值解存在性中的应用。（下一回只用到前三节的一致收敛判据与逐项运算，本节可供选读。）
+
+先看一个对比：在 $[0,1]$ 上考察 $f_n(x)=x^n$ 与零函数的偏差，最大误差始终是 $1$，而误差平方的积分为 $1/(2n+1)$，趋于零。同一列函数是否收敛，取决于怎样度量误差。
+
+\subsection{线性结构与范数}
+
+\begin{courseboard}
+\begin{proposition}
+  $C[a,b]$ 是定义在实数域上的线性空间。
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+  按自然方式逐点定义加法与数乘：
+  \[
+    (f+g)(x):=f(x)+g(x),\qquad (\lambda f)(x):=\lambda f(x).
+  \]
+  连续函数的和与数乘仍连续，且线性空间的各条公理逐点成立，故 $C[a,b]$ 为实线性空间。例如 $(f+g)(x)=(g+f)(x)$ 对每一点成立，故函数加法可交换。
+\end{proof}
+
+在这种观点下，$[a,b]$ 上的每个连续函数都是这个线性空间中的一个点（或向量）；两个向量 $f,g$ 的和是逐点相加得到的函数 $h(x)=f(x)+g(x)$，它仍在 $C[a,b]$ 中。类似地可以定义数乘。
+
+\begin{courseconcept}
+\begin{definition}[范数]
+  设 $X$ 为实线性空间。函数 $\|\cdot\|:X\to\R$ 若满足
+  \begin{enumerate}[label=(\arabic*)]
+    \item （正定性）$\|x\|\ge0$，且 $\|x\|=0\iff x=0$；
+    \item （三角不等式）$\|x+y\|\le\|x\|+\|y\|$；
+    \item （数乘性质）$\|\alpha x\|=|\alpha|\,\|x\|$，$\forall\alpha\in\R$，
+  \end{enumerate}
+  则称 $\|\cdot\|$ 为 $X$ 上的一个{\bfseries 范数}，$(X,\|\cdot\|)$ 称为{\bfseries 赋范空间}。
+\end{definition}
+\end{courseconcept}
+
+\begin{example}
+  \begin{enumerate}[label=(\roman*)]
+    \item $\R^n$ 上的欧氏范数
+    \[
+      \|x\|:=\Bigl(\sum_{i=1}^n x_i^2\Bigr)^{1/2},
+      \qquad x=(x_1,\dots,x_n),
+    \]
+    是一个范数。
+    \item 对 $f\in C[a,b]$，定义
+    \[
+      \|f\|_{C[a,b]}:=\sup_{x\in[a,b]}|f(x)|.
+    \]
+    则 $\|\cdot\|_{C[a,b]}$ 是 $C[a,b]$ 上的范数，因为连续函数在闭区间上有界，且逐点的三角不等式取上确界后仍成立，范数为零还意味着函数处处为零。
+    \item $C[a,b]$ 上不止有一个范数。对 $p\in[1,+\infty)$，定义
+    \[
+      \|f\|_{L^p[a,b]}:=\Bigl(\int_a^b|f(x)|^p\dd x\Bigr)^{1/p}.
+    \]
+    则 $\|\cdot\|_{L^p[a,b]}$ 也是 $C[a,b]$ 上的范数，这里连续性用于正定性，若有一点函数值非零，就有一小段上 $|f|$ 有正下界，故积分为正。
+    \item 记
+    \[
+      \ell^2:=\Bigl\{a=(a_1,a_2,\dots)\ \Bigm|\ a_k\in\R,\ 
+      \sum_{k=1}^\infty|a_k|^2<\infty\Bigr\}.
+    \]
+    由 $|a_k+b_k|^2\le2|a_k|^2+2|b_k|^2$ 可知 $\ell^2$ 对逐项加法封闭，对数乘也封闭，故是线性空间。对 $a\in\ell^2$、$p>0$，考虑
+    \[
+      \|a\|_p:=\Bigl(\sum_{k=1}^\infty|a_k|^p\Bigr)^{1/p}.
+    \]
+    当 $p\ge2$ 时，$\|\cdot\|_p$ 是 $\ell^2$ 上的范数。事实上 $a_n\to0$，从某项起 $|a_n|\le1$，于是 $|a_n|^p\le|a_n|^2$；特别地，$\|\cdot\|_2$ 是有限维欧氏空间向量长度概念的推广。当 $p\in(0,2)$ 时，$\|\cdot\|_p$ 一般不再是 $\ell^2$ 上的范数，因为无穷和不一定收敛。例如取
+    \[
+      a=(1^{-\alpha},2^{-\alpha},\dots,n^{-\alpha},\dots),
+      \qquad \frac12<\alpha\le\frac1p,
+    \]
+    则 $a\in\ell^2$，但 $\sum_{k=1}^\infty|a_k|^p$ 发散。
+  \end{enumerate}
+\end{example}
+
+为证明 (iii) 的三角不等式，设 $A=\|f\|_{L^p}$、$B=\|g\|_{L^p}$ 均非零。把 $(f+g)/(A+B)$ 写成 $f/A$ 和 $g/B$ 的加权平均。由 $t\mapsto |t|^p$ 的凸性，
+\[
+  \left|\frac{f+g}{A+B}\right|^p
+  \le\frac A{A+B}\left|\frac fA\right|^p
+    +\frac B{A+B}\left|\frac gB\right|^p .
+\]
+右端积分为 $1$，故 $\|f+g\|_{L^p}\le A+B$。若 $A=0$ 或 $B=0$，则该项范数为零，不等式直接化为恒等式。将积分换成求和，同一证明也适用于 (i)、(iv)。
+
+\subsection{度量与完备性}
+
+下面介绍度量和度量空间。这些概念不需要线性结构作为前提。
+
+\begin{courseconcept}
+\begin{definition}[度量]
+  给定非空集合 $X$。函数 $d:X\times X\to\R$ 若满足
+  \begin{enumerate}[label=(\arabic*)]
+    \item （正定性）$d(x,y)\ge0$，且 $d(x,y)=0\iff x=y$；
+    \item （对称性）$d(x,y)=d(y,x)$；
+    \item （三角不等式）$d(x,z)\le d(x,y)+d(y,z)$，
+  \end{enumerate}
+  则称 $d$ 为 $X$ 上的一个{\bfseries 度量}，$(X,d)$ 称为{\bfseries 度量空间}。
+\end{definition}
+\end{courseconcept}
+
+若 $X$ 是线性空间，其上还有范数，则范数可以自然诱导一个度量。
+
+\begin{courseboard}
+\begin{theorem}
+  设 $X$ 为线性空间，$\|\cdot\|$ 为其上的范数。令
+  \[
+    d(x,y):=\|x-y\|,\qquad\forall x,y\in X.
+  \]
+  则 $d$ 是 $X$ 上的度量，称为由范数诱导的度量。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+  正定性与对称性由范数的正定性和数乘性质直接得到；三角不等式由
+  \[
+    d(x,z)=\|x-z\|\le\|x-y\|+\|y-z\|=d(x,y)+d(y,z)
+  \]
+  得到。
+\end{proof}
+
+\begin{courseconcept}
+\begin{definition}[Cauchy 列、收敛]
+  设 $(X,d)$ 为度量空间，$\{x_n\}\subseteq X$。
+  \begin{enumerate}[label=(\arabic*)]
+    \item 若对任意 $\eps>0$，存在 $N_\eps>0$，使得当 $m,n\ge N_\eps$ 时 $d(x_m,x_n)<\eps$，则称 $\{x_n\}$ 为 {\bfseries Cauchy 列}（基本列）；
+    \item 若存在 $x_*\in X$，使得 $\lim_{n\to\infty}d(x_n,x_*)=0$，则称 $\{x_n\}$ 在 $(X,d)$ 中收敛到 $x_*$。
+  \end{enumerate}
+\end{definition}
+\end{courseconcept}
+
+\begin{courseconcept}
+\begin{definition}[完备]
+  若度量空间 $(X,d)$ 中所有 Cauchy 列都收敛，则称 $(X,d)$ 是{\bfseries 完备}的。
+\end{definition}
+\end{courseconcept}
+
+这里规定了两个条件，序列本身必须是 Cauchy 列，极限必须属于原空间。下例中的 $\sqrt2$ 可以用有理数任意逼近，但它在有理数空间之外。
+
+\begin{example}
+  有理数集 $\Q$ 在绝对值距离 $|\cdot|$ 下是度量空间，但不完备。例如有理数构成的 Cauchy 列可能不收敛到任何有理数。实数集 $\R$ 在绝对值距离下完备；事实上，$\R$ 可以定义为 $(\Q,|\cdot|)$ 的完备化。
+\end{example}
+
+\begin{example}
+  在 $(C[a,b],\|\cdot\|_{C[a,b]})$ 中，$f_n\to f$ 当且仅当 $f_n$ 在 $[a,b]$ 上一致收敛到 $f$。这是因为
+  \[
+    \|f_n-f\|_{C[a,b]}=\sup_{x\in[a,b]}|f_n(x)-f(x)|\to0
+  \]
+  正是 $f_n\rightrightarrows f$ 的定义。
+\end{example}
+
+\begin{example}
+  $(C[a,b],\|\cdot\|_{C[a,b]})$ 是完备度量空间。
+\end{example}
+
+\begin{proof}
+  \textbf{思路：}上确界范数下的 Cauchy 条件恰好是一致收敛的 Cauchy 准则，由此得到一致极限 $f$；再由连续性定理确认 $f$ 仍留在 $C[a,b]$ 中。
+
+  取 Cauchy 列 $\{f_n\}\subseteq C[a,b]$。对任意 $\eps>0$，存在 $N>0$，使得当 $m,n\ge N$ 时
+  \[
+    \|f_m-f_n\|_{C[a,b]}\le\eps.
+  \]
+  这等价于对任意 $m,n\ge N$ 和任意 $x\in[a,b]$，都有 $|f_m(x)-f_n(x)|\le\eps$。由一致收敛的 Cauchy 准则，存在 $f:[a,b]\to\R$，使得 $f_n\rightrightarrows f$。由于 $f_n\in C[a,b]$，一致收敛保持连续性，故 $f\in C[a,b]$。又 $f_n\rightrightarrows f$ 等价于在 $C[a,b]$ 中 $f_n\to f$，故该 Cauchy 列收敛，因此空间完备。
+\end{proof}
+
+\begin{example}
+  $(C[-1,1],\|\cdot\|_{L^2[-1,1]})$ 不是完备度量空间。
+\end{example}
+
+\begin{proof}
+  \textbf{思路：}平方积分只计入误差的大小和所占区间长度；用越来越窄的斜线段连接 $-1$ 与 $1$ 两个常数，可造出 $L^2$ 意义下的 Cauchy 列，而它在原点两侧的极限值无法连续相接。
+
+  只证 $[a,b]=[-1,1]$ 的情形，一般情形可由线性换元得到。定义分段线性函数
+  \[
+    f_n(x):=
+    \begin{cases}
+      -1,&x\in[-1,-1/n],\\
+      nx,&x\in[-1/n,1/n],\\
+      1,&x\in[1/n,1].
+    \end{cases}
+  \]
+  对 $m>n$，
+  \[
+    \|f_m-f_n\|_{L^2[-1,1]}
+    =\Bigl(\int_{-1}^1|f_m(x)-f_n(x)|^2\dd x\Bigr)^{1/2}
+    \le\Bigl(\int_{-1/n}^{1/n}4\dd x\Bigr)^{1/2}
+    =\frac{2\sqrt2}{\sqrt n}\to0.
+  \]
+  故 $\{f_n\}$ 是 $L^2$ 意义下的 Cauchy 列。若存在 $f\in C[-1,1]$ 使 $\|f_n-f\|_{L^2}\to0$，任取 $0<\delta<1$。当 $n>1/\delta$ 时，
+  \[
+    \int_{-1}^{-\delta}|f(x)+1|^2\dd x+\int_\delta^1|f(x)-1|^2\dd x
+    \le\|f_n-f\|_{L^2}^2\to0.
+  \]
+  左端与 $n$ 无关，故为零。被积函数连续且非负，必在相应区间恒为零。令 $\delta\to0^+$，得 $f(x)=-1$（$x<0$）且 $f(x)=1$（$x>0$），这与 $f$ 在 $0$ 处连续矛盾。因此该空间不完备。
+\end{proof}
+
+\begin{courseconcept}
+\begin{definition}[Banach 空间]
+  若赋范空间 $(X,\|\cdot\|)$ 在由范数诱导的度量下完备，则称它为 {\bfseries Banach 空间}。
+\end{definition}
+\end{courseconcept}
+
+\begin{example}
+  \begin{enumerate}[label=(\roman*)]
+    \item $\R^n$ 赋予通常的欧氏范数构成 Banach 空间。
+    \item $\ell^2$ 赋予范数 $\|\cdot\|_2$ 构成 Banach 空间。
+    \item $(C[a,b],\|\cdot\|_{C[a,b]})$ 是 Banach 空间，通常简记为 $C[a,b]$。
+    \item 令
+    \[
+      C^1[0,1]:=\{f\in C[0,1]\mid f'\in C[0,1]\},
+      \qquad
+      \|f\|_{C^1}:=\sup_{[0,1]}|f|+\sup_{[0,1]}|f'|.
+    \]
+    则 $(C^1[0,1],\|\cdot\|_{C^1})$ 是 Banach 空间。
+  \end{enumerate}
+\end{example}
+
+对 (ii)，设 $\{a^{(n)}\}$ 是 $\ell^2$ 中的 Cauchy 列。每个坐标都是实 Cauchy 列，记其极限为 $a_j$。令 $a=(a_j)_{j\ge1}$。给定 $\eps>0$，可取 $N$，当 $m,n\ge N$ 时，对任意 $K$ 都有
+\[
+  \sum_{j=1}^K|a_j^{(n)}-a_j^{(m)}|^2\le\|a^{(n)}-a^{(m)}\|_2^2<\eps^2 .
+\]
+先令 $m\to\infty$，再令 $K\to\infty$，得 $a^{(n)}-a\in\ell^2$ 且其范数至多为 $\eps$。因而 $a\in\ell^2$，并且 $a^{(n)}\to a$。
+
+对 (iv)，若 $\{f_n\}$ 在 $C^1$ 范数下是 Cauchy 列，则 $\{f_n\}$ 与 $\{f_n'\}$ 分别一致收敛到连续函数 $f,g$。由本回的求导定理，$f'=g$，于是 $f\in C^1[0,1]$ 且 $\|f_n-f\|_{C^1}\to0$。
+
+\subsection{紧性与 Arzelà--Ascoli 定理}
+
+§3.7 说明，闭区间的每个开覆盖都有有限子覆盖。换到函数空间，要从一列函数中选出收敛子列，有限覆盖能帮上什么忙？
+在度量空间中，开球 $B(x,r)$ 是满足 $d(x,y)<r$ 的点 $y$ 的全体。集合 $U$ 为开集，是指每个 $x\in U$ 都有某个以它为心的开球包含在 $U$ 中。
+
+\begin{courseconcept}
+\begin{definition}[预列紧、列紧]
+  设 $(X,d)$ 为度量空间，$A\subseteq X$。若 $A$ 中任意序列都有在 $X$ 中收敛的子列，则称 $A$ 为{\bfseries 预列紧}的；若 $A$ 还包含所有这些子列的极限，则称 $A$ 为{\bfseries 列紧}的。
+\end{definition}
+\end{courseconcept}
+
+若 $A$ 的每个开覆盖都有有限子覆盖，就称 $A$ 为紧集。这个条件只提到开集，却恰好能保证抽出的子列在 $A$ 中有极限。
+
+\begin{courseboard}
+\begin{proposition}
+  在度量空间中，紧性等价于列紧性。
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+  \textbf{思路：}由紧推列紧用反证法，为每点取仅含有限项的开邻域再抽有限子覆盖；由列紧推紧分两步：先由反证法找出覆盖的统一 Lebesgue 半径 $r>0$，再用有限个 $r$-球盖住整个集合。
+
+  设 $A$ 紧。若 $A$ 中某个序列没有子列收敛到 $A$ 中的点，则每个 $x\in A$ 都有邻域只含有限个序列项，否则可在半径 $1/k$ 的球内依次选取下标递增的项趋于 $x$。取有限子覆盖后便推出整个序列只有有限项，矛盾。
+
+  反之，设 $A$ 列紧，给定它的一个开覆盖。先证存在 $r>0$，使每个 $x\in A$ 的 $B(x,r)\cap A$ 都包含在某个覆盖成员中：否则对每个 $n$ 可取违反这一要求的 $x_n$（相应半径为 $1/n$），抽子列 $x_{n_j}\to x\in A$；取覆盖中含 $x$ 的开集，它包含 $x$ 的某个相对开球，因而当 $j$ 充分大时也包含 $B(x_{n_j},1/n_j)\cap A$，矛盾。再证 $A$ 能用有限个中心在 $A$、半径为 $r$ 的球覆盖：否则可逐次在已选诸球外取点，得到两两距离至少为 $r$ 的序列，与列紧矛盾。对每个球按上述性质选一个覆盖成员，即得有限子覆盖。
+\end{proof}
+
+\begin{example}
+  \begin{enumerate}[label=(\roman*)]
+    \item $\R$ 中的有界闭区间是紧集。事实上，$\R^n$ 中的紧集等价于有界闭集。因此单位闭球
+    \[
+      B_1:=\{x\in\R^n\mid |x|\le1\},
+    \]
+    单位球面 $S^{n-1}$ 以及 $[0,1]$ 中的 Cantor 集都是紧集。
+    \item $\R$ 中任意无界集合都不是紧集。事实上，从无界集合中可以归纳地取出序列 $\{x_n\}$，使得任意 $m\ne n$ 都有 $|x_n-x_m|\ge1$，它没有收敛子列。这一结论对任意度量空间中的无界集也成立。
+    \item 有限维欧氏空间中有界闭集必紧，但无穷维空间中不成立。例如 $\ell^2$ 中的单位闭球
+    \[
+      B_1:=\{a\in\ell^2\mid\|a\|_{\ell^2}\le1\}
+    \]
+    不是紧集。令 $a^{(n)}$ 为第 $n$ 项为 $1$、其余项为 $0$ 的序列，则对 $m\ne n$，
+    \[
+      \|a^{(m)}-a^{(n)}\|_{\ell^2}=\sqrt2,
+    \]
+    故 $\{a^{(n)}\}$ 没有收敛子列。
+  \end{enumerate}
+\end{example}
+
+下面讨论 $C[a,b]$ 中的紧性。它是无穷维度量空间，有界性只是必要条件，还不足以保证紧性：例如 $[0,1]$ 上的 $x^n$ 在上确界范数下有界，却没有一致收敛子列，因为每个子列的逐点极限都在 $1$ 处间断。
+
+为此，把前文对函数列定义的\textbf{一致有界}（§12.2）与\textbf{等度连续}（§12.3）自然推广到 $C[a,b]$ 中的任意函数族 $\{f_\alpha\}_{\alpha\in\Lambda}$（指标集 $\Lambda$ 可以有穷或无穷，不必可数）：一致有界即存在常数 $M>0$ 使对一切 $\alpha\in\Lambda$ 有 $\|f_\alpha\|_{C[a,b]}\le M$；等度连续即对任意 $\eps>0$ 存在 $\delta>0$，使对一切 $\alpha\in\Lambda$ 及满足 $|x-y|\le\delta$ 的 $x,y\in[a,b]$ 均有 $|f_\alpha(x)-f_\alpha(y)|\le\eps$。与单个函数的一致连续相比，等度连续要求这族函数共用同一个 $\delta$，从而对其在各处的振荡给出统一限制。
+
+\begin{courseboard}
+\begin{theorem}[Arzelà--Ascoli 定理]
+  设 $\{f_n\}_{n=1}^\infty$ 为 $C[a,b]$ 中的函数列，且一致有界、等度连续。则存在子列 $\{f_{n_k}\}_{k=1}^\infty$ 以及 $f\in C[a,b]$，使得当 $k\to+\infty$ 时
+  \[
+    f_{n_k}\rightrightarrows f\qquad(x\in[a,b]).
+  \]
+\end{theorem}
+\end{courseboard}
+
+上述一致收敛等价于 $f_{n_k}$ 在 $\|\cdot\|_{C[a,b]}$ 诱导的度量下收敛到 $f$，因此该定理刻画的正是 $C[a,b]$ 中函数族的预列紧性：一致有界且等度连续的函数族在 $C[a,b]$ 中预列紧。
+
+\begin{proof}[Arzelà--Ascoli 定理的证明]
+  \textbf{思路：}在单个点上，一致有界足以抽出收敛子列；为同时照顾任意精细的网格，先用对角线法在全体有理点上抽出同时逐点收敛的子列，再凭等度连续性把有限网格点上的 Cauchy 估计推广到整个闭区间。
+
+  不妨设 $[a,b]=[0,1]$；一般情形可通过线性换元转化。分两步证明。
+
+  \textbf{步骤 1.} 抽出子列 $\{f_{n_k}\}$，使其在 $[0,1]$ 的所有有理点上逐点收敛。这一步只用一致有界性。
+
+  将 $[0,1]$ 上的有理数排成一列 $q_1,q_2,\dots$。序列 $\{f_n(q_1)\}$ 有界，故可以抽取收敛的数列，并按相应的下标抽出函数子列
+  \[
+    f_1^{(1)},f_2^{(1)},f_3^{(1)},\dots
+  \]
+  它在 $q_1$ 处收敛。再考虑 $\{f_k^{(1)}(q_2)\}$，它仍有界，同理从刚得到的函数子列中抽出在 $q_2$ 处收敛的子列
+  \[
+    f_1^{(2)},f_2^{(2)},f_3^{(2)},\dots
+  \]
+  它在 $q_2$ 处收敛。依次对 $q_l$ 抽子列，得到一列函数序列
+  \[
+    \begin{array}{cccc}
+      f_1^{(1)}&f_2^{(1)}&f_3^{(1)}&\cdots\\
+      f_1^{(2)}&f_2^{(2)}&f_3^{(2)}&\cdots\\
+      f_1^{(3)}&f_2^{(3)}&f_3^{(3)}&\cdots\\
+      \vdots&\vdots&\vdots&
+    \end{array}
+  \]
+  其中从第二行起，每一行都是上一行的子列，第 $l$ 行在 $q_1,\dots,q_l$ 处收敛。
+
+  取对角线子列
+  \[
+    f_1^{(1)},\ f_2^{(2)},\ f_3^{(3)},\dots
+  \]
+  它是原序列的子列；并且对任意固定的 $q_l$，从第 $l$ 项起，它都是第 $l$ 行的子列，而第 $l$ 行在 $q_l$ 处收敛，故对角线子列在 $q_l$ 处收敛。仍记此子列为 $\{f_{n_k}\}$，则它在所有有理点处逐点收敛。
+
+  \textbf{步骤 2.} 证明 $\{f_{n_k}\}$ 在 $[0,1]$ 上一致收敛。只需证明它满足一致收敛的 Cauchy 准则。
+
+  任取 $\eps>0$。由等度连续性，存在 $\delta>0$，使得对任意 $n$ 及满足 $|x-y|\le\delta$ 的 $x,y\in[0,1]$，都有
+  \[
+    |f_n(x)-f_n(y)|\le\frac\eps3.
+  \]
+  取正整数 $J>\delta^{-1}$，令
+  \[
+    x_j:=\frac jJ,\qquad j=0,1,\dots,J.
+  \]
+  由于 $\{f_{n_k}\}$ 在 $x_0,\dots,x_J$ 上均收敛，故对上述 $\eps$，存在 $K>0$，使得当 $k,l\ge K$ 时，对任意 $j=0,\dots,J$，都有
+  \[
+    |f_{n_k}(x_j)-f_{n_l}(x_j)|\le\frac\eps3.
+  \]
+  对任意 $x\in[0,1]$，由 $J$ 的取法，存在 $j\in\{0,\dots,J\}$ 使得 $|x-x_j|\le\delta$。于是对任意 $k,l\ge K$，
+  \begin{align*}
+    |f_{n_k}(x)-f_{n_l}(x)|
+    &\le|f_{n_k}(x)-f_{n_k}(x_j)|
+    +|f_{n_k}(x_j)-f_{n_l}(x_j)|\\
+    &\quad+|f_{n_l}(x_j)-f_{n_l}(x)|\\
+    &\le\frac\eps3+\frac\eps3+\frac\eps3=\eps.
+  \end{align*}
+  这里 $K$ 的取法与 $x$ 无关。因此 $\{f_{n_k}\}$ 在 $[0,1]$ 上满足一致收敛的 Cauchy 准则，存在 $f:[0,1]\to\R$，使得
+  \[
+    f_{n_k}\rightrightarrows f\qquad(k\to+\infty).
+  \]
+  由于 $f_{n_k}\in C[0,1]$，一致收敛保持连续性，故 $f\in C[0,1]$。
+\end{proof}
+
+\begin{remark}
+  (1) 步骤 2 的关键在于抽出的子列能在任意细的有限网格上逐点收敛，因此步骤 1 不必取全体有理点，只在二进点 $m/2^n$ 上收敛即可。
+
+  (2) 反过来，若 $f_n\in C[a,b]$ 且整列 $f_n\rightrightarrows f\in C[a,b]$，则 $\{f_n\}$ 必一致有界且等度连续：尾部与 $f$ 的偏差一致小于 $\eps/3$，配合 $f$ 的一致连续性即控制尾部振幅，前面有限多项另取共同的 $\delta$；有界性同理。进一步，若函数族预列紧，也必一致有界且等度连续，否则可选出范数趋于无穷的序列，或选出 $g_n$ 及 $x_n,y_n$ 使 $|x_n-y_n|\to0$ 而 $|g_n(x_n)-g_n(y_n)|\ge\eps_0>0$，无论哪种情形若有收敛子列都将与前句矛盾。（仅知某一列有一个一致收敛子列则不够，如 $f_{2n}=0$、$f_{2n-1}=n$。）
+\end{remark}
+
+\begin{classroomqa}[为什么只抽有限个分点还不够？]
+任意精度都可能需要更密的网格。先通过一步对角线抽取得到在所有有理点（或二进分点）上同时收敛的同一子列，再根据给定的 $\eps$ 选一张有限网格。这样网格随精度变密，抽出的子列却始终是同一列。
+\end{classroomqa}
+
+\begin{example}
+  设 $\{g_n\}_{n=1}^\infty\subseteq C[a,b]$ 一致有界。令
+  \[
+    f_n(x):=\int_a^xg_n(y)\dd y.
+  \]
+  证明存在子列 $\{f_{n_k}\}$ 及 $f\in C[a,b]$，使得 $f_{n_k}\rightrightarrows f$。
+\end{example}
+
+\begin{proof}
+  \textbf{思路：}被积函数 $g_n$ 未必等度连续，但积分区间长度 $|x-y|$ 直接作为因子出现在 $|f_n(x)-f_n(y)|$ 的估计中，从而给出一致 Lipschitz 条件。
+
+  设 $|g_n(x)|\le M$。则
+  \[
+    |f_n(x)|\le\int_a^x|g_n(y)|\dd y\le M(b-a),
+  \]
+  故 $\{f_n\}$ 一致有界。又对任意 $x,y\in[a,b]$，
+  \[
+    |f_n(x)-f_n(y)|
+    =\Bigl|\int_x^yg_n(z)\dd z\Bigr|\le M|x-y|.
+  \]
+  这个上界与 $n$ 无关，故 $\{f_n\}$ 等度连续（事实上有一致的 Lipschitz 常数 $M$）。由 Arzelà--Ascoli 定理，存在子列 $\{f_{n_k}\}$ 及 $f\in C[a,b]$，使得 $f_{n_k}\rightrightarrows f$。
+\end{proof}
+
+\begin{remark}
+  上例实际上证明了 $\{f_n\}$ 具有一致的 Lipschitz 常数 $M$。通常，等度连续性可以通过证明这族函数具有某种一致的更高正则性来获得，例如一致的 Lipschitz 连续性或一致的 Hölder 连续性。
+\end{remark}
+
+分离变量有时能把微分方程化为积分。现在用 Arzelà--Ascoli 定理说明只知右端连续时为何也能得到局部解。给定在 $(x_0,0)$ 附近连续的函数 $F(x,t)$，考虑
+\[
+  x'(t)=F\bigl(x(t),t\bigr),\qquad x(0)=x_0.
+\]
+Peano 定理断言存在 $\delta>0$ 及 $C^1$ 函数 $x:(-\delta,\delta)\to\R$ 满足该方程。将方程两边从 $0$ 积分到 $t$，得到积分算子
+\[
+  T(y)(t):=x_0+\int_0^tF\bigl(y(s),s\bigr)\dd s,
+\]
+若 $T(x)=x$，则由微积分基本定理，$x$ 可导并满足原方程和初值条件。
+
+取 $r,h>0$，使 $F$ 在矩形 $|x-x_0|\le r$、$|t|\le h$ 上连续，设 $|F|\le M$。选 $0<\delta\le h$ 使 $\delta M\le r$。在 $C[-\delta,\delta]$ 中取非空闭凸集
+\[
+  K=\{y:\sup_{|t|\le\delta}|y(t)-x_0|\le r\}.
+\]
+对任意 $y\in K$，有 $|T(y)(t)-x_0|\le\delta M\le r$，故 $T(K)\subseteq K$。由 $F$ 在矩形上的一致连续性，若 $y_n,y\in K$ 且 $y_n\rightrightarrows y$，则 $F(y_n(t),t)$ 一致趋于 $F(y(t),t)$，从而 $T$ 连续。又 $|T(y)(t)-T(y)(s)|\le M|t-s|$，所以 $T(K)$ 一致有界且等度连续，由 Arzelà--Ascoli 定理预列紧。
+
+借助 Schauder 不动点定理——Banach 空间中，非空闭凸集到自身的连续映射若有预列紧的像，就必有不动点——立即可知上面的 $T$ 在 $K$ 中有不动点。
+
+§19.3 还会用到 Schauder 不动点定理的另一种等价表述：Banach 空间中非空\emph{紧凸集}到自身的连续映射必有不动点。不能直接说 $K$ 紧，因为它只限制函数值，没有限制变化速度。好在 $T$ 的每个像都从 $x_0$ 出发，且斜率的绝对值不超过 $M$。取
+\[
+ K_0=\{y\in K:y(0)=x_0,\ |y(t)-y(s)|\le M|t-s|\ \text{对所有 }s,t\in[-\delta,\delta]\}.
+\]
+常值函数 $x_0$ 属于 $K_0$。凸组合和一致极限都保留这两个条件，故 $K_0$ 凸且闭。它又一致有界、等度连续，由 Arzelà--Ascoli 定理和闭性得 $K_0$ 紧。现在 $T(K_0)\subseteq T(K)\subseteq K_0$，用紧凸集上的定理也得到一个不动点，即所求的局部解。
+
+这并不保证唯一性，例如 $x'=\sqrt{|x|}$、$x(0)=0$ 除零解外还有 $x(t)=t|t|/4$。
+
+\subsection*{用折线直接找到一个解}
+上面的不动点路线需要 Schauder 定理。若只用等度连续和有限网格，能否把构造补齐？仍在矩形 $|x-x_0|\le r,\ |t|\le\delta$ 上设 $F$ 连续、$|F|\le M$，缩短时间使 $M\delta\le r$。将 $[0,\delta]$ 分为 $n$ 等份，记 $h=\delta/n$、$t_j=jh$。从 $u_n(0)=x_0$ 起，在每小段上沿左端点指定的斜率前进，
+\[
+ u_n(t)=u_n(t_j)+(t-t_j)F(u_n(t_j),t_j)
+ \qquad(t_j\le t\le t_{j+1}).
+\]
+由归纳，$|u_n(t)-x_0|\le Mt$，所有取值都在矩形内。每条折线的 Lipschitz 常数都不超过 $M$，因此这列函数一致有界又等度连续，可抽取一致收敛到 $u$ 的子列。
+
+记 $s$ 所在小段的左端点为 $\tau_n(s)$，右端 $s=\delta$ 可取最后一段。把增量加起来就有
+\[
+ u_n(t)=x_0+\int_0^tF(u_n(\tau_n(s)),\tau_n(s))\,\dd s.
+\]
+沿选出的子列，$|\tau_n(s)-s|\le h$，且
+$|u_n(\tau_n(s))-u(s)|\le Mh+\|u_n-u\|_\infty$。所以 $F$ 在闭矩形上的一致连续性保证被积函数一致趋于 $F(u(s),s)$。取极限再求导便得到所求方程。负时间用 $v(t)=u(-t)$，把右端换成 $-F(v(t),-t)$。两侧拼合时在零点的导数都为 $F(x_0,0)$。
+
+再看本回开头的 $x^n$。点 $1$ 与 $2^{-1/n}$ 越靠越近，函数值却相差 $1/2$，因此这列函数缺少等度连续性。有了等度连续性和逐点收敛，就能在闭区间上用有限个分点把误差同时控制住。若保留等度连续性，把逐点收敛换成一致有界，还可先抽取子列，再用同一办法得到一致收敛。这也是从具体函数的误差估计走向函数空间紧性的原因。
+
+\begin{chapterreview}
+\ReviewSection{能否对每个点用同一个项数}
+设 $f_n,f$ 定义在同一非空集合 $E$ 上。逐点收敛允许给每个 $x$ 各选一个 $N(\eps,x)$。一致收敛 $f_n\rightrightarrows f$ 要求对每个 $\eps>0$，有一个 $N$ 使所有 $n\ge N$ 和所有 $x\in E$ 同时满足 $|f_n(x)-f(x)|\le\eps$，即误差的上确界趋于零。只在 $E$ 的每个紧子集上要求一致收敛，叫内闭一致收敛。
+
+$x^n$ 在 $[0,1)$ 上逐点趋于零，在每个 $[0,r]$（$0\le r<1$）上误差至多为 $r^n$，但取 $x_n=2^{-1/n}$ 便见全区间上的误差至少为 $1/2$。设 $g\in C[0,1]$。若 $g(1)=0$，就有 $x^ng(x)\rightrightarrows0$。先在 $[1-\delta,1]$ 上使 $|g|\le\eps$，剩下的部分用 $(1-\delta)^n\max|g|$ 控制。反过来，若 $x^ng(x)$ 在 $[0,1)$ 上一致趋零，则 $x_n^ng(x_n)=g(x_n)/2$ 必趋于零。由 $x_n\to1$ 和 $g$ 的连续性得 $g(1)=0$。可见即使去掉端点，能否一致收敛仍由这个端点的函数值决定。
+
+\ReviewSection{未知极限时估计尾和}
+一致收敛等价于对每个 $\eps>0$，有 $N$ 使 $m>n\ge N$ 时 $\sup_E|f_m-f_n|\le\eps$。必要性用三角不等式。反过来先固定 $x$，由实数完备性得 $f(x)$，在原不等式的逐点形式中令 $m\to\infty$，同一 $N$ 仍可用。对级数考察部分和即可。如果 $|u_n(x)|\le M_n$ 且 $\sum M_n$ 收敛，则 $\sum|u_n|$ 和 $\sum u_n$ 的尾和都受 $\sum M_n$ 的尾和控制，故二者都一致收敛。
+
+若须利用正负抵消，令 $T_j(x)=\sum_{k=n}^j u_k(x)$。设每个 $x$ 处 $v_k(x)$ 随 $k$ 单调，由 Abel 求和，
+\[
+  \left|\sum_{k=n}^m u_kv_k\right|
+  \le\max_{n\le j\le m}|T_j|\bigl(|v_m|+|v_n-v_m|\bigr).
+\]
+若 $u_k$ 的部分和一致有界，$v_k$ 一致趋于零，右端由第二因子趋于零，这是 Dirichlet 判别法。若 $\sum u_k$ 一致收敛而 $v_k$ 一致有界，就改由第一因子趋于零，这是 Abel 判别法。例如 $\sum\sin(kx)/k$ 在 $(0,2\pi)$ 内闭一致收敛，因为 $\sin(kx)$ 的部分和绝对值至多为 $1/\sin(x/2)$。在整个开区间上取 $x=\pi/(4n)$，$n<k\le2n$ 时 $\sin(kx)\ge\sqrt2/2$，尾和至少为 $\sqrt2/4$，故不一致收敛。
+
+\ReviewSection{连续性与积分怎样传给极限}
+若 $f_n$ 连续且一致趋于 $f$，先取定 $n$ 使最大偏差小于 $\eps/3$，再选 $\delta$ 使距离小于 $\delta$ 的 $x$ 与固定点 $x_0$ 满足 $|f_n(x)-f_n(x_0)|<\eps/3$，两端各换回 $f$ 即得连续性。若只在 $[a,b]\setminus\{x_0\}$ 上一致收敛且各 $\lim_{x\to x_0}f_n(x)=c_n$ 存在，则由一致 Cauchy 条件令 $x\to x_0$ 知 $\{c_n\}$ 收敛，补全 $x_0$ 处的值后仍在整个 $[a,b]$ 上一致收敛，从而 $\lim_{x\to x_0}f(x)=\lim_{n\to\infty}c_n$。反过来，在 $[a,b]$ 上若 $f_n$ 连续、逐点单调增至连续函数 $f$，既可用列紧性反证，也可取递增相对开集 $U_n=\{x\in[a,b]:f(x)-f_n(x)<\eps\}$ 覆盖 $[a,b]$，有限子覆盖中下标最大者已盖全区间，故一致收敛，这就是 Dini 定理。
+
+若各 $f_n$ 在 $[a,b]$ 上 Riemann 可积且一致趋于 $f$，记 $d_n=\sup|f_n-f|$。固定一个 $d_n<1$ 的 $n$ 就知 $f$ 有界。每小段上 $f$ 的振幅至多为 $f_n$ 的振幅加 $2d_n$，故 Darboux 振幅和可任意小，$f$ 可积，且两积分之差的绝对值至多为 $(b-a)d_n$。只知逐点收敛就有反例：$nx(1-x^2)^n$ 在 $[0,1]$ 上逐点趋于零，积分为 $n/[2(n+1)]\to1/2$。若另有共同界且极限本身可积，Arzelà 有界收敛定理仍允许交换极限与积分。
+
+\ReviewSection{求导需要控制差商}
+$\sqrt{x^2+1/n^2}$ 一致趋于 $|x|$，后者在原点不可导；而 $\sum_{n=0}^\infty(3/4)^n\varphi(4^nx)$ 一致收敛却处处不可导。交换求导与极限的充分条件是 $f_n$ 在 $[a,b]$ 可导、$f_n'\rightrightarrows g$，并在某个 $c$ 处 $f_n(c)$ 收敛。对 $f_m-f_n$ 用中值定理得
+\[
+  \sup|f_m-f_n|\le |f_m(c)-f_n(c)|+(b-a)\sup|f_m'-f_n'|,
+\]
+故 $f_n$ 一致收敛到某个 $f$。对固定的 $x_0$，把 $f_n$ 的差商在 $x_0$ 补为 $f_n'(x_0)$ 得到连续函数 $F_n$，再用中值定理得 $\sup|F_m-F_n|\le\sup|f_m'-f_n'|$，故差商一致收敛，其极限在 $x_0$ 连续即给出 $f'(x_0)=g(x_0)$。一点收敛不能省（反例 $f_n(x)=n$）。对级数把 $f_n$ 换成部分和即得逐项求导定理。
+
+\ReviewSection{选读回顾：从有限个分点到整个区间}
+在连续函数空间 $C[a,b]$ 上，范数给出距离 $d(f,g)=\|f-g\|$。采用上确界范数 $\|f\|=\max|f|$ 时空间完备，因为 Cauchy 列一致收敛且极限仍连续。有界列未必有收敛子列，如 $[0,1]$ 上 $x^n$ 的每个子列都有相同的间断逐点极限。
+
+换成 $\|f\|_2=(\int_{-1}^1 |f(x)|^2\,\dd x)^{1/2}$，$C[-1,1]$ 却不完备。令 $f_n$ 在 $[-1/n,1/n]$ 上等于 $nx$，其左、右两侧分别恒为 $-1,1$。对 $m>n$，差只出现在长为 $2/n$ 的一段上，故 $\|f_m-f_n\|_2^2\le8/n$。若存在连续极限 $f$，对 $0<\delta<1$ 在 $[-1,-\delta]$ 上必有 $\int_{-1}^{-\delta}|f+1|^2\,\dd x=0$，由连续性 $f$ 在负半区间恒为 $-1$，右侧同理恒为 $1$，与零点连续矛盾。
+
+Arzelà--Ascoli 定理断言，$C[a,b]$ 中一致有界且等度连续的函数列有一致收敛子列。在可数稠密集上逐点用有界性抽子列并取对角线，得到在每个稠密点都收敛的同一子列；再从稠密集中取有限个点使每点 $x$ 距某个选定点小于 $\delta$，在有限分点上控制两项之差，借等度连续性将估计移到 $x$ 即得一致 Cauchy 条件。
+
+利用该紧性定理可证常微分方程 $x'=F(x,t)$、$x(0)=x_0$ 在右端连续时的 Peano 局部存在性：一条路线是考察积分算子 $T(y)(t)=x_0+\int_0^tF(y(s),s)\,\dd s$，证明它在矩形对应的闭凸集 $K$ 上连续且像预列紧（或映紧凸集 $K_0$ 入自身），借助 Schauder 不动点定理得不动点；另一条初等路线是用等步长 Euler 折线直接造出一致有界、等度连续的近似列，抽一致收敛子列后对积分形式取极限即可得局部解（但连续性不保证唯一，如 $x'=\sqrt{|x|}$）。
+\end{chapterreview}
+
+\Needspace{5\baselineskip}
+\begin{furtherreading}
+童嘉骏《关于函数空间 $C[a,b]$ 的讨论》（2026 年 4 月 20 日）第 4 页例 0.5 和第 6--8 页定理 0.2、例 0.8，分别对照平方积分范数下的反例、积分算子的紧性与 Schauder 不动点定理的应用。Lawrence C. Evans, \emph{Partial Differential Equations}（第 2 版，American Mathematical Society，2010）第 506 页定理 3 给出了 Banach 空间紧凸集上 Schauder 不动点定理的证明。《中册》§12.2 第 142 页例 12.2.2：读正弦级数不一致收敛的证明时，留意为何必须随尾段起点改变 $x_n$——若将 $x$ 固定，就无法让一整段正弦值全都远离零。
+\end{furtherreading}

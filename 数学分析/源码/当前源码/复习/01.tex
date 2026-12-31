@@ -1,0 +1,64 @@
+\begin{RefUnit}{1.1}
+\Topic{1.1}{从元素判断集合}
+\Fact{隶属与包含}{$a\in A$ 断言一个对象有指定归属。$B\subseteq A$ 则要证明每个 $b\in B$ 都属于 $A$。先给定范围再按性质取子集，不能预设任意性质总能定义一个集合。}
+\Reason{若 $A=\{B:B\notin B\}$ 是集合，代入 $B=A$ 就得到 $A\in A\iff A\notin A$。若只在 $E$ 中筛选，推理说明 $A\notin E$，即使 $A\subseteq E$ 也无矛盾。}
+\Fact{并与交}{在同一全集 $X$ 中，$x\in\bigcup_{i\in I}A_i$ 意味着至少有一个 $i$ 使 $x\in A_i$，交集要求每个 $i$ 都满足。若 $I=\varnothing$，并为空，交为 $X$。}
+\Fact{De Morgan 律}{$\bigl(\bigcup_i A_i\bigr)^c=\bigcap_i A_i^c$，$\bigl(\bigcap_i A_i\bigr)^c=\bigcup_i A_i^c$。}
+\Reason{否定“至少进了一个”就是“一个也没进”，否定“全进了”只要“漏掉一个”。把这两句话分别写成关于任意 $x\in X$ 的等价命题，就得到集合相等。}
+\Pitfall{$A\triangle B=(A\setminus B)\cup(B\setminus A)$。从 $A$ 变成 $B$ 时，删掉和添上的元素都要算在内。}
+\end{RefUnit}
+
+\begin{RefUnit}{1.2}
+\Topic{1.2}{否定时谁先选}
+\Fact{联结词}{$p\land q$ 要求两者都真，$p\lor q$ 允许两者都真。两式的否定分别要求至少一个假、全部为假。}
+\Fact{量词顺序}{$\forall x\,\exists y$ 允许 $y$ 随 $x$ 变；$\exists y\,\forall x$ 要求预先选好同一个 $y$。例如在子集 $E\subseteq\R$ 中，“$\forall x\in E\,\exists y\in E\,(y>x)$”（无最大数）的否定是“$\exists x\in E\,\forall y\in E\,(y\le x)$”（有最大数）。}
+\Reason{含量词的否定是逻辑等价：$\neg(\forall x\,P(x))\iff\exists x\,\neg P(x)$，$\neg(\exists x\,P(x))\iff\forall x\,\neg P(x)$。多层量词从外到内逐个交换 $\forall$ 与 $\exists$，保留取值范围与先后次序，最后否定末尾条件。}
+\Fact{推理}{$p\Rightarrow q$ 与逆否命题 $\neg q\Rightarrow\neg p$ 等价，反过来由 $q$ 推 $p$ 则需要另证。}
+\Reason{把 $p,q$ 分别成立的范围记为 $B,A$，原命题与逆否命题就是 $B\subseteq A$ 与 $A^c\subseteq B^c$。逆命题 $q\Rightarrow p$ 与否命题 $\neg p\Rightarrow\neg q$ 等价。要否定原命题，只要找到 $p$ 真而 $q$ 假的反例，即 $p\land\neg q$。}
+\Pitfall{否定三层量词条件“$\forall\eps>0\,\exists N\in\Z_+\,\forall m,n\ge N\,(|x_m-x_n|<\eps)$”（后文称为 Cauchy 条件）时，得到“$\exists\eps>0\,\forall N\in\Z_+\,\exists m,n\ge N\,(|x_m-x_n|\ge\eps)$”（如 $x_n=(-1)^n$ 可取 $\eps=1$）。量词范围 $\eps>0$、$m,n\ge N$ 照旧，只有末尾的距离不等式变向。}
+\end{RefUnit}
+
+\begin{RefUnit}{1.3}
+\Topic{1.3}{改变输入和输出的范围}
+\Fact{笛卡尔积}{$E_1\times\cdots\times E_n$ 收集满足 $x_i\in E_i$ 的有序组 $(x_1,\ldots,x_n)$。若各因子均为 $E$，简记为 $E^n$。}
+\Fact{关系与映射}{关系是 $E\times F$ 的子集。要使它成为 $f:E\to F$，每个 $x\in E$ 都须恰有一个输出。单射把不同输入分开，满射要求 $f(E)=F$，双射两者兼有。}
+\Reason{把 $E,F$ 的元素分别作行号和列号。关系在任意若干格打勾。映射每行恰一勾，单射每列至多一勾，满射每列至少一勾。}
+\Fact{映射的值}{$R:E\to F$ 写集合，$x\mapsto R(x)$ 写元素。$R(\cdot)$ 表示映射本身。微分算子把函数送到函数，泛函把函数送到数，$p\mapsto\{z\in\C:p(z)=0\}$ 则把多项式送到集合。}
+\Fact{像与原像}{$f(A)=\{f(x):x\in A\}$，$f^{-1}(B)=\{x\in E:f(x)\in B\}$。定义原像不要求有反函数。}
+\Reason{原像保持并、交、补全部等号，因为同一个 $x$ 恰有一个输出 $f(x)$。像保持并集，对交集一般只保证 $f(A\cap B)\subseteq f(A)\cap f(B)$（如 $f(x)=x^2$，$A=\{-1\},B=\{1\}$ 时严格包含）；若 $f$ 单射，则等号成立。}
+\Pitfall{平方映射从 $\R$ 到 $\R$ 既不单也不满。把陪域改为 $[0,\infty)$ 就满射，再把定义域也限制到非负半轴才得到双射。}
+\Fact{限制与逆}{设 $f:E\to F$，$W\subseteq E$。则 $g=f|_W$ 是限制，$f$ 是 $g$ 的一个延拓。若 $f$ 单射，逆映射定义在 $f(E)$ 上。一般地，$y\mapsto\{x\in E:f(x)=y\}$ 总是映射，输出可以是空集。}
+\Fact{复合与等价关系}{$g\circ f$ 先作 $f$，要求 $f(E)\subseteq\dom g$。等价关系须有自反性、对称性和传递性，如整数模三同余。}
+\Reason{以集合之间存在双射为例。恒同映射给出自反性，双射取逆给出对称性，两个双射复合仍是双射，给出传递性。}
+\end{RefUnit}
+
+\begin{RefUnit}{1.4}
+\Topic{1.4}{怎样遍历无穷表格}
+\Fact{势}{$A\sim B$ 指存在双射，$\card{A}\le\card{B}$ 指存在从 $A$ 到 $B$ 的单射。与 $\N$ 等势称为可数或可列，势记为 $\aleph_0$，能单射到 $\N$ 称为至多可数。}
+\Pitfall{若读到“可数”包括有限集的约定，就把那里的“可数”读成本书的“至多可数”。只给出到 $\N$ 的单射时，还要知道集合无限，才能断定它与 $\N$ 等势。}
+\Fact{幂集}{任何集合 $E$ 的幂集 $2^E$ 都比自身的势大。}
+\Reason{用单元素集给出单射。给定任意 $T:E\to2^E$，令 $D=\{x\in E:x\notin T(x)\}$。若 $D=T(a)$，则 $a\in D$ 等价于 $a\notin D$，故没有满射。}
+\Fact{选择与基数}{任一无限集 $E$ 都含可数子集：固定选择函数 $F:2^E\setminus\{\varnothing\}\to E$，递推 $x_0=F(E)$、$x_n=F(E\setminus\{x_0,\dots,x_{n-1}\})$，因每步只删有限项，余集始终非空。幂集 $2^E$ 与 $\{0,1\}^E$ 等势（$A\leftrightarrow\chi_A$）。}
+\Pitfall{选择公理允许对集合族里的非空成员同时各选一个元素。Banach--Tarski 分解中五块平移、旋转后可拼成两个单位球，这些块不可能全有通常的体积。}
+\Fact{可数并}{可列个至多可数集的并仍至多可数；若其中至少有一个可数，则并集可数。}
+\Reason{用选择公理同时为各 $E_n$ 选到 $\Z_+$ 的单射，按网格 $\Z_+\times\Z_+$ 上 $n+k$ 递增的斜线统一编格号，每个 $x\in\bigcup E_n$ 赋以首次出现的最小格号，即得并集到 $\N$ 的单射；若并集无限，再按像集在 $\N$ 中的递增次序逐次取最小元即成双射。由此推出 $\Q$ 可数，且 $n$ 次整系数多项式可数、每个至多 $n$ 个复根，故全体代数数可数。}
+\end{RefUnit}
+
+\begin{RefUnit}{1.5}
+\Topic{1.5}{一张表必然漏掉谁}
+\Fact{十进制对角线}{$(0,1)$ 无法列成数列，因此 $\R$ 不可数，特别地存在超越实数。}
+\Pitfall{$x\mapsto \tan(\pi(x-1/2))$ 把 $(0,1)$ 双射到 $\R$。用正整数往 $(0,1)$ 作单射时可取 $k\mapsto1/(k+1)$，直接写 $1/k$ 会让首项落在端点。}
+\Reason{对候选表中每一行选用不以循环 $9$ 结尾的十进制表示。新数第 $k$ 位从 $1,2$ 中挑一个与第 $k$ 行第 $k$ 位不同的数字：只用 $1,2$ 既保证新数属于 $(0,1)$，又彻底避开 $0.999\dots$ 双重表示歧义，故必与每一行有别。代数数可数，不能占满 $\R$。}
+\Pitfall{把分数排成表是要读到每个格子；这里每行只看一格，目标是排除整行，证明对任意候选表都能另造一个数。}
+\end{RefUnit}
+
+\begin{RefUnit}{1.6}
+\Topic{1.6}{把两个单射拼成双射}
+\Fact{Bernstein 定理}{若有单射 $\varphi:A\to B$ 和 $\psi:B\to A$，则 $A\sim B$。}
+\Pitfall{两单射不必互逆。要将 $A$ 双射到 $A_1=\psi(B)$，先看多出来的 $D_0=A\setminus A_1$ 如何挪入内部而不与原有元素冲突。}
+\Reason{记 $A_0=A,B_0=B$，递推 $B_{n+1}=\varphi(A_n)$、$A_{n+1}=\psi(B_n)$，再置 $D_n=A_n\setminus A_{n+1}$ 与 $C=\bigcap_{n\ge0}A_n$。由单射保差集，$\psi\circ\varphi$ 将每个偶数层 $D_{2k}$ 双射到 $D_{2k+2}$。在各偶数层 $D_{2k}$ 上用 $\psi\circ\varphi$，在各奇数层 $D_{2k+1}$ 及 $C$ 上取恒等映射，即得 $A\to A_1$ 的双射（等价地，在 $\bigcup_{k\ge0}D_{2k}$ 上用 $\varphi$、其余处用 $\psi^{-1}$ 得 $A\to B$ 的双射）。}
+\Fact{二进制编码与连续统势}{$\card{\R}=2^{\aleph_0}$，且实数集、零一序列、实数列和自然数列皆等势。}
+\Reason{将 $0,1/2,1/3,\ldots$ 依次挪到下一项、余点不动，得 $[0,1)\sim(0,1)\sim\R$。对 $[0,1)$ 取不以循环 $1$ 结尾的二进制展开，记取 $1$ 的位号得 $[0,1)\to2^{\Z_+}$ 单射；反向将子集示性数列写在二进制偶数位、奇数位全填 $0$（或写成十进制 $0,1$ 小数，首不同位差大于其后总和），得 $2^{\Z_+}\to[0,1)$ 单射，由 Bernstein 定理即得 $\card{\R}=2^{\aleph_0}$。进一步，一列 $(0,1)$ 中的实数化为一张二进制 $0,1$ 表，沿斜线读成单个小数时，第一行有无穷多个 $0$ 且至少一个 $1$，自然避开全 $1$ 尾与端点；辅以常数列与 Bernstein 定理得 $\card{\R^\infty}=2^{\aleph_0}$，而 $\N^\infty$ 夹在 $\{0,1\}^{\Z_+}$ 与 $\R^\infty$ 之间。}
+\Fact{基数乘方}{$\card{X}=\kappa$、$\card{Y}=\lambda$ 时，$\kappa^\lambda=\card{X^Y}$。由 $H\mapsto G$（$G(i,j)=H(i)(j)$）与固定 $i$ 读回整行 $H(i)$ 的互逆双射，得 $(\kappa^\lambda)^{\card{Z}}=\kappa^{\card{Z\times Y}}$。}
+\Fact{可比性与连续统假设}{两向都有单射时用 Bernstein 定理。任意两集合至少有一个方向存在单射，在 ZF 中等价于选择公理。记 $\aleph_1$ 为紧接 $\aleph_0$ 的基数，连续统假设断言 $2^{\aleph_0}=\aleph_1$。若 ZFC 一致，则这个假设在其中既不能证明也不能否定。}
+\end{RefUnit}

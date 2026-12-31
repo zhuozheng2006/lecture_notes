@@ -1,0 +1,2149 @@
+\chapter{细分网格量体积\quad 改换坐标求积分}
+
+想象半径为 $R$ 的圆盘，每点的高度恰好等于它到圆心的距离 $r$。要求所得立体的体积，既可以把底面切成小方块，也可以分成细圆环。为什么两种截然不同的切法都给出同一个数 $2\pi R^3/3$？回答这一问题，先要给一般有界集定义不依赖分法的体积，再刻画多重积分的存在与计算法则。本回首先以有限长方体覆盖建立 Jordan 测度（集合可求体积当且仅当边界为零测集）与重积分理论，并证明 Darboux 振幅判据与 Lebesgue 间断集零测判据（§16.1–16.2）；接着证明 Fubini 型累次积分定理，将多重积分化为一元积分的逐次计算，同时以反例澄清每条截线可积的必要性（§16.3）；随后通过四条局部与线性引理严格建立重积分换元公式 $\int_{\varphi(S)}f=\int_S(f\circ\varphi)|\det D\varphi|$，解释极坐标与球坐标伸缩因子的几何由来（§16.4）；最后借助 Jordan 穷竭与挖去奇点集把重积分推广到无界区域与无界函数，并辨析绝对收敛广义积分与依赖截断形状的 Cauchy 主值（§16.5）。
+
+\BookSection{16.1}{Jordan 测度与二重积分}
+
+一维定积分求曲边梯形的面积，二维的自然推广则是求曲顶柱体的体积：给定 $D\subseteq\R^2$ 及非负函数 $f\colon D\to\R$，考察
+\[
+\Omega:=\bigl\{(x,y,z)\in\R^3:(x,y)\in D,\ z\in[0,f(x,y)]\bigr\}
+\]
+的体积。几何上，$\Omega$ 以 $D$ 为底、以曲面 $z=f(x,y)$ 为顶，母线平行于 $z$ 轴。
+
+\begin{center}
+\begin{tikzpicture}[scale=.87,>=Stealth,font=\small]
+\draw[->] (0,0)--(0,3.8) node[above] {$z$};
+\draw[->] (0,0)--(-1.4,-1.35) node[left] {$x$};
+\draw[->] (0,0)--(6,0) node[right] {$y$};
+\fill[AnalysisShade] (2.8,-.5) ellipse (2.1 and .68);
+\draw (2.8,-.5) ellipse (2.1 and .68);
+\draw[dashed] (2.8,.15)--(2.8,-1.17);
+\draw[dashed] (1.46,.03)--(1.46,-1.02);
+\draw[dashed] (3.84,.09)--(3.84,-1.08);
+\draw[thin] (.7,-.5)--(4.9,-.5);
+\draw (0.7,-.5)--(.7,2.45) (4.9,-.5)--(4.9,2.75);
+\draw[CourseResult,thick] (.7,2.45) .. controls (1.3,3.55) and (2.6,2.95) .. (3.4,2.93)
+  .. controls (4,2.92) and (4.65,3.22) .. (4.9,2.75)
+  .. controls (3.1,1.57) and (2.46,2.86) .. (.7,2.45);
+\draw[thick,CourseResult] (1.76,-.72) rectangle (2.56,-.28);
+\foreach \a in {1.76,2.56} \foreach \b in {-.72,-.28}
+ \draw[CourseResult,dashed] (\a,\b)--(\a,2.44+\b+.72);
+\draw[CourseResult] (1.76,2.44) rectangle (2.56,2.88);
+\fill (2.16,-.5) circle (1.7pt) node[below,yshift=-.23cm] {$\xi_k$};
+\draw[->] (4.75,3.57) node[right] {$z=f(x,y)$}--(3.82,2.97);
+\draw[->] (.85,-1.22) node[left] {$\Delta D_k$}--(1.76,-.72);
+\node at (3.33,-.81) {$D$};
+\begin{scope}[xshift=8.2cm]
+ \draw[->] (0,0)--(0,3.65) node[above] {$y$};
+ \draw[->] (0,0)--(4.9,0) node[right] {$x$};
+ \fill[AnalysisShade] (.35,0)--(.35,2.75) .. controls (2.25,3.4) and (2.75,1.65)..(4.35,2.3)--(4.35,0)--cycle;
+ \draw[thick,CourseResult] (.35,2.75) .. controls (2.25,3.4) and (2.75,1.65)..(4.35,2.3) node[right] {$f(x)$};
+ \draw (.35,2.75)--(.35,0) node[below] {$a$} (4.35,2.3)--(4.35,0) node[below] {$b$};
+ \draw[CourseResult] (1.72,0) rectangle (2.44,2.55);
+ \draw[dashed] (2.08,0) node[below] {$\xi$}--(2.08,2.55);
+ \node at (2.15,-1) {曲边梯形};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+在右图中，用一段的长度乘以取样点处的高度近似相应窄条的面积。左图中，把底面的一小块沿竖直方向提起，暂以一个高度代替块上各点的高度。所得直柱的体积只要将这块的面积乘以所取高度。
+
+仿照一元定积分“分割、求和、取极限”的思路，先把底面 $D$ 分成有限个暂且两两不交的小块，记分割为 $\Delta:=\{\Delta D_1,\dots,\Delta D_K\}$，满足 $D=\bigcup_{k=1}^{K}\Delta D_k$；再在每块中任取样点 $\xi_k\in\Delta D_k$，作 Riemann 和
+\[
+\sum_{k=1}^{K}f(\xi_k)V(\Delta D_k),
+\]
+其中 $V(\Delta D_k)$ 表示 $\Delta D_k$ 的面积；最后定义分割的细度 $\lambda(\Delta)$，考察当 $\lambda(\Delta)\to0$ 时上述和式是否存在与分法及选点无关的极限。
+
+\medskip
+这三步在形式上都可以照搬一元积分，惟有 $V(\Delta D_k)$ 还没有着落。数轴上一小段的长度就是两端点之差，平面上一块弯曲的区域却未必有现成的面积公式；若先把它的面积写成另一重积分，又要说明那一重积分中的每个小块有多大。为避免循环，必须先回答一个更基本的问题：如何给 $\R^n$ 中一般的有界集合 $E$ 定义体积 $V(E)\in[0,+\infty]$？只指定一串非负数还不够，小集合的体积不能超过包含它的大集合，两个不相交的集合并在一起，体积应当相加。这类度量集合大小的规则称为测度：维数为 $1$ 时是长度，维数为 $2$ 时是面积，往高维推广仍统一叫体积。这里先限于有界集，即使如此，也并非每个有界集都能用下面的办法定出体积。
+
+\medskip
+我们从体积公认的简单形状出发，再用它们去逼近一般集合。在 $\R^n$ 中，各棱平行于坐标轴的 $n$ 维闭长方体
+\[
+A:=[a_1,b_1]\times[a_2,b_2]\times\cdots\times[a_n,b_n]\qquad (a_j\le b_j)
+\]
+的体积规定为 $\prod_{j=1}^{n}(b_j-a_j)$。这里允许 $a_j=b_j$，例如三维空间中一片平放的矩形也算闭长方体，只要有一条棱长为零，其三维体积便为零。
+
+一般集合用有限闭长方体族逼近。给定 $E\subseteq\R^n$ 非空有界，考虑由 $\R^n$ 中有限个闭长方体
+构成的长方体族
+\[
+\{A_k\}_{k=1}^{K}=:A_E,
+\]
+并假定它满足
+\begin{enumerate}[label=(\arabic*)]
+  \item $A_k^\circ\cap A_l^\circ=\varnothing$，$\forall k,l=1,\dots,K$，$k\ne l$，
+  \item $\Bigl(\bigcup\nolimits_{k=1}^{K}A_k\Bigr)^\circ\supseteq\overline E$。
+\end{enumerate}
+
+\begin{center}
+\begin{tikzpicture}[scale=.77,>=Stealth,font=\small]
+\foreach \x in {0,7.2}{
+ \begin{scope}[xshift=\x cm]
+ \draw[thin] (-2,-2) grid (2,2);
+ \draw[CourseResult,thick] (0,0) circle (1.6);
+ \draw (2.65,1.2) rectangle (3.6,1.8);
+ \fill[pattern=north east lines,pattern color=CourseResult] (-1,-1) rectangle (1,1);
+ \node[fill=white,inner sep=1pt] at (.46,.48) {$E$};
+ \end{scope}
+}
+\draw[->] (3.05,.55)--(3.05,1.2);
+\node at (3.05,.22) {不入两和};
+\draw[->,thick] (3.35,-.58)--(4.85,-.58);
+\node at (4.1,-.97) {细分};
+\draw (8.2,-.5)--(9.2,-.5);
+\draw (8.7,-1)--(8.7,0);
+\fill[pattern=north east lines,pattern color=CourseResult] (8.2,-.5) rectangle (8.7,0);
+\node at (0,-2.48) {斜线块计入下和};
+\node at (7.2,-2.48) {细分后右侧多出一个内块};
+\end{tikzpicture}
+\end{center}
+一族中允许有远离 $E$ 的长方体，它们对估计不起作用。真正需要留意的是靠近边界的块。公共面并不会造成体积的重复计算，因而相邻的闭块不必彼此分开。图中每格边长取 $1$，圆心在原点，半径为 $1.6$。下和先取中间四格。把右侧靠下的一格四等分后，新添的斜线格离圆心最远的角是 $(1.5,-0.5)$，距离平方为 $2.5<1.6^2$。这个角也是另三小格的公共顶点，故四小格都还碰到圆盘。这次下和增加了 $1/4$，上和没有变。
+
+\begin{remark}[为什么并集取内部，集合取闭包]
+记 $U$ 为各块的并。因 $U$ 是有限个闭集的并，$U\supseteq E$ 与 $U\supseteq\overline E$ 等价。只在右边添一道闭包，仍不能保证把边界盖出一点余地。
+
+把 $E=[0,1]$ 的边界仅用 $[0,1]$ 盖住，若按“盖到就够”计算，这一族的总体积为 $1$。将区间族扩成 $[-1,0],[0,1],[1,2]$ 后，三块都接触边界，产生的上下和之差却是 $3$。补上的盒子不能无条件忽略。
+
+再看 $E=(0,1)$。只用 $[0,1]$ 时，并集的内部确实含 $E$，却没有给两个端点留出邻域。若从这族中抽取若干块去覆盖 $\partial E$ 的一个邻域，便无从下手。条件 (2) 同时避免了这两处困难。这里取的是整个并集的内部，相邻盒子的公共面也可以落在这个内部。
+\end{remark}
+
+\begin{courseconcept}
+\begin{definition}
+给定 $A_E:=\{A_1,\dots,A_K\}$，令
+\[
+m(A_E):=\sum_{A_i\in A_E,\ A_i\subseteq E^\circ}V(A_i),\qquad
+M(A_E):=\sum_{A_i\in A_E,\ A_i\cap\overline E\ne\varnothing}V(A_i).
+\]
+前者是这族长方体给出的内体积估计（Darboux 下和），后者是外体积估计（Darboux 上和）。
+\end{definition}
+\end{courseconcept}
+
+仍取 $E=(0,1)$，把上例的三块改成 $[-h,0],[0,1],[1,1+h]$，其中 $h>0$。若上和只数碰到 $E$ 的块，便只得中间一块的长度 $1$。按这里的定义，两端也算，上和为 $1+2h$。但无论哪种算法，计入的有限个闭区间之并都含 $[0,1]$，总长至少为 $1$。令 $h\downarrow0$，两种上和的下确界都是 $1$。这说明固定一族盒子时，不能把取下确界以后的结论提前使用。
+
+\begin{courseconcept}
+\begin{definition}
+设 $A_E=\{A_k\}_{k=1}^{K}$，$A_E'=\{A_l'\}_{l=1}^{L}$。称 $A_E'$ 为 $A_E$ 的一个加细（细分），若
+\[
+\forall l\in\{1,\dots,L\},\ \exists k\in\{1,\dots,K\},\quad \text{使得}\ A_l'\subseteq A_k .
+\]
+\end{definition}
+\end{courseconcept}
+
+\begin{courseboard}
+\begin{proposition}
+若 $A_E'$ 为 $A_E$ 的细分，则
+\[
+m(A_E)\le m(A_E')\le M(A_E')\le M(A_E).
+\]
+即加细时，外体积不增，内体积不减。
+\end{proposition}
+\end{courseboard}
+
+细分后，原来整个落在 $E^\circ$ 中的长方体仍被这样的细块覆盖（细块与其他原块的公共面不影响体积）。反过来，细块只要碰到 $\overline E$，包含它的原块也碰到 $\overline E$。这就给出了两个单调性。两族长方体的两两交集去掉空集后给出公共细分，因此任一族的下和不超过另一族的上和。
+
+\begin{courseconcept}
+\begin{definition}
+在所有满足两条覆盖条件的长方体族中取确界，分别称为 $E$ 的内体积与外体积，记为
+\[
+m(E):=\sup_{A_E}m(A_E),\qquad M(E):=\inf_{A_E}M(A_E).
+\]
+\end{definition}
+\end{courseconcept}
+
+\begin{courseconcept}
+\begin{definition}
+设 $E\subseteq\R^n$ 有界。若 $m(E)=M(E)$，则称 $E$ 为 Jordan 可测的，或称 $E$ 可求体积，称公共值
+$m(E)=M(E)$ 为 $E$ 的测度（体积），记为 $V(E)$。
+\end{definition}
+\end{courseconcept}
+
+约定空集的体积为零。先检验新定义能否算回原有的长方体体积。取 $E=\prod_j[a_j,b_j]$，在每个方向各向外伸长 $h>0$，这样一个大盒就是合格的覆盖。它的体积在 $h\downarrow0$ 时趋于原来的乘积。若各边长均正，在各方向向内缩去 $h$，并沿内盒各面把大盒切开，便有一个体积同样趋于原乘积的内块。若一条边长为零，外估计已趋于零。因此 Jordan 体积与起初的规定相符。
+
+再试一个不规则的例子。取 $E=\Q\cap[0,1]$ 内部为空，而覆盖它的有限个闭区间之并必含 $[0,1]$。反过来用 $[-\delta,1+\delta]$ 覆盖并令 $\delta\downarrow0$，故 $m(E)=0$、$M(E)=1$。若准许可数覆盖，给第 $j$ 个有理点分配长度 $\eps/2^{j+1}$ 的小区间，所需总长度能任意小，这里的有限覆盖却不能省略“有限”二字。
+
+\begin{classroomqa}[加细时，旧长方体一定要全部切完吗？]
+在一元区间上，细分保留原分点，然后再添点。这里同样可以把原来每块分成几块，但细分的定义只要求每个新块有所归属。比如某个原块离 $E$ 很远，丢掉它也不影响覆盖，整个新并集便可能缩小。无论采用哪种细分，仍必须满足前两条覆盖条件。
+
+外围的长方体必须覆盖同一个大盒子吗？
+不必。两套网格若铺满不同的大盒子，只保留相交产生的非空小盒子，仍能覆盖 $\overline E$ 的一个开邻域。设 $A$ 是第一套网格中完整落在 $E^\circ$ 内的盒子。它的每一点都属于 $E$，必落在第二套网格的某个盒子中。因此在公共细分里，$A$ 的体积一分也不会丢。这个说明也解释了为何这里只需对内部盒子检查覆盖，而外部盒子可以缩去一部分。
+\end{classroomqa}
+
+\noindent\textbf{思考题：} 定义中只取了确界。如果拿任意一族覆盖，使最大直径趋于零，它的上下和也会分别逼近上下体积吗？这里并不预先假定 $E$ 可测。
+
+\noindent\textbf{证明：} 给定 $\eps>0$，选一族旧覆盖 $B$，经公共细分可使 $M(B)<M(E)+\eps$ 且 $m(B)>m(E)-\eps$。设新覆盖 $A$ 的各块直径均小于 $h$。把旧上和的每个盒子各面向外推 $h$，把旧下和的每个盒子各面向内移 $h$，缩空的按零计。
+\begin{itemize}
+\item 新上和的每个盒子都碰到 $\overline E$。交点所在的一个旧盒子已经计入旧上和，放大后就盖住整个新盒子。因此新上和至多为放大后各盒体积之和。
+\item 缩小后的旧内盒仍在 $E$ 中。新覆盖碰到它的每个盒子都留在原内盒里，必计入新下和。因此新下和至少为缩小后各盒体积之和。
+\end{itemize}
+两个体积比较都可以沿有限个盒子的面切开后逐块验证。旧盒子只有有限个，放大与缩小造成的总误差在 $h$ 足够小时各小于 $\eps$，故
+\[
+ 0\le M(A)-M(E)<2\eps,\qquad 0\le m(E)-m(A)<2\eps .
+\]
+两种和各有极限。上面的有理点集说明这两个极限可以不同。
+
+\begin{courseboard}
+\begin{theorem}[边界判据]
+设 $E\subseteq\R^n$ 有界，则 $E$ 可求体积当且仅当 $V(\partial E)=0$。
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}
+\textbf{思路：}\enspace  上下和的差恰好计入所有接触边界的长方体。每个这样的块都接触闭包且不含于内部。反过来，一个闭长方体若遇到闭包又不完全落在内部，则或已有边界点，或从内部一点连到集合外一点，沿线段必经过边界。先用这些块盖住边界，反向再用边界的小邻域约束这些块。
+
+“$\Rightarrow$” 设 $E$ 可求体积，则对任意 $\eps>0$，分别选取逼近上、下体积的两族长方体，再作公共细分，便存在长方体族 $A_E$，使得
+\[
+M(A_E)-m(A_E)\le\eps .
+\]
+取其中接触 $\partial E$ 的所有块，记其全体为 $\mathcal B$。由上面的观察，
+\[
+ \sum_{B\in\mathcal B} V(B)=M(A_E)-m(A_E)\le\eps .
+\]
+每个边界点都在原并集的内部。删掉的有限个闭块均与该点有正距离，故 $\mathcal B$ 的并仍包含该点的邻域。边界本身闭，$\mathcal B$ 就是一族合格的边界覆盖。这给出 $M(\partial E)\le\eps$，由任意性得 $V(\partial E)=0$。
+
+“$\Leftarrow$” 若 $V(\partial E)=0$，则 $\forall\eps>0$，存在 $A_{\partial E}^{(2)}$，使得
+\[
+M\bigl(A_{\partial E}^{(2)}\bigr)\le\eps .
+\]
+记该族中与 $\partial E$ 相交的长方体之并为 $U$。由于该族有限，去掉不与 $\partial E$ 相交的闭长方体后，仍有 $\partial E\subseteq U^\circ$。由 $\partial E$ 紧且与 $U^\circ$ 的补集相距正距离，取足够细的长方体网格覆盖 $\overline E$，使 $\overline E$ 位于网格所覆盖区域的内部，且每个碰到 $\partial E$ 的小块都含于 $U$。记此网格为 $A_E$。凡与 $\overline E$ 相交而不含于 $E^\circ$ 的小块，由连通性必碰到 $\partial E$，故
+\[
+M(A_E)-m(A_E)\le M\bigl(A_{\partial E}^{(2)}\bigr)\le\eps,
+\]
+从而 $E$ 可求体积。
+\end{proof}
+
+\Needspace{12\baselineskip}
+\begin{classroomqa}[能不能保留原来盖边界的长方体，只把中间填满？]
+可以，先删掉与边界无交的块。想象在一条闭曲线周围紧贴着摆了一圈小矩形，曲线在这圈矩形并集的内部。余下的洞要补满，又不许把原来的块劈开。取一个更大的闭盒，把原来各个面的超平面延长。对延长后划出的正体积小盒，只添入内部没被原块占据的那些，原块仍按原样保留。所有块合起来铺满大盒，内部两两不交。
+
+为什么添入的块不再碰到边界？若新闭盒碰到边界，它附近有一个小球已在原来的并集里。球中必有新盒内点，且可以避开原来有限多个面。这就有新旧两块的内部相交，矛盾。因此上下和之差恰是原来那些碰到边界的块的总体积。这也说明反向证明里为什么要让边界落在并集的内部。
+\end{classroomqa}
+
+\begin{center}
+\begin{tikzpicture}[scale=.79,>=Stealth,font=\small]
+\foreach \a in {0,7}{
+\begin{scope}[xshift=\a cm]
+\fill[AnalysisShade] (-2.3,-1.75) rectangle (2.3,1.75);
+\fill[white] (-1.4,-.8) rectangle (1.4,.8);
+\draw (-2.3,-1.75) rectangle (2.3,1.75);
+\draw (-2.3,-.8)--(2.3,-.8) (-2.3,.8)--(2.3,.8);
+\draw (-1.4,-.8)--(-1.4,.8) (1.4,-.8)--(1.4,.8);
+\draw[CourseResult,thick] (0,0) ellipse (1.96 and 1.32);
+\end{scope}
+}
+\draw[->] (2.74,0)--(4.26,0) node[midway,above] {填补};
+\draw[dashed] (4.1,-2) rectangle (9.9,2);
+\draw[dashed] (4.7,-2)--(4.7,-1.75) (9.3,-2)--(9.3,-1.75)
+ (4.7,2)--(4.7,1.75) (9.3,2)--(9.3,1.75);
+\draw[dashed] (5.6,-.8) rectangle (8.4,.8);
+\node at (0,0) {内部留下的洞};
+\node at (7,0) {一块内盒};
+\end{tikzpicture}
+\end{center}
+
+若把上和改回只统计与 $E$ 相遇的块，又只要求所有块的并覆盖 $E$，单次求和会发生变化。取完下确界之后，外体积还会改变吗？
+
+\ReadFurther{jordan}{1}{放宽有限覆盖条件是否改变外体积}
+
+\begin{courseboard}
+\begin{corollary}
+设 $A,B\subseteq\R^n$ 均可求体积。
+\begin{enumerate}[label=(\arabic*)]
+  \item $A\cup B$，$A\cap B$，$A\setminus B$ 都可求体积。
+  \item 若 $A\cap B=\varnothing$，则 $V(A\cup B)=V(A)+V(B)$。
+  \item $A^\circ$ 与 $\overline{A}$ 均可求体积，且 $V(A)=V(A^\circ)=V(\overline{A})$。
+\end{enumerate}
+\end{corollary}
+\end{courseboard}
+
+\begin{proof}
+\textbf{思路：}\enspace  在两个集合的边界之外，集合运算不会产生新的边界。对不交并，在同一网格内比较两套内外块即可。
+
+(1) 若一点不在 $\partial A\cup\partial B$ 上，则在某一小球中，属于 $A$ 和属于 $B$ 这两件事各自的真假都不变。因此
+\[
+\partial(A\cup B)\subseteq\partial A\cup\partial B,\qquad
+\partial(A\cap B)\subseteq\partial A\cup\partial B,\qquad
+\partial(A\setminus B)\subseteq\partial A\cup\partial B,
+\]
+而 $\partial A\cup\partial B$ 为零测集，故三者的边界都是零测集。这里默认了有限个 Jordan 零测集的并仍为零测集。只要给两个集合各分配一半的覆盖体积，合并覆盖，再沿各面切分去重即可。
+
+(2) 在同时覆盖两集合的同一细网格上，因 $A,B$ 不交，两族内块的体积可直接相加，而外块有可能重复计入。令网格直径趋零，边界附近各块总体积趋于零，故 $m(A\cup B)\ge m(A)+m(B)$，$M(A\cup B)\le M(A)+M(B)$。于是
+\[
+V(A)+V(B)\le m(A\cup B)\le M(A\cup B)\le V(A)+V(B).
+\]
+一般地，先把 $A\cup B$ 写成不交的三部分 $A\setminus B$、$A\cap B$、$B\setminus A$，前两部分合成 $A$，后两部分合成 $B$。于是
+\[
+V(A\cup B)=V(A)+V(B)-V(A\cap B).
+\]
+
+(3) $\partial(A^\circ)\cup\partial(\overline{A})\subseteq\partial A$，且 $A^\circ\subseteq A\subseteq\overline{A}$，
+$\overline{A}=A^\circ\cup\partial A$（不交），故 $V(A)=V(A^\circ)=V(\overline{A})$。
+\end{proof}
+
+\begin{remark}[体积相同，边界也相同吗]
+取 $A=[0,1]\setminus\{1/2\}$，闭包补上了 $1/2$，这个点于是从边界变成了内点。若取 $A=[0,1]\cup\{2\}$，孤立点 $2$ 属于 $\partial A$，却不在 $\partial(A^\circ)$ 上。两例均可求体积。上面的证明只用了两处包含关系。因为 $A^\circ$ 中的点在三者中都是内点，$\overline A$ 外的点在三者中都是外点，所以这些包含关系总成立。
+\end{remark}
+
+\begin{center}
+\begin{tikzpicture}[scale=.72,font=\small]
+\draw (-4,-1.4) grid (-1,1.6);
+\draw (.2,-1.4) grid (3.2,1.6);
+\draw (-4,-1.4) rectangle (-1,1.6) (.2,-1.4) rectangle (3.2,1.6);
+\draw[CourseResult,thick] (-2.24,.12) circle (1.15) (1.41,.1) circle (1.14);
+\node at (-2.22,.32) {$A$};
+\node at (1.5,.32) {$B$};
+\draw[CourseResult,thick] (6.1,.1) circle (1.5) (7.9,.1) circle (1.5);
+\node[font=\scriptsize] at (5.45,.1) {$A\setminus B$};
+\node[font=\scriptsize] at (7,.1) {$A\cap B$};
+\node[font=\scriptsize] at (8.55,.1) {$B\setminus A$};
+\node at (-.4,-2) {先把覆盖对齐，再合并};
+\node at (7,-2) {相交部分在两项中各算一次};
+\end{tikzpicture}
+\end{center}
+
+\begin{example}
+设 $D\subseteq\R^2$ 是有界区域，若 $\partial D$ 为有限条可求长曲线的并，则 $D$ 可求面积。
+\end{example}
+
+\begin{proof}
+\textbf{思路：}\enspace  要说明一维曲线的二维面积为零，只需用 $O(k)$ 个边长为 $O(1/k)$ 的正方形将其盖住，使总面积按 $O(1/k)$ 趋于零。无须预先依赖弧长参数，仅从“所有内接折线长有共同上界”即可沿曲线按步距 $1/k$ 顺序选点。
+
+这里曲线可求长指其所有内接折线的长度有有限上确界（第十七回将系统讨论可求长曲线与弧长）。设组成 $\partial D$ 的 $m$ 条连续曲线对应的折线长上确界分别为 $L_1,\dots,L_m<+\infty$。对第 $j$ 条曲线，从起点 $p_0$ 出发：只要余下曲线上存在距上次选点 $p_i$ 达到 $1/k$ 的点，由连续性及介值定理便取首次达到距离 $1/k$ 的点作为 $p_{i+1}$，直到余段全部落在最后一点半径 $1/k$ 的范围内为止。
+
+每次选出新点，内接折线就多出一条长为 $1/k$ 的弦。由于折线总长不超过 $L_j$，这样的步数至多为 $\lfloor kL_j\rfloor$，因而在有限步内终止，总共选出不超过 $kL_j+1$ 个点。曲线上任一点到某个所选点的距离都不超过 $1/k$，从而落在以该选点为中心、半径 $2/k$ 的开圆盘及其外切闭正方形（边长 $4/k$）的内部。多留一倍半径，恰好保证曲线严格落在正方形并集的内部（若 $L_j=0$，曲线退化为一点，同样成立）。
+
+\begin{center}
+\begin{tikzpicture}[scale=.72,font=\small,>=Stealth]
+\draw[CourseResult,line width=1pt] (-3,-1.5) .. controls (-2,-.2) and (-.75,-.25) .. (0,0)
+ .. controls (1,.36) and (1.48,1.18) .. (3.5,1.04);
+\draw (-2,-2) rectangle (2,2);
+\draw[dashed] (0,0) circle (2);
+\draw[->] (0,0)--(-1.414,1.414) node[midway,above right] {$2/k$};
+\fill (0,0) circle (2pt) node[below] {$p_i$};
+\fill (.77,.37) circle (2pt) node[below right] {$p_{i+1}$};
+\draw[<->] (2.45,-2)--(2.45,2) node[pos=.25,right] {$4/k$};
+\node[align=left] at (7,0) {相邻选点间距为 $1/k$\\外围边长 $4/k$ 的正方形面积为 $16/k^2$};
+\end{tikzpicture}
+\end{center}
+
+把 $m$ 条曲线的正方形合并，再沿各边所在直线切分去重后，$\partial D$ 落在这些内部两两不交的闭矩形并集的内部，总面积至多为
+\[
+\sum_{j=1}^m(kL_j+1)\left(\frac4k\right)^2\longrightarrow0\qquad(k\to\infty),
+\]
+故 $V(\partial D)=0$，由边界判据知 $D$ 可求面积。
+
+这里能用一维长度控制二维面积，关键在于正方形个数只按 $O(k)$ 增长；若个数达到 $O(k^2)$，面积上界便不再趋零。在第十七回证明弧长函数连续后，也可直接将长为 $\ell>0$ 的曲线按弧长 $k$ 等分，以各段起点（或中点）为心取边长 $4\ell/k$（如单位圆周取弧中点为心、边长 $4\pi/k$）的正方形覆盖，总面积同样为 $O(1/k)\to 0$。
+\end{proof}
+
+\medskip
+\noindent\textbf{重积分的定义：} 下文的闭区域指一个开连通区域与其边界的并，因而是其内部的闭包。零体积闭块可以保留。例如用方格切圆盘时，恰好贴着圆周的某格可能只切下一点。
+
+\begin{courseconcept}
+\begin{definition}
+设 $D\subseteq\R^n$ 是有界闭区域、可求体积。称 $\Delta:=\{\Delta D_1,\dots,\Delta D_K\}$ 为 $D$ 的一个
+分割，如果
+\begin{enumerate}[label=(\arabic*)]
+  \item $\Delta D_1,\dots,\Delta D_K$ 均为 $D$ 的可求体积的非空闭子集，
+  \item $V(\Delta D_j\cap\Delta D_k)=0$，$j\ne k$，
+  \item $D=\bigcup\nolimits_{k=1}^{K}\Delta D_k$。
+\end{enumerate}
+\end{definition}
+\end{courseconcept}
+
+记
+\[
+d_k:=\operatorname{diam}(\Delta D_k)=\sup_{x,y\in\Delta D_k}|x-y|,\quad k=1,2,\dots,K,
+\qquad
+\lambda(\Delta):=\max\{d_1,\dots,d_K\}.
+\]
+
+\begin{courseconcept}
+\begin{definition}
+设 $D\subseteq\R^n$ 是有界闭区域、可求体积，$f\colon D\to\R$。取 $\Delta:=\{\Delta D_1,\dots,\Delta D_K\}$
+为 $D$ 的一个分割，任取 $\xi_k\in\Delta D_k$，$k=1,\dots,K$，作 Riemann 和
+\[
+\sum_{k=1}^{K}f(\xi_k)V(\Delta D_k).
+\]
+若存在 $I\in\R$，使得 $\forall\eps>0$，存在 $\delta>0$，只要 $\lambda(\Delta)\le\delta$，就有
+\[
+\Bigl|\sum_{k=1}^{K}f(\xi_k)V(\Delta D_k)-I\Bigr|\le\eps,\qquad \forall\,\xi_k\in\Delta D_k,
+\]
+则称 $f$ 在 $D$ 上可积，记为 $f\in R(D)$，称 $I$ 为 $f$ 在 $D$ 上的 $n$ 重积分，记为
+\[
+\int\cdots\int_D f(x)\,\dd V,\qquad
+\int_D f(x)\,\dd x,\qquad
+\int\cdots\int_D f(x_1,\dots,x_n)\,\dd x_1\cdots\dd x_n .
+\]
+\end{definition}
+\end{courseconcept}
+
+小块可以共用边界，只要重复部分体积为零。网格大小用直径而不用体积，因为一条很长的窄带体积虽小，两端函数值仍可能相差很远。任取足够细的方格网，与 $D$ 相交后删去空集，便得到直径任意小的分割。
+
+\BookSection{16.2}{多重积分与可积性判据}
+
+直接按定义检验所有分割与选点的极限往往无从下手；与一元定积分平行，本节先建立有界性必要条件，再借 Darboux 上下和与振幅刻画多元可积性，直至 Lebesgue 间断集零测判据。以下总设 $D\subseteq\R^n$ 为有界可求体积的闭区域，$f\colon D\to\R$。
+
+\begin{courseboard}
+\begin{theorem}
+若 $f\in R(D)$，则 $f$ 在 $D$ 上有界。
+\end{theorem}
+\end{courseboard}
+
+\noindent\textbf{从选点和推出有界性：} 固定一个足够细的分割，使任意两个选点和之差小于 $1$。在任一正体积小块上，只改变该块的选点，便知任意两个函数值之差小于该块体积的倒数。故 $f$ 在这些块上有界。它们的并是闭集，且必包含 $D$ 的内部，否则留下的一个小球将被有限个零体积块覆盖。由闭区域是其内部的闭包，正体积块已覆盖 $D$。
+
+以下讨论 Darboux 上下和及可积性判据时，均设 $f$ 在 $D$ 上有界。
+
+\begin{courseconcept}
+\begin{definition}
+设 $\Delta:=\{\Delta D_1,\dots,\Delta D_K\}$ 为 $D$ 的一个分割，令
+\[
+m_k:=\inf_{x\in\Delta D_k}f(x),\qquad M_k:=\sup_{x\in\Delta D_k}f(x),\qquad
+\omega_k:=M_k-m_k .
+\]
+称 $\omega_k$ 为 $f$ 在 $\Delta D_k$ 上的振幅。
+\end{definition}
+\end{courseconcept}
+
+\begin{courseconcept}
+\begin{definition}
+\[
+\overline{S}(\Delta):=\sum_{k=1}^{K}M_kV(\Delta D_k),\qquad
+\underline{S}(\Delta):=\sum_{k=1}^{K}m_kV(\Delta D_k),
+\]
+分别称为 Darboux 上和与下和（大小和）。
+\end{definition}
+\end{courseconcept}
+
+\begin{remark}
+上下和只与分割有关，与选点方式无关。它们把“任意选点”这一要求改写成两个极端的估计。即使上确界取不到，也可在每块上分别取到距它小于 $\delta$ 的值。这样的选点和同上和相差不超过 $\delta V(D)$。下和同理。
+\end{remark}
+
+\begin{courseconcept}
+\begin{definition}
+若 $\Delta'$ 中的每一块都包含在 $\Delta$ 的某一块内，则称 $\Delta'$ 为 $\Delta$ 的加细。将两个分割中的块两两取交，并删去空集，就得到它们的公共加细。
+\end{definition}
+\end{courseconcept}
+
+\begin{courseboard}
+\begin{proposition}
+设 $\Delta,\Delta'$ 为 $D$ 的两个分割。
+\begin{enumerate}[label=(\arabic*)]
+  \item 若 $\Delta'$ 为 $\Delta$ 的加细，则
+        \[
+        \underline{S}(\Delta)\le\underline{S}(\Delta'),\qquad
+        \overline{S}(\Delta')\le\overline{S}(\Delta).
+        \]
+  \item 对任意两个分割 $\Delta,\Delta'$，有
+        \[
+        \underline{S}(\Delta)\le\overline{S}(\Delta').
+        \]
+\end{enumerate}
+\end{proposition}
+\end{courseboard}
+
+每个细块的上确界不大于包含它的原块的上确界，下确界则相反。乘以细块的体积再相加，得第一条。用公共加细比较两边即得第二条。
+
+\begin{courseconcept}
+\begin{definition}
+\[
+I^*:=\inf_{\Delta}\overline{S}(\Delta),\qquad I_*:=\sup_{\Delta}\underline{S}(\Delta),
+\]
+分别称为 $f$ 在 $D$ 上的上积分与下积分。
+\end{definition}
+\end{courseconcept}
+
+\begin{courseboard}
+\begin{theorem}[Darboux]
+\[
+\lim_{\lambda(\Delta)\to0}\overline{S}(\Delta)=I^*,\qquad
+\lim_{\lambda(\Delta)\to0}\underline{S}(\Delta)=I_* .
+\]
+\end{theorem}
+\end{courseboard}
+
+\begin{center}
+\begin{tikzpicture}[scale=.71,font=\small]
+\foreach \x in {0,6.5}{
+\begin{scope}[xshift=\x cm]
+ \begin{scope}
+  \clip (0,0) circle (2.1);
+  \ifdim\x pt>0pt
+    \foreach \j in {-5,...,4}{
+      \pgfmathtruncatemacro{\k}{floor(.55*(\j+.5))}
+      \fill[AnalysisShade] (\k*.5-.5,\j*.5) rectangle (\k*.5+1,\j*.5+.5);
+    }
+    \draw[step=.5,thin,gray] (-2.2,-2.2) grid (2.2,2.2);
+  \fi
+  \draw[CourseResult,very thick] (-1.3,-2.36)--(1.3,2.36);
+ \end{scope}
+ \draw (0,0) circle (2.1);
+\end{scope}
+}
+\node at (0,-2.6) {固定近似最优的旧分割};
+\node at (6.5,-2.6) {叠上小直径分割};
+\end{tikzpicture}
+\end{center}
+
+\begin{classroomqa}[已经有一个上和很好，为何还要比较别的分割？]
+取下确界时没有要求分割很细。反过来，随手取一个很细的分割，也没有理由恰好保留那条旧的分界线。把两套分割叠起来，所得公共加细比两者都好。现在要从公共加细退回原来的细分割，必须说明这一步不会把上和抬高很多。图中只有被旧线切开的格子需要再分，应当估计这些格子的总体积，个数本身可以很大。
+\end{classroomqa}
+
+\noindent\textbf{任意细分割与旧分割的比较：} 固定一个分割 $P$ 使 $\overline S(P)<I^*+\eps$。任取另一个小直径分割 $\Delta$，它未必加细 $P$。要比较两者，关键是只估计那些不能放进同一个旧块的新块。
+
+记 $B$ 为 $P$ 中各块边界的并，它是紧的 Jordan 零测集。用总体积小于 $\eps$ 的有限个开长方体盖住 $B$，记其并为 $U$。当 $\lambda(\Delta)$ 足够小时，凡不能放进任一旧块的新块都落在 $U$ 内。事实上，从新块中一点向同一新块内、所在旧块之外的点连线，线段必碰到 $B$。所以该点到 $B$ 的距离不超过 $\lambda(\Delta)$，而 $B$ 到 $U$ 的补集的距离为正。
+
+将 $\Delta$ 与 $P$ 作公共加细时，已落在某一旧块内的新块无须再分，其余块对上和的改变量总共不超过 $2\sup_D|f|\,\eps$。因而
+\[
+  I^*\le\overline S(\Delta)\le\overline S(P)+2\sup_D|f|\,\eps.
+\]
+令 $\eps\to0$ 即得上和的结论。对 $-f$ 应用此结论即得下和的结论。
+
+\begin{courseboard}
+\begin{theorem}
+设 $D\subseteq\R^n$ 是有界闭区域、可求体积，$f\colon D\to\R$ 有界。则下列命题等价。
+\begin{enumerate}[label=(\arabic*)]
+  \item $f\in R(D)$，
+  \item $I^*=I_*$，
+  \item 当 $\lambda(\Delta)\to0$ 时
+        \[
+        \sum_{k=1}^{K}\omega_kV(\Delta D_k)\longrightarrow0,
+        \]
+        即上下和之差 $\overline{S}(\Delta)-\underline{S}(\Delta)\to0$，
+  \item $\forall\eps>0$，存在 $D$ 的分割 $\Delta$，使得
+        \[
+        \sum_{k=1}^{K}\omega_kV(\Delta D_k)\le\eps ;
+        \]
+  \item $\forall\eps>0$，$\forall\eta>0$，存在 $D$ 的分割，使得
+        \[
+        \sum_{\omega_k\ge\eta}V(\Delta D_k)\le\eps,
+        \]
+        即“振幅大的部分总体积小”。
+\end{enumerate}
+\end{theorem}
+\end{courseboard}
+
+\noindent\textbf{由选点和转向振幅：} 对一个固定分割，所有选点和的上下确界恰为上下和，因为有限个小块上可分别取值逼近各自的上下确界。所以由前一定理和夹逼原理，前三条等价。第三条推出第四条，第四条又使 $0\le I^*-I_*$ 任意小。
+
+为比较最后两条，记 $T_\eta$ 为振幅不小于 $\eta$ 的块的总体积，$M=\sup_D|f|$。分开两类小块便有
+\[
+  \eta T_\eta\le\sum_k\omega_k V(\Delta D_k)
+  \le\eta V(D)+2M T_\eta.
+\]
+左端说明第四条推出第五条。反过来先取小的 $\eta$ 控制第一项，再用第五条取分割控制第二项。
+
+\begin{courseboard}
+\begin{corollary}
+设 $D$ 如上所设。
+\begin{enumerate}[label=(\arabic*)]
+  \item 若 $f\in C(D)$，则 $f\in R(D)$。
+  \item 若 $f$ 在 $D$ 上有界，且在一个 Jordan 零测集之外连续，则 $f\in R(D)$。
+\end{enumerate}
+\end{corollary}
+\end{courseboard}
+
+\begin{proof}
+\textbf{思路：}\enspace  把可能产生大振幅的地方单独圈出。留下的紧集上一致连续，就能统一选取网格宽度。
+
+(1) 给定 $\eta>0$，由紧集上的一致连续性，只要分割直径充分小，每一块的振幅都小于 $\eta$，故可用第五条判据。
+
+(2) 将间断点集所在的 Jordan 零测集用总体积小于 $\eps$ 的有限个开长方体覆盖，记其并为 $U$。将 $D$ 沿这些长方体的面切开，在 $D\setminus U$ 这个紧集上 $f$ 一致连续。再用细网格分割，便可使除 $\overline U$ 中各块外的振幅都小于 $\eta$。而 $\overline U$ 中各块总体积小于 $\eps$。
+\end{proof}
+
+下面把有限覆盖换成可数覆盖，得到精确判据。这里把以可数覆盖定义的零测集称为 Lebesgue 零测集。可把第 $i$ 个闭长方体略微放大成开长方体，使体积增加不超过 $\eps/2^i$，所以也可用开覆盖。同样地，给第 $i$ 个零测集分配 $\eps/2^i$ 的覆盖体积，就知可数个零测集之并仍是零测集。对 $x\in D$，定义点振幅
+\[
+  \omega(x)=\inf_{r>0}\left(\sup_{D\cap B_r(x)}f-\inf_{D\cap B_r(x)}f\right).
+\]
+连续等价于 $\omega(x)=0$。若某个球内振幅小于 $\eta$，球内各点都能找到更小的球保持这一性质，所以 $E_\eta=\{x\in D:\omega(x)\ge\eta\}$ 在 $D$ 中闭，因而紧。
+
+\begin{courseboard}
+\begin{theorem}[Lebesgue]
+设 $D\subseteq\R^n$ 为可求体积的有界闭区域，$f\colon D\to\R$ 有界。则
+\[
+f\in R(D)\iff f\ \text{在}\ D\ \text{中的间断集为 Lebesgue 零测集}.
+\]
+\end{theorem}
+\end{courseboard}
+
+\begin{proof}[证明（概要）]
+\textbf{思路：}\enspace  间断点的振幅虽各不相同，却都落在某一层 $E_{1/j}$ 中。按固定的振幅门槛逐层处理，便能在可数覆盖与有限分割之间转换。
+
+“$\Rightarrow$” 固定 $\eta>0$，选分割使振幅不小于 $\eta$ 的块总体积小于 $\eps$。任一点若在某块内部，其点振幅不超过该块振幅。故 $E_\eta$ 只可能落在这些大振幅块或各块边界上。大振幅块的并可用总体积小于 $\eps$ 的有限个长方体覆盖，各块边界的并又是 Jordan 零测集，故 $E_\eta$ 为零测集。间断集为 $\bigcup_{j\ge1} E_{1/j}$，从而为 Lebesgue 零测集。
+
+“$\Leftarrow$” 若间断集为 Lebesgue 零测集，紧集 $E_\eta$ 可用总体积小于 $\eps$ 的有限个开长方体覆盖。这是因为可先用可数个开长方体覆盖，再取有限子覆盖。对 $D\setminus E_\eta$ 中每一点，另取一个振幅小于 $\eta$ 的相对开球。这些球和长方体构成 $D$ 的开覆盖。对这个覆盖应用紧致度量空间的 Lebesgue 数引理，存在正数 $\delta$，使直径小于 $\delta$ 的非空子集总能放进一个覆盖成员。分割足够细时每块都含在其中某一成员内，否则可在直径趋零的反例块中各取一点，抽出收敛子列，含极限的开集最终会包含相应整块，矛盾。于是大振幅块总体积小于 $\eps$，由第五条判据可积。
+\end{proof}
+
+\noindent\textbf{零延拓的约定：} 对一般有界 Jordan 可测集 $S$ 上的有界函数，下文采用零延拓的约定。在包含 $S$ 的闭长方体中，令 $S$ 外的值为零，若所得函数 Riemann 可积，就把它的积分记为 $\int_S f$。扩大长方体只添零值，积分不变。对闭区域，这与原定义一致，因为将方格与 $S$ 相交即得分割，内块上的选点和相同，外块贡献为零，碰到 $\partial S$ 的块总体积可任意小。原定义的积分若存在，用方格上下和即可推出零延拓可积。反过来，若零延拓可积，相交后每块的振幅和体积都不增，振幅与体积的乘积之和也就趋于零，故由可积判据得原积分存在。同理可得区域的有限可加性，交叠处为 Jordan 零测集时不影响积分。
+\begin{classroomqa}[先定义体积还是先定义积分？]
+在闭长方体 $Q$ 上，可以先只用长方体分割来讲积分。若 $E$ 有界，取 $Q$ 使 $\overline E\subset Q^\circ$，则 $\mathbf1_E$ 在 $Q$ 上的间断集正好是 $\partial E$。由可积性判据，$\mathbf1_E$ 可积当且仅当 $\partial E$ 是 Lebesgue 零测集。边界紧，任一开覆盖都可取有限子覆盖，所以在这个特例中，Lebesgue 零测与 Jordan 零测等价。于是也能倒过来用 $\int_Q\mathbf1_E$ 定义 $V(E)$。格子中不碰边界的部分贡献相同，剩下的总体积任意小，故两种算法给出同一值。
+
+先定义体积的好处是从一开始就能用形状不规则的分块。先在长方体上积分的好处是每一块都是坐标区间的直积。两条路都离不开对分界处误差的估计。不能把刚才的紧性结论套在任意有界集上，$[0,1]\cap\Q$ 就是反例。
+\end{classroomqa}
+
+\begin{example}[曲边梯形有面积的准确条件]
+设 $f:[a,b]\to[0,H]$，$a<b$，$H>0$。令
+\[
+ E_f=\{(x,y):a\le x\le b,\ 0\le y\le f(x)\}.
+\]
+则 $E_f$ 可求面积当且仅当 $f$ Riemann 可积，此时 $V(E_f)=\int_a^b f$。
+\end{example}
+\begin{proof}
+\textbf{思路：}\enspace  一维上下和恰好对应包夹曲边梯形的阶梯矩形面积；反过来，将曲边梯形的示性函数在竖线上积分即还原出原函数值，借二维上下和即可夹住一维选点和。
+
+若 $f$ 可积，在一维分割的每一段上，用下确界与上确界各作一座矩形。两组矩形的并夹住 $E_f$，面积差正是 $f$ 的上下和之差。上下和可以任意接近，故 $E_f$ 可求面积且面积等于积分。
+
+反过来，若 $E_f$ 可求面积，则 $\mathbf1_{E_f}$ 在矩形 $[a,b]\times[0,H]$ 上可积。在各小区间 $I_i$ 中任选 $\xi_i$，竖线上 $\mathbf1_{E_f}(\xi_i,y)$ 的积分为 $f(\xi_i)$。再把 $[0,H]$ 分成小段 $J_j$。用 $m_{ij},M_{ij}$ 记示性函数在 $I_i\times J_j$ 上的下确界与上确界，便有
+\[
+ \sum_{i,j}m_{ij}|I_i||J_j|
+ \ \le\ \sum_i f(\xi_i)|I_i|\
+ \le\ \sum_{i,j}M_{ij}|I_i||J_j|.
+\]
+两端随网格变细趋于同一个面积。中间选点任意，这就证明 $f$ 可积，也是下一节累次积分证明的一个特例。
+\end{proof}
+
+\begin{courseboard}
+\begin{proposition}[重积分的基本运算]
+在非空、有界的 Jordan 可测紧集 $D$ 上，用前述零延拓定义积分。设 $f,g$ 可积，$\alpha,\beta$ 是常数。
+\begin{enumerate}[label=(\arabic*)]
+ \item $\alpha f+\beta g$ 可积，且 $\int_D(\alpha f+\beta g)=\alpha\int_D f+\beta\int_D g$。
+ \item $f\le g$ 时 $\int_D f\le\int_D g$。并且 $|f|$ 可积，$\big|\int_D f\big|\le\int_D |f|$。
+ \item $fg$ 可积。若 $f$ 连续，$D$ 连通，$g$ 不变号，则有 $\xi\in D$ 使
+ \[
+  \int_D fg=f(\xi)\int_D g .
+ \]
+\end{enumerate}
+\end{proposition}
+\end{courseboard}
+\begin{proof}
+把两个函数在同一闭长方体上补零。对同一分割和同一组选点，线性与保序在有限和中逐项成立，令分割直径趋零即可。由于取绝对值不会放大振幅，$|f|$ 可积，再用 $-|f|\le f\le|f|$。乘积在每块上的振幅不超过 $\|f\|_\infty\omega_k(g)+\|g\|_\infty\omega_k(f)$，乘体积求和即得乘积可积。
+
+最后不妨设 $g\ge0$。设 $m,M$ 为连续函数 $f$ 的最小值与最大值。由 $mg\le fg\le Mg$，当 $\int_D g=0$ 时两边都为零，任取一点即可。否则 $\int_D fg/\int_D g$ 介于 $m,M$ 之间，连通性保证 $f$ 能取到它。若取两个不相接的等体积闭球并让 $f$ 分别恒为 $0,1$，则 $g=1$ 时加权平均为 $1/2$，没有一点能取到。
+\end{proof}
+
+\begin{example}[同一序列的两种极限]
+将 $[0,1]$ 中的有理数排成 $q_1,q_2,\ldots$。在单位正方形上令 $f_m$ 为前 $m$ 条竖线 $x=q_j$ 的示性函数。每个 $f_m$ 仅在有限条线段上间断，积分为零。固定一点，$f_m$ 单调趋向 $f(x,y)=\mathbf1_{\Q}(x)$。极限函数在每一个小矩形上的上确界为 $1$、下确界为 $0$，上和与下和始终差 $1$。
+
+有限阶段的例外集即使逐次增大，并集仍为 Lebesgue 零测集。问题出在极限函数的间断集扩大到了整个正方形。第二十一回交换极限与积分时，须单独检查极限函数的 Riemann 可积性，原因正在这里。
+\end{example}
+
+\BookSection{16.3}{截线与累次积分}
+
+在矩形上先沿每条竖线积分，就把一座立体的体积化为截面积的积分。试取 $f\equiv 1$。矩形 $[a,b]\times[c,d]$ 中每条竖线的长度都是 $d-c$，把它沿横轴再积一次，就得到 $(b-a)(d-c)$。这正是按两边长相乘求矩形面积的算法。把 $1$ 换成变化的高度，沿一条竖线得到的便是随 $x$ 变化的截面积。这样有机会只用一元积分就算出二重积分，避开直接求多元选点和的极限。
+
+这个想法先后要取两次极限：内层极限已由截线可积的假设给出，真正需要证明的是外层积分的存在性及其与重积分的相等关系。
+
+\begin{courseboard}
+\begin{theorem}
+设 $D=[a,b]\times[c,d]$，函数 $f(x,y)\in R([a,b]\times[c,d])$，且 $\forall x\in[a,b]$，
+\[
+I(x)=\int_c^d f(x,y)\,\dd y
+\]
+存在，则定积分 $\int_a^b I(x)\,\dd x$ 存在，且
+\[
+\iint_D f(x,y)\,\dd x\,\dd y
+=\int_a^b I(x)\,\dd x
+=\int_a^b\Bigl(\int_c^d f(x,y)\,\dd y\Bigr)\dd x .
+\]
+若进一步 $\forall y\in[c,d]$，$\int_a^b f(x,y)\,\dd x$ 也存在，则
+\[
+\iint_D f(x,y)\,\dd x\,\dd y=\int_c^d\Bigl(\int_a^b f(x,y)\,\dd x\Bigr)\dd y .
+\]
+\end{theorem}
+\end{courseboard}
+
+左边是一次分割求和取极限所定义的\textbf{重积分}，右边则是先后两次取极限的\textbf{累次积分}。连续函数在矩形上两种次序都能用，是因为每条截线上的限制仍连续。这样把两种累次积分都还原成同一个重积分，就证明了可以换序。反过来，碰到一个积不出的累次积分，也可以先看它来自什么平面区域，借这条路换一个次序。这类把重积分化为累次积分及换序的结论常合称为 Fubini 型定理。
+
+\begin{proof}[定理的证明]
+\textbf{思路：}\enspace  固定每条横向小区间中的选点，把该竖线上的积分夹在一列矩形的上下和之间。再沿横向求和，两边恰是同一二重积分的上下和。
+
+作分割
+\[
+a=x_0<x_1<\cdots<x_n=b,\qquad c=y_0<y_1<\cdots<y_m=d,
+\]
+令 $\Delta_{ij}:=[x_{i-1},x_i]\times[y_{j-1},y_j]$，$|\Delta_{ij}|=(x_i-x_{i-1})(y_j-y_{j-1})$。以下用 $|\Delta|$ 表示小矩形的最大直径。任取
+$\xi_{ij}\in[x_{i-1},x_i]$，$\eta_{ij}\in[y_{j-1},y_j]$。由 $f$ 在 $[a,b]\times[c,d]$ 上可积，
+\[
+\lim_{|\Delta|\to0}\sum_{i,j}f(\xi_{ij},\eta_{ij})|\Delta_{ij}|
+=\iint_D f(x,y)\,\dd x\,\dd y .
+\]
+先看一列中的样点。每个小格都可以自由选点，但若想把一列直接看成一次一元求和，横坐标就得固定。下面左图各点分散在同一列，右图各点落在同一条竖线上。
+
+\begin{center}
+\begin{tikzpicture}[scale=.86,font=\small]
+\foreach \u in {0,7.4} {
+ \begin{scope}[xshift=\u cm]
+ \fill[AnalysisShade] (2,0) rectangle (3.6,3.4);
+ \draw (0,0) rectangle (5.5,3.4);
+ \foreach \t in {.9,2,3.6,4.7} \draw (\t,0)--(\t,3.4);
+ \foreach \t in {.8,1.9,2.6} \draw (0,\t)--(5.5,\t);
+ \node[below] at (2,0) {$x_{i-1}$};
+ \node[below] at (3.6,0) {$x_i$};
+ \node[left] at (0,.8) {$y_{j-1}$};
+ \node[left] at (0,1.9) {$y_j$};
+ \draw[thick,CourseResult] (2,.8) rectangle (3.6,1.9);
+ \end{scope}
+}
+\foreach \x/\y in {2.19/.42,3.22/1.17,2.64/2.36,2.99/3.14}
+ \fill (\x,\y) circle (2pt);
+\node at (2.5,1.43) {$\Delta_{ij}$};
+\draw[CourseResult,thick] (10.2,0) node[below] {$\xi_i$}--(10.2,3.4);
+\foreach \y in {.42,1.17,2.36,3.14} \fill (10.2,\y) circle (2pt);
+\end{tikzpicture}
+\end{center}
+
+有界可积函数在小格上未必取到最大值、最小值。记 $m_{ij}:=\inf_{\Delta_{ij}}f$，$M_{ij}:=\sup_{\Delta_{ij}}f$，则
+\[
+\sum_{i,j}f(\xi_{ij},\eta_{ij})|\Delta_{ij}|
+=\sum_{i,j}f(\xi_{ij},\eta_{ij})(x_i-x_{i-1})(y_j-y_{j-1}),
+\]
+且
+\[
+\sum_{i,j}m_{ij}(x_i-x_{i-1})(y_j-y_{j-1})
+\le\sum_{i,j}f(\xi_{ij},\eta_{ij})|\Delta_{ij}|
+\le\sum_{i,j}M_{ij}(x_i-x_{i-1})(y_j-y_{j-1}),
+\]
+而两端当 $|\Delta|\to0$ 时都趋于 $\iint_D f(x,y)\,\dd x\,\dd y$。
+
+另一方面，固定 $x\in[a,b]$，由 $I(x)$ 的定义，
+\[
+I(x)=\lim_{\max_j(y_j-y_{j-1})\to0}\sum_j f(x,\eta_j)(y_j-y_{j-1}),
+\]
+其中 $\eta_j\in[y_{j-1},y_j]$。于是对 $\xi_i\in[x_{i-1},x_i]$ 有部分和
+\[
+\sum_i\Bigl(\sum_j f(\xi_i,\eta_j)(y_j-y_{j-1})\Bigr)(x_i-x_{i-1}),
+\]
+从 $\sum_i I(\xi_i)(x_i-x_{i-1})$ 中减去这一和，差为
+\[
+\sum_i\Bigl(\int_c^d f(\xi_i,y)\,\dd y-\sum_j f(\xi_i,\eta_j)(y_j-y_{j-1})\Bigr)(x_i-x_{i-1}),
+\]
+先固定 $x$ 方向的分割和各选点 $\xi_i$，再令 $y$ 方向的模 $\max_j(y_j-y_{j-1})\to0$，上式对有限个 $i$
+一致地趋于 $0$。但当横向分割也改变时，取样点的数目不再固定。为避免把逐点收敛当作一致收敛，直接用矩形的上下和夹住外层选点和。
+
+最后，由 $I(\xi_i)=\int_c^d f(\xi_i,y)\,\dd y$ 及 $m_{ij}\le f\le M_{ij}$，
+\begin{align*}
+\sum_i\Bigl(\sum_j m_{ij}(y_j-y_{j-1})\Bigr)(x_i-x_{i-1})
+&\le\sum_i I(\xi_i)(x_i-x_{i-1})\\
+&\le\sum_i\Bigl(\sum_j M_{ij}(y_j-y_{j-1})\Bigr)(x_i-x_{i-1}),
+\end{align*}
+对任一趋细的横向分割，另取纵向分割也趋细，则两端都趋于 $\iint_D f(x,y)\,\dd x\,\dd y$，故 $\int_a^b I(x)\,\dd x$ 存在，且
+\[
+\iint_D f(x,y)\,\dd x\,\dd y=\int_a^b I(x)\,\dd x .
+\]
+\end{proof}
+
+\noindent\textbf{把两次取极限的顺序排好：} 前面试过的加减同一项的办法也能走通。记二重积分为 $A$，横、纵分割为 $P,Q$，在第 $i$ 列和第 $j$ 行分别取 $\xi_i,\eta_j$，令
+\[
+ T(P)=\sum_i I(\xi_i)\Delta x_i,\qquad
+ S(P,Q)=\sum_{i,j} f(\xi_i,\eta_j)\Delta x_i\Delta y_j .
+\]
+要证 $T(P)$ 逼近 $A$，先写成
+\[
+ |T(P)-A|\le |T(P)-S(P,Q)|+|S(P,Q)-A|.
+\]
+右边的第二项只要求两个网格都细。给定 $\eps>0$，由二重可积性，取 $\delta>0$，使 $\|P\|,\|Q\|<\delta$ 时第二项小于 $\eps/2$。这里分割的模取最长小区间的长度，小矩形的直径就小于 $\sqrt2\,\delta$。
+
+现在任取 $\|P\|<\delta$ 及其样点。这才为第一项选 $Q$。对每一个已经选好的 $\xi_i$，有 $\delta_i>0$，只要 $\|Q\|<\delta_i$，就有
+\[
+ \left| I(\xi_i)-\sum_j f(\xi_i,\eta_j)\Delta y_j\right|
+ <\frac{\eps}{2(b-a)}.
+\]
+取 $\|Q\|<\min(\delta,\delta_1,\ldots,\delta_n)$，乘上各列的宽度再相加，第一项就小于 $\eps/2$。最后得到 $|T(P)-A|<\eps$。看清结论里的量，$T(P)$ 根本不含 $Q$，所以辅助分割 $Q$ 可以等看过所有 $\xi_i$ 后再选。对 $P$ 的要求始终只有同一个 $\delta$。
+
+若 $f$ 在闭矩形上连续，每条横、竖截线上的限制都连续，两种顺序自然都能用。如果只知道二重积分存在，能否把内层积分的存在也顺手推出来？
+
+\begin{example}
+设
+\[
+f(x,y)=
+\begin{cases}
+\dfrac{1}{k}, & x=\dfrac{1}{k},\ y\in\Q,\\[2mm]
+0, & \text{其他},
+\end{cases}
+\]
+其中 $k\in\Z_+$。函数 $f$ 在 $D=[0,1]\times[0,1]$ 上满足 $0\le f(x,y)\le x$，故在 $x=0$ 上连续。其余各点若横坐标不等于任何 $1/k$，在某个邻域内函数恒为零。于是间断点只可能落在 $x=1/k$ 的可数条直线上，故 Riemann 可积。固定 $y$，$f(\cdot,y)$ 只可能在 $x=1/k$ 处非零，在其余点都连续，故可积。每段都可取无理横坐标作样点，故其积分为 $0$。于是
+\[
+0=\iint_D f(x,y)\,\dd x\,\dd y=\int_0^1\Bigl(\int_0^1 f(x,y)\,\dd x\Bigr)\dd y .
+\]
+若先对 $y$ 积分，则当 $x=1/k$ 时，$f(x,\cdot)$ 在有理点取 $1/k$、无理点取 $0$，故不 Riemann 可积。对其余的 $x$，截面积分为 $0$。因此，前一定理中要求每个内层 Riemann 积分存在的条件不能去掉。在 $x=1/k$ 处若写内层积分等于 $1/k$，就只看了有理样点。改在每一段选无理样点，同样细的分割却给出 $0$。若按 Lebesgue 意义积分，这一条竖线上的非零点也只是一可数集，积分等于 $0$。
+
+究竟需要多少条这样的竖线？把 $k\ge2$ 时各条竖线 $x=1/k$ 上的函数值都改成零，只留下 $x=1$ 这一条。所得的 $g$ 仅当 $x=1$ 且 $y\in\Q$ 时取 $1$，其余处取零。沿 $x=1-\delta$ 切一刀（$0<\delta<1$），只有右边宽 $\delta$ 的窄条对上和有贡献，故上和为 $\delta$，下和为零。让 $\delta$ 趋零，二重积分就等于零。可是在 $x=1$ 上，无论怎样分割，上和恒为 $1$，下和恒为 $0$。一条竖线就够了。
+\end{example}
+
+上面的反例表明，在 Riemann 积分框架下，哪怕只有一条竖线不可积，也不能直接写出每点有定义的内层积分。到了实变函数中，Lebesgue 积分允许略去零测集上的例外截线，因此有更宽松的 Fubini 定理。
+
+\begin{remark}[实变函数中的 Fubini 定理]
+设 $f$ 在 $D$ 上 Riemann 可积，则 $f$ 在 $D$ 上 Lebesgue 可积，并且对几乎所有的 $x$，截面积分
+\[
+I(x)=\int_{D_x}f(x,y)\,\dd y,\qquad D_x:=\{y:(x,y)\in D\}
+\]
+存在，且
+\[
+\iint_D f(x,y)\,\dd x\,\dd y=\int I(x)\,\dd x=\int J(y)\,\dd y .
+\]
+这里 $I(x)$ 表示竖直截面积分，水平方向则记 $J(y)=\int_{\{x:(x,y)\in D\}}f(x,y)\,\dd x$。各积分按 Lebesgue 意义理解，例外的零测集上可补为零。矩形上的 Riemann 可积函数有界且间断集为零测集，因而 Lebesgue 可测且绝对可积，满足 Lebesgue Fubini 定理的条件；它不要求每条截线都可积，不能从前一个定理直接推出。
+\end{remark}
+
+\medskip
+\noindent\textbf{X 型区域：} 若
+\[
+D=\bigl\{(x,y):a\le x\le b,\ \varphi_1(x)\le y\le\varphi_2(x)\bigr\},
+\]
+其中 $\varphi_1,\varphi_2$ 在 $[a,b]$ 上连续，且 $\forall x\in[a,b]$，$\varphi_1(x)\le\varphi_2(x)$，则称
+$D$ 为 X 型区域。几何上，$D$ 被竖直线 $x=x_0$ 截得的截段恰为
+$[\varphi_1(x_0),\varphi_2(x_0)]$。把 $x,y$ 的角色互换，若可表为 $c\le y\le d$ 且 $\psi_1(y)\le x\le\psi_2(y)$，其中两端点函数连续，就称为 Y 型区域。名称指外层积分的变量。
+
+\begin{center}
+\begin{tikzpicture}[scale=.94,font=\small]
+\draw (0,0) rectangle (5.4,3.6);
+\filldraw[fill=AnalysisShade] (0,.55)--(5.4,1.35)--(5.4,2.9) .. controls (3.6,3.6) and (1.8,1.9)..(0,2.55)--cycle;
+\draw[dashed] (2.7,0)--(2.7,3.6);
+\draw[very thick,CourseResult] (2.7,.95)--(2.7,2.744);
+\node[below] at (2.7,0) {$x_0$};
+\node[below] at (0,0) {$a$};
+\node[below] at (5.4,0) {$b$};
+\node[left] at (0,0) {$c$};
+\node[left] at (0,3.6) {$d$};
+\node[above right] at (2.7,.95) {$\varphi_1(x_0)$};
+\node[below right] at (2.7,2.744) {$\varphi_2(x_0)$};
+\node at (1.15,1.55) {$D$};
+\node at (1,3.08) {$0$};
+\node at (4.18,.54) {$0$};
+\begin{scope}[xshift=9.05cm,yshift=1.8cm]
+ \filldraw[fill=AnalysisShade,even odd rule] (0,0) ellipse (2.34 and 1.8) (0,0) ellipse (1.19 and .82);
+ \draw[dashed] (0,-2)--(0,2);
+ \draw[very thick,CourseResult] (0,-1.8)--(0,-.82) (0,.82)--(0,1.8);
+ \node at (0.56,0) {$0$};
+ \node at (1.68,0) {$E$};
+ \node[right] at (0,1.27) {$E_x$};
+ \node[below] at (0,-1.8) {$x$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+左图中把 $D$ 以外的值补作零，积分时只剩中间一段。右图中的区域有孔，一条竖线可能截得两段。沿这条线积分时要把两段相加，或在孔内也补零。若直接从最下端积到最上端而沿用原公式，就把孔也算进去了。一般的边界甚至未必能用有限条这样的端点函数描述。
+
+于是上述定理可修改为：函数 $f(x,y)$ 在 X 型区域 $D$ 上可积，且 $\forall x\in[a,b]$，
+\[
+I(x)=\int_{\varphi_1(x)}^{\varphi_2(x)}f(x,y)\,\dd y
+\]
+存在，则定积分 $\int_a^b I(x)\,\dd x$ 存在，且
+\[
+\iint_D f(x,y)\,\dd x\,\dd y
+=\int_a^b I(x)\,\dd x
+=\int_a^b\Bigl(\int_{\varphi_1(x)}^{\varphi_2(x)}f(x,y)\,\dd y\Bigr)\dd x .
+\]
+
+\begin{proof}[证明（延拓）]
+\textbf{思路：}\enspace  在区域外补零，使每条竖线的积分区间都一样长。新增的间断点只可能落在边界上。
+
+取
+\[
+c=\min_{x\in[a,b]}\varphi_1(x)-1,\qquad d=\max_{x\in[a,b]}\varphi_2(x)+1,\qquad
+R=[a,b]\times[c,d],
+\]
+并令
+\[
+\tilde f(x,y)=
+\begin{cases}
+f(x,y), & (x,y)\in D,\\
+0, & (x,y)\notin D .
+\end{cases}
+\]
+两条连续边界曲线的图像为零测集，因为在足够细的横向分割上，高度振幅可一致地任意小。连同两侧竖直线段仍为零测集，故 $D$ 可求面积。由零延拓约定，$\tilde f$ 在 $R$ 上可积，而每条竖线上的积分恰为 $I(x)$。对 $\tilde f$ 应用矩形情形的定理即可。
+\end{proof}
+
+\begin{example}
+计算累次积分
+\[
+\int_0^1\dd x\int_x^{\sqrt{x}}\frac{\sin y}{y}\,\dd y .
+\]
+\end{example}
+
+\begin{solution}
+不易直接求出 $\sin y/y$ 的原函数。若能先对 $x$ 积分，就可用水平截线的长度消去分母中的 $y$。在 $y=0$ 处先按连续性补值。
+\begin{align*}
+\int_0^1\dd x\int_x^{\sqrt{x}}\frac{\sin y}{y}\,\dd y
+&=\iint_{\substack{0\le x\le1\\ x\le y\le\sqrt{x}}}\frac{\sin y}{y}\,\dd x\,\dd y
+=\iint_{\substack{0\le y\le1\\ y^2\le x\le y}}\frac{\sin y}{y}\,\dd x\,\dd y \\
+&=\int_0^1\frac{\sin y}{y}\,\dd y\int_{y^2}^{y}\dd x
+=\int_0^1\frac{\sin y}{y}(y-y^2)\,\dd y \\
+&=\int_0^1\sin y\,(1-y)\,\dd y=1-\sin 1 .
+\end{align*}
+换序时先投影到 $y$ 轴，得 $0\le y\le1$。再从 $x\le y$ 读出右端点，从 $y\le\sqrt{x}$ 读出左端点 $y^2$。最后一步分部积分，$\int_0^1 y\sin y\,\dd y=-\cos1+\sin1$。
+
+\begin{center}
+\begin{tikzpicture}[scale=3.26,font=\small,>=Stealth]
+\draw[->] (-.1,0)--(1.28,0) node[right] {$x$};
+\draw[->] (0,-.1)--(0,1.22) node[above] {$y$};
+\filldraw[fill=AnalysisShade] (0,0) -- (1,1) plot[domain=1:0,samples=50] (\x*\x,\x) --cycle;
+\draw[CourseResult,very thick] (.36,.6)--(.6,.6);
+\draw[dashed] (0,.6) node[left] {$y$}--(.36,.6)--(.36,0) node[below] {$y^2$};
+\draw[dashed] (.6,.6)--(.6,0) node[below] {$y$};
+\node[right] at (1,1) {$(1,1)$};
+\node[left] at (.34,.81) {$y=\sqrt{x}$};
+\node[below right] at (.72,.74) {$y=x$};
+\draw[->] (.49,.63)--(.68,1.17) node[above] {水平截长 $y-y^2$};
+\end{tikzpicture}
+\end{center}
+
+这里被积函数在 $y=0$ 处无定义，应补充定义
+\[
+f(x,y)=
+\begin{cases}
+\dfrac{\sin y}{y}, & (x,y)\in D,\ y\ne0,\\[2mm]
+1, & y=0,
+\end{cases}
+\]
+它在这个闭区域上连续，故上述计算合法。只改原点的值，改成任意有限数也不影响本题各层积分。若一次改动整条线上的值，就要重新核实截线的可积性，前面的例子已说明原因。
+
+若将 $\sin y/y$ 换成 $1/\sqrt y$，能否照样在零点填个数？此时任意小的右邻域内函数都无界，补值无法把它变成通常的 Riemann 可积函数。即使
+\[
+ \lim_{\delta\downarrow0}\int_\delta^1\frac{\dd y}{\sqrt y}
+ =\lim_{\delta\downarrow0}2(1-\sqrt{\delta})=2,
+\]
+这里算的仍是反常积分，得另行论证换序。
+\end{solution}
+
+\medskip
+\noindent\textbf{化三重积分为累次积分：} 把二重积分的延拓与上下和估计升至三维，便得到两种常用算路：先沿一条坐标轴积分、再在投影底面上求二重积分（投影法，即“先一后二”）；或者先用平行平面切片求截面积分、再沿法向坐标求一元积分（切片法，即“先二后一”）。
+
+\begin{courseboard}
+\begin{theorem}[三重积分的投影法]
+设 $\Omega\subseteq\R^2$ 是可求面积的有界闭区域，$\varphi(x,y)$、$\psi(x,y)$ 在 $\Omega$ 上连续，满足 $\varphi\le\psi$，且
+$\forall(x,y)\in\Omega^\circ$，$\varphi(x,y)<\psi(x,y)$。记
+\[
+D=\bigl\{(x,y,z):(x,y)\in\Omega,\ \varphi(x,y)\le z\le\psi(x,y)\bigr\}.
+\]
+若函数 $f(x,y,z)$ 在 $D$ 上连续，则
+\[
+I(x,y)=\int_{\varphi(x,y)}^{\psi(x,y)}f(x,y,z)\,\dd z
+\]
+在 $\Omega$ 上可积，且有
+\[
+\iiint_D f(x,y,z)\,\dd x\,\dd y\,\dd z
+=\iint_\Omega I(x,y)\,\dd x\,\dd y
+=\iint_\Omega\dd x\,\dd y\Bigl(\int_{\varphi(x,y)}^{\psi(x,y)}f(x,y,z)\,\dd z\Bigr).
+\]
+\end{theorem}
+\end{courseboard}
+
+\noindent 边界上的上下限允许相等，此时截线退化为一点，该处的内层积分为零。只要两张曲面在底面内部始终分开，便不必强求边沿也严格分开。
+
+\begin{proof}
+上下两张连续函数的图像都是三维零测集。用细网格分底面，各块上图像可盖在高度任意小的薄柱内，这是函数一致连续的结果。侧面包含于 $\partial\Omega$ 与一个有界区间的直积，体积也为零。故 $D$ 可求体积。将 $f$ 向外补零后，矩形情形的上下和证明只须把外层小区间改成小矩形，即得结论。
+\end{proof}
+
+\begin{remark}[三重积分的切片法]
+设 $D\subseteq\R^3$ 是包含于带域 $\{a\le z\le b\}$ 内的有界 Jordan 可测集，$f\in R(D)$。对每个 $z\in[a,b]$，记水平截面为 $D_z:=\{(x,y):(x,y,z)\in D\}$。若每个 $D_z$ 都是二维 Jordan 可测集，且内层二重 Riemann 积分 $J(z):=\iint_{D_z}f(x,y,z)\,\dd x\,\dd y$ 均存在（当 $D_z$ 二维面积为零时该积分为零），则 $J(z)$ 在 $[a,b]$ 上 Riemann 可积，且
+\[
+\iiint_D f(x,y,z)\,\dd x\,\dd y\,\dd z=\int_a^b\dd z\Bigl(\iint_{D_z}f(x,y,z)\,\dd x\,\dd y\Bigr).
+\]
+其证明同样只需将 $f$ 零延拓至包住 $D$ 的闭长方体 $R\times[a,b]$，按 $z$ 方向取样后以三维 Darboux 上下和夹住外层 Riemann 和即可。
+\end{remark}
+
+\begin{center}
+\begin{tikzpicture}[scale=.8,font=\small,>=Stealth]
+\draw[->] (0,0)--(5.3,0) node[right] {$y$};
+\draw[->] (0,0)--(-1.25,-1.2) node[left] {$x$};
+\draw[->] (0,0)--(0,4.5) node[above] {$z$};
+\filldraw[fill=AnalysisShade] (2.5,-.52) ellipse (2.15 and .62);
+\node at (3.6,-.56) {$\Omega$};
+\draw (.35,.92)--(.35,3.25) (4.65,1.25)--(4.65,3.67);
+\foreach \v/\w in {.92/.33,3.25/.42}{
+ \draw (.35,\v) .. controls (2.3,\v+.87) and (2.9,\v-.27).. (4.65,\v+\w)
+ ..controls (2.9,\v-1.04) and (1.84,\v+.28)..(.35,\v);
+}
+\foreach \x/\y/\z in {1/.88/3.2,2.5/.82/3.15,3.8/.8/3.15}
+ {\draw[very thick,CourseResult] (\x,\y)--(\x,\z);
+  \draw[dashed] (\x,\y)--(\x,-.49);}
+\node[above] at (2.46,3.67) {$z=\psi(x,y)$};
+\node at (2.4,1.69) [fill=white] {$z=\varphi(x,y)$};
+\begin{scope}[xshift=9cm]
+ \draw[->] (0,-.82)--(0,4.6) node[above] {$z$};
+ \draw[dashed] (0,-.5) node[left] {$a$}--(2.85,-.5);
+ \draw[dashed] (0,4) node[left] {$b$}--(2.85,4);
+ \draw (2.85,1.75) ellipse (2 and 2.25);
+ \filldraw[fill=AnalysisShade,draw=CourseResult] (2.85,2.6) ellipse (1.85 and .47);
+ \draw[dashed] (0,2.6) node[left] {$z$}--(.99,2.6);
+ \node at (2.85,2.6) {$D_z$};
+ \draw[dashed] (2.85,1.4) ellipse (1.97 and .53);
+ \draw[dashed] (2.85,.36) ellipse (1.56 and .39);
+\end{scope}
+\end{tikzpicture}
+\end{center}
+左图从底面的一点出发，沿竖线积分（投影法）。右图从轴上的一点出发，沿水平截面积分（切片法）。绕轴旋转得到的立体尤其适合右图的办法，因为平行截面往往是圆盘或圆环。选哪一种，既要看柱面、球面或椭球面的方程，也要看被积函数沿什么方向最简单。
+
+\begin{example}
+计算 $\R^3$ 中以柱面 $x^2+y^2=a^2$ 与 $x^2+z^2=a^2$（$a>0$）为边界且含有原点的立体的体积 $V$。
+\end{example}
+
+\begin{solution}
+先决定取柱面的哪一侧。原点同时满足 $x^2+y^2<a^2$ 与 $x^2+z^2<a^2$，故要取两柱的公共内部，连同边界一起算。两个柱面含有共同变量 $x$。固定它以后，$y,z$ 分别在两个等长区间内独立变化，截面是正方形。
+记该立体在第一卦限中的部分为
+\begin{align*}
+D&=\bigl\{(x,y,z):x,y,z\ge0,\ x^2+y^2\le a^2,\ x^2+z^2\le a^2\bigr\}\\
+&=\bigl\{(x,y,z):0\le z\le\sqrt{a^2-x^2},\ x^2+y^2\le a^2,\ x,y\ge0\bigr\}.
+\end{align*}
+把 $D$ 向下投影到 $xy$ 平面。凡满足第一条不等式的非负点 $(x,y)$ 都可以取 $z=0$，故投影恰是四分之一圆盘。过投影中的一点向上，线段顶端由第二条不等式确定，在边界 $x=a$ 处上下限重合为零。
+\begin{center}
+\begin{tikzpicture}[font=\small,scale=1.02,>=Stealth]
+\begin{scope}[x={(.99cm,-.43cm)},y={(.56cm,.39cm)},z={(0cm,.93cm)}]
+ \draw[->] (0,0,0)--(3.95,0,0) node[right] {$x$};
+ \draw[->] (0,0,0)--(0,4.24,0) node[above left] {$y$};
+ \draw[->] (0,0,0)--(0,0,3.8) node[above] {$z$};
+ \filldraw[fill=AnalysisShade] (0,0,0)--(3,0,0) plot[domain=0:90,samples=51] ({3*cos(\x)},{3*sin(\x)},0)--cycle;
+ \draw plot[domain=0:90,samples=51] ({3*cos(\x)},0,{3*sin(\x)});
+ \draw plot[domain=0:90,samples=51] ({3*cos(\x)},{3*sin(\x)},{3*sin(\x)});
+ \draw (0,0,3)--(0,3,3)--(0,3,0);
+ \draw[CourseResult,very thick] (1.8,0,0)--(1.8,2.4,0)--(1.8,2.4,2.4)--(1.8,0,2.4)--cycle;
+ \draw[CourseResult,thick] (1.8,1.2,0)--(1.8,1.2,2.4);
+ \fill (1.8,1.2,0) circle (1.5pt);
+ \node[below] at (1.8,0,0) {$x_0$};
+ \node[below] at (3,0,0) {$a$};
+\end{scope}
+\begin{scope}[xshift=7.25cm,yshift=-.97cm]
+ \draw[->] (0,0)--(4.25,0) node[right] {$y$};
+ \draw[->] (0,0)--(0,4.12) node[above] {$z$};
+ \filldraw[draw=CourseResult,thick,fill=AnalysisShade] (0,0) rectangle (3.2,3.2);
+ \draw[CourseResult,thick] (1.6,0)--(1.6,3.2);
+ \node[above] at (1.6,3.2) {$x=x_0$};
+ \node[below] at (3.2,0) {$\sqrt{a^2-x_0^2}$};
+ \node[left] at (0,3.2) {$\sqrt{a^2-x_0^2}$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+只在第一卦限里积分得到 $\iiint_D 1\,\dd x\,\dd y\,\dd z=|D|$。三坐标可独立改号，八块全等。按投影法先对 $z$ 积分，得
+\begin{align*}
+V=8|D|
+&=8\iint_{\substack{x^2+y^2\le a^2\\ x,y\ge0}}\Bigl(\int_0^{\sqrt{a^2-x^2}}\dd z\Bigr)\dd x\,\dd y
+=8\int_0^a\sqrt{a^2-x^2}\,\dd x\int_0^{\sqrt{a^2-x^2}}\dd y \\
+&=8\int_0^a(a^2-x^2)\,\dd x=\frac{16}{3}a^3 .
+\end{align*}
+也可以一开始就保留正负号，直接用切片法：固定共同变量 $x\in[-a,a]$，垂直于 $x$ 轴的截面是边长 $2\sqrt{a^2-x^2}$ 的正方形，故
+\[
+ V=\int_{-a}^a 4(a^2-x^2)\,\dd x=\frac{16}{3}a^3.
+\]
+两次计算中，前一次的系数 $8$ 在后一次分成了正方形面积中的 $4$ 和偶函数积分带来的 $2$。
+\end{solution}
+
+\begin{example}
+计算
+\[
+\iiint_D(x+y+z)^2\,\dd x\,\dd y\,\dd z,\qquad
+D:=\Bigl\{(x,y,z):\frac{x^2}{a^2}+\frac{y^2}{b^2}+\frac{z^2}{c^2}\le1\Bigr\}.
+\]
+这里 $a,b,c$ 均为正数。
+\end{example}
+
+\begin{solution}
+等值面给了第一条线索。固定 $x+y+z=t$，在这张斜平面上被积函数恒等于 $t^2$。若 $a=b=c$，转动球体不改变它，沿 $(1,1,1)$ 的方向切，随即得到熟悉的圆盘。现在三个半轴未必等长，斜着切出来的椭圆有多大？直接从方程里还不容易看出。
+
+把 $(x+y+z)^2$ 展开再看。$D$ 是单位球沿三条坐标轴分别按 $a,b,c$ 伸缩得到的椭球。即使半轴长互不相等，$D$ 仍关于 $xOy$、$yOz$、$zOx$ 三个坐标平面对称。以 $xy$ 为例，在 $x>0$ 的一半任选细分割和样点，向另一半作镜像分割，取对称样点。每两块的体积相等，函数值相反，选点和就抵消了。取极限即得积分为零。对 $yz$ 改变 $y$ 的符号，对 $xz$ 改变 $x$ 的符号，便有
+\[
+\iiint_D xy\,\dd x\,\dd y\,\dd z=\iiint_D yz\,\dd x\,\dd y\,\dd z
+=\iiint_D xz\,\dd x\,\dd y\,\dd z=0 .
+\]
+下求 $\iiint_D x^2\,\dd x\,\dd y\,\dd z$。对任意 $x_0\in[-a,a]$，令
+\[
+D_{x_0}:=D\cap\{x=x_0\}
+=\Bigl\{(x_0,y,z):\frac{y^2}{b^2}+\frac{z^2}{c^2}\le1-\frac{x_0^2}{a^2}\Bigr\},
+\]
+把切下的平面正对自己，记 $\lambda=\sqrt{1-x_0^2/a^2}$。这个椭圆在 $y,z$ 方向的半轴分别为 $b\lambda,c\lambda$。
+\begin{center}
+\begin{tikzpicture}[scale=.89,font=\small,>=Stealth]
+\draw (0,0) ellipse (2.83 and 1.78);
+\draw[dashed] (0,0) ellipse (2.83 and .55);
+\draw[->] (-3.2,0)--(3.5,0) node[right] {$x$};
+\draw[->] (0,-1.99)--(0,2.18) node[above] {$z$};
+\draw[->] (-1.05,-1.05)--(.89,.89) node[right] {$y$};
+\filldraw[draw=CourseResult,fill=AnalysisShade] (1.56,0) ellipse (.46 and 1.45);
+\draw[dashed] (1.56,1.45)--(1.56,-1.81) node[below] {$x_0$};
+\node[below] at (2.9,0) {$a$};
+\begin{scope}[xshift=7.63cm]
+ \filldraw[fill=AnalysisShade,draw=CourseResult] (0,0) ellipse (2.3 and 1.45);
+ \draw[->] (-2.7,0)--(2.98,0) node[right] {$y$};
+ \draw[->] (0,-1.9)--(0,2.18) node[above] {$z$};
+ \node[below right] at (2.25,0) {$b\lambda$};
+ \node[above right] at (0,1.45) {$c\lambda$};
+ \node at (-1,-.51) {$D_{x_0}$};
+\end{scope}
+\end{tikzpicture}
+\end{center}
+这里用的是椭圆片的二维面积，若把它当作三维集合求体积，只会得到零。它是面积为 $\pi bc\Bigl(1-\dfrac{x_0^2}{a^2}\Bigr)$ 的椭圆形截面，在 $x_0=\pm a$ 时退化成一点。故
+\[
+\iiint_D x^2\,\dd x\,\dd y\,\dd z
+=\int_{-a}^{a}\dd x\,x^2\Bigl(\iint_{D_x}\dd y\,\dd z\Bigr)
+=\int_{-a}^{a}\dd x\,x^2\cdot\pi bc\Bigl(1-\frac{x^2}{a^2}\Bigr)
+=\frac{4}{15}\pi a^3bc .
+\]
+最后一个一元积分只需算 $2\pi bc\bigl(a^3/3-a^3/5\bigr)$。将坐标与相应的半轴长度一起循环替换，得
+\[
+\iiint_D y^2\,\dd x\,\dd y\,\dd z=\frac{4}{15}\pi ab^3c,\qquad
+\iiint_D z^2\,\dd x\,\dd y\,\dd z=\frac{4}{15}\pi abc^3 .
+\]
+于是
+\[
+\iiint_D(x+y+z)^2\,\dd x\,\dd y\,\dd z
+=\iiint_D(x^2+y^2+z^2)\,\dd x\,\dd y\,\dd z
+=\frac{4}{15}\pi abc\,(a^2+b^2+c^2).
+\]
+\end{solution}
+
+第一种切法想把整个平方一起处理，展开以后却可以让每一项选自己的轴。一个区域若没有统一好用的切法，也可以先把它分开，再为每一块选合适的投影。
+
+\BookSection{16.4}{重积分的变量替换}
+
+把半径和角度取作坐标，圆盘的参数范围会变成矩形。但相同的角度增量在外圈扫过的弧更长，所以新坐标中的小矩形不能直接当作原图的面积。如何从导数读出这个面积倍率？
+
+希望计算的是 $\int_\Omega f(x,y)\,\dd x\dd y$，却想改在参数域 $D$ 上做。写出两个坐标函数
+\[
+ (u,v)\stackrel{\varphi}{\longmapsto}
+ (x(u,v),y(u,v))\longmapsto f\bigl(x(u,v),y(u,v)\bigr).
+\]
+这样做可能让边界变简单，也可能把被积函数化简。可是直接在 $D$ 上积分 $f\circ\varphi$ 行吗？试把单位正方形的横坐标放大一倍，纵坐标不变。常函数 $1$ 复合后仍为 $1$，要求的面积却从 $1$ 变成 $2$。回想一元换元公式，复合时还要带上一个导数因子。在平面上，导数是个矩阵，应从中取出哪个数？
+
+\noindent\textbf{基于直观的推导：} 先设 $\varphi$ 是导数处处可逆的 $C^1$ 单射。考虑平面区域 $D$ 在映射 $\varphi$ 下的像 $\Omega=\varphi(D)$。在 $D$ 中取以 $(u_0,v_0)$ 为左下角、边长分别为 $\dd u,\dd v$ 的小矩形，其四个顶点为
+\[
+(u_0,v_0),\quad (u_0+\dd u,v_0),\quad (u_0,v_0+\dd v),\quad (u_0+\dd u,v_0+\dd v).
+\]
+经 $\varphi$ 映后，得到 $\Omega$ 中以 $(x_0,y_0)=\varphi(u_0,v_0)$ 为对应点的小曲边四边形。例如
+\[
+\varphi(u_0+\dd u,v_0)
+=(x_0,y_0)+\left(\frac{\partial x}{\partial u},\frac{\partial y}{\partial u}\right)_{(u_0,v_0)}\dd u+o(\dd u),
+\]
+简记 $p=(u_0,v_0)$，$q=\varphi(p)$，$h=(\dd u,\dd v)^{\mathsf T}$。在这段直观推导中，$\dd u,\dd v$ 是两个很小的正数。左上角和右上角分别映到
+\[
+ q+\partial_v\varphi(p)\dd v+o(\dd v),\qquad
+ q+D\varphi(p)h+o(|h|).
+\]
+后一式的一阶增量正好是两个方向的一阶增量之和。
+
+\begin{center}
+\begin{tikzpicture}[scale=.91,font=\small,>=Stealth]
+ \draw[rounded corners] (-.85,-.78) rectangle (3.81,2.57);
+ \node at (-.4,2.16) {$D$};
+ \filldraw[fill=AnalysisShade] (.2,.21) rectangle (3.03,1.85);
+ \node[below] at (1.65,.21) {$\dd u$};
+ \node[right] at (3.03,1) {$\dd v$};
+ \node[below left] at (.2,.21) {$p$};
+ \node at (1.65,1.05) {$\Delta D_k$};
+ \draw[->] (4.12,.98)--(5.42,.98) node[midway,above] {$\varphi$};
+ \draw (8.62,.98) ellipse (3.01 and 2.06);
+ \node at (6.6,2.18) {$\Omega$};
+ \filldraw[fill=AnalysisShade] (6.57,-.12) ..controls (7.13,-.29) and (8.62,.46)..(9.32,.46)
+ ..controls (9.88,.87) and (10.32,1.82)..(10.16,2.17)
+ ..controls (9.37,2.48) and (8.69,1.39)..(7.42,1.52)
+ ..controls (7.18,.79) and (6.66,.34)..cycle;
+ \draw[thick,dashed,CourseResult] (6.57,-.12)--(9.2,.37)--(9.96,2.08)--(7.33,1.59)--cycle;
+ \node[below left] at (6.57,-.12) {$q$};
+ \node at (8.67,1.06) {$\Delta\Omega_k$};
+\end{tikzpicture}
+\end{center}
+
+右图中，实线是实际的像，虚线是略去高阶项后由四个顶点得到的平行四边形。因此，这个小曲边四边形近似于由向量
+\[
+\left(\frac{\partial x}{\partial u},\frac{\partial y}{\partial u}\right)\dd u,
+\qquad
+\left(\frac{\partial x}{\partial v},\frac{\partial y}{\partial v}\right)\dd v
+\]
+张成的平行四边形。给平面向量添上值为零的第三个分量，利用叉积算得面积为
+\[
+\operatorname{Area}
+=\left|\left(\frac{\partial x}{\partial u},\frac{\partial y}{\partial u}\right)
+\times\left(\frac{\partial x}{\partial v},\frac{\partial y}{\partial v}\right)\right|\dd u\dd v
+=\left|\det
+\begin{pmatrix}
+\dfrac{\partial x}{\partial u} & \dfrac{\partial x}{\partial v}\\[6pt]
+\dfrac{\partial y}{\partial u} & \dfrac{\partial y}{\partial v}
+\end{pmatrix}\right|\dd u\dd v.
+\]
+于是
+\begin{align*}
+f(x_0,y_0)V(\Delta\Omega)
+&\approx f(x_0,y_0)|\det D\varphi(u_0,v_0)|\dd u\dd v\\
+&=f\circ\varphi(u_0,v_0)\,|\det D\varphi(u_0,v_0)|V(\Delta_{uv}),
+\end{align*}
+其中 $|\det D\varphi|$ 就是直观上面积的倍率。此时把 $D$ 中的一小块 $\Delta D_k$ 映到 $\Delta\Omega_k$，等号左边恰是像域选点和中的一项，右边也成了参数域选点和中的一项。把各项加起来，便猜到
+\[
+\int_\Omega f(x,y)\dd x\dd y
+=\int_D f\circ\varphi(u,v)|\det D\varphi(u,v)|\dd u\dd v.
+\]
+
+四个顶点的近似还不能担保整块的面积近似。即使对一小块有估计，整个分割的块数又在增加，误差加起来是否仍小？下面要把估计做成同一精度下对全部小块都有效的形式。
+
+\begin{courseboard}
+\begin{theorem}
+设 $D\subseteq\R^n$ 为开集，$\varphi:D\to\R^n$ 为 $C^1$ 单射，且 $D\varphi$ 在 $D$ 上处处非退化。设 $S\Subset D$ 为 Jordan 可测集，且 $f$ 在 $\varphi(S)$ 上可积。则
+\[
+\int_{\varphi(S)}f(y)\dd y
+=\int_S f\circ\varphi(x)|\det D\varphi(x)|\dd x.
+\]
+特别地，
+\[
+V(\varphi(S))=\int_S|\det D\varphi(x)|\dd x.
+\]
+\end{theorem}
+\end{courseboard}
+
+\noindent 这里 $S\Subset D$ 表示紧包含，即 $S$ 有界且 $\overline S\subseteq D$。
+单射性避免把同一片像重复计算，非退化性保证局部可用逆映射，紧包含则给出控制误差所需的一致估计。例如反射会把行列式的符号翻转，体积却不变，因此必须取绝对值。下面先说明像集可求体积，再把小方块的像同线性映射得到的平行多面体比较。
+
+\begin{courseboard}
+\begin{lemma}
+设 $D\subseteq\R^n$ 为开集，$\varphi:D\to\R^n$ 为 $C^1$ 映射，$D\varphi$ 在 $D$ 上非退化。设 $S\Subset D$ 为 Jordan 可测集，则 $\varphi(S)$ 也是有界且 Jordan 可测的。
+\end{lemma}
+\end{courseboard}
+
+\begin{proof}
+\textbf{思路：}\enspace  找出像集边界的原像可能落在哪里。内点有开邻域映成开集，故只需估计原边界的像，而小正方体的像由导数上界控制。
+
+由于 $\varphi\in C^1(\overline S)$，故 $\varphi(S)$ 有界。往证 $\varphi(S)$ Jordan 可测，只需证明 $\partial(\varphi(S))$ 为 Jordan 零集。
+
+先证
+\[
+\partial(\varphi(S))\subseteq\varphi(\partial S).
+\]
+任取 $x\in S^\circ$。由于 $D\varphi$ 在 $x$ 处非退化，由逆映射定理，$\varphi$ 在 $x$ 的某邻域内是开映射，故 $\varphi(x)\in(\varphi(S))^\circ$，从而
+\[
+\varphi(S^\circ)\subseteq(\varphi(S))^\circ.
+\]
+另一方面，由 $S\subseteq\overline S$ 得 $\varphi(S)\subseteq\varphi(\overline S)$，又 $\varphi(\overline S)$ 紧，因而闭，故 $\overline{\varphi(S)}\subseteq\varphi(\overline S)$。反过来，任取 $x\in\overline S$，取 $s_k\in S$ 使 $s_k\to x$，则 $\varphi(s_k)\to\varphi(x)$，故 $\varphi(x)\in\overline{\varphi(S)}$。于是
+\[
+\varphi(\overline S)=\overline{\varphi(S)}.
+\]
+由以上两个关系得
+\[
+\partial(\varphi(S))
+=\overline{\varphi(S)}\setminus(\varphi(S))^\circ
+\subseteq\varphi(\overline S)\setminus\varphi(S^\circ)
+\subseteq\varphi(\overline S\setminus S^\circ)
+=\varphi(\partial S).
+\]
+
+最后一次包含为什么不用单射？把 $\overline S$ 写成 $S^\circ$ 与 $\partial S$ 的并，取像后仍是这两部分的像的并。再删去 $\varphi(S^\circ)$，余下的点自然都在 $\varphi(\partial S)$ 中。两部分的像若有重叠，部分边界的像也一同被删掉了。
+
+若另有单射性，这里的包含可以改成等号。逆映射定理给出的局部逆拼成 $\varphi(D)$ 上连续的逆，故 $\varphi$ 把 $S$ 的内点恰好送到 $\varphi(S)$ 的内点，也保留集合差。若没有单射性，原来的边缘可能被另一片的内部盖住。例如在 $D=\R\setminus\{0\}$ 上取 $\varphi(x)=x^2$，令 $S=[-3,-1]\cup[2,4]$，则 $2\in\partial S$，可 $4$ 已在 $\varphi(S)=[1,16]$ 的内部。
+
+下一步把盖住边界的小盒子也一起映过去。若长方形两边是 $r,r^3$，仅凭直径估计，像只能放进边长与 $r$ 同阶的正方形里。这样用来覆盖的面积与原来 $r^4$ 的比值会变得任意大。所以要先让小块各边一样长。若用小立方体去盖原有的有限个非退化长方体，边长 $\delta$ 比其中最短边还小，沿各方向排到盖住为止，每边多出的长度小于 $\delta$，故总体积至多增至原来的 $2^n$ 倍。也可以一开始就选同一个方格网。
+
+取 $\partial S$ 的一个紧邻域 $K_0\subseteq D$。由于 $\partial S$ 为 Jordan 零集，对任意 $\eps>0$，可从足够细的同一网格中取所有与 $\partial S$ 相交的闭正方体 $A_1,\dots,A_K$，使得
+\[
+\bigcup_{k=1}^K A_k\subseteq K_0,
+\qquad
+\sum_{k=1}^K V(A_k)\le\eps.
+\]
+设这些正方体边长均为 $\delta$，中心分别为 $x_1,\dots,x_K$。由于 $\varphi\in C^1(D)$，存在与 $\eps$ 无关的 $C>0$，使得
+\[
+\sup_{x\in K_0}\|D\varphi(x)\|\le C.
+\]
+于是对 $x\in A_k$，由向量值映射的中值不等式，
+\[
+|\varphi(x)-\varphi(x_k)|
+\le\|D\varphi(\xi)\|\,|x-x_k|
+\le C\sqrt n\,\frac{\delta}{2},
+\]
+这里线段整个留在 $A_k$ 内，半条对角线长为 $\sqrt{n}\,\delta/2$。若只在随 $\eps$ 改变的那一批方块上取导数上界，还须说明上界不会随之发散。先固定紧邻域正是为此。故 $\varphi(A_k)$ 可被以 $\varphi(x_k)$ 为中心、边长不超过 $C\sqrt n\,\delta$ 的正方体覆盖。有限个集合之并的外体积不超过各自外体积之和，因为可各取接近其外体积的有限覆盖再合并、沿面切分，重叠部分只计一次。因此
+\begin{align*}
+M(\varphi(\partial S))
+&\le M\Bigl(\varphi\Bigl(\bigcup_{k=1}^K A_k\Bigr)\Bigr)
+\le\sum_{k=1}^K M(\varphi(A_k))\\
+&\le\sum_{k=1}^K(C\sqrt n\,\delta)^n
+=(C\sqrt n)^n\sum_{k=1}^K\delta^n
+\le(C\sqrt n)^n\eps.
+\end{align*}
+由 $\eps$ 任意，$\varphi(\partial S)$ 为 Jordan 零集，从而 $\partial(\varphi(S))$ 为 Jordan 零集，故 $\varphi(S)$ Jordan 可测。
+\end{proof}
+
+\begin{courseboard}
+\begin{lemma}
+设 $S\subseteq\R^n$ 为一个有界 Jordan 可测集，$Q$ 为非退化的 $n\times n$ 矩阵。则
+\[
+V(QS)=|\det Q|\,V(S).
+\]
+\end{lemma}
+\end{courseboard}
+
+\begin{proof}
+\textbf{思路：}\enspace  行列式与体积倍率在复合下都相乘。只需弄清交换、伸缩和剪切三个基本动作，剪切可沿不变坐标切片计算。
+
+设 $Q=AB$，其中 $A,B$ 均为非退化方阵。若上述结论对 $A,B$ 成立，则对 $Q$ 也成立：
+\[
+V(QS)=V(ABS)=|\det A|\,V(BS)
+=|\det A|\,|\det B|\,V(S)
+=|\det Q|\,V(S).
+\]
+由线性代数，任给非退化矩阵 $Q$，它所对应的线性映射可分解为有限个以下初等变换的复合：
+\begin{enumerate}[label=(\arabic*)]
+\item $(x_1,\dots,x_i,\dots,x_j,\dots,x_n)\mapsto(x_1,\dots,x_j,\dots,x_i,\dots,x_n)$，
+\item $(x_1,\dots,x_i,\dots,x_n)\mapsto(x_1,\dots,\lambda x_i,\dots,x_n)$，其中 $\lambda\ne0$，
+\item $(x_1,\dots,x_i,\dots,x_j,\dots,x_n)\mapsto(x_1,\dots,x_i+x_j,\dots,x_n)$。
+\end{enumerate}
+只需对以上三类变换证明上述结论即可。
+
+$1^\circ$ 前两类变换容易，因为它们把闭矩形族仍变为闭矩形族。
+交换坐标不改体积，伸缩一个坐标则乘以 $|\lambda|$。一般的剪切 $x_i\mapsto x_i+c x_j$ 在 $c\ne0$ 时可由伸缩第 $j$ 个坐标、相加、再还原第 $j$ 个坐标得到。
+
+$2^\circ$ 对第三类变换，只需考虑
+\[
+Q=\begin{pmatrix}1&0\\1&1\end{pmatrix},
+\]
+其余坐标不变，往证 $V(QS)=V(S)$。以 $n=2$ 为例。
+
+若 $S$ 为矩形 $S=[a,b]\times[c,d]$，则 $Q(x,y)=(x,x+y)$，于是
+\[
+V(QS)=\int_{QS}\dd x\dd y
+=\int_a^b\left(\int_{c+x}^{d+x}\dd y\right)\dd x
+=(d-c)(b-a)=V(S).
+\]
+在更高维，其他坐标只给体积再乘上对应的边长。逆变换把 $x$ 换成 $-x$ 加到第二个坐标，同样保持每条竖直截线的长度。
+一般地，若 $V(S)=0$，由上面的零集覆盖估计知 $V(QS)=0$。设 $V(S)>0$，取覆盖 $S$ 的非退化闭长方体族 $\mathcal A=\{A_1,\dots,A_K\}$，使得
+\[
+M(\mathcal A):=\sum_{k=1}^K V(A_k)\le(1+\eps)V(S).
+\]
+为什么不能只算一次覆盖就停？斜平行四边形的面积虽然已经知道，它的边却未必平行于坐标轴。若直接使用 Jordan 外体积的定义来估计它们的并，还须再找一次坐标长方体覆盖。
+
+\begin{center}
+\begin{tikzpicture}[font=\small,scale=.83,>=Stealth]
+ \filldraw[fill=AnalysisShade] (0,0) rectangle (2,1.25);
+ \node at (1,.64) {$A_k$};
+ \draw[->] (2.5,.81)--(3.85,.81) node[above,midway] {$Q$};
+ \foreach \u in {4.4,8.4}{
+  \begin{scope}[xshift=\u cm]
+  \filldraw[fill=AnalysisShade] (0,-.47)--(2,1.53)--(2,2.78)--(0,.78)--cycle;
+  \end{scope}
+ }
+ \draw[->] (6.7,.81)--(8.1,.81);
+ \draw[very thick,CourseResult] (5.4,.53)--(5.4,1.78);
+ \foreach \x in {0,.25,...,1.75}
+ \draw[CourseResult] (8.4+\x,-.52+\x) rectangle (8.65+\x,1.08+\x);
+ \node[below] at (5.4,-.56) {$QA_k$};
+ \node[below] at (9.4,-.56) {$B_{kj}$};
+\end{tikzpicture}
+\end{center}
+
+对每个 $A_k$，考虑 $QA_k$。它是紧集，且已知体积等于 $V(A_k)>0$。取逼近外体积的有限覆盖，保留碰到 $QA_k$ 的块。其他闭块的并与它不交，故它仍在保留各块并集的内部。因此可取长方体族 $\{B_{kj}\}_{j=1}^{J_k}$，使得
+\[
+\sum_{j=1}^{J_k}V(B_{kj})\le(1+\eps)V(QA_k).
+\]
+于是
+\[
+QS\subseteq\Bigl(\bigcup_{k=1}^K\bigcup_{j=1}^{J_k}B_{kj}\Bigr)^\circ,
+\]
+且
+\[
+\sum_{k=1}^K\sum_{j=1}^{J_k}V(B_{kj})
+\le(1+\eps)\sum_{k=1}^K V(A_k)
+\le(1+\eps)^2V(S).
+\]
+故 $V(QS)\le(1+\eps)^2V(S)$。由 $\eps$ 任意，$V(QS)\le V(S)$。再由 $Q$ 可逆，对 $Q^{-1}$ 用同样的论证得 $V(S)\le V(QS)$，故 $V(QS)=V(S)$。这里用到逆矩阵恰为反向剪切，已知它保持矩形的体积。若只凭可逆就套用一般矩阵公式，就会把尚待证明的结论拿来作依据。
+\end{proof}
+
+把 $n$ 个向量按列排成矩阵，单位方体的像就是它们张成的平行多面体，体积等于行列式绝对值。列相关时，像落在低维子空间内，体积和行列式都为零。这也解释了初等变换的三条规则。拉长一条棱，体积按同样的倍数增长。把一条棱加到另一条上，顶面平移而底和高都不变。对调两条棱，体积不变，定向却反转，行列式便变号。
+
+对一般的 $C^1$ 映射，只在一个点写出 Taylor 展开的 $o(|y-x|)$ 还不够。每个小方块都有自己的展开点，要让同一个边长对这些展开点都合用。
+
+\begin{courseboard}
+\begin{lemma}
+设 $D\subseteq\R^n$ 开，$\varphi:D\to\R^m$ 为 $C^1$ 映射，$K\subseteq D$ 为紧凸集。则对任意 $\eps>0$，存在 $\delta>0$，使得当 $x,y\in K$、$|x-y|\le\delta$ 时，有
+\[
+|\varphi(y)-\varphi(x)-D\varphi(x)(y-x)|\le\eps|y-x|.
+\]
+\end{lemma}
+\end{courseboard}
+
+\begin{proof}
+\textbf{思路：}\enspace  先从映射中减掉在 $x$ 处的一阶近似。对余项用中值估计，出现的正是两个相邻点的导数之差。
+
+由条件，$D\varphi$ 在 $K$ 上一致连续，故对任意 $\eps>0$，存在 $\delta>0$，使得只要 $x,\xi\in K$、$|x-\xi|\le\delta$，就有
+\[
+\|D\varphi(x)-D\varphi(\xi)\|\le\eps.
+\]
+这里的导数是 $m\times n$ 矩阵。输入、输出各取所在空间的欧氏范数，矩阵取算子范数
+\[
+ \|A\|=\sup_{h\ne0}\frac{|Ah|}{|h|}=\max_{|h|=1}|Ah|.
+\]
+第二个等号来自齐次性和单位球面的紧性。所需的不等式为 $|Ah|\le\|A\|\,|h|$。若以 Frobenius 范数 $(\sum_{ij}a_{ij}^2)^{1/2}$ 代替，逐行用 Cauchy 不等式也给出同方向的估计，但两个范数的数值一般不同。
+
+固定 $x\in K$，令
+\[
+\psi(y):=\varphi(y)-\varphi(x)-D\varphi(x)(y-x).
+\]
+注意 $\psi(x)=0$。由向量值映射的中值不等式，
+\[
+|\psi(y)|=|\psi(y)-\psi(x)|\le\|D\psi(\xi)\|\,|y-x|,
+\]
+其中 $\xi$ 为 $x$ 与 $y$ 的连线上一点。要理解这里为什么用不等式，若 $\psi(y)\ne0$，向单位向量 $e=\psi(y)/|\psi(y)|$ 上投影。只对实函数 $t\mapsto e\cdot\psi(x+t(y-x))$ 用一元中值定理，就有 $|\psi(y)|=e\cdot D\psi(\xi)(y-x)$。再用范数不等式即可，无须假设各个分量可以共用同一个中值点。由于 $K$ 凸，$\xi\in K$，且
+\[
+D\psi(\xi)=D\varphi(\xi)-D\varphi(x).
+\]
+当 $|y-x|\le\delta$ 时，$|\xi-x|\le\delta$，故
+\[
+|\varphi(y)-\varphi(x)-D\varphi(x)(y-x)|
+\le\|D\varphi(\xi)-D\varphi(x)\|\,|y-x|
+\le\eps|y-x|.
+\]
+\end{proof}
+
+\begin{courseboard}
+\begin{lemma}
+对 $x=(x_1,\dots,x_n)$，记
+\[
+I_r(x):=\prod_{i=1}^n[x_i-r,x_i+r].
+\]
+在以上引理的记号下，设 $m=n$ 且 $D\varphi$ 在 $K$ 上处处非退化。则对任意 $\eps>0$，存在 $\eta>0$，使得只要 $r\in(0,\eta)$、$I_r(x)\subseteq K$，就有
+\[
+V(\varphi(I_r(x)))\le\bigl(|\det D\varphi(x)|+\eps\bigr)V(I_r(x)),
+\]
+\[
+V(\varphi(I_r(x)))\ge\bigl(|\det D\varphi(x)|-\eps\bigr)V(I_r(x)).
+\]
+\end{lemma}
+\end{courseboard}
+
+\begin{proof}
+\textbf{思路：}\enspace  先用中心处导数的逆变换把预期的平行多面体还原成方块。只须证还原后的像介于稍小和稍大的同心方块之间，内侧包含关系从边界无法进入小方块推出。
+
+由行列式连续，$\det D\varphi\ne0$ 的点组成包含 $K$ 的开集。在这个开集上可用前面的引理，所以 $I_r(x)\subseteq K$ 时其像可求体积。一边希望借用球上的一阶余项估计，一边又要把像放入方体。为此同时使用两种范数，记 $|v|_\infty=\max_i|v_i|$，则
+\[
+ |v|_\infty\le|v|\le\sqrt n\,|v|_\infty.
+\]
+前一个不等式把距离估计改写成对每个坐标的控制，后一个把半边长转换成到最远角点的距离。固定 $x$，令
+\[
+\psi(y):=\varphi(y)-\varphi(x)-D\varphi(x)(y-x),
+\qquad
+L(z):=(D\varphi(x))^{-1}(z-\varphi(x))+x.
+\]
+则
+\[
+L\circ\varphi(y)=y+(D\varphi(x))^{-1}\psi(y).
+\]
+于是
+\[
+|L\circ\varphi(y)-x|_\infty
+\le|y-x|_\infty+|(D\varphi(x))^{-1}\psi(y)|
+\le r+\|(D\varphi(x))^{-1}\|\cdot|\psi(y)|.
+\]
+由于 $D\varphi$ 在紧集 $K$ 上连续且处处非退化，存在常数 $M,M_0>0$，使得对一切 $x\in K$ 均有
+\[
+\|(D\varphi(x))^{-1}\|\le M,\qquad |\det D\varphi(x)|\le M_0.
+\]
+对给定的 $\eps>0$，先选取临时精度 $\eps_1>0$ 充分小，使 $c:=M\eps_1\sqrt n<1$ 且
+\[
+\bigl((1+c)^n-1\bigr)M_0\le\eps,\qquad \bigl(1-(1-c)^n\bigr)M_0\le\eps.
+\]
+对 $\eps_1$ 应用前一条引理，存在 $\eta>0$，使得当 $r\in(0,\eta)$、$I_r(x)\subseteq K$ 时，只要 $y\in I_r(x)$，就有
+\[
+|y-x|\le\sqrt n\,r\le\sqrt n\,\eta,
+\qquad
+|\psi(y)|\le\eps_1|x-y|\le\eps_1\sqrt n\,r.
+\]
+综上，
+\[
+|L\circ\varphi(y)-x|_\infty\le r+M\eps_1\sqrt n\,r=(1+c)r.
+\]
+因此
+\[
+L\circ\varphi(I_r(x))\subseteq I_{(1+c)r}(x),
+\]
+从而
+\[
+V(L\circ\varphi(I_r(x)))\le(1+c)^nV(I_r(x)).
+\]
+但
+\[
+V(L\circ\varphi(I_r(x)))=|\det(D\varphi(x))^{-1}|\,V(\varphi(I_r(x))),
+\]
+故
+\[
+V(\varphi(I_r(x)))
+\le(1+c)^n|\det D\varphi(x)|\,V(I_r(x))
+\le\bigl(|\det D\varphi(x)|+\eps\bigr)V(I_r(x)).
+\]
+上界已经足够证明换元定理。若想从下方也控制体积，能否只把上面几个不等式反过来？每个点只移动很小的距离，似乎小方块中间不会留下孔，可是要给出体积下界就要证明这一点。关键在于先追踪边界。
+
+\begin{center}
+\begin{tikzpicture}[scale=.83,font=\small,>=Stealth]
+ \draw (0,0) rectangle (2.65,2.65);
+ \fill (1.325,1.325) circle(1.55pt) node[below] {$x$};
+ \node[below] at (1.325,0) {$I_r(x)$};
+ \draw[->] (2.95,1.3)--(4.3,1.3) node[above,midway] {$\varphi$};
+ \filldraw[fill=AnalysisShade] (4.7,.67) ..controls (6.21,.52) and (6.91,.18)..(7.9,.14)--(8.17,2.05) ..controls (6.52,2.07) and (5.7,2.6)..(5.13,2.69)--cycle;
+ \node at (6.45,1.2) {$\varphi(x)$};
+ \draw[->] (8.47,1.3)--(9.67,1.3) node[above,midway] {$L$};
+ \draw (10,-.24) rectangle (13.13,2.89);
+ \filldraw[fill=AnalysisShade] (10.16,.04)--(12.84,-.07) ..controls (12.75,.91) and (13.12,1.4)..(12.93,2.72)--(10.09,2.55)--cycle;
+ \draw[thick,dashed,CourseResult] (10.55,.31) rectangle (12.58,2.34);
+ \fill (11.565,1.325) circle(1.55pt) node[below] {$x$};
+\end{tikzpicture}
+\end{center}
+右图虚线表示想放进去的较小方体。当 $y\in\partial I_r(x)$ 时，由 $|L\circ\varphi(y)-y|_\infty\le cr$ 得
+\[
+|L\circ\varphi(y)-x|_\infty\ge(1-c)r.
+\]
+由前面引理的边界包含关系，$L\circ\varphi(I_r(x))$ 的边界不与 $I_{(1-c)r}(x)$ 的内部相交。后者的内部连通且含 $x=L\circ\varphi(x)$，故含于像集。像集闭，故整个 $I_{(1-c)r}(x)$ 都含于其中。于是
+\[
+V(\varphi(I_r(x)))\ge(1-c)^n|\det D\varphi(x)|\,V(I_r(x))
+\ge\bigl(|\det D\varphi(x)|-\eps\bigr)V(I_r(x)).
+\]
+\end{proof}
+
+\begin{proof}[定理的证明]
+\textbf{思路：}\enspace  取小块的上确界，将像上的积分估计为原区域上的加权上和。一个方向的不等式已经够用，因为逆映射给出另一方向，两个行列式恰好相消。
+
+将 $f$ 分解为正负部分分别证明，故不妨设 $f\ge0$，并将 $f$ 在 $\varphi(S)$ 之外补充定义为 $0$。
+
+取 $\delta>0$，使得
+\[
+\{x\mid d(x,S)\le\delta\}\subseteq D.
+\]
+取同一网格中所有与 $S$ 相交的闭正方体，令其直径小于 $\delta$。这些正方体只有有限个，均含于 $D$，且内部两两不交。由于 $\varphi$ 为单射，不同正方体的像只能在公共边界的像上相交，而这些边界的像由前面的覆盖估计可知为零测集。
+
+任取其中一个正方体 $I$，先证明
+\[
+\int_{\varphi(I)}f(y)\dd y
+\le\int_I f\circ\varphi(x)|\det D\varphi(x)|\dd x.
+\]
+将 $I$ 做等分分割 $I_k$，则
+\[
+\int_{\varphi(I)}f(y)\dd y
+=\sum_k\int_{\varphi(I_k)}f(y)\dd y
+\le\sum_k\Bigl(\sup_{\varphi(I_k)}f\Bigr)V(\varphi(I_k)).
+\]
+任取 $\eps>0$。当分割充分细时，利用局部体积估计，
+\[
+\sum_k\Bigl(\sup_{\varphi(I_k)}f\Bigr)V(\varphi(I_k))
+\le\sum_k\Bigl(\sup_{\varphi(I_k)}f\Bigr)
+\bigl(|\det D\varphi(\xi_k)|+\eps\bigr)V(I_k),
+\]
+其中 $\xi_k$ 先取为 $I_k$ 的中心。若希望在 $I_k$ 内任意选点，可把上界中的误差先换成 $\eps/2$，再由行列式的一致连续性使任意两点的倍率相差不超过 $\eps/2$。这里要区分取值的区域。$f$ 在 $\varphi(I_k)$ 上求上确界，$D\varphi$ 却在 $I_k$ 中取值。零延拓后，$f$ 在 $\varphi(I)$ 上仍可积，因为新增的间断点至多落在 $\partial\varphi(S)$ 上。由单射性和逆映射定理，各局部逆在重叠处一致，故 $\varphi^{-1}$ 在开集 $\varphi(D)$ 上是 $C^1$ 映射，在紧集 $\varphi(I)$ 上可用有限个开球覆盖，每个球内它都是 Lipschitz 的（在闭球上控制导数），故将 Lebesgue 零测集映为零测集。具体地，固定一个球，设逆映射在其中的 Lipschitz 常数为 $C$。用可数个方体覆盖球内的零测集，总体积小于 $\eta$。边长为 $h$ 的方体里，只要有该集合的点，就选一点作参照。同块其余点和参照点的像相距至多 $C\sqrt n\,h$，故可用边长 $2C\sqrt n\,h$ 的方体覆盖这些像。新覆盖总体积不超过 $(2C\sqrt n)^n\eta$。先令 $\eta$ 趋零，再对有限个球取并，即得所需结论。于是 $f\circ\varphi$ 在 $I$ 上的间断点集为零测集，从而它及其与 $|\det D\varphi|$ 的乘积均可积。因此
+\begin{align*}
+\int_{\varphi(I)}f
+&\le\sum_k f\circ\varphi(\xi_k)|\det D\varphi(\xi_k)|V(I_k)\\
+&\quad+\sum_k\omega_{f\circ\varphi}(I_k)\bigl(|\det D\varphi(\xi_k)|+\eps\bigr)V(I_k)\\
+&\quad+\eps\sum_k\Bigl(\sup_{\varphi(I_k)}f\Bigr)V(I_k),
+\end{align*}
+其中 $\omega_{f\circ\varphi}(I_k)$ 表示 $f\circ\varphi$ 在 $I_k$ 上的振幅。固定 $\eps$，令分割的尺寸趋于 $0$，第一项趋于积分，第二项由振幅判据趋于 $0$。取 $M=\sup_{\varphi(I)} f$，则第三项至多为 $\eps M V(I)$，故
+\[
+\int_{\varphi(I)}f
+\le\int_I f\circ\varphi(x)|\det D\varphi(x)|\dd x+\eps M V(I),
+\]
+令 $\eps\to0$，再对各个正方体求和，利用零延拓与 $\varphi$ 的单射性，得到
+\[
+\int_{\varphi(S)}f(y)\dd y
+\le\int_S f\circ\varphi(x)|\det D\varphi(x)|\dd x.
+\]
+由于 $\varphi(S)\Subset\varphi(D)$，对 $\varphi^{-1}$ 及 $\varphi(S)$ 应用刚证的不等式，取被积函数 $g=(f\circ\varphi)|\det D\varphi|$，得到
+\[
+\int_S g(x)\dd x
+\le\int_{\varphi(S)}g\circ\varphi^{-1}(y)|\det D(\varphi^{-1})(y)|\dd y
+=\int_{\varphi(S)}f(y)\dd y.
+\]
+最后一步用到互逆映射的 Jacobi 行列式互为倒数。两个不等式合起来即得所要证。若使用小方体的下界，也能直接做另一半。对 $\inf_{\varphi(I_k)}f$ 乘以 $(|\det D\varphi(\xi_k)|-\eps)V(I_k)$ 求和，再用各块振幅把下确界换成样点值，误差仍由同样的两项控制。
+\end{proof}
+
+\begin{example}
+令 $A$ 为抛物线 $y^2=px$、$y^2=qx$ 与双曲线 $xy=a$、$xy=b$ 所围的区域，其中 $0<p<q$，$0<a<b$。计算
+\[
+I=\iint_A xy\dd x\dd y.
+\]
+\end{example}
+
+\begin{solution}
+两条抛物线除原点外都在 $x>0$ 一侧。再看双曲线条件 $xy>0$，所围的这块曲边四边形只能在第一象限。每对边界曲线都能由改变一个常数得到。把这两个常数当作新坐标，就能把四条弯曲的边同时拉直。
+令
+\[
+u=\frac{y^2}{x},\qquad v=xy.
+\]
+则
+\[
+x=u^{-1/3}v^{2/3},\qquad y=u^{1/3}v^{1/3}.
+\]
+令
+\[
+D:=\{(u,v)\mid u\in[p,q],\ v\in[a,b]\}.
+\]
+这给出正象限上的 $C^1$ 单射 $\varphi$，其逆由 $u=y^2/x$、$v=xy$ 给出，且 $\varphi(D)=A$。计算
+\[
+\frac{\partial(x,y)}{\partial(u,v)}
+=\det
+\begin{pmatrix}
+-\dfrac13u^{-4/3}v^{2/3} & \dfrac23u^{-1/3}v^{-1/3}\\[6pt]
+\dfrac13u^{-2/3}v^{1/3} & \dfrac13u^{1/3}v^{-2/3}
+\end{pmatrix}
+=-\frac{1}{3u}.
+\]
+故
+\[
+\iint_A xy\dd x\dd y
+=\iint_D v\left|\frac{1}{3u}\right|\dd u\dd v
+=\frac{b^2-a^2}{6}\ln\frac qp.
+\]
+\end{solution}
+
+\noindent\textbf{极坐标变换：}
+\[
+x=r\cos\theta,\qquad y=r\sin\theta,\qquad r\ge0,\quad\theta\in[0,2\pi].
+\]
+其 Jacobi 行列式为
+\[
+\frac{\partial(x,y)}{\partial(r,\theta)}
+=\det
+\begin{pmatrix}
+\cos\theta & -r\sin\theta\\
+\sin\theta & r\cos\theta
+\end{pmatrix}
+=r,
+\]
+故
+\[
+\dd x\dd y=r\dd r\dd\theta.
+\]
+这是体积微元的变换公式。
+严格使用公式时须避开 $r=0$ 和重合的始末射线。例如在半径为 $R$ 的圆盘上，先取 $\delta\le r\le R$、$\delta\le\theta\le2\pi-\delta$。这是开集 $(0,+\infty)\times(0,2\pi)$ 中的紧集，满足换元定理。略去的部分是一小圆盘和窄扇形，总面积趋于零。对有界可积函数，令 $\delta\downarrow0$ 即可补回。
+
+回到开头的问题。半径为 $R$ 的圆盘上，高度就是极径 $r$，所以体积为
+\[
+ \int_0^{2\pi}\int_0^R r\cdot r\,\dd r\,\dd\theta=\frac{2\pi R^3}{3}.
+\]
+只用细圆环求和，为什么也得到这个值？外缘一圈即使很薄，直径仍接近 $2R$，不能直接说分割的最大直径趋零。但在半径为 $r_{i-1}$ 和 $r_i$ 的两圆之间，高度的振幅恰为 $r_i-r_{i-1}$。用这两个高度分别乘圆环面积 $\pi(r_i^2-r_{i-1}^2)$ 再相加，所得两数夹住体积，差至多为 $\pi R^2\max_i(r_i-r_{i-1})$。只要环宽一致趋零，夹在中间的任何选点和就都趋于上述体积。
+
+\noindent\textbf{柱坐标变换：} 映射 $(r,\theta,z)\mapsto(x,y,z)$ 为
+\[
+x=r\cos\theta,\qquad y=r\sin\theta,\qquad z=z,
+\]
+且
+\[
+\frac{\partial(x,y,z)}{\partial(r,\theta,z)}=r.
+\]
+
+\noindent\textbf{球坐标变换：}
+\[
+x=r\sin\theta\cos\varphi,\qquad
+y=r\sin\theta\sin\varphi,\qquad
+z=r\cos\theta,
+\]
+其中 $r\ge0$，$\theta\in[0,\pi]$，$\varphi\in[0,2\pi]$。其 Jacobi 行列式为
+\[
+\frac{\partial(x,y,z)}{\partial(r,\theta,\varphi)}=r^2\sin\theta,
+\]
+故
+\[
+\dd x\dd y\dd z=r^2\sin\theta\,\dd r\dd\theta\dd\varphi.
+\]
+先看清角度的含义。天顶角 $\theta$ 从正 $z$ 轴量起，方向角 $\varphi$ 是投影在 $xy$ 平面上的极角。遇到书上另有记号，先按角度的定义对应，再看变量顺序。交换后两列，行列式变号，体积不变，定向却相反。例如在 $(r,\theta,\varphi)=(1,\pi/2,0)$ 处，依次增大这三个参数，三个切向量为 $e_1,-e_3,e_2$，按此顺序构成右手系。若先走纬圈再走经线，就得到左手系。
+
+\begin{center}
+\begin{tikzpicture}[scale=.82,>=Stealth,font=\small]
+ \draw[->] (0,0)--(4.71,0) node[right] {$x$};
+ \draw[->] (0,0)--(0,3.55) node[above] {$y$};
+ \filldraw[fill=AnalysisShade] (24:3) arc(24:44:3)--(44:4) arc(44:24:4)--cycle;
+ \draw (0,0)--(24:4) (0,0)--(44:4);
+ \draw (0:1.1) arc(0:24:1.1) node[below right] {$\theta$};
+ \node at (34:2.12) {$\Delta\theta$};
+ \node[above] at (44:3.72) {$\Delta r$};
+ \begin{scope}[xshift=9.1cm,yshift=1.2cm]
+ \draw (0,0) circle(2);
+ \draw[dashed] (0,0) ellipse (2 and .43);
+ \draw[->] (0,0)--(0,2.56) node[above] {$z$};
+ \draw[->] (0,0)--(-1.86,-1.01) node[below] {$x$};
+ \draw[->] (0,0)--(2.51,0) node[right] {$y$};
+ \draw[CourseResult] (0,1.28) ellipse (1.51 and .29);
+ \draw[thick] (0,0)--(1.28,1.13) node[above right] {$P$};
+ \draw[dashed] (1.28,1.13)--(1.28,-.28)--(0,0) (0,1.28)--(1.28,1.13);
+ \draw (.39,.34) arc(41:90:.52);
+ \node at (.32,.71) {$\theta$};
+ \draw (-.52,-.28) .. controls (-.32,-.52) and (.34,-.45)..(.68,-.15);
+ \node at (.18,-.79) {$\varphi$};
+ \end{scope}
+\end{tikzpicture}
+\end{center}
+在球坐标下，沿半径的小段长为 $\dd r$，沿经线的小弧长为 $r\,\dd\theta$。所在纬圈的半径是 $r\sin\theta$，所以沿纬圈的小弧长为 $r\sin\theta\,\dd\varphi$。三个方向两两垂直，三个长度相乘就得到上式的体积元。
+球心、极轴和经度的接缝同样需要避开。有界范围内先截去它们的薄邻域，换元后再取极限，处理方式与极坐标相同。
+
+\begin{example}
+设 $D=\{(x,y)\mid x^2+y^2\le1\}$，求
+\[
+\iint_D \ee^{-(x^2+y^2)}\dd x\dd y.
+\]
+\end{example}
+
+\begin{solution}
+\[
+\iint_D \ee^{-(x^2+y^2)}\dd x\dd y
+=\int_0^{2\pi}\int_0^1 \ee^{-r^2}r\dd r\dd\theta
+=2\pi\int_0^1\frac12\ee^{-r^2}\dd(r^2)
+=\pi(1-\ee^{-1}).
+\]
+\end{solution}
+
+\begin{example}
+求
+\[
+\iint_D(x^2+y^2)\dd x\dd y,
+\]
+其中 $D$ 为由曲线 $(x^2+y^2)^2=a^2(x^2-y^2)$ 所围且落在右半平面内的区域（$a>0$）。
+\end{example}
+
+\begin{solution}
+左边是四次齐次式，右边是二次齐次式，改用极坐标时各有一个 $r$ 的幂可提出。原点在曲线上。在 $r>0$ 处除以 $r^2$，得
+\[
+r^2=a^2\cos2\theta.
+\]
+在右半平面取 $-\pi/2\le\theta\le\pi/2$，再由 $\cos 2\theta\ge0$ 得 $\theta\in[-\frac{\pi}{4},\frac{\pi}{4}]$。于是
+\[
+\iint_D(x^2+y^2)\dd x\dd y
+=\int_{-\pi/4}^{\pi/4}\int_0^{a\sqrt{\cos2\theta}}r^2\cdot r\dd r\dd\theta
+=\int_{-\pi/4}^{\pi/4}\frac{a^4}{4}\cos^22\theta\dd\theta
+=\frac{\pi a^4}{16}.
+\]
+\end{solution}
+
+\begin{example}
+设 $\Omega$ 为由球面 $x^2+y^2+z^2=4$（$z\ge0$）与抛物面 $x^2+y^2=3z$ 围成的上半空间区域。求
+\[
+\iiint_\Omega x^2\dd x\dd y\dd z.
+\]
+\end{example}
+
+\begin{solution}
+由对称性，
+\[
+\iiint_\Omega x^2\dd x\dd y\dd z
+=\iiint_\Omega y^2\dd x\dd y\dd z,
+\]
+故
+\[
+\iiint_\Omega x^2\dd x\dd y\dd z
+=\frac12\iiint_\Omega(x^2+y^2)\dd x\dd y\dd z.
+\]
+球坐标会使球面方程很简洁，抛物面的边界却要同时考虑天顶角与距离。采用柱坐标，两条曲面在 $rz$ 平面上恰好都是 $r$ 的函数图像。由 $3z=4-z^2$ 求得 $z=1,-4$，负根舍去，两曲面的交线为
+\[
+x^2+y^2=3,\qquad z=1.
+\]
+于是 $r\in[0,\sqrt3]$，固定 $r$ 后，$z$ 的范围为
+\[
+\left[\frac{r^2}{3},\sqrt{4-r^2}\right].
+\]
+因此
+\begin{align*}
+\frac12\iiint_\Omega(x^2+y^2)\dd x\dd y\dd z
+&=\frac12\int_0^{2\pi}\dd\theta\int_0^{\sqrt3}\int_{r^2/3}^{\sqrt{4-r^2}}r^2\cdot r\dd z\dd r\\
+&=\pi\int_0^{\sqrt3}r^3\left(\sqrt{4-r^2}-\frac{r^2}{3}\right)\dd r
+=\frac{49\pi}{30}.
+\end{align*}
+最后一步中，含根式的一项取 $t=4-r^2$ 变成 $\frac12\int_1^4(4-t)\sqrt t\dd t=47/15$，另一项为 $\int_0^{\sqrt3}r^5\dd r/3=3/2$。
+\end{solution}
+
+\begin{classroomqa}[只漏掉一条射线会改变体积吗？]
+若被积函数有界，求积时删去一条射线在有界圆盘内的部分没有影响。但不能据此把整个参数矩形当作一一对应的定义域。比如 $1\le r\le 2$、$0\le\theta\le 4\pi$，删去所有接缝后，大多数点仍有两个原像。此时把 $r$ 在参数矩形上积分得 $6\pi$，圆环面积却是 $3\pi$。故检查换元时，先看一般点被覆盖几次，再看被删去的边界有多大。
+\end{classroomqa}
+
+\BookSection{16.5}{广义重积分与主值}
+
+\subsection{广义 Jordan 可测集与广义积分}
+
+把无界集合分成有限块，至少有一块仍然无界，原来利用最大直径趋零的办法就走不通。若连常函数 $1$ 都要能积分，先得说明无界集合上的体积是什么意思。要解决的有两个问题。
+\begin{enumerate}[label=(\arabic*)]
+  \item 积分区域无界，例如整个平面。
+  \item 被积函数无界，例如在原点附近的 $1/|x|$。
+\end{enumerate}
+
+例如，扩大的球与扩大的方体可以彼此比较。记 $C_R=[-R,R]^n$，$B_R$ 为以原点为中心的闭球，则
+\[
+ C_{R/\sqrt n}\subseteq B_R\subseteq C_R.
+\]
+球心可以移动吗？关键在球心到原点的距离与半径之差。若 $R-|a_R|\to+\infty$，移动的闭球仍最终含住每个固定方体。若球心始终在 $(R,0,\ldots,0)$，球就永远到不了半空间 $x_1<0$，只让半径趋于无穷远远不够。
+
+例如在整个平面上积 $\ee^{-(x^2+y^2)}$，自然会比较扩大正方形与扩大圆盘两种做法。若函数非负，只须让任一固定的正方形最终装进圆盘，反过来也一样。这正是引入穷竭的原因。
+\begin{courseconcept}
+\begin{definition}[可容许集]
+设 $A\subseteq\R^n$（不一定有界）。若 $\partial A$ 为 Lebesgue 零测集，则称 $A$ 为可容许集。
+\end{definition}
+\end{courseconcept}
+
+\begin{courseboard}
+\begin{proposition}
+若 $A\subseteq\R^n$ 为一个可容许集，则对任意 $k\in\Z_+$，$A\cap[-k,k]^n$ 为 Jordan 可测集。
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+\textbf{思路：}\enspace  截断添上的边界只有方体的面。新边界又是紧集，所以可以把零测集的可数开覆盖缩减为有限覆盖。
+
+由
+\[
+\partial(A\cap[-k,k]^n)\subseteq\partial A\cup\partial([-k,k]^n)
+\]
+知 $\partial(A\cap[-k,k]^n)$ 为 Lebesgue 零测集。由于紧的 Lebesgue 零测集也是 Jordan 零测的，故 $\partial(A\cap[-k,k]^n)$ 为 Jordan 零测集，从而 $A\cap[-k,k]^n$ 可求体积。
+\end{proof}
+
+\begin{courseconcept}
+\begin{definition}[广义 Jordan 可测集]
+设 $A\subseteq\R^n$ 为可容许集。令
+\[
+V(A):=\lim_{k\to\infty}V(A\cap[-k,k]^n).
+\]
+若 $V(A)<+\infty$，则称 $A$ 为广义 Jordan 可测集，并仍称 $V(A)$ 为 $A$ 的 Jordan 测度。
+\end{definition}
+\end{courseconcept}
+
+\begin{courseboard}
+\begin{proposition}
+设 $A\subseteq\R^n$ 为可容许集。则 $A$ 为广义 Jordan 可测集，当且仅当以下数列一致有界：
+\[
+\{V(A\cap[-k,k]^n)\}_{k=1}^\infty.
+\]
+\end{proposition}
+\end{courseboard}
+
+方形截断 $[-k,k]^n$ 只是一种具体选法；为比较任意形状的递增截断，引入一般的 Jordan 穷竭。
+
+\begin{courseconcept}
+\begin{definition}[Jordan 穷竭]
+设 $\{D_i\}_{i=1}^\infty$ 为 $\R^n$ 中一列 Jordan 可测集，满足：
+\begin{enumerate}[label=(\arabic*)]
+\item $\overline{D_i}\subseteq D_{i+1}^\circ$，$\forall i\ge1$，
+\item $\bigcup_{i=1}^\infty D_i=\R^n$。
+\end{enumerate}
+则称 $\{D_i\}_{i=1}^\infty$ 为 $\R^n$ 的一个 Jordan 穷竭。
+\end{definition}
+\end{courseconcept}
+
+\begin{courseboard}
+\begin{proposition}
+设 $\{D_i\}_{i=1}^\infty$ 为 $\R^n$ 的一个 Jordan 穷竭，则对任意紧集 $K\subseteq\R^n$，存在 $j\in\Z_+$，使得 $K\subseteq D_j$。
+\end{proposition}
+\end{courseboard}
+
+\begin{proof}
+\textbf{思路：}\enspace  穷竭本身未必由开集组成。先把每一项放进下一项的内部，就能用紧性抽取有限子覆盖。
+
+由条件 (1)(2)，
+\[
+\bigcup_{i=1}^\infty D_{i+1}^\circ=\R^n,
+\]
+故 $\{D_{i+1}^\circ\}$ 为 $K$ 的一个开覆盖，从而有有限子覆盖。设其中指标最大的为 $D_j^\circ$，则 $K\subseteq D_j$。
+\end{proof}
+
+\begin{courseboard}
+\begin{corollary}
+任意两个 $\R^n$ 的 Jordan 穷竭相互包含，即若 $\{D_i\}$ 与 $\{E_j\}$ 均为 $\R^n$ 的 Jordan 穷竭，则对每个 $i$，存在 $j$，使得 $D_i\subseteq E_j$，反之亦然。
+\end{corollary}
+\end{courseboard}
+
+\begin{courseboard}
+\begin{proposition}
+设 $\{D_i\}_{i=1}^\infty$ 为 $\R^n$ 的 Jordan 穷竭，$A\subseteq\R^n$ 为可容许集。则 $A$ 为广义 Jordan 可测集，当且仅当 $\{V(A\cap D_i)\}_{i=1}^\infty$ 有上界。此时
+\[
+V(A)=\lim_{i\to\infty}V(A\cap D_i).
+\]
+\end{proposition}
+\end{courseboard}
+
+\noindent 对固定的 $D_i$，紧集 $\overline D_i$ 包含于某个方体中。而每个方体也包含于某个 $D_i$。两种截断的体积序列因而有相同的上确界，且各自递增，故极限相等。
+
+\subsection{非负函数的广义积分}
+
+\begin{courseconcept}
+\begin{definition}[非负函数的广义积分]
+设 $A\subseteq\R^n$ 为可容许集，$f:A\to[0,+\infty)$。假设对任意 $k\in\Z_+$，$f\in R(A\cap[-k,k]^n)$。令
+\[
+\int_A f:=\lim_{k\to\infty}\int_{A\cap[-k,k]^n}f.
+\]
+若以上极限有限，则称 $f$ 在 $A$ 上广义可积，该极限称为 $f$ 在 $A$ 上的广义积分，若以上极限为无穷，则称 $f$ 在 $A$ 上广义积分发散。
+\end{definition}
+\end{courseconcept}
+
+\begin{courseboard}
+\begin{theorem}
+设 $A\subseteq\R^n$ 为可容许集，$f:A\to[0,+\infty)$ 在每个 $A\cap[-k,k]^n$ 上 Riemann 可积（从而对任意 $\R^n$ 的 Jordan 穷竭 $\{D_i\}$，因每项 $D_i$ 有界且 Jordan 可测，均有 $f\in R(A\cap D_i)$）。则 $f$ 在 $A$ 上广义可积，当且仅当数列
+\[
+\left\{\int_{A\cap[-k,k]^n}f\right\}_{k=1}^\infty
+\]
+有界，这也等价于：对任意 $\R^n$ 的 Jordan 穷竭 $\{D_i\}$，数列
+\[
+\left\{\int_{A\cap D_i}f\right\}_{i=1}^\infty
+\]
+有界。此时，极限
+\[
+\int_A f=\lim_{i\to\infty}\int_{A\cap D_i}f
+\]
+存在且与 Jordan 穷竭 $\{D_i\}$ 的选取无关。
+\end{theorem}
+\end{courseboard}
+
+\noindent\textbf{穷竭的选择为何无关？} 两个穷竭中每个固定的截断集都包含于另一族某个截断集内。由非负性，相应积分也满足同方向的不等式，故两列积分有同一上确界。各列都单调增加，因而有界等价于有同一有限极限。
+
+\begin{courseconcept}
+\begin{definition}[广义可积函数]
+设 $f:A\to\R$，$A$ 为可容许集。令
+\[
+f^+:=\max\{f,0\}\ge0,\qquad f^-:=\max\{-f,0\}\ge0.
+\]
+则
+\[
+f=f^+-f^-,\qquad |f|=f^++f^-.
+\]
+若 $f^+$、$f^-$ 均在 $A$ 上广义可积，则称 $f$ 在 $A$ 上广义可积，并定义
+\[
+\int_A f:=\int_A f^+-\int_A f^-.
+\]
+\end{definition}
+\end{courseconcept}
+
+\begin{courseboard}
+\begin{proposition}
+设 $f$ 在每个 $A\cap[-k,k]^n$ 上 Riemann 可积。则 $f$ 在 $A$ 上广义可积，当且仅当 $|f|$ 在 $A$ 上广义可积。
+\end{proposition}
+\end{courseboard}
+
+由 $0\le f^\pm\le |f|$ 及 $|f|=f^++f^-$，在各个截断集上比较积分即可。这里要求正、负部分分别有限，因而不允许靠截断方式让正负无穷彼此抵消。
+
+\begin{example}
+求
+\[
+\int_{\R^2}\ee^{-(x^2+y^2)}\dd x\dd y.
+\]
+\end{example}
+
+\begin{solution}
+正方形便于把二重积分拆成两个一元积分的乘积，圆盘便于消去指数中的平方和。非负性让两个穷竭得到相同的极限。
+由定义，
+\[
+\int_{\R^2}\ee^{-(x^2+y^2)}\dd x\dd y
+=\lim_{k\to\infty}\int_{[-k,k]^2}\ee^{-(x^2+y^2)}\dd x\dd y
+=\lim_{R\to\infty}\int_{B_R}\ee^{-(x^2+y^2)}\dd x\dd y.
+\]
+作极坐标变换，
+\[
+\lim_{R\to\infty}\int_{B_R}\ee^{-(x^2+y^2)}\dd x\dd y
+=\lim_{R\to\infty}\int_0^R\int_0^{2\pi}\ee^{-r^2}r\dd\theta\dd r
+=\lim_{R\to\infty}\pi(1-\ee^{-R^2})
+=\pi.
+\]
+\end{solution}
+
+\begin{remark}
+由上述计算，
+\begin{align*}
+\int_{\R^2}\ee^{-(x^2+y^2)}\dd x\dd y
+&=\lim_{k\to\infty}\int_{[-k,k]^2}\ee^{-(x^2+y^2)}\dd x\dd y\\
+&=\lim_{k\to\infty}\int_{-k}^k \ee^{-x^2}\dd x\int_{-k}^k \ee^{-y^2}\dd y\\
+&=\left(\int_{\R}\ee^{-x^2}\dd x\right)^2
+=\pi,
+\end{align*}
+故
+\[
+\int_{\R}\ee^{-x^2}\dd x=\sqrt\pi.
+\]
+\end{remark}
+
+实际检验无界区域上的广义可积性时，往往不必直接算出截断积分，而是借助已知可积的非负控制函数。
+
+\begin{courseboard}
+\begin{theorem}[比较判别法]
+设 $A\subseteq\R^n$ 为可容许集，$g:A\to[0,+\infty)$ 广义可积。设 $f:A\to\R$ 在每个 $A\cap[-k,k]^n$ 上可积，且存在 $M>0$，使得当 $x\in A$ 且 $|x|\ge M$ 时，均有
+\[
+|f(x)|\le g(x).
+\]
+则 $f$ 在 $A$ 上广义可积。
+\end{theorem}
+\end{courseboard}
+
+取一个包含半径 $M$ 的球的固定立方体。其中 $|f|$ 的积分有限，外面的任一截断部分则由 $g$ 的总积分控制。故 $|f|$ 的各截断积分一致有界。
+
+\begin{example}
+令 $A=\R^2\setminus B_1$，讨论
+\[
+\int_A|x|^{-p}\dd x
+\]
+的广义可积性。
+\end{example}
+
+\begin{solution}
+由定义，
+\[
+\int_A|x|^{-p}\dd x
+=\lim_{R\to\infty}\int_{B_R\setminus B_1}|x|^{-p}\dd x
+=\lim_{R\to\infty}\int_0^{2\pi}\int_1^R r^{-p}\cdot r\dd r\dd\theta
+=2\pi\lim_{R\to\infty}\int_1^R r^{-(p-1)}\dd r.
+\]
+因此，当 $p>2$ 时收敛，当 $p\le2$ 时发散。
+临界指数 $2$ 来自圆环面积中的 $r$。若改在原点附近积分，要考察 $\int_0^1r^{1-p}\dd r$，收敛条件变成 $p<2$。
+\end{solution}
+
+一般地，$n$ 维里只须把临界值 $2$ 换为 $n$。即使不写出所有角变量也能证明。记单位球体积为 $c_n$，线性伸缩说明半径 $R$ 的球体积是 $c_nR^n$。取第 $j$ 个环带 $2^j\le |x|\le 2^{j+1}$。其中 $|x|^{-p}$ 介于 $2^{-jp}$ 与 $2^{-(j+1)p}$ 之间，环带体积为 $c_n(2^n-1)2^{jn}$，故环带积分上下都可用 $2^{j(n-p)}$ 的正常数倍控制。向外把 $j$ 从 $0$ 加到正无穷，要求 $p>n$。向内从 $-1$ 加到负无穷，要求 $p<n$。在临界值上，每一带都贡献同样多。若在 $|x|\ge2$ 再除以 $(\ln|x|)^q$，就要看级数 $\sum_{j\ge1}j^{-q}$，从而要求 $q>1$。
+
+\begin{example}
+设
+\[
+ A=\{(x,y):x\in\R,\ 0\le y\le (1+x^2)^{-1}\},
+ \qquad f(x,y)=\sqrt[4]{x^2+|x|y+y^4}.
+\]
+问 $f$ 在 $A$ 上是否广义可积。
+\end{example}
+\begin{solution}
+沿横轴走向无穷，$f(x,0)=\sqrt{|x|}$ 也趋于无穷。不过要算的是每条竖线的总贡献，还得看它有多长。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1.97cm,>=Stealth,font=\small]
+ \filldraw[fill=AnalysisShade] (-4.7,0) plot[domain=-4.7:4.7,samples=131] (\x,{1/(1+\x*\x)})--(4.7,0)--cycle;
+ \draw[->] (-5.2,0)--(5.3,0) node[right] {$x$};
+ \draw[->] (0,-.13)--(0,1.15) node[above] {$y$};
+ \draw[very thick,CourseResult] (1.2,0)--(1.2,.41);
+ \node[right] at (1.35,.56) {$y=(1+x^2)^{-1}$};
+ \node at (-.51,.31) {$A$};
+\end{tikzpicture}
+\end{center}
+先积常数 $1$，面积为 $\int_{\R}(1+x^2)^{-1}\dd x=\pi$。再用 $y\le1$ 和 $2|x|\le1+x^2$ 估计
+\[
+ f(x,y)\le\sqrt[4]{x^2+|x|+1}
+ \le(3/2)^{1/4}(1+x^2)^{1/4}.
+\]
+在 $[-k,k]^2$ 内，$k\ge1$ 时纵向不再截短，故去掉常数后的控制函数的积分为
+\[
+ \int_{-k}^k (1+x^2)^{1/4}\,\frac{\dd x}{1+x^2}
+ =\int_{-k}^k (1+x^2)^{-3/4}\dd x.
+\]
+在 $|x|\ge1$ 时被积函数不超过 $|x|^{-3/2}$，所以这些积分一致有界，$f$ 广义可积。
+
+若把区域改成全平面，能否仍给出无界而可积的连续函数？在以 $(j,0)$ 为中心、半径 $2^{-j-2}$ 的小圆盘上竖起高为 $j$ 的圆锥，取 $j=1,2,\ldots$，别处高度为零。有限范围内只有有限个圆锥，函数连续。高度没有统一上界，但总积分不超过 $\sum_{j\ge1}\pi j\,2^{-2j-4}<+\infty$。
+\end{solution}
+
+\subsection{瑕点与 Cauchy 主值积分}
+
+若 $A$ 有界且 Jordan 可测，函数 $f$ 定义在 $A\setminus\{p\}$ 上，在 $p$ 的每个去心邻域内都无界，就称 $p$ 为瑕点。先设 $f\ge0$，挖去任意小球后 $f$ 都可积。随 $\eps\downarrow0$，积分 $\int_{A\setminus B_\eps(p)}f$ 单调增加，有统一上界就有有限极限。这一极限称为瑕积分。一般情形对 $f^+,f^-$ 分别定义，两者都有限才相减。例如二维单位圆盘上
+\[
+ \int_{B_1}|x|^{-p}\dd x=2\pi\lim_{\eps\downarrow0}\int_\eps^1 r^{1-p}\dd r
+ =\frac{2\pi}{2-p}\qquad(p<2).
+\]
+在 $p=2$ 出现对数发散，$p>2$ 时发散得更快。
+
+
+\begin{courseconcept}
+\begin{definition}[Cauchy 主值积分]
+当普通广义积分不绝对收敛、而按指定对称方式截断时正负部分恰可抵消，称所得极限为 Cauchy 主值积分。
+\begin{enumerate}[label=(\arabic*)]
+  \item 在无穷远处（以对称方体 $[-R,R]^n$ 逼近），若极限存在，定义
+    \[
+      \mathrm{PV}\int_{\R^n}f:=\lim_{R\to+\infty}\int_{[-R,R]^n}f
+    \]
+    （若改用同心球 $B_R$ 逼近，须明示截断形状）。
+  \item 在有限瑕点（以原点为例，设 $f$ 在每个 $B_1\setminus B_\eps$ 上可积），若极限存在，定义
+    \[
+      \mathrm{PV}\int_{B_1}f:=\lim_{\eps\to0+}\int_{B_1\setminus B_\eps}f,
+    \]
+    即用同心球 $B_\eps$ 挖去原点邻域。
+  \item 若同时存在原点与无穷远两处奇性，并约定内外均用同心球截断，则取二元独立极限
+    \[
+      \mathrm{PV}\int_{\R^n}f:=\lim_{\substack{R\to+\infty\\ \eps\to0+}}\int_{B_R\setminus B_\eps}f.
+    \]
+    若有多个孤立瑕点，须先将区域切分为各含一个瑕点的子区域，各自独立取极限，不能只沿 $R=1/\eps$ 或强制不同孔半径相等来求极限。
+\end{enumerate}
+\end{definition}
+\end{courseconcept}
+
+主值与普通广义积分的本质区别在于它可能依赖截断的形状，不能在未经说明时随意互换方体与球体。即便两种孔的差集面积很小，被积函数恰在奇点附近无界，差集上的积分仍可能产生有限甚至无穷的偏差；这与条件收敛级数重排会改变和值同理。调和分析中谈及奇异积分主值时，因此总须明确指定截断的几何形状。
+
+\begin{example}
+设
+\[
+f(x,y)=\frac{xy}{(x^2+y^2)^2},
+\]
+此式在原点以外有定义。验证 $f$ 在 $B_1$ 上的普通广义积分发散，但其圆形挖孔的 Cauchy 主值收敛为 $0$；若将挖孔改为变形孔 $r<\eps\exp(c\sin 2\theta)$（$c\in\R$ 固定），主值又会如何变化？
+\end{example}
+
+\begin{solution}
+先看圆形挖孔 $B_1\setminus B_\eps$。在去心圆环上关于 $y$ 轴反射时 $f(-x,y)=-f(x,y)$，故每个截断积分都是零，从而
+\[
+\mathrm{PV}\int_{B_1}f=\lim_{\eps\to0+}\int_{B_1\setminus B_\eps}f=0.
+\]
+但考察绝对值积分，有
+\[
+  \int_{B_1\setminus B_\eps}|f|
+  =\int_0^{2\pi}|\cos\theta\sin\theta|\,\dd\theta\int_\eps^1\frac{\dd r}{r}
+  =2\ln(1/\eps)\longrightarrow+\infty\qquad(\eps\to0+).
+\]
+正负两部分积分各为 $\ln(1/\eps)$，均趋于 $+\infty$，因此普通广义积分发散。
+
+再看变形挖孔：取内边界 $r=\eps\exp(c\sin 2\theta)$，其中 $c$ 固定且 $0<\eps<\ee^{-|c|}$，孔仍缩向原点且仍关于原点中心对称，只是破坏了关于坐标轴的反射对称性。此时
+\[
+ \int_0^{2\pi}\frac{\sin 2\theta}{2}
+      \int_{\eps\exp(c\sin 2\theta)}^1\frac{\dd r}{r}\,\dd\theta
+ =-\frac c2\int_0^{2\pi}\sin^2(2\theta)\,\dd\theta
+ =-\frac{\pi c}{2},
+\]
+其中与 $\ln\eps$ 相乘的一项积分为零。圆孔对应 $c=0$，而随 $c$ 变化，所得极限可取遍一切实数。可见指定截断形状的主值绝不能代替普通的广义积分。
+\end{solution}
+
+若瑕点并不孤立，例如奇点铺满正方形的一条边，则无法逐点挖球，前面针对有限个孤立瑕点的做法不再直接适用。此时自然应把整个奇点集 $S$ 整体罩进一列体积趋于零的 Jordan 可测集 $\Delta_i$，每次在余集 $A\setminus\Delta_i$ 上作通常的重积分，并检验所得极限是否与挖法无关。
+
+\begin{courseconcept}
+\begin{definition}[奇点集上的广义积分]
+设 $A$ Jordan 可测，$S\subseteq A$，$f:A\setminus S\to[0,+\infty)$。若存在一列包含 $S$ 的 Jordan 可测集 $\Delta_i$，使 $V(\Delta_i)\to0$，且每个 $A\setminus\Delta_i$ 上 $f$ 都 Riemann 可积，则定义
+\[
+ \int_A f:=\lim_{i\to\infty}\int_{A\setminus\Delta_i}f.
+\]
+极限容许为 $+\infty$，有限时才称积分收敛。这里无需 $\Delta_i$ 逐次嵌套。
+\end{definition}
+\end{courseconcept}
+
+\begin{proof}[极限的存在与选择无关性]
+让 $\Delta$ 遍取包含 $S$ 且使 $f$ 在 $A\setminus\Delta$ 上可积的 Jordan 可测集。记相应截断积分的上确界为 $L$。每项都至多为 $L$。固定 $\Delta$ 后，被积函数在保留下来的部分有界，取上界 $M\ge0$。与第 $i$ 次截断比较，仅有落入 $\Delta_i$ 的部分可能损失，故
+\[
+ \int_{A\setminus\Delta}f\le\int_{A\setminus\Delta_i}f+M V(\Delta_i).
+\]
+先对 $i$ 取下极限，再对 $\Delta$ 取上确界，得到下极限至少为 $L$。这一步所需的是每个保留集上的 Riemann 可积性，单有挖去部分的体积趋零并不能保证积分有定义。
+\end{proof}
+
+怎样找到这样一列 $\Delta_i$？一个常用的充分条件是，$S$ 为 Jordan 零测集，且挖去 $S$ 在 $A$ 中的任一 Jordan 可测相对邻域后，$f$ 在余下的集合上都可积。对每个 $i\ge1$，用总体积小于 $1/i$ 的有限个开长方体盖住 $S$。把它们的并与 $A$ 取交，就得到这样的相对邻域 $\Delta_i$，且 $V(\Delta_i)<1/i$。
+
+\begin{example}
+计算广义积分 $\displaystyle\int_{[0,1]^2}\frac{y}{\sqrt x}\,\dd x\,\dd y$。
+\end{example}
+
+\begin{solution}
+在单位正方形上，$f(x,y)=y/\sqrt x$ 的奇点集是整条左边 $\{0\}\times[0,1]$。挖去它的任一相对邻域后，余域的闭包与这条边是两个不交的紧集，故在非空余域上 $x$ 有正下界；只要余域 Jordan 可测，$f$ 在其上就可积。计算时沿左缘挖去一条等宽的窄带 $[0,\eps]\times[0,1]$ 最为方便，得
+\[
+\int_{[0,1]^2}\frac{y}{\sqrt x}\,\dd x\,\dd y
+=\lim_{\eps\to0+}\int_{[0,1]^2\setminus([0,\eps]\times[0,1])}\frac{y}{\sqrt x}\,\dd x\,\dd y
+=\lim_{\eps\to0+}(1-\sqrt\eps)
+=1.
+\]
+\end{solution}
+
+\Needspace{10\baselineskip}
+\section*{本回拓展与选读}
+\StudyFurther{jordan}{1}{16.1}{放宽有限覆盖条件是否改变外体积}
+记宽松条件下的外体积为 $M_0(E)$，§16.1 的外体积为 $M(E)$。严格条件下的覆盖也满足宽松条件，而只查 $E$ 相交会计入更少的块，故 $M_0(E)\le M(E)$。
+
+反向比较要把宽松的覆盖变成严格的覆盖。给定 $\delta>0$，挑选一族旧上和小于 $M_0(E)+\delta$ 的闭长方体，扔掉不碰 $E$ 的块。余下各块的总体积就是这次上和。它们的并是闭集，已经含有 $\overline E$。每个坐标区间向两端各扩展 $h>0$，扩张后的开内部盖住了原来的闭长方体。设第 $j$ 块在第 $i$ 个坐标方向的长度为 $\ell_{ji}$，增加的总体积为
+\[
+ \sum_j\left(\prod_{i=1}^n(\ell_{ji}+2h)-\prod_{i=1}^n\ell_{ji}\right)\longrightarrow0
+ \quad(h\downarrow0).
+\]
+这是有限个多项式的和。先固定那族长方体，再把 $h$ 选到增量小于 $\delta$，无须对所有覆盖统一选择 $h$。
+
+扩展后的块可能重叠。沿所有面的超平面切开，只保留落在并集内的小块，重合者只留一次。并集不变，内部两两不交，总体积不会增加。于是 $M(E)\le M_0(E)+2\delta$。让 $\delta$ 趋零，两个外体积便相同。
+
+\begin{chapterreview}
+\ReviewSection{圆盘问题与 Jordan 测度}
+回到回首的圆盘问题：底面是半径为 $R$ 的圆盘，高度为 $r=\sqrt{x^2+y^2}$。圆周可求长，故圆盘可求面积；高度函数连续，故曲顶柱体的重积分存在。极坐标换元给出体积 $\int_0^{2\pi}\int_0^R r\cdot r\,\dd r\,\dd\theta=2\pi R^3/3$；改用细圆环分割时，尽管外圈圆环的直径接近 $2R$ 不趋于零，每个圆环上高度的振幅恰为环宽 $r_i-r_{i-1}$，上下和之差不超过 $\pi R^2\max_i(r_i-r_{i-1})\to 0$，因此方格分法与圆环分法必然汇于同一数值。
+
+为避免“用积分定义面积”的循环，本回先以有限闭长方体族的内外体积定义 Jordan 测度。核心判据是：有界集 $E\subseteq\R^n$ 可求体积当且仅当 $V(\partial E)=0$。由此立得有限并、交、差保持可测性，且 $V(E^\circ)=V(E)=V(\overline E)$。对边界为有限条可求长曲线的平面有界区域，仅凭内接折线长上界按步距 $1/k$ 选点，便可用 $O(k)$ 个边长 $4/k$ 的正方形盖住边界，证得面积存在；而 $\Q\cap[0,1]$ 则表明有限覆盖不可随意放宽为可数覆盖。
+
+\ReviewSection{Darboux 振幅与 Lebesgue 可积判据}
+在有界 Jordan 可测闭区域 $D$ 上，可积必有界。记小块振幅为 $\omega_k$，大振幅块总体积为 $T_\eta=\sum_{\omega_k\ge\eta}V(\Delta D_k)$，由夹逼估计
+\[
+\eta T_\eta\le\overline S(\Delta)-\underline S(\Delta)=\sum_k\omega_k V(\Delta D_k)\le\eta V(D)+2MT_\eta,
+\]
+得到可积、上下积分相等、细度趋零时上下和差趋零、存在任意小振幅和以及“大振幅块总体积任意小”五条等价刻画。进一步按点振幅分层 $E_{1/j}=\{x\in D:\omega(x)\ge 1/j\}$，借紧集的有限覆盖与 Lebesgue 数引理，推出精确的 Lebesgue 判据：有界函数可积当且仅当其间断集为 Lebesgue 零测集。对一般有界 Jordan 可测集 $S$，在包住 $S$ 的闭长方体上零延拓，便将积分与体积统一为 $V(S)=\int_Q\mathbf 1_S$，线性、保序、乘积可积与连通紧集上的积分中值定理一并成立。
+
+\ReviewSection{累次积分与截线条件}
+化重积分为累次积分（Fubini 型定理）的思路，是把固定横坐标的一列样点夹在二重积分的 Darboux 上下和之间，或利用两层极限中辅助纵向分割可后于横向选点选取的特点，将多元极限拆成两次一元极限。对 X 型、Y 型区域及三维的投影法（先一后二）与切片法（先二后一），只需向外补零化归到长方体情形。反例 $f(1/k,y)=1/k$（$y\in\Q$）乃至仅在一条竖线 $x=1$ 上取 Dirichlet 函数的例子说明：Riemann 框架下必须逐条核验内层截线可积；Lebesgue 积分的 Fubini 定理则允许忽略零测集上的例外截线。
+
+\ReviewSection{重积分换元的四步证明链}
+设 $\varphi:D\to\R^n$ 为开集上的 $C^1$ 单射且 $D\varphi$ 处处非退化，$S\Subset D$ Jordan 可测，$f$ 在 $\varphi(S)$ 上 Riemann 可积，则 $\int_{\varphi(S)}f(y)\,\dd y=\int_S f(\varphi(x))|\det D\varphi(x)|\,\dd x$。证明由四条引理严密衔接而成：先由 $\partial\varphi(S)\subseteq\varphi(\partial S)$ 与导数有界证像集仍 Jordan 可测；再将非退化线性变换拆为交换、伸缩、剪切三类初等变换证 $V(QS)=|\det Q|V(S)$；继而借助紧凸集上 $D\varphi$ 一致连续得一致一阶余项估计；最后用中心导数逆映射 $L$ 把小方体像夹在两同心方体之间，得局部体积上下界。利用 $\varphi^{-1}$ 局部 Lipschitz 保持零测集，先确认 $(f\circ\varphi)|\det D\varphi|$ 可积，再用上和估计得单向不等式，对 $\varphi^{-1}$ 重用同一不等式即完成证明。极坐标（$r$）、柱坐标（$r$）与球坐标（$r^2\sin\theta$，其中 $\theta$ 为余纬、$\varphi$ 为经度）均先避开零测接缝与轴线再取极限，应用时务必核查覆盖重数（单射性）。
+
+\ReviewSection{无界区域、奇点集与主值}
+对边界为 Lebesgue 零测集的可容许集 $A$，任意两个 Jordan 穷竭相互包含，即一列中的每个固定项都包含在另一列的某一项中。设 $f$ 在每个有界截断 $A\cap[-k,k]^n$ 上 Riemann 可积。若 $f\ge0$，则沿任一 Jordan 穷竭 $\{D_i\}$，广义积分 $\int_A f=\lim_{i\to\infty}\int_{A\cap D_i}f$ 收敛当且仅当截断积分有上界，且极限与穷竭选取无关（例如借方形与圆形穷竭便可算出 $\int_{\R}\ee^{-x^2}\dd x=\sqrt\pi$）；变号函数按 $f^\pm$ 分别定义，故广义可积等价于绝对可积。若 $A$ 为 Jordan 可测集，对一般奇点集 $S\subseteq A$，只要存在体积趋零的 Jordan 可测集 $\Delta_i\supseteq S$ 使 $f\in R(A\setminus\Delta_i)$，非负积分仍与挖法无关；在 $\R^n$ 中 $|x|^{-p}$ 近原点可积当且仅当 $p<n$，无穷远可积当且仅当 $p>n$。相反，Cauchy 主值允许正负部分对称抵消，但依赖截断形状：$xy/(x^2+y^2)^2$ 在单位圆盘挖圆孔得 $0$，改挖变形孔 $r=\eps\exp(c\sin 2\theta)$ 却得 $-\pi c/2$，不可混同于普通广义积分。
+\end{chapterreview}
+\begin{furtherreading}
+《伍书》下册第十五章第 132 至 134 页图 15.1.1 和定理 15.1.1 给出曲顶柱体与边界判据，第 144 至 145 页性质 15.2.5 至 15.2.10 可与 §16.2 的基本运算对读，后续各节系统展开重积分化累次积分、变量替换与广义重积分。请把原书第 133 页覆盖条件与《关于 Jordan 测度定义的进一步说明》（2026 年 9 月 15 日）第 1 至 3 页作比较，重点核对 §16.1 的三个取值范围和本回选读。《下册》第 2 至 5 页，从定义 16.1.1 读到定理 16.1.5；图 16.3 将旧矩形逐个内缩，留下覆盖旧边界的一圈窄带，可对照 §16.2 用开集盖住全部旧块边界的一步，辨别哪一部分估计只需有界性。关于 §16.4 换元公式与 §16.5 广义重积分、奇异积分主值的进一步讨论，也可参看《下册》第十六章相应节次。
+\end{furtherreading}
