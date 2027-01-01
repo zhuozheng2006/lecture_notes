@@ -1,6 +1,6 @@
 \chapter{内边相消余环流\quad 外向求和见散度}
 
-沿两块相邻矩形的边界各走一周，都让矩形留在左手边，公共边恰好走了两次且方向相反；将两块边界上的做功相加，内边便自然抵消。如果把区域切得越来越细，每个小方块的环流除以面积缩小到一点会得到什么密度？换到高维区域或弯曲的空间曲面，又怎样让各小块的内边界仍然成对相消？本章顺着“区域内部导数积分等于边界积分”这一主线，先由平面上的 Green 公式出发，借助光滑单位分解与边界局部拉直证明任意维欧氏空间中的 Gauss 散度定理（并应用于面积体积、Poisson 方程热平衡与奇点通量计算），再在三维空间中建立 Stokes 公式并阐明旋度的局部刚体旋转含义；最后看到三维旋度依赖叉积的局限，自然通向下一回的外代数与微分形式。
+沿两块相邻矩形的边界各走一周，都让矩形留在左手边，公共边恰好走了两次且方向相反；将两块边界上的做功相加，内边便自然抵消。如果把区域切得越来越细，每个小方块的环流除以面积缩小到一点会得到什么密度？换到高维区域或弯曲的空间曲面，又怎样让各小块的内边界仍然成对相消？本章顺着“区域内部导数积分等于边界积分”这一主线，先由平面上的 Green 公式出发，借助光滑单位分解与边界局部拉直证明任意维欧氏空间中的 Gauss 散度定理（并应用于面积体积、Poisson 方程热平衡与奇点通量计算），再在三维空间中建立 Stokes 公式并阐明旋度的局部刚体旋转含义；历史上，这三条定理分别诞生于 19 世纪的静电与流体力学（George Green 1828 年自费印行的电磁学论文、Gauss 的位势论研究以及 1854 年 Stokes 放入剑桥 Smith 奖考题的曲线积分公式）；直到 20 世纪初 Élie Cartan 建立外微分，才把它们彻底统一为一条与维数无关的公式。本回末尾也将看到三维旋度依赖叉积的局限，自然通向下一回的外代数与微分形式。
 
 \begin{center}
 \begin{tikzpicture}[>=stealth,scale=1.05]
@@ -57,7 +57,7 @@
 \end{align*}
 其中 $\partial\Omega$ 仍取逆时针方向。这里多出的负号源于定向：沿逆时针方向走时，底边从左到右、顶边从右到左，边界积分给出下边值减上边值，而先对 $y$ 用 Newton--Leibniz 公式得到的却是上边值减下边值。连接上下图像的竖线段上 $\dd x=0$，不会改变比较结果。
 
-将上述两式相加，即得
+对同时为 $x$ 型和 $y$ 型的区域，将上述两式相减（前式减后式），即得
 \[
   \int_\Omega\Bigl(\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\Bigr)\dd x\dd y
   =\int_{\partial\Omega}P\,\dd x+Q\,\dd y,
@@ -214,6 +214,8 @@
   称之为 $\vec f$ 在 $x_0$ 处的散度（divergence），其中 $D\vec f(x_0)$ 为 $\vec f$ 在 $x_0$ 处的导数矩阵（Jacobi 矩阵）。
 \end{definition}
 \end{courseconcept}
+
+有了散度的概念，就能把区域内部的源汇总和与穿过封闭边界的总通量精确联系起来。
 
 \begin{courseboard}
 \begin{theorem}[散度定理]
@@ -990,7 +992,7 @@
 
 \subsection{旋度的几何与物理含义}
 
-设 $\vec F=(P,Q,R)^{\mathsf{T}}$ 为流速场，记 $\operatorname{curl}\vec F=(a,b,c)^{\mathsf{T}}=:c_0$。在微小时间 $\Delta t$ 内，位置 $x$ 与邻近点 $x+\Delta x$ 分别运动到 $x+\vec F(x)\Delta t$ 与 $x+\Delta x+\vec F(x+\Delta x)\Delta t$，二者之差的一阶近似为
+Stokes 公式里的旋度 $\operatorname{curl}\vec F$ 是一组偏导数的差，它在流体运动里究竟量出了什么？设 $\vec F=(P,Q,R)^{\mathsf{T}}$ 为流速场，记 $\operatorname{curl}\vec F=(a,b,c)^{\mathsf{T}}=:c_0$。在微小时间 $\Delta t$ 内，位置 $x$ 与邻近点 $x+\Delta x$ 忽略时间二阶量后分别近似运动到 $x+\vec F(x)\Delta t$ 与 $x+\Delta x+\vec F(x+\Delta x)\Delta t$，二者之差的一阶近似为
 \[
   \Delta x+\bigl(\vec F(x+\Delta x)-\vec F(x)\bigr)\Delta t
   \approx \bigl(\operatorname{Id}+D\vec F(x)\,\Delta t\bigr)\Delta x,

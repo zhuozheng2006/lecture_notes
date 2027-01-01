@@ -2,7 +2,7 @@
 
 闭区间 $[0,1]$ 上每个 $x^n$ 都连续，逐点极限却在 $x=1$ 处发生跳跃：固定 $0\le x<1$ 后，$x^n$ 迟早小于 $1/2$，但对每个 $n$ 总能另取更靠近 $1$ 的 $x_n=2^{-1/n}$，使函数值恰好等于 $1/2$。同一区间上，$nx(1-x^2)^n$ 逐点趋于零，积分却趋于 $1/2$，因而积分与极限不能交换。若依次列出区间内的有理数，前 $n$ 个有理点组成的集合的示性函数还会逐点趋于不可积的 Dirichlet 函数。再看整条实轴，连全体误差不超过 $1/n$ 的 $\sqrt{x^2+1/n^2}$ 也会逼近在原点不可导的 $|x|$。逐点收敛并不能把连续性、可积性与可微性可靠地传递给极限函数。
 
-问题的根源在于，逐点收敛每次只盯住一个 $x$，根本不管别处是不是正在悄悄掉队。要让极限可靠地继承连续、可积甚至可微这些性质，我们就得换一把能同时管住全体自变量的尺子——这就是一致收敛。这一回先建立这个概念和几条顺手的判别法，再逐个检查极限与连续、积分、求导三者交换次序各自需要多大代价；回末的选读还会把视线抬高一层，直接把一串函数看成空间里的点列，看看什么时候能从中抽出一致收敛的子列。
+问题的根源在于，逐点收敛每次只盯住一个 $x$，根本不管别处是不是正在悄悄掉队。历史上，连 Cauchy 在 1821 年的《分析教程》中也曾误以为连续函数级数的和必定连续；1826 年 Abel 举出 Fourier 级数的反例后，Stokes、Seidel 与 Weierstrass 才逐步提炼出能同时管住全体自变量的尺子——\textbf{一致收敛}（而 1872 年 Weierstrass 进一步借一致收敛造出处处连续却处处不可导的函数，彻底打破了“连续几乎等于光滑”的旧直觉）。这一回先建立这个概念和几条顺手的判别法，再逐个检查极限与连续、积分、求导三者交换次序各自需要多大代价；回末的选读还会把视线抬高一层，直接把一串函数看成空间里的点列，看看什么时候能从中抽出一致收敛的子列。
 
 \BookSection{12.1}{函数列与函数项级数}
 
@@ -233,7 +233,7 @@ $f_n(x)=nx(1-x^2)^n$。$\{f_n\}$ 在 $[0,1]$ 上逐点收敛到 $0$，但 $\{f_n
   \]
 \end{proof}
 
-若删掉右端点，是否还需要 $f(1)=0$？对每个固定的 $x\in[0,1)$，$x^nf(x)$ 的确趋零。可是一致收敛还要管住随 $n$ 移动的点。取 $x_n=2^{-1/n}$，有
+若删掉右端点，是否还需要 $f(1)=0$？对每个固定的 $x\in[0,1)$，$x^nf(x)$ 的确趋零，但一致收敛还必须管住随 $n$ 移动的点。取 $x_n=2^{-1/n}$，有
 \[
  x_n^nf(x_n)=\tfrac12 f(x_n)\longrightarrow\tfrac12 f(1).
 \]
@@ -275,6 +275,8 @@ $f_n(x)=nx(1-x^2)^n$。$\{f_n\}$ 在 $[0,1]$ 上逐点收敛到 $0$，但 $\{f_n
 \begin{remark}
 这是后面 Arzelà--Ascoli 定理所用的方法。区间的紧性保证每种精度只要考察有限个分点，导数的共同界使分点的选取与 $n$ 无关。
 \end{remark}
+
+在实际问题中，函数列往往只在每个紧子集上一致收敛，而在边界或无穷远处失控，因此需要引入内闭一致收敛的概念：
 
 \begin{courseconcept}
 \begin{definition}
@@ -334,6 +336,8 @@ $f_n(x)=\Bigl(\dfrac xn\Bigr)^n$ 在 $\R$ 上内闭一致收敛到 $0$。
 
   此时，对任意 $x\in E$，$\{f_n(x)\}_{n=1}^\infty$ 为一个 Cauchy 列，故 $\lim_{n\to\infty}f_n(x)$ 存在，记为 $f(x)$。这样定义了 $f:E\to\R$，并有 $f_n(x)\to f(x)$（$n\to+\infty$，$x\in E$）。在 $|f_m(x)-f_n(x)|\le\eps$ 中固定 $n\ge N_\eps$ 与 $x\in E$，令 $m\to+\infty$，即得 $|f(x)-f_n(x)|\le\eps$（$\forall x\in E$），故 $f_n\rightrightarrows f$（$n\to+\infty$，$x\in E$）。
 \end{proof}
+
+要逐项验证 Cauchy 一致收敛准则有时较为繁琐；若能用收敛的正项数项级数一致压住每一项，便立即可得最常用的 $M$ 判别法。
 
 \begin{courseboard}
 \begin{theorem}[Weierstrass 判别法，又称 \texorpdfstring{$M$}{M} 判别法]
@@ -450,6 +454,8 @@ $\sum_{n=1}^\infty x^\alpha \ee^{-nx}$ 在 $[0,+\infty)$ 上一致收敛（$\alp
   若 $u_n(x)$ 关于下标 $n$ 具有共同周期 $p$，且前 $p$ 项在 $E$ 上有共同界 $B$，记 $A(x)=\sum_{k=1}^p u_k(x)$。当 $A\equiv0$ 时，每个整周期相消，部分和绝对值至多 $pB$，故 $\sum u_nv_n$ 一致收敛。一般情形把 $u_n$ 改为 $u_n-A/p$，就知原级数一致收敛当且仅当 $\sum A(x)v_n(x)$ 一致收敛；若另有 $|A(x)|\ge c>0$，因 $|A(x)|\le pB$ 且 $1/A$ 有界，也可等价地改用 $\sum v_n$ 的一致收敛性。
 \end{solution}
 
+把 Dirichlet 判别法中的“部分和一致有界”与“单调趋零”重新分配，便得到相辅相成的 Abel 判别法：
+
 \begin{courseboard}
 \begin{theorem}[Abel 判别法]
   设 $E,u_n,v_n,U_n$ 如上所设。如果
@@ -529,6 +535,8 @@ $\sum_{n=1}^\infty x^\alpha \ee^{-nx}$ 在 $[0,+\infty)$ 上一致收敛（$\alp
 
 \subsection{连续性}
 
+先来看最直接的一项：既然一致逼近能把 $f(x)-f(x_0)$ 与 $f_n(x)-f_n(x_0)$ 的误差稳稳压在 $2\eps$ 以内，连续性在一致极限下自然得以保留。
+
 \begin{courseboard}
 \begin{theorem}[连续性]
   设 $\{f_n\}_{n=1}^\infty$ 在 $E\subseteq\R$ 上一致收敛到 $f$。若 $f_n$ 均在 $x_0\in E$ 处连续，则 $f(x)$ 也在 $x_0$ 处连续。
@@ -567,6 +575,8 @@ $\sum_{n=1}^\infty x^\alpha \ee^{-nx}$ 在 $[0,+\infty)$ 上一致收敛（$\alp
 \]
 \end{remark}
 
+把逐点极限换序应用到区间上的每一点，立刻得出一致收敛保持连续性这一核心结论：
+
 \begin{courseboard}
 \begin{corollary}
   若 $f_n\in C[a,b]$，且 $\{f_n\}$ 在 $[a,b]$ 上一致收敛到 $f$，则 $f\in C[a,b]$。
@@ -588,6 +598,8 @@ $\sum_{n=1}^\infty x^\alpha \ee^{-nx}$ 在 $[0,+\infty)$ 上一致收敛（$\alp
 \begin{remark}
 连续性是一个局部性质。例如 $f_n(x)=x/n$ 在整条实轴上逐点趋于零，在 $[-R,R]$ 上的最大误差为 $R/n$，但取 $x=n$ 就知道它在全轴上不一致收敛。证明极限在指定点连续时，只要先选一个把该点包含在内部的有限闭区间即可。
 \end{remark}
+
+如果函数列在某一点本身没有定义，只要在去心邻域内一致收敛且每一项都有极限，依然可以交换两个极限次序：
 
 \begin{courseboard}
 \begin{theorem}
@@ -623,6 +635,8 @@ $\sum_{n=1}^\infty x^\alpha \ee^{-nx}$ 在 $[0,+\infty)$ 上一致收敛（$\alp
   \]
 \end{proof}
 
+把刚才关于函数列极限换序的定理翻译到级数的部分和上，立刻得到函数项级数的逐项取极限与连续性结论。
+
 \begin{courseboard}
 \begin{theorem}
   (1) 若 $u_n(x)\in C[a,b]$，且 $\sum_{n=1}^\infty u_n(x)$ 在 $[a,b]$ 上一致收敛，则 $\sum_{n=1}^\infty u_n(x)\in C[a,b]$。
@@ -648,6 +662,8 @@ $\sum_{n=1}^\infty x^\alpha \ee^{-nx}$ 在 $[0,+\infty)$ 上一致收敛（$\alp
   \item $g_n(x)=nx\ee^{-nx}$，虽一致有界，但在 $x_n=1/n$ 处始终有 $g_n(x_n)=\ee^{-1}$。
 \end{enumerate}
 \end{example}
+
+反过来，如果连续函数列关于 $n$ 单调变化且极限函数也连续，在闭区间上逐点收敛就足以自动升级为一致收敛：
 
 \begin{courseboard}
 \begin{theorem}[Dini 定理]
@@ -735,6 +751,8 @@ $\sum_{n=1}^\infty x^\alpha \ee^{-nx}$ 在 $[0,+\infty)$ 上一致收敛（$\alp
 故 $f$ 在每个有理点都不连续。在无理点 $x$ 附近，先避开有限多个点 $r_1,\dots,r_M$，剩下的函数值至多为 $2^{-M}$，故 $f$ 在 $x$ 处连续。这个单调函数列在任何正长闭区间上都不可能一致收敛。
 
 \end{example}
+
+为了刻画一族连续函数在紧区间上“共同的连续程度”，下面正式引入等度连续的定义：
 
 \begin{courseconcept}
 \begin{definition}[等度连续]
@@ -843,6 +861,8 @@ $\sum_{n=1}^\infty x^\alpha \ee^{-nx}$ 在 $[0,+\infty)$ 上一致收敛（$\alp
 \]
 不一致收敛。尽管端点附近的最大偏差不趋于零，但 $\int_0^1x^n\dd x=1/(n+1)$，故 $\int_0^1 f_n(x)\dd x\to\int_0^1 f(x)\dd x=0$。
 \end{example}
+
+正如上例所示，即使没有一致收敛，只要函数列一致有界且极限函数仍 Riemann 可积，积分与极限依然可以交换：
 
 \begin{courseboard}
 \begin{theorem}[Arzelà 有界收敛定理]
@@ -1026,6 +1046,8 @@ $\sum_{n=1}^\infty x^\alpha \ee^{-nx}$ 在 $[0,+\infty)$ 上一致收敛（$\alp
 \end{align*}
 即得 $f_n\rightrightarrows f$。
 \end{remark}
+
+将刚才的逐项求导定理翻译成函数项级数的语言，便得到更便于直接套用的级数形式：
 
 \begin{courseboard}
 \begin{theorem}
@@ -1319,6 +1341,8 @@ $\sum_{n=1}^\infty x^\alpha \ee^{-nx}$ 在 $[0,+\infty)$ 上一致收敛（$\alp
 
 \subsection{线性结构与范数}
 
+要把“函数的大小”和“误差的度量”统一纳入几何语言，先确认闭区间上的全体连续函数构成线性空间，再在其上引入范数。
+
 \begin{courseboard}
 \begin{proposition}
   $C[a,b]$ 是定义在实数域上的线性空间。
@@ -1393,7 +1417,7 @@ $\sum_{n=1}^\infty x^\alpha \ee^{-nx}$ 在 $[0,+\infty)$ 上一致收敛（$\alp
 
 \subsection{度量与完备性}
 
-下面介绍度量和度量空间。这些概念不需要线性结构作为前提。
+不过，衡量两个对象之间的远近其实并不需要加法与数乘作为前提；抽掉线性结构、只保留距离本身的几条基本公理，便得到更一般的度量空间。
 
 \begin{courseconcept}
 \begin{definition}[度量]
@@ -1426,6 +1450,8 @@ $\sum_{n=1}^\infty x^\alpha \ee^{-nx}$ 在 $[0,+\infty)$ 上一致收敛（$\alp
   \]
   得到。
 \end{proof}
+
+有了度量与范数的抽象框架后，我们把实数线上熟悉的收敛与 Cauchy 列照原样搬到一般度量空间里。
 
 \begin{courseconcept}
 \begin{definition}[Cauchy 列、收敛]
@@ -1503,6 +1529,8 @@ $\sum_{n=1}^\infty x^\alpha \ee^{-nx}$ 在 $[0,+\infty)$ 上一致收敛（$\alp
   \]
   左端与 $n$ 无关，故为零。被积函数连续且非负，必在相应区间恒为零。令 $\delta\to0^+$，得 $f(x)=-1$（$x<0$）且 $f(x)=1$（$x>0$），这与 $f$ 在 $0$ 处连续矛盾。因此该空间不完备。
 \end{proof}
+
+把完备性与线性赋范结构结合起来，就得到泛函分析中最核心的对象——Banach 空间。
 
 \begin{courseconcept}
 \begin{definition}[Banach 空间]
@@ -1732,7 +1760,7 @@ Peano 定理断言存在 $\delta>0$ 及 $C^1$ 函数 $x:(-\delta,\delta)\to\R$ �
  u_n(t)=x_0+\int_0^tF(u_n(\tau_n(s)),\tau_n(s))\,\dd s.
 \]
 沿选出的子列，$|\tau_n(s)-s|\le h$，且
-$|u_n(\tau_n(s))-u(s)|\le Mh+\|u_n-u\|_\infty$。所以 $F$ 在闭矩形上的一致连续性保证被积函数一致趋于 $F(u(s),s)$。取极限再求导便得到所求方程。负时间用 $v(t)=u(-t)$，把右端换成 $-F(v(t),-t)$。两侧拼合时在零点的导数都为 $F(x_0,0)$。
+$|u_n(\tau_n(s))-u(s)|\le Mh+\|u_n-u\|_\infty$，于是 $F$ 在闭矩形上的一致连续性保证了被积函数一致趋于 $F(u(s),s)$，取极限再求导即得所求方程；负时间一侧只需令 $v(t)=u(-t)$ 并将右端换成 $-F(v(t),-t)$，两侧拼合时在零点的导数同为 $F(x_0,0)$。
 
 再看本回开头的 $x^n$。点 $1$ 与 $2^{-1/n}$ 越靠越近，函数值却相差 $1/2$，因此这列函数缺少等度连续性。有了等度连续性和逐点收敛，就能在闭区间上用有限个分点把误差同时控制住。若保留等度连续性，把逐点收敛换成一致有界，还可先抽取子列，再用同一办法得到一致收敛。这也是从具体函数的误差估计走向函数空间紧性的原因。
 

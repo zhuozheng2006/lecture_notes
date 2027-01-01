@@ -51,7 +51,7 @@
 \begin{proof}
 \textbf{思路：}在圆内给根值估计留一点余量，便能用同一个收敛的几何级数控制整个小闭盘。到了圆外，沿一列下标反过来与公比大于一的几何级数比较即可。
 
-先证（3）。若只把每项的模估到 $1$，还不足以求和。为此在 $r$ 与 $R$ 之间另取有限的 $r_0$。当 $R<\infty$ 时可取 $r_0=(r+R)/2$，当 $R=\infty$ 时任取有限 $r_0>r$。由于 $L<1/r_0$，从某个 $N$ 起都有 $|a_n|^{1/n}<1/r_0$。于是对所有 $z\in\overline B(a,r)$ 同时有
+先证（3）。只把每项的模压到 $1$ 还不足以构成收敛的优级数，因此在 $r$ 与 $R$ 之间另取一个有限半径 $r_0$（当 $R<\infty$ 时取 $r_0=(r+R)/2$，当 $R=\infty$ 时任取有限的 $r_0>r$）。既然 $L<1/r_0$，从某项 $N$ 起便恒有 $|a_n|^{1/n}<1/r_0$，从而对一切 $z\in\overline B(a,r)$ 一致地有
 \[
   \bigl|a_n(z-a)^n\bigr|\le\left(\frac{r}{r_0}\right)^n\qquad (n\ge N).
 \]
@@ -185,7 +185,7 @@
 \[
   \limsup_{n\to\infty}|na_n|^{1/(n-1)}=\limsup_{n\to\infty}\bigl(|a_n|^{1/n}\bigr)^{\frac{n}{n-1}}=\limsup_{n\to\infty}|a_n|^{1/n}=\frac{1}{R}.
 \]
-为说明中间的等号，记 $b_n=|a_n|^{1/n}$、$L=\limsup b_n$。由 $R>0$ 知 $L<\infty$。给定 $\varepsilon>0$，最终有 $b_n^{n/(n-1)}\le(L+\varepsilon)^{n/(n-1)}$，故上极限至多为 $L+\varepsilon$。若 $L>0$，取 $b_{n_j}\to L$，对应的幂也趋于 $L$。若 $L=0$，下界由非负性自动成立。即使原级数半径为零，取 $b_{n_j}\to\infty$ 也能看出形式导数的半径为零。
+为说明中间的等号，记 $b_n=|a_n|^{1/n}$ 与 $L=\limsup b_n$，由 $R>0$ 知 $L<\infty$。对任给 $\varepsilon>0$，充分大时皆有 $b_n^{n/(n-1)}\le(L+\varepsilon)^{n/(n-1)}$，故所求上极限不超过 $L+\varepsilon$；反方向上，当 $L>0$ 时取趋于 $L$ 的子列 $b_{n_j}$ 即得其幂次同样趋于 $L$，而 $L=0$ 时下界由非负性自动满足（即便原级数收敛半径为零，取 $b_{n_j}\to\infty$ 亦立见形式导数半径为零）。
 
 \textbf{第二步：证明差商极限等于形式导数。} 有了候选极限 $g(z_0)=\sum_{n=1}^\infty n a_n(z_0-a)^{n-1}$，便可直接估计差商与它的差，无须另用 Cauchy 准则证明极限存在。
 
@@ -268,7 +268,7 @@
 \]
 其中 $\theta\in\Arg z$。从集合论角度，多值函数就是一个取值于幂集的映射 $F:S\to\mathcal{P}(\C)$（也称为\textbf{对应 / correspondence}），单值函数 $z\mapsto\{f(z)\}$ 以及一般函数的逆像 $z\mapsto\{w:h(w)=z\}$ 皆为其特例。若在区域 $\Omega\subseteq S$ 上能选出全纯函数 $f$ 使每点皆有 $f(z)\in F(z)$，称 $f$ 为 $F$ 的一个\textbf{解析分支}。对数在每一点都有许多取值，困难在于如何让所选的值随 $z$ 连续变化。
 
-沿单位圆 $z(t)=e^{it}$（$0\le t\le2\pi$）从 $1$ 出发。假设 $w(t)$ 是连续选取的对数且 $w(0)=0$。由 $e^{w(t)}=e^{it}$ 得 $w(t)-it\in2\pi i\Z$。这个差连续，只能保持初值 $0$。即使加上 $100\pi$ 仍表示同一方向，连续辐角也不能突然跳过去。于是 $w(t)=it$，走一周后 $w(2\pi)=2\pi i$。若 $w(t)$ 来自去心平面上的单值连续对数，起点和终点的值应当相同，矛盾。
+沿单位圆 $z(t)=e^{it}$（$0\le t\le2\pi$）从 $1$ 出发，假设 $w(t)$ 是连续选取的对数且 $w(0)=0$。由 $e^{w(t)}=e^{it}$ 可知 $w(t)-it\in2\pi i\Z$，而这个连续函数只能恒等于初值 $0$——即便加上 $100\pi$ 仍表示同一方向，连续辐角也不能中途突变。于是 $w(t)=it$，绕行一周后得到 $w(2\pi)=2\pi i$；若 $w(t)$ 来自去心平面上的单值连续对数，起点与终点的取值应当一致，矛盾。
 
 既然绕一圈后对数的值不同，就让路径在新空间中落到另一个点。沿正实轴剪开去心平面，取无穷多份，用 $k\in\Z$ 编号。第 $k$ 张上取 $2k\pi<\theta<2(k+1)\pi$。沿逆时针方向接近割线下沿时，$\theta$ 趋于 $2(k+1)\pi$。从第 $k+1$ 张的割线上沿离开时，$\theta$ 也从这个值开始增加。因此应把这两条边上半径相同的点粘在一起。每张平面就像弹簧玩具（slinky）的一匝，沿圆周走一圈便从这一匝进入下一匝。
 
@@ -310,7 +310,7 @@
 
 \subsection{坐标图册与黎曼曲面的严格定义}
 
-对数在螺旋曲面上已经单值，怎样说它还是全纯的？在拓扑流形上，局部坐标之间以同胚过渡。要谈光滑性，就要求过渡映射光滑。要谈全纯性，就把坐标取在 $\C$ 中，要求两个方向的过渡映射都全纯。例如某个函数在第一张图中写作 $g$，换到第二张图时，要先把第二套坐标换回第一套，再代入 $g$。只要这个换坐标的映射全纯，复合后仍全纯。这样得到的一维复流形称为\textbf{黎曼曲面}（Riemann surface）。
+对数在螺旋曲面上已经单值，怎样说它还是全纯的？在拓扑流形上，局部坐标之间以同胚过渡。要谈光滑性，就要求过渡映射光滑。要谈全纯性，就把坐标取在 $\C$ 中，要求两个方向的过渡映射都全纯。例如某个函数在第一张图中写作 $g$，换到第二张图时，要先把第二套坐标换回第一套，再代入 $g$。只要这个换坐标的映射全纯，复合后仍全纯。这样得到的一维复流形称为\textbf{Riemann 曲面}（Riemann surface）。
 
 \Needspace{15\baselineskip}
 \begin{courseconcept}
@@ -321,7 +321,7 @@
 \[
   \phi_\beta\circ\phi_\alpha^{-1}:\phi_\alpha(U_\alpha\cap U_\beta)\longrightarrow\phi_\beta(U_\alpha\cap U_\beta)
 \]
-是双全纯映射，则称 $\mathcal A=\{(U_\alpha,\phi_\alpha)\}$ 为 $R$ 上的一部\textbf{复图册}（complex atlas）。配备这套复坐标的空间 $(R,\mathcal A)$ 称为\textbf{黎曼曲面}。重叠处要求双全纯，是为了使同一个函数换一张图来写时，仍能沿两个方向用复合映射的求导法则判断全纯性。两部图册若合在一起仍为复图册，就称它们相容。相容的图册确定同一个复结构，合并所有与原图册相容的坐标图得到极大图册。为什么两张新图彼此也相容？在它们的公共点附近取一张原图，坐标记为 $\phi$。若新图坐标为 $\psi,\chi$，则在这块邻域上
+是双全纯映射，则称 $\mathcal A=\{(U_\alpha,\phi_\alpha)\}$ 为 $R$ 上的一部\textbf{复图册}（complex atlas）。配备这套复坐标的空间 $(R,\mathcal A)$ 称为\textbf{Riemann 曲面}。重叠处要求双全纯，是为了使同一个函数换一张图来写时，仍能沿两个方向用复合映射的求导法则判断全纯性。两部图册若合在一起仍为复图册，就称它们相容。相容的图册确定同一个复结构，合并所有与原图册相容的坐标图得到极大图册。为什么两张新图彼此也相容？在它们的公共点附近取一张原图，坐标记为 $\phi$。若新图坐标为 $\psi,\chi$，则在这块邻域上
 \[
  \chi\circ\psi^{-1}=(\chi\circ\phi^{-1})\circ(\phi\circ\psi^{-1}).
 \]
@@ -355,7 +355,7 @@
 
 例如，在同一个拓扑平面 $\R^2$ 上，分别用全局坐标 $\phi_1(x,y)=x+iy=z$ 与 $\phi_2(x,y)=x-iy=\bar z$ 可以各自定义出一套复结构，但两图过渡映射为共轭 $w\mapsto\bar w$，处处不全纯，故两套图册不相容。取目标为通常复平面时，恒等映射在第一套源坐标下写作 $w\mapsto w$（全纯），在第二套源坐标下却写作 $w\mapsto\bar w$（不全纯）。
 
-在黎曼曲面 $(R,\mathcal{A})$ 上，连续函数 $h:R\to\C$ 称为\textbf{全纯}，是指对每张坐标图，局部表达式 $h\circ\phi_\alpha^{-1}$ 在平面开集上全纯。更一般地，两个黎曼曲面间的连续映射 $h:R_1\to R_2$ 称为\textbf{全纯映射}，是指对源图 $(U_\alpha,\phi_\alpha)$ 与目标图 $(V_\beta,\psi_\beta)$，复合映射 $\psi_\beta\circ h\circ\phi_\alpha^{-1}$ 在 $\phi_\alpha(U_\alpha\cap h^{-1}(V_\beta))$ 上全纯。在重叠区域换用相容的另一对图 $(\tilde\phi,\tilde\psi)$ 时，
+在 Riemann 曲面 $(R,\mathcal{A})$ 上，连续函数 $h:R\to\C$ 称为\textbf{全纯}，是指对每张坐标图，局部表达式 $h\circ\phi_\alpha^{-1}$ 在平面开集上全纯。更一般地，两个 Riemann 曲面间的连续映射 $h:R_1\to R_2$ 称为\textbf{全纯映射}，是指对源图 $(U_\alpha,\phi_\alpha)$ 与目标图 $(V_\beta,\psi_\beta)$，复合映射 $\psi_\beta\circ h\circ\phi_\alpha^{-1}$ 在 $\phi_\alpha(U_\alpha\cap h^{-1}(V_\beta))$ 上全纯。在重叠区域换用相容的另一对图 $(\tilde\phi,\tilde\psi)$ 时，
 \[
   \tilde\psi\circ h\circ\tilde\phi^{-1}=(\tilde\psi\circ\psi_\beta^{-1})\circ(\psi_\beta\circ h\circ\phi_\alpha^{-1})\circ(\phi_\alpha\circ\tilde\phi^{-1}),
 \]
@@ -442,15 +442,15 @@ Huang、Jenkinson、Li 和 Zhao 给出了这样的构造。这里引用他们的
 
 在一般区域上，$f$ 全纯且无零点。它有解析对数当且仅当对任意分段光滑闭路 $\gamma$ 都有 $\int_\gamma(f'/f)\,dz=0$。求解析 $m$ 次根则只要求每个这样的积分属于 $2\pi im\Z$，因为积分除以 $m$ 后再取指数，路径差异就消失了。例如去心平面上的 $z^2$ 有解析平方根却无解析对数。
 
-\ReviewSection{4.\enspace 多值对数与黎曼曲面}\AddReviewBookmark{4. 多值对数与黎曼曲面}
+\ReviewSection{4.\enspace 多值对数与 Riemann 曲面}\AddReviewBookmark{4. 多值对数与 Riemann 曲面}
 沿 $e^{it}$ 绕一周，连续对数与 $it$ 的差在 $2\pi i\Z$ 中连续，故为常数，对数增加 $2\pi i$。沿正实轴剪开各层平面，逐层下沿粘下一层上沿，则 $L=\log r+i\theta$（$r>0,\theta\in\R$）是全局坐标，投影为 $e^L$。
 
-黎曼曲面是配有复图册的连通、第二可数的 Hausdorff 空间。各图是开集到平面开集的同胚，定义域覆盖曲面，重叠处的过渡映射双全纯，故全纯性与坐标选择无关。黎曼球面 $\Chat$ 用 $z$ 和 $\zeta=1/z$ 两张图，约定 $\zeta(\infty)=0$。
+Riemann 曲面是配有复图册的连通、第二可数的 Hausdorff 空间。各图是开集到平面开集的同胚，定义域覆盖曲面，重叠处的过渡映射双全纯，故全纯性与坐标选择无关。Riemann 球面 $\Chat$ 用 $z$ 和 $\zeta=1/z$ 两张图，约定 $\zeta(\infty)=0$。
 \end{chapterreview}
 
 \Needspace{4\baselineskip}
 \begin{furtherreading}
 读参考书也可以带着不同的问题。Ahlfors 的教材适合了解一个构造是怎么想出来的，初读时不妨和 Conway 对照，引用定理前再逐项核准假设。复数级数所需的实分析基础，可查阅 Zorich 的《数学分析》。
 
-幂级数收敛半径、Cauchy 乘积、逐项求导与指数函数对应主教材 Conway I，第 III 章 §§1--2（印刷第 30--43 页）；中文教材可参看谭小江、伍胜健《复变函数简明教程》§2.4--§2.5（印刷第 48--64 页），以及王晓光《复变函数》第 15.3--15.4 节（对数与幂）和第 16.1 节（沿曲线选取分支）；黎曼曲面基础亦可进一步参看 Conway I，第 IX 章 §6（印刷第 233--244 页）。关于圆周倍角映射下以 Lebesgue 测度为唯一极大化测度的构造，见 Y.\ Huang, O.\ Jenkinson, Z.\ Li, H.\ Zhao, arXiv:2608.21299v2，定理 A（PDF 第 3 页）与定理 E 后讨论（PDF 第 6 页）。
+幂级数收敛半径、Cauchy 乘积、逐项求导与指数函数对应主教材 Conway I，第 III 章 §§1--2（印刷第 30--43 页）；中文教材可参看谭小江、伍胜健《复变函数简明教程》§2.4--§2.5（印刷第 48--64 页），以及王晓光《复变函数》第 15.3--15.4 节（对数与幂）和第 16.1 节（沿曲线选取分支）；Riemann 曲面基础亦可进一步参看 Conway I，第 IX 章 §6（印刷第 233--244 页）。关于圆周倍角映射下以 Lebesgue 测度为唯一极大化测度的构造，见 Y.\ Huang, O.\ Jenkinson, Z.\ Li, H.\ Zhao, arXiv:2608.21299v2，定理 A（PDF 第 3 页）与定理 E 后讨论（PDF 第 6 页）。
 \end{furtherreading}

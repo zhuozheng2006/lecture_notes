@@ -10,6 +10,8 @@
 
 \BookSection{15.1}{偏导数、方向导数与微分}
 
+进入多变量世界后，函数在一点沿各个方向的变化率未必能自动拼成一张切平面；本节先厘清偏导数、方向导数与全微分之间的层级关系。
+
 \subsection{偏导数、方向导数与可微性}
 
 一元函数只有一个自变量可以改变。对 $f(x_1,\dots,x_n)$，先固定其余坐标，只让一个坐标改变，便能沿坐标轴测出变化率。这样取到的 $n$ 个数能否同时解释斜向移动时的增量？
@@ -253,6 +255,8 @@
   \]
 \end{remark}
 
+一旦函数在一点可微，不仅该点自动连续，微分式中的系数也恰好就是各坐标方向的偏导数：
+
 \begin{courseboard}
 \begin{proposition}
   设 $f$ 在 $\vec{x_0}$ 处可微，设其微分为 $\dd f(\vec{x_0})=\sum\limits_{i=1}^n A_i\dd x_i$，则
@@ -287,6 +291,8 @@
   为 $f$ 在 $\vec{x_0}$ 处的{\bfseries 梯度}（gradient），记为 $\nabla f(\vec{x_0})$ 或 $\operatorname{grad}f(\vec{x_0})$。
 \end{definition}
 \end{courseconcept}
+
+一旦函数在某点可微，沿任意方向的变化率都可以直接由该点的偏导数线性表出。
 
 \begin{courseboard}
 \begin{proposition}
@@ -334,6 +340,8 @@
   设 $D\subseteq\R^n$ 为开集，$f:D\to\R$。若 $f$ 在 $D$ 中各点的各个偏导数均存在，且各个偏导数在 $D$ 上连续，则称 $f$ 在 $D$ 上为 $C^1$ 的，记为 $f\in C^1(D)$。
 \end{definition}
 \end{courseconcept}
+
+反过来，若各偏导数不仅存在而且连续，就足以保证函数可微。
 
 \begin{courseboard}
 \begin{theorem}
@@ -503,6 +511,8 @@
 \end{definition}
 \end{courseconcept}
 
+高阶混合偏导数是否依赖求导次序？下面的定理给出可以安全交换次序的充分条件。
+
 \Needspace{7\baselineskip}
 \begin{courseboard}
 \begin{theorem}[Clairaut--Schwarz 定理]
@@ -558,6 +568,8 @@
 
 \BookSection{15.2}{映射的微分}
 
+把多元函数的微分推广到从 $\R^n$ 映入 $\R^m$ 的向量值映射，线性主部便由梯度向量升级为 Jacobi 矩阵，复合求导也自然化为矩阵乘法。
+
 \subsection{向量值函数的微分}
 
 函数有多个输出时，每个输出都要求一个线性近似。把它们按输出编号排成矩阵的各行，乘同一个输入增量，就能同时读出各分量的一阶变化。
@@ -581,6 +593,8 @@
   则称 $\vec f$ 在 $\vec{x_0}$ 处可微，称 $A$ 为 $\vec f$ 在 $\vec{x_0}$ 处的 {\bfseries Fréchet 导数}，记为 $D\vec f(\vec{x_0})$，称 $\dd\vec f=A\dd\vec x$ 为 $\vec f$ 在 $\vec{x_0}$ 处的微分。
 \end{definition}
 \end{courseconcept}
+
+判断向量值映射是否可微，实际上可以完全拆解到它的各个坐标分量上逐一检验。
 
 \begin{courseboard}
 \begin{proposition}
@@ -640,11 +654,15 @@
   因此局部线性变换的面积放大倍数为 $|\det D\vec f|$。行列式本身的符号另记录定向是否翻转。
 \end{remark}
 
+为了刻画向量值映射的光滑程度，下面沿用一元情形的习惯引入 $C(D)$ 与 $C^1(D)$ 记号：
+
 \begin{courseconcept}
 \begin{definition}
   设 $D\subseteq\R^n$ 为开集，$\vec f:D\to\R^m$。若 $\vec f$ 在 $D$ 中每一点处连续，则称 $\vec f\in C(D)$；若 $\dfrac{\partial f_i}{\partial x_j}$（$i=1,\dots,m$；$j=1,\dots,n$）在 $D$ 上均连续，则称 $\vec f\in C^1(D)$。
 \end{definition}
 \end{courseconcept}
+
+与实值函数一样，连续可微直接蕴含可微。
 
 \begin{courseboard}
 \begin{theorem}
@@ -690,7 +708,7 @@
   三列两两正交，长度依次为 $1,r,r\sin\theta$。在 $\theta=\varphi=\pi/2$ 处，三列依次为 $(0,1,0)^{\mathsf{T}}$、$(0,0,-r)^{\mathsf{T}}$ 与 $(-r,0,0)^{\mathsf{T}}$，行列式为 $r^2>0$，故取向为正；开参数区域连通且行列式不为零，因而符号处处相同。交换两角的次序会改变符号。
 \end{solution}
 
-\subsection{复合函数求导，复合函数链式法则}
+\subsection{复合映射的链式法则}
 
 可微函数的四则运算可以直接用梯度与导数矩阵写出。
 
@@ -704,6 +722,8 @@
   \]
 \end{theorem}
 \end{courseboard}
+
+相应地，向量值映射的线性组合与点积也遵循与一元微分类似的求导法则。
 
 \begin{courseboard}
 \begin{theorem}
@@ -729,6 +749,8 @@
       +\left(\frac{\partial\vec g}{\partial x_j}\right)^{\mathsf{T}}\vec f.
   \end{align*}
 \end{proof}
+
+在确认微分的线性运算后，多元微分学最核心的计算工具便是复合映射的链式法则。
 
 \begin{courseboard}
 \begin{theorem}[链式法则]
@@ -861,6 +883,8 @@
 \begin{classroomqa}[为何角度的偏导数要除以 $r$？]
 两条坐标曲线的速度分别是 $e_r=(\cos\theta,\sin\theta)$ 和 $r e_\theta$，其中 $e_\theta=(-\sin\theta,\cos\theta)$。沿圆周走过角度 $\Delta\theta$，走的是长度 $r|\Delta\theta|$ 的弧。因而在正交单位基 $e_r,e_\theta$ 中，$\nabla f$ 的两个分量是 $u_r$ 和 $u_\theta/r$。按这两个分量计算长度平方，就得到上式。原点处没有这样的极坐标基，所以公式要求 $r>0$。
 \end{classroomqa}
+
+当复合映射前后所涉空间维数相同时，对链式法则两侧取行列式便得到 Jacobian 行列式的乘法公式：
 
 \begin{courseboard}
 \begin{corollary}
@@ -1034,6 +1058,8 @@ $k=0$ 时用复合映射的连续性。$k\ge1$ 时对一阶链式法则逐次求
 
 \BookSection{15.3}{微分中值定理与 Taylor 公式}
 
+为了把一点处的一阶与高阶导数信息转化为邻域上的整体估计，我们将一元中值定理与 Taylor 展开沿线段推广到多元函数。
+
 \subsection{多元函数的微分中值定理}
 
 要把一元微分中值定理搬到多元函数上，最直接的办法是沿连接两点的线段将函数限制为一元函数。
@@ -1112,6 +1138,8 @@ $k=0$ 时用复合映射的连续性。$k\ge1$ 时对一阶链式法则逐次求
   这里 $\vec f'(t)=(2t,3t^2)$。第一分量要求 $\xi=1/2$，第二分量要求 $\xi=1/\sqrt3$，故不存在这样的 $\xi$。
 \end{example}
 
+等式形式的中值定理虽对向量值映射失效，但改用范数不等式后，依然可以用导算子的范数控制函数增量：
+
 \begin{courseboard}
 \begin{theorem}
   设 $D\subseteq\R^n$ 为凸区域，$\vec f:D\to\R^m$ 可微，则对任意 $x,y\in D$，$\exists\xi\in D$，使得
@@ -1155,6 +1183,8 @@ $k=0$ 时用复合映射的连续性。$k\ge1$ 时对一阶链式法则逐次求
   \]
 \end{proof}
 
+只要把上述中值估计施于导数恒为零的映射，便知连通开集上微分恒为零的映射必为常映射。
+
 \begin{courseboard}
 \begin{corollary}
   设 $D\subseteq\R^n$ 为连通开集（区域），$\vec f:D\to\R^m$ 可微。若在 $D$ 上恒有 $D\vec f=0$，则 $\vec f$ 在 $D$ 上为常值映射。
@@ -1197,6 +1227,8 @@ $k=0$ 时用复合映射的连续性。$k\ge1$ 时对一阶链式法则逐次求
 \end{definition}
 \end{courseconcept}
 
+备齐高阶微分记号后，我们就可以写出多元函数的 Taylor 展开及其余项公式。
+
 \begin{courseboard}
 \begin{theorem}[Taylor 公式]
   设 $D\subseteq\R^n$ 为凸区域，$f\in C^{m+1}(D)$，$x_0\in D$，则对任意 $x\in D$，$\exists\theta\in(0,1)$，使得
@@ -1230,6 +1262,8 @@ $k=0$ 时用复合映射的连续性。$k\ge1$ 时对一阶链式法则逐次求
   \]
   代入上式即得 Taylor 公式。
 \end{proof}
+
+为了把二阶 Taylor 展开中的二次型项写得紧凑明了，我们把全部二阶偏导数排成一个对称方阵。
 
 \begin{courseconcept}
 \begin{definition}[Hesse 矩阵]
@@ -1266,6 +1300,8 @@ $k=0$ 时用复合映射的连续性。$k\ge1$ 时对一阶链式法则逐次求
     \end{align*}
   \end{itemize}
 \end{remark}
+
+把一元 Taylor 公式沿两点连线展开再换回多元偏导数，便得到多元函数的 Taylor 展开定理：
 
 \Needspace{7\baselineskip}
 \begin{courseboard}
@@ -1324,6 +1360,8 @@ $k=0$ 时用复合映射的连续性。$k\ge1$ 时对一阶链式法则逐次求
 \end{definition}
 \end{courseconcept}
 
+凸性是一条很强的几何约束——在开凸区域上，它自动迫使函数处处连续。
+
 \begin{courseboard}
 \begin{proposition}
   设 $D\subseteq\R^n$ 为凸区域，$f:D\to\R$ 为凸函数，则 $f\in C(D)$。
@@ -1343,6 +1381,8 @@ $k=0$ 时用复合映射的连续性。$k\ge1$ 时对一阶链式法则逐次求
   \]
   因此 $|f(a+h)-f(a)|\le\frac{M-f(a)}{r}|h|\to0$（$h\to0$），故 $f$ 在 $a$ 处连续。
 \end{proof}
+
+对光滑函数而言，凸性还能直接通过一阶梯度与二阶 Hesse 矩阵的正半定性来判别。
 
 \begin{courseboard}
 \begin{proposition}
@@ -1450,6 +1490,8 @@ $k=0$ 时用复合映射的连续性。$k\ge1$ 时对一阶链式法则逐次求
 \end{definition}
 \end{courseconcept}
 
+与一元情形的 Fermat 引理对应，可微函数在内点取极值时，所有一阶偏导数必须同时归零。
+
 \begin{courseboard}
 \begin{theorem}
   设 $f:D\to\R$，$x_0\in D^\circ$ 为 $f$ 的极值点。若 $f$ 在 $x_0$ 处可微，则
@@ -1466,6 +1508,8 @@ $k=0$ 时用复合映射的连续性。$k\ge1$ 时对一阶链式法则逐次求
   称使 $\nabla f=0$ 的点为 $f$ 的{\bfseries 临界点}。
 \end{definition}
 \end{courseconcept}
+
+一阶条件只能筛出候选临界点；要进一步分辨极大、极小与鞍点，还须查看二阶微分的符号。
 
 \begin{courseboard}
 \begin{proposition}[二阶必要条件]
@@ -1546,6 +1590,8 @@ $k=0$ 时用复合映射的连续性。$k\ge1$ 时对一阶链式法则逐次求
   还可以让整个二次型都消失。取 $p(x,y)=x^4+y^4$，原点的 Hesse 矩阵为零，但两项都非负且只能同时在原点为零，故仍有严格极小值。若把加号换成减号，二次型依旧为零，沿两轴却得到相反的符号。
 \end{example}
 
+当驻点处的 Hesse 矩阵退化为半定而无法仅凭单点判别时，若它在该点的整个邻域内都保持半正定或半负定，仍可断定极值：
+
 \begin{courseboard}
 \begin{theorem}
   设 $f$ 在 $x_0$ 的一个邻域中 $C^2$，$\nabla f(x_0)=0$，且
@@ -1606,7 +1652,7 @@ $k=0$ 时用复合映射的连续性。$k\ge1$ 时对一阶链式法则逐次求
 
 \subsection{隐函数定理}
 
-给定开集 $D\subseteq\R^2$ 上的函数 $F:D\to\R$，集合
+为了把“方程的零点集在局部能否解出光滑曲线”这一几何直觉写成可检验的分析条件，先从最简单的二元情形入手。给定开集 $D\subseteq\R^2$ 上的函数 $F:D\to\R$，集合
 \[
   \{(x,y)\in D\mid F(x,y)=0\}
 \]
@@ -1645,6 +1691,8 @@ $k=0$ 时用复合映射的连续性。$k\ge1$ 时对一阶链式法则逐次求
   \end{center}
   圆的上、下半部可分别解出 $y$，到左右两端要换成解 $x$。两坐标轴在原点相交，换一个变量仍不能把交叉处写成单值函数的图像。第三个例子中，正半轴上取平方使两侧在 $x=0$ 处的斜率都等于零。于是 $F_x=2\max(x,0)$、$F_y=0$ 都连续，解集却含有内点。第四个例子的解集又缩成一点。要让一个方程在局部恰好确定一个因变量，还需要控制该方向的导数。
 \end{example}
+
+上述反例表明，能否局部唯一解出隐函数，关键在于待解变量的偏导数非零，这正是隐函数定理的核心假设：
 
 \begin{courseboard}
 \begin{theorem}[隐函数定理]
@@ -2261,6 +2309,8 @@ $\lambda\in\R$，使得
   “正交”；而 $\Sigma=\{\Phi(x,y)=0\}$ 的法向量为 $\nabla\Phi$。
 \end{remark}
 
+把这一正交几何直观写成代数条件，便得到求解条件极值的 Lagrange 乘子法：
+
 \begin{courseboard}
 \begin{theorem}[Lagrange 乘子法]
   设 $U\subseteq\R^n$ 为开集，$f:U\to\R$，$f\in C^k(U)$（$k\ge1$），
@@ -2534,7 +2584,7 @@ $\lambda\in\R$，使得
 
 \subsection{等式与不等式约束并存}
 
-下面考虑同时含有多个等式约束与多个不等式约束的极值问题：在开集 $U\subseteq\R^n$ 上求
+在实际优化问题中，等式限制与不等式限制往往同时出现：既要求点落在某张约束曲面上，又限制它不能越过若干边界。我们来看在开集 $U\subseteq\R^n$ 上求
 \[
   \min f(x)\qquad
   \text{满足}\quad
@@ -2688,7 +2738,7 @@ $\lambda\in\R$，使得
 
 \subsection{空间曲线与其切线和法平面}
 
-设 $\vec r:[a,b]\to\R^n$，$\vec r\in C[a,b]$，称之为（连续）曲线。若 $\vec r\in C^1[a,b]$ 且 $\vec r'(t)\ne\vec 0$，则称之为 $C^1$ \emph{正则曲线}。例如 $t\mapsto(t^3,0,0)$ 的像在零点附近是一条直线，速度却在零点消失；正则性保证当前参数的速度向量本身就能指示切线方向。
+把多元微分学回到三维几何直观，最先能画出来的对象便是空间曲线的切线与法平面。设 $\vec r:[a,b]\to\R^n$，$\vec r\in C[a,b]$，称之为（连续）曲线。若 $\vec r\in C^1[a,b]$ 且 $\vec r'(t)\ne\vec 0$，则称之为 $C^1$ \emph{正则曲线}。例如 $t\mapsto(t^3,0,0)$ 的像在零点附近是一条直线，速度却在零点消失；正则性保证当前参数的速度向量本身就能指示切线方向。
 
 在 $t_0$ 处设 $\vec r'(t_0)\ne\vec 0$。由 Taylor 公式，
 \[
@@ -2707,7 +2757,7 @@ $\lambda\in\R$，使得
 \[
   F(x,y,z)=0,\qquad G(x,y,z)=0
 \]
-定义，记 $\vec\Phi(x,y,z):=(F(x,y,z),G(x,y,z))^{\mathsf{T}}$。若 $F,G$ 在点 $\vec x_0=(x_0,y_0,z_0)$ 附近为 $C^1$，且导数矩阵 $D\vec\Phi(\vec x_0)$ 满秩（即 $\nabla F(\vec x_0)$ 与 $\nabla G(\vec x_0)$ 线性无关），则由隐函数定理，零水平集 $\{\vec\Phi=\vec 0\}$ 在 $\vec x_0$ 附近可局部写为单参数曲线
+定义，记 $\vec\Phi(x,y,z):=(F(x,y,z),G(x,y,z))^{\mathsf{T}}$。先固定零水平集上一点 $\vec x_0=(x_0,y_0,z_0)\in\{\vec\Phi=\vec 0\}$；若 $F,G$ 在 $\vec x_0$ 附近为 $C^1$，且导数矩阵 $D\vec\Phi(\vec x_0)$ 满秩（即 $\nabla F(\vec x_0)$ 与 $\nabla G(\vec x_0)$ 线性无关），则由隐函数定理，零水平集 $\{\vec\Phi=\vec 0\}$ 在 $\vec x_0$ 附近可局部写为单参数曲线
 \[
   t\mapsto\vec r(t)=\bigl(x(t),y(t),z(t)\bigr).
 \]
@@ -2726,7 +2776,7 @@ $\lambda\in\R$，使得
 
 \subsection{曲面的切平面与法线}
 
-设曲面由显式方程 $z=f(x,y)$ 给出，$f$ 在 $(x_0,y_0)$ 处可微，$z_0=f(x_0,y_0)$。由一阶展开，
+与一元函数用切线作局部线性逼近类似，二元可微函数的图像在每一点附近也可以用一张切平面来贴合。设曲面由显式方程 $z=f(x,y)$ 给出，$f$ 在 $(x_0,y_0)$ 处可微，$z_0=f(x_0,y_0)$。由一阶展开，
 \[
   f(x,y)=f(x_0,y_0)
   +\frac{\partial f}{\partial x}(x_0,y_0)(x-x_0)
@@ -3178,7 +3228,7 @@ $H^1(a,b)$ 与 $H_0^1(a,b)$ 都是 Banach 空间，且 $C^1[a,b]$、$C_c^\infty(
 \end{courseboard}
 
 \begin{proof}
-  \textbf{思路：}\enspace 若 $l\ne0$，只需找到一个垂直于零空间 $\ker l$ 的非零向量，它就是闭超平面 $\{l=1\}$ 中离原点最近的点；利用平行四边形恒等式可证明最小化序列必为 Cauchy 列。
+  \textbf{思路：}\enspace 若 $l\ne0$，先在闭超平面 $\{l=1\}$ 中取离原点最近的点（它自动垂直于零空间 $\ker l$），再利用平行四边形恒等式证明最小化序列必为 Cauchy 列。
 
   若 $l=0$，取 $y_l=0$ 即可。下设 $l\ne0$，考虑闭仿射子空间 $A:=\{x\in H\mid l(x)=1\}$，记 $d:=\inf_{x\in A}\|x\|$。取 $x_n\in A$ 使 $\|x_n\|\to d$。由于中点 $\frac12(x_n+x_m)$ 仍在 $A$ 中，有 $\bigl\|\frac12(x_n+x_m)\bigr\|\ge d$；由平行四边形恒等式，
   \[
@@ -3228,6 +3278,8 @@ $H^1(a,b)$ 与 $H_0^1(a,b)$ 都是 Banach 空间，且 $C^1[a,b]$、$C_c^\infty(
   \]
   两边除以 $t$ 并令 $t\to0$，即得结论。
 \end{proof}
+
+反过来，就像偏导数连续能推出全微分一样，当 Gateaux 导数连续依赖基点时，它也会自动升级为 Fréchet 导数。
 
 \begin{courseboard}
 \begin{theorem}

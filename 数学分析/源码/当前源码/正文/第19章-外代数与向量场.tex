@@ -10,7 +10,7 @@
 
 \subsection{多重线性函数}
 
-设 $V$ 是实数域 $\R$ 上的 $n$ 维线性空间，$V^*$ 是 $V$ 的对偶空间：
+要把有向面积、有向体积与高维积分微元放进同一套代数语言，第一步是把“对每个输入向量分别线性”的函数抽象出来。设 $V$ 是实数域 $\R$ 上的 $n$ 维线性空间，$V^*$ 是 $V$ 的对偶空间：
 \[
   V^* := \{\varphi: V \to \R \mid \varphi \text{ 为线性函数}\}.
 \]
@@ -73,6 +73,8 @@ $V$ 上 $q$ 重线性函数的全体记为 $\mathcal{L}_q(V)$。
   $\varphi$ 与 $\psi$ 的一个{\bfseries 张量积}。
 \end{definition}
 \end{courseconcept}
+
+借助对偶基的张量积，任意多重线性映射都可以唯一地展开为坐标分量的线性组合。
 
 \begin{courseboard}
 \begin{proposition}
@@ -244,6 +246,8 @@ $\Lambda_q V^*$。
   \end{enumerate}
 \end{example}
 
+对称化算子 $S_q$ 与反对称化算子 $A_q$ 本身具有一系列简洁的代数性质，构成了后续构造外积的基础：
+
 \begin{courseboard}
 \begin{proposition}
   对任意 $\Phi\in\mathcal{L}_q(V)$，对称化与反对称化满足下列性质。
@@ -341,6 +345,8 @@ $\Lambda_q V^*$。
 \end{definition}
 \end{courseconcept}
 
+下面的命题列出外积所满足的双线性性、结合律与分次反交换律。
+
 \begin{courseboard}
 \begin{proposition}[外积的运算律]
   设 $\omega,\omega_1,\omega_2\in\Lambda_k V^*$，$\eta,\eta_1,\eta_2\in\Lambda_l V^*$，$\zeta\in\Lambda_j V^*$。外积满足下列运算律：
@@ -390,6 +396,8 @@ $\Lambda_q V^*$。
     \wedge \varphi^{j_1} \wedge \cdots \wedge \varphi^{j_q}.
   \]
 \end{remark}
+
+把 $q$ 个一次余切向量作外积后再作用到 $q$ 个向量上，其结果恰好是一个 $q$ 阶行列式：
 
 \begin{courseboard}
 \begin{proposition}
@@ -577,7 +585,7 @@ $f \in D_p$ 所在的等价类为 $\dd f(p)$，称之为 $f$ 的\textbf{全微�
 
 \subsection{微分形式的拉回}
 
-设 $\varphi$ 把参数送到空间点。参数速度可以顺着 $D\varphi$ 送过去，形式却要在参数域里接受速度作为输入。因而先把各个速度送过去，再让目标空间的形式测量它们，结果便是拉回。计算时既要把系数复合 $\varphi$，也要把 $\dd x_i$ 换成 $\dd\varphi_i$。
+重积分换元与曲面积分换参都需要把目标空间里的微分形式搬回参数域来算，这正是拉回运算的来由。设 $\varphi$ 把参数送到空间点。参数速度可以顺着 $D\varphi$ 送过去，形式却要在参数域里接受速度作为输入。因而先把各个速度送过去，再让目标空间的形式测量它们，结果便是拉回。计算时既要把系数复合 $\varphi$，也要把 $\dd x_i$ 换成 $\dd\varphi_i$。
 
 \begin{example}[坐标变换下的体积形式]
   设 $D\subseteq\R^n$ 为开集，$\varphi=(\varphi_1,\dots,\varphi_n)^{\mathsf{T}}:D\to\R^n$ 可微。则
@@ -705,6 +713,8 @@ $T_{\varphi(x)}\R^m$，而拉回 $\varphi^*$ 把 $\R^m$ 上的 $q$ 形式拉回�
   \end{align*}
   因此 $\varphi^*(\dd f)=\dd(f\circ\varphi)$。
 \end{proof}
+
+把拉回的性质落到坐标函数上，立即可得坐标微分的换元公式。
 
 \begin{courseboard}
 \begin{corollary}
@@ -1061,6 +1071,8 @@ $T_{\varphi(x)}\R^m$，而拉回 $\varphi^*$ 把 $\R^m$ 上的 $q$ 形式拉回�
   \end{align*}
 \end{proof}
 
+在微积分换元中最关键的相容性是：先求外微分再拉回，与先拉回再求外微分结果完全相同。
+
 \begin{courseboard}
 \begin{proposition}[外微分与拉回映射]
   设 $\varphi$ 为 $C^2$ 映射，$\omega$ 为其目标空间上的 $C^1$ 微分形式，则
@@ -1174,6 +1186,8 @@ $T_{\varphi(x)}\R^m$，而拉回 $\varphi^*$ 把 $\R^m$ 上的 $q$ 形式拉回�
   \end{enumerate}
 \end{remark}
 
+在用 Stokes 公式证明 Brouwer 不动点定理之前，先通过卷积磨光把连续映射转化为便于求微分的无穷次光滑映射：
+
 \begin{courseboard}
 \begin{lemma}[光滑逼近]\label{lem:smooth-approx}
   设 $D$ 为单位闭球，$D\subseteq\R^n$。设 $\varphi:D\to\R^n$ 连续，且 $\varphi(x)=x$，$\forall x\in\mathbb{S}^{n-1}$。则对任意 $\eps>0$，存在 $C^\infty$ 函数 $\rho:\R^n\to\R^n$，使得
@@ -1242,6 +1256,8 @@ $T_{\varphi(x)}\R^m$，而拉回 $\varphi^*$ 把 $\R^m$ 上的 $q$ 形式拉回�
   \]
   第一种写法给出 $|h(x)-g(x)|\le\eps/2$，因为只平均距离不超过 $\eta$ 的点。若 $|x|\ge1$，则这些点的模至少是 $1-\eta$，而 $g$ 在那里为零。第二种写法则把 $x$ 放在光滑核上，差商在 $g$ 的紧支集上一致收敛，故可逐次求导。这样得到的 $x+h(x)$ 也满足引理。
 \end{remark}
+
+完成光滑化准备后，证明的关键归结为下面这个利用外微分与 Stokes 公式推出的零点引理：
 
 \begin{courseboard}
 \begin{lemma}\label{lem:no-zero}
@@ -1358,6 +1374,8 @@ $T_{\varphi(x)}\R^m$，而拉回 $\varphi^*$ 把 $\R^m$ 上的 $q$ 形式拉回�
   矛盾。
 \end{example}
 
+为了系统衡量“闭形式距离恰当形式究竟差多少”，数学中直接取两者的商空间，这就是 de Rham 上同调群：
+
 \begin{courseconcept}
 \begin{definition}[de Rham 上同调群]
   设 $U\subseteq\R^n$ 开，以下使用光滑形式。零次闭形式指微分为零的函数，即局部常数函数，零次恰当形式约定只有零。定义
@@ -1381,7 +1399,7 @@ $T_{\varphi(x)}\R^m$，而拉回 $\varphi^*$ 把 $\R^m$ 上的 $q$ 形式拉回�
 
 \subsection{梯度场、保守场与有势场}
 
-设 $U\subseteq\R^n$ 为开集，$X:U\to\R^n$ 为向量场。
+把外微分退回三维与 $\R^n$ 的经典向量场，最核心的问题便是：一个力场什么时候沿任意闭合回路做功为零，又什么时候能写成某个势函数的梯度？设 $U\subseteq\R^n$ 为开集，$X:U\to\R^n$ 为向量场。
 
 \begin{courseconcept}
 \begin{definition}[积分曲线]
@@ -1413,6 +1431,8 @@ $T_{\varphi(x)}\R^m$，而拉回 $\varphi^*$ 把 $\R^m$ 上的 $q$ 形式拉回�
   隐函数定理保证水平集在 $p$ 附近是光滑度为 $C^1$ 的超曲面。取其上任一过 $p$ 的可微曲线 $c$，设 $c(0)=p$。对恒等式 $f(c(t))=f(p)$ 在 $t=0$ 处求导，得 $\nabla f(p)\cdot c'(0)=0$；再由局部参数化可知，水平集在 $p$ 处的每个切向量都可以这样由曲线速度取得，从而均与 $\nabla f(p)$ 正交。
 \end{proof}
 
+正因为梯度场自带等值面正交的良好几何性质，我们专门给能写成梯度的向量场命名。
+
 \begin{courseconcept}
 \begin{definition}[有势场与势函数]
   若存在可微函数 $\varphi:U\to\R$，使得 $X=\nabla\varphi$，则称 $X$ 为{\bfseries 有势场}，$\varphi$ 为 $X$ 的{\bfseries 势函数}。
@@ -1441,6 +1461,8 @@ $T_{\varphi(x)}\R^m$，而拉回 $\varphi^*$ 把 $\R^m$ 上的 $q$ 形式拉回�
     \end{aligned}
   \]
 \end{proof}
+
+把“曲线积分只取决于起点与终点、与中间路径无关”的性质独立出来，便定义了保守场。
 
 \begin{courseconcept}
 \begin{definition}[保守场]
@@ -1485,7 +1507,7 @@ $T_{\varphi(x)}\R^m$，而拉回 $\varphi^*$ 把 $\R^m$ 上的 $q$ 形式拉回�
 \begin{proof}[等价命题的证明]
   \textbf{思路：}\enspace  路径无关允许我们在算差商时任选两条路径。让它们共用到原终点为止的全部路段，就只剩新增的一段直线积分。
 
-  (1) $\Rightarrow$ (2)。以 $D\subseteq\R^2$ 为例。固定 $(x_0,y_0)\in D$。对任意 $(x,y)\in D$，由 $D$ 为区域及上述引理，存在分段 $C^1$ 曲线 $\sigma$ 连接 $(x_0,y_0)$ 与 $(x,y)$。定义
+  (1) $\Rightarrow$ (2)：以 $D\subseteq\R^2$ 为例，固定 $(x_0,y_0)\in D$；对任意 $(x,y)\in D$，由 $D$ 为区域及上述引理，存在分段 $C^1$ 曲线 $\sigma$ 连接 $(x_0,y_0)$ 与 $(x,y)$，定义
   \[
     \varphi(x,y):=\int_\sigma X\cdot\dd\vec s ,
   \]
@@ -1618,6 +1640,8 @@ $T_{\varphi(x)}\R^m$，而拉回 $\varphi^*$ 把 $\R^m$ 上的 $q$ 形式拉回�
   对每个 $\varepsilon>0$，现在可以在整盘上用 Green 公式。半径 $R$ 的盘内总涡量就是圆周上的环流
   $2\pi R^2/(R^2+\varepsilon^2)$。先令 $R\to\infty$ 可知总量为 $2\pi$。固定任意 $R>0$ 再让 $\varepsilon\downarrow0$，盘外剩下的量趋于零。把涡量除以 $2\pi$，便得到一族总质量为一、越来越集中在原点的密度。这就是把极限涡量记成 $2\pi\delta_0$ 的含义。
 \end{remark}
+
+平面区域上之所以会出现“绕洞一圈积分不为零”的现象，根源在于洞的存在；排除这类洞的拓扑条件便是单连通性：
 
 \begin{courseconcept}
 \begin{definition}[单连通区域]
@@ -1858,6 +1882,8 @@ $T_{\varphi(x)}\R^m$，而拉回 $\varphi^*$ 把 $\R^m$ 上的 $q$ 形式拉回�
 
 \BookSection{19.5}{散度、调和函数与旋度}
 
+把外微分与 Hodge 星算子作用在欧氏空间的向量场上，经典的散度、旋度与 Laplace 算子便能纳入同一套统一框架。
+
 \subsection{散度与 Laplace 算子}
 
 取一块小球，测量函数从球面向外的增长率，再把它沿球面积分。散度定理把这个总量变成球内 $\operatorname{div}(\nabla u)$ 的积分。若它在每个小球上都为零，球面平均会怎样随半径变化？
@@ -1980,6 +2006,8 @@ $T_{\varphi(x)}\R^m$，而拉回 $\varphi^*$ 把 $\R^m$ 上的 $q$ 形式拉回�
   也可先证球体平均值公式再对 $R$ 求导得球面平均值公式：对 $\vec y\in B_R(0)$ 写 $u(\vec y)-u(0)=\int_0^1 \vec y\cdot(\nabla u)(t\vec y)\,\dd t$，并对 $\vec y\in B_R(0)$ 积分；利用 $\operatorname{div}_{\vec y}\bigl(\frac{|\vec y|^2}{2}(\nabla u)(t\vec y)\bigr)=\vec y\cdot(\nabla u)(t\vec y)+\frac{t}{2}|\vec y|^2(\Delta u)(t\vec y)$ 及散度定理，注意到 $|\vec y|^2/2$ 在 $\partial B_R(0)$ 上恒为常数 $R^2/2$，再对边界通量用一次散度定理与 $\Delta u=0$，立得 $\int_{B_R(0)}\vec y\cdot(\nabla u)(t\vec y)\,\dd\vec y=0$，从而 $\int_{B_R(0)}u(\vec y)\,\dd\vec y=|B_R(0)|\,u(0)$。
 \end{remark}
 
+球面平均值公式立刻排除了调和函数在区域内部出现孤立峰顶或谷底的可能，这就是经典的极值原理：
+
 \begin{courseboard}
 \begin{corollary}[极值原理]
   若 $u$ 在区域 $D$ 上调和，则 $u$ 在 $D$ 内部不能取得严格局部极大值或严格局部极小值。
@@ -2032,6 +2060,8 @@ $T_{\varphi(x)}\R^m$，而拉回 $\varphi^*$ 把 $\R^m$ 上的 $q$ 形式拉回�
 因此对在每层上取常值的权，带权积分恰为总权重乘 $u(x)$。用这样的阶梯函数一致逼近 $\Phi$，误差最多是逼近误差乘 $\int_{B_R(x)}|u|$，令分割的最大步长趋零即可。这也解释了前面按球面积分的思路。
 \end{remark}
 
+把调和函数写成自身与紧支光滑径向核的卷积，还能立刻看出任何二阶可微的调和函数其实自动是无穷次光滑的：
+
 \begin{courseboard}
 \begin{corollary}
   设 $u$ 在区域 $D\subseteq\R^n$ 上调和，则 $u\in C^\infty(D)$。
@@ -2051,6 +2081,8 @@ $T_{\varphi(x)}\R^m$，而拉回 $\varphi^*$ 把 $\R^m$ 上的 $q$ 形式拉回�
 \begin{remark}
   实际上，调和函数是实解析的，即 $u$ 在每点附近可展成收敛的幂级数。
 \end{remark}
+
+平均值公式对全空间上的调和函数施加了更强的刚性约束：只要它在全空间单侧有界，就只能退化为常数：
 
 \begin{courseboard}
 \begin{theorem}[Liouville 定理]
@@ -2252,6 +2284,8 @@ $T_{\varphi(x)}\R^m$，而拉回 $\varphi^*$ 把 $\R^m$ 上的 $q$ 形式拉回�
 
   (3)、(4) 按分量直接展开即可（与一元函数的乘积求导公式同型）。
 \end{proof}
+
+把散度定理施于标量函数与向量场的乘积，便立刻收获三维空间中的分部积分公式。
 
 \begin{courseboard}
 \begin{corollary}[分部积分公式]

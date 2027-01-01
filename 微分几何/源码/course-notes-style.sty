@@ -6,9 +6,9 @@
 %%   \def\CourseName{课程名}
 %%   \usepackage{course-notes-style}
 %%
-%% 依赖：XeLaTeX + ctex（fontset=fandol）+ STIX Two + 宋体-简、楷体-简。
+%% 依赖：XeLaTeX + ctex（fontset=fandol）+ STIX Two + 宋体-简、黑体-简、楷体-简。
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesPackage{course-notes-style}[2026/12/26 v1.2 课程笔记统一排印]
+\ProvidesPackage{course-notes-style}[2026/12/31 v1.3 课程笔记统一排印]
 
 % ---------------------------------------------------------------- 依赖
 \RequirePackage[a4paper,margin=2.4cm,headheight=15pt]{geometry}
@@ -66,9 +66,10 @@
   \unimathsetup{mathsf=sym}%
   \setmathfont{STIXTwoMath-Regular.otf}}
 
-% Z2、H2 和 K2。保留原来的黑体提示字，不使用合成加粗。
-% 若本机的系统字体文件路径不同，可在载入本包之前定义下面两个目录（末尾带 /）。
+% Z2、H2 和 K2。黑体改用系统黑体-简（带完整 ToUnicode 表，不使用合成加粗）。
+% 若本机的系统字体文件路径不同，可在载入本包之前定义下面三个目录（末尾带 /）。
 \providecommand{\CourseSongDir}{/System/Library/Fonts/Supplemental/}
+\providecommand{\CourseHeiDir}{/System/Library/Fonts/}
 \providecommand{\CourseKaiDir}{/System/Library/AssetsV2/com_apple_MobileAsset_Font8/88d6cc32a907955efa1d014207889413890573be.asset/AssetData/}
 \IfFileExists{\CourseSongDir Songti.ttc}{%
   \def\CourseSongFace{Songti.ttc}%
@@ -78,6 +79,15 @@
 }{%
   \def\CourseSongFace{Songti SC Regular}\def\CourseSongOptions{}%
   \def\CourseBoldFace{Songti SC Bold}\def\CourseBoldOptions{}%
+}
+\IfFileExists{\CourseHeiDir STHeiti Light.ttc}{%
+  \def\CourseHeiFace{STHeiti Light.ttc}%
+  \def\CourseHeiOptions{Path=\CourseHeiDir,FontIndex=1}%
+  \def\CourseHeiBoldFace{STHeiti Medium.ttc}%
+  \def\CourseHeiBoldOptions{Path=\CourseHeiDir,FontIndex=1}%
+}{%
+  \def\CourseHeiFace{Heiti SC Light}\def\CourseHeiOptions{}%
+  \def\CourseHeiBoldFace{Heiti SC Medium}\def\CourseHeiBoldOptions{}%
 }
 \IfFileExists{\CourseKaiDir Kaiti.ttc}{}{%
   \renewcommand{\CourseKaiDir}{/System/Library/Fonts/Supplemental/}}
@@ -92,10 +102,18 @@
       ItalicFont={\CourseKaiFace},ItalicFeatures={\CourseKaiOptions},%
       BoldItalicFont={\CourseBoldFace},BoldItalicFeatures={\CourseBoldOptions}]}%
   \CourseUseFace}
+\newcommand{\CourseSetHei}[1]{%
+  \edef\CourseUseHei{%
+    \unexpanded{#1}{\CourseHeiFace}[\CourseHeiOptions,%
+      BoldFont={\CourseHeiBoldFace},BoldFeatures={\CourseHeiBoldOptions}]}%
+  \CourseUseHei}
 \CourseSetChinese{\setCJKmainfont}{\CourseSongFace}{\CourseSongOptions}
+\CourseSetHei{\setCJKsansfont}
 \CourseSetChinese{\setCJKfamilyfont{coursetext}}{\CourseSongFace}{\CourseSongOptions}
+\CourseSetHei{\setCJKfamilyfont{coursehei}}
 \CourseSetChinese{\setCJKfamilyfont{coursevoice}}{\CourseKaiFace}{\CourseKaiOptions}
 \renewcommand{\songti}{\CJKfamily{coursetext}}
+\renewcommand{\heiti}{\CJKfamily{coursehei}}
 \renewcommand{\kaishu}{\CJKfamily{coursevoice}}
 \newcommand{\CourseVoiceFont}{\normalfont\CJKfamily{coursevoice}}
 

@@ -1,8 +1,8 @@
-\CourseFrontChapter{前言}
+\CourseFrontChapter{绪论}
 
-在平面几何里，两条直线有没有交点、三角形的三条中线会不会共点、圆锥曲线怎么画，好像都是各自独立的漂亮结论。可如果把一个三角形沿水平方向拉长一倍，边长和角度全都变了，中线却依然交于一点；再站在路边看两条铁轨，它们在画面上甚至会交于地平线上的一个“无穷远点”。几何学到底在研究什么？
+在平面几何里，两条直线有没有交点、三角形的三条中线会不会共点、圆锥曲线怎么画，好像都是各自独立的漂亮结论。可如果把一个三角形沿水平方向拉长一倍，边长和角度一般都会改变，中线却依然交于一点；再站在路边看两条铁轨，它们在画面上甚至会交于地平线上的一个“无穷远点”。几何学到底在研究什么？
 
-Felix Klein 的埃尔朗根纲领给出了一句极干净的回答：\textbf{选定一个空间和一族允许的变换（一个变换群），看看究竟哪些性质在这些变换下保持不变。}把允许的变换群越放越宽，留下来的性质就越少，却也越贴近几何的本质。全书六卷二十八回，正是顺着“变换群一步步放大，几何对象一步步蜕变”的路线展开的。
+Felix Klein 的埃尔朗根纲领给出了一句极干净的回答：\textbf{选定一个空间和一族允许的变换（一个变换群），看看究竟哪些性质在这些变换下保持不变。}把允许的变换群越放越宽，留下来的性质就越少，却也越贴近几何的本质。全书六卷二十八回，正是顺着“变换群不断切换与拓宽，几何对象随之蜕变”的路线展开的。
 
 \medskip
 \noindent\textbf{欧氏空间与向量运算（卷一，第 1--5 回）}\quad 我们先从最熟悉的距离与角度出发，用向量、标架、叉积和混合积把点线面的位置关系变成干净的代数计算，并顺势踏上球面，看看三角形的内角与面积怎样在弯曲表面上发生变化。
@@ -17,7 +17,43 @@ Felix Klein 的埃尔朗根纲领给出了一句极干净的回答：\textbf{选
 \noindent\textbf{射影平面与对偶（卷四，第 16--19 回）}\quad 顺着透视画的启发，给平行直线补上共同的无穷远点，平面便长成了射影平面。在这里，交比取代了长度比，点与线奇妙地彼此对偶，圆锥曲线也终于归于同一种身影。
 
 \medskip
-\noindent\textbf{反演、双曲平面与拓扑初步（卷五--卷六，第 20--28 回）}\quad 再把变换放宽到保角（或把直线与圆一视同仁）的反演与 Möbius 变换，它们在单位圆盘或上半平面上刻画出另一种完全自洽的非欧几何——双曲几何。最后，如果连距离、角度、甚至直线都不再坚持，只问“连续变形下还剩下什么”，我们就迈进了点集拓扑的门槛。
+\noindent\textbf{反演、双曲平面与拓扑初步（卷五--卷六，第 20--28 回）}\quad 随后从实射影平面转向扩充复平面，考察保角且把直线与圆一视同仁的反演与 Möbius 变换，它们在单位圆盘或上半平面上刻画出另一种完全自洽的非欧几何——双曲几何。最后，如果连距离、角度、甚至直线都不再坚持，只问“连续变形下还剩下什么”，我们就迈进了点集拓扑的门槛。
 
 \medskip
 从一个三角形的共点问题出发，一路经过欧氏几何、仿射几何、射影几何、双曲几何，最后推开拓扑的大门——换一套眼镜，同一幅图形就会露出完全不同的骨架。
+
+\medskip
+为了把这条主线落在同一幅具体图形上，不妨先看一个贯穿全书的斜拍例子：在平面上取以原点 $A=(0,0)$ 及 $B=(2,0),C=(0,3)$ 为顶点的三角形，边 $BC$ 的中点为 $M=(1,3/2)$。沿斜视角作中心投影 $(x,y)\mapsto(u,v)=\bigl(x/(1+y/3),\,y/(1+y/3)\bigr)$，拍出的照片里顶点变为 $A'=(0,0),B'=(2,0),C'=(0,3/2)$，而原中点 $M$ 的像落在 $M'=(2/3,1)$，把边 $B'C'$ 分成了 $2:1$；若直接在照片上平分 $B'C'$，得到的是另一点 $N=(1,3/4)$。后文第 3、17、18、28 回会反复回到这幅斜拍图：距离与中点在斜拍下丢失了，直线的共点性与四点交比却仍牢牢守住。
+
+\begin{center}
+\begin{tikzpicture}[scale=1.15,>=Stealth,font=\small]
+  % 左图：原三角形
+  \begin{scope}
+    \draw[->,black!45] (-0.25,0)--(2.55,0) node[right] {$x$};
+    \draw[->,black!45] (0,-0.25)--(0,3.35) node[above] {$y$};
+    \draw[thick,CourseRecall] (0,0)--(2,0)--(0,3)--cycle;
+    \draw[dashed,CourseAside] (0,0)--(1,1.5);
+    \fill[CourseRecall] (0,0) circle(1.6pt) node[below left] {$A$};
+    \fill[CourseRecall] (2,0) circle(1.6pt) node[below] {$B(2,0)$};
+    \fill[CourseRecall] (0,3) circle(1.6pt) node[left] {$C(0,3)$};
+    \fill[CourseDefinition] (1,1.5) circle(1.8pt) node[above right] {$M(1,\tfrac32)$};
+    \node[below,font=\footnotesize] at (1.1,-0.55) {原平面三角形（$BM=MC$）};
+  \end{scope}
+  \draw[->,thick,CourseAside] (3.1,1.45)--(4.35,1.45)
+    node[midway,above,font=\footnotesize] {斜拍投影}
+    node[midway,below,font=\footnotesize] {$\frac{(x,y)}{1+y/3}$};
+  % 右图：斜拍照片
+  \begin{scope}[xshift=5.1cm]
+    \draw[->,black!45] (-0.25,0)--(2.55,0) node[right] {$u$};
+    \draw[->,black!45] (0,-0.25)--(0,2.35) node[above] {$v$};
+    \draw[thick,CourseRecall] (0,0)--(2,0)--(0,1.5)--cycle;
+    \draw[dashed,CourseAside] (0,0)--(0.667,1);
+    \fill[CourseRecall] (0,0) circle(1.6pt) node[below left] {$A'$};
+    \fill[CourseRecall] (2,0) circle(1.6pt) node[below] {$B'(2,0)$};
+    \fill[CourseRecall] (0,1.5) circle(1.6pt) node[left] {$C'(0,\tfrac32)$};
+    \fill[CourseDefinition] (0.667,1) circle(1.8pt) node[above right] {$M'(\tfrac23,1)$};
+    \fill[CourseResult] (1,0.75) circle(1.8pt) node[right=2pt,yshift=-3pt] {$N(1,\tfrac34)$};
+    \node[below,font=\footnotesize] at (1.1,-0.55) {斜拍照片（$B'M':M'C'=2:1$，$N\ne M'$）};
+  \end{scope}
+\end{tikzpicture}
+\end{center}

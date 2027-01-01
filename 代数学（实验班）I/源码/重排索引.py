@@ -12,8 +12,11 @@ printed={}
 sheets=pdf.rstrip('\n').split('\f')
 if sheets and not sheets[-1].strip():
     sheets.pop()
-for pos,sheet in enumerate(sheets[1:],2):
+# 总封面、前言两页和课程扉页在目录前，卷名页单列。
+for pos,sheet in enumerate(sheets[4:],5):
     lines=sheet.strip().splitlines()
+    if lines and re.fullmatch(r'卷[一二三四五六七八九十]+',lines[0].replace(' ','')) and not lines[-1].strip().isdecimal():
+        continue
     number=lines[-1].replace(' ','') if lines else ''
     if not number.isdecimal() or number in printed:
         raise ValueError(f'详版物理第 {pos} 页的页脚缺失或重号')

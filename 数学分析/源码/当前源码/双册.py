@@ -16,8 +16,11 @@ def cross(i):
     f=U/['指向详版.tex','指向复习.tex'][i]
     m=extract(i)
     if not m:
-        prev=(U.parent/'全书节号与页码.md').read_text()
-        m={l.split('|')[1]:str(max(1,int(re.findall('#page=([0-9]+)',l)[i])-(780 if '书末' in prev and i else 0))) for l in prev.splitlines() if '#page=' in l}
+        # 网页索引按 PDF 物理页跳转，不能拿它来初始化印刷页码。
+        if f.exists():
+            m=dict(re.findall(r'\\csname RefDetail([\d.]+)\\endcsname\{(\d+)\}',f.read_text()))
+        if not m:
+            m={g:'1' for _,_,g,_ in source}  # 首轮后由 .aux 中的真实页码覆盖。
     assert [g for k,o,g,t in source]==list(m),(i,len(m))
     out=r'\def\RefFileBytes{'+target.encode().hex()+'}\n'+r'\def\RefFileName{feff'+target.encode('utf-16-be').hex()+'}\n'
     out+=''.join(r'\expandafter\def\csname RefDetail'+g+r'\endcsname{'+m[g]+'}\n' for g in m)

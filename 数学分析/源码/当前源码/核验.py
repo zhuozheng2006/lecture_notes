@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""用课程模版核验两册的 PDF 目录、书签、选读与跨文件往返。"""
+"""用课程模版核验两册的 PDF 目录、书签、选读和页码。"""
 import json
 from pathlib import Path
 import re
@@ -88,11 +88,13 @@ def row(lines, rect, inside=False):
 
 
 def check_toc(pdf, marks, links, pages, footers):
-    # 共同序言可置于目录前，目录止于分课卷首章。目录只列到节，详版书签还可更细。
-    start = min(p for title, key, p, y in marks if not title.startswith("共同序言"))
+    # 书前的独立书签不属于印刷目录，目录止于分课绪论。
+    intro = [p for title, key, p, y in marks if compact(title) == "绪论"]
+    require(len(intro) == 1, f"{pdf} 没有唯一的绪论书签")
+    start = intro[0]
     entries = {}
     for p, rect, key, target, y in links:
-        if p < start:
+        if 4 < p < start:
             entries.setdefault(key, []).append((p, rect, target))
     titles = {k: t for t, k, _, _ in marks}
     toc = auxiliary(pdf,".toc")
@@ -174,15 +176,23 @@ def inspect(pdf, index, detail, current, kind):
     marks, pages = extract(pdf)
     sections, footers, links, remote = {}, {}, [], []
     bad = re.compile(r"\?\?|�|\\(?:quad|frac|begin|end\{|mathbb)")
+    volumes = {p: compact(t) for t, k, p, _ in marks if re.match(r"^卷[一二三四五六七八九十]", t)}
+    require(len(volumes) == 10, f"{pdf} 分卷页应有十张")
+    # 书前依次为手写封面、两页前言和原课程扉页。原课程扉页按第 1 页计。
+    printed = 1
     for p, (lines, internal, external) in enumerate(pages, 1):
         place = f"{pdf} 第 {p} 页"
-        require(lines and not bad.search("".join(t for _, _, t in lines)), f"{place} 无文字、乱码或有未解析标记")
-        if p > 1:
+        text = "".join(t for _, _, t in lines)
+        require((p == 1 or lines) and not bad.search(text), f"{place} 无文字、乱码或有未解析标记")
+        if p in (2, 3):
+            require(lines[-1][2].strip() == ("i" if p == 2 else "ii"), f"{place} 前言页脚错误")
+        elif p in volumes:
+            require(volumes[p] in compact(text), f"{place} 卷名不符，应为 {volumes[p]}")
+            require(not lines[-1][2].strip().isdecimal(), f"{place} 卷名页应不标页码")
+        elif p > 4:
+            printed += 1
             footer = lines[-1][2].strip()
-            require(footer.isdecimal(), f"{place} 未读出数字页脚，末行为 {footer}")
-            require(int(footer)==p, f"{place} 页脚与物理页不同")
-            if p > 2:
-                require(int(footer) == int(footers[p-1])+1, f"{place} 页脚不连续")
+            require(footer == str(printed), f"{place} 应为印刷第 {printed} 页，末行为 {footer}")
             footers[p] = footer
         for rect, key, target, y in internal:
             require(1 <= target <= len(pages), f"{place} 内链 {key} 无有效目标")
@@ -193,6 +203,11 @@ def inspect(pdf, index, detail, current, kind):
                     f"{place} 跨册文件名 /F 或 /UF 错误")
             remote.append((p, rect, target))
 
+    # 卷名链接落在无号扉页，目录中仍列紧随其后的第一回的印刷页码。
+    for p in volumes:
+        require(p+1 in footers and any(q == p+1 and re.fullmatch(r"chapter\.\d+", k)
+                                      for t, k, q, _ in marks), f"{pdf} 第 {p} 页后未接卷首回")
+        footers[p] = footers[p+1]
     for title, key, p, y in marks:
         require(title and not bad.search(title) and 1 <= p <= len(pages), f"{pdf} 书签异常 {title} / {key}")
         if not re.fullmatch(r"section\.\d+\.\d+", key):
@@ -206,16 +221,9 @@ def inspect(pdf, index, detail, current, kind):
         sections[sec] = (p, line)
     require(list(sections) == list(index), f"{pdf} 编号节或顺序与两册的节号表 不符")
     count, titles = check_toc(pdf, marks, links, pages, footers)
-    if detail:
-        require(len(remote) == len(index), f"{pdf} 跨册链接 {len(remote)} 条，应为 {len(index)} 条")
-        for (sec, expected), (p, rect, target) in zip(index.items(), sorted(remote, key=lambda r: (r[0], r[1][1]))):
-            page, line = sections[sec]
-            text = row(pages[p-1][0], rect, inside=True)
-            require(p == page and -5 <= (rect[1]+rect[3])/2-line < 25 and
-                    expected == target and text == f"{kind}第{expected}页",
-                    f"{pdf} 第 {p} 页 §{sec} 应指向{kind}第 {expected} 页，实际链接 {target}，框内文字 {text}")
+    require(len(remote) == 0, f"{pdf} 仍有 {len(remote)} 条跨册链接，应全部取消")
     for sec,(p,_) in sections.items():
-        require(current[sec]==p,f"{pdf} {sec} 书签与记录不同")
+        require(current[sec] == int(footers[p]), f"{pdf} {sec} 印刷页码与记录不同")
     if kind=="复习":
         check_extras(pdf, pages, links, footers, sections)
     print(f"{pdf}　{len(pages)} 页，{len(marks)} 条书签，{count} 条目录，"
@@ -224,7 +232,7 @@ def inspect(pdf, index, detail, current, kind):
     recap=sum(''.join(t for _,_,t in p[0]).count('本回复习') for p in pages)
     assert recap==(23 if kind=="复习" else 0),recap
     counts["回末回顾"]=recap
-    return titles,counts
+    return titles, counts, {sec: p for sec, (p, _) in sections.items()}
 
 
 def auxiliary(pdf,suffix):
@@ -242,9 +250,9 @@ def main():
     assert len(nums[0])==len(nums[1])==len(source)==136
     check=[inspect(files[i],nums[1-i],files[1-i],nums[i],['复习','详版'][i]) for i in [0,1]]
     assert check[0][0]==check[1][0],'两册卷、回、节题不匹配'
-    text=['# 数学分析 · 两版节号与页码','','[详版](../数学分析-讲义.pdf) · [复习讲义](../数学分析-复习讲义.pdf) · [回看与课堂资料](../../跨课程历史资料/数学分析三学期/README.md)','', '两册均从封面起计页码。原节号对应逐讲核查表的分学期编号。','','|全书节号|题名|原学期与节号|详版|复习讲义|','|---|---|---|---:|---:|']
+    text=['# 数学分析 · 两版节号与页码','','[详版](../数学分析-讲义.pdf) · [复习讲义](../数学分析-复习讲义.pdf)','', '两册均从封面起计页码。原节号对应逐讲核查表的分学期编号。','','|全书节号|题名|原学期与节号|详版|复习讲义|','|---|---|---|---:|---:|']
     for k,old,key,title in source:
-        x,y=[p[key] for p in nums]
+        x, y = [edition[2][key] for edition in check]
         text.append(f"|{key}|{title}|{'I'*int(k)} · {old}|[{x}](../数学分析-讲义.pdf#page={x})|[{y}](../数学分析-复习讲义.pdf#page={y})|")
     stamp={'编号节数':len(source),'详版':check[0][1],'复习讲义':check[1][1]}
     if installed:

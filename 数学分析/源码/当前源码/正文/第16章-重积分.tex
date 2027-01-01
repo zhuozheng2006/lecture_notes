@@ -103,6 +103,8 @@ A:=[a_1,b_1]\times[a_2,b_2]\times\cdots\times[a_n,b_n]\qquad (a_j\le b_j)
 再看 $E=(0,1)$。只用 $[0,1]$ 时，并集的内部确实含 $E$，却没有给两个端点留出邻域。若从这族中抽取若干块去覆盖 $\partial E$ 的一个邻域，便无从下手。条件 (2) 同时避免了这两处困难。这里取的是整个并集的内部，相邻盒子的公共面也可以落在这个内部。
 \end{remark}
 
+借助满足这两项条件的盒子族，就可以分别用完全落在内部的盒子与盖住整体的盒子来逼近集合的体积：
+
 \begin{courseconcept}
 \begin{definition}
 给定 $A_E:=\{A_1,\dots,A_K\}$，令
@@ -404,6 +406,8 @@ m_k:=\inf_{x\in\Delta D_k}f(x),\qquad M_k:=\sup_{x\in\Delta D_k}f(x),\qquad
 \end{definition}
 \end{courseconcept}
 
+与一维 Darboux 理论类似，再对所有分割取下确界与上确界，便得到上积分与下积分。
+
 \begin{courseconcept}
 \begin{definition}
 记
@@ -419,11 +423,15 @@ m_k:=\inf_{x\in\Delta D_k}f(x),\qquad M_k:=\sup_{x\in\Delta D_k}f(x),\qquad
 上下和只与分割有关，与选点方式无关。它们把“任意选点”这一要求改写成两个极端的估计。即使上确界取不到，也可在每块上分别取到距它小于 $\delta$ 的值。这样的选点和同上和相差不超过 $\delta V(D)$。下和同理。
 \end{remark}
 
+为了比较不同分割对应的上下和，还需要明确什么是分割的“加细”：
+
 \begin{courseconcept}
 \begin{definition}
 若 $\Delta'$ 中的每一块都包含在 $\Delta$ 的某一块内，则称 $\Delta'$ 为 $\Delta$ 的加细。将两个分割中的块两两取交，并删去空集，就得到它们的公共加细。
 \end{definition}
 \end{courseconcept}
+
+下面的命题总结了分割加细时上和、下和的单调变化规律。
 
 \begin{courseboard}
 \begin{proposition}
@@ -603,6 +611,8 @@ f\in R(D)\iff f\ \text{在}\ D\ \text{中的间断集为 Lebesgue 零测集}.
 \]
 两端随网格变细趋于同一个面积。中间选点任意，这就证明 $f$ 可积，也是下一节累次积分证明的一个特例。
 \end{proof}
+
+在刻画了可积性判据之后，下面汇总重积分在线性、保序与区域可加性方面的基本法则。
 
 \begin{courseboard}
 \begin{proposition}[重积分的基本运算]
@@ -1256,6 +1266,8 @@ M(\varphi(\partial S))
 由 $\eps$ 任意，$\varphi(\partial S)$ 为 Jordan 零集，从而 $\partial(\varphi(S))$ 为 Jordan 零集，故 $\varphi(S)$ Jordan 可测。
 \end{proof}
 
+为控制一般光滑映射的局部体积伸缩，我们先看最简单的情形：非退化线性变换怎样缩放 Jordan 可测集的体积。
+
 \begin{courseboard}
 \begin{lemma}
 设 $S\subseteq\R^n$ 为一个有界 Jordan 可测集，$Q$ 为非退化的 $n\times n$ 矩阵。则
@@ -1385,6 +1397,8 @@ D\psi(\xi)=D\varphi(\xi)-D\varphi(x).
 \le\eps|y-x|.
 \]
 \end{proof}
+
+掌握了高维零测集与坐标切片的性质后，下面再补一条用微分控制像集外测度的局部引理。
 
 \begin{courseboard}
 \begin{lemma}
@@ -1606,7 +1620,7 @@ x=r\cos\theta,\qquad y=r\sin\theta,\qquad r\ge0,\quad\theta\in[0,2\pi].
 \[
 \dd x\dd y=r\dd r\dd\theta.
 \]
-这是体积微元的变换公式。
+这正是高维重积分中的体积微元变换公式。
 严格使用公式时须避开 $r=0$ 和重合的始末射线。例如在半径为 $R$ 的圆盘上，先取 $\delta\le r\le R$、$\delta\le\theta\le2\pi-\delta$。这是开集 $(0,+\infty)\times(0,2\pi)$ 中的紧集，满足换元定理。略去的部分是一小圆盘和窄扇形，总面积趋于零。对有界可积函数，令 $\delta\downarrow0$ 即可补回。
 
 回到开头的问题。半径为 $R$ 的圆盘上，高度就是极径 $r$，所以体积为
@@ -1742,6 +1756,8 @@ x^2+y^2=3,\qquad z=1.
 
 \BookSection{16.5}{广义重积分与主值}
 
+当积分区域无界或被积函数在边界附近无界时，须用一列紧致可测区域逐步穷竭来定义广义重积分，并厘清绝对收敛与条件收敛的差异。
+
 \subsection{广义 Jordan 可测集与广义积分}
 
 把无界集合分成有限块，至少有一块仍然无界，原来利用最大直径趋零的办法就走不通。若连常函数 $1$ 都要能积分，先得说明无界集合上的体积是什么意思。要解决的有两个问题。
@@ -1781,6 +1797,8 @@ x^2+y^2=3,\qquad z=1.
 知 $\partial(A\cap[-k,k]^n)$ 为 Lebesgue 零测集。由于紧的 Lebesgue 零测集也是 Jordan 零测的，因此 $\partial(A\cap[-k,k]^n)$ 为 Jordan 零测集，从而 $A\cap[-k,k]^n$ 可求体积。
 \end{proof}
 
+既然截断体积随球半径单调递增，我们便借这一极限正式定义无界区域的广义体积。
+
 \begin{courseconcept}
 \begin{definition}[广义 Jordan 可测集]
 设 $A\subseteq\R^n$ 为可容许集。令
@@ -1790,6 +1808,8 @@ V(A):=\lim_{k\to\infty}V(A\cap[-k,k]^n).
 若 $V(A)<+\infty$，则称 $A$ 为广义 Jordan 可测集，并仍称 $V(A)$ 为 $A$ 的 Jordan 测度。
 \end{definition}
 \end{courseconcept}
+
+利用增大的立方体截断，可以把广义 Jordan 可测性等价地转化为一个单调数列的有界性。
 
 \begin{courseboard}
 \begin{proposition}
@@ -1813,6 +1833,8 @@ V(A):=\lim_{k\to\infty}V(A\cap[-k,k]^n).
 \end{definition}
 \end{courseconcept}
 
+为了摆脱对特定立方体截断的依赖，先确认任意 Jordan 穷竭都能在有限步内包住每个紧集。
+
 \begin{courseboard}
 \begin{proposition}
 设 $\{D_i\}_{i=1}^\infty$ 为 $\R^n$ 的一个 Jordan 穷竭，则对任意紧集 $K\subseteq\R^n$，存在 $j\in\Z_+$，使得 $K\subseteq D_j$。
@@ -1829,11 +1851,15 @@ V(A):=\lim_{k\to\infty}V(A\cap[-k,k]^n).
 故 $\{D_{i+1}^\circ\}$ 为 $K$ 的一个开覆盖，从而有有限子覆盖。设其中指标最大的为 $D_j^\circ$，则 $K\subseteq D_j$。
 \end{proof}
 
+这一紧性结论立即保证任意两列 Jordan 穷竭都能彼此交错嵌套，从而证明广义重积分不依赖穷竭列的选取。
+
 \begin{courseboard}
 \begin{corollary}
 任意两个 $\R^n$ 的 Jordan 穷竭相互包含，即若 $\{D_i\}$ 与 $\{E_j\}$ 均为 $\R^n$ 的 Jordan 穷竭，则对每个 $i$，存在 $j$，使得 $D_i\subseteq E_j$，反之亦然。
 \end{corollary}
 \end{courseboard}
+
+由此可知，计算广义 Jordan 测度时可以自由换用任何一列 Jordan 穷竭，结果完全不变。
 
 \begin{courseboard}
 \begin{proposition}
@@ -1859,6 +1885,8 @@ V(A)=\lim_{i\to\infty}V(A\cap D_i).
 若以上极限有限，则称 $f$ 在 $A$ 上广义可积，该极限称为 $f$ 在 $A$ 上的广义积分，若以上极限为无穷，则称 $f$ 在 $A$ 上广义积分发散。
 \end{definition}
 \end{courseconcept}
+
+同样地，非负函数的广义重积分也不依赖于具体选取的穷竭序列。
 
 \begin{courseboard}
 \begin{theorem}
@@ -1896,6 +1924,8 @@ f=f^+-f^-,\qquad |f|=f^++f^-.
 \]
 \end{definition}
 \end{courseconcept}
+
+把一般变号函数拆成正部与负部后，便知广义重积分的存在性与绝对可积性完全等价。
 
 \begin{courseboard}
 \begin{proposition}
@@ -2131,7 +2161,7 @@ f(x,y)=\frac{xy}{(x^2+y^2)^2},
 \]
 这是有限个多项式的和。先固定那族长方体，再把 $h$ 选到增量小于 $\delta$，无须对所有覆盖统一选择 $h$。
 
-扩展后的块可能重叠。沿所有面的超平面切开，只保留落在并集内的小块，重合者只留一次。并集不变，内部两两不交，总体积不会增加。于是 $M(E)\le M_0(E)+2\delta$。让 $\delta$ 趋零，两个外体积便相同。
+扩展后的长方体可能彼此重叠；只需沿所有面的超平面将它们切开，并只保留落在并集内、互不重复的小块，便可在不改变并集的前提下让各块内部两两不交且总体积不增，由此得 $M(E)\le M_0(E)+2\delta$，令 $\delta\to0$ 即知两种外体积相等。
 
 \begin{chapterreview}
 \ReviewSection{圆盘问题与 Jordan 测度}

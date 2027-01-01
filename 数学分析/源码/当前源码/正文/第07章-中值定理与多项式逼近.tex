@@ -22,6 +22,8 @@
   极值看局部，最值看全局。最值点必为极值点，反之未必，例如 $x=0$ 是 $x^2-x^4$ 的极小值点，却不是它在 $\R$ 上的最小值点；此外，端点处只能比较一侧（如 $f(x)=x$ 在 $[0,1]$ 的两个端点都是极值点，但单侧导数均为 $1$）。因而以下关于极值处导数的断言要在内点使用。
 \end{remark}
 
+排除端点后，内部极值点处只要可导，切线就必须是水平的：
+
 \begin{courseboard}
 \begin{theorem}[Fermat]
   设 $x_0$ 为区间内部的一个极值点，且 $f$ 在 $x_0$ 处可导，则
@@ -133,6 +135,8 @@
   （2）Rolle 定理与 Lagrange 定理不要求 $f'$ 连续，但闭区间上的连续性不能随意省略：例如在 $[0,1)$ 上取 $f(x)=x$、另取 $f(1)=0$，两端等值而内部导数恒为 $1$。
 \end{remark}
 
+作为 Lagrange 中值定理最直接的应用，区间上导数处处为零的函数必然保持恒定：
+
 \begin{courseboard}
 \begin{proposition}
   设 $f\in C[a,b]$，在 $(a,b)$ 上可导，且 $f'(x)\equiv0$，$\forall x\in(a,b)$，则 $f$ 在 $[a,b]$ 上为常数。
@@ -148,6 +152,8 @@
   \]
   故 $f(x_1)=f(x_2)$。因此 $f$ 为常数。
 \end{proof}
+
+把“导数恒为零必为常数”施于两个函数之差，便得到原函数只差一个常数的经典推论。
 
 \begin{courseboard}
 \begin{corollary}
@@ -182,6 +188,8 @@
   \]
   与 $f(x_1)-f(x_2)\ge0$ 矛盾。
 \end{proof}
+
+若再对导数加上有界性控制，Lagrange 中值定理还能直接给出一致连续性。
 
 \begin{courseboard}
 \begin{proposition}
@@ -634,6 +642,8 @@
   \]
 \end{solution}
 
+用中值定理还能反过来判断一点处导数的存在性：只要函数在该点连续、且导函数在该点附近有有限极限，原函数在该点就自动可导：
+
 \begin{courseboard}
 \begin{proposition}[导数极限命题]
   设 $f$ 在 $x_0$ 连续，在 $x_0$ 的去心邻域中可导，且 $f'$ 在 $x_0$ 处有限极限存在，那么 $f$ 在 $x_0$ 处也可导，且
@@ -650,6 +660,8 @@
   \]
   故 $f$ 在 $x_0$ 处可导且 $f'(x_0)=\lim_{x\to x_0}f'(x)$。
 \end{proof}
+
+在处理完 $0/0$ 型未定式与导数极限后，下面转入分母趋于无穷的 $*/\infty$ 型洛必达法则。
 
 \begin{courseboard}
 \begin{theorem}[洛必达法则，\texorpdfstring{$*/\infty$}{*/∞} 型]
@@ -817,6 +829,8 @@
 \end{definition}
 \end{courseconcept}
 
+写下多项式与余项的记号之后，首先要确认这一逼近在 $x_0$ 附近究竟精确到什么阶。
+
 \begin{courseboard}
 \begin{theorem}[带 Peano 余项的 Taylor 公式]
   设 $n\in\Z_+$，$f$ 在 $x_0$ 处 $n$ 阶可导，则当 $x\to x_0$ 时有 $R_n(x)=o\bigl((x-x_0)^n\bigr)$，即
@@ -852,6 +866,8 @@
   \]
   即 $R_n(x)=o\bigl((x-x_0)^n\bigr)$。定理得证。
 \end{proof}
+
+不仅如此，带 Peano 余项的 $n$ 阶多项式逼近在同阶精度下还是唯一的，这使我们可以放心通过代数运算求 Taylor 展开。
 
 \begin{courseboard}
 \begin{theorem}[Taylor 公式的唯一性]
@@ -1373,7 +1389,7 @@ Taylor 多项式在同一点匹配多阶导数；若手中掌握的是函数在�
 
 \subsection{插值余项}
 
-记 $R_n(x):=f(x)-P(x)$ 为{\bfseries 插值余项}。与 Taylor 余项类似，在多节点匹配函数值时，插值余项同样可以由高阶导数精确刻画。
+构造出经过所有给定节点的多项式之后，下一步自然是评估它在节点之间究竟偏离原函数多少。记 $R_n(x):=f(x)-P(x)$ 为{\bfseries 插值余项}。与 Taylor 余项类似，在多节点匹配函数值时，插值余项同样可以由高阶导数精确刻画。
 
 \begin{courseboard}
 \begin{theorem}[插值余项]
@@ -1511,6 +1527,8 @@ Taylor 多项式在同一点匹配多阶导数；若手中掌握的是函数在�
   若 $f$ 在 $x_0$ 处前 $n$ 阶导数均为零，且存在更高阶导数，可继续展开，寻找第一个非零导数。若各阶导数均为零，上述判别法便不适用。例如在零点两侧取 $\ee^{-1/x^2}$，并在 $0$ 处补值为 $0$ 后，各阶导数在 $0$ 处均为零，$0$ 仍是严格极小值点。
 \end{remark}
 
+如果不在单点盯着高阶导数，而是知道二阶导数在驻点的整个邻域内保持定号，那么即使 $f''(x_0)=0$ 也能直接判出极值：
+
 \begin{courseboard}
 \begin{proposition}
   设 $f$ 在 $(x_0-\delta,x_0+\delta)$ 中二阶可导，且
@@ -1534,6 +1552,8 @@ Taylor 多项式在同一点匹配多阶导数；若手中掌握的是函数在�
   \]
   故 $f$ 在 $(x_0-\delta,x_0]$ 上单调减，在 $[x_0,x_0+\delta)$ 上单调增，从而 $x_0$ 为 $f$ 的极小值点。
 \end{proof}
+
+把极值点的必要条件反过来用，借助二阶导数的正负号便能给出驻点是否为极值的充分判据。
 
 \begin{courseboard}
 \begin{proposition}
@@ -1678,6 +1698,8 @@ Taylor 多项式在同一点匹配多阶导数；若手中掌握的是函数在�
   仿射函数 $f(x)=ax+b$ 是既凸又凹的函数。
 \end{example}
 
+把凸性定义中的两点加权平均推广到任意有限个点，便得到分析中极常用的 Jensen 不等式：
+
 \begin{courseboard}
 \begin{theorem}[Jensen 不等式]
   设 $I\subset\R$ 为区间，$f:I\to\R$ 为凸函数。则对任意 $m\ge2$，$\forall x_1,\dots,x_m\in I$，以及任意满足
@@ -1735,6 +1757,8 @@ Taylor 多项式在同一点匹配多阶导数；若手中掌握的是函数在�
   \]
 \end{remark}
 
+有时只需验证最简单的等权中点情形，这就是所谓的中点凸性：
+
 \begin{courseconcept}
 \begin{definition}[中点凸]
   设 $I\subset\R$ 为区间，$f:I\to\R$。若对任意 $a,b\in I$，
@@ -1748,6 +1772,8 @@ Taylor 多项式在同一点匹配多阶导数；若手中掌握的是函数在�
 \begin{remark}
   取权值 $\lambda=\frac12$ 即知凸函数一定是中点凸的；反之，中点凸函数若还连续，则必为凸函数。反复取中点先得到权重为 $j/2^n$ 的不等式。这些权重在 $[0,1]$ 中稠密，借连续性才能直接过渡到任意实权重。
 \end{remark}
+
+回到几何图像，弦始终位于弧的上方这一性质等价于割线斜率单调递增：
 
 \begin{courseboard}
 \begin{theorem}
@@ -1850,6 +1876,8 @@ Taylor 多项式在同一点匹配多阶导数；若手中掌握的是函数在�
 \begin{example}
   考察 $f(x)=|x|$。它是凸函数，在原点的左右导数分别为 $-1$ 和 $1$。凸性允许折角，却不允许割线斜率随端点向右移动而减小。
 \end{example}
+
+割线斜率的单调性保证了极限存在，因此任意凸函数在开区间内处处都有单侧导数：
 
 \begin{courseboard}
 \begin{theorem}
@@ -1962,6 +1990,8 @@ Taylor 多项式在同一点匹配多阶导数；若手中掌握的是函数在�
   \]
   由夹逼定理即得 $\lim_{x\to x_0^+}f'_-(x)=f'_+(x_0)$；另一式同理。
 \end{proof}
+
+既然凸函数的左右导数处处存在且单调递增，单调函数至多有可数个间断点，由此便能立即控制凸函数的不可导点集。
 
 \begin{courseboard}
 \begin{theorem}
@@ -2160,6 +2190,8 @@ Taylor 多项式在同一点匹配多阶导数；若手中掌握的是函数在�
   对相邻两段应用此式即得割线斜率的次序，从而 $f$ 凸。对 $f(-x)$ 使用这个结论便得到左导数版本。
 \end{remark}
 
+当函数二阶可导时，一阶导数的单调性直接化归为二阶导数的符号判断：
+
 \begin{courseboard}
 \begin{theorem}
   设 $f:(a,b)\to\R$ 二阶可导。则
@@ -2249,6 +2281,8 @@ Taylor 多项式在同一点匹配多阶导数；若手中掌握的是函数在�
   矛盾。
 \end{proof}
 
+对一般的（未必严格）凸函数，虽不再要求极小点唯一，但内部极值仍必是全局最值。
+
 \begin{courseboard}
 \begin{proposition}
   设 $I\subset\R$ 为区间，$f:I\to\R$ 为凸函数。若 $f$ 在 $I$ 内部取到极值，则该极值点必为最小值点。
@@ -2311,6 +2345,9 @@ Taylor 多项式在同一点匹配多阶导数；若手中掌握的是函数在�
   从而 $f$ 无界。
 \end{proof}
 
+\Needspace{8\baselineskip}
+看清函数在单侧保持凸或凹的整体性态后，曲线由凸转凹的分界点便自然引出了拐点的定义。
+
 \begin{courseconcept}
 \begin{definition}[拐点]
   设 $f$ 在 $x_0$ 附近连续。若存在 $\delta>0$，使得 $f$ 在 $[x_0-\delta,x_0]$ 与 $[x_0,x_0+\delta]$ 上的凹凸性相反，则称 $x_0$ 为 $f$ 的{\bfseries 拐点}。这里要求凹凸性确实发生改变，若某一侧紧邻 $x_0$ 的一段是直线，不能仅因直线既凸又凹就称 $x_0$ 为拐点。
@@ -2354,6 +2391,8 @@ Taylor 多项式在同一点匹配多阶导数；若手中掌握的是函数在�
   \]
   $f$ 在 $\R$ 上为凸函数，但 $0$ 不是 $f$ 的拐点。可见仅解 $f''(x)=0$ 得到的只是候选点，必须再核实两侧凹凸性确有变化。
 \end{example}
+
+若在 $f''(x_0)=0$ 的基础上还知道三阶导数非零，便能直接断言二阶导数在此变号，从而确认拐点：
 
 \begin{courseboard}
 \begin{proposition}

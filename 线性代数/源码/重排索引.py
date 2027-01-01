@@ -117,8 +117,11 @@ def page_map(stem, book):
     if pages and not pages[-1].strip():
         pages.pop()
     folio = {}
-    for pos, page in enumerate(pages[1:], 2):
+    # 总封面、前言两页和课程扉页在目录前。卷名页单列，不占印刷页码。
+    for pos, page in enumerate(pages[4:], 5):
         lines = page.strip().splitlines()
+        if lines and re.fullmatch(r"卷[一二三四五六七八九十]+", lines[0].replace(" ", "")) and not lines[-1].strip().isdecimal():
+            continue
         label = lines[-1].replace(" ", "") if lines else ""
         require(label.isdecimal() and label not in folio,
                 f"{stem} 物理第 {pos} 页的页脚缺失或重号，请检查成品")

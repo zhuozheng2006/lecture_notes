@@ -12,7 +12,7 @@ dest=Path(args.out).resolve()
 folder=Path(tempfile.mkdtemp(prefix='politics-'))
 print(folder,flush=True)
 for file in src.rglob('*'):
- if file.suffix in {'.tex','.sty','.cmap'}:
+ if file.suffix.lower() in {'.tex','.sty','.cmap','.png','.jpg','.jpeg'}:
   p=folder/file.relative_to(src)
   p.parent.mkdir(exist_ok=True,parents=True);shutil.copyfile(file,p)
 state=None

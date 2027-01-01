@@ -6,7 +6,7 @@
 
 \BookSection{21.1}{含参常义积分与有界收敛}
 
-设 $f=f(x,y)$ 定义在 $[a,b]\times[c,d]$ 上，将内层积分视作 $y$ 的函数，考虑
+先从最规整的有界闭矩形起步，检验把积分号与极限、求导、另一重积分交换次序时究竟需要多强的条件。设 $f=f(x,y)$ 定义在 $[a,b]\times[c,d]$ 上，将内层积分视作 $y$ 的函数，考虑
 \[
   F(y):=\int_a^b f(x,y)\,\dd x,\qquad y\in[c,d].
 \]
@@ -223,6 +223,8 @@
   即 $\lim_{n\to\infty}F(y_n)=F(y_0)$。
 \end{proof}
 
+若上述条件在区间上每一点都成立，便得到含参常义积分在整段区间上的连续性。
+
 \begin{courseboard}
 \begin{corollary}
   设 $f:[a,b]\times[c,d]\to\R$ 有界。若
@@ -287,6 +289,8 @@
   \]
   由 (1) 知 $f(\cdot,y_n)$ 与 $f(\cdot,y_0)$ 皆可积，于是每个差商都可积；又由 (2) 知 $\dfrac{\partial f}{\partial y}(\cdot,y_0)\in R[a,b]$。再结合 Arzelà 有界收敛定理，即得上式。
 \end{proof}
+
+相应地，只要偏导数在整片区域上保持连续，就可以在开区间内逐点应用积分号下求导公式。
 
 \begin{courseboard}
 \begin{corollary}
@@ -595,6 +599,8 @@
   因 $\int_B^C f(x,y)\,\dd x=F_C(y)-F_B(y)$，上式即 $\{F_A\}$ 在 $I$ 上的一致 Cauchy 条件。
 \end{remark}
 
+在日常检验一致收敛时，最快捷的手段依然是找一个与参数无关的可积控制函数：
+
 \begin{courseboard}
 \begin{theorem}[\texorpdfstring{比较判别法 / Weierstrass 判别法 / 大 $M$ 判别法}{比较判别法 / Weierstrass 判别法 / 大 M 判别法}]
   设 $f:[a,+\infty)\times I\to\R$ 满足 $(*)$。若存在 $g:[a,+\infty)\to\R$，使得 $g$ 在 $[a,+\infty)$ 上非负可积，且
@@ -889,6 +895,8 @@ Dirichlet 情形有 $H\le2M$，括号一致趋零。Abel 情形括号一致有�
   则 $f_n\to0$（逐点），$\{f_n\}$ 一致有界，但 $\displaystyle\int_0^{+\infty}f_n(x)\,\dd x=1$ 不趋于 $0$。
 \end{remark}
 
+正如上例所示，在无穷区间上仅靠一致有界无法拦住质量逃逸到无穷远，还需要添上一个共同的可积控制函数：
+
 \begin{courseboard}
 \begin{theorem}
   设 $\{f_n\}_{n=1}^\infty$，$f_n:[a,+\infty)\to\R$ 满足
@@ -993,9 +1001,11 @@ Dirichlet 情形有 $H\le2M$，括号一致趋零。Abel 情形括号一致有�
 
 \BookSection{21.3}{广义积分的连续性、求导与换序}
 
-设 $f:[a,+\infty)\times[c,d]\to\R$，记 $F(y):=\int_a^{+\infty}f(x,y)\,\dd x$。与 §21.1 一样，考察 $F$ 的连续性、可微性与可积性，归结为先在有限截断 $[a,A]$ 上应用常义积分定理，再在 $A\to+\infty$ 时用一致收敛保持极限、导数与积分的交换。
+一旦积分区间拉长到无穷远，光靠连续性已经拦不住无穷远处潜藏的尾部误差，必须借助一致收敛来把控。设 $f:[a,+\infty)\times[c,d]\to\R$，记 $F(y):=\int_a^{+\infty}f(x,y)\,\dd x$。与 §21.1 一样，考察 $F$ 的连续性、可微性与可积性，归结为先在有限截断 $[a,A]$ 上应用常义积分定理，再在 $A\to+\infty$ 时用一致收敛保持极限、导数与积分的交换。
 
 \subsection{连续性}
+
+依循上述“先截断、再一致取极限”的路线，首先给出含参无穷积分保持连续性的充分条件。
 
 \begin{courseboard}
 \begin{theorem}
@@ -1412,7 +1422,7 @@ Dirichlet 情形有 $H\le2M$，括号一致趋零。Abel 情形括号一致有�
 \end{example}
 
 \begin{solution}
-  \textbf{思路：}\enspace  先让正弦里的相位成为积分变量，再把产生的幂权写成高斯积分。这样可以先算带指数衰减的正弦积分。
+  \textbf{思路：}\enspace  先让正弦里的相位成为积分变量，再把产生的幂权写成 Gauss 积分。这样可以先算带指数衰减的正弦积分。
 
   作代换 $y=x^2$，得
   \[
@@ -1620,7 +1630,7 @@ Dirichlet 情形有 $H\le2M$，括号一致趋零。Abel 情形括号一致有�
 取 $1\le p,q\le+\infty$。当 $q=+\infty$ 时第二个因子取 $\sup|g|$，当 $p=+\infty$ 时第一个因子取 $\sup|f|$。在普通闭区间上设 $f,g$ 均 Riemann 可积。对广义积分，设它们在各截断区间上可积且右侧两因子均有限，先在截断区间上对 $|f|,|g|$ 使用不等式，得到绝对收敛后再取极限。
 
 \begin{classroomqa}[$\Gamma$ 从哪里开始递增？]
-递推式给出 $\Gamma(1)=\Gamma(2)=1$。先别猜最低点的数值。两个端点等高，Rolle 定理已在 $(1,2)$ 内给出一个导数为零的点 $c$。会有第二个吗？把定义式求导两次得到
+递推式给出 $\Gamma(1)=\Gamma(2)=1$，先不必急着去猜最低点的具体数值：既然两个端点等高，Rolle 定理已保证 $(1,2)$ 内至少存在一个导数为零的点 $c$。那么会不会还有第二个？把定义式求导两次便得
 \[
  \Gamma''(s)=\int_0^\infty(\ln t)^2t^{s-1}\ee^{-t}\,\dd t>0
  \qquad(s>0).
@@ -1724,7 +1734,7 @@ Dirichlet 情形有 $H\le2M$，括号一致趋零。Abel 情形括号一致有�
 \end{courseboard}
 
 \begin{proof}
-  \textbf{思路：}\enspace  先在峰顶的固定邻域外利用紧性取得严格的高度差。邻域内按二次项给出的宽度放大，同时用一个稍宽的高斯函数控制整个变动区间。
+  \textbf{思路：}\enspace  先在峰顶的固定邻域外利用紧性取得严格的高度差。邻域内按二次项给出的宽度放大，同时用一个稍宽的 Gauss 函数控制整个变动区间。
 
   \textbf{第一步（局部化）：} 取 $\delta>0$ 待定。当 $\delta\ll1$ 时，$[a,b]\setminus(x_0-\delta,x_0+\delta)$ 是紧集，因此 $\varphi$ 在其上取到最大值；又 $\varphi$ 只在 $x_0$ 处取到 $[a,b]$ 上的最大值，故存在 $C_\delta>0$，使得
   \[
@@ -1779,7 +1789,7 @@ Dirichlet 情形有 $H\le2M$，括号一致趋零。Abel 情形括号一致有�
   \[
     \int_{\mathbb R}\ee^{\frac{\varphi''(x_0)}{4}y^2}\,\dd y<+\infty .
   \]
-  将这个可积高斯函数乘上 $\max_{[a,b]}|f|$，便得到与 $\lambda$ 无关的控制函数。于是由控制收敛定理（对任意序列 $\lambda_n\to+\infty$ 应用 §21.2 末的定理），
+  将这个可积 Gauss 函数乘上 $\max_{[a,b]}|f|$，便得到与 $\lambda$ 无关的控制函数。于是由控制收敛定理（对任意序列 $\lambda_n\to+\infty$ 应用 §21.2 末的定理），
   \begin{align*}
     \lim_{\lambda\to+\infty}\int_{\mathbb R}
     \chi_{\{|y|<\delta\sqrt\lambda\}}\,
@@ -1803,7 +1813,7 @@ Dirichlet 情形有 $H\le2M$，括号一致趋零。Abel 情形括号一致有�
 \end{remark}
 
 \begin{classroomqa}[换元以后，积分区间也在动，怎样用控制收敛？]
-例如 $|x-x_0|<\delta$ 经 $y=\sqrt\lambda(x-x_0)$ 换元后成为 $|y|<\delta\sqrt\lambda$。可以把这个条件乘回被积函数，区间外直接定义为零。现在每次都在 $\R$ 上积分。固定 $y$，当 $\lambda>(|y|/\delta)^2$ 时，示性函数就恒等于 $1$。先前的高斯上界在外面仍然有效，因为那里已经补成了零。这样既有一个固定的积分域，又有一个与 $\lambda$ 无关的控制函数。
+例如 $|x-x_0|<\delta$ 经 $y=\sqrt\lambda(x-x_0)$ 换元后成为 $|y|<\delta\sqrt\lambda$。可以把这个条件乘回被积函数，区间外直接定义为零。现在每次都在 $\R$ 上积分。固定 $y$，当 $\lambda>(|y|/\delta)^2$ 时，示性函数就恒等于 $1$。先前的 Gauss 上界在外面仍然有效，因为那里已经补成了零。这样既有一个固定的积分域，又有一个与 $\lambda$ 无关的控制函数。
 \end{classroomqa}
 
 为什么恰好取 $\sqrt\lambda$ 作为缩放尺度？设 $\varphi(x)=\varphi(x_0)-a(x-x_0)^2+o((x-x_0)^2)$（$a>0$），若事先不知道尺度而试写 $x-x_0=y/\lambda^\rho$（$\rho>0$），扣除峰高后的主指数就是 $-ay^2\lambda^{1-2\rho}$。固定任意非零 $y$：若 $\rho<1/2$，放大后的峰在该点已经塌缩到零附近；若 $\rho>1/2$，看到的又几乎全是平坦的峰顶；唯有 $\rho=1/2$ 才能同时保住峰高与两侧衰减的轮廓。
@@ -1851,7 +1861,7 @@ Dirichlet 情形有 $H\le2M$，括号一致趋零。Abel 情形括号一致有�
  =2c\int_0^\infty y^4\ee^{-y^2}\,\dd y
  =c\,\Gamma(5/2)=\frac{3c\sqrt\pi}{4}.
 \]
-最后一步由递推式和 $\Gamma(1/2)=\sqrt\pi$ 得到。后一个值只须在定义中令 $t=u^2$，便回到 §21.3 的高斯积分。这一次，左右两侧的微小不对称决定了第一项不为零的贡献。
+最后一步由递推式和 $\Gamma(1/2)=\sqrt\pi$ 得到。后一个值只须在定义中令 $t=u^2$，便回到 §21.3 的 Gauss 积分。这一次，左右两侧的微小不对称决定了第一项不为零的贡献。
 
 \noindent\textbf{（3）$[a,b]$ 换为 $(0,+\infty)$：} 保留定理中的光滑性和唯一非退化内点最大值等条件，另设 $\varphi$ 在 $0^+$ 与 $+\infty$ 处的上极限均小于 $\varphi(x_0)$，且对某个 $\lambda_0>0$ 有
 \[
@@ -1925,6 +1935,8 @@ Dirichlet 情形有 $H\le2M$，括号一致趋零。Abel 情形括号一致有�
   \]
 \end{proof}
 
+除了递推关系外，Gamma 函数在 $s$ 与 $1-s$ 两处的取值还由一条极优美的三角恒等式紧密相连。
+
 \begin{courseboard}
 \begin{theorem}[Euler 余元公式]
   \[
@@ -1979,6 +1991,8 @@ Dirichlet 情形有 $H\le2M$，括号一致趋零。Abel 情形括号一致有�
   \]
   代回即得余元公式。
 \end{proof}
+
+在余元公式中取 $s=\tfrac12$，立即可得著名的半整数值。
 
 \begin{courseboard}
 \begin{corollary}
@@ -2133,7 +2147,7 @@ $x^{a-1}(1-x)^{a-1}|\ln x|^i|\ln(1-x)|^j$ 控制。在 $1/2$ 处分开，靠近�
       \frac{\Gamma(\alpha+1)\Gamma(1-\beta)}{\Gamma(\alpha+2-\beta)}
       -\frac{\Gamma(1)\Gamma(1-\beta)}{\Gamma(2-\beta)}\right).
   \end{align*}
-  先看这个极限为什么不能只靠连续性。两个分式都有因子 $\Gamma(1-\beta)$，它以 $1/(1-\beta)$ 的速度增大。留下的差趋于零，还须算出它除以 $1-\beta$ 后剩多少。因而先把这个一阶小量提出来。
+  先看这个极限为何不能直接靠连续性代入：两个分式都带着按 $1/(1-\beta)$ 发散的因子 $\Gamma(1-\beta)$，而与之相乘的差项恰好趋于零，因此必须先提出一阶小量 $1-\beta$，才能算出该差项除以 $1-\beta$ 后的精确极限。
   注意 $\Gamma(1-\beta)=\dfrac{\Gamma(2-\beta)}{1-\beta}$，故
   \begin{align*}
     &\lim_{\beta\to1^-}\left(
@@ -2251,7 +2265,7 @@ $x^{a-1}(1-x)^{a-1}|\ln x|^i|\ln(1-x)|^j$ 控制。在 $1/2$ 处分开，靠近�
 \end{solution}
 
 \begin{solution}[解法 2]
-  \textbf{思路：}\enspace  既然余切展开的每一对项都是 $2z/(n^2-z^2)$，它正是 $\ln(1-z^2/n^2)$ 的导数，因此直接对 Euler 正弦乘积取对数并逐项求导即可一步到位。
+  \textbf{思路：}\enspace  既然余切展开的每一对项都是 $2z/(n^2-z^2)$，它恰好是 $-\ln(1-z^2/n^2)$ 的导数（即 $\ln(1-z^2/n^2)$ 导数的相反数），因此直接对 Euler 正弦乘积取对数并逐项求导即可一步到位。
 
   由 §21.4 证明余元公式时得到的 Euler 正弦乘积公式
   \[
@@ -2302,7 +2316,7 @@ $x^{a-1}(1-x)^{a-1}|\ln x|^i|\ln(1-x)|^j$ 控制。在 $1/2$ 处分开，靠近�
 \ReviewSection{广义积分的一致收敛与三大经典积分}
 当积分区间变为无穷或含瑕点时，除在每个有限截断上满足常义条件外，还须控制尾段关于参数的一致收敛性（注意量词次序：先定精度、再选共同截断、最后任取参数）。判别工具按绝对与条件收敛分层：大 $M$（Weierstrass）判别法用与参数无关的可积上界控制；振荡积分则依赖基于积分第二中值定理的 Dirichlet 判别法（原函数联合有界、单调因子一致趋零）与 Abel 判别法（原积分一致收敛、单调因子联合有界）。交换极限时，既可用控制收敛定理（DCT），也可仅用局部一致有界（界可依赖 $A$）与一致尾估计；“变窄峰”与“压低峰”两个反例表明后者严格更弱。求导定理除要求偏导积分一致收敛外，还须在至少一个基点 $y_0$ 保证原积分收敛以固定积分常数。
 
-综合运用时常须分段施策：Dirichlet 积分 $\int_0^{+\infty}\frac{\sin x}{x}\ee^{-\alpha x}\,\dd x$ 在 $\alpha\ge\delta>0$ 上求导消去分母 $x$，再凭 $\alpha\ge0$ 上的一致收敛连续退回 $\alpha=0$（在 $\alpha=0$ 直接对积分号内求导会发散）；对数积分借偶性与倒数变换化归到 $[0,1]$，端点用 $\ln4+|\ln\sin^2x|$ 控制；Fresnel 积分先换元并写为高斯积分，在 $[\delta,A]$ 上换序，再经分部积分补回因子 $t^2$ 得到 $2\ee^{-At^2}$ 直接控制无穷尾段。
+综合运用时常须分段施策：Dirichlet 积分 $\int_0^{+\infty}\frac{\sin x}{x}\ee^{-\alpha x}\,\dd x$ 在 $\alpha\ge\delta>0$ 上求导消去分母 $x$，再凭 $\alpha\ge0$ 上的一致收敛连续退回 $\alpha=0$（在 $\alpha=0$ 直接对积分号内求导会发散）；对数积分借偶性与倒数变换化归到 $[0,1]$，端点用 $\ln4+|\ln\sin^2x|$ 控制；Fresnel 积分先换元并写为 Gauss 积分，在 $[\delta,A]$ 上换序，再经分部积分补回因子 $t^2$ 得到 $2\ee^{-At^2}$ 直接控制无穷尾段。
 
 \ReviewSection{Gamma 函数、余元公式与 Laplace 渐近}
 $\Gamma(s)=\int_0^{+\infty}x^{s-1}\ee^{-x}\,\dd x$（$s>0$）是阶乘向正实半轴的光滑延拓，满足 $\Gamma\in C^\infty(0,+\infty)$、$\Gamma(s+1)=s\Gamma(s)$、$\Gamma(1)=1$、$s\to0^+$ 时 $\Gamma(s)\sim1/s$。由 $\Gamma''(s)>0$ 和 $\Gamma(1)=\Gamma(2)$ 知 $\Gamma$ 在 $(1,2)$ 内有唯一极小点。由 Hölder 不等式得 $\ln\Gamma$ 为凸函数；Bohr--Mollerup 定理断言，正值性、递推、归一与对数凸性唯一确定了 $\Gamma$。把 Bohr--Mollerup 夹逼式同时用于 $s$ 与 $1-s$，结合三角多项式分解及 $M<N$ 双侧夹逼推出的 Euler 正弦乘积，便得余元公式 $\Gamma(s)\Gamma(1-s)=\pi/\sin(\pi s)$ 与 $\Gamma(\tfrac12)=\sqrt\pi$。

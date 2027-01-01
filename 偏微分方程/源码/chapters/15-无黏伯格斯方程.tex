@@ -65,11 +65,11 @@
 同一点 $(t,x)$ 若能从两个出发点读出不同波高，特征线公式就没有给出单值函数。这与解的唯一性是两个问题。§15.4 将给出同一初值对应的多个弱解，每一个都是单值函数。
 
 \subsection{严格单调和满射各解决什么问题}
-取 $a<b$。两条特征在时刻 $t$ 的横向间距由下式给出，正号表示次序仍和起初相同。
+特征映射 $a\mapsto a+tg(a)$ 能否在时刻 $t$ 给出单值解，取决于它是否同时保持次序（单射）且盖满整条直线（满射）；要进一步保证解光滑可微，还须其导数 $1+tg'(a)$ 处处严格为正。取 $a<b$。两条特征在时刻 $t$ 的横向间距由下式给出，正号表示次序仍和起初相同。
 \[
  X(t,b)-X(t,a)=(b-a)\left(1+t\,\frac{g(b)-g(a)}{b-a}\right).
 \]
-若 $g$ 单调不减，括号至少为 $1$。要在正时间相遇，初值的割线斜率必须为负。速度本身可以始终为正。例如 $g(a)=2-\arctan a$ 处处为正，后面的点仍会追上前面。斜率为负时，相遇时间就是其负倒数。所有割线斜率能低到哪里？由中值定理，它们不低于 $\inf g'$。反过来，切线斜率又是割线斜率的极限，二者的下确界相等。
+若初值 $g$ 单调不减，括号内的量始终不小于 $1$，特征线永不相交；要想在正时刻发生碰撞，初值的某条割线斜率就必须为负（注意速度本身大可处处为正，例如 $g(a)=2-\arctan a>0$，后方跑得更快的质点依然会追上前方）。每当割线斜率为负，两条特征相遇的时刻恰为其负倒数；至于所有割线斜率最低能跌到哪里，由中值定理它们都不低于 $\inf g'$，而切线斜率反过来又是割线斜率的极限，故两者的下确界完全相等。
 
 \begin{courseboard}
 \begin{lemma}[特征线给出经典解的时间区间]
@@ -170,7 +170,7 @@
 \[
  g(a)=\begin{cases}1,&a\le0,\\1-a,&0<a<1,\\0,&a\ge1.\end{cases}
 \]
-三段斜率依次为 $0,-1,0$，最低为 $-1$，提示时限为 $1$。但两处接头虽连续却有折角，不能直接套用 $C^1$ 引理。先画两端的特征。左侧速度为 $1$，画斜线 $X=a+t$。右侧速度为 $0$，画竖线 $X=a$。边线 $x=t$ 和 $x=1$ 恰在 $t=1$ 碰到。中间的点会更早碰到吗？对这些点有
+三段斜率依次为 $0,-1,0$，最低为 $-1$，提示爆破时限应为 $1$；但两处接头虽连续却有折角，不能直接套用 $C^1$ 引理。不妨先画出两端的特征线：左侧波速为 $1$，特征是斜线 $X=a+t$；右侧波速为 $0$，特征是竖线 $X=a$，两条边界线 $x=t$ 与 $x=1$ 恰好在 $t=1$ 相交。那么中间斜坡上的特征线会更早相撞吗？对 $0<a<1$，特征线写为
 \[
  X=a+(1-a)t=t+(1-t)a,\qquad 0<a<1 .
 \]
@@ -243,7 +243,7 @@
  \draw[->] (-2.66,-.25)--(-2.66,3.38) node[above] {$t$};
 \end{tikzpicture}
 \end{center}
-图中 $n$ 从左区指向右区。为配合方程中求导的顺序，下面把分量按 $(t,x)$ 排列，写 $n=(n_t,n_x)$。记 $A=(u,F(u))$。弱形式中的 $A\cdot\nabla_{t,x}\varphi$ 是标量，因而要对 $\varphi A$ 取散度。向量场的梯度则是矩阵。由乘积法则，
+图中单位法向 $n=(n_t,n_x)$ 从左区指向右区（分量按 $(t,x)$ 排列以配合求导顺序）。记时空通量向量 $A=(u,F(u))$，由于弱形式里的 $A\cdot\nabla_{t,x}\varphi$ 是标量，应当对向量场 $\varphi A$ 取散度；由乘积法则立即得到
 \[
  \partial_t(u\varphi)+\partial_x(F(u)\varphi)
  =u\varphi_t+F(u)\varphi_x+\varphi\bigl(u_t+\partial_x F(u)\bigr).
@@ -360,7 +360,7 @@ $\int_C\varphi(u_Ln_t+F(u_L)n_x)\,d\ell$，$V_R$ 的外法向是 $-n$，而测�
 \begin{proof}
 设 $u,v$ 都满足上面的凸熵不等式，在局部 $L^1$ 中取到相同初值，且 $|u|,|v|\le M$。想比较两者，先将一个解与常数 $c$ 比较。取 $\eta_\delta(a)=\sqrt{(a-c)^2+\delta^2}$，令 $q_\delta(c)=0$，$q_\delta'(a)=a\eta_\delta'(a)$。由于 $|\eta_\delta'|\le1$，令 $\delta\downarrow0$，控制收敛给出熵 $D(a,c)=|a-c|$ 和通量 $Q(a,c)=(a+c)|a-c|/2$。两者都对称。
 
-要让 $c$ 变成另一个解，又不能对它求导，可用 Kružkov 的双变量法。记 $z=(t,x)$，$w=(s,y)$。先固定 $w$，在 $u(z)$ 的不等式中取 $c=v(w)$，再对 $w$ 积分。交换两者重复一次并相加。对非负光滑紧支测试函数 $\Phi(z,w)$，支撑留在 $t,s>0$，就有 \[\iint\!\left[D(u(z),v(w))(\partial_t+\partial_s)\Phi+Q(u(z),v(w))(\partial_x+\partial_y)\Phi\right]\,dz\,dw\ge0.\]取 $\Phi=\varphi((z+w)/2)\rho_\varepsilon(z-w)$，其中 $\varphi$ 非负、光滑且紧支于正时间，$\rho_\varepsilon$ 是二维磨光核。半径足够小时支撑仍在正时间内。由于 $(\partial_t+\partial_s)\rho_\varepsilon(z-w)=(\partial_x+\partial_y)\rho_\varepsilon(z-w)=0$，两组导数都只作用在 $\varphi$ 上。以中点和差为变量，换元的雅可比绝对值为一。由局部 $L^1$ 平移连续性，两个解在中点两侧平移后都趋于原函数。又因 $D,Q$ 在有界集上 Lipschitz，令 $\varepsilon\downarrow0$ 即得 $\partial_t D(u,v)+\partial_x Q(u,v)\le0$。
+要让 $c$ 变成另一个解，又不能对它求导，可用 Kružkov 的双变量法。记 $z=(t,x)$，$w=(s,y)$。先固定 $w$，在 $u(z)$ 的不等式中取 $c=v(w)$，再对 $w$ 积分。交换两者重复一次并相加。对非负光滑紧支测试函数 $\Phi(z,w)$，支撑留在 $t,s>0$，就有 \[\iint\!\left[D(u(z),v(w))(\partial_t+\partial_s)\Phi+Q(u(z),v(w))(\partial_x+\partial_y)\Phi\right]\,dz\,dw\ge0.\]取 $\Phi=\varphi((z+w)/2)\rho_\varepsilon(z-w)$，其中 $\varphi$ 非负、光滑且紧支于正时间，$\rho_\varepsilon$ 是二维磨光核。半径足够小时支撑仍在正时间内。由于 $(\partial_t+\partial_s)\rho_\varepsilon(z-w)=(\partial_x+\partial_y)\rho_\varepsilon(z-w)=0$，两组导数都只作用在 $\varphi$ 上。以中点和差为变量，换元的 Jacobi 绝对值为一。由局部 $L^1$ 平移连续性，两个解在中点两侧平移后都趋于原函数。又因 $D,Q$ 在有界集上 Lipschitz，令 $\varepsilon\downarrow0$ 即得 $\partial_t D(u,v)+\partial_x Q(u,v)\le0$。
 
 阶梯初值在整条直线上未必可积，故用正权 $\omega(x)=e^{-\sqrt{1+x^2}}$。它可积且 $|\omega'|\le\omega$。在上式中按空间乘 $\omega$ 积分，先用 $\omega(x)\chi(x/R)$ 截断再令 $R\to\infty$，其中 $\chi$ 光滑紧支、非负且在原点附近为一。截断导数项由 $C\|\omega\|_1/R$ 控制。因 $|Q|\le MD$，得到 $A(t)=\int_{\mkern1.5mu\R} D(u,v)\omega\,dx$ 满足 $A'\le MA$。这仍是分布不等式，对 $e^{-Mt}A(t)$ 在正时间内部磨光便得非增函数，缩小半径即知原函数在 Lebesgue 点上非增。两解的局部初值相同，而远处积分由 $2M$ 乘权的尾积分统一控制，故 $A(t)\to0$ 于 $t\downarrow0$。于是 $A=0$ 几乎处处，两解几乎处处相等。
 \end{proof}

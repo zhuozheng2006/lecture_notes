@@ -64,6 +64,8 @@
   即得 $\R^n$ 上一个内积。反过来，给定任意实内积 $g$，令 $e_i$ 为第 $i$ 个标准基向量，取 $A_{ij}=g(e_i,e_j)$。按双线性性展开得 $g(x,y)=\sum_{i,j}x_iy_jg(e_i,e_j)=x^{\mathsf{T}}Ay$，其中对称性给出 $A^{\mathsf{T}}=A$，正定性给出 $x^{\mathsf{T}}Ax>0$（$x\ne0$），故这也刻画了 $\R^n$ 上的全部内积。例如在平面上取 $A=\operatorname{diag}(1,4)$，则 $g(x,x)=1$ 画出的是椭圆 $x_1^2+4x_2^2=1$，在这套内积下它正是单位圆。
 \end{remark}
 
+有了内积，就能由自身内积的平方根自然诱导衡量向量长短的范数：
+
 \begin{courseconcept}
 \begin{definition}[范数]
   设 $V$ 为一个实线性空间。如果 $\|\cdot\|:V\to\R$ 满足
@@ -109,6 +111,8 @@
   即 $|\langle u,v\rangle|\le\|u\|\cdot\|v\|$。当 $v\ne\vec{0}$ 时，等号成立当且仅当 $\Delta=0$，即存在实数 $t$ 使 $f(t)=0$，等价于 $u+tv=\vec{0}$。连同 $v=\vec{0}$ 的情形，等号成立当且仅当两向量线性相关。
 \end{proof}
 
+有了 Cauchy--Schwarz 不等式，就能立即验证由内积开方得到的长度满足范数的全部公理。
+
 \begin{courseboard}
 \begin{proposition}[由内积诱导的范数]
   设 $(V,\langle\cdot,\cdot\rangle)$ 为实内积空间，则 $\|v\|:=\langle v,v\rangle^{1/2}$ 是 $V$ 上的一个范数（称为由内积 $\langle\cdot,\cdot\rangle$ 诱导的范数）。
@@ -151,6 +155,8 @@
 \]
 先令 $z=x$ 得 $B(2x,y)=2B(x,y)$，再令 $x=(u+v)/2$、$z=(u-v)/2$ 得 $B(u,y)+B(v,y)=B(u+v,y)$。可加性先给出有理数倍的齐次性。由反三角不等式，$t\mapsto\|tu\pm y\|$ 连续，故有理数倍可推广到实数倍。再用对称性，$B$ 就是所求实内积。
 \end{classroomqa}
+
+借助 Cauchy--Schwarz 不等式，内积与范数的比值恒落在 $[-1,1]$ 内，因而可以直接用来定义两个非零向量的夹角：
 
 \begin{courseconcept}
 \begin{definition}[夹角]
@@ -378,11 +384,15 @@
   任取 $x\in U^\circ$，存在 $r>0$ 使 $B_r(x)\subseteq U$；因开球 $B_r(x)$ 为开集，其中每一点都是 $U$ 的内点，因此 $B_r(x)\subseteq U^\circ$，从而 $U^\circ$ 是包含于 $U$ 的开集。反之，若 $V\subseteq U$ 为开集，则对任意 $x\in V$ 存在 $r>0$ 使 $B_r(x)\subseteq V\subseteq U$，故 $x\in U^\circ$，即 $V\subseteq U^\circ$。
 \end{proof}
 
+与“包在集合里面的最大开集”相对偶，从外侧紧贴着集合的最小闭集便定义了集合的闭包。
+
 \begin{courseconcept}
 \begin{definition}[闭包]
   包含 $U$ 的最小闭集称为 $U$ 的{\bfseries 闭包}（包含 $U$ 的所有闭集的交），记为 $\overline{U}$。
 \end{definition}
 \end{courseconcept}
+
+将闭包与前面定义的内部、边界对照起来，立得如下分解关系。
 
 \begin{courseboard}
 \begin{proposition}
@@ -438,6 +448,8 @@
 \end{definition}
 \end{courseconcept}
 
+借助一维实数系的完备性，逐分量取极限便可知欧氏空间本身同样完备。
+
 \begin{courseboard}
 \begin{proposition}[欧氏空间的完备性]
   $\R^n$ 在欧氏度量下是完备的。
@@ -457,6 +469,8 @@
 \]
 由于 $\arctan$ 和它在 $(-\pi/2,\pi/2)$ 上的逆函数都连续，这两个距离给出同样的开集，收敛到实数的点列也相同。但 $x_k=k$ 在 $d$ 下不是 Cauchy 列，在 $\rho$ 下却是，因为 $\arctan k\to\pi/2$。没有实数的反正切等于 $\pi/2$，所以后一度量下这个空间并不完备。
 \end{classroomqa}
+
+在完备度量空间中，任何把点距按固定比例严格拉近的自映射都必然拥有唯一的不动点：
 
 \begin{courseboard}
 \begin{theorem}[压缩映射原理]
@@ -492,7 +506,7 @@
 同样借助逐坐标控制，一元实轴上的 Bolzano--Weierstrass 定理与闭区间套定理也可以直接推广到 $\R^n$。
 
 \begin{courseboard}
-\begin{proposition}[$\R^n$ 中的 Bolzano--Weierstrass 定理]
+\begin{proposition}[\texorpdfstring{$\R^n$ 中的 Bolzano--Weierstrass 定理}{Rⁿ 中的 Bolzano--Weierstrass 定理}]
   $\R^n$ 中任意有界点列 $\{x_k\}_{k=1}^\infty$ 必存在收敛子列。
 \end{proposition}
 \end{courseboard}
@@ -500,6 +514,8 @@
 \begin{proof}
   由 $\{x_k\}$ 有界，其每个坐标数列都在 $\R$ 中有界。先对第一坐标应用一元 Bolzano--Weierstrass 定理抽出收敛子列，再从已选出的子列中抽取使第二坐标收敛的子列；如此依次进行 $n$ 次，因收敛数列的子列仍收敛于同一极限，最终所得子列 $\{x_{k_j}\}$ 的全部 $n$ 个坐标同时收敛，从而 $\{x_{k_j}\}$ 在 $\R^n$ 中收敛。
 \end{proof}
+
+借 $\R^n$ 中的 Bolzano--Weierstrass 定理，一维的闭区间套定理便自然推广为高维的闭集套定理。
 
 \begin{courseboard}
 \begin{theorem}[闭集套定理]
@@ -519,7 +535,7 @@
 
 \subsection{多元函数的极限}
 
-设 $S\subseteq\R^n$ 非空。映射 $f:S\to\R$ 称为 $n$ 元数量值函数，映射 $f:S\to\R^m$（$m>1$）称为 $n$ 元向量值函数。以下记
+有了 $\R^n$ 中的距离与开球，现在可以把一元极限的语言推广到多变量函数，并特别留意从不同路径逼近同一点时可能出现的分歧。设 $S\subseteq\R^n$ 非空。映射 $f:S\to\R$ 称为 $n$ 元数量值函数，映射 $f:S\to\R^m$（$m>1$）称为 $n$ 元向量值函数。以下记
 \[
   f=f(x_1,\dots,x_n),\qquad x=(x_1,\dots,x_n)\in\R^n.
 \]
@@ -663,6 +679,8 @@
   交换变量，另一累次极限也为零。两种取法都先固定了一个坐标，因而看不到 $x=y$ 这条路。
 \end{solution}
 
+那么重极限与累次极限究竟何时能够画上等号？只要重极限与相应的单变量极限同时存在，两者就必然一致：
+
 \begin{courseboard}
 \begin{theorem}
   设 $f$ 在 $(x_0,y_0)$ 的某去心邻域 $\mathring{B}_{r_0}(x_0,y_0)$ 内有定义，重极限 $\lim\limits_{(x,y)\to(x_0,y_0)}f(x,y)=A$ 存在，且存在 $r_1\in(0,r_0]$ 使得对任意满足 $0<|y-y_0|<r_1$ 的 $y$，内层极限 $\lim\limits_{x\to x_0}f(x,y)=\varphi(y)$ 均存在，则
@@ -742,6 +760,8 @@
   由点列连续性与 $\R^m$ 中点列收敛等价于逐坐标收敛立得。
 \end{proof}
 
+与一元函数一样，连续性在加、减、乘、除（分母非零）等基本运算下依然保持封闭。
+
 若把视角从单点转向整个定义域 $S$，连续性还可以完全用开集及其原像刻画。回想 $A\subseteq S$ 称为在 $S$ 中\emph{相对开}，是指对每点 $x\in A$ 存在 $r>0$ 使 $B_r(x)\cap S\subseteq A$（等价地，$A=W\cap S$ 对某个 $\R^n$ 中的开集 $W$ 成立）。
 
 \begin{courseboard}
@@ -763,6 +783,8 @@
 \begin{proof}
   由反三角不等式，$|f(x)-f(x_0)|=\bigl||x-x_*|-|x_0-x_*|\bigr|\le|x-x_0|$。
 \end{proof}
+
+与一元函数一样，多元连续函数在四则运算下依然保持连续性：
 
 \begin{courseboard}
 \begin{proposition}
@@ -817,13 +839,15 @@
 
 \subsection{紧集与连续映射的整体性质}
 
-在 $\R^n$ 中，由 §14.2 的 Bolzano--Weierstrass 定理与闭集的点列性质，有界闭集中的任意点列都存在收敛于该集合内部的收敛子列。这一性质与下面的有限覆盖性质完全等价。
+在 $\R^n$ 中，由 §14.2 的 Bolzano--Weierstrass 定理与闭集的点列性质，有界闭集中的任意点列都存在极限仍属于该集合的收敛子列。这一性质与下面的有限覆盖性质完全等价。
 
 \begin{courseconcept}
 \begin{definition}[开覆盖与紧集]
   设 $K\subseteq\R^n$。若一族 $\R^n$ 中的开集 $\{U_\alpha\}_{\alpha\in\Lambda}$ 满足 $K\subseteq\bigcup_{\alpha\in\Lambda}U_\alpha$，则称 $\{U_\alpha\}_{\alpha\in\Lambda}$ 为 $K$ 的一个{\bfseries 开覆盖}。如果 $K$ 的任意开覆盖都存在有限子覆盖（即存在有限个指标 $\alpha_1,\dots,\alpha_m\in\Lambda$ 使 $K\subseteq\bigcup_{j=1}^m U_{\alpha_j}$），则称 $K$ 为 $\R^n$ 中的{\bfseries 紧集}。
 \end{definition}
 \end{courseconcept}
+
+在欧氏空间里，抽象的“有限开覆盖”刻画恰好落回到熟悉的有界闭集上。
 
 \begin{courseboard}
 \begin{theorem}[Heine--Borel 有限覆盖定理]
@@ -842,6 +866,8 @@
 
   “$\Leftarrow$” 设 $K$ 有界且闭。反证：假设存在 $K$ 的开覆盖 $\{U_\alpha\}_{\alpha\in\Lambda}$ 没有有限子覆盖。由有界性，可将 $K$ 装入某个闭正方体 $Q_0$ 中。将 $Q_0$ 的每条边二等分，得到 $2^n$ 个小闭正方体，其中至少有一个记为 $Q_1$，使得 $Q_1\cap K$ 不能被 $\{U_\alpha\}$ 有限覆盖。如此反复二分，得一列嵌套的非空有界闭集 $C_k:=Q_k\cap K$（$k=0,1,2,\dots$），且 $\operatorname{diam}C_k\le\operatorname{diam}Q_k=2^{-k}\operatorname{diam}Q_0\to0$。由闭集套定理，存在唯一公共点 $x_*\in\bigcap_{k=0}^\infty C_k\subseteq K$。取覆盖 $x_*$ 的某个开集 $U_{\alpha_0}$，存在 $r>0$ 使 $B_r(x_*)\subseteq U_{\alpha_0}$。当 $k$ 充分大时 $\operatorname{diam}Q_k<r$，故 $Q_k\cap K\subseteq Q_k\subseteq B_r(x_*)\subseteq U_{\alpha_0}$，只需单个开集即可覆盖 $Q_k\cap K$，矛盾。
 \end{proof}
+
+紧性在连续映射下不会丢失，由此立刻收获多元连续函数在有界闭集上的有界性与最值定理。
 
 \begin{courseboard}
 \begin{theorem}[紧集的连续像与最值定理]
@@ -870,6 +896,8 @@
   故 $y_*\in f(S)$。
   当 $m=1$ 时，非空有界像集有上、下确界。用像集中的点分别逼近它们，闭性使两者都属于像集。
 \end{proof}
+
+同样依靠紧集的有限覆盖性质，有界闭集上的连续函数自动升级为一致连续。
 
 \begin{courseboard}
 \begin{theorem}[Cantor 一致连续定理]
@@ -944,6 +972,8 @@
   两种表述确为等价：由不交开集 $U,V$ 与 $S$ 相交即得两个不交相对开集；反之，若 $S=A\cup B$ 为两个非空不交的相对开集的并，对每个 $x\in A$ 取不碰 $B$ 的开球 $B_{r_x}(x)$，对每个 $y\in B$ 取不碰 $A$ 的开球 $B_{s_y}(y)$，将半径缩至三分之一后各自取并，由三角不等式即得不交开集 $U,V$ 分离 $A$ 与 $B$。
 \end{remark}
 
+比较这两种连通概念，任何能用连续曲线两两相连的集合自然无法被拆成两个分离的部分：
+
 \begin{courseboard}
 \begin{proposition}[道路连通与连通的关系]
   若 $S\subseteq\R^n$ 道路连通，则 $S$ 连通；反之未必成立。
@@ -966,6 +996,8 @@
   另一方面，假设存在连续道路 $\sigma(t)=(x(t),y(t)):[0,1]\to\overline{G}$ 从纵轴 $\{0\}\times[-1,1]$ 连接到 $G$，记它最后接触纵轴的时刻为 $t_0:=\sup\{t\in[0,1]\mid x(t)=0\}<1$。由连续性 $x(t_0)=0$，且在任意短的区间 $[t_0,t_0+\delta]$ 上 $x(t)$ 从 $0$ 变到某个正数；由介值定理，$x(t)$ 必经过使 $\sin(1/x)$ 分别等于 $1$ 和 $-1$ 的无穷多处位置，故 $y(t)$ 在 $t_0$ 处不可能连续，矛盾。
 \end{proof}
 
+不仅连通性在连续映射下保持不变，更直观的道路连通性也同样被连续映射保持。
+
 \begin{courseboard}
 \begin{theorem}
   $S\subseteq\R^n$ 道路连通，$f:S\to\R^m$ 连续，则 $f(S)$ 也道路连通。
@@ -981,6 +1013,8 @@
   \]
   它是连续的，且 $f\circ\sigma(0)=y_0$，$f\circ\sigma(1)=y_1$，从而 $f(S)$ 道路连通。
 \end{proof}
+
+把上述结论落到实值连续函数上，便得到高维连通区域上的介值定理。
 
 \begin{courseboard}
 \begin{corollary}[介值定理]
@@ -998,6 +1032,8 @@
     \item 介值定理也不保证原像唯一：例如 $f(x)=x^2$ 在 $[-1,2]$ 上取值 $1/4$ 有 $-1/2$ 与 $1/2$ 两个原像。
   \end{enumerate}
 \end{remark}
+
+在多元微积分中，最常作为定义域的是兼具“开”与“连通”两项性质的集合，即区域：
 
 \begin{courseconcept}
 \begin{definition}[区域]

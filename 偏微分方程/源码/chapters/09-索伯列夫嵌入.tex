@@ -1,4 +1,5 @@
 \chapter{凭频谱衰减控点值\quad 斩高低频段量连续}
+\enlargethispage{3pt}
 
 把零函数单单在原点的值改成 $1$，它在任何区域上的 Lebesgue 积分都纹丝不动——既然积分看不见单个点的改动，我们又凭什么用积分能量去控制函数在某一点的取值，譬如用两端固定细弦的弹性能去估计中点的抬升高度？
 
@@ -6,7 +7,7 @@
 
 \section{由傅里叶反演推出 Sobolev 嵌入定理}
 
-对任意 $s\ge0$，$H^s(\R^n)$ 里的元素本质上仍是 $L^2$ 中的几乎处处等价类，因此所谓“$f\in H^s$ 属于 $C^k$”，确切含义是\textbf{存在一个与 $f$ 几乎处处相等的 $C^k$ 代表}。这样的连续代表必定唯一，否则两者的差在某点非零便会在一个小邻域内处处非零；回看开头的例子，那个连续代表在原点只能取 $0$。
+要把“高频衰减足够快”严格转化为函数的经典连续性与可微性，先得把 $H^s$ 空间里“属于 $C^k$”的确切含义交代清楚。对任意 $s\ge0$，$H^s(\R^n)$ 里的元素本质上仍是 $L^2$ 中的几乎处处等价类，因此所谓“$f\in H^s$ 属于 $C^k$”，确切含义是\textbf{存在一个与 $f$ 几乎处处相等的 $C^k$ 代表}。这样的连续代表必定唯一，否则两者的差在某点非零便会在一个小邻域内处处非零；回看开头的例子，那个连续代表在原点只能取 $0$。
 
 设弦的位移 $u$ 光滑，$u(-1)=u(1)=0$。分别从两端积分到中点，相加后用 Cauchy--Schwarz 不等式，得
 
@@ -14,7 +15,7 @@
 
 上式中与 $u'$ 作内积的函数左半取 $1$、右半取 $-1$，恰为折线 $1-|x|$ 的斜率。取这条折线，估计两边都等于 $1$。若只把中点高度改成 $2$，积分不变，估计却不再成立，所以点值要从连续代表读取。
 
-上式里两段的分界点可以移到任何 $x\in(-1,1)$，那个取 $\pm1$ 的函数的平方积分仍是 $2$。对两条弦的位移之差也有 $\|u-v\|_\infty\le 2^{-1/2}\|u'-v'\|_2$。因此紧支光滑函数列只要在 $H^1$ 中收敛就一致收敛，所得 $H^1_0(-1,1)$ 的每个元素都有满足同一估计的连续代表。高维的一条线段体积为零，不能直接用全空间的积分控制线积分。为此改用傅里叶反演。
+上式里两段的分界点可以移到任何 $x\in(-1,1)$，那个取 $\pm1$ 的函数的平方积分仍是 $2$。对两条弦的位移之差也有 $\|u-v\|_\infty\le 2^{-1/2}\|u'-v'\|_2$。因此紧支光滑函数列只要在 $H^1$ 中收敛就一致收敛，所得 $H^1_0(-1,1)$ 的每个元素都有满足同一估计的连续代表。高维的一条线段体积为零，不能直接用全空间的积分控制线积分。为此改用 Fourier 反演。
 
 若函数本身和各阶偏导数直到 $k$ 阶均连续，并在无穷远处趋于零，就称它属于 $C_0^k(\R^n)$。这里不要求紧支撑。取范数 $\|f\|_{C_0^k} := \max_{|\beta|\le k}\sup_{x\in\R^n}|D^\beta f(x)|$。
 
@@ -29,9 +30,9 @@
 \end{courseboard}
 
 \begin{proof}
-\textbf{思路：}先用逆变换构造有界连续的候选代表，再证明它与 $f$ 几乎处处相等。后一步既可用高斯正则化，也可用 Schwartz 逼近。
+\textbf{思路：}先用逆变换构造有界连续的候选代表，再证明它与 $f$ 几乎处处相等。后一步既可用 Gauss 正则化，也可用 Schwartz 逼近。
 
-对傅里叶逆变换求导时，每求一次偏导就多出一个频率因子。为了能在积分号下连续求导至 $k$ 阶，只需证明对每个 $|\beta|\le k$ 都有 $\xi^\beta\widehat{f}\in L^1(\R^n)$。从被积式中提出已知平方可积的 $\langle\xi\rangle^s\widehat{f}$，应用 Cauchy--Schwarz 不等式：
+对 Fourier 逆变换求导时，每求一次偏导就多出一个频率因子。为了能在积分号下连续求导至 $k$ 阶，只需证明对每个 $|\beta|\le k$ 都有 $\xi^\beta\widehat{f}\in L^1(\R^n)$。从被积式中提出已知平方可积的 $\langle\xi\rangle^s\widehat{f}$，应用 Cauchy--Schwarz 不等式：
 \[
  \int_{\R^n}|\xi^\beta\widehat{f}(\xi)|\,d\xi
  \le \|\langle\xi\rangle^s\widehat{f}\|_2
@@ -51,11 +52,11 @@
 
 还需确认 $h$ 确实代表原来的 $f$。因为 $\widehat f$ 起初由 $L^2$ 极限定义，逐点写出的积分与 $L^2$ 逆变换须核对是否一致。下面给出两种办法。
 
-\textbf{路线一（高斯正则化与双极限对照）：}对 $\lambda>0$，引入高斯正则化积分
+\textbf{路线一（Gauss 正则化与双极限对照）：}对 $\lambda>0$，引入 Gauss 正则化积分
 \[
  I_\lambda(x) := (2\pi)^{-n/2}\int_{\R^n}\widehat{f}(\xi)e^{ix\cdot\xi}e^{-\lambda^2|\xi|^2}\,d\xi.
 \]
-一方面，因 $\widehat{f}\in L^1(\R^n)$，控制收敛定理给出对每个 $x\in\R^n$ 均有 $I_\lambda(x)\to h(x)$（$\lambda\downarrow 0$）。另一方面，固定 $x,\lambda$，记 Schwartz 函数 $q_{x,\lambda}(\xi):=(2\pi)^{-n/2}e^{ix\cdot\xi-\lambda^2|\xi|^2}$。先对 $f\in\Schw(\R^n)$ 用配对恒等式 $\int\widehat{f}q_{x,\lambda}=\int f\widehat{q}_{x,\lambda}$，再借 Plancherel 延拓到全体 $L^2(\R^n)$，算出平移高斯变换得
+一方面，因 $\widehat{f}\in L^1(\R^n)$，控制收敛定理给出对每个 $x\in\R^n$ 均有 $I_\lambda(x)\to h(x)$（$\lambda\downarrow 0$）。另一方面，固定 $x,\lambda$，记 Schwartz 函数 $q_{x,\lambda}(\xi):=(2\pi)^{-n/2}e^{ix\cdot\xi-\lambda^2|\xi|^2}$。先对 $f\in\Schw(\R^n)$ 用配对恒等式 $\int\widehat{f}q_{x,\lambda}=\int f\widehat{q}_{x,\lambda}$，再借 Plancherel 延拓到全体 $L^2(\R^n)$，算出平移 Gauss 变换得
 \[
  I_\lambda(x) = (4\pi\lambda^2)^{-n/2}\int_{\R^n} e^{-|x-y|^2/(4\lambda^2)}f(y)\,dy
               = \int_{\R^n}\pi^{-n/2}e^{-|z|^2}f(x+2\lambda z)\,dz.
@@ -224,7 +225,7 @@ $C^{k,\alpha}(\R^n)$ 由这个范数有限的 $C^k$ 函数组成。例如常数 
 
 由于微分算子 $D^\beta:H^s\to H^{s-k}$ 对 $|\beta|=k$ 有界，只需证 $k=0$（即 $s=\frac{n}{2}+\alpha$）的情形。当 $|y|>1/2$ 时，直接用§9.1 的一致范数估计：$|f(x+y)-f(x)|/|y|^\alpha \le 2^{1+\alpha}\|f\|_\infty \le C\|f\|_{H^s}$。
 
-核心在于小增量 $0<r:=|y|\le 1/2$。由定理 \ref{thm:ch14-sob-emb}，连续代表 $f$ 等于其绝对收敛的逆傅里叶变换（亦可先对 $f\in\Schw(\R^n)$ 证此估计，再凭 $C^{k,\alpha}$ 完备性传递给极限）。在逆变换公式中将 $f(x+y)$ 与 $f(x)$ 相减，空间平移化为相位因子 $e^{iy\cdot\xi}-1$；再应用 Cauchy--Schwarz 不等式，得
+核心在于小增量 $0<r:=|y|\le 1/2$。由定理 \ref{thm:ch14-sob-emb}，连续代表 $f$ 等于其绝对收敛的逆 Fourier 变换（亦可先对 $f\in\Schw(\R^n)$ 证此估计，再凭 $C^{k,\alpha}$ 完备性传递给极限）。在逆变换公式中将 $f(x+y)$ 与 $f(x)$ 相减，空间平移化为相位因子 $e^{iy\cdot\xi}-1$；再应用 Cauchy--Schwarz 不等式，得
 \[
  |f(x+y)-f(x)|
  \le (2\pi)^{-n/2}\|f\|_{H^s}\,J(y)^{1/2},
@@ -260,7 +261,7 @@ $C^{k,\alpha}(\R^n)$ 由这个范数有限的 $C^k$ 函数组成。例如常数 
 \]
 连同低频 $|\xi|\le 1$ 与高频 $|\xi|>1/r$ 贡献的 $O(r^2)$ 合并得 $J(y)\le C r^2\bigl(1+\log(1/r)\bigr)$。开方之后得到的是\textbf{对数型连续模} $C r\sqrt{1+\log(1/r)}$，比 Lipschitz 所需的 $Cr$ 多出一个缓慢发散的对数因子。
 
-\textbf{平方根对数是统一估计的最佳量级吗？}\enspace 取 $s=n/2+1$、$y=re$，其中 $e$ 是单位向量、$0<r<1/2$。将 $f\mapsto f(re)-f(0)$ 视作 $H^s$ 上的线性泛函。对其傅里叶积分用 Cauchy--Schwarz，取 $\widehat f(\xi)$ 正比于 $\langle\xi\rangle^{-2s}\overline{(e^{ir e\cdot\xi}-1)}$ 即可达等号。所以该泛函范数恰为 $(2\pi)^{-n/2}J(re)^{1/2}$。在锥形频带 $1\le |\xi|\le1/r$、$|e\cdot\xi|\ge |\xi|/2$ 上，$|re\cdot\xi|\le1$，从而 $|e^{ir e\cdot\xi}-1|\ge c r|\xi|$。这一组方向占有固定比例，球坐标给出
+\textbf{平方根对数是统一估计的最佳量级吗？}\enspace 取 $s=n/2+1$、$y=re$，其中 $e$ 是单位向量、$0<r<1/2$。将 $f\mapsto f(re)-f(0)$ 视作 $H^s$ 上的线性泛函。对其 Fourier 积分用 Cauchy--Schwarz，取 $\widehat f(\xi)$ 正比于 $\langle\xi\rangle^{-2s}\overline{(e^{ir e\cdot\xi}-1)}$ 即可达等号。所以该泛函范数恰为 $(2\pi)^{-n/2}J(re)^{1/2}$。在锥形频带 $1\le |\xi|\le1/r$、$|e\cdot\xi|\ge |\xi|/2$ 上，$|re\cdot\xi|\le1$，从而 $|e^{ir e\cdot\xi}-1|\ge c r|\xi|$。这一组方向占有固定比例，球坐标给出
 \[
  J(re)\ge c_n r^2\int_1^{1/r}\frac{dt}{t}=c_n r^2\log(1/r).
 \]
@@ -283,7 +284,7 @@ $C^{k,\alpha}(\R^n)$ 由这个范数有限的 $C^k$ 函数组成。例如常数 
 \]
 该函数局部平方可积；在 $(-\infty,-\varepsilon)\cup(\varepsilon,\infty)$ 上分段积分并令 $\varepsilon\downarrow 0$，由于 $f(0)=0$ 连续无跳变，不会冒出 Dirac 点质量，故 $h$ 确为 $f$ 的弱导数且 $h\in L^2(\R)$。
 
-如何直接从 $h$ 的函数值判断它属于 $H^{1/2}(\R)$？比较两点的函数值，先令 $y=x+t$。固定 $t$ 后，差 $h(x+t)-h(x)$ 的傅里叶变换是 $(e^{it\xi}-1)\widehat h(\xi)$。用 Plancherel 等式对 $x$ 积分，再乘以 $t^{-2}$ 对 $t$ 积分。由于被积函数非负，可以用 Tonelli 定理交换次序。换元 $u=t\xi$ 给出
+如何直接从 $h$ 的函数值判断它属于 $H^{1/2}(\R)$？比较两点的函数值，先令 $y=x+t$。固定 $t$ 后，差 $h(x+t)-h(x)$ 的 Fourier 变换是 $(e^{it\xi}-1)\widehat h(\xi)$。用 Plancherel 等式对 $x$ 积分，再乘以 $t^{-2}$ 对 $t$ 积分。由于被积函数非负，可以用 Tonelli 定理交换次序。换元 $u=t\xi$ 给出
 \[
  \int_{\R}\frac{|e^{it\xi}-1|^2}{t^2}\,dt=C|\xi|,\qquad
  C=\int_{\R}\frac{|e^{iu}-1|^2}{u^2}\,du.
@@ -328,7 +329,7 @@ $C^{k,\alpha}(\R^n)$ 由这个范数有限的 $C^k$ 函数组成。例如常数 
 \addlinespace
 位势方程（椭圆） & $|\xi|^2\widehat u=\widehat f$（定常平衡） & 无传播时间，全域耦合 & 调和解内部实解析，有源时依赖 $f$ & 无时间变量 & $L^\infty$（极值）与 $H_0^1$（能量） \\
 \addlinespace
-热方程（抛物） & $e^{-a^2|\xi|^2t}$ 指数抑高频 & 无限（高斯尾） & 齐次解 $t>0$ 瞬时 $C^\infty$ & 反向不连续 & $L^\infty$（极值）与 $L^2/H^1$（耗散） \\
+热方程（抛物） & $e^{-a^2|\xi|^2t}$ 指数抑高频 & 无限（Gauss 尾） & 齐次解 $t>0$ 瞬时 $C^\infty$ & 反向不连续 & $L^\infty$（极值）与 $L^2/H^1$（耗散） \\
 \addlinespace
 波动方程（双曲） & $\cos(at|\xi|)$ 与 $\frac{\sin(at|\xi|)}{a|\xi|}$ 振荡 & 至多 $a$，奇维 $n\ge3$ 无尾波 & 无磨光，高维逐点有聚焦 & 可逆（能量守恒） & $H^s$ 能量（$s>n/2$ 经嵌入控 $L^\infty$） \\
 \bottomrule
@@ -400,7 +401,7 @@ $C^{k,\alpha}(\R^n)$ 由这个范数有限的 $C^k$ 函数组成。例如常数 
  \|\xi^\beta\widehat f\|_1\le \|f\|_{H^s}
  \left(\int_{\R^n}|\xi|^{2|\beta|}\langle\xi\rangle^{-2s}\,d\xi\right)^{1/2}.
 \]
-大半径处只需积 $r^{2|\beta|-2s+n-1}$，故要求 $s>n/2+|\beta|$。连续代表可由高斯正则化取极限得到，也可将速降逼近列在 $C_0^k$ 中取极限。
+大半径处只需积 $r^{2|\beta|-2s+n-1}$，故要求 $s>n/2+|\beta|$。连续代表可由 Gauss 正则化取极限得到，也可将速降逼近列在 $C_0^k$ 中取极限。
 
 临界阶 $s=n/2$ 时，按取等条件截断频谱，取 $\widehat f_R=c_R\langle\xi\rangle^{-n}\ind_{1\le|\xi|\le R}$。令 $\|f_R\|_{H^{n/2}}=1$，则 $c_R\asymp(\log R)^{-1/2}$，$f_R(0)\asymp c_R\log R\to\infty$。三维自由波初值在 $H^2\times H^1$ 时，固定时刻 $u(t)\in H^2$，由 $2>3/2$ 得振幅界。
 \Needspace{12\baselineskip}

@@ -103,7 +103,7 @@ def page_index():
 
 def check_toc(pdf, marks, links, pages, footers):
     # 共同序言可置于目录前，目录止于分课卷首章。目录只列到节，详版书签还可更细。
-    start = min(p for title, key, p, y in marks if not title.startswith("共同序言"))
+    start = next(p for title, key, p, y in marks if title == "绪论")
     entries = {}
     for p, rect, key, target, y in links:
         if p < start:
@@ -187,14 +187,23 @@ def inspect(pdf, index, detail=None):
     marks, pages = extract(pdf)
     sections, footers, links, remote = {}, {}, [], []
     bad = re.compile(r"\?\?|�|\\(?:quad|frac|begin|end\{|mathbb)")
+    require([m[2] for m in marks[:4]] == [1, 2, 4, 5] and marks[4][0] == "绪论",
+            f"{pdf} 须按总封面、前言、课程扉页、目录、绪论排列")
+    volumes = {p: compact(t) for t, k, p, _ in marks if re.match(r"卷[一二三四五六七八九十]", t)}
+    number = 0
     for p, (lines, internal, external) in enumerate(pages, 1):
         place = f"{pdf} 第 {p} 页"
-        require(lines and not bad.search("".join(t for _, _, t in lines)), f"{place} 无文字、乱码或有未解析标记")
-        if p > 1:
+        require((p == 1 or lines) and not bad.search("".join(t for _, _, t in lines)), f"{place} 无文字、乱码或有未解析标记")
+        if p in volumes:
+            title = compact("".join(t for _, _, t in lines))
+            require(title == volumes[p], f"{place} 卷名与书签不符")
+            # 目录卷条印的是卷内首回页码，点击时指向前一张无号的卷名页。
+            footers[p] = str(number + 1)
+        elif p > 4:
+            number += 1
             footer = lines[-1][2].strip()
             require(footer.isdecimal(), f"{place} 未读出数字页脚，末行为 {footer}")
-            if p > 2:
-                require(int(footer) == int(footers[p-1])+1, f"{place} 页脚不连续")
+            require(int(footer) == number, f"{place} 页脚不连续")
             footers[p] = footer
         for rect, key, target, y in internal:
             require(1 <= target <= len(pages), f"{place} 内链 {key} 无有效目标")
@@ -219,13 +228,7 @@ def inspect(pdf, index, detail=None):
     require(list(sections) == list(index), f"{pdf} 编号节或顺序与复习/页码.tex 不符")
     count, titles = check_toc(pdf, marks, links, pages, footers)
     if detail:
-        require(len(remote) == len(index), f"{pdf} 跨册链接 {len(remote)} 条，应为 {len(index)} 条")
-        for (sec, expected), (p, rect, target) in zip(index.items(), sorted(remote, key=lambda r: (r[0], r[1][1]))):
-            page, line = sections[sec]
-            text = row(pages[p-1][0], rect, inside=True)
-            require(p == page and -5 <= (rect[1]+rect[3])/2-line < 25 and
-                    expected == target and text == f"详版第{expected}页",
-                    f"{pdf} 第 {p} 页 §{sec} 应指向详版第 {expected} 页，实际链接 {target}，框内文字 {text}")
+        require(len(remote) == 0, f"{pdf} 仍有 {len(remote)} 条跨册链接，应全部取消")
     else:
         for sec, (p, _) in sections.items():
             require(index[sec] == p, f"§{sec} 详版第 {p} 页，复习/页码.tex 记为 {index[sec]}")

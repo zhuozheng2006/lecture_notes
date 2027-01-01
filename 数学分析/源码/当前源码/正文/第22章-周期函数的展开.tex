@@ -2,9 +2,11 @@
 
 一根均匀的圆环上，简单驻波 $\cos nx$ 与 $\sin nx$ 在热传导 $u_t=u_{xx}$ 下各自按指数 $\ee^{-n^2 t}$ 独立衰减；把它们两两相乘，不同频率的乘积在 $[0,2\pi]$ 上的积分为零，这就让我们能用积分从周期函数 $f$ 中逐个提取各频率的振幅。然而，只要改动 $f$ 在单个点处的取值，所有积分值都纹丝不动——单凭这些系数根本读不出个别点上人为改写的值；而面对锯齿波、方波那样的跳跃间断，甚至一般连续周期函数，把各频率重新加回来的部分和究竟能否收敛回 $f$，又在何种意义下收敛？
 
-这一回就顺着“怎么拆开、能不能合回去”这条主线展开：先借三角函数的正交性算出每个频率的 Fourier 系数，再把部分和改写成卷积，弄清哪些“不算太坏”的函数能逐点收敛回来——同时亲眼看看为什么仅仅连续还不足以保住逐点收敛。既然普通部分和偶尔会发脾气，我们再试着给它做一次算术平均（Fejér 求和），局面立刻温和了许多；顺便也会看看函数越光滑时系数衰减得有多快、逐项微积分何时安全。至于改用“整周期平均误差”来衡量逼近，以及周期放开到整条实线会发生什么，就留给最后一回。
+1807 年 Fourier 在研究热传导时提出任意周期函数都可展为三角级数，一度遭到 Lagrange 等前辈质疑；正是为了回答这一展开何时收敛，Dirichlet 在 1829 年给出了现代意义下的“函数”定义并证明首个严格收敛定理，随后又直接催生了 Riemann 积分乃至 20 世纪的 Lebesgue 积分。这一回就顺着“怎么拆开、能不能合回去”这条主线展开：先借三角函数的正交性算出每个频率的 Fourier 系数，再把部分和改写成卷积，弄清哪些“不算太坏”的函数能逐点收敛回来——同时亲眼看看为什么仅仅连续还不足以保住逐点收敛。既然普通部分和偶尔会发脾气，我们再试着给它做一次算术平均（Fejér 求和），局面立刻温和了许多；顺便也会看看函数越光滑时系数衰减得有多快、逐项微积分何时安全。至于改用“整周期平均误差”来衡量逼近，以及周期放开到整条实线会发生什么，就留给最后一回。
 
 \BookSection{22.1}{三角函数的正交性与 Fourier 系数}
+
+把一个周期信号拆成不同频率的正弦与余弦波时，如何单独读出每个频率的振幅？本节从热传导的直观例子切入，引出三角正交系与 Fourier 系数。
 
 \subsection{从一根均匀的圆环说起}
 
@@ -364,6 +366,8 @@
   故 $\|D_N\|_{L^1}$ 与 $\ln N$ 同阶。这正是后文“连续周期函数的 Fourier 级数仍可能在一点发散”的根源。
 \end{remark}
 
+在借助 Dirichlet 核分析局部收敛性之前，先把第九回的 Riemann--Lebesgue 引理以更方便直接调用的形式重述一遍：
+
 \begin{courseboard}
 \begin{lemma}[Riemann--Lebesgue]
   设 $g\in R[a,b]$。则
@@ -399,6 +403,8 @@
   \]
   由 $\eps>0$ 任意，结论成立。正弦情形同理。对 $g\in\mathcal R^1[a,b]$，由广义积分绝对收敛，可先挖去有限个例外点的充分小邻域 $E$，使 $\int_E|g(x)|\,\dd x<\eps$，再在剩余的有限个闭区间（$g$ 在其上连续，从而 Riemann 可积）上应用上述结论，最后令 $\eps\to0^+$ 即可。
 \end{proof}
+
+手握 Riemann--Lebesgue 引理后，只要控制住差商在原点附近的局部可积性，就能立刻证得 Fourier 级数的逐点收敛准则。
 
 \begin{courseboard}
 \begin{theorem}[Dini]
@@ -449,6 +455,8 @@
   上式右端当 $N\to+\infty$ 时趋于 $0$。定理得证。
 \end{proof}
 
+Dini 积分条件在实际检验中常可进一步简化为更直观的 Hölder 连续条件。
+
 \begin{courseboard}
 \begin{corollary}[Hölder 条件]
   若存在 $\delta>0$、$\alpha\in(0,1]$ 及 $M>0$，使得
@@ -468,6 +476,8 @@
 \begin{proof}
   由 $t^{\alpha-1}$ 在 $(0,\delta)$ 上可积，Dini 条件 \eqref{eq:dini-condition} 成立。
 \end{proof}
+
+仔细审视 Dini 定理的证明还会发现一个惊人事实：Fourier 级数在某一点的敛散性，其实只取决于函数在该点任意小邻域内的表现。
 
 \begin{courseboard}
 \begin{theorem}[局部性原理]
@@ -595,6 +605,8 @@ Dini 条件和 Hölder 条件都在 $x_0$ 附近施加了比连续稍强的定�
   \]
   由 $\eps>0$ 任意，结论成立。有限个单调函数之和的情形可先从每个分量减去它在 $0$ 处的右极限，再用线性性得到。
 \end{proof}
+
+有了这条单调核引理，对分段单调函数便能直接证明经典而实用的 Dirichlet 收敛定理。
 
 \begin{courseboard}
 \begin{theorem}[Dirichlet]
@@ -769,6 +781,8 @@ Dini 条件和 Hölder 条件都在 $x_0$ 附近施加了比连续稍强的定�
     \le\frac{C}{N\delta^2}\longrightarrow0.
   \]
 \end{proof}
+
+正因为 Fejér 核处处非负且质量高度集中在原点附近，做一次算术平均就足以让连续周期函数的逼近一致收敛。
 
 \begin{courseboard}
 \begin{theorem}[Fejér]
@@ -949,6 +963,8 @@ Fejér 证明中并没有处处用到三角恒等式。真正需要的是保持�
   mollifier）。
 \end{remark}
 
+既然连续周期函数的 Cesàro 平均处处收敛回函数值本身，那么只要普通部分和在某点碰巧收敛，其极限就只能等于该点的函数值：
+
 \begin{courseboard}
 \begin{corollary}\label{cor:sn-limit}
   设 $f\in C(\R)$ 以 $2\pi$ 为周期，$x_0\in\R$。若
@@ -968,6 +984,8 @@ Fejér 证明中并没有处处用到三角恒等式。真正需要的是保持�
   \]
   故 $f(x_0)=L$。
 \end{proof}
+
+由 Fejér 平均本身就是三角多项式，立刻收获周期连续函数的三角多项式一致逼近定理。
 
 \begin{courseboard}
 \begin{theorem}[Weierstrass 第二逼近定理]
@@ -1008,6 +1026,8 @@ Fejér 证明中并没有处处用到三角恒等式。真正需要的是保持�
   \]
   因而结论成立，即使函数在远处不一定有界。
 \end{proof}
+
+在确立 Cesàro 求和的收敛定理后，下面汇总它在间断点与有界性方面的基本性质。
 
 \begin{courseboard}
 \begin{proposition}\label{prop:cesaro-properties}
@@ -1108,8 +1128,7 @@ Fejér 证明中并没有处处用到三角恒等式。真正需要的是保持�
       \frac1\pi\int_0^\pi\frac{\sin z}{(2N+1)\sin(z/(2N+1))}\,\dd z
       +O(1/N).
   \]
-  这已经能看见过冲。可是右端碰巧落在核的零点，左端也落在零点吗？求导得
-  $S_N'(x_N)=D_N(x_N)-D_N(x_N-\pi)$，第二项通常不为零。所取的位置只帮助估计峰高。下面换用方波的系数，把真正的峰顶也找出来。
+  这已经能清楚看见过冲，不过右端碰巧落在核的零点，左端却未必如此——求导即得 $S_N'(x_N)=D_N(x_N)-D_N(x_N-\pi)$，其中第二项通常不为零，可见这里所取的位置只是用来估计峰高。下面换用方波的系数，把真正的峰顶精确找出来。
 
   设 $N\ge1$，$m=\lceil N/2\rceil$。由方波的 Fourier 系数，
   \[
@@ -1181,6 +1200,8 @@ $f$ 的光滑性恰好能保证这种衰减。
   \]
 \end{proof}
 
+如果函数在求导 $k$ 次后还满足 $\alpha$ 阶 Hölder 条件，借“平移半个波长”的技巧还能把系数的衰减阶再往前推 $\alpha$ 阶。
+
 \begin{courseboard}
 \begin{proposition}[平移半个波长]\label{rem:ckalpha-decay}
   若 $f\in C^{k,\alpha}(\R)$（即 $f^{(k)}$ 满足 $\alpha$ 阶 Hölder 条件）且以
@@ -1216,6 +1237,8 @@ $f$ 的光滑性恰好能保证这种衰减。
   收敛，从而 $f$ 的 Fourier 级数一致收敛。又 $f\in C^{1,\alpha}$ 满足 $\alpha$ 阶
   Hölder 条件，由 Dini 定理的推论，其和函数处处等于 $f$。
 \end{proof}
+
+即便函数不可导、只具备 $\alpha$ 阶 Hölder 光滑性，Fourier 级数依然在整条实轴上一致收敛。
 
 \begin{courseboard}
 \begin{theorem}\label{thm:calpha-uniform}
@@ -1449,6 +1472,8 @@ $f$ 的光滑性恰好能保证这种衰减。
   故 $f'(x)\sim\displaystyle\sum_{n=1}^{\infty}
   \bigl(nb_n\cos nx-na_n\sin nx\bigr)$。
 \end{proof}
+
+若只要求 $f\in C^1(\R)$ 而暂不假定二阶光滑性，虽未必能保证逐项求导后的部分和本身一致收敛，其 Cesàro 平均却一定一致收敛到 $f'$。
 
 \begin{courseboard}
 \begin{theorem}\label{thm:cesaro-diff}

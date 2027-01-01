@@ -6,6 +6,8 @@
 
 \BookSection{17.1}{弧长、有界变差与第一型曲线积分}
 
+要沿一条弯曲的路径累加标量密度，必须先把“曲线有多长”定义严密；本节从内接折线与有界变差出发，再建立不依赖定向的第一型曲线积分。
+
 \subsection{连续参数曲线的求长}
 
 设想一条细绳沿空间曲线 $\gamma$ 摆放，在点 $x\in\gamma$ 处的线密度为 $\rho=\rho(x)$，怎样求整条绳子的总质量？
@@ -108,6 +110,8 @@
   \end{enumerate}
 \end{example}
 
+由此可见，高维空间中一条连续曲线是否有有限长度，完全取决于它的每个坐标分量是否都具有界变差：
+
 \begin{courseboard}
 \begin{theorem}
   连续参数曲线 $\sigma$ 可求长当且仅当其各分量均有界变差。
@@ -126,6 +130,8 @@
   对 $i$ 求和并取上确界，即可证得结论。
 \end{proof}
 
+有界变差函数之所以性质良好，根源在于它总可以拆成两个单调不减函数之差。
+
 \begin{courseboard}
 \begin{theorem}
   $f\in BV[\alpha,\beta]$ 当且仅当存在 $[\alpha,\beta]$ 上的单调不减函数 $g,h$，使得
@@ -143,7 +149,7 @@
 \end{corollary}
 \end{courseboard}
 
-\noindent\textbf{想法：} 分别记下 $f$ 累计上升和累计下降的量。两者之和为总变差，之差为净增量，再配上起点常数就可还原 $f$。先把经过四个节点的折线想清楚。设 $f$ 依次取值 $0,2,-1,1$。从零开始，$g$ 只记上升，$h$ 只记下降。把同一段相减，正好恢复原来的增量。
+\noindent\textbf{想法：} 分别记下 $f$ 累计上升与累计下降的量，两者之和为总变差、之差为净增量，配上起点常数即可还原 $f$。不妨先看经过四个节点的折线：设 $f$ 依次取值 $0,2,-1,1$，从零起步让 $g$ 只记上升、$h$ 只记下降，同一段相减便恰好恢复原来的增量。
 
 \begin{center}
 \begin{tikzpicture}[x=1.03cm,y=.44cm,font=\small]
@@ -306,6 +312,8 @@
   实际上，$f\circ\widetilde\sigma$ 在 $[0,L(\sigma)]$ 上连续，定义中的和去掉零长项后就是它的 Riemann 和。若用弦长代替弧长，两种和的差的绝对值至多为 $\sup|f|\,(L(\sigma)-L(\sigma,P))$。参数分割步长趋零时，由 $s$ 一致连续及前面的折线长结论，弦长近似确实给出同一质量。
 \end{remark}
 
+在实际计算第一型曲线积分时，只需借参数化将弧长微元换成速度模长乘以参数微元，即可化为一元定积分：
+
 \begin{courseboard}
 \begin{proposition}[第一型曲线积分的性质与计算]
 设 $\sigma:[\alpha,\beta]\to\R^n$ 为可求长连续曲线，$f$ 为 $\sigma$ 上的有界函数。
@@ -445,6 +453,8 @@
 \end{definition}
 \end{courseconcept}
 
+确立定义之后，我们把第二型曲线积分的线性性、定向反号与参数化计算公式汇总如下。
+
 \begin{courseboard}
 \begin{proposition}[第二型曲线积分的性质与计算]
 设 $\sigma:[\alpha,\beta]\to\R^n$ 为连续曲线，$f$ 为定义在 $\sigma$ 上的 $\R^n$ 向量值函数。
@@ -541,6 +551,8 @@
 \end{classroomqa}
 
 \BookSection{17.3}{面积与第一型曲面积分}
+
+从一维曲线推进到二维曲面，先利用切平面上的微元平行四边形定义曲面面积，再据此建立不依赖定向的第一型曲面积分。
 
 \subsection{第一型曲面积分的几何意义与计算}
 
@@ -682,6 +694,8 @@ G:=\frac{\partial\vec\varphi}{\partial v}\cdot\frac{\partial\vec\varphi}{\partia
 \end{align*}
 称 $\begin{pmatrix}E&F\\ F&G\end{pmatrix}$ 为 $(u,v)$ 参数下曲面第一基本形式的矩阵。对参数增量 $(a,b)$，相应切向量 $a\partial_u\vec\varphi+b\partial_v\vec\varphi$ 的长度平方恰好为 $Ea^2+2Fab+Gb^2$。
 \end{remark}
+
+有了切向量叉积的长度公式，光滑参数曲面的面积便可直接写成参数域上的二重积分：
 
 \begin{courseboard}
 \begin{theorem}
@@ -901,6 +915,8 @@ I=\int_\Sigma f\,\dd\sigma,
 \end{definition}
 \end{courseconcept}
 
+在光滑参数化下，连续函数的第一型曲面积分总能化为参数区域上的普通二重积分。
+
 \begin{courseboard}
 \begin{theorem}
 在上述条件下，若 $f$ 在 $\Sigma$ 上连续，则第一型曲面积分存在，且
@@ -972,6 +988,8 @@ I=\int_\Sigma f\,\dd\sigma,
 
 \BookSection{17.4}{定向与第二型曲面积分}
 
+计算向量场穿过曲面的通量时，必须先分清曲面的正反两面；下面引入曲面定向，再给出第二型曲面积分的定义与计算公式。
+
 \subsection{曲面的定向}
 
 现在考虑空间曲面 $\Sigma$ 与稳态流速场 $\vec V=(P,Q,R)^{\mathsf{T}}$，如何计算单位时间内流体从 $\Sigma$ 的一侧穿向另一侧的净流量？
@@ -1042,6 +1060,7 @@ I=\int_\Sigma f\,\dd\sigma,
 这是特殊形式的第一型曲面积分。
 若流速与曲面相切，流体虽然在移动，却没有穿过该面，点积为零。若将法向反转，净流量变号。
 
+\Needspace{16\baselineskip}
 \begin{courseconcept}
 \begin{definition}[第二型曲面积分]
 设 $\Sigma\subset\R^3$ 为有界且面积有限的可定向曲面，其定向由 $\vec n$ 给定（连续单位法向量场）。设 $\vec V=(P,Q,R)^{\mathsf{T}}$ 为定义在 $\Sigma$ 上的 $\R^3$ 值函数。对 $\Sigma$ 作分割 $\mathcal P=\{\Delta\Sigma_1,\dots,\Delta\Sigma_K\}$，设 $\Delta\Sigma_i$ 的面积为 $\Delta\sigma_i$，
@@ -1075,6 +1094,8 @@ I=\int_\Sigma\vec V\cdot\vec n\,\dd\sigma=\int_\Sigma\vec V\cdot\dd\vec\sigma
 \begin{classroomqa}[省去楔号以后，能否交换两个微分的次序？]
 要分清符号所在的积分。通量中的 $\dd y\dd z$ 代表 $\dd y\wedge\dd z$，交换一次就要变号。选好正向参数、把投影的符号收进 Jacobian 行列式后，余下的是参数域上的普通二重积分。满足换序条件时，可以改变累次积分的次序并相应调整积分限，无须额外变号。例如在矩形上将先积 $u$ 改为先积 $v$，并没有把参数化的两列切向量互换。
 \end{classroomqa}
+
+理清定向与符号后，第二型曲面积分的计算与换参法则就可以系统地总结如下：
 
 \begin{courseboard}
 \begin{proposition}[第二型曲面积分的计算与换参法则]
@@ -1243,7 +1264,7 @@ I=\int_\Sigma\vec V\cdot\vec n\,\dd\sigma=\int_\Sigma\vec V\cdot\dd\vec\sigma
 
 \begin{chapterreview}
 \ReviewSection{回首问题的解答：无向几何量与有向积分}
-回到回首的对比：沿曲线求质量与沿曲面求面质量都是第一型积分，每小段乘的是无向弧长 $\dd s$ 或无向面积 $\dd\sigma$，反向走一遍或翻转曲面法向均不改变结果；求变力做功与求流体通量则是第二型积分，分别累加力的切向投影 $f\cdot\tau\,\dd s$ 与流速的法向投影 $\vec V\cdot\vec n\,\dd\sigma$，定向一旦反转，积分随之变号。从参数计算的视角看，第一型积分携带绝对倍率 $|\sigma'|$ 或 $\sqrt{\det((D\vec\varphi)^{\mathsf{T}}D\vec\varphi)}$，换参时只引入 $|\det DT|$；第二型积分携带定向几何元 $\sigma'$ 或 $\partial_u\vec\varphi\times\partial_v\vec\varphi$，换参时按带符号的 $\det(DT)$ 变换。
+沿曲线求质量与沿曲面求面质量都是第一型积分，每小段乘的是无向弧长 $\dd s$ 或无向面积 $\dd\sigma$，反向走一遍或翻转曲面法向均不改变结果；求变力做功与求流体通量则是第二型积分，分别累加力的切向投影 $f\cdot\tau\,\dd s$ 与流速的法向投影 $\vec V\cdot\vec n\,\dd\sigma$，定向一旦反转，积分随之变号。从参数计算的视角看，第一型积分携带绝对倍率 $|\sigma'|$ 或 $\sqrt{\det((D\vec\varphi)^{\mathsf{T}}D\vec\varphi)}$，换参时只引入 $|\det DT|$；第二型积分携带定向几何元 $\sigma'$ 或 $\partial_u\vec\varphi\times\partial_v\vec\varphi$，换参时按带符号的 $\det(DT)$ 变换。
 
 \ReviewSection{曲线求长、有界变差与两类曲线积分}
 连续参数曲线 $\sigma:[\alpha,\beta]\to\R^n$ 可求长当且仅当其各分量均属于 $BV[\alpha,\beta]$，而 $f\in BV[\alpha,\beta]$ 又等价于 $f$ 可分解为两个单调不减函数之差（标准分解取 $g=\frac12(V+f)$、$h=\frac12(V-f)$，故有界变差函数必 Riemann 可积）。须注意“最长弦趋零”不足以保证折线长逼近弧长（绕圆一周的弦长为零），必须控制参数分割的最大步长。可求长连续曲线的累计弧长 $s(t)$ 单调不减且连续，由此可构造 $1$-Lipschitz 的弧长参数化 $\widetilde\sigma(s)$；若 $\sigma\in C^1[\alpha,\beta]$，无需额外假定 $\sigma'\ne0$ 即有 $s(t)=\int_\alpha^t|\sigma'(u)|\,\dd u$。

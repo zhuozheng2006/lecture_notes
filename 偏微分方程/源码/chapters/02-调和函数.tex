@@ -2,7 +2,7 @@
 
 一块均匀的薄金属板已经达到热平衡，板内没有热源。沿着板内的一个圆周测量温度，不把温度计移到圆心，能知道圆心有多热吗？
 
-稳态温度满足 \textbf{Laplace 方程} $\Delta u=0$。只要整个闭圆盘都在板内，圆心温度就等于圆周上的平均温度。§2.2 将在任意维数证明球面平均值公式。反过来，连续函数只要在每个内含球上满足这个公式，就必定调和，甚至在内部实解析。
+稳态温度满足 \textbf{Laplace 方程} $\Delta u=0$。只要整个闭圆盘都在板内，圆心温度就等于圆周上的平均温度。§2.2 将在任意维数证明球面平均值公式。反过来，连续函数只要在每个内含球上满足这个公式，就必定调和，甚至在内部实解析。历史上，Riemann 在 19 世纪 50 年代正是借助“调和函数使 Dirichlet 能量取极小”这一变分直觉（Dirichlet 原理）来奠定复分析与位势论的；直到 Weierstrass 指出能量有下界未必能取到极小值，数学界才意识到必须把古典函数空间补全——这条线索将在 §12.1 通过 Sobolev 空间真正闭环。
 
 \section{调和方程的两个源头：肥皂膜变分与随机游走}
 
@@ -204,7 +204,7 @@
 由于每个内点 $x_0$ 的邻域 $B_\rho(x_0)$ 上 $u$ 等于同一个 $C^\infty$ 函数 $u_\varepsilon$，故 $u\in C^\infty(\Omega)$。最后调用§2.2 的 $C^2$ 均值逆命题，即知 $\Delta u=0$。
 \end{proof}
 
-这里的结论只涉及内部。即使边界数据有跳跃，例如随机游走中门与墙交界处的边值，区域内的调和函数仍处处光滑。至于解怎样趋近边界值，§3.4 会用泊松核逐点讨论。
+这里的结论只涉及内部。即使边界数据有跳跃，例如随机游走中门与墙交界处的边值，区域内的调和函数仍处处光滑。至于解怎样趋近边界值，§3.4 会用 Poisson 核逐点讨论。
 
 \textbf{只有局部可积性时，平均性质该怎样表述？}\enspace $L^1_{\mathrm{loc}}$ 中几乎处处相等的函数表示同一个元素。改掉一个点的值就能破坏逐点的均值等式，直接把函数限制在一个指定球面上也没有唯一含义。可改用球体平均：若对几乎每个中心 $x$、几乎每个使 $\overline{B_r(x)}\subset\Omega$ 的半径 $r$，有
 \[
@@ -377,13 +377,13 @@ $k=0$ 直接由球体均值公式取绝对值即得 $C_0=1/\alpha_n$。
 \end{courseboard}
 
 \begin{proof}
-\textbf{思路：}沿连接 $x_0$ 与 $x$ 的线段作一元 Taylor 展开，把拉格朗日余项写成各偏导数的和。由内点估计和 Stirling 公式，在充分小的球上，余项和同阶各项绝对值之和都有统一的可求和上界，故级数一致绝对收敛到 $u$。
+\textbf{思路：}沿连接 $x_0$ 与 $x$ 的线段作一元 Taylor 展开，把 Lagrange 余项写成各偏导数的和。由内点估计和 Stirling 公式，在充分小的球上，余项和同阶各项绝对值之和都有统一的可求和上界，故级数一致绝对收敛到 $u$。
 
 固定 $x_0\in\Omega$，取 $r>0$ 使 $\overline{B(x_0,2r)}\subset\Omega$（当 $\partial\Omega\ne\emptyset$ 时可取 $r=\dist(x_0,\partial\Omega)/4$）。任取位移 $h=x-x_0$ 满足 $|h|<r$，把多元函数限制到连接 $x_0$ 与 $x$ 的直线段上，定义一元光滑函数 $v(t)=u(x_0+th)$（$t\in[0,1]$）。沿直线的微分算子恰为 $h\cdot\nabla$，由多项式展开公式得
 \[
   v^{(k)}(t)=(h\cdot\nabla)^k u(x_0+th)=\sum_{|\beta|=k}\frac{k!}{\beta!}h^\beta D^\beta u(x_0+th).
 \]
-对一元函数 $v(t)$ 在 $t=0$ 处作 $N-1$ 阶带拉格朗日余项的 Taylor 展开，并令 $t=1$，存在同一个中间点 $\theta\in(0,1)$（依赖 $x,N$），使多元 Taylor 余项写作
+对一元函数 $v(t)$ 在 $t=0$ 处作 $N-1$ 阶带 Lagrange 余项的 Taylor 展开，并令 $t=1$，存在同一个中间点 $\theta\in(0,1)$（依赖 $x,N$），使多元 Taylor 余项写作
 \[
   R_N(x)=\frac{v^{(N)}(\theta)}{N!}=\sum_{|\beta|=N}\frac{h^\beta}{\beta!}D^\beta u(x_0+\theta h).
 \]
@@ -428,7 +428,7 @@ $k=0$ 直接由球体均值公式取绝对值即得 $C_0=1/\alpha_n$。
 \[
   H'(r)=\frac{2}{|\partial B_r|}\int_{\partial B_r}u u_\nu\,dS=\frac{2E(r)}{|\partial B_r|}=\frac{2D(r)}{nr}\ge 0.
 \]
-为对 $D(r)=\frac{r^{2-n}}{\alpha_n}E(r)$ 求导，必须寻找 $E'(r)=\int_{\partial B_r}|\nabla u|^2\,dS$ 与 $E(r)$ 的联系。要把 $rE'(r)$ 写成通量，由 $y\cdot\nu=r$，先试 $|\nabla u|^2 y$。算散度会多出含 Hessian 矩阵的一项。要消去它，可把伸缩方向的导数 $y\cdot\nabla u$ 乘回 $\nabla u$。逐项计算得
+为了对 $D(r)=\frac{r^{2-n}}{\alpha_n}E(r)$ 求导，需要把边界面积分 $E'(r)=\int_{\partial B_r}|\nabla u|^2\,dS$ 与体能量 $E(r)$ 联系起来。借助球面上 $y\cdot\nu=r$，先试着把 $rE'(r)$ 写成向量场 $|\nabla u|^2 y$ 的通量；计算其散度时会多出含 Hessian 矩阵的交叉项，而将径向导数 $y\cdot\nabla u$ 乘回 $\nabla u$ 恰好能将其抵消，逐项展开即得
 \begin{align*}
  \divg(|\nabla u|^2 y)&=n|\nabla u|^2+2y\cdot(D^2u\,\nabla u),\\
  \divg((y\cdot\nabla u)\nabla u)&=|\nabla u|^2+y\cdot(D^2u\,\nabla u)
@@ -451,7 +451,7 @@ $k=0$ 直接由球体均值公式取绝对值即得 $C_0=1/\alpha_n$。
 \[
   N'(r)=\frac{2r}{S(r)^2}\left[S(r)\int_{\partial B_r}u_\nu^2\,dS-\left(\int_{\partial B_r}u u_\nu\,dS\right)^2\right]\ge 0.
 \]
-\emph{特例校验：} 若 $u$ 是 $m$ 次非零齐次调和多项式，由欧拉齐次定理球面上有 $u_\nu=mu/r$，Cauchy--Schwarz 处处取等，算得 $N(r)\equiv m$——这个单调比值恰好读出了调和函数的“齐次次数”。
+\emph{特例校验：} 若 $u$ 是 $m$ 次非零齐次调和多项式，由 Euler 齐次定理球面上有 $u_\nu=mu/r$，Cauchy--Schwarz 处处取等，算得 $N(r)\equiv m$——这个单调比值恰好读出了调和函数的“齐次次数”。
 
 \textbf{频率在小球上读出哪一个次数：}若非零调和函数在原点的 Taylor 展开以 $m$ 次齐次多项式 $P_m$ 起始，令 $u_r(z)=r^{-m}u(rz)$。由 Taylor 公式，$u_r$ 和一阶导数在单位球面上一致趋于 $P_m$ 及其一阶导数。利用 $E=\int_{\partial B_r}u u_\nu$ 及球面换元，
 \[

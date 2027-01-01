@@ -5,19 +5,12 @@
 \definecolor{CourseAlert}{HTML}{8C4B3B}
 \providecommand{\N}{\mathbb{N}}\providecommand{\Z}{\mathbb{Z}}
 \providecommand{\Q}{\mathbb{Q}}\providecommand{\R}{\mathbb{R}}\providecommand{\C}{\mathbb{C}}
-% 顺着页码打开同目录中的详版。PDF 对目标页使用从零开始的页索引。
-\newcommand{\DetailPage}[1]{%
-  \begingroup
-  \edef\RefPageNumber{\csname RefDetail#1\endcsname}%
-  \special{pdf:bann << /Subtype /Link /Border [0 0 0] /A << /S /GoToR
-    /F << /Type /Filespec /F <\RefFileBytes> /UF <\RefFileName> >>
-    /D [\number\numexpr\RefPageNumber-1\relax\space /Fit] >> >>}%
-  \textcolor{CourseRecall}{详版第\,\RefPageNumber\,页}\special{pdf:eann}%
-  \endgroup}
+% 两册已取消跨文件链接与节题右侧跨册页码，保留同节号对应。
+\newcommand{\DetailPage}[1]{}
 \newenvironment{RefUnit}[1]{\par}{\par}
 \newcommand{\Topic}[2]{\csname RefTitle#1\endcsname}
 \newcommand{\ReviewHeading}[2]{%
-  \section[#2]{#2\hfill\mbox{\normalfont\small \DetailPage{#1}}}%
+  \section[#2]{#2}%
   \label{rs:#1}}
 \newcommand{\See}[1]{\hyperref[rs:#1]{\textcolor{CourseRecall}{\mbox{§#1}}}}
 % 复习版内部小标题：黛蓝左杠配细底线，快速定位知识块。

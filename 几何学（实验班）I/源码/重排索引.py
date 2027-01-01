@@ -5,7 +5,11 @@ base=Path(__file__).resolve().parent
 r=base/'复习'
 entry=base/'几何学I-讲义.tex'
 toc=entry.with_suffix('.toc').read_text()
-pages={k:int(n)+1 for n,k in re.findall(r'\}\{(\d+)\}\{section\.(\d+\.\d+)\}',toc)}
+# 总封面、两页前言、课程扉页不计入印刷页码。每卷另有一张无号卷名页。
+starts=[int(n) for n in re.findall(r'^\\contentsline\s*\{part\}.*\}\{(\d+)\}\{[^{}]+\}',toc,re.M)]
+if not starts:
+    raise ValueError('未读到分卷页码，请先完成详版编译')
+pages={k:int(n)+4+sum(first<=int(n) for first in starts) for n,k in re.findall(r'\}\{(\d+)\}\{section\.(\d+\.\d+)\}',toc)}
 listing=base/'分卷目录.tex' if (base/'分卷目录.tex').exists() else entry
 chapters=[]
 sections=[]

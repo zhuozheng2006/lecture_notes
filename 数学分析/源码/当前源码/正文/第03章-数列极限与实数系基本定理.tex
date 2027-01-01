@@ -221,6 +221,8 @@
   则对任意 $n\in\Z_+$ 有 $|a_n|\le M$。
 \end{proof}
 
+收敛数列不仅整体有界，而且越往后各项彼此靠得越近，这引出了刻画“内部趋紧”的 Cauchy 条件。
+
 \begin{courseboard}
 \begin{theorem}[收敛列必为 Cauchy 列]
   若 $\{a_n\}$ 收敛，则对任意 $\eps>0$，存在 $N_\eps>0$，使得 $\forall m,n\ge N_\eps$ 都有
@@ -241,6 +243,8 @@
 \begin{remark}
   满足框中结论的数列称为 Cauchy 列，也叫基本列。定义时只要求尾项彼此靠近，不预先要求数列收敛。证明中拿已知极限作中间点，最后的条件却完全没有提到它。逆过来，能否仅凭各项之间的关系保证一个极限存在？这要用到实数的完备性，留到 §3.6 证明。这里必须比较尾部的任意两项。例如调和级数的部分和 $H_n=\sum_{k=1}^n1/k$ 的相邻差趋于零，但从第 $n$ 项到第 $2n$ 项的差至少有 $1/2$，下文还要用到这一点。
 \end{remark}
+
+除尾项彼此靠拢外，收敛数列的另一项基本直观是极限的符号会“遗传”到足够远的各项上：
 
 \begin{courseboard}
 \begin{theorem}[保号性]
@@ -265,6 +269,8 @@
   \]
   同理，若 $A<B$，就有 $a_n\le A+(B-A)/2=(A+B)/2<B$。特别地，取 $B=0$，就得到非零极限的\emph{保号性}：收敛到正数的数列从某一项起全为正，收敛到负数的数列从某一项起全为负。极限为零时，$(-1)^n/n$ 的符号则可以一直交替。
 \end{proof}
+
+把保号性施于两个数列之差，立即可得极限的保序性。
 
 \begin{courseboard}
 \begin{theorem}[保序性]
@@ -678,6 +684,8 @@
   两式相加即得所证。
 \end{proof}
 
+对偶地，当分子与分母都趋于零且分母严格单调趋零时，Stolz 定理同样成立。
+
 \begin{courseboard}
 \begin{theorem}[Stolz 定理，零比零型]
   设 $\{x_n\},\{y_n\}$ 满足
@@ -858,6 +866,8 @@
   \end{align*}
 \end{proof}
 
+既然这一单调有界数列的极限确实存在，我们便正式给它命名。
+
 \begin{courseconcept}
 \begin{definition}[自然常数]
   将上述极限定义为自然常数：
@@ -969,6 +979,8 @@
 若换成开区间 $(0,1/n)$，两端仍趋于零，交却为空。因而研究一列点的极限是否留在给定集合中，需要辨认集合在哪些位置漏掉了端点。
 
 \subsection{内部、边界与聚点}
+
+为了精确刻画一个集合在哪里“包住了”自身、又在哪里漏掉了端点，我们需要区分直线上一点相对于该集合的三种位置关系。
 
 \begin{courseconcept}
 \begin{definition}[内点、外点与边界点]
@@ -1154,6 +1166,8 @@
   (4)$\Rightarrow$(1) 任取 $x_0\in E^c$，要证 $x_0$ 为 $E^c$ 的内点。若不然，则对每个 $n\ge1$ 均有 $(x_0-\frac1n,x_0+\frac1n)\cap E\neq\varnothing$，于是可取 $x_n\in E$ 使 $|x_n-x_0|<\frac1n$，得到 $E$ 中收敛于 $x_0$ 的序列 $\{x_n\}$。由 (4) 即得 $x_0\in E$，与 $x_0\in E^c$ 矛盾，因此 $E^c$ 为开集，即 $E$ 为闭集。
 \end{proof}
 
+厘清开集与闭集的互补关系之后，再看开集在并、交运算下保持哪些封闭性。
+
 \begin{courseboard}
 \begin{proposition}[开集的并与交]
   \leavevmode
@@ -1187,6 +1201,8 @@
 \begin{remark}
   无限个开集的交不一定是开集，例如 $\bigcap_{n=1}^{\infty}\bigl(-\frac1n,\frac1n\bigr)=\{0\}$ 不是开集。
 \end{remark}
+
+对开集的交并规律取补集，立刻就得到闭集相应的运算封闭性：
 
 \begin{courseboard}
 \begin{proposition}[闭集的交与并]
@@ -1226,6 +1242,8 @@ $\Z$ 和 $\Q$ 的内部都为空，前者的导集为空，后者的导集却是
 
 后一等式的一边由 $E\subseteq\overline E$ 立刻得到。反过来，若 $x\notin E'$，可取一个去心开邻域使它不与 $E$ 相交。这个去心邻域本身是开集，其中每一点都有更小的邻域不碰到 $E$，因而它也不与 $\overline E$ 相交，这就说明 $x\notin(\overline E)'$。
 \end{classroomqa}
+
+当一个子集的闭包铺满整个空间（如 $\Q$ 之于 $\R$）时，就得到分析中最常用的稠密性概念：
 
 \begin{courseconcept}
 \begin{definition}[稠密]
@@ -1286,6 +1304,8 @@ $\Z$ 和 $\Q$ 的内部都为空，前者的导集为空，后者的导集却是
   从而 $E\cap(\xi-\delta,\xi+\delta)\supseteq E\cap[a_N,b_N]$ 为无穷集。
 \end{proof}
 
+为了把点集的聚点转化为数列语言中的极限，我们需要从原数列里按严格递增下标挑出一列子序列。
+
 \begin{courseconcept}
 \begin{definition}[子序列]
   设 $\{a_n\}_{n=1}^{\infty}$。若 $\{n_k\}_{k=1}^{\infty}$ 为一个严格递增的正整数列，则称 $\{a_{n_k}\}_{k=1}^{\infty}$ 为 $\{a_n\}_{n=1}^{\infty}$ 的一个子序列。
@@ -1295,6 +1315,8 @@ $\Z$ 和 $\Q$ 的内部都为空，前者的导集为空，后者的导集却是
 \begin{example}
   对 $a_1,a_2,a_3,\dots$，$a_1,a_3,a_5,\dots$ 为其一个子序列。
 \end{example}
+
+整体未必收敛的数列，只要被框在有限范围内，总能从中挑出一条收敛的子列：
 
 \begin{courseboard}
 \begin{theorem}[Bolzano--Weierstrass]
@@ -1318,11 +1340,15 @@ $\Z$ 和 $\Q$ 的内部都为空，前者的导集为空，后者的导集却是
   由此归纳得到严格递增的正整数列 $\{n_k\}_{k=1}^{\infty}$，满足 $|a_{n_k}-\xi|<\frac1k$（$\forall k\in\Z_+$），故 $\lim\limits_{k\to+\infty}a_{n_k}=\xi$。
 \end{proof}
 
+把 Bolzano--Weierstrass 定理中的“任取序列皆有收敛子列”抽出来，便得到列紧集的概念。
+
 \begin{courseconcept}
 \begin{definition}[列紧集]
   设 $E\subseteq\R$。若 $E$ 中任意序列都能抽出一个收敛到 $E$ 中某点的子列，就称 $E$ 为一个列紧集（sequentially compact）。
 \end{definition}
 \end{courseconcept}
+
+有了列紧性的抽象定义后，自然要问：在实轴上，究竟哪些集合满足这一性质？
 
 \begin{courseboard}
 \begin{theorem}[实轴上的列紧集]
@@ -1492,6 +1518,8 @@ $\Z$ 和 $\Q$ 的内部都为空，前者的导集为空，后者的导集却是
   于是 $E\cap[a_{N'},b_{N'}]$ 被单个开集 $V_\alpha$ 覆盖，与 (1) 矛盾。
 \end{proof}
 
+同样地，把有限覆盖定理所刻画的拓扑性质独立出来，就定义了一般意义下的紧集。
+
 \begin{courseconcept}
 \begin{definition}[紧集]
   设 $E\subseteq\R$。如果 $E$ 的任何一个开覆盖都有有限子覆盖，则称 $E$ 为一个紧集（compact set）。
@@ -1583,6 +1611,8 @@ $\Z$ 和 $\Q$ 的内部都为空，前者的导集为空，后者的导集却是
   对任意 $\{a_n\}_{n=1}^{\infty}$（$a_n\in\R\cup\{\pm\infty\}$），$\limsup\limits_{n\to\infty}a_n$ 与 $\liminf\limits_{n\to\infty}a_n$ 在 $\R\cup\{\pm\infty\}$ 中无条件存在。
 \end{remark}
 
+上下极限虽然总存在，但只有当两者合二为一时，原数列才真正收敛：
+
 \begin{courseboard}
 \begin{theorem}[极限与上下极限的关系]
   设 $\{a_n\}_{n=1}^{\infty}$，$a_n\in\R\cup\{\pm\infty\}$。对 $l\in\R\cup\{\pm\infty\}$，有
@@ -1607,6 +1637,8 @@ $\Z$ 和 $\Q$ 的内部都为空，前者的导集为空，后者的导集却是
 
   若 $l=+\infty$，则对任意 $M>0$，存在 $N>0$，使得对任意 $k\ge N$ 都有 $a_k\ge M$。故当 $n\ge N$ 时，$A_n\ge B_n\ge M$，从而 $A_n,B_n$ 均趋于 $+\infty$。若 $l=-\infty$，则当 $n$ 充分大时 $B_n\le A_n\le-M$，同理可得结论。
 \end{proof}
+
+明确了上下极限与普通极限的关系后，下面汇总它们在保序、线性与乘积运算中的常用不等式。
 
 \begin{courseboard}
 \begin{proposition}[上下极限的基本性质]

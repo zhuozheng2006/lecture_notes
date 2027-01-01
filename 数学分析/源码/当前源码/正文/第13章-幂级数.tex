@@ -14,7 +14,7 @@
 
 \subsection{幂级数的收敛域}
 
-给定幂级数 $\sum\limits_{n=0}^{\infty}a_nx^n$，使该级数收敛的全体 $x\in\R$ 构成的集合称为它的\emph{收敛域}；显然展开中心 $0$ 恒属于收敛域。
+研究幂级数所定义的函数，首要问题是弄清它究竟在哪些实数点上收敛。给定幂级数 $\sum\limits_{n=0}^{\infty}a_nx^n$，使该级数收敛的全体 $x\in\R$ 构成的集合称为它的\emph{收敛域}；显然展开中心 $0$ 恒属于收敛域。
 
 \begin{example}
   \begin{enumerate}[label=(\arabic*)]
@@ -35,6 +35,8 @@
       若 $|x|<1$，由比值判别法绝对收敛；若 $|x|>1$，$|u_n|$ 最终单增且不趋于零，故发散。端点处，$x=1$ 时调和级数 $\sum\frac1n$ 发散，$x=-1$ 时交错调和级数 $\sum\frac{(-1)^n}{n}$ 收敛。综上，收敛域为 $[-1,1)$。
   \end{enumerate}
 \end{example}
+
+上述例子显示，幂级数总在某个关于原点对称的开区间 $|x|<R$ 内绝对收敛、在 $|x|>R$ 发散（$0<R<\infty$ 时两个端点需分开检验，$R=0$ 时只在中心收敛），这正是 Abel 定理所揭示的普遍结构：
 
 \begin{courseboard}
 \begin{theorem}
@@ -65,6 +67,8 @@
   再证 (2)。假设存在 $x$，使得 $|x|>|x_0|$ 且 $\sum\limits_{n=0}^{\infty}a_nx^n$ 收敛，则由 (1) 知 $\sum\limits_{n=0}^{\infty}a_nx_0^n$ 必收敛，矛盾。
 \end{proof}
 
+由此立刻看出，幂级数必在关于原点对称的开区间 $|x|<R$ 内绝对收敛、在 $|x|>R$ 发散（若 $0<R<\infty$，两个端点分开检验；若 $R=0$，只在原点收敛）。
+
 \begin{courseboard}
 \begin{corollary}
   给定幂级数 $\sum\limits_{n=0}^{\infty}a_nx^n$。
@@ -87,6 +91,8 @@
   \]
   给定有限的 $0<r<R$，可找到收敛点 $x_0$ 使 $|x_0|>r$，故在 $[-r,r]$ 上绝对一致收敛。当 $|x|>R$ 时收敛会与上确界的定义矛盾。若有两个不同的半径，取介于其间的正数就会同时得到收敛与发散，故半径唯一。
 \end{proof}
+
+这自然引出了刻画幂级数收敛范围的核心常数——收敛半径。
 
 \begin{courseconcept}
 \begin{definition}
@@ -161,6 +167,8 @@
   \end{enumerate}
 \end{example}
 
+在系数非零且相邻系数之比存在极限的常见情形下，收敛半径可以直接用比值公式算出：
+
 \begin{courseboard}
 \begin{corollary}
   给定 $\sum\limits_{n=0}^{\infty}a_nx^n$。若从某项起 $a_n\ne0$，且
@@ -233,6 +241,8 @@
   连通项都没有一致趋于零，级数当然也不一致收敛。
 \end{example}
 
+尽管未必在整个收敛区间上一致收敛，内闭一致收敛性已足以保证和函数在区间内部处处连续：
+
 \begin{courseboard}
 \begin{corollary}[连续性]
   幂级数的和函数在其收敛域上连续，在收敛域所包含的有限端点处取单侧连续。
@@ -275,6 +285,8 @@
 \begin{classroomqa}[$\sum\limits_{n=0}^{\infty}(-1)^nx^n$ 在 $x=1$ 处等于 $\dfrac12$ 吗？]
   要分清所用的求和方法。普通收敛要求部分和有极限，这里的 $1/2$ 却是幂级数的和函数在 $x\to1^-$ 时的极限。本回末尾会给这种求和法命名，并说明在什么附加条件下可以由它反推普通收敛。
 \end{classroomqa}
+
+同样借助内闭一致收敛，幂级数在收敛区间内部还可以任意逐项积分：
 
 \begin{courseboard}
 \begin{theorem}
@@ -329,6 +341,8 @@
     \frac{\pi}{4}=1-\frac13+\frac15-\frac17+\cdots.
   \]
 \end{example}
+
+不仅能逐项积分，幂级数在收敛区间内还可以无限次逐项求导，且收敛半径保持不变：
 
 \begin{courseboard}
 \begin{theorem}[可微性]
@@ -568,6 +582,8 @@
 
   若希望 Taylor 级数有无穷多个非零项，可以令 $F(x)=\ee^x+f(x-1)$。它在 $0$ 附近与 $\ee^x$ 相同，故其 Taylor 级数在全实轴上收敛到 $\ee^x$，在 $x>1$ 时却严格小于 $F(x)$。
 \end{example}
+
+既然无穷次可微仍不足以保证函数在局部等于自身的 Taylor 级数，便有必要把能够局部幂级数展开的函数单独归为一类：
 
 \begin{courseconcept}
 \begin{definition}
@@ -1032,6 +1048,8 @@
   若 $R_1<R_2$，和或差的半径至少为 $R_1$。若严格大于 $R_1$，在两个较大半径以内减去或加回第二个级数，就得到第一个级数在半径外收敛的矛盾。
 \end{remark}
 
+除了线性组合，两个幂级数在公共收敛区间内还可以直接按 Cauchy 乘积相乘：
+
 \begin{courseboard}
 \begin{theorem}
   设 $\sum a_nx^n$、$\sum b_nx^n$ 均在 $(-R,R)$ 中收敛，则 $\forall x\in(-R,R)$，
@@ -1050,6 +1068,8 @@
     =\left(\sum_{i=0}^n a_ib_{n-i}\right)x^n.
   \]
 \end{proof}
+
+处理完幂级数的乘积后，接着考察当常数项非零时，幂级数的倒数能否仍在原点附近展开为幂级数。
 
 \begin{courseboard}
 \begin{theorem}
@@ -1087,6 +1107,8 @@
   对原常数项 $a_0\ne0$，先将原级数除以 $a_0$，所得倒数级数再除以 $a_0$ 即可。
   注意 $M$ 可随 $\tilde r$ 改变。取 $A(x)=1-2x$ 就能看出，原级数在整个实轴上收敛，倒数的展开 $\sum_{n\ge0}2^nx^n$ 却只有半径 $1/2$。此例中 $M\ge2\tilde r$，所以即使让 $\tilde r$ 任意大，上述证明也不会给出超过 $1/2$ 的保证。
 \end{proof}
+
+进而，把一个幂级数代入另一个幂级数时，只要内层常数项落在外层收敛圆内，复合函数依然保持解析。
 
 \begin{courseboard}
 \begin{theorem}
@@ -1325,6 +1347,8 @@ $|x|$ 在原点没有一阶导数，当然谈不上在原点作 Taylor 展开。
   使用多项式一致逼近 $\iff$ 存在一列多项式 $\{P_n\}_{n=1}^{\infty}$，使 $P_n(x)\rightrightarrows f(x)$（$x\in I$，$n\to\infty$）。由此，若 $f$ 在 $I$ 上能被多项式一致逼近，则 $f\in C(I)$。
 \end{remark}
 
+反过来，闭区间上的任意连续函数都确实能被多项式任意精确地一致逼近，这就是著名的 Weierstrass 第一逼近定理：
+
 \begin{courseboard}
 \begin{theorem}[Weierstrass 第一逼近]
   设 $[a,b]$ 为有界闭区间，$f\in C[a,b]$，则 $f$ 在 $[a,b]$ 上可被多项式一致逼近。
@@ -1388,6 +1412,10 @@ $|x|$ 在原点没有一阶导数，当然谈不上在原点作 Taylor 展开。
   \]
 \end{proof}
 
+于是，只要把折线函数拆成若干平移后的绝对值函数的线性组合，就能立刻用多项式一致逼近任意分段线性函数。
+
+能够用多项式一致逼近绝对值函数之后，下面确认“可被多项式一致逼近的函数族”对线性组合和极限运算封闭。
+
 \begin{courseboard}
 \begin{lemma}
   设 $f_j:[a,b]\to\R$，$j=1,\dots,J$，设它们在 $[a,b]$ 上可被多项式逼近，则对任意 $\alpha_j\in\R$，$\sum\limits_{j=1}^{J}\alpha_jf_j(x)$ 在 $[a,b]$ 上可被多项式逼近。
@@ -1405,6 +1433,8 @@ $|x|$ 在原点没有一阶导数，当然谈不上在原点作 Taylor 展开。
 \begin{proof}[上述两引理的证明]
   对有限线性组合，任给 $\eps>0$，将各项的多项式逼近误差都控制在 $\eps/\bigl(1+\sum_{j=1}^J|\alpha_j|\bigr)$ 以内，再线性组合即可。对一致极限，先选定一个 $f_n$ 使其与 $f$ 的一致误差小于 $\eps/2$，再取多项式将这个 $f_n$ 逼近到 $\eps/2$ 以内。
 \end{proof}
+
+有了上述代数封闭性，只剩最后一块拼图：先说明每个分段线性函数都能写成常函数与折线函数 $|x-c|$ 的线性组合：
 
 \begin{courseboard}
 \begin{lemma}
@@ -1504,6 +1534,8 @@ Cesàro 求和首先满足正则性：对通常意义下收敛的级数，它不
   反之不然。$\sum_{n=1}^{\infty}(-1)^n$ 的部分和依次为 $-1,0,-1,0,\dots$，平均值趋于 $-1/2$，故 Cesàro 可和，普通部分和却不收敛。若从 $n=0$ 起求和，添入常数项 $1$，平均值的极限才变成 $1/2$。
 \end{remark}
 
+除了对部分和取算术平均，还可以借助幂级数在边界处的极限来赋予发散级数一个广义和：
+
 \begin{courseconcept}
 \begin{definition}[Abel 求和]
   给定级数 $\sum\limits_{n=1}^{\infty}a_n$，称它是 {\bfseries Abel 可和}的，若对 $0\le x<1$ 加权级数均收敛，且
@@ -1513,6 +1545,8 @@ Cesàro 求和首先满足正则性：对通常意义下收敛的级数，它不
   存在且有限，称此极限为 {\bfseries Abel 和}。
 \end{definition}
 \end{courseconcept}
+
+首先检验这种广义求和法与通常收敛是否相容：凡是本来就收敛的级数，其 Abel 和必与原和一致。
 
 \begin{courseboard}
 \begin{proposition}
@@ -1537,6 +1571,8 @@ Cesàro 求和首先满足正则性：对通常意义下收敛的级数，它不
   \]
   所以 $1-2+3-4+\cdots$ 的 Abel 和是 $1/4$。这里各项同时变号，Cesàro 平均的偶、奇子列也相应趋于 $0$ 和 $1/2$，仍没有共同极限。
 \end{remark}
+
+对比这两种广义求和方法，Abel 求和的适用范围比 Cesàro 求和更宽，且在两者皆有定义时结果一致：
 
 \begin{courseboard}
 \begin{proposition}

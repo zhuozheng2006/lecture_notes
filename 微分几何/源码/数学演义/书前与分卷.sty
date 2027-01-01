@@ -1,0 +1,54 @@
+% 《数学演义》八门数学课共用。在 \begin{document} 之前引入。
+% 总封面和前言直接取定稿 PDF，详版和复习版保持相同的字体、段落和尺寸。
+% 新增页面不参与原页序。卷目指向隔页，回目和节题仍指向正文。
+\makeatletter
+\newcommand{\SeriesLeaf}[2]{%
+  \thispagestyle{empty}\thispdfpagelabel{#2}%
+  \AddToHookNext{shipout/background}{%
+    \put(0,-\paperheight){\includegraphics[page=#1,width=\paperwidth,height=\paperheight]{数学演义/封面与前言.pdf}}}%
+  \null\clearpage}
+\let\SeriesCourseCover\CourseCover
+\renewcommand{\CourseCover}{%
+  \hypersetup{pageanchor=false}%
+  \bookmark[page=1,view=Fit,level=chapter]{数学演义}%
+  \bookmark[page=2,view=Fit,level=chapter]{前言}%
+  \bookmark[page=4,view=Fit,level=chapter]{\CourseName\ifreviewonly\enspace 复习讲义\else\enspace 讲义\fi}%
+  \bookmark[page=5,view=Fit,level=chapter]{目录}%
+  \SeriesLeaf{1}{总封面}\SeriesLeaf{2}{i}\SeriesLeaf{3}{ii}%
+  \setcounter{page}{1}\thispdfpagelabel{课程扉页}%
+  \SeriesCourseCover}
+% 单独排出主标题和括号中的副标题，保留课程卷目中的原有数学排式。
+\def\SeriesVolumeName#1（#2）#3\@nil{%
+  {\fontsize{29}{40}\selectfont\bfseries #1\par}%
+  \if\relax\detokenize{#2}\relax\else
+    \vspace{15pt}%
+    {\color{CourseVoice}\fontsize{16}{24}\selectfont #2\par}%
+  \fi}
+\def\SeriesVolumeNo 卷#1\@nil{卷\hspace{.55em}#1}
+\renewcommand{\CourseVolume}[2]{%
+  \clearpage
+  \hypersetup{pageanchor=false}%
+  \thispagestyle{empty}\thispdfpagelabel{#1}%
+  \phantomsection
+  \addcontentsline{toc}{part}{#1\enspace #2}%
+  \begingroup
+    \centering\setlength{\parskip}{0pt}%
+    \vspace*{\stretch{4}}%
+    {\color{CourseDefinition}\fontsize{18}{25}\selectfont
+      \SeriesVolumeNo#1\@nil\par}%
+    \vspace{12pt}%
+    {\color{CourseDefinition!65!white}\rule{30mm}{.65pt}\par}%
+    \vspace{18pt}%
+    \SeriesVolumeName#2（）\@nil
+    \vspace*{\stretch{6}}%
+  \endgroup
+  \clearpage\addtocounter{page}{-1}\hypersetup{pageanchor=true}%
+  % 保留卷首回目的原有小标题及上下间距，禁止正文重排。
+  {\noindent\small\heiti\color{CourseDefinition}#1\quad #2\par}%
+  \vspace{-0.35em}%
+  {\noindent\color{CourseDefinition!55!white}\rule{\linewidth}{0.55pt}\par}%
+  \vspace{0.75em}%
+  \nobreak
+  \global\Course@aftervoltrue}
+\makeatother
+
