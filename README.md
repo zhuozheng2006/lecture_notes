@@ -1,3 +1,5 @@
+八门数学课的讲义已单独整理成[《数学演义》](https://github.com/zhuozheng2006/romance-of-mathematics)。
+
 # lecture_notes
 这是我利用AI对着课程录像进行了一番精耕细作之后得到的讲义。不定期更新。
 
