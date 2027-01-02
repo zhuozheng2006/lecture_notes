@@ -54,7 +54,7 @@
 \]
 这里二阶导数线性出现但系数依赖一阶梯度 $\nabla u$，正是§1.2 定义的\textbf{拟线性}方程。
 
-一般的 Plateau 问题允许不一定能写成图像的竞争曲面，Jesse Douglas 在这一方向做出了奠基性工作。另一个问题是\textbf{整图 Bernstein 问题}：设 $u:\R^n\to\R$ 是定义在全空间上的光滑极小图。仿射函数 $u(x)=a\cdot x+b$ 的梯度是常向量，代入即得一个解。还有没有其他解？当 $n\le 7$ 时只能是仿射函数，而自 $n\ge 8$ 起存在非仿射的极小整图。这里 $n$ 是底面的维数，环境空间的维数是 $n+1$。有界区域中固定边界的膜面没有这种刚性。若进一步规定曲面怎样随时间运动，还会遇到抛物型或双曲型的几何演化方程。
+下面这一段补充高维极小曲面的全局视野，初读可先略过，直接进入“源头二”的方格随机游走（它将直接连向 §2.2 的球面平均）。一般的 Plateau 问题允许不一定能写成图像的竞争曲面，Jesse Douglas 在这一方向做出了奠基性工作。另一个问题是\textbf{整图 Bernstein 问题}：设 $u:\R^n\to\R$ 是定义在全空间上的光滑极小图。仿射函数 $u(x)=a\cdot x+b$ 的梯度是常向量，代入即得一个解。还有没有其他解？当 $n\le 7$ 时只能是仿射函数，而自 $n\ge 8$ 起存在非仿射的极小整图。这里 $n$ 是底面的维数，环境空间的维数是 $n+1$。有界区域中固定边界的膜面没有这种刚性。若进一步规定曲面怎样随时间运动，还会遇到抛物型或双曲型的几何演化方程。
 
 \paragraph{源头二：二维方格上的对称随机游走。}
 设房间 $\Omega\subset\R^2$ 的边界上有一段门 $D$，其余为带电的墙。用网格间距为 $h$ 的有限方格区域 $\Omega_h$ 近似房间，在边界格点上标出门 $D_h$。设想一只蚂蚁每步独立掷两枚公平硬币，以各 $1/4$ 的概率走向东、西、南、北四个邻点，首次到达边界时停止。到门算逃脱，撞墙算失败。记从格点 $(x,y)$ 出发逃脱的概率为 $p_h(x,y)$。边界格点上的值为 $\ind_{D_h}$，内点处按第一步的去向使用全概率公式，得到\textbf{离散均值方程}：
@@ -163,7 +163,7 @@
 \]
 其中正常数 $A$ 选定使 $\int_{\mkern1.5mu\R^n}\eta(z)\,dz=1$。换元 $z=\varepsilon w$ 时体积元多出的 $\varepsilon^n$ 恰好抵消前面的 $\varepsilon^{-n}$。指数因子在球边界附近比 $1-|z|^2$ 的任意正幂消失得都快，故各阶导数都能和球外的零值接上。于是 $\eta_\varepsilon\in C_c^\infty(\R^n)$ 支集落在闭球 $\overline{B_\varepsilon(0)}$ 内、总质量恒为 $1$，且只依赖径向长度 $|z|$，不妨记 $\eta_\varepsilon(z)=h_\varepsilon(|z|)$。
 
-对于一般的 $f\in L^1_{\mathrm{loc}}(\Omega)$，把球心限制在 $\Omega_\varepsilon=\{x\in\Omega:\dist(x,\partial\Omega)>\varepsilon\}$，卷积 $f_\varepsilon(x)=\int\eta_\varepsilon(x-y)f(y)\,dy$ 就只会用到域内的值。固定 $\varepsilon$ 后，移动球心相当于平移光滑核，因此 $f_\varepsilon$ 在这个内域上无穷光滑。
+若只关心下面“连续平均值函数必 $C^\infty$ 且调和”的证明，记住磨光核 $\eta_\varepsilon$ 径向对称、光滑紧支且总积分为 $1$ 即可直接跳至定理；以下三段顺带说明磨光对一般 $L^p_{\mathrm{loc}}$ 函数的作用，供第八回起使用。对于一般的 $f\in L^1_{\mathrm{loc}}(\Omega)$，把球心限制在 $\Omega_\varepsilon=\{x\in\Omega:\dist(x,\partial\Omega)>\varepsilon\}$，卷积 $f_\varepsilon(x)=\int\eta_\varepsilon(x-y)f(y)\,dy$ 就只会用到域内的值。固定 $\varepsilon$ 后，移动球心相当于平移光滑核，因此 $f_\varepsilon$ 在这个内域上无穷光滑。
 
 缩小半径时，在 $f$ 的 Lebesgue 点上，$|f(y)-f(x)|$ 在小球上的平均趋于零。因为 $\eta_\varepsilon\le \|\eta\|_\infty\varepsilon^{-n}$，误差 $|f_\varepsilon(x)-f(x)|$ 至多是这一平均的 $\alpha_n\|\eta\|_\infty$ 倍。由 Lebesgue 微分定理，$f_\varepsilon\to f$ 几乎处处成立。若 $f$ 连续，在每个紧子集上利用稍大紧邻域内的一致连续性，还能得到一致收敛。
 
@@ -210,12 +210,12 @@
 \[
   \int_{B_r(x)} u(y)\,dy=\alpha_n r^n u(x),
 \]
-则 $u$ 有一个光滑调和代表。事实上，固定这样的 $x$，左边对内部半径 $r$ 连续，故等式延至所有这些 $r$。具体地，球壳分解和 Fubini 定理给出
+则 $u$ 有一个光滑调和代表，证明分三步。第一，固定这样的中心 $x$，左边对内部半径 $r$ 连续，故等式延至所有允许的 $r$；由球壳分解和 Fubini 定理，
 \[
  \int_{B_r(x)}u=\int_0^r A_x(s)\,ds,\qquad
  A_x(s)=s^{n-1}\int_{\partial B_1}u(x+s\omega)\,dS_\omega .
 \]
-在任一允许的半径区间 $[0,R]$ 上，$A_x$ 可积，故左边绝对连续。对 $r$ 求导便知几乎处处有 $A_x(r)=n\alpha_n r^{n-1}u(x)$。例外半径不影响积分，故乘径向磨光权后积分，得 $u=\eta_\varepsilon*u$ 在 $\Omega_\varepsilon$ 几乎处处成立。只取 $\varepsilon=1/j$ 即可穷尽 $\Omega$，所舍去的零测集也只有可数个。不同 $\varepsilon$ 所给的光滑函数在重叠处几乎处处相等，由连续性便处处相等。固定半径后，光滑代表的球体均值等式在几乎每个中心成立，故由连续性处处成立。逆命题即给出调和性。
+在任一允许区间 $[0,R]$ 上 $A_x$ 可积，左边绝对连续，对 $r$ 求导便知几乎处处有 $A_x(r)=n\alpha_n r^{n-1}u(x)$。第二，例外半径不影响积分，乘径向磨光权积分即得 $u=\eta_\varepsilon*u$ 在 $\Omega_\varepsilon$ 几乎处处成立；只取可数尺度 $\varepsilon=1/j$ 即可穷尽 $\Omega$，舍去的例外零测集只有可数个。第三，不同 $\varepsilon$ 所给的光滑函数在重叠处几乎处处相等，由连续性便处处相等，从而拼出全域光滑代表；固定半径后，其球体均值等式在几乎每个中心成立，再由连续性处处成立，最后由逆命题即得调和性。
 
 \section{Harnack 不等式与强极值原理}
 

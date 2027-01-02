@@ -139,7 +139,7 @@
 
 关掉热源，令边界温度恒为 $1$。这时牛顿势为零，板内温度却应恒为 $1$。表示公式必须计入边值，同时消去题目没有给出的边界热流。
 
-设 $\Omega\subset\R^n$（$n\ge2$）为有界光滑区域，$f\in C(\overline\Omega)$，且 $u\in C^2(\Omega)\cap C^1(\overline\Omega)$ 满足 Poisson 边值问题 $-\Delta u=f$、$u|_{\partial\Omega}=g$。固定一个观察内点 $x\in\Omega$，在挖去小球后的区域 $\Omega\setminus\overline{B(x,\varepsilon)}$ 上对 $u(y)$ 与 $\Gamma(y-x)$ 施用 Green 第二恒等式，令 $\varepsilon\downarrow 0$。内球面的积分仍趋于 $u(x)$，但外边界 $\partial\Omega$ 这次留下了两项：
+设 $\Omega\subset\R^n$（$n\ge2$）为有界光滑区域，$f\in C(\overline\Omega)$，且 $u\in C^2(\Omega)\cap C^1(\overline\Omega)$ 满足 Poisson 边值问题 $-\Delta u=f$、$u|_{\partial\Omega}=g$。固定观察内点 $x\in\Omega$、以 $y$ 为积分变量，在挖孔区域 $\Omega\setminus\overline{B(x,\varepsilon)}$ 上对 $u(y)$ 与 $\Gamma(y-x)$ 施用 Green 第二恒等式（外法向 $\nu_y$ 按挖孔区域取向，因而在内球面 $\partial B(x,\varepsilon)$ 上指向球心 $x$），令 $\varepsilon\downarrow 0$。内球面的积分仍趋于 $u(x)$，但外边界 $\partial\Omega$ 这次留下了两项：
 \[
   u(x)=\int_\Omega \Gamma(y-x)f(y)\,dy
        -\int_{\partial\Omega}g(y)\,\partial_{\nu_y}\Gamma(y-x)\,dS_y
@@ -189,7 +189,7 @@
 
 令 $p(y)=G(a,y)$、$q(y)=G(b,y)$。两个式子都把积分变量放在第二位，因为目前只知道关于第二个变量的方程和边值。
 
-挖去以 $a,b$ 为心的两个互不相交的小球，得双孔区域 $D=\Omega\setminus\bigl(\overline{B(a,\varepsilon)}\cup\overline{B(b,\varepsilon)}\bigr)$。在 $D$ 上 $p,q$ 均光滑调和，且在外边界 $\partial\Omega$ 上 $p=q=0$，Green 第二恒等式只剩下两个内球面：
+固定 $a,b$、以 $y$ 为积分变量，挖去以 $a,b$ 为心的两个互不相交的小球，得双孔区域 $D=\Omega\setminus\bigl(\overline{B(a,\varepsilon)}\cup\overline{B(b,\varepsilon)}\bigr)$。在 $D$ 上 $p,q$ 均光滑调和，且在外边界 $\partial\Omega$ 上 $p=q=0$，Green 第二恒等式只剩下两个内球面（外法向 $\nu$ 按双孔区域 $D$ 取向，分别指向球心 $a$ 与 $b$）：
 \[
   0=\int_{\partial D}(q\partial_\nu p-p\partial_\nu q)\,dS
    =\int_{\partial B(a,\varepsilon)}(q\partial_\nu p-p\partial_\nu q)\,dS
@@ -305,7 +305,7 @@
 
 远区估计的幂次来自两个不同的维数。边界 $\partial H$ 是 $n-1$ 维，令 $r=|y-x_0|$ 后，其极坐标面积元的径向因子为 $r^{n-2}\,dr$；Poisson 核的分母则来自 $n$ 维基本解，给出 $r^{-n}$。两者相乘恒为 $r^{-2}\,dr$，所以当 $|x-x_0|<\delta_1/2$ 时，半径 $\delta_1$ 外的核质量至多为 $C_n x_n/\delta_1$。先用边值在 $x_0$ 的连续性选定 $\delta_1$，再令 $x\to x_0$，远区质量就趋于零。
 
-\textbf{半空间零边值唯一性：为何必须限定有界？}\enspace 在无界半空间 $H$ 中，函数 $u(x)=x_n$ 调和且在边界 $\partial H$ 恒为零，说明若允许无界解，零边值也不能确定解。为什么限制在有界解中就会唯一？设两个有界调和解在边界取同值，差 $w$ 在 $H$ 有界调和且连续到边界为零。要证明跨过边界的延拓仍调和，我们先解决球内的边值问题，本节求出球内 Poisson 积分后就能回到这里。
+\textbf{半空间零边值唯一性：为何必须限定有界？}\enspace 在无界半空间 $H$ 中，函数 $u(x)=x_n$ 调和且在边界 $\partial H$ 恒为零，说明若允许无界解，零边值也不能确定解。为什么限制在有界解中就会唯一？设两个有界调和解在边界取同值，差 $w$ 在 $H$ 有界调和且连续到边界为零。要证明跨过边界的奇反射延拓仍调和，我们先解决球内的边值问题；本节末求出球内 Poisson 积分公式后，会立即用球心落在边界上的小球补完这一步。
 
 \ReadFurther{3-2}{2}{半平面的边界加热窗口与张角几何}
 
@@ -500,7 +500,7 @@
 \[
  \|v\|_2\le D\|\partial_n v\|_2\le D\|\nabla v\|_2 .
 \]
-只要知道一个方向的宽度，就不必用可能很大的直径。对下面的能量估计也可将 $d$ 换成 $D$。如果 $v$ 可以由紧支光滑函数在 $H^1$ 范数下逼近，函数和一阶导数均在 $L^2$ 中收敛，因而不等式可以直接传到极限。
+只要知道一个方向的宽度，就不必用可能很大的直径；对下面紧接着的经典零边值能量估计，也同样可将 $d$ 换成 $D$。
 
 \begin{courseboard}
 \begin{theorem}[零边值 Poisson 问题的 \texorpdfstring{$H^1$}{一阶} 能量估计]
@@ -525,7 +525,7 @@
 令 $\varepsilon C_P/2=1/2$，即取 $\varepsilon=1/C_P$，右边第一项恰是左边的一半，移项整理得到 $\int_\Omega|\nabla u|^2\,dx\le d^2\int_\Omega|f|^2\,dx$；再套用一次 Poincaré 不等式即得合并的 $H^1$ 能量估计。
 \end{proof}
 
-§8.2、§8.4 讨论全空间上的 Sobolev 空间与光滑逼近。在这里的有界域上，记 $\|v\|_{H^1}^2=\|v\|_2^2+\|\nabla v\|_2^2$。把 $C_c^\infty(\Omega)$ 按 $H^1$ 范数完备化得到 $H_0^1(\Omega)$，它以逼近的方式保留了零边值约束。整个 $H^1(\Omega)$ 中还有非零常数，此时不可能只用梯度控制函数本身。§13.3 讨论球上的 Poincaré 不等式时，会用减去平均值来排除这同一种障碍。
+经典零边值估计至此已经证毕；回到前面的 Poincaré 不等式，若函数 $v$ 可由紧支光滑函数在 $H^1$ 范数下逼近，函数和一阶导数均在 $L^2$ 中收敛，该不等式便可直接传到极限（相关逼近工具可待第八回再细看，§8.2、§8.4 将讨论全空间上的 Sobolev 空间与光滑逼近）。在这里的有界域上，记 $\|v\|_{H^1}^2=\|v\|_2^2+\|\nabla v\|_2^2$。把 $C_c^\infty(\Omega)$ 按 $H^1$ 范数完备化得到 $H_0^1(\Omega)$，它以逼近的方式保留了零边值约束。整个 $H^1(\Omega)$ 中还有非零常数，此时不可能只用梯度控制函数本身。§13.3 讨论球上的 Poincaré 不等式时，会用减去平均值来排除这同一种障碍。
 
 \textbf{若只给法向导数，哪些数据相容？}\enspace 先在有界、连通而光滑的 $\Omega$ 上试解 $-\Delta u=f$、$\partial_\nu u=g$。取 $u\in C^2(\overline\Omega)$，把方程在全域积分便得到必要条件
 \[

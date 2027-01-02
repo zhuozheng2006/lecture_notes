@@ -149,8 +149,8 @@
 {\small 竖线固定终点距离 $s_0$，横虚线固定途中一点的距离 $\lambda_0$。}
 \end{center}
 
-\textbf{也可以不换序，直接放大内层球：}
-对每个固定的终点半径 $s\in(0,r)$，外层已经挂着权重 $s^{n-1}$，切忌把它当成内层所需的 $\lambda^{n-1}$。同时要看清球心：$\omega$ 落在以原点为心的单位球面 $\partial B_1(0)$ 上，而 $z=x+\lambda\omega$ 落在以 $x$ 为心、半径为 $\lambda$ 的球面 $\partial B_\lambda(x)$ 上，面积元关系是 $dS_z=\lambda^{n-1}\,dS_\omega$，故
+\textbf{也可以不换序，直接放大内层球（对照推导，初读可略）：}
+这里顺带给出另一种推导；记住目前只完成了“一点到球均值”的估计，进入下节后还需在两球交集内取共同参照点来比较两点之差。对每个固定的终点半径 $s\in(0,r)$，外层已经挂着权重 $s^{n-1}$，切忌把它当成内层所需的 $\lambda^{n-1}$。同时要看清球心：$\omega$ 落在以原点为心的单位球面 $\partial B_1(0)$ 上，而 $z=x+\lambda\omega$ 落在以 $x$ 为心、半径为 $\lambda$ 的球面 $\partial B_\lambda(x)$ 上，面积元关系是 $dS_z=\lambda^{n-1}\,dS_\omega$，故
 \[
  \int_{\partial B_1(0)} h_\omega(\lambda)\,dS_\omega
  =\lambda^{1-n}\int_{\partial B_\lambda(x)}|\nabla u(z)|\,dS_z .
@@ -491,7 +491,13 @@
 \]
 再对 $x$ 积分并换序，由 $\int K(x-z)\,dx=\|K\|_1$ 得 $\|K*g\|_q^q\le\|K\|_1^q\|g\|_q^q$。开 $q$ 次方即得所需估计。
 
-\textbf{第二步：球内的径向收缩逼近。} 先在单位球 $B=B_1(0)$ 上固定 $1\le q<\infty$ 与 $f\in W^{1,q}(B)$。若直接在球上磨光，靠近球面的点还需要用到球外的数据。可以先把自变量往球心收缩，让原来的函数值够覆盖一个更大的球。对 $0<\delta<1$ 令 $f_\delta(x):=f((1-\delta)x)$，其定义域扩大为半径 $(1-\delta)^{-1}>1$ 的同心大球，恰好在 $\partial B$ 外侧留出了磨光余量。换元检验弱导数定义立得 $\nabla f_\delta(x)=(1-\delta)(\nabla f)((1-\delta)x)$。将 $f$ 与各弱偏导数分别作为 $L^q$ 函数零延拓到 $\R^n$；对任一 $h\in L^q(\R^n)$，伸缩算子 $h\mapsto h((1-\delta)\,\cdot)$ 的范数为 $(1-\delta)^{-n/q}$（对 $\delta\le1/2$ 一致有界），在稠密子集 $C_c(\R^n)$ 上由一致连续性可以直接看出收敛，故 $h((1-\delta)\,\cdot)\to h$ 于 $L^q(\R^n)$，限制回 $B$ 即得 $f_\delta\to f$ 于 $W^{1,q}(B)$。对固定的 $\delta$ 选取半径小于 $(1-\delta)^{-1}-1$ 的磨光核，令核半径趋零即可逼近 $f_\delta$，从而取得在 $W^{1,q}(B)$ 中趋于 $f$ 的 $C^\infty(\overline B)$ 序列 $(f_j)$。均值同步收敛，因为 $|(f_j)_B-f_B|\le |B|^{-1/q}\|f_j-f\|_{L^q(B)}\to0$。再次强调，这里从未声称 $f$ 的零延拓属于 $W^{1,q}(\R^n)$（否则边界跳跃会产生分布项）。
+\textbf{第二步：球内的径向收缩逼近。} 先在单位球 $B=B_1(0)$ 上固定 $1\le q<\infty$ 与 $f\in W^{1,q}(B)$，按“缩自变量扩域—证伸缩连续—余量内磨光”三步逼近。
+
+先做径向收缩：若直接在球上磨光，靠近球面的点会用到球外数据，因此对 $0<\delta<1$ 令 $f_\delta(x):=f((1-\delta)x)$，其定义域扩大为半径 $(1-\delta)^{-1}>1$ 的同心大球，恰好在 $\partial B$ 外侧留出磨光余量；换元检验弱导数定义立得 $\nabla f_\delta(x)=(1-\delta)(\nabla f)((1-\delta)x)$。
+
+再证伸缩连续：将 $f$ 与各弱偏导数分别作为 $L^q$ 函数零延拓到 $\R^n$（这里从未声称 $f$ 的零延拓属于 $W^{1,q}(\R^n)$，否则边界跳跃会产生分布项）。对任一 $h\in L^q(\R^n)$，伸缩算子 $h\mapsto h((1-\delta)\,\cdot)$ 的范数为 $(1-\delta)^{-n/q}$（对 $\delta\le1/2$ 一致有界），在稠密子集 $C_c(\R^n)$ 上由一致连续性立见收敛，故 $h((1-\delta)\,\cdot)\to h$ 于 $L^q(\R^n)$，限制回 $B$ 即得 $f_\delta\to f$ 于 $W^{1,q}(B)$。
+
+最后在余量内磨光：对固定的 $\delta$ 选半径小于 $(1-\delta)^{-1}-1$ 的磨光核，令核半径趋零即可逼近 $f_\delta$，从而取得在 $W^{1,q}(B)$ 中趋于 $f$ 的 $C^\infty(\overline B)$ 序列 $(f_j)$。均值同步收敛，因为 $|(f_j)_B-f_B|\le |B|^{-1/q}\|f_j-f\|_{L^q(B)}\to0$。
 
 \textbf{第三步：取无穷指数并还原任意球。} 若 $f\in W^{1,\infty}(B)$，因球 $B$ 测度有限，每个有限 $q\ge1$ 的估计都适用。对任意非零有界函数 $h\in L^\infty(B)$ 与任意 $0<t<\|h\|_\infty$，有夹逼
 \[
@@ -696,7 +702,7 @@ $f_{B_r(0)}=\log(1/r)+f_{B_1(0)}$，于是半径每减半一次，球均值恰�
 \]
 在球外补零，原点的值另行赋零。当 $m=0$ 时函数在原点的任意邻域内都无界，直接否定 $W^{k,p}\hookrightarrow L^\infty$。当 $m\ge1$ 时，倘若 $u$ 有 $C^{m-1,1}$ 代表 $\widetilde u$，它在去心邻域必与上式处处重合。沿正半轴写 $g(t):=u(te_1)=t^m L(t)$（$0<t<1/2$），从零阶到 $m-1$ 阶导数在 $t\downarrow0$ 时都趋于零，故 $\partial_1^j\widetilde u(0)=0$（$0\le j\le m-1$）。若 $\partial_1^{m-1}\widetilde u$ 满足 Lipschitz 条件，则 $|g^{(m-1)}(t)|\le Ct$，逐次从 $0$ 积到 $t$ 便得 $|u(te_1)|\le C't^m$，与 $L(t)\to\infty$ 矛盾。
 
-还须严格核实 $u\in W^{k,p}(\R^n)$。对 $L(|x|)$ 反复求导时，每求一次至多引入因子 $\rho^{-1}$，且首次求导已留下对数分母：归纳可知 $j\ge1$ 阶导数均为 $\rho^{-j}\log^{-\ell}(e/\rho)$（$1\le\ell\le j$）乘以球面光滑函数的有限和。写 $\omega=x/\rho$、$T=\log(e/\rho)$，第一步为 $\partial_iL=-\rho^{-1}T^{-1}\omega_i$。假设已有一项 $\rho^{-j}T^{-\ell}P(\omega)$。对径向因子求导产生
+还须严格核实 $u\in W^{k,p}(\R^n)$（注意该反例要求 $1<p<\infty$，不适用于端点 $p=1$；下面依次核对：高于 $m$ 阶求导至少有一次落在对数上从而保留对数分母，以及挖孔验证弱导数时内边界项消失）。对 $L(|x|)$ 反复求导时，每求一次至多引入因子 $\rho^{-1}$，且首次求导已留下对数分母：归纳可知 $j\ge1$ 阶导数均为 $\rho^{-j}\log^{-\ell}(e/\rho)$（$1\le\ell\le j$）乘以球面光滑函数的有限和。写 $\omega=x/\rho$、$T=\log(e/\rho)$，第一步为 $\partial_iL=-\rho^{-1}T^{-1}\omega_i$。假设已有一项 $\rho^{-j}T^{-\ell}P(\omega)$。对径向因子求导产生
 \[
  \partial_i(\rho^{-j}T^{-\ell})
  =\rho^{-j-1}\omega_i\bigl(-jT^{-\ell}+\ell T^{-\ell-1}\bigr).
